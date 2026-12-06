@@ -881,7 +881,20 @@ Ever pays for with the installation's plan can answer its AI requests:
   ended here). It never learns the consent by sending a prompt: with no consent
   no request goes to Ever Platform's AI, and a revoke stops it at the next state
   read. Another organization's consent on its own link does not count: Ever
-  Platform debits the paying organization.
+  Platform debits the paying organization. The view of the installation carries
+  no prompt; it is asked at most once every 5 minutes per API replica (once a
+  minute after it could not be read), only while the switch is on and the
+  installation is connected.
+- **A refusal for the consent reads the states again.** When Ever Platform
+  refuses a prompt for the consent although the states here said it was given
+  (`403 integration_disabled`, `integration_revoked`, `denied_by_policy` or
+  `integration_not_available`, or `404 module_disabled`: a revoke whose feed
+  event was lost, the consent's live switch or the AI module switched off,
+  which send no event), Ever Works reads the integration states again at once
+  (at most once a minute per replica) and sends nothing more from that replica
+  until it has. The states are kept in the database, so every replica stops at
+  its next call; a read that fails is tried again a minute later, and nothing
+  is sent meanwhile.
 - **No link to consent on.** The consent is given for a tenant link, so the
   paying organization needs an Organization of this installation linked to it
   first. While it has none, Ever AI stays off and Settings → Ever Platform says

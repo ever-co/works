@@ -94,6 +94,28 @@ const PAYER_LINKS_TTL_MS = 5 * 60_000;
 const PAYER_LINKS_RETRY_MS = 60_000;
 
 /**
+ * At most how often the integration states are read again from Ever Platform
+ * (`GET /v1/instances/me/integrations`) because it refused a prompt for the
+ * consent (see {@link EverAiService} `holdForConsent`).
+ */
+const CONSENT_READ_AGAIN_MS = 60_000;
+
+/**
+ * Ever Platform's refusals that say the consent, or its offer, no longer lets
+ * prompts out, and the reason each is here: a revoke, a policy, the consent's
+ * live switch off (`integration_not_available`), the AI module off
+ * (`module_disabled`). The states may say otherwise when a feed event was lost
+ * or none is sent (a switch), so they are read again at once.
+ */
+const CONSENT_REFUSALS: Readonly<Record<string, EverAiUnavailableReason>> = {
+    integration_disabled: 'not_consented',
+    integration_revoked: 'not_consented',
+    denied_by_policy: 'not_consented',
+    integration_not_available: 'not_offered',
+    module_disabled: 'not_offered',
+};
+
+/**
  * How long Ever Platform may take to start answering: the headers of a stream
  * (its first byte), the whole of an answer that is not one. These are this
  * installation's limits, not settings. The Ever AI plugin always asks for a
@@ -159,6 +181,15 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
     private payer: { links: ReadonlySet<string>; until: number } | null = null;
     /** Until when the paying organization's links are not asked again after a failed read. */
     private payerUnreadableUntil = 0;
+    /**
+     * Ever Platform refused a prompt for the consent: nothing is sent from this
+     * replica until the states have been read again (`holdForConsent`).
+     */
+    private consentHold: { reason: EverAiUnavailableReason } | null = null;
+    /** The read of the states the hold waits for, while it runs. */
+    private consentReading: Promise<void> | null = null;
+    /** When the states may be read again for a hold (at most once a minute). */
+    private consentReadAt = 0;
     /** The last request Ever AI did not answer, for Settings (in memory, this replica). */
     private lastNotAnswered: (EverAiNotAnswered & { readonly at: number }) | null = null;
     private token: HeldToken | null = null;
@@ -240,6 +271,11 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
         if (!(await this.isConnected())) return { available: false, reason: 'not_connected' };
         const remembered = this.rememberedReason();
         if (remembered) return { available: false, reason: remembered };
+        if (this.consentHold) {
+            await this.readConsentAgain();
+            const held = this.consentHold;
+            if (held) return { available: false, reason: held.reason };
+        }
         const unconsented = await this.consentReason();
         if (unconsented) return { available: false, reason: unconsented };
         return { available: true };
@@ -345,7 +381,58 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
                 return unavailable('credential_refused', this.remembered?.until);
             }
         }
+        if (response.status === 403 || response.status === 404) {
+            const reason = CONSENT_REFUSALS[await refusalCodeOf(response)];
+            if (reason) await this.holdForConsent(reason);
+        }
         return response;
+    }
+
+    /**
+     * Ever Platform refused a prompt for the consent, though the states read
+     * here said it was given: a revoke whose feed event was lost, or a switch
+     * that sends none (the consent's live switch, the AI module). Nothing more
+     * is sent from this replica until the states are read again from Ever
+     * Platform, at once (at most once a minute). The states are shared, so
+     * once read every replica stops at its next call; the hold ends when that
+     * read is done, and from then on what Ever Platform reports decides. A
+     * read that fails keeps the hold and is tried again a minute later.
+     */
+    private async holdForConsent(reason: EverAiUnavailableReason): Promise<void> {
+        this.consentHold = { reason };
+        this.logger.warn(
+            `Ever Platform refused a prompt (${reason}): its integration states are read again`,
+        );
+        await this.readConsentAgain();
+    }
+
+    /** Reads the states again for a hold, unless that was done in the last minute or is running. */
+    private readConsentAgain(): Promise<void> {
+        const integrations = this.integrations;
+        if (!this.consentHold || !integrations) return Promise.resolve();
+        if (this.consentReading) return this.consentReading;
+        if (this.consentReadAt > Date.now()) return Promise.resolve();
+        this.consentReadAt = Date.now() + CONSENT_READ_AGAIN_MS;
+        const hold = this.consentHold;
+        this.consentReading = integrations
+            .refresh()
+            .then(
+                () => {
+                    if (this.consentHold === hold) this.consentHold = null;
+                    // Read with the states: a link may have ended too.
+                    this.payer = null;
+                    this.payerUnreadableUntil = 0;
+                },
+                () => {
+                    this.logger.warn(
+                        'Ever Platform integration states could not be read: Ever AI stays held',
+                    );
+                },
+            )
+            .finally(() => {
+                this.consentReading = null;
+            });
+        return this.consentReading;
     }
 
     /** The connection changed: forget the token, the refusal and the connection read. */
@@ -356,6 +443,8 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
         this.payer = null;
         this.payerUnreadableUntil = 0;
         this.remembered = null;
+        this.consentHold = null;
+        this.consentReadAt = 0;
     }
 
     /**
@@ -366,6 +455,8 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
     @OnEvent(EverConnectIntegrationChangedEvent.EVENT_NAME)
     onIntegrationChanged(event: EverConnectIntegrationChangedEvent): void {
         if (event.integrationKey !== EVER_AI_INTEGRATION_KEY) return;
+        // A state read: what it says decides from now on.
+        this.consentHold = null;
         if (event.enabled) {
             this.remembered = null;
             this.payer = null;
@@ -673,6 +764,20 @@ export function rememberedUntil(
         return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1);
     }
     return now + bound;
+}
+
+/** The `code` of an Ever Platform refusal (problem+json `code`, or `error.code`), read from a copy of it. */
+async function refusalCodeOf(response: Response): Promise<string> {
+    try {
+        const parsed = JSON.parse(await response.clone().text()) as {
+            code?: unknown;
+            error?: { code?: unknown };
+        };
+        const code = parsed?.code ?? parsed?.error?.code;
+        return typeof code === 'string' ? code : '';
+    } catch {
+        return '';
+    }
 }
 
 /**

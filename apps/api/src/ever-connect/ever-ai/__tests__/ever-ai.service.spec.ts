@@ -73,6 +73,8 @@ function build(
         selfFails?: boolean;
         /** The tenant links Ever Platform names (default: the paying organization's and another one's). */
         tenantLinks?: Array<{ id: string; org_id: string }>;
+        /** The stored states of another service built on them: another replica of the same database. */
+        consent?: StoredStates;
     } = {},
 ) {
     const row = {
@@ -100,10 +102,18 @@ function build(
             }),
         },
     };
-    const consent = {
+    const consent: StoredStates = options.consent ?? {
         states: options.states ?? [{ linkId: PAYER_LINK, state: 'enabled', enabled: true }],
     };
-    const integrations = { linkStates: jest.fn(async () => consent.states) };
+    const integrations = {
+        linkStates: jest.fn(async () => consent.states),
+        // The states read again from Ever Platform: what it reports now is stored (for every replica).
+        refresh: jest.fn(async () => {
+            if (consent.readFails) throw new TypeError('fetch failed');
+            if (consent.reported) consent.states = consent.reported;
+            return [];
+        }),
+    };
     const handlers = { register: jest.fn() };
     const connection = {
         connection: jest.fn(async () => row),
@@ -154,6 +164,13 @@ function setEnv(env: Record<string, string>): void {
         if (env[name] === undefined) delete process.env[name];
         else process.env[name] = env[name];
     }
+}
+
+/** The integration states in the database every replica reads, and what Ever Platform reports when read again. */
+interface StoredStates {
+    states: LinkState[];
+    reported?: LinkState[];
+    readFails?: boolean;
 }
 
 function answer(status: number, body: unknown = {}): Response {
@@ -543,6 +560,110 @@ describe('EverAiService — Ever AI on the installation', () => {
                 available: false,
                 reason: 'credits_exhausted',
             });
+        });
+    });
+
+    describe('Ever Platform refuses for the consent: the states are read again at once', () => {
+        it.each([
+            [403, 'integration_revoked', { state: 'revoked', enabled: false }, 'not_consented'],
+            [403, 'integration_disabled', { state: 'disabled', enabled: false }, 'not_consented'],
+            [
+                403,
+                'denied_by_policy',
+                { state: 'denied_by_policy', enabled: false },
+                'not_consented',
+            ],
+            // The consent's live switch off (no feed event): the row reads coming_soon.
+            [
+                403,
+                'integration_not_available',
+                { state: 'coming_soon', enabled: false },
+                'not_offered',
+            ],
+        ] as const)(
+            '%s %s (a lost event, a switch): read again, and no replica sends another prompt',
+            async (status, code, reported, reason) => {
+                const a = build();
+                // Another replica of the same database.
+                const b = build({ consent: a.consent });
+                a.consent.reported = [{ linkId: PAYER_LINK, ...reported }];
+                fetchSpy.mockImplementation(async () => answer(status, { code }));
+
+                const refused = await a.service.send({ body: BODY, stream: false });
+                expect(refused.status).toBe(status);
+                expect(await refused.json()).toMatchObject({ code });
+                expect(a.integrations.refresh).toHaveBeenCalledTimes(1);
+
+                for (const replica of [a, b]) {
+                    expect(await replica.service.status()).toEqual({ available: false, reason });
+                    expect(await replica.service.offered()).toBe(false);
+                    const next = await replica.service.send({ body: BODY, stream: false });
+                    expect(next.ok).toBe(false);
+                }
+                expect(fetchSpy).toHaveBeenCalledTimes(1);
+            },
+        );
+
+        it('the states not read: this replica holds, and reads them again a minute later', async () => {
+            const { service, consent, integrations } = build();
+            consent.readFails = true;
+            fetchSpy.mockImplementation(async () => answer(403, { code: 'integration_disabled' }));
+            await service.send({ body: BODY, stream: false });
+
+            expect(await service.status()).toEqual({ available: false, reason: 'not_consented' });
+            const held = await service.send({ body: BODY, stream: false });
+            expect(held.status).toBe(403);
+            expect(fetchSpy).toHaveBeenCalledTimes(1);
+            expect(integrations.refresh).toHaveBeenCalledTimes(1);
+
+            // A minute later they are read: given (the refusal was a race), so prompts leave again.
+            now += 60_000;
+            consent.readFails = false;
+            fetchSpy.mockImplementation(async () => answer(200));
+            expect(await service.status()).toEqual({ available: true });
+            expect(integrations.refresh).toHaveBeenCalledTimes(2);
+            expect((await service.send({ body: BODY, stream: false })).ok).toBe(true);
+            expect(fetchSpy).toHaveBeenCalledTimes(2);
+        });
+
+        it('refused while its states say given: read again at most once a minute, so prompts stay rare', async () => {
+            const { service, integrations } = build();
+            fetchSpy.mockImplementation(async () => answer(403, { code: 'integration_disabled' }));
+            for (let call = 0; call < 5; call += 1) {
+                await service.send({ body: BODY, stream: false });
+            }
+            expect(integrations.refresh).toHaveBeenCalledTimes(1);
+            // The first refusal, then one more once the read said given; held after that.
+            expect(fetchSpy).toHaveBeenCalledTimes(2);
+        });
+
+        it('a feed event or a connection change ends the hold: what Ever Platform reports decides', async () => {
+            const { service, consent } = build();
+            consent.readFails = true;
+            fetchSpy.mockImplementation(async () => answer(403, { code: 'integration_disabled' }));
+            await service.send({ body: BODY, stream: false });
+            expect(await service.status()).toEqual({ available: false, reason: 'not_consented' });
+
+            service.onIntegrationChanged(
+                new EverConnectIntegrationChangedEvent('hosted_models', true, PAYER_LINK),
+            );
+            expect(await service.status()).toEqual({ available: true });
+
+            await service.send({ body: BODY, stream: false });
+            expect(await service.status()).toEqual({ available: false, reason: 'not_consented' });
+            service.onConnectionChanged();
+            expect(await service.status()).toEqual({ available: true });
+        });
+
+        it('another refusal (credits, the model) reads nothing again', async () => {
+            const { service, integrations } = build();
+            fetchSpy.mockImplementation(async () =>
+                answer(402, { error: { code: 'credits_exhausted' } }),
+            );
+            await service.send({ body: BODY, stream: false });
+            fetchSpy.mockImplementation(async () => answer(404, { code: 'not_found' }));
+            await service.send({ body: BODY, stream: false });
+            expect(integrations.refresh).not.toHaveBeenCalled();
         });
     });
 
