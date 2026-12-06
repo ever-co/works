@@ -73,16 +73,14 @@ interface MarkdownIt {
 
 const SOURCE_ATTRIBUTE = 'data-markdown-source';
 
-/** Text written as it is (code, a link's address): a `\|` there cannot be written in a cell. */
+/**
+ * Code, written as it is: a `\|` there cannot be written in a cell. (A link's
+ * address can: its `\` is escaped before its `|`, `markdown-link.ts`.)
+ */
 const BACKSLASH_PIPE = /\\\|/;
 
 function hasMark(node: ProseMirrorNode, name: string): boolean {
     return node.marks.some((mark) => mark.type.name === name);
-}
-
-function linkHref(node: ProseMirrorNode): string {
-    const link = node.marks.find((mark) => mark.type.name === 'link');
-    return typeof link?.attrs.href === 'string' ? link.attrs.href : '';
 }
 
 function isWritableCell(cell: ProseMirrorNode, header: boolean): boolean {
@@ -95,7 +93,6 @@ function isWritableCell(cell: ProseMirrorNode, header: boolean): boolean {
         // A cell is one line: no hard or soft break, no newline in its text.
         if (!child.isText || /[\r\n]/.test(child.text ?? '')) writable = false;
         else if (hasMark(child, 'code') && BACKSLASH_PIPE.test(child.text ?? '')) writable = false;
-        else if (BACKSLASH_PIPE.test(linkHref(child))) writable = false;
     });
     return writable;
 }
@@ -136,28 +133,21 @@ function everyTableWritable(doc: ProseMirrorNode): boolean {
 }
 
 /**
- * The cell's paragraph with each `|` of the text written as it is (code, a
- * link's address) escaped. The rest of the text gets its `\|` from the
- * serializer's own escape (`escapeExtraCharacters`).
+ * The cell's paragraph with each `|` of its code, written as it is, escaped.
+ * The rest of the text gets its `\|` from the serializer's own escape
+ * (`escapeExtraCharacters`); a link's address from the link writer
+ * (`markdown-link.ts`), after the address's own escapes.
  */
 function withRawPipesEscaped(paragraph: ProseMirrorNode): ProseMirrorNode {
     let changed = false;
     const children: ProseMirrorNode[] = [];
     paragraph.forEach((child) => {
-        const href = linkHref(child);
-        const code = hasMark(child, 'code');
-        if (!child.isText || (!href.includes('|') && !(code && child.text?.includes('|')))) {
+        if (!child.isText || !hasMark(child, 'code') || !child.text?.includes('|')) {
             children.push(child);
             return;
         }
         changed = true;
-        const marks = child.marks.map((mark) =>
-            mark.type.name === 'link'
-                ? mark.type.create({ ...mark.attrs, href: href.replace(/\|/g, '\\|') })
-                : mark,
-        );
-        const text = code ? (child.text ?? '').replace(/\|/g, '\\|') : (child.text ?? '');
-        children.push(paragraph.type.schema.text(text, marks));
+        children.push(paragraph.type.schema.text(child.text.replace(/\|/g, '\\|'), child.marks));
     });
     return changed ? paragraph.copy(Fragment.fromArray(children)) : paragraph;
 }

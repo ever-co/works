@@ -6,12 +6,11 @@ import {
     type AnyExtension,
     type JSONContent,
 } from '@tiptap/react';
-import type { Mark } from '@tiptap/pm/model';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
-import StarterKit from '@tiptap/starter-kit';
-import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import { Markdown } from 'tiptap-markdown';
+import { MarkdownLink } from './markdown-link';
+import { MarkdownStarterKit } from './markdown-starter-kit';
 import { markdownTableExtensions } from './markdown-table';
 import { MarkdownText } from './markdown-text';
 import { RepresentableEmphasis } from './representable-emphasis';
@@ -33,7 +32,8 @@ import {
  * Same editor and Markdown bridge as the Knowledge Base workbench
  * (`kb/workbench/TiptapEditor`): Tiptap 3 + `tiptap-markdown`, StarterKit
  * without the extensions Markdown cannot write (underline) or that would
- * change a document nobody edited (trailing node).
+ * change a document nobody edited (trailing node), its hard break written so
+ * a heading stays one line (`markdown-starter-kit.ts`).
  *
  * Three variants:
  *  - `document`: a record's Markdown description. Single newlines are soft
@@ -52,7 +52,8 @@ import {
  *
  * In every variant a text's `&`, `<` and `>` are written as typed, escaped
  * only where Markdown would read them as something else (`markdown-text.ts`),
- * and a link is always written `[text](address)` ({@link MarkdownLink}).
+ * and a link is always written `[text](address)`, its address read and
+ * written back as typed (`markdown-link.ts`).
  */
 
 /** A document of exactly one paragraph (the `inline` variant). */
@@ -91,37 +92,6 @@ function joinLines(text: string): string {
     return text.replace(/\s*[\r\n]+\s*/g, ' ').trim();
 }
 
-/**
- * The link mark, always written `[text](address)`. `tiptap-markdown` (through
- * prosemirror-markdown) writes a link whose text is its address as an
- * `<address>` autolink, but that text still goes through the text escapes,
- * which an autolink does not read (`<https://x.com/~team>` came back as
- * `<https://x.com/\~team>`, a link to another address); and the directory
- * site compiles an item body as MDX, which has no autolinks. The address is
- * escaped as prosemirror-markdown escapes it.
- */
-const MarkdownLink = Link.extend({
-    addStorage() {
-        return {
-            ...this.parent?.(),
-            markdown: {
-                serialize: {
-                    open: '[',
-                    close(_state: unknown, mark: Mark) {
-                        const { href, title } = mark.attrs as {
-                            href: string;
-                            title?: string | null;
-                        };
-                        const escapedTitle = title ? ` "${title.replace(/"/g, '\\"')}"` : '';
-                        return `](${href.replace(/[()"]/g, '\\$&')}${escapedTitle})`;
-                    },
-                    mixable: true,
-                },
-            },
-        };
-    },
-});
-
 export interface RichMarkdownOptions {
     variant: MarkdownFieldVariant;
     placeholder?: string;
@@ -140,7 +110,7 @@ export function richMarkdownExtensions({
         ...(variant === 'document' ? [SoftBreak] : []),
         MarkdownText,
         ...(variant === 'document' ? markdownTableExtensions : []),
-        StarterKit.configure({
+        MarkdownStarterKit.configure({
             link: false,
             underline: false,
             trailingNode: false,

@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useEditor, EditorContent, ReactRenderer, type Editor } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import Typography from '@tiptap/extension-typography';
 import { Markdown } from 'tiptap-markdown';
+import { MarkdownLink } from '@/components/markdown/markdown-link';
+import { MarkdownStarterKit } from '@/components/markdown/markdown-starter-kit';
 import { MarkdownText } from '@/components/markdown/markdown-text';
 import { RepresentableEmphasis } from '@/components/markdown/representable-emphasis';
 import { cn } from '@/lib/utils/cn';
@@ -157,8 +157,11 @@ export function TiptapEditor({
             // the rich fields' `MarkdownText`, which writes `<`, `>` and `&` as typed (escaped only
             // where Markdown would read them otherwise) instead of every `<` and `>` as an entity,
             // and escapes a block start (`# two`, `- two`, `1. two`, `===`) typed on a line a hard
-            // break begins, which would otherwise come back as a heading, a list, and so on.
-            StarterKit.configure({
+            // break begins, which would otherwise come back as a heading, a list, and so on. Its
+            // hard break is written as a space in a heading, which is one line (`MarkdownStarterKit`),
+            // and a link's address is read and written back as typed (`MarkdownLink`), a link whose
+            // text is its address still written as an `<address>` autolink.
+            MarkdownStarterKit.configure({
                 link: false,
                 underline: false,
                 trailingNode: false,
@@ -166,7 +169,8 @@ export function TiptapEditor({
                 text: false,
             }),
             MarkdownText,
-            Link.configure({
+            MarkdownLink.configure({
+                autolinks: true,
                 openOnClick: false,
                 HTMLAttributes: { rel: 'noopener noreferrer' },
             }),
