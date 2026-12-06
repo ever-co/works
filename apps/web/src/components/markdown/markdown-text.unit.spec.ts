@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { escapeMarkdownText, type TextPosition } from './markdown-text';
+import { describe, expect, it, vi } from 'vitest';
+import { Editor } from '@tiptap/react';
+import { escapeMarkdownText, MarkdownText, type TextPosition } from './markdown-text';
+import { richMarkdownExtensions } from './rich-markdown';
 
 const MID_LINE: TextPosition = { startsLine: false, endsLine: false };
 const WHOLE_LINE: TextPosition = { startsLine: true, endsLine: true };
@@ -50,4 +52,29 @@ describe('escapeMarkdownText', () => {
         expect(escapeMarkdownText('a\n> b', MID_LINE)).toBe('a\n&gt; b');
         expect(escapeMarkdownText('a > b >', WHOLE_LINE)).toBe('a > b >');
     });
+});
+
+describe('MarkdownText', () => {
+    // One text writer for every variant (and the KB editor): a second node named
+    // `text` would make Tiptap warn and keep only one of them.
+    it.each(['document', 'lines', 'inline'] as const)(
+        'is the one text node of the %s variant',
+        (variant) => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+            const editor = new Editor({ extensions: richMarkdownExtensions({ variant }) });
+            try {
+                const texts = editor.extensionManager.extensions.filter(
+                    (extension) => extension.name === 'text',
+                );
+                expect(texts).toEqual([MarkdownText]);
+                const duplicates = warn.mock.calls.filter((call) =>
+                    String(call[0]).includes('Duplicate extension names'),
+                );
+                expect(duplicates).toEqual([]);
+            } finally {
+                editor.destroy();
+                warn.mockRestore();
+            }
+        },
+    );
 });

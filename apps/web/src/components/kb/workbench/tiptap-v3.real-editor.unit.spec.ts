@@ -4,6 +4,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Editor } from '@tiptap/react';
+import { Selection } from '@tiptap/pm/state';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
@@ -222,4 +223,56 @@ describe('Tiptap 3 workbench editor (real, unmocked)', () => {
         editor.view.dispatch(editor.state.tr.insertText('> two'));
         expect(markdownOf(editor)).toBe('one\\\n&gt; two');
     });
+
+    /** `typed` on a new line a hard break (Shift+Enter) begins at the end of `before`. */
+    function typeAfterHardBreak(before: string, typed: string): Editor {
+        const editor = makeEditor(before);
+        editor
+            .chain()
+            .setTextSelection(Selection.atEnd(editor.state.doc).from)
+            .setHardBreak()
+            .run();
+        editor.view.dispatch(editor.state.tr.insertText(typed));
+        return editor;
+    }
+
+    // The rich fields' line-start escape (`markdown-text.ts`): a line a hard
+    // break begins was saved as typed, so `# two` came back as a heading.
+    it.each([
+        ['a heading', 'one', '# two', 'one\\\n\\# two'],
+        ['a bullet', 'one', '- two', 'one\\\n\\- two'],
+        ['a plus bullet', 'one', '+ two', 'one\\\n\\+ two'],
+        ['an ordered item', 'one', '1. two', 'one\\\n1\\. two'],
+        ['an ordered item written 1)', 'one', '1) two', 'one\\\n1\\) two'],
+        ['a setext underline (-)', 'one', '---', 'one\\\n\\---'],
+        ['a setext underline (=)', 'one', '===', 'one\\\n\\==='],
+        ['a table delimiter row', 'a | b', '| --- | --- |', 'a | b\\\n\\| --- | --- |'],
+        ['a heading in a quote', '> a', '# two', '> a\\\n> \\# two'],
+        ['a bullet in a list item', '- a', '- two', '- a\\\n  \\- two'],
+    ])('escapes %s typed on a line a hard break begins', (_name, before, typed, written) => {
+        const editor = typeAfterHardBreak(before, typed);
+        const out = markdownOf(editor);
+        expect(out).toBe(written);
+        // Read back, it is the same document: the hard break, then the line as typed.
+        expect(makeEditor(out).getJSON()).toEqual(editor.getJSON());
+    });
+
+    it.each([
+        ['a dash before a number', 'one', '-5 degrees', 'one\\\n-5 degrees'],
+        ['an ordered item not numbered 1', 'one', '2. two', 'one\\\n2. two'],
+        [
+            'a delimiter-like row with fewer cells than the line above',
+            'a | b',
+            '| --- |',
+            'a | b\\\n| --- |',
+        ],
+    ])(
+        'writes %s on a line a hard break begins as typed (it starts no block)',
+        (_name, before, typed, written) => {
+            const editor = typeAfterHardBreak(before, typed);
+            const out = markdownOf(editor);
+            expect(out).toBe(written);
+            expect(makeEditor(out).getJSON()).toEqual(editor.getJSON());
+        },
+    );
 });
