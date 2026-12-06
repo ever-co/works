@@ -28,6 +28,7 @@ import type {
 } from '@ever-works/plugin';
 import {
     PLUGIN_CAPABILITIES,
+    isEverAiFailedError,
     isEverAiUnavailableError,
     substituteVariables,
     type EverAiUnavailableError,
@@ -662,6 +663,9 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         } catch (error) {
             // Ever AI refused: another provider answers (askJson), not a bigger model there.
             if (isEverAiUnavailableError(error)) throw error;
+            // Ever AI failed a call Ever Platform debits: one request, at most one debit, so it is
+            // never tried again on a bigger model there.
+            if (isEverAiFailedError(error)) throw error;
             if (routing?.autoEscalate !== false && routing?.complexity) {
                 let escalated = this.escalateModel(settings, routing.complexity);
                 // Platform demo mode: never escalate to a model that is not free.

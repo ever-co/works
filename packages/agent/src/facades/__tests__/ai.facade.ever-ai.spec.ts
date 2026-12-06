@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { z } from 'zod';
 import {
+    EverAiFailedError,
     EverAiUnavailableError,
     type ChatCompletionChunk,
     type ChatCompletionResponse,
@@ -261,6 +262,32 @@ describe('AiFacadeService — Ever AI', () => {
             expect(everAi.askJson).toHaveBeenCalledTimes(1);
             expect(response.provider).toBe('openai');
         });
+
+        it.each([
+            ['debited 40 credits', new EverAiFailedError('model_timeout', 40)],
+            ['cut before its end', new EverAiFailedError('answer_incomplete', undefined)],
+        ])(
+            'a call Ever Platform debits (%s): never escalated, never sent to the own keys',
+            async (_name, failed) => {
+                settings = {
+                    simpleModel: 'a/simple',
+                    mediumModel: 'a/medium',
+                    complexModel: 'a/complex',
+                };
+                everAi.askJson = jest.fn().mockRejectedValue(failed);
+                await expect(
+                    service.askJson(
+                        'Name the site',
+                        z.object({ name: z.string() }),
+                        { routing: { complexity: 'medium' } },
+                        USER,
+                    ),
+                ).rejects.toMatchObject({ code: 'ever_ai_failed' });
+                // One request, at most one debit.
+                expect(everAi.askJson).toHaveBeenCalledTimes(1);
+                expect(own.askJson).not.toHaveBeenCalled();
+            },
+        );
     });
 
     describe('createStreamingChatCompletion', () => {

@@ -137,6 +137,16 @@ export class EverAiFailedError extends Error {
 }
 
 /**
+ * Whether `error` is an {@link EverAiFailedError}: a call Ever Platform
+ * started and debits, never tried again anywhere (not on the own keys, not on
+ * a bigger model). By shape, not by class: a plugin bundles its own copy of
+ * this package.
+ */
+export function isEverAiFailedError(error: unknown): error is EverAiFailedError {
+	return typeof error === 'object' && error !== null && (error as { code?: unknown }).code === EVER_AI_FAILED_CODE;
+}
+
+/**
  * Whether `error` is an {@link EverAiUnavailableError}. By shape, not by
  * class: a plugin bundles its own copy of this package.
  */
