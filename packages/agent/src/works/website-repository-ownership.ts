@@ -249,7 +249,7 @@ function sameIdentity(
 }
 
 /** A short code for a failure, never its message (which may carry a URL or a token hint). */
-function failureCode(error: unknown): string {
+export function failureCode(error: unknown): string {
     if (error && typeof error === 'object') {
         const status = (error as { status?: unknown }).status;
         if (typeof status === 'number') return `HTTP ${status}`;
