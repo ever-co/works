@@ -166,7 +166,7 @@ export class ClaimController {
 
         const matches = await this.userMatchesProviderLogin(
             claimantUserId,
-            (work as { gitProvider?: string }).gitProvider ?? null,
+            work.gitProvider ?? null,
             expectedUsername,
         );
         if (!matches) {
