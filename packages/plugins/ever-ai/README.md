@@ -49,22 +49,24 @@ AI facade ──LangChain──▶ Ever AI transport ──▶ EverAiService (ap
 
 ## When Ever AI does not answer
 
-Every answer other than a success becomes one refusal no client retries, and the AI facade falls back to the
-installation's own providers (`src/refusal.ts`):
+Every answer other than a success (but `429 credits_held`, below) becomes one refusal no client retries, and the AI
+facade falls back to the installation's own providers (`src/refusal.ts`):
 
-| Ever Platform answers                                                              | Reason               | For how long                                                                                                                  |
-| ---------------------------------------------------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `402 free_credits_daily_limit` (a daily free-credit allowance used up)             | `free_daily_limit`   | until it starts again (`error.resets_at`, else midnight UTC); without `resets_at` (free credits do not pay there) for a while |
-| `402`, or the code `credits_exhausted`                                             | `credits_exhausted`  | for a while                                                                                                                   |
-| `403 integration_disabled`, `integration_revoked`, `denied_by_policy`              | `not_consented`      | for a while                                                                                                                   |
-| `403 installation_not_connected`, `instance_pending_approval`                      | `not_connected`      | for a while                                                                                                                   |
-| any other `403`                                                                    | `refused`            | for a while                                                                                                                   |
-| `404` (`module_disabled`)                                                          | `not_offered`        | for a while                                                                                                                   |
-| `429` (a cool-down or a rate, Ever Platform's or the installation's)               | `cooling_down`       | until its `Retry-After`, at most 5 minutes (1 minute without one); nothing is sent meanwhile                                  |
-| `503` (overloaded, the model not available, credits not debitable)                 | `busy`               | until its `Retry-After`, at most 5 minutes (1 minute without one); nothing is sent meanwhile                                  |
-| another `5xx`, or no answer                                                        | `unreachable`        | for a while                                                                                                                   |
-| `401` again after one new token (the host retries once)                            | `credential_refused` | 10 minutes                                                                                                                    |
-| `400 unsupported_by_model`, `504 model_timeout` (nothing debited), any other `4xx` | `refused`            | this request only                                                                                                             |
+| Ever Platform answers                                                                       | Reason                 | For how long                                                                                                                  |
+| ------------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `402 free_credits_daily_limit` (a daily free-credit allowance used up)                      | `free_daily_limit`     | until it starts again (`error.resets_at`, else midnight UTC); without `resets_at` (free credits do not pay there) for a while |
+| `402`, or the code `credits_exhausted`                                                      | `credits_exhausted`    | for a while                                                                                                                   |
+| `403 integration_disabled`, `integration_revoked`, `denied_by_policy`                       | `not_consented`        | for a while                                                                                                                   |
+| `403 installation_not_connected`, `instance_pending_approval`                               | `not_connected`        | for a while                                                                                                                   |
+| any other `403`                                                                             | `refused`              | for a while                                                                                                                   |
+| `404` (`module_disabled`)                                                                   | `not_offered`          | for a while                                                                                                                   |
+| `429 unbilled_daily_limit` (whole answers past their time, unbilled, reached the day's cap) | `unbilled_daily_limit` | until `error.resets_at`, else midnight UTC (not expected: Ever AI always streams)                                             |
+| `503 ai_misconfigured` (a model price missing on Ever Platform's side)                      | `misconfigured`        | 15 minutes; Settings says Ever AI is unavailable                                                                              |
+| `429` (a cool-down or a rate, Ever Platform's or the installation's)                        | `cooling_down`         | until its `Retry-After`, at most 5 minutes (1 minute without one); nothing is sent meanwhile                                  |
+| `503` (overloaded, the model not available, credits not debitable)                          | `busy`                 | until its `Retry-After`, at most 5 minutes (1 minute without one); nothing is sent meanwhile                                  |
+| another `5xx`, or no answer                                                                 | `unreachable`          | for a while                                                                                                                   |
+| `401` again after one new token (the host retries once)                                     | `credential_refused`   | 10 minutes                                                                                                                    |
+| `400 unsupported_by_model`, `504 model_timeout` (nothing debited), any other `4xx`          | `refused`              | this request only                                                                                                             |
 
 A call Ever Platform had started and debits is never answered by the own keys as well (it would be paid twice): a
 `502` or `504`, or an error in the stream, with `error.credits`, or a stream cut before its end. A stream error that
@@ -73,6 +75,12 @@ only the role is held back) the own keys answer it; after part of the answer it 
 plugin throws `EverAiFailedError` instead, which the facade does not fall back on (nor escalate to a bigger model) and
 records as a usage row of its own: the credits debited (`error.credits`, else the cost noted as unknown), outcome
 `failed`. The host is told of every request Ever AI did not answer, and Settings → Ever Platform shows the last one.
+
+`429 credits_held` (ever-co/platform#494) is not a refusal: the organization's own Ever AI calls in flight hold the
+credits this request needs, so it has them. The transport sends the same request again after its `Retry-After` (5 s
+from Ever Platform; 1 to 10 s kept, 5 s without one), at most `EVER_AI_CREDITS_HELD_RETRIES` (3) times. Still held, it
+throws `EverAiFailedError` with `debited: false`: not sent to the own keys, no usage row, no escalation, nothing
+remembered, and Settings says no credits need to be added (`402 credits_exhausted` stays the only "no credits" answer).
 
 The own provider that answers instead is chosen in an explicit order, never the registry's: the one
 `EVER_AI_FALLBACK_PROVIDER` names (a plugin id, set on the API), else the Work's active AI provider, else the one marked

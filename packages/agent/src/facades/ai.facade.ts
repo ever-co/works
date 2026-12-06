@@ -1008,7 +1008,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                             ...(everAiFailed
                                 ? {
                                       everAiFailed: everAiFailed.failure ?? 'failed',
-                                      ...(everAiFailed.credits === undefined
+                                      ...(everAiFailed.credits === undefined &&
+                                      everAiFailed.debited !== false
                                           ? { costUnknown: true }
                                           : {}),
                                   }
@@ -1062,6 +1063,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         modelId: string | undefined,
     ): Promise<void> {
         if (!isEverAiPluginId(plugin.id) || !isEverAiFailedError(error)) return;
+        // Not taken (the organization's calls in flight held its credits): nothing was debited.
+        if (error.debited === false) return;
         await this.pluginUsageService
             ?.record({
                 workId: facadeOptions.workId,

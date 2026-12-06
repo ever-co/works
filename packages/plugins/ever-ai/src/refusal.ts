@@ -152,6 +152,12 @@ export function refusalCode(bodyText: string): string | undefined {
 	return typeof code === 'string' && /^[a-z0-9_.-]{1,64}$/i.test(code) ? code : undefined;
 }
 
+/** `429`: the organization's own calls in flight hold the credits this request needs (`Retry-After`). */
+export const CREDITS_HELD = 'credits_held';
+/** `429`: the day's cap on whole answers that ran out of time unbilled (`error.resets_at`). */
+const UNBILLED_DAILY_LIMIT = 'unbilled_daily_limit';
+/** `503`: hosted chat completions switched on but not configured correctly on Ever Platform. */
+const AI_MISCONFIGURED = 'ai_misconfigured';
 /** The host's own answer while it holds `unreachable` (a `503` that is not Ever Platform's). */
 const HOST_UNREACHABLE = 'ever_ai_unreachable';
 /** The host's own answer once Ever Platform refused the credential twice: the host holds it already. */
@@ -192,6 +198,23 @@ export function classifyRefusal(
 		if (noReset) return withCode({ reason: 'free_daily_limit' as const, remember: true, status, detail });
 		const until = named ?? nextUtcMidnight(now);
 		return withCode({ reason: 'free_daily_limit' as const, remember: true, status, until, detail });
+	}
+	if (code === CREDITS_HELD) {
+		// The organization's own calls in flight hold the credits it needs: it has them. The
+		// transport sends it again after the delay; reached here, this request is not taken now.
+		// Never remembered, and never "add credits".
+		return withCode({ reason: 'credits_held' as const, remember: false, status });
+	}
+	if (code === UNBILLED_DAILY_LIMIT) {
+		// Whole answers past their time, unbilled, reached the day's cap. Ever AI always streams,
+		// so this is not expected; held until the reset Ever Platform names (else midnight UTC).
+		const until = refusalResetAt(bodyText, now) ?? nextUtcMidnight(now);
+		return withCode({ reason: 'unbilled_daily_limit' as const, remember: true, status, until });
+	}
+	if (code === AI_MISCONFIGURED) {
+		// Switched on but not configured correctly there (a model price): a retry does not help
+		// until it is fixed. Held for a while (15 minutes), the own keys answering.
+		return withCode({ reason: 'misconfigured' as const, remember: true, status });
 	}
 	if (status === 402 || code === 'credits_exhausted') {
 		return withCode({ reason: 'credits_exhausted' as const, remember: true, status });

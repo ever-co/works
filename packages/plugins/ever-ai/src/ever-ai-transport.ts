@@ -2,7 +2,7 @@ import { EVER_AI_HOST_ANSWER_HEADER } from '@ever-works/contracts';
 import type { AiProviderFetch, EverAiServiceRef } from '@ever-works/plugin';
 import { rebuildAnswer, statusOfStreamError } from './answer';
 import { prepareChatRequest } from './request';
-import { classifyRefusal, refusalCode, refusalCredits, unreachable, type Refusal } from './refusal';
+import { CREDITS_HELD, classifyRefusal, refusalCode, refusalCredits, unreachable, type Refusal } from './refusal';
 import { tapStreamUsage, usageOfAnswer, type EverAiUsage } from './usage';
 
 /**
@@ -50,13 +50,27 @@ export const EVER_AI_API_KEY = 'ever-ai';
 export const EVER_AI_ANSWER_DEADLINE_MS = 180_000;
 
 /**
+ * `429 credits_held`: the organization's own calls in flight hold the credits
+ * this request needs; it has them. The request is sent again after the
+ * answer's `Retry-After` (5 s from Ever Platform; 1 to 10 s kept, 5 s
+ * without one), at most this many times, and never to the own keys.
+ */
+export const EVER_AI_CREDITS_HELD_RETRIES = 3;
+const CREDITS_HELD_DEFAULT_MS = 5_000;
+const CREDITS_HELD_MAX_MS = 10_000;
+
+/**
  * What one call learned: the refusal that ended it, the failure Ever Platform
  * debits, or the usage of its answer.
  */
 export class EverAiCall {
 	refusal: Refusal | null = null;
-	/** The call started and could not finish; Ever Platform debits it (`credits`, when it said). */
-	failed: { readonly code?: string; readonly credits?: number } | null = null;
+	/**
+	 * The call could not be served and is not sent to the own keys: Ever Platform
+	 * started it and debits it (`credits`, when it said), or (`debited: false`)
+	 * the organization's calls in flight held the credits it needed.
+	 */
+	failed: { readonly code?: string; readonly credits?: number; readonly debited?: false } | null = null;
 	usage: EverAiUsage | null = null;
 	/** The answer is whole, but the stream ended before its usage: Ever Platform debits it, how much is unknown. */
 	usageUnknown = false;
@@ -69,6 +83,44 @@ export interface EverAiFetchOptions {
 	readonly model?: string;
 	/** Where the call's outcome is noted. */
 	readonly call: EverAiCall;
+	/** Waits before a request is sent again (`credits_held`); tests pass their own. */
+	readonly pause?: (ms: number, signal: AbortSignal | undefined) => Promise<void>;
+}
+
+/** Waits `ms`, or rejects at once when the caller aborts. */
+function pauseFor(ms: number, signal: AbortSignal | undefined): Promise<void> {
+	return new Promise((resolve, reject) => {
+		if (signal?.aborted) {
+			reject(abortError());
+			return;
+		}
+		const onAbort = () => {
+			clearTimeout(timer);
+			reject(abortError());
+		};
+		const timer = setTimeout(() => {
+			signal?.removeEventListener('abort', onAbort);
+			resolve();
+		}, ms);
+		signal?.addEventListener('abort', onAbort, { once: true });
+	});
+}
+
+/** How long to wait before a `credits_held` request is sent again: its `Retry-After`, 1 to 10 s. */
+function heldDelayMs(retryAfter: string | null): number {
+	const seconds = retryAfter && /^\d+$/.test(retryAfter.trim()) ? Number(retryAfter.trim()) : Number.NaN;
+	if (!Number.isFinite(seconds)) return CREDITS_HELD_DEFAULT_MS;
+	return Math.min(CREDITS_HELD_MAX_MS, Math.max(1_000, seconds * 1000));
+}
+
+/** Whether Ever Platform (not the host) answered `429 credits_held`. Reads a copy of the body. */
+async function isCreditsHeld(response: Response): Promise<boolean> {
+	if (response.status !== 429 || response.headers.has(EVER_AI_HOST_ANSWER_HEADER)) return false;
+	const text = await response
+		.clone()
+		.text()
+		.catch(() => '');
+	return refusalCode(text) === CREDITS_HELD;
 }
 
 /**
@@ -140,6 +192,24 @@ export function createEverAiFetch(options: EverAiFetchOptions): AiProviderFetch 
 		});
 	};
 
+	/** Still `credits_held` after the retries: not taken now, nothing debited, not sent to the own keys. */
+	const held = (): Response => {
+		call.failed = { code: CREDITS_HELD, debited: false };
+		options.service?.notAnswered({
+			reason: 'credits_held',
+			code: CREDITS_HELD,
+			ownKeys: false,
+			debited: false
+		});
+		return json(404, {
+			error: {
+				message: 'Ever AI could not take this request now',
+				type: 'ever_ai_failed',
+				code: 'ever_ai_failed'
+			}
+		});
+	};
+
 	return async (input, init) => {
 		const url = new URL(input instanceof Request ? input.url : String(input));
 		if (url.origin !== EVER_AI_ORIGIN) {
@@ -186,13 +256,22 @@ export function createEverAiFetch(options: EverAiFetchOptions): AiProviderFetch 
 			return refuse({ reason: 'refused', remember: false, code: prepared.unservable });
 		}
 
+		const sent = JSON.stringify(prepared.body);
 		let response: Response;
 		try {
-			response = await service.send({
-				body: JSON.stringify(prepared.body),
-				stream: true,
-				...(signal ? { signal } : {})
-			});
+			response = await service.send({ body: sent, stream: true, ...(signal ? { signal } : {}) });
+			// The organization's own calls in flight hold the credits it needs: it has them, so it is
+			// sent again after the delay, never to the own keys.
+			for (let retry = 0; await isCreditsHeld(response); retry++) {
+				if (retry >= EVER_AI_CREDITS_HELD_RETRIES) {
+					await response.body?.cancel().catch(() => undefined);
+					return held();
+				}
+				const delay = heldDelayMs(response.headers.get('retry-after'));
+				await response.body?.cancel().catch(() => undefined);
+				await (options.pause ?? pauseFor)(delay, signal);
+				response = await service.send({ body: sent, stream: true, ...(signal ? { signal } : {}) });
+			}
 		} catch (error) {
 			if (signal?.aborted || (error instanceof Error && error.name === 'AbortError')) throw abortError();
 			return refuse(unreachable());

@@ -78,6 +78,14 @@ export const EVER_AI_REMEMBER_MS: Readonly<Record<EverAiUnavailableReason, numbe
         // A credential refused again after one new token: not tried on every call.
         credential_refused: 10 * 60_000,
         refused: 10 * 60_000,
+        // The organization's own calls in flight hold its credits: sent again by the plugin
+        // after the delay, never held here.
+        credits_held: 0,
+        // Whole answers that ran out of time unbilled reached the day's cap: until `resets_at`
+        // (the next 00:00 UTC), at most this long.
+        unbilled_daily_limit: 26 * 60 * 60_000,
+        // A model price missing on Ever Platform's side: a retry does not help until it is fixed.
+        misconfigured: 15 * 60_000,
         unreachable: 60_000,
     },
 );
@@ -327,9 +335,11 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
         this.lastNotAnswered = { ...outcome, at: Date.now() };
         if (!outcome.ownKeys) {
             const debited =
-                outcome.credits === undefined
-                    ? 'Ever Platform charges what the call used'
-                    : `Ever Platform debited ${outcome.credits} credits`;
+                outcome.debited === false
+                    ? 'nothing was debited'
+                    : outcome.credits === undefined
+                      ? 'Ever Platform charges what the call used'
+                      : `Ever Platform debited ${outcome.credits} credits`;
             this.logger.warn(
                 `Ever AI could not finish a request (${outcome.code ?? outcome.reason}); ${debited}, so it is not sent to the installation's own AI keys`,
             );
@@ -784,14 +794,18 @@ const UNAVAILABLE_ANSWERS: Readonly<
     credential_refused: { status: 401, code: 'ever_ai_credential_refused' },
     refused: { status: 403, code: 'ever_ai_refused' },
     unreachable: { status: 503, code: 'ever_ai_unreachable' },
+    credits_held: { status: 429, code: 'credits_held' },
+    unbilled_daily_limit: { status: 429, code: 'unbilled_daily_limit' },
+    misconfigured: { status: 503, code: 'ai_misconfigured' },
 });
 
 /**
  * Until when a refusal keeps Ever AI unavailable (epoch ms; `now` or earlier:
  * not remembered). `until` is the time the refusal named, kept when it is
  * ahead and within the reason's bound; a daily allowance of free credits used
- * up without one holds until the next midnight UTC. With no reset at all (free
- * credits do not pay there), it holds as long as credits spent.
+ * up, or the day's cap on unbilled whole answers, without one holds until the
+ * next midnight UTC. With no reset at all (free credits do not pay there), it
+ * holds as long as credits spent.
  */
 export function rememberedUntil(
     reason: EverAiUnavailableReason,
@@ -812,7 +826,7 @@ export function rememberedUntil(
     ) {
         return until;
     }
-    if (reason === 'free_daily_limit') {
+    if (reason === 'free_daily_limit' || reason === 'unbilled_daily_limit') {
         const date = new Date(now);
         return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1);
     }

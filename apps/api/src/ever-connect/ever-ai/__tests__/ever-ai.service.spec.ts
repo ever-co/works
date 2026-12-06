@@ -780,6 +780,8 @@ describe('EverAiService — Ever AI on the installation', () => {
             'credential_refused',
             'refused',
             'unreachable',
+            // ever-co/platform#494: a model price missing there, held 15 minutes.
+            'misconfigured',
         ] as const)('%s: not used until it ends, then tried again', async (reason) => {
             const { service } = build();
             service.refused(reason);
@@ -813,6 +815,50 @@ describe('EverAiService — Ever AI on the installation', () => {
 
             expect(rememberedUntil('busy', now + 60 * 60_000, now)).toBe(now + 5 * 60_000);
             expect(rememberedUntil('busy', now + 30_000, now)).toBe(now + 30_000);
+        });
+
+        it('ever-co/platform#494: credits held are never held here; the unbilled daily limit holds until its reset', async () => {
+            const { service } = build();
+            service.refused('credits_held', now + 5_000);
+            expect(await service.status()).toEqual({ available: true });
+
+            const reset = now + 3 * 60 * 60_000;
+            service.refused('unbilled_daily_limit', reset);
+            expect(await service.status()).toEqual({
+                available: false,
+                reason: 'unbilled_daily_limit',
+            });
+            const response = await service.send({ body: BODY, stream: true });
+            expect(response.status).toBe(429);
+            expect(await response.json()).toMatchObject({
+                error: { code: 'unbilled_daily_limit' },
+            });
+            expect(fetchSpy).not.toHaveBeenCalled();
+            now = reset;
+            expect(await service.status()).toEqual({ available: true });
+
+            const at = Date.UTC(2026, 11, 6, 13, 30);
+            expect(rememberedUntil('unbilled_daily_limit', undefined, at)).toBe(
+                Date.UTC(2026, 11, 7),
+            );
+            expect(EVER_AI_REMEMBER_MS.misconfigured).toBe(15 * 60_000);
+        });
+
+        it('ever-co/platform#494: the last request not taken for credits held says nothing was debited', async () => {
+            const { service } = build();
+            service.notAnswered({
+                reason: 'credits_held',
+                code: 'credits_held',
+                ownKeys: false,
+                debited: false,
+            });
+            expect((await service.view(null))?.lastNotAnswered).toMatchObject({
+                reason: 'credits_held',
+                ownKeys: false,
+                credits: null,
+                debited: false,
+            });
+            expect((await service.view(null))?.unavailableReason).toBeNull();
         });
 
         it('Ever Platform not answering is tried again soonest', () => {

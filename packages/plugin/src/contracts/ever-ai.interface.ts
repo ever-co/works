@@ -54,7 +54,8 @@ export interface EverAiNotAnswered {
 	 * Platform had started the call and debits it (`credits`, when it said how
 	 * many), so the request fails instead of being paid twice; or, with
 	 * `debited: false`, it failed after part of its answer had reached the
-	 * caller, with nothing debited.
+	 * caller, or (`credits_held`) the organization's own calls in flight held
+	 * the credits it needed, with nothing debited.
 	 */
 	readonly ownKeys: boolean;
 	/** The credits Ever Platform debited for a call it could not finish. */
@@ -127,14 +128,23 @@ export class EverAiFailedError extends Error {
 		/** Ever Platform's code (`model_timeout`, `model_upstream`, ...), or why the answer is incomplete. */
 		readonly failure: string | undefined,
 		/** The credits Ever Platform debited, when it said. */
-		readonly credits: number | undefined
+		readonly credits: number | undefined,
+		/**
+		 * `false`: nothing was debited, and it still is not sent to the own keys:
+		 * the organization's own calls in flight held the credits it needed
+		 * (`credits_held`, sent again a few times first). Try it again shortly.
+		 */
+		readonly debited: boolean = true
 	) {
 		super(
-			`Ever AI could not finish this answer${failure ? ` (${failure})` : ''}. ` +
-				(credits === undefined
-					? 'Ever Platform charges the organization for what the call used'
-					: `Ever Platform debited ${credits} credits for what the call used`) +
-				", so it is not sent to the installation's own AI keys again. Try it again."
+			debited
+				? `Ever AI could not finish this answer${failure ? ` (${failure})` : ''}. ` +
+						(credits === undefined
+							? 'Ever Platform charges the organization for what the call used'
+							: `Ever Platform debited ${credits} credits for what the call used`) +
+						", so it is not sent to the installation's own AI keys again. Try it again."
+				: `Ever AI could not take this request now${failure ? ` (${failure})` : ''}: the organization's Ever AI calls in flight hold the credits it needs. ` +
+						"Nothing was debited, no credits need to be added, and it is not sent to the installation's own AI keys. Try it again in a few seconds."
 		);
 		this.name = 'EverAiFailedError';
 	}

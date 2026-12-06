@@ -427,6 +427,27 @@ describe('EverPlatformLicenceCard', () => {
             expect(text('ever-platform-ever-ai-last-not-answered')).not.toContain('charges');
             cleanup();
 
+            // Not taken while the organization's calls in flight held its credits (ever-co/platform#494).
+            renderCard({
+                ...licensed(5, 25, 'covered'),
+                everAi: everAi({
+                    lastNotAnswered: {
+                        at: '2026-12-06T16:42:10.000Z',
+                        reason: 'credits_held',
+                        ownKeys: false,
+                        credits: null,
+                        debited: false,
+                    },
+                }),
+            });
+            expect(text('ever-platform-ever-ai-last-not-answered')).toContain(
+                'no credits need to be added',
+            );
+            expect(text('ever-platform-ever-ai-last-not-answered')).not.toContain(
+                'part of its answer',
+            );
+            cleanup();
+
             renderCard({ ...licensed(5, 25, 'covered'), everAi: everAi() });
             expect(screen.queryByTestId('ever-platform-ever-ai-last-not-answered')).toBeNull();
         });
@@ -500,6 +521,8 @@ describe('EverPlatformLicenceCard', () => {
             ['refused', 'refused the request'],
             ['unreachable', 'could not be reached'],
             ['switched_off', 'switched off'],
+            ['unbilled_daily_limit', 'used again at midnight UTC'],
+            ['misconfigured', 'Ever AI is unavailable'],
         ] as const)('%s: why, and that your own AI keys are used', (reason, why) => {
             const { errors } = renderCard({
                 ...licensed(5, 25, 'covered'),

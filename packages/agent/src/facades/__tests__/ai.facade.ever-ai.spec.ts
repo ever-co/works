@@ -324,6 +324,28 @@ describe('AiFacadeService — Ever AI', () => {
             });
         });
 
+        it('not taken (credits held by calls in flight, ever-co/platform#494): no row, no own keys, no escalation', async () => {
+            settings = {
+                simpleModel: 'a/simple',
+                mediumModel: 'a/medium',
+                complexModel: 'a/complex',
+            };
+            everAi.askJson = jest
+                .fn()
+                .mockRejectedValue(new EverAiFailedError('credits_held', undefined, false));
+            await expect(
+                service.askJson(
+                    'Name the site',
+                    z.object({ name: z.string() }),
+                    { routing: { complexity: 'medium' } },
+                    USER,
+                ),
+            ).rejects.toMatchObject({ code: 'ever_ai_failed', debited: false });
+            expect(everAi.askJson).toHaveBeenCalledTimes(1);
+            expect(own.askJson).not.toHaveBeenCalled();
+            expect(record).not.toHaveBeenCalled();
+        });
+
         it("another provider's failure writes no such row", async () => {
             plugins = [registered(own)];
             own.createChatCompletion.mockRejectedValue(new EverAiFailedError('model_timeout', 40));

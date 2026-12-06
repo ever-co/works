@@ -6576,6 +6576,7 @@
                     "everAiLastOwnKeys": "Last request Ever AI did not answer: {at} UTC. Ever Platform debited nothing for it. Your own AI keys answered it if another AI provider could; otherwise it failed.",
                     "everAiLastFailed": "Last request Ever AI could not finish: {at} UTC. Ever Platform charges what the call used, so it was not sent to your own AI keys as well.",
                     "everAiLastFailedCredits": "Last request Ever AI could not finish: {at} UTC. Ever Platform debited {credits, number} credits for it, so it was not sent to your own AI keys as well.",
+                    "everAiLastCreditsHeld": "Last request Ever AI could not take: {at} UTC. The organization's Ever AI calls in flight held the credits it needed; it was sent again a few times, then not sent to your own AI keys. Nothing was debited, and no credits need to be added: try it again.",
                     "everAiLastFailedNothingDebited": "Last request Ever AI could not finish: {at} UTC. Nothing was debited; part of its answer had already arrived, so it was not sent to your own AI keys.",
                     "everAiFreeDailyLimitAt": "{scope, select, person {Today's free Ever AI credits shared by the organizations of the person who created this organization on Ever Platform are used up} platform {Ever Platform's free Ever AI credits for today are used up} other {Today's free Ever AI credits of the organization are used up}}; they come back at {time} UTC. Buying credits on Ever Platform removes this daily limit.",
                     "everAiFreeCreditsOff": "{scope, select, person {Free credits of the person who created this organization on Ever Platform do} platform {Free credits do} other {The organization's free credits do}} not pay for Ever AI on Ever Platform. Buying credits on Ever Platform lets Ever AI answer.",
@@ -6591,7 +6592,10 @@
                         "busy": "Ever Platform is busy and cannot answer AI requests right now. Ever AI is tried again in a few minutes.",
                         "credential_refused": "Ever Platform did not accept this installation's credential, even with a new token. Ever AI is tried again in 10 minutes; if this lasts, reconnect the installation in Settings → Ever Platform.",
                         "refused": "Ever Platform refused the request.",
-                        "unreachable": "Ever Platform could not be reached."
+                        "unreachable": "Ever Platform could not be reached.",
+                        "credits_held": "The organization's Ever AI calls in flight hold the credits this request needs. It is sent again in a few seconds; no credits need to be added.",
+                        "unbilled_daily_limit": "Today the organization's whole (not streamed) Ever AI answers that ran out of time, unbilled, reached Ever Platform's daily limit. Ever AI is used again at midnight UTC.",
+                        "misconfigured": "Ever AI is unavailable: Ever Platform's hosted chat completions are not configured correctly right now. Ever AI is tried again in 15 minutes."
                     }
                 },
                 "installRequests": {

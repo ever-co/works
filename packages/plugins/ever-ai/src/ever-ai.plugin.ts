@@ -175,7 +175,9 @@ export class EverAiPlugin extends BaseAiProvider {
 	 * it could not finish (nobody answers: it would be paid twice).
 	 */
 	private failure(error: unknown, call: EverAiCall): unknown {
-		if (call.failed) return new EverAiFailedError(call.failed.code, call.failed.credits);
+		if (call.failed) {
+			return new EverAiFailedError(call.failed.code, call.failed.credits, call.failed.debited !== false);
+		}
 		if (call.refusal) {
 			return new EverAiUnavailableError(call.refusal.reason, call.refusal.remember);
 		}

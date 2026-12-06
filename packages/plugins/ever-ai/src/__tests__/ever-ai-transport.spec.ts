@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createEverAiFetch, EVER_AI_BASE_URL, EverAiCall } from '../ever-ai-transport';
+import { createEverAiFetch, EVER_AI_BASE_URL, EVER_AI_CREDITS_HELD_RETRIES, EverAiCall } from '../ever-ai-transport';
 import { chunk, completion, eventStream, fakeService, refusal, streamed, USAGE } from './fake-service';
 
 /**
@@ -245,6 +245,110 @@ describe('createEverAiFetch', () => {
 			expect(service.missed).toEqual([{ reason, code, ownKeys: true }]);
 		}
 	);
+
+	describe('ever-co/platform#494', () => {
+		const held = () => {
+			const answer = refusal(429, 'credits_held');
+			answer.headers.set('retry-after', '5');
+			return answer;
+		};
+
+		it('429 credits_held: sent again after its Retry-After, never to the own keys, nothing remembered', async () => {
+			let calls = 0;
+			const service = fakeService(() => (++calls <= 2 ? held() : completion('Hello')));
+			const pauses: number[] = [];
+			const call = new EverAiCall();
+			const fetch = createEverAiFetch({
+				service,
+				call,
+				pause: async (ms) => {
+					pauses.push(ms);
+				}
+			});
+			const response = await fetch(...post(REQUEST));
+			expect(response.status).toBe(200);
+			expect(service.requests).toHaveLength(3);
+			expect(pauses).toEqual([5000, 5000]);
+			expect(call.refusal).toBeNull();
+			expect(call.failed).toBeNull();
+			expect(service.refusals).toEqual([]);
+			expect(service.missed).toEqual([]);
+		});
+
+		it('still credits_held after the retries: fails, nothing debited, not sent to the own keys', async () => {
+			const service = fakeService(() => held());
+			const call = new EverAiCall();
+			const response = await createEverAiFetch({ service, call, pause: async () => undefined })(...post(REQUEST));
+			expect(response.status).toBe(404);
+			expect(service.requests).toHaveLength(1 + EVER_AI_CREDITS_HELD_RETRIES);
+			expect(call.failed).toEqual({ code: 'credits_held', debited: false });
+			expect(call.refusal).toBeNull();
+			expect(service.refusals).toEqual([]);
+			expect(service.missed).toEqual([
+				{ reason: 'credits_held', code: 'credits_held', ownKeys: false, debited: false }
+			]);
+		});
+
+		it('the caller aborts while it waits: an abort, nothing sent again', async () => {
+			const service = fakeService(() => held());
+			const abort = new AbortController();
+			const fetch = createEverAiFetch({
+				service,
+				call: new EverAiCall(),
+				pause: async () => {
+					abort.abort();
+					throw Object.assign(new Error('aborted'), { name: 'AbortError' });
+				}
+			});
+			await expect(fetch(...post(REQUEST, { signal: abort.signal }))).rejects.toMatchObject({
+				name: 'AbortError'
+			});
+			expect(service.requests).toHaveLength(1);
+		});
+
+		it('429 unbilled_daily_limit: the own keys answer, held until its resets_at', async () => {
+			const resets = new Date(Date.now() + 60 * 60_000).toISOString();
+			const service = fakeService(
+				() =>
+					new Response(
+						JSON.stringify({
+							error: {
+								message: 'x',
+								type: 'rate_limit_error',
+								code: 'unbilled_daily_limit',
+								param: 'stream',
+								resets_at: resets
+							}
+						}),
+						{ status: 429, headers: { 'content-type': 'application/json' } }
+					)
+			);
+			const call = new EverAiCall();
+			await createEverAiFetch({ service, call })(...post(REQUEST));
+			expect(service.requests).toHaveLength(1);
+			expect(call.refusal).toMatchObject({ reason: 'unbilled_daily_limit', remember: true });
+			expect(service.refusals).toEqual(['unbilled_daily_limit']);
+			expect(service.untils).toEqual([Date.parse(resets)]);
+			expect(service.missed).toEqual([
+				{ reason: 'unbilled_daily_limit', code: 'unbilled_daily_limit', ownKeys: true }
+			]);
+		});
+
+		it('503 ai_misconfigured: the own keys answer, Ever AI held for a while', async () => {
+			const service = fakeService(
+				() =>
+					new Response(
+						JSON.stringify({ error: { message: 'x', type: 'api_error', code: 'ai_misconfigured' } }),
+						{ status: 503, headers: { 'content-type': 'application/json' } }
+					)
+			);
+			const call = new EverAiCall();
+			await createEverAiFetch({ service, call })(...post(REQUEST));
+			expect(call.refusal).toMatchObject({ reason: 'misconfigured', remember: true });
+			expect(service.refusals).toEqual(['misconfigured']);
+			expect(service.missed).toEqual([{ reason: 'misconfigured', code: 'ai_misconfigured', ownKeys: true }]);
+		});
+	});
 
 	it('a request Ever Platform would refuse as asked is not sent: this request only goes to the own keys', async () => {
 		const service = fakeService();

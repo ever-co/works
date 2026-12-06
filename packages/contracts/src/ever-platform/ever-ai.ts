@@ -57,7 +57,21 @@ export function isEverAiPluginId(pluginId: unknown): boolean {
  *   (`401`) again after one new token: held for 10 minutes, so prompts are not
  *   sent twice (plus a token request) on every call;
  * - `refused`: Ever Platform refused the installation otherwise (another `403`);
- * - `unreachable`: Ever Platform did not answer, or answered with a server error.
+ * - `unreachable`: Ever Platform did not answer, or answered with a server error;
+ * - `credits_held`: the organization's own Ever AI calls in flight hold the
+ *   credits this request needs (`429 credits_held`, `Retry-After`): it has the
+ *   credits, not yet free. The request is sent again after the delay, never to
+ *   the own keys, and nobody is told to add credits. Never held: only the last
+ *   request it ended shows it;
+ * - `unbilled_daily_limit`: the organization's whole (not streamed) answers
+ *   that ran out of time today, unbilled, reached Ever Platform's daily cap
+ *   (`429 unbilled_daily_limit`, `error.resets_at`). Ever AI always asks for a
+ *   stream, so this is not expected; held until `resets_at` (else the next
+ *   midnight UTC), the own keys answering meanwhile;
+ * - `misconfigured`: Ever Platform's hosted chat completions are switched on
+ *   but not configured correctly there (`503 ai_misconfigured`, a model price
+ *   missing): a retry does not help until it is fixed. Held for 15 minutes,
+ *   the own keys answering meanwhile.
  */
 export const EVER_AI_UNAVAILABLE_REASONS = [
 	'switched_off',
@@ -71,7 +85,10 @@ export const EVER_AI_UNAVAILABLE_REASONS = [
 	'busy',
 	'credential_refused',
 	'refused',
-	'unreachable'
+	'unreachable',
+	'credits_held',
+	'unbilled_daily_limit',
+	'misconfigured'
 ] as const;
 export type EverAiUnavailableReason = (typeof EVER_AI_UNAVAILABLE_REASONS)[number];
 
@@ -93,7 +110,13 @@ export const EVER_AI_UNAVAILABLE_MESSAGES: Readonly<Record<EverAiUnavailableReas
 	credential_refused:
 		"Ever Platform did not accept this installation's credential, even with a new token. Ever AI is tried again in 10 minutes; if this lasts, reconnect the installation in Settings → Ever Platform.",
 	refused: 'Ever Platform refused the request.',
-	unreachable: 'Ever Platform could not be reached.'
+	unreachable: 'Ever Platform could not be reached.',
+	credits_held:
+		"The organization's Ever AI calls in flight hold the credits this request needs. It is sent again in a few seconds; no credits need to be added.",
+	unbilled_daily_limit:
+		"Today the organization's whole (not streamed) Ever AI answers that ran out of time, unbilled, reached Ever Platform's daily limit. Ever AI is used again at midnight UTC.",
+	misconfigured:
+		"Ever AI is unavailable: Ever Platform's hosted chat completions are not configured correctly right now. Ever AI is tried again in 15 minutes."
 });
 
 /**

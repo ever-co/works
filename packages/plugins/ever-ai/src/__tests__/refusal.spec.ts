@@ -69,6 +69,46 @@ describe('classifyRefusal', () => {
 		});
 	});
 
+	describe('ever-co/platform#494: credits held, the unbilled daily limit, misconfigured', () => {
+		const now = Date.UTC(2026, 11, 6, 18, 30);
+		const rateLimit = (code: string, extra: Record<string, unknown> = {}) =>
+			JSON.stringify({ error: { message: 'x', type: 'rate_limit_error', code, ...extra } });
+
+		it('429 credits_held: this request is not taken now, never remembered, never credits used up', () => {
+			const refusal = classifyRefusal(429, rateLimit('credits_held'), now, '5');
+			expect(refusal).toMatchObject({ reason: 'credits_held', remember: false, code: 'credits_held' });
+			expect(refusal.until).toBeUndefined();
+		});
+
+		it('429 unbilled_daily_limit: held until error.resets_at, else the next midnight UTC', () => {
+			const resets = '2026-12-07T00:00:00Z';
+			expect(
+				classifyRefusal(
+					429,
+					rateLimit('unbilled_daily_limit', { param: 'stream', resets_at: resets }),
+					now,
+					null
+				)
+			).toMatchObject({ reason: 'unbilled_daily_limit', remember: true, until: Date.parse(resets) });
+			expect(classifyRefusal(429, rateLimit('unbilled_daily_limit'), now, null)).toMatchObject({
+				reason: 'unbilled_daily_limit',
+				remember: true,
+				until: nextUtcMidnight(now)
+			});
+		});
+
+		it('503 ai_misconfigured: held for a while (no Retry-After), not read as busy', () => {
+			const refusal = classifyRefusal(
+				503,
+				JSON.stringify({ error: { message: 'x', type: 'api_error', code: 'ai_misconfigured' } }),
+				now,
+				null
+			);
+			expect(refusal).toMatchObject({ reason: 'misconfigured', remember: true, code: 'ai_misconfigured' });
+			expect(refusal.until).toBeUndefined();
+		});
+	});
+
 	describe('429 and 503 hold until their Retry-After', () => {
 		const NOW = Date.UTC(2026, 11, 6, 12, 0, 0);
 
