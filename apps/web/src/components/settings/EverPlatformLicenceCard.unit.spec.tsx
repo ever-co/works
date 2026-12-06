@@ -364,6 +364,10 @@ describe('EverPlatformLicenceCard', () => {
                 '3,000 credits a month with your plan',
             );
             expect(text('ever-platform-ever-ai-status')).toContain('Available.');
+            // Only an admin enables a provider.
+            expect(text('ever-platform-ever-ai-status')).toContain(
+                'An admin of this installation enables',
+            );
             // No balance is known: nothing is made up.
             expect(screen.queryByTestId('ever-platform-ever-ai-balance')).toBeNull();
             expect(errors).toEqual([]);

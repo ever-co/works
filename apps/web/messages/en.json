@@ -6571,7 +6571,7 @@
                     "everAiCredits": "{credits, number} credits a month with your plan",
                     "everAiCreditsUnknown": "Included with your plan (the monthly credits are shown once this installation has read its plan)",
                     "everAiBalance": "{balance, number} credits left",
-                    "everAiAvailable": "Available. Enable the Ever AI provider among your AI providers to use it; a request it cannot serve is answered with your own AI keys.",
+                    "everAiAvailable": "Available. An admin of this installation enables the Ever AI provider among the AI providers to use it. A request it cannot serve goes to your own AI keys when another AI provider is enabled.",
                     "everAiOwnKeys": "Your own AI keys are used instead.",
                     "everAiLastOwnKeys": "Last request Ever AI did not answer: {at} UTC, sent to your own AI keys instead.",
                     "everAiLastFailed": "Last request Ever AI could not finish: {at} UTC. Ever Platform charges what the call used, so it was not sent to your own AI keys as well.",
