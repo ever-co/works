@@ -44,6 +44,8 @@ async function claimWith(result: ClaimAcceptResult, preview: ClaimPreview = PREV
     render(<ClaimForm token="tok-1" preview={preview} />);
     await userEvent.click(screen.getByRole('button', { name: 'Accept and start transfer' }));
     await screen.findByText('Invitation accepted');
+    expect(acceptClaim).toHaveBeenCalledTimes(1);
+    expect(acceptClaim).toHaveBeenCalledWith('tok-1');
 }
 
 const KEPT_HEADING = /not transferred and stay(s)? where (it is|they are)/;
@@ -233,6 +235,7 @@ describe('ClaimForm', () => {
             await userEvent.click(screen.getByRole('button', { name: 'Accept invitation' }));
 
             expect(await screen.findByText(/You now have access to/)).toBeInTheDocument();
+            expect(acceptClaim).toHaveBeenCalledWith('tok-1');
             expect(screen.queryByText(KEPT_HEADING)).toBeNull();
         });
     });
