@@ -459,7 +459,7 @@ test.describe('Screenshot capability — deep: URL-security, signed-url matrix, 
         expect(res.status, 'urlbox override get-url → 201').toBe(201);
         const url = String(res.body.imageUrl ?? '');
         expect(url, 'urlbox host with path-embedded key+sig').toMatch(
-            /^https:\/\/api\.urlbox\.io\/v1\/[^/]+\/[^/]+\//,
+            /^https:\/\/api\.urlbox\.com\/v1\/[^/]+\/[^/]+\//,
         );
         // urlbox encodes the format as a PATH segment, not a query param.
         expect(url, 'format is a /jpg path segment').toContain('/jpg?');
