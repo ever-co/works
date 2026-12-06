@@ -330,7 +330,7 @@ export class AnonymousUserWorkCleanupService {
             return keep(`no GitHub id was recorded for ${fullName} when it was created`);
         }
 
-        const others = await this.works.findOtherWorksNamingRepository(
+        const others = await this.works.findOtherWorksResolvingToRepository(
             data.owner,
             data.repo,
             work.id,
