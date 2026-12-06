@@ -281,6 +281,16 @@ describe('Tiptap 3 workbench editor (real, unmocked)', () => {
         expect(markdownOf(editor)).toBe(`Now ${body}`);
     });
 
+    // As prosemirror-markdown decides: an autolink only when the link is the
+    // text's innermost mark (here bold is), else `[text](address)`.
+    it('writes a bold link whose text is its address as [text](address)', () => {
+        const editor = makeEditor('See **<https://ever.works>** end');
+        editor.view.dispatch(editor.state.tr.insertText('Now ', 1));
+        const out = markdownOf(editor);
+        expect(out).toBe('Now See [**https://ever.works**](https://ever.works) end');
+        expect(makeEditor(out).getJSON()).toEqual(editor.getJSON());
+    });
+
     // Shift+Enter in a heading wrote `\` and a newline, which ends a heading.
     it('writes a hard break in a heading as a space, keeping the heading whole', () => {
         const editor = makeEditor('# One\n\nnext');

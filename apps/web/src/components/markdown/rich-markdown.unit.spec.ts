@@ -762,6 +762,18 @@ describe('links (document)', () => {
         ['a character reference', 'https://a.example/?q=&lt;', 'https://a.example/?q=\\&lt;'],
         ['a lone &', 'https://a.example/?a=1&b=2', 'https://a.example/?a=1&b=2'],
         ['an unbalanced parenthesis', 'https://a.example/a)b', 'https://a.example/a\\)b'],
+        // The parentheses of the address itself are counted: its backslashes are
+        // escaped first, so none of them escapes a parenthesis.
+        [
+            'a backslash before an unbalanced parenthesis',
+            'https://a.example/a\\)b',
+            'https://a.example/a\\\\\\)b',
+        ],
+        [
+            'a backslash before balanced parentheses',
+            'https://a.example/a\\(b)',
+            'https://a.example/a\\\\(b)',
+        ],
         ['a leading <', '<x>', '\\<x>'],
         ['a "', 'https://a.example/"q"', 'https://a.example/"q"'],
     ])('writes a link address with %s so it reads back the same', (_name, href, written) => {
