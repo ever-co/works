@@ -10,6 +10,7 @@ import { OnEvent } from '@nestjs/event-emitter';
 import { CONSTANTS, isLocalHost, SDK_VERSION, signClientAssertion } from '@ever-co/connect-sdk';
 import {
     EVER_AI_FREE_DAILY_LIMIT_CODE,
+    EVER_AI_HOST_ANSWER_HEADER,
     EVER_AI_INTEGRATION_KEY,
     EVER_AI_PLUGIN_ID,
     everAiMonthlyCreditsOf,
@@ -364,14 +365,14 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
         if (!url) return unavailable('not_connected');
 
         let token = await this.bearer();
-        if (!token) return unavailable('not_connected');
+        if (!token) return this.noToken();
         let response = await this.post(url, token, request);
         if (response.status === 401) {
             // The token ended early (rotated key, restarted platform): one new one, once.
             await response.body?.cancel().catch(() => undefined);
             this.token = null;
             token = await this.bearer();
-            if (!token) return unavailable('not_connected');
+            if (!token) return this.noToken();
             response = await this.post(url, token, request);
             if (response.status === 401) {
                 // Refused again with a new token (the instance revoked or its key rotated): held for
@@ -387,6 +388,16 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
             if (reason) await this.holdForConsent(reason);
         }
         return response;
+    }
+
+    /**
+     * No instance token (no connect key, or Ever Platform refused the
+     * assertion): held here as not connected, so a token is not asked for on
+     * every call. The plugin never tells the host's own answers back.
+     */
+    private noToken(): Response {
+        this.refused('not_connected');
+        return unavailable('not_connected', this.remembered?.until);
     }
 
     /**
@@ -783,12 +794,16 @@ async function refusalCodeOf(response: Response): Promise<string> {
 
 /**
  * The host's own answer for a reason it holds. `until` (epoch ms), when the
- * reason is remembered, becomes `Retry-After`: the plugin reads back the same
- * end, not a new one.
+ * reason is remembered, becomes `Retry-After`. It is marked as the host's
+ * (`EVER_AI_HOST_ANSWER_HEADER`): the plugin reads the reason from it but does
+ * not tell it back, so it never renews the host's own memory.
  */
 function unavailable(reason: EverAiUnavailableReason, until?: number): Response {
     const { status, code } = UNAVAILABLE_ANSWERS[reason];
-    const headers: Record<string, string> = { 'content-type': 'application/json' };
+    const headers: Record<string, string> = {
+        'content-type': 'application/json',
+        [EVER_AI_HOST_ANSWER_HEADER]: '1',
+    };
     if (typeof until === 'number' && until > Date.now()) {
         headers['retry-after'] = String(Math.ceil((until - Date.now()) / 1000));
     }

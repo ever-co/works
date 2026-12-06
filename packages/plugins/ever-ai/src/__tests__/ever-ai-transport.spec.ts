@@ -218,6 +218,34 @@ describe('createEverAiFetch', () => {
 		expect(until).toBeLessThanOrEqual(Date.now() + 90_000);
 	});
 
+	it.each([
+		[429, 'ever_ai_cooling_down', 'cooling_down'],
+		[503, 'ever_ai_unreachable', 'unreachable'],
+		[404, 'module_disabled', 'not_offered'],
+		[403, 'integration_disabled', 'not_consented']
+	] as const)(
+		"the host's own answer (%i %s) is read, never told back: its memory is not renewed",
+		async (status, code, reason) => {
+			const service = fakeService(
+				() =>
+					new Response(JSON.stringify({ error: { message: 'x', code } }), {
+						status,
+						headers: {
+							'content-type': 'application/json',
+							'retry-after': '30',
+							'x-ever-ai-host-answer': '1'
+						}
+					})
+			);
+			const call = new EverAiCall();
+			const response = await createEverAiFetch({ service, call })(...post(REQUEST));
+			expect(response.ok).toBe(false);
+			expect(call.refusal).toMatchObject({ reason, fromHost: true });
+			expect(service.refusals).toEqual([]);
+			expect(service.missed).toEqual([{ reason, code, ownKeys: true }]);
+		}
+	);
+
 	it('a request Ever Platform would refuse as asked is not sent: this request only goes to the own keys', async () => {
 		const service = fakeService();
 		const call = new EverAiCall();

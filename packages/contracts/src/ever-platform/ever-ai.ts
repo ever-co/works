@@ -106,6 +106,14 @@ export const EVER_AI_UNAVAILABLE_MESSAGES: Readonly<Record<EverAiUnavailableReas
 export const EVER_AI_FREE_DAILY_LIMIT_CODE = 'free_credits_daily_limit';
 
 /**
+ * The header the host sets on an answer of its own (a reason it already holds,
+ * never Ever Platform's answer). The plugin reads the reason from it as from
+ * Ever Platform's, but does not tell it back to the host: the host's own
+ * refusal never renews itself.
+ */
+export const EVER_AI_HOST_ANSWER_HEADER = 'x-ever-ai-host-answer';
+
+/**
  * Whose daily allowance of free credits a `402 free_credits_daily_limit`
  * names (`error.scope`): the organization's, the one shared by every
  * organization of the person who created it, or Ever Platform's own.

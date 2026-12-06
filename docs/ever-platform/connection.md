@@ -1004,6 +1004,13 @@ Ever pays for with the installation's plan can answer its AI requests:
     default for AI, else the first by plugin id; each only when it is enabled
     for the user or Work.
 
+    While a reason is held, the API answers the request itself, marked
+    `x-ever-ai-host-answer`; the plugin reads the reason from it but does not
+    tell it back, so a held reason ends when it was due, never later. An
+    instance token the API cannot get (no connect key, or Ever Platform
+    refused the assertion) is held as not connected (10 minutes), so a token
+    is not asked for on every request.
+
     A connection change forgets all of it at once. With no other AI provider
     enabled, the request fails with a message that says why. Ever Works does
     not learn of credits bought meanwhile: after a purchase, Ever AI is used

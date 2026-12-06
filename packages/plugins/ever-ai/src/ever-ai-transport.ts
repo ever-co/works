@@ -1,3 +1,4 @@
+import { EVER_AI_HOST_ANSWER_HEADER } from '@ever-works/contracts';
 import type { AiProviderFetch, EverAiServiceRef } from '@ever-works/plugin';
 import { rebuildAnswer, statusOfStreamError } from './answer';
 import { prepareChatRequest } from './request';
@@ -114,7 +115,10 @@ export function createEverAiFetch(options: EverAiFetchOptions): AiProviderFetch 
 	const { call } = options;
 	const refuse = (refusal: Refusal): Response => {
 		call.refusal = refusal;
-		if (refusal.remember) options.service?.refused(refusal.reason, refusal.until, refusal.detail);
+		// The host's own answer: it holds the reason already, and telling it back would renew it.
+		if (refusal.remember && !refusal.fromHost) {
+			options.service?.refused(refusal.reason, refusal.until, refusal.detail);
+		}
 		options.service?.notAnswered({
 			reason: refusal.reason,
 			...(refusal.code === undefined ? {} : { code: refusal.code }),
@@ -199,7 +203,8 @@ export function createEverAiFetch(options: EverAiFetchOptions): AiProviderFetch 
 			// Debited for a call that had started (a 502, a 504): not paid a second time by the own keys.
 			const debited = refusalCredits(bodyText);
 			if (debited !== undefined) return fail(refusalCode(bodyText), debited);
-			return refuse(classifyRefusal(response.status, bodyText, Date.now(), response.headers.get('retry-after')));
+			const refusal = classifyRefusal(response.status, bodyText, Date.now(), response.headers.get('retry-after'));
+			return refuse(response.headers.has(EVER_AI_HOST_ANSWER_HEADER) ? { ...refusal, fromHost: true } : refusal);
 		}
 
 		const contentType = response.headers.get('content-type') ?? '';

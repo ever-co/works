@@ -77,7 +77,9 @@ The own provider that answers instead is chosen in an explicit order, never the 
 default for AI, else the first by plugin id; each only when it is enabled for the user or Work.
 
 "For a while" is set by the API (`EVER_AI_REMEMBER_MS` in `apps/api/src/ever-connect/ever-ai/ever-ai.service.ts`):
-the next requests go straight to the own keys until it ends or the connection changes.
+the next requests go straight to the own keys until it ends or the connection changes. While it holds a reason, the
+host answers itself, marked `x-ever-ai-host-answer` (`EVER_AI_HOST_ANSWER_HEADER`): the plugin reads the reason but does
+not tell it back, so the host's own answer never renews the hold.
 
 Settings → Ever Platform shows why Ever AI is not in use. When the organization that connected the installation has
 no Organization of this installation linked to it, there is nothing to consent on yet (`no_payer_link`, from the

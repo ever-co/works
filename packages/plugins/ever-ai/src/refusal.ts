@@ -35,6 +35,11 @@ export interface Refusal {
 	readonly until?: number;
 	/** What the refusal said beyond its reason (whose free allowance, no reset). */
 	readonly detail?: EverAiRefusalDetail;
+	/**
+	 * The host's own answer (a reason it already holds), not Ever Platform's:
+	 * never told back to the host, so its memory is not renewed by it.
+	 */
+	readonly fromHost?: boolean;
 }
 
 /** The longest a refusal may say Ever AI is unavailable for: a day and a bit. */

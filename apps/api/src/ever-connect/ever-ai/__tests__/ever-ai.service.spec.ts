@@ -354,13 +354,18 @@ describe('EverAiService — Ever AI on the installation', () => {
                 status: 401,
                 code: 'credential_revoked',
             });
-            const { service } = build({ tokenFails: refused });
+            const { service, client } = build({ tokenFails: refused });
             const response = await service.send({ body: BODY, stream: false });
             expect(response.status).toBe(403);
             expect(await response.json()).toMatchObject({
                 error: { code: 'installation_not_connected' },
             });
             expect(fetchSpy).not.toHaveBeenCalled();
+            // Held here (the plugin never tells the host's own answer back): no token asked for
+            // on every call.
+            expect(await service.status()).toEqual({ available: false, reason: 'not_connected' });
+            await service.send({ body: BODY, stream: false });
+            expect(client.call).toHaveBeenCalledTimes(1);
         });
 
         it('Ever Platform not answering rejects (the plugin reads it as unreachable)', async () => {
@@ -726,6 +731,8 @@ describe('EverAiService — Ever AI on the installation', () => {
             const response = await service.send({ body: BODY, stream: true });
             expect(response.status).toBe(429);
             expect(response.headers.get('retry-after')).toBe('90');
+            // Marked as the host's own: the plugin does not tell it back (nothing renews it).
+            expect(response.headers.get('x-ever-ai-host-answer')).toBe('1');
             expect(await response.json()).toMatchObject({
                 error: { code: 'ever_ai_cooling_down' },
             });
