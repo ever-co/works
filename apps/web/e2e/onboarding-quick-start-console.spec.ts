@@ -96,6 +96,7 @@ async function expectConsoleEndsInSomethingToDo(page: Page, log: Locator) {
     }
 
     // Keyless CI: the provider gate refuses before anything is created.
+    await expect(refused, 'no Work was created, so the start must have been refused').toBeVisible();
     await expect(page.getByTestId('onboarding-console-status')).toHaveText('Could not start');
     await expect(page.getByTestId('onboarding-console-hint')).not.toBeEmpty();
     await expect(page.getByTestId('onboarding-console-retry')).toBeVisible();
