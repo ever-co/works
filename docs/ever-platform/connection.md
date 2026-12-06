@@ -877,14 +877,14 @@ Ever pays for with the installation's plan can answer its AI requests:
   integration states Ever Platform reports (`GET /v1/instances/me/integrations`,
   read at start and again on every consent event of the feed) and which links
   are the paying organization's (`GET /v1/instances/me`, Ever Platform's view of
-  the installation, trusted for 5 minutes, read again when a link is made or
-  ended here). It never learns the consent by sending a prompt: with no consent
+  the installation, trusted for a minute, read again when a link is made or
+  ended here; a link made through another API replica is seen within that
+  minute). It never learns the consent by sending a prompt: with no consent
   no request goes to Ever Platform's AI, and a revoke stops it at the next state
   read. Another organization's consent on its own link does not count: Ever
   Platform debits the paying organization. The view of the installation carries
-  no prompt; it is asked at most once every 5 minutes per API replica (once a
-  minute after it could not be read), only while the switch is on and the
-  installation is connected.
+  no prompt; it is asked at most once a minute per API replica, only while the
+  switch is on and the installation is connected.
 - **A refusal for the consent reads the states again.** When Ever Platform
   refuses a prompt for the consent although the states here said it was given
   (`403 integration_disabled`, `integration_revoked`, `denied_by_policy` or

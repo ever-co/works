@@ -88,10 +88,12 @@ const CONNECTION_TTL_MS = 30_000;
 /**
  * How long the paying organization's tenant links, read from Ever Platform
  * (`GET /v1/instances/me`), are trusted: a link or connection change clears
- * them at once on this replica. A link that ends is off in the consent states
- * at the next state read anyway.
+ * them at once on this replica, and a link made through another replica is
+ * seen here within this time (until then Ever AI stays off for want of it:
+ * it fails closed). A link that ends is off in the consent states at the next
+ * state read anyway.
  */
-const PAYER_LINKS_TTL_MS = 5 * 60_000;
+const PAYER_LINKS_TTL_MS = 60_000;
 /** How long the paying organization's links are not asked again after Ever Platform did not say them. */
 const PAYER_LINKS_RETRY_MS = 60_000;
 

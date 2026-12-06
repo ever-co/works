@@ -542,12 +542,17 @@ describe('EverAiService — Ever AI on the installation', () => {
             expect(client.instances.self).toHaveBeenCalled();
         });
 
-        it("the paying organization's links are read once, then trusted for a while", async () => {
+        it("the paying organization's links are read once, then trusted for a minute", async () => {
             const { service, client } = build();
             await service.send({ body: BODY, stream: false });
             await service.send({ body: BODY, stream: false });
             expect(client.instances.self).toHaveBeenCalledTimes(1);
             expect(fetchSpy).toHaveBeenCalledTimes(2);
+
+            // A link made through another replica is seen here within a minute.
+            now += 60_000;
+            await service.send({ body: BODY, stream: false });
+            expect(client.instances.self).toHaveBeenCalledTimes(2);
         });
 
         it('Ever Platform not saying whose links they are: nothing is sent, tried again soon', async () => {
