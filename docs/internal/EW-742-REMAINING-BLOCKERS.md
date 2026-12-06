@@ -11,8 +11,8 @@ remaining items don't get lost between sessions.
 
 ## What's on `main` (snapshot)
 
-| Phase                  | Story  | PR chain (last hop)                                                |
-| ---------------------- | ------ | ------------------------------------------------------------------ |
+| Phase                  | Story  | PR chain (last hop)                                        |
+| ---------------------- | ------ | ---------------------------------------------------------- |
 | P0 spec-kit            | EW-743 | [#1332](https://github.com/ever-co/works/pull/1332) → main |
 | P1.0 x-scope tenant    | EW-744 | [#1335](https://github.com/ever-co/works/pull/1335) → main |
 | P1 data model          | EW-745 | [#1338](https://github.com/ever-co/works/pull/1338) → main |

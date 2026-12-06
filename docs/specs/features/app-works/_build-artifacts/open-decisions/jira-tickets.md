@@ -58,7 +58,7 @@ APW-13 20 — every id has exactly one row"), re-verified here by extracting eve
 | `wave-0` `wave-1` `wave-2` `wave-3` | One per wave **the ticket touches** (a story may carry two: APW-02 carries `wave-0` and `wave-1`).                     |
 | `epic-apw-01` … `epic-apw-13`       | One per story, so the epic's slice is filterable without a component.                                                  |
 | `needs-owner-decision`              | Only on tickets held by an open item in `decision-sheet.md` that is marked **owner must decide**. Remove when decided. |
-| `cross-repo`                        | APW-12 only — its acceptance tests live in `ever-co/teams` and `ever-co/gauzy` (`ACCEPTANCE.md:1281-1282`).  |
+| `cross-repo`                        | APW-12 only — its acceptance tests live in `ever-co/teams` and `ever-co/gauzy` (`ACCEPTANCE.md:1281-1282`).            |
 | `operator-action`                   | Ticket contains an owner/operator action that no PR can complete (APW-13 T20, T21; APW-10 ship gates).                 |
 
 **Components (proposed — confirm against the project):**

@@ -66,7 +66,7 @@ code is needed to render **Ever apps**.
 | Signed out, no request carries the Ever Works session cookie; with a delegated token, **Your apps** equals the Ever Works panel and cannot be changed | T24/T25 specs (ACC-11-36, ACC-11-37)                                 |
 | A non-allow-listed origin is refused and the signed-out state renders                                                                                 | T26 spec (ACC-11-38)                                                 |
 | A token in a query string is refused, not ignored                                                                                                     | APW-12's `NoTokenInQueryGuard` (T25 test)                            |
-| The host mount itself renders live tiles for a signed-in person                                                                                       | APW-12 T53, in `ever-co/teams`                                  |
+| The host mount itself renders live tiles for a signed-in person                                                                                       | APW-12 T53, in `ever-co/teams`                                       |
 
 ## 6. Open items this file does not decide
 
