@@ -921,13 +921,18 @@ Ever pays for with the installation's plan can answer its AI requests:
   bound functions (the status, send one body, report a refusal, report a
   request it did not answer), never the service that holds the token and the
   key's signer. No redirect is followed, and neither the request nor the
-  answer is logged.
+  answer is logged. The API sends with Node's `fetch` as it was when the
+  service was made, so code that wraps `globalThis.fetch` later never sees
+  the token.
 - **Only what the consent covers is sent**: the body is built from an
   allow-list (`model`, `messages`, `temperature`, `max_tokens`,
   `response_format`, `tool_choice`, `tools`, `stop`, `stream`, and
   `stream_options.include_usage`). Anything else a client sets (`user`,
   `metadata`, `store`, `prompt_cache_key`, `safety_identifier`, a field not
-  known yet) never leaves the installation.
+  known yet) never leaves the installation. The API checks the body against
+  the same list (`EVER_AI_REQUEST_FIELDS` in `@ever-works/contracts`) before
+  it sends: a body with another top-level field is not sent, and your own
+  keys answer the request.
 - **What is sent** is brought within what Ever Platform accepts: at most 4,096
   output tokens, one choice, at most four stop sequences; `seed`, penalties,
   `logprobs`, `reasoning_effort`, `parallel_tool_calls: false`, a `top_p` other

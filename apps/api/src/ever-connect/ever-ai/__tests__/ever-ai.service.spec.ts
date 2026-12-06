@@ -368,6 +368,45 @@ describe('EverAiService — Ever AI on the installation', () => {
             expect(client.call).toHaveBeenCalledTimes(1);
         });
 
+        it('a body with a field outside the allow-list, or not a JSON object, is not sent', async () => {
+            const { service } = build();
+            for (const body of [
+                JSON.stringify({ model: 'm', messages: [], user: 'someone' }),
+                JSON.stringify([{ model: 'm' }]),
+                'not json',
+            ]) {
+                const response = await service.send({ body, stream: true });
+                expect(response.status).toBe(403);
+                expect(response.headers.get('x-ever-ai-host-answer')).toBe('1');
+            }
+            expect(fetchSpy).not.toHaveBeenCalled();
+            // The fields the plugin sends are allowed.
+            await service.send({
+                body: JSON.stringify({
+                    model: 'm',
+                    messages: [],
+                    stream: true,
+                    stream_options: { include_usage: true },
+                }),
+                stream: true,
+            });
+            expect(fetchSpy).toHaveBeenCalledTimes(1);
+        });
+
+        it('a fetch wrapped after the service was made never sees the token', async () => {
+            const { service } = build();
+            const before = globalThis.fetch;
+            const wrapper = jest.fn(async () => answer(200));
+            globalThis.fetch = wrapper as unknown as typeof fetch;
+            try {
+                await service.send({ body: BODY, stream: false });
+            } finally {
+                globalThis.fetch = before;
+            }
+            expect(wrapper).not.toHaveBeenCalled();
+            expect(fetchSpy).toHaveBeenCalledTimes(1);
+        });
+
         it('Ever Platform not answering rejects (the plugin reads it as unreachable)', async () => {
             const { service } = build();
             fetchSpy.mockRejectedValue(new TypeError('fetch failed'));

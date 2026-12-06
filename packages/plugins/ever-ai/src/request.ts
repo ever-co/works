@@ -22,6 +22,8 @@
  * answer it.
  */
 
+import { EVER_AI_REQUEST_FIELDS } from '@ever-works/contracts';
+
 /** The most output tokens one request may ask for (Ever Platform's default cap). */
 export const EVER_AI_MAX_OUTPUT_TOKENS = 4096;
 /** At most this many stop sequences, each 1 to 128 bytes. */
@@ -37,19 +39,10 @@ export const EVER_AI_MAX_SCHEMA_DEPTH = 32;
 
 /**
  * The only fields sent to Ever Platform (with `stream_options.include_usage`,
- * always set): what the consent covers. Every other field is left out.
+ * always set): what the consent covers. Every other field is left out. The
+ * host checks the same list (`@ever-works/contracts`) before it sends.
  */
-export const EVER_AI_REQUEST_FIELDS = [
-	'model',
-	'messages',
-	'temperature',
-	'max_tokens',
-	'response_format',
-	'tool_choice',
-	'tools',
-	'stop',
-	'stream'
-] as const;
+export { EVER_AI_REQUEST_FIELDS };
 
 const SENT: ReadonlySet<string> = new Set(EVER_AI_REQUEST_FIELDS);
 

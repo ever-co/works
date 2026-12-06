@@ -12,6 +12,7 @@ import {
     EVER_AI_FREE_DAILY_LIMIT_CODE,
     EVER_AI_HOST_ANSWER_HEADER,
     EVER_AI_INTEGRATION_KEY,
+    EVER_AI_REQUEST_FIELDS,
     EVER_AI_PLUGIN_ID,
     everAiMonthlyCreditsOf,
     type EverAiFreeLimitView,
@@ -108,6 +109,9 @@ const CONSENT_READ_AGAIN_MS = 60_000;
  * any link (another organization's too) says nothing about those, so they
  * stay until they end.
  */
+/** The top-level fields a body may carry ({@link EVER_AI_REQUEST_FIELDS} and `stream_options`). */
+const SENDABLE_FIELDS: ReadonlySet<string> = new Set([...EVER_AI_REQUEST_FIELDS, 'stream_options']);
+
 const ENDED_BY_ENABLE: ReadonlySet<EverAiUnavailableReason> = new Set([
     'not_consented',
     'not_offered',
@@ -373,6 +377,14 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
         const status = await this.status();
         if (!status.available) {
             return unavailable(status.reason ?? 'refused', this.remembered?.until);
+        }
+        // The plugin builds the body from the allow-list the consent covers: checked here as well.
+        const outside = fieldsOutsideAllowList(request.body);
+        if (outside !== null) {
+            this.logger.warn(
+                `An Ever AI request was not sent: its body is not a JSON object of the allowed fields (${outside})`,
+            );
+            return unavailable('refused');
         }
         const url = this.completionsUrl();
         if (!url) return unavailable('not_connected');
@@ -699,6 +711,13 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
         return `ever-connect-sdk/${SDK_VERSION} (works/${version})`;
     }
 
+    /**
+     * Node's `fetch` as it was when this service was made (at the API's start,
+     * before plugins run): in-process code that wraps `globalThis.fetch` later
+     * never sees the instance token.
+     */
+    private readonly platformFetch: typeof fetch = globalThis.fetch.bind(globalThis);
+
     /** One request to Ever Platform. Rejects only when it did not answer (or the caller aborted). */
     private async post(url: string, token: string, request: EverAiSendRequest): Promise<Response> {
         const timeout = new AbortController();
@@ -711,7 +730,7 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
             ? AbortSignal.any([request.signal, timeout.signal])
             : timeout.signal;
         try {
-            return await fetch(url, {
+            return await this.platformFetch(url, {
                 method: 'POST',
                 headers: {
                     authorization: `Bearer ${token}`,
@@ -793,6 +812,25 @@ export function rememberedUntil(
         return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1);
     }
     return now + bound;
+}
+
+/**
+ * `null` when `body` is a JSON object whose top-level fields are all allowed;
+ * else what is wrong: the names of the other fields (never their values), or
+ * that it is not a JSON object.
+ */
+function fieldsOutsideAllowList(body: string): string | null {
+    let parsed: unknown;
+    try {
+        parsed = JSON.parse(body);
+    } catch {
+        return 'not JSON';
+    }
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+        return 'not an object';
+    }
+    const outside = Object.keys(parsed).filter((field) => !SENDABLE_FIELDS.has(field));
+    return outside.length === 0 ? null : outside.slice(0, 5).join(', ');
 }
 
 /** The `code` of an Ever Platform refusal (problem+json `code`, or `error.code`), read from a copy of it. */

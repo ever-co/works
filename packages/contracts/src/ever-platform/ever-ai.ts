@@ -106,6 +106,24 @@ export const EVER_AI_UNAVAILABLE_MESSAGES: Readonly<Record<EverAiUnavailableReas
 export const EVER_AI_FREE_DAILY_LIMIT_CODE = 'free_credits_daily_limit';
 
 /**
+ * The only fields a request to Ever Platform's hosted chat completions
+ * carries (with `stream_options`, always `{ include_usage: true }`): what the
+ * consent covers. The plugin builds the body from this list; the host sends
+ * nothing with another top-level field.
+ */
+export const EVER_AI_REQUEST_FIELDS = [
+	'model',
+	'messages',
+	'temperature',
+	'max_tokens',
+	'response_format',
+	'tool_choice',
+	'tools',
+	'stop',
+	'stream'
+] as const;
+
+/**
  * The header the host sets on an answer of its own (a reason it already holds,
  * never Ever Platform's answer). The plugin reads the reason from it as from
  * Ever Platform's, but does not tell it back to the host: the host's own
