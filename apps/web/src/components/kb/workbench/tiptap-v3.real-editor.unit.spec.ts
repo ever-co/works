@@ -311,6 +311,40 @@ describe('Tiptap 3 workbench editor (real, unmocked)', () => {
         });
     });
 
+    // A ` #` run at the end of a heading is its closing sequence in Markdown:
+    // a heading typed `C #` was saved as `# C #` and came back as "C".
+    it.each([
+        ['C #', '# C \\#'],
+        ['Issue ##', '# Issue \\##'],
+        ['#', '# \\#'],
+    ])('escapes the # run that ends a heading typed %j', (typed, written) => {
+        const editor = makeEditor('# x\n\nnext');
+        editor.view.dispatch(editor.state.tr.insertText(typed, 1, 2));
+        const out = markdownOf(editor);
+        expect(out).toBe(`${written}\n\nnext`);
+        expect(makeEditor(out).getJSON()).toEqual(editor.getJSON());
+    });
+
+    it('escapes a # typed after a hard break at the end of a heading', () => {
+        const editor = makeEditor('# One');
+        editor.chain().setTextSelection(4).setHardBreak().run();
+        editor.view.dispatch(editor.state.tr.insertText('#'));
+        const out = markdownOf(editor);
+        expect(out).toBe('# One \\#');
+        expect(makeEditor(out).state.doc.firstChild?.textContent).toBe('One #');
+    });
+
+    it.each(['# C#', '# C # and more', '# **One #**', '# C \\#'])(
+        'keeps the heading %j byte for byte when the paragraph after it is edited',
+        (heading) => {
+            const editor = makeEditor(`${heading}\n\nnext`);
+            editor.view.dispatch(
+                editor.state.tr.insertText('!', editor.state.doc.content.size - 1),
+            );
+            expect(markdownOf(editor)).toBe(`${heading}\n\nnext!`);
+        },
+    );
+
     it.each([
         ['a dash before a number', 'one', '-5 degrees', 'one\\\n-5 degrees'],
         ['an ordered item not numbered 1', 'one', '2. two', 'one\\\n2. two'],

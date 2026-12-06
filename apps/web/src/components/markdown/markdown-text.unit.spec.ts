@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Editor } from '@tiptap/react';
-import { escapeMarkdownText, MarkdownText, type TextPosition } from './markdown-text';
+import {
+    escapeHeadingClosingSequence,
+    escapeMarkdownText,
+    MarkdownText,
+    type TextPosition,
+} from './markdown-text';
 import { richMarkdownExtensions } from './rich-markdown';
 
 const MID_LINE: TextPosition = { startsLine: false, endsLine: false };
@@ -51,6 +56,34 @@ describe('escapeMarkdownText', () => {
         expect(escapeMarkdownText('> mid-line', MID_LINE)).toBe('> mid-line');
         expect(escapeMarkdownText('a\n> b', MID_LINE)).toBe('a\n&gt; b');
         expect(escapeMarkdownText('a > b >', WHOLE_LINE)).toBe('a > b >');
+    });
+});
+
+describe('escapeHeadingClosingSequence', () => {
+    it.each([
+        ['One #', '# ', 'One \\#'],
+        ['Issue ###', '# ', 'Issue \\###'],
+        ['tab\t#', '# ', 'tab\t\\#'],
+        ['spaces after #  \t', '# ', 'spaces after \\#  \t'],
+        ['a # b #', '# ', 'a # b \\#'],
+        // The space before the run was written before the text.
+        ['#', '# ', '\\#'],
+        ['##', '## One ', '\\##'],
+        ['#', '# **One** ', '\\#'],
+    ])('escapes the run that would close the heading: %j after %j', (written, before, escaped) => {
+        expect(escapeHeadingClosingSequence(written, before)).toBe(escaped);
+    });
+
+    it.each([
+        ['C#', '# '],
+        ['#', '# **One**'],
+        ['C # x', '# '],
+        ['#x', '# '],
+        ['Ends with \\\\#', '# '],
+        ['no hash', '# '],
+        ['', '# '],
+    ])('leaves %j after %j as written', (written, before) => {
+        expect(escapeHeadingClosingSequence(written, before)).toBe(written);
     });
 });
 
