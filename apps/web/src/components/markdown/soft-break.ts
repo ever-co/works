@@ -2,6 +2,7 @@ import { Node } from '@tiptap/react';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { Plugin, PluginKey, type EditorState, type Transaction } from '@tiptap/pm/state';
 import { isHistoryTransaction } from '@tiptap/pm/history';
+import { ReplaceStep } from '@tiptap/pm/transform';
 // The node's name: `RepresentableEmphasis` counts a soft break as part of an emphasis run.
 import { SOFT_BREAK_NODE } from './representable-emphasis';
 import { escapeMarkdownText, textPosition } from './markdown-text';
@@ -14,26 +15,56 @@ interface MarkdownSerializerState {
     out: string;
     /** Set while a table's cells are written (`markdown-table.ts`). */
     inTable?: boolean;
+    /** What starts each line of the block being written: `> ` in a quote, spaces in a list item. */
+    delim: string;
     write(content?: string): void;
     text(text: string, escape?: boolean): void;
     esc(text: string, startOfLine?: boolean): string;
 }
 
+const HARD_BREAK_NODE = 'hardBreak';
+
+function isLineBreak(node: ProseMirrorNode): boolean {
+    return node.type.name === SOFT_BREAK_NODE || node.type.name === HARD_BREAK_NODE;
+}
+
 /**
  * The Markdown for a soft break at `index` of `parent`. Where the break is
  * not between two pieces of one line, writing `\n` would change the text:
- *  - at either edge of its block (left there by an edit): nothing, as the
- *    page shows nothing there (a `\n` would add a blank line or a stray
- *    newline at the end of the value);
- *  - right after a hard break, which already ends the line: nothing (a `\n`
- *    would end the paragraph and leave the hard break's `\` as text);
+ *  - at either edge of its block, line breaks aside (left there by an edit):
+ *    nothing, as the page shows nothing there (a `\n` would add a blank line
+ *    or a stray newline at the end of the value);
+ *  - right after a line break, which already ended the line: nothing. After a
+ *    hard break, a `\n` would end the paragraph and leave the hard break's `\`
+ *    as text. After a soft break (two left side by side when the text between
+ *    them is deleted), a second `\n` would be a blank line, which splits the
+ *    paragraph in two on the next load. A paragraph has no empty line in
+ *    Markdown, and the page shows a soft break as a space, so one break shows
+ *    the same;
  *  - in a heading, which is one line: a space, which is how the page shows a
  *    soft break (a `\n` would move the rest of the heading into a paragraph).
  */
 export function softBreakMarkdown(parent: ProseMirrorNode, index: number): string {
-    if (index === 0 || index === parent.childCount - 1) return '';
-    if (parent.child(index - 1).type.name === 'hardBreak') return '';
+    if (index === 0 || isLineBreak(parent.child(index - 1))) return '';
+    let next = index + 1;
+    while (next < parent.childCount && isLineBreak(parent.child(next))) next += 1;
+    if (next === parent.childCount) return '';
     return parent.type.name === 'heading' ? ' ' : '\n';
+}
+
+/**
+ * Does the child at `index` of `parent` follow line breaks that ended a line
+ * of the Markdown? A hard break always does when something follows it (`\`
+ * and a newline); a soft break when it writes `\n` ({@link softBreakMarkdown}).
+ */
+function followsWrittenLineBreak(parent: ProseMirrorNode, index: number): boolean {
+    for (let at = index - 1; at >= 0; at -= 1) {
+        const node = parent.child(at);
+        if (node.type.name === HARD_BREAK_NODE) return true;
+        if (node.type.name !== SOFT_BREAK_NODE) return false;
+        if (softBreakMarkdown(parent, at) === '\n') return true;
+    }
+    return false;
 }
 
 /**
@@ -42,30 +73,95 @@ export function softBreakMarkdown(parent: ProseMirrorNode, index: number): strin
  */
 const CONTINUATION_LINE_STARTS: ReadonlyArray<readonly [RegExp, string]> = [
     // Not a block start there, so written as it was (an untouched line stays
-    // byte for byte): a `-` before anything but a space or a run of dashes,
-    // pipes and colons (an underline, a thematic break, a table's delimiter
-    // row), as in `-5 degrees`; and an ordered item not numbered 1 (only a
-    // `1.` item can interrupt a paragraph: `2. two` stays text).
-    [/^\\-(?!\s|[\s|:-]*$)/, '-'],
+    // byte for byte): a `-` before anything but a space or a run of dashes
+    // and spaces (a setext underline, a thematic break), as in `-5 degrees`;
+    // and an ordered item not numbered 1 (only a `1.` item can interrupt a
+    // paragraph: `2. two` stays text).
+    [/^\\-(?!\s|[\s-]*$)/, '-'],
     [/^(\s*(?!0*1\\)\d+)\\\./, '$1.'],
     // Block starts `esc` leaves as they are: a setext underline (`===` makes
-    // the line above a heading), a table's delimiter row (`| --- |` makes the
-    // line above its header), an ordered item `1)`, and a bullet or an
+    // the line above a heading), an ordered item `1)`, and a bullet or an
     // underline behind spaces.
     [/^(\s*)(=+\s*)$/, '$1\\$2'],
-    [/^(\s*)([|:])(?=[\s|:-]*-[\s|:-]*$)/, '$1\\$2'],
     [/^(\s*0*1)\)(?=\s)/, '$1\\)'],
-    [/^(\s+)-(?=\s|[\s|:-]*$)/, '$1\\-'],
+    [/^(\s+)-(?=\s|[\s-]*$)/, '$1\\-'],
     [/^(\s+)\+(?=\s)/, '$1\\+'],
 ];
+
+/**
+ * A line that can only be a table's delimiter row: `|`, `:`, `-` and spaces,
+ * with a `-` and a `|` or a `:` (dashes and spaces alone are a setext
+ * underline or a thematic break), not opened by a `-` and a space (a bullet).
+ */
+const DELIMITER_ROW = /^(?=.*-)(?=.*[|:])\s*(?:[|:]|-(?!\s))[\s|:-]*$/;
+
+/** The cells of a delimiter row, or 0 when a cell is not `-`s with optional `:`s at its ends. */
+function delimiterRowCells(line: string): number {
+    const cells = line.trim().split('|');
+    if (cells.length > 1 && cells[0].trim() === '') cells.shift();
+    if (cells.length > 1 && cells[cells.length - 1].trim() === '') cells.pop();
+    return cells.every((cell) => /^:?-+:?$/.test(cell.trim())) ? cells.length : 0;
+}
+
+/**
+ * The cells of `line` as the header row of a table, as each parser counts
+ * them (a leading and a trailing `|` open and close the row; an escaped `|`
+ * divides nothing): markdown-it, the editor's, needs a `|` in the line and
+ * reads a `|` right after any `\` as text; micromark, the page's, also reads
+ * `\\` as an escape, so its `\\|` divides.
+ */
+function headerRowCells(line: string): number[] {
+    const row = line.trim();
+    return [false, true].map((backslashPairs) => {
+        if (!backslashPairs && !row.includes('|')) return 0;
+        let dividers = 0;
+        let edges = 0;
+        for (let at = 0; at < row.length; at += 1) {
+            if (row[at] === '\\') {
+                if (row[at + 1] === '|' || (backslashPairs && row[at + 1] === '\\')) at += 1;
+            } else if (row[at] === '|') {
+                dividers += 1;
+                if (at === 0) edges += 1;
+                if (at === row.length - 1) edges += 1;
+            }
+        }
+        return dividers + 1 - edges;
+    });
+}
+
+/**
+ * The line above the one about to be written (the serializer's output ends
+ * with its newline), without the block's line prefix (`> `, a list item's
+ * indent or marker, which is as wide).
+ */
+function lineAbove(state: MarkdownSerializerState): string {
+    const end = state.out.length - 1;
+    return state.out.slice(state.out.lastIndexOf('\n', end - 1) + 1, end).slice(state.delim.length);
+}
 
 /**
  * `text`, escaped as the first text of a line that continues a paragraph:
  * what the serializer escapes at the start of a block (prosemirror-markdown's
  * `esc(text, true)`: `\#`, `\-`, `\+ `, `\*`, `1\.`), adjusted to what starts
  * a block on a continuation line ({@link CONTINUATION_LINE_STARTS}).
+ *
+ * A line shaped like a table's delimiter row ({@link DELIMITER_ROW}) starts
+ * one only under a line with as many cells, which it makes the table's
+ * header: its first character is escaped then, and it is written as typed
+ * otherwise (`| --- |` under `a | b`). `wholeLine`: the text is the whole
+ * line (no formatting or hard break after it, which a delimiter row cannot
+ * hold).
  */
-function escapeContinuationLineStart(state: MarkdownSerializerState, text: string): string {
+function escapeContinuationLineStart(
+    state: MarkdownSerializerState,
+    text: string,
+    wholeLine: boolean,
+): string {
+    if (DELIMITER_ROW.test(text)) {
+        const cells = wholeLine ? delimiterRowCells(text) : 0;
+        const formsTable = cells > 0 && headerRowCells(lineAbove(state)).includes(cells);
+        return formsTable ? text.replace(/^\s*/, '$&\\') : text;
+    }
     return CONTINUATION_LINE_STARTS.reduce(
         (escaped, [start, replacement]) => escaped.replace(start, replacement),
         state.esc(text, true),
@@ -75,14 +171,15 @@ function escapeContinuationLineStart(state: MarkdownSerializerState, text: strin
 /**
  * The text node, written as the other variants' `MarkdownText` writes it
  * (`escapeMarkdownText`: `&`, `<` and `>` as typed unless Markdown would read
- * them as something else), except at the start of a line a soft break began.
- * There the serializer escaped nothing (it escapes a line start only at the
- * start of a block), so a line typed as `# two`, `- two`, `1. two` or `===`
- * was saved as is and read back as a heading, a list, or a heading made of the
- * line above: the next load changed what the user wrote. It is escaped there
- * as the serializer escapes the start of a block. Only when the text itself
- * starts the line: a line opened by a delimiter (`**# two**`) is no block
- * start and is left alone.
+ * them as something else), except at the start of a line a line break began
+ * (a soft break, or a hard break's `\` and newline). There the serializer
+ * escaped nothing (it escapes a line start only at the start of a block), so
+ * a line typed as `# two`, `- two`, `1. two` or `===` was saved as is and
+ * read back as a heading, a list, or a heading made of the line above: the
+ * next load changed what the user wrote. It is escaped there as the
+ * serializer escapes the start of a block. Only when the text itself starts
+ * the line: a line opened by a delimiter (`**# two**`) is no block start and
+ * is left alone.
  *
  * It replaces StarterKit's `text` node in the `document` variant (the one with
  * `SoftBreak`); the node is the same, only its Markdown differs.
@@ -102,18 +199,37 @@ export const SoftBreakText = Node.create({
                     const position = textPosition(parent, index, state.inTable === true);
                     const text = escapeMarkdownText(node.text ?? '', position);
                     const startsLine =
-                        index > 0 &&
-                        parent.child(index - 1).type.name === SOFT_BREAK_NODE &&
-                        softBreakMarkdown(parent, index - 1) === '\n' &&
-                        // Nothing written since the break's `\n` (a closing `*`, say).
+                        followsWrittenLineBreak(parent, index) &&
+                        // Nothing written since the break's newline (a closing `*`, say).
                         state.out.endsWith('\n');
-                    if (startsLine) state.text(escapeContinuationLineStart(state, text), false);
-                    else state.text(text);
+                    if (!startsLine) {
+                        state.text(text);
+                        return;
+                    }
+                    const next = parent.maybeChild(index + 1);
+                    const wholeLine = !next || next.type.name === SOFT_BREAK_NODE;
+                    state.text(escapeContinuationLineStart(state, text, wholeLine), false);
                 },
             },
         };
     },
 });
+
+/**
+ * Where `pos`, a position in the document after step `stepIndex` of
+ * `transactions[trIndex]`, is in the document after all of them.
+ */
+function inFinalDoc(
+    transactions: readonly Transaction[],
+    trIndex: number,
+    stepIndex: number,
+    pos: number,
+    assoc = 1,
+): number {
+    let at = transactions[trIndex].mapping.slice(stepIndex + 1).map(pos, assoc);
+    for (const later of transactions.slice(trIndex + 1)) at = later.mapping.map(at, assoc);
+    return at;
+}
 
 /**
  * Soft breaks a change dropped from a block that is now a code block, put back
@@ -144,9 +260,7 @@ function restoreSoftBreaksInCode(
             for (const at of deleted) {
                 if (tr.docs[stepIndex].nodeAt(at)?.type.name !== SOFT_BREAK_NODE) continue;
                 // Where it was, in the final document.
-                let pos = tr.mapping.slice(stepIndex + 1).map(at);
-                for (const later of transactions.slice(trIndex + 1)) pos = later.mapping.map(pos);
-                dropped.push(pos);
+                dropped.push(inFinalDoc(transactions, trIndex, stepIndex, at));
             }
         });
     });
@@ -162,6 +276,84 @@ function restoreSoftBreaksInCode(
         if (offset === 0 || offset === code.length) continue;
         if (code[offset - 1] === '\n' || code[offset] === '\n') continue;
         fix.insertText('\n', pos);
+    }
+    return fix.docChanged ? fix : null;
+}
+
+/**
+ * The lines of a code block that turned back into a paragraph or a heading,
+ * made soft breaks: the paragraph text the code block was. ProseMirror puts
+ * the schema's line break replacement, the hard break, in place of each `\n`
+ * (`setBlockType`), so turning a code block off wrote every line as a hard
+ * break (`one\` and a newline), and in a heading cut it off at the first line.
+ * A `\n` sits in a paragraph or a heading only within that change: a step
+ * that puts a hard break in place of one is the conversion, never a typed
+ * hard break.
+ *
+ * A code block whose type alone is changed keeps its text, `\n` included: the
+ * Backspace at the start of the document's first code block (`clearNodes`,
+ * through `setNodeMarkup`). Each `\n` left in the text of a paragraph or a
+ * heading the change touched is made a soft break too. Written as it was, an
+ * empty line in it would split the paragraph, and a line it began would not
+ * be escaped.
+ *
+ * An undo or redo replays the change, soft breaks included, so it is left
+ * alone.
+ */
+function softBreaksFromCode(
+    transactions: readonly Transaction[],
+    state: EditorState,
+): Transaction | null {
+    const hardBreaks: number[] = [];
+    const touched: Array<readonly [number, number]> = [];
+    transactions.forEach((tr, trIndex) => {
+        if (isHistoryTransaction(tr)) return;
+        tr.steps.forEach((step, stepIndex) => {
+            step.getMap().forEach((_oldStart, _oldEnd, newStart, newEnd) => {
+                touched.push([
+                    inFinalDoc(transactions, trIndex, stepIndex, newStart, -1),
+                    inFinalDoc(transactions, trIndex, stepIndex, newEnd),
+                ]);
+            });
+            if (!(step instanceof ReplaceStep) || step.to !== step.from + 1) return;
+            const inserted = step.slice.content;
+            if (inserted.childCount !== 1 || inserted.firstChild?.type.name !== HARD_BREAK_NODE) {
+                return;
+            }
+            const before = tr.docs[stepIndex];
+            if (!before.nodeAt(step.from)?.isText) return;
+            if (before.textBetween(step.from, step.to) !== '\n') return;
+            // Where the hard break is, in the final document.
+            hardBreaks.push(inFinalDoc(transactions, trIndex, stepIndex, step.from));
+        });
+    });
+    // Ranges overlap: a `\n` is counted once.
+    const newlines = new Set<number>();
+    for (const [from, to] of touched) {
+        state.doc.nodesBetween(from, to, (node, pos) => {
+            if (!node.isTextblock) return true;
+            if (node.type.whitespace === 'pre') return false;
+            node.forEach((child, offset) => {
+                const text = child.text ?? '';
+                for (let at = text.indexOf('\n'); at !== -1; at = text.indexOf('\n', at + 1)) {
+                    newlines.add(pos + 1 + offset + at);
+                }
+            });
+            return false;
+        });
+    }
+    if (hardBreaks.length === 0 && newlines.size === 0) return null;
+    const softBreak = state.schema.nodes[SOFT_BREAK_NODE];
+    const fix = state.tr;
+    // A soft break takes the one position of the node or the character it
+    // replaces, so no position moves.
+    for (const pos of hardBreaks) {
+        if (fix.doc.nodeAt(pos)?.type.name !== HARD_BREAK_NODE) continue;
+        fix.replaceWith(pos, pos + 1, softBreak.create());
+    }
+    for (const pos of newlines) {
+        if (!fix.doc.nodeAt(pos)?.isText || fix.doc.textBetween(pos, pos + 1) !== '\n') continue;
+        fix.replaceWith(pos, pos + 1, softBreak.create());
     }
     return fix.docChanged ? fix : null;
 }
@@ -201,6 +393,11 @@ export const SoftBreak = Node.create({
                 key: new PluginKey('softBreakInCode'),
                 appendTransaction: (transactions, _oldState, state) =>
                     restoreSoftBreaksInCode(transactions, state),
+            }),
+            new Plugin({
+                key: new PluginKey('softBreakFromCode'),
+                appendTransaction: (transactions, _oldState, state) =>
+                    softBreaksFromCode(transactions, state),
             }),
         ];
     },
