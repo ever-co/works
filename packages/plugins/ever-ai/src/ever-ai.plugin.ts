@@ -190,7 +190,7 @@ export class EverAiPlugin extends BaseAiProvider {
 				clampOptions(options),
 				this.callConfig(options.settings, call)
 			);
-			return { ...response, ...usageWithCredits(response.usage, call.usage) };
+			return { ...response, ...usageWithCredits(response.usage, call.usage, call.usageUnknown) };
 		} catch (error) {
 			throw this.failure(error, call);
 		}
@@ -231,7 +231,7 @@ export class EverAiPlugin extends BaseAiProvider {
 						? undefined
 						: Math.min(options.maxTokens, EVER_AI_MAX_OUTPUT_TOKENS)
 			});
-			return { ...response, ...usageWithCredits(response.usage, call.usage) };
+			return { ...response, ...usageWithCredits(response.usage, call.usage, call.usageUnknown) };
 		} catch (error) {
 			throw this.failure(error, call);
 		}
@@ -383,16 +383,18 @@ function clampOptions(options: ChatCompletionOptions): ChatCompletionOptions {
  */
 export function usageWithCredits(
 	counted: TokenUsage | undefined,
-	reported: EverAiUsage | null
+	reported: EverAiUsage | null,
+	costUnknown = false
 ): { usage?: TokenUsage } {
-	if (!counted && !reported) return {};
+	if (!counted && !reported && !costUnknown) return {};
 	const base: TokenUsage = counted ?? {
 		promptTokens: reported?.promptTokens ?? 0,
 		completionTokens: reported?.completionTokens ?? 0,
 		totalTokens: reported?.totalTokens ?? 0
 	};
-	if (reported?.credits === undefined) return { usage: base };
-	return { usage: { ...base, costCents: reported.credits } };
+	if (reported?.credits !== undefined) return { usage: { ...base, costCents: reported.credits } };
+	// Debited, how much not said (the stream ended before its usage): never estimated.
+	return { usage: costUnknown ? { ...base, costUnknown: true } : base };
 }
 
 export default EverAiPlugin;

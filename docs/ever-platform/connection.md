@@ -942,7 +942,9 @@ Ever pays for with the installation's plan can answer its AI requests:
   text, the tool calls, the model's refusal, the finish reason and the usage.
   An error in the stream reads as the answer Ever Platform gives without one
   (`504 model_timeout`, ...); a stream that ends before its finish reason is
-  not an answer.
+  not an answer. One cut (or out of time) after its finish reason and before
+  its usage keeps the whole answer, which Ever Platform debits: its usage row
+  says the cost is unknown (no estimate).
 - **Too large to serve.** A request Ever Platform would
   refuse as asked and that cannot be trimmed without changing the answer (a
   tool's parameters, or an answer schema, over 64 KiB as JSON or nested deeper

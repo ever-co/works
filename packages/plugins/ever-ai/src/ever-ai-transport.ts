@@ -57,6 +57,8 @@ export class EverAiCall {
 	/** The call started and could not finish; Ever Platform debits it (`credits`, when it said). */
 	failed: { readonly code?: string; readonly credits?: number } | null = null;
 	usage: EverAiUsage | null = null;
+	/** The answer is whole, but the stream ended before its usage: Ever Platform debits it, how much is unknown. */
+	usageUnknown = false;
 }
 
 export interface EverAiFetchOptions {
@@ -252,6 +254,7 @@ export function createEverAiFetch(options: EverAiFetchOptions): AiProviderFetch 
 			});
 			if (rebuilt.kind === 'answer') {
 				call.usage = rebuilt.usage ?? call.usage;
+				if (!rebuilt.usage) call.usageUnknown = true;
 				return new Response(rebuilt.body, { status: 200, headers: { 'content-type': 'application/json' } });
 			}
 			if (rebuilt.kind === 'failed') {

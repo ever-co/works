@@ -21,7 +21,12 @@ export const MAX_ANSWER_CHARS = 8 * 1024 * 1024;
 const MAX_LINE_CHARS = 4 * 1024 * 1024;
 
 export type RebuiltAnswer =
-	/** The stream ended with a finish reason: `body` is the whole `chat.completion` (JSON). */
+	/**
+	 * The stream said how the answer finished: `body` is the whole
+	 * `chat.completion` (JSON). `usage` is `null` when the stream was cut, or
+	 * ran out of time, after the finish reason and before its usage chunk:
+	 * Ever Platform debits the call, and how much is not known here.
+	 */
 	| { readonly kind: 'answer'; readonly body: string; readonly usage: EverAiUsage | null }
 	/**
 	 * The stream carried an error (`data: {"error": ...}`): what Ever Platform
@@ -184,9 +189,8 @@ export async function rebuildAnswer(body: ReadableStream<Uint8Array>, options: R
 	const decoder = new TextDecoder();
 	const reader = body.getReader();
 	let pending = '';
-	let timedOut = false;
+	// Past the deadline the reading stops: what arrived by then decides.
 	const timer = setTimeout(() => {
-		timedOut = true;
 		void reader.cancel().catch(() => undefined);
 	}, options.deadlineMs);
 	(timer as { unref?: () => void }).unref?.();
@@ -208,7 +212,6 @@ export async function rebuildAnswer(body: ReadableStream<Uint8Array>, options: R
 		if (pending.length > MAX_LINE_CHARS) pending = '';
 	};
 
-	let cut = false;
 	try {
 		for (;;) {
 			const { done, value } = await reader.read();
@@ -224,7 +227,7 @@ export async function rebuildAnswer(body: ReadableStream<Uint8Array>, options: R
 			if (pending) readLine(pending);
 		}
 	} catch {
-		cut = true;
+		// Cut: what arrived decides.
 	} finally {
 		clearTimeout(timer);
 		options.signal?.removeEventListener('abort', onAbort);
@@ -238,6 +241,8 @@ export async function rebuildAnswer(body: ReadableStream<Uint8Array>, options: R
 	const failure = rebuilder.failure;
 	if (failure) return { kind: 'failed', ...failure };
 	const usage = rebuilder.reportedUsage();
-	const answer = cut || timedOut || rebuilder.tooLarge ? null : rebuilder.answer();
+	// A finish reason arrived: the answer is whole, also when the stream was cut (or ran out of
+	// time) before its usage chunk. It is paid for: never thrown away.
+	const answer = rebuilder.tooLarge ? null : rebuilder.answer();
 	return answer === null ? { kind: 'incomplete', usage } : { kind: 'answer', body: answer, usage };
 }

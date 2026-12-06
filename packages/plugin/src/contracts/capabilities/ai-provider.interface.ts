@@ -244,6 +244,12 @@ export interface TokenUsage {
 	 * facade records it instead of an estimate from the model's prices.
 	 */
 	readonly costCents?: number;
+	/**
+	 * `true`: the provider charges for the call but did not say how much (Ever
+	 * AI: the stream was cut after the answer, before its usage). The facade
+	 * records no estimate and notes the cost as unknown.
+	 */
+	readonly costUnknown?: boolean;
 }
 
 /**

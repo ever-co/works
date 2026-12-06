@@ -547,10 +547,14 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         }
 
         const stated = statedCostCents(response.usage);
+        // Charged, how much not said (Ever AI: the stream ended before its usage): no estimate.
+        const costUnknown = response.usage?.costUnknown === true;
         const cost =
             stated !== undefined
                 ? stated / 100
-                : await this.calculateCost(plugin, response.model, response.usage, settings);
+                : costUnknown
+                  ? null
+                  : await this.calculateCost(plugin, response.model, response.usage, settings);
 
         await this.pluginUsageService?.record({
             workId: facadeOptions.workId,
@@ -571,6 +575,7 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 operation: 'askJson',
                 promptTokens: response.usage?.promptTokens,
                 completionTokens: response.usage?.completionTokens,
+                ...(costUnknown ? { costUnknown: true } : {}),
                 // AW-16 — the Model Account whose credentials served the call.
                 ...(account ? { modelAccountId: account.accountId } : {}),
             },
@@ -803,10 +808,14 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         );
 
         const stated = statedCostCents(response.usage);
+        // Charged, how much not said (Ever AI: the stream ended before its usage): no estimate.
+        const costUnknown = response.usage?.costUnknown === true;
         const cost =
             stated !== undefined
                 ? stated / 100
-                : await this.calculateCost(plugin, response.model, response.usage, settings);
+                : costUnknown
+                  ? null
+                  : await this.calculateCost(plugin, response.model, response.usage, settings);
         await this.pluginUsageService?.record({
             workId: facadeOptions.workId,
             userId: facadeOptions.userId,
@@ -826,6 +835,7 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 operation: 'createChatCompletion',
                 promptTokens: response.usage?.promptTokens,
                 completionTokens: response.usage?.completionTokens,
+                ...(costUnknown ? { costUnknown: true } : {}),
                 // AW-16 — the Model Account whose credentials served the call.
                 ...(account ? { modelAccountId: account.accountId } : {}),
             },

@@ -215,6 +215,27 @@ describe('AiFacadeService — Ever AI', () => {
         });
     });
 
+    describe('a whole answer whose usage never came (the stream cut after it)', () => {
+        it('recorded with no estimate, the cost noted as unknown', async () => {
+            everAi.createChatCompletion.mockResolvedValue(
+                answer('openai/gpt-6-luna', {
+                    promptTokens: 0,
+                    completionTokens: 0,
+                    totalTokens: 0,
+                    costUnknown: true,
+                }),
+            );
+            const response = await service.createChatCompletion({ messages: MESSAGES }, USER);
+            expect(response.choices[0]?.message.content).toBe('from openai/gpt-6-luna');
+            expect(record).toHaveBeenCalledTimes(1);
+            expect(record.mock.calls[0]?.[0]).toMatchObject({
+                pluginId: 'ever-ai',
+                costCents: 0,
+                metadata: expect.objectContaining({ costUnknown: true }),
+            });
+        });
+    });
+
     describe('Ever AI withheld (not connected, or switched off)', () => {
         it('never the provider picked by default', async () => {
             setPluginListingGate('ever-ai', null);

@@ -172,6 +172,37 @@ describe('createEverAiFetch', () => {
 		expect(service.missed).toEqual([{ reason: 'refused', code: 'unsupported_by_model', ownKeys: true }]);
 	});
 
+	it('cut after its finish chunk, before the usage: the whole answer, its usage unknown', async () => {
+		const encoder = new TextEncoder();
+		const pieces = [
+			': keep-alive\n\n',
+			`data: ${JSON.stringify(chunk({ role: 'assistant', content: 'Paid ' }))}\n\n`,
+			`data: ${JSON.stringify(chunk({ content: 'for.' }, 'stop'))}\n\n`
+		];
+		let next = 0;
+		const body = new ReadableStream<Uint8Array>({
+			pull(controller) {
+				const piece = pieces[next++];
+				if (piece === undefined) controller.error(new TypeError('terminated'));
+				else controller.enqueue(encoder.encode(piece));
+			}
+		});
+		const service = fakeService(
+			() => new Response(body, { status: 200, headers: { 'content-type': 'text/event-stream' } })
+		);
+		const call = new EverAiCall();
+		const response = await createEverAiFetch({ service, call })(...post(REQUEST));
+		expect(response.status).toBe(200);
+		const answer = (await response.json()) as {
+			choices: Array<{ message: { content: string }; finish_reason: string }>;
+		};
+		expect(answer.choices[0]).toMatchObject({ message: { content: 'Paid for.' }, finish_reason: 'stop' });
+		expect(call.failed).toBeNull();
+		expect(call.usage).toBeNull();
+		expect(call.usageUnknown).toBe(true);
+		expect(service.missed).toEqual([]);
+	});
+
 	it('a 429 is remembered until its Retry-After: nothing is sent during the cool-down', async () => {
 		const service = fakeService(() => {
 			const answer = refusal(429, 'cooling_down');

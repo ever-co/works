@@ -291,4 +291,13 @@ describe('usageWithCredits', () => {
 		});
 		expect(usageWithCredits(undefined, null)).toEqual({});
 	});
+
+	it('the usage unknown (the stream ended before it): no cost, and said so', () => {
+		expect(usageWithCredits(undefined, null, true)).toEqual({
+			usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0, costUnknown: true }
+		});
+		expect(usageWithCredits({ promptTokens: 1, completionTokens: 2, totalTokens: 3 }, null, true)).toEqual({
+			usage: { promptTokens: 1, completionTokens: 2, totalTokens: 3, costUnknown: true }
+		});
+	});
 });
