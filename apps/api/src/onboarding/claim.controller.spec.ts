@@ -32,6 +32,61 @@ import type { GitFacadeService } from '@ever-works/agent/facades';
 import type { AuthService } from '../auth';
 
 const TOKEN = 'a'.repeat(64);
+const ORG = 'ever-works-cloud';
+const DATA_ID = '111111';
+const WEBSITE_ID = '222222';
+
+type Role = 'data' | 'work' | 'website';
+
+/**
+ * A Work as `WorkRepository.findById` hands it over: an entity with `getRepoOwner` /
+ * `getDataRepo` / `getWebsiteRepo`, resolving exactly as `Work.getRelatedRepository` does
+ * (the recorded role, else the `owner` column and the slug-derived default name).
+ *
+ * The default is a managed (Ever Works Git) Directory Work that recorded both
+ * repositories it made: its data repository `alice-awesome-go` (with GitHub's id, as
+ * `sourceRepository.repositoryId`) and its website repository `awesome-go-website`
+ * (`websiteRepositoryFullName` + `websiteRepositoryId`).
+ */
+function claimWork(over: Record<string, unknown> = {}): any {
+    const work: any = {
+        id: 'w-1',
+        name: 'Awesome Go',
+        userId: 'user-1',
+        gitProvider: 'github',
+        owner: ORG,
+        slug: 'awesome-go',
+        kind: 'directory',
+        storageProvider: 'ever-works-git',
+        websiteRepositoryFullName: `${ORG}/awesome-go-website`,
+        websiteRepositoryId: WEBSITE_ID,
+        sourceRepository: {
+            url: `https://github.com/${ORG}/alice-awesome-go`,
+            owner: ORG,
+            repo: 'alice-awesome-go',
+            type: 'data_repo',
+            importedAt: new Date('2026-12-03T00:00:00.000Z'),
+            repositoryId: DATA_ID,
+            relatedRepositories: {
+                data: { owner: ORG, repo: 'alice-awesome-go' },
+                work: { owner: ORG, repo: 'alice-awesome-go' },
+            },
+        },
+        ...over,
+    };
+    const related = (role: Role) => work.sourceRepository?.relatedRepositories?.[role];
+    work.getRepoOwner = (role: Role = 'data') => related(role)?.owner || work.owner || '';
+    work.getDataRepo = () => related('data')?.repo || `${work.slug}-data`;
+    work.getWebsiteRepo = () => related('website')?.repo || `${work.slug}-website`;
+    work.getMainRepo = () => related('work')?.repo || work.slug;
+    return work;
+}
+
+/** GitHub as it stands: each repository of the default Work answers the id recorded for it. */
+const GITHUB: Record<string, { id: string; fullName: string }> = {
+    [`${ORG}/alice-awesome-go`]: { id: DATA_ID, fullName: `${ORG}/alice-awesome-go` },
+    [`${ORG}/awesome-go-website`]: { id: WEBSITE_ID, fullName: `${ORG}/awesome-go-website` },
+};
 
 function makeInvitation(over: Record<string, unknown> = {}): any {
     return {
@@ -56,11 +111,11 @@ describe('ClaimController', () => {
         tryAccept: jest.Mock;
         setTransferState: jest.Mock;
     };
-    let workRepo: { findById: jest.Mock };
+    let workRepo: { findById: jest.Mock; findOtherWorksResolvingToRepository: jest.Mock };
     let memberRepo: { findMember: jest.Mock; addMember: jest.Mock };
     let authAccountRepo: { findProviderAccountsByUserId: jest.Mock };
     let authService: { getUser: jest.Mock };
-    let gitFacade: { transferRepository: jest.Mock };
+    let gitFacade: { transferRepository: jest.Mock; getRepositoryIdentity: jest.Mock };
     let controller: ClaimController;
 
     beforeEach(() => {
@@ -70,14 +125,8 @@ describe('ClaimController', () => {
             setTransferState: jest.fn().mockResolvedValue(undefined),
         };
         workRepo = {
-            findById: jest.fn().mockResolvedValue({
-                id: 'w-1',
-                name: 'Awesome Go',
-                userId: 'user-1',
-                gitProvider: 'github',
-                owner: 'ever-works',
-                slug: 'awesome-go',
-            }),
+            findById: jest.fn().mockResolvedValue(claimWork()),
+            findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue([]),
         };
         memberRepo = {
             findMember: jest.fn().mockResolvedValue(null),
@@ -90,6 +139,9 @@ describe('ClaimController', () => {
                 status: 'pending_recipient_acceptance',
                 providerAcceptanceUrl: 'https://github.com/avelino',
             }),
+            getRepositoryIdentity: jest.fn(
+                async (owner: string, repo: string) => GITHUB[`${owner}/${repo}`] ?? null,
+            ),
         };
 
         controller = new ClaimController(
@@ -199,7 +251,7 @@ describe('ClaimController', () => {
             );
         });
 
-        it('accepts, calls gitFacade for each repo, returns acceptance URL', async () => {
+        it('accepts, transfers each repository the Work recorded making (by its recorded name), returns acceptance URL', async () => {
             authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([
                 { providerId: 'github', username: 'avelino' },
             ]);
@@ -210,14 +262,14 @@ describe('ClaimController', () => {
             expect(gitFacade.transferRepository).toHaveBeenCalledTimes(2);
             expect(gitFacade.transferRepository).toHaveBeenNthCalledWith(
                 1,
-                'ever-works',
-                'awesome-go-data',
+                ORG,
+                'alice-awesome-go',
                 { newOwner: 'avelino' },
                 { providerId: 'github', userId: 'user-1' },
             );
             expect(gitFacade.transferRepository).toHaveBeenNthCalledWith(
                 2,
-                'ever-works',
+                ORG,
                 'awesome-go-website',
                 { newOwner: 'avelino' },
                 { providerId: 'github', userId: 'user-1' },
@@ -228,10 +280,12 @@ describe('ClaimController', () => {
                     status: 'pending_recipient_acceptance',
                     repoTransfers: expect.arrayContaining([
                         expect.objectContaining({
-                            repo: 'awesome-go-data',
+                            owner: ORG,
+                            repo: 'alice-awesome-go',
                             status: 'pending_recipient_acceptance',
                         }),
                         expect.objectContaining({
+                            owner: ORG,
                             repo: 'awesome-go-website',
                             status: 'pending_recipient_acceptance',
                         }),
@@ -245,6 +299,10 @@ describe('ClaimController', () => {
                 role: 'owner-claim',
                 transferStatus: 'pending_recipient_acceptance',
                 providerAcceptanceUrl: 'https://github.com/avelino',
+                repoTransfers: [
+                    expect.objectContaining({ owner: ORG, repo: 'alice-awesome-go' }),
+                    expect.objectContaining({ owner: ORG, repo: 'awesome-go-website' }),
+                ],
             });
         });
 
@@ -271,11 +329,21 @@ describe('ClaimController', () => {
                 expect.objectContaining({
                     status: 'failed',
                     repoTransfers: [
-                        expect.objectContaining({ repo: 'awesome-go-data', status: 'failed' }),
+                        expect.objectContaining({
+                            repo: 'alice-awesome-go',
+                            status: 'failed',
+                            error: 'Not Found',
+                        }),
                         expect.objectContaining({ repo: 'awesome-go-website', status: 'failed' }),
                     ],
                 }),
             );
+            // The provider's error text stays in the stored state; the claimant's response
+            // lists the repository and its status only.
+            expect(result.repoTransfers).toEqual([
+                { owner: ORG, repo: 'alice-awesome-go', status: 'failed' },
+                { owner: ORG, repo: 'awesome-go-website', status: 'failed' },
+            ]);
         });
 
         it('falls back to pending without repoTransfers when work.owner is missing (operator-assisted)', async () => {
@@ -297,14 +365,7 @@ describe('ClaimController', () => {
         });
 
         it('treats GitFacadeError (e.g., plugin lacks transferRepository) as failure but still records claim', async () => {
-            workRepo.findById.mockResolvedValue({
-                id: 'w-1',
-                name: 'X',
-                userId: 'user-1',
-                gitProvider: 'gitlab',
-                slug: 'awesome-go',
-                owner: 'ever-works',
-            });
+            workRepo.findById.mockResolvedValue(claimWork({ name: 'X', gitProvider: 'gitlab' }));
             authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([
                 { providerId: 'gitlab', username: 'avelino' },
             ]);
@@ -375,6 +436,200 @@ describe('ClaimController', () => {
                 BadRequestException,
             );
             expect(invitations.setTransferState).not.toHaveBeenCalled();
+        });
+    });
+
+    /**
+     * The claim hands repositories to the claimant for good, with the Work owner's credential.
+     * A website repository name is derived from the slug (`<slug>-website`), a slug is unique
+     * per account only, and a managed Work's repositories share one GitHub org with every
+     * other account's: a derived name can be ANOTHER Work's repository. So the claim transfers
+     * only what this Work provably made, by the name it recorded, and keeps everything else
+     * where it is — saying so, without failing the claim.
+     */
+    describe('accept — owner-claim transfers only repositories provably this Work’s', () => {
+        beforeEach(() => {
+            invitations.findConsumable.mockResolvedValue(
+                makeInvitation({
+                    role: 'owner-claim',
+                    metadata: { expectedProviderUsername: 'avelino' },
+                }),
+            );
+            authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([
+                { providerId: 'github', username: 'avelino' },
+            ]);
+        });
+
+        const transferred = () =>
+            gitFacade.transferRepository.mock.calls.map(([owner, repo]) => `${owner}/${repo}`);
+
+        it('never transfers a derived <slug>-data / <slug>-website: the recorded names, after GitHub answers the recorded ids', async () => {
+            await controller.accept(auth, { token: TOKEN });
+
+            expect(transferred()).toEqual([`${ORG}/alice-awesome-go`, `${ORG}/awesome-go-website`]);
+            expect(transferred()).not.toContain(`${ORG}/awesome-go-data`);
+            // Read with the credential the transfer uses (the Work owner's), never another.
+            expect(gitFacade.getRepositoryIdentity).toHaveBeenCalledWith(ORG, 'alice-awesome-go', {
+                providerId: 'github',
+                userId: 'user-1',
+            });
+            expect(workRepo.findOtherWorksResolvingToRepository).toHaveBeenCalledWith(
+                ORG,
+                'awesome-go-website',
+                'w-1',
+            );
+        });
+
+        it('keeps a <slug>-website this Work has no record of making (another account’s Work may use it), and says so', async () => {
+            workRepo.findById.mockResolvedValue(
+                claimWork({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
+            );
+            const warn = jest.spyOn((controller as any).logger, 'warn').mockImplementation();
+
+            const result = await controller.accept(auth, { token: TOKEN });
+
+            expect(transferred()).toEqual([`${ORG}/alice-awesome-go`]);
+            expect(result.transferStatus).toBe('pending_recipient_acceptance');
+            expect(result.repoTransfers).toEqual([
+                expect.objectContaining({
+                    repo: 'alice-awesome-go',
+                    status: 'pending_recipient_acceptance',
+                }),
+                expect.objectContaining({
+                    owner: ORG,
+                    repo: 'awesome-go-website',
+                    status: 'kept',
+                    reason: 'nothing records this Work creating it, so it may not be this Work’s repository',
+                }),
+            ]);
+            expect(invitations.setTransferState).toHaveBeenCalledWith(
+                'inv-1',
+                expect.objectContaining({
+                    repoTransfers: expect.arrayContaining([
+                        expect.objectContaining({ repo: 'awesome-go-website', status: 'kept' }),
+                    ]),
+                }),
+            );
+            expect(warn).toHaveBeenCalledTimes(1);
+            expect(warn.mock.calls[0][0]).toContain(`kept ${ORG}/awesome-go-website`);
+            expect(warn.mock.calls[0][0]).toContain('no record of creating it');
+        });
+
+        it('keeps a repository another Work of this database names', async () => {
+            workRepo.findOtherWorksResolvingToRepository.mockImplementation(
+                async (_owner: string, repo: string) =>
+                    repo === 'awesome-go-website' ? ['w-2'] : [],
+            );
+
+            const result = await controller.accept(auth, { token: TOKEN });
+
+            expect(transferred()).toEqual([`${ORG}/alice-awesome-go`]);
+            expect(result.repoTransfers).toContainEqual(
+                expect.objectContaining({
+                    repo: 'awesome-go-website',
+                    status: 'kept',
+                    reason: 'another Work uses it',
+                }),
+            );
+        });
+
+        it('keeps a repository GitHub answers with ANOTHER id under that name (replaced, renamed or transferred)', async () => {
+            gitFacade.getRepositoryIdentity.mockImplementation(
+                async (owner: string, repo: string) =>
+                    repo === 'alice-awesome-go'
+                        ? { id: '999', fullName: 'someone-else/their-private-repo' }
+                        : (GITHUB[`${owner}/${repo}`] ?? null),
+            );
+            const warn = jest.spyOn((controller as any).logger, 'warn').mockImplementation();
+
+            const result = await controller.accept(auth, { token: TOKEN });
+
+            expect(transferred()).toEqual([`${ORG}/awesome-go-website`]);
+            expect(result.repoTransfers).toContainEqual(
+                expect.objectContaining({
+                    repo: 'alice-awesome-go',
+                    status: 'kept',
+                    reason: 'it is no longer the repository this Work created (renamed, transferred or replaced)',
+                }),
+            );
+            // The detail names the repository GitHub answered instead — another account's — so
+            // it goes to the server log, never to the claimant's response or the stored state.
+            expect(warn.mock.calls[0][0]).toContain('someone-else/their-private-repo (id 999)');
+            expect(JSON.stringify(result)).not.toContain('their-private-repo');
+            expect(JSON.stringify(invitations.setTransferState.mock.calls)).not.toContain(
+                'their-private-repo',
+            );
+        });
+
+        it('keeps the data repository of a Work the platform did not create it for (a linked repository)', async () => {
+            workRepo.findById.mockResolvedValue(
+                claimWork({
+                    owner: 'acme',
+                    storageProvider: 'github',
+                    websiteRepositoryFullName: null,
+                    websiteRepositoryId: null,
+                    sourceRepository: {
+                        url: 'https://github.com/acme/catalog',
+                        owner: 'acme',
+                        repo: 'catalog',
+                        type: 'link_existing',
+                        importedAt: new Date('2026-12-03T00:00:00.000Z'),
+                        repositoryId: '333',
+                        relatedRepositories: { data: { owner: 'acme', repo: 'catalog' } },
+                    },
+                }),
+            );
+
+            const result = await controller.accept(auth, { token: TOKEN });
+
+            expect(gitFacade.transferRepository).not.toHaveBeenCalled();
+            expect(transferred()).not.toContain('acme/awesome-go-data');
+            expect(result.repoTransfers).toEqual([
+                expect.objectContaining({ owner: 'acme', repo: 'catalog', status: 'kept' }),
+                expect.objectContaining({
+                    owner: 'acme',
+                    repo: 'awesome-go-website',
+                    status: 'kept',
+                }),
+            ]);
+        });
+
+        it('with nothing provable, transfers nothing and reports failed — but the claim itself is still accepted', async () => {
+            workRepo.findById.mockResolvedValue(
+                claimWork({
+                    websiteRepositoryFullName: null,
+                    websiteRepositoryId: null,
+                    sourceRepository: undefined,
+                }),
+            );
+
+            const result = await controller.accept(auth, { token: TOKEN });
+
+            expect(invitations.tryAccept).toHaveBeenCalledWith('inv-1', 'user-2');
+            expect(gitFacade.transferRepository).not.toHaveBeenCalled();
+            expect(result.transferStatus).toBe('failed');
+            expect(result.repoTransfers?.every((record) => record.status === 'kept')).toBe(true);
+            expect(invitations.setTransferState).toHaveBeenCalledWith(
+                'inv-1',
+                expect.objectContaining({ status: 'failed' }),
+            );
+        });
+
+        it('a GitHub read that fails keeps that repository and never fails the claim', async () => {
+            gitFacade.getRepositoryIdentity.mockRejectedValue(
+                Object.assign(new Error('API rate limit exceeded'), { status: 403 }),
+            );
+
+            const result = await controller.accept(auth, { token: TOKEN });
+
+            expect(gitFacade.transferRepository).not.toHaveBeenCalled();
+            expect(result.transferStatus).toBe('failed');
+            expect(result.repoTransfers).toContainEqual(
+                expect.objectContaining({
+                    status: 'kept',
+                    reason: 'it could not be checked right now',
+                }),
+            );
         });
     });
 });

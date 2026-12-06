@@ -50,6 +50,23 @@ export type {
     StateMarkerPayload,
 } from '../services/state-marker.service';
 
+/**
+ * Which repositories an accepted owner-claim may hand to the claimant (`apps/api` claim
+ * controller): only the ones this Work provably made, by the names it recorded.
+ */
+export {
+    CLAIM_KEPT_REPOSITORY_REASONS,
+    planClaimRepositoryTransfers,
+} from '../works/claim-repository-transfer';
+export type {
+    ClaimRepositoryKeepCode,
+    ClaimRepositoryRole,
+    ClaimRepositoryTransferPlan,
+    ClaimRepositoryTransferReads,
+    ClaimTransferSource,
+    ClaimTransferWork,
+} from '../works/claim-repository-transfer';
+
 export { OnboardingRequestRepository } from '../database/repositories/onboarding-request.repository';
 export { WebhookSubscriptionRepository } from '../database/repositories/webhook-subscription.repository';
 

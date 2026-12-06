@@ -6,6 +6,7 @@ import {
     Get,
     HttpCode,
     HttpStatus,
+    Logger,
     Post,
     Query,
     UseGuards,
@@ -21,11 +22,16 @@ import {
 import {
     INVITATION_ROLE_OWNER_CLAIM,
     RepoTransferRecord,
+    Work,
     WorkInvitation,
     WorkInvitationTransferState,
     WorkMemberRole,
 } from '@ever-works/agent/entities';
 import { GitFacadeService } from '@ever-works/agent/facades';
+import {
+    CLAIM_KEPT_REPOSITORY_REASONS,
+    planClaimRepositoryTransfers,
+} from '@ever-works/agent/onboarding';
 import { Public } from '../auth/decorators/public.decorator';
 import { AuthService, AuthSessionGuard, CurrentUser } from '../auth';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
@@ -34,6 +40,8 @@ import { ClaimAcceptDto, ClaimAcceptResponseDto, ClaimPreviewResponseDto } from 
 @ApiTags('Claim')
 @Controller('api/claim')
 export class ClaimController {
+    private readonly logger = new Logger(ClaimController.name);
+
     constructor(
         private readonly invitations: WorkInvitationService,
         private readonly workRepository: WorkRepository,
@@ -158,7 +166,7 @@ export class ClaimController {
 
         const matches = await this.userMatchesProviderLogin(
             claimantUserId,
-            (work as { gitProvider?: string }).gitProvider ?? null,
+            work.gitProvider ?? null,
             expectedUsername,
         );
         if (!matches) {
@@ -170,10 +178,7 @@ export class ClaimController {
             throw new BadRequestException('invitation_state_changed');
         }
 
-        const transferState = await this.attemptRepoTransfers(
-            work as { owner?: string; slug: string; userId: string; gitProvider?: string },
-            expectedUsername,
-        );
+        const transferState = await this.attemptRepoTransfers(work, expectedUsername);
         await this.invitations.setTransferState(invitation.id, transferState);
 
         const acceptanceUrl = transferState.repoTransfers?.find(
@@ -189,38 +194,75 @@ export class ClaimController {
         if (acceptanceUrl) {
             response.providerAcceptanceUrl = acceptanceUrl;
         }
+        if (transferState.repoTransfers?.length) {
+            // The provider's error text of a failed transfer stays in the stored state (for
+            // the inviter); the claimant gets each repository and its status.
+            response.repoTransfers = transferState.repoTransfers.map(
+                ({ error: _error, ...record }) => record,
+            );
+        }
         return response;
     }
 
+    /**
+     * Hand the claimant only the repositories this Work provably made, by the names it
+     * recorded (`planClaimRepositoryTransfers`): a derived `<slug>-data` / `<slug>-website`
+     * can be another Work's repository, and a transfer is for good. Every other repository
+     * is kept where it is: one log line with the detailed reason, and a `kept` record with a
+     * coarse one (the response goes to the claimant, and the detail can name another
+     * account's repository). The claim itself is already accepted and stays so.
+     *
+     * Both the reads and the transfers use the Work owner's own credential (no `workId`, so
+     * never the platform token): the same account that issued the claim.
+     */
     private async attemptRepoTransfers(
-        work: { owner?: string; slug: string; userId: string; gitProvider?: string },
+        work: Work,
         newOwner: string,
     ): Promise<WorkInvitationTransferState> {
-        const owner = work.owner;
-        const repoNames = [`${work.slug}-data`, `${work.slug}-website`];
-        const providerId = work.gitProvider ?? 'github';
-
-        if (!owner) {
+        if (!work.owner) {
             return { status: 'pending_recipient_acceptance' };
         }
 
-        const repoTransfers: RepoTransferRecord[] = [];
+        const providerId = work.gitProvider ?? 'github';
+        const credential = { providerId, userId: work.userId };
+        const plans = await planClaimRepositoryTransfers(work, {
+            otherWorksNaming: (owner, repo) =>
+                this.workRepository.findOtherWorksResolvingToRepository(owner, repo, work.id),
+            identity: (owner, repo) =>
+                this.gitFacade.getRepositoryIdentity(owner, repo, credential),
+        });
 
-        for (const repo of repoNames) {
+        const repoTransfers: RepoTransferRecord[] = [];
+        for (const plan of plans) {
+            const { owner, repo } = plan;
+            if (!plan.transfer) {
+                this.logger.warn(
+                    `Owner-claim of Work ${work.id}: kept ${plan.fullName} (${plan.role} repository), not transferred: ${plan.reason}`,
+                );
+                repoTransfers.push({
+                    owner,
+                    repo,
+                    status: 'kept',
+                    reason: CLAIM_KEPT_REPOSITORY_REASONS[plan.code],
+                });
+                continue;
+            }
             try {
                 const result = await this.gitFacade.transferRepository(
                     owner,
                     repo,
                     { newOwner },
-                    { providerId, userId: work.userId },
+                    credential,
                 );
                 repoTransfers.push({
+                    owner,
                     repo,
                     status: result.status,
                     providerAcceptanceUrl: result.providerAcceptanceUrl,
                 });
             } catch (err) {
                 repoTransfers.push({
+                    owner,
                     repo,
                     status: 'failed',
                     error:
@@ -231,16 +273,7 @@ export class ClaimController {
             }
         }
 
-        if (repoTransfers.length === 0) {
-            return { status: 'pending_recipient_acceptance' };
-        }
-        if (repoTransfers.every((r) => r.status === 'failed')) {
-            return { status: 'failed', repoTransfers };
-        }
-        if (repoTransfers.every((r) => r.status === 'completed')) {
-            return { status: 'completed', repoTransfers };
-        }
-        return { status: 'pending_recipient_acceptance', repoTransfers };
+        return { status: transferStatusOf(repoTransfers), repoTransfers };
     }
 
     private async userMatchesProviderLogin(
@@ -258,4 +291,24 @@ export class ClaimController {
         }
         return false;
     }
+}
+
+/**
+ * The claim's overall transfer status, from the transfers it asked for. A `kept` repository
+ * was never asked for, so it does not count — except that a claim which asked for none at all
+ * (every repository kept) reports `failed`: nothing was handed over. A Work whose kind has no
+ * repository at all has nothing to hand over: `not_required`.
+ */
+function transferStatusOf(records: RepoTransferRecord[]): WorkInvitationTransferState['status'] {
+    if (records.length === 0) {
+        return 'not_required';
+    }
+    const requested = records.filter((record) => record.status !== 'kept');
+    if (requested.length === 0 || requested.every((record) => record.status === 'failed')) {
+        return 'failed';
+    }
+    if (requested.every((record) => record.status === 'completed')) {
+        return 'completed';
+    }
+    return 'pending_recipient_acceptance';
 }
