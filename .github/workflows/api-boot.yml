@@ -330,6 +330,9 @@ jobs:
           (cd packages/agent && npx jest --ci --maxWorkers=2 src/facades/__tests__/ai.facade src/plugins/services/__tests__/ src/plugins/__tests__/plugin-context-factory src/plugins/__tests__/plugin-operations src/subscriptions/credits/ src/usage/)
           echo "::endgroup::"
           echo "::group::web: type-check, the Settings card (Vitest)"
+          # The API's build above leaves out the web's own workspace dependencies
+          # (`@ever-works/app-launcher` resolves to its dist): build them first.
+          pnpm turbo run build --filter='ever-works-web^...'
           (cd apps/web && npx tsc --noEmit && npx vitest run src/components/settings/EverPlatformLicenceCard)
           echo "::endgroup::"
           echo "::group::ESLint and Prettier: every file this change touches"
