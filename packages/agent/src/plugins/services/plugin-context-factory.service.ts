@@ -499,8 +499,7 @@ export class PluginContextFactoryService {
             if (resolvedKeys) return resolvedKeys;
             const keys = this.resolveAllowedEnvKeys(pluginId);
             const plugin = this.registry.get(pluginId)?.plugin as
-                | { __isMaterialized?: unknown }
-                | undefined;
+                { __isMaterialized?: unknown } | undefined;
             if (plugin?.__isMaterialized !== false) resolvedKeys = keys;
             return keys;
         };
