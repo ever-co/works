@@ -31,6 +31,7 @@ import {
     isEverAiFailedError,
     isEverAiUnavailableError,
     substituteVariables,
+    type EverAiFailedError,
     type EverAiUnavailableError,
     type TokenUsage,
 } from '@ever-works/plugin';
@@ -47,6 +48,7 @@ import { WorkPluginRepository } from '../plugins/repositories/work-plugin.reposi
 import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
+import { UsageOutcome } from '@src/entities/_types';
 import { BaseFacadeService, FacadeError } from './base.facade';
 import { fetchModelCatalog, matchModelCatalogEntry } from './model-catalog';
 import type { ModelCatalogEntry } from './model-catalog';
@@ -82,6 +84,16 @@ import {
 export function statedCostCents(usage: TokenUsage | undefined): number | undefined {
     const cents = usage?.costCents;
     return typeof cents === 'number' && Number.isFinite(cents) && cents >= 0 ? cents : undefined;
+}
+
+/**
+ * The AI provider (a plugin id) that answers a call Ever AI does not serve,
+ * set on the API (`EVER_AI_FALLBACK_PROVIDER`). Unset, or not enabled for the
+ * user or Work, the order in {@link AiFacadeService} `everAiFallback` applies.
+ */
+export function everAiFallbackProvider(): string | undefined {
+    const value = process.env.EVER_AI_FALLBACK_PROVIDER?.trim();
+    return value ? value : undefined;
 }
 
 /** A chat call's options for the provider that answers instead of Ever AI: its own model, not Ever AI's. */
@@ -524,6 +536,7 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                     providerOverride: fallback,
                 });
             }
+            await this.recordEverAiDebit(plugin, facadeOptions, error, 'askJson', attemptedModel);
             await this.reportModelAccountFailure(account, error);
             throw demo ? this.demoUpstreamError(error, attemptedModel) : error;
         }
@@ -794,6 +807,13 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                     providerOverride: fallback,
                 });
             }
+            await this.recordEverAiDebit(
+                plugin,
+                facadeOptions,
+                error,
+                'createChatCompletion',
+                effectiveModel,
+            );
             await this.reportModelAccountFailure(account, error);
             throw demo ? this.demoUpstreamError(error, effectiveModel) : error;
         }
@@ -908,6 +928,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         // The usage of the whole answer, when the provider reports it on a last chunk of its own.
         let streamedUsage: TokenUsage | undefined;
         let everAiRefusal: EverAiUnavailableError | null = null;
+        // A call Ever AI failed after Ever Platform debited it: recorded with the stream's row.
+        let everAiFailed: EverAiFailedError | null = null;
         const startedAt = Date.now();
 
         try {
@@ -934,10 +956,20 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 // Nothing reached the caller yet: the installation's own provider answers instead.
                 everAiRefusal = error;
             } else {
+                if (isEverAiPluginId(plugin.id) && isEverAiFailedError(error)) everAiFailed = error;
                 await this.reportModelAccountFailure(account, error);
                 throw demo ? this.demoUpstreamError(error, effectiveModel) : error;
             }
         } finally {
+            if (chunkCount === 0 && everAiFailed) {
+                await this.recordEverAiDebit(
+                    plugin,
+                    facadeOptions,
+                    everAiFailed,
+                    'createStreamingChatCompletion',
+                    streamedModel,
+                );
+            }
             if (chunkCount > 0) {
                 // Awaited, so what answered is on the Run before the stream
                 // completes (recordModelAnswer never throws).
@@ -965,13 +997,22 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                         capability: PluginUsageCapability.AI,
                         units: chunkCount,
                         // A cost the provider stated for the stream (Ever AI: the credits
-                        // Ever Platform debited); otherwise none is known.
-                        costCents: statedCostCents(streamedUsage) ?? 0,
+                        // Ever Platform debited, also for a call that failed); otherwise none is known.
+                        costCents: statedCostCents(streamedUsage) ?? everAiFailed?.credits ?? 0,
+                        ...(everAiFailed ? { outcome: UsageOutcome.FAILED } : {}),
                         modelId: streamedModel,
                         metadata: {
                             operation: 'createStreamingChatCompletion',
                             chunkCount,
                             contentChars,
+                            ...(everAiFailed
+                                ? {
+                                      everAiFailed: everAiFailed.failure ?? 'failed',
+                                      ...(everAiFailed.credits === undefined
+                                          ? { costUnknown: true }
+                                          : {}),
+                                  }
+                                : {}),
                             ...(streamedUsage
                                 ? {
                                       promptTokens: streamedUsage.promptTokens,
@@ -1006,10 +1047,55 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
     }
 
     /**
-     * The provider that answers a call Ever AI could not serve: the first
-     * enabled AI provider other than Ever AI, so the installation's own keys.
+     * A call Ever AI failed after Ever Platform started it and debits it
+     * (`EverAiFailedError`): a usage row of its own, its cost the credits
+     * debited (`error.credits`; unknown when Ever Platform did not say, then
+     * `metadata.costUnknown`), outcome `failed`. Paid by Ever Platform like
+     * every Ever AI row, so the installation's credits are never touched.
+     * Never throws.
+     */
+    private async recordEverAiDebit(
+        plugin: IAiProviderPlugin,
+        facadeOptions: FacadeOptions,
+        error: unknown,
+        operation: string,
+        modelId: string | undefined,
+    ): Promise<void> {
+        if (!isEverAiPluginId(plugin.id) || !isEverAiFailedError(error)) return;
+        await this.pluginUsageService
+            ?.record({
+                workId: facadeOptions.workId,
+                userId: facadeOptions.userId,
+                agentId: facadeOptions.agentId,
+                taskId: facadeOptions.taskId,
+                runId: facadeOptions.runId,
+                missionId: facadeOptions.missionId,
+                pluginId: plugin.id,
+                capability: PluginUsageCapability.AI,
+                units: 0,
+                costCents: error.credits ?? 0,
+                modelId: modelId ?? null,
+                outcome: UsageOutcome.FAILED,
+                metadata: {
+                    operation,
+                    everAiFailed: error.failure ?? 'failed',
+                    ...(error.credits === undefined ? { costUnknown: true } : {}),
+                },
+            })
+            .catch(() => undefined);
+    }
+
+    /**
+     * The provider that answers a call Ever AI could not serve, so the
+     * installation's own keys, chosen in this order among the enabled AI
+     * providers other than Ever AI:
+     * 1. the one `EVER_AI_FALLBACK_PROVIDER` names (a plugin id, set on the API);
+     * 2. the Work's active AI provider;
+     * 3. the one marked default for AI (`defaultForCapabilities`);
+     * 4. the first by plugin id (alphabetical), never the registry's order.
      * Ever AI never blocks the software: only with no other provider enabled
-     * does the call fail, and the error says why Ever AI was not used.
+     * does the call fail, and the error says why Ever AI was not used. Each
+     * request answered this way is logged with the provider and why.
      */
     private async everAiFallback(
         facadeOptions: FacadeOptions,
@@ -1023,8 +1109,9 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             facadeOptions.workId as string,
             facadeOptions.userId as string,
         );
-        const fallback = enabled.find((registered) => !isEverAiPluginId(registered.plugin.id));
-        if (!fallback) {
+        const others = enabled.filter((registered) => !isEverAiPluginId(registered.plugin.id));
+        const chosen = await this.everAiFallbackChoice(others, facadeOptions.workId);
+        if (!chosen) {
             throw new AiFacadeError(
                 `${why} No other AI provider is enabled to answer instead.`,
                 'everAiFallback',
@@ -1032,10 +1119,33 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 refusal instanceof Error ? refusal : undefined,
             );
         }
+        const fallback = chosen.registered.plugin.id;
         this.logger.log(
-            `Ever AI not used (${refusal.reason}): ${fallback.plugin.id} answers this request`,
+            `Ever AI not used (${refusal.reason}): ${fallback} answers this request (${chosen.why})`,
         );
-        return fallback.plugin.id;
+        return fallback;
+    }
+
+    /** The order of {@link everAiFallback}: which provider answers, and why that one. */
+    private async everAiFallbackChoice(
+        others: RegisteredPlugin[],
+        workId: string | undefined,
+    ): Promise<{ registered: RegisteredPlugin; why: string } | null> {
+        if (others.length === 0) return null;
+        const byId = (id: string | undefined) =>
+            id ? others.find((registered) => registered.plugin.id === id) : undefined;
+        const named = byId(everAiFallbackProvider());
+        if (named) return { registered: named, why: 'EVER_AI_FALLBACK_PROVIDER' };
+        if (workId) {
+            const active = byId((await this.findActivePluginForWork(workId))?.plugin.id);
+            if (active) return { registered: active, why: "the Work's AI provider" };
+        }
+        const marked = others.find((registered) =>
+            registered.manifest.defaultForCapabilities?.includes(this.CAPABILITY),
+        );
+        if (marked) return { registered: marked, why: 'the default AI provider' };
+        const [first] = [...others].sort((a, b) => a.plugin.id.localeCompare(b.plugin.id));
+        return first ? { registered: first, why: 'the first by id' } : null;
     }
 
     /**

@@ -68,8 +68,13 @@ A call Ever Platform had started and debits is never answered by the own keys as
 `502` or `504`, or an error in the stream, with `error.credits`, or a stream cut before its end. A stream error that
 debits nothing (`unsupported_by_model`, no `error.credits`) is a refusal: before the answer starts (a first chunk with
 only the role is held back) the own keys answer it; after part of the answer it fails, noted as not debited. The
-plugin throws `EverAiFailedError` instead, which the facade does not fall back on. The host is told of every request
-Ever AI did not answer, and Settings → Ever Platform shows the last one.
+plugin throws `EverAiFailedError` instead, which the facade does not fall back on (nor escalate to a bigger model) and
+records as a usage row of its own: the credits debited (`error.credits`, else the cost noted as unknown), outcome
+`failed`. The host is told of every request Ever AI did not answer, and Settings → Ever Platform shows the last one.
+
+The own provider that answers instead is chosen in an explicit order, never the registry's: the one
+`EVER_AI_FALLBACK_PROVIDER` names (a plugin id, set on the API), else the Work's active AI provider, else the one marked
+default for AI, else the first by plugin id; each only when it is enabled for the user or Work.
 
 "For a while" is set by the API (`EVER_AI_REMEMBER_MS` in `apps/api/src/ever-connect/ever-ai/ever-ai.service.ts`):
 the next requests go straight to the own keys until it ends or the connection changes.

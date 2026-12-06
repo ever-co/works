@@ -15,12 +15,13 @@ import {
 } from '../../plugins/services/plugin-registry.service';
 import { setPluginListingGate } from '../../plugins/services/plugin-listing-gates';
 import { PluginSettingsService } from '../../plugins/services/plugin-settings.service';
+import { WorkPluginRepository } from '../../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../../usage/plugin-usage.service';
 
 /**
  * Ever AI in the AI facade: it never blocks the software. A call Ever AI
  * refuses (`EverAiUnavailableError`) is answered by the installation's own
- * provider, the first other enabled one; the credits Ever Platform debited
+ * provider, chosen in an explicit order; the credits Ever Platform debited
  * are recorded as the call's cost, never estimated from a price list; and Ever
  * AI is never the default provider while its listing gate withholds it.
  */
@@ -112,6 +113,8 @@ describe('AiFacadeService — Ever AI', () => {
     let record: jest.Mock;
     let plugins: RegisteredPlugin[];
     let settings: Record<string, unknown>;
+    /** The Work's active AI provider (a plugin id), as the Work's plugin settings say. */
+    let activeForWork: string | null;
 
     beforeEach(async () => {
         everAi = provider('ever-ai', 'openai/gpt-6-luna');
@@ -120,6 +123,7 @@ describe('AiFacadeService — Ever AI', () => {
         plugins = [registered(everAi), registered(own)];
         record = jest.fn().mockResolvedValue(null);
         settings = {};
+        activeForWork = null;
         const module: TestingModule = await Test.createTestingModule({
             providers: [
                 AiFacadeService,
@@ -136,6 +140,14 @@ describe('AiFacadeService — Ever AI', () => {
                     useValue: { getSettings: jest.fn(async () => settings) },
                 },
                 { provide: PluginUsageService, useValue: { record } },
+                {
+                    provide: WorkPluginRepository,
+                    useValue: {
+                        findActiveByCapability: jest.fn(async () =>
+                            activeForWork ? { pluginId: activeForWork } : null,
+                        ),
+                    },
+                },
             ],
         }).compile();
         service = module.get(AiFacadeService);
@@ -145,6 +157,7 @@ describe('AiFacadeService — Ever AI', () => {
 
     afterEach(() => {
         setPluginListingGate('ever-ai', null);
+        delete process.env.EVER_AI_FALLBACK_PROVIDER;
     });
 
     describe('createChatCompletion', () => {
@@ -211,6 +224,157 @@ describe('AiFacadeService — Ever AI', () => {
                 pluginId: 'ever-ai',
                 costCents: 7,
                 units: 15,
+            });
+        });
+    });
+
+    describe('the provider that answers instead: an explicit order, never the registry order', () => {
+        // Pinned to Ever AI, so the order below is the fallback's, not the first pick's.
+        const PINNED = { ...USER, providerOverride: 'ever-ai' };
+        let other: jest.Mocked<IAiProviderPlugin>;
+
+        beforeEach(() => {
+            other = provider('anthropic', 'claude-own');
+            // Registry order: openai before anthropic.
+            plugins = [registered(everAi), registered(own), registered(other)];
+            everAi.createChatCompletion.mockRejectedValue(refused('credits_exhausted'));
+        });
+
+        it('nothing set: the first by plugin id', async () => {
+            const response = await service.createChatCompletion({ messages: MESSAGES }, PINNED);
+            expect(response.model).toBe('claude-own');
+            expect(own.createChatCompletion).not.toHaveBeenCalled();
+        });
+
+        it('EVER_AI_FALLBACK_PROVIDER names it', async () => {
+            process.env.EVER_AI_FALLBACK_PROVIDER = 'openai';
+            activeForWork = 'anthropic';
+            const response = await service.createChatCompletion({ messages: MESSAGES }, PINNED);
+            expect(response.model).toBe('gpt-own');
+        });
+
+        it('EVER_AI_FALLBACK_PROVIDER names one not enabled, or Ever AI: the order goes on', async () => {
+            process.env.EVER_AI_FALLBACK_PROVIDER = 'mistral';
+            expect((await service.createChatCompletion({ messages: MESSAGES }, PINNED)).model).toBe(
+                'claude-own',
+            );
+            process.env.EVER_AI_FALLBACK_PROVIDER = 'ever-ai';
+            expect((await service.createChatCompletion({ messages: MESSAGES }, PINNED)).model).toBe(
+                'claude-own',
+            );
+        });
+
+        it("the Work's active AI provider", async () => {
+            activeForWork = 'openai';
+            const response = await service.createChatCompletion({ messages: MESSAGES }, PINNED);
+            expect(response.model).toBe('gpt-own');
+        });
+
+        it('the one marked default for AI', async () => {
+            const marked = registered(own);
+            plugins = [
+                registered(everAi),
+                {
+                    ...marked,
+                    manifest: { ...marked.manifest, defaultForCapabilities: ['ai-provider'] },
+                },
+                registered(other),
+            ];
+            const response = await service.createChatCompletion({ messages: MESSAGES }, PINNED);
+            expect(response.model).toBe('gpt-own');
+        });
+    });
+
+    describe('a call Ever Platform debits and could not finish: a usage row of its own', () => {
+        it('chat: the credits debited are its cost, outcome failed, never the own keys', async () => {
+            everAi.createChatCompletion.mockRejectedValue(
+                new EverAiFailedError('model_timeout', 40),
+            );
+            await expect(
+                service.createChatCompletion({ messages: MESSAGES }, USER),
+            ).rejects.toMatchObject({ code: 'ever_ai_failed' });
+            expect(own.createChatCompletion).not.toHaveBeenCalled();
+            expect(record).toHaveBeenCalledTimes(1);
+            expect(record.mock.calls[0]?.[0]).toMatchObject({
+                pluginId: 'ever-ai',
+                units: 0,
+                costCents: 40,
+                outcome: 'failed',
+                metadata: { operation: 'createChatCompletion', everAiFailed: 'model_timeout' },
+            });
+        });
+
+        it('askJson: credits not said, so no cost and the cost noted as unknown', async () => {
+            everAi.askJson = jest
+                .fn()
+                .mockRejectedValue(new EverAiFailedError('answer_incomplete', undefined));
+            await expect(
+                service.askJson('Name the site', z.object({ name: z.string() }), undefined, USER),
+            ).rejects.toMatchObject({ code: 'ever_ai_failed' });
+            expect(record).toHaveBeenCalledTimes(1);
+            expect(record.mock.calls[0]?.[0]).toMatchObject({
+                pluginId: 'ever-ai',
+                costCents: 0,
+                outcome: 'failed',
+                metadata: {
+                    operation: 'askJson',
+                    everAiFailed: 'answer_incomplete',
+                    costUnknown: true,
+                },
+            });
+        });
+
+        it("another provider's failure writes no such row", async () => {
+            plugins = [registered(own)];
+            own.createChatCompletion.mockRejectedValue(new EverAiFailedError('model_timeout', 40));
+            await expect(
+                service.createChatCompletion({ messages: MESSAGES }, USER),
+            ).rejects.toThrow();
+            expect(record).not.toHaveBeenCalled();
+        });
+
+        async function drain(iterable: AsyncIterable<ChatCompletionChunk>): Promise<number> {
+            let count = 0;
+            for await (const chunk of iterable) count += chunk.choices.length;
+            return count;
+        }
+
+        it('streaming, failed after part of the answer: the credits on the stream row', async () => {
+            everAi.createStreamingChatCompletion.mockImplementation(async function* () {
+                yield textChunk('openai/gpt-6-luna', 'Hel');
+                throw new EverAiFailedError('model_upstream', 12);
+            } as never);
+            await expect(
+                drain(service.createStreamingChatCompletion({ messages: MESSAGES }, USER)),
+            ).rejects.toMatchObject({ code: 'ever_ai_failed' });
+            expect(record).toHaveBeenCalledTimes(1);
+            expect(record.mock.calls[0]?.[0]).toMatchObject({
+                pluginId: 'ever-ai',
+                units: 1,
+                costCents: 12,
+                outcome: 'failed',
+                metadata: expect.objectContaining({ everAiFailed: 'model_upstream' }),
+            });
+        });
+
+        it('streaming, failed before any chunk: a row of its own, never the own keys', async () => {
+            everAi.createStreamingChatCompletion.mockImplementation(async function* () {
+                throw new EverAiFailedError('model_timeout', 5);
+            } as never);
+            await expect(
+                drain(service.createStreamingChatCompletion({ messages: MESSAGES }, USER)),
+            ).rejects.toMatchObject({ code: 'ever_ai_failed' });
+            expect(own.createStreamingChatCompletion).not.toHaveBeenCalled();
+            expect(record).toHaveBeenCalledTimes(1);
+            expect(record.mock.calls[0]?.[0]).toMatchObject({
+                pluginId: 'ever-ai',
+                units: 0,
+                costCents: 5,
+                outcome: 'failed',
+                metadata: {
+                    operation: 'createStreamingChatCompletion',
+                    everAiFailed: 'model_timeout',
+                },
             });
         });
     });

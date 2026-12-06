@@ -993,8 +993,16 @@ Ever pays for with the installation's plan can answer its AI requests:
     request fails and Settings says nothing was debited. A debited request
     fails with a
     message that says so (the next one tries Ever AI again), and the API logs
-    it by its code. Each request your own keys answer instead is logged by the
-    AI facade, with the provider that answers it.
+    it by its code. It gets a usage row of its own: its cost is the credits
+    Ever Platform debited (`error.credits`, or the cost noted as unknown when
+    it did not say), outcome `failed`, never charged to the installation's
+    credits. Each request your own keys answer instead is logged by the AI
+    facade, with the provider that answers it and why that one. Which of your
+    providers answers is an explicit order, never the order plugins were
+    registered in: the one `EVER_AI_FALLBACK_PROVIDER` names (a plugin id,
+    set on the API), else the Work's active AI provider, else the one marked
+    default for AI, else the first by plugin id; each only when it is enabled
+    for the user or Work.
 
     A connection change forgets all of it at once. With no other AI provider
     enabled, the request fails with a message that says why. Ever Works does
