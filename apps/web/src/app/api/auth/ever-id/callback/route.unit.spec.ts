@@ -1,3 +1,6 @@
+// @vitest-environment node
+// iron-session 9 seals through iron-webcrypto 2, whose `instanceof ArrayBuffer` misses the
+// cross-realm buffers WebCrypto returns under jsdom. This is server-only code: it runs in Node.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

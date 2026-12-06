@@ -8649,7 +8649,7 @@
                 "formTitle": "Nuovo Work — Repository",
                 "formSubtitle": "Registra un repository di codice esistente come Work. Nulla viene generato o distribuito: task, obiettivi ed esecuzioni della flotta lavorano semplicemente in quel repository.",
                 "urlLabel": "URL del repository",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Un repository GitHub a cui hai accesso. Diventa così com’è il repository dati del Work.",
                 "nameLabel": "Nome del Work",
                 "slugLabel": "Slug del Work",
@@ -11151,7 +11151,8 @@
         "works": {
             "slug": {
                 "required": "Lo slug è obbligatorio",
-                "format": "Lo slug deve contenere solo lettere minuscole, numeri e trattini"
+                "format": "Lo slug deve contenere solo lettere minuscole, numeri e trattini",
+                "maxLength": "Lo slug può avere al massimo {max} caratteri. Accorcialo."
             },
             "name": {
                 "required": "Il nome è obbligatorio",
@@ -11331,7 +11332,7 @@
             "loading": "Caricamento dell’editor…",
             "hintRich": "Salvato come Markdown. Usa la barra degli strumenti o scrivi in Markdown: ## titolo, - elenco, **grassetto**.",
             "hintInline": "Salvato come Markdown su una sola riga: **grassetto**, *corsivo*, `codice` e link.",
-            "richUnavailable": "Mostrato come Markdown: questo testo ha una formattazione che l’editor formattato non può conservare (tabella, immagine, nota a piè di pagina, elenco di attività o HTML).",
+            "richUnavailable": "Mostrato come Markdown: questo testo ha una formattazione che l’editor formattato non può conservare (immagine, nota a piè di pagina, elenco di attività o HTML).",
             "richUnavailableComplex": "Mostrato come Markdown: questo testo è troppo lungo o troppo annidato per l’editor formattato.",
             "resizeLabel": "Ridimensiona {field}",
             "resizeHint": "Trascina o usa i tasti freccia per ridimensionare; fai doppio clic per adattarlo di nuovo al testo.",

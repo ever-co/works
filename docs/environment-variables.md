@@ -227,10 +227,11 @@ Used when `MAILER_PROVIDER=resend`:
 
 ## Website Template
 
-| Variable                               | Description                          | Type      | Default | Required |
-| -------------------------------------- | ------------------------------------ | --------- | ------- | -------- |
-| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates    | `boolean` | `true`  | No       |
-| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates | `string`  | `stage` | No       |
+| Variable                               | Description                                                                                                                                          | Type      | Default | Required |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- | -------- |
+| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates                                                                                                                    | `boolean` | `true`  | No       |
+| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates                                                                                                                 | `string`  | `stage` | No       |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | Redeploy a managed (server-side k8s) site once its image is rebuilt after a template update changed its website repository; paced, one per 3 minutes | `boolean` | `false` | No       |
 
 ---
 
@@ -300,6 +301,18 @@ App made from a Blueprint in the Organization linked to the install's Ever organ
 begins Sign in with Ever ID at once, so that a link from another Ever app lands a person in the sign-in instead of on
 the sign-in page; off, the address answers `404` (see
 [A link that starts the sign-in](./ever-platform/connection.md#a-link-that-starts-the-sign-in)).
+
+---
+
+## Anonymous Accounts (start without sign-up)
+
+A visitor can start a Work before signing up. Their temporary account expires unless they save it, and a nightly task
+removes expired accounts. See the [zero-friction flow runbook](./runbooks/EVER_WORKS_ZERO_FRICTION_FLOW.md) (Stage 8).
+
+| Variable                              | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Type                         | Default | Required |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------- | -------- |
+| `ANONYMOUS_USER_TTL_DAYS`             | Days a temporary account lives before the nightly task removes it. Zero, negative or not a number means the default.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `number`                     | `3`     | No       |
+| `ANONYMOUS_USER_REPO_CLEANUP_ENABLED` | What happens to the Works of an expired account. Off: the account and its Works' rows go, and their repositories, sites and DNS records stay. `true`: each Work first goes through the normal Work delete path (site and DNS record go), with its data repository only when the platform created it in `EVER_WORKS_CUSTOMERS_GITHUB_ORG` and GitHub still answers the id recorded at creation. A Work that was shared, claimed or handed over is never touched; website repositories always stay. `dry-run`: logs what `true` would delete and deletes nothing. Any other value is off. Read by the API. | `true` \| `dry-run` \| unset | off     | No       |
 
 ---
 
@@ -381,13 +394,14 @@ Callback URL: `{WEB_URL}/api/oauth/github/callback/plugins`
 
 ### OpenRouter Plugin (AI Provider)
 
-| Variable                          | Description                        | Type     | Default              | Required |
-| --------------------------------- | ---------------------------------- | -------- | -------------------- | -------- |
-| `PLUGIN_OPENROUTER_API_KEY`       | OpenRouter API key                 | `string` | --                   | No       |
-| `PLUGIN_OPENROUTER_DEFAULT_MODEL` | Default model for general use      | `string` | `openai/gpt-6.1-sol` | No       |
-| `PLUGIN_OPENROUTER_SIMPLE_MODEL`  | Model for simple/fast tasks        | `string` | `openai/gpt-6-luna`  | No       |
-| `PLUGIN_OPENROUTER_MEDIUM_MODEL`  | Model for medium complexity tasks  | `string` | `openai/gpt-6.1-sol` | No       |
-| `PLUGIN_OPENROUTER_COMPLEX_MODEL` | Model for complex generation tasks | `string` | `openai/gpt-6-astra` | No       |
+| Variable                                   | Description                                                                                                                                              | Type      | Default              | Required |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------- | -------- |
+| `PLUGIN_OPENROUTER_API_KEY`                | OpenRouter API key                                                                                                                                       | `string`  | --                   | No       |
+| `PLUGIN_OPENROUTER_DEFAULT_MODEL`          | Default model for general use                                                                                                                            | `string`  | `openai/gpt-6.1-sol` | No       |
+| `PLUGIN_OPENROUTER_SIMPLE_MODEL`           | Model for simple/fast tasks                                                                                                                              | `string`  | `openai/gpt-6-luna`  | No       |
+| `PLUGIN_OPENROUTER_MEDIUM_MODEL`           | Model for medium complexity tasks                                                                                                                        | `string`  | `openai/gpt-6.1-sol` | No       |
+| `PLUGIN_OPENROUTER_COMPLEX_MODEL`          | Model for complex generation tasks                                                                                                                       | `string`  | `openai/gpt-6-astra` | No       |
+| `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK` | When OpenRouter answers that a configured model no longer exists, retry the call once on the built-in default model for that tier (`false` turns it off) | `boolean` | `true`               | No       |
 
 ---
 

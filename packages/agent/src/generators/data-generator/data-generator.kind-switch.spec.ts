@@ -351,7 +351,7 @@ describe('DataGeneratorService kind switch', () => {
         },
     );
 
-    it('writes each product with its price as a field, read from the end of its description', async () => {
+    it('writes each product with its price as a field, moved out of the end of its description', async () => {
         const mug = {
             name: 'Stoneware mug',
             description: 'A 350 ml mug. Price: $24.00',
@@ -376,7 +376,7 @@ describe('DataGeneratorService kind switch', () => {
             expect.objectContaining({
                 slug: 'stoneware-mug',
                 price: '$24.00',
-                description: 'A 350 ml mug. Price: $24.00',
+                description: 'A 350 ml mug.',
             }),
         );
         // A product whose description states no price gets no `price` key.
@@ -611,6 +611,37 @@ describe('DataGeneratorService kind switch', () => {
 
         it('is a blog setting: a website run keeps its own counts, even with a blog spec', async () => {
             (dataRepo.getConfig as jest.Mock).mockResolvedValue(blogWorksYml(2));
+
+            await service.initialize(workOf('website'), user, {
+                ...recreate,
+                generation_method: GenerationMethod.CREATE_UPDATE,
+            });
+
+            expect(entriesPerRunOfRun()).toBeUndefined();
+        });
+
+        it.each([
+            ['website', 'pages_per_run'],
+            ['knowledge-base', 'articles_per_run'],
+        ])('a %s run writes the entries its works.yml %s asks for', async (kind, key) => {
+            (dataRepo.getConfig as jest.Mock).mockResolvedValue({
+                kind,
+                spec: { kind, generation: { [key]: 3 } },
+            });
+
+            await service.initialize(workOf(kind), user, {
+                ...recreate,
+                generation_method: GenerationMethod.CREATE_UPDATE,
+            });
+
+            expect(entriesPerRunOfRun()).toBe(3);
+        });
+
+        it('a website run does not read a blog’s posts_per_run from its own spec', async () => {
+            (dataRepo.getConfig as jest.Mock).mockResolvedValue({
+                kind: 'website',
+                spec: { kind: 'website', generation: { posts_per_run: 3 } },
+            });
 
             await service.initialize(workOf('website'), user, {
                 ...recreate,

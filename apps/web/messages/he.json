@@ -8754,7 +8754,7 @@
                 "formTitle": "Work חדש — מאגר",
                 "formSubtitle": "רשמו מאגר קוד קיים כ-Work. שום דבר לא נוצר או נפרס — משימות, יעדים והרצות צי פשוט עובדים במאגר הזה.",
                 "urlLabel": "כתובת המאגר",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "מאגר GitHub שיש לכם גישה אליו. הוא הופך כמות שהוא למאגר הנתונים של ה-Work.",
                 "nameLabel": "שם ה-Work",
                 "slugLabel": "מזהה ה-Work",
@@ -11150,7 +11150,8 @@
         "works": {
             "slug": {
                 "required": "Slug נדרש",
-                "format": "Slug חייב להכיל אותיות קטנות, מספרים ומקפים בלבד"
+                "format": "Slug חייב להכיל אותיות קטנות, מספרים ומקפים בלבד",
+                "maxLength": "ה-slug יכול להכיל לכל היותר {max} תווים. קצר אותו."
             },
             "name": {
                 "required": "שם נדרש",
@@ -11330,7 +11331,7 @@
             "loading": "טוען את העורך…",
             "hintRich": "נשמר כ-Markdown. השתמשו בסרגל הכלים או הקלידו Markdown: ## כותרת, - רשימה, **מודגש**.",
             "hintInline": "נשמר כ-Markdown בשורה אחת: **מודגש**, *נטוי*, `קוד` וקישורים.",
-            "richUnavailable": "מוצג כ-Markdown: בטקסט הזה יש עיצוב שהעורך המעוצב לא יכול לשמור (טבלה, תמונה, הערת שוליים, רשימת משימות או HTML).",
+            "richUnavailable": "מוצג כ-Markdown: בטקסט הזה יש עיצוב שהעורך המעוצב לא יכול לשמור (תמונה, הערת שוליים, רשימת משימות או HTML).",
             "richUnavailableComplex": "מוצג כ-Markdown: הטקסט הזה ארוך מדי או מקונן לעומק רב מדי עבור העורך המעוצב.",
             "resizeLabel": "שינוי גודל של {field}",
             "resizeHint": "גררו או השתמשו במקשי החצים כדי לשנות את הגודל; לחיצה כפולה מתאימה אותו שוב לטקסט.",

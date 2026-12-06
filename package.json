@@ -5,10 +5,10 @@
 	"homepage": "https://ever.works",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/ever-co/ever-works.git"
+		"url": "https://github.com/ever-co/works.git"
 	},
 	"bugs": {
-		"url": "https://github.com/ever-co/ever-works/issues"
+		"url": "https://github.com/ever-co/works/issues"
 	},
 	"author": {
 		"name": "Ever Co. LTD",
@@ -51,15 +51,16 @@
 	},
 	"keywords": [],
 	"devDependencies": {
-		"@changesets/cli": "^2.27.10",
-		"@commitlint/cli": "^19.8.1",
-		"@commitlint/config-conventional": "^19.8.1",
+		"@changesets/cli": "^3.1.0",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
 		"@types/node": "^26.6.11",
 		"husky": "^9.1.7",
-		"prettier": "^3.10.2",
-		"prettier-eslint-cli": "^8.0.1",
+		"prettier-eslint-cli": "^9.2.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
-		"turbo": "^2.11.13"
+		"prettier": "^3.10.2",
+		"turbo": "^2.11.13",
+		"typescript": "^5.9.3"
 	},
 	"engines": {
 		"node": ">=26",

@@ -451,7 +451,7 @@ describe('the two client gaps closed in the §6.1 guard (App and dependency path
 		defaultClientFactory.createKubeConfig(VALID);
 	}, 120_000);
 
-	it('the premise: @kubernetes/client-node reads token-file while LOADING, and applies merge keys', () => {
+	it('the premise: @kubernetes/client-node reads token-file while LOADING; merge keys are left literal since 2.x', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'ew-k8s-token-file-'));
 		try {
 			const path = join(dir, 'token');
@@ -465,10 +465,14 @@ describe('the two client gaps closed in the §6.1 guard (App and dependency path
 			};
 			expect(loaded.getCurrentUser()?.token).toBe('platform-service-account-token');
 
+			// 1.x parsed with js-yaml 4, which applied `<<: *hidden` and handed the user an exec
+			// plugin. 2.x parses with js-yaml 5, which keeps `<<` as a literal key, so the hidden
+			// exec never reaches the user. The guard still refuses merge keys (next case): it must
+			// not depend on which YAML parser the client happens to ship.
 			const merged = defaultClientFactory.createKubeConfig(MERGE_HIDDEN_EXEC) as unknown as {
 				getCurrentUser(): { exec?: unknown } | null;
 			};
-			expect(merged.getCurrentUser()?.exec).toBeTruthy();
+			expect(merged.getCurrentUser()?.exec).toBeUndefined();
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}

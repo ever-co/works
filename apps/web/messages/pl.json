@@ -8649,7 +8649,7 @@
                 "formTitle": "Nowy Work — Repozytorium",
                 "formSubtitle": "Zarejestruj istniejące repozytorium kodu jako Work. Nic nie jest generowane ani wdrażane — zadania, cele i uruchomienia floty po prostu pracują w tym repozytorium.",
                 "urlLabel": "URL repozytorium",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Repozytorium GitHub, do którego masz dostęp. Staje się bez zmian repozytorium danych Worka.",
                 "nameLabel": "Nazwa Worka",
                 "slugLabel": "Slug Worka",
@@ -11151,7 +11151,8 @@
         "works": {
             "slug": {
                 "required": "Slug jest wymagany",
-                "format": "Slug może zawierać tylko małe litery, cyfry i myślniki"
+                "format": "Slug może zawierać tylko małe litery, cyfry i myślniki",
+                "maxLength": "Slug może mieć najwyżej {max} znaków. Skróć go."
             },
             "name": {
                 "required": "Nazwa jest wymagana",
@@ -11331,7 +11332,7 @@
             "loading": "Ładowanie edytora…",
             "hintRich": "Zapisywane jako Markdown. Użyj paska narzędzi lub wpisz Markdown: ## nagłówek, - lista, **pogrubienie**.",
             "hintInline": "Zapisywane jako Markdown w jednym wierszu: **pogrubienie**, *kursywa*, `kod` i linki.",
-            "richUnavailable": "Wyświetlane jako Markdown: ten tekst zawiera formatowanie, którego edytor sformatowanego tekstu nie potrafi zachować (tabela, obraz, przypis, lista zadań lub HTML).",
+            "richUnavailable": "Wyświetlane jako Markdown: ten tekst zawiera formatowanie, którego edytor sformatowanego tekstu nie potrafi zachować (obraz, przypis, lista zadań lub HTML).",
             "richUnavailableComplex": "Wyświetlane jako Markdown: ten tekst jest zbyt długi lub zbyt głęboko zagnieżdżony dla edytora sformatowanego tekstu.",
             "resizeLabel": "Zmień rozmiar pola {field}",
             "resizeHint": "Przeciągnij lub użyj strzałek, aby zmienić rozmiar; kliknij dwukrotnie, aby ponownie dopasować do tekstu.",

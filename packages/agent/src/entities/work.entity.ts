@@ -392,6 +392,30 @@ export class Work {
     @Column({ type: 'varchar', length: 26, nullable: true })
     installId?: string | null;
 
+    /**
+     * The website repository THIS Work made for itself, as `owner/repo`, and GitHub's id of it
+     * (migration 1798350000000-AddWorkWebsiteRepositoryOwnership). A website repository name is
+     * derived from the slug and a slug is unique per account only, so on managed storage — one
+     * GitHub org for every account and environment — two Works can resolve to the same one.
+     * The Work delete removes it only when both are recorded for the name the Work resolves to,
+     * GitHub still answers that id under that name, and no other Work names it
+     * (`works/website-repository-ownership.ts`).
+     *
+     * - `websiteRepositoryId` is written only when a create call of this Work MADE the repository
+     *   (the provider's create response carried its id), never for one a create merely found.
+     * - `websiteRepositoryFullName` without an id is a reservation, written when a managed-storage
+     *   Work is created: an existing repository of that name is never reused, the website takes
+     *   a `-<shortId>` name instead (as a data repository does on a collision).
+     *
+     * Platform-written only, never from a request. `NULL` on every Work from before: its website
+     * repository is never deleted by the Work delete.
+     */
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    websiteRepositoryFullName?: string | null;
+
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    websiteRepositoryId?: string | null;
+
     // Repository FIELDS
     @Column('simple-json', { nullable: true })
     lastPullRequest?: { main?: PRUpdate; data?: PRUpdate };

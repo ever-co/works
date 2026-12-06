@@ -8649,7 +8649,7 @@
                 "formTitle": "Novo Work — Repositório",
                 "formSubtitle": "Registre um repositório de código existente como Work. Nada é gerado ou implantado — tarefas, metas e execuções da frota simplesmente trabalham nesse repositório.",
                 "urlLabel": "URL do repositório",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Um repositório GitHub ao qual você tem acesso. Ele se torna, sem alterações, o repositório de dados do Work.",
                 "nameLabel": "Nome do Work",
                 "slugLabel": "Slug do Work",
@@ -11151,7 +11151,8 @@
         "works": {
             "slug": {
                 "required": "Slug é obrigatório",
-                "format": "O slug deve conter apenas letras minúsculas, números e hifens"
+                "format": "O slug deve conter apenas letras minúsculas, números e hifens",
+                "maxLength": "O slug pode ter no máximo {max} caracteres. Encurte-o."
             },
             "name": {
                 "required": "Nome é obrigatório",
@@ -11331,7 +11332,7 @@
             "loading": "Carregando o editor…",
             "hintRich": "Salvo como Markdown. Use a barra de ferramentas ou digite Markdown: ## título, - lista, **negrito**.",
             "hintInline": "Salvo como Markdown, em uma única linha: **negrito**, *itálico*, `código` e links.",
-            "richUnavailable": "Exibido como Markdown: este texto tem uma formatação que o editor formatado não consegue manter (tabela, imagem, nota de rodapé, lista de tarefas ou HTML).",
+            "richUnavailable": "Exibido como Markdown: este texto tem uma formatação que o editor formatado não consegue manter (imagem, nota de rodapé, lista de tarefas ou HTML).",
             "richUnavailableComplex": "Exibido como Markdown: este texto é longo ou aninhado demais para o editor formatado.",
             "resizeLabel": "Redimensionar {field}",
             "resizeHint": "Arraste ou use as setas para redimensionar; clique duas vezes para ajustar novamente ao texto.",
