@@ -102,6 +102,19 @@ const PAYER_LINKS_RETRY_MS = 60_000;
 const CONSENT_READ_AGAIN_MS = 60_000;
 
 /**
+ * The remembered reasons an enable of `hosted_models` can end: the consent,
+ * the module not offered, a refusal of the consent's kind. Credits used up, a
+ * cool-down, Ever Platform busy or not answering, the credential: an enable on
+ * any link (another organization's too) says nothing about those, so they
+ * stay until they end.
+ */
+const ENDED_BY_ENABLE: ReadonlySet<EverAiUnavailableReason> = new Set([
+    'not_consented',
+    'not_offered',
+    'refused',
+]);
+
+/**
  * Ever Platform's refusals that say the consent, or its offer, no longer lets
  * prompts out, and the reason each is here: a revoke, a policy, the consent's
  * live switch off (`integration_not_available`), the AI module off
@@ -461,8 +474,10 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
 
     /**
      * `hosted_models` changed on a tenant link (enabled, revoked, denied, the
-     * link ended): what was remembered was learned under the other state, and
-     * an integration that went off takes the token with it.
+     * link ended). Enabled: a remembered refusal of the consent's kind
+     * ({@link ENDED_BY_ENABLE}) was learned under the other state and ends;
+     * credits used up or a cool-down stay. Off: the token, the refusal and the
+     * paying organization's links go with it.
      */
     @OnEvent(EverConnectIntegrationChangedEvent.EVENT_NAME)
     onIntegrationChanged(event: EverConnectIntegrationChangedEvent): void {
@@ -470,7 +485,9 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
         // A state read: what it says decides from now on.
         this.consentHold = null;
         if (event.enabled) {
-            this.remembered = null;
+            if (this.remembered && ENDED_BY_ENABLE.has(this.remembered.reason)) {
+                this.remembered = null;
+            }
             this.payer = null;
             this.payerUnreadableUntil = 0;
         } else {

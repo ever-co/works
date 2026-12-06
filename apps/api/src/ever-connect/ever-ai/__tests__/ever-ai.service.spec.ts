@@ -555,6 +555,31 @@ describe('EverAiService — Ever AI on the installation', () => {
             expect(await service.status()).toEqual({ available: true });
         });
 
+        it('an enable ends a remembered consent refusal only, not credits or a cool-down', async () => {
+            const { service } = build();
+            const enabled = () =>
+                service.onIntegrationChanged(
+                    new EverConnectIntegrationChangedEvent('hosted_models', true, PAYER_LINK),
+                );
+            for (const reason of ['not_consented', 'not_offered', 'refused'] as const) {
+                service.refused(reason);
+                enabled();
+                expect(await service.status()).toEqual({ available: true });
+            }
+            for (const reason of [
+                'credits_exhausted',
+                'cooling_down',
+                'busy',
+                'unreachable',
+                'credential_refused',
+            ] as const) {
+                service.refused(reason);
+                enabled();
+                expect(await service.status()).toEqual({ available: false, reason });
+                service.onConnectionChanged();
+            }
+        });
+
         it("another integration's change is not this one's", async () => {
             const { service } = build();
             service.refused('credits_exhausted');
