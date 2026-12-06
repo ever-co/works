@@ -446,6 +446,16 @@ export class WebsiteGeneratorService {
         return this.branchSyncService.syncFromTemplate(work, user, cleanupExtraBranches);
     }
 
+    /**
+     * Delete the repository the Work's `website` role resolves to, UNCONDITIONALLY.
+     *
+     * Precondition: the caller has proven the repository is this Work's. The name is derived
+     * from the slug and, on managed storage, every account's repositories share one org and
+     * this call uses the platform token, so the same name can be another Work's. The only
+     * caller, `WorkLifecycleService.deleteWork`, runs `websiteRepositoryRemoval` first
+     * (`works/website-repository-ownership.ts`: recorded id, no other Work naming it, GitHub
+     * answering that id under that name). A new caller must make the same check.
+     */
     async removeRepository(work: Work, _user: User): Promise<void> {
         const workOwner = getWorkOwner(work);
 
