@@ -186,7 +186,7 @@ cold `pnpm test` fails to resolve workspace entry points.
 
 ```bash
 pnpm --filter @ever-works/contracts test
-pnpm --filter ever-works-api exec jest --testPathPattern="fleet/__tests__/node-contract"
+pnpm --filter ever-works-api exec jest --testPathPatterns="fleet/__tests__/node-contract"
 pnpm --filter @ever-works/contracts build
 pnpm --filter ever-works-node exec vitest run src/core/node-contract.conformance.spec.ts src/core/api-base.spec.ts
 ```

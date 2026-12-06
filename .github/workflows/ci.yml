@@ -395,7 +395,7 @@ jobs:
         run: pnpm --filter @ever-works/contracts type-check:tests
 
       - name: Platform side — the DTOs still accept what a deployed node sends
-        run: pnpm --filter ever-works-api exec jest --testPathPattern="fleet/__tests__/node-contract"
+        run: pnpm --filter ever-works-api exec jest --testPathPatterns="fleet/__tests__/node-contract"
 
       # `apps/node` is the ONE exception to the note above. Its vitest resolves
       # `@ever-works/contracts` through the package ENTRY, not through source,

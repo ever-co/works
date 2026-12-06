@@ -38,8 +38,8 @@
 		"@types/node": "^26.6.4",
 		"pg": "^8.13.0",
 		"tsup": "^9.0.0",
-		"typeorm": "1.1.4",
-		"typescript": "^7.0.2",
+		"typeorm": "0.3.31",
+		"typescript": "^5.9.3",
 		"vitest": "^5.0.5"
 	},
 	"peerDependencies": {

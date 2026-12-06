@@ -20,15 +20,15 @@
 		"test:coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"chalk": "^6.0.1",
+		"chalk": "^4.1.2",
 		"fs-extra": "^11.3.3",
-		"inquirer": "^14.3.2"
+		"inquirer": "^12.11.1"
 	},
 	"devDependencies": {
 		"@types/fs-extra": "^11.0.4",
-		"@types/inquirer": "^10.0.0",
+		"@types/inquirer": "^9.0.9",
 		"@types/node": "^26.6.4",
-		"typescript": "^7.0.2",
+		"typescript": "^5.9.3",
 		"vitest": "^5.0.5"
 	}
 }

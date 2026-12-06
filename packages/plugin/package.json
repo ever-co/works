@@ -120,7 +120,7 @@
 		"isomorphic-git": "^1.44.12",
 		"stopword": "^3.1.5",
 		"tsup": "^9.0.0",
-		"typescript": "^7.0.2",
+		"typescript": "^5.9.3",
 		"vitest": "^5.0.5"
 	},
 	"peerDependencies": {
