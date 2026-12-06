@@ -388,7 +388,7 @@ describe('EverPlatformLicenceCard', () => {
             const last = screen.getByTestId('ever-platform-ever-ai-last-not-answered');
             expect(last).toHaveAttribute('data-own-keys', 'true');
             expect(last.textContent).toBe(
-                'Last request Ever AI did not answer: 2026-12-06 16:42 UTC, sent to your own AI keys instead.',
+                'Last request Ever AI did not answer: 2026-12-06 16:42 UTC. Ever Platform debited nothing for it. Your own AI keys answered it if another AI provider could; otherwise it failed.',
             );
             expect(errors).toEqual([]);
             cleanup();

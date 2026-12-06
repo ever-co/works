@@ -6573,7 +6573,7 @@
                     "everAiBalance": "{balance, number} credits left",
                     "everAiAvailable": "Available. An admin of this installation enables the Ever AI provider among the AI providers to use it. A request it cannot serve goes to your own AI keys when another AI provider is enabled.",
                     "everAiOwnKeys": "Your own AI keys are used instead.",
-                    "everAiLastOwnKeys": "Last request Ever AI did not answer: {at} UTC, sent to your own AI keys instead.",
+                    "everAiLastOwnKeys": "Last request Ever AI did not answer: {at} UTC. Ever Platform debited nothing for it. Your own AI keys answered it if another AI provider could; otherwise it failed.",
                     "everAiLastFailed": "Last request Ever AI could not finish: {at} UTC. Ever Platform charges what the call used, so it was not sent to your own AI keys as well.",
                     "everAiLastFailedCredits": "Last request Ever AI could not finish: {at} UTC. Ever Platform debited {credits, number} credits for it, so it was not sent to your own AI keys as well.",
                     "everAiLastFailedNothingDebited": "Last request Ever AI could not finish: {at} UTC. Nothing was debited; part of its answer had already arrived, so it was not sent to your own AI keys.",

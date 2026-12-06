@@ -1026,9 +1026,11 @@ Settings → Ever Platform → Licence shows a line for it while the switch is o
 document, so it needs `EVER_CONNECT_ENTITLEMENTS_ENABLED=true`; without it the
 line says the credits are included and gives no number), why it is not
 used right now, and the last request it did not answer since the API started
-(on the replica that answers Settings): when, and whether your own keys
-answered it or it failed because Ever Platform debits it. The balance is not
-shown: Ever Platform has no balance read for an installation yet.
+(on the replica that answers Settings): when, and whether it was left to
+your own keys (which answer it when another AI provider can; the API does not
+learn whether one did) or it failed because Ever Platform debits it. The
+balance is not shown: Ever Platform has no balance read for an installation
+yet.
 
 The organization that connected the installation enables **Hosted chat
 completions** (`hosted_models`) for its link on app.ever.co (an Organization of
