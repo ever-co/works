@@ -137,12 +137,18 @@ describe('WorkRepository.findOtherWorksResolvingToRepository', () => {
     });
 
     it('resolves the owner of a Work with no owner column through its account username', async () => {
-        await seed(WORK_A, { slug: 'tools', owner: 'alice' });
-        await seed(WORK_B, { slug: 'tools', owner: null, noSource: true });
+        // `Work.getRepoOwner`: recorded role owner, else `works.owner`, else `user.username`.
+        // WORK_B (alice's account) and WORK_C (bob's) record no owner at all.
+        await seed(WORK_A, { slug: 'tools', owner: 'alice', userId: USER_A });
+        await seed(WORK_B, { slug: 'tools', owner: null, noSource: true, userId: USER_A });
+        await seed(WORK_C, { slug: 'tools', owner: null, noSource: true, userId: USER_B });
 
         await expect(
             works.findOtherWorksResolvingToRepository('alice', 'tools-website', WORK_A),
         ).resolves.toEqual([WORK_B]);
+        await expect(
+            works.findOtherWorksResolvingToRepository('bob', 'tools-website', WORK_A),
+        ).resolves.toEqual([WORK_C]);
     });
 
     it('ignores a derived name for a role the kind never provisions (a Company Work has no website)', async () => {
