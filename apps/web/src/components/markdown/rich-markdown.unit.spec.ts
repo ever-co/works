@@ -390,10 +390,15 @@ describe('soft line breaks (document)', () => {
         const editor = open(value);
         const paragraph = editor.getJSON();
         editor.commands.setTextSelection(2);
-        editor.commands.toggleCodeBlock();
-        expect(readEditorMarkdown(editor, 'document')).toBe('```\none\ntwo\nthree\n```\n\nnext');
-        editor.commands.toggleCodeBlock();
-        expect(editor.getJSON()).toEqual(paragraph);
+        // Turned on and off again, more than once: the same code block, then the same paragraph.
+        for (let cycle = 0; cycle < 3; cycle += 1) {
+            editor.commands.toggleCodeBlock();
+            expect(readEditorMarkdown(editor, 'document')).toBe(
+                '```\none\ntwo\nthree\n```\n\nnext',
+            );
+            editor.commands.toggleCodeBlock();
+            expect(editor.getJSON()).toEqual(paragraph);
+        }
         const out = readEditorMarkdown(editor, 'document');
         expect(out).toBe(value);
         expect(open(out).getJSON()).toEqual(paragraph);
@@ -415,6 +420,26 @@ describe('soft line breaks (document)', () => {
         heading.commands.setTextSelection(2);
         heading.commands.toggleHeading({ level: 2 });
         expect(readEditorMarkdown(heading, 'document')).toBe('## alpha beta');
+    });
+
+    it('turns a code block cleared by Backspace into a paragraph of its lines', () => {
+        // Backspace at the start of the document's first code block changes its
+        // type alone (`clearNodes`), keeping its text, `\n` included.
+        const editor = open('```\nalpha\n# beta\n```\n\nnext');
+        editor.commands.setTextSelection(1);
+        editor.commands.keyboardShortcut('Backspace');
+        expect(editor.state.doc.firstChild?.type.name).toBe('paragraph');
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('alpha\n\\# beta\n\nnext');
+        expect(open(out).getJSON()).toEqual(editor.getJSON());
+        // One undo step takes it back to the code block.
+        editor.commands.undo();
+        expect(readEditorMarkdown(editor, 'document')).toBe('```\nalpha\n# beta\n```\n\nnext');
+        // An empty line in it is one line break: the paragraph stays whole.
+        const blank = open('```\nalpha\n\nbeta\n```');
+        blank.commands.setTextSelection(1);
+        blank.commands.keyboardShortcut('Backspace');
+        expect(readEditorMarkdown(blank, 'document')).toBe('alpha\nbeta');
     });
 
     it('keeps a soft break as a line when its paragraph is joined into a code block', () => {
