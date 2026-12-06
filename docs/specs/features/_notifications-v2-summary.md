@@ -6,8 +6,8 @@
 
 ## Commits (in order)
 
-| Tick | SHA                                                                    | Scope                                                         |
-| ---- | ---------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Tick | SHA                                                            | Scope                                                         |
+| ---- | -------------------------------------------------------------- | ------------------------------------------------------------- |
 | T2   | [`96b1f77c`](https://github.com/ever-co/works/commit/96b1f77c) | docs(email-providers): extend spec v1.1                       |
 | T3   | [`1da09749`](https://github.com/ever-co/works/commit/1da09749) | docs(email-providers): plan + tasks                           |
 | T4   | [`db723688`](https://github.com/ever-co/works/commit/db723688) | docs(notification-channels): spec + plan + tasks              |
