@@ -5,13 +5,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Editor } from '@tiptap/react';
 import { Selection } from '@tiptap/pm/state';
-import StarterKit from '@tiptap/starter-kit';
-import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import Typography from '@tiptap/extension-typography';
 import { Markdown } from 'tiptap-markdown';
 import { WorkbenchWikilinkExtension } from './extensions/wikilink-suggestion';
 import { createWorkbenchMentionExtension } from './extensions/mention-suggestion';
+import { MarkdownLink } from '@/components/markdown/markdown-link';
+import { MarkdownStarterKit } from '@/components/markdown/markdown-starter-kit';
 import { MarkdownText } from '@/components/markdown/markdown-text';
 import { RepresentableEmphasis, renderedWords } from '@/components/markdown/representable-emphasis';
 
@@ -34,7 +34,7 @@ function makeEditor(content: string, onUpdate?: () => void): Editor {
     const editor = new Editor({
         element: document.createElement('div'),
         extensions: [
-            StarterKit.configure({
+            MarkdownStarterKit.configure({
                 link: false,
                 underline: false,
                 trailingNode: false,
@@ -42,7 +42,11 @@ function makeEditor(content: string, onUpdate?: () => void): Editor {
                 text: false,
             }),
             MarkdownText,
-            Link.configure({ openOnClick: false, HTMLAttributes: { rel: 'noopener noreferrer' } }),
+            MarkdownLink.configure({
+                autolinks: true,
+                openOnClick: false,
+                HTMLAttributes: { rel: 'noopener noreferrer' },
+            }),
             Placeholder.configure({ placeholder: 'Write…' }),
             Typography,
             Markdown.configure({ html: false, breaks: true, transformPastedText: true }),
@@ -255,6 +259,46 @@ describe('Tiptap 3 workbench editor (real, unmocked)', () => {
         expect(out).toBe(written);
         // Read back, it is the same document: the hard break, then the line as typed.
         expect(makeEditor(out).getJSON()).toEqual(editor.getJSON());
+    });
+
+    // The shared link writer (`markdown-link.ts`): markdown-it rewrote an address
+    // as it read it, so `|` came back as `%7C` (and an autolink holding one as
+    // `[address](address)`), and a space between < and > as `%20`.
+    it('keeps a link address as written, in a link, an autolink and between < and >', () => {
+        const body =
+            'See [x](https://a.example/p?q=a|b), <https://a.example/p?q=a|b> and [doc](<My Doc.md>)';
+        const editor = makeEditor(body);
+        editor.view.dispatch(editor.state.tr.insertText('Now ', 1));
+        const out = markdownOf(editor);
+        expect(out).toBe(`Now ${body}`);
+        expect(makeEditor(out).getJSON()).toEqual(editor.getJSON());
+    });
+
+    it('writes an autolink as its address, a ~ or _ in it unescaped', () => {
+        const body = 'See <https://ever.works/~team/_x>';
+        const editor = makeEditor(body);
+        editor.view.dispatch(editor.state.tr.insertText('Now ', 1));
+        expect(markdownOf(editor)).toBe(`Now ${body}`);
+    });
+
+    // Shift+Enter in a heading wrote `\` and a newline, which ends a heading.
+    it('writes a hard break in a heading as a space, keeping the heading whole', () => {
+        const editor = makeEditor('# One\n\nnext');
+        editor.chain().setTextSelection(4).setHardBreak().run();
+        editor.view.dispatch(editor.state.tr.insertText('two'));
+        const out = markdownOf(editor);
+        expect(out).toBe('# One two\n\nnext');
+        expect(makeEditor(out).getJSON()).toEqual({
+            type: 'doc',
+            content: [
+                {
+                    type: 'heading',
+                    attrs: { level: 1 },
+                    content: [{ type: 'text', text: 'One two' }],
+                },
+                { type: 'paragraph', content: [{ type: 'text', text: 'next' }] },
+            ],
+        });
     });
 
     it.each([

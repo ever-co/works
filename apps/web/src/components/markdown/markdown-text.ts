@@ -78,6 +78,11 @@ function followedBy(pattern: RegExp, text: string, at: number): boolean {
     return pattern.test(text);
 }
 
+/** Does the `&` at `at` of `text` start a character reference (`&lt;`, `&#60;`, `&#x3C;`)? */
+export function startsCharacterReference(text: string, at: number): boolean {
+    return followedBy(CHARACTER_REFERENCE, text, at + 1);
+}
+
 /** Is the character at `at` the first of its line, behind spaces or tabs at most? */
 function startsLineAt(text: string, at: number, position: TextPosition): boolean {
     let before = at - 1;
@@ -93,7 +98,7 @@ function startsLineAt(text: string, at: number, position: TextPosition): boolean
  */
 export function escapeMarkdownText(text: string, position: TextPosition): string {
     return text.replace(/[&<>]/g, (char: string, at: number) => {
-        if (char === '&') return followedBy(CHARACTER_REFERENCE, text, at + 1) ? '&amp;' : '&';
+        if (char === '&') return startsCharacterReference(text, at) ? '&amp;' : '&';
         if (char === '<') {
             const opens =
                 followedBy(OPENS_HTML_OR_AUTOLINK, text, at + 1) ||
@@ -112,6 +117,8 @@ export interface MarkdownSerializerState {
     out: string;
     /** Set while a table's cells are written (`markdown-table.ts`). */
     inTable?: boolean;
+    /** Set while a link is written as an `<address>` autolink (`markdown-link.ts`). */
+    inAutolink?: boolean;
     /** What starts each line of the block being written: `> ` in a quote, spaces in a list item. */
     delim: string;
     write(content?: string): void;
@@ -136,23 +143,55 @@ export interface MarkdownSerializerState {
  *    soft break (a `\n` would move the rest of the heading into a paragraph).
  */
 export function softBreakMarkdown(parent: ProseMirrorNode, index: number): string {
-    if (index === 0 || isLineBreak(parent.child(index - 1))) return '';
-    let next = index + 1;
-    while (next < parent.childCount && isLineBreak(parent.child(next))) next += 1;
-    if (next === parent.childCount) return '';
+    if (atLineEdge(parent, index)) return '';
     return parent.type.name === 'heading' ? ' ' : '\n';
 }
 
 /**
+ * Is the line break at `index` of `parent` at either edge of its block, line
+ * breaks aside, or right after another line break? There it writes nothing
+ * ({@link softBreakMarkdown}).
+ */
+function atLineEdge(parent: ProseMirrorNode, index: number): boolean {
+    if (index === 0 || isLineBreak(parent.child(index - 1))) return true;
+    let next = index + 1;
+    while (next < parent.childCount && isLineBreak(parent.child(next))) next += 1;
+    return next === parent.childCount;
+}
+
+/**
+ * The Markdown for a hard break (Shift+Enter) at `index` of `parent`, in the
+ * rich fields and the KB workbench editor (`markdown-starter-kit.ts`):
+ *  - `\` and a newline, as `tiptap-markdown` writes it, when more than hard
+ *    breaks follows it in its block (nothing otherwise: a block cannot end
+ *    with one). A table cell holds no hard break (`markdown-table.ts`).
+ *  - in a heading, the soft break's Markdown (a space, or nothing at an edge
+ *    of the heading or after another break). A heading is one line in
+ *    Markdown, and nothing in it is a line break: `\` and a newline ended the
+ *    heading there, so the next load showed the rest of it as a paragraph,
+ *    under a heading ending with a `\`. With a space, the next load shows the
+ *    heading whole, on one line, as the page shows it; a soft break in a
+ *    heading is written the same way, so either break reads back the same.
+ */
+export function hardBreakMarkdown(parent: ProseMirrorNode, index: number): string {
+    if (parent.type.name === 'heading') return softBreakMarkdown(parent, index);
+    for (let next = index + 1; next < parent.childCount; next += 1) {
+        if (parent.child(next).type.name !== HARD_BREAK_NODE) return '\\\n';
+    }
+    return '';
+}
+
+/**
  * Does the child at `index` of `parent` follow line breaks that ended a line
- * of the Markdown? A hard break always does when something follows it (`\`
- * and a newline); a soft break when it writes `\n` ({@link softBreakMarkdown}).
+ * of the Markdown? A line break does when what it writes ends with a newline:
+ * a hard break's `\` and newline ({@link hardBreakMarkdown}), a soft break's
+ * `\n` ({@link softBreakMarkdown}). In a heading, neither does.
  */
 function followsWrittenLineBreak(parent: ProseMirrorNode, index: number): boolean {
     for (let at = index - 1; at >= 0; at -= 1) {
-        const node = parent.child(at);
-        if (node.type.name === HARD_BREAK_NODE) return true;
-        if (node.type.name !== SOFT_BREAK_NODE) return false;
+        const name = parent.child(at).type.name;
+        if (name === HARD_BREAK_NODE) return hardBreakMarkdown(parent, at).endsWith('\n');
+        if (name !== SOFT_BREAK_NODE) return false;
         if (softBreakMarkdown(parent, at) === '\n') return true;
     }
     return false;
@@ -274,6 +313,11 @@ function escapeContinuationLineStart(
  * itself starts the line: a line opened by a delimiter (`**# two**`) is no
  * block start and is left alone. The `lines` and `inline` variants have no
  * line break, so there the text is written as before.
+ *
+ * The text of an `<address>` autolink (the KB editor's, `markdown-link.ts`) is
+ * its address, which an autolink reads as it is: it is written unescaped, as
+ * prosemirror-markdown's own text writer does (`<https://x.com/~team>` was
+ * saved as `<https://x.com/\~team>`, a link to another address).
  */
 export const MarkdownText = Node.create({
     name: 'text',
@@ -287,6 +331,10 @@ export const MarkdownText = Node.create({
                     parent: ProseMirrorNode,
                     index: number,
                 ) {
+                    if (state.inAutolink) {
+                        state.text(node.text ?? '', false);
+                        return;
+                    }
                     const position = textPosition(parent, index, state.inTable === true);
                     const text = escapeMarkdownText(node.text ?? '', position);
                     const startsLine =
