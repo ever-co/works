@@ -77,8 +77,10 @@ export function SpendTrendCard({ buckets, currency, periodLabel }: SpendTrendCar
                                     tickFormatter={(v: number) => `$${(v / 100).toFixed(0)}`}
                                 />
                                 <Tooltip
-                                    formatter={(value: number) => formatCents(value, currency)}
-                                    labelFormatter={(label) => t('trendDayLabel', { day: label })}
+                                    formatter={(value) => formatCents(Number(value), currency)}
+                                    labelFormatter={(label) =>
+                                        t('trendDayLabel', { day: String(label) })
+                                    }
                                     contentStyle={{
                                         background: 'rgba(15, 23, 42, 0.9)',
                                         border: '1px solid rgba(148, 163, 184, 0.2)',

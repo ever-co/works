@@ -224,7 +224,7 @@ git switch -c fix/fleet-contract-<ticket> origin/develop
 pnpm install --frozen-lockfile
 
 pnpm --filter @ever-works/contracts test
-pnpm --filter ever-works-api  exec jest --testPathPattern="fleet/__tests__/node-contract"
+pnpm --filter ever-works-api  exec jest --testPathPatterns="fleet/__tests__/node-contract"
 pnpm --filter ever-works-node exec vitest run src/core/node-contract.conformance.spec.ts src/core/api-base.spec.ts
 
 git push -u origin fix/fleet-contract-<ticket>

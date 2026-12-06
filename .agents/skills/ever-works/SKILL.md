@@ -59,7 +59,7 @@ Ever Works uses Jest **and** Vitest, split by build tooling (see the repo's own
 `docs/testing/overview.md`), plus Playwright for web e2e:
 
 - **Jest** — `packages/agent` (~26 suites / ~719 tests, `packages/agent/jest.config.js`) and `apps/api` (`apps/api/jest.config.js`). These are the SWC/NestJS packages. Test files are `*.spec.ts`.
-    - `cd packages/agent && pnpm test` · `pnpm test:cov` · `npx jest --testPathPattern='generators'`
+    - `cd packages/agent && pnpm test` · `pnpm test:cov` · `npx jest --testPathPatterns='generators'`
     - `cd apps/api && pnpm test`
 - **Vitest** — `packages/plugin`, every `packages/plugins/*`, and `apps/web` unit tests. Test files are `*.spec.ts`.
     - `cd packages/plugins/openai && pnpm test` · `npx vitest run src/openai.spec.ts`

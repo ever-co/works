@@ -33,11 +33,11 @@
 	},
 	"dependencies": {
 		"@ever-works/plugin": "workspace:*",
-		"postmark": "^4.0.5"
+		"postmark": "^5.1.1"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.11",
-		"tsup": "^8.0.0",
+		"tsup": "^9.0.0",
 		"typescript": "^5.9.3",
 		"vitest": "^5.1.2"
 	},

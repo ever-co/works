@@ -30,7 +30,7 @@ pnpm test               # All tests across monorepo
 
 # Agent package (Jest) — 26 suites, 719 tests
 cd packages/agent && pnpm test             # All agent tests
-cd packages/agent && npx jest --testPathPattern='generators' # Single test file/pattern
+cd packages/agent && npx jest --testPathPatterns='generators' # Single test file/pattern
 cd packages/agent && pnpm test:watch       # Watch mode
 cd packages/agent && pnpm test:cov         # Coverage
 
