@@ -291,6 +291,21 @@ describe('soft line breaks (document)', () => {
         },
     );
 
+    it('escapes a block start after any of several hard breaks', () => {
+        // The line the second hard break began.
+        const later = open('one\\\ntwo\\\nthree');
+        retypeAfterSoftBreak(later, '# three', 1, 'hardBreak');
+        const out = readEditorMarkdown(later, 'document');
+        expect(out).toBe('one\\\ntwo\\\n\\# three');
+        expect(open(out).getJSON()).toEqual(later.getJSON());
+        // After two hard breaks side by side.
+        const twice = open('one\\\n\\\ntwo');
+        retypeAfterSoftBreak(twice, '- two', 1, 'hardBreak');
+        const twiceOut = readEditorMarkdown(twice, 'document');
+        expect(twiceOut).toBe('one\\\n\\\n\\- two');
+        expect(open(twiceOut).getJSON()).toEqual(twice.getJSON());
+    });
+
     it('escapes a block start after a soft break that follows a hard break', () => {
         const editor = open('one\ntwo\nthree');
         editor.commands.setTextSelection(4);
@@ -348,6 +363,8 @@ describe('soft line breaks (document)', () => {
             'a \\\\| b\n| - | - | - |',
         ],
         ['formatting after it', 'a | b\nline **x**', '| - | - |', 'a | b\n| - | - |**x**'],
+        // The hard break's `\` ends the line, which no delimiter row holds.
+        ['a hard break after it', 'a | b\nline\\\nend', '| - | - |', 'a | b\n| - | - |\\\nend'],
     ])(
         'writes a delimiter-like line with %s as typed (it makes no table)',
         (_name, value, typed, written) => {
@@ -410,11 +427,15 @@ describe('soft line breaks (document)', () => {
         editor.commands.toggleCodeBlock();
         const out = readEditorMarkdown(editor, 'document');
         expect(out).toBe('alpha\nbeta');
-        expect(open(out).getJSON()).toEqual(editor.getJSON());
-        // One undo step takes it back to the code block, and a redo to the lines.
+        const lines = editor.getJSON();
+        expect(open(out).getJSON()).toEqual(lines);
+        // One undo step takes it back to the code block, and a redo to the same
+        // lines (a soft break added twice would write nothing more: the document
+        // itself is compared).
         editor.commands.undo();
         expect(readEditorMarkdown(editor, 'document')).toBe('```\nalpha\nbeta\n```');
         editor.commands.redo();
+        expect(editor.getJSON()).toEqual(lines);
         expect(readEditorMarkdown(editor, 'document')).toBe('alpha\nbeta');
         const heading = open('```\nalpha\nbeta\n```');
         heading.commands.setTextSelection(2);
@@ -431,10 +452,13 @@ describe('soft line breaks (document)', () => {
         expect(editor.state.doc.firstChild?.type.name).toBe('paragraph');
         const out = readEditorMarkdown(editor, 'document');
         expect(out).toBe('alpha\n\\# beta\n\nnext');
-        expect(open(out).getJSON()).toEqual(editor.getJSON());
-        // One undo step takes it back to the code block.
+        const lines = editor.getJSON();
+        expect(open(out).getJSON()).toEqual(lines);
+        // One undo step takes it back to the code block, and a redo to the same lines.
         editor.commands.undo();
         expect(readEditorMarkdown(editor, 'document')).toBe('```\nalpha\n# beta\n```\n\nnext');
+        editor.commands.redo();
+        expect(editor.getJSON()).toEqual(lines);
         // An empty line in it is one line break: the paragraph stays whole.
         const blank = open('```\nalpha\n\nbeta\n```');
         blank.commands.setTextSelection(1);
