@@ -20,7 +20,9 @@ export async function blockTurnstile(page: Page): Promise<void> {
 /**
  * A ready Turnstile that answers every `execute()` with a fake token at once,
  * with no network and no challenge. Servers without `CAPTCHA_PROVIDER` (the e2e
- * stack) ignore the token.
+ * stack) ignore the token. `use-turnstile.ts` does not load the real script
+ * while `window.turnstile` exists; pair it with `blockTurnstile` anyway, so a
+ * real script can never replace the stub.
  */
 export async function installTurnstileStub(page: Page): Promise<void> {
     await page.addInitScript(() => {
