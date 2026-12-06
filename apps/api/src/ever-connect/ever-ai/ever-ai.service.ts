@@ -341,6 +341,7 @@ export class EverAiService implements EverAiServiceRef, OnModuleInit, OnModuleDe
             reason: last.reason,
             ownKeys: last.ownKeys,
             credits: last.ownKeys ? null : (last.credits ?? null),
+            ...(!last.ownKeys && last.debited === false ? { debited: false } : {}),
         };
     }
 

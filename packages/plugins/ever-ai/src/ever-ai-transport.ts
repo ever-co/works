@@ -1,5 +1,5 @@
 import type { AiProviderFetch, EverAiServiceRef } from '@ever-works/plugin';
-import { rebuildAnswer } from './answer';
+import { rebuildAnswer, statusOfStreamError } from './answer';
 import { prepareChatRequest } from './request';
 import { classifyRefusal, refusalCode, refusalCredits, unreachable, type Refusal } from './refusal';
 import { tapStreamUsage, usageOfAnswer, type EverAiUsage } from './usage';
@@ -66,6 +66,15 @@ export interface EverAiFetchOptions {
 	readonly model?: string;
 	/** Where the call's outcome is noted. */
 	readonly call: EverAiCall;
+}
+
+/**
+ * The credits a stream's error says were debited: only a positive `credits`,
+ * and never for `unsupported_by_model` (refused before the model answered).
+ */
+function debitedCredits(code: string | undefined, credits: unknown): number | undefined {
+	if (code === 'unsupported_by_model') return undefined;
+	return typeof credits === 'number' && Number.isFinite(credits) && credits > 0 ? credits : undefined;
 }
 
 function json(status: number, body: unknown): Response {
@@ -199,20 +208,35 @@ export function createEverAiFetch(options: EverAiFetchOptions): AiProviderFetch 
 					(usage) => {
 						call.usage = usage;
 					},
-					(error) => {
-						// The call failed after it started: the caller already has part of the answer.
+					(error, answerStarted) => {
 						const code = typeof error.code === 'string' ? error.code : undefined;
-						const credits =
-							typeof error.credits === 'number' && error.credits > 0 ? error.credits : undefined;
-						call.failed = {
-							...(code === undefined ? {} : { code }),
-							...(credits === undefined ? {} : { credits })
-						};
+						const credits = debitedCredits(code, error.credits);
+						if (credits !== undefined) {
+							// Debited for what the call used: failed, never sent to the own keys as well.
+							call.failed = { ...(code === undefined ? {} : { code }), credits };
+							options.service?.notAnswered({
+								reason: 'refused',
+								...(code === undefined ? {} : { code }),
+								ownKeys: false,
+								credits
+							});
+							return;
+						}
+						// Nothing debited (`unsupported_by_model`, a model that could not be reached, ...):
+						// a refusal, as Ever Platform would answer it without a stream.
+						const refusal = classifyRefusal(statusOfStreamError(code), JSON.stringify({ error }));
+						if (!answerStarted) {
+							// Nothing of the answer reached the caller: the own keys answer it.
+							refuse(refusal);
+							return;
+						}
+						call.refusal = refusal;
+						if (refusal.remember) options.service?.refused(refusal.reason, refusal.until, refusal.detail);
 						options.service?.notAnswered({
-							reason: 'refused',
+							reason: refusal.reason,
 							...(code === undefined ? {} : { code }),
 							ownKeys: false,
-							...(credits === undefined ? {} : { credits })
+							debited: false
 						});
 					}
 				);

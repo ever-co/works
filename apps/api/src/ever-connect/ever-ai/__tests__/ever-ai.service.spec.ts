@@ -879,6 +879,19 @@ describe('EverAiService — Ever AI on the installation', () => {
                     credits: 7,
                 },
             });
+
+            // Failed after part of its answer arrived, with nothing debited: said so.
+            service.notAnswered({
+                reason: 'refused',
+                code: 'unsupported_by_model',
+                ownKeys: false,
+                debited: false,
+            });
+            expect((await service.view(null))?.lastNotAnswered).toMatchObject({
+                ownKeys: false,
+                credits: null,
+                debited: false,
+            });
             // Kept for Settings only: Ever AI stays available.
             expect(await service.status()).toEqual({ available: true });
         });

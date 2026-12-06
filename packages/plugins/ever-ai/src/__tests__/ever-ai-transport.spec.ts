@@ -124,6 +124,54 @@ describe('createEverAiFetch', () => {
 		expect(service.missed).toEqual([{ reason: 'refused', code: 'model_upstream', ownKeys: false, credits: 3 }]);
 	});
 
+	it('a stream error that debits nothing is no failure: unsupported_by_model, nothing debited', async () => {
+		const service = fakeService(() =>
+			eventStream([
+				chunk({ role: 'assistant', content: 'Direc' }),
+				{ error: { message: 'x', type: 'invalid_request_error', code: 'unsupported_by_model', credits: 5 } }
+			])
+		);
+		const call = new EverAiCall();
+		const response = await createEverAiFetch({ service, call })(...post({ ...REQUEST, stream: true }));
+		await response.text();
+		expect(call.failed).toBeNull();
+		expect(call.refusal).toMatchObject({ reason: 'refused' });
+		expect(service.missed).toEqual([
+			{ reason: 'refused', code: 'unsupported_by_model', ownKeys: false, debited: false }
+		]);
+	});
+
+	it('a stream error with no credits after part of the answer: not debited', async () => {
+		const service = fakeService(() =>
+			eventStream([
+				chunk({ role: 'assistant', content: 'Direc' }),
+				{ error: { message: 'x', type: 'api_error', code: 'model_upstream' } }
+			])
+		);
+		const call = new EverAiCall();
+		await (await createEverAiFetch({ service, call })(...post({ ...REQUEST, stream: true }))).text();
+		expect(call.failed).toBeNull();
+		expect(service.missed).toEqual([
+			{ reason: 'unreachable', code: 'model_upstream', ownKeys: false, debited: false }
+		]);
+	});
+
+	it('a stream refused before its answer starts: the role chunk is held, the own keys answer', async () => {
+		const service = fakeService(() =>
+			eventStream([
+				chunk({ role: 'assistant' }),
+				{ error: { message: 'x', type: 'invalid_request_error', code: 'unsupported_by_model' } }
+			])
+		);
+		const call = new EverAiCall();
+		const response = await createEverAiFetch({ service, call })(...post({ ...REQUEST, stream: true }));
+		const text = await response.text();
+		expect(text).not.toContain('"role"');
+		expect(call.failed).toBeNull();
+		expect(call.refusal).toMatchObject({ reason: 'refused', remember: false });
+		expect(service.missed).toEqual([{ reason: 'refused', code: 'unsupported_by_model', ownKeys: true }]);
+	});
+
 	it('a 429 is remembered until its Retry-After: nothing is sent during the cool-down', async () => {
 		const service = fakeService(() => {
 			const answer = refusal(429, 'cooling_down');

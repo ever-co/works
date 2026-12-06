@@ -156,6 +156,12 @@ export interface EverAiNotAnsweredView {
 	readonly ownKeys: boolean;
 	/** With `ownKeys: false`: the credits Ever Platform debited, when it said; else `null`. */
 	readonly credits: number | null;
+	/**
+	 * With `ownKeys: false`: whether Ever Platform debits it. `false` for a
+	 * call that failed after part of its answer had reached the caller, with
+	 * nothing debited (so it could not go to the own keys either).
+	 */
+	readonly debited?: boolean;
 }
 
 /** Ever AI as Settings → Ever Platform shows it (part of the licence summary). */

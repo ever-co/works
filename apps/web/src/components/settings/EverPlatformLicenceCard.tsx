@@ -283,6 +283,7 @@ function lastNotAnsweredText(
         ? last.at
         : date.toISOString().slice(0, 16).replace('T', ' ');
     if (last.ownKeys) return t('everAiLastOwnKeys', { at });
+    if (last.debited === false) return t('everAiLastFailedNothingDebited', { at });
     return last.credits === null
         ? t('everAiLastFailed', { at })
         : t('everAiLastFailedCredits', { at, credits: last.credits });

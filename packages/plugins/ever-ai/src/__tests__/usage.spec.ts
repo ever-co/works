@@ -74,6 +74,57 @@ describe('tapStreamUsage', () => {
 		expect(unterminated).toHaveLength(1);
 	});
 
+	const role = `data: ${JSON.stringify({ choices: [{ index: 0, delta: { role: 'assistant' } }] })}\n\n`;
+	const error = (code: string, credits?: number) =>
+		`data: ${JSON.stringify({ error: { message: 'x', type: 'api_error', code, ...(credits ? { credits } : {}) } })}\n\n`;
+
+	it('a first chunk with only the role is held until the answer starts, then passed on as it came', async () => {
+		const text = [': keep-alive\n\n', role, chunk('Hi'), usage, 'data: [DONE]\n\n'].join('');
+		const out = await readAll(tapStreamUsage(streamOf([text]), () => undefined));
+		expect(out).toBe(text);
+	});
+
+	it('an error before the answer starts: the role chunk never reaches the caller, the error does', async () => {
+		const errors: Array<[Record<string, unknown>, boolean]> = [];
+		const out = await readAll(
+			tapStreamUsage(
+				streamOf([role, error('unsupported_by_model'), 'data: [DONE]\n\n']),
+				() => undefined,
+				(e, started) => errors.push([e, started])
+			)
+		);
+		expect(out).not.toContain('"role"');
+		expect(out).toContain('unsupported_by_model');
+		expect(errors).toEqual([[expect.objectContaining({ code: 'unsupported_by_model' }), false]]);
+	});
+
+	it('an error after part of the answer: reported as after the start', async () => {
+		const errors: boolean[] = [];
+		const out = await readAll(
+			tapStreamUsage(
+				streamOf([role, chunk('Hel'), error('model_upstream', 3)]),
+				() => undefined,
+				(_e, started) => errors.push(started)
+			)
+		);
+		expect(out).toContain('Hel');
+		expect(errors).toEqual([true]);
+	});
+
+	it('a character split across reads is passed on whole', async () => {
+		const text = chunk('héllo – ü');
+		const bytes = new TextEncoder().encode(text);
+		const at = bytes.indexOf(0xc3) + 1;
+		const pieces = new ReadableStream<Uint8Array>({
+			start(controller) {
+				controller.enqueue(bytes.slice(0, at));
+				controller.enqueue(bytes.slice(at));
+				controller.close();
+			}
+		});
+		expect(await readAll(tapStreamUsage(pieces, () => undefined))).toBe(text);
+	});
+
 	it('a stream with no usage reports none', async () => {
 		const seen: EverAiUsage[] = [];
 		await readAll(tapStreamUsage(streamOf([chunk('x'), 'data: [DONE]\n\n']), (u) => seen.push(u)));

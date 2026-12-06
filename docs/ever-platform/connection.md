@@ -981,9 +981,15 @@ Ever pays for with the installation's plan can answer its AI requests:
     | `400` (`unsupported_by_model` among them), `504 model_timeout` with nothing debited, ... (this request only)                                                             | not at all: only that request uses your own keys                                                                                                                                                 |
 
     A call Ever Platform had started and debits is never sent to your own
-    keys as well, since it would be paid twice: a `502` or `504` that says
-    what it debited (`error.credits`), an error in the stream after it
-    started, or a stream cut before its end. That request fails with a
+    keys as well, since it would be paid twice: a `502` or `504`, or an
+    error in the stream, that says what it debited (`error.credits`), or a
+    stream cut before its end. An error in the stream that debits nothing
+    (`unsupported_by_model`, a model that could not be reached, no
+    `error.credits`) is a refusal: while nothing of the answer has reached
+    the caller (a first chunk with only the role is held back until the
+    answer starts), your own keys answer it; after part of the answer, the
+    request fails and Settings says nothing was debited. A debited request
+    fails with a
     message that says so (the next one tries Ever AI again), and the API logs
     it by its code. Each request your own keys answer instead is logged by the
     AI facade, with the provider that answers it.

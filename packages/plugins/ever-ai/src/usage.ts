@@ -47,59 +47,130 @@ export function usageOfAnswer(bodyText: string): EverAiUsage | null {
 /** The longest line kept while waiting for its end (a chunk of an answer can be long). */
 const MAX_LINE_CHARS = 4 * 1024 * 1024;
 
+/** Whether a stream chunk carries part of the answer (text, a refusal, a tool call) or how it finished. */
+function startsAnswer(chunk: Record<string, unknown>): boolean {
+	const choices = Array.isArray(chunk.choices) ? chunk.choices : [];
+	return choices.some((choice: unknown) => {
+		if (typeof choice !== 'object' || choice === null) return false;
+		const { delta, finish_reason: finish } = choice as { delta?: unknown; finish_reason?: unknown };
+		if (typeof finish === 'string') return true;
+		if (typeof delta !== 'object' || delta === null) return false;
+		const { content, refusal, tool_calls: toolCalls } = delta as Record<string, unknown>;
+		return (
+			(typeof content === 'string' && content !== '') ||
+			(typeof refusal === 'string' && refusal !== '') ||
+			(Array.isArray(toolCalls) && toolCalls.length > 0)
+		);
+	});
+}
+
 /**
- * Passes a server-sent event stream through unchanged and reports the usage
- * its chunks carry (the last one wins), and the error a chunk carries
- * (`{"error": ...}`: the call failed after it started). Each line is read and
- * let go: nothing of the answer is kept.
+ * Passes a chat completion stream on, line by line, and reports its usage
+ * chunk (`onUsage`) and an error chunk (`onError`, with whether part of the
+ * answer had reached the caller before it).
+ *
+ * Until the answer starts (text, a refusal, a tool call, a finish reason, the
+ * usage or the end), the lines are held back: a first chunk that carries only
+ * the role, followed by an error (`unsupported_by_model`, a model that could
+ * not be reached), never reaches the caller, so the AI facade can still answer
+ * with the own keys. Every other line is passed on as it came.
  */
 export function tapStreamUsage(
 	body: ReadableStream<Uint8Array>,
 	onUsage: (usage: EverAiUsage) => void,
-	onError?: (error: Record<string, unknown>) => void
+	onError?: (error: Record<string, unknown>, answerStarted: boolean) => void
 ): ReadableStream<Uint8Array> {
 	const decoder = new TextDecoder();
+	const encoder = new TextEncoder();
 	let pending = '';
-	const readLine = (line: string) => {
+	let started = false;
+	let held: string[] = [];
+	/** The rest of a line too long to read is passed on as it comes, unread. */
+	let skipping = false;
+
+	/** What a line is: part of the answer (or its end), an error, or nothing yet (the role, a keep-alive). */
+	const readLine = (line: string): 'answer' | 'error' | 'nothing' => {
 		const trimmed = line.trim();
-		if (!trimmed.startsWith('data:')) return;
+		if (!trimmed.startsWith('data:')) return 'nothing';
 		const data = trimmed.slice('data:'.length).trim();
-		if (!data.includes('"usage"') && !data.includes('"error"')) return;
+		if (data === '[DONE]') return 'answer';
+		if (started && !data.includes('"usage"') && !data.includes('"error"')) return 'answer';
+		let parsed: unknown;
 		try {
-			const parsed: unknown = JSON.parse(data);
-			if (typeof parsed !== 'object' || parsed === null) return;
-			const record = parsed as Record<string, unknown>;
-			const error = record.error;
-			if (typeof error === 'object' && error !== null && !Array.isArray(error)) {
-				onError?.(error as Record<string, unknown>);
-				return;
-			}
-			const usage = usageOf(record.usage);
-			if (usage) onUsage(usage);
+			parsed = JSON.parse(data);
 		} catch {
-			// Not JSON: not a chunk this reads.
+			// Not JSON: not a chunk this reads; passed on.
+			return 'answer';
 		}
-	};
-	const readText = (text: string) => {
-		pending += text;
-		let newline = pending.indexOf('\n');
-		while (newline >= 0) {
-			readLine(pending.slice(0, newline));
-			pending = pending.slice(newline + 1);
-			newline = pending.indexOf('\n');
+		if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return 'answer';
+		const record = parsed as Record<string, unknown>;
+		const error = record.error;
+		if (typeof error === 'object' && error !== null && !Array.isArray(error)) {
+			onError?.(error as Record<string, unknown>, started);
+			return 'error';
 		}
-		if (pending.length > MAX_LINE_CHARS) pending = '';
+		const usage = usageOf(record.usage);
+		if (usage) onUsage(usage);
+		return usage || startsAnswer(record) ? 'answer' : 'nothing';
 	};
+
 	return body.pipeThrough(
 		new TransformStream<Uint8Array, Uint8Array>({
 			transform(chunk, controller) {
-				readText(decoder.decode(chunk, { stream: true }));
-				controller.enqueue(chunk);
+				const out = (text: string) => controller.enqueue(encoder.encode(text));
+				const pass = (line: string) => {
+					if (skipping) {
+						skipping = false;
+						out(`${line}\n`);
+						return;
+					}
+					const kind = readLine(line);
+					if (started) {
+						out(`${line}\n`);
+						return;
+					}
+					if (kind === 'error') {
+						// Nothing of the answer reached the caller: the role chunk before it is dropped.
+						started = true;
+						held = [];
+						out(`${line}\n`);
+					} else if (kind === 'answer') {
+						started = true;
+						out(`${[...held, line].join('\n')}\n`);
+						held = [];
+					} else {
+						held.push(line);
+					}
+				};
+				pending += decoder.decode(chunk, { stream: true });
+				let newline = pending.indexOf('\n');
+				while (newline >= 0) {
+					const line = pending.slice(0, newline);
+					pending = pending.slice(newline + 1);
+					pass(line);
+					newline = pending.indexOf('\n');
+				}
+				if (pending.length > MAX_LINE_CHARS) {
+					// Too long to read: what was held, then the line as it comes.
+					if (!started) out(held.length > 0 ? `${held.join('\n')}\n` : '');
+					started = true;
+					held = [];
+					out(pending);
+					pending = '';
+					skipping = true;
+				}
 			},
-			flush() {
-				readText(decoder.decode());
-				if (pending) readLine(pending);
+			flush(controller) {
+				const out = (text: string) => controller.enqueue(encoder.encode(text));
+				pending += decoder.decode();
+				const last = pending;
 				pending = '';
+				if (last && !skipping) readLine(last);
+				const lines = started ? [] : held;
+				held = [];
+				started = true;
+				if (lines.length > 0) out(`${lines.join('\n')}\n`);
+				if (last) out(last);
 			}
 		})
 	);

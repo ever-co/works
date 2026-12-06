@@ -52,11 +52,15 @@ export interface EverAiNotAnswered {
 	/**
 	 * `true`: the request goes to the installation's own keys. `false`: Ever
 	 * Platform had started the call and debits it (`credits`, when it said how
-	 * many), so the request fails instead of being paid twice.
+	 * many), so the request fails instead of being paid twice; or, with
+	 * `debited: false`, it failed after part of its answer had reached the
+	 * caller, with nothing debited.
 	 */
 	readonly ownKeys: boolean;
 	/** The credits Ever Platform debited for a call it could not finish. */
 	readonly credits?: number;
+	/** `false` with `ownKeys: false`: Ever Platform debited nothing for it. */
+	readonly debited?: boolean;
 }
 
 /** What a refusal said beyond its reason. */

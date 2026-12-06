@@ -65,7 +65,9 @@ installation's own providers (`src/refusal.ts`):
 | `400 unsupported_by_model`, `504 model_timeout` (nothing debited), any other `4xx` | `refused`            | this request only                                                                                                             |
 
 A call Ever Platform had started and debits is never answered by the own keys as well (it would be paid twice): a
-`502` or `504` with `error.credits`, an error in the stream after it started, or a stream cut before its end. The
+`502` or `504`, or an error in the stream, with `error.credits`, or a stream cut before its end. A stream error that
+debits nothing (`unsupported_by_model`, no `error.credits`) is a refusal: before the answer starts (a first chunk with
+only the role is held back) the own keys answer it; after part of the answer it fails, noted as not debited. The
 plugin throws `EverAiFailedError` instead, which the facade does not fall back on. The host is told of every request
 Ever AI did not answer, and Settings → Ever Platform shows the last one.
 

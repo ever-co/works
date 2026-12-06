@@ -405,6 +405,24 @@ describe('EverPlatformLicenceCard', () => {
             );
             cleanup();
 
+            renderCard({
+                ...licensed(5, 25, 'covered'),
+                everAi: everAi({
+                    lastNotAnswered: {
+                        at: '2026-12-06T16:42:10.000Z',
+                        reason: 'refused',
+                        ownKeys: false,
+                        credits: null,
+                        debited: false,
+                    },
+                }),
+            });
+            expect(text('ever-platform-ever-ai-last-not-answered')).toContain(
+                'Nothing was debited',
+            );
+            expect(text('ever-platform-ever-ai-last-not-answered')).not.toContain('charges');
+            cleanup();
+
             renderCard({ ...licensed(5, 25, 'covered'), everAi: everAi() });
             expect(screen.queryByTestId('ever-platform-ever-ai-last-not-answered')).toBeNull();
         });
