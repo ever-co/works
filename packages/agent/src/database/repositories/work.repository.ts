@@ -748,8 +748,9 @@ export class WorkRepository {
      * account (its `owner` is that account) may still name the platform's repository in
      * one of its roles, and it must keep the repository alive. The `simple-json`
      * coordinates then decide in memory, owner and name exactly. A `_` in the name is a
-     * `LIKE` wildcard, which only widens the candidates. Neither column is indexed, so
-     * this is a scan of `works` per call; the cleanup makes at most one call per
+     * `LIKE` wildcard, which only widens the candidates; the CAST keeps the read the same
+     * whether the column is `text` (TypeORM's `simple-json`) or `jsonb`. Neither column is
+     * indexed, so this is a scan of `works` per call; the cleanup makes at most one call per
      * eligible Work, once a night, and only with its switch on. `[]` for a blank
      * `owner`/`repo`.
      */
@@ -766,7 +767,9 @@ export class WorkRepository {
         const candidates = await this.repository
             .createQueryBuilder('work')
             .select(['work.id', 'work.owner', 'work.sourceRepository'])
-            .where('LOWER(work.sourceRepository) LIKE :name', { name: `%${targetRepo}%` })
+            .where('LOWER(CAST(work.sourceRepository AS TEXT)) LIKE :name', {
+                name: `%${targetRepo}%`,
+            })
             .andWhere('work.id != :excludeWorkId', { excludeWorkId })
             .getMany();
 
