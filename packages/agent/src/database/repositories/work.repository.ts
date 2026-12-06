@@ -20,6 +20,7 @@ import { WorkProposal } from '../../entities/work-proposal.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { config } from '../../config';
 import { redactGenerationText } from '../../utils/error-text-redaction';
+import { hasRepositoryRole } from '../../works/repository-work-guard';
 
 /**
  * Cross-database case-insensitive LIKE using LOWER() function.
@@ -646,6 +647,71 @@ export class WorkRepository {
             // row wraps it. `updateWork` refuses to let the column drift.
             return typeof data.owner === 'string' && data.owner.toLowerCase() === targetOwner;
         });
+    }
+
+    /**
+     * Website repository ownership — the ids of every OTHER Work whose repositories include
+     * `<owner>/<repo>`, whatever its kind or account, case-insensitively.
+     *
+     * A Work names a repository when it is its source repository, a role it RECORDED (`data`,
+     * `work`, `website`), the website repository it recorded making
+     * (`websiteRepositoryFullName`), or the name a role its kind provisions RESOLVES to with no
+     * record at all: the slug-derived `<slug>-website` / `<slug>-data` / `<slug>` under its owner
+     * (`Work.getRepoOwner`). The last one is how two managed-storage Works with the same slug
+     * share ONE website repository in the platform org without either of them recording it.
+     *
+     * The Work delete keeps a website repository another Work names, and the website create
+     * refuses to reuse one (`works/website-repository-ownership.ts`). SQL narrows the candidates
+     * — the owner column, the account username for a Work with no owner, the recorded full name,
+     * or the repository name appearing in the `simple-json` source record — and each candidate's
+     * repositories are resolved in memory, through the entity, exactly as the Work itself
+     * resolves them. `[]` for a blank `owner` / `repo`.
+     */
+    async findOtherWorksResolvingToRepository(
+        owner: string,
+        repo: string,
+        excludeWorkId: string,
+    ): Promise<string[]> {
+        if (!owner || !repo) {
+            return [];
+        }
+        const targetOwner = owner.toLowerCase();
+        const targetRepo = repo.toLowerCase();
+
+        const candidates = await this.repository
+            .createQueryBuilder('work')
+            .leftJoin('work.user', 'user')
+            .select([
+                'work.id',
+                'work.slug',
+                'work.kind',
+                'work.owner',
+                'work.sourceRepository',
+                'work.websiteRepositoryFullName',
+                'user.id',
+                'user.username',
+            ])
+            .where('work.id != :excludeWorkId', { excludeWorkId })
+            .andWhere(
+                new Brackets((match) => {
+                    match
+                        .where('LOWER(work.owner) = :owner', { owner: targetOwner })
+                        .orWhere('LOWER(user.username) = :owner', { owner: targetOwner })
+                        .orWhere('LOWER(work.websiteRepositoryFullName) = :fullName', {
+                            fullName: `${targetOwner}/${targetRepo}`,
+                        })
+                        // Over-matches on purpose (`_` is a LIKE wildcard, the name may sit
+                        // in another field): the in-memory check below decides.
+                        .orWhere('LOWER(work.sourceRepository) LIKE :needle', {
+                            needle: `%${targetRepo}%`,
+                        });
+                }),
+            )
+            .getMany();
+
+        return candidates
+            .filter((work) => workNamesRepository(work, targetOwner, targetRepo))
+            .map((work) => work.id);
     }
 
     /**
@@ -1788,4 +1854,45 @@ function applyWorkOrganizationPin(
             pinnedOrganizationId: organizationId,
         });
     }
+}
+
+/**
+ * Whether `work` names `<owner>/<repo>` (both already lower-cased) anywhere
+ * {@link WorkRepository.findOtherWorksResolvingToRepository} looks: its source repository, a
+ * recorded role, its recorded website repository, or the name a role its kind provisions
+ * resolves to (recorded or slug-derived, through the entity).
+ */
+function workNamesRepository(work: Work, owner: string, repo: string): boolean {
+    const names = (candidateOwner: unknown, candidateRepo: unknown): boolean =>
+        typeof candidateOwner === 'string' &&
+        typeof candidateRepo === 'string' &&
+        candidateOwner.toLowerCase() === owner &&
+        candidateRepo.toLowerCase() === repo;
+
+    const source = work.sourceRepository;
+    if (source && names(source.owner, source.repo)) return true;
+    const roles = source?.relatedRepositories;
+    if (
+        roles &&
+        (names(roles.data?.owner, roles.data?.repo) ||
+            names(roles.work?.owner, roles.work?.repo) ||
+            names(roles.website?.owner, roles.website?.repo))
+    ) {
+        return true;
+    }
+
+    const recorded = (work.websiteRepositoryFullName ?? '').trim();
+    const slash = recorded.lastIndexOf('/');
+    if (slash > 0 && names(recorded.slice(0, slash), recorded.slice(slash + 1))) return true;
+
+    if (
+        hasRepositoryRole(work, 'website') &&
+        names(work.getRepoOwner('website'), work.getWebsiteRepo())
+    ) {
+        return true;
+    }
+    if (hasRepositoryRole(work, 'data') && names(work.getRepoOwner('data'), work.getDataRepo())) {
+        return true;
+    }
+    return hasRepositoryRole(work, 'work') && names(work.getRepoOwner('work'), work.getMainRepo());
 }
