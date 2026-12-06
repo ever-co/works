@@ -144,7 +144,7 @@ function parseAuthMode(raw: string | undefined): McpAuthMode {
 					'to enforce per-user tokens in production.'
 			);
 		}
-		return v as McpAuthMode;
+		return v;
 	}
 	throw new Error(
 		`Invalid EVER_WORKS_MCP_AUTH_MODE: "${raw}". Expected one of: shared-key, shared-key-jwt, per-user-jwt, hybrid.`

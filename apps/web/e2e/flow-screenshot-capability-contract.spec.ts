@@ -47,7 +47,7 @@ import { listPluginsViaAPI, enablePluginViaAPI, disablePluginViaAPI } from './he
  *       signature=...` URL — NO outbound HTTP. Honours viewport_width/height,
  *       format, full_page, and block_ads (explicit false ⇒ block_ads=false;
  *       omitted ⇒ block_ads=true). Defaults: 1280x800.
- *   - urlbox builds `https://api.urlbox.io/v1/<key>/<sig>/png?url=...&width=...
+ *   - urlbox builds `https://api.urlbox.com/v1/<key>/<sig>/png?url=...&width=...
  *       &height=...&quality=80&block_ads=true&hide_cookie_banners=true`.
  *   - WORK SCOPE: enabling a plugin at USER level does NOT make a work's
  *       check-availability report it — the work scope is independent. Work
@@ -492,7 +492,7 @@ test.describe('Screenshot capability contract — facade, scoping & gating', () 
             });
             expect(ub.status, 'urlbox get-url → 201').toBe(201);
             const ubUrl = String(ub.body.imageUrl ?? '');
-            expect(ubUrl, 'urlbox host').toContain('api.urlbox.io/v1/');
+            expect(ubUrl, 'urlbox host').toContain('api.urlbox.com/v1/');
             expect(ubUrl, 'urlbox uses width=').toContain('width=');
             expect(ubUrl, 'urlbox uses height=').toContain('height=');
             expect(ubUrl, 'urlbox uses its own cookie-banner param').toContain(
@@ -573,7 +573,7 @@ test.describe('Screenshot capability contract — facade, scoping & gating', () 
             });
             expect(routed.status, 'override → 201').toBe(201);
             expect(String(routed.body.imageUrl ?? ''), 'routed to urlbox').toContain(
-                'api.urlbox.io',
+                'api.urlbox.com',
             );
         }
 

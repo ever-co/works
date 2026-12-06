@@ -63,7 +63,7 @@ import { listPluginsViaAPI, enablePluginViaAPI } from './helpers/plugins';
  *       message:'Failed to generate screenshot, response returned 400 (Bad
  *       Request): "access_key" is invalid' }. NOT a fabricated 200, NOT a 5xx.
  *   - urlbox via providerOverride builds a DIFFERENT shape:
- *       `https://api.urlbox.io/v1/<key>/<sig>/jpg?url=…&width=500&height=700&
+ *       `https://api.urlbox.com/v1/<key>/<sig>/jpg?url=…&width=500&height=700&
  *       full_page=true&quality=80&block_ads=true&hide_cookie_banners=true` —
  *       format is a PATH segment, width/height (not viewport_*), quality=80.
  *   - Unknown providerOverride with a configured provider → 500 'Internal
