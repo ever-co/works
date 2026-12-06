@@ -15,7 +15,7 @@ import { Markdown } from 'tiptap-markdown';
 import { markdownTableExtensions } from './markdown-table';
 import { MarkdownText } from './markdown-text';
 import { RepresentableEmphasis } from './representable-emphasis';
-import { SoftBreak, SoftBreakText } from './soft-break';
+import { SoftBreak } from './soft-break';
 import {
     isParseableMarkdown,
     markdownLines,
@@ -40,7 +40,7 @@ import {
  *    breaks (`breaks: false`), as on the detail pages, which render without
  *    `remark-breaks`; a soft break is kept as typed (`SoftBreak`, written back
  *    as `\n`, with the line it begins escaped where it would start a block:
- *    `SoftBreakText`); pasted Markdown is formatted. A GFM table is a table
+ *    `MarkdownText`); pasted Markdown is formatted. A GFM table is a table
  *    (`markdown-table.ts`).
  *  - `lines`: one item per line (a Goal's Definition-of-Done criteria, split
  *    by `parseDodLines`). Each line is one paragraph of INLINE Markdown, as the
@@ -135,9 +135,10 @@ export function richMarkdownExtensions({
     return [
         ...(variant === 'inline' ? [SingleParagraphDocument, SingleLine] : []),
         RepresentableEmphasis,
-        // The text node (`markdown-text.ts`); in `document`, with the soft
-        // break, the one that also escapes a line a soft break begins.
-        ...(variant === 'document' ? [SoftBreak, SoftBreakText] : [MarkdownText]),
+        // The text node (`markdown-text.ts`), shared with the KB workbench
+        // editor; in `document`, with the soft break.
+        ...(variant === 'document' ? [SoftBreak] : []),
+        MarkdownText,
         ...(variant === 'document' ? markdownTableExtensions : []),
         StarterKit.configure({
             link: false,

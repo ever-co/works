@@ -155,7 +155,9 @@ export function TiptapEditor({
             // paragraph after a closing heading or list that the v2 editor never added (a document
             // change, so an autosave), and markdown has no underline. Its text node is replaced by
             // the rich fields' `MarkdownText`, which writes `<`, `>` and `&` as typed (escaped only
-            // where Markdown would read them otherwise) instead of every `<` and `>` as an entity.
+            // where Markdown would read them otherwise) instead of every `<` and `>` as an entity,
+            // and escapes a block start (`# two`, `- two`, `1. two`, `===`) typed on a line a hard
+            // break begins, which would otherwise come back as a heading, a list, and so on.
             StarterKit.configure({
                 link: false,
                 underline: false,
