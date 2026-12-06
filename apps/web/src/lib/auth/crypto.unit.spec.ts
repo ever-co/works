@@ -1,3 +1,6 @@
+// @vitest-environment node
+// iron-session 9 seals through iron-webcrypto 2, whose `instanceof ArrayBuffer` misses the
+// cross-realm buffers WebCrypto returns under jsdom. This is server-only code: it runs in Node.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Note: `crypto.ts` starts with `import 'server-only'`, which is a

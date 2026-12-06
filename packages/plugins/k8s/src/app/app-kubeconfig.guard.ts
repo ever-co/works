@@ -71,10 +71,11 @@ export const KUBECONFIG_UNSUPPORTED_USER_FIELDS = [
 export type KubeconfigUnsupportedUserField = (typeof KUBECONFIG_UNSUPPORTED_USER_FIELDS)[number];
 
 /**
- * The YAML merge key. `@kubernetes/client-node` parses kubeconfigs with js-yaml 4, which APPLIES `<<` merges;
- * this plugin's js-yaml 5 keeps `<<` as a literal key. So `user: { <<: *anchor }` with `exec` under the
- * anchor is invisible to a check on this side and an exec plugin on the client's — refused wherever a check
- * runs (lane works-security).
+ * The YAML merge key. `@kubernetes/client-node` 1.x parsed kubeconfigs with js-yaml 4, which APPLIES `<<`
+ * merges, while this plugin's js-yaml 5 keeps `<<` as a literal key. So `user: { <<: *anchor }` with `exec`
+ * under the anchor was invisible to a check on this side and an exec plugin on the client's. Client 2.x also
+ * parses with js-yaml 5, but the refusal stays: the check must not depend on which YAML library the client
+ * ships. Refused wherever a check runs (lane works-security).
  */
 export const KUBECONFIG_MERGE_KEY = '<<';
 
@@ -379,7 +380,7 @@ export type KubeconfigLocalCredentialFinding =
  * Unlike {@link assertSupportedKubeconfig} this answers for EVERY user in the document, not the selected
  * one: its callers (the website-path members, lane works-security) pass a context name the client applies
  * untrimmed, so "the selected user" is not something this side can compute exactly — and a document this
- * side cannot read, or one with a merge key, is reported rather than passed (the client parses with a
+ * side cannot read, or one with a merge key, is reported rather than passed (the client may parse with a
  * different YAML library, see {@link KUBECONFIG_MERGE_KEY}).
  */
 export function findLocalCredentialSource(kubeconfigYaml: string): KubeconfigLocalCredentialFinding | null {

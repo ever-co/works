@@ -3,9 +3,8 @@ import TurndownService from 'turndown';
 import type * as ExcelJS from 'exceljs';
 import JSZip from 'jszip';
 import Papa from 'papaparse';
-// `mammoth` / `exceljs` load lazily — see `lazy-office-libs.ts` for why.
-import { loadExcelJs, loadMammoth } from '../utils/lazy-office-libs';
-import { PDFParse } from 'pdf-parse';
+// `mammoth` / `exceljs` / `pdf-parse` load lazily — see `lazy-office-libs.ts` for why.
+import { loadExcelJs, loadMammoth, loadPdfParse } from '../utils/lazy-office-libs';
 
 /**
  * EW-641 Phase 1B/c — in-process extractor that converts an uploaded
@@ -253,14 +252,17 @@ export class KnowledgeBaseBufferExtractorService {
 
     private async extractPdf(buffer: Buffer): Promise<string> {
         let result: { text: string };
-        // `pageJoiner: ''` keeps the v1 output: no "-- 1 of N --" page markers.
-        const parser = new PDFParse({ data: buffer });
+        let parser: { destroy(): Promise<void> } | undefined;
         try {
-            result = await parser.getText({ pageJoiner: '' });
+            const { PDFParse } = await loadPdfParse();
+            const pdf = new PDFParse({ data: buffer });
+            parser = pdf;
+            // `pageJoiner: ''` keeps the v1 output: no "-- 1 of N --" page markers.
+            result = await pdf.getText({ pageJoiner: '' });
         } catch (error) {
             throw new Error(`KB PDF extraction failed: ${(error as Error).message}`);
         } finally {
-            await parser.destroy();
+            await parser?.destroy();
         }
         const text = (result.text ?? '').trim();
         if (!text) {

@@ -67,7 +67,7 @@
         "next": "16.4.6",
         "next-intl": "^4.9.2",
         "nextjs-toploader": "^3.9.17",
-        "path-to-regexp": "^9.0.1",
+        "path-to-regexp": "^8.4.2",
         "posthog-js": "^1.376.3",
         "posthog-node": "^6.7.0",
         "radix-ui": "^1.4.3",
