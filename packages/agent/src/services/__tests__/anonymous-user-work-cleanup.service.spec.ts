@@ -83,7 +83,7 @@ function build(works: WorkFixture[]) {
     const byId = new Map(works.map((work) => [work.id, work]));
     const workRepository = {
         findAll: jest.fn().mockResolvedValue(works),
-        findOtherWorksNamingRepository: jest.fn().mockResolvedValue([]),
+        findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue([]),
     };
     // The real delete path answers the repositories it deleted.
     const lifecycle = {
@@ -239,7 +239,7 @@ describe('AnonymousUserWorkCleanupService (handover C4b)', () => {
                     };
                 },
             );
-            workRepository.findOtherWorksNamingRepository.mockImplementation(
+            workRepository.findOtherWorksResolvingToRepository.mockImplementation(
                 async (_owner: string, repo: string) =>
                     repo.endsWith('-named-elsewhere') ? ['work-of-a-signed-up-account'] : [],
             );

@@ -104,7 +104,7 @@ describe('Anonymous-account Work clean-up lookups', () => {
         );
     }
 
-    describe('WorkRepository.findOtherWorksNamingRepository', () => {
+    describe('WorkRepository.findOtherWorksResolvingToRepository', () => {
         const REPO = 'anon-1d565e12-my-list';
 
         it('answers nothing when only the Work itself names the repository', async () => {
@@ -114,9 +114,9 @@ describe('Anonymous-account Work clean-up lookups', () => {
                 work: `${ORG}/${REPO}`,
             });
 
-            await expect(works.findOtherWorksNamingRepository(ORG, REPO, WORK_A)).resolves.toEqual(
-                [],
-            );
+            await expect(
+                works.findOtherWorksResolvingToRepository(ORG, REPO, WORK_A),
+            ).resolves.toEqual([]);
         });
 
         it('finds another Work naming it in any role, of any account, case-insensitively', async () => {
@@ -131,7 +131,7 @@ describe('Anonymous-account Work clean-up lookups', () => {
             // Its website role.
             await seed(WORK_D, { website: `${ORG}/${REPO}` });
 
-            const found = await works.findOtherWorksNamingRepository(
+            const found = await works.findOtherWorksResolvingToRepository(
                 'EVER-works-cloud',
                 REPO,
                 WORK_A,
@@ -144,9 +144,9 @@ describe('Anonymous-account Work clean-up lookups', () => {
             await seed(WORK_A, { source: `${ORG}/${REPO}`, data: `${ORG}/${REPO}` });
             await seed(WORK_B, { work: `${ORG}/${REPO}` });
 
-            await expect(works.findOtherWorksNamingRepository(ORG, REPO, WORK_A)).resolves.toEqual([
-                WORK_B,
-            ]);
+            await expect(
+                works.findOtherWorksResolvingToRepository(ORG, REPO, WORK_A),
+            ).resolves.toEqual([WORK_B]);
         });
 
         it('ignores a Work naming a different repository or the same name under another owner', async () => {
@@ -162,9 +162,9 @@ describe('Anonymous-account Work clean-up lookups', () => {
                 data: `member/${REPO}`,
             });
 
-            await expect(works.findOtherWorksNamingRepository(ORG, REPO, WORK_A)).resolves.toEqual(
-                [],
-            );
+            await expect(
+                works.findOtherWorksResolvingToRepository(ORG, REPO, WORK_A),
+            ).resolves.toEqual([]);
         });
 
         it('finds a Work of another owner that names the platform repository in a role', async () => {
@@ -178,9 +178,21 @@ describe('Anonymous-account Work clean-up lookups', () => {
                 data: `${ORG}/${REPO}`,
             });
 
-            await expect(works.findOtherWorksNamingRepository(ORG, REPO, WORK_A)).resolves.toEqual([
-                WORK_B,
-            ]);
+            await expect(
+                works.findOtherWorksResolvingToRepository(ORG, REPO, WORK_A),
+            ).resolves.toEqual([WORK_B]);
+        });
+
+        it('finds a Work whose derived website name is the repository, with nothing recorded', async () => {
+            // No source repository, so no recorded name: its website repository is still
+            // `<slug>-website` under its owner, the same GitHub repository.
+            await seed(WORK_B, { sourceRepository: null });
+            const derived = 'work-2222-website';
+            await seed(WORK_A, { source: `${ORG}/${derived}`, data: `${ORG}/${derived}` });
+
+            await expect(
+                works.findOtherWorksResolvingToRepository(ORG, derived, WORK_A),
+            ).resolves.toEqual([WORK_B]);
         });
 
         it('survives rows without a source repository or with malformed roles', async () => {
@@ -194,20 +206,20 @@ describe('Anonymous-account Work clean-up lookups', () => {
                 },
             });
 
-            await expect(works.findOtherWorksNamingRepository(ORG, REPO, WORK_A)).resolves.toEqual(
-                [],
-            );
+            await expect(
+                works.findOtherWorksResolvingToRepository(ORG, REPO, WORK_A),
+            ).resolves.toEqual([]);
         });
 
         it('answers nothing for an empty owner or repository', async () => {
             await seed(WORK_B, { source: `${ORG}/${REPO}` });
 
-            await expect(works.findOtherWorksNamingRepository('', REPO, WORK_A)).resolves.toEqual(
-                [],
-            );
-            await expect(works.findOtherWorksNamingRepository(ORG, '', WORK_A)).resolves.toEqual(
-                [],
-            );
+            await expect(
+                works.findOtherWorksResolvingToRepository('', REPO, WORK_A),
+            ).resolves.toEqual([]);
+            await expect(
+                works.findOtherWorksResolvingToRepository(ORG, '', WORK_A),
+            ).resolves.toEqual([]);
         });
     });
 
