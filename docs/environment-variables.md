@@ -227,10 +227,11 @@ Used when `MAILER_PROVIDER=resend`:
 
 ## Website Template
 
-| Variable                               | Description                          | Type      | Default | Required |
-| -------------------------------------- | ------------------------------------ | --------- | ------- | -------- |
-| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates    | `boolean` | `true`  | No       |
-| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates | `string`  | `stage` | No       |
+| Variable                               | Description                                                                                                                                          | Type      | Default | Required |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- | -------- |
+| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates                                                                                                                    | `boolean` | `true`  | No       |
+| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates                                                                                                                 | `string`  | `stage` | No       |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | Redeploy a managed (server-side k8s) site once its image is rebuilt after a template update changed its website repository; paced, one per 3 minutes | `boolean` | `false` | No       |
 
 ---
 
@@ -381,13 +382,14 @@ Callback URL: `{WEB_URL}/api/oauth/github/callback/plugins`
 
 ### OpenRouter Plugin (AI Provider)
 
-| Variable                          | Description                        | Type     | Default              | Required |
-| --------------------------------- | ---------------------------------- | -------- | -------------------- | -------- |
-| `PLUGIN_OPENROUTER_API_KEY`       | OpenRouter API key                 | `string` | --                   | No       |
-| `PLUGIN_OPENROUTER_DEFAULT_MODEL` | Default model for general use      | `string` | `openai/gpt-6.1-sol` | No       |
-| `PLUGIN_OPENROUTER_SIMPLE_MODEL`  | Model for simple/fast tasks        | `string` | `openai/gpt-6-luna`  | No       |
-| `PLUGIN_OPENROUTER_MEDIUM_MODEL`  | Model for medium complexity tasks  | `string` | `openai/gpt-6.1-sol` | No       |
-| `PLUGIN_OPENROUTER_COMPLEX_MODEL` | Model for complex generation tasks | `string` | `openai/gpt-6-astra` | No       |
+| Variable                                   | Description                                                                                                                                              | Type      | Default              | Required |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------- | -------- |
+| `PLUGIN_OPENROUTER_API_KEY`                | OpenRouter API key                                                                                                                                       | `string`  | --                   | No       |
+| `PLUGIN_OPENROUTER_DEFAULT_MODEL`          | Default model for general use                                                                                                                            | `string`  | `openai/gpt-6.1-sol` | No       |
+| `PLUGIN_OPENROUTER_SIMPLE_MODEL`           | Model for simple/fast tasks                                                                                                                              | `string`  | `openai/gpt-6-luna`  | No       |
+| `PLUGIN_OPENROUTER_MEDIUM_MODEL`           | Model for medium complexity tasks                                                                                                                        | `string`  | `openai/gpt-6.1-sol` | No       |
+| `PLUGIN_OPENROUTER_COMPLEX_MODEL`          | Model for complex generation tasks                                                                                                                       | `string`  | `openai/gpt-6-astra` | No       |
+| `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK` | When OpenRouter answers that a configured model no longer exists, retry the call once on the built-in default model for that tier (`false` turns it off) | `boolean` | `true`               | No       |
 
 ---
 

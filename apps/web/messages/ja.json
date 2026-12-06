@@ -8649,7 +8649,7 @@
                 "formTitle": "新しい Work — リポジトリ",
                 "formSubtitle": "既存のコードリポジトリを Work として登録します。生成もデプロイも行われません — タスク、ゴール、フリート実行はそのリポジトリ内で作業するだけです。",
                 "urlLabel": "リポジトリ URL",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "アクセスできる GitHub のリポジトリ。そのまま Work のデータリポジトリになります。",
                 "nameLabel": "Work 名",
                 "slugLabel": "Work スラッグ",
@@ -11151,7 +11151,8 @@
         "works": {
             "slug": {
                 "required": "スラッグは必須です",
-                "format": "スラッグは小文字の文字、数字、ハイフンのみを含めてください"
+                "format": "スラッグは小文字の文字、数字、ハイフンのみを含めてください",
+                "maxLength": "スラッグは最大 {max} 文字です。短くしてください。"
             },
             "name": {
                 "required": "名前は必須です",
@@ -11331,7 +11332,7 @@
             "loading": "エディターを読み込んでいます…",
             "hintRich": "Markdown として保存されます。ツールバーを使うか Markdown で入力してください: ## 見出し、- リスト、**太字**。",
             "hintInline": "1 行の Markdown として保存されます: **太字**、*斜体*、`コード`、リンク。",
-            "richUnavailable": "Markdown で表示しています: このテキストにはリッチエディターで保持できない書式（表、画像、脚注、タスクリスト、HTML）が含まれています。",
+            "richUnavailable": "Markdown で表示しています: このテキストにはリッチエディターで保持できない書式（画像、脚注、タスクリスト、HTML）が含まれています。",
             "richUnavailableComplex": "Markdown で表示しています: このテキストはリッチエディターには長すぎるか、入れ子が深すぎます。",
             "resizeLabel": "{field} のサイズを変更",
             "resizeHint": "ドラッグまたは矢印キーでサイズを変更できます。ダブルクリックするとテキストに合わせた高さに戻ります。",

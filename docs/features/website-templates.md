@@ -73,7 +73,7 @@ account default overrides the per-kind behaviour for every new Work.
 ## Template lookup, internally
 
 The active template registry lives at
-[`packages/agent/src/generators/website-generator/config/website-template.config.ts`](https://github.com/ever-co/ever-works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
+[`packages/agent/src/generators/website-generator/config/website-template.config.ts`](https://github.com/ever-co/works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
 Each entry is a `WebsiteTemplateConfig`:
 
 ```ts
@@ -120,7 +120,7 @@ Templates the Works platform supports:
   creating a Work, or via the website-template selector in Work settings.
 - **Enable in API:** set the `WEBSITE_TEMPLATE_MINIMAL_REPO` env var to
   `directory-web-minimal-template` to register it in
-  [`website-template.config.ts`](https://github.com/ever-co/ever-works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
+  [`website-template.config.ts`](https://github.com/ever-co/works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
 
 ### 3. `web` — web-template (Next.js, general-purpose)
 
@@ -312,6 +312,7 @@ Only templates that declare a `betaBranch` have a beta channel:
 | Environment variable                   | Default                          | Effect                                                                                               |
 | -------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | enabled                          | Set to `false` to stop the hourly pass for the whole deployment. Per-Work toggles keep their values. |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | disabled                         | Set to `true` to redeploy a managed (k8s) site after the hourly pass changed it (once rebuilt).      |
 | `WEBSITE_TEMPLATE_DEFAULT_ID`          | `classic`                        | The system-wide fallback template id (step 4 of the resolution order).                               |
 | `WEBSITE_TEMPLATE_BETA_BRANCH`         | `stage`                          | The `classic` template's beta branch.                                                                |
 | `WEBSITE_TEMPLATE_CATALOG_ORG`         | `ever-works`                     | GitHub organization the catalog treats as the source of built-in templates.                          |
