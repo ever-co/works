@@ -63,7 +63,7 @@ import { listPluginsViaAPI, enablePluginViaAPI } from './helpers/plugins';
  *       message:'Failed to generate screenshot, response returned 400 (Bad
  *       Request): "access_key" is invalid' }. NOT a fabricated 200, NOT a 5xx.
  *   - urlbox via providerOverride builds a DIFFERENT shape:
- *       `https://api.urlbox.io/v1/<key>/<sig>/jpg?url=…&width=500&height=700&
+ *       `https://api.urlbox.com/v1/<key>/<sig>/jpg?url=…&width=500&height=700&
  *       full_page=true&quality=80&block_ads=true&hide_cookie_banners=true` —
  *       format is a PATH segment, width/height (not viewport_*), quality=80.
  *   - Unknown providerOverride with a configured provider → 500 'Internal
@@ -459,7 +459,7 @@ test.describe('Screenshot capability — deep: URL-security, signed-url matrix, 
         expect(res.status, 'urlbox override get-url → 201').toBe(201);
         const url = String(res.body.imageUrl ?? '');
         expect(url, 'urlbox host with path-embedded key+sig').toMatch(
-            /^https:\/\/api\.urlbox\.io\/v1\/[^/]+\/[^/]+\//,
+            /^https:\/\/api\.urlbox\.com\/v1\/[^/]+\/[^/]+\//,
         );
         // urlbox encodes the format as a PATH segment, not a query param.
         expect(url, 'format is a /jpg path segment').toContain('/jpg?');

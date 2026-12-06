@@ -61,7 +61,7 @@ import {
  *         access_key=…&signature=…' }. The signed URL is built LOCALLY (HMAC) —
  *       NO external HTTP call — so this is the clean "facade truthful contract
  *       without external call" path. urlbox builds an equivalent signed
- *       https://api.urlbox.io/v1/<key>/<sig>/png?… URL.
+ *       https://api.urlbox.com/v1/<key>/<sig>/png?… URL.
  *   - Unknown providerOverride → 500 on BOTH /capture and /get-url
  *       (the override names no resolvable enabled plugin). We assert
  *       [400,500].includes(status) defensively.
@@ -471,7 +471,7 @@ test.describe('Screenshot plugin matrix — capability facade', () => {
             ).toBeGreaterThanOrEqual(2);
 
             // providerOverride routes get-url to the chosen plugin's signed-URL
-            // builder (still no external call) — urlbox produces an urlbox.io URL.
+            // builder (still no external call) — urlbox produces an api.urlbox.com URL.
             const overridden = await postScreenshot(request, token, 'get-url', {
                 url: 'https://example.com',
                 providerOverride: 'urlbox',
@@ -481,7 +481,7 @@ test.describe('Screenshot plugin matrix — capability facade', () => {
             expect(
                 String(overridden.body.imageUrl ?? ''),
                 'the override routed to urlbox',
-            ).toContain('urlbox.io');
+            ).toContain('api.urlbox.com/v1/');
         }
 
         // An unknown providerOverride names no resolvable plugin → the facade
