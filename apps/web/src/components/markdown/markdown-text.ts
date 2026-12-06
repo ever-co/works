@@ -31,6 +31,10 @@ import { SOFT_BREAK_NODE } from './representable-emphasis';
  * Everything else is written as typed: `p95 < 200 ms`, `A -> B`, `x > y`,
  * `AT&T`. Code (a code mark, a code block) never reaches this writer: its
  * text is written as it is.
+ *
+ * A heading's text has one more: a run of `#` that ends the heading, after a
+ * space or a tab, is its closing sequence in Markdown, not text
+ * ({@link escapeHeadingClosingSequence}).
  */
 
 /** Where a text node sits in the line its block writes. */
@@ -107,6 +111,45 @@ export function escapeMarkdownText(text: string, position: TextPosition): string
         }
         return startsLineAt(text, at, position) ? '&gt;' : '>';
     });
+}
+
+/**
+ * `written`, the Markdown of the text that ends a heading, with the first `#`
+ * of a closing sequence escaped. `before`: what the heading wrote before it
+ * (its `# ` included).
+ *
+ * In Markdown (CommonMark ATX headings, and both parsers: markdown-it, the
+ * editor's, and micromark, the page's), a run of `#` at the end of a heading,
+ * after a space or a tab and before spaces or tabs at most, closes the
+ * heading: it is not text. So a heading typed `One #` (or `C #`, `Issue ##`)
+ * was saved as `# One #` and read back as "One", and a heading of `#` alone
+ * as an empty one. With its first `#` escaped (`# One \#`, `# \#`), the run is
+ * text for both. The space may come before the text: the heading's own `# `,
+ * a line break written as a space, or the space bold expels after its `**`.
+ *
+ * A `#` run with no space or tab before it (`C#`), or with more of the heading
+ * after it, is text already and is left as written.
+ */
+export function escapeHeadingClosingSequence(written: string, before: string): string {
+    const run = /#+[ \t]*$/.exec(written);
+    if (!run) return written;
+    const previous = run.index > 0 ? written[run.index - 1] : before.at(-1);
+    if (previous !== ' ' && previous !== '\t') return written;
+    return `${written.slice(0, run.index)}\\${written.slice(run.index)}`;
+}
+
+/**
+ * Does the child at `index` of `parent`, a text, end its heading's line? Only
+ * line breaks may follow it, which write nothing at the end of a heading
+ * ({@link softBreakMarkdown}). A text with a mark never does: the mark's
+ * closing delimiter (`**`, `)` of a link) is written after it.
+ */
+function endsHeading(parent: ProseMirrorNode, index: number, node: ProseMirrorNode): boolean {
+    if (parent.type.name !== 'heading' || node.marks.length > 0) return false;
+    for (let next = index + 1; next < parent.childCount; next += 1) {
+        if (!isLineBreak(parent.child(next))) return false;
+    }
+    return true;
 }
 
 /**
@@ -314,6 +357,10 @@ function escapeContinuationLineStart(
  * block start and is left alone. The `lines` and `inline` variants have no
  * line break, so there the text is written as before.
  *
+ * The text that ends a heading (nothing but line breaks after it, no mark) has
+ * the first `#` of a closing-sequence-like end escaped
+ * ({@link escapeHeadingClosingSequence}): `One #` is written `# One \#`.
+ *
  * The text of an `<address>` autolink (the KB editor's, `markdown-link.ts`) is
  * its address, which an autolink reads as it is: it is written unescaped, as
  * prosemirror-markdown's own text writer does (`<https://x.com/~team>` was
@@ -337,6 +384,13 @@ export const MarkdownText = Node.create({
                     }
                     const position = textPosition(parent, index, state.inTable === true);
                     const text = escapeMarkdownText(node.text ?? '', position);
+                    if (endsHeading(parent, index, node)) {
+                        // Escaped as `state.text(text)` escapes it (a heading's text is
+                        // never at the start of a block: its `# ` is), then its end.
+                        const written = state.esc(text, false);
+                        state.text(escapeHeadingClosingSequence(written, state.out), false);
+                        return;
+                    }
                     const startsLine =
                         followsWrittenLineBreak(parent, index) &&
                         // Nothing written since the break's newline (a closing `*`, say).
