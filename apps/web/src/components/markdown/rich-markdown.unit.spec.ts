@@ -3,7 +3,7 @@
 // must be refused before it is ever loaded.
 
 import { afterEach, describe, expect, it } from 'vitest';
-import { Editor } from '@tiptap/react';
+import { Editor, type JSONContent } from '@tiptap/react';
 import { parseDodLines } from '@/components/goals/goal-form-payload';
 import {
     canonicalMarkdown,
@@ -65,7 +65,6 @@ describe('loadRichContent + readEditorMarkdown (document)', () => {
     });
 
     it.each([
-        ['a table', '| a | b |\n|---|:-:|\n| 1 | 2 |'],
         ['an image', 'Look: ![diagram](https://x.com/d.png)'],
         ['a task list', '- [ ] todo\n- [x] done'],
         ['a footnote', 'Claim[^1]\n\n[^1]: Source'],
@@ -191,6 +190,41 @@ describe('soft line breaks (document)', () => {
         expect(readEditorMarkdown(editor, 'document')).toBe('## Title line more text\n\nnext');
     });
 
+    // Shift+Enter in a heading wrote `\` and a newline, which ends a heading: the
+    // rest of it came back as a paragraph, under a heading ending with a `\`.
+    it('writes a hard break in a heading as a space too, keeping the heading whole', () => {
+        const editor = open('# One\n\nnext');
+        editor.commands.setTextSelection(4);
+        editor.commands.setHardBreak();
+        editor.view.dispatch(editor.state.tr.insertText('two'));
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('# One two\n\nnext');
+        const reopened = open(out);
+        expect(reopened.state.doc.firstChild?.type.name).toBe('heading');
+        expect(blockTexts(reopened)).toEqual(['One two', 'next']);
+        expect(readEditorMarkdown(reopened, 'document')).toBe(out);
+    });
+
+    it('keeps a heading whole when a paragraph with a hard break becomes one', () => {
+        const editor = open('one\\\ntwo\n\nnext');
+        editor.commands.setTextSelection(2);
+        editor.commands.toggleHeading({ level: 2 });
+        expect(readEditorMarkdown(editor, 'document')).toBe('## one two\n\nnext');
+    });
+
+    it('writes nothing for a hard break at either edge of a heading, or after another break', () => {
+        const editor = open('# Onetwo');
+        editor.commands.setTextSelection(1);
+        editor.commands.setHardBreak();
+        // Between `One` and `two`, behind the break just added.
+        editor.commands.setTextSelection(5);
+        editor.commands.setHardBreak();
+        editor.commands.setHardBreak();
+        editor.commands.setTextSelection(editor.state.doc.firstChild!.nodeSize - 1);
+        editor.commands.setHardBreak();
+        expect(readEditorMarkdown(editor, 'document')).toBe('# One two');
+    });
+
     it('writes nothing for a soft break an edit leaves at the edge of a paragraph', () => {
         const leading = open('one\ntwo');
         leading.view.dispatch(leading.state.tr.delete(1, 4));
@@ -204,11 +238,37 @@ describe('soft line breaks (document)', () => {
         expect(readEditorMarkdown(split, 'document')).toBe('one\n\ntwo');
     });
 
-    /** Retype the text right after the `nth` soft break (to the next node), keeping its marks. */
-    function retypeAfterSoftBreak(editor: Editor, text: string, nth = 0) {
+    it('writes two soft breaks left side by side as one, keeping the paragraph whole', () => {
+        const editor = open('one\ntwo\nthree');
+        // Delete `two`: its two soft breaks are left side by side, an empty line.
+        editor.view.dispatch(editor.state.tr.delete(5, 8));
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('one\nthree');
+        // Read back, it is the same paragraph, without the empty line (a
+        // paragraph has none in Markdown; the page shows a soft break as a
+        // space, so one or two show the same).
+        editor.view.dispatch(editor.state.tr.delete(4, 5));
+        expect(open(out).getJSON()).toEqual(editor.getJSON());
+        expect(readEditorMarkdown(open(out), 'document')).toBe(out);
+        // At the end of the paragraph, nothing; after a hard break, the hard break alone.
+        const trailing = open('one\ntwo\nthree');
+        trailing.view.dispatch(trailing.state.tr.delete(9, 14).delete(5, 8));
+        expect(readEditorMarkdown(trailing, 'document')).toBe('one');
+        const hard = open('one\ntwo\nthree');
+        hard.view.dispatch(hard.state.tr.delete(5, 8));
+        hard.commands.setTextSelection(4);
+        hard.commands.setHardBreak();
+        expect(readEditorMarkdown(hard, 'document')).toBe('one\\\nthree');
+    });
+
+    /**
+     * Retype the text right after the `nth` soft break (or `breakNode`) to the
+     * next node, keeping its marks.
+     */
+    function retypeAfterSoftBreak(editor: Editor, text: string, nth = 0, breakNode = 'softBreak') {
         const breaks: number[] = [];
         editor.state.doc.descendants((node, pos) => {
-            if (node.type.name === 'softBreak') breaks.push(pos + 1);
+            if (node.type.name === breakNode) breaks.push(pos + 1);
         });
         const from = breaks[nth];
         const after = editor.state.doc.resolve(from).nodeAfter!;
@@ -243,6 +303,115 @@ describe('soft line breaks (document)', () => {
         },
     );
 
+    it.each([
+        ['a heading', 'a | b\\\nline', '# two', 'a | b\\\n\\# two'],
+        ['a bullet', 'a | b\\\nline', '- two', 'a | b\\\n\\- two'],
+        ['a plus bullet', 'a | b\\\nline', '+ two', 'a | b\\\n\\+ two'],
+        ['an ordered item', 'a | b\\\nline', '1. two', 'a | b\\\n1\\. two'],
+        ['an ordered item written 1)', 'a | b\\\nline', '1) two', 'a | b\\\n1\\) two'],
+        ['a setext underline (-)', 'a | b\\\nline', '---', 'a | b\\\n\\---'],
+        ['a setext underline (=)', 'a | b\\\nline', '===', 'a | b\\\n\\==='],
+        ['a table delimiter row', 'a | b\\\nline', '| --- | --- |', 'a | b\\\n\\| --- | --- |'],
+        ['a heading in a quote', '> a\\\n> line', '# two', '> a\\\n> \\# two'],
+        ['a bullet in a list item', '- a\\\n  line', '- two', '- a\\\n  \\- two'],
+    ])(
+        'escapes %s typed at the start of a line a hard break began',
+        (_name, value, typed, written) => {
+            const editor = open(value);
+            retypeAfterSoftBreak(editor, typed, 0, 'hardBreak');
+            const out = readEditorMarkdown(editor, 'document');
+            expect(out).toBe(written);
+            // Read back, it is the same document: the hard break, then the line as typed.
+            expect(open(out).getJSON()).toEqual(editor.getJSON());
+        },
+    );
+
+    it('escapes a block start after any of several hard breaks', () => {
+        // The line the second hard break began.
+        const later = open('one\\\ntwo\\\nthree');
+        retypeAfterSoftBreak(later, '# three', 1, 'hardBreak');
+        const out = readEditorMarkdown(later, 'document');
+        expect(out).toBe('one\\\ntwo\\\n\\# three');
+        expect(open(out).getJSON()).toEqual(later.getJSON());
+        // After two hard breaks side by side.
+        const twice = open('one\\\n\\\ntwo');
+        retypeAfterSoftBreak(twice, '- two', 1, 'hardBreak');
+        const twiceOut = readEditorMarkdown(twice, 'document');
+        expect(twiceOut).toBe('one\\\n\\\n\\- two');
+        expect(open(twiceOut).getJSON()).toEqual(twice.getJSON());
+    });
+
+    it('escapes a block start after a soft break that follows a hard break', () => {
+        const editor = open('one\ntwo\nthree');
+        editor.commands.setTextSelection(4);
+        editor.commands.setHardBreak();
+        retypeAfterSoftBreak(editor, '# two');
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('one\\\n\\# two\nthree');
+        expect(JSON.stringify(canonicalMarkdown(out))).not.toContain('"heading"');
+        expect(readEditorMarkdown(open(out), 'document')).toBe(out);
+    });
+
+    it.each([
+        ['as many cells as the line above', 'a | b\nline', '|---|:--:|', 'a | b\n\\|---|:--:|'],
+        ['a row led by a dash', 'a | b\nline', '-|-', 'a | b\n\\-|-'],
+        ['as many cells, in a quote', '> a | b\n> line', '| - | - |', '> a | b\n> \\| - | - |'],
+        ['as many cells, in a list item', '- a | b\n  line', '| - | - |', '- a | b\n  \\| - | - |'],
+        // micromark (the page) needs no `|` in the header line, markdown-it does.
+        ['one cell under a line without a pipe', 'one\nline', ':--', 'one\n\\:--'],
+        // A pipe after `\\` divides for micromark, is text for markdown-it: both counts.
+        [
+            'the page’s count of an escaped backslash',
+            'a \\\\| b\nline',
+            '| - | - |',
+            'a \\\\| b\n\\| - | - |',
+        ],
+        [
+            'the editor’s count of an escaped backslash',
+            'a \\\\| b\nline',
+            '| - |',
+            'a \\\\| b\n\\| - |',
+        ],
+    ])(
+        'escapes a delimiter-like line with %s (it would make the line above a table header)',
+        (_name, value, typed, written) => {
+            const editor = open(value);
+            retypeAfterSoftBreak(editor, typed);
+            const out = readEditorMarkdown(editor, 'document');
+            expect(out).toBe(written);
+            expect(JSON.stringify(canonicalMarkdown(out))).not.toContain('"table"');
+            expect(open(out).getJSON()).toEqual(editor.getJSON());
+        },
+    );
+
+    it.each([
+        ['fewer cells than the line above', 'a | b\nline', '| --- |', 'a | b\n| --- |'],
+        ['more cells than the line above', 'one\nline', '| --- | --- |', 'one\n| --- | --- |'],
+        ['fewer cells, in a quote', '> a | b\n> line', '| - |', '> a | b\n> | - |'],
+        ['fewer cells, in a list item', '- a | b\n  line', '| - |', '- a | b\n  | - |'],
+        ['a colon row under two cells', 'a | b\nline', ':--', 'a | b\n:--'],
+        ['a row led by a dash, under two cells', 'a | b\nline', '-|-|-', 'a | b\n-|-|-'],
+        [
+            'the counts of an escaped backslash',
+            'a \\\\| b\nline',
+            '| - | - | - |',
+            'a \\\\| b\n| - | - | - |',
+        ],
+        ['formatting after it', 'a | b\nline **x**', '| - | - |', 'a | b\n| - | - |**x**'],
+        // The hard break's `\` ends the line, which no delimiter row holds.
+        ['a hard break after it', 'a | b\nline\\\nend', '| - | - |', 'a | b\n| - | - |\\\nend'],
+    ])(
+        'writes a delimiter-like line with %s as typed (it makes no table)',
+        (_name, value, typed, written) => {
+            const editor = open(value);
+            retypeAfterSoftBreak(editor, typed);
+            const out = readEditorMarkdown(editor, 'document');
+            expect(out).toBe(written);
+            expect(JSON.stringify(canonicalMarkdown(out))).not.toContain('"table"');
+            expect(open(out).getJSON()).toEqual(editor.getJSON());
+        },
+    );
+
     it('escapes only a line that would start a block', () => {
         // A line opened by a delimiter, and lines a continuation cannot start a
         // block with, are written as they were.
@@ -266,6 +435,70 @@ describe('soft line breaks (document)', () => {
         expect(readEditorMarkdown(editor, 'document')).toBe('one\ntwo\nthree\n\nnext');
         editor.commands.redo();
         expect(editor.state.doc.firstChild?.textContent).toBe('one\ntwo\nthree');
+    });
+
+    it('turns a code block back into the lines of the paragraph it was, not hard breaks', () => {
+        const value = 'one\ntwo\nthree\n\nnext';
+        const editor = open(value);
+        const paragraph = editor.getJSON();
+        editor.commands.setTextSelection(2);
+        // Turned on and off again, more than once: the same code block, then the same paragraph.
+        for (let cycle = 0; cycle < 3; cycle += 1) {
+            editor.commands.toggleCodeBlock();
+            expect(readEditorMarkdown(editor, 'document')).toBe(
+                '```\none\ntwo\nthree\n```\n\nnext',
+            );
+            editor.commands.toggleCodeBlock();
+            expect(editor.getJSON()).toEqual(paragraph);
+        }
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(value);
+        expect(open(out).getJSON()).toEqual(paragraph);
+    });
+
+    it('turns a code block read from the value into a paragraph of its lines, or a one-line heading', () => {
+        const editor = open('```\nalpha\nbeta\n```');
+        editor.commands.setTextSelection(2);
+        editor.commands.toggleCodeBlock();
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('alpha\nbeta');
+        const lines = editor.getJSON();
+        expect(open(out).getJSON()).toEqual(lines);
+        // One undo step takes it back to the code block, and a redo to the same
+        // lines (a soft break added twice would write nothing more: the document
+        // itself is compared).
+        editor.commands.undo();
+        expect(readEditorMarkdown(editor, 'document')).toBe('```\nalpha\nbeta\n```');
+        editor.commands.redo();
+        expect(editor.getJSON()).toEqual(lines);
+        expect(readEditorMarkdown(editor, 'document')).toBe('alpha\nbeta');
+        const heading = open('```\nalpha\nbeta\n```');
+        heading.commands.setTextSelection(2);
+        heading.commands.toggleHeading({ level: 2 });
+        expect(readEditorMarkdown(heading, 'document')).toBe('## alpha beta');
+    });
+
+    it('turns a code block cleared by Backspace into a paragraph of its lines', () => {
+        // Backspace at the start of the document's first code block changes its
+        // type alone (`clearNodes`), keeping its text, `\n` included.
+        const editor = open('```\nalpha\n# beta\n```\n\nnext');
+        editor.commands.setTextSelection(1);
+        editor.commands.keyboardShortcut('Backspace');
+        expect(editor.state.doc.firstChild?.type.name).toBe('paragraph');
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('alpha\n\\# beta\n\nnext');
+        const lines = editor.getJSON();
+        expect(open(out).getJSON()).toEqual(lines);
+        // One undo step takes it back to the code block, and a redo to the same lines.
+        editor.commands.undo();
+        expect(readEditorMarkdown(editor, 'document')).toBe('```\nalpha\n# beta\n```\n\nnext');
+        editor.commands.redo();
+        expect(editor.getJSON()).toEqual(lines);
+        // An empty line in it is one line break: the paragraph stays whole.
+        const blank = open('```\nalpha\n\nbeta\n```');
+        blank.commands.setTextSelection(1);
+        blank.commands.keyboardShortcut('Backspace');
+        expect(readEditorMarkdown(blank, 'document')).toBe('alpha\nbeta');
     });
 
     it('keeps a soft break as a line when its paragraph is joined into a code block', () => {
@@ -296,6 +529,704 @@ describe('soft line breaks (document)', () => {
         );
     });
 });
+
+/** Replace the whole document's text with `text`, typed as one paragraph. */
+function typeInto(editor: Editor, text: string) {
+    editor.view.dispatch(editor.state.tr.insertText(text, 1, editor.state.doc.content.size - 1));
+}
+
+/** The text of every block, as the editor holds it. */
+function blockTexts(editor: Editor): string[] {
+    const texts: string[] = [];
+    editor.state.doc.forEach((node) => texts.push(node.textContent));
+    return texts;
+}
+
+describe('<, > and & (document)', () => {
+    it('writes a typed < and > as they are, but keeps a tag-like < escaped', () => {
+        const editor = open('');
+        typeInto(editor, 'p95 < 200 ms, x > y, A -> B, keep <b> as text');
+        expect(readEditorMarkdown(editor, 'document')).toBe(
+            'p95 < 200 ms, x > y, A -> B, keep &lt;b> as text',
+        );
+    });
+
+    it('an edit to one paragraph leaves a < or > in the others as written', () => {
+        const value =
+            'Latency < 200 ms\n\nA -> B mapping\nand x > y\n\n- item < 3\n\n`a<b` stays code\n\nDocs updated';
+        const editor = open(value);
+        editor.view.dispatch(editor.state.tr.insertText(' now', editor.state.doc.content.size - 1));
+        expect(readEditorMarkdown(editor, 'document')).toBe(`${value} now`);
+    });
+
+    it('turns the entities an earlier save wrote back into the characters', () => {
+        const editor = open('a &lt; b\n\nc &gt; d');
+        editor.view.dispatch(editor.state.tr.insertText('!', editor.state.doc.content.size - 1));
+        expect(readEditorMarkdown(editor, 'document')).toBe('a < b\n\nc > d!');
+    });
+
+    it.each([
+        ['an entity', 'write &lt; for <', 'write &amp;lt; for <'],
+        ['&amp;', 'R&amp;D', 'R&amp;amp;D'],
+        ['a decimal reference', 'char &#60; here', 'char &amp;#60; here'],
+        ['a hex reference', 'char &#x3C; here', 'char &amp;#x3C; here'],
+    ])('keeps %s typed as text as it was typed', (_name, typed, written) => {
+        const editor = open('');
+        typeInto(editor, typed);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(written);
+        expect(blockTexts(open(out))).toEqual([typed]);
+    });
+
+    it('leaves a & that starts no character reference as it is', () => {
+        const editor = open('');
+        typeInto(editor, 'AT&T, Q&A, a & b, &&, &nbsp');
+        expect(readEditorMarkdown(editor, 'document')).toBe('AT&T, Q&A, a & b, &&, &nbsp');
+    });
+
+    it.each([
+        ['a tag', 'x <span> y'],
+        ['a closing tag', 'x </span> y'],
+        ['a comment', 'x <!-- c --> y'],
+        ['a processing instruction', 'x <?php ?> y'],
+        ['a URI autolink', 'x <https://ever.works> y'],
+        ['an e-mail autolink', 'x <1.team@ever.works> y'],
+    ])('keeps a < that would open %s escaped, and reads it back as typed', (_name, typed) => {
+        const editor = open('');
+        typeInto(editor, typed);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(typed.replace('<', '&lt;'));
+        expect(blockTexts(open(out))).toEqual([typed]);
+    });
+
+    it('keeps a < escaped at the end of a text a formatted one follows', () => {
+        const editor = open('');
+        editor.commands.insertContent([
+            { type: 'text', text: 'x <' },
+            { type: 'text', text: 'b', marks: [{ type: 'bold' }] },
+            { type: 'text', text: '> y <' },
+        ]);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('x &lt;**b**> y <');
+        expect(open(out).getJSON()).toEqual(editor.getJSON());
+    });
+
+    it.each([
+        ['the start of a paragraph', '> not a quote'],
+        ['the start of a paragraph, behind spaces', '  > not a quote'],
+    ])('keeps a > at %s from starting a quote', (_name, typed) => {
+        const editor = open('');
+        typeInto(editor, typed);
+        const out = readEditorMarkdown(editor, 'document');
+        const reopened = open(out);
+        expect(reopened.state.doc.firstChild?.type.name).toBe('paragraph');
+        expect(blockTexts(reopened)).toEqual([typed.trimStart()]);
+    });
+
+    it('keeps a > typed after a hard break from starting a quote', () => {
+        const editor = open('one');
+        editor.commands.setTextSelection(editor.state.doc.content.size - 1);
+        editor.commands.setHardBreak();
+        // Typed as text (`insertContent` would read a string as Markdown).
+        editor.view.dispatch(editor.state.tr.insertText('> two'));
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('one\\\n&gt; two');
+        expect(open(out).getJSON()).toEqual(editor.getJSON());
+    });
+
+    it('keeps a > typed at the start of a line a soft break began from starting a quote', () => {
+        const editor = open('one\nline');
+        const at = editor.state.doc.firstChild!.nodeSize - 1 - 'line'.length;
+        editor.view.dispatch(editor.state.tr.insertText('> two', at, at + 'line'.length));
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('one\n&gt; two');
+        expect(open(out).getJSON()).toEqual(editor.getJSON());
+    });
+});
+
+// Markdown reads a run of `#` at the end of a heading, after a space or a tab,
+// as the heading's closing sequence (CommonMark ATX headings), not as text: a
+// heading typed `One #` was saved as `# One #` and came back as "One".
+describe('a heading that ends with # (document)', () => {
+    /** A level 1 heading, alone in the document, holding `content`. */
+    function heading(content: string | JSONContent[]): Editor {
+        const editor = open('');
+        editor.commands.toggleHeading({ level: 1 });
+        // A string is typed as text (`insertContent` would read it as Markdown).
+        if (typeof content === 'string') {
+            editor.view.dispatch(editor.state.tr.insertText(content, 1));
+        } else {
+            editor.commands.insertContent(content);
+        }
+        return editor;
+    }
+
+    /** `text` as a heading shows it: spaces and tabs fold into one space, none at the ends. */
+    function shown(text: string): string {
+        return text.replace(/[ \t]+/g, ' ').trim();
+    }
+
+    /** What the page (micromark) reads from a level 1 heading that shows `text`. */
+    function pageHeading(text: string) {
+        const value = shown(text);
+        return {
+            type: 'root',
+            children: [{ type: 'heading', depth: 1, children: [{ type: 'text', value }] }],
+        };
+    }
+
+    it.each([
+        ['One #', '# One \\#'],
+        ['C #', '# C \\#'],
+        ['Issue ##', '# Issue \\##'],
+        ['a tab before it\t#', '# a tab before it\t\\#'],
+        ['a # and an end #', '# a # and an end \\#'],
+        ['spaces after it #  ', '# spaces after it \\#  '],
+        // A heading of `#` alone read back as an empty heading.
+        ['#', '# \\#'],
+        ['###', '# \\###'],
+        ['# #', '# # \\#'],
+    ])('escapes the # run that ends the heading %j', (typed, written) => {
+        const editor = heading(typed);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(written);
+        // Read back by the editor (markdown-it) and by the page (micromark).
+        expect(blockTexts(open(out))).toEqual([shown(typed)]);
+        expect(canonicalMarkdown(out)).toEqual(pageHeading(typed));
+    });
+
+    it.each([
+        ['C#', '# C#'],
+        ['x#y', '# x#y'],
+        ['#hashtag', '# #hashtag'],
+        ['C # and more', '# C # and more'],
+        ['One #x', '# One #x'],
+        // An escaped backslash before it: the # is text already.
+        ['Ends with a \\#', '# Ends with a \\\\#'],
+    ])('writes %j as typed (no closing sequence)', (typed, written) => {
+        const editor = heading(typed);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(written);
+        expect(open(out).getJSON()).toEqual(editor.getJSON());
+        expect(canonicalMarkdown(out)).toEqual(pageHeading(typed));
+    });
+
+    const bold = [{ type: 'bold' }];
+    it.each([
+        // A delimiter ends the line: the run is not last on it.
+        ['bold to the end', [{ type: 'text', text: 'One #', marks: bold }], '# **One #**'],
+        [
+            'a bold #',
+            [
+                { type: 'text', text: 'One ' },
+                { type: 'text', text: '#', marks: bold },
+            ],
+            '# One **#**',
+        ],
+        [
+            'a # in code',
+            [
+                { type: 'text', text: 'One ' },
+                { type: 'text', text: '#', marks: [{ type: 'code' }] },
+            ],
+            '# One `#`',
+        ],
+    ])(
+        'writes a # run inside %s as it is (a delimiter closes the line)',
+        (_name, content, written) => {
+            const editor = heading(content);
+            const out = readEditorMarkdown(editor, 'document');
+            expect(out).toBe(written);
+            expect(open(out).getJSON()).toEqual(editor.getJSON());
+        },
+    );
+
+    it('escapes a # that follows bold ending with a space (the space is written after the **)', () => {
+        const editor = heading([
+            { type: 'text', text: 'One ', marks: bold },
+            { type: 'text', text: '#' },
+        ]);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('# **One** \\#');
+        expect(blockTexts(open(out))).toEqual(['One #']);
+    });
+
+    it.each([
+        ['a hard break after it', [{ type: 'text', text: 'One #' }, { type: 'hardBreak' }]],
+        [
+            'a hard break before it',
+            [{ type: 'text', text: 'One' }, { type: 'hardBreak' }, { type: 'text', text: '#' }],
+        ],
+        [
+            'hard breaks around it',
+            [
+                { type: 'hardBreak' },
+                { type: 'text', text: 'One' },
+                { type: 'hardBreak' },
+                { type: 'text', text: '#' },
+                { type: 'hardBreak' },
+            ],
+        ],
+    ])('escapes the # run that ends the heading with %s', (_name, content) => {
+        // A break writes a space between two texts of a heading, nothing at its edges.
+        const out = readEditorMarkdown(heading(content), 'document');
+        expect(out).toBe('# One \\#');
+        expect(blockTexts(open(out))).toEqual(['One #']);
+        expect(canonicalMarkdown(out)).toEqual(pageHeading('One #'));
+    });
+
+    it('escapes a heading of # alone after a hard break', () => {
+        const out = readEditorMarkdown(
+            heading([{ type: 'hardBreak' }, { type: 'text', text: '#' }]),
+            'document',
+        );
+        expect(out).toBe('# \\#');
+        expect(canonicalMarkdown(out)).toEqual(pageHeading('#'));
+    });
+
+    it('escapes the # a soft break leaves last when a paragraph becomes a heading', () => {
+        const editor = open('One\n\\#\n\nnext');
+        editor.commands.setTextSelection(2);
+        editor.commands.toggleHeading({ level: 2 });
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('## One \\#\n\nnext');
+        expect(blockTexts(open(out))).toEqual(['One #', 'next']);
+    });
+
+    it.each(['# C \\#', '## Issue \\##\n\nText', '# \\#', '> # C \\#', '- a\n\n  # C \\#'])(
+        'opens %j in the rich editor and writes it back byte for byte',
+        (value) => {
+            // It was refused before (written back as `# C #`, a heading "C").
+            expect(loadRichContent(value, 'document').ok).toBe(true);
+            expect(roundTrip(value)).toBe(value);
+        },
+    );
+
+    it('keeps a heading ending with # byte for byte when another paragraph is edited', () => {
+        const editor = open('# C \\#\n\nText');
+        editor.view.dispatch(editor.state.tr.insertText('!', editor.state.doc.content.size - 1));
+        expect(readEditorMarkdown(editor, 'document')).toBe('# C \\#\n\nText!');
+    });
+});
+
+describe('links (document)', () => {
+    it('writes a link whose text is its address as [address](address), never <address>', () => {
+        // An `<address>` autolink is not MDX (the directory site compiles item
+        // bodies as MDX), and its address cannot hold an escape.
+        const editor = open('See');
+        editor.commands.setTextSelection(editor.state.doc.content.size - 1);
+        editor.commands.insertContent([
+            { type: 'text', text: ' ' },
+            {
+                type: 'text',
+                text: 'https://ever.works',
+                marks: [{ type: 'link', attrs: { href: 'https://ever.works' } }],
+            },
+        ]);
+        expect(readEditorMarkdown(editor, 'document')).toBe(
+            'See [https://ever.works](https://ever.works)',
+        );
+    });
+
+    it.each([
+        ['[url](url)', '[https://ever.works/~team/_x](https://ever.works/~team/_x)'],
+        ['an autolink', '<https://ever.works/~team/_x>'],
+    ])('opens %s with a ~ or _ in it and writes it back to the same address', (_name, value) => {
+        const editor = open(`See ${value}`);
+        // An edit before the link (typed at its end, text joins the link).
+        editor.view.dispatch(editor.state.tr.insertText('Now ', 1));
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('Now See [https://ever.works/\\~team/\\_x](https://ever.works/~team/_x)');
+        expect(rendersTheSame(`Now See ${value}`, out, 'document')).toBe(true);
+    });
+
+    /** The address of every link in the document, in order. */
+    function linkAddresses(editor: Editor): string[] {
+        const hrefs: string[] = [];
+        editor.state.doc.descendants((node) => {
+            const link = node.marks.find((mark) => mark.type.name === 'link');
+            if (link) hrefs.push(String(link.attrs.href));
+        });
+        return hrefs;
+    }
+
+    // markdown-it rewrote an address as it read it (`normalizeLink`): a `|` came
+    // back as `%7C`, an `é` as `%C3%A9`, a host as punycode, and a save wrote that.
+    it.each([
+        ['a |', 'https://a.example/p?q=a|b'],
+        ['a letter outside ASCII', 'https://a.example/café'],
+        ['a host outside ASCII', 'https://bücher.example/'],
+        ['braces, brackets and a ^', 'https://a.example/{a}[b]^c'],
+        ['a % that starts no escape', 'https://a.example/100%'],
+        ['balanced parentheses', 'https://en.wikipedia.org/wiki/Mercury_(planet)'],
+    ])('keeps a link address with %s byte for byte', (_name, address) => {
+        const value = `See [x](${address}) and [y](https://ever.works)`;
+        const editor = open(value);
+        editor.view.dispatch(editor.state.tr.insertText('Now ', 1));
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(`Now ${value}`);
+        expect(linkAddresses(open(out))).toEqual([address, 'https://ever.works']);
+    });
+
+    it('keeps the address of a link pasted as Markdown', () => {
+        const editor = open('See');
+        editor.commands.setTextSelection(editor.state.doc.content.size - 1);
+        editor.view.dispatch(editor.state.tr.insertText(' '));
+        // A paste of plain text (jsdom has no ClipboardEvent or DataTransfer).
+        const paste = new Event('paste', { bubbles: true, cancelable: true });
+        const text = '[x](https://a.example/p?q=a|b)';
+        Object.defineProperty(paste, 'clipboardData', {
+            value: { getData: (type: string) => (type === 'text/plain' ? text : '') },
+        });
+        editor.view.dom.dispatchEvent(paste);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('See [x](https://a.example/p?q=a|b)');
+        expect(linkAddresses(open(out))).toEqual(['https://a.example/p?q=a|b']);
+    });
+
+    it('still reads a javascript: link as text, a tab or a control character in it too', () => {
+        // A string is parsed as Markdown, which sets markdown-it up.
+        const editor = new Editor({
+            extensions: richMarkdownExtensions({ variant: 'document' }),
+            content: '',
+        });
+        editors.push(editor);
+        const storage = editor.storage as unknown as {
+            markdown: { parser: { md: { renderInline(text: string): string } } };
+        };
+        const { md } = storage.markdown.parser;
+        const unsafe = [
+            '[a](javascript:alert(1))',
+            '[b](jav&#9;ascript:alert(1))',
+            '[c](java&#10;script:alert(1))',
+            '[d](<\u0001javascript:alert(1)>)',
+            '[e](JAVASCRIPT:alert(1))',
+        ];
+        for (const link of unsafe) expect(md.renderInline(link), link).not.toContain('<a');
+        expect(md.renderInline('[f](https://a.example/p?q=a|b)')).toContain(
+            'href="https://a.example/p?q=a|b"',
+        );
+    });
+
+    it.each(['lines', 'inline'] as const)(
+        'keeps a link address with a | in the %s variant',
+        (variant) => {
+            const value = 'See [x](https://a.example/p?q=a|b)';
+            expect(roundTrip(value, variant)).toBe(value);
+        },
+    );
+
+    // An address the editor reads as written can hold what a Markdown link
+    // address cannot as it is: it is escaped, or written between < and >.
+    it.each([
+        ['a space', 'https://a.example/a b', '<https://a.example/a b>'],
+        ['a space and a >', 'https://a.example/a b>', '<https://a.example/a b\\>>'],
+        ['a backslash before punctuation', 'https://a.example/a\\|b', 'https://a.example/a\\\\|b'],
+        ['a backslash before a letter', 'https://a.example/a\\b', 'https://a.example/a\\b'],
+        ['a backslash at the end', 'https://a.example/dir\\', 'https://a.example/dir\\\\'],
+        ['a character reference', 'https://a.example/?q=&lt;', 'https://a.example/?q=\\&lt;'],
+        ['a lone &', 'https://a.example/?a=1&b=2', 'https://a.example/?a=1&b=2'],
+        ['an unbalanced parenthesis', 'https://a.example/a)b', 'https://a.example/a\\)b'],
+        // The parentheses of the address itself are counted: its backslashes are
+        // escaped first, so none of them escapes a parenthesis.
+        [
+            'a backslash before an unbalanced parenthesis',
+            'https://a.example/a\\)b',
+            'https://a.example/a\\\\\\)b',
+        ],
+        [
+            'a backslash before balanced parentheses',
+            'https://a.example/a\\(b)',
+            'https://a.example/a\\\\(b)',
+        ],
+        ['a leading <', '<x>', '\\<x>'],
+        ['a "', 'https://a.example/"q"', 'https://a.example/"q"'],
+    ])('writes a link address with %s so it reads back the same', (_name, href, written) => {
+        const editor = open('See');
+        editor.commands.setTextSelection(editor.state.doc.content.size - 1);
+        editor.commands.insertContent([
+            { type: 'text', text: ' ' },
+            { type: 'text', text: 'x', marks: [{ type: 'link', attrs: { href } }] },
+        ]);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(`See [x](${written})`);
+        expect(linkAddresses(open(out))).toEqual([href]);
+        expect(JSON.stringify(canonicalMarkdown(out))).toContain(`"url":${JSON.stringify(href)}`);
+    });
+});
+
+describe('tables (document)', () => {
+    /** The end of the text of the first cell that shows `text`. */
+    function endOfCell(editor: Editor, text: string): number {
+        let at = -1;
+        editor.state.doc.descendants((node, pos) => {
+            if (at >= 0) return false;
+            if (/^table(Cell|Header)$/.test(node.type.name) && node.textContent === text) {
+                // Inside the cell, inside its paragraph, after the text.
+                at = pos + node.nodeSize - 2;
+                return false;
+            }
+            return true;
+        });
+        if (at < 0) throw new Error(`no cell ${JSON.stringify(text)}`);
+        return at;
+    }
+
+    function typeInCell(editor: Editor, cell: string, text: string) {
+        editor.view.dispatch(editor.state.tr.insertText(text, endOfCell(editor, cell)));
+    }
+
+    /** The cells' text, row by row, as the page would render `markdown`'s first table. */
+    function renderedCells(markdown: string): string[][] {
+        const root = canonicalMarkdown(markdown) as unknown as {
+            children: {
+                type: string;
+                children: { children: { children: { value?: string }[] }[] }[];
+            }[];
+        };
+        const table = root.children.find((node) => node.type === 'table');
+        if (!table) throw new Error(`no table in ${JSON.stringify(markdown)}`);
+        const text = (node: { value?: string; children?: unknown[] }): string =>
+            node.value ?? (node.children ?? []).map((child) => text(child as typeof node)).join('');
+        return table.children.map((row) => row.children.map((cell) => text(cell)));
+    }
+
+    const TABLES = [
+        ['the editor writes', '| Name | Value |\n| --- | --- |\n| alpha | 1 |'],
+        ['compact', '|Name|Value|\n|-|-|\n|alpha|1|'],
+        ['without edge pipes', 'Name | Value\n--- | ---\nalpha | 1'],
+        ['padded, aligned', '| Name   | Value |\n|:-------|------:|\n| alpha  |     1 |'],
+        ['centered', '| a | b |\n|---|:-:|\n| 1 | 2 |'],
+        ['with a short row', '| a | b |\n| - | - |\n| 1 |'],
+        ['with empty cells', '|  | b |\n|---|---|\n| 1 |  |'],
+        ['header only', '| a | b |\n| --- | --- |'],
+        [
+            'with inline Markdown',
+            '| **Bold** | `a \\| b` | [link](https://ever.works) |\n|---|---|---|\n| x \\| y | ~~old~~ | 1. not a list |',
+        ],
+    ];
+
+    it.each(TABLES)('opens a table (%s) and writes it back byte for byte', (_name, table) => {
+        expect(loadRichContent(table, 'document').ok).toBe(true);
+        expect(roundTrip(table)).toBe(table);
+    });
+
+    it('keeps a table byte for byte when another paragraph is edited', () => {
+        const table = '| Name   | Value |\n|:-------|------:|\n| alpha  |     1 |';
+        const editor = open(`Intro\n\n${table}\n\nOutro`);
+        editor.view.dispatch(
+            editor.state.tr.insertText('!', editor.state.doc.firstChild!.nodeSize - 1),
+        );
+        expect(readEditorMarkdown(editor, 'document')).toBe(`Intro!\n\n${table}\n\nOutro`);
+    });
+
+    it('writes an edited table back as a GFM table, alignment included', () => {
+        const editor = open(
+            'Intro\n\n| Name   | Value |\n|:-------|------:|\n| alpha  |     1 |\n\nOutro',
+        );
+        typeInCell(editor, 'alpha', ' beta');
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('Intro\n\n| Name | Value |\n| :--- | ---: |\n| alpha beta | 1 |\n\nOutro');
+        expect(canonicalMarkdown(out)).toMatchObject({
+            children: [
+                { type: 'paragraph' },
+                { type: 'table', align: ['left', 'right'] },
+                { type: 'paragraph' },
+            ],
+        });
+        // And the source again once the edit is undone.
+        editor.commands.undo();
+        expect(readEditorMarkdown(editor, 'document')).toBe(
+            'Intro\n\n| Name   | Value |\n|:-------|------:|\n| alpha  |     1 |\n\nOutro',
+        );
+    });
+
+    it('escapes a | typed in a cell, in text, code and a link alike', () => {
+        const editor = open('| a | b |\n| - | - |\n| 1 | 2 |');
+        typeInCell(editor, '1', ' | one \\| two');
+        editor.commands.setTextSelection(endOfCell(editor, '2'));
+        editor.commands.insertContent([
+            { type: 'text', text: ' ' },
+            { type: 'text', text: 'x|y', marks: [{ type: 'code' }] },
+            { type: 'text', text: ' ' },
+            {
+                type: 'text',
+                text: 'site',
+                marks: [{ type: 'link', attrs: { href: 'https://x.com/?a|b' } }],
+            },
+        ]);
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(
+            '| a | b |\n| --- | --- |\n| 1 \\| one \\\\\\| two | 2 `x\\|y` [site](https://x.com/?a\\|b) |',
+        );
+        expect(renderedCells(out)).toEqual([
+            ['a', 'b'],
+            ['1 | one \\| two', '2 x|y site'],
+        ]);
+        expect(JSON.stringify(canonicalMarkdown(out))).toContain('"url":"https://x.com/?a|b"');
+        // Read back as typed, the link's address included.
+        expect(roundTrip(out)).toBe(out);
+    });
+
+    it('writes a link whose address holds a \\| in a cell', () => {
+        const editor = open('| a | b |\n| - | - |\n| 1 | 2 |');
+        editor.commands.setTextSelection(endOfCell(editor, '2'));
+        editor.commands.insertContent([
+            { type: 'text', text: ' ' },
+            {
+                type: 'text',
+                text: 'site',
+                marks: [{ type: 'link', attrs: { href: 'https://x.com/?a\\|b' } }],
+            },
+        ]);
+        const out = readEditorMarkdown(editor, 'document');
+        // The address's own escape (`\\`), then the cell's (`\|`).
+        expect(out).toBe('| a | b |\n| --- | --- |\n| 1 | 2 [site](https://x.com/?a\\\\\\|b) |');
+        expect(renderedCells(out)).toEqual([
+            ['a', 'b'],
+            ['1', '2 site'],
+        ]);
+        expect(JSON.stringify(canonicalMarkdown(out))).toContain('"url":"https://x.com/?a\\\\|b"');
+        expect(roundTrip(out)).toBe(out);
+    });
+
+    it('writes text that would start a block elsewhere as typed in a cell', () => {
+        const editor = open('| a | b | c | d |\n| - | - | - | - |\n| w | x | y | z |');
+        const typed = ['> quote', '# not a heading', '- not a list', '1. not a list'];
+        ['w', 'x', 'y', 'z'].forEach((name, index) => {
+            const end = endOfCell(editor, name);
+            editor.view.dispatch(editor.state.tr.insertText(typed[index], end - 1, end));
+        });
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(
+            '| a | b | c | d |\n| --- | --- | --- | --- |\n| > quote | # not a heading | - not a list | 1. not a list |',
+        );
+        expect(renderedCells(out)[1]).toEqual(typed);
+    });
+
+    it('adds a row with Tab in the last cell, written as a GFM row', () => {
+        const editor = open('| a | b |\n| - | - |\n| 1 | 2 |');
+        editor.commands.setTextSelection(endOfCell(editor, '2'));
+        editor.view.dom.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+        editor.view.dispatch(editor.state.tr.insertText('3'));
+        expect(readEditorMarkdown(editor, 'document')).toBe(
+            '| a | b |\n| --- | --- |\n| 1 | 2 |\n| 3 |  |',
+        );
+    });
+
+    describe('never writes a table Markdown cannot hold', () => {
+        const TABLE = 'Intro\n\n| a | b |\n|---|---|\n| 1 | 2 |';
+
+        function expectUnchanged(editor: Editor) {
+            expect(readEditorMarkdown(editor, 'document')).toBe(TABLE);
+        }
+
+        it('refuses a merged cell', () => {
+            const editor = open(TABLE);
+            editor.commands.setTextSelection(endOfCell(editor, '1'));
+            editor.commands.setCellAttribute('colspan', 2);
+            expectUnchanged(editor);
+        });
+
+        it('refuses a line break in a cell, and Enter adds no block there', () => {
+            const editor = open(TABLE);
+            editor.commands.setTextSelection(endOfCell(editor, '1'));
+            editor.commands.setHardBreak();
+            editor.commands.enter();
+            editor.commands.toggleBulletList();
+            editor.commands.toggleHeading({ level: 2 });
+            expectUnchanged(editor);
+        });
+
+        it.each([
+            [
+                'merged cells',
+                [
+                    {
+                        type: 'tableRow',
+                        content: [
+                            { type: 'tableHeader', attrs: { colspan: 2 }, content: [p('h')] },
+                        ],
+                    },
+                    { type: 'tableRow', content: [cell('tableCell', 'x'), cell('tableCell', 'y')] },
+                ],
+            ],
+            [
+                'a header cell in a body row',
+                [
+                    {
+                        type: 'tableRow',
+                        content: [cell('tableHeader', 'h'), cell('tableHeader', 'i')],
+                    },
+                    {
+                        type: 'tableRow',
+                        content: [cell('tableHeader', 'x'), cell('tableCell', 'y')],
+                    },
+                ],
+            ],
+            [
+                'a body cell in the header row',
+                [
+                    {
+                        type: 'tableRow',
+                        content: [cell('tableCell', 'h'), cell('tableHeader', 'i')],
+                    },
+                    { type: 'tableRow', content: [cell('tableCell', 'x'), cell('tableCell', 'y')] },
+                ],
+            ],
+        ])('refuses a pasted table with %s', (_name, rows) => {
+            const editor = open(TABLE);
+            editor.commands.setTextSelection(1);
+            editor.commands.insertContent({ type: 'table', content: rows });
+            expectUnchanged(editor);
+        });
+
+        it('opens as Markdown a value whose table it cannot hold', () => {
+            expect(loadRichContent('| a |\n|---|\n| 1<br>2 |', 'document')).toEqual({
+                ok: false,
+                reason: 'unsupported',
+            });
+            expect(
+                loadRichContent('<table><tr><td colspan="2">x</td></tr></table>', 'document'),
+            ).toEqual({ ok: false, reason: 'unsupported' });
+            // markdown-it reads `\\|` in a cell as an escaped pipe (code `x\|y`, which
+            // a cell cannot write), the page as a backslash and a divider.
+            expect(loadRichContent('| a |\n|---|\n| `x\\\\|y` |', 'document')).toEqual({
+                ok: false,
+                reason: 'unsupported',
+            });
+        });
+    });
+
+    it('keeps what a table in a list or a quote renders as', () => {
+        for (const value of [
+            '- item\n\n  | a | b |\n  |---|---|\n  | 1 | 2 |',
+            '> | a | b |\n> |---|---|\n> | 1 | 2 |',
+        ]) {
+            const out = roundTrip(value);
+            expect(rendersTheSame(value, out, 'document')).toBe(true);
+            expect(roundTrip(out)).toBe(out);
+        }
+    });
+
+    it('has no table in the one-line variants', () => {
+        for (const variant of ['lines', 'inline'] as const) {
+            const names = richMarkdownExtensions({ variant }).map((extension) => extension.name);
+            expect(names).not.toContain('table');
+        }
+        expect(richMarkdownExtensions({ variant: 'document' }).map((e) => e.name)).toContain(
+            'table',
+        );
+    });
+});
+
+function p(text: string) {
+    return { type: 'paragraph', content: [{ type: 'text', text }] };
+}
+
+function cell(type: 'tableCell' | 'tableHeader', text: string) {
+    return { type, content: [p(text)] };
+}
 
 describe('loadRichContent + readEditorMarkdown (lines)', () => {
     const CRITERIA =
@@ -347,6 +1278,20 @@ describe('loadRichContent + readEditorMarkdown (lines)', () => {
         );
     });
 
+    it('keeps a character reference typed as text as it was typed', () => {
+        const editor = open('', 'lines');
+        typeInto(editor, 'write &lt;br&gt; for a break');
+        const out = readEditorMarkdown(editor, 'lines');
+        expect(out).toBe('write &amp;lt;br&amp;gt; for a break');
+        expect(blockTexts(open(out, 'lines'))).toEqual(['write &lt;br&gt; for a break']);
+    });
+
+    it('writes a criterion that starts with > as it is (a criterion is never a quote)', () => {
+        const editor = open('', 'lines');
+        typeInto(editor, '> 99% uptime');
+        expect(readEditorMarkdown(editor, 'lines')).toBe('> 99% uptime');
+    });
+
     it('refuses an image in a criterion (the editor has none)', () => {
         expect(loadRichContent('![x](https://x.com/x.png) shown', 'lines').ok).toBe(false);
     });
@@ -384,6 +1329,14 @@ describe('loadRichContent + readEditorMarkdown (inline)', () => {
         const editor = open('', 'inline');
         editor.view.dispatch(editor.state.tr.insertText('Tools for A -> B, p95 < 200 ms'));
         expect(readEditorMarkdown(editor, 'inline')).toBe('Tools for A -> B, p95 < 200 ms');
+    });
+
+    it('keeps a character reference typed as text as it was typed', () => {
+        const editor = open('', 'inline');
+        typeInto(editor, 'Use &lt; and &amp; in HTML');
+        const out = readEditorMarkdown(editor, 'inline');
+        expect(out).toBe('Use &amp;lt; and &amp;amp; in HTML');
+        expect(blockTexts(open(out, 'inline'))).toEqual(['Use &lt; and &amp; in HTML']);
     });
 
     it('leaves a value with a line break to the Markdown editor (it would be joined)', () => {

@@ -184,10 +184,18 @@ export enum WorkInvitationStatus {
 }
 
 export type RepoTransferRecord = {
+    /** Account the repository lives under. Absent on records written before it was kept. */
+    owner?: string;
     repo: string;
-    status: 'completed' | 'pending_recipient_acceptance' | 'failed';
+    /**
+     * `kept`: the claim did NOT ask the provider to transfer it, because nothing proves it is
+     * this Work's repository (it stays where it is; see `reason`).
+     */
+    status: 'completed' | 'pending_recipient_acceptance' | 'failed' | 'kept';
     providerAcceptanceUrl?: string;
     error?: string;
+    /** Why a `kept` repository was not transferred. */
+    reason?: string;
 };
 
 export type WorkInvitationTransferState = {

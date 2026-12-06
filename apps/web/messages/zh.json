@@ -8649,7 +8649,7 @@
                 "formTitle": "新建 Work — 代码仓库",
                 "formSubtitle": "将现有代码仓库注册为 Work。不生成也不部署任何内容 — 任务、目标和车队运行只是在该仓库中工作。",
                 "urlLabel": "仓库 URL",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "你有权访问的 GitHub 仓库。它将原样成为该 Work 的数据仓库。",
                 "nameLabel": "Work 名称",
                 "slugLabel": "Work 标识",
@@ -11151,7 +11151,8 @@
         "works": {
             "slug": {
                 "required": "Slug 必填",
-                "format": "Slug 只能包含小写字母、数字和连字符"
+                "format": "Slug 只能包含小写字母、数字和连字符",
+                "maxLength": "Slug 最多只能有 {max} 个字符，请缩短。"
             },
             "name": {
                 "required": "名称必填",
@@ -11331,7 +11332,7 @@
             "loading": "正在加载编辑器…",
             "hintRich": "以 Markdown 格式保存。可使用工具栏，或直接输入 Markdown：## 标题、- 列表、**粗体**。",
             "hintInline": "以单行 Markdown 保存：**粗体**、*斜体*、`代码` 和链接。",
-            "richUnavailable": "以 Markdown 显示：此文本包含富文本编辑器无法保留的格式（表格、图片、脚注、任务列表或 HTML）。",
+            "richUnavailable": "以 Markdown 显示：此文本包含富文本编辑器无法保留的格式（图片、脚注、任务列表或 HTML）。",
             "richUnavailableComplex": "以 Markdown 显示：此文本过长或嵌套过深，富文本编辑器无法处理。",
             "resizeLabel": "调整 {field} 的大小",
             "resizeHint": "拖动或使用方向键调整大小；双击可重新适应文本高度。",

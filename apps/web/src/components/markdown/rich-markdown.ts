@@ -7,12 +7,14 @@ import {
     type JSONContent,
 } from '@tiptap/react';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
-import StarterKit from '@tiptap/starter-kit';
-import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import { Markdown } from 'tiptap-markdown';
+import { MarkdownLink } from './markdown-link';
+import { MarkdownStarterKit } from './markdown-starter-kit';
+import { markdownTableExtensions } from './markdown-table';
+import { MarkdownText } from './markdown-text';
 import { RepresentableEmphasis } from './representable-emphasis';
-import { SoftBreak, SoftBreakText } from './soft-break';
+import { SoftBreak } from './soft-break';
 import {
     isParseableMarkdown,
     markdownLines,
@@ -30,14 +32,16 @@ import {
  * Same editor and Markdown bridge as the Knowledge Base workbench
  * (`kb/workbench/TiptapEditor`): Tiptap 3 + `tiptap-markdown`, StarterKit
  * without the extensions Markdown cannot write (underline) or that would
- * change a document nobody edited (trailing node).
+ * change a document nobody edited (trailing node), its hard break written so
+ * a heading stays one line (`markdown-starter-kit.ts`).
  *
  * Three variants:
  *  - `document`: a record's Markdown description. Single newlines are soft
  *    breaks (`breaks: false`), as on the detail pages, which render without
  *    `remark-breaks`; a soft break is kept as typed (`SoftBreak`, written back
  *    as `\n`, with the line it begins escaped where it would start a block:
- *    `SoftBreakText`); pasted Markdown is formatted.
+ *    `MarkdownText`); pasted Markdown is formatted. A GFM table is a table
+ *    (`markdown-table.ts`).
  *  - `lines`: one item per line (a Goal's Definition-of-Done criteria, split
  *    by `parseDodLines`). Each line is one paragraph of INLINE Markdown, as the
  *    Goal page renders a criterion: Enter starts the next criterion, and no
@@ -45,6 +49,11 @@ import {
  *  - `inline`: one paragraph (a Work's description, which the API keeps on one
  *    line: `sanitizeDescription` removes newlines). Inline formatting only;
  *    Enter adds nothing and a pasted text joins onto the line.
+ *
+ * In every variant a text's `&`, `<` and `>` are written as typed, escaped
+ * only where Markdown would read them as something else (`markdown-text.ts`),
+ * and a link is always written `[text](address)`, its address read and
+ * written back as typed (`markdown-link.ts`).
  */
 
 /** A document of exactly one paragraph (the `inline` variant). */
@@ -96,14 +105,17 @@ export function richMarkdownExtensions({
     return [
         ...(variant === 'inline' ? [SingleParagraphDocument, SingleLine] : []),
         RepresentableEmphasis,
-        // The soft break, and the text node that escapes a line it begins.
-        ...(variant === 'document' ? [SoftBreak, SoftBreakText] : []),
-        StarterKit.configure({
+        // The text node (`markdown-text.ts`), shared with the KB workbench
+        // editor; in `document`, with the soft break.
+        ...(variant === 'document' ? [SoftBreak] : []),
+        MarkdownText,
+        ...(variant === 'document' ? markdownTableExtensions : []),
+        MarkdownStarterKit.configure({
             link: false,
             underline: false,
             trailingNode: false,
+            text: false,
             ...(variant === 'inline' ? { document: false } : {}),
-            ...(variant === 'document' ? { text: false } : {}),
             ...(inlineOnly
                 ? {
                       blockquote: false,
@@ -118,7 +130,7 @@ export function richMarkdownExtensions({
                   }
                 : {}),
         }),
-        Link.configure({
+        MarkdownLink.configure({
             openOnClick: false,
             HTMLAttributes: { rel: 'noopener noreferrer nofollow', target: null },
         }),
@@ -201,8 +213,7 @@ export function unescapeLineStart(line: string): string {
 }
 
 export type RichContent =
-    | { ok: true; doc: JSONContent }
-    | { ok: false; reason: 'complex' | 'unsupported' };
+    { ok: true; doc: JSONContent } | { ok: false; reason: 'complex' | 'unsupported' };
 
 /**
  * The rich editor's document for a value, or why the value cannot be edited

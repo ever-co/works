@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const { mockExtractText, mockGetDocumentProxy, mockGetMeta, mockDestroy } = vi.hoisted(() => ({
 	mockExtractText: vi.fn().mockResolvedValue({ totalPages: 0, text: [] }),
-	mockGetDocumentProxy: vi.fn().mockResolvedValue({ numPages: 0, destroy: vi.fn() }),
+	mockGetDocumentProxy: vi.fn().mockResolvedValue({ numPages: 0, loadingTask: { destroy: vi.fn() } }),
 	mockGetMeta: vi.fn().mockResolvedValue({ info: {} }),
 	mockDestroy: vi.fn()
 }));
@@ -126,7 +126,7 @@ describe('PdfExtractorPlugin', () => {
 
 		it('should return success for a text-rich PDF', async () => {
 			vi.mocked(axios.get).mockResolvedValue({ data: Buffer.from('fake-pdf') });
-			mockGetDocumentProxy.mockResolvedValue({ numPages: 2, destroy: mockDestroy });
+			mockGetDocumentProxy.mockResolvedValue({ numPages: 2, loadingTask: { destroy: mockDestroy } });
 			mockExtractText.mockResolvedValue({ totalPages: 2, text: ['A'.repeat(250), 'A'.repeat(250)] });
 			mockGetMeta.mockResolvedValue({ info: { Title: 'Test' } });
 
@@ -161,7 +161,7 @@ describe('PdfExtractorPlugin', () => {
 
 		it('should trigger OCR when text density is low and API key is present', async () => {
 			vi.mocked(axios.get).mockResolvedValue({ data: Buffer.from('fake-pdf') });
-			mockGetDocumentProxy.mockResolvedValue({ numPages: 5, destroy: mockDestroy });
+			mockGetDocumentProxy.mockResolvedValue({ numPages: 5, loadingTask: { destroy: mockDestroy } });
 			mockExtractText.mockResolvedValue({ totalPages: 5, text: ['sparse'] });
 			mockGetMeta.mockResolvedValue({ info: {} });
 
@@ -192,7 +192,7 @@ describe('PdfExtractorPlugin', () => {
 
 		it('should fall back to text-layer when OCR fails', async () => {
 			vi.mocked(axios.get).mockResolvedValue({ data: Buffer.from('fake-pdf') });
-			mockGetDocumentProxy.mockResolvedValue({ numPages: 5, destroy: mockDestroy });
+			mockGetDocumentProxy.mockResolvedValue({ numPages: 5, loadingTask: { destroy: mockDestroy } });
 			mockExtractText.mockResolvedValue({ totalPages: 5, text: ['sparse text'] });
 			mockGetMeta.mockResolvedValue({ info: {} });
 
@@ -210,7 +210,7 @@ describe('PdfExtractorPlugin', () => {
 
 		it('should warn when density is low but no API key', async () => {
 			vi.mocked(axios.get).mockResolvedValue({ data: Buffer.from('fake-pdf') });
-			mockGetDocumentProxy.mockResolvedValue({ numPages: 5, destroy: mockDestroy });
+			mockGetDocumentProxy.mockResolvedValue({ numPages: 5, loadingTask: { destroy: mockDestroy } });
 			mockExtractText.mockResolvedValue({ totalPages: 5, text: ['sparse'] });
 			mockGetMeta.mockResolvedValue({ info: {} });
 
@@ -266,7 +266,7 @@ describe('PdfExtractorPlugin', () => {
 		it('should process multiple URLs', async () => {
 			await plugin.onLoad(mockContext);
 			vi.mocked(axios.get).mockResolvedValue({ data: Buffer.from('fake-pdf') });
-			mockGetDocumentProxy.mockResolvedValue({ numPages: 1, destroy: mockDestroy });
+			mockGetDocumentProxy.mockResolvedValue({ numPages: 1, loadingTask: { destroy: mockDestroy } });
 			mockExtractText.mockResolvedValue({ totalPages: 1, text: ['A'.repeat(500)] });
 			mockGetMeta.mockResolvedValue({ info: {} });
 
@@ -303,7 +303,7 @@ describe('PdfExtractorPlugin', () => {
 
 		it('passes maxContentLength and maxBodyLength to axios.get to cap the payload size', async () => {
 			vi.mocked(axios.get).mockResolvedValue({ data: Buffer.from('fake-pdf') });
-			mockGetDocumentProxy.mockResolvedValue({ numPages: 1, destroy: mockDestroy });
+			mockGetDocumentProxy.mockResolvedValue({ numPages: 1, loadingTask: { destroy: mockDestroy } });
 			mockExtractText.mockResolvedValue({ totalPages: 1, text: ['A'.repeat(500)] });
 			mockGetMeta.mockResolvedValue({ info: {} });
 

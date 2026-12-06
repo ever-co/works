@@ -281,7 +281,8 @@ function labelNames(raw: unknown): readonly string[] | undefined {
 
 /** The fields of a repository GitHub's create response describes. */
 interface CreatedRepositoryPayload {
-	readonly id?: number;
+	/** octokit 5 types GitHub's int64 ids as `number | bigint`. */
+	readonly id?: number | bigint;
 	readonly owner: { readonly login: string };
 	readonly name: string;
 	readonly full_name: string;
@@ -307,7 +308,7 @@ function createdRepository(data: CreatedRepositoryPayload): GitRepository {
 		isPrivate: data.private,
 		url: data.html_url,
 		cloneUrl: data.clone_url,
-		...(typeof data.id === 'number' ? { id: String(data.id) } : {})
+		...(typeof data.id === 'number' || typeof data.id === 'bigint' ? { id: String(data.id) } : {})
 	};
 }
 
@@ -1736,7 +1737,8 @@ export class GitHubApiService {
 		// for a moment while GitHub finishes it. Neither the id nor the repository is lost then:
 		// the generated one is answered, and the caller waits for it as for any new repository.
 		const readBack = await this.getRepository(targetOwner, options.name, token, baseUrl);
-		const id = typeof generated?.id === 'number' ? String(generated.id) : undefined;
+		const id =
+			typeof generated?.id === 'number' || typeof generated?.id === 'bigint' ? String(generated.id) : undefined;
 		if (readBack) return id === undefined ? readBack : { ...readBack, id };
 		return generated?.full_name ? createdRepository(generated) : null;
 	}
@@ -2721,7 +2723,8 @@ export class GitHubApiService {
 			});
 
 			return (data ?? []).slice(0, REVIEWS_PER_PAGE).map((review) => ({
-				id: review.id,
+				// octokit 5 types int64 ids as `number | bigint`; GitHub's ids fit a number.
+				id: Number(review.id),
 				state: REVIEW_STATE_MAP[review.state ?? ''] ?? 'commented',
 				author: review.user?.login ?? null,
 				submittedAt: review.submitted_at ?? null,
@@ -2755,7 +2758,7 @@ export class GitHubApiService {
 			});
 
 			return (data ?? []).slice(0, REVIEWS_PER_PAGE).map((comment) => ({
-				id: comment.id,
+				id: Number(comment.id),
 				author: comment.user?.login ?? null,
 				body: truncateUtf8(comment.body ?? '', REVIEW_COMMENT_BODY_MAX_BYTES),
 				path: comment.path ?? null,
@@ -2838,7 +2841,7 @@ export class GitHubApiService {
 			body
 		});
 
-		return { id: data.id, body: data.body || '' };
+		return { id: Number(data.id), body: data.body || '' };
 	}
 
 	/**
@@ -3112,17 +3115,15 @@ export class GitHubApiService {
 			// `commit.author.name` field is set but `data.author` (the
 			// repo-user record) is null — fall back to the commit-level
 			// author so the dialog still shows a meaningful display name.
-			return data.map(
-				(row): GitCommit => ({
-					sha: row.sha,
-					message: row.commit.message,
-					author: {
-						name: row.commit.author?.name ?? row.author?.login ?? '',
-						email: row.commit.author?.email ?? ''
-					},
-					date: row.commit.author?.date ?? row.commit.committer?.date ?? ''
-				})
-			);
+			return data.map((row): GitCommit => ({
+				sha: row.sha,
+				message: row.commit.message,
+				author: {
+					name: row.commit.author?.name ?? row.author?.login ?? '',
+					email: row.commit.author?.email ?? ''
+				},
+				date: row.commit.author?.date ?? row.commit.committer?.date ?? ''
+			}));
 		} catch (err) {
 			if (err instanceof RequestError && err.status === 404) {
 				return [];

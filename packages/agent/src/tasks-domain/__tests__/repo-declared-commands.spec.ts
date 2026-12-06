@@ -72,8 +72,8 @@ describe('parseRepoDeclaredCommands', () => {
         [{ tasks: 'nope' }, /spec\.tasks` must be a mapping/],
         [[1, 2, 3], /`spec` must be a mapping/],
     ])('REFUSES %j rather than reading it as an empty set', (spec, message) => {
-        expect(() => parseRepoDeclaredCommands(spec)).toThrowError(RepoDeclaredCommandsError);
-        expect(() => parseRepoDeclaredCommands(spec)).toThrowError(message as RegExp);
+        expect(() => parseRepoDeclaredCommands(spec)).toThrow(RepoDeclaredCommandsError);
+        expect(() => parseRepoDeclaredCommands(spec)).toThrow(message as RegExp);
     });
 
     it('REFUSES a command carrying a control character', () => {
@@ -81,12 +81,12 @@ describe('parseRepoDeclaredCommands', () => {
             parseRepoDeclaredCommands({
                 tasks: { checks: [`pnpm test${String.fromCharCode(0)}`] },
             }),
-        ).toThrowError(/no control characters/);
+        ).toThrow(/no control characters/);
     });
 
     it('REFUSES more commands than the ceiling', () => {
         const many = Array.from({ length: 21 }, (_, i) => `cmd-${i}`);
-        expect(() => parseRepoDeclaredCommands({ tasks: { checks: many } })).toThrowError(
+        expect(() => parseRepoDeclaredCommands({ tasks: { checks: many } })).toThrow(
             /ceiling is 20/,
         );
     });
@@ -105,7 +105,7 @@ describe('parseRepoDeclaredCommands', () => {
             { length: FLEET_AGENT_TASK_MAX_SETUP_STEPS + 1 },
             (_, i) => `install-${i}`,
         );
-        expect(() => parseRepoDeclaredCommands({ tasks: { setup: nine } })).toThrowError(
+        expect(() => parseRepoDeclaredCommands({ tasks: { setup: nine } })).toThrow(
             /spec\.tasks\.setup declares 9 commands; the ceiling is 8/,
         );
     });
@@ -134,7 +134,7 @@ describe('admitRepoDeclaredCommands', () => {
                 mountDirs: [],
                 repositoryId: 'ever-works/ever-works',
             }),
-        ).toThrowError(/does not read repository-declared commands/);
+        ).toThrow(/does not read repository-declared commands/);
     });
 
     it('is a no-op for a repository that declared nothing, whatever the policy', () => {
@@ -177,9 +177,7 @@ describe('admitRepoDeclaredCommands', () => {
                 mountDirs: [],
                 repositoryId: 'ever-works/ever-works',
             }),
-        ).toThrowError(
-            /declares the check command 'pnpm test', which is not on this Work's allow-list/,
-        );
+        ).toThrow(/declares the check command 'pnpm test', which is not on this Work's allow-list/);
     });
 
     it('REFUSES a command that merely EXTENDS an allow-listed one', () => {
@@ -195,7 +193,7 @@ describe('admitRepoDeclaredCommands', () => {
                 policy: allowlist('pnpm test'),
                 mountDirs: [],
             }),
-        ).toThrowError(/not on this Work's allow-list/);
+        ).toThrow(/not on this Work's allow-list/);
     });
 
     it('cannot mint an id that collides with an owner-authored check', () => {
@@ -244,14 +242,14 @@ describe('admitRepoDeclaredCommands', () => {
                 policy: allowlist('pnpm test'),
                 mountDirs: ['template'],
             }),
-        ).toThrowError(/repository 'api', which this Task does not mount \(mounted: template\)/);
+        ).toThrow(/repository 'api', which this Task does not mount \(mounted: template\)/);
         expect(() =>
             admitRepoDeclaredCommands({
                 declared: withMount,
                 policy: allowlist('pnpm test'),
                 mountDirs: [],
             }),
-        ).toThrowError(/this Task mounts none/);
+        ).toThrow(/this Task mounts none/);
     });
 
     it('makes every admitted command required — a repository cannot declare an advisory check', () => {
@@ -337,6 +335,6 @@ describe('the repository-authored label', () => {
                     checks: [{ command: 'pnpm test', name: `${String.fromCharCode(0x1b)}[0m` }],
                 },
             }),
-        ).toThrowError(/must be a non-empty label/);
+        ).toThrow(/must be a non-empty label/);
     });
 });

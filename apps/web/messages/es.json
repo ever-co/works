@@ -8754,7 +8754,7 @@
                 "formTitle": "Nuevo Work — Repositorio",
                 "formSubtitle": "Registra un repositorio de código existente como Work. No se genera ni despliega nada: las tareas, los objetivos y las ejecuciones de la flota simplemente trabajan en ese repositorio.",
                 "urlLabel": "URL del repositorio",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Un repositorio de GitHub al que tengas acceso. Se convierte tal cual en el repositorio de datos del Work.",
                 "nameLabel": "Nombre del Work",
                 "slugLabel": "Slug del Work",
@@ -11150,7 +11150,8 @@
         "works": {
             "slug": {
                 "required": "El slug es requerido",
-                "format": "El slug debe contener solo letras minúsculas, números e hiphens"
+                "format": "El slug debe contener solo letras minúsculas, números e hiphens",
+                "maxLength": "El slug puede tener como máximo {max} caracteres. Acórtalo."
             },
             "name": {
                 "required": "El nombre es requerido",
@@ -11330,7 +11331,7 @@
             "loading": "Cargando el editor…",
             "hintRich": "Se guarda como Markdown. Usa la barra de herramientas o escribe Markdown: ## título, - lista, **negrita**.",
             "hintInline": "Se guarda como Markdown en una sola línea: **negrita**, *cursiva*, `código` y enlaces.",
-            "richUnavailable": "Se muestra como Markdown: este texto tiene un formato que el editor enriquecido no puede conservar (una tabla, imagen, nota al pie, lista de tareas o HTML).",
+            "richUnavailable": "Se muestra como Markdown: este texto tiene un formato que el editor enriquecido no puede conservar (una imagen, nota al pie, lista de tareas o HTML).",
             "richUnavailableComplex": "Se muestra como Markdown: este texto es demasiado largo o está demasiado anidado para el editor enriquecido.",
             "resizeLabel": "Cambiar el tamaño de {field}",
             "resizeHint": "Arrastra o usa las flechas para cambiar el tamaño; haz doble clic para ajustarlo de nuevo al texto.",

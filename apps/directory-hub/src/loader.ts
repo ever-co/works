@@ -370,7 +370,7 @@ export class DirectoryLoader {
 	 */
 	private async cached<T>(key: string, ttl: number, load: () => Promise<T>): Promise<{ value: T; stale: boolean }> {
 		const slot = (this.slots.get(key) as CacheSlot<T> | undefined) ?? { fetchedAt: 0, stale: false };
-		this.slots.set(key, slot as CacheSlot<unknown>);
+		this.slots.set(key, slot);
 		const age = this.now() - slot.fetchedAt;
 		if (slot.value !== undefined && age < ttl) return { value: slot.value, stale: slot.stale };
 		if (slot.value === undefined && slot.error !== undefined && age < RETRY_AFTER_MS) throw slot.error;

@@ -1605,8 +1605,7 @@ function readCurrentPeriodEnd(subscription: Stripe.Subscription): Date | null {
         return toUnixDate(root);
     }
     const firstItem = subscription.items?.data?.[0] as unknown as
-        | Record<string, unknown>
-        | undefined;
+        Record<string, unknown> | undefined;
     const itemEnd = firstItem?.['current_period_end'];
     return typeof itemEnd === 'number' ? toUnixDate(itemEnd) : null;
 }
@@ -1629,8 +1628,13 @@ function withSessionIdTemplate(successUrl: string): string {
 function normalizeSessionStatus(
     status: Stripe.Checkout.Session['status'],
 ): CheckoutSessionSnapshot['status'] {
-    if (status === 'complete' || status === 'expired') {
-        return status;
+    // stripe 23 widens the union with an open string, which a `===` no longer
+    // narrows, so the closed values are returned as literals.
+    if (status === 'complete') {
+        return 'complete';
+    }
+    if (status === 'expired') {
+        return 'expired';
     }
     return 'open';
 }

@@ -97,10 +97,16 @@ spec:
     nav:
         header:
             - { label: Docs, href: /docs }
+    generation:
+        pages_per_run: 3
     branding: { logo: /logo.svg, theme: slate, locale: en }
     seo: { title: …, description: …, keywords: [...] }
     analytics: { provider: plausible }
 ```
+
+`generation.pages_per_run` sets how many pages every run writes, the first
+run included (a whole number from 1 to 12). Without it, the first run writes 4
+pages and each later run 2.
 
 ### `landing-page`
 
@@ -134,6 +140,25 @@ spec:
         posts_per_run: 3
 ```
 
+`generation.posts_per_run` sets how many posts every run writes, the first run
+included (a whole number from 1 to 12). Without it, the first run writes 5
+posts and each later run 3.
+
+### `knowledge-base`
+
+```yaml
+kind: knowledge-base
+spec:
+    kind: knowledge-base
+    generation:
+        articles_per_run: 4
+    branding: { theme: slate }
+```
+
+`generation.articles_per_run` sets how many articles every run writes, the
+first run included (a whole number from 1 to 12). Without it, the first run
+writes 6 articles and each later run 3.
+
 ### `directory`
 
 ```yaml
@@ -159,7 +184,7 @@ _in_ the repo rather than what to build.
 kind: repo
 spec:
     kind: repo
-    source: { repo: ever-co/ever-works, branch: develop }
+    source: { repo: ever-co/works, branch: develop }
     tasks:
         base_branch: develop
         setup: ['pnpm install --frozen-lockfile']

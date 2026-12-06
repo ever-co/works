@@ -201,4 +201,18 @@ describe('WorkLifecycleService.createWork — managed storage repository roles',
 
         expect(work.sourceRepository).not.toHaveProperty('repositoryId');
     });
+
+    it('reserves the website repository name it resolves to, with no id: the shared org may already hold it', async () => {
+        const work = await persistedWork();
+
+        // The website name stays the slug-derived default (no role recorded)...
+        expect(work.sourceRepository?.relatedRepositories?.website).toBeUndefined();
+        expect(`${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`).toBe(
+            `${PLATFORM_ORG}/${work.slug}-website`,
+        );
+        // ...and is reserved for this Work, not yet made by it: the website create never
+        // reuses an existing repository of that name, and the delete never removes one.
+        expect(work.websiteRepositoryFullName).toBe(`${PLATFORM_ORG}/${work.slug}-website`);
+        expect(work.websiteRepositoryId).toBeNull();
+    });
 });

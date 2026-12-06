@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Ever Works** is an open-source work builder platform with AI-powered content generation.
 
-- **Repository**: https://github.com/ever-co/ever-works
+- **Repository**: https://github.com/ever-co/works
 - **Docs site**: https://docs.ever.works (built from `apps/docs/`, content in `docs/`)
 - **Specs**: `docs/specs/` (internal architecture specs + GitHub Spec Kit format under `docs/specs/features/`)
 
@@ -30,7 +30,7 @@ pnpm test               # All tests across monorepo
 
 # Agent package (Jest) — 26 suites, 719 tests
 cd packages/agent && pnpm test             # All agent tests
-cd packages/agent && npx jest --testPathPattern='generators' # Single test file/pattern
+cd packages/agent && npx jest --testPathPatterns='generators' # Single test file/pattern
 cd packages/agent && pnpm test:watch       # Watch mode
 cd packages/agent && pnpm test:cov         # Coverage
 

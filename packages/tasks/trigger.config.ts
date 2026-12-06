@@ -12,7 +12,7 @@ const canRetry = process.env.TRIGGER_DEV_ENABLE_RETRIES === 'true';
  * worker image needs it installed explicitly. Keep the range in step with
  * `packages/agent/package.json`.
  */
-const PACOTE_PACKAGE = 'pacote@^21.5.1';
+const PACOTE_PACKAGE = 'pacote@^22.0.2';
 
 export default defineConfig({
     // Project ref is read from the environment so the same task bundle can be

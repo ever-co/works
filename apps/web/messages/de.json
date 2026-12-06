@@ -8754,7 +8754,7 @@
                 "formTitle": "Neues Work — Repository",
                 "formSubtitle": "Registrieren Sie ein bestehendes Code-Repository als Work. Nichts wird generiert oder deployt — Tasks, Goals und Fleet-Läufe arbeiten einfach in diesem Repository.",
                 "urlLabel": "Repository-URL",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Ein GitHub-Repository, auf das Sie Zugriff haben. Es wird unverändert zum Daten-Repository des Works.",
                 "nameLabel": "Work-Name",
                 "slugLabel": "Work-Slug",
@@ -11150,7 +11150,8 @@
         "works": {
             "slug": {
                 "required": "Slug ist erforderlich",
-                "format": "Slug darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten"
+                "format": "Slug darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten",
+                "maxLength": "Der Slug darf höchstens {max} Zeichen lang sein. Kürze ihn."
             },
             "name": {
                 "required": "Name ist erforderlich",
@@ -11330,7 +11331,7 @@
             "loading": "Editor wird geladen…",
             "hintRich": "Wird als Markdown gespeichert. Nutze die Symbolleiste oder schreibe Markdown: ## Überschrift, - Liste, **fett**.",
             "hintInline": "Wird als Markdown in einer Zeile gespeichert: **fett**, *kursiv*, `Code` und Links.",
-            "richUnavailable": "Als Markdown angezeigt: Dieser Text enthält Formatierungen, die der formatierte Editor nicht erhalten kann (Tabelle, Bild, Fußnote, Aufgabenliste oder HTML).",
+            "richUnavailable": "Als Markdown angezeigt: Dieser Text enthält Formatierungen, die der formatierte Editor nicht erhalten kann (Bild, Fußnote, Aufgabenliste oder HTML).",
             "richUnavailableComplex": "Als Markdown angezeigt: Dieser Text ist für den formatierten Editor zu lang oder zu tief verschachtelt.",
             "resizeLabel": "Größe von {field} ändern",
             "resizeHint": "Ziehen oder Pfeiltasten verwenden, um die Größe zu ändern; Doppelklick passt sie wieder an den Text an.",

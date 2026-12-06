@@ -179,6 +179,14 @@ function controlWork(kind: string): Work {
     });
 }
 
+/** A control Work that recorded making its website repository (GitHub id 4242). */
+function recordedControlWork(kind: string): Work {
+    return Object.assign(controlWork(kind), {
+        websiteRepositoryFullName: 'acme/best-tools-website',
+        websiteRepositoryId: '4242',
+    });
+}
+
 function makeStack(work: Work, port: PortBehaviour = 'unbound'): Stack {
     const calls: DeleteCall[] = [];
     const events: string[] = [];
@@ -194,6 +202,12 @@ function makeStack(work: Work, port: PortBehaviour = 'unbound'): Stack {
         getLocalDir: (provider: string, owner: string, repo: string) =>
             `${process.cwd()}/.tmp-spec-checkouts/${provider}/${owner}__${repo}`,
         removeLocalDir: jest.fn().mockResolvedValue(undefined),
+        // Website repository ownership: GitHub still answers the name with the id a
+        // control Work records (`recordedControlWork`).
+        getRepositoryIdentity: jest.fn(async (owner: string, repo: string) => ({
+            id: '4242',
+            fullName: `${owner}/${repo}`,
+        })),
     };
 
     const dataGenerator = new DataGeneratorService(
@@ -222,6 +236,7 @@ function makeStack(work: Work, port: PortBehaviour = 'unbound'): Stack {
         }),
         update: jest.fn().mockResolvedValue(undefined),
         findById: jest.fn(async () => (rowDeleted ? null : work)),
+        findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue([]),
     };
     const ownership = { ensureIsOwner: jest.fn().mockResolvedValue({ work }) };
 
@@ -762,7 +777,7 @@ describe('deleteWork — the APP_WORK_DELETION_PORT contract (T39)', () => {
 
 describe('deleteWork — every other kind keeps the behaviour it had', () => {
     it('a directory Work still deletes all three repositories on the legacy defaults', async () => {
-        const stack = makeStack(controlWork('directory'));
+        const stack = makeStack(recordedControlWork('directory'));
 
         const result = await stack.service.deleteWork(
             'w-control',
@@ -780,6 +795,27 @@ describe('deleteWork — every other kind keeps the behaviour it had', () => {
             'acme/best-tools-website',
         ]);
         expect(result.message).not.toContain('Kept:');
+    });
+
+    it('a directory Work from before the website record keeps its website repository and says why', async () => {
+        const stack = makeStack(controlWork('directory'));
+
+        const result = await stack.service.deleteWork(
+            'w-control',
+            await viaGlobalPipe({
+                delete_data_repository: true,
+                delete_markdown_repository: true,
+                delete_website_repository: true,
+            }),
+            user,
+        );
+
+        expect(callNames(stack.calls)).toEqual(['acme/best-tools-data', 'acme/best-tools']);
+        expect(result.status).toBe('success');
+        expect(result.deleted_repositories).not.toContain('acme/best-tools-website');
+        expect(result.message).toContain(
+            'Kept: acme/best-tools-website (kept: this Work has no record',
+        );
     });
 
     it('a company Work still skips the website role it never provisions', async () => {
