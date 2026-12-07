@@ -26,11 +26,14 @@ import { SOFT_BREAK_NODE } from './representable-emphasis';
  *  - a `>` that starts a line, behind spaces at most, is written `&gt;`: there
  *    it would start a quote. A line starts at the start of the block and after
  *    a line break (a hard break, or the `document` variant's soft break); a
- *    table cell's text, written after the row's `| `, never starts one.
+ *    table cell's text, written after the row's `| `, never starts one;
+ *  - a tab that starts a line, behind spaces or tabs at most, is written
+ *    `&#9;`: there it is indentation, which starts an indented code block or
+ *    is dropped. Every other tab is written as typed (`Name:\tvalue`).
  *
  * Everything else is written as typed: `p95 < 200 ms`, `A -> B`, `x > y`,
  * `AT&T`. Code (a code mark, a code block) never reaches this writer: its
- * text is written as it is.
+ * text is written as it is, tabs included.
  *
  * A heading's text has one more: a run of `#` that ends the heading, after a
  * space or a tab, is its closing sequence in Markdown, not text
@@ -95,13 +98,13 @@ function startsLineAt(text: string, at: number, position: TextPosition): boolean
 }
 
 /**
- * `text` with each `&`, `<` and `>` escaped only where Markdown would read it
- * as something else (see the module comment). The result goes through the
- * serializer's own escape (`esc`) afterwards, which none of these entities
+ * `text` with each `&`, `<`, `>` and tab escaped only where Markdown would
+ * read it as something else (see the module comment). The result goes through
+ * the serializer's own escape (`esc`) afterwards, which none of these entities
  * meets.
  */
 export function escapeMarkdownText(text: string, position: TextPosition): string {
-    return text.replace(/[&<>]/g, (char: string, at: number) => {
+    return text.replace(/[&<>\t]/g, (char: string, at: number) => {
         if (char === '&') return startsCharacterReference(text, at) ? '&amp;' : '&';
         if (char === '<') {
             const opens =
@@ -109,8 +112,46 @@ export function escapeMarkdownText(text: string, position: TextPosition): string
                 (at === text.length - 1 && !position.endsLine);
             return opens ? '&lt;' : '<';
         }
+        if (char === '\t') return startsLineAt(text, at, position) ? '&#9;' : '\t';
         return startsLineAt(text, at, position) ? '&gt;' : '>';
     });
+}
+
+/**
+ * A run of spaces and tabs with a tab in it, in the HTML `markdown-it` writes
+ * for a text or a code span. The editor reads that HTML as HTML reads it,
+ * every run of whitespace one space; a run set `white-space: pre` is read as
+ * it is (prosemirror-model), so a tab is kept.
+ */
+const TAB_RUN = /[ \t]*\t[ \t]*/g;
+
+function keepTabs(html: string): string {
+    return html.includes('\t')
+        ? html.replace(TAB_RUN, '<span style="white-space: pre">$&</span>')
+        : html;
+}
+
+/** What the tab reader uses of `markdown-it`. */
+interface MarkdownItRenderer {
+    renderer: { rules: Record<string, ((...args: never[]) => string) | undefined> };
+}
+
+/** `markdown-it` instances whose text and code spans already keep their tabs. */
+const keepingTabs = new WeakSet<object>();
+
+/**
+ * The text and code span writers of `markdown-it` (the editor's Markdown
+ * reader), each run of whitespace with a tab in it kept as it is
+ * ({@link keepTabs}). A code block is a `<pre>`, kept as it is already.
+ */
+function readTabs(md: MarkdownItRenderer): void {
+    if (keepingTabs.has(md)) return;
+    keepingTabs.add(md);
+    const { rules } = md.renderer;
+    for (const name of ['text', 'code_inline']) {
+        const render = rules[name];
+        if (render) rules[name] = (...args) => keepTabs(render(...args));
+    }
 }
 
 /**
@@ -365,6 +406,10 @@ function escapeContinuationLineStart(
  * its address, which an autolink reads as it is: it is written unescaped, as
  * prosemirror-markdown's own text writer does (`<https://x.com/~team>` was
  * saved as `<https://x.com/\~team>`, a link to another address).
+ *
+ * A tab in a text or a code span is read as a tab ({@link readTabs}): read
+ * through HTML, it was a space, so the first save wrote `Name:\tvalue` as
+ * `Name: value`, and a value with a tab in a code span did not open here.
  */
 export const MarkdownText = Node.create({
     name: 'text',
@@ -372,6 +417,7 @@ export const MarkdownText = Node.create({
     addStorage() {
         return {
             markdown: {
+                parse: { setup: readTabs },
                 serialize(
                     state: MarkdownSerializerState,
                     node: ProseMirrorNode,
