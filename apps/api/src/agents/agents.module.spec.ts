@@ -2541,9 +2541,11 @@ describe('api-side AgentsModule — AGENT_GIT_FACADE Work repository resolution 
             });
 
             it('refuses a Windows short name for .git where the filesystem has one', async () => {
-                // `GIT~1` is `.git` on an NTFS volume with 8.3 names enabled. On
-                // any other filesystem it is an ordinary new directory, and the
-                // write is harmless — which this case also pins.
+                // `GIT~1` is `.git` on an NTFS volume with 8.3 names enabled, and
+                // our own check refuses it there. On any other filesystem it would
+                // be an ordinary new directory, but isomorphic-git (1.45 and later)
+                // refuses `git~1` to `git~9` everywhere, as git itself does, so the
+                // commit is refused there too.
                 const aliases = fs.existsSync(nodePath.join(dir, 'GIT~1', 'config'));
                 const before = gitConfig();
                 const { facade } = build({ git: realGit() });
@@ -2558,7 +2560,7 @@ describe('api-side AgentsModule — AGENT_GIT_FACADE Work repository resolution 
                 if (aliases) {
                     await expect(attempt).rejects.toThrow(/resolves inside \.git/);
                 } else {
-                    await expect(attempt).resolves.toMatchObject({ filesChanged: 1 });
+                    await expect(attempt).rejects.toThrow(/unsafe character sequences/);
                 }
                 expect(gitConfig()).toBe(before);
             });
