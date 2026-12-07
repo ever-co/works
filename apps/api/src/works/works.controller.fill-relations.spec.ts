@@ -51,6 +51,8 @@ const WORK_ID = 'work-1';
 const auth: AuthenticatedUser = { userId: 'editor-1' } as AuthenticatedUser;
 const editor = { id: 'editor-1', username: 'editor' };
 
+type WorksControllerConstructor = new (...args: unknown[]) => WorksController;
+
 function build(opts: { relationsFill?: { start: jest.Mock } | null } = {}) {
     const authService = { getUser: jest.fn().mockResolvedValue(editor) };
     const relationsFill =
@@ -67,9 +69,8 @@ function build(opts: { relationsFill?: { start: jest.Mock } | null } = {}) {
     // unbound.
     const slots: unknown[] = new Array(28).fill({});
     slots[5] = authService;
-    const controller = new (
-        WorksController as unknown as new (...args: unknown[]) => WorksController
-    )(...slots, undefined, undefined, relationsFill);
+    const Controller = WorksController as unknown as WorksControllerConstructor;
+    const controller = new Controller(...slots, undefined, undefined, relationsFill);
     return { controller, authService, relationsFill };
 }
 
