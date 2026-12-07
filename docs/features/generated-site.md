@@ -174,6 +174,8 @@ For Works that are not directories, the catalogue registers two general-purpose 
 
 Both are the default for `website`, `landing-page` and `blog` Works (`web` by default; `web-minimal` is opt-in). Neither has item lists, faceted filters or the directory data model.
 
+**Where their content comes from.** Both read the Work's data repository while the site **builds** (`apps/web/scripts/clone.cjs` in both: `site.yml`, posts and pages), because every page is rendered then. On every deploy the platform gives a `web` or `web-minimal` site the same build inputs: the data repository's https URL as the `DATA_REPOSITORY_URL` Actions variable of the website repository (no credentials in it), and the read token as the `GH_TOKEN` secret, or the site git-token broker pair `EVER_WORKS_SITE_GIT_TOKEN_URL` / `EVER_WORKS_SITE_GIT_TOKEN_SECRET`. A build given no data repository shows the template's committed copy.
+
 :::note What the platform generates for these kinds today
 The platform's content generators write directory data — items, categories, tags, collections, references and comparisons — into the data repository. They do not yet author blog posts or landing-page copy into `site.config.ts` / `site.ts`. For a `website`, `landing-page` or `blog` Work you get the template code, deploys, template updates and the agent workforce; the marketing copy is edited in the repository or delegated to an [Agent](./agents.md) task.
 :::
