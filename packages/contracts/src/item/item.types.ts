@@ -128,6 +128,21 @@ export interface ItemSourceValidation {
 }
 
 /**
+ * One link from an item to another product: `type` names the link
+ * (`alternative_to`, `integrates_with`, `built_on`, ...), and the target is
+ * either `item`, the slug of an item of the same directory, or `name` (with an
+ * optional `url`), a product outside it. Directory templates read the list
+ * from the item's YAML (spec `070-item-relations` of the directory template);
+ * an unknown `type` is shown under a generic "Related" heading.
+ */
+export interface ItemRelation {
+	readonly type: string;
+	readonly item?: string;
+	readonly name?: string;
+	readonly url?: string;
+}
+
+/**
  * Core item data structure for work entries
  */
 export interface ItemData {
@@ -153,6 +168,8 @@ export interface ItemData {
 	 * directory template shows it when present and ignores it otherwise.
 	 */
 	readonly price?: string;
+	/** Links to other products; absent (never an empty list) when the item has none. */
+	readonly relations?: readonly ItemRelation[];
 }
 
 /**
@@ -176,6 +193,7 @@ export interface MutableItemData {
 	health?: ItemHealth;
 	source_validation?: ItemSourceValidation;
 	price?: string;
+	relations?: ItemRelation[];
 }
 
 /**
