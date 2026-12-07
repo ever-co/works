@@ -147,7 +147,7 @@ the root `package.json`. The bar is both of:
 Current entries. The first two rows (struck through) are `image-size`, reached via
 `apps/docs > @docusaurus/core > @docusaurus/mdx-loader`, and are kept for the record only — they
 are no longer ignored; the next two are `extract-zip`, reached via `packages/plugins/opencode`;
-then `http-cache-semantics` and `braces`; the last row is the 19 `tar` 7 advisories of 2026-12-01/05, reached
+then `http-cache-semantics` and `braces`; the last row is the 21 `tar` 7 advisories of 2026-12-01/07, reached
 only via `packages/agent > pacote` (see below):
 
 | GHSA                      | Issue                                                                | Why it's ignored                                                                                                             |
@@ -158,7 +158,7 @@ only via `packages/agent > pacote` (see below):
 | `GHSA-7pqw-9j4j-h8q3`     | `extract-zip` write through a planted same-name symlink entry        | No fix exists (`patched_versions` is `<0.0.0`); same call site, same symlink vector — see below                              |
 | `GHSA-ch52-4w7c-c8xp`     | `http-cache-semantics` `max-stale` cross-user cache disclosure       | No fix exists (`<=4.2.0`, `patched_versions` `<0.0.0`); no shared cache serves one user's response to another — see below    |
 | `GHSA-vfj7-8cjw-p6xm`     | `braces` stack exhaustion on deeply nested patterns                  | No fix exists (`<=3.0.3`, `patched_versions` `<0.0.0`); every pattern is ours or the docs build's — see below                |
-| 19 `tar` GHSAs (below)    | `tar` 7 extraction: symlinks, PAX framing, CPU and memory exhaustion | Only fix is `tar` 8, which `pacote` cannot use; allowlisted packages only, links dropped — see below                         |
+| 21 `tar` GHSAs (below)    | `tar` 7 extraction: symlinks, PAX framing, CPU and memory exhaustion | Only fix is `tar` 8, which `pacote` cannot use; allowlisted packages only, links dropped — see below                         |
 
 **Removed 2026-10-09:** `GHSA-w3rx-r6r6-pgpr` and `GHSA-5p2g-fcmc-qvqq` (`image-size`) came out of `ignoreGhsas` — `image-size` 2.0.3 fixed both and the lockfile now resolves 2.0.4, inside `@docusaurus/mdx-loader`'s `^2.0.2`.
 
@@ -238,7 +238,7 @@ release above 2.0.1, or if the plugin ever extracts an archive whose source is
 not checksum-pinned. Review at the next dependency sweep and no later than
 **2027-02-15**.
 
-**On the 18 `tar` 7 advisories (added 2026-12-03; a 19th follows below).** `GHSA-25mm-r35j-6hgm`, `GHSA-3wwj-8j6r-q339`,
+**On the 18 `tar` 7 advisories (added 2026-12-03; a 19th, 20th and 21st follow below).** `GHSA-25mm-r35j-6hgm`, `GHSA-3wwj-8j6r-q339`,
 `GHSA-4pf9-5fpx-xmr6`, `GHSA-6wwr-g865-f46r`, `GHSA-72fp-85cc-g945`, `GHSA-7c32-79xj-j3jp`, `GHSA-98v3-7xjr-fg83`,
 `GHSA-9hmx-4f52-v64x`, `GHSA-ffhw-4r4q-5cwv`, `GHSA-gvrf-jx37-rjv5`, `GHSA-hqgx-p3r3-2cfg`, `GHSA-jmj2-9c5q-vw73`,
 `GHSA-mhqm-9wj8-w7r4`, `GHSA-mpg7-vg3p-wc3m`, `GHSA-qv2w-fc3h-pm27`, `GHSA-rgjp-p5j7-w36x`, `GHSA-wpwg-r92p-fjjh`
@@ -275,10 +275,38 @@ attacker here, because installing that package already means running its code wi
 publisher could abuse far more directly than by exhausting memory. The header-framing and exhaustion entries among the
 18 rely on the same reading; it is why the allowlist, not the archive parser, is the control.
 
-**Re-check trigger:** drop these entries the moment `pacote` releases a version on `tar` 8 (then bump it), or
-if anything else starts extracting a `tar` 7 archive from input we do not choose. The other way out is to stop
-calling `pacote.extract` (fetch with `pacote.tarball()` and unpack with our own `tar` 8, then override
-`pacote>tar`). Review at the next dependency sweep and no later than **2027-01-31**.
+**Update 2026-12-07: a 20th and a 21st advisory.** `GHSA-5qxq-cgm8-6j7r` and `GHSA-343g-5v7x-x325` (both published
+2026-12-07, high) report one flaw twice. The async extractor caps the depth of `entry.path` (`maxDepth`) but not of
+`entry.linkpath`, and on POSIX it reserves every parent directory of the link target through `getDirs`, which is
+quadratic in the number of path parts. A link target of a few thousand parts freezes the event loop, and a longer one
+aborts the process with an out-of-memory error that no `catch` sees. Both cover every `tar` below 8.0.0 and have no 7.x
+fix. They reach us by the same path, `@ever-works/agent > pacote > tar` 7.5.24. With that path overridden, pnpm reports
+the second one, `pacote > @npmcli/run-script > node-gyp > tar`, the same 7.5.24 (`node-gyp` 13.1.0, the newest, is on
+`tar` `^7.5.7`).
+
+- **Point 1 was tested again.** With `"pacote>tar": "^8.1.5"` in the overrides, pnpm resolves `pacote > tar` 8.1.5.
+  `pacote.extract` of a real package (`is-number@7.0.0`) then fails at once
+  (`TypeError: this.dest.on is not a function`), and `tar` 8 also leaves an unhandled rejection
+  (`TypeError: extract needs input or file`), which stops a Node process that has no handler for it. The override
+  would make every plugin install fail, and the audit still fails with it, on the `node-gyp` path. It would not reach
+  the Trigger.dev worker image either: that image installs `pacote` itself (`packages/tasks/trigger.config.ts`),
+  outside this lockfile.
+- **Point 3 does not cover them.** It still holds for the advisories it names, since no link is ever created. But
+  `tar` 7 reserves `entry.linkpath` for any entry type, and a PAX `linkpath` record can sit on a regular file, which
+  `pacote`'s filter keeps. On Linux (`node:26.12.1-slim`), with `tar` 7.5.24 and `pacote`'s own extract options, a
+  gzipped archive under 1 KiB holding one file with a `linkpath` of 8000 parts took 10.3 s to extract (1000 parts:
+  0.13 s; 4000: 2.4 s). With 16000 parts the process aborted with a heap out-of-memory error (exit 134, 512 MiB heap).
+  The same `linkpath` on a symbolic link entry is dropped by the filter in 2 ms.
+
+So, like `GHSA-9239`, both stay reachable by the publisher of a first-party or operator-allowlisted package, and the
+worst case is that the process running the install (the API or a worker) stops and restarts. They are ignored for points
+1 and 2, on the same reading of the bar as `GHSA-9239`, and leave under the same trigger.
+
+**Re-check trigger:** drop these entries the moment `pacote` releases a version on `tar` 8 (then bump it) and the
+`node-gyp` that `pacote` pulls in through `@npmcli/run-script` is on `tar` 8 too, or if anything else starts extracting
+a `tar` 7 archive from input we do not choose. The other way out is to stop calling `pacote.extract` (fetch with
+`pacote.tarball()` and unpack with our own `tar` 8, then override `pacote>tar`; the `node-gyp` path needs the same).
+Review at the next dependency sweep and no later than **2027-01-31**.
 
 Ignores are a bigger hammer than overrides: they silence the advisory
 everywhere in the workspace, including a future path where the package
