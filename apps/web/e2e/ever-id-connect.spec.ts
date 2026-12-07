@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { loginViaUI } from './helpers/auth';
+import { clickAndExpectUrl } from './helpers/nav';
 import {
     disableEverId,
     enableEverId,
@@ -9,6 +10,11 @@ import {
     setEverIdUser,
     type EverIdFakeUser,
 } from './helpers/ever-id';
+
+/** Where Connect lands: the confirmation screen, after the Ever ID round trip. */
+const CONFIRM_URL = /\/settings\/security\/connect-ever-id/;
+/** Back on Settings → Security, off the confirmation screen. */
+const SECURITY_URL = /\/settings\/security(?!\/connect)/;
 
 /**
  * APW-12 (Ever ID) — connecting Ever ID to an existing account, explicitly, from
@@ -25,16 +31,27 @@ import {
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
+/**
+ * Click Connect and wait for where the Ever ID round trip lands (`landsOn`).
+ *
+ * Connect, Confirm and Cancel are client handlers (the form's `onSubmit` calls
+ * `preventDefault`). A click that lands before React hydrates does nothing, or
+ * submits the form natively and just reloads the confirmation screen, so the
+ * navigation never starts (stage rounds 36-37, shard 3). `clickAndExpectUrl`
+ * clicks again until the URL changes. That is safe: each button is disabled
+ * while its action runs, so a second click never starts a second action.
+ */
 async function startConnect(
     page: Page,
     everId: EverIdFakeUser,
     request: Parameters<typeof setEverIdUser>[0],
+    landsOn: RegExp = CONFIRM_URL,
 ) {
     await setEverIdUser(request, everId);
     await page.goto('/settings/security');
     await expect(page.getByTestId('connected-identities-card')).toBeVisible();
     await expect(page.getByTestId('ever-id-not-connected')).toBeVisible();
-    await page.getByTestId('ever-id-connect').click();
+    await clickAndExpectUrl(page, page.getByTestId('ever-id-connect'), landsOn, 90_000);
 }
 
 test.describe('Connect Ever ID from Settings', () => {
@@ -58,7 +75,6 @@ test.describe('Connect Ever ID from Settings', () => {
         await loginViaUI(page, account);
 
         await startConnect(page, everId, request);
-        await page.waitForURL(/\/settings\/security\/connect-ever-id/);
         await expect(page.getByTestId('ever-id-connect-ever-id-email')).toContainText(everId.email);
         await expect(page.getByTestId('ever-id-connect-account-email')).toContainText(
             account.email,
@@ -66,8 +82,12 @@ test.describe('Connect Ever ID from Settings', () => {
         // The two addresses differ, and the screen says so before anything happens.
         await expect(page.getByTestId('ever-id-emails-differ')).toBeVisible();
 
-        await page.getByTestId('ever-id-connect-submit').click();
-        await page.waitForURL(/\/settings\/security(?!\/connect)/);
+        await clickAndExpectUrl(
+            page,
+            page.getByTestId('ever-id-connect-submit'),
+            SECURITY_URL,
+            60_000,
+        );
         await expect(page.getByText('Ever ID connected.')).toBeVisible();
         await expect(page.getByTestId('ever-id-identity')).toBeVisible();
         await expect(page.getByTestId('ever-id-identity')).toContainText(everId.email);
@@ -84,13 +104,17 @@ test.describe('Connect Ever ID from Settings', () => {
         const other = await registerPasswordAccount(request, 'everid-connect-other');
         await page.context().clearCookies();
         await loginViaUI(page, other);
-        await startConnect(page, everId, request);
         // Wait for the provider round trip to come BACK with its notice. The page is
         // already on /settings/security when Connect is clicked, so a bare
         // `/settings/security(?!/connect)` wait resolved at once, and the 5 s assertion
         // below raced the whole Ever ID redirect chain (stage run 41605694388, shard 3:
         // the failure snapshot still showed the pre-redirect "Opening Ever ID…" button).
-        await page.waitForURL(/\/settings\/security\?(?:.*&)?everId=subject_linked/);
+        await startConnect(
+            page,
+            everId,
+            request,
+            /\/settings\/security\?(?:.*&)?everId=subject_linked/,
+        );
         await expect(page.getByTestId('ever-id-connect-error')).toContainText(
             'This Ever ID is already connected to a different Ever Works account.',
         );
@@ -102,9 +126,12 @@ test.describe('Connect Ever ID from Settings', () => {
         await loginViaUI(page, account);
 
         await startConnect(page, makeEverIdUser('everid-cancel-id'), request);
-        await page.waitForURL(/\/settings\/security\/connect-ever-id/);
-        await page.getByTestId('ever-id-connect-cancel').click();
-        await page.waitForURL(/\/settings\/security(?!\/connect)/);
+        await clickAndExpectUrl(
+            page,
+            page.getByTestId('ever-id-connect-cancel'),
+            SECURITY_URL,
+            60_000,
+        );
         await expect(page.getByTestId('ever-id-not-connected')).toBeVisible();
     });
 
@@ -112,9 +139,12 @@ test.describe('Connect Ever ID from Settings', () => {
         const account = await registerPasswordAccount(request, 'everid-disconnect');
         await loginViaUI(page, account);
         await startConnect(page, makeEverIdUser('everid-disconnect-id'), request);
-        await page.waitForURL(/\/settings\/security\/connect-ever-id/);
-        await page.getByTestId('ever-id-connect-submit').click();
-        await page.waitForURL(/\/settings\/security(?!\/connect)/);
+        await clickAndExpectUrl(
+            page,
+            page.getByTestId('ever-id-connect-submit'),
+            SECURITY_URL,
+            60_000,
+        );
         await expect(page.getByTestId('ever-id-identity')).toBeVisible();
 
         await page.getByTestId('ever-id-disconnect').click();
