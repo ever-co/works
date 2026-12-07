@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { API_BASE, authedHeaders, makeTestUser, registerUserViaAPI } from './helpers/api';
 import { loginViaUI } from './helpers/auth';
+import { clickAndExpectUrl } from './helpers/nav';
 import {
     disableEverId,
     enableEverId,
@@ -97,10 +98,21 @@ test.describe('Signing out with Ever ID', () => {
         await loginViaUI(page, account);
         await setEverIdUser(request, makeEverIdUser('everid-both-id'));
         await page.goto('/settings/security');
-        await page.getByTestId('ever-id-connect').click();
-        await page.waitForURL(/\/settings\/security\/connect-ever-id/);
-        await page.getByTestId('ever-id-connect-submit').click();
-        await page.waitForURL(/\/settings\/security(?!\/connect)/);
+        // Connect and Confirm are client handlers: a click before hydration is lost
+        // (or reloads the confirmation screen), so click until the URL moves. Each
+        // button is disabled while its action runs, so a second click starts nothing.
+        await clickAndExpectUrl(
+            page,
+            page.getByTestId('ever-id-connect'),
+            /\/settings\/security\/connect-ever-id/,
+            90_000,
+        );
+        await clickAndExpectUrl(
+            page,
+            page.getByTestId('ever-id-connect-submit'),
+            /\/settings\/security(?!\/connect)/,
+            60_000,
+        );
 
         await page.context().clearCookies();
         await setEverIdSessionId(request, `sid-${Date.now().toString(36)}`);
