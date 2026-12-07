@@ -154,8 +154,6 @@ the same merge (FR-4, FR-5), on demand or with the scheduled update.
 - Template contract: spec `070-item-relations` in
   `ever-works/directory-web-template` (`docs/spec/070-item-relations/spec.md`)
 - Related: [`data-generator/spec.md`](../data-generator/spec.md)
-- Implementation:
-    - `packages/agent/src/generators/data-generator/item-relations.ts`
-    - `packages/plugin/src/pipeline/item-schema.ts`
-    - `packages/plugin/src/cli-pipeline/prompts.ts`
-    - `packages/plugins/codex/src/prompt/system-prompt.ts`
+- Implementation: `packages/agent/src/generators/data-generator/item-relations.ts`,
+  `packages/plugin/src/pipeline/item-schema.ts`, `packages/plugin/src/cli-pipeline/prompts.ts` and
+  `packages/plugins/codex/src/prompt/system-prompt.ts`
