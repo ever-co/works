@@ -241,14 +241,12 @@ const recordingSource = new WeakSet<object>();
 function tableSource(state: MarkdownItBlockState, from: number, to: number): string {
     const lines: string[] = [];
     for (let line = from; line < to; line += 1) {
-        const start = state.bMarks[line];
-        const text = start + state.tShift[line];
+        const text = state.bMarks[line] + state.tShift[line];
+        // The table's own indent, in columns, as spaces. A tab there also holds
+        // some of the list item's indent (at the top, a tab makes four columns:
+        // an indented code block), which the writer writes as spaces too.
         const indent = Math.max(0, state.sCount[line] - state.blkIndent);
-        // The table's own indent as typed when it is spaces; as spaces when a
-        // tab holds it (that tab may also hold some of the list item's indent).
-        const before = state.src.slice(start, text);
-        const own = /^ *$/.test(before) ? before.slice(before.length - indent) : ' '.repeat(indent);
-        lines.push(own + state.src.slice(text, state.eMarks[line]));
+        lines.push(' '.repeat(indent) + state.src.slice(text, state.eMarks[line]));
     }
     return lines.join('\n');
 }
