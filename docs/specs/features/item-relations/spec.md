@@ -67,8 +67,8 @@ well-formed ones, and never removes relations an item already has.
   to its file name. The Codex pipeline, which has its own system prompt,
   MUST say the same.
 - **FR-4** Before a generated item is written, its relations MUST be
-  normalized: the type is read case-insensitively with spaces and hyphens as
-  `_`; an `item` (slug or name) MUST resolve to an item the Work has after
+  normalized: the type is read case-insensitively, with spaces, hyphens and
+  camelCase as `_`, and MUST be one of the seven v1 types; an `item` (slug or name) MUST resolve to an item the Work has after
   the run, else the entry keeps only its `name`, or is dropped without one; a
   `url` is kept only for `http`/`https` and only next to a `name`; a
   relation to the item itself and a second relation with the same type and

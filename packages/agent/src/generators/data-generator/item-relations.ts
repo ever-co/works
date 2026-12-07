@@ -9,10 +9,11 @@ import { slugifyText } from '../../utils/text.utils';
  *
  * A pipeline's relations are model output, so each one is checked before it
  * is written: the type is read as the templates read it (`Alternative To`,
- * `alternative-to` = `alternative_to`), an `item` must name an item of the
- * Work (by slug or by name), an unknown `item` falls back to its `name` or is
- * dropped, a `url` is kept only for http(s), and a relation to the item
- * itself or seen twice is dropped. Relations already in the item's YAML are
+ * `alternative-to` = `alternative_to`) and must be one of the seven the
+ * templates name, an `item` must name an item of the Work (by slug or by
+ * name), an unknown `item` falls back to its `name` or is dropped, a `url` is
+ * kept only for http(s), and a relation to the item itself or seen twice is
+ * dropped. Relations already in the item's YAML are
  * kept exactly as written: a run only adds to them.
  */
 
@@ -23,6 +24,20 @@ const RELATION_TYPE_MAX_LENGTH = 48;
 const RELATION_NAME_MAX_LENGTH = 120;
 const RELATION_URL_MAX_LENGTH = 2048;
 const RELATION_TYPE_PATTERN = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
+
+/**
+ * The types a run may write. The templates show any other type under "Related", but a model's made-up type
+ * would become a public claim nobody chose, so generated entries keep to the seven the templates name.
+ */
+export const GENERATED_RELATION_TYPES: ReadonlySet<string> = new Set([
+    'alternative_to',
+    'open_source_alternative_to',
+    'competitor_of',
+    'integrates_with',
+    'built_on',
+    'fork_of',
+    'replaces',
+]);
 
 /**
  * The items a relation may point at: the slug of every item of the Work,
@@ -151,19 +166,23 @@ function normalizeItemRelation(entry: unknown, scope: ItemRelationScope): ItemRe
     return buildRelation(type, item, name, normalizeRelationUrl(entry.url));
 }
 
-/** `Alternative To` / `alternative-to` → `alternative_to`; null when not a type. */
+/**
+ * `Alternative To` / `alternative-to` / `alternativeTo` → `alternative_to`; null when it is not one of
+ * {@link GENERATED_RELATION_TYPES}.
+ */
 function normalizeRelationType(value: unknown): string | null {
     if (typeof value !== 'string') {
         return null;
     }
-    const type = value
-        .trim()
-        .toLowerCase()
-        .replace(/[\s_-]+/g, '_');
-    if (type.length > RELATION_TYPE_MAX_LENGTH) {
+    if (value.length > RELATION_TYPE_MAX_LENGTH) {
         return null;
     }
+    const words = value.trim().replace(/([a-z0-9])([A-Z])/g, '$1_$2');
+    const type = words.toLowerCase().replace(/[\s_-]+/g, '_');
     if (!RELATION_TYPE_PATTERN.test(type)) {
+        return null;
+    }
+    if (!GENERATED_RELATION_TYPES.has(type)) {
         return null;
     }
     return type;

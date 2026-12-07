@@ -65,19 +65,35 @@ describe('item relations', () => {
             ]);
         });
 
-        it('keeps a type the templates do not know yet, and drops one that is not a word', () => {
+        it('keeps only the seven types the templates name, and drops one that is not a word', () => {
             const relations = normalizeItemRelations(
                 [
                     { type: 'sponsored_by', name: 'Gridnote' },
+                    { type: 'similar_to', name: 'Gridnote' },
                     { type: 'alternative to!', name: 'Gridnote' },
                     { type: '_', name: 'Gridnote' },
                     { type: 'x'.repeat(49), name: 'Gridnote' },
                     { type: 42, name: 'Gridnote' },
                     { name: 'Gridnote' },
+                    { type: 'competitor_of', name: 'Gridnote' },
                 ],
                 scope,
             );
-            expect(relations).toEqual([{ type: 'sponsored_by', name: 'Gridnote' }]);
+            expect(relations).toEqual([{ type: 'competitor_of', name: 'Gridnote' }]);
+        });
+
+        it('reads a camelCase type as the snake_case one', () => {
+            const relations = normalizeItemRelations(
+                [
+                    { type: 'alternativeTo', name: 'Gridnote' },
+                    { type: 'openSourceAlternativeTo', name: 'Quillmoor' },
+                ],
+                scope,
+            );
+            expect(relations.map((relation) => relation.type)).toEqual([
+                'alternative_to',
+                'open_source_alternative_to',
+            ]);
         });
 
         it('resolves an item named by its name or a loosely written slug', () => {
