@@ -98,8 +98,18 @@ test.describe('Task board read — true totals (API)', () => {
         const token = user.access_token;
 
         // 55 in To do, 2 in Blocked. Sequential on purpose: the create route
-        // is rate-limited per user and 57 is comfortably under it.
+        // is rate-limited per user, 60 a minute, and 57 is under that. The
+        // API's `short` tier (50 a second, per user) applies too, and a fast
+        // runner can post 50 creates inside one second (stage round 37:
+        // 429 on every attempt), so each run of 40 waits out its second.
+        let windowStart = Date.now();
         for (let i = 0; i < 55; i += 1) {
+            if (i > 0 && i % 40 === 0) {
+                await new Promise((resolve) =>
+                    setTimeout(resolve, Math.max(0, windowStart + 1_100 - Date.now())),
+                );
+                windowStart = Date.now();
+            }
             await createTask(request, token, { title: `Todo ${i}`, status: 'todo' });
         }
         await createTask(request, token, { title: 'Blocked A', status: 'blocked' });
