@@ -68,7 +68,30 @@ describe('SlackChannelPlugin', () => {
 			expect(message.blocks).toEqual([{ type: 'section' }]);
 		});
 
-		it('throws on a Slack SDK send error (surfacing the HTTP status)', async () => {
+		it('throws on a Slack SDK HTTP error (surfacing the status @slack/webhook 8 puts on the error)', async () => {
+			// The shape of @slack/webhook 8's IncomingWebhookHTTPError.
+			sendMock.mockRejectedValueOnce(
+				Object.assign(new Error('An HTTP protocol error occurred: statusCode = 404'), {
+					code: 'slack_webhook_http_error',
+					statusCode: 404,
+					statusMessage: 'Not Found',
+					body: 'no_service'
+				})
+			);
+			await expect(
+				plugin.send(
+					{
+						text: 'x',
+						messageRef: 'ref-err-404',
+						attribution: { userId: 'u1' },
+						target: { webhookUrl: 'https://hooks.slack.com/services/T/B/x' }
+					},
+					{}
+				)
+			).rejects.toThrow(/^Slack webhook failed \(404\): An HTTP protocol error occurred: statusCode = 404$/);
+		});
+
+		it('throws on a Slack SDK send error (surfacing the HTTP status of a wrapped response)', async () => {
 			sendMock.mockRejectedValueOnce({
 				message: 'invalid_payload',
 				original: { response: { status: 400 } }
