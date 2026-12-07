@@ -148,6 +148,15 @@ Templates the Works platform supports:
   minus the directory-specific affordances (no item/category routes). Zero JS
   by default; the same marketing section set as `web`, built statically.
 - **Rebrand from one file:** all copy lives in `apps/web/src/config/site.ts`.
+- **Content from the data repository:** like `web`, the site's build reads
+  the Work's data repository (`site.yml`, posts and pages) through
+  `apps/web/scripts/clone.cjs`; given no data repository, it builds the
+  committed copy. On every deploy the platform gives a `web-minimal` site the
+  same build inputs as a `web` site: the data repository's https URL as the
+  `DATA_REPOSITORY_URL` Actions variable of the website repository (passed to
+  the build as `DATA_REPOSITORY`), and its read token as the `GH_TOKEN` secret,
+  or the site git-token broker pair `EVER_WORKS_SITE_GIT_TOKEN_URL` /
+  `EVER_WORKS_SITE_GIT_TOKEN_SECRET` when the broker applies.
 - **Status:** ✅ Available; registered as `WebsiteTemplateId = 'web-minimal'`.
   Agent-customizable via a plain-CSS `apps/web/src/styles/theme.css` surface.
 
