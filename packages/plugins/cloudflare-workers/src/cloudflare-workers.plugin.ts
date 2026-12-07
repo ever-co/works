@@ -338,7 +338,7 @@ export class CloudflareWorkersPlugin implements IPlugin, IDeploymentPlugin {
 			readme: [
 				'## What does the Cloudflare Workers plugin do?',
 				'',
-				'It publishes a directory website as a static site on Cloudflare Workers Static Assets: one Worker per work (`ew-<subdomain>`), served at `<subdomain>.<zone>` (for example `crm.ever.works`) through a Workers Custom Domain. Cloudflare creates the DNS record and the TLS certificate.',
+				'It publishes a directory website (minimal template) or a website (website template, built as a Next.js static export) as a static site on Cloudflare Workers Static Assets: one Worker per work (`ew-<subdomain>`), served at `<subdomain>.<zone>` (for example `crm.ever.works`) through a Workers Custom Domain. Cloudflare creates the DNS record and the TLS certificate.',
 				'',
 				'## Why use it?',
 				'',
