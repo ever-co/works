@@ -82,6 +82,7 @@ When setting \`category\`, \`tags\`, and \`brands\` fields in your item JSON fil
 4. Do NOT include items only tangentially related to the topic — every item must clearly match the user request.
 5. Ignore blog posts, news articles, or marketing pages as items unless specifically requested.
 6. File names should be URL-friendly slugs (e.g., \`my-awesome-tool.json\`).
+7. Add \`relations\` only for links you checked on the product's own site, docs or repository (see the schema). For \`item\`, use a slug from \`_meta/existing-items.jsonl\` or the file name, without \`.json\`, of an item you create.
 
 ## Category & Tag Rules
 - Assign ONE category per item based on its primary function.
