@@ -35,8 +35,9 @@ function Harness({ initial = '', onValue, ...props }: HarnessProps) {
 
 /** The Tiptap editor behind the rich editor's editable element. */
 async function richEditor(): Promise<{ element: HTMLElement; editor: Editor }> {
-    // The rich editor loads on demand: the first test of a run pays for the chunk.
-    const element = await screen.findByTestId('field-editor', {}, { timeout: 5000 });
+    // The rich editor loads on demand: the first test of a run pays for the chunk
+    // (the wait is `asyncUtilTimeout`, longer where every package's tests share a pod).
+    const element = await screen.findByTestId('field-editor');
     return { element, editor: (element as HTMLElement & { editor: Editor }).editor };
 }
 

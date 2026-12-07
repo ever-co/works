@@ -1511,6 +1511,11 @@ describe('agent/config', () => {
                 // max batch size, etc.). Pinned alphabetically here.
                 'agentPlugins',
                 'agents',
+                // C4b (#3570) — `anonymousUsers.repoCleanupMode()` reads
+                // ANONYMOUS_USER_REPO_CLEANUP_ENABLED (`off` unless `true` or
+                // `dry-run`): what the nightly purge of expired "start without
+                // sign-up" accounts does with their Works and repositories.
+                'anonymousUsers',
                 // APW-11 (App Launcher) — `appLauncher.*` is the ONE accessor
                 // behind FR-54's installation switch. It is deliberately
                 // stricter than the other public feature flags (only the exact
