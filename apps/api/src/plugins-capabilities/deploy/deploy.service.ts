@@ -48,8 +48,8 @@ import { config } from '@ever-works/agent/config';
 import { matchPlatformRootDomain } from '@ever-works/agent/utils';
 import {
     WebsiteUpdateService,
+    buildReadsDataRepository,
     getWebsiteTemplateBranch,
-    isWebTemplate,
     WebsiteTemplateResolverService,
 } from '@ever-works/agent/generators';
 import { DeploymentDispatchedEvent } from '@ever-works/agent/events';
@@ -127,7 +127,8 @@ const DEFAULT_WORKFLOW_FILES: readonly string[] = ['deploy_prod.yaml'];
 
 /**
  * Actions VARIABLE carrying the data repository's https clone URL, for the
- * sites whose BUILD reads the data repository (the `web` template). See
+ * sites whose BUILD reads the data repository (the `web` and `web-minimal`
+ * templates). See
  * {@link DeployService.setSiteBuildDataRepository}.
  */
 export const SITE_BUILD_DATA_REPOSITORY_VARIABLE = 'DATA_REPOSITORY_URL';
@@ -2278,10 +2279,11 @@ export class DeployService {
 
     /**
      * Tell the site's BUILD where its data repository is, for a template that
-     * reads it while it builds: the `web` template fetches its copy, posts and
-     * pages from the data repository at build time
-     * (ever-works/web-template `apps/web/scripts/clone.cjs`, which takes an
-     * https clone URL or `owner/repo`, never a bare name).
+     * reads it while it builds: the `web` and `web-minimal` templates fetch
+     * their copy, posts and pages from the data repository at build time
+     * (`apps/web/scripts/clone.cjs` in ever-works/web-template and
+     * ever-works/web-minimal-template, which takes an https clone URL or
+     * `owner/repo`, never a bare name). See `buildReadsDataRepository`.
      *
      * Pushed as the Actions VARIABLE {@link SITE_BUILD_DATA_REPOSITORY_VARIABLE},
      * not as the `DATA_REPOSITORY` secret: that secret stays the bare name the
@@ -2291,7 +2293,7 @@ export class DeployService {
      * Actions secrets. The read credential is the site's `GH_TOKEN` (and, with
      * the broker on, its URL + secret), pushed for every site on this path.
      *
-     * Only for the `web` template: every other template's repository gets
+     * Only for those two templates: every other template's repository gets
      * exactly what it got before. Best effort, like `SITE_URL`: a failure is
      * logged and the deploy goes on (the build then shows the committed files).
      */
@@ -2300,7 +2302,7 @@ export class DeployService {
         work: Work,
         template: { id: string; repo: string },
     ): Promise<void> {
-        if (!isWebTemplate(template)) {
+        if (!buildReadsDataRepository(template)) {
             return;
         }
         try {
