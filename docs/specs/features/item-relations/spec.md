@@ -78,7 +78,8 @@ well-formed ones, and never removes relations an item already has.
   only adds relations, up to 20 in all, and never drops an existing one. A
   recreate run starts from nothing, as it does for every other field.
 - **FR-6** An item that has no relations MUST be written without a
-  `relations` key.
+  `relations` key, including one whose YAML has an empty or null
+  `relations`.
 - **FR-7** Imports and syncs from another data repository MUST carry
   `relations` through unchanged.
 - **FR-8** An item that a CSV / Excel import updates MUST keep the relations

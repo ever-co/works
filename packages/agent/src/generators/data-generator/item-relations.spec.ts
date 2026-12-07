@@ -228,6 +228,15 @@ describe('item relations', () => {
             ).toBeUndefined();
         });
 
+        it('answers no relations for an empty or null list in the YAML when the run adds none', () => {
+            expect(mergeItemRelations([], undefined, scope)).toBeUndefined();
+            expect(
+                mergeItemRelations([], [{ type: 'sponsored_by', name: 'Gridnote' }], scope),
+            ).toBeUndefined();
+            const nullRelations = null as unknown as ItemRelation[];
+            expect(mergeItemRelations(nullRelations, undefined, scope)).toBeUndefined();
+        });
+
         it('keeps the relations the YAML has exactly as written, even ones it would not write', () => {
             const existing = [
                 { type: 'Alternative To', name: 'Gridnote', note: 'Since 2024' },

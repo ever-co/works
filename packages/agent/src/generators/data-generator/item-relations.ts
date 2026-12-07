@@ -105,10 +105,14 @@ export function mergeItemRelations(
     }
     const room = MAX_ITEM_RELATIONS - kept.length;
     const added = collectRelations(generated, scope, seen, room);
-    if (added.length === 0) {
-        return existing;
+    if (added.length > 0) {
+        return [...kept, ...added];
     }
-    return [...kept, ...added];
+    // An empty or null `relations` is no relations, so the item is written without the key.
+    if (kept.length === 0) {
+        return undefined;
+    }
+    return existing;
 }
 
 /** The item with its `relations`, or the item unchanged (no key) when it has none. */
