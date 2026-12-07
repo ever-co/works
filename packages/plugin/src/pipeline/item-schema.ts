@@ -16,10 +16,21 @@ Each item must be a JSON file with the following structure:
   "brand": "string - At most one brand/company name per item (optional)",
   "brand_logo_url": "string - Canonical logo URL from official domain, prefer SVG/PNG (optional)",
   "images": ["string"] - Multiple high-quality image URLs (screenshots, product imagery) from official sources (optional),
+  "relations": [{"type": "string", "item": "string", "name": "string", "url": "string"}] - Links to other products that you checked (optional, see Relations below),
   "markdown": "string - Detailed product/service information in markdown: features, pricing, use cases (see Markdown Rules below). Do not repeat category, tags, or other metadata fields."
 }
 
 Required fields: name, description, source_url, category
+
+### Relations
+
+\`relations\` is optional: leave it out unless the item's own website, documentation or repository (or the related product's) states the link. Never guess a relation; most items have none to five. Each entry has:
+- \`type\`: \`alternative_to\`, \`open_source_alternative_to\` (only when this item is itself open source), \`competitor_of\`, \`integrates_with\`, \`built_on\`, \`fork_of\` or \`replaces\`.
+- \`item\`: the slug of the related product when it is also an item of this work (an existing item or one created in this run), or
+- \`name\` and \`url\`: the related product's name and its official website (http or https) when it is not an item of this work.
+Never relate an item to itself. At most 20 relations per item.
+
+Example of the format only (invented products, never copy them): "relations": [{"type": "alternative_to", "name": "Relaybox", "url": "https://relaybox.example"}, {"type": "integrates_with", "item": "taskloom"}]
 
 ### Example
 

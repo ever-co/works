@@ -213,6 +213,42 @@ describe('ItemImportExecutorService', () => {
         expect(result.created).toBe(0);
     });
 
+    it("keeps the relations of an item it updates ('update' strategy), the file has no such column", async () => {
+        const work = makeWork();
+        const git = makeGitFacade();
+        const relations = [
+            { type: 'alternative_to', name: 'Gridnote', url: 'https://gridnote.example' },
+        ];
+        const repo = makeDataRepo({
+            getItems: jest.fn().mockResolvedValue([
+                { slug: 'row-0', source_url: 'https://row-0.test', relations },
+                { slug: 'existing-tool', source_url: 'https://shared.test/x', relations },
+                { slug: 'row-2', source_url: 'https://row-2.test' },
+            ]),
+        });
+        dataRepoCreateMock.mockResolvedValue(repo);
+        const service = new ItemImportExecutorService(git as any, itemImportService);
+
+        await service.executeImport(work as any, { id: 'u-1' } as any, {
+            rows: [
+                row(0, { name: 'Row 0', slug: 'row-0' }),
+                // Matched by source_url only: the update targets 'existing-tool'.
+                row(1, { name: 'Incoming', slug: 'incoming', source_url: 'https://shared.test/x' }),
+                row(2, { name: 'Row 2', slug: 'row-2' }),
+                row(3, { name: 'Row 3', slug: 'row-3' }),
+            ],
+            duplicate_strategy: 'update',
+        });
+
+        const written = new Map(
+            (repo.writeItem as jest.Mock).mock.calls.map(([item]) => [item.slug, item]),
+        );
+        expect(written.get('row-0').relations).toEqual(relations);
+        expect(written.get('existing-tool').relations).toEqual(relations);
+        expect(written.get('row-2')).not.toHaveProperty('relations');
+        expect(written.get('row-3')).not.toHaveProperty('relations');
+    });
+
     it("rewrites slug to existing item's when matched only by source_url ('update' strategy)", async () => {
         const work = makeWork();
         const git = makeGitFacade();
