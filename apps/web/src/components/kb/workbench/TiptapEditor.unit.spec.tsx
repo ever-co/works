@@ -63,8 +63,13 @@ vi.mock('@tiptap/react', () => ({
         destroy() {}
     },
 }));
-vi.mock('@tiptap/starter-kit', () => ({ default: { configure: () => ({}) } }));
-vi.mock('@tiptap/extension-link', () => ({ default: { configure: () => ({}) } }));
+// Extended by `MarkdownStarterKit` and `MarkdownLink` (`components/markdown`).
+vi.mock('@tiptap/starter-kit', () => ({
+    default: { extend: () => ({ configure: () => ({}) }) },
+}));
+vi.mock('@tiptap/extension-link', () => ({
+    default: { extend: () => ({ configure: () => ({}) }) },
+}));
 vi.mock('@tiptap/extension-placeholder', () => ({ default: { configure: () => ({}) } }));
 vi.mock('@tiptap/extension-typography', () => ({ default: { configure: () => ({}) } }));
 vi.mock('@tiptap/extension-mention', () => ({
