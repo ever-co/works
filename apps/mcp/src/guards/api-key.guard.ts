@@ -34,7 +34,6 @@ export class ApiKeyGuard implements CanActivate {
 	canActivate(context: ExecutionContext): boolean {
 		const request = context.switchToHttp().getRequest<{
 			headers?: Record<string, string | string[] | undefined>;
-			__callerJwt?: string;
 		}>();
 		const headers = request.headers ?? {};
 
@@ -93,16 +92,12 @@ export class ApiKeyGuard implements CanActivate {
 		// unauthenticated request never seeds an identity.
 		if (userJwtPresent) {
 			// The AsyncLocalStorage frame opened by CallerContextMiddleware is
-			// the load-bearing channel. The request stash below cannot be
-			// relied on: @rekog/mcp-nest binds its own adapter wrapper — not
-			// this Express request — to Nest's REQUEST token, so a value
-			// written here is invisible to a request-scoped consumer. That is
-			// the defect that made every data tool return 401. See
+			// the only channel. A value stashed on this request would not
+			// reach the consumers: @rekog/mcp-nest binds its own adapter
+			// wrapper, not this Express request, to Nest's REQUEST token. That
+			// is the defect that made every data tool return 401. See
 			// CallerContextService for the full account.
 			this.callerContext.setCallerJwt(userJwtHeader);
-			// Kept for any consumer that does hold the real Express request
-			// (and so the stdio/None-transport shape is unchanged).
-			request.__callerJwt = userJwtHeader;
 		}
 
 		return true;
