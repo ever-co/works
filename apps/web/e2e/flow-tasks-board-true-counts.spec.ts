@@ -101,14 +101,16 @@ test.describe('Task board read — true totals (API)', () => {
         // is rate-limited per user, 60 a minute, and 57 is under that. The
         // API's `short` tier (50 a second, per user) applies too, and a fast
         // runner can post 50 creates inside one second (stage round 37:
-        // 429 on every attempt), so each run of 40 waits out its second.
-        let windowStart = Date.now();
+        // 429 on every attempt). So creates go in batches of 40, and each
+        // batch after the first waits 1.1 s after the previous batch's last
+        // create returned. A hit counts for 1 s from when it reached the API
+        // (each hit expires on its own, and a fixed window opened by the
+        // batch's first hit ends sooner still), so by then none of the
+        // previous batch counts. With 57 creates that is one wait, before
+        // create 40.
         for (let i = 0; i < 55; i += 1) {
             if (i > 0 && i % 40 === 0) {
-                await new Promise((resolve) =>
-                    setTimeout(resolve, Math.max(0, windowStart + 1_100 - Date.now())),
-                );
-                windowStart = Date.now();
+                await new Promise((resolve) => setTimeout(resolve, 1_100));
             }
             await createTask(request, token, { title: `Todo ${i}`, status: 'todo' });
         }
