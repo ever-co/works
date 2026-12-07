@@ -644,6 +644,62 @@ describe('<, > and & (document)', () => {
     });
 });
 
+// The editor read every tab of a text as a space (HTML folds whitespace), so
+// the first save turned `Name:\tvalue` into `Name: value`.
+describe('tabs', () => {
+    it.each([
+        ['a paragraph', 'Name:\tvalue'],
+        ['a heading', '# Name\tvalue'],
+        ['emphasis and a link', '*a\tb* and [c\t\td](https://ever.works)'],
+        ['a code span', 'Run `make\t-j4` now'],
+        ['the line a soft break begins', 'one\ntwo\tthree'],
+        ['the end of the line a soft break ends', 'one\t\ntwo'],
+        ['a run of spaces and tabs', 'a \t b\t\t c'],
+        ['a fenced code block', '```\n\tindented\n\t\tmore\n```'],
+        ['a code block in a list', '- item\n\n  ```\n  \tx\n  ```'],
+        ['a table cell', '| a\tb | c |\n| - | - |\n| 1 | 2 |'],
+    ])('keeps a tab in %s byte for byte', (_name, value) => {
+        expect(loadRichContent(value, 'document').ok).toBe(true);
+        expect(roundTrip(value)).toBe(value);
+    });
+
+    it('keeps every tab when another paragraph is edited', () => {
+        const value = 'Intro\n\nName:\tvalue, `a\tb`\n\n| a\tb | c |\n| - | - |\n| 1 | 2 |';
+        const editor = open(value);
+        editor.view.dispatch(
+            editor.state.tr.insertText('!', editor.state.doc.firstChild!.nodeSize - 1),
+        );
+        expect(readEditorMarkdown(editor, 'document')).toBe(value.replace('Intro', 'Intro!'));
+    });
+
+    it('keeps a tab in a table cell when the table is edited', () => {
+        const editor = open('| a\tb | c |\n| - | - |\n| 1 | 2 |');
+        editor.view.dispatch(editor.state.tr.insertText('!', editor.state.doc.content.size - 4));
+        expect(readEditorMarkdown(editor, 'document')).toBe(
+            '| a\tb | c |\n| --- | --- |\n| 1 | 2! |',
+        );
+    });
+
+    it('escapes a tab that starts a line, where Markdown would read indentation', () => {
+        // `&#9;` is a tab Markdown reads as text: at the start of a line, a tab
+        // typed as it is starts an indented code block, or is dropped.
+        const value = '&#9;first\n\nline\n&#9;after a soft break';
+        expect(roundTrip(value)).toBe(value);
+        const editor = open('one\n\ntwo');
+        editor.view.dispatch(editor.state.tr.insertText('\t', 1));
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe('&#9;one\n\ntwo');
+        expect(blockTexts(open(out))).toEqual(['\tone', 'two']);
+    });
+
+    it.each([
+        ['lines', 'Tab\there\nand `in\tcode`'],
+        ['inline', 'Tab\there and `in\tcode`'],
+    ] as const)('keeps a tab in the %s variant', (variant, value) => {
+        expect(roundTrip(value, variant)).toBe(value);
+    });
+});
+
 // Markdown reads a run of `#` at the end of a heading, after a space or a tab,
 // as the heading's closing sequence (CommonMark ATX headings), not as text: a
 // heading typed `One #` was saved as `# One #` and came back as "One".
@@ -690,8 +746,9 @@ describe('a heading that ends with # (document)', () => {
         const editor = heading(typed);
         const out = readEditorMarkdown(editor, 'document');
         expect(out).toBe(written);
-        // Read back by the editor (markdown-it) and by the page (micromark).
-        expect(blockTexts(open(out))).toEqual([shown(typed)]);
+        // Read back by the editor (markdown-it), as typed (a tab included, the
+        // spaces at its end aside), and by the page (micromark).
+        expect(blockTexts(open(out))).toEqual([typed.trim()]);
         expect(canonicalMarkdown(out)).toEqual(pageHeading(typed));
     });
 
@@ -1207,6 +1264,87 @@ describe('tables (document)', () => {
             expect(rendersTheSame(value, out, 'document')).toBe(true);
             expect(roundTrip(out)).toBe(out);
         }
+    });
+
+    // Only a top-level table kept its source: a table in a list or a quote was
+    // written in the editor's form on the first save (`| - |` became `| --- |`).
+    const NESTED_TABLES = [
+        ['a list item', '- item\n\n  | a | b |\n  | - | - |\n  | 1 | 2 |'],
+        ['a quote', '> | a | b |\n> | - | - |\n> | 1 | 2 |'],
+        [
+            'an ordered list item, padded and aligned',
+            '1. item\n\n   | Name   | Value |\n   |:-------|------:|\n   | alpha  |     1 |',
+        ],
+        ['a list item, without edge pipes', '- item\n\n  a | b\n  --- | ---\n  1 | 2'],
+        ['a list in a quote', '> - item\n>\n>   | a | b |\n>   |---|---|\n>   | 1 | 2 |'],
+        ['a quote in a list', '- item\n\n  > | a | b |\n  > |---|---|\n  > | 1 | 2 |'],
+    ];
+
+    it.each(NESTED_TABLES)(
+        'opens a table in %s and writes it back byte for byte',
+        (_name, value) => {
+            expect(loadRichContent(value, 'document').ok).toBe(true);
+            expect(roundTrip(value)).toBe(value);
+        },
+    );
+
+    it.each(NESTED_TABLES)(
+        'keeps a table in %s byte for byte when another paragraph is edited',
+        (_name, table) => {
+            const editor = open(`Intro\n\n${table}`);
+            editor.view.dispatch(
+                editor.state.tr.insertText('!', editor.state.doc.firstChild!.nodeSize - 1),
+            );
+            expect(readEditorMarkdown(editor, 'document')).toBe(`Intro!\n\n${table}`);
+        },
+    );
+
+    it('keeps the lines of a table whose list item or quote it writes with other markers', () => {
+        // The writer puts its own container markers (`- ` and two spaces, `> `)
+        // before the table's lines, which stay as typed.
+        expect(roundTrip('-   item\n\n    | a | b |\n    |---|---|\n    | 1 | 2 |')).toBe(
+            '- item\n\n  | a | b |\n  |---|---|\n  | 1 | 2 |',
+        );
+        expect(roundTrip('>| a | b |\n>|---|---|\n>| 1 | 2 |')).toBe(
+            '> | a | b |\n> |---|---|\n> | 1 | 2 |',
+        );
+    });
+
+    it.each([
+        [
+            'a list item',
+            '- item\n\n  | a | b |\n  |:-|-:|\n  | 1 | 2 |',
+            '- item\n\n  | a | b |\n  | :--- | ---: |\n  | 1 one | 2 |',
+            ['list', 'listItem'],
+        ],
+        [
+            'a quote',
+            '> | a | b |\n> |:-|-:|\n> | 1 | 2 |',
+            '> | a | b |\n> | :--- | ---: |\n> | 1 one | 2 |',
+            ['blockquote'],
+        ],
+        [
+            'a list in a quote',
+            '> - item\n>\n>   | a | b |\n>   |:-|-:|\n>   | 1 | 2 |',
+            '> - item\n>\n>   | a | b |\n>   | :--- | ---: |\n>   | 1 one | 2 |',
+            ['blockquote', 'list', 'listItem'],
+        ],
+    ])('writes an edited table in %s back inside it', (_name, value, edited, containers) => {
+        const editor = open(value);
+        typeInCell(editor, '1', ' one');
+        const out = readEditorMarkdown(editor, 'document');
+        expect(out).toBe(edited);
+        // The table is still in its container, alignment included.
+        let node = canonicalMarkdown(out) as { type: string; children?: unknown[] };
+        for (const type of containers) {
+            node = node.children?.[0] as typeof node;
+            expect(node.type).toBe(type);
+        }
+        expect(node.children?.at(-1)).toMatchObject({ type: 'table', align: ['left', 'right'] });
+        expect(roundTrip(out)).toBe(out);
+        // And the source again once the edit is undone.
+        editor.commands.undo();
+        expect(readEditorMarkdown(editor, 'document')).toBe(value);
     });
 
     it('has no table in the one-line variants', () => {

@@ -24,8 +24,10 @@ import { rendersTheSame } from '@/lib/markdown/markdown-equivalence';
  * did (an untouched one, or one edited and changed back) is written as its
  * source, byte for byte: padded columns, `|---|` rows and missing edge pipes
  * stay as they were typed. The source is the table's lines as `markdown-it`
- * read them, kept for a table at the top of the document (inside a list or a
- * quote, the lines also hold the container's markers).
+ * read them, without the markers of the list item or quote the table is in
+ * (their indent, `> `): the writer puts its own before each line, as for any
+ * block there. So a table in a list or a quote is kept as typed too, and an
+ * edited one stays in its list item or quote.
  *
  * A value whose table the editor cannot hold as it renders (an HTML table, a
  * `<br>` in a cell…) fails the round-trip guard (`loadRichContent`) and opens
@@ -54,19 +56,38 @@ type TableSerializerStateClass = new (
 /** What the source capture uses of `markdown-it`. */
 interface MarkdownItToken {
     type: string;
-    level: number;
     map: [number, number] | null;
     attrSet(name: string, value: string): void;
 }
 
+/**
+ * `markdown-it`'s block state, per line: where it begins (`bMarks`, past the
+ * markers of the quotes it is in), where its text begins (`tShift` further)
+ * and its indent in columns (`sCount`), against the indent of the list item
+ * being read (`blkIndent`).
+ */
+interface MarkdownItBlockState {
+    src: string;
+    tokens: MarkdownItToken[];
+    bMarks: number[];
+    eMarks: number[];
+    tShift: number[];
+    sCount: number[];
+    blkIndent: number;
+}
+
+type MarkdownItBlockRule = (
+    state: MarkdownItBlockState,
+    startLine: number,
+    endLine: number,
+    silent: boolean,
+) => boolean;
+
 interface MarkdownIt {
-    core: {
+    block: {
         ruler: {
-            after(
-                afterName: string,
-                ruleName: string,
-                rule: (state: { src: string; tokens: MarkdownItToken[] }) => void,
-            ): void;
+            __rules__: Array<{ name: string; fn: MarkdownItBlockRule; alt: string[] }>;
+            at(name: string, rule: MarkdownItBlockRule, options: { alt: string[] }): void;
         };
     };
 }
@@ -213,20 +234,49 @@ function rendersAsSource(source: string, written: string): boolean {
 const recordingSource = new WeakSet<object>();
 
 /**
- * Each top-level table's source lines, as an attribute `markdown-it` writes on
- * the `<table>` (read back into the node's `markdownSource`).
+ * The lines `from` to `to` of a table as `markdown-it` reads them in its list
+ * item or quote: each line from the end of the container's markers, so with
+ * the table's own indent (up to three spaces) but none of the list item's.
+ */
+function tableSource(state: MarkdownItBlockState, from: number, to: number): string {
+    const lines: string[] = [];
+    for (let line = from; line < to; line += 1) {
+        const text = state.bMarks[line] + state.tShift[line];
+        // The table's own indent, in columns, as spaces. A tab there also holds
+        // some of the list item's indent (at the top, a tab makes four columns:
+        // an indented code block), which the writer writes as spaces too.
+        const indent = Math.max(0, state.sCount[line] - state.blkIndent);
+        lines.push(' '.repeat(indent) + state.src.slice(text, state.eMarks[line]));
+    }
+    return lines.join('\n');
+}
+
+/**
+ * Each table's source (`tableSource`), as an attribute `markdown-it` writes on
+ * the `<table>` (read back into the node's `markdownSource`). Recorded by the
+ * table rule itself: only while a list item or a quote is read does the block
+ * state say where the table's lines begin in it.
  */
 function recordTableSource(md: MarkdownIt): void {
     if (recordingSource.has(md)) return;
     recordingSource.add(md);
-    md.core.ruler.after('block', 'markdownTableSource', (state) => {
-        let lines: string[] | null = null;
-        for (const token of state.tokens) {
-            if (token.type !== 'table_open' || token.level !== 0 || !token.map) continue;
-            lines ??= state.src.split('\n');
-            token.attrSet(SOURCE_ATTRIBUTE, lines.slice(token.map[0], token.map[1]).join('\n'));
-        }
-    });
+    const table = md.block.ruler.__rules__.find((rule) => rule.name === 'table');
+    // Without it, every table is written in the editor's form.
+    if (!table) return;
+    const readTable = table.fn;
+    md.block.ruler.at(
+        'table',
+        (state, startLine, endLine, silent) => {
+            const first = state.tokens.length;
+            if (!readTable(state, startLine, endLine, silent)) return false;
+            const token = state.tokens[first];
+            if (!silent && token?.type === 'table_open' && token.map) {
+                token.attrSet(SOURCE_ATTRIBUTE, tableSource(state, token.map[0], token.map[1]));
+            }
+            return true;
+        },
+        { alt: table.alt },
+    );
 }
 
 const MarkdownTable = Table.extend({

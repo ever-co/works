@@ -52,10 +52,19 @@ describe('escapeMarkdownText', () => {
 
     it('escapes a > only where it starts a line', () => {
         expect(escapeMarkdownText('> quote?', WHOLE_LINE)).toBe('&gt; quote?');
-        expect(escapeMarkdownText('  \t> quote?', WHOLE_LINE)).toBe('  \t&gt; quote?');
+        // The tab that starts the line is escaped too (below).
+        expect(escapeMarkdownText('  \t> quote?', WHOLE_LINE)).toBe('  &#9;&gt; quote?');
         expect(escapeMarkdownText('> mid-line', MID_LINE)).toBe('> mid-line');
         expect(escapeMarkdownText('a\n> b', MID_LINE)).toBe('a\n&gt; b');
         expect(escapeMarkdownText('a > b >', WHOLE_LINE)).toBe('a > b >');
+    });
+
+    it('escapes a tab only where it starts a line', () => {
+        expect(escapeMarkdownText('\tindented?', WHOLE_LINE)).toBe('&#9;indented?');
+        expect(escapeMarkdownText(' \t\t x', WHOLE_LINE)).toBe(' &#9;&#9; x');
+        expect(escapeMarkdownText('a\n\tb', MID_LINE)).toBe('a\n&#9;b');
+        expect(escapeMarkdownText('\tmid-line', MID_LINE)).toBe('\tmid-line');
+        expect(escapeMarkdownText('a\tb \t c\t', WHOLE_LINE)).toBe('a\tb \t c\t');
     });
 });
 
