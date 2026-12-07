@@ -11,7 +11,7 @@ description: Host a static directory website on Cloudflare Workers Static Assets
 The **Cloudflare Workers** deploy provider (plugin id `cloudflare`) hosts a Work's website as a fully static site on [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). Each Work gets one assets-only Worker named `ew-<subdomain>` (for example `ew-crm`), attached to `<subdomain>.<zone>` (for example `crm.ever.works`) as a [Workers Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). Cloudflare creates the DNS record and the TLS certificate.
 
 :::tip When to use this
-Use it for directory websites built from the static **minimal** template (`ever-works/directory-web-minimal-template`), which builds to plain HTML with no server runtime. Pick [Vercel](../plugin-system/vercel-plugin.md) or [Kubernetes](./k8s-deployment.md) for a site that needs server-side rendering or API routes.
+Use it for directory websites built from the static **minimal** template (`ever-works/directory-web-minimal-template`), which builds to plain HTML with no server runtime, and for websites built from the **website** template (`ever-works/web-template`), which its `deploy_cloudflare.yaml` builds as a Next.js static export (`STATIC_EXPORT=true`). Pick [Vercel](../plugin-system/vercel-plugin.md) or [Kubernetes](./k8s-deployment.md) for a site that needs server-side rendering or API routes.
 :::
 
 ## How it works
@@ -98,7 +98,7 @@ Requests that only serve static assets are free and unlimited on every Workers p
 | `wrangler deploy` fails with an authentication error      | the token lacks a permission or belongs to another account                  | Re-create the token with the permissions above, on the account of **Cloudflare account ID**       |
 | Deployment stays **Building**                             | the Worker deployed but the hostname could not be attached                  | Check the workflow log of the **Deploy to Cloudflare** step; the zone must be in the same account |
 | "The platform's Cloudflare account only hosts websites …" | the platform token was about to be used for a repository outside Ever Works | Add your own token and account ID                                                                 |
-| Deploy says the workflow is missing                       | the website repository has no `deploy_cloudflare.yaml`                      | Use the minimal template, or copy the workflow from it                                            |
+| Deploy says the workflow is missing                       | the website repository has no `deploy_cloudflare.yaml`                      | Use the minimal or website template, or copy the workflow from one of them                        |
 
 ## See also
 
