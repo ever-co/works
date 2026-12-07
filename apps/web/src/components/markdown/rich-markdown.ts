@@ -50,10 +50,10 @@ import {
  *    line: `sanitizeDescription` removes newlines). Inline formatting only;
  *    Enter adds nothing and a pasted text joins onto the line.
  *
- * In every variant a text's `&`, `<` and `>` are written as typed, escaped
- * only where Markdown would read them as something else (`markdown-text.ts`),
- * and a link is always written `[text](address)`, its address read and
- * written back as typed (`markdown-link.ts`).
+ * In every variant a text's `&`, `<`, `>` and tabs are read and written as
+ * typed, escaped only where Markdown would read them as something else
+ * (`markdown-text.ts`), and a link is always written `[text](address)`, its
+ * address read and written back as typed (`markdown-link.ts`).
  */
 
 /** A document of exactly one paragraph (the `inline` variant). */
