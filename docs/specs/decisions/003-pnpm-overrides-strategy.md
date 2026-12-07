@@ -248,8 +248,8 @@ one advisory with a 7.x fix (`GHSA-ph3c-p786-j4rp`, 7.5.24) is cleared by the ov
 being ignored. What is left is `@ever-works/agent > pacote > tar` 7.5.24:
 
 1. **No fix that `pacote` can take.** `tar` 8 is a rewrite: `extract()` returns a promise and needs `file` or
-   `input`, while `pacote` pipes the tarball into the stream `tar.x()` returned in 7.x. Both the `pacote`
-   we resolve (21.5.1, from `^21.5.1`) and the newest release (22.0.2, 2026-12-02) depend on `tar` `^7.4.3`,
+   `input`, while `pacote` pipes the tarball into the stream `tar.x()` returned in 7.x. The `pacote`
+   we resolve (22.0.2, from `^22.0.2`, also the newest release, 2026-12-02) and the 21.x line before it depend on `tar` `^7.4.3`,
    so neither a `pacote` bump nor a `pacote>tar` override helps: the override would break every plugin install.
 2. **The input is not attacker-controlled.** `pacote.extract` runs only in `PluginInstallerService` and the
    Agent Plugins `npm-source`, both allowlist-first and fail-closed: a package is fetched only if it is
