@@ -30,7 +30,7 @@ Required fields: name, description, source_url, category
 - \`name\` and \`url\`: the related product's name and its official website (http or https) when it is not an item of this work.
 Never relate an item to itself. At most 20 relations per item.
 
-Example: "relations": [{"type": "alternative_to", "name": "Relaybox", "url": "https://relaybox.example"}, {"type": "integrates_with", "item": "taskloom"}]
+Example of the format only (invented products, never copy them): "relations": [{"type": "alternative_to", "name": "Relaybox", "url": "https://relaybox.example"}, {"type": "integrates_with", "item": "taskloom"}]
 
 ### Example
 

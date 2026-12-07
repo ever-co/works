@@ -17,6 +17,8 @@ describe('item schema prompt text', () => {
 			expect(ITEM_SCHEMA_PROMPT_TEXT).toContain(`\`${type}\``);
 		}
 		expect(ITEM_SCHEMA_PROMPT_TEXT).toContain('Never guess a relation');
+		// The example's invented products must not end up on real items.
+		expect(ITEM_SCHEMA_PROMPT_TEXT).toContain('Example of the format only (invented products, never copy them)');
 		// Relations stay optional: the required fields are unchanged.
 		expect(ITEM_SCHEMA_PROMPT_TEXT).toContain('Required fields: name, description, source_url, category\n');
 	});
