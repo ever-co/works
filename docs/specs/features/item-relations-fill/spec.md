@@ -86,7 +86,9 @@ its result.
   relations kept as written, new ones normalized (type, target resolved to
   an item of the Work by slug or name, `http`/`https` URL only next to a
   name, no relation to the item itself, no duplicate), 20 per item at most.
-  An item the answer adds nothing to is not written.
+  An entry of the answer without a type or a name is dropped on its own; the
+  other entries are still added. An item the answer adds nothing to is not
+  written.
 - **FR-6** Changed items MUST be committed and pushed after each batch of
   100 items read (`chore: add relations to N items`), with the Work's usual
   committer, so a long fill keeps what it found.
