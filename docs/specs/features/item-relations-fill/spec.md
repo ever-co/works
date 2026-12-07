@@ -73,7 +73,8 @@ its result.
   set only), `mode` (`missing`, the default, reads only items with no
   relations; `all` also reads items that have fewer than 20) and `limit` (1
   to 10,000). An item is read only when it has a slug and an `http`/`https`
-  `source_url`, and never when its `relations` value is not a list.
+  `source_url`. An empty or `null` `relations` value counts as no relations
+  yet; any other value that is not a list is never read or rewritten.
 - **FR-3** Items MUST be read in slug order, at most 4 at a time, from a
   fresh clone of the data repository in a working copy of the fill's own
   (`work:<id>:relations-fill`), removed when the fill ends.
