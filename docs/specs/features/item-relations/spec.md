@@ -63,7 +63,8 @@ well-formed ones, and never removes relations an item already has.
   state them.
 - **FR-3** The CLI pipelines' system prompt MUST tell the agent where the
   slugs an `item` relation may use come from (`_meta/existing-items.jsonl`
-  and the items it creates).
+  and the items it creates), and that an item it relates to sets its `slug`
+  to its file name.
 - **FR-4** Before a generated item is written, its relations MUST be
   normalized: the type is read case-insensitively with spaces and hyphens as
   `_`; an `item` (slug or name) MUST resolve to an item the Work has after

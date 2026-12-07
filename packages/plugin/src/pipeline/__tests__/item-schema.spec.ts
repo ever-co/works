@@ -30,6 +30,8 @@ describe('item schema prompt text', () => {
 		});
 		expect(prompt).toContain('### Relations');
 		expect(prompt).toContain('use a slug from `_meta/existing-items.jsonl`');
+		// The platform reads a new item's slug from its `slug` field (or its name), never from the file name.
+		expect(prompt).toContain('set its `slug` to its file name without `.json`');
 		expect(prompt).not.toMatch(/\{itemSchemaText\}/);
 	});
 });
