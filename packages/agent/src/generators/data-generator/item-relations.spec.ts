@@ -281,6 +281,16 @@ describe('item relations', () => {
                 mergeItemRelations(existing, [{ type: 'alternative_to', item: 'relaybox' }], scope),
             ).toBe(existing);
         });
+
+        it('keeps an existing relation it cannot resolve and still adds a generated one of the same type', () => {
+            const existing = [{ type: 'alternative_to', item: 'gone-item' }];
+            expect(
+                mergeItemRelations(existing, [{ type: 'alternative_to', item: 'relaybox' }], scope),
+            ).toEqual([
+                { type: 'alternative_to', item: 'gone-item' },
+                { type: 'alternative_to', item: 'relaybox' },
+            ]);
+        });
     });
 
     describe('withItemRelations', () => {
