@@ -102,12 +102,13 @@ function decodeMimeEntity(headers: Record<string, string>, body: string): string
     if (/^multipart\//i.test(contentType)) {
         const boundary = /boundary="?([^";]+)"?/i.exec(contentType)?.[1];
         if (!boundary) return body;
-        const parts = body.split(
-            new RegExp(
-                `(?:^|\\r?\\n)--${escapeRegExpLiteral(boundary)}(?:--)?[ \\t]*(?=\\r?\\n|$)`,
-            ),
+        const delimiter = escapeRegExpLiteral(boundary);
+        // RFC 2046: the epilogue after the close delimiter (`--boundary--`) is not part of
+        // any body part, so it is cut off before splitting; parts[0] is the preamble.
+        const close = new RegExp(`(?:^|\\r?\\n)--${delimiter}--[ \\t]*(?=\\r?\\n|$)`).exec(body);
+        const parts = (close ? body.slice(0, close.index) : body).split(
+            new RegExp(`(?:^|\\r?\\n)--${delimiter}[ \\t]*(?=\\r?\\n|$)`),
         );
-        // parts[0] is the preamble; anything after the closing delimiter is the epilogue.
         return parts
             .slice(1)
             .map((part) => part.replace(/^\r?\n/, ''))
