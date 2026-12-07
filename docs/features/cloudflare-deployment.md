@@ -56,7 +56,7 @@ Create the token at [dash.cloudflare.com/profile/api-tokens](https://dash.cloudf
 
 ### Pick the provider for a Work
 
-Set the Work's deploy provider to `cloudflare` (in the Create-Work form or the Work's Deploy settings, or `deployProvider: cloudflare` through the API), then deploy. The website repository must contain `.github/workflows/deploy_cloudflare.yaml`, which the minimal template ships.
+Set the Work's deploy provider to `cloudflare` (in the Create-Work form or the Work's Deploy settings, or `deployProvider: cloudflare` through the API), then deploy. The website repository must contain `.github/workflows/deploy_cloudflare.yaml`, which the minimal and website templates ship.
 
 ## Platform-hosted sites
 
