@@ -23,8 +23,9 @@ One assets-only Worker per Work, named `<workerPrefix><subdomain>` (`ew-crm`), a
 1. The deploy service pushes `CLOUDFLARE_TOKEN` / `DEPLOY_TOKEN` and the secrets from
    `getDeploymentSecrets()` (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_WORKER_NAME`, `CLOUDFLARE_HOSTNAME`) to the
    website repository.
-2. It dispatches `deploy_cloudflare.yaml` (shipped by `ever-works/directory-web-minimal-template`), which
-   builds the static site and runs `wrangler deploy`.
+2. It dispatches `deploy_cloudflare.yaml` (shipped by `ever-works/directory-web-minimal-template` and by
+   `ever-works/web-template`, which builds a Next.js static export), which builds the static site and runs
+   `wrangler deploy`.
 3. The deployment verifier polls `lookupExistingDeployment()`: no Worker → not found yet; Worker without its
    hostname → `BUILDING`; Worker with its hostname → `READY` at `https://<hostname>`.
 
