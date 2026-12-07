@@ -92,13 +92,13 @@ Requests that only serve static assets are free and unlimited on every Workers p
 
 ## Troubleshooting
 
-| Symptom                                                   | Likely cause                                                                | Fix                                                                                               |
-| --------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Workflow fails at **Check deploy configuration**          | a repository secret is missing (no account ID saved, or no token)           | Fill in the plugin settings and deploy again; the step names the missing secrets                  |
-| `wrangler deploy` fails with an authentication error      | the token lacks a permission or belongs to another account                  | Re-create the token with the permissions above, on the account of **Cloudflare account ID**       |
-| Deployment stays **Building**                             | the Worker deployed but the hostname could not be attached                  | Check the workflow log of the **Deploy to Cloudflare** step; the zone must be in the same account |
-| "The platform's Cloudflare account only hosts websites …" | the platform token was about to be used for a repository outside Ever Works | Add your own token and account ID                                                                 |
-| Deploy says the workflow is missing                       | the website repository has no `deploy_cloudflare.yaml`                      | Use the minimal or website template, or copy the workflow from one of them                        |
+| Symptom                                                   | Likely cause                                                                | Fix                                                                                                                                        |
+| --------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Workflow fails at **Check deploy configuration**          | a repository secret is missing (no account ID saved, or no token)           | Fill in the plugin settings and deploy again; the step names the missing secrets                                                           |
+| `wrangler deploy` fails with an authentication error      | the token lacks a permission or belongs to another account                  | Re-create the token with the permissions above, on the account of **Cloudflare account ID**                                                |
+| Deployment stays **Building**                             | the Worker deployed but the hostname could not be attached                  | Check the workflow log of the **Deploy to Cloudflare** step; the zone must be in the same account                                          |
+| "The platform's Cloudflare account only hosts websites …" | the platform token was about to be used for a repository outside Ever Works | Add your own token and account ID                                                                                                          |
+| Deploy says the workflow is missing                       | the website repository has no `deploy_cloudflare.yaml`                      | Use the minimal or website template, or copy the workflow of the one that matches your site's framework (Astro: minimal; Next.js: website) |
 
 ## See also
 
