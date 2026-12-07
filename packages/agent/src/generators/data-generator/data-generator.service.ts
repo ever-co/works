@@ -54,6 +54,7 @@ import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/
 import { readEntriesPerRun, type EntriesPerRunSource } from '../site-content/entries-per-run';
 import { SITE_CONTENT_OUTPUT_KEY, type SiteContent } from '../site-content/site-content.types';
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
+import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
 const PARALLEL_WRITE_CONCURRENCY = 10;
 
@@ -700,6 +701,13 @@ export class DataGeneratorService {
             // pipeline returns the key.
             const writesPrice = resolveGenerationProfile(work.kind) === 'store';
 
+            // An `item` relation may point at any item the Work has after this
+            // run: the existing ones (none on a recreate) and the generated ones.
+            const relationTargets = indexRelationTargets([
+                ...(existingData.existingItems || []),
+                ...newItems,
+            ]);
+
             // Prepare items with slugs and count new vs updated
             // Create mutable copies since pipeline returns readonly items
             const itemsWithSlugs: ItemData[] = newItems.map((item) => {
@@ -737,7 +745,13 @@ export class DataGeneratorService {
                         ? { price: item.price }
                         : {}),
                 };
-                return mutableItem;
+                const slug = slugifyText(item.slug || item.name);
+                const relations = mergeItemRelations(
+                    existingItemsBySlug.get(slug)?.relations,
+                    item.relations,
+                    { selfSlug: slug, targets: relationTargets },
+                );
+                return withItemRelations(mutableItem, relations);
             });
 
             const newItemsCount = itemsWithSlugs.filter(
