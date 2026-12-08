@@ -338,6 +338,23 @@ Once statistics are on, the operator can also switch them off in **Settings → 
 
 ---
 
+## Public Statistics
+
+Off by default: unless you set `EVER_PUBLIC_STATS_ENABLED=true`, the route `GET /api/public/stats` answers 404. Once on,
+it answers anyone, with no authentication, how many Agents exist and are running and how many runs are running, have
+started and have finished — counts only, never a name, an id or any content. Nothing is sent anywhere. See
+[Public statistics API](./api/public-stats.md).
+
+| Variable                                 | Description                                                                                                                                                                                         | Type     | Default | Required |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | -------- |
+| `EVER_PUBLIC_STATS_ENABLED`              | `true` switches the route on; unset, empty, `false` or any other value keeps it off (404)                                                                                                           | `string` | off     | No       |
+| `EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS` | Comma-separated Organization ids (UUIDs, at most 50) counted a second time under `own` in the response. Empty: the response has no `own` key. An id that is not a UUID is ignored. Read by the API. | `string` | --      | No       |
+
+Both are read once, when the API starts. Set them where the API reads its settings: `.env.compose` with the Docker
+Compose files, `apps/api/.env` when you run the API from source, or the container / pod environment.
+
+---
+
 ## CRM Integration (Twenty CRM)
 
 | Variable                        | Description                                  | Type      | Default                  | Required       |
