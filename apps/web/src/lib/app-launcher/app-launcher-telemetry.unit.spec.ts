@@ -43,7 +43,7 @@ describe('captureAppLauncherEvent', () => {
             key: 'work:w1',
             title: 'Notes — my fork',
             host: 'notes-diy-4f2a.app.ever.works',
-            href: 'https://cloc-diy-4f2a.app.ever.works/org/acme/dashboard',
+            href: 'https://notes-diy-4f2a.app.ever.works/org/acme/dashboard',
             catalogId: 'cal-diy',
         };
 
