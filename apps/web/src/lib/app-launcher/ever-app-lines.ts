@@ -7,7 +7,8 @@ import type { AppLauncherListResponse } from '@ever-works/contracts';
  * Same list, order and lines in every Ever app and site (homelab
  * `docs/brand/EVER-SITES-UNIFIED-CHROME.md` §4 and §4b). Keep the copies in sync.
  * The catalog (`ever-works/platforms` `platforms.json`) carries the English line
- * as each entry's `description`; this file only swaps in the person's language.
+ * as each entry's `description`; this file only swaps in the person's language. The apps born in Ever Labs
+ * (`ever-one` … `ever-fire`) have their line here too; the catalog lists them on stage and develop only.
  */
 
 /** Ever Platform's id in the catalog. Its address is where **+ Add** leads. */
@@ -27,6 +28,11 @@ export const EVER_APP_LINE_KEYS = {
     'ever-traduora': 'lineTraduora',
     'ever-demand': 'lineDemand',
     'ever-tech': 'lineTech',
+    'ever-one': 'lineOne',
+    'ever-now': 'lineNow',
+    'ever-ops': 'lineOps',
+    'ever-pay': 'linePay',
+    'ever-fire': 'lineFire',
 } as const;
 
 export type EverAppLineKey = (typeof EVER_APP_LINE_KEYS)[keyof typeof EVER_APP_LINE_KEYS];

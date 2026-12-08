@@ -1571,6 +1571,110 @@ export class AgentRunRepository {
     }
 
     /**
+     * Public statistics (`GET /api/public/stats`) — runs that are `running`
+     * right now, and the distinct Agents behind them, as ONE aggregate row:
+     * the whole installation (every Organization and every personal,
+     * Organization-less run) and, when `ownOrganizationIds` is not empty, the
+     * same two numbers for those Organizations only.
+     *
+     * `running` only: a `queued` run is waiting, not working. Seeks
+     * `idx_agent_runs_status`, so the cost follows the number of running
+     * runs, not the size of the table; the Organization filter is applied
+     * to those rows only.
+     *
+     * Counts only — no id, name or per-Organization figure leaves this
+     * method. CASE/SUM and `COUNT(DISTINCT CASE …)` are the same SQL on
+     * Postgres and SQLite.
+     */
+    async countRunningForPublicStats(
+        ownOrganizationIds: readonly string[] = [],
+    ): Promise<PublicRunningRunCounts> {
+        const own = [...new Set(ownOrganizationIds)];
+        const qb = this.repository
+            .createQueryBuilder('run')
+            .select('COUNT(*)', 'runs')
+            .addSelect('COUNT(DISTINCT run.agentId)', 'agents')
+            .where('run.status = :running', { running: 'running' satisfies AgentRunStatus });
+        if (own.length > 0) {
+            qb.addSelect(
+                `SUM(CASE WHEN run.organizationId IN (:...ownOrganizationIds) THEN 1 ELSE 0 END)`,
+                'ownRuns',
+            )
+                .addSelect(
+                    `COUNT(DISTINCT CASE WHEN run.organizationId IN (:...ownOrganizationIds) THEN run.agentId END)`,
+                    'ownAgents',
+                )
+                .setParameter('ownOrganizationIds', own);
+        }
+        const raw = await qb.getRawOne<Record<string, string | number | null>>();
+        return {
+            all: { runs: publicCount(raw?.runs), agents: publicCount(raw?.agents) },
+            own:
+                own.length > 0
+                    ? { runs: publicCount(raw?.ownRuns), agents: publicCount(raw?.ownAgents) }
+                    : null,
+        };
+    }
+
+    /**
+     * Public statistics (`GET /api/public/stats`) — how many runs have ever
+     * STARTED and how many of those have FINISHED, as ONE aggregate row (one
+     * snapshot, so the two numbers always agree with each other), for the
+     * whole installation and, when `ownOrganizationIds` is not empty, for
+     * those Organizations only.
+     *
+     * - started  = `startedAt IS NOT NULL`. {@link markStarted} is the only
+     *   writer of `startedAt` and nothing clears it, so a run that started
+     *   keeps counting whatever happens to it next — including a fleet run
+     *   parked back to `queued` ({@link parkQueued}). A status list would
+     *   not be monotonic for exactly that run, and would also count a run
+     *   cancelled or dispatch-failed before it ever started.
+     * - finished = started AND `completed` / `failed` / `cancelled`. Every
+     *   terminal write is CAS-guarded on a non-terminal status, so a
+     *   finished run never leaves this set.
+     *
+     * Both only fall when run ROWS are deleted (an Agent or an account
+     * deleted, or the opt-in `AGENT_RUN_RETENTION_DAYS` pass).
+     *
+     * A whole-table aggregate: no index leads with `startedAt` or
+     * `organizationId`, so this is one scan of `agent_runs`. The caller
+     * caches it; do not call it per request.
+     */
+    async countStartedForPublicStats(
+        ownOrganizationIds: readonly string[] = [],
+    ): Promise<PublicRunTotals> {
+        const own = [...new Set(ownOrganizationIds)];
+        const finished = `run.status IN ('completed', 'failed', 'cancelled')`;
+        const qb = this.repository
+            .createQueryBuilder('run')
+            .select('COUNT(*)', 'started')
+            .addSelect(`SUM(CASE WHEN ${finished} THEN 1 ELSE 0 END)`, 'finished')
+            .where('run.startedAt IS NOT NULL');
+        if (own.length > 0) {
+            qb.addSelect(
+                `SUM(CASE WHEN run.organizationId IN (:...ownOrganizationIds) THEN 1 ELSE 0 END)`,
+                'ownStarted',
+            )
+                .addSelect(
+                    `SUM(CASE WHEN run.organizationId IN (:...ownOrganizationIds) AND ${finished} THEN 1 ELSE 0 END)`,
+                    'ownFinished',
+                )
+                .setParameter('ownOrganizationIds', own);
+        }
+        const raw = await qb.getRawOne<Record<string, string | number | null>>();
+        return {
+            all: { started: publicCount(raw?.started), finished: publicCount(raw?.finished) },
+            own:
+                own.length > 0
+                    ? {
+                          started: publicCount(raw?.ownStarted),
+                          finished: publicCount(raw?.ownFinished),
+                      }
+                    : null,
+        };
+    }
+
+    /**
      * Oldest run parked by the dispatch gate for this Work — FIFO drain
      * order (priority-aware ordering is a documented later milestone).
      */
@@ -2811,6 +2915,34 @@ export interface RunLedgerLabels {
 export interface AgentRunCountRow {
     agentId: string;
     runs: number;
+}
+
+/**
+ * A database count as a non-negative safe integer. Postgres answers `COUNT`
+ * and `SUM` as strings, and `SUM` over no rows is NULL.
+ */
+function publicCount(value: unknown): number {
+    const n = typeof value === 'number' ? value : Number(value ?? 0);
+    if (!Number.isFinite(n) || n < 0) return 0;
+    return Math.min(Math.trunc(n), Number.MAX_SAFE_INTEGER);
+}
+
+/**
+ * Public statistics — runs that are `running` right now and the distinct
+ * Agents behind them. `own` is `null` when no Organization ids were given.
+ */
+export interface PublicRunningRunCounts {
+    all: { runs: number; agents: number };
+    own: { runs: number; agents: number } | null;
+}
+
+/**
+ * Public statistics — runs that have ever started and how many of those have
+ * finished. `own` is `null` when no Organization ids were given.
+ */
+export interface PublicRunTotals {
+    all: { started: number; finished: number };
+    own: { started: number; finished: number } | null;
 }
 
 /**

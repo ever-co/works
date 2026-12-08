@@ -400,6 +400,7 @@ const sidebars: SidebarsConfig = {
 				'api/ai-conversation',
 				'api/deployment',
 				'api/other-modules',
+				'api/public-stats',
 				'api/subscriptions',
 				'api/notifications',
 				'api/mail',

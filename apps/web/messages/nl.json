@@ -11014,7 +11014,12 @@
             "lineRec": "Schermafbeeldingen en schermopnames",
             "lineTraduora": "Vertaalbeheer voor teams",
             "lineDemand": "Commerce en on-demand marktplaatsen",
-            "lineTech": "Engineers en beheerde agents om in te huren"
+            "lineTech": "Engineers en beheerde agents om in te huren",
+            "lineOne": "Het open platform onder de Ever-apps",
+            "lineNow": "De open markt voor tijd",
+            "lineOps": "Controlecentrum voor AI-agents en teams",
+            "linePay": "Betalingen die per seconde stromen",
+            "lineFire": "Lokale AI, afgestemd op uw machine"
         },
         "signOut": {
             "title": "Afmelden bij Ever Works?",

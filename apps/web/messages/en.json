@@ -13593,7 +13593,12 @@
             "lineRec": "Screen capture and recording",
             "lineTraduora": "Translation management for teams",
             "lineDemand": "Commerce and on-demand marketplaces",
-            "lineTech": "Engineers and operated agents for hire"
+            "lineTech": "Engineers and operated agents for hire",
+            "lineOne": "The open platform under Ever apps",
+            "lineNow": "The open market for time",
+            "lineOps": "Mission control for AI agents and teams",
+            "linePay": "Payments that stream by the second",
+            "lineFire": "Local AI, tuned to your machine"
         },
         "signOut": {
             "title": "Sign out of Ever Works?",

@@ -136,12 +136,12 @@ function appsPayload(
     return {
         items: [
             {
-                key: `platform:cloc-${token}`,
+                key: `platform:notes-${token}`,
                 kind: 'platform',
                 section: 'pinned',
-                name: `Cloc ${token}`,
-                url: 'https://cloc-diy-4f2a.app.ever.works/',
-                host: 'cloc-diy-4f2a.app.ever.works',
+                name: `Notes ${token}`,
+                url: 'https://notes-diy-4f2a.app.ever.works/',
+                host: 'notes-diy-4f2a.app.ever.works',
                 status: 'available',
                 visible: true,
                 pinned: true,
@@ -167,9 +167,9 @@ function appsPayload(
                 key: `work:${token}-1`,
                 kind: 'work',
                 section: 'works',
-                name: `Cloc — my fork (${token})`,
-                url: `https://cloc-${token}.app.ever.works/`,
-                host: `cloc-${token}.app.ever.works`,
+                name: `Notes — my fork (${token})`,
+                url: `https://notes-${token}.app.ever.works/`,
+                host: `notes-${token}.app.ever.works`,
                 workKind: 'app',
                 visible: true,
                 pinned: false,
@@ -379,7 +379,7 @@ describe('AppLauncherButton (plan §6.4)', () => {
         visit('/org/acme/dashboard');
         const { element } = await mount();
         const fullList = [
-            'platform:cloc-acme',
+            'platform:notes-acme',
             'platform:docs-acme',
             'work:acme-1',
             'work:acme-hidden',
@@ -418,7 +418,7 @@ describe('AppLauncherButton (plan §6.4)', () => {
         await openPanel(element);
         await waitFor(() => expect(element.data).not.toBeNull());
         expect(keysOf(element)).toEqual([
-            'platform:cloc-acme',
+            'platform:notes-acme',
             'platform:docs-acme',
             'work:acme-1',
             'work:acme-hidden',
@@ -442,7 +442,7 @@ describe('AppLauncherButton (plan §6.4)', () => {
         expect(requestScope(1)).toBe('org:beta');
         await waitFor(() =>
             expect(keysOf(element)).toEqual([
-                'platform:cloc-beta',
+                'platform:notes-beta',
                 'platform:docs-beta',
                 'work:beta-1',
                 'work:beta-hidden',
@@ -588,20 +588,20 @@ describe('AppLauncherButton (plan §6.4)', () => {
         // detail does not — present so a regression that forwards them is caught.
         const tiles = [
             {
-                key: 'platform:cloc-acme',
+                key: 'platform:notes-acme',
                 kind: 'platform',
-                url: 'https://cloc-diy-4f2a.app.ever.works/',
-                host: 'cloc-diy-4f2a.app.ever.works',
-                name: 'Cloc acme',
+                url: 'https://notes-diy-4f2a.app.ever.works/',
+                host: 'notes-diy-4f2a.app.ever.works',
+                name: 'Notes acme',
                 position: 0,
                 pinned: true,
             },
             {
                 key: 'work:acme-1',
                 kind: 'work',
-                url: 'https://cloc-acme.app.ever.works/',
-                host: 'cloc-acme.app.ever.works',
-                name: 'Cloc — my fork (acme)',
+                url: 'https://notes-acme.app.ever.works/',
+                host: 'notes-acme.app.ever.works',
+                name: 'Notes — my fork (acme)',
                 position: 2,
                 pinned: false,
             },
@@ -643,7 +643,7 @@ describe('AppLauncherButton (plan §6.4)', () => {
         // PUBLIC catalog id — the one identifier allowed to travel.
         expect(calls[0].properties).toEqual({
             item_kind: 'platform',
-            catalog_id: 'cloc-acme',
+            catalog_id: 'notes-acme',
             position: 0,
             pinned: true,
         });

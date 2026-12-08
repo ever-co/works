@@ -43,7 +43,7 @@ function list(items: AppLauncherItem[]): AppLauncherListResponse {
 }
 
 describe('everAppLineKey', () => {
-    it('maps the eight Ever apps of the catalog to their line keys', () => {
+    it('maps the eight Ever apps, then the five born in Ever Labs, to their line keys', () => {
         expect(Object.keys(EVER_APP_LINE_KEYS)).toEqual([
             'app-ever-co',
             'ever-works',
@@ -53,8 +53,17 @@ describe('everAppLineKey', () => {
             'ever-traduora',
             'ever-demand',
             'ever-tech',
+            'ever-one',
+            'ever-now',
+            'ever-ops',
+            'ever-pay',
+            'ever-fire',
         ]);
         expect(everAppLineKey('platform:ever-tech')).toBe('lineTech');
+        expect(everAppLineKey('platform:ever-one')).toBe('lineOne');
+        expect(everAppLineKey('platform:ever-fire')).toBe('lineFire');
+        // Ever Zero is a framework inside Ever One, not an app: no catalog entry, no line.
+        expect(everAppLineKey('platform:ever-zero')).toBeNull();
         expect(everAppLineKey('platform:app-ever-co')).toBe('linePlatform');
     });
 

@@ -11014,7 +11014,12 @@
             "lineRec": "Ekran yakalama ve kaydı",
             "lineTraduora": "Ekipler için çeviri yönetimi",
             "lineDemand": "Ticaret ve talep üzerine pazar yerleri",
-            "lineTech": "Kiralık mühendisler ve işletilen ajanlar"
+            "lineTech": "Kiralık mühendisler ve işletilen ajanlar",
+            "lineOne": "Ever uygulamalarının altındaki açık platform",
+            "lineNow": "Zaman için açık pazar",
+            "lineOps": "Yapay zekâ ajanları ve ekipler için görev kontrol merkezi",
+            "linePay": "Saniye saniye akan ödemeler",
+            "lineFire": "Makinenize göre ayarlanmış yerel yapay zekâ"
         },
         "signOut": {
             "title": "Ever Works oturumu kapatılsın mı?",

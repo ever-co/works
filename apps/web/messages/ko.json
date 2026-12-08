@@ -11014,7 +11014,12 @@
             "lineRec": "화면 캡처 및 녹화",
             "lineTraduora": "팀을 위한 번역 관리",
             "lineDemand": "커머스 및 온디맨드 마켓플레이스",
-            "lineTech": "고용 가능한 엔지니어와 운영형 에이전트"
+            "lineTech": "고용 가능한 엔지니어와 운영형 에이전트",
+            "lineOne": "Ever 앱을 떠받치는 오픈 플랫폼",
+            "lineNow": "시간을 위한 열린 시장",
+            "lineOps": "AI 에이전트와 팀을 위한 관제 센터",
+            "linePay": "초 단위로 흐르는 결제",
+            "lineFire": "내 기기에 맞춰 조정된 로컬 AI"
         },
         "signOut": {
             "title": "Ever Works에서 로그아웃할까요?",
