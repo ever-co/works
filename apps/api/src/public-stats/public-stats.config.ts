@@ -38,42 +38,45 @@ export function isPublicStatsEnabled(env: Env = process.env): boolean {
     return env.EVER_PUBLIC_STATS_ENABLED?.trim() === 'true';
 }
 
+/** Whether the switch holds something other than unset, empty, `true` or `false`. */
+function isUnrecognisedSwitch(raw: string | undefined): boolean {
+    const value = raw?.trim() ?? '';
+    return value !== '' && value !== 'true' && value !== 'false';
+}
+
+interface OwnOrganizationIds {
+    readonly ids: readonly string[];
+    readonly malformed: boolean;
+    readonly overLimit: boolean;
+}
+
+/** The comma-separated list as lower-case UUIDs, one of each, at most the limit. */
+function readOwnOrganizationIds(raw: string | undefined): OwnOrganizationIds {
+    const candidates = (raw ?? '')
+        .split(',')
+        .map((part) => part.trim().toLowerCase())
+        .filter((id) => id !== '');
+    const wellFormed = [...new Set(candidates.filter((id) => UUID_PATTERN.test(id)))];
+    return {
+        ids: wellFormed.slice(0, PUBLIC_STATS_MAX_OWN_ORGANIZATIONS),
+        malformed: wellFormed.length < new Set(candidates).size,
+        overLimit: wellFormed.length > PUBLIC_STATS_MAX_OWN_ORGANIZATIONS,
+    };
+}
+
 export function readPublicStatsConfig(env: Env = process.env): PublicStatsConfig {
     const warnings: string[] = [];
-
-    const enabledRaw = env.EVER_PUBLIC_STATS_ENABLED?.trim();
-    if (
-        enabledRaw !== undefined &&
-        enabledRaw !== '' &&
-        enabledRaw !== 'true' &&
-        enabledRaw !== 'false'
-    ) {
+    if (isUnrecognisedSwitch(env.EVER_PUBLIC_STATS_ENABLED)) {
         warnings.push('EVER_PUBLIC_STATS_ENABLED:unrecognised_value_treated_as_off');
     }
 
-    const ids = new Set<string>();
-    let malformed = false;
-    let overLimit = false;
-    for (const part of (env.EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS ?? '').split(',')) {
-        const id = part.trim().toLowerCase();
-        if (id === '') continue;
-        if (!UUID_PATTERN.test(id)) {
-            malformed = true;
-            continue;
-        }
-        if (ids.has(id)) continue;
-        if (ids.size >= PUBLIC_STATS_MAX_OWN_ORGANIZATIONS) {
-            overLimit = true;
-            continue;
-        }
-        ids.add(id);
-    }
-    if (malformed) warnings.push('EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS:malformed_id_ignored');
-    if (overLimit) warnings.push('EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS:over_limit_ignored');
+    const own = readOwnOrganizationIds(env.EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS);
+    if (own.malformed) warnings.push('EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS:malformed_id_ignored');
+    if (own.overLimit) warnings.push('EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS:over_limit_ignored');
 
     return {
         enabled: isPublicStatsEnabled(env),
-        ownOrganizationIds: [...ids],
+        ownOrganizationIds: [...own.ids],
         warnings,
     };
 }

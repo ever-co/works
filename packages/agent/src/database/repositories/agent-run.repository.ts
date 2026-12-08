@@ -1580,7 +1580,7 @@ export class AgentRunRepository {
      * `running` only: a `queued` run is waiting, not working. Seeks
      * `idx_agent_runs_status`, so the cost follows the number of running
      * runs, not the size of the table; the Organization filter is applied
-     * to those rows (there is no index on `agent_runs.organizationId`).
+     * to those rows only.
      *
      * Counts only — no id, name or per-Organization figure leaves this
      * method. CASE/SUM and `COUNT(DISTINCT CASE …)` are the same SQL on
