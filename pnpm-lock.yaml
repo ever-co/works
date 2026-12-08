@@ -181,8 +181,8 @@ importers:
         specifier: 1.0.0-rc.8
         version: 1.0.0-rc.8
       '@ever-co/legal':
-        specifier: ^0.7.1
-        version: 0.7.1
+        specifier: ^0.8.0
+        version: 0.8.0
       '@ever-works/agent':
         specifier: workspace:*
         version: link:../../packages/agent
@@ -6882,8 +6882,8 @@ packages:
       typescript:
         optional: true
 
-  '@ever-co/legal@0.7.1':
-    resolution: {integrity: sha512-Ucbe5GeszADVY8khlnj/x98Rw7Ju8z/lb8CE6tvJk6RW+zk/VxSCGiWRI8n3uDunH1IdJqQzzlTn7AKpHYWR8w==}
+  '@ever-co/legal@0.8.0':
+    resolution: {integrity: sha512-u4MGJFx0nEfmnb6KJ5rc2XIr8X78xqt7rgl+LHavzRTFlEmV8UH3aGAjBkCHCBkBhYB9vPOb2LZcjtLl0o2jmw==}
     engines: {node: '>=20'}
 
   '@exodus/bytes@1.16.0':
@@ -26547,7 +26547,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.0.2
 
-  '@ever-co/legal@0.7.1': {}
+  '@ever-co/legal@0.8.0': {}
 
   '@exodus/bytes@1.16.0(@noble/hashes@2.2.0)':
     optionalDependencies:
