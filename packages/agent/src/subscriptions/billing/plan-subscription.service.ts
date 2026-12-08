@@ -799,6 +799,30 @@ export class PlanSubscriptionService {
         } else {
             trialEndsAt = null;
         }
+        // `user_subscriptions.currentPeriodEnd` is NOT NULL, and a delivery does not always know
+        // the period end: a plan `checkout.session.completed` carries no subscription object, so
+        // it never does. Writing `null` failed every such delivery with a 500 that the provider
+        // retried for three days (LIVE evt_1UitDJDdBrwbGEirywbKhk2j, 2026-12-04). So:
+        //  - a known period end is written;
+        //  - a replay for the subscription already on file keeps the value it has;
+        //  - a trial's first period ends when the trial does (that is the provider's own
+        //    `current_period_end` while `trialing`), so the trial end stands in;
+        //  - otherwise there is nothing true to write. The subscription's own
+        //    `customer.subscription.*` delivery carries the period and grants the plan.
+        let currentPeriodEnd: { currentPeriodEnd?: Date } = {};
+        if (input.currentPeriodEnd) {
+            currentPeriodEnd = { currentPeriodEnd: input.currentPeriodEnd };
+        } else if (!sameSubscription) {
+            if (input.inTrial && trialEndsAt) {
+                currentPeriodEnd = { currentPeriodEnd: trialEndsAt };
+            } else {
+                this.logger.warn(
+                    `Plan activation deferred for user ${input.userId}: no billing period end on ` +
+                        `this delivery; the provider's subscription event will grant '${plan.code}'`,
+                );
+                return false;
+            }
+        }
         const owner = await this.userRepository.findById(input.userId);
 
         await this.userSubscriptionRepository.createOrUpdate(input.userId, {
@@ -810,7 +834,7 @@ export class PlanSubscriptionService {
             planId: plan.id,
             status: SubscriptionStatus.ACTIVE,
             billingProvider: providerEnum(this.billingProvider.getProviderId()),
-            currentPeriodEnd: input.currentPeriodEnd ?? null,
+            ...currentPeriodEnd,
             cancelAtPeriodEnd: input.cancelAtPeriodEnd,
             providerSubscriptionId: input.providerSubscriptionId ?? null,
             // Billing spec FR-26 — seats come from the provider's own items,
