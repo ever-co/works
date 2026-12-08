@@ -34,7 +34,8 @@
 			"vc.ever.works": "DIR_VC",
 			"indie-makers.ever.works": "DIR_INDIE_MAKERS",
 			"mvp-agencies.ever.works": "DIR_MVP_AGENCIES",
-			"saas-deals.ever.works": "DIR_SAAS_DEALS"
+			"saas-deals.ever.works": "DIR_SAAS_DEALS",
+			"ai-tools.ever.works": "DIR_AI_TOOLS"
 		}
 	},
 	// A same-zone fetch() reaches directories on Workers Custom Domains, but skips Workers on routes (Cloudflare 522).
@@ -56,7 +57,8 @@
 		{ "binding": "DIR_VC", "service": "ew-vc" },
 		{ "binding": "DIR_INDIE_MAKERS", "service": "ew-indie-makers" },
 		{ "binding": "DIR_MVP_AGENCIES", "service": "ew-mvp-agencies" },
-		{ "binding": "DIR_SAAS_DEALS", "service": "ew-saas-deals" }
+		{ "binding": "DIR_SAAS_DEALS", "service": "ew-saas-deals" },
+		{ "binding": "DIR_AI_TOOLS", "service": "ew-ai-tools" }
 	],
 	// A Workers Custom Domain (not a route): the directories are Workers on custom domains of the same zone, and
 	// same-zone fetch() to a custom domain reaches the target Worker without a service binding.
