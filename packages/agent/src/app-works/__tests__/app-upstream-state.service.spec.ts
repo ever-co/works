@@ -216,8 +216,8 @@ describe('AppUpstreamStateService', () => {
         return repository.save(
             repository.create({
                 id,
-                name: 'Cloc',
-                slug: `cloc-${id.slice(-4)}`,
+                name: 'Notes',
+                slug: `notes-${id.slice(-4)}`,
                 description: 'An app Work',
                 userId: OWNER,
                 kind: 'app',
@@ -237,10 +237,10 @@ describe('AppUpstreamStateService', () => {
                 workId,
                 relation: 'fork',
                 dataOwner: 'ever-works',
-                dataRepo: 'cloc',
+                dataRepo: 'notes',
                 dataDefaultBranch: 'main',
-                upstreamOwner: 'cloc-co',
-                upstreamRepo: 'cloc',
+                upstreamOwner: 'example-co',
+                upstreamRepo: 'notes',
                 upstreamDefaultBranch: 'main',
                 readinessState: 'ready',
                 readinessStartedAt: new Date(),
@@ -336,7 +336,7 @@ describe('AppUpstreamStateService', () => {
                 readinessState: 'ready',
                 readinessManualRetries: 1,
                 readinessManualWindowAt: new Date(now - 60_000),
-                setupPullRequestUrl: 'https://github.com/ever-works/cloc/pull/9',
+                setupPullRequestUrl: 'https://github.com/ever-works/notes/pull/9',
                 setupPullRequestNumber: 9,
                 aheadBy: 3,
                 behindBy: 12,
@@ -348,7 +348,7 @@ describe('AppUpstreamStateService', () => {
                 lastSyncReason: 'pull_request_opened',
                 lastSyncCommitCount: 12,
                 syncPullRequestNumber: 42,
-                syncPullRequestUrl: 'https://github.com/ever-works/cloc/pull/42',
+                syncPullRequestUrl: 'https://github.com/ever-works/notes/pull/42',
                 conflictTaskId: '33333333-3333-4333-8333-333333333301',
                 manualSyncCount: 2,
                 manualSyncWindowAt: new Date(now - 60_000),
@@ -367,15 +367,15 @@ describe('AppUpstreamStateService', () => {
             expect(body.relation).toBe('fork');
             expect(body.dataRepository).toEqual({
                 owner: 'ever-works',
-                repo: 'cloc',
-                url: 'https://github.com/ever-works/cloc',
+                repo: 'notes',
+                url: 'https://github.com/ever-works/notes',
                 defaultBranch: 'main',
                 status: 'available',
             });
             expect(body.upstream).toMatchObject({
-                owner: 'cloc-co',
-                repo: 'cloc',
-                url: 'https://github.com/cloc-co/cloc',
+                owner: 'example-co',
+                repo: 'notes',
+                url: 'https://github.com/example-co/notes',
                 defaultBranch: 'main',
                 previousDefaultBranch: 'master',
                 status: 'unknown',
@@ -392,7 +392,7 @@ describe('AppUpstreamStateService', () => {
                 lastCommitCount: 12,
                 pullRequest: {
                     number: 42,
-                    url: 'https://github.com/ever-works/cloc/pull/42',
+                    url: 'https://github.com/ever-works/notes/pull/42',
                 },
                 conflictTaskId: '33333333-3333-4333-8333-333333333301',
                 manualSyncsLeft: 4,
@@ -517,10 +517,10 @@ describe('AppUpstreamStateService', () => {
                 ready: false,
                 relation: 'fork',
                 dataOwner: 'ever-works',
-                dataRepo: 'cloc',
+                dataRepo: 'notes',
                 dataDefaultBranch: 'main',
-                upstreamOwner: 'cloc-co',
-                upstreamRepo: 'cloc',
+                upstreamOwner: 'example-co',
+                upstreamRepo: 'notes',
                 copyPushedSha: SHA_A,
             });
             expect((await stored()).readinessHeartbeatAt).toBeInstanceOf(Date);
@@ -586,7 +586,7 @@ describe('AppUpstreamStateService', () => {
 
             await service({ git: git as never }).probeReadiness(WORK_ID);
 
-            expect(git.getRepository).toHaveBeenCalledWith('ever-works', 'cloc', {
+            expect(git.getRepository).toHaveBeenCalledWith('ever-works', 'notes', {
                 userId: OWNER,
                 providerId: 'github',
                 workId: WORK_ID,
@@ -716,7 +716,7 @@ describe('AppUpstreamStateService', () => {
             await state.markReady(WORK_ID, { result: 'initialized' });
             const followUp = await state.markReady(WORK_ID, {
                 result: 'waiting_for_setup_pr',
-                setupPullRequestUrl: 'https://github.com/ever-works/cloc/pull/5',
+                setupPullRequestUrl: 'https://github.com/ever-works/notes/pull/5',
                 setupPullRequestNumber: 5,
             });
 
@@ -797,7 +797,7 @@ describe('AppUpstreamStateService', () => {
             await seedState(WORK_ID, {
                 readinessState: 'waiting_for_setup_pr',
                 setupPullRequestNumber: 5,
-                setupPullRequestUrl: 'https://github.com/ever-works/cloc/pull/5',
+                setupPullRequestUrl: 'https://github.com/ever-works/notes/pull/5',
                 setupCheckedAt: null,
                 readyAt: new Date(),
                 ...overrides,
@@ -999,7 +999,7 @@ describe('AppUpstreamStateService', () => {
             // Same coordinates: Try again never re-forks (ACC-02-05).
             expect(row).toMatchObject({
                 dataOwner: 'ever-works',
-                dataRepo: 'cloc',
+                dataRepo: 'notes',
                 relation: 'fork',
             });
         });
@@ -1329,7 +1329,7 @@ describe('AppUpstreamStateService', () => {
                 commits: 2,
                 toSha: SHA_B,
                 pullRequestNumber: 42,
-                pullRequestUrl: 'https://github.com/ever-works/cloc/pull/42',
+                pullRequestUrl: 'https://github.com/ever-works/notes/pull/42',
             });
             expect(events('app.upstream.synced')).toHaveLength(1);
             expect(events('app.upstream.synced')[0].details).toMatchObject({
@@ -1338,7 +1338,7 @@ describe('AppUpstreamStateService', () => {
             });
             expect(await stored()).toMatchObject({
                 syncPullRequestNumber: 42,
-                syncPullRequestUrl: 'https://github.com/ever-works/cloc/pull/42',
+                syncPullRequestUrl: 'https://github.com/ever-works/notes/pull/42',
             });
 
             await state.finishSync(WORK_ID, {
@@ -1409,7 +1409,7 @@ describe('AppUpstreamStateService', () => {
 
     describe('recordConflict', () => {
         const conflict = {
-            pr: { number: 42, url: 'https://github.com/ever-works/cloc/pull/42' },
+            pr: { number: 42, url: 'https://github.com/ever-works/notes/pull/42' },
             fromSha: SHA_A,
             toSha: SHA_B,
             commits: 3,
@@ -1584,7 +1584,7 @@ describe('AppUpstreamStateService', () => {
             };
             const read = await service({ git: git as never }).recordConflict(WORK_ID, conflict);
 
-            expect(git.getPullRequestFiles).toHaveBeenCalledWith('ever-works', 'cloc', 42, {
+            expect(git.getPullRequestFiles).toHaveBeenCalledWith('ever-works', 'notes', 42, {
                 userId: OWNER,
                 providerId: 'github',
                 workId: WORK_ID,
@@ -1602,11 +1602,11 @@ describe('AppUpstreamStateService', () => {
             });
 
             const input = doubles.tasks.create.mock.calls[0][1];
-            expect(input.title).toBe('Resolve upstream sync conflicts in cloc');
+            expect(input.title).toBe('Resolve upstream sync conflicts in notes');
             expect(input.description).toContain(
-                `Upstream cloc-co/cloc moved from ${SHA_A.slice(0, 7)} to ${SHA_B.slice(0, 7)} (3 commits).`,
+                `Upstream example-co/notes moved from ${SHA_A.slice(0, 7)} to ${SHA_B.slice(0, 7)} (3 commits).`,
             );
-            expect(input.description).toContain('https://github.com/ever-works/cloc/pull/42');
+            expect(input.description).toContain('https://github.com/ever-works/notes/pull/42');
             expect(input.description).toContain('src/a.ts');
             expect(input.description).toContain(
                 "Resolve the conflicts on ever-works/upstream-sync and push. Don't merge into main directly.",

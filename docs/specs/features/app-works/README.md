@@ -244,7 +244,7 @@ An App Work is reachable by all three of these, in the order a Work usually acqu
    simply not exercised by an installation that does not.
 
 **What is forbidden — unchanged before and after:** a managed address under **another Ever product's** domain
-(`ever.team`, `gauzy.co`, `cloc.*`, …).
+(`ever.team`, `gauzy.co`, `ever.tech`, …).
 
 **What shape 1 costs, stated rather than hidden:** when an installation picks shape 1, an app and the platform
 share a registrable domain, so the isolation shape 3 exists to provide must be carried explicitly — host-only
