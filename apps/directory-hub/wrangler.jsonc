@@ -18,14 +18,45 @@
 		"REGISTRY_URL": "https://raw.githubusercontent.com/ever-works/directory-registry/main/registry.json",
 		"HUB_URL": "https://directories.ever.works",
 		// Route-served directories (src/routing.ts): host -> the service binding below that reaches its Worker.
-		"ROUTE_SERVED": { "rmm.ever.works": "DIR_RMM", "aistartups.ever.works": "DIR_AISTARTUPS" }
+		"ROUTE_SERVED": {
+			"rmm.ever.works": "DIR_RMM",
+			"aistartups.ever.works": "DIR_AISTARTUPS",
+			"dev-tools.ever.works": "DIR_DEV_TOOLS",
+			"ai-agents.ever.works": "DIR_AI_AGENTS",
+			"llms.ever.works": "DIR_LLMS",
+			"seo-tools.ever.works": "DIR_SEO_TOOLS",
+			"low-code.ever.works": "DIR_LOW_CODE",
+			"saas.ever.works": "DIR_SAAS",
+			"oss-alternatives.ever.works": "DIR_OSS_ALTERNATIVES",
+			"self-hosted.ever.works": "DIR_SELF_HOSTED",
+			"startup-tools.ever.works": "DIR_STARTUP_TOOLS",
+			"starters.ever.works": "DIR_STARTERS",
+			"vc.ever.works": "DIR_VC",
+			"indie-makers.ever.works": "DIR_INDIE_MAKERS",
+			"mvp-agencies.ever.works": "DIR_MVP_AGENCIES",
+			"saas-deals.ever.works": "DIR_SAAS_DEALS"
+		}
 	},
 	// A same-zone fetch() reaches directories on Workers Custom Domains, but skips Workers on routes (Cloudflare 522).
 	// The zone is at its limit of 100 Custom Domains, so directories past it are route-served and need one binding
 	// each, plus a ROUTE_SERVED entry above.
 	"services": [
 		{ "binding": "DIR_RMM", "service": "ew-rmm" },
-		{ "binding": "DIR_AISTARTUPS", "service": "ew-aistartups" }
+		{ "binding": "DIR_AISTARTUPS", "service": "ew-aistartups" },
+		{ "binding": "DIR_DEV_TOOLS", "service": "ew-dev-tools" },
+		{ "binding": "DIR_AI_AGENTS", "service": "ew-ai-agents" },
+		{ "binding": "DIR_LLMS", "service": "ew-llms" },
+		{ "binding": "DIR_SEO_TOOLS", "service": "ew-seo-tools" },
+		{ "binding": "DIR_LOW_CODE", "service": "ew-low-code" },
+		{ "binding": "DIR_SAAS", "service": "ew-saas" },
+		{ "binding": "DIR_OSS_ALTERNATIVES", "service": "ew-oss-alternatives" },
+		{ "binding": "DIR_SELF_HOSTED", "service": "ew-self-hosted" },
+		{ "binding": "DIR_STARTUP_TOOLS", "service": "ew-startup-tools" },
+		{ "binding": "DIR_STARTERS", "service": "ew-starters" },
+		{ "binding": "DIR_VC", "service": "ew-vc" },
+		{ "binding": "DIR_INDIE_MAKERS", "service": "ew-indie-makers" },
+		{ "binding": "DIR_MVP_AGENCIES", "service": "ew-mvp-agencies" },
+		{ "binding": "DIR_SAAS_DEALS", "service": "ew-saas-deals" }
 	],
 	// A Workers Custom Domain (not a route): the directories are Workers on custom domains of the same zone, and
 	// same-zone fetch() to a custom domain reaches the target Worker without a service binding.
