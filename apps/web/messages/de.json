@@ -11013,7 +11013,12 @@
             "lineRec": "Bildschirmaufnahme und -aufzeichnung",
             "lineTraduora": "Übersetzungsmanagement für Teams",
             "lineDemand": "Handel und On-Demand-Marktplätze",
-            "lineTech": "Ingenieure und betreute Agenten zur Miete"
+            "lineTech": "Ingenieure und betreute Agenten zur Miete",
+            "lineOne": "Die offene Plattform unter den Ever-Apps",
+            "lineNow": "Der offene Markt für Zeit",
+            "lineOps": "Leitstand für KI-Agenten und Teams",
+            "linePay": "Zahlungen, die sekundengenau fließen",
+            "lineFire": "Lokale KI, abgestimmt auf Ihren Rechner"
         },
         "signOut": {
             "title": "Von Ever Works abmelden?",

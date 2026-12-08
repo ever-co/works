@@ -11014,7 +11014,12 @@
             "lineRec": "Tangkapan dan rekaman layar",
             "lineTraduora": "Manajemen terjemahan untuk tim",
             "lineDemand": "Perdagangan dan marketplace sesuai permintaan",
-            "lineTech": "Insinyur dan agen terkelola untuk disewa"
+            "lineTech": "Insinyur dan agen terkelola untuk disewa",
+            "lineOne": "Platform terbuka di balik aplikasi Ever",
+            "lineNow": "Pasar terbuka untuk waktu",
+            "lineOps": "Pusat kendali untuk agen AI dan tim",
+            "linePay": "Pembayaran yang mengalir per detik",
+            "lineFire": "AI lokal, disetel untuk mesin Anda"
         },
         "signOut": {
             "title": "Keluar dari Ever Works?",

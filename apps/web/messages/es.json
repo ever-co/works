@@ -11013,7 +11013,12 @@
             "lineRec": "Captura y grabación de pantalla",
             "lineTraduora": "Gestión de traducciones para equipos",
             "lineDemand": "Comercio y marketplaces bajo demanda",
-            "lineTech": "Ingenieros y agentes operados para contratar"
+            "lineTech": "Ingenieros y agentes operados para contratar",
+            "lineOne": "La plataforma abierta bajo las apps de Ever",
+            "lineNow": "El mercado abierto del tiempo",
+            "lineOps": "Centro de control para agentes de IA y equipos",
+            "linePay": "Pagos que fluyen por segundo",
+            "lineFire": "IA local, ajustada a tu máquina"
         },
         "signOut": {
             "title": "¿Cerrar sesión en Ever Works?",
