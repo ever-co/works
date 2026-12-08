@@ -216,8 +216,8 @@ describe('AppUpstreamStateService', () => {
         return repository.save(
             repository.create({
                 id,
-                name: 'Cloc',
-                slug: `cloc-${id.slice(-4)}`,
+                name: 'Notes',
+                slug: `notes-${id.slice(-4)}`,
                 description: 'An app Work',
                 userId: OWNER,
                 kind: 'app',
@@ -237,10 +237,10 @@ describe('AppUpstreamStateService', () => {
                 workId,
                 relation: 'fork',
                 dataOwner: 'ever-works',
-                dataRepo: 'cloc',
+                dataRepo: 'notes',
                 dataDefaultBranch: 'main',
-                upstreamOwner: 'cloc-co',
-                upstreamRepo: 'cloc',
+                upstreamOwner: 'example-co',
+                upstreamRepo: 'notes',
                 upstreamDefaultBranch: 'main',
                 readinessState: 'ready',
                 readinessStartedAt: new Date(),
@@ -367,15 +367,15 @@ describe('AppUpstreamStateService', () => {
             expect(body.relation).toBe('fork');
             expect(body.dataRepository).toEqual({
                 owner: 'ever-works',
-                repo: 'cloc',
+                repo: 'notes',
                 url: 'https://github.com/ever-works/cloc',
                 defaultBranch: 'main',
                 status: 'available',
             });
             expect(body.upstream).toMatchObject({
-                owner: 'cloc-co',
-                repo: 'cloc',
-                url: 'https://github.com/cloc-co/cloc',
+                owner: 'example-co',
+                repo: 'notes',
+                url: 'https://github.com/example-co/cloc',
                 defaultBranch: 'main',
                 previousDefaultBranch: 'master',
                 status: 'unknown',
@@ -517,10 +517,10 @@ describe('AppUpstreamStateService', () => {
                 ready: false,
                 relation: 'fork',
                 dataOwner: 'ever-works',
-                dataRepo: 'cloc',
+                dataRepo: 'notes',
                 dataDefaultBranch: 'main',
-                upstreamOwner: 'cloc-co',
-                upstreamRepo: 'cloc',
+                upstreamOwner: 'example-co',
+                upstreamRepo: 'notes',
                 copyPushedSha: SHA_A,
             });
             expect((await stored()).readinessHeartbeatAt).toBeInstanceOf(Date);
@@ -586,7 +586,7 @@ describe('AppUpstreamStateService', () => {
 
             await service({ git: git as never }).probeReadiness(WORK_ID);
 
-            expect(git.getRepository).toHaveBeenCalledWith('ever-works', 'cloc', {
+            expect(git.getRepository).toHaveBeenCalledWith('ever-works', 'notes', {
                 userId: OWNER,
                 providerId: 'github',
                 workId: WORK_ID,
@@ -999,7 +999,7 @@ describe('AppUpstreamStateService', () => {
             // Same coordinates: Try again never re-forks (ACC-02-05).
             expect(row).toMatchObject({
                 dataOwner: 'ever-works',
-                dataRepo: 'cloc',
+                dataRepo: 'notes',
                 relation: 'fork',
             });
         });
@@ -1584,7 +1584,7 @@ describe('AppUpstreamStateService', () => {
             };
             const read = await service({ git: git as never }).recordConflict(WORK_ID, conflict);
 
-            expect(git.getPullRequestFiles).toHaveBeenCalledWith('ever-works', 'cloc', 42, {
+            expect(git.getPullRequestFiles).toHaveBeenCalledWith('ever-works', 'notes', 42, {
                 userId: OWNER,
                 providerId: 'github',
                 workId: WORK_ID,
@@ -1602,9 +1602,9 @@ describe('AppUpstreamStateService', () => {
             });
 
             const input = doubles.tasks.create.mock.calls[0][1];
-            expect(input.title).toBe('Resolve upstream sync conflicts in cloc');
+            expect(input.title).toBe('Resolve upstream sync conflicts in notes');
             expect(input.description).toContain(
-                `Upstream cloc-co/cloc moved from ${SHA_A.slice(0, 7)} to ${SHA_B.slice(0, 7)} (3 commits).`,
+                `Upstream example-co/cloc moved from ${SHA_A.slice(0, 7)} to ${SHA_B.slice(0, 7)} (3 commits).`,
             );
             expect(input.description).toContain('https://github.com/ever-works/cloc/pull/42');
             expect(input.description).toContain('src/a.ts');
