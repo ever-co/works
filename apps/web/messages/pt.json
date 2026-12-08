@@ -11014,7 +11014,12 @@
             "lineRec": "Captura e gravação de tela",
             "lineTraduora": "Gestão de traduções para equipes",
             "lineDemand": "Comércio e marketplaces sob demanda",
-            "lineTech": "Engenheiros e agentes operados para contratar"
+            "lineTech": "Engenheiros e agentes operados para contratar",
+            "lineOne": "A plataforma aberta por trás dos apps Ever",
+            "lineNow": "O mercado aberto do tempo",
+            "lineOps": "Centro de controle para agentes de IA e equipes",
+            "linePay": "Pagamentos que fluem por segundo",
+            "lineFire": "IA local, ajustada à sua máquina"
         },
         "signOut": {
             "title": "Sair do Ever Works?",

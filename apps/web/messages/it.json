@@ -11014,7 +11014,12 @@
             "lineRec": "Cattura e registrazione dello schermo",
             "lineTraduora": "Gestione delle traduzioni per i team",
             "lineDemand": "Commercio e marketplace on demand",
-            "lineTech": "Ingegneri e agenti gestiti su incarico"
+            "lineTech": "Ingegneri e agenti gestiti su incarico",
+            "lineOne": "La piattaforma aperta alla base delle app Ever",
+            "lineNow": "Il mercato aperto del tempo",
+            "lineOps": "Centro di controllo per agenti IA e team",
+            "linePay": "Pagamenti che scorrono al secondo",
+            "lineFire": "IA locale, ottimizzata per la tua macchina"
         },
         "signOut": {
             "title": "Uscire da Ever Works?",

@@ -11014,7 +11014,12 @@
             "lineRec": "Przechwytywanie i nagrywanie ekranu",
             "lineTraduora": "Zarządzanie tłumaczeniami dla zespołów",
             "lineDemand": "Handel i platformy sprzedażowe na żądanie",
-            "lineTech": "Inżynierowie i obsługiwani agenci do wynajęcia"
+            "lineTech": "Inżynierowie i obsługiwani agenci do wynajęcia",
+            "lineOne": "Otwarta platforma pod aplikacjami Ever",
+            "lineNow": "Otwarty rynek czasu",
+            "lineOps": "Centrum sterowania agentami AI i zespołami",
+            "linePay": "Płatności płynące co sekundę",
+            "lineFire": "Lokalna AI dostrojona do Twojej maszyny"
         },
         "signOut": {
             "title": "Wylogować się z Ever Works?",

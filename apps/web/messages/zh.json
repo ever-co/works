@@ -11014,7 +11014,12 @@
             "lineRec": "屏幕截图与录制",
             "lineTraduora": "面向团队的翻译管理",
             "lineDemand": "电商与按需服务市场",
-            "lineTech": "可雇用的工程师与托管智能体"
+            "lineTech": "可雇用的工程师与托管智能体",
+            "lineOne": "Ever 应用背后的开放平台",
+            "lineNow": "开放的时间市场",
+            "lineOps": "AI 智能体与团队的任务控制中心",
+            "linePay": "按秒流动的支付",
+            "lineFire": "本地 AI，为你的机器调优"
         },
         "signOut": {
             "title": "退出 Ever Works？",
