@@ -524,6 +524,57 @@ describe('DataSyncService (EW-628)', () => {
                 warnSpy.mockRestore();
             });
 
+            // Prod 2026-12-09: the "not cloned" warning was logged on every poll
+            // of the oversized Work, while its skip row is written once an hour.
+            it.each([
+                [
+                    'data-repo-too-large',
+                    () =>
+                        markdownGenerator.readDataRepoHead.mockResolvedValue({
+                            sha: 'sha-quiet',
+                            sizeKb: 233_383,
+                        }),
+                    'not cloned',
+                ],
+                [
+                    'app-not-installed-and-no-credentials',
+                    () =>
+                        markdownGenerator.syncFromDataRepo.mockRejectedValue(
+                            Object.assign(new Error('No connected account found'), {
+                                name: 'NoGitCredentialsError',
+                            }),
+                        ),
+                    'No connected account found',
+                ],
+            ])(
+                'skipped as %s inside its noise window: logged at debug level, not as a warning',
+                async (reason, arrange, text) => {
+                    const warnSpy = jest
+                        .spyOn(Logger.prototype, 'warn')
+                        .mockImplementation(() => undefined);
+                    const debugSpy = jest
+                        .spyOn(Logger.prototype, 'debug')
+                        .mockImplementation(() => undefined);
+                    cacheManager.get.mockImplementation(async (key: string) =>
+                        key === `data-sync:skip-noise:${reason}:work-quiet` ? '1' : null,
+                    );
+                    workRepository.findById.mockResolvedValue(generatedWork('work-quiet'));
+                    arrange();
+
+                    await expect(service.runDataSync('work-quiet', 'poll')).resolves.toEqual({
+                        status: 'skipped',
+                        reason,
+                    });
+                    const logged = (spy: jest.SpyInstance) =>
+                        spy.mock.calls.map((call) => String(call[0])).join('\n');
+                    expect(logged(warnSpy)).not.toContain(text);
+                    expect(logged(debugSpy)).toContain(text);
+                    expect(activityLogService.log).not.toHaveBeenCalled();
+                    warnSpy.mockRestore();
+                    debugSpy.mockRestore();
+                },
+            );
+
             it('latest-commit read failed but the size is known: still skipped:data-repo-too-large', async () => {
                 const warnSpy = jest
                     .spyOn(Logger.prototype, 'warn')
