@@ -26,12 +26,11 @@ jest.mock('@ever-works/agent/config', () => ({
                 getSkipNoiseWindowMs: () => 3_600_000,
                 // The real getter (DATA_SYNC_MAX_DATA_REPO_SIZE_MB, default 50 MB, 0 = off),
                 // so the tests cannot drift from its parse.
-                getMaxDataRepoSizeKb: () =>
-                    jest
-                        .requireActual<typeof import('@ever-works/agent/config')>(
-                            '@ever-works/agent/config',
-                        )
-                        .config.subscriptions.dataSync.getMaxDataRepoSizeKb(),
+                getMaxDataRepoSizeKb: (): number => {
+                    type RealConfig = typeof import('@ever-works/agent/config');
+                    const real = jest.requireActual<RealConfig>('@ever-works/agent/config');
+                    return real.config.subscriptions.dataSync.getMaxDataRepoSizeKb();
+                },
             },
         },
     },
@@ -65,6 +64,15 @@ import type { SyncSource } from './data-sync.types';
  *     spec the dispatcher commit adds.
  */
 describe('DataSyncService (EW-628)', () => {
+    // The size-limit tests restore DATA_SYNC_MAX_DATA_REPO_SIZE_MB in their own
+    // `finally`; this puts it back after every test as well, so no value can
+    // reach a later test through the real getter.
+    const sizeLimitEnv = process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+    afterEach(() => {
+        if (sizeLimitEnv === undefined) delete process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+        else process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = sizeLimitEnv;
+    });
+
     let service: DataSyncService;
     let taskLockService: jest.Mocked<DistributedTaskLockService>;
     let cacheEntryRepository: { findOne: jest.Mock };
