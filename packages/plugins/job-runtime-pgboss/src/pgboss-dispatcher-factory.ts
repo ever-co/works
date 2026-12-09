@@ -9,7 +9,7 @@ import { mapEnqueueOptions } from './pgboss-enqueue-options.js';
  * # Usage (operator-side worker app)
  *
  * ```ts
- * import PgBoss from 'pg-boss';
+ * import { PgBoss } from 'pg-boss';
  * import { PgBossJobRuntimePlugin, PgBossDispatcherFactory } from '@ever-works/job-runtime-pgboss-plugin';
  *
  * const boss = new PgBoss({ connectionString: process.env.PGBOSS_CONNECTION_STRING!, schema: 'ew' });
