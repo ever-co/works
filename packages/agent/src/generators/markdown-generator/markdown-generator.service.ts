@@ -680,9 +680,13 @@ export class MarkdownGeneratorService {
      * one), from the same two API calls. The data-sync poller checks the size
      * before it clones: the clone runs inside the API process.
      *
-     * Throws what {@link readDataRepoHeadSha} throws.
+     * Throws when the repository read fails. When only the latest-commit read
+     * fails, answers the size with that failure as `commitError` (and no
+     * `sha`), so the size gate still holds; {@link readDataRepoHeadSha} throws it.
      */
-    async readDataRepoHead(work: Work): Promise<{ sha?: string; sizeKb?: number; commitError?: unknown }> {
+    async readDataRepoHead(
+        work: Work,
+    ): Promise<{ sha?: string; sizeKb?: number; commitError?: unknown }> {
         const workOwner = getWorkOwner(work);
         const dataRepoOwner = work.getRepoOwner('data');
         const dataRepoName = work.getDataRepo();
@@ -698,7 +702,12 @@ export class MarkdownGeneratorService {
 
         let commit: Awaited<ReturnType<GitFacadeService['getLatestCommit']>>;
         try {
-            commit = await this.gitFacade.getLatestCommit(dataRepoOwner, dataRepoName, branch, facadeOptions);
+            commit = await this.gitFacade.getLatestCommit(
+                dataRepoOwner,
+                dataRepoName,
+                branch,
+                facadeOptions,
+            );
         } catch (commitError) {
             // The repository read already answered the size: a caller that
             // gates on it (the data sync's size gate) must not lose it to a

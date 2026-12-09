@@ -59,7 +59,10 @@ jest.mock('@ever-works/agent/config', () => ({
                 // The real getter reads DATA_SYNC_MAX_DATA_REPO_SIZE_MB (default 50 MB, 0 = off).
                 getMaxDataRepoSizeKb: () => {
                     // The real config's parse: a non-number or a negative falls back to 50 MB.
-                    const mb = Number.parseInt(process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB || '50', 10);
+                    const mb = Number.parseInt(
+                        process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB || '50',
+                        10,
+                    );
                     return (Number.isFinite(mb) && mb >= 0 ? mb : 50) * 1024;
                 },
             },
