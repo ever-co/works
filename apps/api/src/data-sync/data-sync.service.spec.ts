@@ -25,8 +25,11 @@ jest.mock('@ever-works/agent/config', () => ({
                 getGenInProgressNoiseWindowMs: () => 900_000,
                 getSkipNoiseWindowMs: () => 3_600_000,
                 // The real getter reads DATA_SYNC_MAX_DATA_REPO_SIZE_MB (default 50 MB, 0 = off).
-                getMaxDataRepoSizeKb: () =>
-                    Number.parseInt(process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB ?? '50', 10) * 1024,
+                getMaxDataRepoSizeKb: () => {
+                    // The real config's parse: a non-number or a negative falls back to 50 MB.
+                    const mb = Number.parseInt(process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB || '50', 10);
+                    return (Number.isFinite(mb) && mb >= 0 ? mb : 50) * 1024;
+                },
             },
         },
     },
@@ -509,6 +512,42 @@ describe('DataSyncService (EW-628)', () => {
                     expect.stringContaining('the data repository is 228 MB, over the 50 MB limit'),
                 );
                 warnSpy.mockRestore();
+            });
+
+            it('latest-commit read failed but the size is known: still skipped:data-repo-too-large', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sizeKb: 233_383,
+                    commitError: new Error('502 Bad Gateway'),
+                });
+
+                await expect(service.runDataSync('work-huge', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'data-repo-too-large',
+                });
+                expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
+                warnSpy.mockRestore();
+            });
+
+            it('latest-commit read failed for a missing git account: rethrown as before, even with the size known', async () => {
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-nocreds'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sizeKb: 10,
+                    commitError: Object.assign(new Error('No connected account found'), {
+                        name: 'NoGitCredentialsError',
+                    }),
+                });
+
+                await expect(service.runDataSync('work-nocreds', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'app-not-installed-and-no-credentials',
+                });
+                expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
             });
 
             it('data repository at the size limit, or of unreported size: rendered as before', async () => {

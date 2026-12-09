@@ -1942,6 +1942,23 @@ describe('MarkdownGeneratorService', () => {
                     name: 'NoGitCredentialsError',
                 });
             });
+
+            it('a failed latest-commit read keeps the size (readDataRepoHead) and still throws (readDataRepoHeadSha)', async () => {
+                const gitFacade = createGitFacadeMock();
+                const boom = new Error('502 Bad Gateway');
+                (gitFacade.getRepository as jest.Mock).mockResolvedValue({
+                    defaultBranch: 'main',
+                    sizeKb: 233_383,
+                });
+                (gitFacade.getLatestCommit as jest.Mock).mockRejectedValue(boom);
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await expect(service.readDataRepoHead(createWork())).resolves.toEqual({
+                    sizeKb: 233_383,
+                    commitError: boom,
+                });
+                await expect(service.readDataRepoHeadSha(createWork())).rejects.toBe(boom);
+            });
         });
 
         // Prod 2026-11-20: managed single-repo Works whose generation never

@@ -667,7 +667,11 @@ export class MarkdownGeneratorService {
      * Work whose HEAD has not moved since `Work.lastSyncedDataRepoSha`.
      */
     async readDataRepoHeadSha(work: Work): Promise<string | undefined> {
-        return (await this.readDataRepoHead(work)).sha;
+        const head = await this.readDataRepoHead(work);
+        if (head.commitError !== undefined) {
+            throw head.commitError;
+        }
+        return head.sha;
     }
 
     /**
@@ -678,7 +682,7 @@ export class MarkdownGeneratorService {
      *
      * Throws what {@link readDataRepoHeadSha} throws.
      */
-    async readDataRepoHead(work: Work): Promise<{ sha?: string; sizeKb?: number }> {
+    async readDataRepoHead(work: Work): Promise<{ sha?: string; sizeKb?: number; commitError?: unknown }> {
         const workOwner = getWorkOwner(work);
         const dataRepoOwner = work.getRepoOwner('data');
         const dataRepoName = work.getDataRepo();
@@ -690,17 +694,18 @@ export class MarkdownGeneratorService {
 
         const repo = await this.gitFacade.getRepository(dataRepoOwner, dataRepoName, facadeOptions);
         const branch = repo?.defaultBranch ?? 'main';
+        const sizeKb = typeof repo?.sizeKb === 'number' ? repo.sizeKb : undefined;
 
-        const commit = await this.gitFacade.getLatestCommit(
-            dataRepoOwner,
-            dataRepoName,
-            branch,
-            facadeOptions,
-        );
-        return {
-            sha: commit?.sha,
-            sizeKb: typeof repo?.sizeKb === 'number' ? repo.sizeKb : undefined,
-        };
+        let commit: Awaited<ReturnType<GitFacadeService['getLatestCommit']>>;
+        try {
+            commit = await this.gitFacade.getLatestCommit(dataRepoOwner, dataRepoName, branch, facadeOptions);
+        } catch (commitError) {
+            // The repository read already answered the size: a caller that
+            // gates on it (the data sync's size gate) must not lose it to a
+            // commit read that failed.
+            return { sizeKb, commitError };
+        }
+        return { sha: commit?.sha, sizeKb };
     }
 
     async removeItemDetail(work: Work, user: User, slug: string, branch?: string) {

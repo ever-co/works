@@ -349,17 +349,30 @@ export class DataSyncService {
      * rethrow it so the caller skips without attempting the render.
      */
     private async readDataRepoHead(work: Work): Promise<{ sha?: string; sizeKb?: number }> {
+        let head: { sha?: string; sizeKb?: number; commitError?: unknown };
         try {
-            return await this.markdownGenerator.readDataRepoHead(work);
+            head = await this.markdownGenerator.readDataRepoHead(work);
         } catch (err) {
-            if (isMissingGitCredentials(err)) {
-                throw err;
-            }
-            this.logger.debug(
-                `Could not read the data-repo HEAD of work=${work.id}; rendering without the pre-check: ${extractErrorMessage(err)}`,
-            );
+            this.headReadFailed(work, err);
             return {};
         }
+        // The repository read answered (its size included) but the latest
+        // commit did not: keep the size, so the size gate still holds.
+        if (head.commitError !== undefined) {
+            this.headReadFailed(work, head.commitError);
+            return { sizeKb: head.sizeKb };
+        }
+        return { sha: head.sha, sizeKb: head.sizeKb };
+    }
+
+    /** Rethrows a missing git account; any other failure is only logged. */
+    private headReadFailed(work: Work, err: unknown): void {
+        if (isMissingGitCredentials(err)) {
+            throw err;
+        }
+        this.logger.debug(
+            `Could not read the data-repo HEAD of work=${work.id}; rendering without the pre-check: ${extractErrorMessage(err)}`,
+        );
     }
 
     /** Never throws: a listener's failure must not fail the sync. */
