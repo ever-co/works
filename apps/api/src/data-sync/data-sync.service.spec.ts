@@ -632,22 +632,20 @@ describe('DataSyncService (EW-628)', () => {
                 });
             });
 
-            it('a successful render forgets a size remembered from an earlier skip', async () => {
+            it('a read under the limit forgets a size remembered from an earlier skip, even when the render then fails', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
                 cacheManager.get.mockResolvedValue(null);
                 workRepository.findById.mockResolvedValue(generatedWork('work-shrunk'));
                 markdownGenerator.readDataRepoHead.mockResolvedValue({
                     sha: 'sha-new',
                     sizeKb: 2_048,
                 });
-                markdownGenerator.syncFromDataRepo.mockResolvedValue({
-                    beforeSha: undefined,
-                    afterSha: 'sha-new',
-                    filesChanged: 1,
-                    durationMs: 5,
-                });
+                markdownGenerator.syncFromDataRepo.mockRejectedValue(new Error('clone failed'));
 
                 await expect(service.runDataSync('work-shrunk', 'poll')).resolves.toMatchObject({
-                    status: 'success',
+                    status: 'failed',
                 });
                 expect(cacheManager.del).toHaveBeenCalledWith('data-sync:too-large:work-shrunk');
                 expect(cacheManager.set).not.toHaveBeenCalledWith(
@@ -655,6 +653,7 @@ describe('DataSyncService (EW-628)', () => {
                     expect.anything(),
                     expect.anything(),
                 );
+                warnSpy.mockRestore();
             });
 
             it('latest-commit read failed for a missing git account: rethrown as before, even with the size known', async () => {

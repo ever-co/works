@@ -310,9 +310,6 @@ export class DataSyncService {
             // Clear the gen-in-progress noise window so the next blocked
             // generation run can emit again immediately.
             await this.cache.del(`data-sync:gen-in-progress-noise:${workId}`);
-            // The clone went through, so the repository is no longer over the
-            // limit: forget any size remembered from an earlier skip.
-            await this.cache.del(oversizedKey(workId));
 
             await this.emitSuccess(workId, source, successStats);
             return { status: 'success', stats: successStats };
@@ -394,7 +391,8 @@ export class DataSyncService {
      * does not report the size (its API failed), the remembered size decides:
      * the sync fails closed for a Work last seen over the limit, so an outage of
      * the provider's API cannot let a poll clone it and run the pod out of
-     * memory. A Work never seen over the limit still fails open, as before.
+     * memory. A Work never seen over the limit still fails open, as before, and
+     * the first read under the limit forgets the remembered size.
      */
     private async oversizedDataRepo(
         workId: string,
@@ -411,6 +409,9 @@ export class DataSyncService {
                 : undefined;
         }
         if (sizeKb <= maxSizeKb) {
+            // Reached only past the poll's `no-changes` skip, so this costs one
+            // delete per sync attempt, not one per poll.
+            await this.cache.del(oversizedKey(workId));
             return undefined;
         }
         await this.cache.set(oversizedKey(workId), String(sizeKb), OVERSIZED_MEMORY_MS);
