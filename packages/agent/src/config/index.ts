@@ -1216,6 +1216,19 @@ export const config = {
             getGenInProgressNoiseWindowMs() {
                 return parseInt(process.env.DATA_SYNC_GEN_IN_PROGRESS_NOISE_WINDOW_MS || '900000');
             },
+            /**
+             * The largest data repository a sync clones, in KiB of the git
+             * provider's reported size (`DATA_SYNC_MAX_DATA_REPO_SIZE_MB`, default
+             * 50 MB; `0` turns the gate off). The render clones the data repository
+             * inside the API process (isomorphic-git), so a repository far bigger
+             * than any data repository (prod 2026-12-09: a Work whose data
+             * repository is the 228 MB Works monorepo) OOMKilled the pod on every
+             * poll. The biggest real data repository was 14 MB then.
+             */
+            getMaxDataRepoSizeKb() {
+                const mb = Number.parseInt(process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB || '50', 10);
+                return (Number.isFinite(mb) && mb >= 0 ? mb : 50) * 1024;
+            },
         },
     },
 

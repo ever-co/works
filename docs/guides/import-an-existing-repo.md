@@ -200,13 +200,14 @@ When both flags are on, a linked data repository can render into the Work's mark
 
 Every run takes a per-Work lock and passes three gates in order: a retry-backoff gate (short-circuits after a recent failure), a pipeline gate (defers while a full generation run is mid-flight), and the render gate that actually syncs and writes a success row into the activity feed.
 
-| Environment variable              | Default | What it controls                                                      |
-| --------------------------------- | ------- | --------------------------------------------------------------------- |
-| `DATA_SYNC_WEBHOOK_ENABLED`       | `false` | Whether the GitHub App `push` handler marks Works as pending.         |
-| `DATA_SYNC_DISPATCHER_ENABLED`    | `false` | Whether the dispatcher fans out due Works on each tick.               |
-| `DATA_SYNC_DEBOUNCE_MS`           | `30000` | Quiet period after a push before the flush runs.                      |
-| `DATA_SYNC_LOCK_TTL_SECONDS`      | `300`   | Lifetime of the per-Work sync lock.                                   |
-| `DATA_SYNC_RETRY_BACKOFF_SECONDS` | `300`   | How long a failed Work is held back before the dispatcher retries it. |
+| Environment variable              | Default | What it controls                                                                                                                            |
+| --------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATA_SYNC_WEBHOOK_ENABLED`       | `false` | Whether the GitHub App `push` handler marks Works as pending.                                                                               |
+| `DATA_SYNC_DISPATCHER_ENABLED`    | `false` | Whether the dispatcher fans out due Works on each tick.                                                                                     |
+| `DATA_SYNC_DEBOUNCE_MS`           | `30000` | Quiet period after a push before the flush runs.                                                                                            |
+| `DATA_SYNC_LOCK_TTL_SECONDS`      | `300`   | Lifetime of the per-Work sync lock.                                                                                                         |
+| `DATA_SYNC_RETRY_BACKOFF_SECONDS` | `300`   | How long a failed Work is held back before the dispatcher retries it.                                                                       |
+| `DATA_SYNC_MAX_DATA_REPO_SIZE_MB` | `50`    | Largest data repository (the git provider's size) a sync clones; a bigger one is skipped as `data-repo-too-large`. `0` turns the check off. |
 
 ### Force a sync run
 

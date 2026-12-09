@@ -667,6 +667,26 @@ export class MarkdownGeneratorService {
      * Work whose HEAD has not moved since `Work.lastSyncedDataRepoSha`.
      */
     async readDataRepoHeadSha(work: Work): Promise<string | undefined> {
+        const head = await this.readDataRepoHead(work);
+        if (head.commitError !== undefined) {
+            throw head.commitError;
+        }
+        return head.sha;
+    }
+
+    /**
+     * {@link readDataRepoHeadSha} plus the data repository's size as the git
+     * provider reports it (KiB; `undefined` when the provider does not report
+     * one), from the same two API calls. The data-sync poller checks the size
+     * before it clones: the clone runs inside the API process.
+     *
+     * Throws when the repository read fails. When only the latest-commit read
+     * fails, answers the size with that failure as `commitError` (and no
+     * `sha`), so the size gate still holds; {@link readDataRepoHeadSha} throws it.
+     */
+    async readDataRepoHead(
+        work: Work,
+    ): Promise<{ sha?: string; sizeKb?: number; commitError?: unknown }> {
         const workOwner = getWorkOwner(work);
         const dataRepoOwner = work.getRepoOwner('data');
         const dataRepoName = work.getDataRepo();
@@ -678,14 +698,23 @@ export class MarkdownGeneratorService {
 
         const repo = await this.gitFacade.getRepository(dataRepoOwner, dataRepoName, facadeOptions);
         const branch = repo?.defaultBranch ?? 'main';
+        const sizeKb = typeof repo?.sizeKb === 'number' ? repo.sizeKb : undefined;
 
-        const commit = await this.gitFacade.getLatestCommit(
-            dataRepoOwner,
-            dataRepoName,
-            branch,
-            facadeOptions,
-        );
-        return commit?.sha;
+        let commit: Awaited<ReturnType<GitFacadeService['getLatestCommit']>>;
+        try {
+            commit = await this.gitFacade.getLatestCommit(
+                dataRepoOwner,
+                dataRepoName,
+                branch,
+                facadeOptions,
+            );
+        } catch (commitError) {
+            // The repository read already answered the size: a caller that
+            // gates on it (the data sync's size gate) must not lose it to a
+            // commit read that failed.
+            return { sizeKb, commitError };
+        }
+        return { sha: commit?.sha, sizeKb };
     }
 
     async removeItemDetail(work: Work, user: User, slug: string, branch?: string) {
