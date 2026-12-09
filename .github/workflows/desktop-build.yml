@@ -156,9 +156,39 @@ jobs:
       # The repo does not allow-list `electron` in `onlyBuiltDependencies`, so
       # its postinstall never runs and the platform binary is not downloaded.
       # electron-builder needs it to package. Idempotent.
+      #
+      # Electron 45's installer extracts the zip with a native binding
+      # (`@electron-internal/extract-zip`). On the in-cluster Linux build nodes
+      # (Xeon E5 v2: AVX, no AVX2/BMI2/FMA) that binding dies with SIGILL,
+      # exit 132 (main 00a5eece, twice, on k8s-build1 and k8s-build3), after the
+      # download itself has finished. Then the cached zip is extracted with
+      # `unzip` instead, and `path.txt` is written the way install.js writes it.
       - name: Download the Electron binary
         working-directory: apps/desktop
-        run: node node_modules/electron/install.js
+        shell: bash
+        run: |
+          status=0
+          node node_modules/electron/install.js || status=$?
+          [ "$status" -eq 0 ] && exit 0
+          if [ "$status" -ne 132 ] || [ "$RUNNER_OS" != "Linux" ]; then exit "$status"; fi
+          echo "::warning::Electron's native zip extractor stopped with SIGILL (exit 132) on this CPU; extracting with unzip"
+          zip=$(node -e "
+            const electronPkg = require.resolve('electron/package.json');
+            const { downloadArtifact } = require(require.resolve('@electron/get', { paths: [electronPkg] }));
+            downloadArtifact({
+              version: require(electronPkg).version,
+              artifactName: 'electron',
+              platform: 'linux',
+              arch: process.arch,
+              checksums: require('electron/checksums.json'),
+            }).then((p) => console.log(p), (e) => { console.error(e); process.exit(1); });
+          ")
+          dir=$(node -p "require('path').dirname(require.resolve('electron/package.json'))")
+          rm -rf "$dir/dist"
+          unzip -q "$zip" -d "$dir/dist"
+          if [ -f "$dir/dist/electron.d.ts" ]; then mv "$dir/dist/electron.d.ts" "$dir/electron.d.ts"; fi
+          printf 'electron' > "$dir/path.txt"
+          ls -la "$dir/dist/electron"
 
       - name: Build the desktop shell
         run: pnpm --filter ever-works-desktop build

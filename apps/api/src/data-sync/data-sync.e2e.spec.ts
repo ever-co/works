@@ -14,7 +14,7 @@
  *   - `MarkdownGeneratorService.syncFromDataRepo` — configurable per
  *     test (throws on data-repo-unreachable; returns stub stats on
  *     happy path).
- *   - `MarkdownGeneratorService.readDataRepoHeadSha` — the data-repo
+ *   - `MarkdownGeneratorService.readDataRepoHead` — the data-repo
  *     HEAD the poll pre-check compares (`sha-after` unless a test moves it).
  *   - `ActivityLogService.log` — captures emitted rows.
  *   - `CACHE_MANAGER` — in-memory Map<string, string> with no TTL
@@ -56,6 +56,15 @@ jest.mock('@ever-works/agent/config', () => ({
                 getRetryBackoffSeconds: () => 300,
                 getGenInProgressNoiseWindowMs: () => 900_000,
                 getSkipNoiseWindowMs: () => 3_600_000,
+                // The real getter reads DATA_SYNC_MAX_DATA_REPO_SIZE_MB (default 50 MB, 0 = off).
+                getMaxDataRepoSizeKb: () => {
+                    // The real config's parse: a non-number or a negative falls back to 50 MB.
+                    const mb = Number.parseInt(
+                        process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB || '50',
+                        10,
+                    );
+                    return (Number.isFinite(mb) && mb >= 0 ? mb : 50) * 1024;
+                },
             },
         },
     },
@@ -83,7 +92,7 @@ describe('EW-628 data-sync e2e — orchestration across G3 + G7 + controller', (
     let workStore: Map<string, any>;
     let cache: Map<string, string>;
     let activityRows: any[];
-    let markdownGenerator: { syncFromDataRepo: jest.Mock; readDataRepoHeadSha: jest.Mock };
+    let markdownGenerator: { syncFromDataRepo: jest.Mock; readDataRepoHead: jest.Mock };
     let lockResultOverride: 'acquired' | 'contended' | null;
 
     beforeEach(async () => {
@@ -99,7 +108,7 @@ describe('EW-628 data-sync e2e — orchestration across G3 + G7 + controller', (
                 filesChanged: 2,
                 durationMs: 12,
             }),
-            readDataRepoHeadSha: jest.fn().mockResolvedValue('sha-after'),
+            readDataRepoHead: jest.fn().mockResolvedValue({ sha: 'sha-after' }),
         };
 
         const workRepository = {
@@ -299,7 +308,7 @@ describe('EW-628 data-sync e2e — orchestration across G3 + G7 + controller', (
             expect(cache.has('data-sync:retry-after:w-steady')).toBe(false);
 
             // Poll 4: a commit landed → render again, against the new HEAD.
-            markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-next');
+            markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-next' });
             markdownGenerator.syncFromDataRepo.mockResolvedValueOnce({
                 beforeSha: 'sha-after',
                 afterSha: 'sha-next',
