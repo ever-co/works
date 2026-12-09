@@ -267,12 +267,14 @@ export class DataSyncService {
             // its every new commit would otherwise ask for a site rebuild.
             const oversized = await this.oversizedDataRepo(work.id, head.sizeKb);
             if (oversized) {
-                this.logger.warn(
+                return this.skipUntilNextPoll(
+                    work.id,
+                    source,
+                    'data-repo-too-large',
                     `Data sync skipped for work=${workId} (source=${source}): the data repository is ` +
                         `${Math.ceil(oversized.sizeKb / 1024)} MB${oversized.remembered ? ' (last size seen; the provider did not report it now)' : ''}, ` +
                         `over the ${Math.floor(oversized.maxSizeKb / 1024)} MB limit (DATA_SYNC_MAX_DATA_REPO_SIZE_MB); not cloned`,
                 );
-                return this.skipUntilNextPoll(work.id, source, 'data-repo-too-large');
             }
 
             // The data moved since the last sync (a data pull request merged, the
@@ -317,16 +319,14 @@ export class DataSyncService {
             if (isMissingGitCredentials(err)) {
                 // The owner has no connected account for the Work's git
                 // provider (and the platform has no token to use instead), so
-                // the sync cannot run until they connect one. Logged, and one
-                // skip row per noise window rather than a failure row on
+                // the sync cannot run until they connect one. One warning and
+                // one skip row per noise window rather than a failure row on
                 // every poll.
-                this.logger.warn(
-                    `Data sync skipped for work=${workId} (source=${source}): ${extractErrorMessage(err)}`,
-                );
                 return this.skipUntilNextPoll(
                     workId,
                     source,
                     'app-not-installed-and-no-credentials',
+                    `Data sync skipped for work=${workId} (source=${source}): ${extractErrorMessage(err)}`,
                 );
             }
 
@@ -449,11 +449,17 @@ export class DataSyncService {
      * dispatcher path picks the Work up again before its next regular poll,
      * and write at most one skip row per `skipNoiseWindowMs` (1 h by default)
      * instead of a row every poll.
+     *
+     * `warning`, when given, goes with the skip row: logged as a warning when
+     * the row is written and at debug level in between, so a Work stuck on the
+     * same skip (an oversized data repository, a missing git account) logs one
+     * warning per window, not one per poll.
      */
     private async skipUntilNextPoll(
         workId: string,
         source: SyncSource,
         reason: SyncReason,
+        warning?: string,
     ): Promise<DataSyncOutcome> {
         // Never throws (runGates' contract): a bookkeeping failure costs at
         // most an extra skip row or an earlier retry.
@@ -473,6 +479,9 @@ export class DataSyncService {
         const noiseKey = `data-sync:skip-noise:${reason}:${workId}`;
         try {
             if (await this.cache.get<string>(noiseKey)) {
+                if (warning) {
+                    this.logger.debug(warning);
+                }
                 return { status: 'skipped', reason };
             }
             await this.cache.set(
@@ -484,6 +493,9 @@ export class DataSyncService {
             this.logger.warn(
                 `Skip-noise window unavailable for work=${workId} (${reason}): ${(err as Error)?.message ?? err}`,
             );
+        }
+        if (warning) {
+            this.logger.warn(warning);
         }
         await this.emitSkipped(workId, source, reason);
         return { status: 'skipped', reason };
