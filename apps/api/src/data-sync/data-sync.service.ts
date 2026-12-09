@@ -234,7 +234,8 @@ export class DataSyncService {
         // `relations: ['user']` in `WorkRepository.findById`).
         const startedAt = Date.now();
         try {
-            const headSha = await this.readDataRepoHead(work);
+            const head = await this.readDataRepoHead(work);
+            const headSha = head.sha;
             // The data moved since the last sync (a data pull request merged, the
             // member committed, a generation pushed): announce it whatever the
             // markdown render below does, so a site that builds from the data
@@ -248,6 +249,22 @@ export class DataSyncService {
             // how a user forces a re-render without a data change.
             if (source === 'poll' && headSha && headSha === work.lastSyncedDataRepoSha) {
                 return this.skipUntilNextPoll(work.id, source, 'no-changes');
+            }
+
+            // The render clones the data repository inside this process, so a
+            // repository far bigger than any data repository (prod 2026-12-09:
+            // the 228 MB Works monorepo recorded as a Work's data repository)
+            // runs the pod out of memory on every attempt. Skip it before the
+            // clone, whatever the source; it stays skipped until the repository
+            // shrinks or `DATA_SYNC_MAX_DATA_REPO_SIZE_MB` is raised.
+            const maxSizeKb = config.subscriptions.dataSync.getMaxDataRepoSizeKb();
+            if (maxSizeKb > 0 && head.sizeKb !== undefined && head.sizeKb > maxSizeKb) {
+                this.logger.warn(
+                    `Data sync skipped for work=${workId} (source=${source}): the data repository is ` +
+                        `${Math.ceil(head.sizeKb / 1024)} MB, over the ${Math.floor(maxSizeKb / 1024)} MB ` +
+                        'limit (DATA_SYNC_MAX_DATA_REPO_SIZE_MB); not cloned',
+                );
+                return this.skipUntilNextPoll(work.id, source, 'data-repo-too-large');
             }
 
             const stats = await this.markdownGenerator.syncFromDataRepo(work, work.user, {
@@ -331,9 +348,9 @@ export class DataSyncService {
      * exception is a missing git account, which the render would hit too:
      * rethrow it so the caller skips without attempting the render.
      */
-    private async readDataRepoHead(work: Work): Promise<string | undefined> {
+    private async readDataRepoHead(work: Work): Promise<{ sha?: string; sizeKb?: number }> {
         try {
-            return await this.markdownGenerator.readDataRepoHeadSha(work);
+            return await this.markdownGenerator.readDataRepoHead(work);
         } catch (err) {
             if (isMissingGitCredentials(err)) {
                 throw err;
@@ -341,7 +358,7 @@ export class DataSyncService {
             this.logger.debug(
                 `Could not read the data-repo HEAD of work=${work.id}; rendering without the pre-check: ${extractErrorMessage(err)}`,
             );
-            return undefined;
+            return {};
         }
     }
 

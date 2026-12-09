@@ -667,6 +667,18 @@ export class MarkdownGeneratorService {
      * Work whose HEAD has not moved since `Work.lastSyncedDataRepoSha`.
      */
     async readDataRepoHeadSha(work: Work): Promise<string | undefined> {
+        return (await this.readDataRepoHead(work)).sha;
+    }
+
+    /**
+     * {@link readDataRepoHeadSha} plus the data repository's size as the git
+     * provider reports it (KiB; `undefined` when the provider does not report
+     * one), from the same two API calls. The data-sync poller checks the size
+     * before it clones: the clone runs inside the API process.
+     *
+     * Throws what {@link readDataRepoHeadSha} throws.
+     */
+    async readDataRepoHead(work: Work): Promise<{ sha?: string; sizeKb?: number }> {
         const workOwner = getWorkOwner(work);
         const dataRepoOwner = work.getRepoOwner('data');
         const dataRepoName = work.getDataRepo();
@@ -685,7 +697,10 @@ export class MarkdownGeneratorService {
             branch,
             facadeOptions,
         );
-        return commit?.sha;
+        return {
+            sha: commit?.sha,
+            sizeKb: typeof repo?.sizeKb === 'number' ? repo.sizeKb : undefined,
+        };
     }
 
     async removeItemDetail(work: Work, user: User, slug: string, branch?: string) {

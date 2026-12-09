@@ -1907,6 +1907,29 @@ describe('MarkdownGeneratorService', () => {
                 );
             });
 
+            it('readDataRepoHead answers the HEAD and the provider-reported size from the same reads', async () => {
+                const gitFacade = createGitFacadeMock();
+                (gitFacade.getRepository as jest.Mock).mockResolvedValue({
+                    defaultBranch: 'main',
+                    sizeKb: 233_383,
+                });
+                (gitFacade.getLatestCommit as jest.Mock).mockResolvedValue({ sha: 'sha-head' });
+                const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+                await expect(service.readDataRepoHead(createWork())).resolves.toEqual({
+                    sha: 'sha-head',
+                    sizeKb: 233_383,
+                });
+                expect(gitFacade.getRepository).toHaveBeenCalledTimes(1);
+                expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+
+                (gitFacade.getRepository as jest.Mock).mockResolvedValue({ defaultBranch: 'main' });
+                await expect(service.readDataRepoHead(createWork())).resolves.toEqual({
+                    sha: 'sha-head',
+                    sizeKb: undefined,
+                });
+            });
+
             it('propagates provider errors (the caller decides whether they matter)', async () => {
                 const gitFacade = createGitFacadeMock();
                 const noCredentials = Object.assign(new Error('No connected account found'), {
