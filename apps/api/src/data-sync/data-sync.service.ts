@@ -32,6 +32,18 @@ import type {
 import { DataRepositoryChangedEvent } from './data-repository-changed.event';
 
 /**
+ * How long a data repository's size over the clone limit is remembered for a
+ * poll on which the git provider does not report the size. Every poll that
+ * reads the size over the limit again renews it.
+ */
+const OVERSIZED_MEMORY_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** Cache key of the remembered size, in KiB, of a data repository over the limit. */
+function oversizedKey(workId: string): string {
+    return `data-sync:too-large:${workId}`;
+}
+
+/**
  * Owns the per-Work sync run lifecycle for EW-628 (data-repo instant-sync).
  *
  * Spec: `docs/specs/features/data-repo-instant-sync/spec.md` §5.4 and §5.5.
@@ -52,7 +64,8 @@ import { DataRepositoryChangedEvent } from './data-repository-changed.event';
  *        long generation run does not drown the activity feed.
  *     3. Render gate — reads the data-repo HEAD; on a poll whose HEAD
  *        equals `lastSyncedDataRepoSha` it skips with `no-changes` (one
- *        row per `skipNoiseWindowMs`). Otherwise calls
+ *        row per `skipNoiseWindowMs`), and skips a data repository over the
+ *        clone size limit with `data-repo-too-large`. Otherwise calls
  *        {@link MarkdownGeneratorService.syncFromDataRepo} (Phase 2 entry),
  *        then UPDATEs `lastSyncedDataRepoSha`, clears
  *        `pendingSyncRequestedAt`, stamps `lastPolledAt`, and writes a
@@ -236,13 +249,6 @@ export class DataSyncService {
         try {
             const head = await this.readDataRepoHead(work);
             const headSha = head.sha;
-            // The data moved since the last sync (a data pull request merged, the
-            // member committed, a generation pushed): announce it whatever the
-            // markdown render below does, so a site that builds from the data
-            // repository can be rebuilt.
-            if (headSha && headSha !== work.lastSyncedDataRepoSha) {
-                this.announceDataRepositoryChanged(work.id, headSha);
-            }
             // A poll whose data-repo HEAD has not moved since the last sync
             // has nothing to render (spec §5.2): skip the clone, render and
             // push. Manual and webhook syncs always render — a manual sync is
@@ -256,15 +262,25 @@ export class DataSyncService {
             // the 228 MB Works monorepo recorded as a Work's data repository)
             // runs the pod out of memory on every attempt. Skip it before the
             // clone, whatever the source; it stays skipped until the repository
-            // shrinks or `DATA_SYNC_MAX_DATA_REPO_SIZE_MB` is raised.
-            const maxSizeKb = config.subscriptions.dataSync.getMaxDataRepoSizeKb();
-            if (maxSizeKb > 0 && head.sizeKb !== undefined && head.sizeKb > maxSizeKb) {
+            // shrinks or `DATA_SYNC_MAX_DATA_REPO_SIZE_MB` is raised. It is not
+            // announced either: such a Work is out of service until then, and
+            // its every new commit would otherwise ask for a site rebuild.
+            const oversized = await this.oversizedDataRepo(work.id, head.sizeKb);
+            if (oversized) {
                 this.logger.warn(
                     `Data sync skipped for work=${workId} (source=${source}): the data repository is ` +
-                        `${Math.ceil(head.sizeKb / 1024)} MB, over the ${Math.floor(maxSizeKb / 1024)} MB ` +
-                        'limit (DATA_SYNC_MAX_DATA_REPO_SIZE_MB); not cloned',
+                        `${Math.ceil(oversized.sizeKb / 1024)} MB${oversized.remembered ? ' (last size seen; the provider did not report it now)' : ''}, ` +
+                        `over the ${Math.floor(oversized.maxSizeKb / 1024)} MB limit (DATA_SYNC_MAX_DATA_REPO_SIZE_MB); not cloned`,
                 );
                 return this.skipUntilNextPoll(work.id, source, 'data-repo-too-large');
+            }
+
+            // The data moved since the last sync (a data pull request merged, the
+            // member committed, a generation pushed): announce it whatever the
+            // markdown render below does, so a site that builds from the data
+            // repository can be rebuilt.
+            if (headSha && headSha !== work.lastSyncedDataRepoSha) {
+                this.announceDataRepositoryChanged(work.id, headSha);
             }
 
             const stats = await this.markdownGenerator.syncFromDataRepo(work, work.user, {
@@ -363,6 +379,43 @@ export class DataSyncService {
             return { sizeKb: head.sizeKb };
         }
         return { sha: head.sha, sizeKb: head.sizeKb };
+    }
+
+    /**
+     * The data repository's size when it is over the clone limit
+     * (`DATA_SYNC_MAX_DATA_REPO_SIZE_MB`; `0` turns the gate off), else
+     * `undefined`.
+     *
+     * A size over the limit is remembered on `data-sync:too-large:<workId>`
+     * (shared by every pod, {@link OVERSIZED_MEMORY_MS}). When the provider
+     * does not report the size (its API failed), the remembered size decides:
+     * the sync fails closed for a Work last seen over the limit, so an outage of
+     * the provider's API cannot let a poll clone it and run the pod out of
+     * memory. A Work never seen over the limit still fails open, as before, and
+     * the first read under the limit forgets the remembered size.
+     */
+    private async oversizedDataRepo(
+        workId: string,
+        sizeKb: number | undefined,
+    ): Promise<{ sizeKb: number; maxSizeKb: number; remembered: boolean } | undefined> {
+        const maxSizeKb = config.subscriptions.dataSync.getMaxDataRepoSizeKb();
+        if (maxSizeKb <= 0) {
+            return undefined;
+        }
+        if (sizeKb === undefined) {
+            const remembered = Number(await this.cache.get<string>(oversizedKey(workId)));
+            return remembered > maxSizeKb
+                ? { sizeKb: remembered, maxSizeKb, remembered: true }
+                : undefined;
+        }
+        if (sizeKb <= maxSizeKb) {
+            // Reached only past the poll's `no-changes` skip, so this costs one
+            // delete per sync attempt, not one per poll.
+            await this.cache.del(oversizedKey(workId));
+            return undefined;
+        }
+        await this.cache.set(oversizedKey(workId), String(sizeKb), OVERSIZED_MEMORY_MS);
+        return { sizeKb, maxSizeKb, remembered: false };
     }
 
     /** Rethrows a missing git account; any other failure is only logged. */

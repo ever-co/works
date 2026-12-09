@@ -37,10 +37,18 @@ interface PgBossCtor {
 	new (opts: Record<string, unknown>): PgBossInstance;
 }
 
-/** Lazy import — only loaded when the gate is open. */
+/**
+ * Lazy import — only loaded when the gate is open. pg-boss 11+ is ESM and
+ * exports the class by name (`import { PgBoss } from 'pg-boss'`); 10 and
+ * older exported it as the default.
+ */
 async function loadRealPgBoss(): Promise<PgBossCtor> {
-	const mod = (await import('pg-boss')) as unknown as { default: PgBossCtor };
-	return mod.default;
+	const mod = (await import('pg-boss')) as unknown as { PgBoss?: PgBossCtor; default?: PgBossCtor };
+	const PgBoss = mod.PgBoss ?? mod.default;
+	if (typeof PgBoss !== 'function') {
+		throw new Error('pg-boss exports no PgBoss class (neither `PgBoss` nor a default export)');
+	}
+	return PgBoss;
 }
 
 /** Best-effort cleanup of the per-test schema so CI Postgres stays tidy. */
