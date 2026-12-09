@@ -38,7 +38,9 @@ export type SyncSource = SyncEventSource;
  * Why a sync attempt was skipped (logged on the `data-sync.skipped`
  * activity row). The three gate ids in `runDataSync` map to the first
  * three values here. The render gate emits `data-repo-empty` (the data
- * repository has no `data/` directory yet) and
+ * repository has no `data/` directory yet), `data-repo-too-large` (the
+ * provider reports the data repository bigger than
+ * `DATA_SYNC_MAX_DATA_REPO_SIZE_MB`, so it is not cloned) and
  * `app-not-installed-and-no-credentials` (the owner has no connected account
  * for the git provider), and on a poll `no-changes` (the data-repo HEAD equals
  * `Work.lastSyncedDataRepoSha`), each at most once per skip-noise window.

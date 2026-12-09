@@ -107,6 +107,7 @@ const SKIP_REASONS = [
     'no-changes',
     'app-not-installed-and-no-credentials',
     'data-repo-empty',
+    'data-repo-too-large',
 ] as const;
 
 interface DataSyncOutcome {
