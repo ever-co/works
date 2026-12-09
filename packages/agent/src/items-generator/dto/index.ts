@@ -7,6 +7,7 @@ export * from './remove-item.dto';
 export * from './remove-item-response.dto';
 export * from './check-item-health.dto';
 export * from './check-item-health-response.dto';
+export * from './fill-item-relations.dto';
 export * from './extract-item-details.dto';
 export * from './extract-item-details-response.dto';
 export * from './update-item.dto';

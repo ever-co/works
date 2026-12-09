@@ -11,6 +11,12 @@ import {
 import { DeleteWorkDto } from './delete-items-generator.dto';
 import { DeployWebsiteDto } from './deploy-website.dto';
 import { ExtractItemDetailsDto } from './extract-item-details.dto';
+import {
+    FillItemRelationsDto,
+    MAX_FILL_ITEM_LIMIT,
+    MAX_FILL_ITEM_SLUGS,
+    toRelationsFillSelection,
+} from './fill-item-relations.dto';
 import { RemoveItemDto } from './remove-item.dto';
 import { SubmitItemDto } from './submit-item.dto';
 import { UpdateItemDto } from './update-item.dto';
@@ -80,6 +86,54 @@ describe('items-generator/dto', () => {
         it('rejects a non-string item_slug', async () => {
             const { errors } = await validateDto(CheckItemHealthDto, { item_slug: 42 });
             expect(constraintNames(errors)).toContain('isString');
+        });
+    });
+
+    // ───────────────────────────────────────────────────────────────────
+    describe('FillItemRelationsDto', () => {
+        it('accepts an empty body: every item, missing mode', async () => {
+            const { instance, errors } = await validateDto(FillItemRelationsDto, {});
+            expect(errors).toEqual([]);
+            expect(toRelationsFillSelection(instance)).toEqual({
+                itemSlugs: undefined,
+                mode: 'missing',
+                limit: undefined,
+            });
+        });
+
+        it('accepts item slugs, a mode and a limit', async () => {
+            const plain = { item_slugs: ['flowpilot', 'task_loom-2'], mode: 'all', limit: 25 };
+            const { instance, errors } = await validateDto(FillItemRelationsDto, plain);
+            expect(errors).toEqual([]);
+            expect(toRelationsFillSelection(instance)).toEqual({
+                itemSlugs: ['flowpilot', 'task_loom-2'],
+                mode: 'all',
+                limit: 25,
+            });
+        });
+
+        it('rejects a slug that could name a path', async () => {
+            const { errors } = await validateDto(FillItemRelationsDto, {
+                item_slugs: ['../flowpilot'],
+            });
+            expect(constraintNames(errors)).toContain('matches');
+        });
+
+        it('rejects more slugs than one request may name', async () => {
+            const { errors } = await validateDto(FillItemRelationsDto, {
+                item_slugs: Array.from({ length: MAX_FILL_ITEM_SLUGS + 1 }, (_, i) => `tool-${i}`),
+            });
+            expect(constraintNames(errors)).toContain('arrayMaxSize');
+        });
+
+        it('rejects an unknown mode', async () => {
+            const { errors } = await validateDto(FillItemRelationsDto, { mode: 'everything' });
+            expect(constraintNames(errors)).toContain('isIn');
+        });
+
+        it.each([0, MAX_FILL_ITEM_LIMIT + 1, 2.5])('rejects a limit of %p', async (limit) => {
+            const { errors } = await validateDto(FillItemRelationsDto, { limit });
+            expect(constraintNames(errors).length).toBeGreaterThan(0);
         });
     });
 
@@ -743,6 +797,7 @@ describe('items-generator/dto', () => {
                 'WebsiteRepositoryCreationMethod',
                 'DeleteWorkDto',
                 'ExtractItemDetailsDto',
+                'FillItemRelationsDto',
                 'RemoveItemDto',
                 'SubmitItemDto',
                 'UpdateItemDto',
