@@ -373,7 +373,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Install pnpm
-        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v3
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
           version: 10.33.3
 
@@ -426,7 +426,7 @@ jobs:
       - name: Platform side — the DTOs still accept what a deployed node sends
         env:
           NODE_OPTIONS: --max-old-space-size=8192
-        run: pnpm --filter ever-works-api exec jest --maxWorkers=3 --testPathPattern="fleet/__tests__/node-contract"
+        run: pnpm --filter ever-works-api exec jest --maxWorkers=3 --testPathPatterns="fleet/__tests__/node-contract"
 
       # `apps/node` is the ONE exception to the note above. Its vitest resolves
       # `@ever-works/contracts` through the package ENTRY, not through source,

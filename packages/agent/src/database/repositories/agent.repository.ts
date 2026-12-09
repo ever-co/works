@@ -1004,4 +1004,39 @@ export class AgentRepository {
             where: { userId, status: Not(AgentStatus.ARCHIVED) },
         });
     }
+
+    /**
+     * Public statistics (`GET /api/public/stats`) — Agents that exist, as ONE
+     * aggregate row: the whole installation (every Organization and every
+     * personal Agent) and, when `ownOrganizationIds` is not empty, those
+     * Organizations only (`own` is `null` otherwise).
+     *
+     * "Exists" is the same rule as the seat counts above: every status but
+     * `archived`, which is this table's soft delete. Counts only. One scan of
+     * `agents` (nearly every row matches, so no index would help); the caller
+     * caches it.
+     */
+    async countExistingForPublicStats(
+        ownOrganizationIds: readonly string[] = [],
+    ): Promise<{ all: number; own: number | null }> {
+        const own = [...new Set(ownOrganizationIds)];
+        const qb = this.repository
+            .createQueryBuilder('agent')
+            .select('COUNT(*)', 'agents')
+            .where('agent.status != :archived', { archived: AgentStatus.ARCHIVED });
+        if (own.length > 0) {
+            qb.addSelect(
+                `SUM(CASE WHEN agent.organizationId IN (:...ownOrganizationIds) THEN 1 ELSE 0 END)`,
+                'ownAgents',
+            ).setParameter('ownOrganizationIds', own);
+        }
+        const raw = await qb.getRawOne<Record<string, string | number | null>>();
+        const count = (value: unknown) => {
+            const n = Number(value ?? 0);
+            return Number.isFinite(n) && n > 0
+                ? Math.min(Math.trunc(n), Number.MAX_SAFE_INTEGER)
+                : 0;
+        };
+        return { all: count(raw?.agents), own: own.length > 0 ? count(raw?.ownAgents) : null };
+    }
 }

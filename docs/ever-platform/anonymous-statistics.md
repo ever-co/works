@@ -96,7 +96,7 @@ One JSON document per day, schema `ever.stats.v1`, at most 16 KiB, integers only
 
 Every installation sends the same fields whatever its size — a one-person installation included. The keys of the nested maps (`works_by_kind`, `deployments_by_provider`) come from closed lists: a kind or a deployment provider the list does not name (a custom provider plugin, say) is counted under `other`, never under its own name.
 
-The schema is published in the open-source [`ever-connect-sdk`](https://github.com/ever-co/ever-connect-sdk) repository and on npm as [`@ever-co/connect-contracts`](https://www.npmjs.com/package/@ever-co/connect-contracts) (`schemas/ever.stats.v1.json`, SHA-256 `0cd746f7dec75117a6b812b7a832f9ceca4c97a6ecf65d22d6967a6475efc6e5`). Ever Works depends on that package and on [`@ever-co/connect-sdk`](https://www.npmjs.com/package/@ever-co/connect-sdk) (the checks every report passes before it is signed, and the signing itself) at one exact version, and a test fails if the installed schema differs from that hash. The schema closes every object (`additionalProperties: false`), so no unknown field can be added by accident, and Ever Platform refuses anything off-schema.
+The schema is published in the open-source [`ever-connect-sdk`](https://github.com/ever-co/connect-sdk) repository and on npm as [`@ever-co/connect-contracts`](https://www.npmjs.com/package/@ever-co/connect-contracts) (`schemas/ever.stats.v1.json`, SHA-256 `0cd746f7dec75117a6b812b7a832f9ceca4c97a6ecf65d22d6967a6475efc6e5`). Ever Works depends on that package and on [`@ever-co/connect-sdk`](https://www.npmjs.com/package/@ever-co/connect-sdk) (the checks every report passes before it is signed, and the signing itself) at one exact version, and a test fails if the installed schema differs from that hash. The schema closes every object (`additionalProperties: false`), so no unknown field can be added by accident, and Ever Platform refuses anything off-schema.
 
 ### 1.1 What is never included
 
@@ -140,7 +140,7 @@ People and organization admins inside an installation cannot change it: it is a 
 
 Statistics are off unless `EVER_STATS_ENABLED=true`. To switch them on, set `EVER_STATS_ENABLED=true` and restart the API: the module is loaded, the **Ever Platform** settings tab appears, and the first report is sent about a day later (§2).
 
-Unset (the default), empty, `false` or any other value, and the module is not loaded at all: no route, no timer, no request; every `/api/instance-stats/*` route answers 404, and the **Ever Platform** settings tab is not shown. To switch statistics off again, remove the setting or set `EVER_STATS_ENABLED=false` and restart the API.
+Unset (the default), empty, `false` or any other value, and the module is not loaded at all: no route, no timer, no request; every `/api/instance-stats/*` route answers 404, and **Settings → Ever Platform** has no statistics section (the tab itself is shown only to a person it has another section for, such as the [Licence section](./licence-and-members.md) for the owners and administrators of a self-hosted installation). To switch statistics off again, remove the setting or set `EVER_STATS_ENABLED=false` and restart the API.
 
 Set it where the API reads its settings: in `.env.compose` with the Docker Compose files (a `.env` next to them only fills in placeholders of the compose file and never reaches the containers), in `apps/api/.env` when you run the API from source, or in the container or pod environment. A value already in the environment wins over the `.env` file.
 

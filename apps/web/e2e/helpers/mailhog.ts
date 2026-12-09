@@ -75,15 +75,89 @@ export function decodeQuotedPrintable(input: string): string {
         .replace(/=([0-9A-Fa-f]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
 }
 
+function headerValue(headers: Record<string, string>, name: string): string {
+    return headers[name.toLowerCase()] ?? '';
+}
+
+/** Parse a MIME part's header block (folded lines joined), keyed by lower-case name. */
+function parsePartHeaders(block: string): Record<string, string> {
+    const headers: Record<string, string> = {};
+    for (const line of block.replace(/\r?\n[ \t]+/g, ' ').split(/\r?\n/)) {
+        const colon = line.indexOf(':');
+        if (colon > 0)
+            headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+    }
+    return headers;
+}
+
+/**
+ * Decode one MIME entity to its logical text. A `multipart/*` entity is split on
+ * its boundary and each part is decoded by its own `Content-Transfer-Encoding`
+ * (parts joined by a newline, in order); a leaf is decoded by its encoding, and
+ * only a `quoted-printable` or `base64` leaf is changed: decoding a 7bit/plain
+ * body that legitimately contains `=<hex>` (e.g. `?token=ab12…`) would corrupt it.
+ */
+function decodeMimeEntity(headers: Record<string, string>, body: string): string {
+    const contentType = headerValue(headers, 'Content-Type');
+    if (/^multipart\//i.test(contentType)) {
+        const boundary = /boundary="?([^";]+)"?/i.exec(contentType)?.[1];
+        if (!boundary) return body;
+        const delimiter = escapeRegExpLiteral(boundary);
+        // RFC 2046: the epilogue after the close delimiter (`--boundary--`) is not part of
+        // any body part, so it is cut off before splitting; parts[0] is the preamble.
+        const close = new RegExp(`(?:^|\\r?\\n)--${delimiter}--[ \\t]*(?=\\r?\\n|$)`).exec(body);
+        const parts = (close ? body.slice(0, close.index) : body).split(
+            new RegExp(`(?:^|\\r?\\n)--${delimiter}[ \\t]*(?=\\r?\\n|$)`),
+        );
+        return parts
+            .slice(1)
+            .map((part) => part.replace(/^\r?\n/, ''))
+            .filter((part) => part.trim() !== '')
+            .map((part) => {
+                // A part with no header lines starts with the blank line itself.
+                const split = /^\r?\n/.test(part) ? /^\r?\n/.exec(part) : /\r?\n\r?\n/.exec(part);
+                if (!split) return '';
+                return decodeMimeEntity(
+                    parsePartHeaders(part.slice(0, split.index)),
+                    part.slice(split.index + split[0].length),
+                );
+            })
+            .join('\n');
+    }
+    const encoding = headerValue(headers, 'Content-Transfer-Encoding').toLowerCase();
+    if (encoding === 'quoted-printable') return decodeQuotedPrintable(body);
+    if (encoding === 'base64')
+        return Buffer.from(body.replace(/\s+/g, ''), 'base64').toString('utf8');
+    return body;
+}
+
+function escapeRegExpLiteral(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * The logical text of a MailHog message: its raw on-the-wire body with every
+ * transfer encoding undone, part by part for a multipart message. Since
+ * `@nestjs-modules/mailer` 4, every HTML mail also carries a plain-text part
+ * (`textFromHtml`, on by default), so a message is `multipart/alternative` and its
+ * quoted-printable encoding is declared on each part, not at the top level.
+ */
+export function decodedMessageBody(message: MailhogMessage): string {
+    const top: Record<string, string> = {};
+    for (const [key, values] of Object.entries(message.Content?.Headers ?? {})) {
+        top[key.toLowerCase()] = values[0] ?? '';
+    }
+    return decodeMimeEntity(top, message.Content?.Body ?? '');
+}
+
 /**
  * List the most-recent N messages (default 50), newest first.
  *
- * Quoted-printable bodies are decoded in place so every downstream
+ * Bodies are decoded in place (`decodedMessageBody`) so every downstream
  * consumer (`extractLinkFromBody`, per-spec token regexes, raw
  * `Content.Body` reads) sees the logical content rather than the
- * `=3D`/soft-wrapped transport encoding. Only QP-encoded messages are
- * touched — decoding a 7bit/plain body that legitimately contains
- * `=<hex>` (e.g. `?token=ab12…`) would corrupt it.
+ * `=3D`/soft-wrapped transport encoding, whether the message is a single
+ * quoted-printable part or a multipart one.
  */
 export async function listMessages(
     request: APIRequestContext,
@@ -94,10 +168,7 @@ export async function listMessages(
     const body = (await res.json()) as MailhogListResponse;
     const items = body.items ?? [];
     for (const message of items) {
-        const cte = headerOf(message, 'Content-Transfer-Encoding');
-        if (cte && cte.toLowerCase() === 'quoted-printable' && message.Content?.Body) {
-            message.Content.Body = decodeQuotedPrintable(message.Content.Body);
-        }
+        if (message.Content?.Body) message.Content.Body = decodedMessageBody(message);
     }
     return items;
 }

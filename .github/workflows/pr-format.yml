@@ -1,0 +1,99 @@
+name: PR format check
+
+# ci.yml's "Check formatting" (`pnpm format:check`) runs only on pushes to stage and main, so a pull
+# request to develop could merge a file Prettier rejects and the first red came on stage, before any
+# test ran (rounds 31 and 32, 2026-12-04). This runs the same Prettier, with the same configs and
+# ignore file, on every pull request to develop, on the files it adds or changes: about a minute,
+# where the whole repo takes 10 in ci.yml. When the PR changes Prettier itself (its version, a
+# config or the ignore file), it checks the whole repo, as ci.yml does.
+#
+# In-cluster only in ever-co (ci-builds catalog `prs` entry); forks keep it on Actions.
+on:
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Prettier on the changed files
+    if: vars.CI_IN_CLUSTER == 'true' || github.repository_owner != 'ever-co' || vars.RUN_ON_ACTIONS == 'true'
+    runs-on: ${{ vars.RUNNER_LINUX_X64_4 || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          # The merge commit and its two parents: the base it merges into, and the PR head.
+          fetch-depth: 2
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6
+        with:
+          version: 10.33.3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+
+      # The internal Verdaccio cache when it answers, npmjs otherwise. No token: it is only used for the
+      # public route (force-public), so this job needs no secret and runs the same on bot PRs.
+      - name: Configure Registry
+        uses: ./.github/actions/configure-registry
+        with:
+          verdaccio-registry: ${{ vars.VERDACCIO_REGISTRY }}
+          expect-vip: ${{ vars.RUNNER_LINUX_X64_4 != '' }}
+
+      # Only the root package: Prettier, at the version ci.yml's `pnpm format:check` uses (the lockfile).
+      - name: Install Prettier (root package only, from the lockfile)
+        run: pnpm install --frozen-lockfile --filter ever-works --ignore-scripts
+
+      - name: Prettier on the files this pull request adds or changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          # The checkout is the PR merged into its base (refs/pull/N/merge): its first parent is that
+          # base. Without a merge ref (a PR with conflicts) the checkout is the PR head: diff it from
+          # where it left the base branch.
+          if git rev-parse -q --verify 'HEAD^2' >/dev/null; then
+            base=$(git rev-parse 'HEAD^1')
+          else
+            git fetch -q --no-tags --depth=500 origin "$BASE_SHA"
+            git fetch -q --no-tags --deepen=500 origin "$(git rev-parse HEAD)" || true
+            # No common commit in that depth: compare with the base itself (may list a few extra files).
+            base=$(git merge-base HEAD "$BASE_SHA" || echo "$BASE_SHA")
+          fi
+          echo "Changes since $base"
+
+          # Prettier itself changed (its version in the lockfile or package.json, a config in any of
+          # the forms Prettier reads, the ignore file): its answer can change for every file, so check
+          # them all, as ci.yml does. The root package.json's `"prettier"` key is caught by the second
+          # test (no other package.json here has one).
+          # grep reads to the end (no -q): with pipefail, git diff killed by SIGPIPE would read as "no".
+          if git diff --name-only "$base" HEAD \
+               | grep -E '(^|/)(\.prettierrc|prettier\.config\.[cm]?[jt]s$)|^\.prettierignore$|^\.editorconfig$' >/dev/null \
+             || git diff "$base" HEAD -- package.json pnpm-lock.yaml | grep -E '^[-+].*prettier' >/dev/null; then
+            echo "Prettier's version, config or ignore file changed: checking the whole repo (pnpm format:check)."
+            pnpm format:check
+            exit 0
+          fi
+
+          # The files ci.yml's format:check covers ("**/*.{ts,tsx,jsx,json,css,md}"), added or changed.
+          mapfile -t files < <(git diff --name-only --diff-filter=ACMR "$base" HEAD -- \
+            '*.ts' '*.tsx' '*.jsx' '*.json' '*.css' '*.md')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No file Prettier checks changed."
+            exit 0
+          fi
+          echo "Checking ${#files[@]} file(s):"
+          printf '  %s\n' "${files[@]}"
+          # .prettierignore still applies to files named here. On a failure: `pnpm exec prettier --write <file>`.
+          pnpm exec prettier --check -- "${files[@]}"

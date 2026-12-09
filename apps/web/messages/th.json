@@ -2308,7 +2308,7 @@
             },
             "editDialog": {
                 "title": "Edit Mission",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "แก้ไขชื่อและคำอธิบาย คำอธิบายจะถูกบันทึกเป็น Markdown: ใช้สวิตช์ ข้อความจัดรูปแบบ / Markdown เพื่อเลือกตัวแก้ไข และลากกล่องเพื่อปรับขนาด",
                 "saved": "Mission updated"
             },
             "guardrails": {
@@ -5522,8 +5522,6 @@
                     "markdown": "Content (Markdown, optional)",
                     "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
                     "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
-                    "showPreview": "Preview",
-                    "hidePreview": "Hide preview",
                     "updateWithPR": "สร้าง Pull Request",
                     "updateWithPRHelp": "ส่งการเปลี่ยนแปลงเป็น pull request แทนการ commit โดยตรง",
                     "cancel": "ยกเลิก",
@@ -8651,7 +8649,7 @@
                 "formTitle": "Work ใหม่ — รีโพซิทอรี",
                 "formSubtitle": "ลงทะเบียนรีโพซิทอรีโค้ดที่มีอยู่แล้วเป็น Work ไม่มีการสร้างหรือดีพลอยใด ๆ — งาน เป้าหมาย และการรันของฟลีตจะทำงานในรีโพซิทอรีนั้นโดยตรง",
                 "urlLabel": "URL ของรีโพซิทอรี",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "รีโพซิทอรี GitHub ที่คุณเข้าถึงได้ จะกลายเป็นรีโพซิทอรีข้อมูลของ Work ตามเดิม",
                 "nameLabel": "ชื่อ Work",
                 "slugLabel": "สลักของ Work",
@@ -9401,7 +9399,7 @@
             },
             "editDialog": {
                 "title": "Edit Goal",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "แก้ไขชื่อและคำอธิบาย คำอธิบายจะถูกบันทึกเป็น Markdown: ใช้สวิตช์ ข้อความจัดรูปแบบ / Markdown เพื่อเลือกตัวแก้ไข และลากกล่องเพื่อปรับขนาด",
                 "saved": "Goal updated"
             },
             "sections": {
@@ -11016,7 +11014,12 @@
             "lineRec": "จับภาพและบันทึกหน้าจอ",
             "lineTraduora": "การจัดการงานแปลสำหรับทีม",
             "lineDemand": "การค้าและมาร์เก็ตเพลสแบบออนดีมานด์",
-            "lineTech": "วิศวกรและเอเจนต์ที่ดูแลให้ พร้อมจ้างงาน"
+            "lineTech": "วิศวกรและเอเจนต์ที่ดูแลให้ พร้อมจ้างงาน",
+            "lineOne": "แพลตฟอร์มเปิดที่อยู่เบื้องหลังแอป Ever",
+            "lineNow": "ตลาดเปิดสำหรับเวลา",
+            "lineOps": "ศูนย์ควบคุมสำหรับเอเจนต์ AI และทีม",
+            "linePay": "การชำระเงินที่ไหลไปทุกวินาที",
+            "lineFire": "AI ในเครื่อง ปรับให้เหมาะกับเครื่องของคุณ"
         },
         "signOut": {
             "title": "ออกจากระบบ Ever Works หรือไม่",
@@ -11153,7 +11156,8 @@
         "works": {
             "slug": {
                 "required": "Slug จำเป็นต้องมี",
-                "format": "Slug ต้องประกอบด้วยตัวอักษรพิมพ์เล็ก ตัวเลข และขีดกลางเท่านั้น"
+                "format": "Slug ต้องประกอบด้วยตัวอักษรพิมพ์เล็ก ตัวเลข และขีดกลางเท่านั้น",
+                "maxLength": "Slug ยาวได้ไม่เกิน {max} อักขระ โปรดย่อให้สั้นลง"
             },
             "name": {
                 "required": "ชื่อจำเป็นต้องมี",
@@ -11325,12 +11329,33 @@
         "markdown": {
             "showMore": "Show more",
             "showLess": "Show less",
-            "write": "Write",
-            "preview": "Preview",
-            "tabsLabel": "{field}: write or preview",
-            "emptyPreview": "Nothing to preview yet.",
             "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
             "counter": "{count} / {max}",
+            "modeLabel": "{field}: ตัวแก้ไข",
+            "modeRich": "ข้อความจัดรูปแบบ",
+            "modeMarkdown": "Markdown",
+            "loading": "กำลังโหลดตัวแก้ไข…",
+            "hintRich": "บันทึกเป็น Markdown ใช้แถบเครื่องมือหรือพิมพ์ Markdown: ## หัวข้อ, - รายการ, **ตัวหนา**",
+            "hintInline": "บันทึกเป็น Markdown ในบรรทัดเดียว: **ตัวหนา**, *ตัวเอียง*, `โค้ด` และลิงก์",
+            "richUnavailable": "แสดงเป็น Markdown: ข้อความนี้มีการจัดรูปแบบที่ตัวแก้ไขแบบจัดรูปแบบเก็บไว้ไม่ได้ (รูปภาพ เชิงอรรถ รายการงาน หรือ HTML)",
+            "richUnavailableComplex": "แสดงเป็น Markdown: ข้อความนี้ยาวเกินไปหรือซ้อนกันลึกเกินไปสำหรับตัวแก้ไขแบบจัดรูปแบบ",
+            "resizeLabel": "ปรับขนาด {field}",
+            "resizeHint": "ลากหรือใช้ปุ่มลูกศรเพื่อปรับขนาด ดับเบิลคลิกเพื่อปรับให้พอดีกับข้อความอีกครั้ง",
+            "toolbarLabel": "การจัดรูปแบบ",
+            "linkPrompt": "ที่อยู่ลิงก์ (https://…)",
+            "tooLong": "ยาวเกินไป: {count} จาก {max} อักขระ ย่อให้สั้นลงเพื่อบันทึก",
+            "toolbar": {
+                "bold": "ตัวหนา",
+                "italic": "ตัวเอียง",
+                "strike": "ขีดฆ่า",
+                "code": "โค้ดในบรรทัด",
+                "heading": "หัวข้อ",
+                "bulletList": "รายการสัญลักษณ์แสดงหัวข้อย่อย",
+                "orderedList": "รายการลำดับเลข",
+                "blockquote": "คำพูดอ้างอิง",
+                "codeBlock": "บล็อกโค้ด",
+                "link": "ลิงก์"
+            },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
         "recordEdit": {

@@ -11,7 +11,7 @@ description: Host a static directory website on Cloudflare Workers Static Assets
 The **Cloudflare Workers** deploy provider (plugin id `cloudflare`) hosts a Work's website as a fully static site on [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). Each Work gets one assets-only Worker named `ew-<subdomain>` (for example `ew-crm`), attached to `<subdomain>.<zone>` (for example `crm.ever.works`) as a [Workers Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). Cloudflare creates the DNS record and the TLS certificate.
 
 :::tip When to use this
-Use it for directory websites built from the static **minimal** template (`ever-works/directory-web-minimal-template`), which builds to plain HTML with no server runtime. Pick [Vercel](../plugin-system/vercel-plugin.md) or [Kubernetes](./k8s-deployment.md) for a site that needs server-side rendering or API routes.
+Use it for directory websites built from the static **minimal** template (`ever-works/directory-web-minimal-template`), which builds to plain HTML with no server runtime, and for websites built from the **website** template (`ever-works/web-template`), which its `deploy_cloudflare.yaml` builds as a Next.js static export (`STATIC_EXPORT=true`). Pick [Vercel](../plugin-system/vercel-plugin.md) or [Kubernetes](./k8s-deployment.md) for a site that needs server-side rendering or API routes.
 :::
 
 ## How it works
@@ -56,7 +56,7 @@ Create the token at [dash.cloudflare.com/profile/api-tokens](https://dash.cloudf
 
 ### Pick the provider for a Work
 
-Set the Work's deploy provider to `cloudflare` (in the Create-Work form or the Work's Deploy settings, or `deployProvider: cloudflare` through the API), then deploy. The website repository must contain `.github/workflows/deploy_cloudflare.yaml`, which the minimal template ships.
+Set the Work's deploy provider to `cloudflare` (in the Create-Work form or the Work's Deploy settings, or `deployProvider: cloudflare` through the API), then deploy. The website repository must contain `.github/workflows/deploy_cloudflare.yaml`, which the minimal and website templates ship.
 
 ## Platform-hosted sites
 
@@ -92,13 +92,13 @@ Requests that only serve static assets are free and unlimited on every Workers p
 
 ## Troubleshooting
 
-| Symptom                                                   | Likely cause                                                                | Fix                                                                                               |
-| --------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Workflow fails at **Check deploy configuration**          | a repository secret is missing (no account ID saved, or no token)           | Fill in the plugin settings and deploy again; the step names the missing secrets                  |
-| `wrangler deploy` fails with an authentication error      | the token lacks a permission or belongs to another account                  | Re-create the token with the permissions above, on the account of **Cloudflare account ID**       |
-| Deployment stays **Building**                             | the Worker deployed but the hostname could not be attached                  | Check the workflow log of the **Deploy to Cloudflare** step; the zone must be in the same account |
-| "The platform's Cloudflare account only hosts websites …" | the platform token was about to be used for a repository outside Ever Works | Add your own token and account ID                                                                 |
-| Deploy says the workflow is missing                       | the website repository has no `deploy_cloudflare.yaml`                      | Use the minimal template, or copy the workflow from it                                            |
+| Symptom                                                   | Likely cause                                                                | Fix                                                                                                                                        |
+| --------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Workflow fails at **Check deploy configuration**          | a repository secret is missing (no account ID saved, or no token)           | Fill in the plugin settings and deploy again; the step names the missing secrets                                                           |
+| `wrangler deploy` fails with an authentication error      | the token lacks a permission or belongs to another account                  | Re-create the token with the permissions above, on the account of **Cloudflare account ID**                                                |
+| Deployment stays **Building**                             | the Worker deployed but the hostname could not be attached                  | Check the workflow log of the **Deploy to Cloudflare** step; the zone must be in the same account                                          |
+| "The platform's Cloudflare account only hosts websites …" | the platform token was about to be used for a repository outside Ever Works | Add your own token and account ID                                                                                                          |
+| Deploy says the workflow is missing                       | the website repository has no `deploy_cloudflare.yaml`                      | Use the minimal or website template, or copy the workflow of the one that matches your site's framework (Astro: minimal; Next.js: website) |
 
 ## See also
 

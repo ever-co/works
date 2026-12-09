@@ -186,9 +186,9 @@ export function HealthHistoryChart({
                                 labelFormatter={(at) =>
                                     typeof at === 'string' ? formatFull(at, locale) : ''
                                 }
-                                formatter={(value: number, name: string) => [
-                                    t('valuePercent', { value: Math.round(value) }),
-                                    t(`metrics.${name as HealthHistoryMetric}`),
+                                formatter={(value, name) => [
+                                    t('valuePercent', { value: Math.round(Number(value)) }),
+                                    t(`metrics.${String(name) as HealthHistoryMetric}`),
                                 ]}
                                 contentStyle={{
                                     background: 'rgba(15, 23, 42, 0.9)',

@@ -1,6 +1,7 @@
-import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
+import { test, expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 import { registerUserViaAPI } from './helpers/api';
 import { loginViaUI } from './helpers/auth';
+import { blockTurnstile, installTurnstileStub } from './helpers/turnstile';
 
 /**
  * The ever.works home-page hand-off: a visitor types a prompt there, picks a
@@ -17,6 +18,15 @@ import { loginViaUI } from './helpers/auth';
  *     or, when the start is refused, the reason and what to do next.
  *  3. Leaving the wizard showed an empty page while the next page loaded. It
  *     now shows where it is going.
+ *
+ * Since #3546 the quick start also starts the generation by itself once the
+ * Turnstile captcha widget is ready (the visitor pressed Start on the home page
+ * already); where Turnstile never loads, "Generate now" stays and waits. Which
+ * one a runner sees would otherwise depend on whether it can reach
+ * challenges.cloudflare.com (stage round 33 could, so "Generate now" was gone
+ * before the test pressed it), so every test here picks it: Turnstile blocked
+ * by default (the button path, and nothing starts behind the test's back), and
+ * a ready stub for the test of the automatic start.
  *
  * A fresh user per test, logged in through the UI: the tests change onboarding
  * state (the saved prompt, "Customize setup", a completed onboarding in a keyed
@@ -38,11 +48,60 @@ function handoffUrl(): string {
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-async function openHandoff(page: Page, request: APIRequestContext) {
+/**
+ * `turnstile`: `'blocked'` keeps "Generate now" waiting for a press, `'ready'`
+ * lets the quick start start the generation by itself. The real script is
+ * blocked either way, so it can never replace the stub.
+ */
+async function openHandoff(
+    page: Page,
+    request: APIRequestContext,
+    turnstile: 'blocked' | 'ready' = 'blocked',
+) {
+    await blockTurnstile(page);
+    if (turnstile === 'ready') await installTurnstileStub(page);
     const user = await registerUserViaAPI(request, {});
     await loginViaUI(page, { email: user.email, password: user.password });
     await page.goto(handoffUrl(), { waitUntil: 'domcontentloaded' });
     await expect(page.getByTestId('onboarding-quick-start')).toBeVisible({ timeout: 45_000 });
+}
+
+/**
+ * The console, once open, says what happens and ends in something to do: the
+ * refusal with next steps, or the started Work with "Open your Work".
+ */
+async function expectConsoleEndsInSomethingToDo(page: Page, log: Locator) {
+    await expect(log).toContainText('Creating your Work');
+    await expect(page.getByTestId('onboarding-console-elapsed')).toHaveText(/^\d+:\d{2}$/);
+
+    const refused = page.getByTestId('onboarding-generate-error');
+    const started = page.getByTestId('onboarding-console-open-work');
+    await expect(
+        refused.or(started).first(),
+        'the run must end in a refusal with next steps or a started Work — never a bare spinner',
+    ).toBeVisible({ timeout: 90_000 });
+    // One start, not one per click, render or effect run (no "Trying again…").
+    await expect(log.getByText('Checking your prompt and your setup')).toHaveCount(1);
+
+    // "Open your Work" first: it exists only once a Work does, while the error
+    // also shows when a started generation stops (then both are visible).
+    if (await started.isVisible()) {
+        // Keyed environment: the run started. The console follows it, and
+        // "Open your Work" lands on the Work, with a loading state on the way.
+        await expect(log).toContainText('Generation started');
+        await started.click();
+        await expect(page.getByTestId('onboarding-transition')).toContainText('Opening');
+        await expect(page).toHaveURL(/\/works\/[^/]+(\/generator)?$/, { timeout: 90_000 });
+        return;
+    }
+
+    // Keyless CI: the provider gate refuses before anything is created.
+    await expect(refused, 'no Work was created, so the start must have been refused').toBeVisible();
+    await expect(page.getByTestId('onboarding-console-status')).toHaveText('Could not start');
+    await expect(page.getByTestId('onboarding-console-hint')).not.toBeEmpty();
+    await expect(page.getByTestId('onboarding-console-retry')).toBeVisible();
+    // The prompt stays editable for the next try.
+    await expect(page.getByTestId('onboarding-prompt-input')).toBeEditable();
 }
 
 test.describe('Onboarding — prompt-first quick start from the ever.works home page', () => {
@@ -89,39 +148,32 @@ test.describe('Onboarding — prompt-first quick start from the ever.works home 
         test.setTimeout(240_000);
         await openHandoff(page, request);
 
+        // Turnstile is blocked (`openHandoff`), so nothing starts until the press.
+        // The button goes once the console opens: press only while it is not
+        // open yet, so a press that landed but rendered slowly is not pressed
+        // again on a button that is gone.
         const log = page.getByRole('log', { name: 'Generation log' });
         await expect(async () => {
-            await page.getByTestId('onboarding-generate-now').click();
+            if (!(await log.isVisible())) {
+                await page.getByTestId('onboarding-generate-now').click({ timeout: 3_000 });
+            }
             await expect(log).toBeVisible({ timeout: 3_000 });
         }).toPass({ timeout: 30_000 });
-        await expect(log).toContainText('Creating your Work');
-        await expect(page.getByTestId('onboarding-console-elapsed')).toHaveText(/^\d+:\d{2}$/);
+        await expectConsoleEndsInSomethingToDo(page, log);
+    });
 
-        const refused = page.getByTestId('onboarding-generate-error');
-        const started = page.getByTestId('onboarding-console-open-work');
-        await expect(
-            refused.or(started).first(),
-            'the run must end in a refusal with next steps or a started Work — never a bare spinner',
-        ).toBeVisible({ timeout: 90_000 });
+    test('with the captcha widget ready, the quick start starts the generation by itself', async ({
+        page,
+        request,
+    }) => {
+        test.setTimeout(240_000);
+        await openHandoff(page, request, 'ready');
 
-        if (await refused.isVisible()) {
-            // Keyless CI: the provider gate refuses before anything is created.
-            await expect(page.getByTestId('onboarding-console-status')).toHaveText(
-                'Could not start',
-            );
-            await expect(page.getByTestId('onboarding-console-hint')).not.toBeEmpty();
-            await expect(page.getByTestId('onboarding-console-retry')).toBeVisible();
-            // The prompt stays editable for the next try.
-            await expect(page.getByTestId('onboarding-prompt-input')).toBeEditable();
-            return;
-        }
-
-        // Keyed environment: the run started. The console follows it, and
-        // "Open your Work" lands on the Work, with a loading state on the way.
-        await expect(log).toContainText('Generation started');
-        await started.click();
-        await expect(page.getByTestId('onboarding-transition')).toContainText('Opening');
-        await expect(page).toHaveURL(/\/works\/[^/]+(\/generator)?$/, { timeout: 90_000 });
+        // No press: the visitor already pressed Start on the home page (#3546).
+        const log = page.getByRole('log', { name: 'Generation log' });
+        await expect(log).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByTestId('onboarding-generate-now')).toHaveCount(0);
+        await expectConsoleEndsInSomethingToDo(page, log);
     });
 
     test('closing the quick start shows a loading state instead of an empty page', async ({

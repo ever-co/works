@@ -47,6 +47,30 @@ export function loadExcelJs(): Promise<ExcelJsModule> {
     return excelJsModule;
 }
 
+// Typed from the dynamic import itself: under NodeNext `typeof import('pdf-parse')` reads the CJS
+// declarations while `import()` reads the ESM ones, and their `PDFParse` classes are not assignable.
+const importPdfParse = () => import('pdf-parse');
+export type PdfParseModule = Awaited<ReturnType<typeof importPdfParse>>;
+
+let pdfParseModule: Promise<PdfParseModule> | undefined;
+
+/**
+ * `pdf-parse` 2 bundles pdfjs-dist 5, whose module init needs `DOMMatrix` and polyfills it from the
+ * native `@napi-rs/canvas`. A bundle that does not ship that package (the internal CLI's esbuild
+ * bundle) crashed at start with "DOMMatrix is not defined", and only Knowledge Base PDF uploads need
+ * the library, so it loads on first use too.
+ */
+export function loadPdfParse(): Promise<PdfParseModule> {
+    pdfParseModule ??= importPdfParse().then(
+        (mod) => unwrapDefault<PdfParseModule>(mod, 'PDFParse'),
+        (error: unknown) => {
+            pdfParseModule = undefined;
+            throw error;
+        },
+    );
+    return pdfParseModule;
+}
+
 let mammothModule: Promise<MammothModule> | undefined;
 
 export function loadMammoth(): Promise<MammothModule> {

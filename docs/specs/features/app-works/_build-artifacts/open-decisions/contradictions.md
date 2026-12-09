@@ -222,14 +222,14 @@ label "Work Repository", optional `-app` or `-website` suffix, **suffix only, no
 ### C-2 · "Top-level `owner`/`repo` = the data repository" survives in CONTRACTS
 
 - **Location:** `CONTRACTS.md:237` (the `Added by APW-01:` row of §2)
-- ✅ **FIXED WHILE WRITING** — it now reads *"top-level `sourceRepository.owner/repo` = **the Work Repository**
-  (`website` role … *not* the `data` role, which holds the Work's data)"*. **But this is now contradicted by its
+- ✅ **FIXED WHILE WRITING** — it now reads _"top-level `sourceRepository.owner/repo` = **the Work Repository**
+  (`website` role … *not* the `data` role, which holds the Work's data)"_. **But this is now contradicted by its
   own sibling `APW-01/plan.md:222`**, which still says the opposite. Fix C-1 before anyone reads `CONTRACTS.md`
   §2 alone.
 - Two neighbouring sentences still say "data repository" and were **not** fixed: `CONTRACTS.md:236` (_"how the
   data repository relates to the upstream"_) and `CONTRACTS.md:84` (_"`source: # required — written by APW-01 at
-  creation"_ is fine, but `:87` now reads "Work Repository branch" — consistent). Audit the remaining
-  pre-2026-09-17 occurrences mechanically: `grep -rn "data repository" docs/specs/features/app-works/`.
+creation"_ is fine, but `:87`now reads "Work Repository branch" — consistent). Audit the remaining
+pre-2026-09-17 occurrences mechanically:`grep -rn "data repository" docs/specs/features/app-works/`.
 
 ---
 
@@ -284,12 +284,12 @@ These are not owner decisions. They are build-order facts that must be written d
 - **Why it matters — verified:** **none of those paths exist in this repository.** `packages/common/` does not
   exist; `packages/contracts/src/lib/` does not exist; there is no `apps/api/src/plugins.ts`, no
   `plugin.config.ts`, and no `PluginMetadata` symbol anywhere; no `featureEnabled()` symbol anywhere. They are
-  **`ever-co/ever-gauzy`** paths. This repository's plugin packages are `@ever-works/<name>-plugin`, discovered
+  **`ever-co/gauzy`** paths. This repository's plugin packages are `@ever-works/<name>-plugin`, discovered
   from a filesystem path list (`packages/agent/src/plugins/plugins.constants.ts:14-21`), its auth is Better Auth
   (`apps/api/src/auth/providers/auth-runtime.instance.ts:1,335`), and its fail-open flag helpers are
   `config.features.zeroFrictionOnboarding()` (`apps/api/src/config/constants.ts:403-404`) and
   `config.fleet.isEnabled()` (`packages/agent/src/config/index.ts:549`).
-- **Mechanical fix:** prefix every Gauzy path in those two files with `ever-co/ever-gauzy:` (the file header
+- **Mechanical fix:** prefix every Gauzy path in those two files with `ever-co/gauzy:` (the file header
   already says _"Paths in other repositories are relative to that repository's root"_ —
   `APW-12-ever-id/tasks.md:18-20` — but the mid-document paths still read as local). A reader who greps
   `apps/api/src/plugins.ts` in this repo finds nothing and concludes the spec is wrong.

@@ -36,7 +36,8 @@ type VerifierState = 'READY' | 'BUILDING';
 /**
  * Cloudflare Workers deploy provider (plugin id `cloudflare`).
  *
- * Hosts a static website (the Astro "minimal" directory template) on **Workers Static Assets**: one
+ * Hosts a static website (the Astro "minimal" directory template, or the Next.js website template
+ * `ever-works/web-template` built as a static export) on **Workers Static Assets**: one
  * assets-only Worker per Work, named `<workerPrefix><subdomain>` (`ew-crm`), attached to
  * `<subdomain>.<zone>` (`crm.ever.works`) as a **Workers Custom Domain**.
  *
@@ -337,7 +338,7 @@ export class CloudflareWorkersPlugin implements IPlugin, IDeploymentPlugin {
 			readme: [
 				'## What does the Cloudflare Workers plugin do?',
 				'',
-				'It publishes a directory website as a static site on Cloudflare Workers Static Assets: one Worker per work (`ew-<subdomain>`), served at `<subdomain>.<zone>` (for example `crm.ever.works`) through a Workers Custom Domain. Cloudflare creates the DNS record and the TLS certificate.',
+				'It publishes a directory website (minimal template) or a website (website template, built as a Next.js static export) as a static site on Cloudflare Workers Static Assets: one Worker per work (`ew-<subdomain>`), served at `<subdomain>.<zone>` (for example `crm.ever.works`) through a Workers Custom Domain. Cloudflare creates the DNS record and the TLS certificate.',
 				'',
 				'## Why use it?',
 				'',
@@ -353,7 +354,7 @@ export class CloudflareWorkersPlugin implements IPlugin, IDeploymentPlugin {
 				'',
 				'1. Create an API token at [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) with **Account → Workers Scripts: Edit**, **Zone → Workers Routes: Edit**, **Zone → DNS: Edit** and **Zone → Zone: Read** on your zone',
 				'2. Enter the token, your account ID and the zone your sites should live under',
-				'3. Pick **Cloudflare Workers** as the deploy provider of a work that uses the minimal (static) website template, then deploy',
+				'3. Pick **Cloudflare Workers** as the deploy provider of a work that uses the minimal (static) directory template or the website template, then deploy',
 				'',
 				'When the platform hosts your sites on its own Cloudflare account, there is nothing to configure.'
 			].join('\n'),

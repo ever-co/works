@@ -39,7 +39,9 @@ interface BuildModule {
 const load = <T>(file: string): T => createRequire(__filename)(join(appRoot, file)) as T;
 const release = load<ReleaseModule>('screen-helper-release.js');
 
-const BASE = 'https://github.com/ever-co/ever-works/releases/download/node-v9.9.9';
+const BASE = 'https://github.com/ever-co/works/releases/download/node-v9.9.9';
+/** The repository `build.js` hosts the helper in by default (its `RELEASE_REPOSITORY`): `GITHUB_REPOSITORY`, else `ever-co/works`. */
+const RELEASE_REPOSITORY = process.env.GITHUB_REPOSITORY?.trim() || 'ever-co/works';
 const sha256 = (bytes: string | Buffer): string => createHash('sha256').update(bytes).digest('hex');
 
 let dirs: string[] = [];
@@ -245,9 +247,9 @@ describe('build.js screen helper input', () => {
 
 		const tagged = build.screenHelperRelease('9.9.9', { SCREEN_HELPER_RELEASE_DIR: root });
 		expect(tagged.manifest.targets['linux-x64']?.url).toBe(
-			`${release.defaultUrlBase('ever-co/ever-works', '9.9.9')}/ever-works-screen-0.1.0-linux-x64`
+			`${release.defaultUrlBase(RELEASE_REPOSITORY, '9.9.9')}/ever-works-screen-0.1.0-linux-x64`
 		);
-		expect(release.defaultUrlBase('ever-co/ever-works', '9.9.9')).toBe(BASE);
+		expect(release.defaultUrlBase('ever-co/works', '9.9.9')).toBe(BASE);
 
 		const elsewhere = build.screenHelperRelease('9.9.9', {
 			SCREEN_HELPER_RELEASE_DIR: root,

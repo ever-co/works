@@ -73,7 +73,7 @@ account default overrides the per-kind behaviour for every new Work.
 ## Template lookup, internally
 
 The active template registry lives at
-[`packages/agent/src/generators/website-generator/config/website-template.config.ts`](https://github.com/ever-co/ever-works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
+[`packages/agent/src/generators/website-generator/config/website-template.config.ts`](https://github.com/ever-co/works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
 Each entry is a `WebsiteTemplateConfig`:
 
 ```ts
@@ -120,7 +120,7 @@ Templates the Works platform supports:
   creating a Work, or via the website-template selector in Work settings.
 - **Enable in API:** set the `WEBSITE_TEMPLATE_MINIMAL_REPO` env var to
   `directory-web-minimal-template` to register it in
-  [`website-template.config.ts`](https://github.com/ever-co/ever-works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
+  [`website-template.config.ts`](https://github.com/ever-co/works/blob/main/packages/agent/src/generators/website-generator/config/website-template.config.ts).
 
 ### 3. `web` — web-template (Next.js, general-purpose)
 
@@ -148,6 +148,15 @@ Templates the Works platform supports:
   minus the directory-specific affordances (no item/category routes). Zero JS
   by default; the same marketing section set as `web`, built statically.
 - **Rebrand from one file:** all copy lives in `apps/web/src/config/site.ts`.
+- **Content from the data repository:** like `web`, the site's build reads
+  the Work's data repository (`site.yml`, posts and pages) through
+  `apps/web/scripts/clone.cjs`; given no data repository, it builds the
+  committed copy. On every deploy the platform gives a `web-minimal` site the
+  same build inputs as a `web` site: the data repository's https URL as the
+  `DATA_REPOSITORY_URL` Actions variable of the website repository (passed to
+  the build as `DATA_REPOSITORY`), and its read token as the `GH_TOKEN` secret,
+  or the site git-token broker pair `EVER_WORKS_SITE_GIT_TOKEN_URL` /
+  `EVER_WORKS_SITE_GIT_TOKEN_SECRET` when the broker applies.
 - **Status:** ✅ Available; registered as `WebsiteTemplateId = 'web-minimal'`.
   Agent-customizable via a plain-CSS `apps/web/src/styles/theme.css` surface.
 
@@ -312,6 +321,7 @@ Only templates that declare a `betaBranch` have a beta channel:
 | Environment variable                   | Default                          | Effect                                                                                               |
 | -------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | enabled                          | Set to `false` to stop the hourly pass for the whole deployment. Per-Work toggles keep their values. |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | disabled                         | Set to `true` to redeploy a managed (k8s) site after the hourly pass changed it (once rebuilt).      |
 | `WEBSITE_TEMPLATE_DEFAULT_ID`          | `classic`                        | The system-wide fallback template id (step 4 of the resolution order).                               |
 | `WEBSITE_TEMPLATE_BETA_BRANCH`         | `stage`                          | The `classic` template's beta branch.                                                                |
 | `WEBSITE_TEMPLATE_CATALOG_ORG`         | `ever-works`                     | GitHub organization the catalog treats as the source of built-in templates.                          |

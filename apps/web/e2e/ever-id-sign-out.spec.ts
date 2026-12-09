@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { API_BASE, authedHeaders, makeTestUser, registerUserViaAPI } from './helpers/api';
 import { loginViaUI } from './helpers/auth';
+import { clickAndExpectUrl } from './helpers/nav';
 import {
     disableEverId,
     enableEverId,
@@ -42,6 +43,35 @@ async function signUpWithEverId(
     await page.getByTestId('ever-id-create-account-terms').check();
     await page.getByTestId('ever-id-create-account-submit').click();
     await page.waitForURL((url) => !/\/(login|auth\/)/.test(url.pathname));
+}
+
+/**
+ * Open the profile menu at the foot of the sidebar, choose "Sign out", and wait
+ * for the Ever ID sign-out dialog.
+ *
+ * The menu opens from a client handler, so a click on the profile button before
+ * React hydrates does nothing and the menu item never appears (stage rounds
+ * 38-40 and a 38-minute proof run, shard 3: each try waited out the whole test
+ * timeout for it). So the open click is repeated until the item shows. It is
+ * only sent while the item is hidden, because a click on an open menu closes it.
+ *
+ * "Sign out" first asks the API whether Ever ID opened the session
+ * (`offerEverIdSignOut`, a server action), which took longer than five seconds
+ * in those slow runs, so the dialog gets 30 seconds. It is clicked once: a
+ * session Ever ID did not open signs out at once, and that must fail the test.
+ */
+async function openSignOutDialog(page: Page, email: string) {
+    const profile = page.locator('aside').getByText(email).first();
+    const signOut = page.getByRole('menuitem', { name: /sign out/i });
+    await expect(profile).toBeVisible({ timeout: 30_000 });
+
+    await expect(async () => {
+        if (!(await signOut.isVisible())) await profile.click({ timeout: 5_000 });
+        await expect(signOut).toBeVisible({ timeout: 5_000 });
+    }).toPass({ timeout: 60_000 });
+
+    await signOut.click();
+    await expect(page.getByTestId('ever-id-sign-out-dialog')).toBeVisible({ timeout: 30_000 });
 }
 
 test.describe('Signing out with Ever ID', () => {
@@ -91,16 +121,30 @@ test.describe('Signing out with Ever ID', () => {
         request,
         baseURL,
     }) => {
+        // Two Ever ID round trips (connect, then sign in) before the sign-out one,
+        // each waited for patiently: in a slow shard they outlast 150 seconds.
+        test.slow();
         // A password account that connects Ever ID, then signs in with it — so the
         // session is one Ever ID opened and the onboarding wizard is out of the way.
         const account = await registerPasswordAccount(request, 'everid-both');
         await loginViaUI(page, account);
         await setEverIdUser(request, makeEverIdUser('everid-both-id'));
         await page.goto('/settings/security');
-        await page.getByTestId('ever-id-connect').click();
-        await page.waitForURL(/\/settings\/security\/connect-ever-id/);
-        await page.getByTestId('ever-id-connect-submit').click();
-        await page.waitForURL(/\/settings\/security(?!\/connect)/);
+        // Connect and Confirm are client handlers: a click before hydration is lost
+        // (or reloads the confirmation screen), so click until the URL moves. Each
+        // button is disabled while its action runs, so a second click starts nothing.
+        await clickAndExpectUrl(
+            page,
+            page.getByTestId('ever-id-connect'),
+            /\/settings\/security\/connect-ever-id/,
+            90_000,
+        );
+        await clickAndExpectUrl(
+            page,
+            page.getByTestId('ever-id-connect-submit'),
+            /\/settings\/security(?!\/connect)/,
+            60_000,
+        );
 
         await page.context().clearCookies();
         await setEverIdSessionId(request, `sid-${Date.now().toString(36)}`);
@@ -115,11 +159,8 @@ test.describe('Signing out with Ever ID', () => {
                 { name: 'sidebar-collapsed', value: '0', url: baseURL ?? 'http://localhost:3000' },
             ]);
         await page.goto('/settings/security');
-        await page.locator('aside').getByText(account.email).first().click();
-        await page.getByRole('menuitem', { name: /sign out/i }).click();
+        await openSignOutDialog(page, account.email);
 
-        const dialog = page.getByTestId('ever-id-sign-out-dialog');
-        await expect(dialog).toBeVisible();
         // Unticked every time it opens.
         await expect(page.getByTestId('ever-id-sign-out-also')).not.toBeChecked();
         await page.getByTestId('ever-id-sign-out-also').check();

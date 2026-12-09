@@ -905,3 +905,23 @@ select:-webkit-autofill:focus {
         opacity: 1;
     }
 }
+
+/* MarkdownField's rich editor: Tiptap's placeholder on an empty first paragraph
+   (the Placeholder extension marks it; the text comes from `data-placeholder`). */
+.ew-markdown-field-rich .tiptap p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--color-text-muted);
+}
+
+/* Its tables (`markdown-table.ts`): a wide one scrolls inside the field, and a
+   selection of cells shows. */
+.ew-markdown-field-rich .tiptap .tableWrapper {
+    overflow-x: auto;
+}
+
+.ew-markdown-field-rich .tiptap .selectedCell {
+    background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+}

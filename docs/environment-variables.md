@@ -31,6 +31,15 @@ Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. All other var
 | `WEB_URL`         | Full URL of the web application        | `string`  | `http://localhost:3000`                       | Yes      |
 | `ALLOWED_ORIGINS` | CORS allowed origins (comma-separated) | `string`  | `http://localhost:3000,http://localhost:3001` | Yes      |
 
+The API and MCP HTTP servers also read two optional keep-alive settings (see [Keep-alive behind the ingress](./devops/kubernetes.md#keep-alive-behind-the-ingress)):
+
+| Variable                     | Description                                                                            | Type     | Default | Required |
+| ---------------------------- | -------------------------------------------------------------------------------------- | -------- | ------- | -------- |
+| `HTTP_KEEP_ALIVE_TIMEOUT_MS` | Idle-socket timeout; keep it above the proxy's upstream keep-alive (60 s). 1 to 600000 | `number` | `65000` | No       |
+| `HTTP_HEADERS_TIMEOUT_MS`    | Header read timeout; must be greater than the keep-alive timeout. 1 to 600000          | `number` | `66000` | No       |
+
+An invalid value is ignored with a startup warning and the default is used. The web image sets `KEEP_ALIVE_TIMEOUT=65000` for the same reason (read by the Next.js standalone server).
+
 ## Platform Secrets (API)
 
 | Variable                  | Description                                                                 | Type                   | Default | Required |
@@ -218,10 +227,11 @@ Used when `MAILER_PROVIDER=resend`:
 
 ## Website Template
 
-| Variable                               | Description                          | Type      | Default | Required |
-| -------------------------------------- | ------------------------------------ | --------- | ------- | -------- |
-| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates    | `boolean` | `true`  | No       |
-| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates | `string`  | `stage` | No       |
+| Variable                               | Description                                                                                                                                          | Type      | Default | Required |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- | -------- |
+| `WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED` | Enable automatic template updates                                                                                                                    | `boolean` | `true`  | No       |
+| `WEBSITE_TEMPLATE_BETA_BRANCH`         | Git branch for beta template updates                                                                                                                 | `string`  | `stage` | No       |
+| `SITE_REDEPLOY_AFTER_TEMPLATE_SYNC`    | Redeploy a managed (server-side k8s) site once its image is rebuilt after a template update changed its website repository; paced, one per 3 minutes | `boolean` | `false` | No       |
 
 ---
 
@@ -279,6 +289,8 @@ token that creates or deploys an App for a person (`EVER_CONNECT_APPS_WRITE_ENAB
 [Connecting Ever Works to Ever Platform](./ever-platform/connection.md#creating-and-deploying-an-app-for-a-person))
 **requires** the list: with that switch on and the list unset or empty the routes stay off (`404`) and the API logs an
 error at its start, and a token that names no app, or an app that is not listed, is refused.
+`EVER_CONNECT_APPS_REPOSITORY_ENABLED` (off by default, nothing without the switch above) lets that app also create an
+App from a repository the person names (`repository_url`), not only from a Blueprint of the Apps catalog.
 
 `EVER_CONNECT_BLUEPRINT_HANDOFF_ENABLED` (off by default) is set on the API and on the web app: on the web app it reads
 the address a marketplace install sends a person to; on the API it keeps the install that a create request names, for an
@@ -289,6 +301,18 @@ App made from a Blueprint in the Organization linked to the install's Ever organ
 begins Sign in with Ever ID at once, so that a link from another Ever app lands a person in the sign-in instead of on
 the sign-in page; off, the address answers `404` (see
 [A link that starts the sign-in](./ever-platform/connection.md#a-link-that-starts-the-sign-in)).
+
+---
+
+## Anonymous Accounts (start without sign-up)
+
+A visitor can start a Work before signing up. Their temporary account expires unless they save it, and a nightly task
+removes expired accounts. See the [zero-friction flow runbook](./runbooks/EVER_WORKS_ZERO_FRICTION_FLOW.md) (Stage 8).
+
+| Variable                              | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Type                         | Default | Required |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------- | -------- |
+| `ANONYMOUS_USER_TTL_DAYS`             | Days a temporary account lives before the nightly task removes it. Zero, negative or not a number means the default.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `number`                     | `3`     | No       |
+| `ANONYMOUS_USER_REPO_CLEANUP_ENABLED` | What happens to the Works of an expired account. Off: the account and its Works' rows go, and their repositories, sites and DNS records stay. `true`: each Work first goes through the normal Work delete path (site and DNS record go), with its data repository only when the platform created it in `EVER_WORKS_CUSTOMERS_GITHUB_ORG` and GitHub still answers the id recorded at creation. A Work that was shared, claimed or handed over is never touched; website repositories always stay. `dry-run`: logs what `true` would delete and deletes nothing. Any other value is off. Read by the API. | `true` \| `dry-run` \| unset | off     | No       |
 
 ---
 
@@ -314,6 +338,23 @@ Once statistics are on, the operator can also switch them off in **Settings → 
 
 ---
 
+## Public Statistics
+
+Off by default: unless you set `EVER_PUBLIC_STATS_ENABLED=true`, the route `GET /api/public/stats` answers 404. Once on,
+it answers anyone, with no authentication, how many Agents exist and are running and how many runs are running, have
+started and have finished — counts only, never a name, an id or any content. Nothing is sent anywhere. See
+[Public statistics API](./api/public-stats.md).
+
+| Variable                                 | Description                                                                                                                                                                                         | Type     | Default | Required |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | -------- |
+| `EVER_PUBLIC_STATS_ENABLED`              | `true` switches the route on; unset, empty, `false` or any other value keeps it off (404)                                                                                                           | `string` | off     | No       |
+| `EVER_PUBLIC_STATS_OWN_ORGANIZATION_IDS` | Comma-separated Organization ids (UUIDs, at most 50) counted a second time under `own` in the response. Empty: the response has no `own` key. An id that is not a UUID is ignored. Read by the API. | `string` | --      | No       |
+
+Both are read once, when the API starts. Set them where the API reads its settings: `.env.compose` with the Docker
+Compose files, `apps/api/.env` when you run the API from source, or the container / pod environment.
+
+---
+
 ## CRM Integration (Twenty CRM)
 
 | Variable                        | Description                                  | Type      | Default                  | Required       |
@@ -335,12 +376,15 @@ Once statistics are on, the operator can also switch them off in **Settings → 
 
 Separate from the GitHub OAuth configuration above -- used for work Git operations:
 
-| Variable                      | Description                                   | Type     | Default | Required |
-| ----------------------------- | --------------------------------------------- | -------- | ------- | -------- |
-| `PLUGIN_GITHUB_CLIENT_ID`     | GitHub OAuth App ID for plugin operations     | `string` | --      | No       |
-| `PLUGIN_GITHUB_CLIENT_SECRET` | GitHub OAuth App Secret for plugin operations | `string` | --      | No       |
+| Variable                                     | Description                                                                              | Type      | Default | Required |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- | --------- | ------- | -------- |
+| `PLUGIN_GITHUB_CLIENT_ID`                    | GitHub OAuth App ID for plugin operations                                                | `string`  | --      | No       |
+| `PLUGIN_GITHUB_CLIENT_SECRET`                | GitHub OAuth App Secret for plugin operations                                            | `string`  | --      | No       |
+| `GITHUB_REVOKE_REPLACED_READ_PACKAGES_TOKEN` | `true`: revoke on GitHub the read-packages token a member's Connect replaces (see below) | `boolean` | `false` | No       |
 
 Callback URL: `{WEB_URL}/api/oauth/github/callback/plugins`
+
+`GITHUB_REVOKE_REPLACED_READ_PACKAGES_TOKEN`: when a member clicks Connect again for the GitHub plugin's read-packages token, the new token replaces their stored one. With `true` (any case), the old token is then revoked on GitHub (`DELETE /applications/{client_id}/token`, with the OAuth app credentials above), unless another stored record still holds it; a failed revoke never fails the Connect. Anything else, including unset, keeps the old token valid and logs that at debug level. It is off by default because a deploy copies the token into each k8s site's image-pull Secret (and the website repository's `REGISTRY_*` secrets), and the old token stays there until that site redeploys: revoked at reconnect, the site's next pull of a private image (a pod moved to another node, a restart of an image not pinned to a digest) fails until that redeploy.
 
 ### Tavily Plugin (Search)
 
@@ -367,13 +411,14 @@ Callback URL: `{WEB_URL}/api/oauth/github/callback/plugins`
 
 ### OpenRouter Plugin (AI Provider)
 
-| Variable                          | Description                        | Type     | Default              | Required |
-| --------------------------------- | ---------------------------------- | -------- | -------------------- | -------- |
-| `PLUGIN_OPENROUTER_API_KEY`       | OpenRouter API key                 | `string` | --                   | No       |
-| `PLUGIN_OPENROUTER_DEFAULT_MODEL` | Default model for general use      | `string` | `openai/gpt-6.1-sol` | No       |
-| `PLUGIN_OPENROUTER_SIMPLE_MODEL`  | Model for simple/fast tasks        | `string` | `openai/gpt-6-luna`  | No       |
-| `PLUGIN_OPENROUTER_MEDIUM_MODEL`  | Model for medium complexity tasks  | `string` | `openai/gpt-6.1-sol` | No       |
-| `PLUGIN_OPENROUTER_COMPLEX_MODEL` | Model for complex generation tasks | `string` | `openai/gpt-6-astra` | No       |
+| Variable                                   | Description                                                                                                                                              | Type      | Default              | Required |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------- | -------- |
+| `PLUGIN_OPENROUTER_API_KEY`                | OpenRouter API key                                                                                                                                       | `string`  | --                   | No       |
+| `PLUGIN_OPENROUTER_DEFAULT_MODEL`          | Default model for general use                                                                                                                            | `string`  | `openai/gpt-6.1-sol` | No       |
+| `PLUGIN_OPENROUTER_SIMPLE_MODEL`           | Model for simple/fast tasks                                                                                                                              | `string`  | `openai/gpt-6-luna`  | No       |
+| `PLUGIN_OPENROUTER_MEDIUM_MODEL`           | Model for medium complexity tasks                                                                                                                        | `string`  | `openai/gpt-6.1-sol` | No       |
+| `PLUGIN_OPENROUTER_COMPLEX_MODEL`          | Model for complex generation tasks                                                                                                                       | `string`  | `openai/gpt-6-astra` | No       |
+| `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK` | When OpenRouter answers that a configured model no longer exists, retry the call once on the built-in default model for that tier (`false` turns it off) | `boolean` | `true`               | No       |
 
 ---
 

@@ -2308,7 +2308,7 @@
             },
             "editDialog": {
                 "title": "Edit Mission",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "제목과 설명을 변경합니다. 설명은 Markdown으로 저장됩니다. 서식 있는 텍스트 / Markdown 전환으로 편집기를 선택하고, 상자를 드래그해 크기를 조절할 수 있습니다.",
                 "saved": "Mission updated"
             },
             "guardrails": {
@@ -5522,8 +5522,6 @@
                     "markdown": "Content (Markdown, optional)",
                     "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
                     "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
-                    "showPreview": "Preview",
-                    "hidePreview": "Hide preview",
                     "updateWithPR": "풀 리퀘스트 생성",
                     "updateWithPRHelp": "직접 커밋 대신 풀 리퀘스트로 변경 사항 제출",
                     "cancel": "취소",
@@ -8651,7 +8649,7 @@
                 "formTitle": "새 Work — 리포지토리",
                 "formSubtitle": "기존 코드 리포지토리를 Work로 등록합니다. 아무것도 생성되거나 배포되지 않습니다 — 태스크, 목표, 플릿 실행이 해당 리포지토리에서 작업할 뿐입니다.",
                 "urlLabel": "리포지토리 URL",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "접근 가능한 GitHub 리포지토리. 그대로 Work의 데이터 리포지토리가 됩니다.",
                 "nameLabel": "Work 이름",
                 "slugLabel": "Work 슬러그",
@@ -9401,7 +9399,7 @@
             },
             "editDialog": {
                 "title": "Edit Goal",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "제목과 설명을 변경합니다. 설명은 Markdown으로 저장됩니다. 서식 있는 텍스트 / Markdown 전환으로 편집기를 선택하고, 상자를 드래그해 크기를 조절할 수 있습니다.",
                 "saved": "Goal updated"
             },
             "sections": {
@@ -11016,7 +11014,12 @@
             "lineRec": "화면 캡처 및 녹화",
             "lineTraduora": "팀을 위한 번역 관리",
             "lineDemand": "커머스 및 온디맨드 마켓플레이스",
-            "lineTech": "고용 가능한 엔지니어와 운영형 에이전트"
+            "lineTech": "고용 가능한 엔지니어와 운영형 에이전트",
+            "lineOne": "Ever 앱을 떠받치는 오픈 플랫폼",
+            "lineNow": "시간을 위한 열린 시장",
+            "lineOps": "AI 에이전트와 팀을 위한 관제 센터",
+            "linePay": "초 단위로 흐르는 결제",
+            "lineFire": "내 기기에 맞춰 조정된 로컬 AI"
         },
         "signOut": {
             "title": "Ever Works에서 로그아웃할까요?",
@@ -11153,7 +11156,8 @@
         "works": {
             "slug": {
                 "required": "슬러그가 필요합니다",
-                "format": "슬러그는 소문자, 숫자, 하이픈만 포함할 수 있습니다"
+                "format": "슬러그는 소문자, 숫자, 하이픈만 포함할 수 있습니다",
+                "maxLength": "슬러그는 최대 {max}자까지 가능합니다. 더 짧게 줄이세요."
             },
             "name": {
                 "required": "이름이 필요합니다",
@@ -11325,12 +11329,33 @@
         "markdown": {
             "showMore": "Show more",
             "showLess": "Show less",
-            "write": "Write",
-            "preview": "Preview",
-            "tabsLabel": "{field}: write or preview",
-            "emptyPreview": "Nothing to preview yet.",
             "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
             "counter": "{count} / {max}",
+            "modeLabel": "{field}: 편집기",
+            "modeRich": "서식 있는 텍스트",
+            "modeMarkdown": "Markdown",
+            "loading": "편집기를 불러오는 중…",
+            "hintRich": "Markdown으로 저장됩니다. 도구 모음을 사용하거나 Markdown으로 입력하세요: ## 제목, - 목록, **굵게**.",
+            "hintInline": "한 줄의 Markdown으로 저장됩니다: **굵게**, *기울임꼴*, `코드`, 링크.",
+            "richUnavailable": "Markdown으로 표시됨: 이 텍스트에는 서식 있는 편집기가 유지할 수 없는 서식(이미지, 각주, 작업 목록 또는 HTML)이 있습니다.",
+            "richUnavailableComplex": "Markdown으로 표시됨: 이 텍스트는 서식 있는 편집기에서 다루기에 너무 길거나 너무 깊이 중첩되어 있습니다.",
+            "resizeLabel": "{field} 크기 조정",
+            "resizeHint": "드래그하거나 화살표 키로 크기를 조정하세요. 두 번 클릭하면 다시 텍스트에 맞춥니다.",
+            "toolbarLabel": "서식",
+            "linkPrompt": "링크 주소 (https://…)",
+            "tooLong": "너무 깁니다: {max}자 중 {count}자. 저장하려면 줄이세요.",
+            "toolbar": {
+                "bold": "굵게",
+                "italic": "기울임꼴",
+                "strike": "취소선",
+                "code": "인라인 코드",
+                "heading": "제목",
+                "bulletList": "글머리 기호 목록",
+                "orderedList": "번호 매기기 목록",
+                "blockquote": "인용",
+                "codeBlock": "코드 블록",
+                "link": "링크"
+            },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
         "recordEdit": {

@@ -141,7 +141,12 @@ import { UpstreamPullRequestsModule } from '@ever-works/agent/upstream-pull-requ
 // Anonymous usage statistics — imported only when EVER_STATS_ENABLED is `true`
 // (off by default); with it off the module is absent (no route, no timer, no request).
 import { instanceStatsModuleImports } from './instance-stats';
+// Public statistics (GET /api/public/stats) — imported only when
+// EVER_PUBLIC_STATS_ENABLED is `true` (off by default); with it off the module
+// is absent (no route, no query).
+import { publicStatsModuleImports } from './public-stats';
 import { everConnectModuleImports } from './ever-connect';
+import { LicenceSummaryModule } from './ever-connect/licence/licence-summary.module';
 import { everConnectProvisionModuleImports } from './ever-connect/provision/ever-connect-provision.module';
 import { everConnectLinkModuleImports } from './ever-connect/links/ever-connect-link.module';
 import { everConnectAppSyncModuleImports } from './ever-connect/app-sync/app-sync.module';
@@ -537,10 +542,19 @@ import { DemoModule } from './demo/demo.module';
         // in the graph only when EVER_STATS_ENABLED is `true` (off by default;
         // read once, here, at boot). Nothing above moves.
         ...instanceStatsModuleImports(),
+        // Public statistics — additive and conditional: one unauthenticated
+        // route, GET /api/public/stats (counts of Agents and runs, nothing
+        // else), in the graph only when EVER_PUBLIC_STATS_ENABLED is `true`
+        // (off by default; read once, here, at boot). Nothing above moves.
+        ...publicStatsModuleImports(),
         // Ever Connect (Sign in with Ever ID and people's data requests for an
         // installation connected to Ever Platform) — additive and conditional: in
         // the graph only when EVER_CONNECT_ENABLED is `true` (off by default).
         ...everConnectModuleImports(),
+        // The licence summary of a self-hosted installation (connection, licence,
+        // members): read-only, a suggestion only, and always loaded, so an
+        // installation that never turned Ever Connect on can still show it.
+        LicenceSummaryModule,
         // Creating a company a person asked for in Ever (off by default).
         ...everConnectProvisionModuleImports(),
         // Linking an Organization to its Ever organization with a link code, and

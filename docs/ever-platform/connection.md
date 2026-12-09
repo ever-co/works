@@ -22,31 +22,45 @@ for a linked Organization.
 
 The connection is off by default and nothing is sent until you connect.
 
+**Connecting is optional.** A self-hosted installation works in full without
+it, for any number of members, and nothing in Ever Works waits for it. The
+installation only suggests it, to its owners and administrators: one optional
+card in the setup wizard and the Licence section of Settings. See
+[Licence and members on a self-hosted installation](./licence-and-members.md).
+
 ## Turning it on
 
 | Variable                       | Default               | Meaning                                                                                                          |
 | ------------------------------ | --------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `EVER_CONNECT_ENABLED`         | unset (off)           | `true` loads the module. Unset or anything else: no route, no timer, no request.                                 |
+| `EVER_CONNECT_ENABLED`         | unset (off)           | `true` loads the module. Unset or anything else: none of its routes, no timer, no request.                       |
 | `EVER_CONNECT_CODE`            | unset                 | A connect code from app.ever.co (`EVC-XXXX-XXXX-XXXX`), used once at the first start that sees it.               |
 | `EVER_CONNECT_FEED_MODE`       | `longpoll`            | How the event feed is read: `longpoll` (an open request of up to 25 seconds) or `interval` (every 15 minutes).   |
 | `EVER_PLATFORM_API_URL`        | `https://api.ever.co` | The Ever Platform API. `https` only (plain `http` only for a local or private address, such as a test platform). |
 | `PLUGIN_SECRET_ENCRYPTION_KEY` | unset                 | When set, the connect key and the Ever ID sign-in client are stored encrypted. Set it in production.             |
 
+One route under `/api/ever-connect` does not belong to the module and is there
+with the variable unset too: the read-only
+[licence summary](./licence-and-members.md#for-operators) of the installation,
+for its owners and administrators. It reads the installation's own database and
+sends nothing.
+
 Each of the following needs `EVER_CONNECT_ENABLED=true` as well, is off unless
 it is exactly `true`, and does nothing while the installation is not connected:
 
-| Variable                                 | Default     | Meaning                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `EVER_CONNECT_LINK_CODES_ENABLED`        | unset (off) | An Organization's administrator can link it to an organization on Ever Platform with a link code. Off: the link routes answer `404`.                                                                                                                                                                                                                                     |
-| `EVER_CONNECT_HEARTBEAT_ENABLED`         | unset (off) | The installation tells Ever Platform that it is running, with its version, shortly after a start and then once a day.                                                                                                                                                                                                                                                    |
-| `EVER_CONNECT_ENTITLEMENTS_ENABLED`      | unset (off) | The signed entitlement documents are read, verified, kept and shown in Settings.                                                                                                                                                                                                                                                                                         |
-| `EVER_CONNECT_ENTITLEMENT_GATES_ENABLED` | unset (off) | The Ever Platform integrations a plan decides run for a linked Organization only while its entitlement document grants their feature: the apps mirror (`app_sync`) and install requests from apps.ever.co (`listings`). **Requires `EVER_CONNECT_ENTITLEMENTS_ENABLED=true`**: without it the switch does nothing (see [Entitlement documents](#entitlement-documents)). |
-| `EVER_CONNECT_APP_SYNC_ENABLED`          | unset (off) | The apps mirror: for an Organization that enabled it in app.ever.co, the identifiers and status of its Works and deployments are sent.                                                                                                                                                                                                                                   |
-| `EVER_CONNECT_APPS_WRITE_ENABLED`        | unset (off) | Another Ever app may create an App in a linked Organization, and start a deployment of one, for a person who allowed it there. **Requires a non-empty `EVER_ID_TRUSTED_CLIENT_IDS`** (the apps that may write): without it the switch does nothing. Off: the `/api/ever-connect/apps` routes answer `404`.                                                               |
-| `EVER_CONNECT_PERSON_EXPORT_ENABLED`     | unset (off) | A person's export request is answered with an address where the person, signed in here, downloads what Ever Works holds about their own account (see [Answering with the person's data](#answering-with-the-persons-data)). Off: the answer stays `failed` with `export_not_available`.                                                                                  |
-| `EVER_CONNECT_PERSON_DELETION_ENABLED`   | unset (off) | A person's deletion request deletes the matching accounts, through the account deletion of Settings → Danger Zone, when that is safe for everyone else. **Irreversible.** Off: only the connected identities are removed and the answer stays `failed` with `account_deletion_pending`.                                                                                  |
-| `EVER_CONNECT_MEMBERSHIP_SYNC_ENABLED`   | unset (off) | The membership changes Ever Platform sends for a linked Organization are applied to its members (see [Membership changes from Ever Platform](#membership-changes-from-ever-platform)). Off: they are read past and nothing changes.                                                                                                                                      |
-| `EVER_CONNECT_BLUEPRINT_HANDOFF_ENABLED` | unset (off) | `POST /api/works` keeps the marketplace install a create request names, for an App made from a Blueprint in the Organization linked to the install's Ever organization. Off: an install in a create request is ignored and nothing is kept. The web app has a switch of the same name for reading the address that carries it.                                           |
+| Variable                                 | Default     | Meaning                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EVER_CONNECT_LINK_CODES_ENABLED`        | unset (off) | An Organization's administrator can link it to an organization on Ever Platform with a link code. Off: the link routes answer `404`.                                                                                                                                                                                                                                                                |
+| `EVER_CONNECT_HEARTBEAT_ENABLED`         | unset (off) | The installation tells Ever Platform that it is running, with its version, shortly after a start and then once a day.                                                                                                                                                                                                                                                                               |
+| `EVER_CONNECT_ENTITLEMENTS_ENABLED`      | unset (off) | The signed entitlement documents are read, verified, kept and shown in Settings.                                                                                                                                                                                                                                                                                                                    |
+| `EVER_CONNECT_ENTITLEMENT_GATES_ENABLED` | unset (off) | The Ever Platform integrations a plan decides run for a linked Organization only while its entitlement document grants their feature: the apps mirror (`app_sync`) and install requests from apps.ever.co (`listings`). **Requires `EVER_CONNECT_ENTITLEMENTS_ENABLED=true`**: without it the switch does nothing (see [Entitlement documents](#entitlement-documents)).                            |
+| `EVER_CONNECT_APP_SYNC_ENABLED`          | unset (off) | The apps mirror: for an Organization that enabled it in app.ever.co, the identifiers and status of its Works and deployments are sent.                                                                                                                                                                                                                                                              |
+| `EVER_CONNECT_APPS_WRITE_ENABLED`        | unset (off) | Another Ever app may create an App in a linked Organization, and start a deployment of one, for a person who allowed it there. **Requires a non-empty `EVER_ID_TRUSTED_CLIENT_IDS`** (the apps that may write): without it the switch does nothing. Off: the `/api/ever-connect/apps` routes answer `404`.                                                                                          |
+| `EVER_CONNECT_APPS_REPOSITORY_ENABLED`   | unset (off) | With the switch above on, that app may also create an App from a repository the person names (`repository_url`, any repository their connected GitHub account can reach), not only from a Blueprint of the Apps catalog (see [Creating and deploying an App for a person](#creating-and-deploying-an-app-for-a-person)). Off: a `repository_url` is refused as an unknown field (`400 validation`). |
+| `EVER_CONNECT_PERSON_EXPORT_ENABLED`     | unset (off) | A person's export request is answered with an address where the person, signed in here, downloads what Ever Works holds about their own account (see [Answering with the person's data](#answering-with-the-persons-data)). Off: the answer stays `failed` with `export_not_available`.                                                                                                             |
+| `EVER_CONNECT_PERSON_DELETION_ENABLED`   | unset (off) | A person's deletion request deletes the matching accounts, through the account deletion of Settings → Danger Zone, when that is safe for everyone else. **Irreversible.** Off: only the connected identities are removed and the answer stays `failed` with `account_deletion_pending`.                                                                                                             |
+| `EVER_CONNECT_MEMBERSHIP_SYNC_ENABLED`   | unset (off) | The membership changes Ever Platform sends for a linked Organization are applied to its members (see [Membership changes from Ever Platform](#membership-changes-from-ever-platform)). Off: they are read past and nothing changes.                                                                                                                                                                 |
+| `EVER_CONNECT_BLUEPRINT_HANDOFF_ENABLED` | unset (off) | `POST /api/works` keeps the marketplace install a create request names, for an App made from a Blueprint in the Organization linked to the install's Ever organization. Off: an install in a create request is ignored and nothing is kept. The web app has a switch of the same name for reading the address that carries it.                                                                      |
+| `EVER_CONNECT_EVER_AI_ENABLED`           | unset (off) | Ever AI: the AI Ever pays for with the installation's plan. The "Ever AI" provider is listed among the AI providers while the installation is connected, and its chat completions go to Ever Platform with the installation's token (see [Ever AI](#ever-ai)). Off: the provider is not listed and no request goes to Ever Platform's AI.                                                           |
 
 ## Connecting in Settings
 
@@ -71,6 +85,17 @@ also need an interactive session, not an API key):
 
 The install-request routes (`/api/ever-connect/install-requests`) are described in
 [Install requests from apps.ever.co](./install-requests.md).
+
+### Licence and members
+
+The same page has a **Licence** section, for the owners and administrators of a
+self-hosted installation: whether it is connected, the licence it has (the
+certificate ids and the plan), how many members it has next to how many the
+licence covers, and where members are added. It is there with or without the
+connection, and it only informs: no licence key is asked for anywhere, and
+nothing stops working above any number of members. What is counted, the members
+notice and what is sent are described in
+[Licence and members on a self-hosted installation](./licence-and-members.md).
 
 ## What connecting does
 
@@ -433,12 +458,47 @@ refused, and nothing is confirmed on anyone's behalf. The deployment is recorded
 as asked for by the person (a manual deployment); which app asked is on the
 Activity row.
 
+### `POST /api/ever-connect/apps/sources`
+
+What an App may be started from here, so the calling app offers only that:
+`blueprint` (a Blueprint of the Apps catalog, `blueprint_id`) and, with
+`EVER_CONNECT_APPS_REPOSITORY_ENABLED=true`, `repository` (a repository the
+person names, `repository_url`).
+
+|         |                                                                                 |
+| ------- | ------------------------------------------------------------------------------- |
+| Headers | `Authorization: Bearer <token with apps:write>`                                 |
+| Body    | `{ "link_id": "<link ID>" }`                                                    |
+| `200`   | `{ "sources": ["blueprint"] }`, or `{ "sources": ["blueprint", "repository"] }` |
+
+The checks every route runs come first (App Works on, the link, the
+membership), with their refusals. Nothing about the person or their
+repositories is read. An installation from before this route answers `404`:
+read that as `blueprint` only.
+
 ### `POST /api/ever-connect/apps/preview`
 
 What creating an App from a Blueprint asks of the person, before anything is
 created: the values the Blueprint prompts for (what `app_env` may answer) and
 the targets offered to the person (what `target` may name). The calling app
 shows its create form from it.
+
+With `EVER_CONNECT_APPS_REPOSITORY_ENABLED=true` the body may name a repository
+instead: `{ "link_id": "<link ID>", "repository_url": "https://github.com/<owner>/<repo>" }`.
+The answer is then the create form's preview of that repository: the Blueprint
+of the Apps catalog it matched (`blueprint_id`, with its prompts; left out when
+it matched none), the targets, and `repository`:
+
+```json
+{
+	"repository": { "full_name": "acme/booking", "mode": "fork", "owner": "acme-member" }
+}
+```
+
+`mode` is how the repository becomes the App's own, as the create will do it:
+`link` (the App uses the repository as it is), `fork` or `private-copy` (a
+repository is made in `owner`, the first GitHub account of the person's that
+can take one).
 
 |         |                                                                        |
 | ------- | ---------------------------------------------------------------------- |
@@ -475,7 +535,8 @@ inspection that carries no code of its own is passed on with `preview_refused`.
 
 ### `POST /api/ever-connect/apps`
 
-Creates an App from a Blueprint of this installation's Apps catalog.
+Creates an App from a Blueprint of this installation's Apps catalog or, with
+`EVER_CONNECT_APPS_REPOSITORY_ENABLED=true`, from a repository the person names.
 
 |         |                                                                                                        |
 | ------- | ------------------------------------------------------------------------------------------------------ |
@@ -485,18 +546,26 @@ Creates an App from a Blueprint of this installation's Apps catalog.
 
 The body is a JSON object of these fields and no other:
 
-| Field            | Required | Value                                                                                                                               |
-| ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `link_id`        | yes      | The link's ID, as Ever Platform issued it (26 characters)                                                                           |
-| `name`           | yes      | 1 to 100 characters of plain text                                                                                                   |
-| `blueprint_id`   | yes      | The ID of a Blueprint of the Apps catalog here                                                                                      |
-| `install_id`     | no       | Ever Platform's ID of the marketplace install the App is for (26 characters, upper case)                                            |
-| `auto_provision` | no       | `true`: start the automatic work on the new App's repository at once, as a signed-in person's create does. Default `false`: do not. |
-| `target`         | no       | Where the App runs: `ever-works-apps` (Ever Works Apps), `your-cluster` (the person's own cluster) or `none`. Default `none`.       |
-| `app_env`        | no       | The person's answers to the Blueprint's prompts: an object of at most 50 answers, each a name the Blueprint asks for and its text   |
+| Field            | Required | Value                                                                                                                                                                 |
+| ---------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `link_id`        | yes      | The link's ID, as Ever Platform issued it (26 characters)                                                                                                             |
+| `name`           | yes      | 1 to 100 characters of plain text                                                                                                                                     |
+| `blueprint_id`   | yes\*    | The ID of a Blueprint of the Apps catalog here                                                                                                                        |
+| `repository_url` | yes\*    | Only with `EVER_CONNECT_APPS_REPOSITORY_ENABLED=true`: the repository the App starts from (at most 400 characters), in place of `blueprint_id`; not with `install_id` |
+| `install_id`     | no       | Ever Platform's ID of the marketplace install the App is for (26 characters, upper case)                                                                              |
+| `auto_provision` | no       | `true`: start the automatic work on the new App's repository at once, as a signed-in person's create does. Default `false`: do not.                                   |
+| `target`         | no       | Where the App runs: `ever-works-apps` (Ever Works Apps), `your-cluster` (the person's own cluster) or `none`. Default `none`.                                         |
+| `app_env`        | no       | The person's answers to the Blueprint's prompts: an object of at most 50 answers, each a name the Blueprint asks for and its text                                     |
 
-The repository is the one the catalog names for the Blueprint; it becomes the
-App's own as the create form does it before a person changes anything (the mode
+\* One of `blueprint_id` and `repository_url`, never both (`repository_url` only
+with its switch on; off, it is refused as an unknown field).
+
+The repository is the one the catalog names for the Blueprint, or the one named
+in `repository_url` (read fresh, as the create form reads it: a repository that
+matches a Blueprint of the catalog is created with that Blueprint and its
+prompts, any other one with none, and `auto_provision` then decides whether the
+work of finding out how to run it starts at once). It becomes the App's own as
+the create form does it before a person changes anything (the mode
 the repository offers by default, in the first account the person can create a
 repository in). `install_id` is kept on the App, as a claim
 ([see above](#the-install-id-is-a-claim): it arrives with a link the person is a
@@ -532,32 +601,33 @@ the same key can be sent again once the cause is gone.
 
 Every refusal is `{ "status": "error", "code": "…", "message": "…" }`:
 
-| Status | `code`                                                               | When                                                                                                                                                                      |
-| ------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `400`  | `validation`                                                         | A header or a field is missing or not spelled as it must be (`details.field` names it); a field outside the seven above; an `app_env` name the Blueprint does not ask for |
-| `400`  | `token_in_query`                                                     | A token was sent in the address                                                                                                                                           |
-| `400`  | `app_works_disabled`                                                 | App Works are off on this installation                                                                                                                                    |
-| `400`  | `provider_not_connected`                                             | The person has no connected GitHub account                                                                                                                                |
-| `400`  | `managed_hosting_unavailable`, `cluster_target_unavailable`          | The `target` is not offered to the person here: Ever Works Apps is not open, or the person has no cluster deploy provider (`details.field` is `target`)                   |
-| `400`  | `target_unavailable`                                                 | The `target` is not offered here for another reason (`details.field` is `target`)                                                                                         |
-| `400`  | `target_owner_unavailable`, `not_found`, `blueprint_mismatch`, …     | The repository cannot become an App for this person: the code the create form shows for the same case                                                                     |
-| `401`  | (none)                                                               | The token does not verify, names no app (`azp`), or was issued to an app that is not in `EVER_ID_TRUSTED_CLIENT_IDS`                                                      |
-| `403`  | `insufficient_scope`                                                 | The token does not carry `apps:write`                                                                                                                                     |
-| `403`  | `no_linked_identity`                                                 | The token is valid, but the person has no Ever ID connected to an account here                                                                                            |
-| `403`  | `delegated_token_required`                                           | The caller is not a delegated token (a session, an API key)                                                                                                               |
-| `404`  | (the answer of an unknown address)                                   | The routes are off: the switch is unset, or `EVER_ID_TRUSTED_CLIENT_IDS` names no app                                                                                     |
-| `404`  | `link_not_found`                                                     | No link with this ID here, **or** the person is not a member of the Organization the link is for (the same answer, so a link's existence is told to its members only)     |
-| `404`  | `blueprint_not_found`                                                | The Apps catalog here does not have the Blueprint                                                                                                                         |
-| `409`  | `not_connected`                                                      | The installation is not connected to Ever Platform                                                                                                                        |
-| `409`  | `link_not_active`                                                    | The link was removed (told to a member of its Organization only)                                                                                                          |
-| `409`  | `idempotency_key_reused_with_different_body`                         | The key was used with other values                                                                                                                                        |
-| `409`  | `request_in_progress`                                                | A request with this key is still running                                                                                                                                  |
-| `409`  | `app_work_exists`, `create_in_progress`, `in_use_by_another_account` | The App, or its repository, already exists (`details.workId` names the person's own)                                                                                      |
-| `422`  | `blueprint_required`                                                 | No `blueprint_id`: an App is started from a Blueprint                                                                                                                     |
-| `422`  | `blueprint_not_available`                                            | The Blueprint is listed but cannot start an App yet                                                                                                                       |
-| `422`  | `slug_unavailable`                                                   | No address could be made from the name                                                                                                                                    |
-| `503`  | `catalog_unavailable`                                                | The Apps catalog cannot be read right now                                                                                                                                 |
-| `503`  | `rate_limited`                                                       | GitHub is rate-limiting the person's account (`details.retryAfter`)                                                                                                       |
+| Status | `code`                                                               | When                                                                                                                                                                                                    |
+| ------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`  | `validation`                                                         | A header or a field is missing or not spelled as it must be (`details.field` names it); a field outside the seven above (eight with `repository_url`); an `app_env` name the Blueprint does not ask for |
+| `400`  | `invalid_url`                                                        | The `repository_url` is not the address of a repository this installation can read (only GitHub today)                                                                                                  |
+| `400`  | `token_in_query`                                                     | A token was sent in the address                                                                                                                                                                         |
+| `400`  | `app_works_disabled`                                                 | App Works are off on this installation                                                                                                                                                                  |
+| `400`  | `provider_not_connected`                                             | The person has no connected GitHub account                                                                                                                                                              |
+| `400`  | `managed_hosting_unavailable`, `cluster_target_unavailable`          | The `target` is not offered to the person here: Ever Works Apps is not open, or the person has no cluster deploy provider (`details.field` is `target`)                                                 |
+| `400`  | `target_unavailable`                                                 | The `target` is not offered here for another reason (`details.field` is `target`)                                                                                                                       |
+| `400`  | `target_owner_unavailable`, `not_found`, `blueprint_mismatch`, …     | The repository cannot become an App for this person: the code the create form shows for the same case                                                                                                   |
+| `401`  | (none)                                                               | The token does not verify, names no app (`azp`), or was issued to an app that is not in `EVER_ID_TRUSTED_CLIENT_IDS`                                                                                    |
+| `403`  | `insufficient_scope`                                                 | The token does not carry `apps:write`                                                                                                                                                                   |
+| `403`  | `no_linked_identity`                                                 | The token is valid, but the person has no Ever ID connected to an account here                                                                                                                          |
+| `403`  | `delegated_token_required`                                           | The caller is not a delegated token (a session, an API key)                                                                                                                                             |
+| `404`  | (the answer of an unknown address)                                   | The routes are off: the switch is unset, or `EVER_ID_TRUSTED_CLIENT_IDS` names no app                                                                                                                   |
+| `404`  | `link_not_found`                                                     | No link with this ID here, **or** the person is not a member of the Organization the link is for (the same answer, so a link's existence is told to its members only)                                   |
+| `404`  | `blueprint_not_found`                                                | The Apps catalog here does not have the Blueprint                                                                                                                                                       |
+| `409`  | `not_connected`                                                      | The installation is not connected to Ever Platform                                                                                                                                                      |
+| `409`  | `link_not_active`                                                    | The link was removed (told to a member of its Organization only)                                                                                                                                        |
+| `409`  | `idempotency_key_reused_with_different_body`                         | The key was used with other values                                                                                                                                                                      |
+| `409`  | `request_in_progress`                                                | A request with this key is still running                                                                                                                                                                |
+| `409`  | `app_work_exists`, `create_in_progress`, `in_use_by_another_account` | The App, or its repository, already exists (`details.workId` names the person's own)                                                                                                                    |
+| `422`  | `blueprint_required`                                                 | No `blueprint_id` (and no `repository_url`): an App is started from a Blueprint, or from a repository                                                                                                   |
+| `422`  | `blueprint_not_available`                                            | The Blueprint is listed but cannot start an App yet                                                                                                                                                     |
+| `422`  | `slug_unavailable`                                                   | No address could be made from the name                                                                                                                                                                  |
+| `503`  | `catalog_unavailable`                                                | The Apps catalog cannot be read right now                                                                                                                                                               |
+| `503`  | `rate_limited`                                                       | GitHub is rate-limiting the person's account (`details.retryAfter`)                                                                                                                                     |
 
 A refusal of the creation path that carries no code of its own is passed on
 under its status with `create_refused`.
@@ -795,6 +865,190 @@ Each change is logged by a code only, never with an identity or a name (a resync
 logs counts of codes). Apart from the resync's reads, it makes no call to Ever
 Platform. Off, these changes are read past and nothing changes.
 
+## Ever AI
+
+With `EVER_CONNECT_EVER_AI_ENABLED=true` on a connected installation, the AI
+Ever pays for with the installation's plan can answer its AI requests:
+
+- **No prompt before the consent.** Prompts leave the installation, so Ever AI
+  is used only while Ever Platform reports **Hosted chat completions**
+  (`hosted_models`) enabled on a tenant link of the organization that pays for
+  it (the one that connected the installation). Ever Works reads that from the
+  integration states Ever Platform reports (`GET /v1/instances/me/integrations`,
+  read at start and again on every consent event of the feed) and which links
+  are the paying organization's (`GET /v1/instances/me`, Ever Platform's view of
+  the installation, trusted for a minute, read again when a link is made or
+  ended here; a link made through another API replica is seen within that
+  minute). It never learns the consent by sending a prompt: with no consent
+  no request goes to Ever Platform's AI, and a revoke stops it at the next state
+  read. Another organization's consent on its own link does not count: Ever
+  Platform debits the paying organization. The view of the installation carries
+  no prompt; it is asked at most once a minute per API replica, only while the
+  switch is on and the installation is connected.
+- **A refusal for the consent reads the states again.** When Ever Platform
+  refuses a prompt for the consent although the states here said it was given
+  (`403 integration_disabled`, `integration_revoked`, `denied_by_policy` or
+  `integration_not_available`, or `404 module_disabled`: a revoke whose feed
+  event was lost, the consent's live switch or the AI module switched off,
+  which send no event), Ever Works reads the integration states again at once
+  (at most once a minute per replica) and sends nothing more from that replica
+  until it has. The states are kept in the database, so every replica stops at
+  its next call; a read that fails is tried again a minute later, and nothing
+  is sent meanwhile.
+- **No link to consent on.** The consent is given for a tenant link, so the
+  paying organization needs an Organization of this installation linked to it
+  first. While it has none, Ever AI stays off and Settings → Ever Platform says
+  what to do: link an Organization here to that organization (Settings → Ever
+  Platform → Organization link, with a link code from app.ever.co), then an
+  owner or admin of that organization enables Hosted chat completions for the
+  link.
+- **The provider.** "Ever AI" is listed among the AI providers only while the
+  switch is on, the installation is connected and the paying organization's
+  link has the consent (never on the Trigger.dev worker, which has no
+  connection). It has no key field. **Only an admin of the installation** (a
+  platform admin) can enable it; any other user is refused (`403`). Its default
+  model is `openai/gpt-6-luna`; the models it offers are the ones Ever Platform
+  serves (`EVER_AI_MODELS` there).
+- **One consent for the whole installation.** The consent the paying
+  organization gives on Ever Platform covers every request this installation
+  sends, whatever the organization (tenant) or user here that sends it, and
+  every such request is paid from the paying organization's credits. That is
+  why only an admin of the installation enables the provider.
+- **The credential stays in the API.** Each chat completion is sent to
+  `POST /v1/ai/chat/completions` on `EVER_PLATFORM_API_URL` with the
+  installation's instance token (got with a client assertion signed by the
+  connect key, kept in memory). The plugin never sees it: it is given four
+  bound functions (the status, send one body, report a refusal, report a
+  request it did not answer), never the service that holds the token and the
+  key's signer. No redirect is followed, and neither the request nor the
+  answer is logged. The API sends with Node's `fetch` as it was when the
+  service was made, so code that wraps `globalThis.fetch` later never sees
+  the token.
+- **Only what the consent covers is sent**: the body is built from an
+  allow-list (`model`, `messages`, `temperature`, `max_tokens`,
+  `response_format`, `tool_choice`, `tools`, `stop`, `stream`, and
+  `stream_options.include_usage`). Anything else a client sets (`user`,
+  `metadata`, `store`, `prompt_cache_key`, `safety_identifier`, a field not
+  known yet) never leaves the installation. The API checks the body against
+  the same list (`EVER_AI_REQUEST_FIELDS` in `@ever-works/contracts`) before
+  it sends: a body with another top-level field is not sent, and your own
+  keys answer the request.
+- **What is sent** is brought within what Ever Platform accepts: at most 4,096
+  output tokens, one choice, at most four stop sequences; `seed`, penalties,
+  `logprobs`, `reasoning_effort`, `parallel_tool_calls: false`, a `top_p` other
+  than 1 and image or audio parts are left out (a non-text part becomes a short
+  note). A temperature is sent only when the caller sets one.
+- **Always a stream.** Every request asks Ever Platform for a stream with its
+  usage (`stream_options.include_usage`): a whole answer has a shorter budget
+  there (`EVER_AI_NONSTREAM_TIMEOUT_S`, 85 s) and sends nothing until it is
+  done, where a stream is kept open by keep-alives for the call's whole budget.
+  For a caller that wants a whole answer (chat, JSON answers), Ever Works reads
+  the stream to its end, within 180 s, and hands back the whole answer: the
+  text, the tool calls, the model's refusal, the finish reason and the usage.
+  An error in the stream reads as the answer Ever Platform gives without one
+  (`504 model_timeout`, ...); a stream that ends before its finish reason is
+  not an answer. One cut (or out of time) after its finish reason and before
+  its usage keeps the whole answer, which Ever Platform debits: its usage row
+  says the cost is unknown (no estimate).
+- **Too large to serve.** A request Ever Platform would
+  refuse as asked and that cannot be trimmed without changing the answer (a
+  tool's parameters, or an answer schema, over 64 KiB as JSON or nested deeper
+  than 32) is not sent: your own keys answer it.
+- **Constrained calls are met in code, not verified live.** A call that asks
+  for a JSON answer format, a forced tool call, stop sequences or a strict tool
+  (`tools[].function.strict`) is passed on as asked, and a model's refusal
+  comes back as it came (`message.refusal`, `delta.refusal`). Ever Platform
+  asks its model provider for an endpoint that honours such a call; a model
+  that refuses one before answering is `400 unsupported_by_model` (nothing
+  debited, no cool-down), and that request alone is answered with your own
+  keys. Ever Platform has checked this in code only: until its live check
+  passes for every allowed model, keep your own AI provider enabled.
+- **Nothing is debited here.** Ever Platform debits the credits of the
+  organization that connected the installation (the plan's monthly credits:
+  3,000 with Small Business, `selfhosted:works:small_business`, and 25,000 with
+  Enterprise, `selfhosted:works:enterprise`). The usage rows of an Ever AI answer
+  record what Ever Platform reported (`usage.credits`, 1 credit = 1 US cent) as
+  paid by Ever Platform, and the installation's own credit ledger is not
+  touched.
+- **It never blocks anything.** When Ever Platform does not serve a request,
+  the same request is answered with the installation's own AI keys (the first
+  other enabled AI provider), and Settings → Ever Platform says why:
+
+    | Ever Platform answered                                                                                                                                                                | For how long Ever AI is not used                                                                                                                                                                 |
+    | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+    | `403 integration_disabled` (hosted chat completions not enabled on its link: only a race with a revoke, since the state is read first)                                                | 1 minute                                                                                                                                                                                         |
+    | `402` / `credits_exhausted`                                                                                                                                                           | 15 minutes                                                                                                                                                                                       |
+    | `402 free_credits_daily_limit` (a daily allowance of free credits used up: the organization's, its creator's organizations' together, or Ever Platform's; `error.scope`)              | until the allowances start again: `error.resets_at`, else midnight UTC; without `resets_at` free credits do not pay there at all (15 minutes). Buying credits on Ever Platform removes the limit |
+    | `404` (not offered), `403 integration_not_available` (hosted chat completions not offered on Ever Platform yet)                                                                       | 15 minutes                                                                                                                                                                                       |
+    | `403 installation_not_connected`, any other `403`                                                                                                                                     | 10 minutes                                                                                                                                                                                       |
+    | `429` (`cooling_down`, `rate_limit_exceeded`, `concurrency_limit_exceeded`, the installation's `rate_limited`)                                                                        | until its `Retry-After`, at most 5 minutes (1 minute without one): nothing is sent meanwhile                                                                                                     |
+    | `503` (`overloaded`, `service_unavailable`, `ledger_unavailable`, the model not available)                                                                                            | until its `Retry-After`, at most 5 minutes (1 minute without one): nothing is sent meanwhile                                                                                                     |
+    | `429 unbilled_daily_limit` (`param: "stream"`: the organization's whole answers that ran out of time, unbilled, reached today's cap; Ever AI always streams, so this is not expected) | until `error.resets_at`, else midnight UTC; Settings says so                                                                                                                                     |
+    | `503 ai_misconfigured` (hosted chat completions switched on but not configured correctly on Ever Platform, a model price missing)                                                     | 15 minutes; Settings says Ever AI is unavailable                                                                                                                                                 |
+    | another server error, or no answer                                                                                                                                                    | 1 minute                                                                                                                                                                                         |
+    | `401` again after one new token (the installation's credential refused: revoked, or its key rotated)                                                                                  | 10 minutes; reconnecting the installation clears it                                                                                                                                              |
+    | `400` (`unsupported_by_model` among them), `504 model_timeout` with nothing debited, ... (this request only)                                                                          | not at all: only that request uses your own keys                                                                                                                                                 |
+
+    `429 credits_held` is not in this table: the organization's own Ever AI
+    calls in flight hold the credits the request needs, so it has them. The
+    same request is sent again after its `Retry-After` (5 seconds; 1 to 10
+    seconds kept), at most 3 times, and is never sent to your own keys. Still
+    held, it fails with nothing debited and no usage row, Ever AI is not held,
+    and Settings says no credits need to be added: only `402` /
+    `credits_exhausted` means the credits are used up.
+
+    A call Ever Platform had started and debits is never sent to your own
+    keys as well, since it would be paid twice: a `502` or `504`, or an
+    error in the stream, that says what it debited (`error.credits`), or a
+    stream cut before its end. An error in the stream that debits nothing
+    (`unsupported_by_model`, a model that could not be reached, no
+    `error.credits`) is a refusal: while nothing of the answer has reached
+    the caller (a first chunk with only the role is held back until the
+    answer starts), your own keys answer it; after part of the answer, the
+    request fails and Settings says nothing was debited. A debited request
+    fails with a
+    message that says so (the next one tries Ever AI again), and the API logs
+    it by its code. It gets a usage row of its own: its cost is the credits
+    Ever Platform debited (`error.credits`, or the cost noted as unknown when
+    it did not say), outcome `failed`, never charged to the installation's
+    credits. Each request your own keys answer instead is logged by the AI
+    facade, with the provider that answers it and why that one. Which of your
+    providers answers is an explicit order, never the order plugins were
+    registered in: the one `EVER_AI_FALLBACK_PROVIDER` names (a plugin id,
+    set on the API), else the Work's active AI provider, else the one marked
+    default for AI, else the first by plugin id; each only when it is enabled
+    for the user or Work.
+
+    While a reason is held, the API answers the request itself, marked
+    `x-ever-ai-host-answer`; the plugin reads the reason from it but does not
+    tell it back, so a held reason ends when it was due, never later. An
+    instance token the API cannot get (no connect key, or Ever Platform
+    refused the assertion) is held as not connected (10 minutes), so a token
+    is not asked for on every request.
+
+    A connection change forgets all of it at once. With no other AI provider
+    enabled, the request fails with a message that says why. Ever Works does
+    not learn of credits bought meanwhile: after a purchase, Ever AI is used
+    again at that reset, at a connection change, or when the API restarts.
+
+Settings → Ever Platform → Licence shows a line for it while the switch is on:
+"Ever AI: N credits a month with your plan" (N from the stored entitlement
+document, so it needs `EVER_CONNECT_ENTITLEMENTS_ENABLED=true`; without it the
+line says the credits are included and gives no number), why it is not
+used right now, and the last request it did not answer since the API started
+(on the replica that answers Settings): when, and whether it was left to
+your own keys (which answer it when another AI provider can; the API does not
+learn whether one did) or it failed because Ever Platform debits it. The
+balance is not shown: Ever Platform has no balance read for an installation
+yet.
+
+The organization that connected the installation enables **Hosted chat
+completions** (`hosted_models`) for its link on app.ever.co (an Organization of
+this installation must be linked to it first); until Ever Platform reports it
+enabled there, Ever AI is not listed, nothing is sent, every request is
+answered with the installation's own keys, and Settings → Ever Platform says
+why and what to do.
+
 ## `/.well-known/ever-connect`
 
 While the module is loaded, `GET /.well-known/ever-connect` answers `404`. It is
@@ -821,6 +1075,7 @@ Every request goes to `EVER_PLATFORM_API_URL`, with the installation's token:
 | Entitlement documents (when switched on)                        | `GET /v1/instances/me/entitlement`, `GET /v1/instances/me/tenant-links/{link}/entitlement`, `GET /.well-known/ever-keys.json` (the key set), every six hours and when a new document is announced |
 | Apps on Ever Platform (when switched on and enabled for a link) | `POST /v1/instances/me/mirror/apps` while Works wait to be sent, `GET /v1/instances/me/mirror/apps` once a day                                                                                    |
 | Membership resync (when switched on)                            | `GET /v1/instances/me/tenant-links/{link}/memberships`, after a start and when the feed answers `410 resync_required`                                                                             |
+| Ever AI (when switched on, and the Ever AI provider is enabled) | `POST /v1/ai/chat/completions`, for each AI request the Ever AI provider answers                                                                                                                  |
 
 With none of those five switches on, the calls above the "Linking an Organization"
 row are all there is. Creating or deploying an App for a person

@@ -3692,7 +3692,7 @@
             },
             "editDialog": {
                 "title": "Edit Mission",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "Change the title and the description. The description is saved as Markdown: use the Rich text / Markdown toggle to pick an editor, and drag the box to resize it.",
                 "saved": "Mission updated"
             },
             "guardrails": {
@@ -6542,6 +6542,62 @@
                 }
             },
             "everPlatform": {
+                "licence": {
+                    "title": "Licence",
+                    "description": "Ever Works is free under AGPL. Nothing on this installation depends on a licence or on a connection to Ever Platform, for any number of members. Only its owners and administrators see this section.",
+                    "connection": "Ever Platform",
+                    "connected": "Connected",
+                    "notConnected": "Not connected",
+                    "licence": "Licence",
+                    "noLicence": "No licence",
+                    "subscription": "Subscription",
+                    "plan": "Plan",
+                    "members": "Members",
+                    "membersOf": "{used, number} of {covered, number} members",
+                    "membersOnly": "{used, plural, one {# member} other {# members}}",
+                    "membersCounted": "People and active agents of your workspace",
+                    "addMembers": "Add members",
+                    "seeLicences": "See licences",
+                    "open": "Open",
+                    "openAddress": "Open {address} in a new tab",
+                    "copyAddress": "Copy the address {address}",
+                    "addressCopied": "Address copied",
+                    "addressNotCopied": "Could not copy. Select the address to copy it.",
+                    "licenceHint": "Running it for your business? A licence covers {included, number} members, and ${price, number} per additional member per month.",
+                    "connect": "Connect to Ever Platform",
+                    "enableModule": "Connecting is switched off on this installation. Its operator sets <code>EVER_CONNECT_ENABLED=true</code> for the API and restarts it. The form for a connect code then appears on this page.",
+                    "askAdmin": "A platform administrator of this installation connects it to Ever Platform, on this page.",
+                    "everAi": "Ever AI",
+                    "everAiCredits": "{credits, number} credits a month with your plan",
+                    "everAiCreditsUnknown": "Included with your plan (the monthly credits are shown once this installation has read its plan)",
+                    "everAiBalance": "{balance, number} credits left",
+                    "everAiAvailable": "Available. An admin of this installation enables the Ever AI provider among the AI providers to use it. A request it cannot serve goes to your own AI keys when another AI provider is enabled.",
+                    "everAiOwnKeys": "Your own AI keys are used instead.",
+                    "everAiLastOwnKeys": "Last request Ever AI did not answer: {at} UTC. Ever Platform debited nothing for it. Your own AI keys answered it if another AI provider could; otherwise it failed.",
+                    "everAiLastFailed": "Last request Ever AI could not finish: {at} UTC. Ever Platform charges what the call used, so it was not sent to your own AI keys as well.",
+                    "everAiLastFailedCredits": "Last request Ever AI could not finish: {at} UTC. Ever Platform debited {credits, number} credits for it, so it was not sent to your own AI keys as well.",
+                    "everAiLastCreditsHeld": "Last request Ever AI could not take: {at} UTC. The organization's Ever AI calls in flight held the credits it needed; it was sent again a few times, then not sent to your own AI keys. Nothing was debited, and no credits need to be added: try it again.",
+                    "everAiLastFailedNothingDebited": "Last request Ever AI could not finish: {at} UTC. Nothing was debited; part of its answer had already arrived, so it was not sent to your own AI keys.",
+                    "everAiFreeDailyLimitAt": "{scope, select, person {Today's free Ever AI credits shared by the organizations of the person who created this organization on Ever Platform are used up} platform {Ever Platform's free Ever AI credits for today are used up} other {Today's free Ever AI credits of the organization are used up}}; they come back at {time} UTC. Buying credits on Ever Platform removes this daily limit.",
+                    "everAiFreeCreditsOff": "{scope, select, person {Free credits of the person who created this organization on Ever Platform do} platform {Free credits do} other {The organization's free credits do}} not pay for Ever AI on Ever Platform. Buying credits on Ever Platform lets Ever AI answer.",
+                    "everAiUnavailable": {
+                        "switched_off": "Ever AI is switched off on this installation.",
+                        "not_connected": "This installation is not connected to Ever Platform.",
+                        "not_offered": "Ever Platform does not offer Ever AI right now.",
+                        "not_consented": "The organization that connected this installation has not enabled hosted chat completions for it on Ever Platform. An owner or admin of that organization enables them for its link on app.ever.co; that consent covers every AI request this installation sends, whatever the organization or user here that sends it.",
+                        "no_payer_link": "No Organization of this installation is linked to the organization that connected it on Ever Platform, so there is no link to enable hosted chat completions on. Link an Organization here to that organization (Settings → Ever Platform → Organization link, with a link code from app.ever.co); then an owner or admin of that organization enables hosted chat completions for the link.",
+                        "credits_exhausted": "The organization's Ever Platform credits are used up for now.",
+                        "free_daily_limit": "A daily allowance of free Ever AI credits is used up; it starts again at midnight UTC. Buying credits on Ever Platform removes this daily limit.",
+                        "cooling_down": "Ever Platform asked this installation to wait before it sends more AI requests (too many requests, or the last ones failed). Ever AI is tried again in a few minutes.",
+                        "busy": "Ever Platform is busy and cannot answer AI requests right now. Ever AI is tried again in a few minutes.",
+                        "credential_refused": "Ever Platform did not accept this installation's credential, even with a new token. Ever AI is tried again in 10 minutes; if this lasts, reconnect the installation in Settings → Ever Platform.",
+                        "refused": "Ever Platform refused the request.",
+                        "unreachable": "Ever Platform could not be reached.",
+                        "credits_held": "The organization's Ever AI calls in flight hold the credits this request needs. It is sent again in a few seconds; no credits need to be added.",
+                        "unbilled_daily_limit": "Today the organization's whole (not streamed) Ever AI answers that ran out of time, unbilled, reached Ever Platform's daily limit. Ever AI is used again at midnight UTC.",
+                        "misconfigured": "Ever AI is unavailable: Ever Platform's hosted chat completions are not configured correctly right now. Ever AI is tried again in 15 minutes."
+                    }
+                },
                 "installRequests": {
                     "title": "Install requests",
                     "description": "An organization owner can pick a plugin on apps.ever.co and ask for it to be installed into this installation. Nothing is installed until a platform admin approves the request here.",
@@ -7727,8 +7783,6 @@
                     "markdown": "Content (Markdown, optional)",
                     "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
                     "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
-                    "showPreview": "Preview",
-                    "hidePreview": "Hide preview",
                     "updateWithPR": "Create Pull Request",
                     "updateWithPRHelp": "Submit changes as a pull request instead of direct commit",
                     "cancel": "Cancel",
@@ -11052,7 +11106,7 @@
                 "formTitle": "New Work — Repository",
                 "formSubtitle": "Register an existing code repository as a Work. Nothing is generated or deployed — Tasks, Goals and fleet runs simply work in that repository.",
                 "urlLabel": "Repository URL",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "A GitHub repository you can access. It becomes the Work’s data repository as-is.",
                 "nameLabel": "Work Name",
                 "slugLabel": "Work Slug",
@@ -11774,7 +11828,7 @@
             },
             "editDialog": {
                 "title": "Edit Goal",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "Change the title and the description. The description is saved as Markdown: use the Rich text / Markdown toggle to pick an editor, and drag the box to resize it.",
                 "saved": "Goal updated"
             },
             "sections": {
@@ -13083,6 +13137,16 @@
             "startingSession": "Starting…",
             "startFailed": "Could not start a terminal session for this run."
         },
+        "licenceNotice": {
+            "overLicence": "You have {used, number} members. Your licence covers {covered, number}.",
+            "overLicenceDetail": "Add {gap, plural, one {# member} other {# members}}: ${price, number} per member per month.",
+            "noLicence": "You have {used, number} members. Free under AGPL.",
+            "noLicenceDetail": "Running it for your business? A licence covers {included, number} members, and ${price, number} per additional member per month.",
+            "addMembers": "Add members",
+            "seeLicences": "See licences",
+            "opensInNewTab": "(opens in a new tab)",
+            "dismiss": "Dismiss"
+        },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
             "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
@@ -13529,7 +13593,12 @@
             "lineRec": "Screen capture and recording",
             "lineTraduora": "Translation management for teams",
             "lineDemand": "Commerce and on-demand marketplaces",
-            "lineTech": "Engineers and operated agents for hire"
+            "lineTech": "Engineers and operated agents for hire",
+            "lineOne": "The open platform under Ever apps",
+            "lineNow": "The open market for time",
+            "lineOps": "Mission control for AI agents and teams",
+            "linePay": "Payments that stream by the second",
+            "lineFire": "Local AI, tuned to your machine"
         },
         "signOut": {
             "title": "Sign out of Ever Works?",
@@ -13833,7 +13902,8 @@
         "works": {
             "slug": {
                 "required": "Slug is required",
-                "format": "Slug must be lowercase letters, numbers, and hyphens only"
+                "format": "Slug must be lowercase letters, numbers, and hyphens only",
+                "maxLength": "The slug can be at most {max} characters long. Shorten it."
             },
             "name": {
                 "required": "Name is required",
@@ -14008,12 +14078,33 @@
         "markdown": {
             "showMore": "Show more",
             "showLess": "Show less",
-            "write": "Write",
-            "preview": "Preview",
-            "tabsLabel": "{field}: write or preview",
-            "emptyPreview": "Nothing to preview yet.",
             "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
             "counter": "{count} / {max}",
+            "modeLabel": "{field}: editor",
+            "modeRich": "Rich text",
+            "modeMarkdown": "Markdown",
+            "loading": "Loading the editor…",
+            "hintRich": "Saved as Markdown. Use the toolbar or type Markdown: ## heading, - list, **bold**.",
+            "hintInline": "Saved as Markdown, on one line: **bold**, *italic*, `code` and links.",
+            "richUnavailable": "Shown as Markdown: this text has formatting the rich editor can't keep (an image, footnote, task list or HTML).",
+            "richUnavailableComplex": "Shown as Markdown: this text is too long or too deeply nested for the rich editor.",
+            "resizeLabel": "Resize {field}",
+            "resizeHint": "Drag or use the arrow keys to resize; double-click to fit the text again.",
+            "toolbarLabel": "Formatting",
+            "linkPrompt": "Link address (https://…)",
+            "tooLong": "Too long: {count} of {max} characters. Shorten it to save.",
+            "toolbar": {
+                "bold": "Bold",
+                "italic": "Italic",
+                "strike": "Strikethrough",
+                "code": "Inline code",
+                "heading": "Heading",
+                "bulletList": "Bulleted list",
+                "orderedList": "Numbered list",
+                "blockquote": "Quote",
+                "codeBlock": "Code block",
+                "link": "Link"
+            },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
         "recordEdit": {

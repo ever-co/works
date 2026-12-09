@@ -21,8 +21,9 @@ jest.mock('@ever-works/agent/facades', () => ({
     GitFacadeService: class {},
 }));
 jest.mock('@ever-works/agent/generators', () => ({
-    isWebTemplate: (t?: { id?: string; repo?: string }) =>
-        t?.id === 'web' || t?.repo === 'web-template',
+    buildReadsDataRepository: (t?: { id?: string; repo?: string }) =>
+        ['web', 'web-minimal'].includes(t?.id ?? '') ||
+        ['web-template', 'web-minimal-template'].includes(t?.repo ?? ''),
     WebsiteUpdateService: class {},
     getWebsiteTemplateBranch: () => 'main',
     getWebsiteTemplateConfig: () => ({ branch: 'main' }),
@@ -1756,8 +1757,14 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
                 },
             );
 
-            it('is not even checked next to a classic PAT (it would not be pushed anyway)', async () => {
-                const readPackagesTokenScope = scopeCheck('broader', ['write:packages']);
+            it('is not even checked next to a usable classic PAT (it would not be pushed anyway)', async () => {
+                const readPackagesTokenScope = {
+                    check: jest.fn(async (token: string) =>
+                        token === 'ghp_classic_user_pat'
+                            ? { status: 'within', extraScopes: [] }
+                            : { status: 'broader', extraScopes: ['write:packages'] },
+                    ),
+                };
                 const { service, githubPlugin } = buildService({
                     plugin: k8sWithRegistry({ K8S_REGISTRY_KIND: 'github' }),
                     settings: { kubeconfig: 'apiVersion: v1' },
@@ -1770,11 +1777,94 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
 
                 await service.deploy('work-1', 'user-1', {});
 
-                expect(readPackagesTokenScope.check).not.toHaveBeenCalled();
+                expect(readPackagesTokenScope.check).toHaveBeenCalledTimes(1);
+                expect(readPackagesTokenScope.check).toHaveBeenCalledWith('ghp_classic_user_pat');
                 expect(pushedValues(githubPlugin, 'REGISTRY_PASSWORD')).toEqual([
                     'ghp_classic_user_pat',
                 ]);
             });
+        });
+
+        describe('a classic PAT GitHub reports broader than read:packages (older guidance)', () => {
+            /** The classic PAT is broad; any other token is read-only. */
+            const broadClassic = () => ({
+                check: jest.fn(async (token: string) =>
+                    token === 'ghp_fake_broad_classic'
+                        ? { status: 'broader', extraScopes: ['repo', 'write:packages'] }
+                        : { status: 'within', extraScopes: [] },
+                ),
+            });
+
+            it('is not pushed: the deploy goes on as if none were saved, and says so', async () => {
+                const warn = jest.spyOn(Logger.prototype, 'warn');
+                const readPackagesTokenScope = broadClassic();
+                const { service, githubPlugin } = buildService({
+                    plugin: k8sWithRegistry({ K8S_REGISTRY_KIND: 'github' }),
+                    settings: { kubeconfig: 'apiVersion: v1' },
+                    githubPluginSettings: {
+                        readPackagesPatClassic: 'ghp_fake_broad_classic',
+                        readPackagesPatOwner: 'octocat',
+                    },
+                    readPackagesTokenScope,
+                });
+
+                await service.deploy('work-1', 'user-1', {});
+
+                expect(readPackagesTokenScope.check).toHaveBeenCalledWith('ghp_fake_broad_classic');
+                const pushed = githubPlugin.setActionSecret.mock.calls.map(
+                    (c: any[]) => c[0].value,
+                );
+                expect(pushed).not.toContain('ghp_fake_broad_classic');
+                expect(deletedKeys(githubPlugin)).toEqual([
+                    'REGISTRY_GHCR_READ_TOKEN',
+                    'REGISTRY_PASSWORD',
+                    'REGISTRY_SERVER',
+                    'REGISTRY_USERNAME',
+                ]);
+                const logged = JSON.stringify(warn.mock.calls);
+                expect(logged).toContain('classic read-packages PAT');
+                expect(logged).toContain('repo, write:packages');
+                expect(logged).not.toContain('ghp_fake_broad_classic');
+            });
+
+            it("lets the member's read-only Connect token stand in, as without a classic PAT", async () => {
+                const { service, githubPlugin } = buildService({
+                    plugin: k8sWithRegistry({ K8S_REGISTRY_KIND: 'github' }),
+                    settings: { kubeconfig: 'apiVersion: v1' },
+                    githubPluginSettings: {
+                        readPackagesPatClassic: 'ghp_fake_broad_classic',
+                        readPackagesPat: 'gho_fake_read_only_connect',
+                    },
+                    readPackagesTokenScope: broadClassic(),
+                });
+
+                await service.deploy('work-1', 'user-1', {});
+
+                expect(pushedValues(githubPlugin, 'REGISTRY_GHCR_READ_TOKEN')).toEqual([
+                    'gho_fake_read_only_connect',
+                ]);
+                expect(pushedValues(githubPlugin, 'REGISTRY_PASSWORD')).toEqual([]);
+            });
+
+            it.each(['within', 'not-reported', 'unknown'])(
+                'is pushed as before when the check answers %s',
+                async (status) => {
+                    const { service, githubPlugin } = buildService({
+                        plugin: k8sWithRegistry({ K8S_REGISTRY_KIND: 'github' }),
+                        settings: { kubeconfig: 'apiVersion: v1' },
+                        githubPluginSettings: { readPackagesPatClassic: 'ghp_classic_user_pat' },
+                        readPackagesTokenScope: {
+                            check: jest.fn().mockResolvedValue({ status, extraScopes: [] }),
+                        },
+                    });
+
+                    await service.deploy('work-1', 'user-1', {});
+
+                    expect(pushedValues(githubPlugin, 'REGISTRY_PASSWORD')).toEqual([
+                        'ghp_classic_user_pat',
+                    ]);
+                },
+            );
         });
 
         it("does not push the member's read-packages token next to a classic PAT (the workflow would never read it)", async () => {
@@ -2719,7 +2809,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         });
     });
 
-    describe('data repository for the site build (web template)', () => {
+    describe('data repository for the site build (web and web-minimal templates)', () => {
         const vercel = () =>
             buildService({
                 deployProvider: 'vercel',
@@ -2783,6 +2873,34 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             expect(keys).toContain('DATA_REPOSITORY_URL');
         });
 
+        it.each([
+            ['the web-minimal template', 'web-minimal'],
+            ['a catalog copy of web-minimal-template', 'catalog-copy'],
+        ])('gives %s the same build inputs as the web template', async (_name, id) => {
+            // Its build reads the data repository too (web-minimal-template
+            // `apps/web/scripts/clone.cjs`, the same reader as web-template's).
+            const { service, githubPlugin, work, websiteTemplateResolver } = vercel();
+            withDataRepo(work);
+            websiteTemplateResolver.resolveForWork.mockResolvedValue({
+                id,
+                owner: 'ever-works',
+                repo: 'web-minimal-template',
+                branch: 'main',
+            });
+
+            await expect(service.deploy('work-1', 'user-1', {})).resolves.toMatchObject({
+                dispatched: true,
+            });
+
+            const { secrets, variables } = captureCalls(githubPlugin);
+            const varByKey = Object.fromEntries(variables.map((v: any) => [v.key, v.value]));
+            const secretByKey = Object.fromEntries(secrets.map((s: any) => [s.key, s.value]));
+            expect(varByKey.DATA_REPOSITORY_URL).toBe('https://github.com/ever-works/my-site-data');
+            expect(secretByKey).not.toHaveProperty('DATA_REPOSITORY_URL');
+            expect(secretByKey.DATA_REPOSITORY).toBe('my-site-data');
+            expect(secretByKey.GH_TOKEN).toBe('gh-token');
+        });
+
         it('keeps a data repository already stored as a URL as it is', async () => {
             const { service, githubPlugin, work, websiteTemplateResolver } = vercel();
             withDataRepo(work, 'https://github.com/Someone/notes-data');
@@ -2813,7 +2931,8 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
 
         it.each([
             ['classic', { id: 'classic', repo: 'directory-web-template', branch: 'main' }],
-            ['web-minimal', { id: 'web-minimal', repo: 'web-minimal-template', branch: 'main' }],
+            // The minimal DIRECTORY template reads its data at run time.
+            ['minimal', { id: 'minimal', repo: 'directory-web-minimal-template', branch: 'main' }],
             ['an unresolved template', { branch: 'main' }],
         ])('pushes exactly what it pushed before for %s', async (_name, template) => {
             const { service, githubPlugin, work, websiteTemplateResolver } = vercel();

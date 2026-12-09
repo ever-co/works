@@ -2308,7 +2308,7 @@
             },
             "editDialog": {
                 "title": "Edit Mission",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "Başlığı ve açıklamayı değiştirin. Açıklama Markdown olarak kaydedilir: düzenleyiciyi seçmek için Zengin metin / Markdown anahtarını kullanın, boyutunu değiştirmek için kutuyu sürükleyin.",
                 "saved": "Mission updated"
             },
             "guardrails": {
@@ -5522,8 +5522,6 @@
                     "markdown": "Content (Markdown, optional)",
                     "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
                     "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
-                    "showPreview": "Preview",
-                    "hidePreview": "Hide preview",
                     "updateWithPR": "Pull Request Oluştur",
                     "updateWithPRHelp": "Değişiklikleri doğrudan commit yerine pull request olarak gönderin",
                     "cancel": "İptal",
@@ -8651,7 +8649,7 @@
                 "formTitle": "Yeni Work — Depo",
                 "formSubtitle": "Mevcut bir kod deposunu Work olarak kaydedin. Hiçbir şey üretilmez veya dağıtılmaz — görevler, hedefler ve filo çalıştırmaları yalnızca o depoda çalışır.",
                 "urlLabel": "Depo URL’si",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Erişiminiz olan bir GitHub deposu. Olduğu gibi Work’ün veri deposu olur.",
                 "nameLabel": "Work Adı",
                 "slugLabel": "Work Slug’ı",
@@ -9401,7 +9399,7 @@
             },
             "editDialog": {
                 "title": "Edit Goal",
-                "description": "Change the title and the description. The description is Markdown: switch to Preview to see how it will look on this page.",
+                "description": "Başlığı ve açıklamayı değiştirin. Açıklama Markdown olarak kaydedilir: düzenleyiciyi seçmek için Zengin metin / Markdown anahtarını kullanın, boyutunu değiştirmek için kutuyu sürükleyin.",
                 "saved": "Goal updated"
             },
             "sections": {
@@ -11016,7 +11014,12 @@
             "lineRec": "Ekran yakalama ve kaydı",
             "lineTraduora": "Ekipler için çeviri yönetimi",
             "lineDemand": "Ticaret ve talep üzerine pazar yerleri",
-            "lineTech": "Kiralık mühendisler ve işletilen ajanlar"
+            "lineTech": "Kiralık mühendisler ve işletilen ajanlar",
+            "lineOne": "Ever uygulamalarının altındaki açık platform",
+            "lineNow": "Zaman için açık pazar",
+            "lineOps": "Yapay zekâ ajanları ve ekipler için görev kontrol merkezi",
+            "linePay": "Saniye saniye akan ödemeler",
+            "lineFire": "Makinenize göre ayarlanmış yerel yapay zekâ"
         },
         "signOut": {
             "title": "Ever Works oturumu kapatılsın mı?",
@@ -11153,7 +11156,8 @@
         "works": {
             "slug": {
                 "required": "Slug gerekli",
-                "format": "Slug sadece küçük harfler, sayılar ve tirelerden oluşmalı"
+                "format": "Slug sadece küçük harfler, sayılar ve tirelerden oluşmalı",
+                "maxLength": "Slug en fazla {max} karakter olabilir. Kısaltın."
             },
             "name": {
                 "required": "İsim gerekli",
@@ -11325,12 +11329,33 @@
         "markdown": {
             "showMore": "Show more",
             "showLess": "Show less",
-            "write": "Write",
-            "preview": "Preview",
-            "tabsLabel": "{field}: write or preview",
-            "emptyPreview": "Nothing to preview yet.",
             "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
             "counter": "{count} / {max}",
+            "modeLabel": "{field}: düzenleyici",
+            "modeRich": "Zengin metin",
+            "modeMarkdown": "Markdown",
+            "loading": "Düzenleyici yükleniyor…",
+            "hintRich": "Markdown olarak kaydedilir. Araç çubuğunu kullanın veya Markdown yazın: ## başlık, - liste, **kalın**.",
+            "hintInline": "Tek satırda Markdown olarak kaydedilir: **kalın**, *italik*, `kod` ve bağlantılar.",
+            "richUnavailable": "Markdown olarak gösteriliyor: bu metinde zengin düzenleyicinin koruyamadığı biçimlendirme var (görsel, dipnot, görev listesi veya HTML).",
+            "richUnavailableComplex": "Markdown olarak gösteriliyor: bu metin zengin düzenleyici için çok uzun veya çok derin iç içe.",
+            "resizeLabel": "{field} alanını yeniden boyutlandır",
+            "resizeHint": "Boyutlandırmak için sürükleyin veya ok tuşlarını kullanın; metne yeniden sığdırmak için çift tıklayın.",
+            "toolbarLabel": "Biçimlendirme",
+            "linkPrompt": "Bağlantı adresi (https://…)",
+            "tooLong": "Çok uzun: {count}/{max} karakter. Kaydetmek için kısaltın.",
+            "toolbar": {
+                "bold": "Kalın",
+                "italic": "İtalik",
+                "strike": "Üstü çizili",
+                "code": "Satır içi kod",
+                "heading": "Başlık",
+                "bulletList": "Madde işaretli liste",
+                "orderedList": "Numaralı liste",
+                "blockquote": "Alıntı",
+                "codeBlock": "Kod bloğu",
+                "link": "Bağlantı"
+            },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
         "recordEdit": {

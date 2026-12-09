@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useEditor, EditorContent, ReactRenderer, type Editor } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import Typography from '@tiptap/extension-typography';
 import { Markdown } from 'tiptap-markdown';
+import { MarkdownLink } from '@/components/markdown/markdown-link';
+import { MarkdownStarterKit } from '@/components/markdown/markdown-starter-kit';
+import { MarkdownText } from '@/components/markdown/markdown-text';
+import { RepresentableEmphasis } from '@/components/markdown/representable-emphasis';
 import { cn } from '@/lib/utils/cn';
 import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
 import { useAutosaveStatus, type SaveStatus } from '@/lib/kb/use-autosave-status';
@@ -151,14 +153,24 @@ export function TiptapEditor({
             // Link is configured on its own below (a second `link` would be a duplicate), and the
             // other three stay off to keep the v2 behaviour: TrailingNode would add an empty
             // paragraph after a closing heading or list that the v2 editor never added (a document
-            // change, so an autosave), and markdown has no underline.
-            StarterKit.configure({
+            // change, so an autosave), and markdown has no underline. Its text node is replaced by
+            // the rich fields' `MarkdownText`, which writes `<`, `>` and `&` as typed (escaped only
+            // where Markdown would read them otherwise) instead of every `<` and `>` as an entity,
+            // and escapes a block start (`# two`, `- two`, `1. two`, `===`) typed on a line a hard
+            // break begins, which would otherwise come back as a heading, a list, and so on. Its
+            // hard break is written as a space in a heading, which is one line (`MarkdownStarterKit`),
+            // and a link's address is read and written back as typed (`MarkdownLink`), a link whose
+            // text is its address still written as an `<address>` autolink.
+            MarkdownStarterKit.configure({
                 link: false,
                 underline: false,
                 trailingNode: false,
                 listKeymap: false,
+                text: false,
             }),
-            Link.configure({
+            MarkdownText,
+            MarkdownLink.configure({
+                autolinks: true,
                 openOnClick: false,
                 HTMLAttributes: { rel: 'noopener noreferrer' },
             }),
@@ -171,6 +183,10 @@ export function TiptapEditor({
                 breaks: true,
                 transformPastedText: true,
             }),
+            // tiptap-markdown saves a stray `**` for emphasis Markdown cannot
+            // write as shown (bolding a sentence's final "." saved
+            // `celebrate.**`): trim or drop such emphasis in the document.
+            RepresentableEmphasis,
             WorkbenchWikilinkExtension.configure({
                 workId,
                 render: wikilinkRenderFactory,

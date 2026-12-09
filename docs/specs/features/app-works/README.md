@@ -5,7 +5,7 @@
 **Created:** 2026-09-17
 **Authored against:** `origin/develop` @ `a655b53ca` · **Verified against:** `develop` @ `873274c9f` (2026-09-17; previously `e5f43f44d`, and `ee45946e5` for the first re-verification — see [EXISTING-SUBSTRATE](./EXISTING-SUBSTRATE.md) for what each pass re-checked)
 **Audience:** Product, Engineering (backend, frontend, platform/infra), Design
-**Governance:** [Spec Kit](../../README.md) · [Constitution](https://github.com/ever-works/ever-works/blob/develop/.specify/memory/constitution.md)
+**Governance:** [Spec Kit](../../README.md) · [Constitution](https://github.com/ever-co/works/blob/develop/.specify/memory/constitution.md)
 **Companion documents:** [BUILD-READINESS.md](./BUILD-READINESS.md) (**start here to build it** — what is
 decided, fixed, built and still missing) · [EXISTING-SUBSTRATE.md](./EXISTING-SUBSTRATE.md) (what already ships,
 with file evidence) · [TRACKER.md](./TRACKER.md) (status) · [ACCEPTANCE.md](./ACCEPTANCE.md) (the end-to-end
@@ -244,7 +244,7 @@ An App Work is reachable by all three of these, in the order a Work usually acqu
    simply not exercised by an installation that does not.
 
 **What is forbidden — unchanged before and after:** a managed address under **another Ever product's** domain
-(`ever.team`, `gauzy.co`, `cloc.*`, …).
+(`ever.team`, `gauzy.co`, `ever.tech`, …).
 
 **What shape 1 costs, stated rather than hidden:** when an installation picks shape 1, an app and the platform
 share a registrable domain, so the isolation shape 3 exists to provide must be carried explicitly — host-only

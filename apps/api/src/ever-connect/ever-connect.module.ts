@@ -14,6 +14,7 @@ import { EverConnectLeaseService } from './ever-connect-lease.service';
 import { EverConnectOutboxService, EverConnectOutboxWorker } from './ever-connect-outbox.service';
 import { EverConnectRunner } from './ever-connect.runner';
 import { EverConnectEntitlementService } from './entitlements/ever-connect-entitlement.service';
+import { EverAiService } from './ever-ai/ever-ai.service';
 import { EverConnectHeartbeatService } from './heartbeat/ever-connect-heartbeat.service';
 import { EverConnectService } from './ever-connect.service';
 import {
@@ -68,7 +69,8 @@ import {
  *   documents ({@link EverConnectEntitlementService}) here; linking an
  *   Organization with a link code and the apps mirror in modules of their own
  *   (`links/`, `app-sync/`), which join the feed and the worker's round through
- *   {@link EverConnectExtensions}.
+ *   {@link EverConnectExtensions}; Ever AI ({@link EverAiService}), the chat
+ *   completions Ever Platform pays for, handed to the Ever AI provider plugin.
  *
  * Imported only with `EVER_CONNECT_ENABLED=true` ({@link everConnectModuleImports}).
  */
@@ -109,6 +111,7 @@ import {
         // Each does nothing unless its own switch is on (`ever-connect.switches.ts`).
         EverConnectHeartbeatService,
         EverConnectEntitlementService,
+        EverAiService,
     ],
     exports: [
         EverConnectService,
@@ -119,6 +122,7 @@ import {
         EverConnectExtensions,
         EverConnectIntegrationService,
         EverConnectEntitlementService,
+        EverAiService,
         IntegrationHandlerRegistry,
     ],
 })
@@ -134,8 +138,13 @@ export function isEverConnectEnabled(
 /**
  * What `ApiModule` imports for Ever Connect: `[EverConnectModule]` when
  * `EVER_CONNECT_ENABLED=true`; otherwise — by default — NOTHING: no route
- * (`/api/ever-connect/*` and `/.well-known/ever-connect` answer 404 like any
- * unknown address), no listener, no timer, no client object.
+ * (the module's `/api/ever-connect/*` and `/.well-known/ever-connect` answer
+ * 404 like any unknown address), no listener, no timer, no client object.
+ *
+ * One route under the same prefix is NOT this module's and is always there:
+ * `GET /api/ever-connect/licence-summary` (`licence/licence-summary.module.ts`).
+ * It reads the installation's own database for its owners and administrators,
+ * asks Ever Platform nothing, and with this module off says "not connected".
  */
 export function everConnectModuleImports(
     env: Readonly<Record<string, string | undefined>> = process.env,
