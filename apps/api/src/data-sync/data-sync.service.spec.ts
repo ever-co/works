@@ -24,15 +24,14 @@ jest.mock('@ever-works/agent/config', () => ({
                 getRetryBackoffSeconds: () => 300,
                 getGenInProgressNoiseWindowMs: () => 900_000,
                 getSkipNoiseWindowMs: () => 3_600_000,
-                // The real getter reads DATA_SYNC_MAX_DATA_REPO_SIZE_MB (default 50 MB, 0 = off).
-                getMaxDataRepoSizeKb: () => {
-                    // The real config's parse: a non-number or a negative falls back to 50 MB.
-                    const mb = Number.parseInt(
-                        process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB || '50',
-                        10,
-                    );
-                    return (Number.isFinite(mb) && mb >= 0 ? mb : 50) * 1024;
-                },
+                // The real getter (DATA_SYNC_MAX_DATA_REPO_SIZE_MB, default 50 MB, 0 = off),
+                // so the tests cannot drift from its parse.
+                getMaxDataRepoSizeKb: () =>
+                    jest
+                        .requireActual<typeof import('@ever-works/agent/config')>(
+                            '@ever-works/agent/config',
+                        )
+                        .config.subscriptions.dataSync.getMaxDataRepoSizeKb(),
             },
         },
     },
@@ -534,6 +533,128 @@ describe('DataSyncService (EW-628)', () => {
                 });
                 expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
                 warnSpy.mockRestore();
+            });
+
+            it('over the size limit with a moved HEAD: not announced, and the size is remembered', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sha: 'sha-huge-new',
+                    sizeKb: 233_383,
+                });
+
+                await expect(service.runDataSync('work-huge', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'data-repo-too-large',
+                });
+                expect(eventEmitter.emit).not.toHaveBeenCalledWith(
+                    DataRepositoryChangedEvent.EVENT_NAME,
+                    expect.anything(),
+                );
+                expect(cacheManager.set).toHaveBeenCalledWith(
+                    'data-sync:too-large:work-huge',
+                    '233383',
+                    7 * 24 * 60 * 60 * 1000,
+                );
+                warnSpy.mockRestore();
+            });
+
+            describe('the provider does not report the size (its API failed)', () => {
+                const rememberedSize = (kb: string | null) =>
+                    cacheManager.get.mockImplementation(async (key: string) =>
+                        key === 'data-sync:too-large:work-huge' ? kb : null,
+                    );
+
+                it.each([
+                    [
+                        'the repository read threw',
+                        () => Promise.reject(new Error('502 Bad Gateway')),
+                    ],
+                    ['the size was missing', () => Promise.resolve({ sha: 'sha-huge-new' })],
+                ])(
+                    'last seen over the limit (%s): fails closed, skipped:data-repo-too-large without a clone',
+                    async (_case, read) => {
+                        const warnSpy = jest
+                            .spyOn(Logger.prototype, 'warn')
+                            .mockImplementation(() => undefined);
+                        rememberedSize('233383');
+                        workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                        markdownGenerator.readDataRepoHead.mockImplementation(read);
+
+                        await expect(service.runDataSync('work-huge', 'poll')).resolves.toEqual({
+                            status: 'skipped',
+                            reason: 'data-repo-too-large',
+                        });
+                        expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
+                        expect(eventEmitter.emit).not.toHaveBeenCalledWith(
+                            DataRepositoryChangedEvent.EVENT_NAME,
+                            expect.anything(),
+                        );
+                        expect(warnSpy).toHaveBeenCalledWith(
+                            expect.stringContaining(
+                                'is 228 MB (last size seen; the provider did not report it now), over the 50 MB limit',
+                            ),
+                        );
+                        warnSpy.mockRestore();
+                    },
+                );
+
+                it('never seen over the limit, or the limit since raised above it: fails open and renders as before', async () => {
+                    workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                    markdownGenerator.readDataRepoHead.mockRejectedValue(
+                        new Error('502 Bad Gateway'),
+                    );
+                    markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                        beforeSha: undefined,
+                        afterSha: 'sha-after',
+                        filesChanged: 1,
+                        durationMs: 5,
+                    });
+
+                    rememberedSize(null);
+                    await expect(service.runDataSync('work-huge', 'poll')).resolves.toMatchObject({
+                        status: 'success',
+                    });
+
+                    rememberedSize('233383');
+                    process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = '300';
+                    try {
+                        await expect(
+                            service.runDataSync('work-huge', 'poll'),
+                        ).resolves.toMatchObject({ status: 'success' });
+                    } finally {
+                        delete process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+                    }
+                    expect(markdownGenerator.syncFromDataRepo).toHaveBeenCalledTimes(2);
+                });
+            });
+
+            it('a successful render forgets a size remembered from an earlier skip', async () => {
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-shrunk'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sha: 'sha-new',
+                    sizeKb: 2_048,
+                });
+                markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                    beforeSha: undefined,
+                    afterSha: 'sha-new',
+                    filesChanged: 1,
+                    durationMs: 5,
+                });
+
+                await expect(service.runDataSync('work-shrunk', 'poll')).resolves.toMatchObject({
+                    status: 'success',
+                });
+                expect(cacheManager.del).toHaveBeenCalledWith('data-sync:too-large:work-shrunk');
+                expect(cacheManager.set).not.toHaveBeenCalledWith(
+                    'data-sync:too-large:work-shrunk',
+                    expect.anything(),
+                    expect.anything(),
+                );
             });
 
             it('latest-commit read failed for a missing git account: rethrown as before, even with the size known', async () => {
