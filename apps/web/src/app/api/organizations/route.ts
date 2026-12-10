@@ -65,39 +65,43 @@ export const GET = bffProxy(
  * answered `Invalid JSON body`. Both are 400; only the message differs,
  * and failing closed on scope first is the wrapper's stated intent.
  */
-export const POST = bffProxy(async ({ request, headers }) => {
-    let body: unknown;
-    try {
-        body = await request.json();
-    } catch {
-        return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
-    }
-
-    // Previously folded into the base headers handed to
-    // `applyBffWorkspaceScope`; the wrapper's base is `Authorization` only,
-    // and it returns a fresh `Headers`, so setting it here is equivalent.
-    headers.set('Content-Type', 'application/json');
-
-    try {
-        const upstream = await fetch(`${API_URL}/organizations`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(body),
-            cache: 'no-store',
-        });
-        const text = await upstream.text();
-        const payload = text ? safeParse(text) : null;
-        if (!upstream.ok) {
-            return NextResponse.json(payload ?? { error: 'Failed to create organization' }, {
-                status: upstream.status || 500,
-            });
+export const POST = bffProxy(
+    async ({ request, headers }) => {
+        let body: unknown;
+        try {
+            body = await request.json();
+        } catch {
+            return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
         }
-        return NextResponse.json(payload, { status: 201 });
-    } catch (error) {
-        console.error('Failed to proxy POST /api/organizations:', error);
-        return NextResponse.json({ error: 'Failed to create organization' }, { status: 500 });
-    }
-});
+
+        headers.set(API_SCOPE_HEADER, PERSONAL_SCOPE_SENTINEL);
+        headers.set('Content-Type', 'application/json');
+
+        try {
+            const upstream = await fetch(`${API_URL}/organizations`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(body),
+                cache: 'no-store',
+            });
+            const text = await upstream.text();
+            const payload = text ? safeParse(text) : null;
+            if (!upstream.ok) {
+                return NextResponse.json(payload ?? { error: 'Failed to create organization' }, {
+                    status: upstream.status || 500,
+                });
+            }
+            return NextResponse.json(payload, { status: 201 });
+        } catch (error) {
+            console.error('Failed to proxy POST /api/organizations:', error);
+            return NextResponse.json({ error: 'Failed to create organization' }, { status: 500 });
+        }
+    },
+    {
+        scope: 'none',
+        reason: "An Organization is created for the account (`createOrganization(userId, ...)`), whatever tab asks; carrying the tab's Organization only made the API resolve its slug first, so the switcher's Create Organization failed on a tab whose Organization was deleted.",
+    },
+);
 
 function safeParse(text: string): unknown {
     try {
