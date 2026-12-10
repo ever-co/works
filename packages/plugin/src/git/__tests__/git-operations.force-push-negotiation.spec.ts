@@ -139,6 +139,11 @@ function serveGitHttpBackend(gitRoot: string): Promise<Server> {
 	return new Promise((resolve) => instance.listen(0, '127.0.0.1', () => resolve(instance)));
 }
 
+/** isomorphic-git types a request body as an async iterator, so a recorded body is handed back as one. */
+async function* replayChunks(chunks: Uint8Array[]): AsyncIterableIterator<Uint8Array> {
+	yield* chunks;
+}
+
 function makeOps(): GitOperations {
 	return new GitOperations(
 		() => ({ username: 'x-access-token', password: 'token' }),
@@ -175,7 +180,7 @@ describe.skipIf(!hasGit)('GitOperations.push — force push onto a branch with a
 				const bytes = chunks.reduce((total, chunk) => total + chunk.byteLength, 0);
 				sent.receivePack.set(String(req.url), (sent.receivePack.get(String(req.url)) ?? 0) + bytes);
 				sent.receivePackCalls.set(String(req.url), (sent.receivePackCalls.get(String(req.url)) ?? 0) + 1);
-				return request({ ...req, body: chunks });
+				return request({ ...req, body: replayChunks(chunks) });
 			}
 			return request(req);
 		});
