@@ -11433,7 +11433,10 @@
             "createNew": "संगठन बनाएँ",
             "addNew": "संगठन जोड़ें",
             "loading": "लोड हो रहा है…",
-            "switchFailed": "संगठन नहीं बदला जा सका। फिर से कोशिश करें।"
+            "switchFailed": "संगठन नहीं बदला जा सका। फिर से कोशिश करें।",
+            "personal": "व्यक्तिगत",
+            "switching": "{name} पर स्विच हो रहा है…",
+            "lostAccess": "अब आपके पास उस संगठन की पहुँच नहीं है।"
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

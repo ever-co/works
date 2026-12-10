@@ -943,6 +943,7 @@ export const HELP_ARTICLES = [
         docsUrl: 'https://docs.ever.works/features/organizations',
         headings: [
             { id: 'the-workspace-switcher', text: 'The workspace switcher', level: 2 },
+            { id: 'your-choice-sticks', text: 'Your choice sticks', level: 3 },
             {
                 id: 'how-to-create-an-organization',
                 text: 'How to create an Organization',

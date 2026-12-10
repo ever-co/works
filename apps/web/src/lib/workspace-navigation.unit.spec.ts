@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { navigateToWorkspaceDashboard, persistActiveOrganization } from './workspace-navigation';
+import {
+    navigateToWorkspaceDashboard,
+    persistActiveOrganization,
+    persistWorkspaceSelection,
+    readWorkspaceSelection,
+} from './workspace-navigation';
 
 describe('navigateToWorkspaceDashboard', () => {
     it('performs a canonical same-origin document navigation for an Organization', () => {
@@ -22,6 +27,26 @@ describe('navigateToWorkspaceDashboard', () => {
         );
 
         expect(assign).toHaveBeenCalledWith('https://works.example/dashboard');
+    });
+
+    // The proxy keeps an unprefixed request from an Organization page in that
+    // Organization; a switch to the personal workspace must not name the page
+    // it leaves, or it would be sent straight back.
+    it('leaves without a Referer by default', () => {
+        const clicked: HTMLAnchorElement[] = [];
+        const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+            this: HTMLAnchorElement,
+        ) {
+            clicked.push(this);
+        });
+
+        navigateToWorkspaceDashboard({ kind: 'personal' });
+
+        expect(clicked).toHaveLength(1);
+        expect(clicked[0].href).toBe(`${window.location.origin}/dashboard`);
+        expect(clicked[0].rel).toBe('noreferrer');
+        expect(clicked[0].isConnected).toBe(false);
+        click.mockRestore();
     });
 });
 
@@ -65,5 +90,66 @@ describe('persistActiveOrganization', () => {
         await expect(persistActiveOrganization('ever')).rejects.toThrow(
             'The persisted active Organization did not match the selection',
         );
+    });
+});
+
+describe('persistWorkspaceSelection', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it('saves the personal workspace as no Organization', async () => {
+        const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
+            Response.json({ organizationSlug: null }, { status: 200 }),
+        );
+        vi.stubGlobal('fetch', fetchMock);
+
+        await persistWorkspaceSelection({ kind: 'personal' });
+
+        const init = fetchMock.mock.calls[0][1] as RequestInit;
+        expect(JSON.parse(String(init.body))).toEqual({ organizationSlug: null });
+    });
+
+    it('rejects an answer that kept an Organization', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => Response.json({ organizationSlug: 'ever' }, { status: 200 })),
+        );
+
+        await expect(persistWorkspaceSelection({ kind: 'personal' })).rejects.toThrow(
+            'The persisted active Organization did not match the selection',
+        );
+    });
+});
+
+describe('readWorkspaceSelection', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it.each([
+        [{ organizationSlug: 'ever' }, { kind: 'organization', slug: 'ever' }],
+        [{ organizationSlug: null }, { kind: 'personal' }],
+    ])('reads %o as %o', async (answer, expected) => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => Response.json(answer, { status: 200 })),
+        );
+
+        await expect(readWorkspaceSelection()).resolves.toEqual(expected);
+    });
+
+    it('rejects a failed or malformed answer', async () => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => Response.json({}, { status: 500 })),
+        );
+        await expect(readWorkspaceSelection()).rejects.toThrow();
+
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => Response.json({ organizationSlug: 'Not A Slug' }, { status: 200 })),
+        );
+        await expect(readWorkspaceSelection()).rejects.toThrow('Invalid workspace scope');
     });
 });

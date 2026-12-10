@@ -5,6 +5,13 @@ import type { AgentRepoDto } from '@/lib/api/repo-connections';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
 }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+        <a href={href} {...rest}>
+            {children}
+        </a>
+    ),
+}));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('@/app/actions/repo-connections', () => ({
     setAgentRepoAttachment: vi.fn(),

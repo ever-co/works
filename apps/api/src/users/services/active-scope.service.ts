@@ -26,7 +26,14 @@ export class ActiveScopeService {
             organization = await this.membership.ensureMember(organizationId, user.id);
         } catch (error) {
             if (error instanceof NotFoundException) {
-                throw new NotFoundException('Organization not found');
+                // The selected Organization is gone or no longer the user's —
+                // the one case besides an explicit switch where the selection
+                // changes. Every reader (the login default, the web's
+                // per-browser copy) then lands in the bare Tenant instead of
+                // failing on an Organization the user cannot open. A read stays
+                // a read: the stored pointer is left as it is, and says nothing
+                // about the Organization beyond what a missing one would.
+                return this.bareTenantScope(tenantId);
             }
             throw error;
         }

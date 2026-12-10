@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import {
     User,
@@ -29,7 +29,6 @@ import {
     Webhook,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useMemo } from 'react';
 import type { SettingsMenuResponse, SettingsMenuCategory } from '@/lib/api/plugins';
 import { ROUTES } from '@/lib/constants';

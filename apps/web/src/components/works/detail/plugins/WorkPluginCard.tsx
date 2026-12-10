@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useTransition, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { WorkPlugin } from '@/lib/api/plugins';
 import { cn } from '@/lib/utils/cn';
@@ -15,7 +14,7 @@ import {
     HIDDEN_CAPABILITIES,
 } from '@/lib/utils/plugin-category-icons';
 import { WorkPluginSettingsModal } from './WorkPluginSettingsModal';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 
 interface WorkPluginCardProps {

@@ -11433,7 +11433,10 @@
             "createNew": "Buat organisasi",
             "addNew": "Tambah organisasi",
             "loading": "Memuat…",
-            "switchFailed": "Tidak dapat beralih organisasi. Coba lagi."
+            "switchFailed": "Tidak dapat beralih organisasi. Coba lagi.",
+            "personal": "Pribadi",
+            "switching": "Beralih ke {name}…",
+            "lostAccess": "Anda tidak lagi memiliki akses ke organisasi tersebut."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",
