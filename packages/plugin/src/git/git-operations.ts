@@ -533,12 +533,6 @@ export class GitOperations implements IGitOperations {
 		remoteRef?: string;
 	}): Promise<void> {
 		const { dir, url, auth } = params;
-		const localRef = params.ref ?? (await this.getCurrentBranch(dir)) ?? undefined;
-		if (!localRef) return;
-		const target = params.remoteRef ?? localRef;
-		if (target.startsWith('refs/') && !target.startsWith('refs/heads/')) return;
-		const branch = target.replace(/^refs\/heads\//, '');
-
 		const suffix = crypto.randomBytes(6).toString('hex');
 		const remote = `ew-push-negotiation-${suffix}`;
 		const havesPrefix = `refs/ew-push-haves-${suffix}`;
@@ -546,20 +540,10 @@ export class GitOperations implements IGitOperations {
 		let shallowBefore: string | null | undefined;
 
 		try {
-			const localOid = await this.resolveRef(dir, localRef);
-			if (!localOid) return;
-			const serverRefs = await git.listServerRefs({
-				http,
-				url,
-				onAuth: () => auth,
-				forPush: true,
-				protocolVersion: 1,
-				corsProxy: NO_CORS_PROXY
-			});
-			const remoteOid = serverRefs.find((serverRef) => serverRef.ref === `refs/heads/${branch}`)?.oid;
-			if (!remoteOid || remoteOid === localOid || (await this.hasCommit(dir, remoteOid))) return;
+			const pushed = await this.forcePushTarget(dir, params.ref, params.remoteRef);
+			if (!pushed || !(await this.remoteTipIsMissing(dir, url, auth, pushed))) return;
 
-			const haves = await this.sampleFirstParentAncestors(dir, localOid);
+			const haves = await this.sampleFirstParentAncestors(dir, pushed.localOid);
 			for (const [index, oid] of haves.entries()) {
 				await git.writeRef({ fs, dir, ref: `${havesPrefix}/${index}`, value: oid, force: true });
 			}
@@ -572,26 +556,67 @@ export class GitOperations implements IGitOperations {
 				dir,
 				remote,
 				url,
-				ref: branch,
-				remoteRef: branch,
+				ref: pushed.branch,
+				remoteRef: pushed.branch,
 				singleBranch: false,
 				tags: false,
 				depth: PUSH_NEGOTIATION_DEPTH,
 				corsProxy: NO_CORS_PROXY
 			});
-		} catch {
-			// The push still runs, as it did before this step existed.
+		} catch (error: unknown) {
+			// The push still runs, as it did before this step existed, and may send the whole history.
+			console.warn(
+				`Force-push negotiation skipped for ${url}: ${(error as Error)?.message ?? String(error)}; ` +
+					'the push may send the whole history'
+			);
 		} finally {
 			await this.removeRefsUnder(dir, havesPrefix);
 			await this.removeRefsUnder(dir, `refs/remotes/${remote}`);
-			if (shallowBefore !== undefined) {
-				await (
-					shallowBefore === null
-						? fs.promises.rm(shallowFile, { force: true })
-						: fs.promises.writeFile(shallowFile, shallowBefore)
-				).catch(() => undefined);
-			}
+			await this.restoreFile(shallowFile, shallowBefore);
 		}
+	}
+
+	/** The local commit a force push sends and the remote branch it goes to, or `null` for a non-branch target. */
+	private async forcePushTarget(
+		dir: string,
+		ref: string | undefined,
+		remoteRef: string | undefined
+	): Promise<{ localOid: string; branch: string } | null> {
+		const localRef = ref ?? (await this.getCurrentBranch(dir));
+		if (!localRef) return null;
+		const target = remoteRef ?? localRef;
+		if (target.startsWith('refs/') && !target.startsWith('refs/heads/')) return null;
+		const localOid = await this.resolveRef(dir, localRef);
+		return localOid ? { localOid, branch: target.replace(/^refs\/heads\//, '') } : null;
+	}
+
+	/**
+	 * Whether the remote branch exists, differs from the pushed commit and is missing from the checkout.
+	 * Reads the remote's ref advertisement only (no objects are transferred).
+	 */
+	private async remoteTipIsMissing(
+		dir: string,
+		url: string,
+		auth: GitAuth,
+		pushed: { localOid: string; branch: string }
+	): Promise<boolean> {
+		const serverRefs = await git.listServerRefs({
+			http,
+			url,
+			onAuth: () => auth,
+			forPush: true,
+			protocolVersion: 1,
+			corsProxy: NO_CORS_PROXY
+		});
+		const remoteOid = serverRefs.find((serverRef) => serverRef.ref === `refs/heads/${pushed.branch}`)?.oid;
+		return !!remoteOid && remoteOid !== pushed.localOid && !(await this.hasCommit(dir, remoteOid));
+	}
+
+	/** Put back a file read earlier: `null` = it did not exist, `undefined` = it was never read. */
+	private async restoreFile(file: string, before: string | null | undefined): Promise<void> {
+		if (before === undefined) return;
+		const restored = before === null ? fs.promises.rm(file, { force: true }) : fs.promises.writeFile(file, before);
+		await restored.catch(() => undefined);
 	}
 
 	/**

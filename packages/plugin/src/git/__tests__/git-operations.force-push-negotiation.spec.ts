@@ -33,7 +33,7 @@ let root: string;
 let checkout: string;
 let server: Server;
 let baseUrl: string;
-const sent = { receivePack: new Map<string, number>() };
+const sent = { receivePack: new Map<string, number>(), receivePackCalls: new Map<string, number>() };
 
 function runGit(args: string[], options: { cwd?: string; input?: Buffer } = {}): string {
 	const result = spawnSync('git', args, {
@@ -174,6 +174,7 @@ describe.skipIf(!hasGit)('GitOperations.push — force push onto a branch with a
 				for await (const chunk of req.body as AsyncIterable<Uint8Array>) chunks.push(chunk);
 				const bytes = chunks.reduce((total, chunk) => total + chunk.byteLength, 0);
 				sent.receivePack.set(String(req.url), (sent.receivePack.get(String(req.url)) ?? 0) + bytes);
+				sent.receivePackCalls.set(String(req.url), (sent.receivePackCalls.get(String(req.url)) ?? 0) + 1);
 				return request({ ...req, body: chunks });
 			}
 			return request(req);
@@ -212,6 +213,9 @@ describe.skipIf(!hasGit)('GitOperations.push — force push onto a branch with a
 
 		const baseline = sent.receivePack.get(`${baseUrl}/o/baseline.git/git-receive-pack`) ?? 0;
 		const negotiated = sent.receivePack.get(`${baseUrl}/o/site.git/git-receive-pack`) ?? 0;
+		// One pack per remote: a retried push would add a second one and blur the byte counts.
+		expect(sent.receivePackCalls.get(`${baseUrl}/o/baseline.git/git-receive-pack`)).toBe(1);
+		expect(sent.receivePackCalls.get(`${baseUrl}/o/site.git/git-receive-pack`)).toBe(1);
 		// The whole history is ~80 x 20 kB; what the remote lacks is the last 5 commits.
 		expect(baseline).toBeGreaterThan(COMMITS * FILE_BYTES * 0.9);
 		expect(negotiated).toBeGreaterThan(0);
@@ -273,6 +277,7 @@ describe('GitOperations.push — when the force-push negotiation does not run or
 		vi.spyOn(git, 'listServerRefs').mockRejectedValue(new Error('HTTP Error: 502'));
 		const fetch = vi.spyOn(git, 'fetch');
 		const push = vi.spyOn(git, 'push').mockResolvedValue({ ok: true, error: null, refs: {} });
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
 		await ops().push({
 			dir: checkoutDir,
@@ -287,6 +292,8 @@ describe('GitOperations.push — when the force-push negotiation does not run or
 		expect(fetch).not.toHaveBeenCalled();
 		expect(push).toHaveBeenCalledTimes(1);
 		expect(push.mock.calls[0][0]).toMatchObject({ force: true, ref: 'develop', remoteRef: 'develop' });
+		// A skipped negotiation is visible in the logs, never silent.
+		expect(warn).toHaveBeenCalledWith(expect.stringContaining('HTTP Error: 502'));
 	});
 
 	it('fetches nothing when the remote tip is already in the checkout', async () => {
@@ -313,6 +320,7 @@ describe('GitOperations.push — when the force-push negotiation does not run or
 		const checkoutDir = await repo();
 		await fs.promises.writeFile(path.join(checkoutDir, '.git', 'shallow'), `${'c'.repeat(40)}\n`);
 		vi.spyOn(git, 'listServerRefs').mockResolvedValue([{ ref: 'refs/heads/develop', oid: 'f'.repeat(40) }]);
+		vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 		const fetch = vi.spyOn(git, 'fetch').mockImplementation(async () => {
 			await fs.promises.writeFile(path.join(checkoutDir, '.git', 'shallow'), `${'d'.repeat(40)}\n`);
 			throw new Error('HTTP Error: 500');
