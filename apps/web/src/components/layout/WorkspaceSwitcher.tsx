@@ -100,10 +100,6 @@ function WorkspaceTile({ label, size = 'sm' }: { label: string; size?: 'sm' | 'x
     );
 }
 
-function OrgAvatar({ org, size = 'sm' }: { org: OrganizationResponse; size?: 'sm' | 'xs' | 'md' }) {
-    return <WorkspaceTile label={pickLabel(org)} size={size} />;
-}
-
 function sameWorkspace(left: WorkspaceScope, right: WorkspaceScope): boolean {
     return left.kind === 'personal'
         ? right.kind === 'personal'
@@ -111,6 +107,418 @@ function sameWorkspace(left: WorkspaceScope, right: WorkspaceScope): boolean {
 }
 
 const PERSONAL: WorkspaceScope = { kind: 'personal' };
+
+const CHECK_ICON_CLASS = 'w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark';
+const ROW_LABEL_CLASS = 'flex-1 min-w-0 truncate text-left text-text dark:text-text-dark';
+
+type SwitcherTranslate = ReturnType<typeof useTranslations<'organizations.switcher'>>;
+
+/**
+ * The switch under way, if any. A switch saves the selection, then crosses
+ * into it with a fresh document; the target stays "pending" until that
+ * document replaces this one, so a second pick cannot race the first.
+ */
+function useWorkspaceSwitch(current: WorkspaceScope, t: SwitcherTranslate) {
+    const [pending, setPending] = useState<WorkspaceScope | null>(null);
+
+    // A page restored from the back/forward cache comes back mid-switch; it is
+    // not switching any more.
+    useEffect(() => {
+        const onPageShow = (event: PageTransitionEvent) => {
+            if (event.persisted) setPending(null);
+        };
+        window.addEventListener('pageshow', onPageShow);
+        return () => window.removeEventListener('pageshow', onPageShow);
+    }, []);
+
+    const select = async (target: WorkspaceScope) => {
+        // One switch at a time, and none to where the tab already is.
+        if (pending !== null || sameWorkspace(target, current)) return;
+
+        setPending(target);
+        try {
+            await persistWorkspaceSelection(target);
+            navigateToWorkspaceDashboard(target);
+            // Stay pending: the new document replaces this one.
+        } catch {
+            toast.error(t('switchFailed'));
+            setPending(null);
+        }
+    };
+
+    return { pending, setPending, select };
+}
+
+/**
+ * The tab stands in an Organization the person's list does not have. Read the
+ * list again first (one joined a moment ago is not in an older copy), and only
+ * when a fresh, successful read still lacks it treat it as inaccessible: the
+ * one change besides an explicit switch that moves the person. They go to the
+ * account's selection, which the API reads as their own workspace when the
+ * selected Organization is the one they lost (and the read rewrites this
+ * browser's copy, so the home address no longer leads back into it).
+ */
+function useLostAccessRecovery(
+    missingSlug: string | null,
+    mutate: () => Promise<unknown>,
+    onRecover: (destination: WorkspaceScope) => void,
+    t: SwitcherTranslate,
+) {
+    const [recheckedSlug, setRecheckedSlug] = useState<string | null>(null);
+    const recheckStarted = useRef<string | null>(null);
+    const recovering = useRef(false);
+
+    useEffect(() => {
+        if (missingSlug === null || recheckStarted.current === missingSlug) return;
+        recheckStarted.current = missingSlug;
+        void mutate().then(() => setRecheckedSlug(missingSlug));
+    }, [missingSlug, mutate]);
+
+    useEffect(() => {
+        if (recheckedSlug === null || missingSlug !== recheckedSlug || recovering.current) return;
+        recovering.current = true;
+        toast.error(t('lostAccess'));
+        const lost = recheckedSlug;
+        readWorkspaceSelection()
+            .then((selection) =>
+                selection.kind === 'organization' && selection.slug === lost ? PERSONAL : selection,
+            )
+            .catch(() => PERSONAL)
+            .then((destination) => {
+                onRecover(destination);
+                navigateToWorkspaceDashboard(destination);
+            });
+    }, [missingSlug, recheckedSlug, onRecover, t]);
+}
+
+/**
+ * Shared Ever shell, A2: with no Organization yet the trigger IS the way to
+ * make one — it reads "Create organization" and opens the create dialog
+ * directly, instead of a menu holding a single entry.
+ */
+function CreateOrganizationTrigger({
+    isCollapsed,
+    label,
+    onCreate,
+}: {
+    isCollapsed: boolean;
+    label: string;
+    onCreate: () => void;
+}) {
+    return (
+        <button
+            type="button"
+            onClick={onCreate}
+            aria-label={isCollapsed ? label : undefined}
+            data-testid="workspace-switcher-create"
+            className={cn(
+                'flex items-center gap-1.5 rounded-md transition-colors cursor-pointer',
+                'text-sm font-medium text-text dark:text-text-dark',
+                'hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+                isCollapsed ? 'justify-center p-1' : 'w-full px-1.5 py-1',
+            )}
+        >
+            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-dashed border-border-secondary dark:border-border-secondary-dark">
+                <Plus
+                    className="size-4 text-text-muted dark:text-text-muted-dark"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                />
+            </span>
+            {!isCollapsed && <span className="min-w-0 flex-1 truncate text-left">{label}</span>}
+        </button>
+    );
+}
+
+/**
+ * The trigger's leading icon: a spinner while a switch is under way, else the
+ * workspace's tile — or, for an Organization page whose list has not arrived
+ * (or failed), a quiet placeholder.
+ */
+function LeadingIcon({
+    isPending,
+    isKnown,
+    label,
+}: {
+    isPending: boolean;
+    isKnown: boolean;
+    label: string;
+}) {
+    if (isPending) {
+        return (
+            <span
+                aria-hidden="true"
+                className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-surface-tertiary dark:bg-surface-tertiary-dark"
+                data-testid="workspace-switcher-pending"
+            >
+                <Loader2
+                    className="size-4 animate-spin text-text-muted dark:text-text-muted-dark"
+                    strokeWidth={1.5}
+                />
+            </span>
+        );
+    }
+    if (isKnown) return <WorkspaceTile label={label} size="md" />;
+    return (
+        <span
+            aria-hidden="true"
+            className="size-6 shrink-0 rounded-md bg-surface-tertiary dark:bg-surface-tertiary-dark"
+        />
+    );
+}
+
+/**
+ * The expanded trigger's text: the workspace's name, then (A2) one muted line
+ * with an Organization's address, then the button's purpose for screen readers.
+ */
+function TriggerText({
+    label,
+    address,
+    heading,
+}: {
+    label: string;
+    address: string | null;
+    heading: string;
+}) {
+    return (
+        <span className="flex flex-1 min-w-0 flex-col text-left">
+            <span
+                className="truncate text-sm font-semibold text-text dark:text-text-dark"
+                data-testid="workspace-switcher-label"
+            >
+                {label}
+            </span>
+            {/* The spaces keep the parts apart in the button's name; a
+                flex column does not render them. */}{' '}
+            {address !== null && (
+                <span
+                    className="truncate text-xs text-text-muted dark:text-text-muted-dark"
+                    data-testid="workspace-switcher-address"
+                >
+                    {address}
+                </span>
+            )}{' '}
+            <span className="sr-only">{heading}</span>
+        </span>
+    );
+}
+
+/** One workspace in the menu, with a check mark (and `aria-current`) on the tab's own. */
+function WorkspaceRow({
+    label,
+    isCurrent,
+    disabled,
+    onSelect,
+    testId,
+}: {
+    label: string;
+    isCurrent: boolean;
+    disabled: boolean;
+    onSelect: () => void;
+    testId?: string;
+}) {
+    return (
+        <DropdownMenuItem
+            onClick={onSelect}
+            className="cursor-pointer"
+            disabled={disabled}
+            // The current row says so to assistive technology too, not only
+            // with the check mark.
+            aria-current={isCurrent ? 'true' : undefined}
+        >
+            <div className="flex items-center gap-2 w-full" data-testid={testId}>
+                <WorkspaceTile label={label} size="xs" />
+                <span className={ROW_LABEL_CLASS}>{label}</span>
+                {isCurrent && (
+                    <Check className={CHECK_ICON_CLASS} strokeWidth={1.5} aria-hidden="true" />
+                )}
+            </div>
+        </DropdownMenuItem>
+    );
+}
+
+/** The Organization the tab stands in when a settled, successful list read lacks it. */
+function missingOrganizationSlug(
+    slug: string | null,
+    listSettled: boolean,
+    activeOrganization: OrganizationResponse | null,
+): string | null {
+    if (!listSettled || activeOrganization !== null) return null;
+    return slug;
+}
+
+/** The personal workspace is shown by the person's name (spec §5.5 (b)), "Personal" without one. */
+function personalWorkspaceName(
+    personalLabel: string | null | undefined,
+    t: SwitcherTranslate,
+): string {
+    return personalLabel?.trim() || t('personal');
+}
+
+/** Announced once, when a switch starts. */
+function SwitchStatus({ isPending, label }: { isPending: boolean; label: string }) {
+    const t = useTranslations('organizations.switcher');
+    return (
+        <span role="status" className="sr-only">
+            {isPending ? t('switching', { name: label }) : ''}
+        </span>
+    );
+}
+
+interface ShownWorkspace {
+    readonly label: string;
+    /** False for an Organization page whose list has not arrived (or failed): its slug stands in. */
+    readonly isKnown: boolean;
+    /** A2: the address line, for a known Organization when no switch is under way. */
+    readonly address: string | null;
+}
+
+function describeShown(
+    shown: WorkspaceScope,
+    organizations: readonly OrganizationResponse[],
+    personalName: string,
+    isPending: boolean,
+): ShownWorkspace {
+    if (shown.kind === 'personal') return { label: personalName, isKnown: true, address: null };
+    const org = organizations.find((candidate) => candidate.slug === shown.slug);
+    if (org === undefined) return { label: shown.slug, isKnown: false, address: null };
+    return { label: pickLabel(org), isKnown: true, address: isPending ? null : org.slug };
+}
+
+function SwitcherTrigger({
+    isCollapsed,
+    isPending,
+    shown,
+    heading,
+}: {
+    isCollapsed: boolean;
+    isPending: boolean;
+    shown: ShownWorkspace;
+    heading: string;
+}) {
+    return (
+        <DropdownMenuTrigger
+            className={cn(
+                'rounded-md transition-colors cursor-pointer',
+                'focus:outline-none focus-visible:outline-none',
+                'hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark',
+                'disabled:cursor-progress',
+                // Collapsed: fill the column and center the icon so it
+                // sits in the same x position as the "+ New" button
+                // beneath it. Expanded keeps the chip layout.
+                isCollapsed ? 'flex justify-center p-1' : 'w-full px-1.5 py-1',
+            )}
+            // WCAG 2.5.3 (label in name): where the name shows, the button's
+            // name starts with it (the visible text, then "Switch organization",
+            // screen-reader only). An `aria-label` would replace the visible text.
+            // The collapsed trigger shows no text, so it is named outright.
+            aria-label={isCollapsed ? heading : undefined}
+            aria-busy={isPending || undefined}
+            disabled={isPending}
+        >
+            <div
+                className={cn(
+                    'flex items-center min-w-0',
+                    isCollapsed ? 'justify-center' : 'gap-1.5 w-full',
+                )}
+            >
+                <LeadingIcon isPending={isPending} isKnown={shown.isKnown} label={shown.label} />
+                {!isCollapsed && (
+                    <>
+                        <TriggerText
+                            label={shown.label}
+                            address={shown.address}
+                            heading={heading}
+                        />
+                        <ChevronsUpDown
+                            className={CHECK_ICON_CLASS}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                        />
+                    </>
+                )}
+            </div>
+        </DropdownMenuTrigger>
+    );
+}
+
+function SwitcherMenu({
+    organizations,
+    personalName,
+    current,
+    activeOrganization,
+    isPending,
+    isLoading,
+    onSelect,
+    onCreate,
+}: {
+    organizations: readonly OrganizationResponse[];
+    personalName: string;
+    current: WorkspaceScope;
+    activeOrganization: OrganizationResponse | null;
+    isPending: boolean;
+    isLoading: boolean;
+    onSelect: (target: WorkspaceScope) => void;
+    onCreate: () => void;
+}) {
+    const t = useTranslations('organizations.switcher');
+    const activeOrganizationId = activeOrganization?.id ?? null;
+    const hasOrgs = organizations.length > 0;
+    // A2: say so when there is nowhere else to switch to.
+    const nowhereElse =
+        activeOrganizationId !== null &&
+        organizations.every((org) => org.id === activeOrganizationId);
+
+    return (
+        <DropdownMenuContent side="bottom" align="start" className="w-60">
+            <DropdownMenuLabel>{t('label')}</DropdownMenuLabel>
+            {/* Spec §5.5 (b): the person's own workspace is the first row,
+                named after them, so leaving an Organization is a choice
+                in the same list rather than an accident of a link. */}
+            {hasOrgs && (
+                <WorkspaceRow
+                    label={personalName}
+                    isCurrent={current.kind === 'personal'}
+                    disabled={isPending}
+                    onSelect={() => onSelect(PERSONAL)}
+                    testId="workspace-switcher-personal"
+                />
+            )}
+            {organizations.map((org) => (
+                <WorkspaceRow
+                    key={org.id}
+                    label={pickLabel(org)}
+                    isCurrent={org.id === activeOrganizationId}
+                    disabled={isPending}
+                    onSelect={() => onSelect({ kind: 'organization', slug: org.slug })}
+                />
+            ))}
+            {nowhereElse && (
+                <DropdownMenuItem disabled className="text-text-muted dark:text-text-muted-dark">
+                    {t('noOther')}
+                </DropdownMenuItem>
+            )}
+            {hasOrgs && <DropdownMenuSeparator />}
+            {isLoading && !hasOrgs && (
+                <DropdownMenuItem disabled className="text-text-muted">
+                    {t('loading')}
+                </DropdownMenuItem>
+            )}
+            <DropdownMenuItem onClick={onCreate} className="cursor-pointer">
+                <div className="flex items-center gap-2 w-full">
+                    <span className="w-5 h-5 inline-flex items-center justify-center shrink-0">
+                        <Plus
+                            className="w-4 h-4 text-text-muted dark:text-text-muted-dark"
+                            strokeWidth={1.5}
+                        />
+                    </span>
+                    <span className={ROW_LABEL_CLASS}>{t('addNew')}</span>
+                </div>
+            </DropdownMenuItem>
+        </DropdownMenuContent>
+    );
+}
 
 /**
  * EW-660 (Tenants & Organizations Phase 8) — top-of-sidebar component
@@ -146,309 +554,65 @@ export function WorkspaceSwitcher({ isCollapsed = false, personalLabel }: Worksp
     const { organizations, isLoading, error, mutate } = useOrganizations();
     const { slug, activeOrganization, scope: current } = useActiveScope();
     const [isCreateOpen, setIsCreateOpen] = useState(false);
-    const [pending, setPending] = useState<WorkspaceScope | null>(null);
-    const [recheckedSlug, setRecheckedSlug] = useState<string | null>(null);
-    const recheckStarted = useRef<string | null>(null);
-    const recovering = useRef(false);
+    const { pending, setPending, select } = useWorkspaceSwitch(current, t);
 
-    const hasOrgs = organizations.length > 0;
-    const personalName = personalLabel?.trim() || t('personal');
-    // Where the person could switch to: every Organization but the one they are in.
-    const otherOrganizations = organizations.filter((org) => org.id !== activeOrganization?.id);
+    const listSettled = !isLoading && error === null;
+    useLostAccessRecovery(
+        missingOrganizationSlug(slug, listSettled, activeOrganization),
+        mutate,
+        setPending,
+        t,
+    );
 
-    const labelOf = (scope: WorkspaceScope): string => {
-        if (scope.kind === 'personal') return personalName;
-        const org = organizations.find((candidate) => candidate.slug === scope.slug);
-        return org ? pickLabel(org) : scope.slug;
-    };
+    const personalName = personalWorkspaceName(personalLabel, t);
+    const openCreate = () => setIsCreateOpen(true);
+    const createModal = (
+        <CreateOrganizationModal open={isCreateOpen} onOpenChange={setIsCreateOpen} />
+    );
 
-    // A page restored from the back/forward cache comes back mid-switch; it is
-    // not switching any more.
-    useEffect(() => {
-        const onPageShow = (event: PageTransitionEvent) => {
-            if (event.persisted) setPending(null);
-        };
-        window.addEventListener('pageshow', onPageShow);
-        return () => window.removeEventListener('pageshow', onPageShow);
-    }, []);
-
-    // The tab stands in an Organization the person's list does not have. Read
-    // the list again first (one joined a moment ago is not in an older copy),
-    // and only when a fresh, successful read still lacks it treat it as
-    // inaccessible.
-    const missingSlug =
-        slug !== null && !isLoading && error === null && activeOrganization === null ? slug : null;
-    useEffect(() => {
-        if (missingSlug === null || recheckStarted.current === missingSlug) return;
-        recheckStarted.current = missingSlug;
-        void mutate().then(() => setRecheckedSlug(missingSlug));
-    }, [missingSlug, mutate]);
-
-    // Still missing after the fresh read: the Organization became inaccessible
-    // — the one change besides an explicit switch that moves the person. They go
-    // to the account's selection, which the API reads as their own workspace
-    // when the selected Organization is the one they lost.
-    useEffect(() => {
-        if (recheckedSlug === null || missingSlug !== recheckedSlug || recovering.current) return;
-        recovering.current = true;
-        toast.error(t('lostAccess'));
-        const lost = recheckedSlug;
-        readWorkspaceSelection()
-            .then((selection) =>
-                selection.kind === 'organization' && selection.slug === lost ? PERSONAL : selection,
-            )
-            .catch(() => PERSONAL)
-            .then((destination) => {
-                setPending(destination);
-                navigateToWorkspaceDashboard(destination);
-            });
-    }, [missingSlug, recheckedSlug, t]);
-
-    const handleSelect = async (target: WorkspaceScope) => {
-        // One switch at a time, and none to where the tab already is.
-        if (pending !== null || sameWorkspace(target, current)) return;
-
-        setPending(target);
-        try {
-            await persistWorkspaceSelection(target);
-            navigateToWorkspaceDashboard(target);
-            // Stay pending: the new document replaces this one.
-        } catch {
-            toast.error(t('switchFailed'));
-            setPending(null);
-        }
-    };
-
-    const handleCreateOrg = () => {
-        setIsCreateOpen(true);
-    };
-
-    // Shared Ever shell, A2: with no Organization yet the trigger IS the way
-    // to make one — it reads "Create organization" and opens the create dialog
-    // directly, instead of a menu holding a single entry. (The Ever mark beside
-    // the switcher is the sidebar's logo, so the trigger no longer draws one.)
-    // Only a read that SUCCEEDED and found none: a failed read keeps the menu,
-    // or a person with Organizations would be shown only "Create organization".
-    // A tab inside an Organization keeps the menu too, whatever the list says.
-    if (!hasOrgs && !isLoading && error === null && slug === null) {
+    // With no Organization yet the trigger opens the create dialog. Only a read
+    // that SUCCEEDED and found none: a failed read keeps the menu, or a person
+    // with Organizations would be shown only "Create organization". A tab
+    // inside an Organization keeps the menu too, whatever the list says.
+    if (organizations.length === 0 && listSettled && slug === null) {
         return (
             <>
-                <button
-                    type="button"
-                    onClick={handleCreateOrg}
-                    aria-label={isCollapsed ? t('createNew') : undefined}
-                    data-testid="workspace-switcher-create"
-                    className={cn(
-                        'flex items-center gap-1.5 rounded-md transition-colors cursor-pointer',
-                        'text-sm font-medium text-text dark:text-text-dark',
-                        'hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark',
-                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
-                        isCollapsed ? 'justify-center p-1' : 'w-full px-1.5 py-1',
-                    )}
-                >
-                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-dashed border-border-secondary dark:border-border-secondary-dark">
-                        <Plus
-                            className="size-4 text-text-muted dark:text-text-muted-dark"
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                        />
-                    </span>
-                    {!isCollapsed && (
-                        <span className="min-w-0 flex-1 truncate text-left">{t('createNew')}</span>
-                    )}
-                </button>
-                <CreateOrganizationModal open={isCreateOpen} onOpenChange={setIsCreateOpen} />
+                <CreateOrganizationTrigger
+                    isCollapsed={isCollapsed}
+                    label={t('createNew')}
+                    onCreate={openCreate}
+                />
+                {createModal}
             </>
         );
     }
 
     // What the trigger shows: the switch under way, else the tab's workspace.
-    const shown = pending ?? current;
-    const shownLabel = labelOf(shown);
-    // An Organization page whose list has not arrived (or failed) has no name
-    // to show yet; its slug stands in, on the quiet placeholder tile.
-    const shownIsKnown =
-        shown.kind === 'personal' || organizations.some((org) => org.slug === shown.slug);
-
-    const leadingIcon =
-        pending !== null ? (
-            <span
-                aria-hidden="true"
-                className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-surface-tertiary dark:bg-surface-tertiary-dark"
-                data-testid="workspace-switcher-pending"
-            >
-                <Loader2
-                    className="size-4 animate-spin text-text-muted dark:text-text-muted-dark"
-                    strokeWidth={1.5}
-                />
-            </span>
-        ) : shownIsKnown ? (
-            <WorkspaceTile label={shownLabel} size="md" />
-        ) : (
-            <span
-                aria-hidden="true"
-                className="size-6 shrink-0 rounded-md bg-surface-tertiary dark:bg-surface-tertiary-dark"
-            />
-        );
+    const isPending = pending !== null;
+    const shown = describeShown(pending ?? current, organizations, personalName, isPending);
 
     return (
         <>
             <DropdownMenu>
-                <DropdownMenuTrigger
-                    className={cn(
-                        'rounded-md transition-colors cursor-pointer',
-                        'focus:outline-none focus-visible:outline-none',
-                        'hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark',
-                        'disabled:cursor-progress',
-                        // Collapsed: fill the column and center the icon so it
-                        // sits in the same x position as the "+ New" button
-                        // beneath it. Expanded keeps the chip layout.
-                        isCollapsed ? 'flex justify-center p-1' : 'w-full px-1.5 py-1',
-                    )}
-                    // WCAG 2.5.3 (label in name): where the name shows, the button's
-                    // name starts with it (the visible text, then "Switch organization",
-                    // screen-reader only). An `aria-label` would replace the visible text.
-                    // The collapsed trigger shows no text, so it is named outright.
-                    aria-label={isCollapsed ? t('heading') : undefined}
-                    aria-busy={pending !== null || undefined}
-                    disabled={pending !== null}
-                >
-                    <div
-                        className={cn(
-                            'flex items-center min-w-0',
-                            isCollapsed ? 'justify-center' : 'gap-1.5 w-full',
-                        )}
-                    >
-                        {leadingIcon}
-                        {!isCollapsed && (
-                            <span className="flex flex-1 min-w-0 flex-col text-left">
-                                <span
-                                    className="truncate text-sm font-semibold text-text dark:text-text-dark"
-                                    data-testid="workspace-switcher-label"
-                                >
-                                    {shownLabel}
-                                </span>
-                                {/* A2: one muted line under the name — the Organization's address. */}
-                                {/* The spaces keep the parts apart in the button's name; a
-                                    flex column does not render them. */}{' '}
-                                {pending === null &&
-                                    shown.kind === 'organization' &&
-                                    shownIsKnown && (
-                                        <span
-                                            className="truncate text-xs text-text-muted dark:text-text-muted-dark"
-                                            data-testid="workspace-switcher-address"
-                                        >
-                                            {shown.slug}
-                                        </span>
-                                    )}{' '}
-                                <span className="sr-only">{t('heading')}</span>
-                            </span>
-                        )}
-                        {!isCollapsed && (
-                            <ChevronsUpDown
-                                className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
-                                strokeWidth={1.5}
-                                aria-hidden="true"
-                            />
-                        )}
-                    </div>
-                </DropdownMenuTrigger>
-                {/* Announced once, when a switch starts. */}
-                <span role="status" className="sr-only">
-                    {pending !== null ? t('switching', { name: shownLabel }) : ''}
-                </span>
-                <DropdownMenuContent side="bottom" align="start" className="w-60">
-                    <DropdownMenuLabel>{t('label')}</DropdownMenuLabel>
-                    {/* Spec §5.5 (b): the person's own workspace is the first row,
-                        named after them, so leaving an Organization is a choice
-                        in the same list rather than an accident of a link. */}
-                    {hasOrgs && (
-                        <DropdownMenuItem
-                            onClick={() => handleSelect(PERSONAL)}
-                            className="cursor-pointer"
-                            disabled={pending !== null}
-                            aria-current={current.kind === 'personal' ? 'true' : undefined}
-                        >
-                            <div
-                                className="flex items-center gap-2 w-full"
-                                data-testid="workspace-switcher-personal"
-                            >
-                                <WorkspaceTile label={personalName} size="xs" />
-                                <span className="flex-1 min-w-0 truncate text-left text-text dark:text-text-dark">
-                                    {personalName}
-                                </span>
-                                {current.kind === 'personal' && (
-                                    <Check
-                                        className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
-                                        strokeWidth={1.5}
-                                        aria-hidden="true"
-                                    />
-                                )}
-                            </div>
-                        </DropdownMenuItem>
-                    )}
-                    {hasOrgs &&
-                        organizations.map((org) => {
-                            const isActive = activeOrganization?.id === org.id;
-                            return (
-                                <DropdownMenuItem
-                                    key={org.id}
-                                    onClick={() =>
-                                        handleSelect({ kind: 'organization', slug: org.slug })
-                                    }
-                                    className="cursor-pointer"
-                                    disabled={pending !== null}
-                                    // The current row says so to assistive technology too, not
-                                    // only with the check mark.
-                                    aria-current={isActive ? 'true' : undefined}
-                                >
-                                    <div className="flex items-center gap-2 w-full">
-                                        <OrgAvatar org={org} size="xs" />
-                                        <span className="flex-1 min-w-0 truncate text-left text-text dark:text-text-dark">
-                                            {pickLabel(org)}
-                                        </span>
-                                        {isActive && (
-                                            <Check
-                                                className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
-                                                strokeWidth={1.5}
-                                                aria-hidden="true"
-                                            />
-                                        )}
-                                    </div>
-                                </DropdownMenuItem>
-                            );
-                        })}
-                    {/* A2: say so when there is nowhere else to switch to. */}
-                    {activeOrganization !== null && otherOrganizations.length === 0 && (
-                        <DropdownMenuItem
-                            disabled
-                            className="text-text-muted dark:text-text-muted-dark"
-                        >
-                            {t('noOther')}
-                        </DropdownMenuItem>
-                    )}
-                    {hasOrgs && <DropdownMenuSeparator />}
-                    {isLoading && !hasOrgs && (
-                        <DropdownMenuItem disabled className="text-text-muted">
-                            {t('loading')}
-                        </DropdownMenuItem>
-                    )}
-                    <DropdownMenuItem onClick={handleCreateOrg} className="cursor-pointer">
-                        <div className="flex items-center gap-2 w-full">
-                            <span className="w-5 h-5 inline-flex items-center justify-center shrink-0">
-                                <Plus
-                                    className="w-4 h-4 text-text-muted dark:text-text-muted-dark"
-                                    strokeWidth={1.5}
-                                />
-                            </span>
-                            <span className="flex-1 min-w-0 truncate text-left text-text dark:text-text-dark">
-                                {t('addNew')}
-                            </span>
-                        </div>
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
+                <SwitcherTrigger
+                    isCollapsed={isCollapsed}
+                    isPending={isPending}
+                    shown={shown}
+                    heading={t('heading')}
+                />
+                <SwitchStatus isPending={isPending} label={shown.label} />
+                <SwitcherMenu
+                    organizations={organizations}
+                    personalName={personalName}
+                    current={current}
+                    activeOrganization={activeOrganization}
+                    isPending={isPending}
+                    isLoading={isLoading}
+                    onSelect={select}
+                    onCreate={openCreate}
+                />
             </DropdownMenu>
-            <CreateOrganizationModal open={isCreateOpen} onOpenChange={setIsCreateOpen} />
+            {createModal}
         </>
     );
 }
