@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { useSearchParams, usePathname } from 'next/navigation';
 import { getActivityLog, getActivitySummary } from '@/app/actions/activity-log';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import { ActivityTable } from '@/components/activity-log/ActivityTable';
@@ -59,7 +59,7 @@ import {
     TerminalSquare,
 } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import {
     ACTIVITY_VIEW_KEYS,

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { API_URL } from '@/lib/constants';
 import { bffProxy } from '@/lib/api/bff-proxy';
+import { API_SCOPE_HEADER, PERSONAL_SCOPE_SENTINEL } from '@/lib/workspace-scope';
 
 /**
  * EW-660 (Tenants & Organizations Phase 8) — web BFF proxy for
@@ -16,26 +17,33 @@ import { bffProxy } from '@/lib/api/bff-proxy';
  * `useOrganizations()` hook can surface a sensible `error` value without
  * mistaking the auth-failure for an empty-orgs list.
  */
-export const GET = bffProxy(async ({ headers }) => {
-    try {
-        const upstream = await fetch(`${API_URL}/organizations`, {
-            method: 'GET',
-            headers,
-            cache: 'no-store',
-        });
-        if (!upstream.ok) {
-            return NextResponse.json(
-                { error: 'Failed to fetch organizations' },
-                { status: upstream.status || 500 },
-            );
+export const GET = bffProxy(
+    async ({ headers }) => {
+        headers.set(API_SCOPE_HEADER, PERSONAL_SCOPE_SENTINEL);
+        try {
+            const upstream = await fetch(`${API_URL}/organizations`, {
+                method: 'GET',
+                headers,
+                cache: 'no-store',
+            });
+            if (!upstream.ok) {
+                return NextResponse.json(
+                    { error: 'Failed to fetch organizations' },
+                    { status: upstream.status || 500 },
+                );
+            }
+            const body = await upstream.json();
+            return NextResponse.json(body, { status: 200 });
+        } catch (error) {
+            console.error('Failed to proxy /api/organizations:', error);
+            return NextResponse.json({ error: 'Failed to fetch organizations' }, { status: 500 });
         }
-        const body = await upstream.json();
-        return NextResponse.json(body, { status: 200 });
-    } catch (error) {
-        console.error('Failed to proxy /api/organizations:', error);
-        return NextResponse.json({ error: 'Failed to fetch organizations' }, { status: 500 });
-    }
-});
+    },
+    {
+        scope: 'none',
+        reason: "The switcher's list is every Organization of the account (`listForUser`), whatever tab asks; carrying the tab's Organization made the API resolve its slug first, so a tab on a deleted Organization got a 404 and no list to switch away with.",
+    },
+);
 
 /**
  * EW-661 (Tenants & Organizations Phase 9) — web BFF proxy for

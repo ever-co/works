@@ -11433,7 +11433,10 @@
             "createNew": "Criar organização",
             "addNew": "Adicionar organização",
             "loading": "Carregando…",
-            "switchFailed": "Não foi possível trocar de organização. Tente novamente."
+            "switchFailed": "Não foi possível trocar de organização. Tente novamente.",
+            "personal": "Pessoal",
+            "switching": "Mudando para {name}…",
+            "lostAccess": "Você não tem mais acesso a essa organização."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",
