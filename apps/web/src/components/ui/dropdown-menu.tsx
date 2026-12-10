@@ -15,6 +15,8 @@ const MenuButtonCompat = MenuButton as unknown as React.ComponentType<{
     as?: React.ElementType;
     className?: string;
     'aria-label'?: string;
+    'aria-busy'?: boolean;
+    disabled?: boolean;
 }>;
 
 const MenuItemsCompat = MenuItems as unknown as React.ComponentType<{
@@ -49,6 +51,10 @@ interface DropdownMenuTriggerProps {
      * locators — can find the control.
      */
     'aria-label'?: string;
+    /** Set while the action the menu started is still under way. */
+    'aria-busy'?: boolean;
+    /** The menu cannot be opened (e.g. while its last choice is being applied). */
+    disabled?: boolean;
 }
 
 export function DropdownMenuTrigger({
@@ -56,6 +62,8 @@ export function DropdownMenuTrigger({
     asChild,
     className,
     'aria-label': ariaLabel,
+    'aria-busy': ariaBusy,
+    disabled,
 }: DropdownMenuTriggerProps) {
     if (asChild && React.isValidElement(children)) {
         return <MenuButtonCompat as={React.Fragment}>{children}</MenuButtonCompat>;
@@ -65,6 +73,8 @@ export function DropdownMenuTrigger({
         <MenuButtonCompat
             className={cn('inline-flex items-center justify-center', className)}
             aria-label={ariaLabel}
+            aria-busy={ariaBusy}
+            disabled={disabled}
         >
             {children}
         </MenuButtonCompat>

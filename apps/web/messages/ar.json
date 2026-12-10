@@ -11432,7 +11432,10 @@
             "createNew": "إنشاء مؤسسة",
             "addNew": "إضافة مؤسسة",
             "loading": "جارٍ التحميل…",
-            "switchFailed": "تعذّر تبديل المؤسسة. حاول مرة أخرى."
+            "switchFailed": "تعذّر تبديل المؤسسة. حاول مرة أخرى.",
+            "personal": "شخصي",
+            "switching": "جارٍ التبديل إلى {name}…",
+            "lostAccess": "لم تعد لديك صلاحية الوصول إلى تلك المؤسسة."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

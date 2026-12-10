@@ -163,7 +163,7 @@ The sidebar is the same on every dashboard page. Top to bottom:
 
 ### Organization switcher
 
-The very first control is the **Organization switcher** — the active Organization's avatar and name (or the Ever Works wordmark when you have no Organization yet) with a chevron. Click it to open **Switch Organization**: every Organization you belong to, a check mark on the active one, and **Create Organization**, which opens the creation dialog. Picking another Organization persists the choice on your account and reloads the Dashboard scoped to it. Organizations, invitations and roles are covered in [Teams & Organizations](../advanced/teams-and-organizations.md).
+The very first control is the **Organization switcher** — the avatar and name of the workspace the page is in (an Organization, or your own name on a personal page) with a chevron, or **Create organization** when you have no Organization yet. Click it to open **Switch Organization**: your personal workspace, every Organization you belong to, a check mark on the one you are in, and **Create Organization**, which opens the creation dialog. Picking another workspace saves the choice on your account and reloads the Dashboard scoped to it; it stays your workspace across pages and reloads, and opens when you start the app in a new tab, until you pick another. Organizations, invitations and roles are covered in [Teams & Organizations](../advanced/teams-and-organizations.md).
 
 ### + New
 
@@ -300,8 +300,9 @@ curl -X POST http://localhost:3100/api/agent-approvals/<proposal-id>/approve \
 
 1. Click the Organization switcher at the top of the sidebar.
 2. Pick an Organization from **Switch Organization** — the check mark shows which one is active now.
-3. The Dashboard reloads scoped to that Organization; the **Teams** tile, the Missions and Works you see, and the Memory page all follow it.
-4. Need a new one? Choose **Create Organization** from the same menu.
+3. The switcher shows the Organization you picked with a spinner while the Dashboard reloads scoped to it; the **Teams** tile, the Missions and Works you see, and the Memory page all follow it.
+4. It stays your workspace — while you click around, after a reload, when you open the app in a new tab and at your next sign-in — until you pick another. Your own name at the top of the menu takes you back to your personal workspace.
+5. Need a new one? Choose **Create Organization** from the same menu.
 
 ### Pick up onboarding where you left off
 

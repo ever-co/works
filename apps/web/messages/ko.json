@@ -11433,7 +11433,10 @@
             "createNew": "조직 만들기",
             "addNew": "조직 추가",
             "loading": "불러오는 중…",
-            "switchFailed": "조직을 전환할 수 없습니다. 다시 시도하세요."
+            "switchFailed": "조직을 전환할 수 없습니다. 다시 시도하세요.",
+            "personal": "개인",
+            "switching": "{name}(으)로 전환하는 중…",
+            "lostAccess": "더 이상 해당 조직에 액세스할 수 없습니다."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

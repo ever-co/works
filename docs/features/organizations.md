@@ -15,9 +15,18 @@ You do not need an Organization to start: a brand-new account works fine on its 
 
 The switcher is the top row of the dashboard sidebar — the chip showing your logo or the current Organization's name, `aria-label` **"Switch Organization"**. When the sidebar is collapsed it is just the icon at the top; clicking it opens the same menu either way.
 
-The menu lists every Organization on your account, ticks the active one, and ends with **+ Create Organization**.
+The chip always shows the workspace the page is in: the Organization of an `/org/<slug>/…` page, or your own name on a personal page. The menu lists your personal workspace first (under your name), then every Organization on your account, ticks the one you are in, and ends with **+ Create Organization**.
 
-Picking an Organization does two things: it persists your choice as the workspace you land in on your next login (`POST /api/users/me/scope`), then crosses into it with a fresh page load at **`/org/<slug>/dashboard`**. That `/org/<slug>` prefix is the canonical shape for every page inside an Organization — `/org/acme/missions`, `/org/acme/works`, `/org/acme/settings/organization`. Paths without the prefix are your **personal** scope: the same dashboard, scoped to you rather than to an Organization.
+Picking a workspace does two things: it saves your choice on your account (`POST /api/users/me/scope`), then crosses into it with a fresh page load at **`/org/<slug>/dashboard`** (or `/dashboard` for your personal workspace). From the click until the new page arrives the chip shows the workspace you picked with a spinner, and the menu stays closed. That `/org/<slug>` prefix is the canonical shape for every page inside an Organization — `/org/acme/missions`, `/org/acme/works`, `/org/acme/settings/organization`. Paths without the prefix are your **personal** scope: the same dashboard, scoped to you rather than to an Organization.
+
+### Your choice sticks
+
+Only a switch changes your workspace — or losing access to the Organization you were in, which takes you back to your personal workspace with a notice.
+
+- **Clicking around** keeps the tab where it is. A link or redirect written without the `/org/<slug>` prefix stays in the tab's Organization.
+- **Opening the app's home** (`/` or `/dashboard`), in a new tab, from a bookmark or after you sign in, opens your saved workspace. A link to a page of your personal workspace still opens that page.
+- **Tabs are independent.** A tab inside one Organization stays there when you switch another tab; the switch decides where _new_ tabs open.
+- **Your next sign-in** opens your saved workspace, on any device.
 
 :::note Rows created in a workspace stay in that workspace
 A Mission created while `acme` is active is stamped with that Organization. Switching the switcher does not move anything that already exists — see the upgrade flow below for the one exception, which runs once, for your first Organization.

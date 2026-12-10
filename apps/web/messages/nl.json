@@ -11433,7 +11433,10 @@
             "createNew": "Organisatie maken",
             "addNew": "Organisatie toevoegen",
             "loading": "Laden…",
-            "switchFailed": "Kon niet van organisatie wisselen. Probeer het opnieuw."
+            "switchFailed": "Kon niet van organisatie wisselen. Probeer het opnieuw.",
+            "personal": "Persoonlijk",
+            "switching": "Wisselen naar {name}…",
+            "lostAccess": "Je hebt geen toegang meer tot die organisatie."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

@@ -1,10 +1,10 @@
 'use client';
 
+import { useRouter } from '@/i18n/navigation';
 import { useEffect, useState, useTransition } from 'react';
 import type { ComponentType } from 'react';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import {
     Bot,
     CircleStop,

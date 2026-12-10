@@ -1,10 +1,10 @@
 'use client';
 
+import { Link } from '@/i18n/navigation';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { FolderGit2 } from 'lucide-react';
-import Link from 'next/link';
 import { Switch } from '@/components/ui/switch';
 import { ROUTES } from '@/lib/constants';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';

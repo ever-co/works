@@ -11433,7 +11433,10 @@
             "createNew": "Tạo tổ chức",
             "addNew": "Thêm tổ chức",
             "loading": "Đang tải…",
-            "switchFailed": "Không thể chuyển tổ chức. Hãy thử lại."
+            "switchFailed": "Không thể chuyển tổ chức. Hãy thử lại.",
+            "personal": "Cá nhân",
+            "switching": "Đang chuyển sang {name}…",
+            "lostAccess": "Bạn không còn quyền truy cập vào tổ chức đó."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",
