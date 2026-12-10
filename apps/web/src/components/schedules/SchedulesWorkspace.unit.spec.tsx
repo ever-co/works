@@ -8,7 +8,6 @@ vi.mock('next-intl', () => ({
 let searchParams = new URLSearchParams();
 vi.mock('next/navigation', () => ({
     usePathname: () => '/schedules',
-    useRouter: () => ({ replace: vi.fn() }),
     useSearchParams: () => searchParams,
 }));
 
@@ -16,6 +15,7 @@ vi.mock('@/i18n/navigation', () => ({
     Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
         <a href={href}>{children}</a>
     ),
+    useRouter: () => ({ replace: vi.fn() }),
 }));
 
 vi.mock('@/app/actions/dashboard/schedules', () => ({

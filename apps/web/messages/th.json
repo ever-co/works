@@ -11433,7 +11433,10 @@
             "createNew": "สร้างองค์กร",
             "addNew": "เพิ่มองค์กร",
             "loading": "กำลังโหลด…",
-            "switchFailed": "สลับองค์กรไม่ได้ ลองอีกครั้ง"
+            "switchFailed": "สลับองค์กรไม่ได้ ลองอีกครั้ง",
+            "personal": "ส่วนตัว",
+            "switching": "กำลังสลับไปที่ {name}…",
+            "lostAccess": "คุณไม่มีสิทธิ์เข้าถึงองค์กรนั้นอีกต่อไป"
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

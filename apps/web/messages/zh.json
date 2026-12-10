@@ -11433,7 +11433,10 @@
             "createNew": "创建组织",
             "addNew": "添加组织",
             "loading": "加载中…",
-            "switchFailed": "无法切换组织。请重试。"
+            "switchFailed": "无法切换组织。请重试。",
+            "personal": "个人",
+            "switching": "正在切换到 {name}…",
+            "lostAccess": "你已无法访问该组织。"
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

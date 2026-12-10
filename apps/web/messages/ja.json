@@ -11433,7 +11433,10 @@
             "createNew": "組織を作成",
             "addNew": "組織を追加",
             "loading": "読み込み中…",
-            "switchFailed": "組織を切り替えられませんでした。もう一度お試しください。"
+            "switchFailed": "組織を切り替えられませんでした。もう一度お試しください。",
+            "personal": "個人",
+            "switching": "{name} に切り替えています…",
+            "lostAccess": "その組織にはアクセスできなくなりました。"
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

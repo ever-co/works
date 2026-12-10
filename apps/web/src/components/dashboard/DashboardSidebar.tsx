@@ -349,7 +349,11 @@ export function DashboardSidebar({
                                     isCollapsed ? 'flex justify-center' : 'min-w-0 flex-1',
                                 )}
                             >
-                                <WorkspaceSwitcher config={config} isCollapsed={isCollapsed} />
+                                <WorkspaceSwitcher
+                                    config={config}
+                                    isCollapsed={isCollapsed}
+                                    personalLabel={user.username}
+                                />
                             </div>
                         </div>
                         <div

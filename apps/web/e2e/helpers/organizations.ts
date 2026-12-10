@@ -13,8 +13,9 @@ import { API_BASE, authedHeaders } from './api';
  *     active org's name and address followed by "Switch organization"
  *     (screen-reader only), or just "Switch organization" when collapsed
  *     (#3365/#3368); `getByRole` matches that by substring, case-insensitive.
- *   - Dropdown items: one per org (labelled by displayName; the current row
- *     has aria-current) + an "Add organization" item (it read "Create
+ *   - Dropdown items: the personal workspace first (labelled with the
+ *     username, `workspace-switcher-personal`), one per org (labelled by
+ *     displayName; the current row has aria-current) + an "Add organization" item (it read "Create
  *     Organization" before #3365). A user with NO org gets no menu: the trigger
  *     itself is a "Create organization" button that opens the modal.
  *   - "Add organization" opens CreateOrganizationModal (name input label

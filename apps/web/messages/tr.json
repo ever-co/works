@@ -11433,7 +11433,10 @@
             "createNew": "Kuruluş oluştur",
             "addNew": "Kuruluş ekle",
             "loading": "Yükleniyor…",
-            "switchFailed": "Kuruluş değiştirilemedi. Yeniden deneyin."
+            "switchFailed": "Kuruluş değiştirilemedi. Yeniden deneyin.",
+            "personal": "Kişisel",
+            "switching": "{name} kuruluşuna geçiliyor…",
+            "lostAccess": "Artık o kuruluşa erişiminiz yok."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",

@@ -33,9 +33,7 @@ vi.mock('next-intl', () => ({
 }));
 vi.mock('@/i18n/navigation', () => ({
     usePathname: () => state.pathname,
-}));
-vi.mock('next/link', () => ({
-    default: ({ href, children, ...rest }: { href: unknown; children: React.ReactNode }) => (
+    Link: ({ href, children, ...rest }: { href: unknown; children: React.ReactNode }) => (
         <a href={typeof href === 'string' ? href : ''} {...rest}>
             {children}
         </a>

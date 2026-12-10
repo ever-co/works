@@ -6,9 +6,7 @@ vi.mock('next-intl', () => ({
 }));
 vi.mock('@/i18n/navigation', () => ({
     usePathname: () => '/settings',
-}));
-vi.mock('next/link', () => ({
-    default: ({ href, children, ...rest }: any) => (
+    Link: ({ href, children, ...rest }: any) => (
         <a href={typeof href === 'string' ? href : ''} {...rest}>
             {children}
         </a>
