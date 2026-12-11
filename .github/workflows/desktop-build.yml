@@ -146,7 +146,8 @@ jobs:
           fi
           tag=""
           for attempt in $(seq 1 60); do
-            tag=$(git ls-remote --tags "https://github.com/$REPO" 'refs/tags/v*' | grep "^$SHA" | sed 's#.*refs/tags/##' | cut -d'^' -f1 | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+            # bash runs with -e -o pipefail: grep finding no tag yet (or a failed ls-remote) must not end the step.
+            tag=$(git ls-remote --tags "https://github.com/$REPO" 'refs/tags/v*' | grep "^$SHA" | sed 's#.*refs/tags/##' | cut -d'^' -f1 | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1) || tag=""
             [ -n "$tag" ] && break
             sleep 30
           done
