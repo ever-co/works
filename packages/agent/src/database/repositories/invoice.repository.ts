@@ -71,24 +71,22 @@ export class InvoiceRepository {
         };
 
         if (existing) {
-            // Provider webhooks are at-least-once and may arrive out of
-            // order. Once an invoice is paid, an older draft/open snapshot
-            // must not reopen it or zero the collected amount. A later
-            // refund remains a valid forward transition and is preserved.
-            if (
-                existing.status === InvoiceStatus.PAID &&
-                (write.status === InvoiceStatus.DRAFT || write.status === InvoiceStatus.OPEN)
-            ) {
-                values.status = InvoiceStatus.PAID;
-                values.amountPaidCents = Math.max(
-                    existing.amountPaidCents ?? 0,
-                    values.amountPaidCents,
-                );
-            }
-            await this.repository.update({ id: existing.id }, values);
-            return (await this.repository.findOne({ where: { id: existing.id } })) ?? existing;
+            return updateMirrorRow(this.repository, existing, values);
         }
-        return this.repository.save(this.repository.create(values));
+        try {
+            return await this.repository.save(this.repository.create(values));
+        } catch (error) {
+            // Two deliveries for the same NEW invoice can race here: an automatic top-up emits
+            // `invoice.finalized` and `invoice.paid` about a second apart. The unique index
+            // (`idx_invoices_provider_ref`) lets only one insert win; the loser applies its snapshot
+            // as an update, through the same never-regress rule, instead of failing the delivery.
+            if (!isUniqueViolation(error)) throw error;
+            const raced = await this.repository.findOne({
+                where: { provider: write.provider, providerInvoiceId: write.providerInvoiceId },
+            });
+            if (!raced) throw error;
+            return updateMirrorRow(this.repository, raced, values);
+        }
     }
 
     /** Owner-scoped, newest-first. */
@@ -109,4 +107,46 @@ export class InvoiceRepository {
     findOneForUser(userId: string, id: string): Promise<Invoice | null> {
         return this.repository.findOne({ where: { id, userId } });
     }
+}
+
+/**
+ * Driver-agnostic unique-violation detection: PostgreSQL exposes code `23505`, SQLite surfaces
+ * `UNIQUE constraint failed` and MySQL/MariaDB `Duplicate entry` — the same detection
+ * `AppBuildPreparationRepository.isUniqueViolation` uses.
+ */
+function isUniqueViolation(error: unknown): boolean {
+    const err = error as { code?: string; message?: string; driverError?: { code?: string } };
+    if (err?.code === '23505' || err?.driverError?.code === '23505') {
+        return true;
+    }
+    const message = String(err?.message ?? '');
+    return (
+        message.includes('UNIQUE constraint failed') ||
+        message.includes('duplicate key') ||
+        message.includes('Duplicate entry')
+    );
+}
+
+/**
+ * Apply one snapshot to an existing mirror row. A module function, not a method: the class's own
+ * surface is pinned by its spec to the owner-scoped reads plus `mirror`.
+ */
+async function updateMirrorRow(
+    repository: Repository<Invoice>,
+    existing: Invoice,
+    next: Partial<Invoice> & Pick<Invoice, 'status' | 'amountPaidCents'>,
+): Promise<Invoice> {
+    // Provider webhooks are at-least-once and may arrive out of
+    // order. Once an invoice is paid, an older draft/open snapshot
+    // must not reopen it or zero the collected amount. A later
+    // refund remains a valid forward transition and is preserved.
+    if (
+        existing.status === InvoiceStatus.PAID &&
+        (next.status === InvoiceStatus.DRAFT || next.status === InvoiceStatus.OPEN)
+    ) {
+        next.status = InvoiceStatus.PAID;
+        next.amountPaidCents = Math.max(existing.amountPaidCents ?? 0, next.amountPaidCents);
+    }
+    await repository.update({ id: existing.id }, next);
+    return (await repository.findOne({ where: { id: existing.id } })) ?? existing;
 }

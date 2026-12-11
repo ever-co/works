@@ -54,7 +54,7 @@ This spec closes the five gaps found in the 2026-08-23 audit:
 
 - **Given** payments are enabled and Stripe is configured, **when** I buy a pack, **then** the ledger is credited **only** by the signature-verified webhook with the server pack's credits; the client never sends an amount.
 - **Given** auto-recharge is on with threshold T and pack P, **when** a debit takes my balance below T, **then** exactly one off-session charge for P is placed per crossing; credits arrive via the webhook.
-- **Given** I buy a pack at checkout, **when** the payment succeeds, **then** Stripe also issues an invoice (`invoice_creation`), which appears in my invoice history; the credits still come from `checkout.session.completed` alone, never from the invoice.
+- **Given** I buy a pack at checkout, **when** the payment succeeds, **then** Stripe also issues an invoice (`invoice_creation`, carrying the session's four `ever_works_*` metadata keys), which appears in my invoice history; the credits still come from `checkout.session.completed` alone, never from the invoice. The request deliberately sets no `account_tax_ids`, footer or seller details: those come from the Stripe account's invoice defaults (default account tax ID, invoice template), as for every invoice on the shared account.
 - **Given** auto-recharge fires, **when** the charge is placed, **then** it is a Stripe invoice (automatic tax, the saved card, paid off-session), not a bare PaymentIntent; its `invoice.paid` credits the ledger exactly once and mirrors the paid invoice, and a declined charge voids the invoice so no open bill is left behind.
 
 ### 2.3 Pay-as-you-go (new)
