@@ -301,13 +301,15 @@ jobs:
 
       # Attach this cell's installers, blockmaps and latest*.yml to the release of the platform tag on
       # ever-co/works-desktop (ever.works/downloads lists them). Safe in parallel: the script finds or creates the
-      # release and replaces an asset of the same name. The token is named here so the in-cluster Windows leg gets the
-      # org push token (k8s-gitops apps/ci-builds/scripts/mk_env.py).
+      # release and replaces an asset of the same name. Token: in the cluster (ci-builds) GITHUB_TOKEN is the org push
+      # token, which writes to ever-co/works-desktop; naming it here is also what gives the Windows leg that token
+      # (k8s-gitops apps/ci-builds/scripts/mk_env.py). On GitHub-hosted runners the default token is scoped to this repo
+      # alone, so there set DESKTOP_RELEASE_TOKEN (contents: write on ever-co/works-desktop).
       - name: Publish installers to GitHub Releases
         if: steps.release.outputs.publish == 'true'
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.DESKTOP_RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.release.outputs.tag }}
           PRERELEASE: ${{ steps.release.outputs.prerelease }}
           SHA: ${{ github.sha }}

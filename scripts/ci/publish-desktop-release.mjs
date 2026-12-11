@@ -43,7 +43,8 @@ export function parseArgs(argv) {
 		if (!args[required]) throw new Error(`missing --${required.replace('_', '-')}`);
 	}
 	if (!/^[\w.-]+\/[\w.-]+$/.test(args.repo)) throw new Error(`--repo must be owner/name, got ${args.repo}`);
-	if (!/^v\d+\.\d+\.\d+([-+][\w.-]+)?$/.test(args.tag)) throw new Error(`--tag must look like v1.2.3, got ${args.tag}`);
+	if (!/^v\d+\.\d+\.\d+([-+][\w.-]+)?$/.test(args.tag))
+		throw new Error(`--tag must look like v1.2.3, got ${args.tag}`);
 	return args;
 }
 
@@ -105,7 +106,7 @@ async function request(method, url, token, options = {}) {
 	throw lastError;
 }
 
-async function findOrCreateRelease(args, token) {
+export async function findOrCreateRelease(args, token) {
 	const byTag = `${API}/repos/${args.repo}/releases/tags/${encodeURIComponent(args.tag)}`;
 	const found = await request('GET', byTag, token, { accept: [200, 404] });
 	if (found.status === 200) return found.json;
@@ -118,6 +119,7 @@ async function findOrCreateRelease(args, token) {
 			name: args.tag,
 			body: releaseBody({ tag: args.tag, sourceRepo: args.source_repo, sourceSha: args.source_sha }),
 			prerelease: args.prerelease,
+			// The API takes a string here: "true", "false" or "legacy".
 			make_latest: args.prerelease ? 'false' : 'true'
 		})
 	});
