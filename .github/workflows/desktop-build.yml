@@ -10,6 +10,11 @@ name: Desktop App Build
 # lists a download link per file, valid 7 days. Forks have no such settings and
 # keep the workflow artifact. See scripts/ci/upload-ci-artifacts.mjs.
 #
+# Releases (2026-12-11): on every push to stage and main of ever-co/works, each cell also attaches its installers,
+# blockmaps and latest*.yml to the GitHub release of the platform tag (vX.Y.Z, pushed by release-stage.yml /
+# release-prod.yml) on ever-co/works-desktop: a prerelease from stage, the latest release from main.
+# https://ever.works/downloads lists them. See scripts/ci/publish-desktop-release.mjs.
+#
 # Where the cells run: windows on our own Windows machines, macos on
 # macos-latest, linux on ubuntu-latest, or in-cluster (k8s-gitops
 # apps/ci-builds, a catalog entry for this one leg) once the repo variable
@@ -57,12 +62,10 @@ name: Desktop App Build
 # part of the homelab starvation. It is narrowed here to keep one consistent
 # rule across the repo, and because macOS minutes bill at 10x.
 on:
+  # Every push to stage and main: each one is a platform release (release-stage.yml / release-prod.yml tag it vX.Y.Z),
+  # and its installers are attached to the release of the same tag on ever-co/works-desktop (see "Publish installers").
   push:
     branches: [main, stage]
-    paths:
-      - 'apps/desktop/**'
-      - '.github/workflows/desktop-build.yml'
-      - 'scripts/ci/upload-ci-artifacts.mjs'
   workflow_dispatch:
     inputs:
       bundle_runtime:
@@ -72,7 +75,8 @@ on:
         required: false
 
 permissions:
-  contents: read
+  # Publishing attaches installers to a GitHub release.
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -121,6 +125,41 @@ jobs:
       - name: Self-hosted Windows setup
         if: runner.os == 'Windows'
         uses: ./.github/actions/self-hosted-windows-setup
+
+      # The platform release this build belongs to: release-stage.yml / release-prod.yml tag the same commit vX.Y.Z,
+      # usually within minutes. Only pushes to stage/main of ever-co/works publish; anything else (forks, manual runs,
+      # pull requests) packages as before and uploads to CI storage only. No tag after 30 minutes: package, skip publishing.
+      - name: Resolve the release tag
+        id: release
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" != "push" ] || [ "$REPO" != "ever-co/works" ] || { [ "$BRANCH" != "stage" ] && [ "$BRANCH" != "main" ]; }; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tag=""
+          for attempt in $(seq 1 60); do
+            tag=$(git ls-remote --tags origin 'refs/tags/v*' | grep "^$SHA" | sed 's#.*refs/tags/##' | cut -d'^' -f1 | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+            [ -n "$tag" ] && break
+            sleep 30
+          done
+          if [ -z "$tag" ]; then
+            echo "::warning title=Desktop release::no vX.Y.Z tag on $SHA after 30 minutes; installers are packaged but not published"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Release tag: $tag"
+          {
+            echo "publish=true"
+            echo "tag=$tag"
+            echo "version=${tag#v}"
+            echo "prerelease=$([ "$BRANCH" = "stage" ] && echo true || echo false)"
+          } >> "$GITHUB_OUTPUT"
 
       # The electron-builder target and the installer files of this cell, for
       # the packaging and upload steps.
@@ -248,11 +287,36 @@ jobs:
           DESKTOP_APPLE_ID: ${{ secrets.DESKTOP_APPLE_ID }}
           DESKTOP_APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.DESKTOP_APPLE_APP_SPECIFIC_PASSWORD }}
           DESKTOP_APPLE_TEAM_ID: ${{ secrets.DESKTOP_APPLE_TEAM_ID }}
-        run: node scripts/package-app.js --os ${{ steps.cell.outputs.target }}
+          VERSION: ${{ steps.release.outputs.version }}
+        shell: bash
+        run: |
+          args=(--os "${{ steps.cell.outputs.target }}" --publish never)
+          # The installer carries the platform version (apps/desktop/package.json stays 0.1.0 in git).
+          if [ -n "$VERSION" ]; then args+=("-c.extraMetadata.version=$VERSION"); fi
+          node scripts/package-app.js "${args[@]}"
 
       - name: List produced artifacts
         shell: bash
         run: ls -la apps/desktop/release || true
+
+      # Attach this cell's installers, blockmaps and latest*.yml to the release of the platform tag on
+      # ever-co/works-desktop (ever.works/downloads lists them). Safe in parallel: the script finds or creates the
+      # release and replaces an asset of the same name. Token: in the cluster (ci-builds) GITHUB_TOKEN is the org push
+      # token, which writes to ever-co/works-desktop; naming it here is also what gives the Windows leg that token
+      # (k8s-gitops apps/ci-builds/scripts/mk_env.py). On GitHub-hosted runners the default token is scoped to this repo
+      # alone, so there set DESKTOP_RELEASE_TOKEN (contents: write on ever-co/works-desktop).
+      - name: Publish installers to GitHub Releases
+        if: steps.release.outputs.publish == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.DESKTOP_RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          PRERELEASE: ${{ steps.release.outputs.prerelease }}
+          SHA: ${{ github.sha }}
+        run: |
+          args=(--repo ever-co/works-desktop --tag "$TAG" --source-repo ever-co/works --source-sha "$SHA" --dir apps/desktop/release)
+          if [ "$PRERELEASE" = "true" ]; then args+=(--prerelease); fi
+          node scripts/ci/publish-desktop-release.mjs "${args[@]}"
 
       # Our own S3 storage (see the top of this file). Fails the job when no
       # installer is found or an upload fails after retries: the upload is the

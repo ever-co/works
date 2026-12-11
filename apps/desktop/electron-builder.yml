@@ -11,6 +11,9 @@
 # See `src/services/signing-plan.ts` for the exact secret names and rules.
 appId: works.ever.desktop
 productName: Ever Works Desktop
+# Asset names the downloads page parses (OS from the extension, architecture from the name):
+# ever-works-desktop-x64-0.449.24.exe, ever-works-desktop-x86_64-0.449.24.AppImage, ever-works-desktop-amd64-0.449.24.deb.
+artifactName: ${name}-${arch}-${version}.${ext}
 copyright: Copyright © 2026 Ever Co. LTD
 
 directories:
@@ -64,4 +67,11 @@ linux:
   category: Development
   maintainer: Ever Co. LTD <ever@ever.co>
 
-publish: null
+# Where installers are released (ever.works/downloads reads this repo). electron-builder never uploads itself:
+# `desktop-build.yml` packages with `--publish never` (which still writes the latest*.yml update manifests for this
+# target) and attaches the files with `scripts/ci/publish-desktop-release.mjs`.
+publish:
+  provider: github
+  owner: ever-co
+  repo: works-desktop
+  releaseType: release
