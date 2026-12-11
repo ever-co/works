@@ -417,6 +417,142 @@ describe('BillingService — webhook: purchases', () => {
         expect(profiles.resetAutoRechargeFailures).toHaveBeenCalledWith('u1');
     });
 
+    describe('an auto-recharge settled by a paid invoice', () => {
+        const PAID_INVOICE = {
+            providerInvoiceId: 'in_auto',
+            number: 'EW-0007',
+            status: 'paid' as const,
+            subscriptionId: null,
+            subscriptionKind: null,
+            periodStart: null,
+            periodEnd: null,
+            subtotalCents: 1000,
+            totalCents: 1190,
+            amountPaidCents: 1190,
+            currency: 'usd',
+            hostedUrl: 'https://pay.example/in_auto',
+            pdfUrl: 'https://pay.example/in_auto.pdf',
+            lines: [{ description: '1,000 credits', quantity: 1, amountCents: 1000 }],
+            issuedAt: new Date('2026-12-11T00:00:00Z'),
+            paymentFailed: false,
+        };
+
+        function invoicePurchase(overrides: Partial<BillingWebhookEvent> = {}) {
+            return makeProvider({
+                verifyAndParseWebhook: jest.fn().mockResolvedValue(
+                    event({
+                        id: 'evt_inv_paid',
+                        kind: 'credits.purchased',
+                        providerType: 'invoice.paid',
+                        customerId: 'cus_1',
+                        packId: 'credits-1000',
+                        amountCents: 1190,
+                        currency: 'usd',
+                        paymentId: 'pi_for_invoice',
+                        invoice: PAID_INVOICE,
+                        ...overrides,
+                    }),
+                ),
+            });
+        }
+
+        it('credits once, keyed on the event id and the intent, AND mirrors the paid invoice', async () => {
+            const profiles = makeProfileRepository(PROFILE);
+            const { service, ledgerService, invoices } = build({
+                provider: invoicePurchase(),
+                profiles,
+            });
+
+            const outcome = await service.handleWebhook('{}', 'sig');
+
+            expect(outcome.action).toBe('credited');
+            expect(ledgerService.record).toHaveBeenCalledTimes(1);
+            expect(ledgerService.record).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    amountCredits: 1000,
+                    costCentsRef: 1190,
+                    idempotencyKey: 'stripe:evt:evt_inv_paid',
+                    refType: BILLING_PAYMENT_REF_TYPE,
+                    // A later `charge.refunded` names this intent; that is how it finds the purchase.
+                    refId: 'pi_for_invoice',
+                }),
+            );
+            expect(invoices.mirror).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    userId: 'u1',
+                    providerInvoiceId: 'in_auto',
+                    status: 'paid',
+                    totalCents: 1190,
+                    amountPaidCents: 1190,
+                }),
+            );
+            expect(profiles.releaseAutoRechargeSlot).toHaveBeenCalledWith('u1');
+        });
+
+        it('still mirrors on a redelivery whose credit already landed', async () => {
+            const profiles = makeProfileRepository(PROFILE);
+            const ledgerRepo = makeLedgerRepository({
+                findByIdempotencyKey: jest
+                    .fn()
+                    .mockResolvedValue({ id: 'entry-1', amountCredits: 1000 }),
+            });
+            const { service, invoices } = build({
+                provider: invoicePurchase(),
+                profiles,
+                ledgerRepo,
+            });
+
+            const outcome = await service.handleWebhook('{}', 'sig');
+
+            expect(outcome.action).toBe('credited-idempotent');
+            expect(outcome.creditsDelta).toBe(0);
+            expect(invoices.mirror).toHaveBeenCalledTimes(1);
+        });
+
+        it('mirrors the paid invoice even when its pack is unknown and nothing is credited', async () => {
+            const profiles = makeProfileRepository(PROFILE);
+            const { service, ledgerService, invoices } = build({
+                provider: invoicePurchase({ packId: 'credits-retired' }),
+                profiles,
+            });
+
+            const outcome = await service.handleWebhook('{}', 'sig');
+
+            expect(outcome.action).toBe('ignored');
+            expect(ledgerService.record).not.toHaveBeenCalled();
+            expect(invoices.mirror).toHaveBeenCalledTimes(1);
+        });
+
+        it('credits and mirrors nothing for a customer that is not ours', async () => {
+            const profiles = makeProfileRepository(null, {
+                findByCustomerId: jest.fn().mockResolvedValue(null),
+                findByUserId: jest.fn().mockResolvedValue(null),
+            });
+            const { service, ledgerService, invoices } = build({
+                provider: invoicePurchase({ customerId: 'cus_foreign' }),
+                profiles,
+            });
+
+            const outcome = await service.handleWebhook('{}', 'sig');
+
+            expect(outcome.action).toBe('unattributed');
+            expect(ledgerService.record).not.toHaveBeenCalled();
+            expect(invoices.mirror).not.toHaveBeenCalled();
+        });
+
+        it('mirrors nothing for a checkout purchase, which carries no invoice', async () => {
+            const profiles = makeProfileRepository(PROFILE);
+            const { service, invoices } = build({
+                provider: invoicePurchase({ invoice: undefined, paymentId: 'pi_checkout' }),
+                profiles,
+            });
+
+            await service.handleWebhook('{}', 'sig');
+
+            expect(invoices.mirror).not.toHaveBeenCalled();
+        });
+    });
+
     it('propagates a verification failure — an unverified delivery never credits', async () => {
         const provider = makeProvider({
             verifyAndParseWebhook: jest
