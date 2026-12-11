@@ -6,11 +6,13 @@ import {
 } from './billing.service';
 import {
     BillingProviderNotConfiguredError,
+    type BillingInvoiceSnapshot,
     type BillingSubscriptionSnapshot,
     type BillingWebhookEvent,
 } from './billing.provider';
 import type { PaygService } from './payg.service';
 import { CreditLedgerKind } from '@src/entities/credit-ledger-entry.entity';
+import { InvoiceStatus } from '@src/entities/invoice.entity';
 
 /**
  * The money path's business layer. No DB, no Nest container, no vendor
@@ -1701,5 +1703,27 @@ describe('BillingService — pay-as-you-go wiring (billing spec §3.5)', () => {
             expect.anything(),
             expect.objectContaining({ status: 'paid', paymentFailed: false }),
         );
+    });
+});
+
+describe('invoice status vocabulary', () => {
+    // `mirrorInvoiceSnapshot` passes `snapshot.status as InvoiceStatus` to the mirror, which is
+    // only sound while the two are the same set of strings.
+    it('InvoiceStatus is exactly the set of statuses a provider snapshot can carry', () => {
+        // Compile time: a snapshot status without an entry, or an entry the snapshot cannot
+        // carry, fails the type-check.
+        const byStatus: Record<BillingInvoiceSnapshot['status'], InvoiceStatus> = {
+            draft: InvoiceStatus.DRAFT,
+            open: InvoiceStatus.OPEN,
+            paid: InvoiceStatus.PAID,
+            void: InvoiceStatus.VOID,
+            uncollectible: InvoiceStatus.UNCOLLECTIBLE,
+            refunded: InvoiceStatus.REFUNDED,
+        };
+        for (const [status, value] of Object.entries(byStatus)) {
+            expect(value).toBe(status);
+        }
+        // Run time: no InvoiceStatus member outside that set.
+        expect([...Object.values(InvoiceStatus)].sort()).toEqual(Object.keys(byStatus).sort());
     });
 });

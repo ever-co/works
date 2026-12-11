@@ -136,7 +136,9 @@ const UNIQUE_VIOLATION_CODES = new Set(['23505', 'SQLITE_CONSTRAINT_UNIQUE', 'ER
 /**
  * How far along its lifecycle an invoice is. Stripe moves an invoice draft → open → paid | void |
  * uncollectible, and uncollectible → paid | void; paid and void are final. `refunded` is the
- * platform's own state after paid. A snapshot never moves a row to a lower rank.
+ * platform's own state after paid. A snapshot never moves a row to a lower rank. Keep in step with
+ * billing spec FR-21 (`docs/specs/features/billing/spec.md`); the `Record` type already refuses to
+ * compile when a new `InvoiceStatus` has no rank.
  */
 const STATUS_RANK: Record<InvoiceStatus, number> = {
     [InvoiceStatus.DRAFT]: 0,
@@ -170,31 +172,31 @@ const MIRROR_UPDATE_ATTEMPTS = 3;
  * surface is pinned by its spec to the owner-scoped reads plus `mirror`.
  *
  * Provider webhooks are at-least-once and may arrive out of order, and two deliveries for the same
- * invoice can run at once. The never-regress decision is made against the status this delivery
- * read, and the UPDATE only applies while the row still has that status (compare-and-set). If a
- * concurrent delivery moved the row first, re-read it and decide again, so an older snapshot can
- * never overwrite a newer status between the read and the write.
+ * invoice can run at once. A snapshot whose status ranks below the row's is OLDER in every field (a
+ * draft has no number, URLs or final totals; a paid or void invoice no longer changes), so it is
+ * dropped whole and the row is left exactly as it is. Otherwise the snapshot is written, but only
+ * while the row still has the status this decision was made against (compare-and-set). If a
+ * concurrent delivery moved the row first, re-read it and decide again. Ranks only ever rise, so
+ * a decision to drop can never be overtaken.
  */
 async function updateMirrorRow(
     repository: Repository<Invoice>,
     existing: Invoice,
-    values: Partial<Invoice> & Pick<Invoice, 'status' | 'amountPaidCents'>,
+    values: Partial<Invoice> & Pick<Invoice, 'status'>,
 ): Promise<Invoice> {
     let current = existing;
     for (let attempt = 1; ; attempt++) {
-        const next = { ...values };
         if (statusOutranks(current.status, values.status)) {
-            // An older snapshot: keep the row's status and never lower the collected amount.
-            next.status = current.status;
-            next.amountPaidCents = Math.max(current.amountPaidCents ?? 0, values.amountPaidCents);
+            // An older snapshot: its status, totals, number, URLs and lines are all older too.
+            return current;
         }
-        const result = await repository.update({ id: current.id, status: current.status }, next);
+        const result = await repository.update({ id: current.id, status: current.status }, values);
         // `affected` is undefined only on a driver that does not report it: treat that as applied.
         if (result.affected !== 0) {
             return (
                 (await repository.findOne({ where: { id: current.id } })) ?? {
                     ...current,
-                    ...next,
+                    ...values,
                 }
             );
         }

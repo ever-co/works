@@ -77,12 +77,40 @@ describe('InvoiceRepository', () => {
             const existing = row(current, 5000);
             const { repository, repo } = makeHarness({ existing });
 
-            await repository.mirror({ ...WRITE, status: late, amountPaidCents: 0 });
+            const result = await repository.mirror({ ...WRITE, status: late, amountPaidCents: 0 });
 
-            expect(repo.update).toHaveBeenCalledWith(
-                { id: 'inv-1', status: current },
-                expect.objectContaining({ status: current, amountPaidCents: 5000 }),
-            );
+            expect(repo.update).not.toHaveBeenCalled();
+            expect(result).toBe(existing);
+        });
+
+        it('keeps the stored totals, number, URLs and lines when an older snapshot arrives late', async () => {
+            const existing = {
+                ...row(InvoiceStatus.PAID, 6000),
+                number: 'EW-0042',
+                subtotalCents: 5000,
+                totalCents: 6000,
+                hostedUrl: 'https://invoice.stripe.com/i/paid',
+                pdfUrl: 'https://pay.stripe.com/invoice/paid/pdf',
+                lineItems: [{ description: 'Credit pack', quantity: 1, amountCents: 5000 }],
+            };
+            const { repository, repo } = makeHarness({ existing });
+
+            // An earlier `invoice.updated` (still a draft, before tax was computed) arrives last.
+            const result = await repository.mirror({
+                ...WRITE,
+                status: InvoiceStatus.DRAFT,
+                number: null,
+                subtotalCents: 4000,
+                totalCents: 4000,
+                amountPaidCents: 0,
+                hostedUrl: null,
+                pdfUrl: null,
+                lineItems: [],
+            });
+
+            expect(repo.update).not.toHaveBeenCalled();
+            expect(repo.save).not.toHaveBeenCalled();
+            expect(result).toEqual(existing);
         });
 
         it.each([
@@ -116,14 +144,9 @@ describe('InvoiceRepository', () => {
 
         it('re-reads and decides again, so a late OPEN never overwrites a PAID written meanwhile', async () => {
             const { repository, repo } = makeHarness();
-            // Read OPEN; `invoice.paid` commits PAID before our write; re-read PAID; read back.
-            repo.findOne
-                .mockResolvedValueOnce(openRow)
-                .mockResolvedValueOnce(paidRow)
-                .mockResolvedValueOnce(paidRow);
-            repo.update
-                .mockResolvedValueOnce({ affected: 0 })
-                .mockResolvedValueOnce({ affected: 1 });
+            // Read OPEN; `invoice.paid` commits PAID before our write; the re-read sees PAID.
+            repo.findOne.mockResolvedValueOnce(openRow).mockResolvedValueOnce(paidRow);
+            repo.update.mockResolvedValueOnce({ affected: 0 });
 
             const result = await repository.mirror({
                 ...WRITE,
@@ -131,17 +154,14 @@ describe('InvoiceRepository', () => {
                 amountPaidCents: 0,
             });
 
-            expect(repo.update).toHaveBeenNthCalledWith(
-                1,
+            // The one write was conditional on OPEN and matched nothing; the older snapshot is
+            // then dropped against the PAID row instead of being written a second time.
+            expect(repo.update).toHaveBeenCalledTimes(1);
+            expect(repo.update).toHaveBeenCalledWith(
                 { id: 'inv-1', status: InvoiceStatus.OPEN },
                 expect.objectContaining({ status: InvoiceStatus.OPEN }),
             );
-            expect(repo.update).toHaveBeenNthCalledWith(
-                2,
-                { id: 'inv-1', status: InvoiceStatus.PAID },
-                expect.objectContaining({ status: InvoiceStatus.PAID, amountPaidCents: 5000 }),
-            );
-            expect(result.status).toBe(InvoiceStatus.PAID);
+            expect(result).toBe(paidRow);
         });
 
         it('fails the delivery (provider redelivers) when the row keeps changing', async () => {
@@ -198,14 +218,11 @@ describe('InvoiceRepository', () => {
                 Object.assign(new Error('Entrée dupliquée'), { code: 'ER_DUP_ENTRY' }),
             ],
         ])(
-            'the loser of a %s unique violation updates the winner row, never regressing it',
+            'the older loser of a %s unique violation leaves the newer winner row untouched',
             async (_driver, violation) => {
                 const { repository, repo } = makeHarness();
                 // 1st findOne: nothing yet; the insert loses the race; 2nd: the winner's row.
-                repo.findOne
-                    .mockResolvedValueOnce(null)
-                    .mockResolvedValueOnce(paidRow)
-                    .mockResolvedValueOnce({ ...paidRow });
+                repo.findOne.mockResolvedValueOnce(null).mockResolvedValueOnce(paidRow);
                 repo.save.mockRejectedValueOnce(violation);
 
                 const result = await repository.mirror({
@@ -214,24 +231,35 @@ describe('InvoiceRepository', () => {
                     amountPaidCents: 0,
                 });
 
-                expect(repo.update).toHaveBeenCalledWith(
-                    { id: 'inv-1', status: InvoiceStatus.PAID },
-                    expect.objectContaining({
-                        status: InvoiceStatus.PAID,
-                        amountPaidCents: 5000,
-                    }),
-                );
-                expect(result.status).toBe(InvoiceStatus.PAID);
-                // The production order: pre-insert lookup, post-violation re-read, read-back.
+                expect(repo.update).not.toHaveBeenCalled();
+                expect(result).toBe(paidRow);
+                // The production order: pre-insert lookup, one losing insert, post-violation re-read.
                 const key = { where: { provider: 'stripe', providerInvoiceId: 'in_1' } };
-                expect(repo.findOne.mock.calls).toEqual([
-                    [key],
-                    [key],
-                    [{ where: { id: 'inv-1' } }],
-                ]);
+                expect(repo.findOne.mock.calls).toEqual([[key], [key]]);
                 expect(repo.save).toHaveBeenCalledTimes(1);
             },
         );
+
+        it('the newer loser of the race moves the winner row forward (compare-and-set)', async () => {
+            const openWinner = { ...paidRow, status: InvoiceStatus.OPEN, amountPaidCents: 0 };
+            const { repository, repo } = makeHarness();
+            repo.findOne
+                .mockResolvedValueOnce(null)
+                .mockResolvedValueOnce(openWinner)
+                .mockResolvedValueOnce(paidRow);
+            repo.save.mockRejectedValueOnce(Object.assign(new Error('dup'), { code: '23505' }));
+
+            const result = await repository.mirror({ ...WRITE, amountPaidCents: 5000 });
+
+            expect(repo.update).toHaveBeenCalledWith(
+                { id: 'inv-1', status: InvoiceStatus.OPEN },
+                expect.objectContaining({ status: InvoiceStatus.PAID, amountPaidCents: 5000 }),
+            );
+            expect(result).toBe(paidRow);
+            // The production order: pre-insert lookup, post-violation re-read, read-back.
+            const key = { where: { provider: 'stripe', providerInvoiceId: 'in_1' } };
+            expect(repo.findOne.mock.calls).toEqual([[key], [key], [{ where: { id: 'inv-1' } }]]);
+        });
 
         it.each([
             ['a lost connection', new Error('connection terminated')],
