@@ -540,6 +540,82 @@ describe('BillingService — webhook: purchases', () => {
             expect(invoices.mirror).not.toHaveBeenCalled();
         });
 
+        it('a later refund, which names the PaymentIntent, finds and reverses that purchase', async () => {
+            const profiles = makeProfileRepository(PROFILE);
+            // A tiny in-memory ledger: the purchase row written by the first delivery is what the
+            // refund looks up by (refType, refId), exactly as the real repository does.
+            const rows: any[] = [];
+            const ledgerService = makeLedgerService({
+                record: jest.fn().mockImplementation(async (options: any) => {
+                    const row = { id: `entry-${rows.length + 1}`, ...options };
+                    rows.push(row);
+                    return row;
+                }),
+            });
+            const ledgerRepo = makeLedgerRepository({
+                findLatestByRef: jest
+                    .fn()
+                    .mockImplementation(
+                        async (refType: string, refId: string) =>
+                            rows.find((r) => r.refType === refType && r.refId === refId) ?? null,
+                    ),
+            });
+            const verify = jest
+                .fn()
+                .mockResolvedValueOnce(
+                    event({
+                        id: 'evt_inv_paid',
+                        kind: 'credits.purchased',
+                        providerType: 'invoice.paid',
+                        customerId: 'cus_1',
+                        packId: 'credits-1000',
+                        amountCents: 1190,
+                        paymentId: 'pi_for_invoice',
+                        invoice: PAID_INVOICE,
+                    }),
+                )
+                .mockResolvedValueOnce(
+                    event({
+                        id: 'evt_refund',
+                        kind: 'credits.refunded',
+                        providerType: 'charge.refunded',
+                        customerId: 'cus_1',
+                        // `charge.refunded` carries `charge.payment_intent`, never the invoice id.
+                        paymentId: 'pi_for_invoice',
+                        amountCents: 1190,
+                        reversal: { reason: 'refund', fullyReversed: true },
+                    }),
+                );
+            const { service } = build({
+                provider: makeProvider({ verifyAndParseWebhook: verify }),
+                profiles,
+                ledgerRepo,
+                ledgerService,
+            });
+
+            await service.handleWebhook('{}', 'sig');
+            const refund = await service.handleWebhook('{}', 'sig');
+
+            expect(ledgerRepo.findLatestByRef).toHaveBeenCalledWith(
+                BILLING_PAYMENT_REF_TYPE,
+                'pi_for_invoice',
+            );
+            expect(refund).toEqual(
+                expect.objectContaining({ action: 'reversed', creditsDelta: -1000 }),
+            );
+        });
+
+        it('never reaches PaygService.applyInvoice: an auto-recharge invoice has no subscription', async () => {
+            const profiles = makeProfileRepository(PROFILE);
+            const payg = { applyInvoice: jest.fn(), applyWebhook: jest.fn(), getState: jest.fn() };
+            const { service, invoices } = build({ provider: invoicePurchase(), profiles, payg });
+
+            await service.handleWebhook('{}', 'sig');
+
+            expect(invoices.mirror).toHaveBeenCalledTimes(1);
+            expect(payg.applyInvoice).not.toHaveBeenCalled();
+        });
+
         it('mirrors nothing for a checkout purchase, which carries no invoice', async () => {
             const profiles = makeProfileRepository(PROFILE);
             const { service, invoices } = build({
