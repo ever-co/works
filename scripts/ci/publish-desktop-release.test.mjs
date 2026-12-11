@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { parseArgs, releaseBody, selectFiles } from './publish-desktop-release.mjs';
+import { HttpError, isRetryable, parseArgs, releaseBody, selectFiles } from './publish-desktop-release.mjs';
 
 test('selectFiles keeps installers, blockmaps and update manifests only', () => {
 	const names = [
@@ -63,4 +63,12 @@ test('releaseBody links the platform release, the commit and the downloads page'
 	assert.match(body, /releases\/tag\/v0\.449\.24/);
 	assert.match(body, /commit\/abc123/);
 	assert.match(body, /ever\.works\/downloads/);
+});
+
+test('isRetryable retries network errors, 5xx and 429 only', () => {
+	assert.equal(isRetryable(new TypeError('fetch failed')), true);
+	assert.equal(isRetryable(new HttpError('x', 502)), true);
+	assert.equal(isRetryable(new HttpError('x', 429)), true);
+	assert.equal(isRetryable(new HttpError('x', 404)), false);
+	assert.equal(isRetryable(new HttpError('x', 422)), false);
 });

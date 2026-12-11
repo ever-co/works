@@ -60,31 +60,45 @@ export function releaseBody({ tag, sourceRepo, sourceSha }) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function request(method, url, token, { body, headers = {}, accept = [200] } = {}) {
+export class HttpError extends Error {
+	constructor(message, status) {
+		super(message);
+		this.status = status;
+	}
+}
+
+/** Network failures, 5xx and 429 are worth another try; any other HTTP answer is final. */
+export function isRetryable(error) {
+	return !(error instanceof HttpError) || error.status >= 500 || error.status === 429;
+}
+
+async function attemptRequest(method, url, token, { body, headers = {}, accept = [200] }) {
+	const res = await fetch(url, {
+		method,
+		body,
+		headers: {
+			Accept: 'application/vnd.github+json',
+			Authorization: `Bearer ${token}`,
+			'X-GitHub-Api-Version': '2022-11-28',
+			'User-Agent': 'ever-works-desktop-publisher',
+			...headers
+		}
+	});
+	const text = await res.text();
+	if (!accept.includes(res.status)) {
+		throw new HttpError(`${method} ${url} -> ${res.status}: ${text.slice(0, 300)}`, res.status);
+	}
+	return { status: res.status, json: text ? JSON.parse(text) : null };
+}
+
+async function request(method, url, token, options = {}) {
 	let lastError;
 	for (let attempt = 1; attempt <= 4; attempt += 1) {
 		try {
-			const res = await fetch(url, {
-				method,
-				body,
-				headers: {
-					Accept: 'application/vnd.github+json',
-					Authorization: `Bearer ${token}`,
-					'X-GitHub-Api-Version': '2022-11-28',
-					'User-Agent': 'ever-works-desktop-publisher',
-					...headers
-				}
-			});
-			if (accept.includes(res.status)) {
-				const text = await res.text();
-				return { status: res.status, json: text ? JSON.parse(text) : null };
-			}
-			const detail = (await res.text()).slice(0, 300);
-			lastError = new Error(`${method} ${url} -> ${res.status}: ${detail}`);
-			if (res.status < 500 && res.status !== 429) throw lastError;
+			return await attemptRequest(method, url, token, options);
 		} catch (error) {
 			lastError = error;
-			if (error.message.includes(' -> 4') && !error.message.includes(' -> 429')) throw error;
+			if (!isRetryable(error)) throw error;
 		}
 		await sleep(2000 * attempt);
 	}
@@ -117,20 +131,32 @@ async function findOrCreateRelease(args, token) {
 	throw new Error(`release ${args.tag} could not be created or found on ${args.repo}`);
 }
 
+async function deleteAssetNamed(args, release, name, token) {
+	const listed = await request('GET', `${API}/repos/${args.repo}/releases/${release.id}/assets?per_page=100`, token);
+	for (const asset of listed.json.filter((item) => item.name === name)) {
+		await request('DELETE', `${API}/repos/${args.repo}/releases/assets/${asset.id}`, token, { accept: [204, 404] });
+	}
+}
+
+// Replaces an asset of the same name (a rebuild of the same tag, or what an interrupted upload left behind: GitHub answers
+// 422 to an upload whose name is taken, so a retry deletes first).
 async function uploadAsset(args, release, file, token) {
 	const name = path.basename(file);
-	const existing = (release.assets || []).find((asset) => asset.name === name);
-	if (existing) {
-		await request('DELETE', `${API}/repos/${args.repo}/releases/assets/${existing.id}`, token, { accept: [204, 404] });
-	}
 	const data = readFileSync(file);
 	const url = `${UPLOADS}/repos/${args.repo}/releases/${release.id}/assets?name=${encodeURIComponent(name)}`;
-	await request('POST', url, token, {
-		accept: [201],
-		body: data,
-		headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(data.length) }
-	});
-	console.log(`[publish-desktop-release] uploaded ${name} (${(data.length / 1048576).toFixed(1)} MiB)`);
+	for (let attempt = 1; attempt <= 3; attempt += 1) {
+		await deleteAssetNamed(args, release, name, token);
+		const uploaded = await request('POST', url, token, {
+			accept: [201, 422],
+			body: data,
+			headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(data.length) }
+		});
+		if (uploaded.status === 201) {
+			console.log(`[publish-desktop-release] uploaded ${name} (${(data.length / 1048576).toFixed(1)} MiB)`);
+			return;
+		}
+	}
+	throw new Error(`upload of ${name} kept answering 422 (name taken)`);
 }
 
 async function main() {
