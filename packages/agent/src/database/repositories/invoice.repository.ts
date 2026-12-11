@@ -110,13 +110,17 @@ export class InvoiceRepository {
 }
 
 /**
- * Driver-agnostic unique-violation detection: PostgreSQL exposes code `23505`, SQLite surfaces
- * `UNIQUE constraint failed` and MySQL/MariaDB `Duplicate entry` — the same detection
- * `AppBuildPreparationRepository.isUniqueViolation` uses.
+ * Driver-agnostic unique-violation detection. The locale-independent driver codes come first
+ * (TypeORM's `QueryFailedError` copies them from `driverError`): PostgreSQL `23505`,
+ * better-sqlite3/sql.js `SQLITE_CONSTRAINT_UNIQUE`, MySQL/MariaDB `ER_DUP_ENTRY`. The message
+ * fallbacks are the ones `AppBuildPreparationRepository.isUniqueViolation` uses (node-sqlite3 only
+ * reports the generic `SQLITE_CONSTRAINT`). A false positive cannot turn a failed insert into a
+ * silent update: `mirror` rethrows unless a row with this exact key exists.
  */
 function isUniqueViolation(error: unknown): boolean {
     const err = error as { code?: string; message?: string; driverError?: { code?: string } };
-    if (err?.code === '23505' || err?.driverError?.code === '23505') {
+    const codes = [err?.code, err?.driverError?.code];
+    if (codes.some((code) => UNIQUE_VIOLATION_CODES.has(String(code)))) {
         return true;
     }
     const message = String(err?.message ?? '');
@@ -127,26 +131,79 @@ function isUniqueViolation(error: unknown): boolean {
     );
 }
 
+const UNIQUE_VIOLATION_CODES = new Set(['23505', 'SQLITE_CONSTRAINT_UNIQUE', 'ER_DUP_ENTRY']);
+
+/**
+ * How far along its lifecycle an invoice is. Stripe moves an invoice draft → open → paid | void |
+ * uncollectible, and uncollectible → paid | void; paid and void are final. `refunded` is the
+ * platform's own state after paid. A snapshot never moves a row to a lower rank.
+ */
+const STATUS_RANK: Record<InvoiceStatus, number> = {
+    [InvoiceStatus.DRAFT]: 0,
+    [InvoiceStatus.OPEN]: 1,
+    [InvoiceStatus.UNCOLLECTIBLE]: 2,
+    [InvoiceStatus.PAID]: 3,
+    [InvoiceStatus.VOID]: 3,
+    [InvoiceStatus.REFUNDED]: 4,
+};
+
+/** Final states: only a higher rank (paid → refunded) may replace them. */
+const FINAL_STATUSES = new Set<InvoiceStatus>([
+    InvoiceStatus.PAID,
+    InvoiceStatus.VOID,
+    InvoiceStatus.REFUNDED,
+]);
+
+/** True when `current` must be kept: the incoming snapshot is older than the row. */
+function statusOutranks(current: InvoiceStatus, incoming: InvoiceStatus): boolean {
+    const currentRank = STATUS_RANK[current] ?? -1;
+    const incomingRank = STATUS_RANK[incoming] ?? -1;
+    if (incomingRank !== currentRank) return currentRank > incomingRank;
+    return current !== incoming && FINAL_STATUSES.has(current);
+}
+
+/** Compare-and-set attempts before the delivery fails (and the provider redelivers it). */
+const MIRROR_UPDATE_ATTEMPTS = 3;
+
 /**
  * Apply one snapshot to an existing mirror row. A module function, not a method: the class's own
  * surface is pinned by its spec to the owner-scoped reads plus `mirror`.
+ *
+ * Provider webhooks are at-least-once and may arrive out of order, and two deliveries for the same
+ * invoice can run at once. The never-regress decision is made against the status this delivery
+ * read, and the UPDATE only applies while the row still has that status (compare-and-set). If a
+ * concurrent delivery moved the row first, re-read it and decide again, so an older snapshot can
+ * never overwrite a newer status between the read and the write.
  */
 async function updateMirrorRow(
     repository: Repository<Invoice>,
     existing: Invoice,
-    next: Partial<Invoice> & Pick<Invoice, 'status' | 'amountPaidCents'>,
+    values: Partial<Invoice> & Pick<Invoice, 'status' | 'amountPaidCents'>,
 ): Promise<Invoice> {
-    // Provider webhooks are at-least-once and may arrive out of
-    // order. Once an invoice is paid, an older draft/open snapshot
-    // must not reopen it or zero the collected amount. A later
-    // refund remains a valid forward transition and is preserved.
-    if (
-        existing.status === InvoiceStatus.PAID &&
-        (next.status === InvoiceStatus.DRAFT || next.status === InvoiceStatus.OPEN)
-    ) {
-        next.status = InvoiceStatus.PAID;
-        next.amountPaidCents = Math.max(existing.amountPaidCents ?? 0, next.amountPaidCents);
+    let current = existing;
+    for (let attempt = 1; ; attempt++) {
+        const next = { ...values };
+        if (statusOutranks(current.status, values.status)) {
+            // An older snapshot: keep the row's status and never lower the collected amount.
+            next.status = current.status;
+            next.amountPaidCents = Math.max(current.amountPaidCents ?? 0, values.amountPaidCents);
+        }
+        const result = await repository.update({ id: current.id, status: current.status }, next);
+        // `affected` is undefined only on a driver that does not report it: treat that as applied.
+        if (result.affected !== 0) {
+            return (
+                (await repository.findOne({ where: { id: current.id } })) ?? {
+                    ...current,
+                    ...next,
+                }
+            );
+        }
+        const moved = await repository.findOne({ where: { id: current.id } });
+        if (!moved || attempt >= MIRROR_UPDATE_ATTEMPTS) {
+            throw new Error(
+                `Invoice mirror ${current.id}: the row changed under ${attempt} concurrent update(s)`,
+            );
+        }
+        current = moved;
     }
-    await repository.update({ id: existing.id }, next);
-    return (await repository.findOne({ where: { id: existing.id } })) ?? existing;
 }
