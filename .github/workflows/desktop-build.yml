@@ -135,7 +135,9 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BRANCH: ${{ github.ref_name }}
-          REPO: ${{ github.repository }}
+          # The event's repository is the real name. In the cluster github.repository keeps the catalog's old name
+          # (ever-works/ever-works) for files that read github.repository_owner (k8s-gitops apps/ci-builds/scripts/clone.py).
+          REPO: ${{ github.event.repository.full_name || github.repository }}
           SHA: ${{ github.sha }}
         run: |
           if [ "$EVENT" != "push" ] || [ "$REPO" != "ever-co/works" ] || { [ "$BRANCH" != "stage" ] && [ "$BRANCH" != "main" ]; }; then
@@ -144,7 +146,7 @@ jobs:
           fi
           tag=""
           for attempt in $(seq 1 60); do
-            tag=$(git ls-remote --tags origin 'refs/tags/v*' | grep "^$SHA" | sed 's#.*refs/tags/##' | cut -d'^' -f1 | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+            tag=$(git ls-remote --tags "https://github.com/$REPO" 'refs/tags/v*' | grep "^$SHA" | sed 's#.*refs/tags/##' | cut -d'^' -f1 | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
             [ -n "$tag" ] && break
             sleep 30
           done
