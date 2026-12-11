@@ -340,6 +340,13 @@ export class StripeBillingProvider extends BillingProvider {
             existingCustomerId: request.customerId,
         });
 
+        const metadata = {
+            [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.checkout,
+            [STRIPE_METADATA_KEYS.userId]: request.userId,
+            [STRIPE_METADATA_KEYS.packId]: request.pack.id,
+            [STRIPE_METADATA_KEYS.referenceId]: request.referenceId,
+        };
+
         const session = await stripe.checkout.sessions.create({
             mode: 'payment',
             customer: customerId,
@@ -358,16 +365,21 @@ export class StripeBillingProvider extends BillingProvider {
                     },
                 },
             ],
-            // Metadata on the SESSION only. Deliberately not mirrored onto
+            // Metadata on the SESSION. Deliberately not mirrored onto
             // `payment_intent_data.metadata`: that is what makes the
             // checkout's `payment_intent.succeeded` normalize to
             // `ignored`, so a single purchase credits the ledger once.
-            metadata: {
-                [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.checkout,
-                [STRIPE_METADATA_KEYS.userId]: request.userId,
-                [STRIPE_METADATA_KEYS.packId]: request.pack.id,
-                [STRIPE_METADATA_KEYS.referenceId]: request.referenceId,
-            },
+            metadata,
+            // A `mode: 'payment'` session creates no invoice unless asked, so a credit pack bought
+            // here left the buyer with a receipt and nothing to put in their books. Turning it on
+            // routes the sale through the existing `invoice.*` mirror (Billing → Invoices).
+            //
+            // The invoice carries the same metadata so it can be traced back to the purchase, and
+            // that is safe: `invoice.paid` grants credits ONLY for `credit-auto-recharge`. This
+            // kind (`credit-topup`) is credited by `checkout.session.completed` alone, and its
+            // invoice is mirrored, never credited. Tax ID, footer and seller details come from the
+            // account's invoice defaults, as for every other invoice on the shared account.
+            invoice_creation: { enabled: true, invoice_data: { metadata } },
         });
 
         if (!session.url) {
@@ -768,80 +780,109 @@ export class StripeBillingProvider extends BillingProvider {
     }
 
     /**
-     * Tax-inclusive off-session credit-pack charge.
+     * Off-session credit-pack charge (auto-recharge), billed as a Stripe INVOICE.
      *
-     * Checkout uses `automatic_tax`, but PaymentIntents use Stripe Tax's custom
-     * flow instead: calculate against the existing Customer (address + tax IDs),
-     * charge the calculation's `amount_total`, and link the calculation through
-     * `hooks.inputs.tax.calculation`. Stripe then commits the tax transaction
-     * when the intent succeeds and automatically reverses it on a later refund.
+     * A bare PaymentIntent never produces an invoice, so until 2026-12 an automatic top-up left the
+     * buyer with a card receipt and nothing for their books (KB: `docs/billing/stripe-payment-
+     * surfaces.md` §3 in the homelab repo). This builds the invoice and pays it with the saved card:
      *
-     * Both POSTs carry stable, related idempotency keys. A calculation failure
-     * happens before any money call and is safe to release for retry; an
-     * indeterminate PaymentIntent response stays pending because Stripe may have
-     * charged even when this process did not receive the response.
+     *   1. `invoices.create` — a draft for this customer, `auto_advance: false` so Stripe never
+     *      finalizes, emails or collects it on its own schedule, and
+     *      `pending_invoice_items_behavior: 'exclude'` so no other pending item is swept onto it.
+     *      `automatic_tax` replaces the old Tax Calculation + PaymentIntent hook: Stripe Tax prices
+     *      the line from the Customer's address and tax IDs and records the tax transaction itself.
+     *   2. `invoiceItems.create` — the one line, priced from the SERVER pack table, tax-exclusive.
+     *   3. `invoices.finalizeInvoice` — numbers it and fixes the total (tax included).
+     *   4. `invoices.pay` — off-session, with the saved payment method.
+     *
+     * Steps 1–3 move no money, so a failure there is a definite `failed` and the draft is discarded.
+     * Step 4 is the money call: a connection or API error there stays `pending` (Stripe may have
+     * charged even though no response reached us), and a definite decline voids the invoice so the
+     * customer is not left with an open bill for a top-up that never happened.
+     *
+     * Every call carries an idempotency key derived from the caller's claim key, so a retried call
+     * resolves to the SAME invoice and the SAME payment, never a second charge.
+     *
+     * Credits are granted by the webhook alone: `invoice.paid` for an invoice carrying
+     * `credit-auto-recharge` (see `normalize`). The PaymentIntent Stripe creates to pay the invoice
+     * carries none of our metadata, so its `payment_intent.succeeded` stays `ignored`.
      */
     async chargeOffSession(request: OffSessionChargeRequest): Promise<OffSessionChargeResult> {
         const stripe = this.requireClient();
-        let calculation: Stripe.Tax.Calculation;
+        const key = request.idempotencyKey;
+        const metadata = {
+            [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.autoRecharge,
+            [STRIPE_METADATA_KEYS.userId]: request.userId,
+            [STRIPE_METADATA_KEYS.packId]: request.pack.id,
+        };
+
+        let invoiceId: string | null = null;
+        let finalized: Stripe.Invoice;
         try {
-            calculation = await stripe.tax.calculations.create(
+            const draft = await stripe.invoices.create(
                 {
-                    currency: request.pack.currency,
                     customer: request.customerId,
-                    line_items: [
-                        {
-                            amount: request.pack.priceCents,
-                            reference: request.pack.id,
-                            tax_behavior: 'exclusive',
-                            tax_code: STRIPE_CREDIT_TAX_CODE,
-                        },
-                    ],
+                    currency: request.pack.currency,
+                    collection_method: 'charge_automatically',
+                    auto_advance: false,
+                    automatic_tax: { enabled: true },
+                    default_payment_method: request.paymentMethodRef,
+                    pending_invoice_items_behavior: 'exclude',
+                    description: `Automatic credit top-up: ${request.pack.label}`,
+                    metadata,
                 },
-                { idempotencyKey: `${request.idempotencyKey}:tax` },
+                { idempotencyKey: `${key}:invoice` },
+            );
+            invoiceId = draft.id ?? null;
+            if (!invoiceId) {
+                throw new BillingProviderError('Stripe returned an invoice without an id');
+            }
+            await stripe.invoiceItems.create(
+                {
+                    customer: request.customerId,
+                    invoice: invoiceId,
+                    currency: request.pack.currency,
+                    amount: request.pack.priceCents,
+                    description: request.pack.label,
+                    tax_behavior: 'exclusive',
+                    tax_code: STRIPE_CREDIT_TAX_CODE,
+                },
+                { idempotencyKey: `${key}:item` },
+            );
+            finalized = await stripe.invoices.finalizeInvoice(
+                invoiceId,
+                { auto_advance: false },
+                { idempotencyKey: `${key}:finalize` },
             );
         } catch (error) {
-            const code = (error as { code?: string })?.code;
-            const type = (error as { type?: string })?.type;
+            const { type, code } = stripeErrorShape(error);
             this.logger.warn(
-                `Auto-recharge tax calculation failed for user ${request.userId} (type=${
+                `Auto-recharge invoice could not be prepared for user ${request.userId} (type=${
                     type ?? 'unknown'
                 }, code=${code ?? 'unknown'})`,
             );
-            return {
-                paymentId: '',
-                status: 'failed',
-                failureCode: 'tax_calculation_failed',
-            };
+            // Nothing was charged: discard the draft and let the slot be released for a retry.
+            await this.discardTopUpInvoice(stripe, invoiceId, request.userId);
+            return { paymentId: '', status: 'failed', failureCode: code ?? 'invoice_not_prepared' };
+        }
+
+        // A customer credit balance (or a zero total) can settle the invoice at finalization.
+        if (finalized.status === 'paid') {
+            return { paymentId: invoiceId, status: 'succeeded' };
         }
 
         try {
-            const intent = await stripe.paymentIntents.create(
-                {
-                    amount: calculation.amount_total,
-                    currency: request.pack.currency,
-                    customer: request.customerId,
-                    payment_method: request.paymentMethodRef,
-                    off_session: true,
-                    confirm: true,
-                    hooks: { inputs: { tax: { calculation: calculation.id } } },
-                    metadata: {
-                        [STRIPE_METADATA_KEYS.kind]: STRIPE_PURCHASE_KINDS.autoRecharge,
-                        [STRIPE_METADATA_KEYS.userId]: request.userId,
-                        [STRIPE_METADATA_KEYS.packId]: request.pack.id,
-                    },
-                },
-                // Provider-level idempotency: a retried auto-recharge
-                // resolves to the SAME payment intent, never a second charge.
-                { idempotencyKey: request.idempotencyKey },
+            const paid = await stripe.invoices.pay(
+                invoiceId,
+                { off_session: true, payment_method: request.paymentMethodRef },
+                { idempotencyKey: `${key}:pay` },
             );
             return {
-                paymentId: intent.id,
-                status: intent.status === 'succeeded' ? 'succeeded' : 'pending',
+                paymentId: invoiceId,
+                status: paid.status === 'paid' ? 'succeeded' : 'pending',
             };
         } catch (error) {
-            const code = (error as { code?: string })?.code;
-            const type = (error as { type?: string })?.type;
+            const { type, code } = stripeErrorShape(error);
             // Never log the error object wholesale — it can echo request
             // params including the payment-method reference.
             this.logger.warn(
@@ -855,10 +896,40 @@ export class StripeBillingProvider extends BillingProvider {
             // reached us. Keep the persisted claim/idempotency key in flight
             // until a webhook confirms the payment outcome.
             if (type === 'StripeConnectionError' || type === 'StripeAPIError') {
-                return { paymentId: '', status: 'pending' };
+                return { paymentId: invoiceId, status: 'pending' };
             }
 
+            await this.discardTopUpInvoice(stripe, invoiceId, request.userId);
             return { paymentId: '', status: 'failed', failureCode: code };
+        }
+    }
+
+    /**
+     * Best effort: leave the customer no bill for an automatic top-up that did not happen. A draft
+     * (never numbered, never sent) is deleted; an open one, whose payment was declined, is voided.
+     * A paid invoice is left alone — its `invoice.paid` grants the credits. Never throws: the
+     * charge outcome has already been decided by the caller.
+     */
+    private async discardTopUpInvoice(
+        stripe: Stripe,
+        invoiceId: string | null,
+        userId: string,
+    ): Promise<void> {
+        if (!invoiceId) return;
+        try {
+            const invoice = await stripe.invoices.retrieve(invoiceId);
+            if (invoice.status === 'draft') {
+                await stripe.invoices.del(invoiceId);
+            } else if (invoice.status === 'open') {
+                await stripe.invoices.voidInvoice(invoiceId);
+            }
+        } catch (error) {
+            const { type, code } = stripeErrorShape(error);
+            this.logger.warn(
+                `Could not discard auto-recharge invoice ${invoiceId} for user ${userId} (type=${
+                    type ?? 'unknown'
+                }, code=${code ?? 'unknown'})`,
+            );
         }
     }
 
@@ -1126,7 +1197,40 @@ export class StripeBillingProvider extends BillingProvider {
             throw new BillingProviderError('Webhook signature verification failed');
         }
 
-        return this.normalize(event);
+        const normalized = this.normalize(event);
+        // An invoice-paid top-up must credit with the PaymentIntent id, or a later refund could not
+        // find the purchase to reverse. When the delivery's API version no longer carries it, ask
+        // Stripe. A failure here propagates as a 5xx on purpose: Stripe redelivers, and the ledger
+        // write is idempotent on the event id.
+        if (
+            normalized.kind === 'credits.purchased' &&
+            normalized.invoice &&
+            !normalized.paymentId
+        ) {
+            return {
+                ...normalized,
+                paymentId: await this.findInvoicePaymentIntentId(
+                    normalized.invoice.providerInvoiceId,
+                ),
+            };
+        }
+        return normalized;
+    }
+
+    /** The PaymentIntent that paid `invoiceId`, via Invoice Payments; `null` when none did. */
+    private async findInvoicePaymentIntentId(invoiceId: string): Promise<string | null> {
+        if (!nonEmpty(invoiceId)) return null;
+        const payments = await this.requireClient().invoicePayments.list({
+            invoice: invoiceId,
+            status: 'paid',
+            limit: 10,
+        });
+        for (const payment of payments.data ?? []) {
+            if (payment.payment?.type !== 'payment_intent') continue;
+            const intentId = asId(payment.payment.payment_intent);
+            if (intentId) return intentId;
+        }
+        return null;
     }
 
     // ── Normalization ────────────────────────────────────────────────
@@ -1207,9 +1311,19 @@ export class StripeBillingProvider extends BillingProvider {
             case 'payment_intent.succeeded': {
                 const intent = event.data.object as Stripe.PaymentIntent;
                 const meta = intent.metadata ?? {};
-                // Auto-recharge only. A checkout's payment intent carries
-                // no metadata by design and lands in `ignored`.
+                // Auto-recharge only, and only the legacy one: until 2026-12 an automatic
+                // top-up was a bare PaymentIntent carrying our metadata, and one still in
+                // flight across the deploy must still be credited. A checkout's payment
+                // intent carries no metadata by design and lands in `ignored`.
                 if (meta[STRIPE_METADATA_KEYS.kind] !== STRIPE_PURCHASE_KINDS.autoRecharge) {
+                    return { ...base, kind: 'ignored' };
+                }
+                // An intent that pays an INVOICE is credited by that invoice's `invoice.paid`
+                // and never here, so one payment can never credit twice. Stripe does not copy
+                // invoice metadata onto the intent it creates, so this is belt and braces; the
+                // field exists in the account-default webhook version (see
+                // `invoicePaymentIntentFromPayload`).
+                if (asId((intent as unknown as Record<string, unknown>)['invoice'])) {
                     return { ...base, kind: 'ignored' };
                 }
                 return {
@@ -1253,16 +1367,41 @@ export class StripeBillingProvider extends BillingProvider {
             case 'invoice.finalized':
             case 'invoice.voided': {
                 const invoice = event.data.object as Stripe.Invoice;
+                const snapshot = {
+                    ...toInvoiceSnapshot(invoice),
+                    paymentFailed: event.type === 'invoice.payment_failed',
+                };
+                const meta = invoice.metadata ?? {};
+                // An automatic top-up is an invoice we create and pay (`chargeOffSession`), so
+                // ITS `invoice.paid` is the one event that credits the ledger, and it still
+                // carries the snapshot so `applyPurchase` mirrors the paid invoice too. Only
+                // this kind: a checkout credit pack's invoice carries `credit-topup` and is
+                // credited by `checkout.session.completed`, so here it is mirrored only.
+                if (
+                    event.type === 'invoice.paid' &&
+                    meta[STRIPE_METADATA_KEYS.kind] === STRIPE_PURCHASE_KINDS.autoRecharge
+                ) {
+                    return {
+                        ...base,
+                        kind: 'credits.purchased',
+                        customerId: asId(invoice.customer),
+                        packId: meta[STRIPE_METADATA_KEYS.packId] ?? null,
+                        amountCents: invoice.amount_paid ?? invoice.total ?? null,
+                        currency: invoice.currency ?? null,
+                        // The intent, not the invoice: `charge.refunded` and disputes name the
+                        // intent, and that is what reverses these credits later. Filled in by
+                        // `verifyAndParseWebhook` when the payload does not carry it.
+                        paymentId: invoicePaymentIntentFromPayload(invoice),
+                        invoice: snapshot,
+                    };
+                }
                 return {
                     ...base,
                     kind: 'invoice.updated',
                     customerId: asId(invoice.customer),
                     currency: invoice.currency ?? null,
                     amountCents: invoice.total ?? null,
-                    invoice: {
-                        ...toInvoiceSnapshot(invoice),
-                        paymentFailed: event.type === 'invoice.payment_failed',
-                    },
+                    invoice: snapshot,
                 };
             }
 
@@ -1579,6 +1718,27 @@ function isStripeResourceMissing(error: unknown): boolean {
         candidate.statusCode === 404 ||
         candidate.raw?.statusCode === 404
     );
+}
+
+/** The two fields we log from a Stripe error. Never the error object: it can echo request params. */
+function stripeErrorShape(error: unknown): { type?: string; code?: string } {
+    const candidate = error as { type?: unknown; code?: unknown } | null | undefined;
+    return {
+        type: typeof candidate?.type === 'string' ? candidate.type : undefined,
+        code: typeof candidate?.code === 'string' ? candidate.code : undefined,
+    };
+}
+
+/**
+ * The PaymentIntent that paid an invoice, when the delivery itself says so.
+ *
+ * Webhook payloads are rendered in the endpoint's API version, and the Ever Works endpoints use
+ * the ACCOUNT default, which is `2020-08-27` on the shared account (checked 2026-12-11). That
+ * shape still carries `invoice.payment_intent`. API `2025-03-31.basil` removed it in favour of
+ * Invoice Payments, so `null` here makes the caller ask the Invoice Payments API instead.
+ */
+function invoicePaymentIntentFromPayload(invoice: Stripe.Invoice): string | null {
+    return asId((invoice as unknown as Record<string, unknown>)['payment_intent']);
 }
 
 /** Stripe expandable fields are `string | Object | null`. */
