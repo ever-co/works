@@ -123,6 +123,34 @@ function findLinks(root) {
 	return links;
 }
 
+/**
+ * Remove every `node_modules/.bin` directory under `root` and answer how many there were. They hold the packages'
+ * command-line shims, which the runtime never runs: the app starts each entry point with Electron's own Node.js. On
+ * Linux and macOS pnpm makes those shims symbolic links, which an installer cannot carry (`findLinks`); on Windows
+ * they are `.cmd`/`.ps1` files, equally unused.
+ */
+function removeBinDirs(root) {
+	let removed = 0;
+	const stack = [root];
+	while (stack.length > 0) {
+		const dir = stack.pop();
+		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+			// A Dirent does not follow links: a linked directory is not entered (and stays for `findLinks` to report).
+			if (!entry.isDirectory()) {
+				continue;
+			}
+			const full = path.join(dir, entry.name);
+			if (entry.name === '.bin' && path.basename(dir) === 'node_modules') {
+				rmrf(full);
+				removed += 1;
+			} else {
+				stack.push(full);
+			}
+		}
+	}
+	return removed;
+}
+
 function copyDir(from, to) {
 	fs.mkdirSync(path.dirname(to), { recursive: true });
 	fs.cpSync(from, to, { recursive: true, dereference: true });
@@ -367,11 +395,17 @@ function main() {
 		fail(web.reason);
 		return;
 	}
+	const binDirs = removeBinDirs(BUNDLE_DIR);
+	if (binDirs > 0) {
+		log(
+			`removed ${binDirs} node_modules/.bin director${binDirs === 1 ? 'y' : 'ies'} (command-line shims the runtime never runs)`
+		);
+	}
 	const links = findLinks(BUNDLE_DIR);
 	if (links.length > 0) {
 		fail(
-			`the runtime holds ${links.length} symbolic link(s) or junction(s), which installers cannot carry (first: ${links
-				.slice(0, 3)
+			`the runtime holds ${links.length} symbolic link(s) or junction(s), which installers cannot carry (first ${Math.min(links.length, 10)}: ${links
+				.slice(0, 10)
 				.join(', ')})`
 		);
 		return;
