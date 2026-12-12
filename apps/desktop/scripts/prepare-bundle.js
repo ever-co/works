@@ -29,7 +29,8 @@
  * default embedded-SQLite database could not open). After staging, the script
  * loads each native module with the Electron binary (`ELECTRON_RUN_AS_NODE`) and
  * treats a failure like any other staging failure. A build host on which Electron
- * itself cannot start (a Linux node without GTK/NSS) skips the check with a warning.
+ * itself cannot start (a Linux node without GTK/NSS) runs the same check with its
+ * own Node.js and warns: equivalent for N-API modules.
  *
  * DEGRADED MODE: when the platform build output is not present (a fast PR
  * packaging run, or a fork that skipped the platform build), the script writes
@@ -226,6 +227,7 @@ function verifyNativeModules(apiDir) {
 	} catch (error) {
 		return { ok: false, reason: `cannot check the native modules: ${error.message}` };
 	}
+	let runtime = "Electron's Node.js";
 	const run = (script, cwd) =>
 		execFileSync(binary, ['-e', script], {
 			cwd,
@@ -239,14 +241,17 @@ function verifyNativeModules(apiDir) {
 			.slice(0, 3)
 			.join(' ');
 	// Electron links the desktop libraries (GTK, NSS) even when it runs as Node.js, so a minimal Linux build host may
-	// not start it at all. That says nothing about the modules: warn and skip rather than fail every release there.
+	// not start it at all. That says nothing about the modules: check them with this host's Node.js instead. For the
+	// N-API modules the API ships (see NATIVE MODULES above) that is the same test, since N-API binaries do not depend
+	// on the Node.js version; a module tied to one ABI would pass here and still fail in Electron.
 	try {
 		run('0', apiDir);
 	} catch (error) {
-		const reason = `Electron cannot run on this build host (${firstLines(error)}); native-module check skipped`;
+		runtime = `the build host's Node.js ${process.version}`;
+		const reason = `Electron cannot run on this build host (${firstLines(error)}); native modules checked with ${runtime}`;
 		console.warn(`::warning title=Desktop runtime bundle::${reason}`);
 		log(`WARNING: ${reason}`);
-		return { ok: true };
+		binary = process.execPath;
 	}
 	const failures = [];
 	for (const [name, smoke] of Object.entries(NATIVE_SMOKE_TESTS)) {
@@ -257,7 +262,7 @@ function verifyNativeModules(apiDir) {
 		const script = `const m = require(require.resolve(${JSON.stringify(name)}, { paths: [${JSON.stringify(apiDir)}] })); ${smoke}`;
 		try {
 			run(script, apiDir);
-			log(`native module ${name} loads in Electron's Node.js`);
+			log(`native module ${name} loads in ${runtime}`);
 		} catch (error) {
 			failures.push(`${name} (${firstLines(error)})`);
 		}
@@ -265,7 +270,7 @@ function verifyNativeModules(apiDir) {
 	if (failures.length > 0) {
 		return {
 			ok: false,
-			reason: `native modules do not load in Electron's Node.js: ${failures.join('; ')}`
+			reason: `native modules do not load in ${runtime}: ${failures.join('; ')}`
 		};
 	}
 	return { ok: true };

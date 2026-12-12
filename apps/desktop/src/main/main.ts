@@ -75,6 +75,16 @@ const runCommand: CommandRunner['run'] = (command, args) =>
 
 const commandRunner: CommandRunner = { run: runCommand };
 
+/**
+ * Write a file only its owner may read: the env file holds the install's secrets (AUTH_SECRET,
+ * PLATFORM_ENCRYPTION_KEY). `mode` applies only when the file is created, so an existing file is narrowed too
+ * (on Windows, Node maps modes to the read-only flag alone; the file sits in the user's own profile).
+ */
+function writeOwnerOnly(filePath: string, content: string): void {
+	fs.writeFileSync(filePath, content, { encoding: 'utf8', mode: 0o600 });
+	fs.chmodSync(filePath, 0o600);
+}
+
 const runtimeSetupIo: RuntimeSetupIo = {
 	run: (command, args, options) =>
 		new Promise((resolve) => {
@@ -101,9 +111,7 @@ const runtimeSetupIo: RuntimeSetupIo = {
 	},
 	writeFile: async (filePath, content) => {
 		fs.mkdirSync(path.dirname(filePath), { recursive: true });
-		// The env file holds the install's secrets (AUTH_SECRET, PLATFORM_ENCRYPTION_KEY): owner-only where the OS
-		// has modes (applies when the file is created).
-		fs.writeFileSync(filePath, content, { encoding: 'utf8', mode: 0o600 });
+		writeOwnerOnly(filePath, content);
 	}
 };
 
@@ -208,10 +216,7 @@ function bootstrap(): void {
 		}
 		const content = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
 		fs.mkdirSync(path.dirname(envFilePath), { recursive: true });
-		fs.writeFileSync(envFilePath, setEnvFileEntries(content, missing), {
-			encoding: 'utf8',
-			mode: 0o600
-		});
+		writeOwnerOnly(envFilePath, setEnvFileEntries(content, missing));
 		return { ...entries, ...missing };
 	};
 
