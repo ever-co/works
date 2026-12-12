@@ -1,5 +1,5 @@
 import type { LogEntry, ProcessState, ServiceId, ServiceStatus } from '../shared/ipc-contract';
-import { LOOPBACK_HOST } from './local-ports';
+import { WEB_HOSTNAME } from './local-ports';
 
 /**
  * Supervises the local platform services (API and web, on the ports `local-ports.ts` picks) as
@@ -344,7 +344,7 @@ export function resolveServiceCommand(
 		return { command: 'pnpm', args: ['--filter', 'ever-works-api', 'run', 'dev'], cwd: repoRoot };
 	}
 
-	const hostname = ['--hostname', LOOPBACK_HOST];
+	const hostname = ['--hostname', WEB_HOSTNAME];
 	const buildMarker = joinPath(repoRoot, 'apps', 'web', '.next', 'BUILD_ID');
 	if (exists(buildMarker)) {
 		return { command: 'pnpm', args: ['--filter', 'ever-works-web', 'run', 'start', ...hostname], cwd: repoRoot };

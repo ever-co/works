@@ -181,12 +181,12 @@ describe('resolveServiceLaunch', () => {
 			// The app binary path has spaces on Windows (`Ever Works Desktop.exe`): no shell.
 			shell: false
 		});
-		// The Next.js standalone server reads PORT and HOSTNAME.
+		// The Next.js standalone server reads PORT and HOSTNAME (`localhost`: see local-ports.ts).
 		expect(resolveServiceLaunch('web', layout, io, { nodeExecPath: '/opt/app/everworks', ports })).toEqual({
 			command: '/opt/app/everworks',
 			args: ['/opt/app/resources/app-bundle/web/apps/web/server.js'],
 			cwd: '/opt/app/resources/app-bundle/web/apps/web',
-			env: { ELECTRON_RUN_AS_NODE: '1', PORT: '3001', HOSTNAME: '127.0.0.1' },
+			env: { ELECTRON_RUN_AS_NODE: '1', PORT: '3001', HOSTNAME: 'localhost' },
 			shell: false
 		});
 	});
@@ -204,7 +204,8 @@ describe('resolveServiceLaunch', () => {
 		const webEnv: Record<string, string> = { ...envFile, ...stack, ...web?.env };
 		const apiEnv: Record<string, string> = { ...envFile, ...stack, ...api?.env };
 		expect(webEnv.PORT).toBe('3001');
-		expect(webEnv.HOSTNAME).toBe('127.0.0.1');
+		// Over the machine name a shell may export.
+		expect(webEnv.HOSTNAME).toBe('localhost');
 		expect(apiEnv.PORT).toBe('3101');
 		// The web calls the API where the API listens.
 		expect(webEnv.API_URL).toBe(`http://${apiEnv.API_HOST}:${apiEnv.PORT}`);
@@ -221,9 +222,9 @@ describe('resolveServiceLaunch', () => {
 		});
 		expect(resolveServiceLaunch('web', layout, repoIo, { nodeExecPath: '/bin/electron', ports })).toEqual({
 			command: 'pnpm',
-			args: ['--filter', 'ever-works-web', 'run', 'dev', '--hostname', '127.0.0.1'],
+			args: ['--filter', 'ever-works-web', 'run', 'dev', '--hostname', 'localhost'],
 			cwd: '/repo',
-			env: { PORT: '3001', HOSTNAME: '127.0.0.1' }
+			env: { PORT: '3001', HOSTNAME: 'localhost' }
 		});
 	});
 

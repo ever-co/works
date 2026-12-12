@@ -12,7 +12,7 @@ description: Run the whole Ever Works platform on your own machine as an Electro
 The Desktop App is **implemented and unit-tested in the monorepo**, not yet published as a public download.
 
 - **Two apps ship in the repo.** `apps/desktop` (`ever-works-desktop`) is the Electron shell with the first-launch install wizard, the runtime picker and the local service supervisor. `apps/desktop-node` (`ever-works-desktop-node`) is a separate, deliberately small app that enrolls this machine as a [Fleet](./fleet.md) execution node.
-- **Two modes, chosen in the wizard.** `local-stack` supervises its own API (`:3100`) and web UI (`:3000`) on your machine, listening on `127.0.0.1` only (a port another program holds moves to the next free one); `remote-client` runs nothing locally and becomes a native window onto an instance that already exists.
+- **Two modes, chosen in the wizard.** `local-stack` supervises its own API (`:3100`) and web UI (`:3000`) on your machine, listening on loopback only (a port another program holds moves to the next free one); `remote-client` runs nothing locally and becomes a native window onto an instance that already exists.
 - **CI builds real installers.** `.github/workflows/desktop-build.yml` packages installers on every push to `stage` and `main` (each is a platform release), with the self-contained runtime staged on every cell, and uploads them as **workflow artifacts** (`ever-works-desktop-windows` / `-macos` / `-linux`, retained 14 days).
 - **There is no public installer release at the time of writing** — no download page, no auto-update channel. Today you either pull an artifact from a workflow run or [build it from source](#build-it-from-source).
 
@@ -120,7 +120,7 @@ Once you have an app with a runtime payload (or a checkout it can find):
 3. Clear the **Prerequisite check**. Node.js 22+ and pnpm are blocking only on a source checkout; Docker is always optional and only gates the docker-compose database option.
 4. On **Choose your job runtime**, pick a runtime and fill its fields. **BullMQ** is the recommended default for an all-in-one install.
 5. Choose the database on the same step — **Embedded SQLite** for zero dependencies, local Postgres via docker-compose, or an external connection URL.
-6. Press **Write configuration**, then **Start services**. Watch **API (127.0.0.1:3100)** and **Web (127.0.0.1:3000)** move from `starting` to `healthy` (another port when one of those was taken).
+6. Press **Write configuration**, then **Start services**. Watch **API (127.0.0.1:3100)** and **Web (localhost:3000)** move from `starting` to `healthy` (another port when one of those was taken).
 7. Press **Open Ever Works**. You are now in the normal product — finish [onboarding](./onboarding.md) and create your first Work.
 
 To have an instance you already run execute jobs on machines enrolled with the Desktop Node, switch the job runtime to **Fleet nodes** on **Settings → Job Runtime** (`/settings/job-runtime`); mint node enrollment tokens on **Settings → Fleet** (`/settings/fleet`).

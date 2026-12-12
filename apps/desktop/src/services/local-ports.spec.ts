@@ -16,15 +16,17 @@ import {
 
 describe('configuredLocalPorts', () => {
 	it('reads the API port from PORT and the web port from WEB_URL', () => {
-		expect(configuredLocalPorts({ PORT: '3105', WEB_URL: 'http://127.0.0.1:3004' })).toEqual({
+		expect(configuredLocalPorts({ PORT: '3105', WEB_URL: 'http://localhost:3004' })).toEqual({
 			web: 3004,
 			api: 3105
 		});
-		// Env files written before the loopback change say `localhost`.
-		expect(configuredLocalPorts({ PORT: '3100', WEB_URL: 'http://localhost:3000' })).toEqual({
+		// Any loopback spelling of the web's URL counts.
+		expect(configuredLocalPorts({ PORT: '3100', WEB_URL: 'http://127.0.0.1:3000' })).toEqual({
 			web: 3000,
 			api: 3100
 		});
+		// The IPv6 loopback spelling counts too (`URL.hostname` keeps its brackets).
+		expect(configuredLocalPorts({ WEB_URL: 'http://[::1]:3005' }).web).toBe(3005);
 	});
 
 	it('falls back to the defaults for anything missing or unusable', () => {
@@ -40,9 +42,10 @@ describe('the URLs every consumer gets', () => {
 	const ports = { web: 3001, api: 3101 };
 
 	it('builds loopback URLs for the window, the health check and the navigation allow-list', () => {
-		expect(webAppUrl(ports)).toBe('http://127.0.0.1:3001');
+		// The web on `localhost` (Next.js loops on a 127.0.0.1 hostname), the API on 127.0.0.1.
+		expect(webAppUrl(ports)).toBe('http://localhost:3001');
 		expect(apiHealthUrl(ports)).toBe('http://127.0.0.1:3101/api/health');
-		expect(localOrigins(ports)).toEqual(['http://127.0.0.1:3001', 'http://127.0.0.1:3101']);
+		expect(localOrigins(ports)).toEqual(['http://localhost:3001', 'http://127.0.0.1:3101']);
 	});
 
 	it('writes the same ports into the keys the API and the web read', () => {
@@ -50,21 +53,21 @@ describe('the URLs every consumer gets', () => {
 			PORT: '3101',
 			API_URL: 'http://127.0.0.1:3101',
 			NEXT_PUBLIC_API_URL: 'http://127.0.0.1:3101',
-			WEB_URL: 'http://127.0.0.1:3001',
-			NEXT_PUBLIC_WEB_URL: 'http://127.0.0.1:3001',
-			ALLOWED_ORIGINS: 'http://127.0.0.1:3001,http://localhost:3001'
+			WEB_URL: 'http://localhost:3001',
+			NEXT_PUBLIC_WEB_URL: 'http://localhost:3001',
+			ALLOWED_ORIGINS: 'http://localhost:3001,http://127.0.0.1:3001,http://[::1]:3001'
 		});
 	});
 
 	it('replaces stale loopback CORS origins and keeps the operator own ones', () => {
 		expect(
 			allowedOriginsValue(ports, ' http://localhost:3000, https://tunnel.example.com ,http://127.0.0.1:3000,')
-		).toBe('http://127.0.0.1:3001,http://localhost:3001,https://tunnel.example.com');
+		).toBe('http://localhost:3001,http://127.0.0.1:3001,http://[::1]:3001,https://tunnel.example.com');
 	});
 
 	it('gives each service its own listen port on the loopback address', () => {
 		expect(serviceListenEnv('api', ports)).toEqual({ PORT: '3101', API_HOST: '127.0.0.1' });
-		expect(serviceListenEnv('web', ports)).toEqual({ PORT: '3001', HOSTNAME: '127.0.0.1' });
+		expect(serviceListenEnv('web', ports)).toEqual({ PORT: '3001', HOSTNAME: 'localhost' });
 	});
 });
 

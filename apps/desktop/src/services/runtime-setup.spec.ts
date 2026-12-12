@@ -60,7 +60,7 @@ describe('buildEnvEntries', () => {
 		const entries = buildEnvEntries(bullmqSelection());
 		expect(entries.PORT).toBe('3100');
 		// Loopback URLs on the default ports; a busy port moves at start (local-ports.ts).
-		expect(entries.WEB_URL).toBe('http://127.0.0.1:3000');
+		expect(entries.WEB_URL).toBe('http://localhost:3000');
 		expect(entries.API_URL).toBe('http://127.0.0.1:3100');
 		expect(entries[DESKTOP_RUNTIME_ENV_KEY]).toBe('job-runtime-bullmq');
 		expect(entries.BULLMQ_REDIS_URL).toBe('redis://localhost:6379');

@@ -247,13 +247,13 @@ describe('resolveServiceCommand', () => {
 		expect(resolveServiceCommand('web', '/repo', (path) => path === '/repo/apps/web/.next/BUILD_ID', join)).toEqual(
 			{
 				command: 'pnpm',
-				args: ['--filter', 'ever-works-web', 'run', 'start', '--hostname', '127.0.0.1'],
+				args: ['--filter', 'ever-works-web', 'run', 'start', '--hostname', 'localhost'],
 				cwd: '/repo'
 			}
 		);
 		expect(resolveServiceCommand('web', '/repo', () => false, join)).toEqual({
 			command: 'pnpm',
-			args: ['--filter', 'ever-works-web', 'run', 'dev', '--hostname', '127.0.0.1'],
+			args: ['--filter', 'ever-works-web', 'run', 'dev', '--hostname', 'localhost'],
 			cwd: '/repo'
 		});
 	});

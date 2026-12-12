@@ -4,7 +4,7 @@ import type { ServiceId } from '../shared/ipc-contract';
 /**
  * Ports and addresses of the local stack (the supervised API + web).
  *
- * Both services listen on the loopback address only and are reached at it: a desktop install must not expose its
+ * Both services listen on a loopback address only and are reached at it: a desktop install must not expose its
  * API to the LAN, and the users of a desktop app are often developers whose own dev server already holds the
  * default port. Before this module the web always took port 3000 and both services bound `0.0.0.0`; with a dev
  * server on 3000, Windows let both processes listen there and the desktop window reached the dev server.
@@ -13,17 +13,27 @@ import type { ServiceId } from '../shared/ipc-contract';
  * busy one to the next free port, writes the result back to the env file, and hands every consumer the same
  * values: the window URL, each service's listen address, the API URL the web calls, and the API's CORS origins.
  *
- * `127.0.0.1` rather than `localhost`: `localhost` resolves to `::1` first on many systems, which a server bound to
- * `127.0.0.1` does not answer, and OAuth providers (GitHub, Google) accept a loopback IP redirect on any port.
+ * Two hosts, on purpose:
+ * - The API listens on, and is reached at, `127.0.0.1`.
+ * - The web listens on, and is reached at, `localhost` (a loopback address: `::1` or `127.0.0.1`, whichever the OS
+ *   lists first). Next.js cannot run on `127.0.0.1`: its proxy (middleware) sees every loopback request as
+ *   `localhost` (`NextURL` normalizes `127.x` and `[::1]`), so next-intl's locale rewrite comes back as
+ *   `http://localhost:<port>/en/...`, while the router compares it with an origin built from the configured
+ *   hostname. A `127.0.0.1` origin makes the rewrite look external, Next proxies it to itself, and `/login`
+ *   redirects to itself forever (Next 16.5, measured on the staged bundle). `localhost` is the hostname Next itself
+ *   uses for `0.0.0.0`, so both sides agree.
  */
 
-/** The only address the local services listen on and are reached at. */
+/** Where the API listens and is reached. */
 export const LOOPBACK_HOST = '127.0.0.1';
+
+/** Where the web listens and is reached (see above for why it is not {@link LOOPBACK_HOST}). */
+export const WEB_HOSTNAME = 'localhost';
 
 /** Env key the API reads for its listen address (`apps/api/src/config/listen-address.ts`). */
 export const API_HOST_ENV_KEY = 'API_HOST';
 
-/** Env key the Next.js standalone server (and `next dev` / `next start`) read for their listen address. */
+/** Env key the Next.js standalone server reads for its listen address (`next dev` / `next start` take `--hostname`). */
 export const WEB_HOST_ENV_KEY = 'HOSTNAME';
 
 export interface LocalPorts {
@@ -36,17 +46,13 @@ export const DEFAULT_LOCAL_PORTS: Readonly<LocalPorts> = Object.freeze({ web: 30
 /** How many ports above a busy one are tried before asking the OS for any free port. */
 export const DEFAULT_PORT_SEARCH_SPAN = 20;
 
-export function localUrl(port: number): string {
-	return `http://${LOOPBACK_HOST}:${port}`;
-}
-
 /** The URL the desktop window opens and polls. */
 export function webAppUrl(ports: LocalPorts): string {
-	return localUrl(ports.web);
+	return `http://${WEB_HOSTNAME}:${ports.web}`;
 }
 
 export function apiUrl(ports: LocalPorts): string {
-	return localUrl(ports.api);
+	return `http://${LOOPBACK_HOST}:${ports.api}`;
 }
 
 export function apiHealthUrl(ports: LocalPorts): string {
@@ -66,6 +72,7 @@ function parsePort(value: string | undefined): number | undefined {
 	return port >= 1 && port <= 65_535 ? port : undefined;
 }
 
+// `URL.hostname` keeps the brackets of an IPv6 address: `new URL('http://[::1]:3000').hostname === '[::1]'`.
 const LOOPBACK_HOSTNAMES = new Set(['127.0.0.1', 'localhost', '[::1]']);
 
 function loopbackUrl(value: string | undefined): URL | undefined {
@@ -96,15 +103,15 @@ export function configuredLocalPorts(env: Record<string, string | undefined>): L
 }
 
 /**
- * `ALLOWED_ORIGINS` for the API: the web's two loopback spellings, plus every origin of the existing value that is
- * not a loopback one (an operator's own additions survive; a loopback origin from an earlier port does not).
+ * `ALLOWED_ORIGINS` for the API: the web's origin in its loopback spellings, plus every origin of the existing value
+ * that is not a loopback one (an operator's own additions survive; a loopback origin from an earlier port does not).
  */
 export function allowedOriginsValue(ports: LocalPorts, existing: string | undefined): string {
 	const kept = (existing ?? '')
 		.split(',')
 		.map((origin) => origin.trim())
 		.filter((origin) => origin !== '' && !loopbackUrl(origin));
-	const local = [webAppUrl(ports), `http://localhost:${ports.web}`];
+	const local = [webAppUrl(ports), `http://127.0.0.1:${ports.web}`, `http://[::1]:${ports.web}`];
 	return [...new Set([...local, ...kept])].join(',');
 }
 
@@ -141,7 +148,7 @@ export function localStackEnvEntries(
 export function serviceListenEnv(id: ServiceId, ports: LocalPorts): Record<string, string> {
 	return id === 'api'
 		? { PORT: String(ports.api), [API_HOST_ENV_KEY]: LOOPBACK_HOST }
-		: { PORT: String(ports.web), [WEB_HOST_ENV_KEY]: LOOPBACK_HOST };
+		: { PORT: String(ports.web), [WEB_HOST_ENV_KEY]: WEB_HOSTNAME };
 }
 
 /** Answers whether a port can be used: true when free. */
@@ -178,6 +185,8 @@ async function pickPort(
 		}
 	}
 	if (options.ephemeralPort) {
+		// The OS answers with a port that was free when it said so; another process can take it before the probe
+		// (or before the service binds it). The probe catches the first case, and a few attempts absorb it.
 		for (let attempt = 0; attempt < 5; attempt += 1) {
 			const port = await options.ephemeralPort();
 			if (!taken.has(port) && (await options.probe(port))) {
