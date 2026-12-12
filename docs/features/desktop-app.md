@@ -61,7 +61,7 @@ There is no download page yet, so pick one of these two paths.
 ### Take an installer from CI
 
 1. Open the **Desktop App Build** workflow in the [`ever-co/works`](https://github.com/ever-co/works) repository on GitHub.
-2. Choose a run on `main`, `develop` or `stage` — pushes are the runs that matter, because pull-request cells build the shell alone to keep feedback fast.
+2. Choose a run on `stage` or `main`: the workflow runs only on pushes to those two branches (each is a release) and on manual dispatch.
 3. Download the artifact for your OS: `ever-works-desktop-windows`, `ever-works-desktop-macos` or `ever-works-desktop-linux`. Artifacts are kept for **14 days**.
 4. Check what you got. On a push (`stage` or `main`), every cell stages the self-contained runtime payload. A `workflow_dispatch` run stages it on the **Linux** cell only, unless it sets `bundle_runtime: true`; its Windows and macOS artifacts then carry a `bundled: false` manifest and offer **client mode only**.
 5. Expect an **unsigned** build unless the run had the signing secrets. Packaging degrades to unsigned and prints a `::warning` naming the missing secrets rather than failing — which is what keeps forks and pull requests building. Linux artifacts are unsigned by design.
