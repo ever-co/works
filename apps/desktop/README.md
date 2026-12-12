@@ -61,6 +61,10 @@ Two rules keep the payload runnable on someone else's machine, and `prepare-bund
   Electron binary (with the build host's Node.js and a warning where Electron itself cannot start, such
   as a Linux node without GTK/NSS: the same test for N-API modules). Native code that is optional must stay optional: the Sentry CPU profiler has no
   binary for Electron, so the API runs without profiling there.
+- **better-sqlite3 is never compiled.** Version 13 ships N-API binaries for every target, so
+  `pnpm-workspace.yaml` lists it under `ignoredBuiltDependencies` and the root `package.json` overrides
+  TypeORM's peer range to 13. Built from source, it would need Python and a C++ toolchain, which neither
+  the `node:26-alpine` images nor most desktop build hosts have.
 
 When the platform build output is not staged (fast PR packaging runs), `prepare-bundle.js` writes a
 `bundled: false` manifest and warns loudly; packaging still succeeds and the resulting app offers
