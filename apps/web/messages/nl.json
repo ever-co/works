@@ -5332,7 +5332,7 @@
                 }
             },
             "info": {
-                "title": "Mapinformatie",
+                "title": "Werkinformatie",
                 "yourRole": "Uw rol",
                 "role": {
                     "owner": "Eigenaar",
@@ -5763,7 +5763,7 @@
                 "loadingFormSchema": "Laden formulierconfiguratie...",
                 "failedToLoadFormSchema": "Kon formulierconfiguratie niet laden",
                 "selectOption": "Selecteer een optie",
-                "workName": "Mapnaam",
+                "workName": "Werk-naam",
                 "generationPrompt": "Worker-prompt",
                 "modelOverride": "AI-model overschrijven",
                 "modelOverridePlaceholder": "bijv. openai/gpt-6.1-sol of openrouter/openai/gpt-6.1-sol",
@@ -5817,7 +5817,7 @@
                 "websiteRepositoryCreationMethod": "Aanmaakmethode Work-repository",
                 "methodDuplicate": "Dupliceren",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "Voer mapnaam in",
+                "workNamePlaceholder": "Voer werk-naam in",
                 "methodCreateFromTemplate": "Aanmaken vanuit sjabloon",
                 "aiProcessingConfiguration": "AI-verwerkingsconfiguratie",
                 "maxSearchQueries": "Max zoekopdrachten",
@@ -5828,7 +5828,7 @@
                 "aiFirstGenerationDescription": "Schakel AI-generatie van initiële items in vóór webzoekopdracht.",
                 "contentFiltering": "Contentfiltering",
                 "contentFilteringDescription": "Schakel contentkwaliteitsfiltering in",
-                "recreateConfirmTitle": "Mapgegevens opnieuw aanmaken?",
+                "recreateConfirmTitle": "Werkgegevens opnieuw aanmaken?",
                 "recreateConfirmDescription": "Opnieuw aanmaken verwijdert bestaande items en genereert ze vanaf nul. Deze actie kan niet ongedaan worden gemaakt.",
                 "confirmRecreate": "Ja, opnieuw aanmaken",
                 "recreateInlineTitle": "Opnieuw aanmaken verwijdert bestaande items",
@@ -6326,7 +6326,7 @@
                     "saveFailed": "Opslaan mislukt. Probeer het opnieuw."
                 },
                 "generalTitle": "Algemene instellingen",
-                "workName": "Mapnaam",
+                "workName": "Werk-naam",
                 "description": "Beschrijving",
                 "organizationRepository": "Organisatie-repository",
                 "organizationHelp": "Maak repositories onder een organisatie in plaats van je persoonlijke account",
@@ -6354,9 +6354,9 @@
                 "deleteWebsiteRepositoryDescription": "Verwijder de gedeployde Work-repository",
                 "deleteConfirm": "Weet je het absoluut zeker?",
                 "deleteConfirmDetail": "Deze actie kan niet ongedaan worden gemaakt. Het werk en geselecteerde repositories worden permanent verwijderd.",
-                "confirmWorkName": "Typ mapnaam om te bevestigen",
+                "confirmWorkName": "Typ werk-naam om te bevestigen",
                 "confirmWorkNameDescription": "Typ \"{name}\" om verwijdering te bevestigen",
-                "deleteNameMismatch": "Mapnaam komt niet overeen",
+                "deleteNameMismatch": "Werk-naam komt niet overeen",
                 "deleteButton": "Werk verwijderen",
                 "deleteConfirmButton": "Ja, verwijderen",
                 "deleteSuccess": "Werk succesvol verwijderd",
@@ -10248,7 +10248,7 @@
             }
         },
         "workPlugins": {
-            "title": "Mapplug-ins",
+            "title": "Werkplug-ins",
             "subtitle": "Configureer plug-ins voor dit werk",
             "active": "Actief",
             "enable": "Inschakelen",
@@ -10286,7 +10286,7 @@
             "errors": {
                 "unableToSend": "Kan bericht niet verzenden."
             },
-            "settingsModalTitle": "Mapinstellingen",
+            "settingsModalTitle": "Werkinstellingen",
             "settingsModalDescription": "Overschrijf instellingen voor dit werk. Ongestelde velden erven van uw gebruikersinstellingen.",
             "inheritedFrom": "Geërfd: {value}",
             "inheritedSecret": "Geërfd: ••••••••",

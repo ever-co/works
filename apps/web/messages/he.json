@@ -3019,9 +3019,9 @@
             },
             "githubApp": {
                 "title": "התקנות GitHub App",
-                "subtitle": "בדוק את ההתקנות המקושרות דרך GitHub App של Ever Works ורענן באופן ידני את צילום המאגר לפני שהעבודה המורכבת יותר של הקליטה תתחיל。",
+                "subtitle": "בדוק את ההתקנות המקושרות דרך GitHub App של Ever Works ורענן באופן ידני את צילום המאגר לפני שהעבודה המורכבת יותר של הקליטה תתחיל.",
                 "emptyTitle": "עדיין אין התקנות של GitHub App",
-                "emptyDescription": "התקן את GitHub App של Ever Works במאגר או בארגון, לאחר מכן השלם את הפניה להגדרה כדי שההתקנה תהיה מקושרת למרחב העבודה הזה。",
+                "emptyDescription": "התקן את GitHub App של Ever Works במאגר או בארגון, לאחר מכן השלם את הפניה להגדרה כדי שההתקנה תהיה מקושרת למרחב העבודה הזה.",
                 "sync": "סנכרן",
                 "syncSuccess": "התקנה סונכרנה",
                 "syncError": "הסנכרון נכשל",
@@ -5044,10 +5044,10 @@
                     "success": "החבר הוזמן בהצלחה.",
                     "modes": {
                         "direct": {
-                            "description": "הוסף משתמש קיים כחבר באופן מיידי באמצעות כתובת האימייל שלו. הוא יקבל את התפקיד שהוקצה מיד。"
+                            "description": "הוסף משתמש קיים כחבר באופן מיידי באמצעות כתובת האימייל שלו. הוא יקבל את התפקיד שהוקצה מיד."
                         },
                         "link": {
-                            "description": "צור קישור חד-פעמי לשיתוף. הנמען יוכל לממש אותו כדי להצטרף — או לבקש בעלות, אם יצרת קישור בעלות。"
+                            "description": "צור קישור חד-פעמי לשיתוף. הנמען יוכל לממש אותו כדי להצטרף — או לבקש בעלות, אם יצרת קישור בעלות."
                         }
                     },
                     "errors": {
@@ -5842,9 +5842,9 @@
                 "modelOverride": "עקיפת מודל AI",
                 "modelOverridePlaceholder": "לדוגמה openai/gpt-6.1-sol או openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "אופציונלי. משתמש במודל המיובא או הקודם כברירת מחדל אלא אם תעקוף אותו כאן.",
-                "modelOverrideUnavailable": "ראשית בחר ספק AI מוגדר כדי לבחור מודל מהרשימה הזמינה。",
+                "modelOverrideUnavailable": "ראשית בחר ספק AI מוגדר כדי לבחור מודל מהרשימה הזמינה.",
                 "websiteTemplateHelperText": "בחר את תבנית העבודה שתשמש ביצירה הראשונה של מאגר העבודה.",
-                "websiteTemplateLockedHelperText": "בחירת התבנית נעולה לאחר יצירת האתר הראשונה。",
+                "websiteTemplateLockedHelperText": "בחירת התבנית נעולה לאחר יצירת האתר הראשונה.",
                 "recommended": "מומלץ",
                 "promptPlaceholder": "תאר אילו פריטים יש לייצר עבור עבודה זו...",
                 "promptHelperText": "היה ספציפי לגבי סוג התוכן שברצונך לייצר",
@@ -5903,7 +5903,7 @@
                 "contentFiltering": "סינון תוכן",
                 "contentFilteringDescription": "אפשר סינון איכות תוכן",
                 "recreateConfirmTitle": "ליצור מחדש את נתוני העבודה?",
-                "recreateConfirmDescription": "צורה מחדש תמחק פריטים קיימים ותיצור אותם מאפס. פעולה זו אינה ניתנת לביטול.",
+                "recreateConfirmDescription": "יצירה מחדש תמחק פריטים קיימים ותיצור אותם מאפס. פעולה זו אינה ניתנת לביטול.",
                 "confirmRecreate": "כן, צור מחדש",
                 "recreateInlineTitle": "יצירה מחדש תסיר פריטים קיימים",
                 "recreateInlineDescription": "מצב זה מוחק פריטים נוכחיים ומשחזר אותם מאפס. המשך רק אם ברצונך להחליף הכל.",
@@ -6861,8 +6861,8 @@
                         "lastUpdated": "עודכן לאחרונה",
                         "lastChecked": "נבדק לאחרונה",
                         "lastError": "שגיאה אחרונה",
-                        "inheritedState": "העבודה הזו יורשת את ברירת המחדל הנוכחית שלך。",
-                        "explicitState": "העבודה הזו מוצמדת לבחירת תבנית מפורשת。",
+                        "inheritedState": "העבודה הזו יורשת את ברירת המחדל הנוכחית שלך.",
+                        "explicitState": "העבודה הזו מוצמדת לבחירת תבנית מפורשת.",
                         "originStandard": "תקן",
                         "originForked": "מועתק",
                         "originCustomUrl": "כתובת URL מותאמת",
