@@ -18,12 +18,14 @@ The Create-Work **Template** picker finds website templates among the `ever-work
 :::warning Preview — off by default
 App Works are a **preview**, switched off on every installation until an operator turns them on. **In this preview no Blueprint is applied to an App Work** — see [Status](#status-no-blueprint-is-applied-yet).
 
-| Switch                            | Read by                                      | Default          | What it does                                                                                                        |
-| --------------------------------- | -------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `EVER_WORKS_APP_WORKS_ENABLED`    | API (and the web app when it has no PostHog) | `false`          | Only the exact value `true` turns App Works on.                                                                     |
-| `works-app` (PostHog flag)        | Web app                                      | Off when missing | Gates the dashboard's **App** chip (not shipped yet). Fails closed: only a strict `true` shows it.                  |
-| `EVER_WORKS_APP_LAUNCHER_ENABLED` | API                                          | `false`          | Turns on the [App Launcher](./app-launcher.md), where live App Works appear.                                        |
-| `APP_WORKS_CLOUD_PUSH_ENABLED`    | API                                          | `false`          | Lets cloud agent runs push App Work branches — see [Evolving the app](./app-works.md#evolving-the-app-with-agents). |
+| Switch                            | Read by                                                             | Default          | What it does                                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `EVER_WORKS_APP_WORKS_ENABLED`    | API and Trigger.dev worker (and the web app when it has no PostHog) | `false`          | Only the exact value `true` turns App Works on.                                                                     |
+| `works-app` (PostHog flag)        | Web app                                                             | Off when missing | Gates the dashboard's **App** chip (not shipped yet). Fails closed: only a strict `true` shows it.                  |
+| `EVER_WORKS_APP_LAUNCHER_ENABLED` | API                                                                 | `false`          | Turns on the [App Launcher](./app-launcher.md), where live App Works appear.                                        |
+| `APP_WORKS_CLOUD_PUSH_ENABLED`    | API                                                                 | `false`          | Lets cloud agent runs push App Work branches — see [Evolving the app](./app-works.md#evolving-the-app-with-agents). |
+
+`EVER_WORKS_APP_WORKS_ENABLED` also has to be in the Trigger.dev worker's environment-variable store, or the worker's scheduled App tasks skip every tick — see [App Works](./app-works.md).
 
 Reading Blueprints needs a platform GitHub credential — see [How the platform recognises a Blueprint](#how-the-platform-recognises-a-blueprint).
 :::

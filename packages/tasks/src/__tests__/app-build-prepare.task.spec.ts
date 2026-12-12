@@ -43,19 +43,23 @@ const {
     contextHolder: { current: undefined as unknown },
 }));
 
-vi.mock('@trigger.dev/sdk', () => ({
-    task: (params: Record<string, unknown>) => {
-        recorded.push(params);
-        return taskMock(params);
-    },
-    logger: {
-        info: loggerInfoMock,
-        warn: loggerWarnMock,
-        error: loggerErrorMock,
-        debug: vi.fn(),
-        log: vi.fn(),
-    },
-}));
+// The logger is a double whose methods need `this`, as the SDK logger's do: a
+// method taken off it and called bare throws, which a plain `vi.fn()` would let
+// through (see `helpers/this-bound-logger.ts`).
+vi.mock('@trigger.dev/sdk', async () => {
+    const { createThisBoundLogger } = await import('./helpers/this-bound-logger');
+    return {
+        task: (params: Record<string, unknown>) => {
+            recorded.push(params);
+            return taskMock(params);
+        },
+        logger: createThisBoundLogger({
+            info: loggerInfoMock,
+            warn: loggerWarnMock,
+            error: loggerErrorMock,
+        }),
+    };
+});
 
 // Mocked only so the worker module's factory can be called with a fake client
 // and the provider NAME it forwards to can be read. The real proxy is covered by
@@ -154,6 +158,53 @@ describe('app-build-prepare (APW-05 T19)', () => {
             error: null,
             result: PREPARED_RESULT,
         });
+    });
+
+    /**
+     * The closing log line is written by a method called ON the logger. The task
+     * used to take the method off it (`const log = … ? logger.info : …; log(…)`),
+     * which throws on a real worker AFTER the runner did its work, and the task's
+     * own `catch` then reported the run as `failed: prepareFailed`. One case per
+     * level the line can take.
+     */
+    it.each([
+        {
+            name: 'a prepared run at info',
+            answer: PREPARED_RESULT,
+            status: 'prepared',
+            level: 'info',
+        },
+        {
+            name: 'a skipped run at warn',
+            answer: { ...PREPARED_RESULT, status: 'skipped', reason: 'locked', passes: 0 },
+            status: 'skipped',
+            level: 'warn',
+        },
+        {
+            name: 'a runner-reported failure at error',
+            answer: { status: 'failed', reason: 'workflowRejected', error: 'db down' },
+            status: 'failed',
+            level: 'error',
+        },
+    ])('logs $name, on the logger itself, and reports the run as it was', async (testCase) => {
+        run.mockResolvedValue(testCase.answer);
+
+        const result = await registered.run({ workId: WORK_ID, reason: 'rebuild' });
+
+        // `prepareFailed` is the catch's reason: it would mean the log call threw.
+        expect(result.status).toBe(testCase.status);
+        expect(result.reason).not.toBe('prepareFailed');
+        const sinks = { info: loggerInfoMock, warn: loggerWarnMock, error: loggerErrorMock };
+        for (const [level, sink] of Object.entries(sinks)) {
+            const finished = sink.mock.calls.filter(
+                ([message]) => message === 'app-build-prepare finished',
+            );
+            expect(finished).toHaveLength(level === testCase.level ? 1 : 0);
+        }
+        expect(sinks[testCase.level as keyof typeof sinks]).toHaveBeenCalledWith(
+            'app-build-prepare finished',
+            expect.objectContaining({ workId: WORK_ID, status: testCase.status }),
+        );
     });
 
     it('defaults a missing reason to specApplied', async () => {

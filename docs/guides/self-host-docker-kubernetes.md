@@ -433,6 +433,8 @@ The web deployment decides what the pages show, and it reads its own environment
 - **The App Work chip** on the pages that create a Work. With no `POSTHOG_API_KEY` on the web deployment, the chip follows the web deployment's own `EVER_WORKS_APP_WORKS_ENABLED`, read on each request (`apps/web/src/lib/feature-flags/work-kinds.ts`). So set the variable on both the API and the web deployment, and restart both. With `POSTHOG_API_KEY` set, the chip follows only the PostHog feature flag `works-app`, and the web does not read the variable at all: the flag must be on as well, and it must agree with the API's variable, or the chip offers a kind the API refuses.
 - **The App Launcher.** The web asks the API (`features.appLauncherEnabled` on `GET /api/config`), so `EVER_WORKS_APP_LAUNCHER_ENABLED` is read on the API only. With `POSTHOG_API_KEY` set on the web deployment, the PostHog flag `app-launcher` must also be on (`apps/web/src/lib/feature-flags/app-launcher.ts`).
 
+When Trigger.dev runs your background jobs, the Trigger.dev worker reads `EVER_WORKS_APP_WORKS_ENABLED` from its own environment as well (its Trigger.dev project's environment variables, not the API's). Set it there too: without it, the scheduled `app-health-poll` and `app-build-sweep` tasks skip every tick, so no App Work is health-checked and no stuck Build is retried.
+
 One reader of `EVER_WORKS_APP_WORKS_ENABLED` is looser than the rest. The App Launcher's `meta.appWorksAvailable` (`packages/agent/src/app-launcher/app-launcher.service.ts`) also accepts `1` and `yes`, in any letter case. So `EVER_WORKS_APP_WORKS_ENABLED=1` leaves the App Work kind off while the launcher reports App Works as available. Use `true`.
 
 ## Upgrades
