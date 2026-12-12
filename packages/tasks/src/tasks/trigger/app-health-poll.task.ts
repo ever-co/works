@@ -41,11 +41,13 @@ import { errorText, logText } from '../../trigger/worker/utils/error-text.utils'
  * ## The cache sweep
  *
  * §9.2: "The tick also calls the cache adapter's `cleanExpired()`, so a cached log tail never
- * outlives 5 min + 60 s." The adapter is `TypeORMKeyvAdapter` (`@ever-works/agent/cache`), reached
- * through `CACHE_MANAGER`. The call is attempted and its outcome **reported** (`swept` /
- * `unavailable` with the API's own message): the API-side name is registered either way, so the
- * sweep starts working the moment that method is part of the published surface, and a rejection is
- * a visible warning rather than a silent no-op.
+ * outlives 5 min + 60 s." The adapter is `TypeORMKeyvAdapter` (`@ever-works/agent/cache`). In this
+ * worker `CACHE_MANAGER` is a remote proxy, so the call reaches the API as
+ * `CacheManager.cleanExpired`. The API's cache manager has no such method of its own (it wraps the
+ * adapter), so `apps/api/src/trigger/cache-manager.remote.ts` publishes it over the adapter behind
+ * it. The outcome is **reported** (`swept` / `unavailable` with the API's own message): an API that
+ * does not publish the method (an older one, or one on the in-memory cache) refuses the call, and
+ * that is a visible warning rather than a silent no-op.
  *
  * ## The sweep itself — T27's service, which landed with T70
  *

@@ -12,12 +12,14 @@ An [App Work](./app-works.md) is built from its own repository and run on a **de
 :::warning Preview — off by default
 App Works are a **preview**, switched off on every installation until an operator turns them on — see the switches below. **In this preview an App Work cannot be built or deployed end to end:** nothing in the product starts a Build yet, and the worker that applies an App to a cluster refuses every Deployment it receives. This page describes the rules the platform already enforces, so you know what to expect, and says for each part what runs today.
 
-| Switch                            | Read by                                      | Default          | What it does                                                                                                        |
-| --------------------------------- | -------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `EVER_WORKS_APP_WORKS_ENABLED`    | API (and the web app when it has no PostHog) | `false`          | Only the exact value `true` turns App Works on.                                                                     |
-| `works-app` (PostHog flag)        | Web app                                      | Off when missing | Gates the dashboard's **App** chip (not shipped yet). Fails closed: only a strict `true` shows it.                  |
-| `EVER_WORKS_APP_LAUNCHER_ENABLED` | API                                          | `false`          | Turns on the [App Launcher](./app-launcher.md), where live App Works appear.                                        |
-| `APP_WORKS_CLOUD_PUSH_ENABLED`    | API                                          | `false`          | Lets cloud agent runs push App Work branches — see [Evolving the app](./app-works.md#evolving-the-app-with-agents). |
+| Switch                            | Read by                                                             | Default          | What it does                                                                                                        |
+| --------------------------------- | ------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `EVER_WORKS_APP_WORKS_ENABLED`    | API and Trigger.dev worker (and the web app when it has no PostHog) | `false`          | Only the exact value `true` turns App Works on.                                                                     |
+| `works-app` (PostHog flag)        | Web app                                                             | Off when missing | Gates the dashboard's **App** chip (not shipped yet). Fails closed: only a strict `true` shows it.                  |
+| `EVER_WORKS_APP_LAUNCHER_ENABLED` | API                                                                 | `false`          | Turns on the [App Launcher](./app-launcher.md), where live App Works appear.                                        |
+| `APP_WORKS_CLOUD_PUSH_ENABLED`    | API                                                                 | `false`          | Lets cloud agent runs push App Work branches — see [Evolving the app](./app-works.md#evolving-the-app-with-agents). |
+
+`EVER_WORKS_APP_WORKS_ENABLED` also has to be in the Trigger.dev worker's environment-variable store: the worker reads its own copy, and without it the scheduled `app-health-poll` and `app-build-sweep` tasks skip every tick, so no App Work is health-checked and no stuck Build is retried — see [App Works](./app-works.md).
 
 Two more variables matter on this page: `EVER_WORKS_APPS_CLUSTER_WORKER_ISOLATED` ([below](#the-isolated-worker)) and `EVER_WORKS_APPS_DOMAIN` ([below](#addresses)). All of them are in the [Environment Variables reference](../environment-variables.md#app-works-preview).
 :::
