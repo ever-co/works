@@ -24,6 +24,7 @@ import {
 	applyRuntimeSelection,
 	detectDocker,
 	missingSecretEntries,
+	parseEnvFile,
 	setEnvFileEntries
 } from '../services/runtime-setup';
 import { loadConfig, saveConfig } from './config-store';
@@ -186,22 +187,8 @@ function bootstrap(): void {
 
 	const envEntries = (): Record<string, string> => {
 		const content = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
-		const entries: Record<string, string> = {};
-		for (const line of content.split(/\r?\n/)) {
-			const trimmed = line.trim();
-			if (trimmed === '' || trimmed.startsWith('#')) {
-				continue;
-			}
-			const eq = trimmed.indexOf('=');
-			if (eq > 0) {
-				let value = trimmed.slice(eq + 1).trim();
-				if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
-					value = value.slice(1, -1);
-				}
-				entries[trimmed.slice(0, eq).trim()] = value;
-			}
-		}
-		return withDefaultPackagesDir(entries, userData, (dir) => {
+		// The same parser that wrote it (`setEnvFileEntries` / `serializeEnvFile`) reads it back.
+		return withDefaultPackagesDir(parseEnvFile(content), userData, (dir) => {
 			fs.mkdirSync(dir, { recursive: true });
 		});
 	};

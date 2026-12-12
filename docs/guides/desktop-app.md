@@ -218,7 +218,7 @@ Two repo-specific gotchas:
 
 ## Installers in CI
 
-`.github/workflows/desktop-build.yml` builds all three platforms in a `fail-fast: false` matrix whenever a change touches `apps/desktop/**` or the workflow itself — on pushes to `main`, `develop` and `stage`, on pull requests against them, and on manual dispatch:
+`.github/workflows/desktop-build.yml` builds one cell per platform in a `fail-fast: false` matrix on every push to `stage` and `main` (each is a platform release) and on manual dispatch; it does not run on pull requests or `develop`. Pushes stage the self-contained runtime on every cell and fail rather than ship a client-only installer:
 
 | OS      | Artifacts produced  | Uploaded as                  |
 | ------- | ------------------- | ---------------------------- |
