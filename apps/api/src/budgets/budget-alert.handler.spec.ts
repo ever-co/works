@@ -127,7 +127,7 @@ describe('BudgetAlertHandler.handle — happy path', () => {
             'alice',
             expect.objectContaining({
                 workName: 'Acme Directory',
-                scopeLabel: 'directory-wide',
+                scopeLabel: 'Work-wide',
                 threshold: '90',
                 capability: 'ai',
                 periodLabel: expect.stringMatching(/May/),

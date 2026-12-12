@@ -3180,7 +3180,7 @@
                 "subtitle": "Werk je profielinformatie en avatar bij",
                 "budgetAlerts": {
                     "title": "Budget alert emails",
-                    "description": "Receive an email when a directory's monthly spend crosses 75%, 90%, 100%, or goes into overage. The in-app notification always fires regardless of this setting.",
+                    "description": "Ontvang een e-mail wanneer de maandelijkse uitgaven van een werk 75%, 90% of 100% overschrijden of in overschrijding gaan. De melding in de app wordt altijd verstuurd, ongeacht deze instelling.",
                     "toggleLabel": "Email me budget alerts"
                 },
                 "fields": {
@@ -4781,13 +4781,13 @@
         },
         "adminUsage": {
             "title": "Platform usage",
-            "description": "Cross-user, cross-directory spend for the current period. Self-hosted operators only.",
+            "description": "Uitgaven van alle gebruikers en alle werken voor de huidige periode. Alleen voor zelf-hostende beheerders.",
             "periodLabel": "{period}",
             "totalSpend": "Total spend: {amount}",
             "empty": "No usage recorded this period.",
             "columnUser": "User",
             "columnEmail": "Email",
-            "columnWork": "Directory",
+            "columnWork": "Werk",
             "columnUnits": "Units",
             "columnCost": "Cost",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -5396,7 +5396,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "Alles wat er gebeurt in dit werk",
                 "noActivity": "Nog geen activiteit",
                 "created": "Werk aangemaakt",
                 "workCreated": "Werk is succesvol aangemaakt",
@@ -6225,7 +6225,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Usage",
-                    "description": "Set monthly spend caps for this directory. Alerts fire at 75%, 90%, 100%; at 100% new plugin calls are blocked unless overage is allowed.",
+                    "description": "Stel maandelijkse uitgavenlimieten in voor dit werk. Meldingen gaan af bij 75%, 90% en 100%; bij 100% worden nieuwe plug-in-aanroepen geblokkeerd, tenzij overschrijding is toegestaan.",
                     "periodLabel": "{period} · spent {spent}",
                     "globalCap": {
                         "heading": "Global cap",
@@ -6254,7 +6254,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "e.g. openai",
                         "pluginSelectPlaceholder": "Select a plugin…",
-                        "noEligiblePlugins": "Enable an AI, search, screenshot or content-extractor plugin for this directory to set a per-plugin cap.",
+                        "noEligiblePlugins": "Schakel een AI-, zoek-, screenshot- of content-extractor-plug-in in voor dit werk om een limiet per plug-in in te stellen.",
                         "allPluginsCapped": "All eligible plugins already have a cap.",
                         "noMatchingPlugins": "No plugins match this search.",
                         "capLabel": "Monthly cap ({currency})",
@@ -6857,7 +6857,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",

@@ -3180,7 +3180,7 @@
                 "subtitle": "Cập nhật thông tin hồ sơ và ảnh đại diện",
                 "budgetAlerts": {
                     "title": "Budget alert emails",
-                    "description": "Receive an email when a directory's monthly spend crosses 75%, 90%, 100%, or goes into overage. The in-app notification always fires regardless of this setting.",
+                    "description": "Nhận email khi chi tiêu hàng tháng của một công việc vượt quá 75%, 90%, 100% hoặc vượt hạn mức. Thông báo trong ứng dụng luôn được gửi bất kể cài đặt này.",
                     "toggleLabel": "Email me budget alerts"
                 },
                 "fields": {
@@ -4781,13 +4781,13 @@
         },
         "adminUsage": {
             "title": "Platform usage",
-            "description": "Cross-user, cross-directory spend for the current period. Self-hosted operators only.",
+            "description": "Chi tiêu của mọi người dùng và mọi công việc trong kỳ hiện tại. Chỉ dành cho nhà vận hành tự lưu trữ.",
             "periodLabel": "{period}",
             "totalSpend": "Total spend: {amount}",
             "empty": "No usage recorded this period.",
             "columnUser": "User",
             "columnEmail": "Email",
-            "columnWork": "Directory",
+            "columnWork": "Công việc",
             "columnUnits": "Units",
             "columnCost": "Cost",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -5396,7 +5396,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "Mọi thứ đang diễn ra trong công việc này",
                 "noActivity": "Chưa có hoạt động",
                 "created": "Đã tạo công việc",
                 "workCreated": "Công việc đã được tạo thành công",
@@ -6225,7 +6225,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Usage",
-                    "description": "Set monthly spend caps for this directory. Alerts fire at 75%, 90%, 100%; at 100% new plugin calls are blocked unless overage is allowed.",
+                    "description": "Đặt hạn mức chi tiêu hàng tháng cho công việc này. Cảnh báo được gửi ở mức 75%, 90%, 100%; ở mức 100%, các lệnh gọi plugin mới bị chặn trừ khi cho phép vượt hạn mức.",
                     "periodLabel": "{period} · spent {spent}",
                     "globalCap": {
                         "heading": "Global cap",
@@ -6254,7 +6254,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "e.g. openai",
                         "pluginSelectPlaceholder": "Select a plugin…",
-                        "noEligiblePlugins": "Enable an AI, search, screenshot or content-extractor plugin for this directory to set a per-plugin cap.",
+                        "noEligiblePlugins": "Bật một plugin AI, tìm kiếm, chụp màn hình hoặc trích xuất nội dung cho công việc này để đặt hạn mức cho từng plugin.",
                         "allPluginsCapped": "All eligible plugins already have a cap.",
                         "noMatchingPlugins": "No plugins match this search.",
                         "capLabel": "Monthly cap ({currency})",
@@ -6857,7 +6857,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",
