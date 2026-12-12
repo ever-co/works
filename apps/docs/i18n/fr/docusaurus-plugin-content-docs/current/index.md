@@ -8,15 +8,15 @@ slug: /
 
 # Plateforme Ever Works
 
-La Plateforme Ever Works est l'infrastructure backend qui alimente les sites web d'annuaires générés par IA. Elle fournit des APIs REST, un pipeline de génération IA, la gestion de base de données et des outils de déploiement — le tout organisé sous forme de monorepo **Turborepo + pnpm workspaces**.
+La Plateforme Ever Works est l'infrastructure backend qui alimente les Works construits par IA : sites web, applications, annuaires, blogs et bien plus encore. Elle fournit des APIs REST, un pipeline de génération IA, la gestion de base de données et des outils de déploiement — le tout organisé sous forme de monorepo **Turborepo + pnpm workspaces**.
 
 ## Composants
 
 | Composant                | Technologie            | Description                                                                    |
 | ------------------------ | ---------------------- | ------------------------------------------------------------------------------ |
-| **API**                  | NestJS 11              | API REST avec auth JWT, gestion des annuaires, conversations IA, déploiement   |
-| **Tableau de bord web**  | Next.js 16             | Interface d'administration pour la gestion des annuaires et du contenu         |
-| **CLI**                  | Commander.js + esbuild | Outil en ligne de commande autonome pour les opérations d'annuaires            |
+| **API**                  | NestJS 11              | API REST avec auth JWT, gestion des Works, conversations IA, déploiement       |
+| **Tableau de bord web**  | Next.js 16             | Interface d'administration pour la gestion des Works et du contenu             |
+| **CLI**                  | Commander.js + esbuild | Outil en ligne de commande autonome pour les opérations sur les Works          |
 | **CLI interne**          | nest-commander         | Outillage interne pour les tâches de maintenance                               |
 | **@packages/agent**      | LangChain, TypeORM     | Agents IA, génération de données, base de données, opérations git, déploiement |
 | **@packages/monitoring** | Sentry, PostHog        | Suivi des erreurs et analyses produit                                          |

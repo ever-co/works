@@ -3180,7 +3180,7 @@
                 "subtitle": "프로필 정보 및 아바타 업데이트",
                 "budgetAlerts": {
                     "title": "Budget alert emails",
-                    "description": "Receive an email when a directory's monthly spend crosses 75%, 90%, 100%, or goes into overage. The in-app notification always fires regardless of this setting.",
+                    "description": "워크의 월간 지출이 75%, 90%, 100%를 넘거나 초과 사용에 들어가면 이메일을 받습니다. 앱 내 알림은 이 설정과 관계없이 항상 전송됩니다.",
                     "toggleLabel": "Email me budget alerts"
                 },
                 "fields": {
@@ -4781,13 +4781,13 @@
         },
         "adminUsage": {
             "title": "Platform usage",
-            "description": "Cross-user, cross-directory spend for the current period. Self-hosted operators only.",
+            "description": "현재 기간의 전체 사용자 및 전체 워크 지출입니다. 자체 호스팅 운영자 전용입니다.",
             "periodLabel": "{period}",
             "totalSpend": "Total spend: {amount}",
             "empty": "No usage recorded this period.",
             "columnUser": "User",
             "columnEmail": "Email",
-            "columnWork": "Directory",
+            "columnWork": "워크",
             "columnUnits": "Units",
             "columnCost": "Cost",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -5396,7 +5396,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "이 워크에서 일어나는 모든 일",
                 "noActivity": "아직 활동 없음",
                 "created": "워크 생성",
                 "workCreated": "워크가 성공적으로 생성되었습니다",
@@ -6225,7 +6225,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Usage",
-                    "description": "Set monthly spend caps for this directory. Alerts fire at 75%, 90%, 100%; at 100% new plugin calls are blocked unless overage is allowed.",
+                    "description": "이 워크의 월간 지출 한도를 설정하세요. 알림은 75%, 90%, 100%에서 발송되며, 100%에서는 초과 사용이 허용되지 않는 한 새 플러그인 호출이 차단됩니다.",
                     "periodLabel": "{period} · spent {spent}",
                     "globalCap": {
                         "heading": "Global cap",
@@ -6254,7 +6254,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "e.g. openai",
                         "pluginSelectPlaceholder": "Select a plugin…",
-                        "noEligiblePlugins": "Enable an AI, search, screenshot or content-extractor plugin for this directory to set a per-plugin cap.",
+                        "noEligiblePlugins": "플러그인별 한도를 설정하려면 이 워크에서 AI, 검색, 스크린샷 또는 콘텐츠 추출 플러그인을 활성화하세요.",
                         "allPluginsCapped": "All eligible plugins already have a cap.",
                         "noMatchingPlugins": "No plugins match this search.",
                         "capLabel": "Monthly cap ({currency})",
@@ -6857,7 +6857,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",

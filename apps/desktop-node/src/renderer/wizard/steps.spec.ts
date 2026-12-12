@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CLOUD_API_URL, LOCAL_DESKTOP_API_URL, type NodeResourceLimits } from '../../shared/ipc-contract';
+import {
+	CLOUD_API_URL,
+	LOCAL_DESKTOP_API_URL,
+	apiHostOptions,
+	type NodeResourceLimits
+} from '../../shared/ipc-contract';
 import {
 	WIZARD_STEPS,
 	canAdvance,
@@ -50,6 +55,19 @@ describe('resolveApiUrl / hostSelectionValid', () => {
 		expect(resolveApiUrl(progress({ host: 'local-desktop' }))).toBe(LOCAL_DESKTOP_API_URL);
 		expect(resolveApiUrl(progress({ host: 'cloud' }))).toBe(CLOUD_API_URL);
 		expect(hostSelectionValid(progress({ host: 'cloud' }))).toBe(true);
+	});
+
+	it('falls back to the desktop default port on its loopback address until the main process sends its list', () => {
+		expect(LOCAL_DESKTOP_API_URL).toBe('http://127.0.0.1:3100');
+	});
+
+	it("shows the local desktop's own API URL from the list the main process sent", () => {
+		const hosts = apiHostOptions('http://127.0.0.1:3104');
+		expect(resolveApiUrl(progress({ host: 'local-desktop' }), hosts)).toBe('http://127.0.0.1:3104');
+		expect(resolveApiUrl(progress({ host: 'cloud' }), hosts)).toBe(CLOUD_API_URL);
+		expect(resolveApiUrl(progress({ host: 'self-hosted', customApiUrl: 'https://works.acme.dev' }), hosts)).toBe(
+			'https://works.acme.dev'
+		);
 	});
 
 	it('requires a URL for the self-hosted choice and canonicalizes it', () => {

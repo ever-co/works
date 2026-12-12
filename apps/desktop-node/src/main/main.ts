@@ -1,4 +1,5 @@
 import { BrowserWindow, app, ipcMain, shell } from 'electron';
+import { readFileSync, statSync, watchFile } from 'node:fs';
 import * as fsp from 'node:fs/promises';
 import * as path from 'node:path';
 import {
@@ -28,6 +29,7 @@ import {
 	type NodeRuntime
 } from 'ever-works-node';
 import type {
+	ApiHostChoice,
 	AuthenticateOutcome,
 	AuthenticateRequest,
 	ConnectionStatusView,
@@ -37,7 +39,7 @@ import type {
 	NodeIdentityView,
 	WorkerStatusView
 } from '../shared/ipc-contract';
-import { API_HOST_OPTIONS, DEFAULT_DESKTOP_CONSENTS, IDLE_WORKER_STATUS, IpcChannels } from '../shared/ipc-contract';
+import { DEFAULT_DESKTOP_CONSENTS, IDLE_WORKER_STATUS, IpcChannels, apiHostOptions } from '../shared/ipc-contract';
 import {
 	IDLE_STATUS,
 	authenticateRequestValid,
@@ -59,6 +61,19 @@ import {
 	runtimeConsentOptions,
 	saveDesktopConsents
 } from './consents';
+import {
+	NODE_API_HOST_FILE,
+	desktopEnvFilePaths,
+	loadApiHostChoice,
+	movedLocalDesktopApiUrl,
+	normalizeApiHostChoice,
+	resolveLocalDesktopApiUrl,
+	saveApiHostChoice,
+	type DesktopEnvIo
+} from './local-desktop';
+
+/** How often the main process checks Ever Works Desktop's env file for a moved API port. */
+const DESKTOP_ENV_POLL_MS = 5_000;
 
 /**
  * Ever Works Desktop Node — Electron main process.
@@ -98,6 +113,31 @@ function bootstrap(): void {
 	const configPath = path.join(userData, 'node-config.json');
 	// Fleet node link (FL-02 T-26): the consents live beside the enrolment.
 	const consentsPath = path.join(userData, DESKTOP_CONSENTS_FILE);
+	// The API host the node was enrolled against, so a node on the local desktop install follows its port.
+	const apiHostPath = path.join(userData, NODE_API_HOST_FILE);
+
+	// Ever Works Desktop keeps its env file in its own userData folder, beside this app's under the OS app-data
+	// folder. It writes the API URL there at each start, after moving a busy port (`apps/desktop` local ports).
+	const appDataDir = app.getPath('appData');
+	const desktopEnvIo: DesktopEnvIo = {
+		readFile: (file) => {
+			try {
+				return readFileSync(file, 'utf8');
+			} catch {
+				return undefined;
+			}
+		},
+		mtimeMs: (file) => {
+			try {
+				return statSync(file).mtimeMs;
+			} catch {
+				return undefined;
+			}
+		},
+		join: path.join
+	};
+	const localDesktopApiUrl = (): string => resolveLocalDesktopApiUrl(desktopEnvIo, appDataDir);
+	const currentApiHosts = () => apiHostOptions(localDesktopApiUrl());
 
 	// Buffered so the status window's log pane can back-fill on open; every
 	// entry is redacted by the core logger before it reaches any sink.
@@ -141,6 +181,9 @@ function bootstrap(): void {
 	// Read before the first connect (below); the defaults are how the app
 	// always ran — work on, live viewing and management off.
 	let consents: DesktopConsentsView = { ...DEFAULT_DESKTOP_CONSENTS };
+	// Which API host the stored enrollment points at; undefined for an install enrolled before this was recorded,
+	// whose stored API URL then never moves.
+	let apiHost: ApiHostChoice | undefined;
 
 	const publishStatus = (next: ConnectionStatusView): void => {
 		status = next;
@@ -151,10 +194,31 @@ function bootstrap(): void {
 	/** Re-emit the current status with a refreshed worker projection. */
 	const republish = (): void => publishStatus({ ...status, worker: workerStatus });
 
+	/**
+	 * A node enrolled against the local desktop install follows its API: when Ever Works Desktop moved it to another
+	 * port since the enrollment (or since the last connect), the stored API URL moves with it. The credential is the
+	 * same, since it is the same API and database on another port.
+	 */
+	const followLocalDesktop = (): void => {
+		if (!config) {
+			return;
+		}
+		const moved = movedLocalDesktopApiUrl(apiHost, config.apiUrl, localDesktopApiUrl());
+		if (!moved) {
+			return;
+		}
+		logger.info(`Ever Works Desktop moved its API: ${config.apiUrl} → ${moved}`);
+		config = { ...config, apiUrl: moved };
+		void saveConfig(fs, configPath, config, { platform: process.platform }).catch((error: unknown) => {
+			logger.warn(`Could not save the moved API URL: ${(error as Error).message}`);
+		});
+	};
+
 	const connect = (): void => {
 		if (!config || runtime) {
 			return;
 		}
+		followLocalDesktop();
 		const connectedConfig = config;
 		const created = createNodeRuntime(connectedConfig, io, {
 			// A desktop node exists to DO work; the ceilings the operator set
@@ -261,10 +325,12 @@ function bootstrap(): void {
 	 * fail fast on a typo instead of surfacing it several steps later.
 	 */
 	const authenticate = async (request: AuthenticateRequest): Promise<AuthenticateOutcome> => {
-		if (!authenticateRequestValid(request)) {
+		// One host table for the check and the call: the local desktop's URL as Ever Works Desktop wrote it now.
+		const hosts = currentApiHosts();
+		if (!authenticateRequestValid(request, hosts)) {
 			return { ok: false, error: 'Choose an API host and enter your email and password.' };
 		}
-		const apiUrl = resolveEnrollApiUrl(request);
+		const apiUrl = resolveEnrollApiUrl(request, hosts);
 		if (!apiUrl) {
 			return { ok: false, error: 'That API URL is not usable.' };
 		}
@@ -308,7 +374,8 @@ function bootstrap(): void {
 
 	const enroll = async (request: EnrollRequest): Promise<EnrollOutcome> => {
 		// The renderer is not a trust boundary: re-validate here.
-		if (!enrollRequestValid(request)) {
+		const hosts = currentApiHosts();
+		if (!enrollRequestValid(request, hosts)) {
 			return {
 				ok: false,
 				error:
@@ -317,7 +384,7 @@ function bootstrap(): void {
 						: 'Choose an API host and paste a complete enrollment token.'
 			};
 		}
-		const apiUrl = resolveEnrollApiUrl(request);
+		const apiUrl = resolveEnrollApiUrl(request, hosts);
 		if (!apiUrl) {
 			return { ok: false, error: 'That API URL is not usable.' };
 		}
@@ -346,6 +413,19 @@ function bootstrap(): void {
 			await saveConfig(fs, configPath, enrolled, { platform: process.platform });
 			config = enrolled;
 			pausedByOperator = false;
+			// Recorded so a node on the local desktop install follows the desktop's port later. Tied to the node id, so
+			// a record a failed save leaves behind never applies to another enrollment.
+			apiHost = normalizeApiHostChoice(request.host);
+			if (apiHost) {
+				await saveApiHostChoice(
+					fs,
+					apiHostPath,
+					{ host: apiHost, nodeId: enrolled.nodeId },
+					{ platform: process.platform }
+				).catch((error: unknown) =>
+					logger.warn(`Could not save the API host choice: ${(error as Error).message}`)
+				);
+			}
 			// Fleet node link (FL-02 T-26): what the wizard chose, before the first connect.
 			if (request.consents) {
 				consents = normalizeDesktopConsents(request.consents);
@@ -373,10 +453,12 @@ function bootstrap(): void {
 	const unenroll = async (): Promise<void> => {
 		await disconnect();
 		config = null;
+		apiHost = undefined;
 		pausedByOperator = false;
 		workerStatus = { ...IDLE_WORKER_STATUS };
 		try {
 			await fsp.rm(configPath, { force: true });
+			await fsp.rm(apiHostPath, { force: true });
 		} catch (error) {
 			logger.warn(`Could not remove the local config: ${(error as Error).message}`);
 		}
@@ -388,7 +470,7 @@ function bootstrap(): void {
 	// IPC surface (the wizard/status renderer talks to this via the preload)
 	// -----------------------------------------------------------------------
 
-	ipcMain.handle(IpcChannels.listApiHosts, () => API_HOST_OPTIONS);
+	ipcMain.handle(IpcChannels.listApiHosts, () => currentApiHosts());
 	ipcMain.handle(IpcChannels.detectCapabilities, async () => {
 		// Unfiltered: the wizard needs the full detected set to render the
 		// capability CHOICES, and the operator's opt-in is applied later.
@@ -488,9 +570,12 @@ function bootstrap(): void {
 	// -----------------------------------------------------------------------
 
 	void Promise.all([loadConfig(fs, configPath), loadDesktopConsents(fs, consentsPath)])
-		.then(([stored, storedConsents]) => {
+		.then(async ([stored, storedConsents]) => {
+			// Read before `config` is set: a connect from the tray in between would otherwise run without it.
+			const storedApiHost = stored ? await loadApiHostChoice(fs, apiHostPath, stored.nodeId) : undefined;
 			consents = storedConsents;
 			tray.updateConsents?.(consents);
+			apiHost = storedApiHost;
 			config = stored;
 			if (stored) {
 				logger.info(`Resuming node ${stored.nodeId} → ${stored.apiUrl}`);
@@ -502,4 +587,39 @@ function bootstrap(): void {
 		.catch((error: unknown) => {
 			logger.error(`Could not read the stored config: ${(error as Error).message}`);
 		});
+
+	// -----------------------------------------------------------------------
+	// Ever Works Desktop may start after this app (both start at login) and
+	// move its API off a busy port: a connected node on the local desktop
+	// install reconnects to the new URL instead of heartbeating a dead port
+	// until the next launch. Stat polling, so a file that does not exist yet
+	// is watched too.
+	// -----------------------------------------------------------------------
+
+	let reconnecting = false;
+	const onDesktopEnvChange = (): void => {
+		if (reconnecting || !runtime || !config) {
+			return;
+		}
+		if (!movedLocalDesktopApiUrl(apiHost, config.apiUrl, localDesktopApiUrl())) {
+			return;
+		}
+		reconnecting = true;
+		// `connect()` moves the stored URL (`followLocalDesktop`) before it starts the runtime.
+		void disconnect()
+			.then(() => connect())
+			.catch((error: unknown) => {
+				logger.error(
+					`Could not reconnect to the moved desktop API: ${logger.redact(
+						error instanceof Error ? error.message : String(error)
+					)}`
+				);
+			})
+			.finally(() => {
+				reconnecting = false;
+			});
+	};
+	for (const file of desktopEnvFilePaths(desktopEnvIo, appDataDir)) {
+		watchFile(file, { interval: DESKTOP_ENV_POLL_MS, persistent: false }, onDesktopEnvChange);
+	}
 }

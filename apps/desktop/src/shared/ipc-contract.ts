@@ -139,6 +139,8 @@ export interface ServiceStatus {
 	restarts: number;
 	lastExitCode?: number | null;
 	healthy: boolean;
+	/** Where the service answers (`http://127.0.0.1:<port>`); its port is picked at each start. */
+	url?: string;
 }
 
 export interface LogEntry {

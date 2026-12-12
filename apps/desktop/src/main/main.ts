@@ -12,7 +12,19 @@ import type {
 } from '../shared/ipc-contract';
 import { IpcChannels } from '../shared/ipc-contract';
 import { JOB_RUNTIMES } from '../shared/runtimes';
-import { API_HEALTH_URL, WEB_APP_URL, waitForHealthy } from '../services/health';
+import { waitForHealthy } from '../services/health';
+import type { LocalPorts } from '../services/local-ports';
+import {
+	apiHealthUrl,
+	apiUrl,
+	configuredLocalPorts,
+	ephemeralLoopbackPort,
+	localOrigins,
+	localStackEnvEntries,
+	pickLocalPorts,
+	probeLoopbackPort,
+	webAppUrl
+} from '../services/local-ports';
 import { ProcessManager } from '../services/process-manager';
 import type { CommandRunner } from '../services/prereq-check';
 import { checkPrerequisites } from '../services/prereq-check';
@@ -193,31 +205,53 @@ function bootstrap(): void {
 		});
 	};
 
-	// The wizard writes the generated secrets; an env file from an older version (or written by hand) may lack them,
-	// and both services refuse to start without them. Add and persist the missing ones, never replace present ones,
-	// and leave the rest of the operator's file as written.
-	const withPersistedSecrets = (entries: Record<string, string>): Record<string, string> => {
-		const missing = missingSecretEntries(entries);
-		if (Object.keys(missing).length === 0) {
+	// Set the given entries in the env file, leaving the rest of the operator's file as written. Only a value that
+	// differs is written, so an unchanged start never touches the file.
+	const persistEnvEntries = (
+		entries: Record<string, string>,
+		updates: Record<string, string>
+	): Record<string, string> => {
+		const changed = Object.fromEntries(Object.entries(updates).filter(([key, value]) => entries[key] !== value));
+		if (Object.keys(changed).length === 0) {
 			return entries;
 		}
 		const content = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
 		fs.mkdirSync(path.dirname(envFilePath), { recursive: true });
-		writeOwnerOnly(envFilePath, setEnvFileEntries(content, missing));
-		return { ...entries, ...missing };
+		writeOwnerOnly(envFilePath, setEnvFileEntries(content, changed));
+		return { ...entries, ...changed };
 	};
 
-	const ensureServices = (): boolean => {
-		if (manager.all().length > 0) {
-			return true;
-		}
-		const env = withPersistedSecrets(envEntries());
-		const api = resolveServiceLaunch('api', layout, layoutIo, { nodeExecPath: process.execPath });
-		const web = resolveServiceLaunch('web', layout, layoutIo, { nodeExecPath: process.execPath });
-		if (!api || !web) {
+	// The ports of the local stack: the env file's until a start checks them, then the ones that start picked.
+	let localPorts: LocalPorts = configuredLocalPorts(envEntries());
+
+	const createServices = async (): Promise<boolean> => {
+		// Nothing to check ports for when this install cannot run the services at all.
+		if (!resolveServiceLaunch('api', layout, layoutIo, { nodeExecPath: process.execPath, ports: localPorts })) {
 			console.error(
 				'[ever-works-desktop] Cannot start the local stack: no runtime payload and no monorepo checkout.'
 			);
+			return false;
+		}
+		// The wizard writes the generated secrets; an env file from an older version (or written by hand) may lack
+		// them, and both services refuse to start without them. Add the missing ones, never replace present ones.
+		let env = envEntries();
+		env = persistEnvEntries(env, missingSecretEntries(env));
+
+		// A configured port somebody else holds (a developer's own dev server on 3000) moves to the next free one,
+		// and every consumer gets the result: the env file, both processes, the window URL and its allow-list.
+		const configured = configuredLocalPorts(env);
+		const picked = await pickLocalPorts(configured, {
+			probe: (port) => probeLoopbackPort(port),
+			ephemeralPort: ephemeralLoopbackPort
+		});
+		localPorts = picked.ports;
+		env = persistEnvEntries(env, localStackEnvEntries(localPorts, env));
+		refreshAllowedOrigins();
+
+		const launchOptions = { nodeExecPath: process.execPath, ports: localPorts };
+		const api = resolveServiceLaunch('api', layout, layoutIo, launchOptions);
+		const web = resolveServiceLaunch('web', layout, layoutIo, launchOptions);
+		if (!api || !web) {
 			return false;
 		}
 		manager.create({
@@ -228,6 +262,7 @@ function bootstrap(): void {
 			// The embedded API reports its anonymous usage statistics as a desktop
 			// installation (the operator's own env file can still say otherwise).
 			env: { EVER_INSTALL_SOURCE: 'desktop', ...env, ...api.env },
+			url: apiUrl(localPorts),
 			shell: api.shell,
 			readyPattern: /Nest application successfully started|listening/i
 		});
@@ -237,6 +272,7 @@ function bootstrap(): void {
 			args: web.args,
 			cwd: web.cwd,
 			env: { ...env, ...web.env },
+			url: webAppUrl(localPorts),
 			shell: web.shell,
 			readyPattern: /ready|started server|compiled/i
 		});
@@ -248,23 +284,50 @@ function bootstrap(): void {
 				mainWindow?.webContents.send(IpcChannels.logEvent, entry);
 			});
 		}
+		for (const move of picked.moved) {
+			const line = `port ${move.from} is in use on this machine; listening on ${move.to} instead`;
+			console.warn(`[ever-works-desktop] ${move.service}: ${line}`);
+			manager.get(move.service)?.logSystem(line);
+		}
 		return true;
 	};
 
-	const startServices = (): void => {
+	// Services that run keep their ports. Once all are stopped (or failed), the next start checks the ports again
+	// and replaces them: somebody may hold a port now, or have let go of the configured one. One creation at a
+	// time: a second start while the ports are being checked waits for the first.
+	let creating: Promise<boolean> | undefined;
+	const ensureServices = (): Promise<boolean> => {
+		const idle = (state: string): boolean => state === 'stopped' || state === 'failed';
+		if (manager.statuses().some((status) => !idle(status.state))) {
+			return Promise.resolve(true);
+		}
+		creating ??= createServices().finally(() => {
+			creating = undefined;
+		});
+		return creating;
+	};
+
+	const startServices = async (): Promise<void> => {
 		if (config.mode === 'remote-client') {
 			// Client mode supervises nothing — the platform runs elsewhere.
 			return;
 		}
-		if (!ensureServices()) {
+		let ready: boolean;
+		try {
+			ready = await ensureServices();
+		} catch (error) {
+			console.error(`[ever-works-desktop] Cannot start the local stack: ${(error as Error).message}`);
+			return;
+		}
+		if (!ready) {
 			return;
 		}
 		manager.startAll();
 		// Flip per-service health flags as the local endpoints come up.
-		void waitForHealthy(API_HEALTH_URL, { fetchFn: (url) => fetch(url) }).then((healthy) => {
+		void waitForHealthy(apiHealthUrl(localPorts), { fetchFn: (url) => fetch(url) }).then((healthy) => {
 			manager.get('api')?.setHealthy(healthy);
 		});
-		void waitForHealthy(WEB_APP_URL, { fetchFn: (url) => fetch(url) }).then((healthy) => {
+		void waitForHealthy(webAppUrl(localPorts), { fetchFn: (url) => fetch(url) }).then((healthy) => {
 			manager.get('web')?.setHealthy(healthy);
 		});
 	};
@@ -275,22 +338,19 @@ function bootstrap(): void {
 
 	/** The URL the main window shows once setup is done. */
 	const appUrl = (): string =>
-		config.mode === 'remote-client' && config.remote ? config.remote.webUrl : WEB_APP_URL;
+		config.mode === 'remote-client' && config.remote ? config.remote.webUrl : webAppUrl(localPorts);
 
 	// Keep navigation inside the app: the local wizard bundle plus whichever
 	// instance this install targets — the two local service origins in
-	// local-stack mode, or the remote instance's origins in client mode.
-	// Everything else opens in the OS browser.
+	// local-stack mode (on the ports the last start picked), or the remote
+	// instance's origins in client mode. Everything else opens in the OS browser.
 	let allowedOrigins = new Set<string>();
 
-	const refreshAllowedOrigins = (): void => {
+	function refreshAllowedOrigins(): void {
 		allowedOrigins = new Set(
-			allowedOriginsFor(config.mode === 'remote-client' ? config.remote : undefined, [
-				WEB_APP_URL,
-				'http://localhost:3100'
-			])
+			allowedOriginsFor(config.mode === 'remote-client' ? config.remote : undefined, localOrigins(localPorts))
 		);
-	};
+	}
 
 	refreshAllowedOrigins();
 
@@ -413,7 +473,7 @@ function bootstrap(): void {
 			window.show();
 			window.focus();
 		},
-		onStartServices: () => startServices(),
+		onStartServices: () => void startServices(),
 		onStopServices: () => void stopServices(),
 		onQuit: () => {
 			quitting = true;

@@ -342,7 +342,7 @@ export class CloudflareWorkersPlugin implements IPlugin, IDeploymentPlugin {
 				'',
 				'## Why use it?',
 				'',
-				'- **Close to free hosting** — requests for static assets are not billed on Workers, so an idle directory costs next to nothing',
+				'- **Close to free hosting** — requests for static assets are not billed on Workers, so an idle site costs next to nothing',
 				'- **Global edge network** — pages are served from Cloudflare locations worldwide',
 				'- **Automatic HTTPS and DNS** — the custom domain gets its record and certificate without manual DNS work',
 				'',

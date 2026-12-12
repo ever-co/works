@@ -619,7 +619,7 @@ export class NotificationService {
         const scopeLabel =
             args.scope === 'plugin' && args.pluginId
                 ? `plugin '${this.sanitizeLabel(args.pluginId)}'`
-                : 'this directory';
+                : 'this Work';
         const titleByThreshold: Record<typeof args.threshold, string> = {
             '75': 'Budget at 75%',
             '90': 'Budget at 90%',

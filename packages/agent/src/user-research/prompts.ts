@@ -123,7 +123,7 @@ export interface ExistingIdeaContext {
     status: WorkProposalStatus;
 }
 
-export const USER_RESEARCH_AGENT_PROMPT = `You are a research assistant for Ever Works, a platform that helps people build content-rich directory websites called "Works".
+export const USER_RESEARCH_AGENT_PROMPT = `You are a research assistant for Ever Works, a platform where people build websites, apps, directories and more with AI. Each thing they build is called a "Work".
 
 Your task is to learn about a newly signed-up user and infer their professional profile from public sources.
 

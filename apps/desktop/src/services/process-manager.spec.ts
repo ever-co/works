@@ -234,24 +234,26 @@ describe('resolveServiceCommand', () => {
 			args: ['dist/main.js'],
 			cwd: '/repo/apps/api'
 		});
+		// The package's own script, not turbo: turbo's strict env mode would drop the env file and the picked PORT.
 		expect(resolveServiceCommand('api', '/repo', () => false, join)).toEqual({
 			command: 'pnpm',
-			args: ['dev:api'],
+			args: ['--filter', 'ever-works-api', 'run', 'dev'],
 			cwd: '/repo'
 		});
 	});
 
-	it('prefers next start when a web build exists, else the dev script', () => {
+	it('prefers next start when a web build exists, else the dev script, both on the loopback address', () => {
+		// `next start` / `next dev` take the port from PORT but the listen address only from --hostname.
 		expect(resolveServiceCommand('web', '/repo', (path) => path === '/repo/apps/web/.next/BUILD_ID', join)).toEqual(
 			{
 				command: 'pnpm',
-				args: ['--filter', 'ever-works-web', 'start'],
+				args: ['--filter', 'ever-works-web', 'run', 'start', '--hostname', 'localhost'],
 				cwd: '/repo'
 			}
 		);
 		expect(resolveServiceCommand('web', '/repo', () => false, join)).toEqual({
 			command: 'pnpm',
-			args: ['dev:web'],
+			args: ['--filter', 'ever-works-web', 'run', 'dev', '--hostname', 'localhost'],
 			cwd: '/repo'
 		});
 	});
@@ -285,5 +287,34 @@ describe('ProcessManager', () => {
 		apiChild?.exit(0);
 		await stopAllPromise;
 		expect(manager.statuses().every((status) => status.state === 'stopped')).toBe(true);
+	});
+
+	it('replaces a service in place (a new start with new ports), keeping the stop order', async () => {
+		const scheduler = new FakeScheduler();
+		const manager = new ProcessManager({ spawnFn: () => new FakeChild(), scheduler });
+		manager.create({ id: 'api', command: 'node', args: ['api'], cwd: '/', url: 'http://127.0.0.1:3100' });
+		manager.create({ id: 'web', command: 'node', args: ['web'], cwd: '/', url: 'http://127.0.0.1:3000' });
+		manager.create({ id: 'api', command: 'node', args: ['api'], cwd: '/', url: 'http://127.0.0.1:3101' });
+		expect(manager.all().map((service) => service.id)).toEqual(['api', 'web']);
+		expect(manager.statuses().map((status) => status.url)).toEqual([
+			'http://127.0.0.1:3101',
+			'http://127.0.0.1:3000'
+		]);
+	});
+});
+
+describe('ManagedService status and supervisor notes', () => {
+	it('reports where the service answers only when it was told', () => {
+		expect('url' in createHarness().service.status()).toBe(false);
+		expect(createHarness({ url: 'http://127.0.0.1:3001' }).service.status().url).toBe('http://127.0.0.1:3001');
+	});
+
+	it('adds a system line to the log and its listeners', () => {
+		const { service } = createHarness();
+		const seen: string[] = [];
+		service.onLog((entry) => seen.push(`${entry.stream}: ${entry.line}`));
+		service.logSystem('port 3000 is in use on this machine; listening on 3001 instead');
+		expect(seen).toEqual(['system: port 3000 is in use on this machine; listening on 3001 instead']);
+		expect(service.logs.toArray()).toHaveLength(1);
 	});
 });
