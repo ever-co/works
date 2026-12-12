@@ -1,3 +1,5 @@
+'use client';
+
 import { useRouter } from '@/i18n/navigation';
 import { updateWork } from '@/app/actions/dashboard';
 import { Work, UpdateWorkDto } from '@/lib/api';
