@@ -4943,7 +4943,7 @@
             },
             "members": {
                 "title": "Teamleden",
-                "subtitle": "Beheer wie toegang heeft tot deze map en hun machtigingen.",
+                "subtitle": "Beheer wie toegang heeft tot dit werk en hun machtigingen.",
                 "inviteMember": "Lid uitnodigen",
                 "noMembers": "Nog geen teamleden. Nodig iemand uit om samen te werken.",
                 "roles": {
@@ -4955,13 +4955,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Volledige controle inclusief verwijdering en lidbeheer.",
-                    "manager": "Kan de map bewerken en leden beheren, maar niet verwijderen.",
-                    "editor": "Kan inhoud van de map bewerken en generaties uitvoeren.",
-                    "viewer": "Alleen-lezen toegang om de map te bekijken."
+                    "manager": "Kan het werk bewerken en leden beheren, maar niet verwijderen.",
+                    "editor": "Kan inhoud van het werk bewerken en generaties uitvoeren.",
+                    "viewer": "Alleen-lezen toegang om het werk te bekijken."
                 },
                 "invite": {
                     "title": "Teamlid uitnodigen",
-                    "description": "Voeg een nieuw lid toe om aan deze map samen te werken.",
+                    "description": "Voeg een nieuw lid toe om aan dit werk samen te werken.",
                     "emailLabel": "E-mailadres",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Rol",
@@ -4983,7 +4983,7 @@
                 },
                 "confirmRemove": {
                     "title": "Lid verwijderen",
-                    "description": "Weet u zeker dat u {username} uit deze map wilt verwijderen? Ze verliezen alle toegang.",
+                    "description": "Weet u zeker dat u {username} uit dit werk wilt verwijderen? Ze verliezen alle toegang.",
                     "confirm": "Verwijderen",
                     "cancel": "Annuleren"
                 },
@@ -4998,7 +4998,7 @@
                 "page": {
                     "title": "Geplande updates",
                     "subtitle": "Automatiseer bijwerkingen voor {name} met een specifieke frequentie en foutbehandeling.",
-                    "fallbackName": "deze map",
+                    "fallbackName": "dit werk",
                     "loadFailed": "Kon planninginstellingen niet laden.",
                     "providerCategories": {
                         "pipeline": "Pipeline",
@@ -5099,7 +5099,7 @@
                     },
                     "empty": {
                         "title": "Voer eerst een handmatige generatie uit",
-                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw map gegevens heeft, kunnen we het vers houden voor u.",
+                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw werk gegevens heeft, kunnen we het vers houden voor u.",
                         "refresh": "Status vernieuwen"
                     },
                     "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat u planningen inschakelt."
@@ -5117,7 +5117,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generatie nog niet gestart",
-                    "description": "Start met genereren van items voor uw map om deze met inhoud te vullen.",
+                    "description": "Start met genereren van items voor uw werk om het met inhoud te vullen.",
                     "action": "Work starten"
                 },
                 "generating": {
@@ -5131,7 +5131,7 @@
                 },
                 "generated": {
                     "title": "Generatie voltooid",
-                    "description": "Uw map is succesvol gevuld met items.",
+                    "description": "Uw werk is succesvol gevuld met items.",
                     "withWarnings": "Voltooid met waarschuwingen:",
                     "viewItems": "Items bekijken",
                     "regenerate": "Opnieuw genereren"
@@ -5175,7 +5175,7 @@
             },
             "comparisons": {
                 "title": "Vergelijkingen",
-                "subtitle": "A vs B vergelijkings pagina's tussen map-items",
+                "subtitle": "A vs B vergelijkings pagina's tussen items in dit werk",
                 "vs": "vs",
                 "winner": "Winnaar: {name}",
                 "tie": "Gelijkspel",
@@ -5332,7 +5332,7 @@
                 }
             },
             "info": {
-                "title": "Mapinformatie",
+                "title": "Werkinformatie",
                 "yourRole": "Uw rol",
                 "role": {
                     "owner": "Eigenaar",
@@ -5398,8 +5398,8 @@
                 "title": "Activity Feed",
                 "subtitle": "Everything that's happening on this directory",
                 "noActivity": "Nog geen activiteit",
-                "created": "Map aangemaakt",
-                "workCreated": "Map is succesvol aangemaakt",
+                "created": "Werk aangemaakt",
+                "workCreated": "Werk is succesvol aangemaakt",
                 "justNow": "Zojuist",
                 "empty": {
                     "title": "No activity yet",
@@ -5518,7 +5518,7 @@
                     "screenshotFailed": "Kon screenshot niet vastleggen",
                     "screenshotError": "Er is een fout opgetreden bij het vastleggen van de screenshot",
                     "featured": "Uitgelicht item",
-                    "featuredHelp": "Markeer dit item als uitgelicht in de werk",
+                    "featuredHelp": "Markeer dit item als uitgelicht in dit werk",
                     "markdown": "Content (Markdown, optional)",
                     "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
                     "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
@@ -5753,7 +5753,7 @@
                     "navigationLabel": "Worker-tabbladen"
                 },
                 "regenerationWarning": "Waarschuwing hergeneratie",
-                "regenerationWarningDescription": "Deze map is al gegenereerd. Het starten van een nieuwe generatie zal bestaande items vervangen.",
+                "regenerationWarningDescription": "Dit werk is al gegenereerd. Het starten van een nieuwe generatie zal bestaande items vervangen.",
                 "requiredInfo": "Vereiste informatie",
                 "updateConfiguration": "Configuratie bijwerken",
                 "promptRequired": "Prompt is vereist",
@@ -5763,7 +5763,7 @@
                 "loadingFormSchema": "Laden formulierconfiguratie...",
                 "failedToLoadFormSchema": "Kon formulierconfiguratie niet laden",
                 "selectOption": "Selecteer een optie",
-                "workName": "Mapnaam",
+                "workName": "Werk-naam",
                 "generationPrompt": "Worker-prompt",
                 "modelOverride": "AI-model overschrijven",
                 "modelOverridePlaceholder": "bijv. openai/gpt-6.1-sol of openrouter/openai/gpt-6.1-sol",
@@ -5772,14 +5772,14 @@
                 "websiteTemplateHelperText": "Kies de Work-template die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
                 "websiteTemplateLockedHelperText": "De template‑selectie is vergrendeld na de eerste website‑generatie.",
                 "recommended": "Aanbevolen",
-                "promptPlaceholder": "Beschrijf welke items voor deze map moeten worden gegenereerd...",
+                "promptPlaceholder": "Beschrijf welke items voor dit werk moeten worden gegenereerd...",
                 "promptHelperText": "Wees specifiek over het type content dat je wilt genereren",
                 "repositoryDescription": "Repository-beschrijving",
                 "repositoryPlaceholder": "Korte beschrijving van de repository (optioneel)",
                 "startGeneration": "Work starten",
                 "regenerateItems": "Items opnieuw genereren",
                 "updateItems": "Generatie uitvoeren",
-                "recreateWork": "Map opnieuw aanmaken",
+                "recreateWork": "Werk opnieuw aanmaken",
                 "showAdvancedOptions": "Geavanceerde opties tonen",
                 "hideAdvancedOptions": "Geavanceerde opties verbergen",
                 "cancel": "Annuleren",
@@ -5817,7 +5817,7 @@
                 "websiteRepositoryCreationMethod": "Aanmaakmethode Work-repository",
                 "methodDuplicate": "Dupliceren",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "Voer mapnaam in",
+                "workNamePlaceholder": "Voer werk-naam in",
                 "methodCreateFromTemplate": "Aanmaken vanuit sjabloon",
                 "aiProcessingConfiguration": "AI-verwerkingsconfiguratie",
                 "maxSearchQueries": "Max zoekopdrachten",
@@ -5828,7 +5828,7 @@
                 "aiFirstGenerationDescription": "Schakel AI-generatie van initiële items in vóór webzoekopdracht.",
                 "contentFiltering": "Contentfiltering",
                 "contentFilteringDescription": "Schakel contentkwaliteitsfiltering in",
-                "recreateConfirmTitle": "Mapgegevens opnieuw aanmaken?",
+                "recreateConfirmTitle": "Werkgegevens opnieuw aanmaken?",
                 "recreateConfirmDescription": "Opnieuw aanmaken verwijdert bestaande items en genereert ze vanaf nul. Deze actie kan niet ongedaan worden gemaakt.",
                 "confirmRecreate": "Ja, opnieuw aanmaken",
                 "recreateInlineTitle": "Opnieuw aanmaken verwijdert bestaande items",
@@ -5872,7 +5872,7 @@
                 "aiProviderDescription": "AI-modelprovider voor contentgeneratie en -extractie",
                 "contentExtractorProvider": "Content Extractor",
                 "contentExtractorProviderDescription": "Provider voor het extraheren van content uit webpagina's",
-                "useWorkDefault": "Gebruik map-standaard",
+                "useWorkDefault": "Gebruik werk-standaard",
                 "default": "Standaard",
                 "notConfigured": "Niet geconfigureerd",
                 "notConfiguredTooltip": "Deze provider vereist configuratie. Ga naar Instellingen → Plugins om in te stellen.",
@@ -6326,7 +6326,7 @@
                     "saveFailed": "Opslaan mislukt. Probeer het opnieuw."
                 },
                 "generalTitle": "Algemene instellingen",
-                "workName": "Mapnaam",
+                "workName": "Werk-naam",
                 "description": "Beschrijving",
                 "organizationRepository": "Organisatie-repository",
                 "organizationHelp": "Maak repositories onder een organisatie in plaats van je persoonlijke account",
@@ -6338,13 +6338,13 @@
                 "customHeaderPlaceholder": "Voeg aangepaste inhoud toe aan de README-kop",
                 "overwriteDefaultHeader": "Standaardkop overschrijven",
                 "customFooter": "Aangepaste voettekst",
-                "cantDeleteWhileGenerating": "Kan de map niet verwijderen terwijl items worden gegenereerd.",
+                "cantDeleteWhileGenerating": "Kan het werk niet verwijderen terwijl items worden gegenereerd.",
                 "customFooterPlaceholder": "Voeg aangepaste inhoud toe aan de README-voettekst",
                 "overwriteDefaultFooter": "Standaardvoettekst overschrijven",
                 "dangerZone": "Gevarenzone",
                 "dangerTitle": "Gevarenzone",
-                "deleteWarning": "Eenmaal een map verwijderd, is er geen weg terug. Wees er zeker van.",
-                "dangerDescription": "Eenmaal een map verwijderd, is er geen weg terug. Wees er zeker van.",
+                "deleteWarning": "Eenmaal een werk verwijderd, is er geen weg terug. Wees er zeker van.",
+                "dangerDescription": "Eenmaal een werk verwijderd, is er geen weg terug. Wees er zeker van.",
                 "deleteOptions": "Selecteer wat te verwijderen:",
                 "deleteDataRepository": "Data-repository verwijderen",
                 "deleteDataRepositoryDescription": "Verwijder de JSON-data-repository van GitHub",
@@ -6353,14 +6353,14 @@
                 "deleteWebsiteRepository": "Work-repository verwijderen",
                 "deleteWebsiteRepositoryDescription": "Verwijder de gedeployde Work-repository",
                 "deleteConfirm": "Weet je het absoluut zeker?",
-                "deleteConfirmDetail": "Deze actie kan niet ongedaan worden gemaakt. De map en geselecteerde repositories worden permanent verwijderd.",
-                "confirmWorkName": "Typ mapnaam om te bevestigen",
+                "deleteConfirmDetail": "Deze actie kan niet ongedaan worden gemaakt. Het werk en geselecteerde repositories worden permanent verwijderd.",
+                "confirmWorkName": "Typ werk-naam om te bevestigen",
                 "confirmWorkNameDescription": "Typ \"{name}\" om verwijdering te bevestigen",
-                "deleteNameMismatch": "Mapnaam komt niet overeen",
-                "deleteButton": "Map verwijderen",
+                "deleteNameMismatch": "Werk-naam komt niet overeen",
+                "deleteButton": "Werk verwijderen",
                 "deleteConfirmButton": "Ja, verwijderen",
-                "deleteSuccess": "Map succesvol verwijderd",
-                "deleteFailed": "Kon map niet verwijderen",
+                "deleteSuccess": "Werk succesvol verwijderd",
+                "deleteFailed": "Kon werk niet verwijderen",
                 "yesDelete": "Ja, verwijderen",
                 "cancel": "Annuleren",
                 "saveChanges": "Wijzigingen opslaan",
@@ -6560,7 +6560,7 @@
                 },
                 "committer": {
                     "title": "Git-committer",
-                    "description": "Overschrijf de naam en e-mail van de committer voor git-commits in deze werk. Laat leeg om je gebruikersniveau-instellingen of accountstandaarden te gebruiken.",
+                    "description": "Overschrijf de naam en e-mail van de committer voor git-commits in dit werk. Laat leeg om je gebruikersniveau-instellingen of accountstandaarden te gebruiken.",
                     "nameLabel": "Committer-naam",
                     "emailLabel": "Committer-e-mail",
                     "save": "Committer opslaan",
@@ -6737,7 +6737,7 @@
                         "successMessage": "Uw website is succesvol uitgerold!",
                         "teamSelection": {
                             "title": "Team selecteren",
-                            "description": "Kies het team om deze werk naar uit te rollen.",
+                            "description": "Kies het team om dit werk naar uit te rollen.",
                             "label": "Team",
                             "placeholder": "Selecteer een team",
                             "confirmButton": "Uitrollen naar team",
@@ -8687,7 +8687,7 @@
                 "advancedSettings": "Geavanceerde instellingen",
                 "advancedSubtitle": "Organisatie, aangepaste headers en meer",
                 "organizationLabel": "Aanmaken onder organisatie",
-                "organizationHelp": "Maak deze werk aan onder een GitHub-organisatie in plaats van je persoonlijke account",
+                "organizationHelp": "Maak dit werk aan onder een GitHub-organisatie in plaats van je persoonlijke account",
                 "organizationNameLabel": "Organisatienaam",
                 "organizationNamePlaceholder": "mijn-organisatie",
                 "websiteTemplateHelperText": "Kies de Work-template die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
@@ -8774,7 +8774,7 @@
                 "advancedSubtitle": "Configureer organisatie- en repository-instellingen",
                 "attribution": {
                     "title": "Bronvermelding:",
-                    "text": "Deze werk verwijst naar {url} als bron"
+                    "text": "Dit werk verwijst naar {url} als bron"
                 },
                 "research": {
                     "title": "Import- en onderzoeksmodus",
@@ -9858,7 +9858,7 @@
             "enabled": "Ingeschakeld",
             "disabled": "Uitgeschakeld",
             "enable": "Inschakelen",
-            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in uw mappen.",
+            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in uw werken.",
             "disable": "Uitschakelen",
             "settings": "Instellingen",
             "saveSettings": "Instellingen opslaan",
@@ -9895,11 +9895,11 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Altijd ingeschakeld",
-            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al uw mappen",
+            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al uw werken",
             "cannotDisableSystem": "Systeemplug-ins kunnen niet worden uitgeschakeld",
             "disableFailed": "Kon plug-in niet uitschakelen",
-            "autoEnableForWorks": "Ook inschakelen voor alle mappen",
-            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw mappen. U kunt deze nog steeds per map uitschakelen.",
+            "autoEnableForWorks": "Ook inschakelen voor alle werken",
+            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw werken. U kunt deze nog steeds per werk uitschakelen.",
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
@@ -10248,19 +10248,19 @@
             }
         },
         "workPlugins": {
-            "title": "Mapplug-ins",
-            "subtitle": "Configureer plug-ins voor deze map",
+            "title": "Werkplug-ins",
+            "subtitle": "Configureer plug-ins voor dit werk",
             "active": "Actief",
             "enable": "Inschakelen",
             "disable": "Uitschakelen",
-            "enableForWork": "Inschakelen voor deze map",
-            "disableForWork": "Uitschakelen voor deze map",
+            "enableForWork": "Inschakelen voor dit werk",
+            "disableForWork": "Uitschakelen voor dit werk",
             "enableAtUserLevelFirst": "Schakel deze plug-in eerst in uw instellingen in",
             "disabledByUser": "Uitgeschakeld op gebruikersniveau",
             "systemAlwaysEnabled": "Systeemplug-in - altijd ingeschakeld",
             "showSettings": "Instellingen tonen",
             "hideSettings": "Instellingen verbergen",
-            "workSettingsInfo": "Configureer hier mappen-specifieke instellingen",
+            "workSettingsInfo": "Configureer hier werk-specifieke instellingen",
             "save": "Opslaan",
             "saved": "Opgeslagen",
             "showInstalledOnly": "Alleen geïnstalleerde tonen",
@@ -10268,7 +10268,7 @@
             "noPlugins": "Geen plug-ins beschikbaar",
             "showAllPlugins": "Alle plug-ins tonen",
             "capabilityProviders": "Capaciteitsproviders",
-            "capabilityProvidersDescription": "Selecteer welke plug-in elke capaciteit levert voor deze map",
+            "capabilityProvidersDescription": "Selecteer welke plug-in elke capaciteit levert voor dit werk",
             "noProvidersAvailable": "Geen providers beschikbaar",
             "categories": {
                 "git": "Git",
@@ -10286,12 +10286,12 @@
             "errors": {
                 "unableToSend": "Kan bericht niet verzenden."
             },
-            "settingsModalTitle": "Mapinstellingen",
-            "settingsModalDescription": "Overschrijf instellingen voor deze map. Ongestelde velden erven van uw gebruikersinstellingen.",
+            "settingsModalTitle": "Werkinstellingen",
+            "settingsModalDescription": "Overschrijf instellingen voor dit werk. Ongestelde velden erven van uw gebruikersinstellingen.",
             "inheritedFrom": "Geërfd: {value}",
             "inheritedSecret": "Geërfd: ••••••••",
             "resetToDefaults": "Herstellen naar standaardwaarden",
-            "resetConfirm": "Dit wist alle map-specifieke overschrijvingen. Instellingen vallen terug op uw gebruikersniveauwaarden.",
+            "resetConfirm": "Dit wist alle werk-specifieke overschrijvingen. Instellingen vallen terug op uw gebruikersniveauwaarden.",
             "resetSuccess": "Instellingen hersteld naar standaardwaarden",
             "cancel": "Annuleren",
             "clickToConfigure": "Klik om te configureren",
