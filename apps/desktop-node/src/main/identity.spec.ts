@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { HeartbeatState, NodeConfig, WorkerLoopState } from 'ever-works-node';
 import {
+	API_HOST_OPTIONS,
 	CLOUD_API_URL,
 	IDLE_WORKER_STATUS,
 	LOCAL_DESKTOP_API_URL,
@@ -170,12 +171,14 @@ describe('toStatusView', () => {
 
 describe('resolveEnrollApiUrl (main-side re-validation)', () => {
 	it('uses the preset URL for the local-desktop and cloud choices, ignoring any renderer-supplied override', () => {
-		expect(resolveEnrollApiUrl({ host: 'local-desktop', token: TOKEN })).toBe(LOCAL_DESKTOP_API_URL);
-		expect(resolveEnrollApiUrl({ host: 'cloud', token: TOKEN })).toBe(CLOUD_API_URL);
-		// A renderer cannot redirect a preset host at a machine of its choosing.
-		expect(resolveEnrollApiUrl({ host: 'cloud', apiUrl: 'https://evil.example', token: TOKEN })).toBe(
-			CLOUD_API_URL
+		expect(resolveEnrollApiUrl({ host: 'local-desktop', token: TOKEN }, API_HOST_OPTIONS)).toBe(
+			LOCAL_DESKTOP_API_URL
 		);
+		expect(resolveEnrollApiUrl({ host: 'cloud', token: TOKEN }, API_HOST_OPTIONS)).toBe(CLOUD_API_URL);
+		// A renderer cannot redirect a preset host at a machine of its choosing.
+		expect(
+			resolveEnrollApiUrl({ host: 'cloud', apiUrl: 'https://evil.example', token: TOKEN }, API_HOST_OPTIONS)
+		).toBe(CLOUD_API_URL);
 	});
 
 	it('enrolls the local-desktop choice against the URL Ever Works Desktop wrote, and nothing else moves', () => {
@@ -192,17 +195,24 @@ describe('resolveEnrollApiUrl (main-side re-validation)', () => {
 	});
 
 	it('canonicalizes a self-hosted URL and rejects malformed or non-http(s) ones', () => {
-		expect(resolveEnrollApiUrl({ host: 'self-hosted', apiUrl: 'https://works.acme.dev/', token: TOKEN })).toBe(
-			'https://works.acme.dev'
-		);
+		expect(
+			resolveEnrollApiUrl(
+				{ host: 'self-hosted', apiUrl: 'https://works.acme.dev/', token: TOKEN },
+				API_HOST_OPTIONS
+			)
+		).toBe('https://works.acme.dev');
 		for (const bad of ['', 'not a url', 'ftp://host', 'file:///etc/passwd']) {
-			expect(resolveEnrollApiUrl({ host: 'self-hosted', apiUrl: bad, token: TOKEN })).toBeNull();
+			expect(
+				resolveEnrollApiUrl({ host: 'self-hosted', apiUrl: bad, token: TOKEN }, API_HOST_OPTIONS)
+			).toBeNull();
 		}
-		expect(resolveEnrollApiUrl({ host: 'self-hosted', token: TOKEN })).toBeNull();
+		expect(resolveEnrollApiUrl({ host: 'self-hosted', token: TOKEN }, API_HOST_OPTIONS)).toBeNull();
 	});
 
 	it('rejects an unknown host choice', () => {
-		expect(resolveEnrollApiUrl({ host: 'somewhere-else' as EnrollRequest['host'], token: TOKEN })).toBeNull();
+		expect(
+			resolveEnrollApiUrl({ host: 'somewhere-else' as EnrollRequest['host'], token: TOKEN }, API_HOST_OPTIONS)
+		).toBeNull();
 	});
 });
 
@@ -232,21 +242,25 @@ describe('toWorkerStatusView', () => {
 
 describe('enrollRequestValid', () => {
 	it('accepts a complete token request and rejects a bad token or unusable host', () => {
-		expect(enrollRequestValid({ host: 'cloud', token: TOKEN })).toBe(true);
-		expect(enrollRequestValid({ host: 'cloud', token: 'short' })).toBe(false);
-		expect(enrollRequestValid({ host: 'self-hosted', token: TOKEN })).toBe(false);
-		expect(enrollRequestValid({ host: 'cloud' } as EnrollRequest)).toBe(false);
+		expect(enrollRequestValid({ host: 'cloud', token: TOKEN }, API_HOST_OPTIONS)).toBe(true);
+		expect(enrollRequestValid({ host: 'cloud', token: 'short' }, API_HOST_OPTIONS)).toBe(false);
+		expect(enrollRequestValid({ host: 'self-hosted', token: TOKEN }, API_HOST_OPTIONS)).toBe(false);
+		expect(enrollRequestValid({ host: 'cloud' } as EnrollRequest, API_HOST_OPTIONS)).toBe(false);
 	});
 
 	it('re-validates the sign-in leg main-side — the renderer is not a trust boundary', () => {
 		expect(requestedEnrollMode({ host: 'cloud', mode: 'sign-in', email: 'a@b.co', password: 'pw' })).toBe(
 			'sign-in'
 		);
-		expect(enrollRequestValid({ host: 'cloud', mode: 'sign-in', email: 'a@b.co', password: 'pw' })).toBe(true);
-		expect(enrollRequestValid({ host: 'cloud', mode: 'sign-in', email: 'a@b.co' })).toBe(false);
-		expect(enrollRequestValid({ host: 'cloud', mode: 'sign-in', email: 'nope', password: 'pw' })).toBe(false);
+		expect(
+			enrollRequestValid({ host: 'cloud', mode: 'sign-in', email: 'a@b.co', password: 'pw' }, API_HOST_OPTIONS)
+		).toBe(true);
+		expect(enrollRequestValid({ host: 'cloud', mode: 'sign-in', email: 'a@b.co' }, API_HOST_OPTIONS)).toBe(false);
+		expect(
+			enrollRequestValid({ host: 'cloud', mode: 'sign-in', email: 'nope', password: 'pw' }, API_HOST_OPTIONS)
+		).toBe(false);
 		// A renderer cannot smuggle a token past the sign-in leg's checks.
-		expect(enrollRequestValid({ host: 'cloud', mode: 'sign-in', token: TOKEN })).toBe(false);
+		expect(enrollRequestValid({ host: 'cloud', mode: 'sign-in', token: TOKEN }, API_HOST_OPTIONS)).toBe(false);
 	});
 
 	it('defaults to the token leg when no mode is declared', () => {
@@ -266,9 +280,13 @@ describe('validators with the live host table', () => {
 
 describe('authenticateRequestValid', () => {
 	it('requires a usable host and plausible credentials', () => {
-		expect(authenticateRequestValid({ host: 'cloud', email: 'a@b.co', password: 'pw' })).toBe(true);
-		expect(authenticateRequestValid({ host: 'self-hosted', email: 'a@b.co', password: 'pw' })).toBe(false);
-		expect(authenticateRequestValid({ host: 'cloud', email: '', password: 'pw' })).toBe(false);
+		expect(authenticateRequestValid({ host: 'cloud', email: 'a@b.co', password: 'pw' }, API_HOST_OPTIONS)).toBe(
+			true
+		);
+		expect(
+			authenticateRequestValid({ host: 'self-hosted', email: 'a@b.co', password: 'pw' }, API_HOST_OPTIONS)
+		).toBe(false);
+		expect(authenticateRequestValid({ host: 'cloud', email: '', password: 'pw' }, API_HOST_OPTIONS)).toBe(false);
 	});
 });
 

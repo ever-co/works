@@ -571,10 +571,12 @@ function bootstrap(): void {
 
 	void Promise.all([loadConfig(fs, configPath), loadDesktopConsents(fs, consentsPath)])
 		.then(async ([stored, storedConsents]) => {
+			// Read before `config` is set: a connect from the tray in between would otherwise run without it.
+			const storedApiHost = stored ? await loadApiHostChoice(fs, apiHostPath, stored.nodeId) : undefined;
 			consents = storedConsents;
 			tray.updateConsents?.(consents);
+			apiHost = storedApiHost;
 			config = stored;
-			apiHost = stored ? await loadApiHostChoice(fs, apiHostPath, stored.nodeId) : undefined;
 			if (stored) {
 				logger.info(`Resuming node ${stored.nodeId} → ${stored.apiUrl}`);
 				connect();

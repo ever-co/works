@@ -8,7 +8,6 @@ import {
 	type WorkerLoopState
 } from 'ever-works-node';
 import {
-	API_HOST_OPTIONS,
 	IDLE_WORKER_STATUS,
 	MIN_TOKEN_LENGTH,
 	type ApiHostOption,
@@ -119,11 +118,13 @@ export const IDLE_STATUS: ConnectionStatusView = {
  *
  * `hosts` is the preset table in force: the main process passes the one built
  * from the API URL Ever Works Desktop wrote (`apiHostOptions`), so the local
- * desktop choice enrolls against the port the desktop actually picked.
+ * desktop choice enrolls against the port the desktop actually picked. It is
+ * required on purpose: a caller that forgot it would enroll against the
+ * fallback port.
  */
 export function resolveEnrollApiUrl(
 	request: EnrollRequest | AuthenticateRequest,
-	hosts: readonly ApiHostOption[] = API_HOST_OPTIONS
+	hosts: readonly ApiHostOption[]
 ): string | null {
 	const option = hosts.find((candidate) => candidate.id === request.host);
 	if (!option) {
@@ -152,10 +153,7 @@ export function requestedEnrollMode(request: EnrollRequest): EnrollMode {
  * trust boundary — so both legs (pasted token, sign-in) are re-checked here
  * against the same bounds the API enforces.
  */
-export function enrollRequestValid(
-	request: EnrollRequest,
-	hosts: readonly ApiHostOption[] = API_HOST_OPTIONS
-): boolean {
+export function enrollRequestValid(request: EnrollRequest, hosts: readonly ApiHostOption[]): boolean {
 	if (resolveEnrollApiUrl(request, hosts) === null) {
 		return false;
 	}
@@ -166,10 +164,7 @@ export function enrollRequestValid(
 }
 
 /** Main-side sign-in shape check (A14). */
-export function authenticateRequestValid(
-	request: AuthenticateRequest,
-	hosts: readonly ApiHostOption[] = API_HOST_OPTIONS
-): boolean {
+export function authenticateRequestValid(request: AuthenticateRequest, hosts: readonly ApiHostOption[]): boolean {
 	return resolveEnrollApiUrl(request, hosts) !== null && credentialsLookUsable(request?.email, request?.password);
 }
 
