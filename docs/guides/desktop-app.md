@@ -13,7 +13,7 @@ A second, smaller app ships beside it: the **Desktop Node**, which lends this ma
 
 :::caution Status: built in CI, no public installer yet
 
-The desktop shell (`apps/desktop`) and the desktop node (`apps/desktop-node`) are implemented and unit-tested, and `.github/workflows/desktop-build.yml` packages Windows, macOS and Linux installers on every push and pull request that touches `apps/desktop/**`. Those installers are uploaded as **workflow artifacts** — `ever-works-desktop-windows`, `ever-works-desktop-macos`, `ever-works-desktop-linux`, retained 14 days — and at the time of writing there is no public download page for them. So today you either take an artifact from a workflow run or [build it yourself](#build-it-yourself). The concept page [Desktop App](../features/desktop-app.md) describes where the local experience is headed.
+The desktop shell (`apps/desktop`) and the desktop node (`apps/desktop-node`) are implemented and unit-tested, and `.github/workflows/desktop-build.yml` packages installers on every push to `stage` and `main` (each is a platform release), with the self-contained runtime staged on every cell. Those installers are uploaded as **workflow artifacts** — `ever-works-desktop-windows`, `ever-works-desktop-macos`, `ever-works-desktop-linux`, retained 14 days — and at the time of writing there is no public download page for them. So today you either take an artifact from a workflow run or [build it yourself](#build-it-yourself). The concept page [Desktop App](../features/desktop-app.md) describes where the local experience is headed.
 
 :::
 
