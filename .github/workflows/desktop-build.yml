@@ -41,10 +41,11 @@ name: Desktop App Build
 # the built API + Next.js standalone server into `apps/desktop/bundle/`, which
 # electron-builder copies into `resources/app-bundle`. That is what makes an
 # installed app runnable without the developer's monorepo checkout. Staging the
-# payload requires a full platform build, so it runs on the Linux cell for
-# pushes and manual dispatches (and on every cell when explicitly requested) —
-# pull-request cells build the shell alone to keep PR feedback fast, and the
-# resulting app then reports that local-stack mode is unavailable.
+# payload requires a full platform build. Pushes (stage and main: releases whose
+# installers reach users) stage it on every cell and fail rather than ship a
+# client-only installer; manual dispatches stage it on Linux, or on every cell
+# with `bundle_runtime`. An app without the payload reports that local-stack
+# mode is unavailable (the v0.449.x Windows installers shipped that way).
 
 # TRIGGER POLICY (owner, 2026-09-14): the heavy suites no longer run on pull
 # requests. Developers run them locally, merge into `develop`, and the real
@@ -256,12 +257,13 @@ jobs:
         id: bundle
         shell: bash
         run: |
-          if [ "${{ inputs.bundle_runtime }}" = "true" ]; then
+          # Every push (stage and main only) is a platform release whose installers reach users through
+          # ever.works/downloads, so every cell stages the runtime: an installer without it offers client mode only
+          # (2026-12-12: the v0.449.x Windows installers shipped that way). Manual runs stage it on Linux, or on every
+          # cell with `bundle_runtime`.
+          if [ "${{ inputs.bundle_runtime }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
             echo "stage=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ steps.cell.outputs.target }}" = "linux" ]; then
-            # Cost gate: a full platform build per OS is expensive. Prove the
-            # bundled path on Linux for pushes; use the workflow_dispatch input
-            # to produce fully self-contained installers for all three.
+          elif [ "${{ steps.cell.outputs.target }}" = "linux" ]; then
             echo "stage=true" >> "$GITHUB_OUTPUT"
           else
             echo "stage=false" >> "$GITHUB_OUTPUT"
@@ -275,9 +277,10 @@ jobs:
           NEXT_BUILD_OUTPUT: standalone
         run: pnpm build
 
+      # `--strict`: a run that decided to stage the runtime fails here instead of shipping a client-only installer.
       - name: Stage the self-contained runtime payload
         if: steps.bundle.outputs.stage == 'true'
-        run: pnpm --filter ever-works-desktop bundle
+        run: pnpm --filter ever-works-desktop bundle:strict
 
       - name: Write a placeholder runtime manifest
         if: steps.bundle.outputs.stage != 'true'

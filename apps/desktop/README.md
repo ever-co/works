@@ -51,6 +51,21 @@ Bundled services run on **Electron's own Node.js** (`ELECTRON_RUN_AS_NODE=1`), s
 needs no monorepo checkout, no Node.js and no pnpm on the machine — the prerequisite step
 downgrades both toolchain checks to informational in that case.
 
+Two rules keep the payload runnable on someone else's machine, and `prepare-bundle.js` checks both:
+
+- **No links.** Both `node_modules` trees come from `pnpm deploy --config.node-linker=hoisted`: real
+  directories. pnpm's default layout is links, and on Windows those are junctions holding absolute paths
+  to the build machine; Next.js's standalone `node_modules` is not used for the same reason.
+- **Native modules load in Electron's Node.js** (Electron 45: Node 24, ABI 150), not only in the Node.js
+  that built them. Only N-API modules do (better-sqlite3 13+, bcrypt); staging loads each one with the
+  Electron binary (with the build host's Node.js and a warning where Electron itself cannot start, such
+  as a Linux node without GTK/NSS: the same test for N-API modules). Native code that is optional must stay optional: the Sentry CPU profiler has no
+  binary for Electron, so the API runs without profiling there.
+- **better-sqlite3 is never compiled.** Version 13 ships N-API binaries for every target, so
+  `pnpm-workspace.yaml` lists it under `ignoredBuiltDependencies` and the root `package.json` overrides
+  TypeORM's peer range to 13. Built from source, it would need Python and a C++ toolchain, which neither
+  the `node:26-alpine` images nor most desktop build hosts have.
+
 When the platform build output is not staged (fast PR packaging runs), `prepare-bundle.js` writes a
 `bundled: false` manifest and warns loudly; packaging still succeeds and the resulting app offers
 client mode.
@@ -115,8 +130,8 @@ which never receive secrets — building. Linux artifacts are unsigned by design
 
 `.github/workflows/desktop-build.yml` builds Windows, macOS and Linux installers on every push and
 pull request that touches `apps/desktop/**`, and uploads them as workflow artifacts
-(`ever-works-desktop-<os>`). The bundled runtime payload is staged on the Linux cell for pushes;
-`workflow_dispatch` with `bundle_runtime: true` stages it on all three.
+(`ever-works-desktop-<os>`). Pushes (releases) stage the bundled runtime payload on every cell and fail
+without it (`bundle:strict`); `workflow_dispatch` stages it on Linux, or on all three with `bundle_runtime: true`.
 
 ## Notes
 

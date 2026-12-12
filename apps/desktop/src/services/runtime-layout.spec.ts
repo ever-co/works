@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { WEB_APP_URL } from './health';
 import type { BundleManifest, LayoutIo } from './runtime-layout';
 import {
 	BUNDLE_DIR_NAME,
 	BUNDLE_MANIFEST_NAME,
 	REPO_MARKER,
+	WEB_PORT,
 	parseBundleManifest,
 	resolveRuntimeLayout,
 	resolveServiceLaunch,
@@ -174,14 +176,31 @@ describe('resolveServiceLaunch', () => {
 			command: '/opt/app/everworks',
 			args: ['/opt/app/resources/app-bundle/api/dist/main.js'],
 			cwd: '/opt/app/resources/app-bundle/api',
-			env: { ELECTRON_RUN_AS_NODE: '1' }
+			env: { ELECTRON_RUN_AS_NODE: '1' },
+			// The app binary path has spaces on Windows (`Ever Works Desktop.exe`): no shell.
+			shell: false
 		});
 		expect(resolveServiceLaunch('web', layout, io, { nodeExecPath: '/opt/app/everworks' })).toEqual({
 			command: '/opt/app/everworks',
 			args: ['/opt/app/resources/app-bundle/web/apps/web/server.js'],
 			cwd: '/opt/app/resources/app-bundle/web/apps/web',
-			env: { ELECTRON_RUN_AS_NODE: '1' }
+			env: { ELECTRON_RUN_AS_NODE: '1', PORT: '3000' },
+			shell: false
 		});
+	});
+
+	it('gives the web server its own PORT, over the env file PORT that belongs to the API', () => {
+		const layout = resolveRuntimeLayout(io, {
+			resourcesPath: '/opt/app/resources',
+			appPath: '/opt/app/resources/app.asar'
+		});
+		const envFile = { PORT: '3100', API_URL: 'http://localhost:3100' };
+		const web = resolveServiceLaunch('web', layout, io, { nodeExecPath: '/opt/app/everworks' });
+		const api = resolveServiceLaunch('api', layout, io, { nodeExecPath: '/opt/app/everworks' });
+		// main.ts merges a launch's env over the env file entries.
+		expect({ ...envFile, ...web?.env }.PORT).toBe(WEB_PORT);
+		expect({ ...envFile, ...api?.env }.PORT).toBe('3100');
+		expect(WEB_PORT).toBe(new URL(WEB_APP_URL).port);
 	});
 
 	it('keeps the repo-checkout launch behavior for developer runs', () => {
@@ -191,6 +210,12 @@ describe('resolveServiceLaunch', () => {
 			command: 'pnpm',
 			args: ['dev:api'],
 			cwd: '/repo'
+		});
+		expect(resolveServiceLaunch('web', layout, repoIo, { nodeExecPath: '/bin/electron' })).toEqual({
+			command: 'pnpm',
+			args: ['dev:web'],
+			cwd: '/repo',
+			env: { PORT: '3000' }
 		});
 	});
 
