@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { HeartbeatState, NodeConfig, WorkerLoopState } from 'ever-works-node';
-import { CLOUD_API_URL, IDLE_WORKER_STATUS, LOCAL_DESKTOP_API_URL, type EnrollRequest } from '../shared/ipc-contract';
+import {
+	CLOUD_API_URL,
+	IDLE_WORKER_STATUS,
+	LOCAL_DESKTOP_API_URL,
+	apiHostOptions,
+	type EnrollRequest
+} from '../shared/ipc-contract';
 import {
 	authenticateRequestValid,
 	enrollRequestValid,
@@ -169,6 +175,19 @@ describe('resolveEnrollApiUrl (main-side re-validation)', () => {
 		// A renderer cannot redirect a preset host at a machine of its choosing.
 		expect(resolveEnrollApiUrl({ host: 'cloud', apiUrl: 'https://evil.example', token: TOKEN })).toBe(
 			CLOUD_API_URL
+		);
+	});
+
+	it('enrolls the local-desktop choice against the URL Ever Works Desktop wrote, and nothing else moves', () => {
+		const hosts = apiHostOptions('http://127.0.0.1:3101');
+		expect(resolveEnrollApiUrl({ host: 'local-desktop', token: TOKEN }, hosts)).toBe('http://127.0.0.1:3101');
+		// The renderer still cannot point the preset elsewhere.
+		expect(
+			resolveEnrollApiUrl({ host: 'local-desktop', apiUrl: 'https://evil.example', token: TOKEN }, hosts)
+		).toBe('http://127.0.0.1:3101');
+		expect(resolveEnrollApiUrl({ host: 'cloud', token: TOKEN }, hosts)).toBe(CLOUD_API_URL);
+		expect(resolveEnrollApiUrl({ host: 'self-hosted', apiUrl: 'http://10.0.0.5:3100', token: TOKEN }, hosts)).toBe(
+			'http://10.0.0.5:3100'
 		);
 	});
 

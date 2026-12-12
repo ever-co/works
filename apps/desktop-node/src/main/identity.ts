@@ -11,6 +11,7 @@ import {
 	API_HOST_OPTIONS,
 	IDLE_WORKER_STATUS,
 	MIN_TOKEN_LENGTH,
+	type ApiHostOption,
 	type AuthenticateRequest,
 	type ConnectionStatusView,
 	type EnrollMode,
@@ -115,9 +116,16 @@ export const IDLE_STATUS: ConnectionStatusView = {
  * against the same preset table, and a self-hosted URL is re-parsed by the
  * core's `normalizeApiUrl`. Returns null when the request cannot produce a
  * usable URL.
+ *
+ * `hosts` is the preset table in force: the main process passes the one built
+ * from the API URL Ever Works Desktop wrote (`apiHostOptions`), so the local
+ * desktop choice enrolls against the port the desktop actually picked.
  */
-export function resolveEnrollApiUrl(request: EnrollRequest | AuthenticateRequest): string | null {
-	const option = API_HOST_OPTIONS.find((candidate) => candidate.id === request.host);
+export function resolveEnrollApiUrl(
+	request: EnrollRequest | AuthenticateRequest,
+	hosts: readonly ApiHostOption[] = API_HOST_OPTIONS
+): string | null {
+	const option = hosts.find((candidate) => candidate.id === request.host);
 	if (!option) {
 		return null;
 	}

@@ -176,7 +176,7 @@ Its wizard is **welcome → Choose your API host → Connect your account → Ch
 
 1. **Mint an enrollment token** in the platform: **Settings → Fleet → Add node** at `/settings/fleet`, or `POST /api/fleet/nodes/enrollment-token`. The token is shown exactly once, is single-use, and expires in 15 minutes — see [Fleet](../features/fleet.md).
 2. **Launch the Desktop Node** and read the **Detected capabilities** badges on **Welcome** — the tags this machine would report.
-3. **Choose your API host**: **Local desktop install** (`http://localhost:3100` — the all-in-one from the first half of this guide), **Self-hosted** (enter your platform's API base URL), or **Cloud** (`https://api.ever.works`). The step confirms _"Will enroll against …"_ before you continue.
+3. **Choose your API host**: **Local desktop install** (the all-in-one from the first half of this guide, at the API URL it wrote to its env file — `http://127.0.0.1:3100` unless it moved the API off a busy port), **Self-hosted** (enter your platform's API base URL), or **Cloud** (`https://api.ever.works`). The step confirms _"Will enroll against …"_ before you continue. A node enrolled against the local desktop install follows it when the desktop later moves its API to another port.
 4. **Connect your account** either way round: paste the **Enrollment token**, or sign in with email and password here and let the app mint the token itself. Both produce the same single-use token and the same enrollment call.
 5. **Choose what this machine offers.** Identity tags (`os:`, `arch:`, `node:`) are always advertised; the rest are yours to include or leave out.
 6. **Set resource limits** — **Max jobs at once** (default 1) and optional CPU and memory ceilings this machine enforces on itself.
