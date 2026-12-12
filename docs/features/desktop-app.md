@@ -13,7 +13,7 @@ The Desktop App is **implemented and unit-tested in the monorepo**, not yet publ
 
 - **Two apps ship in the repo.** `apps/desktop` (`ever-works-desktop`) is the Electron shell with the first-launch install wizard, the runtime picker and the local service supervisor. `apps/desktop-node` (`ever-works-desktop-node`) is a separate, deliberately small app that enrolls this machine as a [Fleet](./fleet.md) execution node.
 - **Two modes, chosen in the wizard.** `local-stack` supervises its own API (`:3100`) and web UI (`:3000`) on your machine; `remote-client` runs nothing locally and becomes a native window onto an instance that already exists.
-- **CI builds real installers.** `.github/workflows/desktop-build.yml` packages Windows, macOS and Linux installers on every push and pull request that touches `apps/desktop/**` and uploads them as **workflow artifacts** (`ever-works-desktop-windows` / `-macos` / `-linux`, retained 14 days).
+- **CI builds real installers.** `.github/workflows/desktop-build.yml` packages installers on every push to `stage` and `main` (each is a platform release), with the self-contained runtime staged on every cell, and uploads them as **workflow artifacts** (`ever-works-desktop-windows` / `-macos` / `-linux`, retained 14 days).
 - **There is no public installer release at the time of writing** — no download page, no auto-update channel. Today you either pull an artifact from a workflow run or [build it from source](#build-it-from-source).
 
 Everything below marked "today" is in the repo now. The rest is where the local experience is headed. The step-by-step walkthrough lives in **[Desktop App: Local Stack or Client Mode](../guides/desktop-app.md)**.
@@ -61,10 +61,10 @@ There is no download page yet, so pick one of these two paths.
 ### Take an installer from CI
 
 1. Open the **Desktop App Build** workflow in the [`ever-co/works`](https://github.com/ever-co/works) repository on GitHub.
-2. Choose a run on `main`, `develop` or `stage` — pushes are the runs that matter, because pull-request cells build the shell alone to keep feedback fast.
+2. Choose a run on `stage` or `main`: the workflow runs only on pushes to those two branches (each is a release) and on manual dispatch.
 3. Download the artifact for your OS: `ever-works-desktop-windows`, `ever-works-desktop-macos` or `ever-works-desktop-linux`. Artifacts are kept for **14 days**.
-4. Check what you got. On a push, only the **Linux** cell stages the self-contained runtime payload; the Windows and macOS artifacts from that same run carry a `bundled: false` manifest and therefore offer **client mode only**. A `workflow_dispatch` run with `bundle_runtime: true` stages the payload on all three.
-5. Expect an **unsigned** build unless the run had the signing secrets. Packaging degrades to unsigned and prints a `::warning` naming the missing secrets rather than failing — which is what keeps forks and pull requests building. Linux artifacts are unsigned by design.
+4. Check what you got. On a push (`stage` or `main`), every cell stages the self-contained runtime payload. A `workflow_dispatch` run stages it on the **Linux** cell only, unless it sets `bundle_runtime: true`; its Windows and macOS artifacts then carry a `bundled: false` manifest and offer **client mode only**.
+5. Expect an **unsigned** build unless the run had the signing secrets. Packaging degrades to unsigned and prints a `::warning` naming the missing secrets rather than failing, which is what keeps forks and manual runs without the secrets building. Linux artifacts are unsigned by design.
 
 ### Build it from source
 

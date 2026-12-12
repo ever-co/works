@@ -147,7 +147,7 @@ async function buildCLI() {
         },
         // Only include runtime dependencies that are external
         dependencies: {
-            'better-sqlite3': '^11.10.0',
+            'better-sqlite3': '^13.2.0',
             'libsodium-wrappers': '^0.7.15',
             'reflect-metadata': '^0.2.2',
         },

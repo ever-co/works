@@ -20,7 +20,13 @@ import { allowedOriginsFor, probeRemote, resolveRemoteConnection } from '../serv
 import type { LayoutIo, LayoutProbeInput, RuntimeLayout } from '../services/runtime-layout';
 import { resolveRuntimeLayout, resolveServiceLaunch, toLayoutSummary } from '../services/runtime-layout';
 import type { RuntimeSetupIo } from '../services/runtime-setup';
-import { applyRuntimeSelection, detectDocker } from '../services/runtime-setup';
+import {
+	applyRuntimeSelection,
+	detectDocker,
+	missingSecretEntries,
+	parseEnvFile,
+	setEnvFileEntries
+} from '../services/runtime-setup';
 import { loadConfig, saveConfig } from './config-store';
 import { createTray } from './tray';
 
@@ -70,6 +76,16 @@ const runCommand: CommandRunner['run'] = (command, args) =>
 
 const commandRunner: CommandRunner = { run: runCommand };
 
+/**
+ * Write a file only its owner may read: the env file holds the install's secrets (AUTH_SECRET,
+ * PLATFORM_ENCRYPTION_KEY). `mode` applies only when the file is created, so an existing file is narrowed too
+ * (on Windows, Node maps modes to the read-only flag alone; the file sits in the user's own profile).
+ */
+function writeOwnerOnly(filePath: string, content: string): void {
+	fs.writeFileSync(filePath, content, { encoding: 'utf8', mode: 0o600 });
+	fs.chmodSync(filePath, 0o600);
+}
+
 const runtimeSetupIo: RuntimeSetupIo = {
 	run: (command, args, options) =>
 		new Promise((resolve) => {
@@ -96,7 +112,7 @@ const runtimeSetupIo: RuntimeSetupIo = {
 	},
 	writeFile: async (filePath, content) => {
 		fs.mkdirSync(path.dirname(filePath), { recursive: true });
-		fs.writeFileSync(filePath, content, 'utf8');
+		writeOwnerOnly(filePath, content);
 	}
 };
 
@@ -171,31 +187,31 @@ function bootstrap(): void {
 
 	const envEntries = (): Record<string, string> => {
 		const content = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
-		const entries: Record<string, string> = {};
-		for (const line of content.split(/\r?\n/)) {
-			const trimmed = line.trim();
-			if (trimmed === '' || trimmed.startsWith('#')) {
-				continue;
-			}
-			const eq = trimmed.indexOf('=');
-			if (eq > 0) {
-				let value = trimmed.slice(eq + 1).trim();
-				if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
-					value = value.slice(1, -1);
-				}
-				entries[trimmed.slice(0, eq).trim()] = value;
-			}
-		}
-		return withDefaultPackagesDir(entries, userData, (dir) => {
+		// The same parser that wrote it (`setEnvFileEntries` / `serializeEnvFile`) reads it back.
+		return withDefaultPackagesDir(parseEnvFile(content), userData, (dir) => {
 			fs.mkdirSync(dir, { recursive: true });
 		});
+	};
+
+	// The wizard writes the generated secrets; an env file from an older version (or written by hand) may lack them,
+	// and both services refuse to start without them. Add and persist the missing ones, never replace present ones,
+	// and leave the rest of the operator's file as written.
+	const withPersistedSecrets = (entries: Record<string, string>): Record<string, string> => {
+		const missing = missingSecretEntries(entries);
+		if (Object.keys(missing).length === 0) {
+			return entries;
+		}
+		const content = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
+		fs.mkdirSync(path.dirname(envFilePath), { recursive: true });
+		writeOwnerOnly(envFilePath, setEnvFileEntries(content, missing));
+		return { ...entries, ...missing };
 	};
 
 	const ensureServices = (): boolean => {
 		if (manager.all().length > 0) {
 			return true;
 		}
-		const env = envEntries();
+		const env = withPersistedSecrets(envEntries());
 		const api = resolveServiceLaunch('api', layout, layoutIo, { nodeExecPath: process.execPath });
 		const web = resolveServiceLaunch('web', layout, layoutIo, { nodeExecPath: process.execPath });
 		if (!api || !web) {
@@ -212,6 +228,7 @@ function bootstrap(): void {
 			// The embedded API reports its anonymous usage statistics as a desktop
 			// installation (the operator's own env file can still say otherwise).
 			env: { EVER_INSTALL_SOURCE: 'desktop', ...env, ...api.env },
+			shell: api.shell,
 			readyPattern: /Nest application successfully started|listening/i
 		});
 		manager.create({
@@ -220,6 +237,7 @@ function bootstrap(): void {
 			args: web.args,
 			cwd: web.cwd,
 			env: { ...env, ...web.env },
+			shell: web.shell,
 			readyPattern: /ready|started server|compiled/i
 		});
 		for (const service of manager.all()) {

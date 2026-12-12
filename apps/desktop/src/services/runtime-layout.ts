@@ -1,5 +1,9 @@
 import type { RuntimeLayoutSummary, ServiceId } from '../shared/ipc-contract';
+import { WEB_APP_URL } from './health';
 import { resolveServiceCommand } from './process-manager';
+
+/** The web UI's port: the one the app polls and opens (`WEB_APP_URL`). */
+export const WEB_PORT = new URL(WEB_APP_URL).port;
 
 /**
  * Where the supervised local services actually live.
@@ -201,6 +205,8 @@ export interface ServiceLaunch {
 	cwd: string;
 	/** Extra env for this process (merged over the generated env file entries). */
 	env?: Record<string, string>;
+	/** Whether to start it through a shell; unset means the supervisor's platform default. */
+	shell?: boolean;
 }
 
 export interface ServiceLaunchOptions {
@@ -222,6 +228,10 @@ export function resolveServiceLaunch(
 	io: LayoutIo,
 	options: ServiceLaunchOptions
 ): ServiceLaunch | undefined {
+	// The env file's PORT is the API's (3100), and both services receive the env file; Next.js reads PORT too, so
+	// without its own value the web server would try to bind the API's port.
+	const portEnv: Record<string, string> = id === 'web' ? { PORT: WEB_PORT } : {};
+
 	if (layout.kind === 'bundled' && layout.bundleRoot && layout.manifest) {
 		const entry = id === 'api' ? layout.manifest.api : layout.manifest.web;
 		if (!entry) {
@@ -232,12 +242,16 @@ export function resolveServiceLaunch(
 			args: [io.join(layout.bundleRoot, entry.entry)],
 			cwd: io.join(layout.bundleRoot, entry.cwd),
 			// Runs the Electron binary as a plain Node.js runtime.
-			env: { ELECTRON_RUN_AS_NODE: '1' }
+			env: { ELECTRON_RUN_AS_NODE: '1', ...portEnv },
+			// An executable path, not a shim: no shell, which would split `Ever Works Desktop.exe` (and an install
+			// under `C:\Program Files`) at the spaces.
+			shell: false
 		};
 	}
 
 	if (layout.kind === 'repo' && layout.repoRoot) {
-		return resolveServiceCommand(id, layout.repoRoot, io.exists, io.join);
+		const command = resolveServiceCommand(id, layout.repoRoot, io.exists, io.join);
+		return id === 'web' ? { ...command, env: portEnv } : command;
 	}
 
 	return undefined;

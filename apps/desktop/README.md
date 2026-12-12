@@ -51,6 +51,21 @@ Bundled services run on **Electron's own Node.js** (`ELECTRON_RUN_AS_NODE=1`), s
 needs no monorepo checkout, no Node.js and no pnpm on the machine — the prerequisite step
 downgrades both toolchain checks to informational in that case.
 
+Two rules keep the payload runnable on someone else's machine, and `prepare-bundle.js` checks both:
+
+- **No links.** Both `node_modules` trees come from `pnpm deploy --config.node-linker=hoisted`: real
+  directories. pnpm's default layout is links, and on Windows those are junctions holding absolute paths
+  to the build machine; Next.js's standalone `node_modules` is not used for the same reason.
+- **Native modules load in Electron's Node.js** (Electron 45: Node 24, ABI 150), not only in the Node.js
+  that built them. Only N-API modules do (better-sqlite3 13+, bcrypt); staging loads each one with the
+  Electron binary (with the build host's Node.js and a warning where Electron itself cannot start, such
+  as a Linux node without GTK/NSS: the same test for N-API modules). Native code that is optional must stay optional: the Sentry CPU profiler has no
+  binary for Electron, so the API runs without profiling there.
+- **better-sqlite3 is never compiled.** Version 13 ships N-API binaries for every target, so
+  `pnpm-workspace.yaml` lists it under `ignoredBuiltDependencies` and the root `package.json` overrides
+  TypeORM's peer range to 13. Built from source, it would need Python and a C++ toolchain, which neither
+  the `node:26-alpine` images nor most desktop build hosts have.
+
 When the platform build output is not staged (fast PR packaging runs), `prepare-bundle.js` writes a
 `bundled: false` manifest and warns loudly; packaging still succeeds and the resulting app offers
 client mode.
@@ -88,26 +103,35 @@ Certificates never live in the repository. `src/services/signing-plan.ts` (unit-
 plan from the environment; `scripts/package-app.js` applies it and
 `.github/workflows/desktop-build.yml` supplies the values from repository secrets:
 
-| Secret                                 | Effect                                     |
-| -------------------------------------- | ------------------------------------------ |
-| `DESKTOP_WINDOWS_CERTIFICATE_BASE64`   | Windows signing (with the password secret) |
-| `DESKTOP_WINDOWS_CERTIFICATE_PASSWORD` | ⇧                                          |
-| `DESKTOP_MACOS_CERTIFICATE_BASE64`     | macOS signing (with the password secret)   |
-| `DESKTOP_MACOS_CERTIFICATE_PASSWORD`   | ⇧                                          |
-| `DESKTOP_APPLE_ID`                     | macOS notarization (all three required)    |
-| `DESKTOP_APPLE_APP_SPECIFIC_PASSWORD`  | ⇧                                          |
-| `DESKTOP_APPLE_TEAM_ID`                | ⇧                                          |
+| Secret                                 | Effect                                                               |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| `AZURE_TENANT_ID`                      | Windows signing with Azure Trusted Signing (all three required)      |
+| `AZURE_CLIENT_ID`                      | ⇧                                                                    |
+| `AZURE_CLIENT_SECRET`                  | ⇧                                                                    |
+| `DESKTOP_WINDOWS_CERTIFICATE_BASE64`   | Windows signing with a PFX certificate, when Azure is not configured |
+| `DESKTOP_WINDOWS_CERTIFICATE_PASSWORD` | ⇧                                                                    |
+| `DESKTOP_MACOS_CERTIFICATE_BASE64`     | macOS signing (with the password secret)                             |
+| `DESKTOP_MACOS_CERTIFICATE_PASSWORD`   | ⇧                                                                    |
+| `DESKTOP_APPLE_ID`                     | macOS notarization (all three required)                              |
+| `DESKTOP_APPLE_APP_SPECIFIC_PASSWORD`  | ⇧                                                                    |
+| `DESKTOP_APPLE_TEAM_ID`                | ⇧                                                                    |
 
-With any of them missing the build **degrades to unsigned** and prints a loud `::warning` naming the
-missing secrets (never their values). That keeps forks and pull requests — which never receive
-secrets — building. Linux artifacts are unsigned by design.
+Azure Trusted Signing is Ever's shared Windows signing identity (account `ever`, certificate profile
+`ever-public-trust`, publisher `Ever Co. LTD`); the workflow passes those settings, overridable with
+the repository variables `AZURE_CODE_SIGNING_ENDPOINT`, `AZURE_CODE_SIGNING_ACCOUNT`,
+`AZURE_CERT_PROFILE_NAME` and `WINDOWS_PUBLISHER_NAME`, and installs the .NET SDK the signing tool
+needs. The three credentials belong to a service principal with the Certificate Profile Signer role.
+
+With the secrets for a platform missing the build **degrades to unsigned** and prints a loud
+`::warning` naming the missing secrets (never their values). That keeps forks and pull requests —
+which never receive secrets — building. Linux artifacts are unsigned by design.
 
 ## CI
 
 `.github/workflows/desktop-build.yml` builds Windows, macOS and Linux installers on every push and
 pull request that touches `apps/desktop/**`, and uploads them as workflow artifacts
-(`ever-works-desktop-<os>`). The bundled runtime payload is staged on the Linux cell for pushes;
-`workflow_dispatch` with `bundle_runtime: true` stages it on all three.
+(`ever-works-desktop-<os>`). Pushes (releases) stage the bundled runtime payload on every cell and fail
+without it (`bundle:strict`); `workflow_dispatch` stages it on Linux, or on all three with `bundle_runtime: true`.
 
 ## Notes
 
