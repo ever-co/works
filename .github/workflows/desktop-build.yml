@@ -300,23 +300,24 @@ jobs:
       # the same identity Ever Gauzy and Ever Teams sign with); the four
       # settings below are not secret and can be overridden with repository
       # variables. Otherwise it falls back to a PFX certificate, else unsigned.
+      # Each cell receives only its own platform's signing secrets.
       - name: Package installers
         working-directory: apps/desktop
         env:
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_TENANT_ID: ${{ matrix.label == 'windows' && secrets.AZURE_TENANT_ID || '' }}
+          AZURE_CLIENT_ID: ${{ matrix.label == 'windows' && secrets.AZURE_CLIENT_ID || '' }}
+          AZURE_CLIENT_SECRET: ${{ matrix.label == 'windows' && secrets.AZURE_CLIENT_SECRET || '' }}
           DESKTOP_WINDOWS_AZURE_ENDPOINT: ${{ vars.AZURE_CODE_SIGNING_ENDPOINT || 'https://eus.codesigning.azure.net/' }}
           DESKTOP_WINDOWS_AZURE_ACCOUNT: ${{ vars.AZURE_CODE_SIGNING_ACCOUNT || 'ever' }}
           DESKTOP_WINDOWS_AZURE_PROFILE: ${{ vars.AZURE_CERT_PROFILE_NAME || 'ever-public-trust' }}
           DESKTOP_WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME || 'Ever Co. LTD' }}
-          DESKTOP_WINDOWS_CERTIFICATE_BASE64: ${{ secrets.DESKTOP_WINDOWS_CERTIFICATE_BASE64 }}
-          DESKTOP_WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.DESKTOP_WINDOWS_CERTIFICATE_PASSWORD }}
-          DESKTOP_MACOS_CERTIFICATE_BASE64: ${{ secrets.DESKTOP_MACOS_CERTIFICATE_BASE64 }}
-          DESKTOP_MACOS_CERTIFICATE_PASSWORD: ${{ secrets.DESKTOP_MACOS_CERTIFICATE_PASSWORD }}
-          DESKTOP_APPLE_ID: ${{ secrets.DESKTOP_APPLE_ID }}
-          DESKTOP_APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.DESKTOP_APPLE_APP_SPECIFIC_PASSWORD }}
-          DESKTOP_APPLE_TEAM_ID: ${{ secrets.DESKTOP_APPLE_TEAM_ID }}
+          DESKTOP_WINDOWS_CERTIFICATE_BASE64: ${{ matrix.label == 'windows' && secrets.DESKTOP_WINDOWS_CERTIFICATE_BASE64 || '' }}
+          DESKTOP_WINDOWS_CERTIFICATE_PASSWORD: ${{ matrix.label == 'windows' && secrets.DESKTOP_WINDOWS_CERTIFICATE_PASSWORD || '' }}
+          DESKTOP_MACOS_CERTIFICATE_BASE64: ${{ matrix.label == 'macos' && secrets.DESKTOP_MACOS_CERTIFICATE_BASE64 || '' }}
+          DESKTOP_MACOS_CERTIFICATE_PASSWORD: ${{ matrix.label == 'macos' && secrets.DESKTOP_MACOS_CERTIFICATE_PASSWORD || '' }}
+          DESKTOP_APPLE_ID: ${{ matrix.label == 'macos' && secrets.DESKTOP_APPLE_ID || '' }}
+          DESKTOP_APPLE_APP_SPECIFIC_PASSWORD: ${{ matrix.label == 'macos' && secrets.DESKTOP_APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          DESKTOP_APPLE_TEAM_ID: ${{ matrix.label == 'macos' && secrets.DESKTOP_APPLE_TEAM_ID || '' }}
           VERSION: ${{ steps.release.outputs.version }}
         shell: bash
         run: |
