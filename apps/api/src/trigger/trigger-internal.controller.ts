@@ -86,6 +86,7 @@ import {
     FleetAiCompletionService,
 } from '@ever-works/agent/fleet';
 import { fleetAiCompletionRemoteFacade } from '../fleet/fleet-ai-completion.remote';
+import { cacheManagerRemoteTarget } from './cache-manager.remote';
 import { ModelAccountHealthService } from '@ever-works/agent/model-routing';
 import { DesktopRecordingService } from '@ever-works/agent/computer';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
@@ -858,7 +859,10 @@ export class TriggerInternalController implements OnModuleInit {
             TemplateCustomizationRepository: this.templateCustomizationRepository,
             UserTemplatePreferenceRepository: this.userTemplatePreferenceRepository,
             UserRepository: this.userRepository,
-            CacheManager: this.cacheManager,
+            // The cache manager plus `cleanExpired()`, which lives on the store behind
+            // it and which `app-health-poll` calls every minute (APW-06 plan §9.2).
+            // See `cache-manager.remote.ts`.
+            CacheManager: cacheManagerRemoteTarget(this.cacheManager),
             WorkScheduleDispatcherService: this.scheduleDispatcher,
             WorkScheduleService: this.workScheduleService,
             // EW-628 G7 — exposed for the data-repo-sync dispatcher cron.
