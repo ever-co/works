@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { WEB_APP_URL } from './health';
+import { localStackEnvEntries } from './local-ports';
 import type { BundleManifest, LayoutIo } from './runtime-layout';
 import {
 	BUNDLE_DIR_NAME,
 	BUNDLE_MANIFEST_NAME,
 	REPO_MARKER,
-	WEB_PORT,
 	parseBundleManifest,
 	resolveRuntimeLayout,
 	resolveServiceLaunch,
@@ -166,56 +165,66 @@ describe('toLayoutSummary', () => {
 
 describe('resolveServiceLaunch', () => {
 	const io = ioWith(bundledFiles);
+	/** A start that moved the web off a busy 3000 (and the API off 3100). */
+	const ports = { web: 3001, api: 3101 };
 
-	it('runs bundled services on the app own Node.js runtime — no host toolchain', () => {
+	it('runs bundled services on the app own Node.js runtime — no host toolchain — on the loopback address', () => {
 		const layout = resolveRuntimeLayout(io, {
 			resourcesPath: '/opt/app/resources',
 			appPath: '/opt/app/resources/app.asar'
 		});
-		expect(resolveServiceLaunch('api', layout, io, { nodeExecPath: '/opt/app/everworks' })).toEqual({
+		expect(resolveServiceLaunch('api', layout, io, { nodeExecPath: '/opt/app/everworks', ports })).toEqual({
 			command: '/opt/app/everworks',
 			args: ['/opt/app/resources/app-bundle/api/dist/main.js'],
 			cwd: '/opt/app/resources/app-bundle/api',
-			env: { ELECTRON_RUN_AS_NODE: '1' },
+			env: { ELECTRON_RUN_AS_NODE: '1', PORT: '3101', API_HOST: '127.0.0.1' },
 			// The app binary path has spaces on Windows (`Ever Works Desktop.exe`): no shell.
 			shell: false
 		});
-		expect(resolveServiceLaunch('web', layout, io, { nodeExecPath: '/opt/app/everworks' })).toEqual({
+		// The Next.js standalone server reads PORT and HOSTNAME (`localhost`: see local-ports.ts).
+		expect(resolveServiceLaunch('web', layout, io, { nodeExecPath: '/opt/app/everworks', ports })).toEqual({
 			command: '/opt/app/everworks',
 			args: ['/opt/app/resources/app-bundle/web/apps/web/server.js'],
 			cwd: '/opt/app/resources/app-bundle/web/apps/web',
-			env: { ELECTRON_RUN_AS_NODE: '1', PORT: '3000' },
+			env: { ELECTRON_RUN_AS_NODE: '1', PORT: '3001', HOSTNAME: 'localhost' },
 			shell: false
 		});
 	});
 
-	it('gives the web server its own PORT, over the env file PORT that belongs to the API', () => {
+	it('gives each service its own PORT, over the env file PORT that belongs to the API', () => {
 		const layout = resolveRuntimeLayout(io, {
 			resourcesPath: '/opt/app/resources',
 			appPath: '/opt/app/resources/app.asar'
 		});
-		const envFile = { PORT: '3100', API_URL: 'http://localhost:3100' };
-		const web = resolveServiceLaunch('web', layout, io, { nodeExecPath: '/opt/app/everworks' });
-		const api = resolveServiceLaunch('api', layout, io, { nodeExecPath: '/opt/app/everworks' });
-		// main.ts merges a launch's env over the env file entries.
-		expect({ ...envFile, ...web?.env }.PORT).toBe(WEB_PORT);
-		expect({ ...envFile, ...api?.env }.PORT).toBe('3100');
-		expect(WEB_PORT).toBe(new URL(WEB_APP_URL).port);
+		const envFile = { PORT: '3100', API_URL: 'http://localhost:3100', HOSTNAME: 'my-laptop' };
+		const web = resolveServiceLaunch('web', layout, io, { nodeExecPath: '/opt/app/everworks', ports });
+		const api = resolveServiceLaunch('api', layout, io, { nodeExecPath: '/opt/app/everworks', ports });
+		// main.ts merges the stack's entries, then a launch's env, over the env file entries.
+		const stack = localStackEnvEntries(ports, envFile);
+		const webEnv: Record<string, string> = { ...envFile, ...stack, ...web?.env };
+		const apiEnv: Record<string, string> = { ...envFile, ...stack, ...api?.env };
+		expect(webEnv.PORT).toBe('3001');
+		// Over the machine name a shell may export.
+		expect(webEnv.HOSTNAME).toBe('localhost');
+		expect(apiEnv.PORT).toBe('3101');
+		// The web calls the API where the API listens.
+		expect(webEnv.API_URL).toBe(`http://${apiEnv.API_HOST}:${apiEnv.PORT}`);
 	});
 
-	it('keeps the repo-checkout launch behavior for developer runs', () => {
+	it('keeps the repo-checkout launch for developer runs, with the same ports and loopback address', () => {
 		const repoIo = ioWith({ [join('/repo', REPO_MARKER)]: 'packages:' });
 		const layout = resolveRuntimeLayout(repoIo, { appPath: '/repo/apps/desktop' });
-		expect(resolveServiceLaunch('api', layout, repoIo, { nodeExecPath: '/bin/electron' })).toEqual({
+		expect(resolveServiceLaunch('api', layout, repoIo, { nodeExecPath: '/bin/electron', ports })).toEqual({
 			command: 'pnpm',
-			args: ['dev:api'],
-			cwd: '/repo'
-		});
-		expect(resolveServiceLaunch('web', layout, repoIo, { nodeExecPath: '/bin/electron' })).toEqual({
-			command: 'pnpm',
-			args: ['dev:web'],
+			args: ['--filter', 'ever-works-api', 'run', 'dev'],
 			cwd: '/repo',
-			env: { PORT: '3000' }
+			env: { PORT: '3101', API_HOST: '127.0.0.1' }
+		});
+		expect(resolveServiceLaunch('web', layout, repoIo, { nodeExecPath: '/bin/electron', ports })).toEqual({
+			command: 'pnpm',
+			args: ['--filter', 'ever-works-web', 'run', 'dev', '--hostname', 'localhost'],
+			cwd: '/repo',
+			env: { PORT: '3001', HOSTNAME: 'localhost' }
 		});
 	});
 
@@ -223,6 +232,6 @@ describe('resolveServiceLaunch', () => {
 		const emptyIo = ioWith({});
 		const layout = resolveRuntimeLayout(emptyIo, { appPath: '/nowhere/apps/desktop' });
 		expect(layout.kind).toBe('unavailable');
-		expect(resolveServiceLaunch('api', layout, emptyIo, { nodeExecPath: '/bin/electron' })).toBeUndefined();
+		expect(resolveServiceLaunch('api', layout, emptyIo, { nodeExecPath: '/bin/electron', ports })).toBeUndefined();
 	});
 });

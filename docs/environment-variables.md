@@ -27,6 +27,7 @@ Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. All other var
 | ----------------- | -------------------------------------- | --------- | --------------------------------------------- | -------- |
 | `APP_TYPE`        | Application type identifier            | `string`  | `api`                                         | Yes      |
 | `PORT`            | HTTP port for the API server           | `number`  | `3100`                                        | Yes      |
+| `API_HOST`        | Address the API binds (unset: all)     | `string`  | _(every interface)_                           | No       |
 | `HTTP_DEBUG`      | Enable verbose HTTP request logging    | `boolean` | `false`                                       | No       |
 | `WEB_URL`         | Full URL of the web application        | `string`  | `http://localhost:3000`                       | Yes      |
 | `ALLOWED_ORIGINS` | CORS allowed origins (comma-separated) | `string`  | `http://localhost:3000,http://localhost:3001` | Yes      |

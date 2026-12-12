@@ -5,6 +5,9 @@ wizard:
 
 - **Local stack** (`local-stack`) — the all-in-one install: the app supervises its own API (:3100)
   and web (:3000) services, with an install wizard for prerequisites, job runtime and database.
+  Both listen on loopback only (the API on `127.0.0.1`, the web on `localhost`); a port another
+  process holds (a dev server on 3000) moves to the next free one at start, and the env file records
+  it (`src/services/local-ports.ts`).
 - **Client** (`remote-client`) — the app runs nothing locally and connects to an Ever Works
   instance that already exists somewhere else (your self-hosted deployment, a team server, the
   hosted platform). The window becomes a native client for that instance.

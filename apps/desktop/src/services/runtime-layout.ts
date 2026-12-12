@@ -1,9 +1,7 @@
 import type { RuntimeLayoutSummary, ServiceId } from '../shared/ipc-contract';
-import { WEB_APP_URL } from './health';
+import type { LocalPorts } from './local-ports';
+import { serviceListenEnv } from './local-ports';
 import { resolveServiceCommand } from './process-manager';
-
-/** The web UI's port: the one the app polls and opens (`WEB_APP_URL`). */
-export const WEB_PORT = new URL(WEB_APP_URL).port;
 
 /**
  * Where the supervised local services actually live.
@@ -216,6 +214,8 @@ export interface ServiceLaunchOptions {
 	 * which is why a bundled install needs no Node.js on the host.
 	 */
 	nodeExecPath: string;
+	/** The ports this start uses (`pickLocalPorts`): each service gets its own listen port and loopback address. */
+	ports: LocalPorts;
 }
 
 /**
@@ -228,9 +228,7 @@ export function resolveServiceLaunch(
 	io: LayoutIo,
 	options: ServiceLaunchOptions
 ): ServiceLaunch | undefined {
-	// The env file's PORT is the API's (3100), and both services receive the env file; Next.js reads PORT too, so
-	// without its own value the web server would try to bind the API's port.
-	const portEnv: Record<string, string> = id === 'web' ? { PORT: WEB_PORT } : {};
+	const listenEnv = serviceListenEnv(id, options.ports);
 
 	if (layout.kind === 'bundled' && layout.bundleRoot && layout.manifest) {
 		const entry = id === 'api' ? layout.manifest.api : layout.manifest.web;
@@ -242,7 +240,7 @@ export function resolveServiceLaunch(
 			args: [io.join(layout.bundleRoot, entry.entry)],
 			cwd: io.join(layout.bundleRoot, entry.cwd),
 			// Runs the Electron binary as a plain Node.js runtime.
-			env: { ELECTRON_RUN_AS_NODE: '1', ...portEnv },
+			env: { ELECTRON_RUN_AS_NODE: '1', ...listenEnv },
 			// An executable path, not a shim: no shell, which would split `Ever Works Desktop.exe` (and an install
 			// under `C:\Program Files`) at the spaces.
 			shell: false
@@ -250,8 +248,7 @@ export function resolveServiceLaunch(
 	}
 
 	if (layout.kind === 'repo' && layout.repoRoot) {
-		const command = resolveServiceCommand(id, layout.repoRoot, io.exists, io.join);
-		return id === 'web' ? { ...command, env: portEnv } : command;
+		return { ...resolveServiceCommand(id, layout.repoRoot, io.exists, io.join), env: listenEnv };
 	}
 
 	return undefined;

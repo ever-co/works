@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import type { RuntimeSelection } from '../shared/ipc-contract';
 import { getRuntime } from '../shared/runtimes';
+import { DEFAULT_LOCAL_PORTS, apiUrl, webAppUrl } from './local-ports';
 
 /** IO abstraction so runtime setup is unit-testable without touching disk/Docker. */
 export interface RuntimeSetupIo {
@@ -63,10 +64,11 @@ export function buildEnvEntries(selection: RuntimeSelection, options: BuildEnvOp
 		throw new Error(`Unknown job runtime: ${selection.runtimeId}`);
 	}
 
+	// The default ports; the desktop moves a busy one at each start and rewrites these (`local-ports.ts`).
 	const entries: Record<string, string> = {
-		PORT: '3100',
-		WEB_URL: 'http://localhost:3000',
-		API_URL: 'http://localhost:3100'
+		PORT: String(DEFAULT_LOCAL_PORTS.api),
+		WEB_URL: webAppUrl(DEFAULT_LOCAL_PORTS),
+		API_URL: apiUrl(DEFAULT_LOCAL_PORTS)
 	};
 
 	// The databases the wizard creates start empty, and the API's migrations are deltas on top of a schema that
