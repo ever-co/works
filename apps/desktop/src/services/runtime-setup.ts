@@ -137,13 +137,42 @@ export function parseEnvFile(content: string): Record<string, string> {
 	return entries;
 }
 
+function envLine(key: string, value: string): string {
+	const needsQuotes = /[\s#]/.test(value);
+	return `${key}=${needsQuotes ? `"${value}"` : value}`;
+}
+
 /** Serialize entries as a dotenv file (quoting values that contain spaces or `#`). */
 export function serializeEnvFile(entries: Record<string, string>): string {
-	const lines = Object.entries(entries).map(([key, value]) => {
-		const needsQuotes = /[\s#]/.test(value);
-		return `${key}=${needsQuotes ? `"${value}"` : value}`;
-	});
+	const lines = Object.entries(entries).map(([key, value]) => envLine(key, value));
 	return `${ENV_FILE_HEADER}\n\n${lines.join('\n')}\n`;
+}
+
+/**
+ * Set `entries` in an existing env file's text and keep everything else as written (comments, order, quoting):
+ * a key's existing line is replaced in place, a new key is appended. An empty file becomes a generated one.
+ */
+export function setEnvFileEntries(content: string, entries: Record<string, string>): string {
+	if (content.trim() === '') {
+		return serializeEnvFile(entries);
+	}
+	const newline = content.includes('\r\n') ? '\r\n' : '\n';
+	const lines = content.split(/\r?\n/);
+	if (lines[lines.length - 1] === '') {
+		lines.pop();
+	}
+	for (const [key, value] of Object.entries(entries)) {
+		const index = lines.findIndex((line) => {
+			const trimmed = line.trim();
+			return !trimmed.startsWith('#') && trimmed.slice(0, trimmed.indexOf('=')).trim() === key;
+		});
+		if (index >= 0) {
+			lines[index] = envLine(key, value);
+		} else {
+			lines.push(envLine(key, value));
+		}
+	}
+	return `${lines.join(newline)}${newline}`;
 }
 
 /**

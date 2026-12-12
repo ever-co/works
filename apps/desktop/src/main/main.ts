@@ -24,8 +24,7 @@ import {
 	applyRuntimeSelection,
 	detectDocker,
 	missingSecretEntries,
-	parseEnvFile,
-	serializeEnvFile
+	setEnvFileEntries
 } from '../services/runtime-setup';
 import { loadConfig, saveConfig } from './config-store';
 import { createTray } from './tray';
@@ -200,7 +199,8 @@ function bootstrap(): void {
 	};
 
 	// The wizard writes the generated secrets; an env file from an older version (or written by hand) may lack them,
-	// and both services refuse to start without them. Add and persist the missing ones, never replace present ones.
+	// and both services refuse to start without them. Add and persist the missing ones, never replace present ones,
+	// and leave the rest of the operator's file as written.
 	const withPersistedSecrets = (entries: Record<string, string>): Record<string, string> => {
 		const missing = missingSecretEntries(entries);
 		if (Object.keys(missing).length === 0) {
@@ -208,7 +208,7 @@ function bootstrap(): void {
 		}
 		const content = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
 		fs.mkdirSync(path.dirname(envFilePath), { recursive: true });
-		fs.writeFileSync(envFilePath, serializeEnvFile({ ...parseEnvFile(content), ...missing }), {
+		fs.writeFileSync(envFilePath, setEnvFileEntries(content, missing), {
 			encoding: 'utf8',
 			mode: 0o600
 		});

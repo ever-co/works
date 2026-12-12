@@ -263,7 +263,7 @@ jobs:
           # cell with `bundle_runtime`.
           if [ "${{ inputs.bundle_runtime }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
             echo "stage=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ steps.cell.outputs.target }}" = "linux" ]; then
+          elif [ "${{ steps.cell.outputs.target }}" = "linux" ]; then
             echo "stage=true" >> "$GITHUB_OUTPUT"
           else
             echo "stage=false" >> "$GITHUB_OUTPUT"

@@ -11,6 +11,7 @@ import {
 	missingSecretEntries,
 	parseEnvFile,
 	serializeEnvFile,
+	setEnvFileEntries,
 	startDockerInfra
 } from './runtime-setup';
 
@@ -189,6 +190,25 @@ describe('docker helpers', () => {
 			args: ['compose', '-f', 'docker-compose.infra.yml', 'up', '-d'],
 			cwd: '/repo'
 		});
+	});
+});
+
+describe('setEnvFileEntries', () => {
+	it('replaces a key in place and appends a new one, keeping comments, order and quoting', () => {
+		const content = '# mine\r\nPORT=3100\r\nAUTH_SECRET=\r\n# keep\r\nNAME="a b"\r\n';
+		expect(setEnvFileEntries(content, { AUTH_SECRET: 'x'.repeat(64), PLATFORM_ENCRYPTION_KEY: 'k' })).toBe(
+			`# mine\r\nPORT=3100\r\nAUTH_SECRET=${'x'.repeat(64)}\r\n# keep\r\nNAME="a b"\r\nPLATFORM_ENCRYPTION_KEY=k\r\n`
+		);
+	});
+
+	it('never takes a commented-out key for the real one', () => {
+		expect(setEnvFileEntries('# AUTH_SECRET=old\nPORT=1\n', { AUTH_SECRET: 'new' })).toBe(
+			'# AUTH_SECRET=old\nPORT=1\nAUTH_SECRET=new\n'
+		);
+	});
+
+	it('writes a generated file when there is none', () => {
+		expect(parseEnvFile(setEnvFileEntries('', { AUTH_SECRET: 's' }))).toEqual({ AUTH_SECRET: 's' });
 	});
 });
 

@@ -44,7 +44,7 @@
  *   node scripts/prepare-bundle.js --skip       # write a placeholder manifest only
  */
 
-const { execFileSync } = require('node:child_process');
+const { execFileSync, execSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -142,18 +142,21 @@ function deployPackage(filter, target) {
 	// dependencies are built for the target platform.
 	const args = ['deploy', `--filter=${filter}`, '--prod', '--legacy', '--config.node-linker=hoisted', target];
 	// Prefer pnpm's own JS entry (set when this script runs through a pnpm
-	// script): Node refuses to spawn `pnpm.cmd` on Windows without a shell,
-	// and a shell would re-parse the arguments.
+	// script), started without a shell. Run directly with `node`, the script
+	// falls back to `pnpm`, which on Windows is the `pnpm.cmd` shim that only a
+	// shell can start: one command line, with any argument that holds spaces
+	// (the target path) quoted.
 	const pnpmJs = process.env.npm_execpath;
 	if (pnpmJs && pnpmJs.endsWith('.cjs')) {
 		execFileSync(process.execPath, [pnpmJs, ...args], { cwd: REPO_ROOT, stdio: 'inherit' });
 		return;
 	}
-	execFileSync(process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm', args, {
-		cwd: REPO_ROOT,
-		stdio: 'inherit',
-		shell: process.platform === 'win32'
-	});
+	if (process.platform === 'win32') {
+		const quoted = args.map((arg) => (/\s/.test(arg) ? `"${arg}"` : arg));
+		execSync(['pnpm', ...quoted].join(' '), { cwd: REPO_ROOT, stdio: 'inherit' });
+		return;
+	}
+	execFileSync('pnpm', args, { cwd: REPO_ROOT, stdio: 'inherit' });
 }
 
 function stageApi() {
@@ -250,7 +253,8 @@ function verifyNativeModules(apiDir) {
 		if (!fs.existsSync(path.join(apiDir, 'node_modules', name, 'package.json'))) {
 			continue;
 		}
-		const script = `const m = require(require.resolve(${JSON.stringify(name)}, { paths: [process.cwd()] })); ${smoke}`;
+		// Resolved from the deployed tree itself, never from wherever this script runs.
+		const script = `const m = require(require.resolve(${JSON.stringify(name)}, { paths: [${JSON.stringify(apiDir)}] })); ${smoke}`;
 		try {
 			run(script, apiDir);
 			log(`native module ${name} loads in Electron's Node.js`);
