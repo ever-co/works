@@ -14,21 +14,32 @@
  *
  *   bundle/
  *     bundle-manifest.json   <- describes what is inside (see runtime-layout.ts)
- *     api/                   <- `pnpm deploy` output: dist/ + production node_modules
- *     web/                   <- Next.js standalone server + static assets
+ *     api/                   <- `pnpm deploy` output: dist/ + production node_modules (hoisted, no links)
+ *     web/apps/web/          <- Next.js standalone server + static assets, with the web package's production
+ *                               node_modules from a hoisted `pnpm deploy` (no links)
  *
  * electron-builder copies that directory into `resources/app-bundle`, and the
  * app runs both entry points on Electron's own embedded Node.js
  * (`ELECTRON_RUN_AS_NODE`), so the install needs no host toolchain at all.
  *
+ * NATIVE MODULES: the API's native dependencies must load in ELECTRON's Node.js,
+ * not in the Node.js that ran `pnpm deploy`; the two have different module ABIs
+ * (Electron 45: Node 24, ABI 150). Only N-API modules load in both, which is why
+ * better-sqlite3 must stay on 13+ (12 was built per ABI and failed to load, so the
+ * default embedded-SQLite database could not open). After staging, the script
+ * loads each native module with the Electron binary (`ELECTRON_RUN_AS_NODE`) and
+ * treats a failure like any other staging failure.
+ *
  * DEGRADED MODE: when the platform build output is not present (a fast PR
  * packaging run, or a fork that skipped the platform build), the script writes
  * a `bundled: false` manifest and exits 0 with a LOUD warning. Packaging still
  * succeeds — the resulting app simply reports that local-stack mode is
- * unavailable and offers client mode instead.
+ * unavailable and offers client mode instead. With `--strict` (release builds)
+ * any staging failure exits 1 instead, so no installer ships without the runtime.
  *
  * Usage:
  *   node scripts/prepare-bundle.js              # stage everything that is available
+ *   node scripts/prepare-bundle.js --strict     # same, but fail instead of degrading
  *   node scripts/prepare-bundle.js --skip       # write a placeholder manifest only
  */
 
@@ -89,21 +100,46 @@ function rmrf(target) {
 	fs.rmSync(target, { recursive: true, force: true });
 }
 
+/**
+ * Every symbolic link or junction under `root`, relative to it. The runtime must have none: a Windows installer
+ * cannot recreate them, and a junction holds an absolute path to the build machine.
+ */
+function findLinks(root) {
+	const links = [];
+	const stack = [root];
+	while (stack.length > 0) {
+		const dir = stack.pop();
+		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+			const full = path.join(dir, entry.name);
+			if (entry.isSymbolicLink()) {
+				links.push(path.relative(root, full));
+			} else if (entry.isDirectory()) {
+				stack.push(full);
+			}
+		}
+	}
+	return links;
+}
+
 function copyDir(from, to) {
 	fs.mkdirSync(path.dirname(to), { recursive: true });
 	fs.cpSync(from, to, { recursive: true, dereference: true });
 }
 
 /**
- * `pnpm deploy` produces a standalone directory with real (non-symlinked)
- * production dependencies — the only supported way to lift one workspace
- * package out of a pnpm monorepo.
+ * `pnpm deploy` lifts one workspace package out of the monorepo with its production dependencies — the only
+ * supported way to do that with pnpm.
+ *
+ * `node-linker=hoisted` makes those dependencies a flat tree of real directories. pnpm's default layout is made
+ * of links (`node_modules/<pkg>` -> `node_modules/.pnpm/...`), and on Windows those are junctions, which always
+ * hold an ABSOLUTE path: an installer built from them pointed at the build machine's checkout
+ * (`...\apps\desktop\bundle\api\node_modules\.pnpm\...`) and could not start anywhere else.
  */
-function deployApi(target) {
+function deployPackage(filter, target) {
 	// `--legacy` is required by pnpm 10 unless the workspace opts into
 	// `inject-workspace-packages`. Install scripts stay ENABLED so native
-	// dependencies (better-sqlite3, bcrypt) are built for the target platform.
-	const args = ['deploy', '--filter=ever-works-api', '--prod', '--legacy', target];
+	// dependencies are built for the target platform.
+	const args = ['deploy', `--filter=${filter}`, '--prod', '--legacy', '--config.node-linker=hoisted', target];
 	// Prefer pnpm's own JS entry (set when this script runs through a pnpm
 	// script): Node refuses to spawn `pnpm.cmd` on Windows without a shell,
 	// and a shell would re-parse the arguments.
@@ -128,7 +164,7 @@ function stageApi() {
 	const target = path.join(BUNDLE_DIR, API_CWD);
 	rmrf(target);
 	try {
-		deployApi(target);
+		deployPackage('ever-works-api', target);
 	} catch (error) {
 		return { ok: false, reason: `pnpm deploy of ever-works-api failed: ${error.message}` };
 	}
@@ -148,7 +184,72 @@ function stageApi() {
 	if (fs.existsSync(plugins)) {
 		copyDir(plugins, path.join(target, 'plugins'));
 	}
+
+	const native = verifyNativeModules(target);
+	if (!native.ok) {
+		return native;
+	}
 	log(`staged API runtime at ${target}`);
+	return { ok: true };
+}
+
+/**
+ * Native modules the API needs to boot, each with a smoke test that must pass in
+ * Electron's Node.js. A module the deployed API does not contain is skipped.
+ */
+const NATIVE_SMOKE_TESTS = {
+	'better-sqlite3':
+		"const Database = m; const db = new Database(':memory:'); db.prepare('select 1 as one').get(); db.close();",
+	bcrypt: "if (!m.compareSync('desktop', m.hashSync('desktop', 4))) throw new Error('hash mismatch');"
+};
+
+/** The Electron binary of the desktop app (`require('electron')` answers its path). */
+function electronBinary() {
+	const binary = require(require.resolve('electron', { paths: [DESKTOP_DIR] }));
+	if (typeof binary !== 'string' || !fs.existsSync(binary)) {
+		throw new Error(
+			`the Electron binary is not installed (${binary}); run \`node node_modules/electron/install.js\` in apps/desktop`
+		);
+	}
+	return binary;
+}
+
+/** Load every native module of the deployed API in Electron's Node.js, the runtime the installed app uses. */
+function verifyNativeModules(apiDir) {
+	let binary;
+	try {
+		binary = electronBinary();
+	} catch (error) {
+		return { ok: false, reason: `cannot check the native modules: ${error.message}` };
+	}
+	const failures = [];
+	for (const [name, smoke] of Object.entries(NATIVE_SMOKE_TESTS)) {
+		if (!fs.existsSync(path.join(apiDir, 'node_modules', name, 'package.json'))) {
+			continue;
+		}
+		const script = `const m = require(require.resolve(${JSON.stringify(name)}, { paths: [process.cwd()] })); ${smoke}`;
+		try {
+			execFileSync(binary, ['-e', script], {
+				cwd: apiDir,
+				env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+				stdio: ['ignore', 'pipe', 'pipe']
+			});
+			log(`native module ${name} loads in Electron's Node.js`);
+		} catch (error) {
+			const stderr = String(error.stderr || error.message)
+				.trim()
+				.split('\n')
+				.slice(0, 3)
+				.join(' ');
+			failures.push(`${name} (${stderr})`);
+		}
+	}
+	if (failures.length > 0) {
+		return {
+			ok: false,
+			reason: `native modules do not load in Electron's Node.js: ${failures.join('; ')}`
+		};
+	}
 	return { ok: true };
 }
 
@@ -164,7 +265,28 @@ function stageWeb() {
 
 	const target = path.join(BUNDLE_DIR, 'web');
 	rmrf(target);
-	copyDir(standalone, target);
+	// From the standalone output only the server (`server.js`, `.next/`, `package.json`) is taken. Its traced
+	// `node_modules` copies pnpm's links as they are, which on Windows are junctions to the checkout's own store
+	// (`apps/web/node_modules/next` -> `<repo>/node_modules/.pnpm/next@.../node_modules/next`); dereferenced, a
+	// package loses the siblings it resolves its own dependencies from (`next` could not find `@swc/helpers`).
+	// The dependencies come from a hoisted deploy of the web package instead: real directories, no links.
+	const webDir = path.join(BUNDLE_DIR, WEB_CWD);
+	const standaloneWeb = path.join(standalone, 'apps', 'web');
+	fs.mkdirSync(webDir, { recursive: true });
+	fs.cpSync(standaloneWeb, webDir, {
+		recursive: true,
+		dereference: true,
+		filter: (source) => path.relative(standaloneWeb, source).split(path.sep)[0] !== 'node_modules'
+	});
+	const deployDir = path.join(BUNDLE_DIR, '.web-deploy');
+	rmrf(deployDir);
+	try {
+		deployPackage('ever-works-web', deployDir);
+	} catch (error) {
+		return { ok: false, reason: `pnpm deploy of ever-works-web failed: ${error.message}` };
+	}
+	fs.renameSync(path.join(deployDir, 'node_modules'), path.join(webDir, 'node_modules'));
+	rmrf(deployDir);
 
 	// The standalone server does not include the static assets or `public/`.
 	const staticFrom = path.join(REPO_ROOT, 'apps', 'web', '.next', 'static');
@@ -181,6 +303,7 @@ function stageWeb() {
 
 function main() {
 	const skip = process.argv.includes('--skip');
+	const strict = process.argv.includes('--strict');
 	log(`repo root: ${REPO_ROOT}`);
 	log(`bundle dir: ${BUNDLE_DIR} (${os.platform()})`);
 
@@ -190,14 +313,35 @@ function main() {
 		return;
 	}
 
+	const fail = (reason) => {
+		if (strict) {
+			console.error(`::error title=Desktop runtime bundle::${reason}`);
+			console.error(`[prepare-bundle] ERROR (--strict): ${reason}`);
+			process.exitCode = 1;
+			return;
+		}
+		// A half-staged runtime is dead weight in the installer.
+		rmrf(BUNDLE_DIR);
+		writePlaceholder(reason);
+	};
+
 	const api = stageApi();
 	if (!api.ok) {
-		writePlaceholder(api.reason);
+		fail(api.reason);
 		return;
 	}
 	const web = stageWeb();
 	if (!web.ok) {
-		writePlaceholder(web.reason);
+		fail(web.reason);
+		return;
+	}
+	const links = findLinks(BUNDLE_DIR);
+	if (links.length > 0) {
+		fail(
+			`the runtime holds ${links.length} symbolic link(s) or junction(s), which installers cannot carry (first: ${links
+				.slice(0, 3)
+				.join(', ')})`
+		);
 		return;
 	}
 

@@ -40,7 +40,7 @@ The mode card tells you which one you got: a green **Bundled runtime** badge (wi
 
 :::note Fast PR builds ship without the payload
 
-Staging the runtime payload needs a full platform build, so CI does it on the Linux cell for pushes and on all three only when a `workflow_dispatch` run sets `bundle_runtime: true`. Pull-request builds package the shell alone: they carry a `bundled: false` manifest, and the app that comes out offers **client mode only**. That is expected, not a broken build.
+Staging the runtime payload needs a full platform build. Pushes to `stage` and `main` are releases, so every cell stages it and the run fails rather than publish an installer without it. A `workflow_dispatch` run stages it on Linux, or on all three with `bundle_runtime: true`. Builds without the payload carry a `bundled: false` manifest, and the app that comes out offers **client mode only**. That is expected for those builds, not a broken build.
 
 :::
 
@@ -108,6 +108,8 @@ flowchart TD
     | **Local Postgres via docker-compose infra** | Postgres 17 from `docker-compose.infra.yml`, on `localhost:5432` with the compose defaults. Greyed out when Docker was not detected. |
     | **External Postgres (connection URL)**      | Your own server. You must supply the **Postgres connection URL** — the step will not advance without it.                             |
 
+    The two databases the app creates (embedded SQLite and the docker-compose Postgres) start empty, so the env file turns on schema creation from the entities (`DATABASE_AUTOMIGRATE=true`) and turns off startup migrations (`RUN_MIGRATIONS=false`), the same pair the compose stack uses: the migrations are changes on top of that schema and cannot build it from nothing. An external Postgres keeps the API's own defaults (migrations on, schema creation off).
+
     The **Provision Postgres + Redis via docker-compose.infra.yml** checkbox is separate from the database choice (BullMQ users on SQLite still want the Redis). Ticking it makes the next step run `docker compose -f docker-compose.infra.yml up -d`, which brings up `ever-works-db` (Postgres 17-alpine, `:5432`) and `ever-works-redis` (Redis 7-alpine, `:6379`) with named volumes.
 
     :::note The compose option is a source-checkout affordance
@@ -146,11 +148,11 @@ flowchart TD
 
 Everything lives in the app's own user-data directory (`%APPDATA%\…` on Windows, `~/Library/Application Support/…` on macOS, `~/.config/…` on Linux) — nothing is written into your monorepo checkout:
 
-| File                     | What it holds                                                                                                                                                                             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `desktop-config.json`    | Whether the wizard completed, the mode, the runtime selection, the env file path, the remote connection.                                                                                  |
-| `ever-works-desktop.env` | The generated environment file passed to the supervised API and web processes. It carries a header saying it is yours to edit and that re-running the wizard overwrites the keys it owns. |
-| `ever-works.db`          | The embedded SQLite database, when you chose that option.                                                                                                                                 |
+| File                     | What it holds                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `desktop-config.json`    | Whether the wizard completed, the mode, the runtime selection, the env file path, the remote connection.                                                                                                                                                                                                                                                                                    |
+| `ever-works-desktop.env` | The generated environment file passed to the supervised API and web processes. It carries a header saying it is yours to edit and that re-running the wizard overwrites the keys it owns. It also holds this install's own `AUTH_SECRET` and `PLATFORM_ENCRYPTION_KEY`, generated once and never replaced (an env file without them gets them when the services start), so keep it private. |
+| `ever-works.db`          | The embedded SQLite database, when you chose that option.                                                                                                                                                                                                                                                                                                                                   |
 
 A corrupt or missing config falls back to defaults rather than refusing to launch.
 

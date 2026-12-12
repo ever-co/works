@@ -69,11 +69,11 @@ class FakeScheduler implements Scheduler {
 function createHarness(overrides: Partial<ManagedServiceOptions> = {}) {
 	const scheduler = new FakeScheduler();
 	const spawned: FakeChild[] = [];
-	const spawnCalls: Array<{ command: string; args: string[]; cwd: string }> = [];
+	const spawnCalls: Array<{ command: string; args: string[]; cwd: string; shell?: boolean }> = [];
 	const spawnFn: SpawnFn = (command, args, options) => {
 		const child = new FakeChild();
 		spawned.push(child);
-		spawnCalls.push({ command, args, cwd: options.cwd });
+		spawnCalls.push({ command, args, cwd: options.cwd, shell: options.shell });
 		return child;
 	};
 	const service = new ManagedService(
@@ -87,6 +87,21 @@ const flush = async () => {
 	await Promise.resolve();
 	await Promise.resolve();
 };
+
+describe('ManagedService shell', () => {
+	it('uses a shell on Windows by default (pnpm is a .cmd shim) and none elsewhere', () => {
+		const { service, spawnCalls } = createHarness();
+		service.start();
+		expect(spawnCalls[0]?.shell).toBe(process.platform === 'win32');
+	});
+
+	it('starts without a shell when the launch says so (a path with spaces would be split)', () => {
+		const exe = 'C:\\Program Files\\Ever Works Desktop\\Ever Works Desktop.exe';
+		const { service, spawnCalls } = createHarness({ command: exe, args: ['main.js'], shell: false });
+		service.start();
+		expect(spawnCalls[0]).toMatchObject({ command: exe, shell: false });
+	});
+});
 
 describe('computeBackoffMs', () => {
 	it('doubles per attempt and caps at the max', () => {
@@ -112,7 +127,9 @@ describe('ManagedService', () => {
 	it('spawns with the configured command and becomes running without a ready pattern', () => {
 		const { service, spawnCalls } = createHarness();
 		service.start();
-		expect(spawnCalls).toEqual([{ command: 'pnpm', args: ['dev:api'], cwd: '/repo' }]);
+		expect(spawnCalls).toEqual([
+			{ command: 'pnpm', args: ['dev:api'], cwd: '/repo', shell: process.platform === 'win32' }
+		]);
 		expect(service.status().state).toBe('running');
 		expect(service.status().pid).toBe(4321);
 	});

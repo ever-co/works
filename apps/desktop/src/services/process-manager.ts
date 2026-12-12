@@ -40,6 +40,12 @@ export interface ManagedServiceOptions {
 	args: string[];
 	cwd: string;
 	env?: Record<string, string>;
+	/**
+	 * Run the command through a shell. Defaults to on for Windows, where `pnpm` is a `.cmd` shim that only a shell
+	 * can start. A shell joins the command line without quoting, so an absolute path with spaces (an installed
+	 * `C:\Program Files\Ever Works Desktop\Ever Works Desktop.exe`) must be launched with it off.
+	 */
+	shell?: boolean;
 	/** When set, the service only becomes `running` once a log line matches. */
 	readyPattern?: RegExp;
 	restartOnCrash?: boolean;
@@ -159,7 +165,7 @@ export class ManagedService {
 			child = this.deps.spawnFn(this.options.command, this.options.args, {
 				cwd: this.options.cwd,
 				env: this.options.env ? { ...process.env, ...this.options.env } : undefined,
-				shell: process.platform === 'win32'
+				shell: this.options.shell ?? process.platform === 'win32'
 			});
 		} catch (error) {
 			this.log('system', `spawn failed: ${(error as Error).message}`);

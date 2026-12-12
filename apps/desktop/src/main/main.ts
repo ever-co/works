@@ -20,7 +20,13 @@ import { allowedOriginsFor, probeRemote, resolveRemoteConnection } from '../serv
 import type { LayoutIo, LayoutProbeInput, RuntimeLayout } from '../services/runtime-layout';
 import { resolveRuntimeLayout, resolveServiceLaunch, toLayoutSummary } from '../services/runtime-layout';
 import type { RuntimeSetupIo } from '../services/runtime-setup';
-import { applyRuntimeSelection, detectDocker } from '../services/runtime-setup';
+import {
+	applyRuntimeSelection,
+	detectDocker,
+	missingSecretEntries,
+	parseEnvFile,
+	serializeEnvFile
+} from '../services/runtime-setup';
 import { loadConfig, saveConfig } from './config-store';
 import { createTray } from './tray';
 
@@ -96,7 +102,9 @@ const runtimeSetupIo: RuntimeSetupIo = {
 	},
 	writeFile: async (filePath, content) => {
 		fs.mkdirSync(path.dirname(filePath), { recursive: true });
-		fs.writeFileSync(filePath, content, 'utf8');
+		// The env file holds the install's secrets (AUTH_SECRET, PLATFORM_ENCRYPTION_KEY): owner-only where the OS
+		// has modes (applies when the file is created).
+		fs.writeFileSync(filePath, content, { encoding: 'utf8', mode: 0o600 });
 	}
 };
 
@@ -191,11 +199,27 @@ function bootstrap(): void {
 		});
 	};
 
+	// The wizard writes the generated secrets; an env file from an older version (or written by hand) may lack them,
+	// and both services refuse to start without them. Add and persist the missing ones, never replace present ones.
+	const withPersistedSecrets = (entries: Record<string, string>): Record<string, string> => {
+		const missing = missingSecretEntries(entries);
+		if (Object.keys(missing).length === 0) {
+			return entries;
+		}
+		const content = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
+		fs.mkdirSync(path.dirname(envFilePath), { recursive: true });
+		fs.writeFileSync(envFilePath, serializeEnvFile({ ...parseEnvFile(content), ...missing }), {
+			encoding: 'utf8',
+			mode: 0o600
+		});
+		return { ...entries, ...missing };
+	};
+
 	const ensureServices = (): boolean => {
 		if (manager.all().length > 0) {
 			return true;
 		}
-		const env = envEntries();
+		const env = withPersistedSecrets(envEntries());
 		const api = resolveServiceLaunch('api', layout, layoutIo, { nodeExecPath: process.execPath });
 		const web = resolveServiceLaunch('web', layout, layoutIo, { nodeExecPath: process.execPath });
 		if (!api || !web) {
@@ -212,6 +236,7 @@ function bootstrap(): void {
 			// The embedded API reports its anonymous usage statistics as a desktop
 			// installation (the operator's own env file can still say otherwise).
 			env: { EVER_INSTALL_SOURCE: 'desktop', ...env, ...api.env },
+			shell: api.shell,
 			readyPattern: /Nest application successfully started|listening/i
 		});
 		manager.create({
@@ -220,6 +245,7 @@ function bootstrap(): void {
 			args: web.args,
 			cwd: web.cwd,
 			env: { ...env, ...web.env },
+			shell: web.shell,
 			readyPattern: /ready|started server|compiled/i
 		});
 		for (const service of manager.all()) {

@@ -6,7 +6,9 @@ import {
 	applyRuntimeSelection,
 	buildEnvEntries,
 	detectDocker,
+	generateSecret,
 	mergeEnvEntries,
+	missingSecretEntries,
 	parseEnvFile,
 	serializeEnvFile,
 	startDockerInfra
@@ -91,6 +93,26 @@ describe('buildEnvEntries', () => {
 		expect(entries.DATABASE_URL).toBe('postgres://u:p@db.example:5432/ew');
 	});
 
+	it('bootstraps the fresh databases it creates with synchronize, never an external one', () => {
+		// The migrations are deltas on a synchronized schema: alone they fail on an empty database.
+		for (const database of ['embedded-sqlite', 'docker-postgres'] as const) {
+			const entries = buildEnvEntries(bullmqSelection({ database }));
+			expect([database, entries.DATABASE_AUTOMIGRATE, entries.RUN_MIGRATIONS]).toEqual([
+				database,
+				'true',
+				'false'
+			]);
+		}
+		const external = buildEnvEntries(
+			bullmqSelection({ database: 'external-postgres', externalDatabaseUrl: 'postgres://u:p@db/ew' })
+		);
+		// Explicit API defaults: a previous embedded selection's `true`, kept by the env file merge, is replaced.
+		expect(mergeEnvEntries({ DATABASE_AUTOMIGRATE: 'true', RUN_MIGRATIONS: 'false' }, external)).toMatchObject({
+			DATABASE_AUTOMIGRATE: 'false',
+			RUN_MIGRATIONS: 'true'
+		});
+	});
+
 	it('lets user values override field defaults and includes Trigger.dev cloud credentials', () => {
 		const entries = buildEnvEntries({
 			runtimeId: 'job-runtime-trigger',
@@ -170,6 +192,22 @@ describe('docker helpers', () => {
 	});
 });
 
+describe('missingSecretEntries / generateSecret', () => {
+	it('fills only the absent or empty secrets', () => {
+		expect(missingSecretEntries({ AUTH_SECRET: 'kept', PLATFORM_ENCRYPTION_KEY: '' }, () => 'new')).toEqual({
+			PLATFORM_ENCRYPTION_KEY: 'new'
+		});
+		expect(missingSecretEntries({ AUTH_SECRET: 'a', PLATFORM_ENCRYPTION_KEY: 'b' }, () => 'new')).toEqual({});
+	});
+
+	it('generates long random values the env file stores unquoted', () => {
+		const one = generateSecret();
+		expect(one).toMatch(/^[A-Za-z0-9_-]{64}$/);
+		expect(generateSecret()).not.toBe(one);
+		expect(parseEnvFile(serializeEnvFile({ AUTH_SECRET: one })).AUTH_SECRET).toBe(one);
+	});
+});
+
 describe('applyRuntimeSelection', () => {
 	it('writes the merged env file without touching docker when infra is not requested', async () => {
 		const state: FakeIoState = {
@@ -189,6 +227,34 @@ describe('applyRuntimeSelection', () => {
 		expect(written.CUSTOM).toBe('kept');
 		expect(written.PORT).toBe('3100');
 		expect(written.DATABASE_PATH).toBe('/data/ever-works.db');
+	});
+
+	it('generates the secrets the local stack needs once, and keeps them on every later apply', async () => {
+		const state: FakeIoState = { files: {}, commands: [], dockerAvailable: false };
+		let counter = 0;
+		const generate = () => `secret-${(counter += 1)}-${'x'.repeat(40)}`;
+		await applyRuntimeSelection(fakeIo(state), {
+			selection: bullmqSelection(),
+			envFilePath: '/data/desktop.env',
+			repoRoot: '/repo',
+			generateSecret: generate
+		});
+		const first = parseEnvFile(state.files['/data/desktop.env']);
+		expect(first.AUTH_SECRET).toBe(`secret-1-${'x'.repeat(40)}`);
+		expect(first.PLATFORM_ENCRYPTION_KEY).toBe(`secret-2-${'x'.repeat(40)}`);
+
+		// A second apply (the wizard run again) must not rotate them: that would sign users out and make
+		// stored credentials unreadable.
+		await applyRuntimeSelection(fakeIo(state), {
+			selection: bullmqSelection({ database: 'external-postgres' }),
+			envFilePath: '/data/desktop.env',
+			repoRoot: '/repo',
+			generateSecret: generate
+		});
+		const second = parseEnvFile(state.files['/data/desktop.env']);
+		expect(second.AUTH_SECRET).toBe(first.AUTH_SECRET);
+		expect(second.PLATFORM_ENCRYPTION_KEY).toBe(first.PLATFORM_ENCRYPTION_KEY);
+		expect(counter).toBe(2);
 	});
 
 	it('provisions docker infra when requested and reports it', async () => {

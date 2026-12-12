@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import type { RuntimeSelection } from '../shared/ipc-contract';
 import { getRuntime } from '../shared/runtimes';
 
@@ -68,13 +69,21 @@ export function buildEnvEntries(selection: RuntimeSelection, options: BuildEnvOp
 		API_URL: 'http://localhost:3100'
 	};
 
+	// The databases the wizard creates start empty, and the API's migrations are deltas on top of a schema that
+	// TypeORM `synchronize` creates (the first one alters `activity_log`): run alone they stop at
+	// `Table "activity_log" does not exist`. Same combination as the compose stack (`.env.compose`, SCHEMA
+	// BOOTSTRAP): synchronize on, startup migrations off. An external database is the operator's, left to them.
+	const freshSchema = { DATABASE_AUTOMIGRATE: 'true', RUN_MIGRATIONS: 'false' };
+
 	if (selection.database === 'embedded-sqlite') {
 		entries.DATABASE_TYPE = 'sqlite';
 		entries.DATABASE_IN_MEMORY = 'false';
 		if (options.sqliteDbPath) {
 			entries.DATABASE_PATH = options.sqliteDbPath;
 		}
+		Object.assign(entries, freshSchema);
 	} else if (selection.database === 'docker-postgres') {
+		Object.assign(entries, freshSchema);
 		// Matches the defaults baked into docker-compose.infra.yml.
 		entries.DATABASE_TYPE = 'postgres';
 		entries.DATABASE_HOST = 'localhost';
@@ -84,6 +93,10 @@ export function buildEnvEntries(selection: RuntimeSelection, options: BuildEnvOp
 		entries.DATABASE_NAME = 'ever_works';
 	} else {
 		entries.DATABASE_TYPE = 'postgres';
+		// The API's own defaults, written out so a previous embedded/docker selection's `synchronize` (kept by the
+		// env file merge) never reaches the operator's database.
+		entries.DATABASE_AUTOMIGRATE = 'false';
+		entries.RUN_MIGRATIONS = 'true';
 		if (selection.externalDatabaseUrl) {
 			entries.DATABASE_URL = selection.externalDatabaseUrl;
 		}
@@ -133,6 +146,35 @@ export function serializeEnvFile(entries: Record<string, string>): string {
 	return `${ENV_FILE_HEADER}\n\n${lines.join('\n')}\n`;
 }
 
+/**
+ * Secrets the local stack refuses to start without, which nothing else provides on a desktop install:
+ * `AUTH_SECRET` (API JWT signing and the web tier's cookie sealing; both require 32+ characters) and
+ * `PLATFORM_ENCRYPTION_KEY` (encrypts the credentials users store; webhook secrets are refused without it).
+ */
+export const GENERATED_SECRET_KEYS = ['AUTH_SECRET', 'PLATFORM_ENCRYPTION_KEY'] as const;
+
+/** 48 random bytes, base64url: 64 characters, nothing the env file needs to quote. */
+export function generateSecret(): string {
+	return randomBytes(48).toString('base64url');
+}
+
+/**
+ * The generated secrets an env file is missing. Present values are never replaced: a new AUTH_SECRET signs
+ * everyone out, and a new PLATFORM_ENCRYPTION_KEY makes the credentials already stored unreadable.
+ */
+export function missingSecretEntries(
+	existing: Record<string, string>,
+	generate: () => string = generateSecret
+): Record<string, string> {
+	const entries: Record<string, string> = {};
+	for (const key of GENERATED_SECRET_KEYS) {
+		if (!existing[key]) {
+			entries[key] = generate();
+		}
+	}
+	return entries;
+}
+
 /** Merge generated entries over an existing env file's entries (generated keys win, unrelated keys survive). */
 export function mergeEnvEntries(
 	existing: Record<string, string>,
@@ -165,6 +207,8 @@ export interface ApplyRuntimeSelectionOptions {
 	envFilePath: string;
 	repoRoot: string;
 	sqliteDbPath?: string;
+	/** Source of the generated secrets (tests pass a fixed one). */
+	generateSecret?: () => string;
 }
 
 export interface ApplyRuntimeSelectionResult {
@@ -199,7 +243,8 @@ export async function applyRuntimeSelection(
 	const generated = buildEnvEntries(selection, { sqliteDbPath });
 	const existingContent = await io.readFile(envFilePath);
 	const existing = existingContent ? parseEnvFile(existingContent) : {};
-	const entries = mergeEnvEntries(existing, generated);
+	const merged = mergeEnvEntries(existing, generated);
+	const entries = { ...merged, ...missingSecretEntries(merged, options.generateSecret) };
 	await io.writeFile(envFilePath, serializeEnvFile(entries));
 
 	return { envFilePath, entries, dockerStarted };
