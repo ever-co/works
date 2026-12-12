@@ -4,7 +4,8 @@
 # live in the repository. `scripts/package-app.js` resolves a signing plan from
 # the environment (repository secrets, exported by
 # `.github/workflows/desktop-build.yml`) and hands electron-builder the right
-# CSC_* variables plus `-c.mac.notarize=<bool>`. With no secrets present the
+# CSC_* variables, `-c.win.azureSignOptions.*` (Azure Trusted Signing) and
+# `-c.mac.notarize=<bool>`. With no secrets present the
 # build degrades to an UNSIGNED installer and prints a loud warning, so forks
 # and pull requests still produce artifacts.
 #

@@ -100,6 +100,8 @@ jobs:
     env:
       # Secrets cannot be read in `if:`, so the upload steps below test this.
       CI_ARTIFACTS_S3: ${{ secrets.CI_ARTIFACTS_S3_SECRET_ACCESS_KEY != '' && vars.CI_ARTIFACTS_S3_BUCKET != '' && vars.CI_ARTIFACTS_S3_ENDPOINT != '' && vars.CI_ARTIFACTS_S3_ACCESS_KEY_ID != '' && 'true' || 'false' }}
+      # Azure Trusted Signing credentials present: the Windows cell signs with them (see `Package installers`).
+      AZURE_SIGNING: ${{ secrets.AZURE_TENANT_ID != '' && secrets.AZURE_CLIENT_ID != '' && secrets.AZURE_CLIENT_SECRET != '' && 'true' || 'false' }}
 
     strategy:
       # One red OS should not hide the state of the other two.
@@ -192,6 +194,15 @@ jobs:
           node-version: 26.x
           cache: 'pnpm'
 
+      # Azure Trusted Signing: electron-builder runs the TrustedSigning PowerShell module, which installs the `sign`
+      # .NET tool. Our Windows machines (the ci-builds VM, the self-hosted runners) have no .NET SDK, so without this the
+      # tool install fails ("sdk-not-found") and signing fails with it. Same step as Ever Gauzy's Windows releases.
+      - name: Install the .NET SDK (Azure Trusted Signing)
+        if: runner.os == 'Windows' && env.AZURE_SIGNING == 'true'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -280,9 +291,22 @@ jobs:
       # to do with them and prints only their NAMES when something is missing.
       # Forks / PRs from forks receive empty strings here, which is the
       # supported unsigned path.
+      #
+      # Windows signs with Azure Trusted Signing when the three AZURE_* secrets
+      # are set (Ever's account `ever`, certificate profile `ever-public-trust`,
+      # the same identity Ever Gauzy and Ever Teams sign with); the four
+      # settings below are not secret and can be overridden with repository
+      # variables. Otherwise it falls back to a PFX certificate, else unsigned.
       - name: Package installers
         working-directory: apps/desktop
         env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          DESKTOP_WINDOWS_AZURE_ENDPOINT: ${{ vars.AZURE_CODE_SIGNING_ENDPOINT || 'https://eus.codesigning.azure.net/' }}
+          DESKTOP_WINDOWS_AZURE_ACCOUNT: ${{ vars.AZURE_CODE_SIGNING_ACCOUNT || 'ever' }}
+          DESKTOP_WINDOWS_AZURE_PROFILE: ${{ vars.AZURE_CERT_PROFILE_NAME || 'ever-public-trust' }}
+          DESKTOP_WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME || 'Ever Co. LTD' }}
           DESKTOP_WINDOWS_CERTIFICATE_BASE64: ${{ secrets.DESKTOP_WINDOWS_CERTIFICATE_BASE64 }}
           DESKTOP_WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.DESKTOP_WINDOWS_CERTIFICATE_PASSWORD }}
           DESKTOP_MACOS_CERTIFICATE_BASE64: ${{ secrets.DESKTOP_MACOS_CERTIFICATE_BASE64 }}
@@ -301,6 +325,29 @@ jobs:
       - name: List produced artifacts
         shell: bash
         run: ls -la apps/desktop/release || true
+
+      # A signed Windows build checks itself before anything is uploaded or published: the installer and the app
+      # executable must carry a valid, timestamped Authenticode signature from the publisher the build signed as.
+      - name: Verify Windows signatures
+        if: runner.os == 'Windows' && env.AZURE_SIGNING == 'true'
+        shell: pwsh
+        env:
+          DESKTOP_WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME || 'Ever Co. LTD' }}
+        run: |
+          $files = @(Get-ChildItem -Path 'apps/desktop/release/*.exe', 'apps/desktop/release/win-unpacked/*.exe' -ErrorAction SilentlyContinue)
+          if ($files.Count -eq 0) { Write-Host '::error title=Windows signing::no .exe was produced'; exit 1 }
+          $bad = 0
+          foreach ($f in $files) {
+            $sig = Get-AuthenticodeSignature -LiteralPath $f.FullName
+            $subject = if ($sig.SignerCertificate) { $sig.SignerCertificate.Subject } else { '(none)' }
+            $stamped = [bool]$sig.TimeStamperCertificate
+            Write-Host "$($f.Name): $($sig.Status); signer: $subject; timestamped: $stamped"
+            if ($sig.Status -ne 'Valid' -or $subject -notlike "CN=$($env:DESKTOP_WINDOWS_PUBLISHER_NAME),*" -or -not $stamped) { $bad++ }
+          }
+          if ($bad -gt 0) {
+            Write-Host "::error title=Windows signing::$bad file(s) are not validly signed and timestamped by $($env:DESKTOP_WINDOWS_PUBLISHER_NAME)"
+            exit 1
+          }
 
       # Attach this cell's installers, blockmaps and latest*.yml to the release of the platform tag on
       # ever-co/works-desktop (ever.works/downloads lists them). Safe in parallel: the script finds or creates the

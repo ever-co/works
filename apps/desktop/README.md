@@ -88,19 +88,28 @@ Certificates never live in the repository. `src/services/signing-plan.ts` (unit-
 plan from the environment; `scripts/package-app.js` applies it and
 `.github/workflows/desktop-build.yml` supplies the values from repository secrets:
 
-| Secret                                 | Effect                                     |
-| -------------------------------------- | ------------------------------------------ |
-| `DESKTOP_WINDOWS_CERTIFICATE_BASE64`   | Windows signing (with the password secret) |
-| `DESKTOP_WINDOWS_CERTIFICATE_PASSWORD` | ⇧                                          |
-| `DESKTOP_MACOS_CERTIFICATE_BASE64`     | macOS signing (with the password secret)   |
-| `DESKTOP_MACOS_CERTIFICATE_PASSWORD`   | ⇧                                          |
-| `DESKTOP_APPLE_ID`                     | macOS notarization (all three required)    |
-| `DESKTOP_APPLE_APP_SPECIFIC_PASSWORD`  | ⇧                                          |
-| `DESKTOP_APPLE_TEAM_ID`                | ⇧                                          |
+| Secret                                 | Effect                                                               |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| `AZURE_TENANT_ID`                      | Windows signing with Azure Trusted Signing (all three required)      |
+| `AZURE_CLIENT_ID`                      | ⇧                                                                    |
+| `AZURE_CLIENT_SECRET`                  | ⇧                                                                    |
+| `DESKTOP_WINDOWS_CERTIFICATE_BASE64`   | Windows signing with a PFX certificate, when Azure is not configured |
+| `DESKTOP_WINDOWS_CERTIFICATE_PASSWORD` | ⇧                                                                    |
+| `DESKTOP_MACOS_CERTIFICATE_BASE64`     | macOS signing (with the password secret)                             |
+| `DESKTOP_MACOS_CERTIFICATE_PASSWORD`   | ⇧                                                                    |
+| `DESKTOP_APPLE_ID`                     | macOS notarization (all three required)                              |
+| `DESKTOP_APPLE_APP_SPECIFIC_PASSWORD`  | ⇧                                                                    |
+| `DESKTOP_APPLE_TEAM_ID`                | ⇧                                                                    |
 
-With any of them missing the build **degrades to unsigned** and prints a loud `::warning` naming the
-missing secrets (never their values). That keeps forks and pull requests — which never receive
-secrets — building. Linux artifacts are unsigned by design.
+Azure Trusted Signing is Ever's shared Windows signing identity (account `ever`, certificate profile
+`ever-public-trust`, publisher `Ever Co. LTD`); the workflow passes those settings, overridable with
+the repository variables `AZURE_CODE_SIGNING_ENDPOINT`, `AZURE_CODE_SIGNING_ACCOUNT`,
+`AZURE_CERT_PROFILE_NAME` and `WINDOWS_PUBLISHER_NAME`, and installs the .NET SDK the signing tool
+needs. The three credentials belong to a service principal with the Certificate Profile Signer role.
+
+With the secrets for a platform missing the build **degrades to unsigned** and prints a loud
+`::warning` naming the missing secrets (never their values). That keeps forks and pull requests —
+which never receive secrets — building. Linux artifacts are unsigned by design.
 
 ## CI
 

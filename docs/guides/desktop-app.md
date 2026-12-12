@@ -224,7 +224,7 @@ Two repo-specific gotchas:
 | macOS   | `.dmg`, `.zip`      | `ever-works-desktop-macos`   |
 | Linux   | `.AppImage`, `.deb` | `ever-works-desktop-linux`   |
 
-Code-signing certificates never live in the repository: the workflow maps repository secrets (`DESKTOP_WINDOWS_CERTIFICATE_BASE64`, `DESKTOP_MACOS_CERTIFICATE_BASE64`, the Apple notarization trio, and their passwords) into the packaging script's environment. When any of them are missing — which is always the case for forks and for pull requests from forks — the build **degrades to unsigned** and prints a `::warning` naming the missing secrets, never their values. Linux artifacts are unsigned by design.
+Code-signing certificates never live in the repository: the workflow maps repository secrets into the packaging script's environment. Windows installers are signed with Azure Trusted Signing (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`; Ever's account `ever`, certificate profile `ever-public-trust`, publisher `Ever Co. LTD`), or with a PFX certificate (`DESKTOP_WINDOWS_CERTIFICATE_BASE64` and its password) when Azure is not configured; macOS uses `DESKTOP_MACOS_CERTIFICATE_BASE64`, its password and the Apple notarization trio. When any of them are missing — which is always the case for forks and for pull requests from forks — the build **degrades to unsigned** and prints a `::warning` naming the missing secrets, never their values. Linux artifacts are unsigned by design.
 
 ## Troubleshooting
 
