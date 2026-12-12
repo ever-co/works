@@ -55,7 +55,9 @@ Two rules keep the payload runnable on someone else's machine, and `prepare-bund
 
 - **No links.** Both `node_modules` trees come from `pnpm deploy --config.node-linker=hoisted`: real
   directories. pnpm's default layout is links, and on Windows those are junctions holding absolute paths
-  to the build machine; Next.js's standalone `node_modules` is not used for the same reason.
+  to the build machine; Next.js's standalone `node_modules` is not used for the same reason. Even a
+  hoisted tree keeps `node_modules/.bin`, the packages' command-line shims, which on Linux and macOS are
+  symbolic links. The runtime never runs them, so staging deletes every `node_modules/.bin`.
 - **Native modules load in Electron's Node.js** (Electron 45: Node 24, ABI 150), not only in the Node.js
   that built them. Only N-API modules do (better-sqlite3 13+, bcrypt); staging loads each one with the
   Electron binary (with the build host's Node.js and a warning where Electron itself cannot start, such
