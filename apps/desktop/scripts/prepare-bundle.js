@@ -205,7 +205,9 @@ function stageApi() {
 const NATIVE_SMOKE_TESTS = {
 	'better-sqlite3':
 		"const Database = m; const db = new Database(':memory:'); db.prepare('select 1 as one').get(); db.close();",
-	bcrypt: "if (!m.compareSync('desktop', m.hashSync('desktop', 4))) throw new Error('hash mismatch');"
+	bcrypt: "if (!m.compareSync('desktop', m.hashSync('desktop', 4))) throw new Error('hash mismatch');",
+	// Local terminals (pty-local plugin); its binary is loaded on require.
+	'@homebridge/node-pty-prebuilt-multiarch': "if (typeof m.spawn !== 'function') throw new Error('no spawn');"
 };
 
 /** The Electron binary of the desktop app (`require('electron')` answers its path). */
