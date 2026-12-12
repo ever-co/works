@@ -41,7 +41,7 @@ GET https://api.ever.works/.well-known/agent.json
 ```json
 {
 	"name": "Ever Works",
-	"description": "Build, host, and grow directory websites end-to-end.",
+	"description": "Build, host, and grow websites, apps, directories and more, end-to-end with AI.",
 	"capabilities": [
 		{
 			"id": "register_work",

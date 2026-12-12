@@ -27,7 +27,9 @@ describe('WellKnownController', () => {
         const card = new WellKnownController().agentCard();
 
         expect(card.name).toBe('Ever Works');
-        expect(card.description).toBe('Build, host, and grow directory websites end-to-end.');
+        expect(card.description).toBe(
+            'Build, host, and grow websites, apps, directories and more, end-to-end with AI.',
+        );
         expect(card.contact).toBe('ever@ever.co');
         expect(card.capabilities).toHaveLength(1);
         const cap = card.capabilities[0];

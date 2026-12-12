@@ -66,7 +66,7 @@ import { loadSeededTestUser } from './helpers/seeded-test-user';
  *     So a NON-admin (every e2e user) sees the Next.js not-found page — the route is
  *     invisible, never leaking "you lack admin" via a distinctive error. Anonymous hits
  *     307-redirect to /login (dashboard layout auth). i18n: dashboard.adminUsage.* —
- *     title 'Platform usage', columnWork label is 'Directory', empty 'No usage recorded…'.
+ *     title 'Platform usage', columnWork label is 'Work', empty 'No usage recorded…'.
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * DEVIATIONS / CONSTRAINTS:
@@ -432,13 +432,13 @@ test.describe('Flow: admin usage dashboard UI gating (non-admin → not-found)',
         await page.waitForLoadState('networkidle').catch(() => {});
 
         // The admin table headers / title must never render for a non-admin. (Both the
-        // 'Platform usage' title and the 'Directory'/'User' column labels are absent.)
+        // 'Platform usage' title and the 'Work'/'User' column labels are absent.)
         await expect(
             page.getByRole('heading', { name: /platform usage/i }),
             'admin title must not render for a non-admin',
         ).toHaveCount(0);
         await expect(
-            page.getByRole('columnheader', { name: /^Directory$/ }),
+            page.getByRole('columnheader', { name: /^Work$/ }),
             'admin table must not render for a non-admin',
         ).toHaveCount(0);
 

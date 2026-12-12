@@ -3254,7 +3254,7 @@
                 "subtitle": "Aktualisieren Sie Ihre Profilinformationen und Avatar",
                 "budgetAlerts": {
                     "title": "E-Mail-Benachrichtigungen für Budgets",
-                    "description": "Sie erhalten eine E-Mail, wenn der monatliche Ausgabe eines Verzeichnisses 75 %, 90 % oder 100 % des Limits überschreitet oder das Budget überschreitet. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
+                    "description": "Sie erhalten eine E-Mail, wenn die monatlichen Ausgaben eines Werks 75 %, 90 % oder 100 % des Limits überschreiten oder das Budget überziehen. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
                     "toggleLabel": "Sende mir E-Mail-Benachrichtigungen für Budgets"
                 },
                 "fields": {
@@ -4855,13 +4855,13 @@
         },
         "adminUsage": {
             "title": "Plattform-Nutzung",
-            "description": "Ausgaben über mehrere Benutzer und Verzeichnisse für den aktuellen Zeitraum. Nur für selbst gehostete Betreiber.",
+            "description": "Ausgaben über mehrere Benutzer und Werke für den aktuellen Zeitraum. Nur für selbst gehostete Betreiber.",
             "periodLabel": "{period}",
             "totalSpend": "Gesamtausgaben: {amount}",
             "empty": "Keine Nutzung für diesen Zeitraum erfasst.",
             "columnUser": "Benutzer",
             "columnEmail": "E-Mail",
-            "columnWork": "Verzeichnis",
+            "columnWork": "Werk",
             "columnUnits": "Einheiten",
             "columnCost": "Kosten",
             "loadFailed": "Admin-Nutzung konnte nicht geladen werden. Möglicherweise haben Sie keine Administratorzugriffsberechtigungen für die Plattform."
@@ -5470,7 +5470,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "Alles, was in diesem Werk passiert",
                 "noActivity": "Noch keine Aktivität",
                 "created": "Werk erstellt",
                 "workCreated": "Werk erfolgreich erstellt",
@@ -6299,7 +6299,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Nutzung",
-                    "description": "Legen Sie monatliche Ausgabenobergrenzen für dieses Verzeichnis fest. Benachrichtigungen werden bei 75 %, 90 % und 100 % ausgelöst; bei 100 % werden neue Plugin-Aufrufe blockiert, es sei denn, eine Überziehung ist erlaubt.",
+                    "description": "Legen Sie monatliche Ausgabenobergrenzen für dieses Werk fest. Benachrichtigungen werden bei 75 %, 90 % und 100 % ausgelöst; bei 100 % werden neue Plugin-Aufrufe blockiert, es sei denn, eine Überziehung ist erlaubt.",
                     "periodLabel": "{period} · ausgegeben {spent}",
                     "globalCap": {
                         "heading": "Globales Limit",
@@ -6328,7 +6328,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "z. B. openai",
                         "pluginSelectPlaceholder": "Wählen Sie ein Plugin aus…",
-                        "noEligiblePlugins": "Aktivieren Sie ein KI-, Such-, Screenshot- oder Content-Extractor-Plugin für dieses Verzeichnis, um ein plugin-spezifisches Limit festzulegen.",
+                        "noEligiblePlugins": "Aktivieren Sie ein KI-, Such-, Screenshot- oder Content-Extractor-Plugin für dieses Werk, um ein plugin-spezifisches Limit festzulegen.",
                         "allPluginsCapped": "Alle berechtigten Plugins haben bereits ein Limit.",
                         "noMatchingPlugins": "Keine Plugins entsprechen dieser Suche.",
                         "capLabel": "Monatliches Limit ({currency})",
@@ -6931,7 +6931,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",

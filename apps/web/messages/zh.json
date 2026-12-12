@@ -3180,7 +3180,7 @@
                 "subtitle": "更新您的个人资料信息和头像",
                 "budgetAlerts": {
                     "title": "Budget alert emails",
-                    "description": "Receive an email when a directory's monthly spend crosses 75%, 90%, 100%, or goes into overage. The in-app notification always fires regardless of this setting.",
+                    "description": "当某个作品的月度支出超过 75%、90%、100% 或进入超额时接收电子邮件。无论此设置如何，应用内通知始终会发送。",
                     "toggleLabel": "Email me budget alerts"
                 },
                 "fields": {
@@ -4781,13 +4781,13 @@
         },
         "adminUsage": {
             "title": "Platform usage",
-            "description": "Cross-user, cross-directory spend for the current period. Self-hosted operators only.",
+            "description": "当前周期内所有用户、所有作品的支出。仅限自托管运营者。",
             "periodLabel": "{period}",
             "totalSpend": "Total spend: {amount}",
             "empty": "No usage recorded this period.",
             "columnUser": "User",
             "columnEmail": "Email",
-            "columnWork": "Directory",
+            "columnWork": "作品",
             "columnUnits": "Units",
             "columnCost": "Cost",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -5396,7 +5396,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "此作品中发生的一切",
                 "noActivity": "尚未有活动",
                 "created": "作品已创建",
                 "workCreated": "作品创建成功",
@@ -6225,7 +6225,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Usage",
-                    "description": "Set monthly spend caps for this directory. Alerts fire at 75%, 90%, 100%; at 100% new plugin calls are blocked unless overage is allowed.",
+                    "description": "为此作品设置每月支出上限。在 75%、90%、100% 时发送提醒；达到 100% 时，除非允许超额，否则新的插件调用将被阻止。",
                     "periodLabel": "{period} · spent {spent}",
                     "globalCap": {
                         "heading": "Global cap",
@@ -6254,7 +6254,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "e.g. openai",
                         "pluginSelectPlaceholder": "Select a plugin…",
-                        "noEligiblePlugins": "Enable an AI, search, screenshot or content-extractor plugin for this directory to set a per-plugin cap.",
+                        "noEligiblePlugins": "为此作品启用 AI、搜索、截图或内容提取插件，即可设置单个插件的上限。",
                         "allPluginsCapped": "All eligible plugins already have a cap.",
                         "noMatchingPlugins": "No plugins match this search.",
                         "capLabel": "Monthly cap ({currency})",
@@ -6857,7 +6857,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",
