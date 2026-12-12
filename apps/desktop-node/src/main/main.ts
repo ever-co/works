@@ -325,10 +325,12 @@ function bootstrap(): void {
 	 * fail fast on a typo instead of surfacing it several steps later.
 	 */
 	const authenticate = async (request: AuthenticateRequest): Promise<AuthenticateOutcome> => {
-		if (!authenticateRequestValid(request)) {
+		// One host table for the check and the call: the local desktop's URL as Ever Works Desktop wrote it now.
+		const hosts = currentApiHosts();
+		if (!authenticateRequestValid(request, hosts)) {
 			return { ok: false, error: 'Choose an API host and enter your email and password.' };
 		}
-		const apiUrl = resolveEnrollApiUrl(request, currentApiHosts());
+		const apiUrl = resolveEnrollApiUrl(request, hosts);
 		if (!apiUrl) {
 			return { ok: false, error: 'That API URL is not usable.' };
 		}
@@ -372,7 +374,8 @@ function bootstrap(): void {
 
 	const enroll = async (request: EnrollRequest): Promise<EnrollOutcome> => {
 		// The renderer is not a trust boundary: re-validate here.
-		if (!enrollRequestValid(request)) {
+		const hosts = currentApiHosts();
+		if (!enrollRequestValid(request, hosts)) {
 			return {
 				ok: false,
 				error:
@@ -381,7 +384,7 @@ function bootstrap(): void {
 						: 'Choose an API host and paste a complete enrollment token.'
 			};
 		}
-		const apiUrl = resolveEnrollApiUrl(request, currentApiHosts());
+		const apiUrl = resolveEnrollApiUrl(request, hosts);
 		if (!apiUrl) {
 			return { ok: false, error: 'That API URL is not usable.' };
 		}
@@ -603,6 +606,13 @@ function bootstrap(): void {
 		// `connect()` moves the stored URL (`followLocalDesktop`) before it starts the runtime.
 		void disconnect()
 			.then(() => connect())
+			.catch((error: unknown) => {
+				logger.error(
+					`Could not reconnect to the moved desktop API: ${logger.redact(
+						error instanceof Error ? error.message : String(error)
+					)}`
+				);
+			})
 			.finally(() => {
 				reconnecting = false;
 			});

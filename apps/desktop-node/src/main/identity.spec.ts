@@ -254,6 +254,16 @@ describe('enrollRequestValid', () => {
 	});
 });
 
+describe('validators with the live host table', () => {
+	it('check the same table the enrollment uses', () => {
+		const hosts = apiHostOptions('http://127.0.0.1:3101');
+		expect(enrollRequestValid({ host: 'local-desktop', token: TOKEN }, hosts)).toBe(true);
+		expect(authenticateRequestValid({ host: 'local-desktop', email: 'a@b.co', password: 'pw' }, hosts)).toBe(true);
+		expect(enrollRequestValid({ host: 'self-hosted', token: TOKEN }, hosts)).toBe(false);
+		expect(enrollRequestValid({ host: 'local-desktop', token: TOKEN }, [])).toBe(false);
+	});
+});
+
 describe('authenticateRequestValid', () => {
 	it('requires a usable host and plausible credentials', () => {
 		expect(authenticateRequestValid({ host: 'cloud', email: 'a@b.co', password: 'pw' })).toBe(true);

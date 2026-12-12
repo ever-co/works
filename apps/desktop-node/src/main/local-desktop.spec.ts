@@ -56,6 +56,13 @@ describe('localDesktopApiUrlFromEnv', () => {
 		expect(localDesktopApiUrlFromEnv({ API_URL: 'http://[::1]:3102' })).toBe('http://[::1]:3102');
 	});
 
+	it('reads no URL out of a value carrying an inline comment, as the desktop itself does', () => {
+		// The desktop's parser keeps `# note` in the value too, so its own port check rejects it and it rewrites the key.
+		const env = parseDesktopEnvFile('PORT=3101 # note\nAPI_URL=http://127.0.0.1:3101 # note');
+		expect(env.PORT).toBe('3101 # note');
+		expect(localDesktopApiUrlFromEnv(env)).toBeUndefined();
+	});
+
 	it('falls back to PORT on the loopback address the API listens on', () => {
 		expect(localDesktopApiUrlFromEnv({ PORT: '3107' })).toBe('http://127.0.0.1:3107');
 		expect(localDesktopApiUrlFromEnv({ API_URL: 'not a url', PORT: ' 3108 ' })).toBe('http://127.0.0.1:3108');

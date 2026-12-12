@@ -152,8 +152,11 @@ export function requestedEnrollMode(request: EnrollRequest): EnrollMode {
  * trust boundary — so both legs (pasted token, sign-in) are re-checked here
  * against the same bounds the API enforces.
  */
-export function enrollRequestValid(request: EnrollRequest): boolean {
-	if (resolveEnrollApiUrl(request) === null) {
+export function enrollRequestValid(
+	request: EnrollRequest,
+	hosts: readonly ApiHostOption[] = API_HOST_OPTIONS
+): boolean {
+	if (resolveEnrollApiUrl(request, hosts) === null) {
 		return false;
 	}
 	if (requestedEnrollMode(request) === 'sign-in') {
@@ -163,8 +166,11 @@ export function enrollRequestValid(request: EnrollRequest): boolean {
 }
 
 /** Main-side sign-in shape check (A14). */
-export function authenticateRequestValid(request: AuthenticateRequest): boolean {
-	return resolveEnrollApiUrl(request) !== null && credentialsLookUsable(request?.email, request?.password);
+export function authenticateRequestValid(
+	request: AuthenticateRequest,
+	hosts: readonly ApiHostOption[] = API_HOST_OPTIONS
+): boolean {
+	return resolveEnrollApiUrl(request, hosts) !== null && credentialsLookUsable(request?.email, request?.password);
 }
 
 /**
