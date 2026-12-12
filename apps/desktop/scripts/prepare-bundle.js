@@ -139,22 +139,29 @@ function copyDir(from, to) {
  */
 function deployPackage(filter, target) {
 	// `--legacy` is required by pnpm 10 unless the workspace opts into
-	// `inject-workspace-packages`. Install scripts stay ENABLED so native
-	// dependencies are built for the target platform.
+	// `inject-workspace-packages`. The deploy follows the workspace's build
+	// policy (`pnpm-workspace.yaml`): packages on `onlyBuiltDependencies` run
+	// their install scripts, which for bcrypt and node-pty pick the binary they
+	// ship for the target platform; better-sqlite3 is on
+	// `ignoredBuiltDependencies` and loads its shipped binary without one.
 	const args = ['deploy', `--filter=${filter}`, '--prod', '--legacy', '--config.node-linker=hoisted', target];
 	// Prefer pnpm's own JS entry (set when this script runs through a pnpm
 	// script), started without a shell. Run directly with `node`, the script
 	// falls back to `pnpm`, which on Windows is the `pnpm.cmd` shim that only a
-	// shell can start: one command line, with any argument that holds spaces
-	// (the target path) quoted.
+	// shell can start: one cmd.exe command line, every argument in double
+	// quotes, inside which cmd.exe takes & | < > ^ literally. A `"` or `%` in
+	// an argument cannot be quoted for cmd.exe, so such a path is refused.
 	const pnpmJs = process.env.npm_execpath;
 	if (pnpmJs && pnpmJs.endsWith('.cjs')) {
 		execFileSync(process.execPath, [pnpmJs, ...args], { cwd: REPO_ROOT, stdio: 'inherit' });
 		return;
 	}
 	if (process.platform === 'win32') {
-		const quoted = args.map((arg) => (/\s/.test(arg) ? `"${arg}"` : arg));
-		execSync(['pnpm', ...quoted].join(' '), { cwd: REPO_ROOT, stdio: 'inherit' });
+		const unsafe = args.find((arg) => /["%]/.test(arg));
+		if (unsafe) {
+			throw new Error(`cannot pass ${JSON.stringify(unsafe)} to pnpm.cmd through cmd.exe (it holds " or %)`);
+		}
+		execSync(['pnpm', ...args.map((arg) => `"${arg}"`)].join(' '), { cwd: REPO_ROOT, stdio: 'inherit' });
 		return;
 	}
 	execFileSync('pnpm', args, { cwd: REPO_ROOT, stdio: 'inherit' });
