@@ -64,6 +64,9 @@ interface ExpiredEntrySweeper {
     cleanExpired(): Promise<number>;
 }
 
+/** One entry of `cache.stores` (a Keyv instance), as far as this file reads it. */
+type WrappedStore = { store?: Partial<ExpiredEntrySweeper> | null } | null | undefined;
+
 /**
  * The stores behind a cache manager that can sweep, each once.
  *
@@ -76,11 +79,11 @@ function expiredEntrySweepers(cache: Cache): ExpiredEntrySweeper[] {
     if (!Array.isArray(stores)) return [];
 
     const sweepers: ExpiredEntrySweeper[] = [];
-    for (const wrapped of stores) {
-        const store = (wrapped as { store?: unknown } | null | undefined)?.store as
-            ExpiredEntrySweeper | null | undefined;
+    for (const wrapped of stores as WrappedStore[]) {
+        const store = wrapped?.store;
         if (!store || typeof store.cleanExpired !== 'function') continue;
-        if (!sweepers.includes(store)) sweepers.push(store);
+        const sweeper = store as ExpiredEntrySweeper;
+        if (!sweepers.includes(sweeper)) sweepers.push(sweeper);
     }
     return sweepers;
 }
