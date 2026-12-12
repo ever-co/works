@@ -28,7 +28,8 @@
  * better-sqlite3 must stay on 13+ (12 was built per ABI and failed to load, so the
  * default embedded-SQLite database could not open). After staging, the script
  * loads each native module with the Electron binary (`ELECTRON_RUN_AS_NODE`) and
- * treats a failure like any other staging failure.
+ * treats a failure like any other staging failure. A build host on which Electron
+ * itself cannot start (a Linux node without GTK/NSS) skips the check with a warning.
  *
  * DEGRADED MODE: when the platform build output is not present (a fast PR
  * packaging run, or a fork that skipped the platform build), the script writes
@@ -222,6 +223,28 @@ function verifyNativeModules(apiDir) {
 	} catch (error) {
 		return { ok: false, reason: `cannot check the native modules: ${error.message}` };
 	}
+	const run = (script, cwd) =>
+		execFileSync(binary, ['-e', script], {
+			cwd,
+			env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+			stdio: ['ignore', 'pipe', 'pipe']
+		});
+	const firstLines = (error) =>
+		String(error.stderr || error.message)
+			.trim()
+			.split('\n')
+			.slice(0, 3)
+			.join(' ');
+	// Electron links the desktop libraries (GTK, NSS) even when it runs as Node.js, so a minimal Linux build host may
+	// not start it at all. That says nothing about the modules: warn and skip rather than fail every release there.
+	try {
+		run('0', apiDir);
+	} catch (error) {
+		const reason = `Electron cannot run on this build host (${firstLines(error)}); native-module check skipped`;
+		console.warn(`::warning title=Desktop runtime bundle::${reason}`);
+		log(`WARNING: ${reason}`);
+		return { ok: true };
+	}
 	const failures = [];
 	for (const [name, smoke] of Object.entries(NATIVE_SMOKE_TESTS)) {
 		if (!fs.existsSync(path.join(apiDir, 'node_modules', name, 'package.json'))) {
@@ -229,19 +252,10 @@ function verifyNativeModules(apiDir) {
 		}
 		const script = `const m = require(require.resolve(${JSON.stringify(name)}, { paths: [process.cwd()] })); ${smoke}`;
 		try {
-			execFileSync(binary, ['-e', script], {
-				cwd: apiDir,
-				env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
-				stdio: ['ignore', 'pipe', 'pipe']
-			});
+			run(script, apiDir);
 			log(`native module ${name} loads in Electron's Node.js`);
 		} catch (error) {
-			const stderr = String(error.stderr || error.message)
-				.trim()
-				.split('\n')
-				.slice(0, 3)
-				.join(' ');
-			failures.push(`${name} (${stderr})`);
+			failures.push(`${name} (${firstLines(error)})`);
 		}
 	}
 	if (failures.length > 0) {

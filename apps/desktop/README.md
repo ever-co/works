@@ -58,7 +58,8 @@ Two rules keep the payload runnable on someone else's machine, and `prepare-bund
   to the build machine; Next.js's standalone `node_modules` is not used for the same reason.
 - **Native modules load in Electron's Node.js** (Electron 45: Node 24, ABI 150), not only in the Node.js
   that built them. Only N-API modules do (better-sqlite3 13+, bcrypt); staging loads each one with the
-  Electron binary. Native code that is optional must stay optional: the Sentry CPU profiler has no
+  Electron binary (skipped with a warning on a build host where Electron itself cannot start, such as a
+  Linux node without GTK/NSS). Native code that is optional must stay optional: the Sentry CPU profiler has no
   binary for Electron, so the API runs without profiling there.
 
 When the platform build output is not staged (fast PR packaging runs), `prepare-bundle.js` writes a
