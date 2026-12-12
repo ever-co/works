@@ -201,6 +201,12 @@ describe('setEnvFileEntries', () => {
 		);
 	});
 
+	it('never takes a line without `=` for a key, even one that starts with it', () => {
+		expect(setEnvFileEntries('AUTH_SECRETX\nPORT=1\n', { AUTH_SECRET: 'new' })).toBe(
+			'AUTH_SECRETX\nPORT=1\nAUTH_SECRET=new\n'
+		);
+	});
+
 	it('never takes a commented-out key for the real one', () => {
 		expect(setEnvFileEntries('# AUTH_SECRET=old\nPORT=1\n', { AUTH_SECRET: 'new' })).toBe(
 			'# AUTH_SECRET=old\nPORT=1\nAUTH_SECRET=new\n'

@@ -164,7 +164,9 @@ export function setEnvFileEntries(content: string, entries: Record<string, strin
 	for (const [key, value] of Object.entries(entries)) {
 		const index = lines.findIndex((line) => {
 			const trimmed = line.trim();
-			return !trimmed.startsWith('#') && trimmed.slice(0, trimmed.indexOf('=')).trim() === key;
+			const eq = trimmed.indexOf('=');
+			// Same rule as parseEnvFile: a line without `=` (or a comment) holds no key.
+			return eq > 0 && !trimmed.startsWith('#') && trimmed.slice(0, eq).trim() === key;
 		});
 		if (index >= 0) {
 			lines[index] = envLine(key, value);
