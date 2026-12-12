@@ -3254,7 +3254,7 @@
                 "subtitle": "Actualiza la información de tu perfil y avatar",
                 "budgetAlerts": {
                     "title": "Alertas de presupuesto por correo electrónico",
-                    "description": "Recibe un correo electrónico cuando el gasto mensual de un directorio supera el 75%, 90%, 100% o supera el límite. La notificación en la aplicación siempre se activa independientemente de esta configuración.",
+                    "description": "Recibe un correo electrónico cuando el gasto mensual de un trabajo supera el 75%, 90%, 100% o supera el límite. La notificación en la aplicación siempre se activa independientemente de esta configuración.",
                     "toggleLabel": "Envíame alertas de presupuesto por correo electrónico"
                 },
                 "fields": {
@@ -4855,13 +4855,13 @@
         },
         "adminUsage": {
             "title": "Uso de la plataforma",
-            "description": "Gasto entre usuarios y directorios para el período actual. Solo para operadores auto-hospedados.",
+            "description": "Gasto entre usuarios y trabajos para el período actual. Solo para operadores auto-hospedados.",
             "periodLabel": "{period}",
             "totalSpend": "Gasto total: {amount}",
             "empty": "No se registró uso en este período.",
             "columnUser": "Usuario",
             "columnEmail": "Correo electrónico",
-            "columnWork": "Directorio",
+            "columnWork": "Trabajo",
             "columnUnits": "Unidades",
             "columnCost": "Costo",
             "loadFailed": "No se pudo cargar el uso administrativo. Es posible que no tengas acceso de administrador de plataforma."
@@ -5470,7 +5470,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "Todo lo que está pasando en este trabajo",
                 "noActivity": "Aún no hay actividad",
                 "created": "Trabajo creado",
                 "workCreated": "El trabajo se creó exitosamente",
@@ -6299,7 +6299,7 @@
                 },
                 "budgets": {
                     "title": "Presupuestos y Uso",
-                    "description": "Establece límites mensuales de gasto para este directorio. Las alertas se activan en el 75%, 90%, 100%; en el 100% las nuevas llamadas de plugin se bloquean a menos que se permita sobrecarga.",
+                    "description": "Establece límites mensuales de gasto para este trabajo. Las alertas se activan en el 75%, 90%, 100%; en el 100% las nuevas llamadas de plugin se bloquean a menos que se permita el exceso.",
                     "periodLabel": "{period} · gastado {spent}",
                     "globalCap": {
                         "heading": "Límite global",
@@ -6328,7 +6328,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "ej. openai",
                         "pluginSelectPlaceholder": "Selecciona un plugin...",
-                        "noEligiblePlugins": "Habilita un plugin de IA, búsqueda, captura de pantalla o extractor de contenido para este directorio para establecer un límite por plugin.",
+                        "noEligiblePlugins": "Habilita un plugin de IA, búsqueda, captura de pantalla o extractor de contenido para este trabajo para establecer un límite por plugin.",
                         "allPluginsCapped": "Todos los plugins elegibles ya tienen un límite.",
                         "noMatchingPlugins": "Ningún plugin coincide con esta búsqueda.",
                         "capLabel": "Límite mensual ({currency})",
@@ -6931,7 +6931,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",

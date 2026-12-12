@@ -3,7 +3,7 @@ id: cloudflare-deployment
 title: Cloudflare Workers Deployment
 sidebar_label: Cloudflare Workers Deployment
 sidebar_position: 13
-description: Host a static directory website on Cloudflare Workers Static Assets, one Worker per Work, served at <subdomain>.ever.works or under your own Cloudflare zone.
+description: Host a Work's static website on Cloudflare Workers Static Assets, one Worker per Work, served at <subdomain>.ever.works or under your own Cloudflare zone.
 ---
 
 # Cloudflare Workers Deployment

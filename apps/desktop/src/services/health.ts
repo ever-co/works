@@ -1,7 +1,7 @@
-/** Health polling for the locally supervised platform services. */
-
-export const API_HEALTH_URL = 'http://localhost:3100/api/health';
-export const WEB_APP_URL = 'http://localhost:3000';
+/**
+ * Health polling for the locally supervised platform services. Their URLs depend on the ports picked at start
+ * (`apiHealthUrl` / `webAppUrl` in `local-ports.ts`).
+ */
 
 export type FetchLike = (url: string) => Promise<{ ok: boolean; status: number }>;
 

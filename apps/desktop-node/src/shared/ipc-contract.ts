@@ -35,8 +35,13 @@ export interface ApiHostOption {
 	url?: string;
 }
 
-/** Default API port of a local all-in-one desktop install (`apps/desktop`). */
-export const LOCAL_DESKTOP_API_URL = 'http://localhost:3100';
+/**
+ * Fallback API URL of a local all-in-one desktop install (`apps/desktop`): its default port, on the loopback address
+ * its API listens on. Used only when the desktop has not written its own API URL yet (see
+ * `src/main/local-desktop.ts`): Ever Works Desktop moves its API to another port when 3100 is taken, and writes
+ * the URL it chose to its env file at every start.
+ */
+export const LOCAL_DESKTOP_API_URL = 'http://127.0.0.1:3100';
 export const CLOUD_API_URL = 'https://api.ever.works';
 
 /**
@@ -53,25 +58,34 @@ export const CLOUD_API_URL = 'https://api.ever.works';
 export const MIN_TOKEN_LENGTH = 16;
 export const MAX_TOKEN_LENGTH = 256;
 
-export const API_HOST_OPTIONS: ApiHostOption[] = [
-	{
-		id: 'local-desktop',
-		label: 'Local desktop install',
-		description: 'An Ever Works Desktop all-in-one running on this machine.',
-		url: LOCAL_DESKTOP_API_URL
-	},
-	{
-		id: 'self-hosted',
-		label: 'Self-hosted',
-		description: 'Your own platform API — enter its base URL.'
-	},
-	{
-		id: 'cloud',
-		label: 'Cloud',
-		description: 'The hosted Ever Works platform.',
-		url: CLOUD_API_URL
-	}
-];
+/**
+ * The API host choices, with the local desktop install at `localDesktopApiUrl`: the URL the main process read from
+ * Ever Works Desktop's env file, which moves when the desktop picks another port.
+ */
+export function apiHostOptions(localDesktopApiUrl: string = LOCAL_DESKTOP_API_URL): ApiHostOption[] {
+	return [
+		{
+			id: 'local-desktop',
+			label: 'Local desktop install',
+			description: 'An Ever Works Desktop all-in-one running on this machine.',
+			url: localDesktopApiUrl
+		},
+		{
+			id: 'self-hosted',
+			label: 'Self-hosted',
+			description: 'Your own platform API — enter its base URL.'
+		},
+		{
+			id: 'cloud',
+			label: 'Cloud',
+			description: 'The hosted Ever Works platform.',
+			url: CLOUD_API_URL
+		}
+	];
+}
+
+/** The choices before the desktop's own API URL is known (the local desktop install at its default port). */
+export const API_HOST_OPTIONS: ApiHostOption[] = apiHostOptions();
 
 /**
  * Resource ceilings the wizard collects (PRD §3.2 step 4) and this machine

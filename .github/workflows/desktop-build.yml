@@ -10,6 +10,11 @@ name: Desktop App Build
 # lists a download link per file, valid 7 days. Forks have no such settings and
 # keep the workflow artifact. See scripts/ci/upload-ci-artifacts.mjs.
 #
+# Releases (2026-12-11): on every push to stage and main of ever-co/works, each cell also attaches its installers,
+# blockmaps and latest*.yml to the GitHub release of the platform tag (vX.Y.Z, pushed by release-stage.yml /
+# release-prod.yml) on ever-co/works-desktop: a prerelease from stage, the latest release from main.
+# https://ever.works/downloads lists them. See scripts/ci/publish-desktop-release.mjs.
+#
 # Where the cells run: windows on our own Windows machines, macos on
 # macos-latest, linux on ubuntu-latest, or in-cluster (k8s-gitops
 # apps/ci-builds, a catalog entry for this one leg) once the repo variable
@@ -36,10 +41,11 @@ name: Desktop App Build
 # the built API + Next.js standalone server into `apps/desktop/bundle/`, which
 # electron-builder copies into `resources/app-bundle`. That is what makes an
 # installed app runnable without the developer's monorepo checkout. Staging the
-# payload requires a full platform build, so it runs on the Linux cell for
-# pushes and manual dispatches (and on every cell when explicitly requested) —
-# pull-request cells build the shell alone to keep PR feedback fast, and the
-# resulting app then reports that local-stack mode is unavailable.
+# payload requires a full platform build. Pushes (stage and main: releases whose
+# installers reach users) stage it on every cell and fail rather than ship a
+# client-only installer; manual dispatches stage it on Linux, or on every cell
+# with `bundle_runtime`. An app without the payload reports that local-stack
+# mode is unavailable (the v0.449.x Windows installers shipped that way).
 
 # TRIGGER POLICY (owner, 2026-09-14): the heavy suites no longer run on pull
 # requests. Developers run them locally, merge into `develop`, and the real
@@ -57,12 +63,10 @@ name: Desktop App Build
 # part of the homelab starvation. It is narrowed here to keep one consistent
 # rule across the repo, and because macOS minutes bill at 10x.
 on:
+  # Every push to stage and main: each one is a platform release (release-stage.yml / release-prod.yml tag it vX.Y.Z),
+  # and its installers are attached to the release of the same tag on ever-co/works-desktop (see "Publish installers").
   push:
     branches: [main, stage]
-    paths:
-      - 'apps/desktop/**'
-      - '.github/workflows/desktop-build.yml'
-      - 'scripts/ci/upload-ci-artifacts.mjs'
   workflow_dispatch:
     inputs:
       bundle_runtime:
@@ -72,7 +76,8 @@ on:
         required: false
 
 permissions:
-  contents: read
+  # Publishing attaches installers to a GitHub release.
+  contents: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -96,6 +101,8 @@ jobs:
     env:
       # Secrets cannot be read in `if:`, so the upload steps below test this.
       CI_ARTIFACTS_S3: ${{ secrets.CI_ARTIFACTS_S3_SECRET_ACCESS_KEY != '' && vars.CI_ARTIFACTS_S3_BUCKET != '' && vars.CI_ARTIFACTS_S3_ENDPOINT != '' && vars.CI_ARTIFACTS_S3_ACCESS_KEY_ID != '' && 'true' || 'false' }}
+      # Azure Trusted Signing credentials present: the Windows cell signs with them (see `Package installers`).
+      AZURE_SIGNING: ${{ secrets.AZURE_TENANT_ID != '' && secrets.AZURE_CLIENT_ID != '' && secrets.AZURE_CLIENT_SECRET != '' && 'true' || 'false' }}
 
     strategy:
       # One red OS should not hide the state of the other two.
@@ -121,6 +128,44 @@ jobs:
       - name: Self-hosted Windows setup
         if: runner.os == 'Windows'
         uses: ./.github/actions/self-hosted-windows-setup
+
+      # The platform release this build belongs to: release-stage.yml / release-prod.yml tag the same commit vX.Y.Z,
+      # usually within minutes. Only pushes to stage/main of ever-co/works publish; anything else (forks, manual runs,
+      # pull requests) packages as before and uploads to CI storage only. No tag after 30 minutes: package, skip publishing.
+      - name: Resolve the release tag
+        id: release
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
+          # The event's repository is the real name. In the cluster github.repository keeps the catalog's old name
+          # (ever-works/ever-works) for files that read github.repository_owner (k8s-gitops apps/ci-builds/scripts/clone.py).
+          REPO: ${{ github.event.repository.full_name || github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" != "push" ] || [ "$REPO" != "ever-co/works" ] || { [ "$BRANCH" != "stage" ] && [ "$BRANCH" != "main" ]; }; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tag=""
+          for _ in $(seq 1 60); do
+            # bash runs with -e -o pipefail: grep finding no tag yet (or a failed ls-remote) must not end the step.
+            tag=$(git ls-remote --tags "https://github.com/$REPO" 'refs/tags/v*' | grep "^$SHA" | sed 's#.*refs/tags/##' | cut -d'^' -f1 | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1) || tag=""
+            [ -n "$tag" ] && break
+            sleep 30
+          done
+          if [ -z "$tag" ]; then
+            echo "::warning title=Desktop release::no vX.Y.Z tag on $SHA after 30 minutes; installers are packaged but not published"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Release tag: $tag"
+          {
+            echo "publish=true"
+            echo "tag=$tag"
+            echo "version=${tag#v}"
+            echo "prerelease=$([ "$BRANCH" = "stage" ] && echo true || echo false)"
+          } >> "$GITHUB_OUTPUT"
 
       # The electron-builder target and the installer files of this cell, for
       # the packaging and upload steps.
@@ -149,6 +194,15 @@ jobs:
         with:
           node-version: 26.x
           cache: 'pnpm'
+
+      # Azure Trusted Signing: electron-builder runs the TrustedSigning PowerShell module, which installs the `sign`
+      # .NET tool. Our Windows machines (the ci-builds VM, the self-hosted runners) have no .NET SDK, so without this the
+      # tool install fails ("sdk-not-found") and signing fails with it. Same step as Ever Gauzy's Windows releases.
+      - name: Install the .NET SDK (Azure Trusted Signing)
+        if: runner.os == 'Windows' && env.AZURE_SIGNING == 'true'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -203,12 +257,13 @@ jobs:
         id: bundle
         shell: bash
         run: |
-          if [ "${{ inputs.bundle_runtime }}" = "true" ]; then
+          # Every push (stage and main only) is a platform release whose installers reach users through
+          # ever.works/downloads, so every cell stages the runtime: an installer without it offers client mode only
+          # (2026-12-12: the v0.449.x Windows installers shipped that way). Manual runs stage it on Linux, or on every
+          # cell with `bundle_runtime`.
+          if [ "${{ inputs.bundle_runtime }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
             echo "stage=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ steps.cell.outputs.target }}" = "linux" ]; then
-            # Cost gate: a full platform build per OS is expensive. Prove the
-            # bundled path on Linux for pushes; use the workflow_dispatch input
-            # to produce fully self-contained installers for all three.
+          elif [ "${{ steps.cell.outputs.target }}" = "linux" ]; then
             echo "stage=true" >> "$GITHUB_OUTPUT"
           else
             echo "stage=false" >> "$GITHUB_OUTPUT"
@@ -222,9 +277,10 @@ jobs:
           NEXT_BUILD_OUTPUT: standalone
         run: pnpm build
 
+      # `--strict`: a run that decided to stage the runtime fails here instead of shipping a client-only installer.
       - name: Stage the self-contained runtime payload
         if: steps.bundle.outputs.stage == 'true'
-        run: pnpm --filter ever-works-desktop bundle
+        run: pnpm --filter ever-works-desktop bundle:strict
 
       - name: Write a placeholder runtime manifest
         if: steps.bundle.outputs.stage != 'true'
@@ -238,21 +294,83 @@ jobs:
       # to do with them and prints only their NAMES when something is missing.
       # Forks / PRs from forks receive empty strings here, which is the
       # supported unsigned path.
+      #
+      # Windows signs with Azure Trusted Signing when the three AZURE_* secrets
+      # are set (Ever's account `ever`, certificate profile `ever-public-trust`,
+      # the same identity Ever Gauzy and Ever Teams sign with); the four
+      # settings below are not secret and can be overridden with repository
+      # variables. Otherwise it falls back to a PFX certificate, else unsigned.
+      # Each cell receives only its own platform's signing secrets.
       - name: Package installers
         working-directory: apps/desktop
         env:
-          DESKTOP_WINDOWS_CERTIFICATE_BASE64: ${{ secrets.DESKTOP_WINDOWS_CERTIFICATE_BASE64 }}
-          DESKTOP_WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.DESKTOP_WINDOWS_CERTIFICATE_PASSWORD }}
-          DESKTOP_MACOS_CERTIFICATE_BASE64: ${{ secrets.DESKTOP_MACOS_CERTIFICATE_BASE64 }}
-          DESKTOP_MACOS_CERTIFICATE_PASSWORD: ${{ secrets.DESKTOP_MACOS_CERTIFICATE_PASSWORD }}
-          DESKTOP_APPLE_ID: ${{ secrets.DESKTOP_APPLE_ID }}
-          DESKTOP_APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.DESKTOP_APPLE_APP_SPECIFIC_PASSWORD }}
-          DESKTOP_APPLE_TEAM_ID: ${{ secrets.DESKTOP_APPLE_TEAM_ID }}
-        run: node scripts/package-app.js --os ${{ steps.cell.outputs.target }}
+          AZURE_TENANT_ID: ${{ matrix.label == 'windows' && secrets.AZURE_TENANT_ID || '' }}
+          AZURE_CLIENT_ID: ${{ matrix.label == 'windows' && secrets.AZURE_CLIENT_ID || '' }}
+          AZURE_CLIENT_SECRET: ${{ matrix.label == 'windows' && secrets.AZURE_CLIENT_SECRET || '' }}
+          DESKTOP_WINDOWS_AZURE_ENDPOINT: ${{ vars.AZURE_CODE_SIGNING_ENDPOINT || 'https://eus.codesigning.azure.net/' }}
+          DESKTOP_WINDOWS_AZURE_ACCOUNT: ${{ vars.AZURE_CODE_SIGNING_ACCOUNT || 'ever' }}
+          DESKTOP_WINDOWS_AZURE_PROFILE: ${{ vars.AZURE_CERT_PROFILE_NAME || 'ever-public-trust' }}
+          DESKTOP_WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME || 'Ever Co. LTD' }}
+          DESKTOP_WINDOWS_CERTIFICATE_BASE64: ${{ matrix.label == 'windows' && secrets.DESKTOP_WINDOWS_CERTIFICATE_BASE64 || '' }}
+          DESKTOP_WINDOWS_CERTIFICATE_PASSWORD: ${{ matrix.label == 'windows' && secrets.DESKTOP_WINDOWS_CERTIFICATE_PASSWORD || '' }}
+          DESKTOP_MACOS_CERTIFICATE_BASE64: ${{ matrix.label == 'macos' && secrets.DESKTOP_MACOS_CERTIFICATE_BASE64 || '' }}
+          DESKTOP_MACOS_CERTIFICATE_PASSWORD: ${{ matrix.label == 'macos' && secrets.DESKTOP_MACOS_CERTIFICATE_PASSWORD || '' }}
+          DESKTOP_APPLE_ID: ${{ matrix.label == 'macos' && secrets.DESKTOP_APPLE_ID || '' }}
+          DESKTOP_APPLE_APP_SPECIFIC_PASSWORD: ${{ matrix.label == 'macos' && secrets.DESKTOP_APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          DESKTOP_APPLE_TEAM_ID: ${{ matrix.label == 'macos' && secrets.DESKTOP_APPLE_TEAM_ID || '' }}
+          VERSION: ${{ steps.release.outputs.version }}
+        shell: bash
+        run: |
+          args=(--os "${{ steps.cell.outputs.target }}" --publish never)
+          # The installer carries the platform version (apps/desktop/package.json stays 0.1.0 in git).
+          if [ -n "$VERSION" ]; then args+=("-c.extraMetadata.version=$VERSION"); fi
+          node scripts/package-app.js "${args[@]}"
 
       - name: List produced artifacts
         shell: bash
         run: ls -la apps/desktop/release || true
+
+      # A signed Windows build checks itself before anything is uploaded or published: the installer and the app
+      # executable must carry a valid, timestamped Authenticode signature from the publisher the build signed as.
+      - name: Verify Windows signatures
+        if: runner.os == 'Windows' && env.AZURE_SIGNING == 'true'
+        shell: pwsh
+        env:
+          DESKTOP_WINDOWS_PUBLISHER_NAME: ${{ vars.WINDOWS_PUBLISHER_NAME || 'Ever Co. LTD' }}
+        run: |
+          $files = @(Get-ChildItem -Path 'apps/desktop/release/*.exe', 'apps/desktop/release/win-unpacked/*.exe' -ErrorAction SilentlyContinue)
+          if ($files.Count -eq 0) { Write-Host '::error title=Windows signing::no .exe was produced'; exit 1 }
+          $bad = 0
+          foreach ($f in $files) {
+            $sig = Get-AuthenticodeSignature -LiteralPath $f.FullName
+            $subject = if ($sig.SignerCertificate) { $sig.SignerCertificate.Subject } else { '(none)' }
+            $stamped = [bool]$sig.TimeStamperCertificate
+            Write-Host "$($f.Name): $($sig.Status); signer: $subject; timestamped: $stamped"
+            if ($sig.Status -ne 'Valid' -or $subject -notlike "CN=$($env:DESKTOP_WINDOWS_PUBLISHER_NAME),*" -or -not $stamped) { $bad++ }
+          }
+          if ($bad -gt 0) {
+            Write-Host "::error title=Windows signing::$bad file(s) are not validly signed and timestamped by $($env:DESKTOP_WINDOWS_PUBLISHER_NAME)"
+            exit 1
+          }
+
+      # Attach this cell's installers, blockmaps and latest*.yml to the release of the platform tag on
+      # ever-co/works-desktop (ever.works/downloads lists them). Safe in parallel: the script finds or creates the
+      # release and replaces an asset of the same name. Token: in the cluster (ci-builds) GITHUB_TOKEN is the org push
+      # token, which writes to ever-co/works-desktop; naming it here is also what gives the Windows leg that token
+      # (k8s-gitops apps/ci-builds/scripts/mk_env.py). On GitHub-hosted runners the default token is scoped to this repo
+      # alone, so there set DESKTOP_RELEASE_TOKEN (contents: write on ever-co/works-desktop).
+      - name: Publish installers to GitHub Releases
+        if: steps.release.outputs.publish == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.DESKTOP_RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          PRERELEASE: ${{ steps.release.outputs.prerelease }}
+          SHA: ${{ github.sha }}
+        run: |
+          args=(--repo ever-co/works-desktop --tag "$TAG" --source-repo ever-co/works --source-sha "$SHA" --dir apps/desktop/release)
+          if [ "$PRERELEASE" = "true" ]; then args+=(--prerelease); fi
+          node scripts/ci/publish-desktop-release.mjs "${args[@]}"
 
       # Our own S3 storage (see the top of this file). Fails the job when no
       # installer is found or an upload fails after retries: the upload is the

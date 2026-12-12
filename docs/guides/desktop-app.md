@@ -13,7 +13,7 @@ A second, smaller app ships beside it: the **Desktop Node**, which lends this ma
 
 :::caution Status: built in CI, no public installer yet
 
-The desktop shell (`apps/desktop`) and the desktop node (`apps/desktop-node`) are implemented and unit-tested, and `.github/workflows/desktop-build.yml` packages Windows, macOS and Linux installers on every push and pull request that touches `apps/desktop/**`. Those installers are uploaded as **workflow artifacts** — `ever-works-desktop-windows`, `ever-works-desktop-macos`, `ever-works-desktop-linux`, retained 14 days — and at the time of writing there is no public download page for them. So today you either take an artifact from a workflow run or [build it yourself](#build-it-yourself). The concept page [Desktop App](../features/desktop-app.md) describes where the local experience is headed.
+The desktop shell (`apps/desktop`) and the desktop node (`apps/desktop-node`) are implemented and unit-tested, and `.github/workflows/desktop-build.yml` packages installers on every push to `stage` and `main` (each is a platform release), with the self-contained runtime staged on every cell. Those installers are uploaded as **workflow artifacts** — `ever-works-desktop-windows`, `ever-works-desktop-macos`, `ever-works-desktop-linux`, retained 14 days — and at the time of writing there is no public download page for them. So today you either take an artifact from a workflow run or [build it yourself](#build-it-yourself). The concept page [Desktop App](../features/desktop-app.md) describes where the local experience is headed.
 
 :::
 
@@ -40,7 +40,7 @@ The mode card tells you which one you got: a green **Bundled runtime** badge (wi
 
 :::note Fast PR builds ship without the payload
 
-Staging the runtime payload needs a full platform build, so CI does it on the Linux cell for pushes and on all three only when a `workflow_dispatch` run sets `bundle_runtime: true`. Pull-request builds package the shell alone: they carry a `bundled: false` manifest, and the app that comes out offers **client mode only**. That is expected, not a broken build.
+Staging the runtime payload needs a full platform build. Pushes to `stage` and `main` are releases, so every cell stages it and the run fails rather than publish an installer without it. A `workflow_dispatch` run stages it on Linux, or on all three with `bundle_runtime: true`. Builds without the payload carry a `bundled: false` manifest, and the app that comes out offers **client mode only**. That is expected for those builds, not a broken build.
 
 :::
 
@@ -108,6 +108,8 @@ flowchart TD
     | **Local Postgres via docker-compose infra** | Postgres 17 from `docker-compose.infra.yml`, on `localhost:5432` with the compose defaults. Greyed out when Docker was not detected. |
     | **External Postgres (connection URL)**      | Your own server. You must supply the **Postgres connection URL** — the step will not advance without it.                             |
 
+    The two databases the app creates (embedded SQLite and the docker-compose Postgres) start empty, so the env file turns on schema creation from the entities (`DATABASE_AUTOMIGRATE=true`) and turns off startup migrations (`RUN_MIGRATIONS=false`), the same pair the compose stack uses: the migrations are changes on top of that schema and cannot build it from nothing. An external Postgres keeps the API's own defaults (migrations on, schema creation off).
+
     The **Provision Postgres + Redis via docker-compose.infra.yml** checkbox is separate from the database choice (BullMQ users on SQLite still want the Redis). Ticking it makes the next step run `docker compose -f docker-compose.infra.yml up -d`, which brings up `ever-works-db` (Postgres 17-alpine, `:5432`) and `ever-works-redis` (Redis 7-alpine, `:6379`) with named volumes.
 
     :::note The compose option is a source-checkout affordance
@@ -116,8 +118,11 @@ flowchart TD
 
     :::
 
-6. **Write the configuration.** The **Write configuration** step generates the environment file from your selections — service ports (`PORT=3100`, `API_URL=http://localhost:3100`, `WEB_URL=http://localhost:3000`), the database keys, the runtime's own fields, and two runtime markers: `EVER_WORKS_DESKTOP_JOB_RUNTIME` (the plugin id, e.g. `job-runtime-bullmq`) and `EVER_WORKS_JOB_RUNTIME` (the provider id, e.g. `bullmq`) so the supervised API actually boots on the runtime you chose. Press **Write configuration**; the button changes to **Configuration written**. Re-running the wizard rewrites the keys it owns and **leaves every other key in the file alone**, so hand-edits survive.
-7. **Boot the services.** Press **Start services** on the **Boot services** step. Two rows appear — **API (:3100)** and **Web (:3000)** — each with its pid and a badge that moves from `starting` to `healthy`; a live log pane underneath streams both processes' stdout and stderr. The API is polled at `http://localhost:3100/api/health` and the web app at `http://localhost:3000` every 2 seconds for up to 2 minutes. A crashed service is restarted with exponential backoff (up to five attempts) rather than left dead.
+6. **Write the configuration.** The **Write configuration** step generates the environment file from your selections — service ports (`PORT=3100`, `API_URL=http://127.0.0.1:3100`, `WEB_URL=http://localhost:3000`), the database keys, the runtime's own fields, and two runtime markers: `EVER_WORKS_DESKTOP_JOB_RUNTIME` (the plugin id, e.g. `job-runtime-bullmq`) and `EVER_WORKS_JOB_RUNTIME` (the provider id, e.g. `bullmq`) so the supervised API actually boots on the runtime you chose. Press **Write configuration**; the button changes to **Configuration written**. Re-running the wizard rewrites the keys it owns and **leaves every other key in the file alone**, so hand-edits survive.
+7. **Boot the services.** Press **Start services** on the **Boot services** step. Two rows appear — **API (127.0.0.1:3100)** and **Web (localhost:3000)** — each with its pid and a badge that moves from `starting` to `healthy`; a live log pane underneath streams both processes' stdout and stderr. The API is polled at `http://127.0.0.1:3100/api/health` and the web app at `http://localhost:3000` every 2 seconds for up to 2 minutes.
+
+    **Ports and addresses.** Both services listen on loopback only (the API on `127.0.0.1`, the web on `localhost`), so nothing on your network can reach them. Each start first checks that the configured ports are free: when another program holds one (a dev server of your own on `3000` is the usual case), that service moves to the next free port, the log says so (_"port 3000 is in use on this machine; listening on 3001 instead"_), and the env file records the new values — `PORT` (the API), `WEB_URL` (the web), `API_URL`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_WEB_URL` and `ALLOWED_ORIGINS` — so the window, both services and the API's CORS list always agree. The rows show the ports in use. A crashed service is restarted with exponential backoff (up to five attempts) rather than left dead.
+
 8. **Open the app.** The **Ready** step's **Open Ever Works** button loads the local web UI in the same window. From here you are in the normal product: finish the [onboarding wizard](../features/onboarding.md), then create your first Work exactly as in [the platform tour](./platform-tour.md).
 
 ## How to: connect to an instance that already runs
@@ -146,11 +151,11 @@ flowchart TD
 
 Everything lives in the app's own user-data directory (`%APPDATA%\…` on Windows, `~/Library/Application Support/…` on macOS, `~/.config/…` on Linux) — nothing is written into your monorepo checkout:
 
-| File                     | What it holds                                                                                                                                                                             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `desktop-config.json`    | Whether the wizard completed, the mode, the runtime selection, the env file path, the remote connection.                                                                                  |
-| `ever-works-desktop.env` | The generated environment file passed to the supervised API and web processes. It carries a header saying it is yours to edit and that re-running the wizard overwrites the keys it owns. |
-| `ever-works.db`          | The embedded SQLite database, when you chose that option.                                                                                                                                 |
+| File                     | What it holds                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `desktop-config.json`    | Whether the wizard completed, the mode, the runtime selection, the env file path, the remote connection.                                                                                                                                                                                                                                                                                    |
+| `ever-works-desktop.env` | The generated environment file passed to the supervised API and web processes. It carries a header saying it is yours to edit and that re-running the wizard overwrites the keys it owns. It also holds this install's own `AUTH_SECRET` and `PLATFORM_ENCRYPTION_KEY`, generated once and never replaced (an env file without them gets them when the services start), so keep it private. |
+| `ever-works.db`          | The embedded SQLite database, when you chose that option.                                                                                                                                                                                                                                                                                                                                   |
 
 A corrupt or missing config falls back to defaults rather than refusing to launch.
 
@@ -171,7 +176,7 @@ Its wizard is **welcome → Choose your API host → Connect your account → Ch
 
 1. **Mint an enrollment token** in the platform: **Settings → Fleet → Add node** at `/settings/fleet`, or `POST /api/fleet/nodes/enrollment-token`. The token is shown exactly once, is single-use, and expires in 15 minutes — see [Fleet](../features/fleet.md).
 2. **Launch the Desktop Node** and read the **Detected capabilities** badges on **Welcome** — the tags this machine would report.
-3. **Choose your API host**: **Local desktop install** (`http://localhost:3100` — the all-in-one from the first half of this guide), **Self-hosted** (enter your platform's API base URL), or **Cloud** (`https://api.ever.works`). The step confirms _"Will enroll against …"_ before you continue.
+3. **Choose your API host**: **Local desktop install** (the all-in-one from the first half of this guide, at the API URL it wrote to its env file — `http://127.0.0.1:3100` unless it moved the API off a busy port), **Self-hosted** (enter your platform's API base URL), or **Cloud** (`https://api.ever.works`). The step confirms _"Will enroll against …"_ before you continue. A node enrolled against the local desktop install follows it when the desktop later moves its API to another port.
 4. **Connect your account** either way round: paste the **Enrollment token**, or sign in with email and password here and let the app mint the token itself. Both produce the same single-use token and the same enrollment call.
 5. **Choose what this machine offers.** Identity tags (`os:`, `arch:`, `node:`) are always advertised; the rest are yours to include or leave out.
 6. **Set resource limits** — **Max jobs at once** (default 1) and optional CPU and memory ceilings this machine enforces on itself.
@@ -216,7 +221,7 @@ Two repo-specific gotchas:
 
 ## Installers in CI
 
-`.github/workflows/desktop-build.yml` builds all three platforms in a `fail-fast: false` matrix whenever a change touches `apps/desktop/**` or the workflow itself — on pushes to `main`, `develop` and `stage`, on pull requests against them, and on manual dispatch:
+`.github/workflows/desktop-build.yml` builds one cell per platform in a `fail-fast: false` matrix on every push to `stage` and `main` (each is a platform release) and on manual dispatch; it does not run on pull requests or `develop`. Pushes stage the self-contained runtime on every cell and fail rather than ship a client-only installer:
 
 | OS      | Artifacts produced  | Uploaded as                  |
 | ------- | ------------------- | ---------------------------- |
@@ -224,7 +229,7 @@ Two repo-specific gotchas:
 | macOS   | `.dmg`, `.zip`      | `ever-works-desktop-macos`   |
 | Linux   | `.AppImage`, `.deb` | `ever-works-desktop-linux`   |
 
-Code-signing certificates never live in the repository: the workflow maps repository secrets (`DESKTOP_WINDOWS_CERTIFICATE_BASE64`, `DESKTOP_MACOS_CERTIFICATE_BASE64`, the Apple notarization trio, and their passwords) into the packaging script's environment. When any of them are missing — which is always the case for forks and for pull requests from forks — the build **degrades to unsigned** and prints a `::warning` naming the missing secrets, never their values. Linux artifacts are unsigned by design.
+Code-signing certificates never live in the repository: the workflow maps repository secrets into the packaging script's environment. Windows installers are signed with Azure Trusted Signing (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`; Ever's account `ever`, certificate profile `ever-public-trust`, publisher `Ever Co. LTD`), or with a PFX certificate (`DESKTOP_WINDOWS_CERTIFICATE_BASE64` and its password) when Azure is not configured; macOS uses `DESKTOP_MACOS_CERTIFICATE_BASE64`, its password and the Apple notarization trio. When any of them are missing — which is always the case for forks and for pull requests from forks — the build **degrades to unsigned** and prints a `::warning` naming the missing secrets, never their values. Linux artifacts are unsigned by design.
 
 ## Troubleshooting
 

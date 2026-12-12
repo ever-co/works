@@ -138,6 +138,14 @@ setup('authenticate', async ({ page, baseURL }) => {
     //     Best-effort: every artifact already required is written above,
     //     so a degraded API only loses the tenant context for the few
     //     specs that actually need it (they self-skip on lookup failure).
+    //
+    //     Side effect every chromium spec inherits: a user's first
+    //     Organization becomes their saved workspace, and the app's front
+    //     door (`/`, `/dashboard`, the legacy `/en`) opens the saved
+    //     workspace (#3636). So `page.goto('/en')` lands on
+    //     `/org/<this slug>/dashboard` (unless a spec switched TEST_USER's
+    //     workspace), and its links carry that prefix; build expected hrefs
+    //     with `workspacePrefixOf` (helpers/organizations).
     if (testUserToken) {
         try {
             const apiBaseInner = process.env.API_URL || apiBase;

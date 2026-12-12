@@ -69,11 +69,11 @@ class FakeScheduler implements Scheduler {
 function createHarness(overrides: Partial<ManagedServiceOptions> = {}) {
 	const scheduler = new FakeScheduler();
 	const spawned: FakeChild[] = [];
-	const spawnCalls: Array<{ command: string; args: string[]; cwd: string }> = [];
+	const spawnCalls: Array<{ command: string; args: string[]; cwd: string; shell?: boolean }> = [];
 	const spawnFn: SpawnFn = (command, args, options) => {
 		const child = new FakeChild();
 		spawned.push(child);
-		spawnCalls.push({ command, args, cwd: options.cwd });
+		spawnCalls.push({ command, args, cwd: options.cwd, shell: options.shell });
 		return child;
 	};
 	const service = new ManagedService(
@@ -87,6 +87,21 @@ const flush = async () => {
 	await Promise.resolve();
 	await Promise.resolve();
 };
+
+describe('ManagedService shell', () => {
+	it('uses a shell on Windows by default (pnpm is a .cmd shim) and none elsewhere', () => {
+		const { service, spawnCalls } = createHarness();
+		service.start();
+		expect(spawnCalls[0]?.shell).toBe(process.platform === 'win32');
+	});
+
+	it('starts without a shell when the launch says so (a path with spaces would be split)', () => {
+		const exe = 'C:\\Program Files\\Ever Works Desktop\\Ever Works Desktop.exe';
+		const { service, spawnCalls } = createHarness({ command: exe, args: ['main.js'], shell: false });
+		service.start();
+		expect(spawnCalls[0]).toMatchObject({ command: exe, shell: false });
+	});
+});
 
 describe('computeBackoffMs', () => {
 	it('doubles per attempt and caps at the max', () => {
@@ -112,7 +127,9 @@ describe('ManagedService', () => {
 	it('spawns with the configured command and becomes running without a ready pattern', () => {
 		const { service, spawnCalls } = createHarness();
 		service.start();
-		expect(spawnCalls).toEqual([{ command: 'pnpm', args: ['dev:api'], cwd: '/repo' }]);
+		expect(spawnCalls).toEqual([
+			{ command: 'pnpm', args: ['dev:api'], cwd: '/repo', shell: process.platform === 'win32' }
+		]);
 		expect(service.status().state).toBe('running');
 		expect(service.status().pid).toBe(4321);
 	});
@@ -217,24 +234,26 @@ describe('resolveServiceCommand', () => {
 			args: ['dist/main.js'],
 			cwd: '/repo/apps/api'
 		});
+		// The package's own script, not turbo: turbo's strict env mode would drop the env file and the picked PORT.
 		expect(resolveServiceCommand('api', '/repo', () => false, join)).toEqual({
 			command: 'pnpm',
-			args: ['dev:api'],
+			args: ['--filter', 'ever-works-api', 'run', 'dev'],
 			cwd: '/repo'
 		});
 	});
 
-	it('prefers next start when a web build exists, else the dev script', () => {
+	it('prefers next start when a web build exists, else the dev script, both on the loopback address', () => {
+		// `next start` / `next dev` take the port from PORT but the listen address only from --hostname.
 		expect(resolveServiceCommand('web', '/repo', (path) => path === '/repo/apps/web/.next/BUILD_ID', join)).toEqual(
 			{
 				command: 'pnpm',
-				args: ['--filter', 'ever-works-web', 'start'],
+				args: ['--filter', 'ever-works-web', 'run', 'start', '--hostname', 'localhost'],
 				cwd: '/repo'
 			}
 		);
 		expect(resolveServiceCommand('web', '/repo', () => false, join)).toEqual({
 			command: 'pnpm',
-			args: ['dev:web'],
+			args: ['--filter', 'ever-works-web', 'run', 'dev', '--hostname', 'localhost'],
 			cwd: '/repo'
 		});
 	});
@@ -268,5 +287,34 @@ describe('ProcessManager', () => {
 		apiChild?.exit(0);
 		await stopAllPromise;
 		expect(manager.statuses().every((status) => status.state === 'stopped')).toBe(true);
+	});
+
+	it('replaces a service in place (a new start with new ports), keeping the stop order', async () => {
+		const scheduler = new FakeScheduler();
+		const manager = new ProcessManager({ spawnFn: () => new FakeChild(), scheduler });
+		manager.create({ id: 'api', command: 'node', args: ['api'], cwd: '/', url: 'http://127.0.0.1:3100' });
+		manager.create({ id: 'web', command: 'node', args: ['web'], cwd: '/', url: 'http://127.0.0.1:3000' });
+		manager.create({ id: 'api', command: 'node', args: ['api'], cwd: '/', url: 'http://127.0.0.1:3101' });
+		expect(manager.all().map((service) => service.id)).toEqual(['api', 'web']);
+		expect(manager.statuses().map((status) => status.url)).toEqual([
+			'http://127.0.0.1:3101',
+			'http://127.0.0.1:3000'
+		]);
+	});
+});
+
+describe('ManagedService status and supervisor notes', () => {
+	it('reports where the service answers only when it was told', () => {
+		expect('url' in createHarness().service.status()).toBe(false);
+		expect(createHarness({ url: 'http://127.0.0.1:3001' }).service.status().url).toBe('http://127.0.0.1:3001');
+	});
+
+	it('adds a system line to the log and its listeners', () => {
+		const { service } = createHarness();
+		const seen: string[] = [];
+		service.onLog((entry) => seen.push(`${entry.stream}: ${entry.line}`));
+		service.logSystem('port 3000 is in use on this machine; listening on 3001 instead');
+		expect(seen).toEqual(['system: port 3000 is in use on this machine; listening on 3001 instead']);
+		expect(service.logs.toArray()).toHaveLength(1);
 	});
 });

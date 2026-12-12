@@ -85,7 +85,8 @@ export function WizardView({ bridge, onEnrolled }: WizardViewProps) {
 	}, [bridge]);
 
 	const steps = computeStepList(progress);
-	const apiUrl = resolveApiUrl(progress);
+	// The main process's list carries the local desktop's real API URL; the static table stands in until it arrives.
+	const apiUrl = resolveApiUrl(progress, hosts.length > 0 ? hosts : undefined);
 	const mode = enrollMode(progress);
 	const selectable = detected.filter((tag) => !isIdentityTag(tag));
 	const identityTags = detected.filter(isIdentityTag);

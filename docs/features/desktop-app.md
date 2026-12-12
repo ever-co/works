@@ -12,8 +12,8 @@ description: Run the whole Ever Works platform on your own machine as an Electro
 The Desktop App is **implemented and unit-tested in the monorepo**, not yet published as a public download.
 
 - **Two apps ship in the repo.** `apps/desktop` (`ever-works-desktop`) is the Electron shell with the first-launch install wizard, the runtime picker and the local service supervisor. `apps/desktop-node` (`ever-works-desktop-node`) is a separate, deliberately small app that enrolls this machine as a [Fleet](./fleet.md) execution node.
-- **Two modes, chosen in the wizard.** `local-stack` supervises its own API (`:3100`) and web UI (`:3000`) on your machine; `remote-client` runs nothing locally and becomes a native window onto an instance that already exists.
-- **CI builds real installers.** `.github/workflows/desktop-build.yml` packages Windows, macOS and Linux installers on every push and pull request that touches `apps/desktop/**` and uploads them as **workflow artifacts** (`ever-works-desktop-windows` / `-macos` / `-linux`, retained 14 days).
+- **Two modes, chosen in the wizard.** `local-stack` supervises its own API (`:3100`) and web UI (`:3000`) on your machine, listening on loopback only (a port another program holds moves to the next free one); `remote-client` runs nothing locally and becomes a native window onto an instance that already exists.
+- **CI builds real installers.** `.github/workflows/desktop-build.yml` packages installers on every push to `stage` and `main` (each is a platform release), with the self-contained runtime staged on every cell, and uploads them as **workflow artifacts** (`ever-works-desktop-windows` / `-macos` / `-linux`, retained 14 days).
 - **There is no public installer release at the time of writing** — no download page, no auto-update channel. Today you either pull an artifact from a workflow run or [build it from source](#build-it-from-source).
 
 Everything below marked "today" is in the repo now. The rest is where the local experience is headed. The step-by-step walkthrough lives in **[Desktop App: Local Stack or Client Mode](../guides/desktop-app.md)**.
@@ -61,10 +61,10 @@ There is no download page yet, so pick one of these two paths.
 ### Take an installer from CI
 
 1. Open the **Desktop App Build** workflow in the [`ever-co/works`](https://github.com/ever-co/works) repository on GitHub.
-2. Choose a run on `main`, `develop` or `stage` — pushes are the runs that matter, because pull-request cells build the shell alone to keep feedback fast.
+2. Choose a run on `stage` or `main`: the workflow runs only on pushes to those two branches (each is a release) and on manual dispatch.
 3. Download the artifact for your OS: `ever-works-desktop-windows`, `ever-works-desktop-macos` or `ever-works-desktop-linux`. Artifacts are kept for **14 days**.
-4. Check what you got. On a push, only the **Linux** cell stages the self-contained runtime payload; the Windows and macOS artifacts from that same run carry a `bundled: false` manifest and therefore offer **client mode only**. A `workflow_dispatch` run with `bundle_runtime: true` stages the payload on all three.
-5. Expect an **unsigned** build unless the run had the signing secrets. Packaging degrades to unsigned and prints a `::warning` naming the missing secrets rather than failing — which is what keeps forks and pull requests building. Linux artifacts are unsigned by design.
+4. Check what you got. On a push (`stage` or `main`), every cell stages the self-contained runtime payload. A `workflow_dispatch` run stages it on the **Linux** cell only, unless it sets `bundle_runtime: true`; its Windows and macOS artifacts then carry a `bundled: false` manifest and offer **client mode only**.
+5. Expect an **unsigned** build unless the run had the signing secrets. Packaging degrades to unsigned and prints a `::warning` naming the missing secrets rather than failing, which is what keeps forks and manual runs without the secrets building. Linux artifacts are unsigned by design.
 
 ### Build it from source
 
@@ -120,7 +120,7 @@ Once you have an app with a runtime payload (or a checkout it can find):
 3. Clear the **Prerequisite check**. Node.js 22+ and pnpm are blocking only on a source checkout; Docker is always optional and only gates the docker-compose database option.
 4. On **Choose your job runtime**, pick a runtime and fill its fields. **BullMQ** is the recommended default for an all-in-one install.
 5. Choose the database on the same step — **Embedded SQLite** for zero dependencies, local Postgres via docker-compose, or an external connection URL.
-6. Press **Write configuration**, then **Start services**. Watch **API (:3100)** and **Web (:3000)** move from `starting` to `healthy`.
+6. Press **Write configuration**, then **Start services**. Watch **API (127.0.0.1:3100)** and **Web (localhost:3000)** move from `starting` to `healthy` (another port when one of those was taken).
 7. Press **Open Ever Works**. You are now in the normal product — finish [onboarding](./onboarding.md) and create your first Work.
 
 To have an instance you already run execute jobs on machines enrolled with the Desktop Node, switch the job runtime to **Fleet nodes** on **Settings → Job Runtime** (`/settings/job-runtime`); mint node enrollment tokens on **Settings → Fleet** (`/settings/fleet`).

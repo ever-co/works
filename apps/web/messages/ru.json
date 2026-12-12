@@ -3180,7 +3180,7 @@
                 "subtitle": "Обновите информацию профиля и аватар",
                 "budgetAlerts": {
                     "title": "Budget alert emails",
-                    "description": "Receive an email when a directory's monthly spend crosses 75%, 90%, 100%, or goes into overage. The in-app notification always fires regardless of this setting.",
+                    "description": "Получайте письмо, когда месячные расходы работы превышают 75%, 90%, 100% или выходят за лимит. Уведомление в приложении отправляется всегда, независимо от этой настройки.",
                     "toggleLabel": "Email me budget alerts"
                 },
                 "fields": {
@@ -4781,13 +4781,13 @@
         },
         "adminUsage": {
             "title": "Platform usage",
-            "description": "Cross-user, cross-directory spend for the current period. Self-hosted operators only.",
+            "description": "Расходы всех пользователей и всех работ за текущий период. Только для операторов собственных установок.",
             "periodLabel": "{period}",
             "totalSpend": "Total spend: {amount}",
             "empty": "No usage recorded this period.",
             "columnUser": "User",
             "columnEmail": "Email",
-            "columnWork": "Directory",
+            "columnWork": "Работа",
             "columnUnits": "Units",
             "columnCost": "Cost",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -5396,7 +5396,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "Всё, что происходит с этой работой",
                 "noActivity": "Активности пока нет",
                 "created": "Работа создан",
                 "workCreated": "Работа успешно создан",
@@ -5779,7 +5779,7 @@
                 "startGeneration": "Запустить Work",
                 "regenerateItems": "Регенерировать элементы",
                 "updateItems": "Запустить генерацию",
-                "recreateWork": "Пересоздать директорию",
+                "recreateWork": "Пересоздать работу",
                 "showAdvancedOptions": "Показать расширенные опции",
                 "hideAdvancedOptions": "Скрыть расширенные опции",
                 "cancel": "Отмена",
@@ -6225,7 +6225,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Usage",
-                    "description": "Set monthly spend caps for this directory. Alerts fire at 75%, 90%, 100%; at 100% new plugin calls are blocked unless overage is allowed.",
+                    "description": "Задайте месячные лимиты расходов для этой работы. Оповещения срабатывают на 75%, 90% и 100%; при 100% новые вызовы плагинов блокируются, если не разрешено превышение.",
                     "periodLabel": "{period} · spent {spent}",
                     "globalCap": {
                         "heading": "Global cap",
@@ -6254,7 +6254,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "e.g. openai",
                         "pluginSelectPlaceholder": "Select a plugin…",
-                        "noEligiblePlugins": "Enable an AI, search, screenshot or content-extractor plugin for this directory to set a per-plugin cap.",
+                        "noEligiblePlugins": "Включите плагин ИИ, поиска, скриншотов или извлечения контента для этой работы, чтобы задать лимит для плагина.",
                         "allPluginsCapped": "All eligible plugins already have a cap.",
                         "noMatchingPlugins": "No plugins match this search.",
                         "capLabel": "Monthly cap ({currency})",
@@ -6857,7 +6857,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",
@@ -9733,7 +9733,7 @@
             "welcomeSubtitle": "Спрашивайте о создании Works, генерации контента или упорядочивании данных.",
             "disclosure": "Вы общаетесь с SI-ассистентом Ever. Он может ошибаться. Мы храним этот разговор, пока вы его не удалите.",
             "disclosureTemporary": "Вы общаетесь с SI-ассистентом Ever. Он может ошибаться. Этот разговор удаляется вместе с этим временным аккаунтом.",
-            "welcomeMessage": "Привет! Я могу помочь вам создать работы с помощью естественного языка. Спросите что-то вроде «Создай директорию для инструментов ИИ» или опишите, что вам нужно.",
+            "welcomeMessage": "Привет! Я могу помочь вам создать работы с помощью естественного языка. Спросите что-то вроде «Создай работу для инструментов ИИ» или опишите, что вам нужно.",
             "capabilities": {
                 "workCreation": "Создание работ",
                 "workCreationDesc": "Создавайте работы из описаний на естественном языке",
@@ -9786,11 +9786,11 @@
             "historyDaysAgo": "{days} д. назад",
             "suggestions": {
                 "s1": "Покажи мои работы",
-                "s2": "Создай директорию инструментов ИИ",
+                "s2": "Создай работу для инструментов ИИ",
                 "s3": "Проверь подключение git",
                 "s4": "Покажи мою статистику"
             },
-            "feelingLucky": "Предложи директорию для создания",
+            "feelingLucky": "Предложи работу для создания",
             "errors": {
                 "unableToSend": "Не удалось отправить сообщение"
             },

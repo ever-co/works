@@ -35,7 +35,8 @@ export class WellKnownController {
 
         return {
             name: 'Ever Works',
-            description: 'Build, host, and grow directory websites end-to-end.',
+            description:
+                'Build, host, and grow websites, apps, directories and more, end-to-end with AI.',
             contact,
             capabilities: [
                 {

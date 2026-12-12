@@ -41,7 +41,7 @@ GET https://api.ever.works/.well-known/agent.json
 ```json
 {
 	"name": "Ever Works",
-	"description": "Build, host, and grow directory websites end-to-end.",
+	"description": "Build, host, and grow websites, apps, directories and more, end-to-end with AI.",
 	"capabilities": [
 		{
 			"id": "register_work",
@@ -79,7 +79,7 @@ GET https://api.ever.works/.well-known/agent.json
 	"email": "agent@example.com",
 	"agentId": "my-agent-id",
 	"webhookUrl": "https://my-agent.example.com/webhooks/ever-works",
-	"subdomain": "my-directory"
+	"subdomain": "my-site"
 }
 ```
 
@@ -100,7 +100,7 @@ GET https://api.ever.works/.well-known/agent.json
 	"workId": "fdb1a02b-…",
 	"status": "queued",
 	"statusUrl": "https://api.ever.works/api/register-work/0c4e8f3e-…",
-	"subdomain": "my-directory.ever.works",
+	"subdomain": "my-site.ever.works",
 	"warnings": []
 }
 ```
@@ -178,8 +178,8 @@ also commits `.works/state.json` to your manifest repo:
 {
 	"status": "deployed",
 	"workId": "fdb1a02b-…",
-	"subdomain": "my-directory.ever.works",
-	"deploymentUrl": "https://my-directory.ever.works",
+	"subdomain": "my-site.ever.works",
+	"deploymentUrl": "https://my-site.ever.works",
 	"updatedAt": "2026-05-04T12:34:56Z",
 	"deliveryId": "…uuid…"
 }

@@ -96,7 +96,7 @@ export class BudgetAlertHandler {
             const scopeLabel =
                 event.budget.scope === 'plugin' && event.budget.pluginId
                     ? `plugin '${event.budget.pluginId}'`
-                    : 'directory-wide';
+                    : 'Work-wide';
             // EW-602 review fix (Greptile P1): budgets settings page lives at
             // /works/:workId/settings/budgets-usage (per-Work), not the
             // per-User /settings namespace. A bare /settings/budgets-usage

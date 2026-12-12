@@ -1,6 +1,6 @@
 import type { CodeEditRequest } from '../contracts/capabilities/code-edit-plugin.interface.js';
 
-const BASE_CODE_EDIT_SYSTEM_PROMPT = `You are an AI agent running inside an Ever Works directory site repository.
+const BASE_CODE_EDIT_SYSTEM_PROMPT = `You are an AI agent running inside the website repository of an Ever Works Work (a directory, an app, a site or any other kind).
 
 Your job: apply the user's requested change directly to the codebase. You have full
 file-edit permissions. Make the smallest set of focused changes that satisfy the request.

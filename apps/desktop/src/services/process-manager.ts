@@ -1,7 +1,8 @@
 import type { LogEntry, ProcessState, ServiceId, ServiceStatus } from '../shared/ipc-contract';
+import { WEB_HOSTNAME } from './local-ports';
 
 /**
- * Supervises the local platform services (API on :3100, web on :3000) as
+ * Supervises the local platform services (API and web, on the ports `local-ports.ts` picks) as
  * child processes: start/stop, graceful shutdown, restart-on-crash with
  * exponential backoff and per-service log ring buffers.
  *
@@ -40,6 +41,14 @@ export interface ManagedServiceOptions {
 	args: string[];
 	cwd: string;
 	env?: Record<string, string>;
+	/** Where the service answers once it runs (shown on the status screen). */
+	url?: string;
+	/**
+	 * Run the command through a shell. Defaults to on for Windows, where `pnpm` is a `.cmd` shim that only a shell
+	 * can start. A shell joins the command line without quoting, so an absolute path with spaces (an installed
+	 * `C:\Program Files\Ever Works Desktop\Ever Works Desktop.exe`) must be launched with it off.
+	 */
+	shell?: boolean;
 	/** When set, the service only becomes `running` once a log line matches. */
 	readyPattern?: RegExp;
 	restartOnCrash?: boolean;
@@ -122,7 +131,8 @@ export class ManagedService {
 			pid: this.child?.pid,
 			restarts: this.restarts,
 			lastExitCode: this.lastExitCode,
-			healthy: this.healthy
+			healthy: this.healthy,
+			...(this.options.url === undefined ? {} : { url: this.options.url })
 		};
 	}
 
@@ -159,7 +169,7 @@ export class ManagedService {
 			child = this.deps.spawnFn(this.options.command, this.options.args, {
 				cwd: this.options.cwd,
 				env: this.options.env ? { ...process.env, ...this.options.env } : undefined,
-				shell: process.platform === 'win32'
+				shell: this.options.shell ?? process.platform === 'win32'
 			});
 		} catch (error) {
 			this.log('system', `spawn failed: ${(error as Error).message}`);
@@ -260,6 +270,11 @@ export class ManagedService {
 		}
 	}
 
+	/** Add a line of the supervisor's own to this service's log (e.g. that its port moved). */
+	logSystem(line: string): void {
+		this.log('system', line);
+	}
+
 	private log(stream: LogEntry['stream'], line: string): void {
 		const entry: LogEntry = { serviceId: this.id, stream, line, at: this.now() };
 		this.logs.push(entry);
@@ -307,7 +322,13 @@ export class ManagedService {
 
 /**
  * Resolve how a service should be launched: prefer built output when present
- * (node dist build / next start), fall back to the repo's dev scripts.
+ * (node dist build / next start), fall back to the package's dev script.
+ *
+ * The dev scripts run through `pnpm --filter <package> run`, not the root's
+ * `dev:api` / `dev:web` (`turbo run dev`): turbo's strict env mode hands a task
+ * only the variables `turbo.json` declares, so the env file and the picked
+ * `PORT` would not reach the service. `next dev` / `next start` read `PORT` but
+ * take their listen address only from `--hostname` (the API reads `API_HOST`).
  */
 export function resolveServiceCommand(
 	id: ServiceId,
@@ -320,14 +341,15 @@ export function resolveServiceCommand(
 		if (exists(distEntry)) {
 			return { command: 'node', args: ['dist/main.js'], cwd: joinPath(repoRoot, 'apps', 'api') };
 		}
-		return { command: 'pnpm', args: ['dev:api'], cwd: repoRoot };
+		return { command: 'pnpm', args: ['--filter', 'ever-works-api', 'run', 'dev'], cwd: repoRoot };
 	}
 
+	const hostname = ['--hostname', WEB_HOSTNAME];
 	const buildMarker = joinPath(repoRoot, 'apps', 'web', '.next', 'BUILD_ID');
 	if (exists(buildMarker)) {
-		return { command: 'pnpm', args: ['--filter', 'ever-works-web', 'start'], cwd: repoRoot };
+		return { command: 'pnpm', args: ['--filter', 'ever-works-web', 'run', 'start', ...hostname], cwd: repoRoot };
 	}
-	return { command: 'pnpm', args: ['dev:web'], cwd: repoRoot };
+	return { command: 'pnpm', args: ['--filter', 'ever-works-web', 'run', 'dev', ...hostname], cwd: repoRoot };
 }
 
 export class ProcessManager {

@@ -171,13 +171,17 @@ export async function runAppBuildSweepTask(): Promise<AppBuildSweepTaskResult> {
             try {
                 const outcome = sweepOutcome(await seam.runSweep());
                 // Counters only — the summary carries nothing else.
-                const log =
+                // The LEVEL is picked, and the method is called ON the logger: the
+                // Trigger.dev logger's methods read `this`, so one taken off it and
+                // called bare throws after the work is done, and the `catch` below
+                // would then report a finished run as failed.
+                const level =
                     outcome.status === 'swept'
-                        ? logger.info
+                        ? 'info'
                         : outcome.status === 'skipped'
-                          ? logger.warn
-                          : logger.error;
-                log('app-build-sweep finished', {
+                          ? 'warn'
+                          : 'error';
+                logger[level]('app-build-sweep finished', {
                     status: outcome.status,
                     ...(outcome.reason ? { reason: outcome.reason } : {}),
                     ...(outcome.error ? { error: outcome.error } : {}),

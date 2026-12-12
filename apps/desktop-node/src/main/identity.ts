@@ -8,9 +8,9 @@ import {
 	type WorkerLoopState
 } from 'ever-works-node';
 import {
-	API_HOST_OPTIONS,
 	IDLE_WORKER_STATUS,
 	MIN_TOKEN_LENGTH,
+	type ApiHostOption,
 	type AuthenticateRequest,
 	type ConnectionStatusView,
 	type EnrollMode,
@@ -115,9 +115,18 @@ export const IDLE_STATUS: ConnectionStatusView = {
  * against the same preset table, and a self-hosted URL is re-parsed by the
  * core's `normalizeApiUrl`. Returns null when the request cannot produce a
  * usable URL.
+ *
+ * `hosts` is the preset table in force: the main process passes the one built
+ * from the API URL Ever Works Desktop wrote (`apiHostOptions`), so the local
+ * desktop choice enrolls against the port the desktop actually picked. It is
+ * required on purpose: a caller that forgot it would enroll against the
+ * fallback port.
  */
-export function resolveEnrollApiUrl(request: EnrollRequest | AuthenticateRequest): string | null {
-	const option = API_HOST_OPTIONS.find((candidate) => candidate.id === request.host);
+export function resolveEnrollApiUrl(
+	request: EnrollRequest | AuthenticateRequest,
+	hosts: readonly ApiHostOption[]
+): string | null {
+	const option = hosts.find((candidate) => candidate.id === request.host);
 	if (!option) {
 		return null;
 	}
@@ -144,8 +153,8 @@ export function requestedEnrollMode(request: EnrollRequest): EnrollMode {
  * trust boundary — so both legs (pasted token, sign-in) are re-checked here
  * against the same bounds the API enforces.
  */
-export function enrollRequestValid(request: EnrollRequest): boolean {
-	if (resolveEnrollApiUrl(request) === null) {
+export function enrollRequestValid(request: EnrollRequest, hosts: readonly ApiHostOption[]): boolean {
+	if (resolveEnrollApiUrl(request, hosts) === null) {
 		return false;
 	}
 	if (requestedEnrollMode(request) === 'sign-in') {
@@ -155,8 +164,8 @@ export function enrollRequestValid(request: EnrollRequest): boolean {
 }
 
 /** Main-side sign-in shape check (A14). */
-export function authenticateRequestValid(request: AuthenticateRequest): boolean {
-	return resolveEnrollApiUrl(request) !== null && credentialsLookUsable(request?.email, request?.password);
+export function authenticateRequestValid(request: AuthenticateRequest, hosts: readonly ApiHostOption[]): boolean {
+	return resolveEnrollApiUrl(request, hosts) !== null && credentialsLookUsable(request?.email, request?.password);
 }
 
 /**

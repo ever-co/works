@@ -19,6 +19,7 @@ const {
     createRemoteProxyMock,
     loggerErrorMock,
     loggerInfoMock,
+    loggerWarnMock,
     recorded,
     contextHolder,
 } = vi.hoisted(() => ({
@@ -26,23 +27,28 @@ const {
     createRemoteProxyMock: vi.fn(() => ({ run: vi.fn() })),
     loggerErrorMock: vi.fn(),
     loggerInfoMock: vi.fn(),
+    loggerWarnMock: vi.fn(),
     recorded: [] as Array<Record<string, unknown>>,
     contextHolder: { current: undefined as unknown },
 }));
 
-vi.mock('@trigger.dev/sdk', () => ({
-    task: (params: Record<string, unknown>) => {
-        recorded.push(params);
-        return taskMock(params);
-    },
-    logger: {
-        info: loggerInfoMock,
-        warn: vi.fn(),
-        error: loggerErrorMock,
-        debug: vi.fn(),
-        log: vi.fn(),
-    },
-}));
+// The logger is a double whose methods need `this`, as the SDK logger's do: a
+// method taken off it and called bare throws, which a plain `vi.fn()` would let
+// through (see `helpers/this-bound-logger.ts`).
+vi.mock('@trigger.dev/sdk', async () => {
+    const { createThisBoundLogger } = await import('./helpers/this-bound-logger');
+    return {
+        task: (params: Record<string, unknown>) => {
+            recorded.push(params);
+            return taskMock(params);
+        },
+        logger: createThisBoundLogger({
+            info: loggerInfoMock,
+            warn: loggerWarnMock,
+            error: loggerErrorMock,
+        }),
+    };
+});
 
 vi.mock('../trigger/worker/remote-proxy', () => ({
     createRemoteProxy: createRemoteProxyMock,
@@ -132,6 +138,53 @@ describe('app-build-watch (APW-05 T20)', () => {
             error: null,
             result: OBSERVED_RESULT,
         });
+    });
+
+    /**
+     * The closing log line is written by a method called ON the logger. The task
+     * used to take the method off it (`const log = … ? logger.info : …; log(…)`),
+     * which throws on a real worker AFTER the runner observed the Build, and the
+     * task's own `catch` then reported the run as `failed: watchFailed`. One case
+     * per level the line can take.
+     */
+    it.each([
+        {
+            name: 'an observation at info',
+            answer: OBSERVED_RESULT,
+            status: 'observed',
+            level: 'info',
+        },
+        {
+            name: 'a skipped run at warn',
+            answer: { ...OBSERVED_RESULT, status: 'skipped', reason: 'leaseHeld' },
+            status: 'skipped',
+            level: 'warn',
+        },
+        {
+            name: 'a runner-reported failure at error',
+            answer: { status: 'failed', reason: 'runLookupFailed', error: 'github 502' },
+            status: 'failed',
+            level: 'error',
+        },
+    ])('logs $name, on the logger itself, and reports the run as it was', async (testCase) => {
+        run.mockResolvedValue(testCase.answer);
+
+        const result = await registered.run({ buildId: BUILD_ID, reason: 'sweep' });
+
+        // `watchFailed` is the catch's reason: it would mean the log call threw.
+        expect(result.status).toBe(testCase.status);
+        expect(result.reason).not.toBe('watchFailed');
+        const sinks = { info: loggerInfoMock, warn: loggerWarnMock, error: loggerErrorMock };
+        for (const [level, sink] of Object.entries(sinks)) {
+            const finished = sink.mock.calls.filter(
+                ([message]) => message === 'app-build-watch finished',
+            );
+            expect(finished).toHaveLength(level === testCase.level ? 1 : 0);
+        }
+        expect(sinks[testCase.level as keyof typeof sinks]).toHaveBeenCalledWith(
+            'app-build-watch finished',
+            expect.objectContaining({ buildId: BUILD_ID, status: testCase.status }),
+        );
     });
 
     it('defaults a missing reason to event', async () => {

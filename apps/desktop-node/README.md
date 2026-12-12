@@ -24,6 +24,10 @@ app contributes the wizard, the status window, the tray and the credential-ownin
   defaults: `contextIsolation` on, `nodeIntegration` off, sandboxed preload).
 - `src/main/identity.ts` — the credential-free projections that cross the IPC bridge, plus
   **main-side re-validation** of enrollment requests (a renderer is never a trust boundary).
+- `src/main/local-desktop.ts` — where the "local desktop install" API is: the `API_URL` (or `PORT`)
+  Ever Works Desktop wrote to `<appData>/ever-works-desktop/ever-works-desktop.env` after picking
+  free ports, falling back to `http://127.0.0.1:3100` only when it wrote none. A node enrolled
+  against it records that choice in `node-api-host.json` and follows the desktop's API when it moves.
 - `src/main/preload.ts` — minimal typed IPC bridge (`window.everworksNode`).
 - `src/shared/` — IPC contract + status labels shared across processes.
 - `src/renderer/` — small React/Vite UI: wizard (`wizard/steps.ts` holds all sequencing) + status.

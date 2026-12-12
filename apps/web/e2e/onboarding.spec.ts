@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { workspacePrefixOf } from './helpers/organizations';
 
 /**
  * Onboarding behaviour for an authenticated user.
@@ -17,11 +18,22 @@ test.describe('Onboarding — dismissal persists', () => {
         // we can still click a sidebar link.
         // PR #1052 dropped the URL-level locale prefix, so the sidebar
         // href renders as `/works` (not `/en/works`). Accept both
-        // during the rollout.
-        const worksLink = page.locator('a[href="/works"], a[href="/en/works"]').first();
+        // during the rollout. `/en` opens the account's saved workspace
+        // (#3636) — TEST_USER's global-setup Organization — and links there
+        // keep the page's `/org/<slug>` prefix.
+        const prefix = workspacePrefixOf(page);
+        const worksLink = page
+            .locator(`a[href="${prefix}/works"], a[href="/en${prefix}/works"]`)
+            .first();
         await expect(worksLink).toBeVisible({ timeout: 10_000 });
         await worksLink.click();
-        await page.waitForURL(/(?:\/en)?\/works(\?|\/|$)/, { timeout: 30_000 });
+        await page.waitForURL(
+            (url) => {
+                const path = url.pathname.replace(/^\/en(?=\/)/, '');
+                return path === `${prefix}/works` || path.startsWith(`${prefix}/works/`);
+            },
+            { timeout: 30_000 },
+        );
     });
 
     test('localStorage contains the dismissed onboarding state', async ({ page }) => {

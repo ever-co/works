@@ -1,0 +1,11 @@
+{
+    "$schema": "https://v2-9-6.turborepo.dev/schema.json",
+    "extends": ["//"],
+    "tasks": {
+        "build": {
+            // `standalone` (the desktop runtime bundle) and the default build emit different `.next/` trees: without
+            // the variable in the hash, a cached default build is replayed when the standalone server is asked for.
+            "env": ["NEXT_BUILD_OUTPUT"]
+        }
+    }
+}

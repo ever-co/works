@@ -77,7 +77,10 @@ export function StatusScreen({ bridge, config }: StatusScreenProps) {
 					<span className={`badge ${status.healthy ? 'ok' : status.state === 'failed' ? 'err' : 'warn'}`}>
 						{status.healthy ? 'healthy' : status.state}
 					</span>
-					<span>{status.id === 'api' ? 'API (:3100)' : 'Web (:3000)'}</span>
+					<span>
+						{status.id === 'api' ? 'API' : 'Web'}
+						{status.url ? ` (${status.url.replace(/^https?:\/\//, '')})` : ''}
+					</span>
 					{status.pid && <span className="muted">pid {status.pid}</span>}
 					{status.restarts > 0 && <span className="muted">restarts: {status.restarts}</span>}
 					<button className="secondary" onClick={() => void bridge.restartService(status.id)}>

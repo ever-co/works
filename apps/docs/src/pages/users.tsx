@@ -26,8 +26,8 @@ function UserspageHeader() {
 				</Heading>
 				<p className="hero__subtitle text--primary">
 					<Translate id="users.subtitle" description="Users page subtitle">
-						Ever Works powers directories, blogs and other content-rich sites that AI agents build, deploy
-						and keep up to date.
+						Ever Works powers websites, apps, directories, blogs and more that AI agents build, deploy and
+						keep up to date.
 					</Translate>
 				</p>
 
