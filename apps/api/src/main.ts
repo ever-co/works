@@ -32,6 +32,7 @@ import { config as appConfig } from './config/constants';
 import { config as agentConfig } from '@ever-works/agent/config';
 import { resolveTrustProxyHops } from './config/trust-proxy';
 import { applyHttpKeepAliveTimeouts } from './config/http-keep-alive';
+import { resolveListenAddress } from './config/listen-address';
 import { FleetPreviewHostHandler } from './fleet/ports/preview-host.handler';
 import { DataSource } from 'typeorm';
 import { assertMigrationsLoaded } from './config/migrations-loaded';
@@ -343,6 +344,13 @@ async function bootstrap() {
     // server's keep-alive above the proxy's. See `config/http-keep-alive.ts`.
     applyHttpKeepAliveTimeouts(app.getHttpServer());
 
-    await app.listen(process.env.PORT ?? 3100);
+    // `API_HOST` narrows the bind (the desktop app keeps its API on 127.0.0.1);
+    // unset, the API listens on every interface. See `config/listen-address.ts`.
+    const { port, host } = resolveListenAddress(process.env);
+    if (host) {
+        await app.listen(port, host);
+    } else {
+        await app.listen(port);
+    }
 }
 bootstrap();
