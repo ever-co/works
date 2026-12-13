@@ -58,6 +58,7 @@ import { QUEUED_REASON_APP_CHANGES_PAUSED } from '../agents/run-admission-chain'
 // gate above. No cycle: task-agent-review.service imports repositories,
 // the git facade and two leaf modules — never this file.
 import { TaskAgentReviewService, type AgentReviewPlan } from './task-agent-review.service';
+import { closeOrphanRun, describeError, type QueuedRunRef } from './orphan-run';
 import {
     AGENT_REVIEW_PLAN_LEASE_MS,
     AGENT_REVIEW_PLAN_MAX_ATTEMPTS,
@@ -1835,7 +1836,7 @@ export class TaskTransitionService {
             return this.sessionSchedules.dispatch(task, agentId);
         }
         {
-            let run: { id: string } | null = null;
+            let run: QueuedRunRef | null = null;
             try {
                 // Run orchestration (Wave 4 M2) — consult the concurrency
                 // gate BEFORE enqueuing. Fail-open on gate errors: the gate
@@ -1857,22 +1858,20 @@ export class TaskTransitionService {
                     admitted: boolean;
                     queuedReason?: string;
                 }): Promise<void> => {
-                    run = this.runs
-                        ? await this.runs.createQueued({
-                              agentId,
-                              userId: task.userId,
-                              triggerKind: 'task',
-                              taskId: task.id,
-                              workId: task.workId ?? null,
-                              tenantId: task.tenantId ?? null,
-                              organizationId: task.organizationId ?? null,
-                              queuedReason: verdict.admitted
-                                  ? null
-                                  : (verdict.queuedReason ?? 'concurrency-limit'),
-                              delegationScope: opts.delegationScope ?? null,
-                              ...(budgetCapCents !== null ? { budgetCapCents } : {}),
-                          })
-                        : null;
+                    run = (await this.runs?.createQueued({
+                        agentId,
+                        userId: task.userId,
+                        triggerKind: 'task',
+                        taskId: task.id,
+                        workId: task.workId ?? null,
+                        tenantId: task.tenantId ?? null,
+                        organizationId: task.organizationId ?? null,
+                        queuedReason: verdict.admitted
+                            ? null
+                            : (verdict.queuedReason ?? 'concurrency-limit'),
+                        delegationScope: opts.delegationScope ?? null,
+                        ...(budgetCapCents !== null ? { budgetCapCents } : {}),
+                    })) ?? null;
                 };
                 if (appChangesPaused) {
                     // APW-08 T49 — parked by the operator's change switch, not by the gate: the
@@ -2041,7 +2040,7 @@ export class TaskTransitionService {
 
                 return { runId: run?.id ?? null, dispatched: true, parked: false };
             } catch (err) {
-                const message = err instanceof Error ? err.message : String(err);
+                const message = describeError(err);
                 // Loud degradation: an unconfigured job runtime is a distinct,
                 // ACTIONABLE failure (install-level misconfiguration), not a
                 // transient dispatch error — record it under its stable marker
@@ -2052,14 +2051,8 @@ export class TaskTransitionService {
                     ? `${JOB_RUNTIME_NOT_CONFIGURED_REASON}: ${message}`
                     : `dispatch-failed: ${message}`;
                 this.logger.warn(`Failed to dispatch agent-task-execute for ${agentId}: ${reason}`);
-                if (run) {
-                    try {
-                        await this.runs?.markDispatchFailed(run.id, reason);
-                    } catch (failErr) {
-                        this.logger.warn(
-                            `Failed to mark orphan AgentRun ${run.id} failed: ${failErr}`,
-                        );
-                    }
+                if (run !== null) {
+                    await closeOrphanRun(this.runs, run, reason, (m) => this.logger.warn(m));
                     // Kanban run cockpit — mirror the dispatch failure so the
                     // board chip doesn't show a phantom queued run forever.
                     await this.runDenorm?.recordTerminal(task.id, run.id, 'failed');
