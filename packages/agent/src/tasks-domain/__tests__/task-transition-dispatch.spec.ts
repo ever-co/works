@@ -270,25 +270,6 @@ describe('TaskTransitionService — Phase 15.3 agent dispatch hook', () => {
         expect(runs.markDispatchFailed).not.toHaveBeenCalled();
     });
 
-    it('catches dispatcher failures, transitions AgentRun to failed, and does not fail transition', async () => {
-        const svc = makeSvc();
-        dispatcher.enqueue.mockRejectedValueOnce(new Error('Trigger.dev down'));
-        const task = makeTask({ status: TaskStatus.TODO });
-        tasks.findById.mockResolvedValueOnce({ ...task, status: TaskStatus.IN_PROGRESS });
-        assignees.findAgentAssignees.mockResolvedValueOnce([
-            { assigneeType: 'agent', assigneeId: 'agent-a' },
-        ]);
-        const result = await svc.transition(task, TaskStatus.IN_PROGRESS);
-        expect(result.status).toBe(TaskStatus.IN_PROGRESS); // transition itself succeeded
-        await new Promise((r) => setImmediate(r));
-        // The `dispatch-failed:` prefix is the contract the Activity tab and any
-        // future triage tooling reads — pin it, not just the underlying cause.
-        expect(runs.markDispatchFailed).toHaveBeenCalledWith(
-            'r1',
-            expect.stringContaining('dispatch-failed: Trigger.dev down'),
-        );
-    });
-
     it('classifies an unconfigured job runtime under its own stable reason marker', async () => {
         const svc = makeSvc();
         const notConfigured = new Error(
@@ -314,30 +295,65 @@ describe('TaskTransitionService — Phase 15.3 agent dispatch hook', () => {
         );
     });
 
-    it('skips reconciliation when the queued run was never created, and keeps fanning out', async () => {
-        const svc = makeSvc();
-        // createQueued fails for the FIRST assignee only — `run` stays null, so
-        // the catch block has nothing to reconcile.
-        runs.createQueued.mockRejectedValueOnce(new Error('DB down'));
-        const task = makeTask({ status: TaskStatus.TODO });
-        tasks.findById.mockResolvedValueOnce({ ...task, status: TaskStatus.IN_PROGRESS });
-        assignees.findAgentAssignees.mockResolvedValueOnce([
-            { assigneeType: 'agent', assigneeId: 'agent-a' },
-            { assigneeType: 'agent', assigneeId: 'agent-b' },
-        ]);
-        const result = await svc.transition(task, TaskStatus.IN_PROGRESS);
-        expect(result.status).toBe(TaskStatus.IN_PROGRESS); // transition itself succeeded
-        await new Promise((r) => setImmediate(r));
+    describe('when the job cannot be enqueued', () => {
+        /** Moves a TODO task to IN_PROGRESS for these agents and waits for the fan-out. */
+        async function startWork(svc: TaskTransitionService, agentIds: string[]) {
+            const task = makeTask({ status: TaskStatus.TODO });
+            tasks.findById.mockResolvedValueOnce({ ...task, status: TaskStatus.IN_PROGRESS });
+            assignees.findAgentAssignees.mockResolvedValueOnce(
+                agentIds.map((assigneeId) => ({ assigneeType: 'agent', assigneeId })),
+            );
+            const moved = await svc.transition(task, TaskStatus.IN_PROGRESS);
+            await new Promise((r) => setImmediate(r));
+            return moved;
+        }
 
-        expect(runs.markDispatchFailed).not.toHaveBeenCalled();
-        // The `if (run)` guard is load-bearing: without it the catch block
-        // dereferences a null `run`, and because the fan-out `for` loop awaits
-        // each iteration that TypeError escapes the loop and silently strands
-        // every remaining assignee. agent-b must still be dispatched.
-        expect(dispatcher.enqueue).toHaveBeenCalledTimes(1);
-        expect(dispatcher.enqueue).toHaveBeenCalledWith(
-            expect.objectContaining({ agentId: 'agent-b', runId: 'r1' }),
-        );
+        it('still moves the task and closes the queued run as dispatch-failed', async () => {
+            dispatcher.enqueue.mockRejectedValueOnce(new Error('queue offline'));
+
+            const moved = await startWork(makeSvc(), ['agent-a']);
+
+            expect(moved.status).toBe(TaskStatus.IN_PROGRESS);
+            // Triage and the Activity tab read this prefix; the cause follows it.
+            expect(runs.markDispatchFailed).toHaveBeenCalledWith(
+                'r1',
+                'dispatch-failed: queue offline',
+            );
+        });
+
+        it('goes on with the next assignee when the first run row was not created', async () => {
+            runs.createQueued.mockRejectedValueOnce(new Error('insert refused'));
+
+            const moved = await startWork(makeSvc(), ['agent-a', 'agent-b']);
+
+            expect(moved.status).toBe(TaskStatus.IN_PROGRESS);
+            expect(runs.markDispatchFailed).not.toHaveBeenCalled();
+            // Only the second assignee had a row, so only it reaches the queue.
+            const sent = dispatcher.enqueue.mock.calls.map(([job]: any[]) => [
+                job.agentId,
+                job.runId,
+            ]);
+            expect(sent).toEqual([['agent-b', 'r1']]);
+        });
+
+        it('still tries to enqueue, without a run id, when there is no run store', async () => {
+            // Same wiring as makeSvc(), with the run store (5th argument) left out.
+            const wiring = [tasks, blocks, approvers, assignees, undefined, dispatcher];
+            const Service = TaskTransitionService as any;
+            const withoutRuns: TaskTransitionService = new Service(
+                ...wiring,
+                ...Array(5).fill(undefined),
+                agents,
+            );
+            dispatcher.enqueue.mockRejectedValueOnce(new Error('queue offline'));
+
+            const moved = await startWork(withoutRuns, ['agent-a']);
+
+            expect(moved.status).toBe(TaskStatus.IN_PROGRESS);
+            expect(dispatcher.enqueue).toHaveBeenCalledTimes(1);
+            expect(dispatcher.enqueue.mock.calls[0][0].runId).toBeUndefined();
+            expect(runs.markDispatchFailed).not.toHaveBeenCalled();
+        });
     });
 
     describe('Wave 4 M2 — dispatch gate routing', () => {
@@ -427,40 +443,6 @@ describe('TaskTransitionService — Phase 15.3 agent dispatch hook', () => {
             await toInProgress(makeSvc(), { workId: 'work-1' });
             expect(dispatcher.enqueue).toHaveBeenCalledTimes(1);
         });
-    });
-
-    it('catches dispatcher failures gracefully when runs repository is missing', async () => {
-        const svc = new TaskTransitionService(
-            tasks,
-            blocks,
-            approvers,
-            assignees,
-            undefined,
-            dispatcher,
-            undefined,
-            undefined,
-            undefined,
-            undefined,
-            undefined,
-            agents,
-        );
-        dispatcher.enqueue.mockRejectedValueOnce(new Error('Trigger.dev down'));
-        const task = makeTask({ status: TaskStatus.TODO });
-        tasks.findById.mockResolvedValueOnce({ ...task, status: TaskStatus.IN_PROGRESS });
-        assignees.findAgentAssignees.mockResolvedValueOnce([
-            { assigneeType: 'agent', assigneeId: 'agent-a' },
-        ]);
-        const result = await svc.transition(task, TaskStatus.IN_PROGRESS);
-        expect(result.status).toBe(TaskStatus.IN_PROGRESS); // transition itself succeeded
-        await new Promise((r) => setImmediate(r));
-        // No runs repository ⇒ no row was ever persisted, so dispatch still had to
-        // be attempted with an undefined runId, and reconciliation must be skipped
-        // rather than throwing. Asserting the runId pins the `run?.id` behaviour
-        // that hoisting `run` out of the try block could silently have broken.
-        expect(dispatcher.enqueue).toHaveBeenCalledWith(
-            expect.objectContaining({ runId: undefined }),
-        );
-        expect(runs.markDispatchFailed).not.toHaveBeenCalled();
     });
 
     /**

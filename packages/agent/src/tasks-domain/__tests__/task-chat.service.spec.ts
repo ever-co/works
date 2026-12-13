@@ -216,125 +216,81 @@ describe('TaskChatService', () => {
             );
         });
 
-        it('transitions AgentRun to failed and does not fail comment posting if enqueue throws', async () => {
-            const runs = {
-                createQueued: jest.fn().mockResolvedValue({ id: 'run-chat-1' }),
-                setTriggerRunId: jest.fn().mockResolvedValue(undefined),
-                markDispatchFailed: jest.fn().mockResolvedValue(undefined),
+        describe('when the reply cannot be dispatched', () => {
+            const mention = { ownedAgentSlugs: new Map([['ceo', 'agent-a1']]) };
+            const comment = {
+                taskId: 't1',
+                authorType: 'user' as const,
+                authorId: 'u1',
+                body: '@ceo can you take this one?',
             };
-            const chatDispatcher = {
-                enqueue: jest.fn().mockRejectedValue(new Error('Trigger.dev down')),
-            };
-            const dispatchingSvc = new TaskChatService(
-                tasks,
-                messages,
-                kbMentions,
-                activity,
-                runs as any,
-                chatDispatcher,
-            );
-            tasks.findByIdAndUser.mockResolvedValueOnce({ id: 't1' });
-            messages.create.mockImplementationOnce((d: any) => Promise.resolve({ id: 'm1', ...d }));
+            const flush = () => new Promise((resolve) => setImmediate(resolve));
 
-            const result = await dispatchingSvc.post(
-                'u1',
-                {
-                    taskId: 't1',
-                    authorType: 'user',
-                    authorId: 'u1',
-                    body: 'hey @ceo, look at this',
-                },
-                { ownedAgentSlugs: new Map([['ceo', 'agent-a1']]) },
-            );
+            /** Wires the service, posts the comment and lets the fan-out run. */
+            async function postWith(runStore: unknown, dispatcher: { enqueue: jest.Mock }) {
+                const service = new TaskChatService(
+                    tasks,
+                    messages,
+                    kbMentions,
+                    activity,
+                    runStore as any,
+                    dispatcher,
+                );
+                tasks.findByIdAndUser.mockResolvedValueOnce({ id: 't1' });
+                messages.create.mockImplementationOnce((d: any) =>
+                    Promise.resolve({ id: 'm1', ...d }),
+                );
+                const posted = await service.post('u1', comment, mention);
+                await flush();
+                return posted;
+            }
 
-            expect(result.id).toBe('m1'); // Post comment itself succeeded
+            function runStore(createQueued: jest.Mock) {
+                return {
+                    createQueued,
+                    setTriggerRunId: jest.fn().mockResolvedValue(undefined),
+                    markDispatchFailed: jest.fn().mockResolvedValue(undefined),
+                };
+            }
 
-            await new Promise((resolve) => setImmediate(resolve));
+            const offline = () => ({
+                enqueue: jest.fn().mockRejectedValue(new Error('queue offline')),
+            });
 
-            // Pin the `dispatch-failed:` prefix, not just the underlying cause —
-            // it is what surfaces in the Activity tab for an orphaned run.
-            expect(runs.markDispatchFailed).toHaveBeenCalledWith(
-                'run-chat-1',
-                expect.stringContaining('dispatch-failed: Trigger.dev down'),
-            );
-        });
+            it('keeps the comment and closes the queued run as dispatch-failed', async () => {
+                const store = runStore(jest.fn().mockResolvedValue({ id: 'run-x' }));
+                const dispatcher = offline();
 
-        it('does not attempt markDispatchFailed when the queued run was never created', async () => {
-            const runs = {
-                createQueued: jest.fn().mockRejectedValue(new Error('DB down')),
-                setTriggerRunId: jest.fn().mockResolvedValue(undefined),
-                markDispatchFailed: jest.fn().mockResolvedValue(undefined),
-            };
-            const chatDispatcher = { enqueue: jest.fn().mockResolvedValue({ runId: 'trd-1' }) };
-            const dispatchingSvc = new TaskChatService(
-                tasks,
-                messages,
-                kbMentions,
-                activity,
-                runs as any,
-                chatDispatcher,
-            );
-            tasks.findByIdAndUser.mockResolvedValueOnce({ id: 't1' });
-            messages.create.mockImplementationOnce((d: any) => Promise.resolve({ id: 'm1', ...d }));
+                const posted = await postWith(store, dispatcher);
 
-            const result = await dispatchingSvc.post(
-                'u1',
-                {
-                    taskId: 't1',
-                    authorType: 'user',
-                    authorId: 'u1',
-                    body: 'hey @ceo, look at this',
-                },
-                { ownedAgentSlugs: new Map([['ceo', 'agent-a1']]) },
-            );
+                expect(posted.id).toBe('m1');
+                // The Activity tab shows this prefix for runs that never reached a worker.
+                expect(store.markDispatchFailed).toHaveBeenCalledWith(
+                    'run-x',
+                    'dispatch-failed: queue offline',
+                );
+            });
 
-            expect(result.id).toBe('m1'); // Post comment itself succeeded
+            it('neither enqueues nor closes anything when no run row was created', async () => {
+                const store = runStore(jest.fn().mockRejectedValue(new Error('insert refused')));
+                const dispatcher = { enqueue: jest.fn().mockResolvedValue({ runId: 'job-1' }) };
 
-            await new Promise((resolve) => setImmediate(resolve));
+                const posted = await postWith(store, dispatcher);
 
-            // `run` is still null here, so the `if (run)` guard must short-circuit.
-            // Without it this path throws TypeError on `run.id`.
-            expect(chatDispatcher.enqueue).not.toHaveBeenCalled();
-            expect(runs.markDispatchFailed).not.toHaveBeenCalled();
-        });
+                expect(posted.id).toBe('m1');
+                expect(dispatcher.enqueue).not.toHaveBeenCalled();
+                expect(store.markDispatchFailed).not.toHaveBeenCalled();
+            });
 
-        it('gracefully handles enqueue failures when runs repository is missing', async () => {
-            const chatDispatcher = {
-                enqueue: jest.fn().mockRejectedValue(new Error('Trigger.dev down')),
-            };
-            const dispatchingSvc = new TaskChatService(
-                tasks,
-                messages,
-                kbMentions,
-                activity,
-                undefined,
-                chatDispatcher,
-            );
-            tasks.findByIdAndUser.mockResolvedValueOnce({ id: 't1' });
-            messages.create.mockImplementationOnce((d: any) => Promise.resolve({ id: 'm1', ...d }));
+            it('still tries to enqueue, without a run id, when there is no run store', async () => {
+                const dispatcher = offline();
 
-            const result = await dispatchingSvc.post(
-                'u1',
-                {
-                    taskId: 't1',
-                    authorType: 'user',
-                    authorId: 'u1',
-                    body: 'hey @ceo, look at this',
-                },
-                { ownedAgentSlugs: new Map([['ceo', 'agent-a1']]) },
-            );
+                const posted = await postWith(undefined, dispatcher);
 
-            expect(result.id).toBe('m1'); // Post comment itself succeeded
-
-            await new Promise((resolve) => setImmediate(resolve));
-
-            // No runs repository ⇒ no row was ever persisted, so dispatch still had
-            // to be attempted with an undefined runId, and reconciliation must be
-            // skipped rather than throwing. Asserting the runId pins the `run?.id`
-            // behaviour that hoisting `run` out of the try block could have broken.
-            expect(chatDispatcher.enqueue).toHaveBeenCalledWith(
-                expect.objectContaining({ runId: undefined }),
-            );
+                expect(posted.id).toBe('m1');
+                expect(dispatcher.enqueue).toHaveBeenCalledTimes(1);
+                expect(dispatcher.enqueue.mock.calls[0][0].runId).toBeUndefined();
+            });
         });
     });
 
