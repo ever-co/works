@@ -62,6 +62,8 @@ import {
     UpdateItemDto,
     CheckItemHealthDto,
     CheckItemHealthResponseDto,
+    FillItemRelationsDto,
+    toRelationsFillSelection,
     ItemExportService,
     ItemImportService,
     ItemImportExecutorService,
@@ -93,6 +95,7 @@ import {
     GeneratorFormSchemaService,
     ItemHealthService,
     ItemSourceValidationSchedulerService,
+    ItemRelationsFillService,
     type SourceValidationSettingsDto,
     PlatformSyncSecretService,
     WorkSourceRepositoryRefreshService,
@@ -134,7 +137,7 @@ import { fleetRunOrganizationPin } from '../auth/fleet-run-scope';
 import { ZeroFrictionFunnelService } from '@ever-works/agent/services';
 import { ZERO_FRICTION_FUNNEL_EVENTS } from '@ever-works/contracts/telemetry';
 import { buildSelectedProviders } from '@ever-works/plugin';
-import { GenerateStatusType } from '@ever-works/contracts/api';
+import { GenerateStatusType, type FillItemRelationsResponseDto } from '@ever-works/contracts/api';
 
 /**
  * The wording of the Generate form's provider refusal
@@ -285,6 +288,8 @@ export class WorksController {
         @Optional() private readonly installClaims?: MarketplaceInstallClaimService,
         // Appended LAST and optional for the same reason: absent, the refresh route answers 503.
         @Optional() private readonly sourceRefresh?: WorkSourceRepositoryRefreshService,
+        // Appended LAST and optional for the same reason: absent, the relations fill route answers 503.
+        @Optional() private readonly relationsFill?: ItemRelationsFillService,
     ) {}
 
     private async invalidateWorkCaches(workId: string): Promise<void> {
@@ -1770,6 +1775,36 @@ export class WorksController {
             .catch(() => {});
 
         return result;
+    }
+
+    @Post('works/:id/fill-relations')
+    @HttpCode(HttpStatus.ACCEPTED)
+    @ApiOperation({
+        summary: 'Fill item relations',
+        description:
+            "Reads each selected item's own page and adds the links to other products that page states (alternative to, integrates with, built on, ...) to the item's YAML, without regenerating the item. Relations an item has stay as written; at most 20 per item. Runs in the background: the Work's activity log records the result. Owner / editor only.",
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 202, description: '`{ status: "started", message }`' })
+    @ApiResponse({
+        status: 400,
+        description: 'A Repository or App Work, or no AI provider is available',
+    })
+    @ApiResponse({
+        status: 409,
+        description: 'The Work is generating, or its relations are already being filled',
+    })
+    @ApiResponse({ status: 503, description: 'The relations fill is not available on this server' })
+    async fillItemRelations(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id') id: string,
+        @Body() dto: FillItemRelationsDto,
+    ): Promise<FillItemRelationsResponseDto> {
+        if (!this.relationsFill) {
+            throw new ServiceUnavailableException('Filling item relations is not available.');
+        }
+        const user = await this.authService.getUser(auth.userId);
+        return this.relationsFill.start(id, user, toRelationsFillSelection(dto));
     }
 
     @Get('works/:id/source-validation')

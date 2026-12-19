@@ -107,7 +107,7 @@ well-formed ones, and never removes relations an item already has.
 ## 6. Out of Scope
 
 - Filling relations for the items of an existing Work without regenerating
-  them (a dedicated job, see Open Questions).
+  them: the relations fill, [`item-relations-fill`](../item-relations-fill/spec.md).
 - Editing relations from the dashboard or the update-item API, and a
   relations column in the CSV / Excel import and export.
 - The standard pipeline: it does not open each product's own site, so it
@@ -132,9 +132,7 @@ well-formed ones, and never removes relations an item already has.
 
 ## 8. Open Questions
 
-_None._ A later "fill relations" job for an existing Work would run one agent
-pass per item that reads the product's own site and adds relations through
-the same merge (FR-4, FR-5), on demand or with the scheduled update.
+_None._
 
 ## 9. Constitution Gates
 

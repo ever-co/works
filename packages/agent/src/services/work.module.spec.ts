@@ -79,6 +79,10 @@ jest.mock('./item-health.service', () => ({ ItemHealthService: class {} }));
 jest.mock('./item-source-validation-scheduler.service', () => ({
     ItemSourceValidationSchedulerService: class {},
 }));
+jest.mock('./item-relations-fill.service', () => ({ ItemRelationsFillService: class {} }));
+jest.mock('../cache/distributed-task-lock.service', () => ({
+    DistributedTaskLockService: class {},
+}));
 jest.mock('./repository-management.service', () => ({
     RepositoryManagementService: class {},
 }));
@@ -157,6 +161,8 @@ import { GeneratorFormSchemaService } from './generator-form-schema.service';
 import { WorkWebsiteRepositoryStateService } from './work-website-repository-state.service';
 import { ItemHealthService } from './item-health.service';
 import { ItemSourceValidationSchedulerService } from './item-source-validation-scheduler.service';
+import { ItemRelationsFillService } from './item-relations-fill.service';
+import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import { RepositoryManagementService } from './repository-management.service';
 import { WorksConfigImportApplierService } from '@src/works-config/services/works-config-import-applier.service';
 import { WorksConfigImportPlannerService } from '@src/works-config/services/works-config-import-planner.service';
@@ -252,6 +258,10 @@ describe('WorkModule', () => {
             WorkTaxonomyService,
             ItemHealthService,
             ItemSourceValidationSchedulerService,
+            // Fills item relations without a regeneration; exported for the API's Works controller.
+            ItemRelationsFillService,
+            // Its one-fill-per-Work lock (internal, not exported).
+            DistributedTaskLockService,
             RepositoryManagementService,
             GeneratorFormSchemaService,
             WorksConfigImportPlannerService,
@@ -355,7 +365,8 @@ describe('WorkModule', () => {
                     provider === EverWorksK8sDeployProvider ||
                     provider === EverWorksDnsService ||
                     provider === AgentRepository ||
-                    provider === AnonymousUserWorkCleanupService
+                    provider === AnonymousUserWorkCleanupService ||
+                    provider === DistributedTaskLockService
                 ) {
                     // EW-614: EverWorksGitProvider is consumed inside the
                     // module (by WorkLifecycleService.createWork); not exported.
@@ -365,6 +376,7 @@ describe('WorkModule', () => {
                     // not exported through WorkModule.
                     // Handover C4b: AnonymousUserWorkCleanupService is consumed by
                     // AnonymousUserCleanupService only (ANON_CLEANUP_WORK_CLEANUP); not exported.
+                    // DistributedTaskLockService is ItemRelationsFillService's lock; not exported.
                     expect(exports).not.toContain(provider);
                 } else {
                     expect(exports).toContain(provider);
@@ -379,7 +391,7 @@ describe('WorkModule', () => {
             expect(exports).toContain(TemplateCatalogModule);
         });
 
-        it('keeps the exports list at the documented 36-entry shape (33 services + 3 re-exported modules)', () => {
+        it('keeps the exports list at the documented 37-entry shape (34 services + 3 re-exported modules)', () => {
             // Bumped to 28 with the PlatformSyncSecretService resurrection for
             // EW-120 dual-mode (pull/push/disabled) Activity Feed sync.
             // Bumped to 29 with AnonymousUserCleanupService for EW-617 G2
@@ -395,7 +407,8 @@ describe('WorkModule', () => {
             // Bumped to 35 with PluginOperationsService, now exported so
             // CampaignsModule can pin `gtm-pipeline` on a campaign Work.
             // Bumped to 36 with WorkSourceRepositoryRefreshService (follow a moved repository).
-            expect(meta('exports')).toHaveLength(36);
+            // Bumped to 37 with ItemRelationsFillService (fill item relations on demand).
+            expect(meta('exports')).toHaveLength(37);
         });
 
         it('does NOT re-export DatabaseModule (callers must import it explicitly when they need entities/repositories)', () => {
