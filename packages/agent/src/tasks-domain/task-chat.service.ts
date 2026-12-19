@@ -40,6 +40,7 @@ import { INBOX_MAX_REPLY_CHARS } from '@ever-works/contracts';
 import { Mission } from '../entities/mission.entity';
 import { resolveTaskRunBudgetCapCents } from './run-budget-cap';
 import { renderTaskThreadPost, taskThreadPost, type TaskThreadPost } from './task-thread-posts';
+import { closeOrphanRun, describeError, type QueuedRunRef } from './orphan-run';
 
 /**
  * Tasks feature — Phase 13.2.
@@ -311,7 +312,7 @@ export class TaskChatService {
                     ) {
                         return;
                     }
-                    let run: { id: string } | null = null;
+                    let run: QueuedRunRef | null = null;
                     try {
                         const budgetCapCents = await resolveTaskRunBudgetCapCents(
                             this.missionRows,
@@ -330,25 +331,23 @@ export class TaskChatService {
                             admitted: boolean;
                             queuedReason?: string;
                         }): Promise<void> => {
-                            run = this.runs
-                                ? await this.runs.createQueued({
-                                      agentId: mention.id,
-                                      userId,
-                                      triggerKind: 'chat',
-                                      taskId: task.id,
-                                      chatMessageId: row.id,
-                                      // Wave 4 M1 — workId denorm at creation so
-                                      // chat-triggered runs count toward (and show
-                                      // under) their Work like task runs do.
-                                      workId: task.workId ?? null,
-                                      tenantId: task.tenantId ?? null,
-                                      organizationId: task.organizationId ?? null,
-                                      queuedReason: verdict.admitted
-                                          ? null
-                                          : (verdict.queuedReason ?? null),
-                                      ...(budgetCapCents !== null ? { budgetCapCents } : {}),
-                                  })
-                                : null;
+                            run = (await this.runs?.createQueued({
+                                agentId: mention.id,
+                                userId,
+                                triggerKind: 'chat',
+                                taskId: task.id,
+                                chatMessageId: row.id,
+                                // Wave 4 M1 — workId denorm at creation so
+                                // chat-triggered runs count toward (and show
+                                // under) their Work like task runs do.
+                                workId: task.workId ?? null,
+                                tenantId: task.tenantId ?? null,
+                                organizationId: task.organizationId ?? null,
+                                queuedReason: verdict.admitted
+                                    ? null
+                                    : (verdict.queuedReason ?? null),
+                                ...(budgetCapCents !== null ? { budgetCapCents } : {}),
+                            })) ?? null;
                         };
                         let admission: { admitted: boolean; queuedReason?: string } = {
                             admitted: true,
@@ -411,33 +410,24 @@ export class TaskChatService {
                             }
                         }
                     } catch (err) {
-                        const message = err instanceof Error ? err.message : String(err);
+                        const cause = describeError(err);
                         this.logger.warn(
-                            `Failed to dispatch agent-chat-reply for ${mention.id}: ${message}`,
+                            `agent-chat-reply dispatch for ${mention.id} did not go out: ${cause}`,
                         );
-                        if (run) {
-                            try {
-                                await this.runs?.markDispatchFailed(
-                                    run.id,
-                                    `dispatch-failed: ${message}`,
-                                );
-                            } catch (failErr) {
-                                this.logger.warn(
-                                    `Failed to mark orphan AgentRun ${run.id} failed: ${failErr}`,
-                                );
-                            }
+                        // A row was created but no job will run it: close it so it does
+                        // not wait in "queued".
+                        if (run !== null) {
+                            await closeOrphanRun(this.runs, run, `dispatch-failed: ${cause}`, (m) =>
+                                this.logger.warn(m),
+                            );
                         }
                     }
                 })().catch((err) =>
-                    // Belt-and-braces: everything above is already inside a
-                    // try/catch, but this IIFE is fire-and-forget, so anything
-                    // that still escapes (e.g. a throwing logger) would become an
-                    // unhandled rejection — process-fatal on Node >= 15. The
-                    // sibling fan-out in task-transition.service.ts is guarded the
-                    // same way.
-                    this.logger.warn(
-                        `Agent chat-reply fan-out failed for message ${row.id}: ${err}`,
-                    ),
+                    // Nobody awaits this async block. If something still throws past the
+                    // catch above (the logger itself, say), log it here: an unhandled
+                    // rejection would stop the Node process. The task fan-out in
+                    // task-transition.service.ts has the same guard.
+                    this.logger.warn(`Chat-reply fan-out for message ${row.id} stopped: ${err}`),
                 );
             }
         }
