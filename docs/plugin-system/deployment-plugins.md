@@ -130,6 +130,10 @@ The `GitHubActionsService` handles:
 | `apiBaseUrl`   | global               | GitHub API base URL (for GitHub Enterprise) |
 | `webBaseUrl`   | global               | GitHub web base URL (for GitHub Enterprise) |
 
+## Other deployment plugins
+
+Vercel is described below. The other deploy providers have their own pages: [Kubernetes Deployment](../features/k8s-deployment.md) (`k8s`) for a cluster you control, and [Cloudflare Workers Deployment](../features/cloudflare-deployment.md) (`cloudflare`) for static sites.
+
 ## Vercel Plugin
 
 The Vercel plugin handles deployment of generated works to the Vercel hosting platform.
