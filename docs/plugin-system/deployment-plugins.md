@@ -132,7 +132,7 @@ The `GitHubActionsService` handles:
 
 ## Other deployment plugins
 
-Vercel is described below. The other deploy providers have their own pages: [Kubernetes Deployment](../features/k8s-deployment.md) (`k8s`) for a cluster you control, and [Cloudflare Workers Deployment](../features/cloudflare-deployment.md) (`cloudflare`) for static sites.
+Vercel is described below. The other deploy providers have their own pages: [Kubernetes Deployment](../features/k8s-deployment.md) (`k8s`) for a cluster you control, [Cloudflare Workers Deployment](../features/cloudflare-deployment.md) (`cloudflare`) for static sites, and [App Works managed target](../features/app-works-managed-target.md) (`k8s-apps-tier`) for App Works on the platform's own cluster.
 
 ## Vercel Plugin
 
