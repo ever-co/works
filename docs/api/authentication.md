@@ -155,7 +155,7 @@ Send the token as `Authorization: Bearer ew_rly_…`. It expires on its own; a r
 
 ## Magic Link
 
-Off unless the server runs with `MAGIC_LINK_ENABLED=true`. The link works for 15 minutes.
+The sign-in page offers it only when the server runs with `MAGIC_LINK_ENABLED=true`. The link works for 15 minutes.
 
 | Method | Endpoint                      | Auth   | Description                             |
 | ------ | ----------------------------- | ------ | --------------------------------------- |
