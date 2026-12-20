@@ -36,8 +36,10 @@ import type {
 	GitCloneOptions,
 	GitCloneBranchOptions,
 	GitPushOptions,
+	GitAddAllOptions,
 	GitCommitter,
 	GitFileChange,
+	GitFileBytes,
 	GitLocalCommit,
 	OAuthConfig,
 	OAuthToken,
@@ -717,9 +719,9 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.add(dir, paths);
 	}
 
-	async addAll(dir: string): Promise<void> {
+	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
 		this.ensureGitOps();
-		return this.gitOps!.addAll(dir);
+		return options ? this.gitOps!.addAll(dir, options) : this.gitOps!.addAll(dir);
 	}
 
 	async commit(dir: string, message: string, committer?: GitCommitter): Promise<string | null> {
@@ -793,6 +795,18 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 	): Promise<{ content: string; encoding: string } | null> {
 		const settings = await this.getSettings();
 		return this.apiService.getFileContent(owner, repo, path, token || '', ref, settings.apiBaseUrl);
+	}
+
+	async getFileBytes(
+		owner: string,
+		repo: string,
+		path: string,
+		ref?: string,
+		token?: string,
+		maxBytes?: number
+	): Promise<GitFileBytes | null> {
+		const settings = await this.getSettings();
+		return this.apiService.getFileBytes(owner, repo, path, token || '', ref, settings.apiBaseUrl, maxBytes);
 	}
 
 	async listFileCommits(

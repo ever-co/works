@@ -30,6 +30,7 @@ import type {
     GitCommitFilesResult,
     GitRepositoryTree,
     GitRepositoryTreeOptions,
+    GitAddAllOptions,
     GitCommitter,
     GitFileChange,
     GitLocalCommit,
@@ -65,6 +66,8 @@ import type {
     GitActionsPermissionsInput,
     GitActionsPermissionsResult,
     GitWebhookInput,
+    // APW-18 — a file's bytes and size, for the App spec readers.
+    GitFileBytes,
 } from '@ever-works/plugin';
 import { PLUGIN_CAPABILITIES } from '@ever-works/plugin';
 import { readPluginString } from '../plugins/services/lazy-plugin-proxy';
@@ -1198,6 +1201,26 @@ export class GitFacadeService implements IGitFacade {
             return plugin.getFileContent(owner, repo, path, ref, token);
         }
         return null;
+    }
+
+    /**
+     * APW-18 — the bytes of a file, not decoded, for a reader that must tell a file that is not UTF-8 (the App spec
+     * readers). `undefined` when the provider has no bytes read: the caller then reads the text with
+     * {@link getFileContent}, as before. `null` for no such file; a broken read throws. With `maxBytes`, a larger file
+     * is answered with its `size` and `bytes: null`, without being downloaded.
+     */
+    async getFileBytes(
+        owner: string,
+        repo: string,
+        path: string,
+        options: GitFacadeOptions,
+        ref?: string,
+        maxBytes?: number,
+    ): Promise<GitFileBytes | null | undefined> {
+        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const impl = plugin.getFileBytes;
+        if (typeof impl !== 'function') return undefined;
+        return impl.call(plugin, owner, repo, path, ref, token, maxBytes);
     }
 
     /**
@@ -2429,9 +2452,9 @@ export class GitFacadeService implements IGitFacade {
         return plugin.add(dir, paths);
     }
 
-    async addAll(providerId: string, dir: string): Promise<void> {
+    async addAll(providerId: string, dir: string, options?: GitAddAllOptions): Promise<void> {
         const plugin = await this.getPlugin(providerId);
-        return plugin.addAll(dir);
+        return options ? plugin.addAll(dir, options) : plugin.addAll(dir);
     }
 
     async commit(

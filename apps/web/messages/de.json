@@ -2897,7 +2897,8 @@
         },
         "feed": {
             "narration": {
-                "missionNothingToFile": "<b>{actor}</b> fand heute nichts Neues, das in den App oder Repository Works einer Mission anzulegen wäre"
+                "missionNothingToFile": "<b>{actor}</b> fand heute nichts Neues, das in den App oder Repository Works einer Mission anzulegen wäre",
+                "appSpecNewerAccepted": "<b>{actor}</b> hat {hasVersion, select, yes {eine App-spec-Datei der Version {version}} other {eine neuere App-spec-Datei}} so akzeptiert, wie sie gelesen wird{hasWork, select, yes { für „{work}“} other {}}"
             }
         },
         "works": {
@@ -6188,6 +6189,8 @@
                         "outOfRange": "Ein Wert liegt außerhalb des erlaubten Bereichs.",
                         "pattern": "`{key}` entspricht nicht dem erforderlichen Format.",
                         "unknownField": "Unbekanntes Feld `{key}`.",
+                        "newerVersionNotEffective": "Die Spezifikation deklariert `appSpecVersion: {appSpecVersion}`, diese Installation liest aber Version {supported}. Diese Version tritt nicht in Kraft; die zuletzt gültige Version läuft weiter.",
+                        "specNotChecked": "Die Spezifikation konnte nicht geprüft werden und tritt daher nicht in Kraft. Versuchen Sie es später erneut.",
                         "unknownFieldNewerVersion": "Unbekanntes Feld `{key}`. Die Spezifikation deklariert `appSpecVersion: {appSpecVersion}`, während dieser Build {supported} liest, sodass der Schlüssel dort definiert sein könnte.",
                         "blueprintModeForbiddenKey": "Dieser Schlüssel ist im Blueprint-Modus nicht erlaubt.",
                         "patternUnsupported": "`{entry}` verwendet ein `validate.pattern`, das der Resolver nicht ausführen kann.",
@@ -6237,7 +6240,33 @@
                         "blueprintUnknown": "Der Apps-Katalog listet den Blueprint `{id}` nicht auf.",
                         "buildStrategyUnavailable": "Kein aktivierter Build-Plugin unterstützt die Strategie `{strategy}`.",
                         "dependencyUnavailable": "Kein {kind}-Provider ist verfügbar.",
-                        "trackedBranchMissing": "Der verfolgte Branch existiert nicht."
+                        "trackedBranchMissing": "Der verfolgte Branch existiert nicht.",
+                        "overrideNotAllowed": "`{name}` kann hier nicht geändert werden. Änderbar ist: {allowed}.",
+                        "needsSpecVersion2": "`{name}` gehört zu Version 2 der App-Spezifikation. Schreiben Sie `appSpecVersion: 2`.",
+                        "exactlyOneOf": "Genau eines von `{first}` und `{second}` muss vorhanden sein.",
+                        "formForbidsField": "Eine App der Form `{form}` kann dies nicht haben.",
+                        "publicRouteTooWide": "Dies kann keine öffentliche Route sein. Schreiben Sie einen Pfad oder den Anfang mehrerer Pfade mit `/*` am Ende, und nicht mehr, als alle öffnen dürfen.",
+                        "publicAccessProposed": "Die App ist erst für alle offen, wenn eine Person zustimmt. Bis dahin können nur die Mitglieder des Arbeitsbereichs sie öffnen.",
+                        "purposeMissing": "Sagen Sie in einem Satz, was die App damit macht. Eine Person liest dies, bevor sie das Recht erteilt.",
+                        "secretInDocument": "Ein Geheimnis steht nie in der Spezifikation. Verwenden Sie `prompt` oder `generate`.",
+                        "reservedName": "Dieser Name oder ein Name, den die App dadurch erhält, gehört bereits zu `{other}`.",
+                        "needDeclaredTwice": "Die App hat diese Anforderung bereits durch `{other}`. Behalten Sie nur eine der beiden.",
+                        "environmentWiderAccess": "Eine Umgebung kann nur weniger Personen zulassen als die Spezifikation, die `{limit}` angibt.",
+                        "categoryUnknown": "Der Apps-Katalog hat keine solche Kategorie, daher findet dort niemand die App.",
+                        "overrideUnknownName": "Die App hat nichts mit diesem Namen, daher wird nichts geändert.",
+                        "environmentShowsSecret": "Diese Einstellung ist in der Spezifikation ein Geheimnis, also ist sie in jeder Umgebung ein Geheimnis.",
+                        "targetExcluded": "Laut Spezifikation kann die App auf diesem Ziel nicht laufen.",
+                        "formUnavailable": "Dieses Ziel kann nicht ausführen, was hier deklariert ist.",
+                        "sqlEngineUnavailable": "Dieses Ziel hat keine der Datenbank-Engines, mit denen die App arbeitet.",
+                        "settledEngineUnavailable": "Die Daten der App liegen hier in `{engine}`, aber dieses Ziel oder diese Version der App arbeitet nicht mehr damit.",
+                        "needUnavailable": "Dieses Ziel bietet `{type}` nicht an.",
+                        "needOptionMissing": "Dieses Ziel erfüllt die Anforderung, aber nicht mit dieser Option.",
+                        "sqliteOneCopy": "Die App speichert ihre Daten hier in einer einzigen SQLite-Datei, daher kann nur eine Kopie von ihr laufen.",
+                        "signInModeUnavailable": "Auf diesem Ziel können andere Aufrufer die App erreichen, ohne die Plattform zu passieren, daher darf sie Anmelde-Headern nicht vertrauen.",
+                        "limitAboveTarget": "Die App verlangt {wanted} als `{limit}`, und dieses Ziel erlaubt {offered}.",
+                        "serviceUnavailable": "Die App läuft auf diesem Ziel, aber einer der Dienste, die sie nutzt, ist dort nicht verfügbar.",
+                        "rightsWaiting": "Diese Version verlangt mehr, als eine Person genehmigt hat. Sie läuft mit den bisherigen Rechten, bis jemand antwortet.",
+                        "previewRightsWithheld": "Niemand bürgt für die Quelle dieser Vorschau, daher erhält sie keine Produktionsdaten, keine Verbindungen und kein Recht, im Namen der App zu handeln."
                     },
                     "blueprint": {
                         "title": "Blueprint",
@@ -7545,10 +7574,12 @@
                 "openOnGitHub": "Auf GitHub öffnen",
                 "reconnectGitHub": "GitHub erneut verbinden",
                 "openPullRequest": "Pull Request öffnen",
+                "openActivity": "Aktivität öffnen",
                 "retryLimit": "Sie haben alle 3 Wiederholungsversuche für diese Stunde aufgebraucht. Versuchen Sie es später erneut.",
                 "retryFailed": "Ein weiterer Versuch konnte nicht gestartet werden. Versuchen Sie es erneut.",
                 "failedReasons": {
                     "works_yml_unparseable": ".works/works.yml im Standard-Branch ist kein gültiges YAML. Korrigieren oder entfernen Sie die Datei und versuchen Sie es dann erneut.",
+                    "works_yml_not_writable": "Ever Works konnte .works/works.yml nicht aktualisieren, ohne die ganze Datei neu zu schreiben, und hat sie deshalb unverändert gelassen. Die Aktivität dieses Works nennt die Änderung, die Sie von Hand vornehmen müssen: Nehmen Sie sie in der Datei vor und versuchen Sie es dann erneut.",
                     "works_yml_other_kind": ".works/works.yml deklariert bereits eine andere Art von Werk. Setzen Sie kind: app oder entfernen Sie die Datei und versuchen Sie es dann erneut.",
                     "push_rejected": "GitHub hat den Commit, der .works/works.yml hinzufügt, wiederholt abgelehnt.",
                     "provider_unsupported": "Der Git-Anbieter dieses Repositorys kann nicht automatisch eingerichtet werden.",
@@ -8026,6 +8057,11 @@
                     "pullCredentialUnavailable": "Die Zugangsdaten zum Abrufen des Images sind nicht verfügbar.",
                     "namespaceForeign": "Dieser Namespace gehört im Cluster bereits zu etwas anderem.",
                     "verificationNamespaceForbidden": "Dieser Namespace ist für Verifizierungsläufe reserviert."
+                },
+                "warnings": {
+                    "volumeStateUnknown": "{reason, select, forbidden {Die Cluster-Zugangsdaten dürfen die Volume-Claims dieser App nicht auflisten} timeout {Das Auflisten der Volume-Claims dieser App hat zu lange gedauert} other {Die Volume-Claims dieser App konnten nicht aufgelistet werden}}, daher wurden die Volume-Größen vor dieser Bereitstellung nicht geprüft, und keinem Volume wurde eine Storage-Klasse zugewiesen.",
+                    "storageClassKept": "Der Volume-Claim {claim} existiert bereits und behält daher die Storage-Klasse, mit der er erstellt wurde: Die Klasse eines Claims kann nicht geändert werden. Die Storage-Klasse des Ziels, {class}, gilt nur für neue Volume-Claims.",
+                    "storageClassInvalid": "Die gespeicherte Storage-Klasse ist kein gültiger Kubernetes-Name, daher wurde sie nicht verwendet, und neue Volume-Claims erhalten die Standardklasse des Clusters. Speichern Sie die Einstellung erneut mit einem gültigen Namen."
                 },
                 "license": {
                     "loading": "Lizenz wird gelesen…",

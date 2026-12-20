@@ -2897,7 +2897,8 @@
         },
         "feed": {
             "narration": {
-                "missionNothingToFile": "<b>{actor}</b> n’a rien trouvé de nouveau à créer aujourd’hui sur les App Works ou Repository Works d’une Mission"
+                "missionNothingToFile": "<b>{actor}</b> n’a rien trouvé de nouveau à créer aujourd’hui sur les App Works ou Repository Works d’une Mission",
+                "appSpecNewerAccepted": "<b>{actor}</b> a accepté {hasVersion, select, yes {un fichier App spec en version {version}} other {un fichier App spec plus récent}} tel qu’il est lu{hasWork, select, yes { pour « {work} »} other {}}"
             }
         },
         "works": {
@@ -6188,6 +6189,8 @@
                         "outOfRange": "Une valeur est en dehors de la plage autorisée.",
                         "pattern": "`{key}` ne correspond pas au format requis.",
                         "unknownField": "Champ inconnu `{key}`.",
+                        "newerVersionNotEffective": "La spécification déclare `appSpecVersion: {appSpecVersion}`, mais cette installation lit la version {supported}. Cette version n'entre pas en vigueur ; la dernière version en vigueur continue de fonctionner.",
+                        "specNotChecked": "La spécification n’a pas pu être vérifiée, elle n’entre donc pas en vigueur. Réessayez plus tard.",
                         "unknownFieldNewerVersion": "Champ inconnu `{key}`. La spécification déclare `appSpecVersion: {appSpecVersion}` tandis que cette construction lit {supported}, donc la clé peut y être définie.",
                         "blueprintModeForbiddenKey": "Cette clé n'est pas autorisée en mode blueprint.",
                         "patternUnsupported": "`{entry}` utilise un `validate.pattern` que le résolveur ne peut pas exécuter.",
@@ -6237,7 +6240,33 @@
                         "blueprintUnknown": "Le catalogue d'applications ne liste pas le Blueprint `{id}`.",
                         "buildStrategyUnavailable": "Aucun plugin de construction activé ne prend en charge la stratégie `{strategy}`.",
                         "dependencyUnavailable": "Aucun fournisseur {kind} n'est disponible.",
-                        "trackedBranchMissing": "La branche suivie n'existe pas."
+                        "trackedBranchMissing": "La branche suivie n'existe pas.",
+                        "overrideNotAllowed": "`{name}` ne peut pas être modifié ici. Ce qui peut être modifié : {allowed}.",
+                        "needsSpecVersion2": "`{name}` appartient à la version 2 de la spécification d’App. Écrivez `appSpecVersion: 2`.",
+                        "exactlyOneOf": "Exactement l’un de `{first}` et `{second}` doit être présent.",
+                        "formForbidsField": "Une App de la forme `{form}` ne peut pas avoir ceci.",
+                        "publicRouteTooWide": "Ceci ne peut pas être une route publique. Écrivez un seul chemin, ou le début de plusieurs chemins se terminant par `/*`, et pas plus que ce que tout le monde peut ouvrir.",
+                        "publicAccessProposed": "L’App ne s’ouvre à tout le monde qu’après l’accord d’une personne. D’ici là, seuls les membres de l’espace de travail peuvent l’ouvrir.",
+                        "purposeMissing": "Dites en une phrase ce que l’App fait de ceci. Une personne le lit avant d’accorder le droit.",
+                        "secretInDocument": "Un secret ne figure jamais dans la spécification. Utilisez `prompt` ou `generate`.",
+                        "reservedName": "Ce nom, ou un nom que l’App reçoit à cause de lui, appartient déjà à `{other}`.",
+                        "needDeclaredTwice": "L’App a déjà ce besoin à cause de `{other}`. Gardez l’un des deux.",
+                        "environmentWiderAccess": "Un environnement peut seulement admettre moins de personnes que la spécification, qui indique `{limit}`.",
+                        "categoryUnknown": "Le catalogue d’applications n’a pas cette catégorie, donc personne n’y trouve l’App.",
+                        "overrideUnknownName": "L’App n’a rien de ce nom, donc rien n’est modifié.",
+                        "environmentShowsSecret": "Ce paramètre est un secret dans la spécification, donc il est un secret dans chaque environnement.",
+                        "targetExcluded": "La spécification indique que l’App ne peut pas s’exécuter sur cette cible.",
+                        "formUnavailable": "Cette cible ne peut pas exécuter ce qui est déclaré ici.",
+                        "sqlEngineUnavailable": "Cette cible n’a aucun des moteurs de base de données avec lesquels l’App fonctionne.",
+                        "settledEngineUnavailable": "Les données de l’App sont ici dans `{engine}`, mais cette cible ou cette version de l’App ne fonctionne plus avec.",
+                        "needUnavailable": "Cette cible ne propose pas `{type}`.",
+                        "needOptionMissing": "Cette cible propose ce besoin, mais pas avec cette option.",
+                        "sqliteOneCopy": "L’App garde ici ses données dans un seul fichier SQLite, donc une seule copie peut s’exécuter.",
+                        "signInModeUnavailable": "Sur cette cible, d’autres appelants peuvent joindre l’App sans passer par la plateforme, elle ne doit donc pas se fier aux en-têtes de connexion.",
+                        "limitAboveTarget": "L’App demande {wanted} comme `{limit}`, et cette cible autorise {offered}.",
+                        "serviceUnavailable": "L’App s’exécute sur cette cible, mais l’un des services qu’elle utilise n’y est pas disponible.",
+                        "rightsWaiting": "Cette version demande plus que ce qu’une personne a accepté. Elle s’exécute avec les droits précédents jusqu’à ce que quelqu’un réponde.",
+                        "previewRightsWithheld": "Personne ne garantit la source de cet aperçu, il ne reçoit donc aucune donnée de production, aucune connexion et aucun droit d’agir au nom de l’App."
                     },
                     "blueprint": {
                         "title": "Blueprint",
@@ -7545,10 +7574,12 @@
                 "openOnGitHub": "Ouvrir sur GitHub",
                 "reconnectGitHub": "Reconnecter GitHub",
                 "openPullRequest": "Ouvrir la pull request",
+                "openActivity": "Ouvrir l'Activité",
                 "retryLimit": "Vous avez utilisé vos 3 tentatives pour cette heure. Réessayez plus tard.",
                 "retryFailed": "Impossible de lancer une nouvelle tentative. Réessayez.",
                 "failedReasons": {
                     "works_yml_unparseable": "Le fichier .works/works.yml de la branche par défaut n'est pas un YAML valide. Corrigez ou supprimez le fichier, puis réessayez.",
+                    "works_yml_not_writable": "Ever Works n'a pas pu mettre à jour .works/works.yml sans réécrire tout le fichier ; il l'a donc laissé tel quel. L'Activité de ce Work indique la modification à faire à la main : faites-la dans le fichier, puis réessayez.",
                     "works_yml_other_kind": "Le fichier .works/works.yml déclare déjà un autre type de Travail. Définissez kind: app ou supprimez le fichier, puis réessayez.",
                     "push_rejected": "GitHub a rejeté à plusieurs reprises le commit qui ajoute .works/works.yml.",
                     "provider_unsupported": "Le fournisseur Git de ce dépôt ne peut pas être configuré automatiquement.",
@@ -8026,6 +8057,11 @@
                     "pullCredentialUnavailable": "L'identifiant permettant de récupérer l'image n'est pas disponible.",
                     "namespaceForeign": "Ce namespace appartient déjà à autre chose sur le cluster.",
                     "verificationNamespaceForbidden": "Ce namespace est réservé aux exécutions de vérification."
+                },
+                "warnings": {
+                    "volumeStateUnknown": "{reason, select, forbidden {Les identifiants du cluster ne permettent pas de lister les demandes de volume de cette app} timeout {La liste des demandes de volume de cette app a expiré} other {Les demandes de volume de cette app n’ont pas pu être listées}}, donc la taille des volumes n’a pas été vérifiée avant ce Déploiement et aucune classe de stockage n’a été définie sur un volume.",
+                    "storageClassKept": "La demande de volume {claim} existe déjà et conserve donc la classe de stockage avec laquelle elle a été créée : la classe d’une demande ne peut pas changer. La classe de stockage de la cible, {class}, ne s’applique qu’aux nouvelles demandes de volume.",
+                    "storageClassInvalid": "La classe de stockage enregistrée n’est pas un nom Kubernetes valide : elle n’a donc pas été utilisée et les nouvelles demandes de volume reçoivent la classe par défaut du cluster. Enregistrez à nouveau le paramètre avec un nom valide."
                 },
                 "license": {
                     "loading": "Lecture de la licence…",

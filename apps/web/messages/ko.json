@@ -2823,7 +2823,8 @@
         },
         "feed": {
             "narration": {
-                "missionNothingToFile": "<b>{actor}</b>이(가) 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못했습니다"
+                "missionNothingToFile": "<b>{actor}</b>이(가) 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못했습니다",
+                "appSpecNewerAccepted": "<b>{actor}</b>이(가) {hasVersion, select, yes {버전 {version} App spec 파일} other {더 새로운 App spec 파일}}을 읽힌 그대로 승인했습니다{hasWork, select, yes { (“{work}”)} other {}}"
             }
         },
         "works": {
@@ -6114,6 +6115,8 @@
                         "outOfRange": "값이 허용 범위를 벗어났습니다.",
                         "pattern": "`{key}`가 필수 형식을 충족하지 않습니다.",
                         "unknownField": "알 수 없는 필드 `{key}`입니다.",
+                        "newerVersionNotEffective": "사양은 `appSpecVersion: {appSpecVersion}`을(를) 선언하지만 이 설치는 버전 {supported}을(를) 읽습니다. 이 버전은 적용되지 않으며, 마지막으로 적용된 버전이 계속 실행됩니다.",
+                        "specNotChecked": "사양을 확인할 수 없어 적용되지 않습니다. 나중에 다시 시도하세요.",
                         "unknownFieldNewerVersion": "알 수 없는 필드 `{key}`입니다. 사양은 `appSpecVersion: {appSpecVersion}`을 선언하지만 이 빌드는 {supported}을 읽으므로 해당 위치에 키가 정의될 수 있습니다.",
                         "blueprintModeForbiddenKey": "이 키는 블루프린트 모드에서 허용되지 않습니다.",
                         "patternUnsupported": "`{entry}`가 해결 프로그램이 실행할 수 없는 `validate.pattern`을 사용합니다.",
@@ -6163,7 +6166,33 @@
                         "blueprintUnknown": "Apps 카탈로그에 블루프린트 `{id}`가 나열되어 있지 않습니다.",
                         "buildStrategyUnavailable": "활성화된 빌드 플러그인이 `{strategy}` 전략을 지원하지 않습니다.",
                         "dependencyUnavailable": "{kind} 공급자를 사용할 수 없습니다.",
-                        "trackedBranchMissing": "추적된 브랜치가 존재하지 않습니다."
+                        "trackedBranchMissing": "추적된 브랜치가 존재하지 않습니다.",
+                        "overrideNotAllowed": "`{name}`은(는) 여기서 변경할 수 없습니다. 변경할 수 있는 항목: {allowed}.",
+                        "needsSpecVersion2": "`{name}`은(는) 앱 사양 버전 2에 속합니다. `appSpecVersion: 2`를 작성하세요.",
+                        "exactlyOneOf": "`{first}`와(과) `{second}` 중 정확히 하나만 있어야 합니다.",
+                        "formForbidsField": "형태가 `{form}`인 앱에는 이 항목을 둘 수 없습니다.",
+                        "publicRouteTooWide": "이것은 공개 경로가 될 수 없습니다. 경로 하나 또는 `/*`로 끝나는 여러 경로의 시작 부분을 작성하고, 모든 사람이 열 수 있는 범위를 넘지 마세요.",
+                        "publicAccessProposed": "앱은 한 사람이 동의한 후에만 모든 사람에게 열립니다. 그때까지는 작업 공간의 멤버만 열 수 있습니다.",
+                        "purposeMissing": "앱이 이것으로 무엇을 하는지 한 문장으로 설명하세요. 사람이 권한을 부여하기 전에 이 내용을 읽습니다.",
+                        "secretInDocument": "비밀은 사양에 절대 포함되지 않습니다. `prompt` 또는 `generate`를 사용하세요.",
+                        "reservedName": "이 이름 또는 이로 인해 앱이 받는 이름은 이미 `{other}`에 속합니다.",
+                        "needDeclaredTwice": "앱은 `{other}` 때문에 이미 이 요구 사항을 가지고 있습니다. 둘 중 하나만 유지하세요.",
+                        "environmentWiderAccess": "환경은 사양에 지정된 `{limit}`보다 적은 사람만 허용할 수 있습니다.",
+                        "categoryUnknown": "Apps 카탈로그에 그런 카테고리가 없으므로 아무도 그곳에서 앱을 찾을 수 없습니다.",
+                        "overrideUnknownName": "앱에 이 이름을 가진 항목이 없으므로 아무것도 변경되지 않습니다.",
+                        "environmentShowsSecret": "이 설정은 사양에서 비밀이므로 모든 환경에서 비밀입니다.",
+                        "targetExcluded": "사양에 따르면 앱은 이 대상에서 실행될 수 없습니다.",
+                        "formUnavailable": "이 대상은 여기에 선언된 것을 실행할 수 없습니다.",
+                        "sqlEngineUnavailable": "이 대상에는 앱이 지원하는 데이터베이스 엔진이 하나도 없습니다.",
+                        "settledEngineUnavailable": "여기서 앱의 데이터는 `{engine}`에 있지만, 이 대상 또는 이 버전의 앱은 더 이상 이를 지원하지 않습니다.",
+                        "needUnavailable": "이 대상은 `{type}`을(를) 제공하지 않습니다.",
+                        "needOptionMissing": "이 대상은 이 요구 사항을 제공하지만, 이 옵션으로는 제공하지 않습니다.",
+                        "sqliteOneCopy": "여기서 앱은 데이터를 하나의 SQLite 파일에 보관하므로, 사본 하나만 실행할 수 있습니다.",
+                        "signInModeUnavailable": "이 대상에서는 다른 호출자가 플랫폼을 거치지 않고 앱에 접근할 수 있으므로, 앱은 로그인 헤더를 신뢰하면 안 됩니다.",
+                        "limitAboveTarget": "앱은 `{limit}`(으)로 {wanted}을(를) 요청하지만, 이 대상이 허용하는 값은 {offered}입니다.",
+                        "serviceUnavailable": "앱은 이 대상에서 실행되지만, 앱이 사용하는 서비스 중 하나를 그곳에서 사용할 수 없습니다.",
+                        "rightsWaiting": "이 버전은 사람이 동의한 것보다 더 많은 것을 요청합니다. 누군가 응답할 때까지 이전 권한으로 실행됩니다.",
+                        "previewRightsWithheld": "이 미리 보기의 소스를 보증하는 사람이 없으므로, 프로덕션 데이터, 연결, 앱을 대신해 작업할 권한을 받지 못합니다."
                     },
                     "blueprint": {
                         "title": "Blueprint",
@@ -7471,10 +7500,12 @@
                 "openOnGitHub": "GitHub에서 열기",
                 "reconnectGitHub": "GitHub 다시 연결",
                 "openPullRequest": "풀 리퀘스트 열기",
+                "openActivity": "활동 열기",
                 "retryLimit": "이번 시간의 재시도 3회를 모두 사용했습니다. 나중에 다시 시도해 주세요.",
                 "retryFailed": "다시 시도를 시작할 수 없습니다. 다시 시도해 주세요.",
                 "failedReasons": {
                     "works_yml_unparseable": "기본 브랜치의 .works/works.yml이 올바른 YAML이 아닙니다. 파일을 수정하거나 제거한 다음 다시 시도하세요.",
+                    "works_yml_not_writable": "Ever Works가 파일 전체를 다시 쓰지 않고는 .works/works.yml을 업데이트할 수 없어 파일을 그대로 두었습니다. 직접 해야 할 변경 사항은 이 Work의 활동에 나와 있습니다. 파일에서 변경한 다음 다시 시도하세요.",
                     "works_yml_other_kind": ".works/works.yml에 이미 다른 종류의 Work가 선언되어 있습니다. kind: app으로 설정하거나 파일을 제거한 다음 다시 시도하세요.",
                     "push_rejected": "GitHub가 .works/works.yml을 추가하는 커밋을 계속 거부했습니다.",
                     "provider_unsupported": "이 리포지토리의 Git 제공자는 자동으로 설정할 수 없습니다.",
@@ -7952,6 +7983,11 @@
                     "pullCredentialUnavailable": "이미지를 가져오기 위한 자격 증명을 사용할 수 없습니다.",
                     "namespaceForeign": "해당 네임스페이스는 이미 클러스터의 다른 항목에 속해 있습니다.",
                     "verificationNamespaceForbidden": "해당 네임스페이스는 검증 실행용으로 예약되어 있습니다."
+                },
+                "warnings": {
+                    "volumeStateUnknown": "{reason, select, forbidden {클러스터 자격 증명으로는 이 앱의 볼륨 클레임을 조회할 수 없습니다} timeout {이 앱의 볼륨 클레임 조회 시간이 초과되었습니다} other {이 앱의 볼륨 클레임을 조회할 수 없었습니다}}. 따라서 이번 배포 전에 볼륨 크기를 확인하지 않았으며 어떤 볼륨에도 스토리지 클래스를 설정하지 않았습니다.",
+                    "storageClassKept": "볼륨 클레임 {claim}이(가) 이미 있으므로 생성될 때의 스토리지 클래스를 그대로 유지합니다. 클레임의 클래스는 변경할 수 없습니다. 대상의 스토리지 클래스 {class}은(는) 새 볼륨 클레임에만 적용됩니다.",
+                    "storageClassInvalid": "저장된 스토리지 클래스가 유효한 Kubernetes 이름이 아니어서 사용되지 않았으며, 새 볼륨 클레임에는 클러스터의 기본 클래스가 적용됩니다. 유효한 이름으로 설정을 다시 저장하세요."
                 },
                 "license": {
                     "loading": "라이선스를 읽는 중…",

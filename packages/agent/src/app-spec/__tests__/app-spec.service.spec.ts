@@ -1,6 +1,10 @@
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { DataSource } from 'typeorm';
-import { APP_SPEC_EVALUATE_COALESCE_MS, APP_SPEC_LAZY_HEAD_CHECK_MS } from '@ever-works/contracts';
+import {
+    APP_SPEC_EVALUATE_COALESCE_MS,
+    APP_SPEC_FILE_MAX_BYTES,
+    APP_SPEC_LAZY_HEAD_CHECK_MS,
+} from '@ever-works/contracts';
 import type { AppSpec } from '@ever-works/contracts';
 import { WorkAppSpecState } from '../../entities/work-app-spec-state.entity';
 import { CacheEntry } from '../../entities/cache.entity';
@@ -19,10 +23,11 @@ import {
     APP_SPEC_EVALUATE_MAX_PASSES,
     AppSpecService,
     appSpecEvaluateLockKey,
+    appSpecNewerFileOf,
     type AppSpecEvaluationOutcome,
     type AppSpecWorkContext,
 } from '../app-spec.service';
-import { hashAppSpec } from '../app-spec-hash';
+import { hashAppSpec, hashAppSpecFile } from '../app-spec-hash';
 
 /**
  * APW-03 T12 — `AppSpecService`, against a **real** in-memory database.
@@ -489,6 +494,39 @@ describe('AppSpecService (APW-03 T12)', () => {
             expect(read?.spec).toBeNull();
         });
 
+        it('keeps the effective spec when the head declares a newer appSpecVersion (APW-18 ACC-18-27)', async () => {
+            await seedState();
+            await service.evaluate(WORK);
+            const before = await stored();
+
+            // A container App of version 2 that narrows who may open it. Read as
+            // version 1 it would lose `access` and run open to everybody.
+            setBranch(
+                'main',
+                SHA_B,
+                validDocument({
+                    appSpecVersion: 2,
+                    access: { default: 'members', publicRoutes: [{ path: '/share/*' }] },
+                } as unknown as Partial<AppSpec>),
+            );
+
+            const outcome = await service.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('invalid');
+            expect(outcome.applied).toBe(false);
+            const after = await stored();
+            expect(after.headCommitSha).toBe(SHA_B);
+            expect(after.effectiveCommitSha).toBe(before.effectiveCommitSha);
+            expect(after.effectiveSpecHash).toBe(before.effectiveSpecHash);
+            expect(after.effectiveSpec).toEqual(before.effectiveSpec);
+            expect(after.issues?.map((issue) => issue.code)).toEqual(
+                expect.arrayContaining([
+                    'newer_version_not_effective',
+                    'unknown_field_newer_version',
+                ]),
+            );
+        });
+
         it('records app.spec.invalid once, as FAILED, with the problem count', async () => {
             await seedState();
             setBranch(
@@ -615,6 +653,576 @@ describe('AppSpecService (APW-03 T12)', () => {
     });
 
     // ── the ordering guard ──────────────────────────────────────────────────
+
+    describe('the version 2 state (APW-18 T7, option b)', () => {
+        const SWITCH = 'EVER_WORKS_APP_SPEC_V2_ENABLED';
+        const saved = process.env[SWITCH];
+        afterEach(() => {
+            if (saved === undefined) delete process.env[SWITCH];
+            else process.env[SWITCH] = saved;
+        });
+
+        /** A container App of version 2 that the shared rules accept. */
+        const version2Document =
+            'version: 2\nkind: app\nname: notes\nspec:\n    appSpecVersion: 2\n    runtime: { form: container }\n';
+
+        it('records version 1 and a present file for a valid version 1 head', async () => {
+            await seedState();
+            await service.evaluate(WORK);
+            const row = await stored();
+            expect(row.appSpecVersion).toBe(1);
+            expect(row.fileState).toBe('present');
+            expect(row.specPath).toBe('.works/works.yml');
+        });
+
+        it('records the declared version of a newer file the version 1 reader refuses (switch off)', async () => {
+            delete process.env[SWITCH];
+            await seedState();
+            await service.evaluate(WORK);
+            const before = await stored();
+            setBranch('main', SHA_B, version2Document);
+
+            const outcome = await service.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('invalid');
+            const after = await stored();
+            expect(after.appSpecVersion).toBe(2);
+            expect(after.fileState).toBe('present');
+            expect(after.effectiveCommitSha).toBe(before.effectiveCommitSha);
+        });
+
+        it('reads a valid version 2 head without bringing it into force: the last version 1 spec stays', async () => {
+            process.env[SWITCH] = 'true';
+            await seedState();
+            await service.evaluate(WORK);
+            const before = await stored();
+            expect(emitted).toHaveLength(1);
+            setBranch('main', SHA_B, version2Document);
+
+            const outcome = await service.evaluate(WORK);
+
+            expect(outcome.errorCount).toBe(0);
+            expect(outcome.validationStatus).not.toBe('invalid');
+            expect(outcome.applied).toBe(false);
+            expect(outcome.effectiveCommitSha).toBe(before.effectiveCommitSha);
+            const after = await stored();
+            expect(after.headCommitSha).toBe(SHA_B);
+            expect(after.appSpecVersion).toBe(2);
+            expect(after.fileState).toBe('present');
+            expect(after.effectiveCommitSha).toBe(before.effectiveCommitSha);
+            expect(after.effectiveSpecHash).toBe(before.effectiveSpecHash);
+            expect(after.effectiveSpec).toEqual(before.effectiveSpec);
+            expect(emitted).toHaveLength(1);
+            expect(activityActions()).not.toContain(APP_SPEC_ACTIVITY_ACTIONS.invalid);
+        });
+
+        it('cannot tell the version of a version 1 file with errors, and keeps the file present', async () => {
+            await seedState();
+            setBranch(
+                'main',
+                SHA_B,
+                validDocument({ build: { strategy: 'image' } }, ['components']),
+            );
+            await service.evaluate(WORK);
+            expect(await stored()).toMatchObject({
+                validationStatus: 'invalid',
+                fileState: 'present',
+                appSpecVersion: null,
+            });
+        });
+
+        it('records a missing file, then present again when it comes back', async () => {
+            await seedState();
+            await service.evaluate(WORK);
+            setBranch('main', SHA_B, null);
+
+            await service.evaluate(WORK);
+            expect(await stored()).toMatchObject({ fileState: 'missing', appSpecVersion: null });
+
+            setBranch('main', SHA_C, validDocument());
+            await service.evaluate(WORK);
+            expect(await stored()).toMatchObject({ fileState: 'present', appSpecVersion: 1 });
+        });
+
+        it('leaves the file state and version alone when the file cannot be read', async () => {
+            await seedState();
+            await service.evaluate(WORK);
+            setBranch('main', SHA_B, null);
+            await service.evaluate(WORK);
+
+            setBranch('main', SHA_C, validDocument());
+            getFileContent.mockRejectedValueOnce(new Error('rate limited'));
+            const outcome = await service.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('unreadable');
+            expect(await stored()).toMatchObject({ fileState: 'missing', appSpecVersion: null });
+        });
+    });
+
+    describe('a newer file accepted as it is read (APW-18 T6, FR-6)', () => {
+        const SWITCH = 'EVER_WORKS_APP_SPEC_V2_ENABLED';
+        const saved = process.env[SWITCH];
+        const MANAGER = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+        afterEach(() => {
+            if (saved === undefined) delete process.env[SWITCH];
+            else process.env[SWITCH] = saved;
+        });
+
+        /** A container App that declares version 3: newer than the version 2 reader knows. */
+        const version3Document =
+            'version: 2\nkind: app\nname: notes\nspec:\n    appSpecVersion: 3\n    runtime: { form: container }\n';
+        const codesOf = (row: WorkAppSpecState) =>
+            (row.issues ?? []).map((issue) => (issue as { code: string }).code);
+
+        /** A version 1 head in force, then the version 3 head read once. */
+        async function newerHead(): Promise<WorkAppSpecState> {
+            process.env[SWITCH] = 'true';
+            await seedState();
+            await service.evaluate(WORK);
+            setBranch('main', SHA_B, version3Document);
+            await service.evaluate(WORK);
+            return stored();
+        }
+
+        it('stores the sha256 of the file bytes as read on every evaluation, and null for a missing file', async () => {
+            await seedState();
+            await service.evaluate(WORK);
+            expect((await stored()).headFileHash).toBe(hashAppSpecFile(validDocument()));
+            expect((await stored()).headFileHash).toMatch(/^[0-9a-f]{64}$/);
+
+            // No newline or encoding normalisation: one more newline is another file.
+            setBranch('main', SHA_B, `${validDocument()}\n`);
+            await service.evaluate(WORK);
+            expect((await stored()).headFileHash).toBe(hashAppSpecFile(`${validDocument()}\n`));
+            expect((await stored()).headFileHash).not.toBe(hashAppSpecFile(validDocument()));
+
+            setBranch('main', SHA_C, null);
+            await service.evaluate(WORK);
+            expect((await stored()).headFileHash).toBeNull();
+        });
+
+        it('reads a version 3 head as not in force and offers its hash while the switch is on', async () => {
+            const row = await newerHead();
+
+            expect(row.validationStatus).toBe('invalid');
+            expect(row.appSpecVersion).toBe(3);
+            expect(codesOf(row)).toContain('newer_version_not_effective');
+            expect(appSpecNewerFileOf(row)).toEqual({
+                headFileHash: hashAppSpecFile(version3Document),
+                newerAccepted: false,
+            });
+            // Off, nothing is offered: a newer file is never accepted with the switch off (D2).
+            expect(appSpecNewerFileOf(row, false)).toEqual({});
+        });
+
+        it('offers nothing for a version 1 or version 2 head', async () => {
+            await seedState();
+            await service.evaluate(WORK);
+            expect(appSpecNewerFileOf(await stored(), true)).toEqual({});
+        });
+
+        it('accepts the hash for a manager: one Activity row without file content and one evaluation', async () => {
+            const row = await newerHead();
+            const hash = row.headFileHash as string;
+            activityLog.mockClear();
+            dispatchAppSpecEvaluate.mockClear();
+
+            const outcome = await service.acceptNewerFile(WORK, MANAGER, hash, { now });
+
+            expect(outcome).toEqual({
+                status: 'accepted',
+                workId: WORK,
+                appSpecVersion: 3,
+                alreadyAccepted: false,
+                evaluationPending: true,
+            });
+            expect((await stored()).acceptedNewerHash).toBe(hash);
+            expect(activityRows()).toEqual([
+                expect.objectContaining({
+                    userId: MANAGER,
+                    workId: WORK,
+                    action: APP_SPEC_ACTIVITY_ACTIONS.newerAccepted,
+                    status: ActivityStatus.COMPLETED,
+                    details: { appSpecVersion: 3, fileHash: hash.slice(0, 12) },
+                }),
+            ]);
+            expect(JSON.stringify(activityRows())).not.toContain('notes');
+            expect(dispatchAppSpecEvaluate).toHaveBeenCalledTimes(1);
+            expect(appSpecNewerFileOf(await stored())).toEqual({
+                headFileHash: hash,
+                newerAccepted: true,
+            });
+        });
+
+        it('the next evaluation reads the accepted file without newer_version_not_effective, still not in force', async () => {
+            const row = await newerHead();
+            const before = await stored();
+            await service.acceptNewerFile(WORK, MANAGER, row.headFileHash as string, { now });
+            const appliedBefore = emitted.length;
+
+            const outcome = await service.evaluate(WORK);
+
+            const after = await stored();
+            expect(codesOf(after)).not.toContain('newer_version_not_effective');
+            expect(outcome.validationStatus).not.toBe('invalid');
+            expect(outcome.applied).toBe(false);
+            expect(after.effectiveCommitSha).toBe(before.effectiveCommitSha);
+            expect(after.effectiveSpecHash).toBe(before.effectiveSpecHash);
+            expect(after.effectiveSpec).toEqual(before.effectiveSpec);
+            expect(emitted).toHaveLength(appliedBefore);
+        });
+
+        it('a new head file is read as newer again: an acceptance belongs to one file', async () => {
+            const row = await newerHead();
+            await service.acceptNewerFile(WORK, MANAGER, row.headFileHash as string, { now });
+            const changed = version3Document.replace('notes', 'notes-two');
+            setBranch('main', SHA_C, changed);
+
+            await service.evaluate(WORK);
+
+            const after = await stored();
+            expect(codesOf(after)).toContain('newer_version_not_effective');
+            expect(appSpecNewerFileOf(after)).toEqual({
+                headFileHash: hashAppSpecFile(changed),
+                newerAccepted: false,
+            });
+        });
+
+        it('answers alreadyAccepted for the same hash and writes nothing more', async () => {
+            const row = await newerHead();
+            await service.acceptNewerFile(WORK, MANAGER, row.headFileHash as string, { now });
+            activityLog.mockClear();
+            dispatchAppSpecEvaluate.mockClear();
+
+            const again = await service.acceptNewerFile(WORK, MANAGER, row.headFileHash as string, {
+                now,
+            });
+
+            expect(again).toMatchObject({
+                status: 'accepted',
+                alreadyAccepted: true,
+                evaluationPending: false,
+            });
+            expect(activityLog).not.toHaveBeenCalled();
+            expect(dispatchAppSpecEvaluate).not.toHaveBeenCalled();
+        });
+
+        it('refuses with 503 spec_v2_off when the switch is off, and writes nothing', async () => {
+            const row = await newerHead();
+            activityLog.mockClear();
+
+            const outcome = await service.acceptNewerFile(
+                WORK,
+                MANAGER,
+                row.headFileHash as string,
+                {
+                    now,
+                    v2On: false,
+                },
+            );
+
+            expect(outcome).toMatchObject({
+                status: 'refused',
+                code: 'spec_v2_off',
+                httpStatus: 503,
+            });
+            expect((await stored()).acceptedNewerHash ?? null).toBeNull();
+            expect(activityLog).not.toHaveBeenCalled();
+        });
+
+        it('refuses with 409 spec_base_moved for another hash, a malformed one, a head that is not newer and no state', async () => {
+            const row = await newerHead();
+            const hash = row.headFileHash as string;
+            for (const other of ['0'.repeat(64), hash.toUpperCase(), hash.slice(0, 63), '']) {
+                await expect(
+                    service.acceptNewerFile(WORK, MANAGER, other, { now }),
+                ).resolves.toMatchObject({
+                    status: 'refused',
+                    code: 'spec_base_moved',
+                    httpStatus: 409,
+                });
+            }
+
+            setBranch('main', SHA_C, validDocument());
+            await service.evaluate(WORK);
+            const current = (await stored()).headFileHash as string;
+            await expect(
+                service.acceptNewerFile(WORK, MANAGER, current, { now }),
+            ).resolves.toMatchObject({
+                code: 'spec_base_moved',
+            });
+            await expect(
+                service.acceptNewerFile('99999999-9999-4999-8999-999999999999', MANAGER, current, {
+                    now,
+                }),
+            ).resolves.toMatchObject({ code: 'spec_base_moved' });
+            expect((await stored()).acceptedNewerHash ?? null).toBeNull();
+        });
+
+        it('the guarded write stores nothing when the head file changed in between', async () => {
+            const row = await newerHead();
+            await dataSource
+                .getRepository(WorkAppSpecState)
+                .update({ workId: WORK }, { headFileHash: 'f'.repeat(64) });
+
+            expect(await states.acceptNewerFile(WORK, row.headFileHash as string)).toBe(false);
+            expect((await stored()).acceptedNewerHash ?? null).toBeNull();
+            expect(await states.acceptNewerFile(WORK, 'f'.repeat(64))).toBe(true);
+        });
+    });
+
+    describe("the file's bytes, when the provider has them (APW-18, S1 §1)", () => {
+        const SWITCH = 'EVER_WORKS_APP_SPEC_V2_ENABLED';
+        const saved = process.env[SWITCH];
+        afterEach(() => {
+            if (saved === undefined) delete process.env[SWITCH];
+            else process.env[SWITCH] = saved;
+        });
+
+        /** A container App of version 2 that the shared rules accept. */
+        const version2Document =
+            'version: 2\nkind: app\nname: notes\nspec:\n    appSpecVersion: 2\n    runtime: { form: container }\n';
+        /** A comment line whose `é` is one Latin-1 byte, 0xE9: not UTF-8. */
+        const latin1Comment = Buffer.from([0x23, 0x20, 0x63, 0x61, 0x66, 0xe9, 0x0a]);
+
+        let rawFiles: Map<string, Uint8Array | null>;
+        let getFileBytes: jest.Mock;
+
+        /**
+         * The service over a provider that has the bytes read, answering as the GitHub plugin does: the size, and the
+         * bytes unless the file is larger than `maxBytes`. `answer` overrides what it returns.
+         */
+        function withBytes(
+            answer?: () => Promise<{ size: number; bytes: Uint8Array | null } | null | undefined>,
+        ): AppSpecService {
+            rawFiles = new Map();
+            getFileBytes = jest.fn(
+                answer ??
+                    (async (
+                        _owner: string,
+                        _repo: string,
+                        _path: string,
+                        _options: unknown,
+                        ref?: string,
+                        maxBytes?: number,
+                    ) => {
+                        const bytes = rawFiles.get(ref as string) ?? null;
+                        if (bytes === null) return null;
+                        const tooLarge = maxBytes !== undefined && bytes.length > maxBytes;
+                        return { size: bytes.length, bytes: tooLarge ? null : bytes };
+                    }),
+            );
+            return new AppSpecService(
+                states,
+                { getLatestCommit, getFileContent, getFileBytes } as unknown as GitFacadeService,
+                locks,
+                { findById: findWork } as unknown as WorkRepository,
+                { log: activityLog } as unknown as ActivityLogService,
+                emitter,
+                { dispatchAppSpecEvaluate } as never,
+            );
+        }
+
+        /** The branch head is `bytes`; the text read holds what the replacing decoder makes of them. */
+        function setBranchBytes(branch: string, sha: string, bytes: Uint8Array): void {
+            setBranch(branch, sha, Buffer.from(bytes).toString('utf8'));
+            rawFiles.set(sha, bytes);
+        }
+
+        it('reads the bytes instead of the text, and a UTF-8 file reads as its text does', async () => {
+            const reading = withBytes();
+            await seedState();
+            setBranchBytes('main', SHA_A, Buffer.from(validDocument(), 'utf8'));
+
+            const outcome = await reading.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('valid');
+            expect(outcome.applied).toBe(true);
+            expect(getFileBytes).toHaveBeenCalledWith(
+                'ever-co',
+                'demo-app',
+                '.works/works.yml',
+                expect.anything(),
+                SHA_A,
+                APP_SPEC_FILE_MAX_BYTES,
+            );
+            expect(getFileContent).not.toHaveBeenCalled();
+        });
+
+        it('refuses a version 2 file at its first byte that is not UTF-8 (the switch on)', async () => {
+            process.env[SWITCH] = 'true';
+            const reading = withBytes();
+            await seedState();
+            setBranchBytes(
+                'main',
+                SHA_A,
+                Buffer.concat([Buffer.from(version2Document, 'utf8'), latin1Comment]),
+            );
+
+            const outcome = await reading.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('invalid');
+            const issues = (await stored()).issues ?? [];
+            expect(issues).toHaveLength(1);
+            expect(issues[0]).toMatchObject({
+                code: 'yaml_syntax',
+                params: { reason: 'NOT_UTF8', line: 7, column: 6 },
+            });
+        });
+
+        it('reads the same version 2 text as before when it comes as a string (no bytes to tell)', async () => {
+            process.env[SWITCH] = 'true';
+            await seedState();
+            setBranch(
+                'main',
+                SHA_A,
+                Buffer.concat([Buffer.from(version2Document, 'utf8'), latin1Comment]).toString(
+                    'utf8',
+                ),
+            );
+
+            const outcome = await service.evaluate(WORK);
+
+            expect(outcome.errorCount).toBe(0);
+            expect(getFileContent).toHaveBeenCalledTimes(1);
+        });
+
+        it('reads a version 1 file that is not UTF-8 as today, each such byte a U+FFFD', async () => {
+            process.env[SWITCH] = 'true';
+            const reading = withBytes();
+            await seedState();
+            setBranchBytes(
+                'main',
+                SHA_A,
+                Buffer.concat([Buffer.from(`${validDocument()}\n`, 'utf8'), latin1Comment]),
+            );
+
+            const outcome = await reading.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('valid');
+            expect(outcome.applied).toBe(true);
+        });
+
+        it('records a missing file when the bytes read finds none', async () => {
+            const reading = withBytes();
+            await seedState();
+            rawFiles.set(SHA_A, null);
+
+            await reading.evaluate(WORK);
+
+            expect(await stored()).toMatchObject({
+                validationStatus: 'missing',
+                fileState: 'missing',
+            });
+            expect(getFileContent).not.toHaveBeenCalled();
+        });
+
+        it('refuses a file over the limit as too large, with its size, never as a missing file', async () => {
+            const reading = withBytes();
+            await seedState();
+            const large = Buffer.concat([
+                Buffer.from(`${validDocument()}\n# `, 'utf8'),
+                Buffer.alloc(1_500_000, 0x61),
+                Buffer.from('\n', 'utf8'),
+            ]);
+            setBranchBytes('main', SHA_A, large);
+
+            const outcome = await reading.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('invalid');
+            const row = await stored();
+            expect(row.fileState).toBe('present');
+            expect(row.headFileHash).toBeNull();
+            expect(row.issues ?? []).toEqual([
+                expect.objectContaining({
+                    code: 'file_too_large',
+                    params: expect.objectContaining({
+                        bytes: large.length,
+                        maxBytes: APP_SPEC_FILE_MAX_BYTES,
+                    }),
+                }),
+            ]);
+        });
+
+        it('refuses a 90 MB file on the size the provider answered, without its bytes', async () => {
+            const reading = withBytes(async () => ({ size: 90_000_000, bytes: null }));
+            await seedState();
+
+            const outcome = await reading.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('invalid');
+            expect(getFileBytes).toHaveBeenCalledWith(
+                'ever-co',
+                'demo-app',
+                '.works/works.yml',
+                expect.anything(),
+                SHA_A,
+                APP_SPEC_FILE_MAX_BYTES,
+            );
+            expect(getFileContent).not.toHaveBeenCalled();
+            const row = await stored();
+            expect(row.fileState).toBe('present');
+            expect(row.issues ?? []).toEqual([
+                expect.objectContaining({
+                    code: 'file_too_large',
+                    params: expect.objectContaining({
+                        bytes: 90_000_000,
+                        maxBytes: APP_SPEC_FILE_MAX_BYTES,
+                    }),
+                }),
+            ]);
+            await expect(reading.hasValidAppSpec(WORK, SHA_A)).resolves.toBe(false);
+        });
+
+        it('takes an empty file (0 bytes) as missing, as the text read does', async () => {
+            await seedState();
+            setBranch('main', SHA_A, '');
+            await service.evaluate(WORK);
+            const throughText = await stored();
+
+            await dataSource.getRepository(WorkAppSpecState).clear();
+            const reading = withBytes();
+            await seedState();
+            rawFiles.set(SHA_A, new Uint8Array(0));
+            await reading.evaluate(WORK);
+            const throughBytes = await stored();
+
+            expect(throughText).toMatchObject({
+                validationStatus: 'missing',
+                fileState: 'missing',
+            });
+            expect(throughBytes).toMatchObject({
+                validationStatus: throughText.validationStatus,
+                fileState: throughText.fileState,
+                appSpecVersion: throughText.appSpecVersion,
+                issues: throughText.issues,
+            });
+            expect(getFileBytes).toHaveBeenCalledTimes(1);
+        });
+
+        it('reads the text as before when the provider has no bytes read (the facade answers undefined)', async () => {
+            const reading = withBytes(async () => undefined);
+            await seedState();
+
+            const outcome = await reading.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('valid');
+            expect(getFileBytes).toHaveBeenCalledTimes(1);
+            expect(getFileContent).toHaveBeenCalledTimes(1);
+        });
+
+        it('is unreadable, not missing, when the bytes read fails', async () => {
+            const reading = withBytes(async () => {
+                throw new Error('rate limited');
+            });
+            await seedState();
+
+            const outcome = await reading.evaluate(WORK);
+
+            expect(outcome.validationStatus).toBe('unreadable');
+            expect(getFileContent).not.toHaveBeenCalled();
+        });
+    });
 
     describe('ordering — an older evaluation never overwrites a newer result (FR-22, ACC-03-12)', () => {
         it('writes nothing, records nothing and emits nothing when its sequence has been superseded', async () => {

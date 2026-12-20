@@ -2823,7 +2823,8 @@
         },
         "feed": {
             "narration": {
-                "missionNothingToFile": "<b>{actor}</b> nie znalazł dziś niczego nowego do zapisania w App Works lub Repository Works misji"
+                "missionNothingToFile": "<b>{actor}</b> nie znalazł dziś niczego nowego do zapisania w App Works lub Repository Works misji",
+                "appSpecNewerAccepted": "<b>{actor}</b> zaakceptował {hasVersion, select, yes {plik App spec w wersji {version}} other {nowszy plik App spec}} w postaci, w jakiej jest odczytywany{hasWork, select, yes { dla „{work}”} other {}}"
             }
         },
         "works": {
@@ -6114,6 +6115,8 @@
                         "outOfRange": "Wartość jest poza dozwolonym zakresem.",
                         "pattern": "Pole `{key}` nie pasuje do wymaganego formatu.",
                         "unknownField": "Nieznane pole `{key}`.",
+                        "newerVersionNotEffective": "Specyfikacja deklaruje `appSpecVersion: {appSpecVersion}`, ale ta instalacja odczytuje wersję {supported}. Ta wersja nie wchodzi w życie; ostatnia obowiązująca wersja nadal działa.",
+                        "specNotChecked": "Nie udało się sprawdzić specyfikacji, więc nie wchodzi ona w życie. Spróbuj ponownie później.",
                         "unknownFieldNewerVersion": "Nieznane pole `{key}`. Specyfikacja deklaruje `appSpecVersion: {appSpecVersion}`, podczas gdy ten build odczytuje {supported}, więc klucz może być tam zdefiniowany.",
                         "blueprintModeForbiddenKey": "Ten klucz nie jest dozwolony w trybie blueprint.",
                         "patternUnsupported": "Pole `{entry}` używa `validate.pattern`, którego resolver nie może uruchomić.",
@@ -6163,7 +6166,33 @@
                         "blueprintUnknown": "Katalog Aplikacji nie zawiera Blueprintu `{id}`.",
                         "buildStrategyUnavailable": "Żaden włączony plugin budowania nie obsługuje strategii `{strategy}`.",
                         "dependencyUnavailable": "Nie jest dostępny żaden dostawca {kind}.",
-                        "trackedBranchMissing": "Śledzona gałąź nie istnieje."
+                        "trackedBranchMissing": "Śledzona gałąź nie istnieje.",
+                        "overrideNotAllowed": "Nie można tu zmienić `{name}`. Można zmienić: {allowed}.",
+                        "needsSpecVersion2": "`{name}` należy do wersji 2 specyfikacji aplikacji. Wpisz `appSpecVersion: 2`.",
+                        "exactlyOneOf": "Musi występować dokładnie jedno z `{first}` i `{second}`.",
+                        "formForbidsField": "Aplikacja w formie `{form}` nie może tego mieć.",
+                        "publicRouteTooWide": "To nie może być trasa publiczna. Wpisz jedną ścieżkę lub początek kilku ścieżek zakończony `/*`, i nie więcej, niż każdy może otworzyć.",
+                        "publicAccessProposed": "Aplikacja otwiera się dla wszystkich dopiero po zgodzie osoby. Do tego czasu mogą ją otwierać tylko członkowie obszaru roboczego.",
+                        "purposeMissing": "Napisz jednym zdaniem, co aplikacja z tym robi. Osoba czyta to przed przyznaniem uprawnienia.",
+                        "secretInDocument": "Sekret nigdy nie występuje w specyfikacji. Użyj `prompt` lub `generate`.",
+                        "reservedName": "Ta nazwa lub nazwa, którą aplikacja dzięki niej otrzymuje, należy już do `{other}`.",
+                        "needDeclaredTwice": "Aplikacja ma już to wymaganie z powodu `{other}`. Zachowaj jedno z dwóch.",
+                        "environmentWiderAccess": "Środowisko może wpuścić tylko mniej osób niż specyfikacja, która podaje `{limit}`.",
+                        "categoryUnknown": "Katalog Aplikacji nie ma takiej kategorii, więc nikt tam nie znajdzie aplikacji.",
+                        "overrideUnknownName": "Aplikacja nie ma niczego o tej nazwie, więc nic się nie zmienia.",
+                        "environmentShowsSecret": "To ustawienie jest sekretem w specyfikacji, więc jest sekretem w każdym środowisku.",
+                        "targetExcluded": "Według specyfikacji aplikacja nie może działać na tym celu.",
+                        "formUnavailable": "Ten cel nie może uruchomić tego, co jest tu zadeklarowane.",
+                        "sqlEngineUnavailable": "Ten cel nie ma żadnego z silników baz danych, z którymi działa aplikacja.",
+                        "settledEngineUnavailable": "Dane aplikacji są tu w `{engine}`, ale ten cel lub ta wersja aplikacji już z nim nie działa.",
+                        "needUnavailable": "Ten cel nie oferuje `{type}`.",
+                        "needOptionMissing": "Ten cel spełnia to wymaganie, ale nie z tą opcją.",
+                        "sqliteOneCopy": "Aplikacja przechowuje tu dane w jednym pliku SQLite, więc może działać tylko jedna jej kopia.",
+                        "signInModeUnavailable": "Na tym celu inni wywołujący mogą dotrzeć do aplikacji bez przechodzenia przez platformę, więc nie może ona ufać nagłówkom logowania.",
+                        "limitAboveTarget": "Aplikacja prosi o {wanted} jako `{limit}`, a ten cel pozwala na {offered}.",
+                        "serviceUnavailable": "Aplikacja działa na tym celu, ale jedna z usług, których używa, nie jest tam dostępna.",
+                        "rightsWaiting": "Ta wersja prosi o więcej, niż osoba zaakceptowała. Działa z wcześniejszymi uprawnieniami, dopóki ktoś nie odpowie.",
+                        "previewRightsWithheld": "Nikt nie ręczy za źródło tego podglądu, więc nie dostaje on danych produkcyjnych, połączeń ani prawa do działania w imieniu aplikacji."
                     },
                     "blueprint": {
                         "title": "Blueprint",
@@ -7471,10 +7500,12 @@
                 "openOnGitHub": "Otwórz na GitHubie",
                 "reconnectGitHub": "Połącz ponownie GitHub",
                 "openPullRequest": "Otwórz pull request",
+                "openActivity": "Otwórz Aktywność",
                 "retryLimit": "Wykorzystano wszystkie 3 ponowne próby w tej godzinie. Spróbuj ponownie później.",
                 "retryFailed": "Nie udało się rozpocząć kolejnej próby. Spróbuj ponownie.",
                 "failedReasons": {
                     "works_yml_unparseable": "Plik .works/works.yml w gałęzi domyślnej nie jest poprawnym YAML-em. Popraw lub usuń plik, a następnie spróbuj ponownie.",
+                    "works_yml_not_writable": "Ever Works nie mógł zaktualizować pliku .works/works.yml bez przepisania go w całości, więc pozostawił go bez zmian. Aktywność tego Worka podaje zmianę, którą trzeba wprowadzić ręcznie: wprowadź ją w pliku, a następnie spróbuj ponownie.",
                     "works_yml_other_kind": "Plik .works/works.yml deklaruje już inny rodzaj Work. Ustaw kind: app lub usuń plik, a następnie spróbuj ponownie.",
                     "push_rejected": "GitHub wciąż odrzucał commit dodający .works/works.yml.",
                     "provider_unsupported": "Dostawcy Git tego repozytorium nie można skonfigurować automatycznie.",
@@ -7952,6 +7983,11 @@
                     "pullCredentialUnavailable": "Poświadczenie do pobrania obrazu jest niedostępne.",
                     "namespaceForeign": "Ta przestrzeń nazw należy już do czegoś innego w klastrze.",
                     "verificationNamespaceForbidden": "Ta przestrzeń nazw jest zarezerwowana dla przebiegów weryfikacji."
+                },
+                "warnings": {
+                    "volumeStateUnknown": "{reason, select, forbidden {Dane dostępowe klastra nie pozwalają wyświetlić żądań woluminów tej aplikacji} timeout {Upłynął limit czasu pobierania żądań woluminów tej aplikacji} other {Nie udało się pobrać żądań woluminów tej aplikacji}}, więc rozmiary woluminów nie zostały sprawdzone przed tym Wdrożeniem i żaden wolumin nie otrzymał klasy pamięci masowej.",
+                    "storageClassKept": "Żądanie woluminu {claim} już istnieje, więc zachowuje klasę pamięci masowej, z którą zostało utworzone: klasy żądania nie można zmienić. Klasa pamięci masowej celu, {class}, dotyczy tylko nowych żądań woluminów.",
+                    "storageClassInvalid": "Zapisana klasa pamięci masowej nie jest prawidłową nazwą Kubernetes, więc nie została użyta, a nowe żądania woluminów otrzymują domyślną klasę klastra. Zapisz ustawienie ponownie z prawidłową nazwą."
                 },
                 "license": {
                     "loading": "Odczytywanie licencji…",

@@ -2823,7 +2823,8 @@
         },
         "feed": {
             "narration": {
-                "missionNothingToFile": "<b>{actor}</b> vond vandaag niets nieuws om aan te maken op de App Works of Repository Works van een Missie"
+                "missionNothingToFile": "<b>{actor}</b> vond vandaag niets nieuws om aan te maken op de App Works of Repository Works van een Missie",
+                "appSpecNewerAccepted": "<b>{actor}</b> heeft {hasVersion, select, yes {een App spec-bestand van versie {version}} other {een nieuwer App spec-bestand}} geaccepteerd zoals het wordt gelezen{hasWork, select, yes { voor “{work}”} other {}}"
             }
         },
         "works": {
@@ -6114,6 +6115,8 @@
                         "outOfRange": "Een waarde ligt buiten het toegestane bereik.",
                         "pattern": "`{key}` komt niet overeen met het vereiste formaat.",
                         "unknownField": "Onbekend veld `{key}`.",
+                        "newerVersionNotEffective": "De specificatie declareert `appSpecVersion: {appSpecVersion}`, maar deze installatie leest versie {supported}. Deze versie treedt niet in werking; de laatst geldende versie blijft draaien.",
+                        "specNotChecked": "De specificatie kon niet worden gecontroleerd en treedt daarom niet in werking. Probeer het later opnieuw.",
                         "unknownFieldNewerVersion": "Onbekend veld `{key}`. De specificatie declareert `appSpecVersion: {appSpecVersion}` terwijl deze build {supported} leest, dus de sleutel kan daar gedefinieerd zijn.",
                         "blueprintModeForbiddenKey": "Deze sleutel is niet toegestaan in blueprint-modus.",
                         "patternUnsupported": "`{entry}` gebruikt een `validate.pattern` die de resolver niet kan uitvoeren.",
@@ -6163,7 +6166,33 @@
                         "blueprintUnknown": "De Apps-catalogus vermeldt de Blueprint `{id}` niet.",
                         "buildStrategyUnavailable": "Geen enkele ingeschakelde build-plugin ondersteunt de `{strategy}`-strategie.",
                         "dependencyUnavailable": "Geen {kind}-provider is beschikbaar.",
-                        "trackedBranchMissing": "De gevolgde branch bestaat niet."
+                        "trackedBranchMissing": "De gevolgde branch bestaat niet.",
+                        "overrideNotAllowed": "`{name}` kan hier niet worden gewijzigd. Wat wel kan worden gewijzigd: {allowed}.",
+                        "needsSpecVersion2": "`{name}` hoort bij versie 2 van de App-specificatie. Schrijf `appSpecVersion: 2`.",
+                        "exactlyOneOf": "Precies één van `{first}` en `{second}` moet aanwezig zijn.",
+                        "formForbidsField": "Een App van de vorm `{form}` kan dit niet hebben.",
+                        "publicRouteTooWide": "Dit kan geen openbare route zijn. Schrijf één pad, of het begin van enkele paden dat eindigt op `/*`, en niet meer dan iedereen mag openen.",
+                        "publicAccessProposed": "De App gaat pas voor iedereen open nadat een persoon akkoord gaat. Tot dan kunnen alleen de leden van de workspace hem openen.",
+                        "purposeMissing": "Zeg in één zin wat de App hiermee doet. Een persoon leest dit voordat die het recht verleent.",
+                        "secretInDocument": "Een geheim staat nooit in de specificatie. Gebruik `prompt` of `generate`.",
+                        "reservedName": "Deze naam, of een naam die de App daardoor krijgt, hoort al bij `{other}`.",
+                        "needDeclaredTwice": "De App heeft deze vereiste al door `{other}`. Houd één van de twee.",
+                        "environmentWiderAccess": "Een omgeving kan alleen minder mensen toelaten dan de specificatie, die `{limit}` zegt.",
+                        "categoryUnknown": "De Apps-catalogus heeft zo’n categorie niet, dus niemand vindt de App daar.",
+                        "overrideUnknownName": "De App heeft niets met deze naam, dus er wordt niets gewijzigd.",
+                        "environmentShowsSecret": "Deze instelling is in de specificatie een geheim, dus is ze in elke omgeving een geheim.",
+                        "targetExcluded": "Volgens de specificatie kan de App niet op dit doel draaien.",
+                        "formUnavailable": "Dit doel kan niet uitvoeren wat hier is gedeclareerd.",
+                        "sqlEngineUnavailable": "Dit doel heeft geen van de database-engines waarmee de App werkt.",
+                        "settledEngineUnavailable": "De gegevens van de App staan hier in `{engine}`, maar dit doel of deze versie van de App werkt daar niet meer mee.",
+                        "needUnavailable": "Dit doel biedt `{type}` niet aan.",
+                        "needOptionMissing": "Dit doel vervult deze vereiste, maar niet met deze optie.",
+                        "sqliteOneCopy": "De App bewaart zijn gegevens hier in één SQLite-bestand, dus er kan maar één kopie van draaien.",
+                        "signInModeUnavailable": "Op dit doel kunnen andere aanroepers de App bereiken zonder langs het platform te gaan, dus hij mag aanmeldheaders niet vertrouwen.",
+                        "limitAboveTarget": "De App vraagt {wanted} als `{limit}`, en dit doel staat {offered} toe.",
+                        "serviceUnavailable": "De App draait op dit doel, maar een van de services die hij gebruikt is daar niet beschikbaar.",
+                        "rightsWaiting": "Deze versie vraagt meer dan een persoon heeft goedgekeurd. Hij draait met de eerdere rechten tot iemand antwoordt.",
+                        "previewRightsWithheld": "Niemand staat in voor de bron van deze preview, dus die krijgt geen productiegegevens, geen verbindingen en geen recht om namens de App te handelen."
                     },
                     "blueprint": {
                         "title": "Blueprint",
@@ -7471,10 +7500,12 @@
                 "openOnGitHub": "Openen op GitHub",
                 "reconnectGitHub": "GitHub opnieuw koppelen",
                 "openPullRequest": "Pull request openen",
+                "openActivity": "Activiteit openen",
                 "retryLimit": "Je hebt alle 3 pogingen voor dit uur gebruikt. Probeer het later opnieuw.",
                 "retryFailed": "Kon geen nieuwe poging starten. Probeer het opnieuw.",
                 "failedReasons": {
                     "works_yml_unparseable": ".works/works.yml op de standaardbranch is geen geldige YAML. Corrigeer of verwijder het bestand en probeer het opnieuw.",
+                    "works_yml_not_writable": "Ever Works kon .works/works.yml niet bijwerken zonder het hele bestand opnieuw te schrijven en heeft het daarom ongewijzigd gelaten. De Activiteit van deze Work noemt de wijziging die u zelf moet aanbrengen: breng die aan in het bestand en probeer het opnieuw.",
                     "works_yml_other_kind": ".works/works.yml declareert al een ander soort Work. Stel kind: app in of verwijder het bestand en probeer het opnieuw.",
                     "push_rejected": "GitHub bleef de commit weigeren die .works/works.yml toevoegt.",
                     "provider_unsupported": "De Git-provider van deze repository kan niet automatisch worden ingesteld.",
@@ -7952,6 +7983,11 @@
                     "pullCredentialUnavailable": "De inloggegevens om de image op te halen zijn niet beschikbaar.",
                     "namespaceForeign": "Die namespace hoort al bij iets anders op het cluster.",
                     "verificationNamespaceForbidden": "Die namespace is gereserveerd voor verificatieruns."
+                },
+                "warnings": {
+                    "volumeStateUnknown": "{reason, select, forbidden {De clustergegevens mogen de volumeclaims van deze app niet opvragen} timeout {Het opvragen van de volumeclaims van deze app duurde te lang} other {De volumeclaims van deze app konden niet worden opgevraagd}}, dus de volumegroottes zijn vóór deze deployment niet gecontroleerd en er is op geen enkel volume een opslagklasse ingesteld.",
+                    "storageClassKept": "De volumeclaim {claim} bestaat al en houdt daarom de opslagklasse waarmee hij is aangemaakt: de klasse van een claim kan niet veranderen. De opslagklasse van het doel, {class}, geldt alleen voor nieuwe volumeclaims.",
+                    "storageClassInvalid": "De opgeslagen opslagklasse is geen geldige Kubernetes-naam, dus is ze niet gebruikt en krijgen nieuwe volumeclaims de standaardklasse van het cluster. Sla de instelling opnieuw op met een geldige naam."
                 },
                 "license": {
                     "loading": "Licentie lezen…",
