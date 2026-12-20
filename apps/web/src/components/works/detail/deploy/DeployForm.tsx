@@ -656,7 +656,7 @@ function WebsiteTemplateSettings({
 
                         {autoUpdate && canRedeployAfterTemplateUpdates && (
                             <Switch
-                                className="ms-12"
+                                className="ms-4 sm:ms-12"
                                 checked={autoRedeploy}
                                 onChange={handleAutoRedeployChange}
                                 disabled={isPending}
