@@ -47,7 +47,7 @@ The OAuth flow has a 5-minute timeout. If the browser does not open automaticall
 **Manual flow (`--manual`):**
 
 1. Prompts for the API URL and an API token
-2. Saves credentials without profile verification
+2. Verifies the token by fetching the user profile, then saves it; if that fails, your previous login is put back
 
 If already logged in, the CLI prompts whether to proceed with a different account.
 
