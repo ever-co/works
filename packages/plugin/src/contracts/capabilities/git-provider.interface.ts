@@ -144,6 +144,11 @@ export interface GitFileChange {
 	readonly oldPath?: string;
 }
 
+export interface GitAddAllOptions {
+	/** Re-read tracked content after replacing a checkout, even when cached size and timestamps match. */
+	readonly rereadTrackedFiles?: boolean;
+}
+
 export interface GitCloneOptions {
 	readonly owner: string;
 	readonly repo: string;
@@ -940,7 +945,7 @@ export interface IGitOperations {
 	cloneBranch?(options: GitCloneBranchOptions): Promise<string>;
 	pull(dir: string, token: string, committer?: GitCommitter): Promise<void>;
 	add(dir: string, paths: string | string[]): Promise<void>;
-	addAll(dir: string): Promise<void>;
+	addAll(dir: string, options?: GitAddAllOptions): Promise<void>;
 	commit(dir: string, message: string, committer?: GitCommitter): Promise<string | null>;
 	push(options: GitPushOptions): Promise<void>;
 	getCurrentBranch(dir: string): Promise<string | null>;
@@ -1251,6 +1256,18 @@ export interface IGitProviderPlugin extends IPlugin, IGitOperations {
 		requestOptions?: GitProviderRequestOptions
 	): Promise<boolean>;
 	getLatestCommit?(owner: string, repo: string, branch: string, token: string): Promise<GitCommit | null>;
+	/**
+	 * The 40-character commit sha a ref names — a tag (annotated tags peeled to their
+	 * commit), a branch or a sha. The App Blueprint apply reads a release AT the commit
+	 * its `v<version>` tag points to and records that sha (APW-03 `catalog.md` §1.3:
+	 * "The platform applies the sha, never a branch"); `getLatestCommit` cannot answer
+	 * it because it resolves branches only.
+	 *
+	 * `null` when the provider does not know the ref. A broken read throws. OPTIONAL:
+	 * without it a tag cannot be pinned, and the caller falls back to a branch head it
+	 * reads with `getLatestCommit`.
+	 */
+	getCommitShaForRef?(owner: string, repo: string, ref: string, token: string): Promise<string | null>;
 
 	// Content access (for analyzing repositories)
 	getFileContent?(

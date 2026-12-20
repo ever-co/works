@@ -36,6 +36,7 @@ import type {
 	GitCloneOptions,
 	GitCloneBranchOptions,
 	GitPushOptions,
+	GitAddAllOptions,
 	GitCommitter,
 	GitFileChange,
 	GitLocalCommit,
@@ -521,6 +522,11 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.getLatestCommit(owner, repo, branch, token, settings.apiBaseUrl);
 	}
 
+	async getCommitShaForRef(owner: string, repo: string, ref: string, token: string): Promise<string | null> {
+		const settings = await this.getSettings();
+		return this.apiService.getCommitShaForRef(owner, repo, ref, token, settings.apiBaseUrl);
+	}
+
 	// IGitProviderPlugin - Pull Request operations
 
 	async createPullRequest(options: CreatePROptions, token: string): Promise<GitPullRequest> {
@@ -712,9 +718,9 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.add(dir, paths);
 	}
 
-	async addAll(dir: string): Promise<void> {
+	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
 		this.ensureGitOps();
-		return this.gitOps!.addAll(dir);
+		return options ? this.gitOps!.addAll(dir, options) : this.gitOps!.addAll(dir);
 	}
 
 	async commit(dir: string, message: string, committer?: GitCommitter): Promise<string | null> {

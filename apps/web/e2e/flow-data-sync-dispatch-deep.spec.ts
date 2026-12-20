@@ -19,16 +19,20 @@ import { API_BASE, authedHeaders, createWorkViaAPI, registerUserViaAPI } from '.
  *         | { status:'skipped',  reason }                       // dispatcher: skipped    += 1
  *         | { status:'failed',   errorClass, errorTail }        // dispatcher: failed     += 1
  *
- *   The dispatcher accounting (data-sync-dispatcher.service.ts `runOne`) is a pure
- *   FOLD of per-Work outcomes:
+ *   Until Gauzy Ever Works #560 the tick awaited every sync and its summary was a
+ *   pure FOLD of the per-Work outcomes:
  *     dueCount   = webhookDue.length + pollerDue.length
  *     dispatched = count(outcome.status === 'success')
  *     skipped    = count(outcome.status === 'skipped')   // incl. gate-1 retry-backoff
- *     failed     = count(outcome.status === 'failed')     // incl. thrown errors caught in runOne
- *   and ALWAYS conserves:  dispatched + skipped + failed === dueCount.
+ *     failed     = count(outcome.status === 'failed')     // incl. thrown errors
+ *   conserving  dispatched + skipped + failed === dueCount.
+ *   Since #560 the tick answers once the due Works are queued (its `dispatched`
+ *   counts the Works queued, `skipped` those already queued on that pod) and a
+ *   runner on the API pod syncs them after the response; the per-Work outcomes
+ *   folded here are the ones that runner gets and logs.
  *
- *   These flows reconstruct that exact fold by driving the per-Work surface the
- *   dispatcher shares, asserting the TICK CONTRACT without an HTTP tick route.
+ *   These flows reconstruct that fold by driving the per-Work surface the
+ *   dispatcher shares, asserting the per-Work contract without an HTTP tick route.
  *
  * REAL GATE / SHAPE CONTRACT (read from data-sync.service.ts + data-sync.controller.ts,
  * RE-PROBED LIVE @ 127.0.0.1:3100 on 2026-06-01):
@@ -135,7 +139,11 @@ interface ActivityRow {
     [key: string]: unknown;
 }
 
-/** The dispatcher's accounting fold — exactly what dispatchDue() returns (minus entries). */
+/**
+ * The per-Work accounting fold: what dispatchDue() returned before Gauzy #560 (minus entries).
+ * Since #560 the tick returns claim-time counts; these outcomes come from `POST /api/works/:id/sync`,
+ * which calls the same `runDataSync` as the runner, and from its activity-log rows.
+ */
 interface DispatchSummary {
     due: number;
     dispatched: number;

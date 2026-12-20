@@ -9,6 +9,7 @@ import * as nodeHttp from 'isomorphic-git/http/node';
 import type {
 	IGitOperations,
 	GitAuth,
+	GitAddAllOptions,
 	GitCommitter,
 	GitCloneOptions,
 	GitCloneBranchOptions,
@@ -37,6 +38,13 @@ import { countCommitRange } from './commit-range.js';
  * realistic ceiling removes the trap. Keep this FINITE - 0 would let a genuinely dead socket hang.
  */
 const GIT_HTTP_TIMEOUT_MS = Number(process.env.GIT_HTTP_TIMEOUT_MS ?? 300_000);
+
+/**
+ * Most paths one `git.add` call in {@link GitOperations.addAll} stages. isomorphic-git reads every
+ * path of one call at once, so this bounds the files open at the same time on a sync that adds a
+ * whole checkout, while a usual sync (a few hundred changed pages) still costs one index write.
+ */
+export const ADD_ALL_BATCH_SIZE = 500;
 
 const gitHttpAgent = new HttpAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
 const gitHttpsAgent = new HttpsAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
@@ -459,15 +467,36 @@ export class GitOperations implements IGitOperations {
 		});
 	}
 
-	async addAll(dir: string): Promise<void> {
-		const statusMatrix = await git.statusMatrix({ fs, dir });
+	/**
+	 * Stage every change in the working tree: deleted files are removed from the index, new and
+	 * modified files are added. After a full checkout replacement, files can have new bytes
+	 * but identical size and timestamps. With rereadTrackedFiles, stage every present path
+	 * from the same scan, keeping ignore rules and the batch limit.
+	 *
+	 * Each isomorphic-git index call reads, parses and rewrites the whole `.git/index`, which on a
+	 * large checkout blocks the event loop for hundreds of milliseconds. So the changed files are
+	 * staged with one `git.add` per {@link ADD_ALL_BATCH_SIZE} paths rather than one per file, and
+	 * every call shares one cache, which keeps the index `statusMatrix` parsed instead of reading
+	 * it again.
+	 */
+	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
+		const cache = {};
+		const statusMatrix = await git.statusMatrix({ fs, dir, cache });
+		const changed: string[] = [];
 
 		for (const [filepath, headStatus, workdirStatus, stageStatus] of statusMatrix) {
 			if (headStatus === 1 && workdirStatus === 0) {
-				await git.remove({ fs, dir, filepath });
-			} else if (workdirStatus !== 0 && (headStatus !== workdirStatus || stageStatus !== workdirStatus)) {
-				await git.add({ fs, dir, filepath });
+				await git.remove({ fs, dir, filepath, cache });
+			} else if (
+				workdirStatus !== 0 &&
+				(options?.rereadTrackedFiles || headStatus !== workdirStatus || stageStatus !== workdirStatus)
+			) {
+				changed.push(filepath);
 			}
+		}
+
+		for (let start = 0; start < changed.length; start += ADD_ALL_BATCH_SIZE) {
+			await git.add({ fs, dir, filepath: changed.slice(start, start + ADD_ALL_BATCH_SIZE), cache });
 		}
 	}
 
@@ -834,9 +863,11 @@ export class GitOperations implements IGitOperations {
 
 		// Security: slugify the attacker-controlled repo/branch before using them in a
 		// filesystem path. Without this, a branch name containing `../` sequences would
-		// escape baseDir via path.join normalization (path traversal). The numeric
-		// Date.now() suffix preserves directory uniqueness for legitimate inputs.
-		const uniqueName = `${slugifyText(`${repo}-${branch}`)}-${Date.now()}`;
+		// escape baseDir via path.join normalization (path traversal). The suffix makes the
+		// directory this call's own: the time alone is the same for two calls in one millisecond,
+		// which then shared a directory, and the caller points its `origin` elsewhere to push.
+		const unique = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}`;
+		const uniqueName = `${slugifyText(`${repo}-${branch}`)}-${unique}`;
 		const dir = path.join(this.baseDir, uniqueName);
 
 		await fs.promises.rm(dir, { recursive: true, force: true }).catch(() => {});
