@@ -279,7 +279,7 @@ An automated workflow that processes work data through a series of sequential st
 
 ### Agent
 
-An AI-powered component that performs intelligent tasks within a pipeline — generating item descriptions, extracting structured data from websites, classifying items into categories, and judging content quality. (Distinct from the named, persistent [Agent (AI Employee)](#agent-ai-employee) above.) Two runtimes are in play: AI-provider plugins run their chat and embedding calls through `AiOperations` in `@ever-works/plugin`, a LangChain-based wrapper shared by every provider, while the `agent-pipeline` plugin is built on the AI SDK (`ai` v6). Eleven AI-provider plugins ship — `openai`, `anthropic`, `google`, `grok`, `groq`, `mistral`, `ollama`, `lm-studio`, `vllm`, and the two gateways `openrouter` and `vercel-ai-gateway` — and you can bring your own key for any of them.
+An AI-powered component that performs intelligent tasks within a pipeline — generating item descriptions, extracting structured data from websites, classifying items into categories, and judging content quality. (Distinct from the named, persistent [Agent (AI Employee)](#agent-ai-employee) above.) Two runtimes are in play: AI-provider plugins run their chat and embedding calls through `AiOperations` in `@ever-works/plugin`, a LangChain-based wrapper shared by every provider, while the `agent-pipeline` plugin is built on the AI SDK (`ai` v6). Thirteen AI-provider plugins ship. Eleven take your own key: `openai`, `anthropic`, `google`, `grok`, `groq`, `mistral`, `ollama`, `lm-studio`, `vllm`, and the two gateways `openrouter` and `vercel-ai-gateway`. `ever-ai` is answered by Ever Platform, and `fleet-local-ai` runs on the model servers of your own Fleet nodes.
 
 ### Plugin
 
