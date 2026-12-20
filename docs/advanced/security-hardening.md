@@ -207,7 +207,7 @@ private sanitizeBody(body: any): any {
 [x] Rate limiting configured (see rate-limiting.md)
 [x] Body size limits applied (10MB)
 [x] Helmet enabled with strict CSP
-[x] bcrypt cost >= 12 (the default, BCRYPT_COST)
+[x] bcrypt cost 12 by default (BCRYPT_COST; never below 10)
 [x] PLUGIN_SECRET_ENCRYPTION_KEY and PLATFORM_ENCRYPTION_KEY set
 [x] Sensitive fields stripped from error reports
 ```
