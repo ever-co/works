@@ -43,7 +43,7 @@ Four application containers, two backing services. Postgres holds every Work, Ag
 
 :::caution Nothing terminates TLS for you
 
-Only the **docs** image runs a web server of its own — it is `nginx:1.27-alpine` serving the built Docusaurus site (`.deploy/docker/docs/Dockerfile`). The web, API and MCP containers publish their ports directly, with no proxy in front. Put your own TLS terminator (Traefik, nginx, Caddy, a cloud load balancer) ahead of ports 3000 and 3100 before you expose the host.
+Only the **docs** image runs a web server of its own — it is `nginx:1.31-alpine` serving the built Docusaurus site (`.deploy/docker/docs/Dockerfile`). The web, API and MCP containers publish their ports directly, with no proxy in front. Put your own TLS terminator (Traefik, nginx, Caddy, a cloud load balancer) ahead of ports 3000 and 3100 before you expose the host.
 
 :::
 
@@ -86,13 +86,13 @@ Two more values matter as soon as `NODE_ENV=production` applies, which it always
 
 ## The five Compose files
 
-| File                         | Brings up                                                                       | Store                       | Use it when                                                               |
-| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------- |
-| `docker-compose.demo.yml`    | api, web, docs (+ mcp behind a profile)                                         | SQLite in volume `api_data` | You are evaluating and want one command, no infrastructure.               |
-| `docker-compose.infra.yml`   | `ever-works-db` (postgres:17-alpine), `ever-works-redis` (redis:7-alpine)       | Named volumes               | You run the apps natively with `pnpm dev` but want real backing services. |
-| `docker-compose.yml`         | The full platform from published images, **plus the infra file via `include:`** | Postgres + Redis            | This is the self-host default.                                            |
-| `docker-compose.build.yml`   | The same services, built from `.deploy/docker/*/Dockerfile`                     | Postgres + Redis            | You are changing the code, or you want an air-gapped build.               |
-| `docker-compose.trigger.yml` | Trigger.dev **webapp only**, behind the `trigger` profile                       | Its own Postgres + Redis    | You want the Trigger.dev UI locally. Read the warning below first.        |
+| File                         | Brings up                                                                       | Store                       | Use it when                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
+| `docker-compose.demo.yml`    | api, web, docs (+ mcp behind a profile)                                         | SQLite in volume `api_data` | You are evaluating and want one command, no infrastructure.                    |
+| `docker-compose.infra.yml`   | `ever-works-db` (postgres:17-alpine), `ever-works-redis` (redis:7-alpine)       | Named volumes               | You run the apps natively with `pnpm dev:apps` but want real backing services. |
+| `docker-compose.yml`         | The full platform from published images, **plus the infra file via `include:`** | Postgres + Redis            | This is the self-host default.                                                 |
+| `docker-compose.build.yml`   | The same services, built from `.deploy/docker/*/Dockerfile`                     | Postgres + Redis            | You are changing the code, or you want an air-gapped build.                    |
+| `docker-compose.trigger.yml` | Trigger.dev **webapp only**, behind the `trigger` profile                       | Its own Postgres + Redis    | You want the Trigger.dev UI locally. Read the warning below first.             |
 
 `docker-compose.yml` and `docker-compose.build.yml` both start with `include: ./docker-compose.infra.yml`, so Postgres and Redis come up automatically with either — you never pass `-f docker-compose.infra.yml` alongside them.
 
@@ -499,7 +499,7 @@ Worth remembering: the platform database is not the only copy of your work. Each
 - [Kubernetes Deployment](../devops/kubernetes.md) — HPA shapes, secret patterns, probe tuning and multi-replica caveats
 - [DigitalOcean Deployment](../devops/digital-ocean.md) · [CI/CD Pipelines](../devops/ci-cd.md) · [Security](../devops/security.md)
 - [Environment Variables Reference](../environment-variables.md) — every variable, typed, with defaults
-- [Installation & Prerequisites](../installation.md) — running the apps natively with `pnpm dev` instead
+- [Installation & Prerequisites](../installation.md) — running the apps natively with `pnpm dev:apps` instead
 - [Job Runtimes](../features/job-runtimes.md) · [Storage Backends](../features/storage-backends.md) · [Secret Stores](../features/secret-stores.md)
 - [Plugins](../features/plugins.md) · [MCP Server](../features/mcp-server.md) · [Knowledge Base & Memory](../features/knowledge-base.md)
 - [Data Management](../features/data-management.md) · [Disaster Recovery](../devops/disaster-recovery.md)
