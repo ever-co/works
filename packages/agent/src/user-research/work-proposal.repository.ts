@@ -44,6 +44,8 @@ export interface CreateWorkProposalInput {
     recommendedPlugins: WorkProposalRecommendedPlugin[];
     generatedPrompt: string;
     reasoning: string;
+    /** The Work type the AI suggests ({@link WorkProposal.suggestedKind}). */
+    suggestedKind?: string | null;
     source: WorkProposalSource;
     generationRunId?: string;
     /**

@@ -506,6 +506,7 @@ export class WorkProposalService {
             ).filter((rp) => pluginSet.has(rp.pluginId)),
             generatedPrompt: p.generatedPrompt,
             reasoning: p.reasoning,
+            suggestedKind: p.suggestedKind,
             source: opts.source,
             generationRunId: opts.generationRunId,
             // Phase 1 PR C — Mission tick worker passes missionId so

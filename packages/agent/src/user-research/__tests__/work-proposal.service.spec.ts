@@ -2,7 +2,12 @@ import { Logger } from '@nestjs/common';
 import { WorkProposalSource } from '../../entities/work-proposal.entity';
 import { WorkProposalService } from '../work-proposal.service';
 
-function makeDraft(title: string, slugSuggestion: string) {
+function makeDraft(
+    title: string,
+    slugSuggestion: string,
+): { suggestedKind?: string } & {
+    [key: string]: unknown;
+} {
     return {
         title,
         description: `A curated directory of ${title.toLowerCase()} for teams choosing what to use.`,
@@ -183,6 +188,35 @@ describe('WorkProposalService proposal limits and dedupe', () => {
 
         expect(repo.bulkInsert).toHaveBeenCalledWith([
             expect.objectContaining({ title: 'AI Agent Frameworks' }),
+        ]);
+    });
+});
+
+describe('WorkProposalService suggested Work type', () => {
+    it('saves the type the provider answered, and null when it named none we can build', async () => {
+        const { service, repo } = makeService({
+            drafts: [
+                {
+                    ...makeDraft('AI Agent Frameworks', 'ai-agent-frameworks'),
+                    suggestedKind: 'blog',
+                },
+                {
+                    ...makeDraft('Garden Tool Reviews', 'garden-tool-reviews'),
+                    suggestedKind: 'repo',
+                },
+                makeDraft('Developer Documentation Platforms', 'developer-documentation-platforms'),
+            ],
+        });
+
+        await service.generate('u1', { source: WorkProposalSource.USER_REFRESH });
+
+        expect(repo.bulkInsert).toHaveBeenCalledWith([
+            expect.objectContaining({ title: 'AI Agent Frameworks', suggestedKind: 'blog' }),
+            expect.objectContaining({ title: 'Garden Tool Reviews', suggestedKind: null }),
+            expect.objectContaining({
+                title: 'Developer Documentation Platforms',
+                suggestedKind: null,
+            }),
         ]);
     });
 });
