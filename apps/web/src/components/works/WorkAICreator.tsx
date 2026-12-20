@@ -125,6 +125,13 @@ export function WorkAICreator({
     const openingPrompt =
         proposal?.generatedPrompt || proposal?.description || initialPrompt || handedOverPrompt;
     const prompt = typedPrompt ?? openingPrompt;
+    const promptRef = useRef<HTMLTextAreaElement>(null);
+    // The dashboard keeps its scroll position when the address has a fragment.
+    useEffect(() => {
+        if (handedOverPrompt) {
+            promptRef.current?.scrollIntoView?.({ block: 'center' });
+        }
+    }, [handedOverPrompt]);
     const [workName, setWorkName] = useState(proposal?.title ?? '');
     // Slug is auto-generated from the name (mirrors WorkManualForm's
     // generateSlug) but stays user-editable so the combined Create
@@ -451,6 +458,7 @@ export function WorkAICreator({
 
                     {/* AI Prompt */}
                     <Textarea
+                        ref={promptRef}
                         label={`${t('promptLabel')} *`}
                         name="prompt"
                         // The server action's limit (AI_WORK_PROMPT_MAX_LENGTH).

@@ -46,11 +46,14 @@ vi.mock('./detail/shared', () => ({ CollapsibleSection: () => null }));
 import { WorkAICreator } from './WorkAICreator';
 import { newWorkHrefWithPrompt } from '@/lib/works/new-work-prompt.shared';
 
+const scrollIntoView = vi.fn();
 const promptField = () => document.querySelector('[name="prompt"]') as HTMLTextAreaElement;
 
 describe('WorkAICreator: a prompt handed over by another page', () => {
     beforeEach(() => {
         checkWorkSlug.mockResolvedValue({ available: true, slug: 'x' });
+        scrollIntoView.mockClear();
+        Element.prototype.scrollIntoView = scrollIntoView;
         window.history.replaceState({}, '', newWorkHrefWithPrompt('List vegan restaurants'));
     });
 
@@ -64,6 +67,18 @@ describe('WorkAICreator: a prompt handed over by another page', () => {
 
         fireEvent.change(promptField(), { target: { value: '' } });
         expect(promptField().value).toBe('');
+    });
+
+    it('is brought into view', () => {
+        render(<WorkAICreator websiteTemplates={[]} />);
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView.mock.contexts[0]).toBe(promptField());
+    });
+
+    it('leaves the page where it is when no prompt was handed over', () => {
+        window.history.replaceState({}, '', '/works/new?mode=ai');
+        render(<WorkAICreator websiteTemplates={[]} />);
+        expect(scrollIntoView).not.toHaveBeenCalled();
     });
 
     it('gives way to the prompt the page itself was opened with', () => {
