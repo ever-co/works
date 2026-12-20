@@ -4,7 +4,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 const push = vi.fn();
 const router = { push, back: vi.fn(), refresh: vi.fn(), replace: vi.fn() };
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => router }));
+vi.mock('@/i18n/navigation', () => ({
+    useRouter: () => router,
+    Link: ({ children }: { children?: React.ReactNode }) => <a>{children}</a>,
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 const generateItems = vi.fn();
@@ -54,7 +57,9 @@ const GENERATED = {
     metadata: { initial_prompt: FIRST_PROMPT, last_request_data: { prompt: FIRST_PROMPT } },
 } as never;
 
-function renderForm(config: never | undefined = GENERATED) {
+const NEVER_GENERATED = {} as never;
+
+function renderForm(config: never = GENERATED) {
     render(<GeneratorForm workId="work-1" work={WORK} config={config} websiteTemplates={[]} />);
 }
 
@@ -137,7 +142,7 @@ describe('GeneratorForm: a prompt about another topic', () => {
     });
 
     it('checks nothing on the first generation', async () => {
-        renderForm(undefined);
+        renderForm(NEVER_GENERATED);
         submitWith(OTHER_PROMPT);
 
         await waitFor(() => expect(generateItems).toHaveBeenCalledTimes(1));
