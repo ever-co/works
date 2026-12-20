@@ -163,7 +163,7 @@ Two details worth knowing:
 - **Pass the origin only.** `https://api.ever.works`, not `https://api.ever.works/api` — the HTTP client appends `/api` itself, and doubling it produces 404s.
 - **Tokens are never sent in cleartext off-box.** Login, `work register` and the shared HTTP client all refuse to attach the bearer token when the URL is `http:` and the host is not loopback. Use an `https://` URL for anything remote.
 
-Credentials live in `~/.ever-works/.credentials.json`, written with mode `0600` inside a `0700` directory. They are validated on every load — a malformed or expired JWT is removed and you are asked to log in again. Requests time out after 30 seconds, and any `401` prints `Authentication failed. Please login again with "ever-works auth login".` before exiting `1`.
+Credentials live in `~/.ever-works/.credentials.json`, written with mode `0600` inside a `0700` directory. They are validated on every load — an empty file, or a JWT whose time is over, is removed and you are asked to log in again. Requests time out after 30 seconds, and any `401` prints `Authentication failed. Please login again with "ever-works auth login".` before exiting `1`.
 
 The `WEB_URL` compiled into the build decides which web app the OAuth page opens against (repo default `http://localhost:3000`); there is no flag for it.
 
