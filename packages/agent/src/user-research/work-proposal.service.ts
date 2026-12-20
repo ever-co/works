@@ -10,7 +10,9 @@ import { AiFacadeService } from '../facades/ai.facade';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { UserRepository } from '../database/repositories/user.repository';
+import { WorkMemberRepository } from '../database/repositories/work-member.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
+import { WorkMemberRole } from '../entities/types';
 import { PluginRegistryService } from '../plugins/services/plugin-registry.service';
 import {
     WorkProposalRepository,
@@ -228,6 +230,9 @@ export class WorkProposalService {
         // `@Optional()` like the params above; without them `createExternal` refuses.
         @Optional() private readonly domainEvents?: DomainEventPublisher,
         @Optional() private readonly recordVisibility?: RecordVisibilityService,
+        // Who may edit the Work an Idea is aimed at (`canEditTarget`). TRAILING +
+        // `@Optional()`: without it only the owner of a Work can accept an Idea into it.
+        @Optional() private readonly workMembers?: WorkMemberRepository,
     ) {}
 
     /**
@@ -685,8 +690,12 @@ export class WorkProposalService {
         // Return false (→ controller 404, existence-leak-safe) on mismatch.
         // The internal Goal-completion caller always passes the freshly-built
         // Work owned by this user, so the legitimate path is unaffected.
+        // One exception: the Work this Idea was aimed at. The person may be an
+        // editor of it without owning it, and improving it is what they asked for.
         const work = await this.works.findById(workId);
-        if (!work || work.userId !== userId) return false;
+        if (!work) return false;
+        const isOwner = work.userId === userId;
+        if (!isOwner && !(await this.canEditTarget(proposal, workId, userId))) return false;
         // The status transition stays governed by `fromStatuses` exactly as
         // before — a BUILDING Idea must not be yanked to ACCEPTED behind the
         // build that is still running.
@@ -722,6 +731,16 @@ export class WorkProposalService {
             workId,
         });
         return true;
+    }
+
+    private async canEditTarget(
+        proposal: WorkProposal,
+        workId: string,
+        userId: string,
+    ): Promise<boolean> {
+        if (proposal.targetWorkId !== workId) return false;
+        if (!this.workMembers) return false;
+        return this.workMembers.hasRole(workId, userId, WorkMemberRole.EDITOR);
     }
 
     /**
