@@ -48,7 +48,7 @@ Welcome to the Ever Works support center. We're here to help you get the most ou
 ### Self-Hosted Options
 
 - **[GitHub Repository](https://github.com/ever-co/works)** - Clone and self-host your instance
-- **[Docker Deployment](https://github.com/ever-co/works#docker)** - Container-based installation
+- **[Docker Deployment](https://github.com/ever-co/works#with-docker-compose)** - Container-based installation
 
 ## Troubleshooting
 
