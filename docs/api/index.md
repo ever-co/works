@@ -150,7 +150,7 @@ All tiers apply simultaneously. If any tier's limit is exceeded, the API returns
 | **Health**                 | `/api`                       | Health check                                       | `GET /api` returns API status                                                           |
 | **Auth**                   | `/api/auth`                  | Registration, login, email verification            | [Authentication](/api/authentication)                                                   |
 | **API Keys**               | `/api/auth/api-keys`         | Create, list, and revoke `ew_live_` API keys       | [API Keys](/features/api-keys)                                                          |
-| **OAuth**                  | `/api/oauth`                 | OAuth flows (GitHub, Google), plugin connections   | [Authentication](/api/authentication), [Other Modules](/api/other-modules#plugin-oauth) |
+| **OAuth**                  | `/api/oauth`                 | Sign-in with four providers, plugin connections    | [Authentication](/api/authentication), [Other Modules](/api/other-modules#plugin-oauth) |
 | **Works**                  | `/api/works`                 | Work CRUD, items, categories, generation, import   | [Works](/api/works)                                                                     |
 | **Deploy**                 | `/api/deploy`                | Provider-agnostic deployment                       | [Deployment](/api/deployment)                                                           |
 | **AI Conversation**        | `/api/ai-conversations`      | Streaming AI chat                                  | [AI Conversation](/api/ai-conversation)                                                 |
@@ -282,7 +282,7 @@ Common status codes:
 
 ## Related
 
-- [Authentication](/api/authentication) — registration, login, refresh, and OAuth
+- [Authentication](/api/authentication) — registration, login, sessions, and OAuth
 - [API Keys](/features/api-keys) — the full lifecycle reference for `ew_live_` keys
 - [AI Conversation API](/api/ai-conversation) — the platform-native streaming chat endpoint
 - [Error Handling](/api/error-handling) — the shared exception envelope and status mapping
