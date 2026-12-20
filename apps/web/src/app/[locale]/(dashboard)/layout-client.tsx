@@ -62,6 +62,7 @@ import { ChatRetentionContext, type ChatRetention } from '@/lib/ai/chat-disclosu
 import { DemoStrip, type DemoStripProps } from '@/components/demo/DemoStrip';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { AnonymousAccountContext } from '@/lib/anonymous/anonymous-account-context';
+import { AccountRequiredToaster } from '@/components/anonymous/AccountRequiredToaster';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import { JobRuntimeDegradedBanner } from '@/components/dashboard/JobRuntimeDegradedBanner';
 import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotice';
@@ -720,7 +721,12 @@ export function DashboardLayoutClient({
                                             <DemoStrip {...demoStrip} />
                                         </>
                                     )}
-                                    {saveAccountStrip && <SaveAccountStrip {...saveAccountStrip} />}
+                                    {saveAccountStrip && (
+                                        <>
+                                            <AccountRequiredToaster />
+                                            <SaveAccountStrip {...saveAccountStrip} />
+                                        </>
+                                    )}
                                     <DashboardHeader
                                         user={user}
                                         onMenuClick={() => setSidebarOpen(!sidebarOpen)}
