@@ -452,7 +452,7 @@ Before running that against a stack holding real data, understand how the schema
 | TypeORM `synchronize` from entities | `DATABASE_AUTOMIGRATE` | `true`          | `false`            |
 | TypeORM migrations at API startup   | `RUN_MIGRATIONS`       | `false`         | `true`             |
 
-The committed migrations are **changes on top of an existing schema**. Run alone against an empty database, they stop the API with `Table "activity_log" does not exist`. When `DATABASE_AUTOMIGRATE` is on, the API runs no migration at all, whatever `RUN_MIGRATIONS` says.
+The committed migrations are **changes on top of an existing schema**. Run alone against an empty database, they stop the API with `Table "activity_log" does not exist`. When `DATABASE_AUTOMIGRATE` is on, the API runs none of the schema migrations, whatever `RUN_MIGRATIONS` says.
 
 So a new database starts with `DATABASE_AUTOMIGRATE=true`, the Compose default, and keeps it. Switching it to the migrations later does not work: none of them is recorded as applied, and the first ones stop the API on tables that already exist. With it on, every start brings the tables in line with the new version, and a column the new version no longer has is dropped with its data. Back up before every upgrade.
 
