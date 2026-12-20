@@ -113,7 +113,7 @@ export class SourceValidationStep extends BasePipelineStep {
 		if (removedEveryItem) {
 			this.addWarning(
 				context,
-				`Source validation removed all ${finalItems.length} items: no reachable source page was found for any of them.`
+				`Source validation removed all ${finalItems.length} items: no valid source page was found for any of them.`
 			);
 		}
 

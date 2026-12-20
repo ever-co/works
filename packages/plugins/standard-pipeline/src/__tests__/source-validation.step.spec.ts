@@ -147,7 +147,7 @@ describe('SourceValidationStep', () => {
 
 			expect(result.finalItems).toEqual([]);
 			expect(result.warnings).toContain(
-				'Source validation removed all 2 items: no reachable source page was found for any of them.'
+				'Source validation removed all 2 items: no valid source page was found for any of them.'
 			);
 		});
 
