@@ -150,6 +150,9 @@ describe('WorkProposalsController — fleet-run token Organization pin', () => {
         await expect(
             controller.recordBuildChoices(auth, 'b', { kind: 'blog' }, runReq('org-a')),
         ).rejects.toBeInstanceOf(NotFoundException);
+        await expect(
+            controller.recordBuildChoices(auth, 'b', {}, runReq('org-a')),
+        ).rejects.toBeInstanceOf(NotFoundException);
         expect(service.buildOptions).not.toHaveBeenCalled();
         expect(service.recordBuildChoices).not.toHaveBeenCalled();
     });
