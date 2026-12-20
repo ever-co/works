@@ -71,15 +71,15 @@ Route handlers that redirect to an absolute URL, such as the GitHub App setup an
 
 ## Authentication -- Sessions
 
-| Variable                     | Description                                                                  | Type      | Default                                              | Required |
-| ---------------------------- | ---------------------------------------------------------------------------- | --------- | ---------------------------------------------------- | -------- |
-| `AUTH_SECRET`                | Auth secret of the API; it stops at start without it. At least 32 characters | `string`  | --                                                   | **Yes**  |
-| `AUTH_URL`                   | Public address of the API's auth routes                                      | `string`  | `http://localhost:${PORT}/api/internal/auth-runtime` | No       |
-| `REQUIRE_EMAIL_VERIFICATION` | `false` lets people sign in before they confirm their address                | `boolean` | `true`                                               | No       |
-| `MAGIC_LINK_ENABLED`         | `true` offers sign-in by email link                                          | `boolean` | `false`                                              | No       |
-| `BCRYPT_COST`                | Cost of password hashing; values below 10 are refused                        | `number`  | `12`                                                 | No       |
-| `LOGIN_LOCKOUT_THRESHOLD`    | Wrong passwords in a row before the account is locked                        | `number`  | `5`                                                  | No       |
-| `LOGIN_LOCKOUT_DURATION_MS`  | How long the lock lasts                                                      | `number`  | `900000` (15 minutes)                                | No       |
+| Variable                     | Description                                                                                          | Type      | Default               | Required |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- | --------- | --------------------- | -------- |
+| `AUTH_SECRET`                | Auth secret of the API; it stops at start without it. At least 32 characters                         | `string`  | --                    | **Yes**  |
+| `AUTH_URL`                   | Public address of the API's auth routes. Unset: `http://localhost:${PORT}/api/internal/auth-runtime` | `string`  | local API             | No       |
+| `REQUIRE_EMAIL_VERIFICATION` | `false` lets people sign in before they confirm their address                                        | `boolean` | `true`                | No       |
+| `MAGIC_LINK_ENABLED`         | `true` offers sign-in by email link                                                                  | `boolean` | `false`               | No       |
+| `BCRYPT_COST`                | Cost of password hashing; values below 10 are refused                                                | `number`  | `12`                  | No       |
+| `LOGIN_LOCKOUT_THRESHOLD`    | Wrong passwords in a row before the account is locked                                                | `number`  | `5`                   | No       |
+| `LOGIN_LOCKOUT_DURATION_MS`  | How long the lock lasts                                                                              | `number`  | `900000` (15 minutes) | No       |
 
 A session lasts 7 days; this is not a setting. `JWT_SECRET` and the other `JWT_*` variables of earlier versions are no longer read. See [Authentication](./api/authentication.md).
 
