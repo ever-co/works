@@ -27,7 +27,9 @@ export class AuthSessionGuard {
 	async canActivate(context: ExecutionContext): Promise<boolean> {
 		// 1. Routes marked @Public() pass
 		// 2. A machine credential (ew_live_, ew_run_, ew_int_) is checked against its own store
-		// 3. Anything else is a session: bearer token or session cookie, looked up in the database
+		// 3. A relay token (ew_rly_) is checked by its signature
+		// 4. On @DelegatedRead / @DelegatedWrite routes, an Ever ID access token is verified
+		// 5. Anything else is a session: bearer token or session cookie, looked up in the database
 	}
 }
 ```

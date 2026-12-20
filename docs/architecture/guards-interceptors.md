@@ -59,11 +59,13 @@ sequenceDiagram
 
 ### AuthSessionGuard
 
-The primary guard applied globally. It checks three things in order:
+The primary guard applied globally. It checks these in order:
 
 1. Is the route marked `@Public()`? If so, allow.
 2. Does the request carry a machine credential, such as an API key (`ew_live_` prefix)? If so, validate it. A wrong key answers `401` and never falls back to a cookie.
-3. Otherwise look up the session, from the bearer token or a session cookie.
+3. Is the bearer a relay token (`ew_rly_` prefix)? If so, check its signature.
+4. On a route marked `@DelegatedRead` or `@DelegatedWrite`, is the bearer an Ever ID access token? If so, verify it.
+5. Otherwise look up the session, from the bearer token or a session cookie.
 
 ```typescript
 @Injectable()
@@ -71,7 +73,9 @@ export class AuthSessionGuard {
 	async canActivate(context: ExecutionContext): Promise<boolean> {
 		// 1. Routes marked @Public() pass
 		// 2. A machine credential (ew_live_, ew_run_, ew_int_) is checked against its own store
-		// 3. Anything else is a session: bearer token or session cookie, looked up in the database
+		// 3. A relay token (ew_rly_) is checked by its signature
+		// 4. On @DelegatedRead / @DelegatedWrite routes, an Ever ID access token is verified
+		// 5. Anything else is a session: bearer token or session cookie, looked up in the database
 	}
 }
 ```

@@ -53,7 +53,7 @@ curl http://localhost:3100/api/works \
   -H "Authorization: Bearer ew_live_your_key_here"
 ```
 
-The API guard tries API key authentication first. If the value doesn't start with `ew_live_`, it is treated as a session token.
+The API guard tries API key authentication first. A value with none of the machine prefixes (`ew_live_`, `ew_run_`, `ew_int_`, `ew_rly_`) is treated as a session token.
 
 ## Limits
 
