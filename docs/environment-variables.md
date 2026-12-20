@@ -139,11 +139,11 @@ Each provider is offered on the sign-in page once both its client ID and its sec
 
 ### Database Type Selection
 
-| Variable               | Description                                                                                                  | Type                              | Default                   | Required           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------- | ------------------------- | ------------------ |
-| `DATABASE_TYPE`        | Database engine                                                                                              | `sqlite` \| `postgres` \| `mysql` | `better-sqlite3` (SQLite) | Yes                |
-| `DATABASE_AUTOMIGRATE` | Create and update the tables at start. An empty database needs `true`, and a database made this way keeps it | `boolean`                         | `false`                   | For a new database |
-| `RUN_MIGRATIONS`       | Run the pending migrations at start. Ignored while `DATABASE_AUTOMIGRATE` is on                              | `boolean`                         | `true` (`false` in tests) | No                 |
+| Variable               | Description                                                                                                  | Type                                                               | Default                   | Required           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------- | ------------------ |
+| `DATABASE_TYPE`        | Database engine                                                                                              | `better-sqlite3` \| `sqlite` \| `postgres` \| `mysql` \| `mariadb` | `better-sqlite3` (SQLite) | Yes                |
+| `DATABASE_AUTOMIGRATE` | Create and update the tables at start. An empty database needs `true`, and a database made this way keeps it | `boolean`                                                          | `false`                   | For a new database |
+| `RUN_MIGRATIONS`       | Run the pending migrations at start. Ignored while `DATABASE_AUTOMIGRATE` is on                              | `boolean`                                                          | `true` (`false` in tests) | No                 |
 
 ### SQLite Configuration
 
