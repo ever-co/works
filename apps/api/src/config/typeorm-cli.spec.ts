@@ -22,4 +22,8 @@ describe('the TypeORM command line (pnpm typeorm, migration:run, migration:gener
             expect(target).toMatch(/\.cjs$/);
         }
     });
+
+    it('accepts the JSON files the agent package imports', () => {
+        expect(typeormCliCompilerOptions().resolveJsonModule).toBe(true);
+    });
 });
