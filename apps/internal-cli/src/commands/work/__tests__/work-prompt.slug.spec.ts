@@ -12,11 +12,7 @@ import { WorkPromptService } from '../work-prompt.service';
  */
 describe('WorkPromptService.promptWorkCreation: the slug made from the name', () => {
     async function slugFor(name: string): Promise<string> {
-        const service = new WorkPromptService(
-            undefined as never,
-            undefined as never,
-            undefined as never,
-        );
+        const service = new WorkPromptService(undefined as never, undefined as never);
         const stub = service as unknown as {
             promptRequiredText: (message: string) => Promise<string>;
             promptConfirm: () => Promise<boolean>;
