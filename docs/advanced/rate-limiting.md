@@ -14,9 +14,15 @@ The Ever Works platform uses the NestJS Throttler module to protect API endpoint
 ```
                     Incoming Request
                           |
-                    +-----v------+
-                    | ThrottlerGuard |  (APP_GUARD - applied globally)
-                    +-----+------+
+                 +--------v---------+
+                 | AuthSessionGuard |  (APP_GUARD, runs first)
+                 +--------+---------+
+                          |
+                    scope guards
+                          |
+                  +-------v--------+
+                  | ThrottlerGuard |  (APP_GUARD, runs last)
+                  +-------+--------+
                           |
               +-----------+-----------+
               |           |           |
