@@ -13,27 +13,28 @@ This guide walks through setting up the Ever Works Platform for local developmen
 
 Before starting, ensure you have the following tools installed:
 
-| Tool                    | Minimum Version | Purpose                                    | Install                                                      |
-| ----------------------- | --------------- | ------------------------------------------ | ------------------------------------------------------------ |
-| **Node.js**             | 22.x            | JavaScript runtime                         | [nodejs.org](https://nodejs.org)                             |
-| **pnpm**                | 10.33.x         | Package manager (workspaces)               | `corepack enable && corepack prepare pnpm@latest --activate` |
-| **Git**                 | 2.x             | Version control, isomorphic-git operations | [git-scm.com](https://git-scm.com)                           |
-| **Docker** _(optional)_ | 24.x            | Container-based setup                      | [docker.com](https://www.docker.com)                         |
+| Tool                    | Minimum Version | Purpose                                    | Install                                           |
+| ----------------------- | --------------- | ------------------------------------------ | ------------------------------------------------- |
+| **Node.js**             | 26.x            | JavaScript runtime                         | [nodejs.org](https://nodejs.org)                  |
+| **pnpm**                | 10.33.x         | Package manager (workspaces)               | See [Enabling Corepack](#verifying-prerequisites) |
+| **Git**                 | 2.x             | Version control, isomorphic-git operations | [git-scm.com](https://git-scm.com)                |
+| **Docker** _(optional)_ | 24.x            | Container-based setup                      | [docker.com](https://www.docker.com)              |
 
-The root `package.json` declares `"engines": { "node": ">=22", "pnpm": ">=9.9.0" }` and pins the package manager with `"packageManager": "pnpm@10.33.3"`. Node 22 is also the base image used by every container (`node:22-alpine`), so building locally on 22 matches what CI and production run.
+The root `package.json` declares `"engines": { "node": ">=26", "pnpm": ">=9.9.0" }` and pins the package manager with `"packageManager": "pnpm@10.33.3"`. Node 26 is also the base of the application images (`node:26-alpine`), so building locally on 26 matches them.
 
 ### Verifying Prerequisites
 
 ```bash
-node --version    # Should print v22.x or higher
+node --version    # Should print v26.x or higher
 pnpm --version    # Should print 10.33.x (Corepack activates the pinned version)
 git --version     # Should print 2.x or higher
 ```
 
 :::tip Enabling Corepack
-Node.js ships with Corepack, which manages pnpm versions automatically. If `pnpm` is not found, run:
+Corepack manages pnpm versions automatically. Node.js no longer ships with it since version 25, so install it once:
 
 ```bash
+npm install -g corepack
 corepack enable
 corepack prepare pnpm@10.33.3 --activate
 ```
@@ -47,7 +48,7 @@ The exact pnpm version is pinned in the root `package.json` under `"packageManag
 
 ```bash
 git clone https://github.com/ever-co/works.git
-cd ever-works
+cd works
 ```
 
 ### 2. Install Dependencies
@@ -89,6 +90,12 @@ AUTH_SECRET=generate-a-strong-random-string-here
 DATABASE_TYPE=sqlite
 DATABASE_IN_MEMORY=true
 
+# Create the tables at startup - an empty database needs this, see Running Migrations
+DATABASE_AUTOMIGRATE=true
+
+# Only on your own computer - no e-mail is sent here, so nobody could confirm an address
+REQUIRE_EMAIL_VERIFICATION=false
+
 # Web URL - must match the web app
 WEB_URL=http://localhost:3000
 
@@ -106,6 +113,10 @@ ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001
 
 :::
 
+:::note Signing in without e-mail
+After sign-up a person is signed in, but signing in again with a password needs a confirmed e-mail address. With `MAILER_PROVIDER=none`, the value in the template, the confirmation e-mail is never sent. Set up `smtp` or `resend` when other people use the install, and keep `REQUIRE_EMAIL_VERIFICATION=false` for your own computer.
+:::
+
 ### Web Environment (apps/web/.env.local)
 
 ```bash
@@ -121,7 +132,7 @@ API_URL=http://localhost:3100
 # Web URL
 NEXT_PUBLIC_WEB_URL=http://localhost:3000
 
-# Cookie/session secret - generate a strong random string
+# Cookie/session secret - the same value as AUTH_SECRET in apps/api/.env, for both
 COOKIE_SECRET=your-secret-key-here
 AUTH_SECRET=your-secret-key-here
 ```
@@ -132,15 +143,16 @@ Never commit `.env` or `.env.local` files to version control. They contain secre
 
 ## Database Setup
 
-Ever Works supports three database backends. SQLite is the default and requires zero configuration for development.
+Ever Works supports three database backends. SQLite is the default for development. Whichever you choose, set `DATABASE_AUTOMIGRATE=true` for the first start on an empty database, as explained in [Running Migrations](#running-migrations).
 
 ### SQLite (Development -- Default)
 
-No additional setup required. By default the API starts with an in-memory SQLite database:
+Nothing to install. An in-memory database is empty again after every restart of the API:
 
 ```bash
 DATABASE_TYPE=sqlite
 DATABASE_IN_MEMORY=true
+DATABASE_AUTOMIGRATE=true
 ```
 
 For persistent local development data, use a file-based SQLite database:
@@ -149,6 +161,7 @@ For persistent local development data, use a file-based SQLite database:
 DATABASE_TYPE=sqlite
 DATABASE_IN_MEMORY=false
 DATABASE_PATH=./data/database.db
+DATABASE_AUTOMIGRATE=true
 ```
 
 ### PostgreSQL (Production Recommended)
@@ -182,7 +195,9 @@ DATABASE_NAME=ever_works
 
 ### Running Migrations
 
-The API applies pending migrations itself on startup. `packages/agent/src/database/database.config.ts` sets TypeORM's `migrationsRun` when three conditions hold: the process is the API app type, `RUN_MIGRATIONS` resolves true (default: true unless `NODE_ENV=test` or you set `RUN_MIGRATIONS=false`), and `DATABASE_AUTOMIGRATE` is off. `DATABASE_AUTOMIGRATE` (TypeORM `synchronize`) defaults to `false` everywhere except unit tests, so on a normal PostgreSQL setup migrations run on boot and you do not need to invoke anything by hand.
+The API applies pending migrations itself on startup. `packages/agent/src/database/database.config.ts` sets TypeORM's `migrationsRun` when three conditions hold: the process is the API app type, `RUN_MIGRATIONS` resolves true (default: true unless `NODE_ENV=test` or you set `RUN_MIGRATIONS=false`), and `DATABASE_AUTOMIGRATE` is off. `DATABASE_AUTOMIGRATE` (TypeORM `synchronize`) defaults to `false` everywhere except unit tests, so on a database that already has its tables, migrations run on boot and you do not need to invoke anything by hand.
+
+An **empty** database is different. The migrations change tables that exist, so on their own they stop the API with `Table "activity_log" does not exist`. Start it with `DATABASE_AUTOMIGRATE=true`, which creates the tables. `apps/api/.env.example` sets it for you. Never set it to `true` on a production database: it can drop columns.
 
 The commands below are for **authoring** a migration, or for applying one out-of-band when you have deliberately set `RUN_MIGRATIONS=false`:
 
@@ -213,10 +228,8 @@ If you prefer not to install Node.js locally -- or you want Postgres and Redis i
 ### The default stack
 
 ```bash
-# Optional - review and edit the committed template first
-cp .env.compose .env
-
-# Start the platform plus Postgres and Redis
+# First set AUTH_SECRET and PLATFORM_ENCRYPTION_KEY in .env.compose, see below.
+# Then start the platform plus Postgres and Redis
 docker compose up -d
 ```
 
@@ -253,7 +266,7 @@ Postgres answers on `localhost:5432` (database `ever_works`, user `postgres`, pa
 The committed `.env.compose` and `.env.demo.compose` are **templates with placeholder secrets**. Two details bite immediately:
 
 - **`AUTH_SECRET=secure-cookie-secret-here`** is 25 characters, and the API rejects anything under 32. Replace it with `openssl rand -base64 48` output before the first `up`.
-- **`PLATFORM_ENCRYPTION_KEY`** is absent from both templates, and the API image sets `ENV NODE_ENV=production`, which makes it mandatory. Generate one with `openssl rand -hex 32`.
+- **`PLATFORM_ENCRYPTION_KEY`** is empty in both templates, and the API image sets `ENV NODE_ENV=production`, which makes it mandatory. Generate one with `openssl rand -hex 32`.
 
 `.env.compose` also ships `RUN_MIGRATIONS=false` with `DATABASE_AUTOMIGRATE=true` on purpose: TypeORM's entity sync bootstraps the schema on a fresh container, and the existing migrations are deltas on top of that schema rather than a from-zero bootstrap. The file's own comments explain the trade-off; do not flip both knobs on at once.
 
