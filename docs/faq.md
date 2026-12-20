@@ -224,7 +224,7 @@ TypeScript, using the NestJS framework.
 
 ### Does the Platform support AI features?
 
-Yes — AI is the platform, not an add-on to it. Model access is delivered by **11 `ai-provider` plugins** (OpenAI, Anthropic, Google, Groq, Mistral, xAI, Ollama, LM Studio, vLLM, plus the OpenRouter and Vercel AI Gateway gateways), resolved at call time by the AI facade, so no model is hard-wired.
+Yes — AI is the platform, not an add-on to it. Model access is delivered by **13 `ai-provider` plugins** (OpenAI, Anthropic, Google, Groq, Mistral, xAI, Ollama, LM Studio, vLLM, Ever AI, local AI on your computers, plus the OpenRouter and Vercel AI Gateway gateways), resolved at call time by the AI facade, so no model is hard-wired.
 
 There are two AI runtimes underneath: the agent pipeline and the research loop run on the **Vercel AI SDK** (`ai` v6 with `@ai-sdk/openai-compatible`), while the classic provider plugins reach their models through `AiOperations` in `@ever-works/plugin/ai`, which wraps a LangChain-compatible chat client. Either way you configure one thing — the provider plugin — and you can bring your own key. See [Bring Your Own AI Provider](./guides/bring-your-own-ai-provider.md) and the [Plugin System](./plugin-system/index.md).
 
