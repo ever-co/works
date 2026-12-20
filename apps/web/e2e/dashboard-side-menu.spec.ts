@@ -44,7 +44,7 @@ async function leftEdge(locator: Locator): Promise<number> {
     return Math.round(box.x);
 }
 
-const menuButton = (page: Page) => page.locator('header button:has(svg.lucide-menu)');
+const menuButton = (page: Page) => page.getByRole('button', { name: 'Open sidebar', exact: true });
 
 test.describe('Dashboard side menu', () => {
     test('starts closed on a 375 px screen, opens from the menu button, closes from the backdrop', async ({
