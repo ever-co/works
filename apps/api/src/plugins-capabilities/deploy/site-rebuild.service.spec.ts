@@ -1130,5 +1130,67 @@ describe('SiteRebuildService', () => {
             );
         });
 
+        describe('whether the setting of a Work can have an effect', () => {
+            const AUTO_UPDATE_ENV = 'WEBSITE_TEMPLATE_AUTO_UPDATE_ENABLED';
+
+            afterEach(() => {
+                delete process.env[AUTO_UPDATE_ENV];
+            });
+
+            it('can for a managed site, deployed already or not, whatever the setting is now', async () => {
+                const { service, work, deployService, deploymentRepository } = managed();
+                deploymentRepository.findLatestReadyForWorks.mockResolvedValue(new Map());
+                for (const setting of [true, false]) {
+                    Object.assign(work, { websiteTemplateAutoRedeploy: setting });
+                    await expect(service.canRedeployAfterTemplateSync(work as any)).resolves.toBe(
+                        true,
+                    );
+                }
+                // Described as the owner, who the redeploy runs as.
+                expect(deployService.describeDeploy).toHaveBeenCalledWith('work-1', 'owner-1');
+            });
+
+            it('cannot for a site its provider builds from the pushed website', async () => {
+                const { service, work } = build();
+
+                await expect(service.canRedeployAfterTemplateSync(work as any)).resolves.toBe(
+                    false,
+                );
+            });
+
+            it.each([
+                ['an App Work', { kind: 'app' }],
+                ['a Work that is not on GitHub', { gitProvider: 'gitlab' }],
+            ])('cannot for %s', async (_name, over) => {
+                const { service, work, deployService } = managed();
+                Object.assign(work, over);
+
+                await expect(service.canRedeployAfterTemplateSync(work as any)).resolves.toBe(
+                    false,
+                );
+                expect(deployService.describeDeploy).not.toHaveBeenCalled();
+            });
+
+            it.each([
+                ['every Work is redeployed already', TEMPLATE_SYNC_REDEPLOY_ENV, 'true'],
+                ['this server applies no automatic template updates', AUTO_UPDATE_ENV, 'false'],
+            ])('cannot when %s', async (_name, env, value) => {
+                process.env[env] = value;
+                const { service, work } = managed();
+
+                await expect(service.canRedeployAfterTemplateSync(work as any)).resolves.toBe(
+                    false,
+                );
+            });
+
+            it('cannot when the deploy cannot be described (no provider, no credentials)', async () => {
+                const { service, work, deployService } = managed();
+                deployService.describeDeploy.mockRejectedValue(new Error('no deploy provider'));
+
+                await expect(service.canRedeployAfterTemplateSync(work as any)).resolves.toBe(
+                    false,
+                );
+            });
+        });
     });
 });

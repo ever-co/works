@@ -1,6 +1,8 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import { isAppWorkKind } from '@ever-works/contracts';
 import { CACHE_MANAGER, Cache, DistributedTaskLockService } from '@ever-works/agent/cache';
+import { config } from '@ever-works/agent/config';
 import { WorkDeploymentRepository, WorkRepository } from '@ever-works/agent/database';
 import {
     DeploymentEnvironment,
@@ -19,6 +21,7 @@ import {
 import { DataRepositoryChangedEvent } from '../../data-sync/data-repository-changed.event';
 import {
     WebsiteTemplateSyncedEvent,
+    isTemplateSyncRedeployEnabled,
     redeploysAfterTemplateSync,
 } from '../../works/tasks/website-template-synced.event';
 import { DeployService } from './deploy.service';
@@ -214,6 +217,34 @@ export class SiteRebuildService {
                 }`,
             );
             return { status: 'skipped', reason: 'failed' };
+        }
+    }
+
+    /**
+     * Whether the Work's own "Redeploy after template updates" setting can have
+     * an effect: the hourly template sync runs here, the setting is not already
+     * on for every Work, and the site is managed and built from a GitHub
+     * repository. Whether the Work takes automatic template updates at all is
+     * its own setting (`websiteTemplateAutoUpdate`), left to the caller. Never
+     * throws: a Work whose deploy cannot be described has no managed site.
+     */
+    async canRedeployAfterTemplateSync(work: Work): Promise<boolean> {
+        if (isTemplateSyncRedeployEnabled()) return false;
+        if (!config.websiteTemplate.autoUpdateEnabled()) return false;
+        if (isAppWorkKind(work.kind)) return false;
+        if (work.gitProvider && work.gitProvider !== 'github') return false;
+        try {
+            const next = await this.deployService.describeDeploy(
+                work.id,
+                work.user?.id ?? work.userId,
+            );
+            return next.prebuiltImage;
+        } catch (error: unknown) {
+            this.logger.debug(
+                `Work ${work.id}: its deploy cannot be described, so it is not offered a redeploy after ` +
+                    `template updates: ${error instanceof Error ? error.message : String(error)}`,
+            );
+            return false;
         }
     }
 
