@@ -11,6 +11,7 @@ const QUOTE_OPENERS = new Set(['{', '}', '#', '|']);
 
 type MessageTree = { [key: string]: string | MessageTree };
 type SampleValue = string | number | ((chunks: string) => string);
+type RuntimeMarkup = (key: string, values: Record<string, SampleValue>) => string;
 
 function readNamespace(file: string): MessageTree {
     const messages = JSON.parse(readFileSync(join(MESSAGES, file), 'utf8'));
@@ -176,7 +177,8 @@ function formattingErrorsOf(
             continue;
         }
         current = key;
-        translate.markup(key, sampleValuesFor(text));
+        // next-intl types the key against the literal key union; these keys are read at runtime.
+        (translate.markup as unknown as RuntimeMarkup)(key, sampleValuesFor(text));
     }
     return errors;
 }
