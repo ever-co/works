@@ -55,7 +55,7 @@ Scripts use an API key instead of a session. A personal key starts with `ew_live
 
 ### Password Security
 
-Passwords are hashed using bcrypt. The cost is 12 by default and can be raised with `BCRYPT_COST`; values below 10 are refused. A password stored with another cost is hashed again at the next sign-in.
+Passwords are hashed using bcrypt. The cost is 12 by default and can be raised with `BCRYPT_COST`; values below 10 are raised to 10. A password stored with a lower cost is hashed again at the next sign-in.
 
 After 5 wrong passwords in a row an account is locked for 15 minutes. `LOGIN_LOCKOUT_THRESHOLD` and `LOGIN_LOCKOUT_DURATION_MS` change both values.
 

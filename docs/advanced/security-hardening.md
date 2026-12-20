@@ -159,7 +159,7 @@ The `AuthSessionGuard` is registered as `APP_GUARD`, meaning every route require
 
 ### Password Security
 
-Passwords are hashed with bcrypt at cost 12 by default. `BCRYPT_COST` changes it; values below 10 are refused.
+Passwords are hashed with bcrypt at cost 12 by default. `BCRYPT_COST` changes it; values below 10 are raised to 10.
 
 ### Sessions
 
