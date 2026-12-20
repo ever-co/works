@@ -48,6 +48,43 @@ function urlHostIs(url: unknown, ...hosts: string[]): boolean {
 	}
 }
 
+/**
+ * A page that can never be rendered (RFC 2606 reserves `.invalid`). Urlbox checks the key and the signature before the
+ * page, so asking for this one tests the credentials without using up a render.
+ */
+const UNRENDERABLE_URL = 'https://connection-test.invalid';
+const CREDENTIAL_CHECK_TIMEOUT_MS = 15_000;
+
+/** The error codes with which Urlbox refuses the key, its signature or the account: https://urlbox.com/docs/api */
+const CREDENTIAL_ERROR_CODES: ReadonlySet<string> = new Set([
+	'NoApiKeySupplied',
+	'ApiKeyNotFound',
+	'ApiKeyWrongFormat',
+	'UserNotFoundError',
+	'ProjectNotFound',
+	'ProjectNotEnabled',
+	'TokenNotMatchedError',
+	'TokenlessRequestsNotEnabled',
+	'NoPlan',
+	'NotConfirmed',
+	'NotActive',
+	'TrialUsageReached'
+]);
+
+interface UrlboxError {
+	readonly code?: string;
+	readonly message?: string;
+}
+
+async function readUrlboxError(response: Response): Promise<UrlboxError> {
+	try {
+		const body = (await response.json()) as { error?: UrlboxError } | null;
+		return body?.error ?? {};
+	} catch {
+		return {};
+	}
+}
+
 export class UrlboxPlugin implements IPlugin, IScreenshotPlugin {
 	readonly id = 'urlbox';
 	readonly name = 'Urlbox';
@@ -229,15 +266,11 @@ export class UrlboxPlugin implements IPlugin, IScreenshotPlugin {
 		}
 
 		try {
-			const resolvedSettings = this.mergeSettings(settings);
-			const client = this.createClient(resolvedSettings);
-			const url = client.generateRenderLink({ url: 'https://example.com' });
-
-			if (urlHostIs(url, 'api.urlbox.io', 'api.urlbox.com')) {
-				return { success: true, message: 'Urlbox connection verified.' };
+			const refusal = await this.credentialRefusal(this.mergeSettings(settings));
+			if (refusal) {
+				return { success: false, message: refusal };
 			}
-
-			return { success: false, message: 'Urlbox credentials appear invalid.' };
+			return { success: true, message: 'Urlbox connection verified.' };
 		} catch (error) {
 			return {
 				success: false,
@@ -265,20 +298,11 @@ export class UrlboxPlugin implements IPlugin, IScreenshotPlugin {
 				};
 			}
 
-			const client = this.createClient(resolvedSettings);
-			const url = client.generateRenderLink({ url: 'https://example.com' });
-
-			if (urlHostIs(url, 'api.urlbox.io', 'api.urlbox.com')) {
-				return {
-					valid: true,
-					message: 'Credentials are valid'
-				};
+			const refusal = await this.credentialRefusal(resolvedSettings);
+			if (refusal) {
+				return { valid: false, message: refusal };
 			}
-
-			return {
-				valid: false,
-				message: 'Invalid credentials format'
-			};
+			return { valid: true, message: 'Credentials are valid' };
 		} catch (error) {
 			return {
 				valid: false,
@@ -293,6 +317,29 @@ export class UrlboxPlugin implements IPlugin, IScreenshotPlugin {
 
 	getMaxDimensions(): { width: number; height: number } {
 		return { width: 3840, height: 2160 };
+	}
+
+	/** Why Urlbox does not accept these credentials, or `null` when it does. Throws when Urlbox cannot tell now. */
+	private async credentialRefusal(settings: UrlboxSettings): Promise<string | null> {
+		const link = this.createClient(settings).generateRenderLink({ url: UNRENDERABLE_URL });
+		if (!urlHostIs(link, 'api.urlbox.io', 'api.urlbox.com')) {
+			return 'Urlbox credentials appear invalid.';
+		}
+
+		const response = await fetch(link, { signal: AbortSignal.timeout(CREDENTIAL_CHECK_TIMEOUT_MS) });
+		if (response.ok) return null;
+
+		const { code, message } = await readUrlboxError(response);
+		const refused = response.status === 401 || (code !== undefined && CREDENTIAL_ERROR_CODES.has(code));
+		if (refused) {
+			return `Urlbox refused the credentials: ${message ?? code ?? 'the API key is wrong'}`;
+		}
+
+		const couldNotCheck = !code || response.status === 429 || response.status >= 500;
+		if (couldNotCheck) {
+			throw new Error(`Urlbox answered with status ${response.status}. Try again in a moment.`);
+		}
+		return null;
 	}
 
 	private createClient(settings: UrlboxSettings) {
