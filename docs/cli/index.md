@@ -74,12 +74,14 @@ Running `ever-works` with no arguments prints the same help and exits `0`. Runni
 
 ## Command groups
 
-| Group     | Invoke                 | Covers                                                                      | Reference                                         |
-| --------- | ---------------------- | --------------------------------------------------------------------------- | ------------------------------------------------- |
-| `auth`    | `ever-works auth …`    | Browser (OAuth) or manual login, session status, logout                     | [Auth Commands](./auth-commands.md)               |
-| `work`    | `ever-works work …`    | Create, generate, update, deploy and delete a Work; submit and remove items | [Work Commands](./work-commands.md)               |
-| `plugins` | `ever-works plugins …` | Browse, enable and configure plugins; install distributable ones            | [Plugin Commands](./plugin-commands.md)           |
-| `kb`      | `ever-works kb …`      | List, read, upload and lock Knowledge Base documents on a Work              | [MCP & CLI Reference](../kb/mcp-cli-reference.md) |
+| Group        | Invoke                                    | Covers                                                                                      | Reference                                         |
+| ------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `auth`       | `ever-works auth …`                       | Browser (OAuth) or manual login, session status, logout                                     | [Auth Commands](./auth-commands.md)               |
+| `work`       | `ever-works work …`                       | Create, generate, update, deploy and delete a Work; submit and remove items                 | [Work Commands](./work-commands.md)               |
+| `plugins`    | `ever-works plugins …`                    | Browse, enable and configure plugins; install distributable ones                            | [Plugin Commands](./plugin-commands.md)           |
+| `kb`         | `ever-works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                              | [MCP & CLI Reference](../kb/mcp-cli-reference.md) |
+| `fleet`      | `ever-works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker, ports | [Fleet tools](../features/fleet-agent-tools.md)   |
+| `completion` | `ever-works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                    | [Fleet tools](../features/fleet-agent-tools.md)   |
 
 Most `work` and `plugins` commands are **interactive** — they prompt with a searchable list instead of taking flags, so they will hang on a non-TTY. The non-interactive subset (`work list`, `work register`, all of `kb`, the `plugins` distribution subcommands, `auth status`, `auth logout`) is the part you can safely put in a script; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli).
 
@@ -189,7 +191,7 @@ The `WEB_URL` compiled into the build decides which web app the OAuth page opens
 
 ## What the CLI does not cover yet
 
-The command tree is `auth`, `work`, `plugins`, `kb` — and nothing else. There are no commands for Agents, Tasks, Missions, Ideas, Teams or Memory, no `work import`, and no `kb create` / `kb update`; drive those from the dashboard, the [API](../api/index.md), or the [MCP server](../features/mcp-server.md). `auth login --manual` also expects a JWT, so platform API keys belong in `curl`, CI and MCP configuration rather than the CLI credential store. The full list of gaps, each with its supported alternative, is in [CLI Quickstart](../guides/cli-quickstart.md#what-the-cli-cannot-do-yet).
+The command tree is `auth`, `work`, `plugins`, `kb`, `fleet` and `completion`. There are no commands for Agents, Tasks, Missions, Ideas, Teams or Memory, no `work import`, and no `kb create` / `kb update`; drive those from the dashboard, the [API](../api/index.md), or the [MCP server](../features/mcp-server.md). `auth login --manual` accepts a session token or a platform API key. The full list of gaps, each with its supported alternative, is in [CLI Quickstart](../guides/cli-quickstart.md#what-the-cli-cannot-do-yet).
 
 ## Related
 
