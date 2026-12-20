@@ -113,7 +113,10 @@ if you made one) to your secret store. On Kubernetes, the manifests write each
 value straight into the Deployment, so keep the list you export before
 `envsubst`.
 
-Write down the image tag you run. A dump belongs to the version that wrote it.
+Write down the version you run: `curl http://localhost:3100/api/version`
+answers it, and `docker compose images` shows the image digests. The Compose
+files pull `:latest`, so the tag alone does not say which version that was. A
+dump belongs to the version that wrote it.
 
 ### 3. The uploaded files
 
