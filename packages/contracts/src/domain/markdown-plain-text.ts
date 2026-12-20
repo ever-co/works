@@ -625,7 +625,30 @@ export function markdownExcerpt(
 	if (clusters.length <= limit) return text;
 	if (limit === 1) return '…';
 
-	const kept = clusters.slice(0, limit - 1);
+	return withEllipsis(clusters.slice(0, limit - 1));
+}
+
+/**
+ * Like {@link markdownExcerpt}, for a reader that counts string length: the
+ * result, ellipsis included, is never longer than `maxLength`.
+ */
+export function markdownPlainTextWithin(markdown: string | null | undefined, maxLength: number): string {
+	const limit = Math.max(1, Math.floor(maxLength));
+	const text = markdownToPlainText(markdown, Math.max(EXCERPT_INPUT_LIMIT, limit * 8));
+	if (text.length <= limit) return text;
+
+	const kept: string[] = [];
+	let length = 1;
+	for (const cluster of graphemes(text)) {
+		length += cluster.length;
+		if (length > limit) break;
+		kept.push(cluster);
+	}
+	return withEllipsis(kept);
+}
+
+/** Cuts back to a word boundary when one is reasonably close. */
+function withEllipsis(kept: string[]): string {
 	let cut = kept.length;
 	for (let k = kept.length - 1; k >= kept.length * 0.6; k--) {
 		if (kept[k] === ' ') {
