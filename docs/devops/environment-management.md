@@ -48,7 +48,7 @@ flowchart TB
 
     subgraph API["apps/api/.env"]
         PORT
-        JWT_SECRET
+        AUTH_SECRET_API["AUTH_SECRET"]
         DB["DATABASE_*"]
         MAILER["MAILER_*"]
         TRIGGER["TRIGGER_*"]
@@ -85,14 +85,14 @@ The API (`apps/api/.env.example`) is the most configuration-heavy app.
 | `WEB_URL`         | `http://localhost:3000`                       | Public URL of the web dashboard        |
 | `ALLOWED_ORIGINS` | `http://localhost:3000,http://localhost:3001` | CORS allowed origins (comma-separated) |
 
-### JWT Authentication
+### Authentication
 
-| Variable                            | Default    | Description                                           |
-| ----------------------------------- | ---------- | ----------------------------------------------------- |
-| `JWT_SECRET`                        | (required) | Secret key for signing JWT access tokens              |
-| `JWT_ACCESS_TOKEN_EXPIRATION`       | `7d`       | Access token lifetime (`15m`, `1h`, `7d`, or `never`) |
-| `JWT_REFRESH_TOKEN_EXPIRATION_DAYS` | `14`       | Refresh token lifetime in days (or `never`)           |
-| `JWT_DISABLE_EXPIRATION`            | `false`    | Disable all token expiration (development only)       |
+| Variable                     | Default    | Description                                                   |
+| ---------------------------- | ---------- | ------------------------------------------------------------- |
+| `AUTH_SECRET`                | (required) | At least 32 characters; the API stops at start without it     |
+| `REQUIRE_EMAIL_VERIFICATION` | `true`     | `false` lets people sign in before they confirm their address |
+
+Sessions last 7 days; this is not a setting. The `JWT_*` variables of earlier versions are no longer read.
 
 ### OAuth Providers
 
@@ -109,19 +109,20 @@ The API (`apps/api/.env.example`) is the most configuration-heavy app.
 
 The API supports three database engines. Set `DATABASE_TYPE` to select one:
 
-| Variable            | Default  | Description                              |
-| ------------------- | -------- | ---------------------------------------- |
-| `DATABASE_TYPE`     | `sqlite` | Engine: `sqlite`, `postgres`, or `mysql` |
-| `DATABASE_LOGGING`  | `false`  | Enable SQL query logging                 |
-| `DATABASE_SSL_MODE` | `false`  | Enable SSL/TLS for database connections  |
-| `DATABASE_CA_CERT`  | (empty)  | CA certificate for SSL connections       |
+| Variable               | Default          | Description                                                          |
+| ---------------------- | ---------------- | -------------------------------------------------------------------- |
+| `DATABASE_TYPE`        | `better-sqlite3` | Engine: `sqlite`, `postgres`, or `mysql`                             |
+| `DATABASE_AUTOMIGRATE` | `false`          | Create the tables at start; a new database needs `true` and keeps it |
+| `DATABASE_LOGGING`     | `false`          | Enable SQL query logging                                             |
+| `DATABASE_SSL_MODE`    | `false`          | Enable SSL/TLS for database connections                              |
+| `DATABASE_CA_CERT`     | (empty)          | CA certificate for SSL connections                                   |
 
 #### SQLite-specific
 
-| Variable             | Default              | Description                      |
-| -------------------- | -------------------- | -------------------------------- |
-| `DATABASE_PATH`      | `./data/database.db` | Path to the SQLite database file |
-| `DATABASE_IN_MEMORY` | `true` (dev)         | Force in-memory database         |
+| Variable             | Default                                     | Description                             |
+| -------------------- | ------------------------------------------- | --------------------------------------- |
+| `DATABASE_PATH`      | `ever-works-api.db` in the temporary folder | Path to the SQLite database file        |
+| `DATABASE_IN_MEMORY` | `false`                                     | In memory when `DATABASE_PATH` is empty |
 
 #### PostgreSQL-specific
 
@@ -255,9 +256,9 @@ The CLI (`apps/cli/.env.example`) needs minimal configuration:
 ```bash
 # apps/api/.env
 DATABASE_TYPE=sqlite
-DATABASE_IN_MEMORY=true
+DATABASE_AUTOMIGRATE=true
 MAILER_PROVIDER=none
-JWT_DISABLE_EXPIRATION=true
+REQUIRE_EMAIL_VERIFICATION=false
 HTTP_DEBUG=true
 TRIGGER_ENABLED=false
 ```
@@ -269,7 +270,6 @@ TRIGGER_ENABLED=false
 DATABASE_TYPE=postgres
 DATABASE_HOST=staging-db.internal
 MAILER_PROVIDER=resend
-JWT_ACCESS_TOKEN_EXPIRATION=1h
 TRIGGER_ENABLED=true
 SUBSCRIPTIONS_ENABLED=false
 ```
@@ -282,8 +282,6 @@ DATABASE_TYPE=postgres
 DATABASE_HOST=prod-db.internal
 DATABASE_SSL_MODE=true
 MAILER_PROVIDER=resend
-JWT_ACCESS_TOKEN_EXPIRATION=15m
-JWT_REFRESH_TOKEN_EXPIRATION_DAYS=7
 TRIGGER_ENABLED=true
 SUBSCRIPTIONS_ENABLED=true
 STRIPE_SECRET_KEY=sk_live_...
@@ -326,7 +324,7 @@ Plugins declare which env var maps to a setting using the `x-envVar` schema exte
 
 - **Never commit `.env` files** -- they are gitignored by default.
 - **Use `.env.example` as the template** -- copy it to `.env` and fill in real values.
-- **Rotate secrets regularly** -- especially `JWT_SECRET`, `AUTH_SECRET`, and API keys.
+- **Rotate secrets regularly** -- especially `AUTH_SECRET` and API keys. Never rotate `PLATFORM_ENCRYPTION_KEY` or `PLUGIN_SECRET_ENCRYPTION_KEY` by hand: what they encrypted can no longer be read.
 - **Use different secrets per environment** -- never share production secrets with development.
 - **Mark sensitive plugin settings** with `x-secret: true` so the UI masks them.
 - **Prefix client-safe variables** with `NEXT_PUBLIC_` -- all other web variables are server-side only.
