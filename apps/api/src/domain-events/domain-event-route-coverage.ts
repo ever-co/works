@@ -380,7 +380,6 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PUT /api/works/:id/website-settings': { exempt: WORK_CONTENT },
     'POST /api/works/generate-details': { exempt: WORK_CONTENT },
     'POST /api/works/:id/generate': { exempt: WORK_CONTENT },
-    'POST /api/works/:id/check-prompt-topic': { exempt: WORK_CONTENT },
     'POST /api/works/:id/update': { exempt: WORK_CONTENT },
     'POST /api/works/:id/cancel-generation': { exempt: WORK_CONTENT },
     'PUT /api/works/:id/schedule': { exempt: WORK_CONTENT },
