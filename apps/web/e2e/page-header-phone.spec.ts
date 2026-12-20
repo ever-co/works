@@ -9,11 +9,12 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 
 async function openWorks(page: Page, width: number, height: number): Promise<Locator> {
     await page.setViewportSize({ width, height });
-    await page.goto('/en/works', { waitUntil: 'domcontentloaded' });
+    await page.goto('/en/works', { waitUntil: 'load' });
     const title = page
         .locator('#main-content')
         .getByRole('heading', { level: 1, name: 'Works', exact: true });
-    await title.waitFor({ timeout: 60_000 });
+    // Attached, not visible: a title squeezed to no width never counts as visible.
+    await title.waitFor({ state: 'attached', timeout: 60_000 });
     return title;
 }
 
