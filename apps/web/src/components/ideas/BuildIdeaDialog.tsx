@@ -290,7 +290,7 @@ function BuildIdeaForm({
                                     value={into}
                                     checked={selection.into === into}
                                     onChange={() => change({ into })}
-                                    className="h-3.5 w-3.5 shrink-0 accent-primary"
+                                    className="h-3.5 w-3.5 shrink-0 accent-primary dark:scheme-dark"
                                     data-testid={`build-idea-into-${into}`}
                                 />
                                 <span className="text-xs font-medium text-text dark:text-text-dark">
@@ -490,7 +490,7 @@ function WorkPicker({
                     />
                 </div>
             )}
-            <div className="max-h-52 space-y-1.5 overflow-y-auto p-0.5">
+            <div className="-m-0.5 max-h-52 space-y-1.5 overflow-y-auto p-0.5">
                 {matches.map((work) => (
                     <label key={work.id} className={cn(choiceRow, 'items-center py-2')}>
                         <input
@@ -499,7 +499,7 @@ function WorkPicker({
                             value={work.id}
                             checked={value === work.id}
                             onChange={() => onChange(work.id)}
-                            className="h-3.5 w-3.5 shrink-0 accent-primary"
+                            className="h-3.5 w-3.5 shrink-0 accent-primary dark:scheme-dark"
                         />
                         <span className="min-w-0 flex-1 truncate text-xs font-medium text-text dark:text-text-dark">
                             {work.name}
@@ -571,7 +571,7 @@ function PluginRow({
                 checked={checked}
                 disabled={isLocked}
                 onChange={onToggle}
-                className="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed disabled:opacity-50 dark:scheme-dark"
                 data-testid={`build-idea-plugin-${plugin.pluginId}`}
             />
             <div className="min-w-0 flex-1">
