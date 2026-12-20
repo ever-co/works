@@ -112,4 +112,10 @@ export default tseslint.config(
             '@typescript-eslint/no-base-to-string': 'off',
         },
     },
+    {
+        // Plain JavaScript (the Jest transforms) belongs to no tsconfig, so it gets the rules
+        // that need no type information.
+        files: ['**/*.js'],
+        ...tseslint.configs.disableTypeChecked,
+    },
 );
