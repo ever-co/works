@@ -871,7 +871,7 @@ describe('SiteRebuildService', () => {
         });
     });
 
-    describe('after a website template sync (SITE_REDEPLOY_AFTER_TEMPLATE_SYNC)', () => {
+    describe('after a website template sync', () => {
         const BEFORE = 'b'.repeat(40);
         const AFTER = 'c'.repeat(40);
         const WEBSITE_KEY = siteRebuildLastWebsiteShaKey('work-1');
@@ -882,9 +882,10 @@ describe('SiteRebuildService', () => {
                 headAfter: string;
             }> = {},
         ) => ({ workId: 'work-1', branch: 'main', headBefore: BEFORE, headAfter: AFTER, ...over });
-        /** A live directory Work on the managed tier (classic template: not `web`). */
+        /** A live directory Work on the managed tier (classic template: not `web`), redeployed after template syncs. */
         const managed = () => {
             const built = build({ kind: 'directory' });
+            Object.assign(built.work, { websiteTemplateAutoRedeploy: true });
             built.websiteTemplateResolver.resolveForWork.mockResolvedValue({
                 id: 'classic',
                 owner: 'ever-works',
@@ -911,10 +912,6 @@ describe('SiteRebuildService', () => {
             );
             return built;
         };
-
-        beforeEach(() => {
-            process.env[TEMPLATE_SYNC_REDEPLOY_ENV] = 'true';
-        });
 
         afterEach(() => {
             delete process.env[TEMPLATE_SYNC_REDEPLOY_ENV];
@@ -976,21 +973,33 @@ describe('SiteRebuildService', () => {
             expect(imageWait.addTemplateWait).toHaveBeenCalledTimes(1);
         });
 
-        it('is off unless SITE_REDEPLOY_AFTER_TEMPLATE_SYNC=true', async () => {
-            const { service, imageWait, workRepository } = managed();
+        it.each([undefined, '', 'false', '1', 'yes'])(
+            'with SITE_REDEPLOY_AFTER_TEMPLATE_SYNC=%s, redeploys only a Work that turned its setting on',
+            async (value) => {
+                if (value !== undefined) process.env[TEMPLATE_SYNC_REDEPLOY_ENV] = value;
+                const { service, imageWait, work, deployService } = managed();
 
-            for (const value of [undefined, '', 'false', '1', 'yes']) {
-                if (value === undefined) delete process.env[TEMPLATE_SYNC_REDEPLOY_ENV];
-                else process.env[TEMPLATE_SYNC_REDEPLOY_ENV] = value;
-                await expect(service.requestRedeployAfterTemplateSync(sync())).resolves.toEqual({
-                    status: 'skipped',
-                    reason: 'disabled',
-                });
-            }
-            expect(workRepository.findById).not.toHaveBeenCalled();
-            expect(imageWait.addTemplateWait).not.toHaveBeenCalled();
+                for (const setting of [false, undefined, null]) {
+                    Object.assign(work, { websiteTemplateAutoRedeploy: setting });
+                    await expect(service.requestRedeployAfterTemplateSync(sync())).resolves.toEqual(
+                        { status: 'skipped', reason: 'disabled' },
+                    );
+                }
+                expect(deployService.describeDeploy).not.toHaveBeenCalled();
+                expect(imageWait.addTemplateWait).not.toHaveBeenCalled();
 
+                Object.assign(work, { websiteTemplateAutoRedeploy: true });
+                await expect(
+                    service.requestRedeployAfterTemplateSync(sync()),
+                ).resolves.toMatchObject({ status: 'awaiting-image' });
+            },
+        );
+
+        it('with SITE_REDEPLOY_AFTER_TEMPLATE_SYNC=true, redeploys a Work whose setting is off too', async () => {
             process.env[TEMPLATE_SYNC_REDEPLOY_ENV] = ' TRUE ';
+            const { service, work } = managed();
+            Object.assign(work, { websiteTemplateAutoRedeploy: false });
+
             await expect(service.requestRedeployAfterTemplateSync(sync())).resolves.toMatchObject({
                 status: 'awaiting-image',
             });
@@ -1008,7 +1017,8 @@ describe('SiteRebuildService', () => {
 
         it('leaves a site that is not managed alone: its provider builds the pushed website itself', async () => {
             // `build()`'s default: a live Vercel site.
-            const { service, imageWait, deployService } = build();
+            const { service, imageWait, deployService, work } = build();
+            Object.assign(work, { websiteTemplateAutoRedeploy: true });
 
             await expect(service.requestRedeployAfterTemplateSync(sync())).resolves.toEqual({
                 status: 'skipped',
@@ -1119,5 +1129,6 @@ describe('SiteRebuildService', () => {
                 expect.objectContaining({ websiteSha: NEWER }),
             );
         });
+
     });
 });
