@@ -1,6 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('@ever-works/agent/database', () => ({}));
+vi.mock('@ever-works/agent/database', () => ({
+    UserRepository: class {},
+    WorkMemberRepository: class {},
+}));
 vi.mock('@ever-works/agent/entities', () => ({ WorkMemberRole: {} }));
 vi.mock('inquirer', () => ({ default: { prompt: vi.fn() } }));
 
