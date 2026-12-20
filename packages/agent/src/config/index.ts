@@ -1863,6 +1863,23 @@ export const config = {
             },
         },
 
+        // The service GitHub App: the platform's own GitHub calls run on its
+        // installation tokens instead of a person's token. A second App beside
+        // `githubApp`, which is the one people install on their own accounts.
+        serviceGitHubApp: {
+            getAppId() {
+                return (process.env.EVER_WORKS_SERVICE_GITHUB_APP_ID || '').trim();
+            },
+            getPrivateKey() {
+                return (process.env.EVER_WORKS_SERVICE_GITHUB_APP_PRIVATE_KEY || '')
+                    .replace(/\\n/g, '\n')
+                    .trim();
+            },
+            isConfigured() {
+                return this.getAppId() !== '' && this.getPrivateKey() !== '';
+            },
+        },
+
         // "Ever Works" deployment option — deploy to a platform-owned
         // Kubernetes cluster configured from env, with a per-user active-Works
         // cap so a single user can't exhaust the shared cluster.
