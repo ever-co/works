@@ -131,6 +131,9 @@ describe('DataAggregationStep', () => {
 
 			expect(result.aggregatedItems.map((item) => item.name)).toEqual(['Stoneware Mug', 'Speckled Bowl']);
 			expect(result.warnings).not.toContain('No items were generated or found from any source.');
+			expect(mockExecContext.logger.warn).toHaveBeenCalledWith(
+				expect.stringContaining('AI deduplication answered no items')
+			);
 		});
 
 		it('should query external data sources when configured', async () => {
