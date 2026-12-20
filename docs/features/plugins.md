@@ -49,7 +49,7 @@ Twenty-four categories exist. Twenty of them have a fixed display order:
 
 **Pipeline · AI Providers · Search · Content Processors · Screenshots · Git Providers · Deployment · Data Sources · Storage · Databases · Vector Stores · DNS Providers · Email Providers · Notification Channels · Job Runtimes · Secret Stores · Forms · Integrations · Utilities · Themes**
 
-Four are not in that list — **Connectors**, **Metrics**, **Memory Frameworks** and **RAG Pipelines** — so they all sort to the bottom, after the twenty above. Use the search box or a category chip to jump to one.
+Eight are not in that list — **Connectors**, **Metrics**, **Memory Frameworks**, **RAG Pipelines**, **App Dependencies**, **Builds**, **Identity Providers** and **Machine Providers** — so they all sort to the bottom, after the twenty above. Use the search box or a category chip to jump to one.
 
 A few whose scope is easy to guess wrong:
 
