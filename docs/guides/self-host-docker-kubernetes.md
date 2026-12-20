@@ -320,7 +320,7 @@ Each environment manifest contains a Service and a Deployment for `ever-works-ap
 | Probes (web, MCP) | Liveness and readiness on `/api/health` (web, port 3000) and `/health` (MCP, port 3200)                                                         |
 | Requests → limits | API 672Mi / 300m → 3Gi / 2 cores; web 192Mi / 100m → 512Mi / 500m; MCP 96Mi / 50m → 256Mi / 250m                                                |
 | Heap              | `NODE_OPTIONS=--max-old-space-size=2048`, deliberately ~2/3 of the API memory limit so V8 collects before the container is OOM-killed           |
-| Schema            | `DATABASE_AUTOMIGRATE=false` — TypeORM `synchronize` must never run against a live database                                                     |
+| Schema            | `DATABASE_AUTOMIGRATE=false`: the migrations at start, for a database they made. A new database needs `true`, see [Upgrades](#upgrades)         |
 | Ingress           | `nginx.ingress.kubernetes.io/force-ssl-redirect`, plus `proxy-body-size: 10m` on the API so uploads are not truncated by the controller default |
 
 :::danger Never mount a volume at `/app/plugins` in bundled mode
@@ -452,9 +452,11 @@ Before running that against a stack holding real data, understand how the schema
 | TypeORM `synchronize` from entities | `DATABASE_AUTOMIGRATE` | `true`          | `false`            |
 | TypeORM migrations at API startup   | `RUN_MIGRATIONS`       | `false`         | `true`             |
 
-The Compose stack bootstraps a fresh database with entity sync and leaves migrations off, because the committed migrations are **deltas on top of a synchronised schema**: they are not idempotent, they fail with `column already exists` when both paths run together, and they fail with a missing-table error when run alone against an empty database. The Kubernetes deployment does the opposite — migrations run in-process at API startup (`.deploy/docker/api/entrypoint.sh`) and `synchronize` is forced off, because `synchronize` against a live production database can silently drop columns.
+The committed migrations are **changes on top of an existing schema**. Run alone against an empty database, they stop the API with `Table "activity_log" does not exist`. When `DATABASE_AUTOMIGRATE` is on, the API runs no migration at all, whatever `RUN_MIGRATIONS` says.
 
-The practical consequence for a durable self-host: bring the database up once with `DATABASE_AUTOMIGRATE=true` against an **empty** database, then switch to `DATABASE_AUTOMIGRATE=false` with `RUN_MIGRATIONS=true` and let migrations carry you forward from there.
+So a new database starts with `DATABASE_AUTOMIGRATE=true`, the Compose default, and keeps it. Switching it to the migrations later does not work: none of them is recorded as applied, and the first ones stop the API on tables that already exist. With it on, every start brings the tables in line with the new version, and a column the new version no longer has is dropped with its data. Back up before every upgrade.
+
+The Kubernetes manifests set `DATABASE_AUTOMIGRATE=false`: the migrations run inside the API process at start. That fits a database the migrations built. For a new database on your own cluster, set it to `true`.
 
 Also on upgrade day:
 

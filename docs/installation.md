@@ -195,9 +195,9 @@ DATABASE_NAME=ever_works
 
 ### Running Migrations
 
-The API applies pending migrations itself on startup. `packages/agent/src/database/database.config.ts` sets TypeORM's `migrationsRun` when three conditions hold: the process is the API app type, `RUN_MIGRATIONS` resolves true (default: true unless `NODE_ENV=test` or you set `RUN_MIGRATIONS=false`), and `DATABASE_AUTOMIGRATE` is off. `DATABASE_AUTOMIGRATE` (TypeORM `synchronize`) defaults to `false` everywhere except unit tests, so on a database that already has its tables, migrations run on boot and you do not need to invoke anything by hand.
+The API applies pending migrations itself on startup. `packages/agent/src/database/database.config.ts` sets TypeORM's `migrationsRun` when three conditions hold: the process is the API app type, `RUN_MIGRATIONS` resolves true (default: true unless `NODE_ENV=test` or you set `RUN_MIGRATIONS=false`), and `DATABASE_AUTOMIGRATE` is off. `DATABASE_AUTOMIGRATE` (TypeORM `synchronize`) defaults to `false` everywhere except unit tests, so on a database whose tables the migrations made, migrations run on boot and you do not need to invoke anything by hand.
 
-An **empty** database is different. The migrations change tables that exist, so on their own they stop the API with `Table "activity_log" does not exist`. Start it with `DATABASE_AUTOMIGRATE=true`, which creates the tables. `apps/api/.env.example` sets it for you. Never set it to `true` on a production database: it can drop columns.
+An **empty** database is different. The migrations change tables that exist, so on their own they stop the API with `Table "activity_log" does not exist`. Start it with `DATABASE_AUTOMIGRATE=true`, which creates the tables. `apps/api/.env.example` sets it for you. Keep it `true` on that database: switching to the migrations later stops the API, because they find tables that already exist. With it on, the API brings the tables in line with the code at every start, and drops a column that a new version no longer has, with its data. Back up before you update.
 
 The commands below are for **authoring** a migration, or for applying one out-of-band when you have deliberately set `RUN_MIGRATIONS=false`:
 
