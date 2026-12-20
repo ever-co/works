@@ -19,6 +19,7 @@ vi.mock('@/lib/api', () => ({
         checkDeploymentCapability: checkCapability,
         getProviders: async () => ({ providers: [{ id: 'vercel', name: 'Vercel' }] }),
         lookupExistingDeployment: async () => null,
+        getTemplateRedeploy: async () => null,
     },
 }));
 vi.mock('@/lib/api/app-runtime', () => ({
