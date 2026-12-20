@@ -4,6 +4,7 @@ import { useState, useTransition, useEffect, useCallback, useRef } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { toast } from 'sonner';
 import { createWorkWithAI, checkWorkSlug } from '@/app/actions/dashboard';
+import { useHandedOverPrompt } from '@/lib/hooks/use-handed-over-prompt';
 // `slugifyForWork` normalizes a typed slug; `workSlugFromName` derives one from
 // a Work name, including names with no Latin letters (the server action uses
 // the same helper, so both sides agree on the slug).
@@ -119,9 +120,11 @@ export function WorkAICreator({
     // manually-created Ideas — which have no `generatedPrompt` — still land
     // the user's text in the textarea. `||` (not `??`) so an empty
     // `generatedPrompt` string falls through to the description.
-    const [prompt, setPrompt] = useState(
-        proposal?.generatedPrompt || proposal?.description || initialPrompt || '',
-    );
+    const handedOverPrompt = useHandedOverPrompt();
+    const [typedPrompt, setPrompt] = useState<string | null>(null);
+    const openingPrompt =
+        proposal?.generatedPrompt || proposal?.description || initialPrompt || handedOverPrompt;
+    const prompt = typedPrompt ?? openingPrompt;
     const [workName, setWorkName] = useState(proposal?.title ?? '');
     // Slug is auto-generated from the name (mirrors WorkManualForm's
     // generateSlug) but stays user-editable so the combined Create
