@@ -41,7 +41,7 @@ Every plugin declares its category in `everworks.plugin.category` inside its own
 | `email-provider`        | 6     | resend, sendgrid, postmark, mailgun, mailchimp-transactional, ever-email-router                                                    |
 | `storage`               | 4     | local-fs, aws-s3, minio, github-storage                                                                                            |
 | `metrics`               | 4     | stripe-metrics, google-analytics-metrics, posthog-metrics, custom-http-metrics                                                     |
-| `deployment`            | 4     | vercel, k8s, cloudflare-workers, k8s-apps-tier                                                                                     |
+| `deployment`            | 4     | vercel, k8s, cloudflare, k8s-apps-tier                                                                                             |
 | `screenshot`            | 3     | gotenberg (default), screenshotone, urlbox                                                                                         |
 | `vector-store`          | 2     | pgvector, qdrant                                                                                                                   |
 | `git-provider`          | 1     | github                                                                                                                             |
