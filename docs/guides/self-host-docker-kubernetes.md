@@ -54,13 +54,12 @@ The committed `.env.compose` and `.env.demo.compose` are **templates**, and two 
 | Value                     | Why it fails as shipped                                                                                                                                                          | Fix                                                   |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `AUTH_SECRET`             | The template value `secure-cookie-secret-here` is 25 characters. `config.auth.secret()` throws below 32 — the web tier refuses to seal cookies with a shorter secret.            | `openssl rand -base64 48`                             |
-| `PLATFORM_ENCRYPTION_KEY` | Absent from both templates. `config.platformEncryptionKey()` requires it unless `NODE_ENV` is `development`, `test` or unset — and the API image sets `ENV NODE_ENV=production`. | `openssl rand -hex 32` (read the encoding note below) |
+| `PLATFORM_ENCRYPTION_KEY` | Empty in the two templates. `config.platformEncryptionKey()` requires it unless `NODE_ENV` is `development`, `test` or unset — and the API image sets `ENV NODE_ENV=production`. | `openssl rand -hex 32` (read the encoding note below) |
 
 ```bash
 # From the repository root, before the first `up`
-printf '\nAUTH_SECRET=%s\n' "$(openssl rand -base64 48)"        >> .env.compose
-printf 'PLATFORM_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 32)" >> .env.compose
-# ...then delete the original AUTH_SECRET=secure-cookie-secret-here line.
+openssl rand -base64 48   # put the output after AUTH_SECRET= in .env.compose
+openssl rand -hex 32      # put the output after PLATFORM_ENCRYPTION_KEY= in .env.compose
 ```
 
 `PLATFORM_ENCRYPTION_KEY` must decode to **exactly 32 bytes** — and nothing enforces that at boot. `config.platformEncryptionKey()` (`apps/api/src/config/constants.ts`) only checks that the variable is _present_; the length is never examined there. The decode happens lazily, the first time a secret is written: `apps/api/src/webhooks/webhook-secret.service.ts` accepts hex (64 characters), base64 (44 characters) or raw UTF-8 (32 characters), and on anything else `tryGetKey()` logs at `error` level
