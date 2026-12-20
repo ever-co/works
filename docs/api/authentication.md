@@ -206,14 +206,17 @@ Plugins that require OAuth (e.g., GitHub for repository access) use a separate p
 
 Authentication is configured via environment variables:
 
-| Variable                                       | Default | Description                                                    |
-| ---------------------------------------------- | ------- | -------------------------------------------------------------- |
-| `AUTH_SECRET`                                  | —       | **Required.** At least 32 characters; the API stops without it |
-| `REQUIRE_EMAIL_VERIFICATION`                   | `true`  | `false` lets people sign in before they confirm their address  |
-| `MAGIC_LINK_ENABLED`                           | `false` | `true` offers sign-in by email link                            |
-| `GH_CLIENT_ID`, `GH_CLIENT_SECRET`             | —       | GitHub OAuth app                                               |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`     | —       | Google OAuth app                                               |
-| `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET` | —       | Facebook OAuth app                                             |
-| `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | —       | LinkedIn OAuth app                                             |
+| Variable                                       | Default | Description                                                                           |
+| ---------------------------------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `AUTH_SECRET`                                  | —       | **Required.** At least 32 characters; the API stops without it                        |
+| `REQUIRE_EMAIL_VERIFICATION`                   | `true`  | `false` lets people sign in before they confirm their address                         |
+| `MAGIC_LINK_ENABLED`                           | `false` | `true` offers sign-in by email link                                                   |
+| `GH_CLIENT_ID`, `GH_CLIENT_SECRET`             | —       | GitHub OAuth app                                                                      |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`     | —       | Google OAuth app                                                                      |
+| `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET` | —       | Facebook OAuth app                                                                    |
+| `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | —       | LinkedIn OAuth app                                                                    |
+| `AI_RELAY_TOKEN_EXCHANGE_ENABLED`              | `false` | `true` turns on the relay token exchange above                                        |
+| `AI_RELAY_TOKEN_SECRET`                        | —       | Its own signing secret, at least 32 characters; without it the exchange answers `503` |
+| `AI_RELAY_TOKEN_TTL_SECONDS`                   | `600`   | Life of a relay token, kept between 60 and 3600                                       |
 
 `JWT_SECRET` and the other `JWT_*` settings of earlier versions are no longer read.
