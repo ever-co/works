@@ -15,7 +15,7 @@ the workspace owner, and no install can be rebuilt from it. See
 
 ## What was tried
 
-Every step below carries one of two marks.
+Steps carry one of two marks. A step with no mark was not tried either.
 
 - **Run:** done with the API of this repository and PostgreSQL 17: an account,
   an uploaded file and a plugin key written by one install, copied, and read by
