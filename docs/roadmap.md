@@ -83,7 +83,7 @@ The following areas are actively being worked on in the Platform repository:
 
 #### Plugin System Expansion
 
-- Adding new AI provider plugins (expanding beyond the current 11 providers)
+- Adding new AI provider plugins (expanding beyond the current 13 providers)
 - Improving plugin discovery and configuration through the Web Dashboard
 - Developing a plugin marketplace for community-contributed plugins
 - Enhancing the plugin SDK with better documentation and more extension points
