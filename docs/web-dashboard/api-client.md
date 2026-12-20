@@ -244,7 +244,7 @@ interface APIResponse<T = unknown> {
 
 ### Authentication Flow
 
-Every request includes the JWT access token from the cookie:
+Every request includes the session token from the cookie:
 
 ```
 Authorization: Bearer <access_token>
