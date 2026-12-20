@@ -370,7 +370,12 @@ export class WorkProposalsController {
         @Body() body: IdeaBuildChoicesDto,
         @Req() req?: MachinePrincipalRequest,
     ): Promise<WorkProposalResponseDto> {
-        const choices = await this.buildChoicesInsidePin(auth.userId, id, body, req);
+        const choices = body ?? {};
+        const pin = fleetRunOrganizationPin(req);
+        if (pin) {
+            await this.assertIdeaInsidePin(auth.userId, id, pin);
+            await this.assertTargetInsidePin(pin, choices.targetWorkId);
+        }
         const proposal = await this.service.recordBuildChoices(auth.userId, id, choices);
         if (!proposal) throw new NotFoundException('Proposal not found');
         return toResponseDto(proposal);
