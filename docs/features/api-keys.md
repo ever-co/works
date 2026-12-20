@@ -53,7 +53,7 @@ curl http://localhost:3100/api/works \
   -H "Authorization: Bearer ew_live_your_key_here"
 ```
 
-The API guard tries API key authentication first. If the value doesn't start with `ew_live_`, it falls back to JWT token validation.
+The API guard tries API key authentication first. If the value doesn't start with `ew_live_`, it is treated as a session token.
 
 ## Limits
 
@@ -63,7 +63,7 @@ The API guard tries API key authentication first. If the value doesn't start wit
 
 ## API
 
-All endpoints require JWT authentication (API keys cannot be used to manage other API keys).
+Creating and rotating a key needs a session: an API key cannot make another one. Listing and revoking work with either.
 
 ### Create API Key
 
@@ -148,5 +148,5 @@ Revoked keys are immediately invalid. Any requests using a revoked key will retu
 
 ## Related
 
-- [Authentication](/api/authentication) — JWT login flow and token management
+- [Authentication](/api/authentication) — sign-in routes and session length
 - [MCP Server](./mcp-server.md) — Uses API keys for authentication
