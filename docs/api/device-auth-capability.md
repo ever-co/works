@@ -52,8 +52,7 @@ userId)`. Errors propagate unwrapped — there is no
 
 ## API Endpoints
 
-All endpoints are under `/api/device-auth` and require JWT
-authentication via the global `AuthSessionGuard`.
+All endpoints are under `/api/device-auth` and require [authentication](./authentication.md) via the global `AuthSessionGuard`.
 
 ### Get Status
 

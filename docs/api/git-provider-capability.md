@@ -33,7 +33,7 @@ export class GitProviderModule {}
 
 ## API Endpoints
 
-All endpoints are under `/api/git-providers` and require JWT authentication.
+All endpoints are under `/api/git-providers` and require [authentication](./authentication.md).
 
 ### List Available Providers
 

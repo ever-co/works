@@ -62,7 +62,7 @@ sequenceDiagram
 
 ## API Endpoints
 
-All endpoints are under `/api/oauth` and require JWT authentication.
+All endpoints are under `/api/oauth` and require [authentication](./authentication.md).
 
 ### List Providers
 

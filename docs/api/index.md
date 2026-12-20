@@ -54,11 +54,11 @@ same artifact the MCP server image bundles.
 ## Authentication
 
 All API endpoints require authentication unless explicitly marked as public. The default
-credential is **JWT Bearer authentication**; non-interactive clients can present an
+credential is the **session token** a sign-in returns; non-interactive clients can present an
 [API key](#api-keys) instead, in the same `Authorization` header or in `x-api-key`.
 
 ```
-Authorization: Bearer <your-jwt-token>
+Authorization: Bearer <session-token>
 ```
 
 Obtain a token by calling `POST /api/auth/login` or `POST /api/auth/register`.

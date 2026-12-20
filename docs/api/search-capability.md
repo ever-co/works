@@ -43,8 +43,7 @@ provider id passed via `providerOverride`.
 
 ## API Endpoints
 
-All endpoints are under the `/api/search` prefix and require JWT
-authentication via the global `AuthSessionGuard`.
+All endpoints are under the `/api/search` prefix and require [authentication](./authentication.md) via the global `AuthSessionGuard`.
 
 ### Check Availability
 
