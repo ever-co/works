@@ -1856,6 +1856,10 @@ export const config = {
             getPat() {
                 return process.env.EVER_WORKS_CUSTOMERS_GITHUB_PAT || '';
             },
+            /** Whether the platform holds a credential of its own for this storage. */
+            hasCredential(): boolean {
+                return this.getPat() !== '' || config.everWorks.serviceGitHubApp.isConfigured();
+            },
             getVisibility(): 'private' | 'public' {
                 return process.env.EVER_WORKS_CUSTOMERS_GITHUB_VISIBILITY === 'public'
                     ? 'public'
