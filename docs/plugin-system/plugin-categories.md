@@ -11,7 +11,7 @@ Every plugin in the Ever Works platform declares a **category** and one or more 
 
 ## Plugin Categories
 
-Categories are defined as a single source of truth in `@ever-works/plugin` via the `PLUGIN_CATEGORIES` constant, in `packages/plugin/src/contracts/plugin-manifest.types.ts`. It started at twelve entries and now carries **twenty-seven** — the last three joined with their owning epics: `app-dependency` (APW-07), `build` (APW-05) and `identity` (APW-12).
+Categories are defined as a single source of truth in `@ever-works/plugin` via the `PLUGIN_CATEGORIES` constant, in `packages/plugin/src/contracts/plugin-manifest.types.ts`. It started at twelve entries and now carries **twenty-eight**; the last four joined with their owning epics: `app-dependency` (APW-07), `build` (APW-05), `identity` (APW-12) and `machine-provider`.
 
 ```typescript
 const PLUGIN_CATEGORIES = [
