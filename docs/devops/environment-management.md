@@ -151,7 +151,7 @@ The API supports three database engines. Set `DATABASE_TYPE` to select one:
 | ------------------- | ------------------------------ | ------------------------------------------ |
 | `MAILER_PROVIDER`   | `none`                         | Mail provider: `smtp`, `none`, or `resend` |
 | `EMAIL_FROM`        | `Ever Works <ever@ever.works>` | Sender address                             |
-| `SMTP_HOST`         | `smtp.gmail.com`               | SMTP server host                           |
+| `SMTP_HOST`         | `127.0.0.1`                    | SMTP server host                           |
 | `SMTP_PORT`         | `587`                          | SMTP server port                           |
 | `SMTP_USER`         | (required)                     | SMTP username                              |
 | `SMTP_PASSWORD`     | (required)                     | SMTP password                              |
@@ -161,14 +161,14 @@ The API supports three database engines. Set `DATABASE_TYPE` to select one:
 
 ### Trigger.dev (Background Jobs)
 
-| Variable                   | Default                                  | Description                                                 |
-| -------------------------- | ---------------------------------------- | ----------------------------------------------------------- |
-| `TRIGGER_ENABLED`          | `false`                                  | Enable Trigger.dev integration                              |
-| `TRIGGER_SECRET_KEY`       | (empty)                                  | Trigger.dev project secret key                              |
-| `TRIGGER_API_URL`          | `https://api.trigger.dev`                | Trigger.dev API endpoint                                    |
-| `TRIGGER_INTERNAL_SECRET`  | (empty)                                  | Secret for internal Trigger.dev webhook                     |
-| `TRIGGER_MACHINE`          | (empty)                                  | Machine size (`micro`, `small-1x`, `medium-1x`, `large-1x`) |
-| `TRIGGER_INTERNAL_API_URL` | `http://localhost:3100/internal/trigger` | Internal API endpoint for Trigger.dev workers               |
+| Variable                   | Default                   | Description                                                                 |
+| -------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| `TRIGGER_ENABLED`          | `false`                   | Enable Trigger.dev integration                                              |
+| `TRIGGER_SECRET_KEY`       | (empty)                   | Trigger.dev project secret key                                              |
+| `TRIGGER_API_URL`          | `https://api.trigger.dev` | Trigger.dev API endpoint                                                    |
+| `TRIGGER_INTERNAL_SECRET`  | (empty)                   | Secret for internal Trigger.dev webhook                                     |
+| `TRIGGER_MACHINE`          | (empty)                   | Machine size (`micro`, `small-1x`, `medium-1x`, `large-1x`)                 |
+| `TRIGGER_INTERNAL_API_URL` | --                        | Internal API endpoint for Trigger.dev workers; the compose templates set it |
 
 ### Subscriptions and Billing
 
@@ -232,10 +232,11 @@ The web app (`apps/web/.env.example`) uses the `NEXT_PUBLIC_` prefix for client-
 
 ### Internationalization
 
-| Variable                     | Default             | Description                         |
-| ---------------------------- | ------------------- | ----------------------------------- |
-| `NEXT_PUBLIC_LOCALES`        | `en,ar,de,es,fr,zh` | Supported locales (comma-separated) |
-| `NEXT_PUBLIC_DEFAULT_LOCALE` | `en`                | Default locale                      |
+The dashboard ships 21 languages, fixed in `apps/web/src/lib/constants.ts`; no variable changes that list.
+
+| Variable                     | Default | Description    |
+| ---------------------------- | ------- | -------------- |
+| `NEXT_PUBLIC_DEFAULT_LOCALE` | `en`    | Default locale |
 
 ## CLI Environment Variables
 
