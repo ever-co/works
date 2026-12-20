@@ -16,18 +16,16 @@ describe('EverWorksGitProvider.createRepository: the description', () => {
     });
 
     async function sentDescription(description?: string): Promise<string> {
-        const fetchImpl = jest
-            .fn()
-            .mockResolvedValue(
-                new Response(
-                    JSON.stringify({
-                        id: 1,
-                        name: 'acme-tools',
-                        owner: { login: 'ever-works-cloud' },
-                    }),
-                    { status: 201 },
-                ),
-            );
+        const fetchImpl = jest.fn().mockResolvedValue(
+            new Response(
+                JSON.stringify({
+                    id: 1,
+                    name: 'acme-tools',
+                    owner: { login: 'ever-works-cloud' },
+                }),
+                { status: 201 },
+            ),
+        );
         await new EverWorksGitProvider().createRepository({
             work: { id: 'w-1', slug: 'tools', userId: 'u-1', userSlug: 'acme', description },
             fetchImpl,
