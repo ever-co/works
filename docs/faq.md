@@ -84,7 +84,7 @@ Two values must be set before your first `docker compose up`, or the API exits d
 
 Both, and they talk to the same REST API.
 
-**From an AI assistant (MCP).** The Ever Works MCP server (`apps/mcp`) turns the API into tools: **66 whitelisted operations** across Works, generation, items, deployment, plugins, scheduling, comparisons, Missions, Ideas and account usage, plus the `kb.*` Knowledge Base tools, `register_work` and `ping` (74 tools in all). It runs in `stdio` mode for desktop AI assistants and coding agents that speak MCP over stdio, or `streamable-http` for remote clients, and authenticates with an [API key](./features/api-keys.md) (`ew_live_…`).
+**From an AI assistant (MCP).** The Ever Works MCP server (`apps/mcp`) turns the API into tools: **240 whitelisted operations** across Works, generation, items, deployment, plugins, scheduling, comparisons, Tasks, Goals, Agents, the Fleet and more, plus the five `kb.*` Knowledge Base tools, `register_work` and `ping` (247 tools in all with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay off by default). See [MCP Server](./features/mcp-server.md). It runs in `stdio` mode for desktop AI assistants and coding agents that speak MCP over stdio, or `streamable-http` for remote clients, and authenticates with an [API key](./features/api-keys.md) (`ew_live_…`).
 
 ```bash
 EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:stdio
