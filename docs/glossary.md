@@ -283,7 +283,7 @@ An AI-powered component that performs intelligent tasks within a pipeline — ge
 
 ### Plugin
 
-A modular, self-contained package that extends the Platform's capabilities. Plugins follow a standardized interface defined by the `@ever-works/plugin` SDK and are categorized by function. 102 plugins ship in the monorepo across 19 categories in use — AI provider (gateways included), pipeline, search, content extractor, screenshot, Git provider, deployment, DNS, storage, database, vector store, data source, job runtime, secret-store resolver, email provider, notification channel, connector, metrics, and utility. Each plugin is an independent ESM package with its own build and test setup. See [Plugins](./features/plugins.md).
+A modular, self-contained package that extends the Platform's capabilities. Plugins follow a standardized interface defined by the `@ever-works/plugin` SDK and are categorized by function. 117 plugins ship in the monorepo across 23 categories in use — AI provider (gateways included), pipeline, search, content extractor, screenshot, Git provider, deployment, DNS, storage, database, vector store, data source, job runtime, secret-store resolver, email provider, notification channel, connector, metrics, utility, integration, build, identity, and machine provider. Each plugin is an independent ESM package with its own build and test setup. See [Plugins](./features/plugins.md).
 
 ### Capability
 

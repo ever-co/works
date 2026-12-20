@@ -19,7 +19,7 @@ The **Ever Works Platform** is the backend infrastructure for building and manag
 - Includes a **Next.js Web Dashboard** for administrators to manage works, configure pipelines, and monitor AI agents
 - Ships with **CLI tools** (public CLI and internal CLI) for development, deployment, and automation tasks
 - Runs **AI agents** on **11 AI-provider plugins** — OpenAI, Anthropic, Google (Gemini), xAI (Grok), Groq, Mistral, Ollama, LM Studio, vLLM, plus the OpenRouter and Vercel AI Gateway routers — each usable with your own API key
-- Features a **plugin system** with **102 plugins across 19 categories** — AI providers, pipelines, search, content extraction, screenshots, Git, deployment, job runtimes, secret stores, storage, databases, vector stores, DNS, email providers, notification channels, business connectors, metrics providers, data sources and utilities (see [Plugin categories](#plugin-categories) below)
+- Features a **plugin system** with **117 plugins across 23 categories** — AI providers, pipelines, search, content extraction, screenshots, Git, deployment, job runtimes, secret stores, storage, databases, vector stores, DNS, email providers, notification channels, business connectors, metrics providers, data sources and utilities (see [Plugin categories](#plugin-categories) below)
 - Manages **background jobs** through a swappable **job-runtime** capability — Trigger.dev (the default), Temporal, BullMQ, pg-boss, Inngest, or your own [Fleet](./features/fleet.md) nodes — chosen per deployment with `EVER_WORKS_JOB_RUNTIME`
 - Includes **monitoring** via Sentry (error tracking) and PostHog (product analytics)
 
@@ -104,7 +104,7 @@ The **Work Web Template** is a production-ready, full-stack work website that yo
 | **Database Support**    | SQLite, PostgreSQL, MySQL                         | PostgreSQL (via Supabase or direct)  |
 | **Authentication**      | JWT + OAuth (NestJS Guards)                       | NextAuth.js v5 + Supabase Auth       |
 | **Payment Integration** | Not included (delegated to Template)              | Stripe, LemonSqueezy, Polar          |
-| **AI Features**         | 11 AI providers, 14 pipeline plugins, 102 plugins | None (consumes AI-generated content) |
+| **AI Features**         | 13 AI providers, 14 pipeline plugins, 117 plugins | None (consumes AI-generated content) |
 | **Content Management**  | Generates content via AI pipelines                | Reads content from Git-based CMS     |
 | **Deployment Target**   | Docker Compose or Kubernetes (any cluster)        | Vercel (or Docker)                   |
 | **Background Jobs**     | Six job runtimes, one active per deployment       | Vercel Cron (limited)                |
@@ -248,7 +248,7 @@ flowchart LR
 ## Related
 
 - [Platform Architecture](./architecture.md) — the monorepo layout, apps and packages behind the Platform column
-- [Plugin System](./plugin-system/index.md) · [Plugins](./features/plugins.md) — the 102 plugins and the capability interfaces they implement
+- [Plugin System](./plugin-system/index.md) · [Plugins](./features/plugins.md) — the 117 plugins and the capability interfaces they implement
 - [Job Runtimes](./features/job-runtimes.md) — the six background-execution engines and the `EVER_WORKS_JOB_RUNTIME` selector
 - [Kubernetes Deployment](./features/k8s-deployment.md) · [Managed Hosting](./features/managed-hosting.md) — the two non-Vercel deploy targets for a Work
 - [Self-host with Docker or Kubernetes](./guides/self-host-docker-kubernetes.md) — running the Platform itself

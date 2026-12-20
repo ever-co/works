@@ -111,7 +111,7 @@ These are the plugins' default model families as of 2026-11-05 (sources: each pl
 
 ## Plugin System
 
-The platform uses a **capability-driven plugin architecture**. All external integrations — AI providers, search engines, deployment, screenshots, and more — are implemented as plugins. At the time of writing the repository holds **102 plugin packages** under `packages/plugins/`, spread across 19 categories (AI providers, pipelines, search, content extractors, connectors, job runtimes, secret stores, storage, vector stores, notification channels, email providers, metrics, and more), and new plugins can be added without modifying core code. See [Plugin System](/plugin-system) for details.
+The platform uses a **capability-driven plugin architecture**. All external integrations — AI providers, search engines, deployment, screenshots, and more — are implemented as plugins. At the time of writing the repository holds **117 plugin packages** under `packages/plugins/`, spread across 23 categories (AI providers, pipelines, search, content extractors, connectors, job runtimes, secret stores, storage, vector stores, notification channels, email providers, metrics, and more), and new plugins can be added without modifying core code. See [Plugin System](/plugin-system) for details.
 
 ## Related
 

@@ -142,19 +142,19 @@ One honest caveat: `website`, `landing-page` and `blog` are fully wired at the p
 
 ### Which AI providers, search engines and deploy targets are supported?
 
-The platform ships **102 plugins**, and capabilities are resolved at call time — so swapping a provider is a settings change, not a code change. The largest categories:
+The platform ships **117 plugins**, and capabilities are resolved at call time — so swapping a provider is a settings change, not a code change. The largest categories:
 
-| Capability             | Count | Examples                                                                                                                   |
-| ---------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------- |
-| AI providers           | 11    | OpenAI, Anthropic, Google, Groq, Mistral, xAI, Ollama, LM Studio, vLLM, plus the OpenRouter and Vercel AI Gateway gateways |
-| Pipelines              | 14    | The 15-step standard pipeline, the agent pipeline, coding-agent and automation runners                                     |
-| Search                 | 9     | Tavily (default), Brave, Exa, Perplexity, SerpAPI, Firecrawl, Linkup, Valyu, Bright Data                                   |
-| Content extraction     | 6     | Local extractor (default), Jina, Notion, PDF, Office documents, Scrapfly                                                   |
-| Screenshots            | 2     | ScreenshotOne, Urlbox                                                                                                      |
-| Git provider           | 1     | GitHub (plugin, OAuth and GitHub App)                                                                                      |
-| Deployment             | 2     | Vercel, Kubernetes — plus managed hosting on `*.ever.works`                                                                |
-| Storage, vector stores | 4 + 2 | Local FS (default), S3, MinIO, GitHub storage; pgvector (default), Qdrant                                                  |
-| Email, channels        | 5 + 5 | Resend, SendGrid, Postmark, Mailgun, Mailchimp; Slack, Discord, Telegram, WhatsApp, Novu                                   |
+| Capability             | Count | Examples                                                                                                                                                        |
+| ---------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AI providers           | 13    | OpenAI, Anthropic, Google, Groq, Mistral, xAI, Ollama, LM Studio, vLLM, Ever AI, local AI on your computers, plus the OpenRouter and Vercel AI Gateway gateways |
+| Pipelines              | 14    | The 15-step standard pipeline, the agent pipeline, coding-agent and automation runners                                                                          |
+| Search                 | 9     | Tavily (default), Brave, Exa, Perplexity, SerpAPI, Firecrawl, Linkup, Valyu, Bright Data                                                                        |
+| Content extraction     | 6     | Local extractor (default), Jina, Notion, PDF, Office documents, Scrapfly                                                                                        |
+| Screenshots            | 3     | Gotenberg (default, self-hosted), ScreenshotOne, Urlbox                                                                                                         |
+| Git provider           | 1     | GitHub (plugin, OAuth and GitHub App)                                                                                                                           |
+| Deployment             | 4     | Vercel, Kubernetes, Cloudflare Workers, managed App Works — plus managed hosting on `*.ever.works`                                                              |
+| Storage, vector stores | 4 + 2 | Local FS (default), S3, MinIO, GitHub storage; pgvector (default), Qdrant                                                                                       |
+| Email, channels        | 6 + 5 | Resend, SendGrid, Postmark, Mailgun, Mailchimp, Ever Email Router; Slack, Discord, Telegram, WhatsApp, Novu                                                     |
 
 Enable and configure them per capability at `/settings/plugins/<capability>`. For deployment specifically: **Vercel**, **your own Kubernetes cluster** ([Kubernetes Deployment](./features/k8s-deployment.md)), or **managed hosting** — a `<slug>.ever.works` address with DNS, a Postgres database per Work and the cluster supplied for you ([Managed Hosting](./features/managed-hosting.md)). Custom domains run through the Cloudflare DNS plugin: [Custom Domains](./features/custom-domains.md).
 

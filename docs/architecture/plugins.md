@@ -324,7 +324,7 @@ under [EW-693 Dynamic Plugin Distribution](../specs/features/dynamic-plugin-dist
 - **Bundled** — `packages/plugins/*` are workspace packages built by
   Turborepo and pre-installed on every API process. The discovery path
   `./packages/plugins` finds them at boot. This is the path used for
-  the 39+ official plugins.
+  the 117 official plugins.
 - **Dynamic (filesystem)** — operators can drop additional plugin
   packages into `./plugins` or install them into
   `./node_modules/@ever-works` and the same discovery loop picks them
