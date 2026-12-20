@@ -272,7 +272,7 @@ The committed `.env.compose` and `.env.demo.compose` are **templates with placeh
 - **`AUTH_SECRET=secure-cookie-secret-here`** is 25 characters, and the API rejects anything under 32. Replace it with `openssl rand -base64 48` output before the first `up`.
 - **`PLATFORM_ENCRYPTION_KEY`** is empty in both templates, and the API image sets `ENV NODE_ENV=production`, which makes it mandatory. Generate one with `openssl rand -hex 32`.
 
-`.env.compose` also ships `RUN_MIGRATIONS=false` with `DATABASE_AUTOMIGRATE=true` on purpose: TypeORM's entity sync bootstraps the schema on a fresh container, and the existing migrations are deltas on top of that schema rather than a from-zero bootstrap. The file's own comments explain the trade-off; do not flip both knobs on at once.
+`.env.compose` also ships `RUN_MIGRATIONS=false` with `DATABASE_AUTOMIGRATE=true` on purpose: TypeORM's entity sync bootstraps the schema on a fresh container, and the existing migrations are deltas on top of that schema rather than a from-zero bootstrap. The file's own comments explain the trade-off. While `DATABASE_AUTOMIGRATE` is on, the schema migrations do not run, and a database it created keeps it on: switching that database to the migrations stops the API.
 
 For TLS termination, image pinning, Kubernetes manifests, and the rest of the operator checklist, follow [Self-host with Docker Compose and Kubernetes](./guides/self-host-docker-kubernetes.md).
 
