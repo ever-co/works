@@ -217,8 +217,8 @@ stop it first, or both will write to the same repositories.
 ### 5. A newer version than the backup
 
 Restore with the version of the backup first, check it, then update. With
-`DATABASE_AUTOMIGRATE=true`, the setting of the Compose files, the API brings
-the tables up to date when it starts. Keep that setting on a restored
+`DATABASE_AUTOMIGRATE=true`, the setting of `.env.compose`, the API brings the
+tables up to date when it starts. Keep that setting on a restored
 database: switching it to migrations stops the API with
 `relation "..." already exists` (**Run**). See
 [Upgrades](../guides/self-host-docker-kubernetes.md#upgrades).
