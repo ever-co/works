@@ -9714,7 +9714,8 @@
             },
             "tooltips": {
                 "expandSidebar": "ขยายแถบด้านข้าง",
-                "collapseSidebar": "ยุบแถบด้านข้าง"
+                "collapseSidebar": "ยุบแถบด้านข้าง",
+                "closeSidebar": "ปิดแถบด้านข้าง"
             },
             "profileMenu": {
                 "accountSettings": "การตั้งค่าบัญชี",

@@ -9787,7 +9787,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Sidebar erweitern",
-                "collapseSidebar": "Sidebar ausklappen"
+                "collapseSidebar": "Sidebar ausklappen",
+                "closeSidebar": "Sidebar schließen"
             },
             "profileMenu": {
                 "accountSettings": "Kontoeinstellungen",

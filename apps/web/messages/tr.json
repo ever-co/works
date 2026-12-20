@@ -9714,7 +9714,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Kenar çubuğunu genişlet",
-                "collapseSidebar": "Kenar çubuğunu daralt"
+                "collapseSidebar": "Kenar çubuğunu daralt",
+                "closeSidebar": "Kenar çubuğunu kapat"
             },
             "profileMenu": {
                 "accountSettings": "Hesap Ayarları",

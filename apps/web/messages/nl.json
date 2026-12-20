@@ -9714,7 +9714,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Zijbalk uitklappen",
-                "collapseSidebar": "Zijbalk inklappen"
+                "collapseSidebar": "Zijbalk inklappen",
+                "closeSidebar": "Zijbalk sluiten"
             },
             "profileMenu": {
                 "accountSettings": "Accountinstellingen",

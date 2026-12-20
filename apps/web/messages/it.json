@@ -9714,7 +9714,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Espandi barra laterale",
-                "collapseSidebar": "Comprimi barra laterale"
+                "collapseSidebar": "Comprimi barra laterale",
+                "closeSidebar": "Chiudi barra laterale"
             },
             "profileMenu": {
                 "accountSettings": "Impostazioni Account",
