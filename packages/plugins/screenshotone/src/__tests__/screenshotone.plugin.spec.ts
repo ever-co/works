@@ -293,6 +293,17 @@ describe('ScreenshotOnePlugin', () => {
 			expect(result.message).not.toContain('refused');
 		});
 
+		it('says to try again when ScreenshotOne does not answer in time', async () => {
+			vi.mocked(fetch).mockRejectedValueOnce(new DOMException('signal timed out', 'TimeoutError'));
+
+			const result = await plugin.validateConnection({ accessKey: 'good-key' });
+
+			expect(result).toEqual({
+				success: false,
+				message: 'ScreenshotOne connection failed: ScreenshotOne did not answer. Try again in a moment.'
+			});
+		});
+
 		it('needs a key', async () => {
 			const result = await plugin.validateConnection({});
 

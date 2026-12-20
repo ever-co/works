@@ -62,6 +62,14 @@ interface ScreenshotOneError {
 	readonly error_message?: string;
 }
 
+async function askForUsage(usageUrl: URL): Promise<Response> {
+	try {
+		return await fetch(usageUrl, { signal: AbortSignal.timeout(ACCESS_KEY_CHECK_TIMEOUT_MS) });
+	} catch {
+		throw new Error('ScreenshotOne did not answer. Try again in a moment.');
+	}
+}
+
 async function readScreenshotOneError(response: Response): Promise<ScreenshotOneError> {
 	try {
 		return ((await response.json()) as ScreenshotOneError | null) ?? {};
@@ -373,7 +381,7 @@ export class ScreenshotOnePlugin implements IPlugin, IScreenshotPlugin {
 		const usageUrl = new URL(USAGE_ENDPOINT);
 		usageUrl.searchParams.set('access_key', accessKey);
 
-		const response = await fetch(usageUrl, { signal: AbortSignal.timeout(ACCESS_KEY_CHECK_TIMEOUT_MS) });
+		const response = await askForUsage(usageUrl);
 		if (response.ok) return null;
 
 		const { error_code: code, error_message: message } = await readScreenshotOneError(response);
