@@ -229,9 +229,13 @@ If you prefer not to install Node.js locally -- or you want Postgres and Redis i
 
 ```bash
 # First set AUTH_SECRET and PLATFORM_ENCRYPTION_KEY in .env.compose, see below.
+# Compose fills DATABASE_* and WEB_URL from .env, so copy the file
+cp .env.compose .env
 # Then start the platform plus Postgres and Redis
 docker compose up -d
 ```
+
+Copy `.env.compose` to `.env` again after you change `DATABASE_*` or `WEB_URL`: the Postgres container takes its name, user, password and port from `.env`, while the API reads `.env.compose`.
 
 `docker-compose.yml` starts four application containers and, through `include: ./docker-compose.infra.yml`, the two backing services they depend on:
 

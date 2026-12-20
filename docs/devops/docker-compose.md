@@ -37,9 +37,12 @@ SQLite, no Redis, no Trigger.dev. Ports: web on `3000`, API on `3100`, docs on `
 
 ```bash
 # Set AUTH_SECRET and PLATFORM_ENCRYPTION_KEY in .env.compose first, as above
+cp .env.compose .env                       # Compose fills DATABASE_* and WEB_URL from .env
 docker compose up -d                       # uses docker-compose.yml + infra
 open http://localhost:3000
 ```
+
+The containers read `.env.compose`, while Compose takes the Postgres name, user, password and port, and `WEB_URL`, from `.env`. Copy the file again after you change any of them.
 
 Defaults match `docker-compose.infra.yml`:
 
