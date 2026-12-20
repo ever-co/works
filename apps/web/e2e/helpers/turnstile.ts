@@ -24,11 +24,17 @@ const isEverStack = stack.hostname === 'ever.works' || stack.hostname.endsWith('
  * `test.use(everHost)`: the stack under test, reached under an `ever.works`
  * name that only this browser resolves. A deployment that already has one is
  * used as it is.
+ *
+ * Every `*.ever.works` name resolves in public DNS, so the browser is pinned to
+ * a locally launched Chromium: only its resolver switch keeps the name on this
+ * machine.
  */
 export const everHost = isEverStack
     ? { baseURL: stack.origin }
     : {
           baseURL: `${stack.protocol}//${EVER_TEST_HOST}${stack.port ? `:${stack.port}` : ''}`,
+          browserName: 'chromium' as const,
+          connectOptions: undefined,
           launchOptions: {
               args: [`--host-resolver-rules=MAP ${EVER_TEST_HOST} ${stack.hostname}`],
           },
