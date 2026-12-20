@@ -42,7 +42,8 @@ Before you begin, make sure you have the following installed:
 If you do not already have pnpm installed:
 
 ```bash
-# Using corepack (recommended, ships with Node.js 20+)
+# Using corepack (recommended; Node.js no longer ships it since 25)
+npm install -g corepack
 corepack enable
 corepack prepare pnpm@latest --activate
 
