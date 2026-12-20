@@ -62,21 +62,21 @@ openssl rand -base64 48   # put the output after AUTH_SECRET= in .env.compose
 openssl rand -hex 32      # put the output after PLATFORM_ENCRYPTION_KEY= in .env.compose
 ```
 
-`PLATFORM_ENCRYPTION_KEY` must decode to **exactly 32 bytes** — and nothing enforces that at boot. `config.platformEncryptionKey()` (`apps/api/src/config/constants.ts`) only checks that the variable is _present_; the length is never examined there. The decode happens lazily, the first time a secret is written: `apps/api/src/webhooks/webhook-secret.service.ts` accepts hex (64 characters), base64 (44 characters) or raw UTF-8 (32 characters), and on anything else `tryGetKey()` logs at `error` level
+`PLATFORM_ENCRYPTION_KEY` must be **64 hex characters**, which is what `openssl rand -hex 32` prints. The boot check does not look at the format: `config.platformEncryptionKey()` (`apps/api/src/config/constants.ts`) only checks that the variable is _present_, and the key is decoded only when a secret is used. The API's webhook service also accepts 44 base64 or 32 raw characters, but the services that keep each Work's webhook, sync and runtime secrets read hex only. When the webhook service cannot decode the value, it logs at `error` level
 
 ```text
 PLATFORM_ENCRYPTION_KEY is set but not 32 bytes (got 64 chars)
 ```
 
-and returns `null` — after which `encrypt()` returns the value **unchanged**, as a dev/test passthrough. The API stays up and the operator secret is stored in plaintext. There is no crash to alert you.
+and the API keeps serving while it refuses to create webhook signing secrets, since the published images run `NODE_ENV=production`. A value that is not hex also keeps the Work secrets from being created, with `PLATFORM_ENCRYPTION_KEY must be a hex string`. There is no crash to alert you.
 
-That makes a wrong-length key more dangerous than a missing one, and the trap is easy to fall into: the boot check's own error hint suggests `openssl rand -base64 48`, which produces 48 bytes / 64 base64 characters. That is right for `AUTH_SECRET` and **wrong** here. So after the first boot, grep the API log for the string and treat a hit as stop-the-line:
+The trap is easy to fall into: the boot check's own error hint suggests `openssl rand -base64 48`, which produces 48 bytes / 64 base64 characters. That is right for `AUTH_SECRET` and **wrong** here. So after the first boot, grep the API log for the key's name and treat a hit as stop-the-line:
 
 ```bash
-docker compose logs ever-works-api | grep 'PLATFORM_ENCRYPTION_KEY is set but not 32 bytes'
+docker compose logs ever-works-api | grep PLATFORM_ENCRYPTION_KEY
 ```
 
-Anything already saved through **Settings → Plugins** or the integration screens while that message was appearing was written unencrypted. Fix the key, then re-enter and rotate those credentials.
+Once secrets are saved, keep the value as it is. Another valid key starts the API normally, but the secrets saved with the old one can no longer be read.
 
 Two more values matter as soon as `NODE_ENV=production` applies, which it always does inside the published images:
 
@@ -221,7 +221,7 @@ docker compose config | grep -A3 AUTH_SECRET
 | Variable                                       | Purpose                                                                                                                                                       |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `AUTH_SECRET`                                  | Cookie sealing (web) and the API's sign-in secret; it also keys shared views and terminal links. Minimum 32 characters.                                       |
-| `PLATFORM_ENCRYPTION_KEY`                      | Master key for operator secrets at rest. Must decode to exactly 32 bytes — the length is not validated at boot.                                               |
+| `PLATFORM_ENCRYPTION_KEY`                      | Master key for operator secrets at rest: 64 hex characters. The boot check does not look at the format.                                                       |
 | `PLUGIN_SECRET_ENCRYPTION_KEY`                 | Encrypts the plugin keys and tokens people save (64 hex characters, `openssl rand -hex 32`). Unset, they are stored in plain text. Store it apart from dumps. |
 | `WEB_URL` / `NEXT_PUBLIC_WEB_URL`              | Public origin of the dashboard. Required in production.                                                                                                       |
 | `ALLOWED_ORIGINS`                              | Comma-separated CORS allow-list. Must be non-empty in production.                                                                                             |
@@ -462,7 +462,7 @@ Also on upgrade day:
 
 - **Pin the tag you are moving to**, and write down the one you are moving from. `:latest` gives you no way back.
 - **Roll one service at a time** (`docker compose up -d ever-works-api`) so a failed API start does not take the dashboard with it.
-- **Read the API logs on first boot.** The boot-time validators fail fast and name the offending variable. Then read them again for the things that do _not_ fail fast — `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` is logged at `error` level while the container keeps serving.
+- **Read the API logs on first boot.** The boot-time validators fail fast and name the offending variable. Then read them again for the things that do _not_ fail fast: `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` is logged at `error` level while the container keeps serving and refuses new webhook signing secrets.
 - **Back up first**, every time.
 
 ## Backups
@@ -485,7 +485,7 @@ Worth remembering: the platform database is not the only copy of your work. Each
 | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | API exits instantly with `AUTH_SECRET must be at least 32 characters`                                                            | The template placeholder is 25 characters                                | Generate one with `openssl rand -base64 48`                                                              |
 | API exits with `PLATFORM_ENCRYPTION_KEY environment variable is required`                                                        | Not set, and the image runs `NODE_ENV=production`                        | `openssl rand -hex 32`                                                                                   |
-| API log shows `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` (the API stays up; secrets are written in plaintext until fixed) | Wrong encoding or length                                                 | Use 64 hex characters, 44 base64 characters, or 32 raw characters — then rotate anything saved meanwhile |
+| API log shows `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` or `must be a hex string` (API stays up; creating secrets fails) | Wrong encoding or length                                                 | Use 64 hex characters (`openssl rand -hex 32`), then keep that value: other keys cannot read old secrets |
 | API exits with `ALLOWED_ORIGINS must be configured in production`                                                                | Empty CORS allow-list under `NODE_ENV=production`                        | Set it to your dashboard and API origins                                                                 |
 | MCP container crash-loops on its auth mode                                                                                       | The default `hybrid` is refused when `NODE_ENV=production`               | `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`, or `shared-key-jwt` plus `EVER_WORKS_API_KEY`                   |
 | Chat and generation fail with `<capability> provider not found`                                                                  | A volume is mounted over `/app/plugins`, shadowing the bundled plugins   | Remove the mount; in dynamic mode use a separate `PLUGIN_INSTALL_DIR`                                    |
