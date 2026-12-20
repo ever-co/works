@@ -100,7 +100,6 @@ export const ACCOUNT_REQUIRED_ROUTES: ReadonlyArray<AccountRequiredRoute> = [
     { method: 'POST', path: /^\/api\/deploy\/works\/[^/]+(\/rollback)?$/i, action: 'publish' },
     { method: 'POST', path: /^\/api\/deploy\/batch$/i, action: 'publish' },
     { method: 'POST', path: /^\/api\/works\/[^/]+\/deploy$/i, action: 'publish' },
-    { method: 'POST', path: /^\/api\/ever-connect\/apps\/[^/]+\/deploy$/i, action: 'publish' },
 
     // Inviting people and sharing a workspace.
     { method: 'POST', path: /^\/api\/works\/[^/]+\/(invitations|members)$/i, action: 'share' },
