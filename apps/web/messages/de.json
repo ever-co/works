@@ -11686,12 +11686,12 @@
     },
     "anonymousAccount": {
         "required": {
-            "publish": "Registriere dich, um das zu veröffentlichen.",
-            "share": "Registriere dich, um Personen einzuladen oder das zu teilen.",
-            "payment": "Registriere dich, um einen Plan oder Credits zu kaufen.",
-            "domain": "Registriere dich, um eine eigene Domain hinzuzufügen.",
-            "apiKey": "Registriere dich, um API-Schlüssel zu erstellen.",
-            "schedule": "Registriere dich, um das nach Zeitplan auszuführen.",
+            "publish": "Registrieren Sie sich, um das zu veröffentlichen.",
+            "share": "Registrieren Sie sich, um Personen einzuladen oder das zu teilen.",
+            "payment": "Registrieren Sie sich, um einen Plan oder Credits zu kaufen.",
+            "domain": "Registrieren Sie sich, um eine eigene Domain hinzuzufügen.",
+            "apiKey": "Registrieren Sie sich, um API-Schlüssel zu erstellen.",
+            "schedule": "Registrieren Sie sich, um das nach Zeitplan auszuführen.",
             "save": "Mein Konto speichern"
         }
     }
