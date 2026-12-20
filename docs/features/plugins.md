@@ -45,7 +45,7 @@ Cards are sorted enabled first, then installed, then alphabetically — but that
 
 ## Categories
 
-Twenty-four categories exist. Twenty of them have a fixed display order:
+Twenty-eight categories exist. Twenty of them have a fixed display order:
 
 **Pipeline · AI Providers · Search · Content Processors · Screenshots · Git Providers · Deployment · Data Sources · Storage · Databases · Vector Stores · DNS Providers · Email Providers · Notification Channels · Job Runtimes · Secret Stores · Forms · Integrations · Utilities · Themes**
 
