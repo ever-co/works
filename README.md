@@ -184,7 +184,7 @@ Please refer to our official [Platform Documentation][uri_docs].
 
 - In `.env.demo.compose`, set `AUTH_SECRET` (output of `openssl rand -base64 48`) and `PLATFORM_ENCRYPTION_KEY` (output of `openssl rand -hex 32`). The API stops without them.
 - Run `docker compose -f docker-compose.demo.yml up`, if you want to run the platform in a basic configuration (e.g. for demo / exploring functionality / a quick run) using our prebuilt Docker images from [GitHub Container Registry](https://github.com/orgs/ever-works/packages). Check the `.env.demo.compose` file for optional settings.
-- Open <http://localhost:3000> in your browser (the API runs on <http://localhost:3100>). The MCP server starts separately, once you have an API key: see [Docker Compose Setup](docs/devops/docker-compose.md).
+- Open <http://localhost:3000> in your browser (the API runs on <http://localhost:3100>). The MCP server starts separately, once its auth mode is set: see [Docker Compose Setup](docs/devops/docker-compose.md).
 - Enjoy!
 
 #### Production

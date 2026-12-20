@@ -243,12 +243,12 @@ Copy `.env.compose` to `.env` again after you change `DATABASE_*` or `WEB_URL`: 
 | ------------------ | ------------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------- |
 | `ever-works-api`   | `ghcr.io/ever-works/ever-works-api`  | 3100      | NestJS API. `APP_TYPE=api` and `PORT=3100` are pinned inline; waits for the db and redis healthchecks.               |
 | `ever-works-web`   | `ghcr.io/ever-works/ever-works-web`  | 3000      | Next.js dashboard. Reaches the API in-network at `http://ever-works-api:3100`.                                       |
-| `ever-works-mcp`   | `ghcr.io/ever-works/ever-works-mcp`  | 3200      | MCP server. Behind the `mcp` profile -- it refuses to start without an `EVER_WORKS_API_KEY` minted in the dashboard. |
+| `ever-works-mcp`   | `ghcr.io/ever-works/ever-works-mcp`  | 3200      | MCP server. Behind the `mcp` profile; it starts once `EVER_WORKS_MCP_AUTH_MODE` is set in `.env.compose`, see below. |
 | `ever-works-docs`  | `ghcr.io/ever-works/ever-works-docs` | 3300      | This documentation site, served by nginx (container port 80).                                                        |
 | `ever-works-db`    | `postgres:17-alpine`                 | 5432      | From the infra file. `pg_isready` healthcheck, `postgres_data` named volume.                                         |
 | `ever-works-redis` | `redis:7-alpine`                     | 6379      | From the infra file. Appendonly persistence, `redis_data` named volume. Backs the throttler and BullMQ queues.       |
 
-Bring the MCP server up once you have a key:
+The image runs `NODE_ENV=production`, where the MCP server refuses its default auth mode. Set `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt` in `.env.compose`, or `shared-key-jwt` together with an `EVER_WORKS_API_KEY` made in the dashboard, then bring it up:
 
 ```bash
 docker compose --profile mcp up -d ever-works-mcp

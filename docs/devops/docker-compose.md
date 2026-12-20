@@ -31,7 +31,7 @@ docker compose -f docker-compose.demo.yml --env-file .env.demo.compose up -d
 open http://localhost:3000
 ```
 
-SQLite, no Redis, no Trigger.dev. Ports: web on `3000`, API on `3100`, docs on `3300`. The MCP server (`3200`) sits behind the `mcp` profile, because it needs an API key made in the dashboard.
+SQLite, no Redis, no Trigger.dev. Ports: web on `3000`, API on `3100`, docs on `3300`. The MCP server (`3200`) sits behind the `mcp` profile and needs its auth mode set first (see [`ever-works-mcp`](#ever-works-mcp)).
 
 ## Quick start (full stack from GHCR)
 
@@ -114,7 +114,7 @@ Next.js dashboard. Listens on `3000`. Reaches the API via the Docker-internal ho
 
 ### `ever-works-mcp`
 
-Model Context Protocol server. Listens on `3200`. For tooling that needs structured access to platform data. It starts only with `--profile mcp` and an `EVER_WORKS_API_KEY` made in the dashboard.
+Model Context Protocol server. Listens on `3200`. For tooling that needs structured access to platform data. It starts only with `--profile mcp`. The image runs `NODE_ENV=production`, where the default auth mode is refused, so set `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt` in the env file first, or `shared-key-jwt` together with an `EVER_WORKS_API_KEY` made in the dashboard.
 
 ### `ever-works-docs`
 
