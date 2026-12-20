@@ -160,9 +160,9 @@ Used when `DATABASE_TYPE=postgres`:
 
 | Variable            | Description                                       | Type     | Default      | Required |
 | ------------------- | ------------------------------------------------- | -------- | ------------ | -------- |
-| `DATABASE_HOST`     | PostgreSQL server hostname                        | `string` | --           | Yes      |
+| `DATABASE_HOST`     | PostgreSQL server hostname                        | `string` | `localhost`  | Yes      |
 | `DATABASE_PORT`     | PostgreSQL server port                            | `number` | `5432`       | No       |
-| `DATABASE_USERNAME` | PostgreSQL username                               | `string` | --           | Yes      |
+| `DATABASE_USERNAME` | PostgreSQL username                               | `string` | `postgres`   | Yes      |
 | `DATABASE_PASSWORD` | PostgreSQL password                               | `string` | --           | Yes      |
 | `DATABASE_NAME`     | Database name                                     | `string` | `ever_works` | Yes      |
 | `DATABASE_URL`      | Full connection URL (overrides individual fields) | `string` | --           | No       |
@@ -173,9 +173,9 @@ Used when `DATABASE_TYPE=mysql`:
 
 | Variable            | Description                                       | Type     | Default      | Required |
 | ------------------- | ------------------------------------------------- | -------- | ------------ | -------- |
-| `DATABASE_HOST`     | MySQL server hostname                             | `string` | --           | Yes      |
+| `DATABASE_HOST`     | MySQL server hostname                             | `string` | `localhost`  | Yes      |
 | `DATABASE_PORT`     | MySQL server port                                 | `number` | `3306`       | No       |
-| `DATABASE_USERNAME` | MySQL username                                    | `string` | --           | Yes      |
+| `DATABASE_USERNAME` | MySQL username                                    | `string` | `root`       | Yes      |
 | `DATABASE_PASSWORD` | MySQL password                                    | `string` | --           | Yes      |
 | `DATABASE_NAME`     | Database name                                     | `string` | `ever_works` | Yes      |
 | `DATABASE_URL`      | Full connection URL (overrides individual fields) | `string` | --           | No       |
