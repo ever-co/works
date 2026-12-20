@@ -109,13 +109,13 @@ Sessions last 7 days; this is not a setting. The `JWT_*` variables of earlier ve
 
 The API supports three database engines. Set `DATABASE_TYPE` to select one:
 
-| Variable               | Default          | Description                                                          |
-| ---------------------- | ---------------- | -------------------------------------------------------------------- |
-| `DATABASE_TYPE`        | `better-sqlite3` | Engine: `sqlite`, `postgres`, or `mysql`                             |
-| `DATABASE_AUTOMIGRATE` | `false`          | Create the tables at start; a new database needs `true` and keeps it |
-| `DATABASE_LOGGING`     | `false`          | Enable SQL query logging                                             |
-| `DATABASE_SSL_MODE`    | `false`          | Enable SSL/TLS for database connections                              |
-| `DATABASE_CA_CERT`     | (empty)          | CA certificate for SSL connections                                   |
+| Variable               | Default          | Description                                                                     |
+| ---------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| `DATABASE_TYPE`        | `better-sqlite3` | Engine: `better-sqlite3`, `sqlite`, `sqlite3`, `postgres`, `mysql` or `mariadb` |
+| `DATABASE_AUTOMIGRATE` | `false`          | Create the tables at start; a new database needs `true` and keeps it            |
+| `DATABASE_LOGGING`     | `false`          | Enable SQL query logging                                                        |
+| `DATABASE_SSL_MODE`    | `false`          | Enable SSL/TLS for database connections                                         |
+| `DATABASE_CA_CERT`     | (empty)          | CA certificate for SSL connections                                              |
 
 #### SQLite-specific
 
