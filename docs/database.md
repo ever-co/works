@@ -82,7 +82,7 @@ The platform defines 215 TypeORM entities. The core ones:
 | **WorkSchedule**          | `work_schedules`          | Scheduled update configuration: cadence, status, billing mode, failure tracking                                       |
 | **WorkAdvancedPrompts**   | `work_advanced_prompts`   | Per-work custom prompts for pipeline steps                                                                            |
 | **OAuthToken**            | `oauth_tokens`            | OAuth provider tokens with access/refresh tokens and metadata                                                         |
-| **AuthSession**           | `session`                 | Sign-in sessions: only a hash of each token is stored, 7 days                                                         |
+| **AuthSession**           | `session`                 | Sign-in sessions, 7 days                                                                                              |
 | **RefreshToken**          | `refresh_tokens`          | Kept from earlier versions; nothing writes it since sessions moved to `session`                                       |
 | **Notification**          | `notifications`           | User notifications with type, category, read/dismissed state, expiration                                              |
 | **SubscriptionPlan**      | `subscription_plans`      | Plan definitions: max works, allowed cadences, pricing                                                                |
