@@ -15,6 +15,8 @@ The main environment variables of the Ever Works Platform. `apps/api/.env.exampl
 | `apps/web/.env.local` | Web (Next.js)              | No -- copy from `.env.example` |
 | `.env.compose`        | Docker Compose (both apps) | Template only                  |
 
+The Default columns below give what the code uses when a variable is unset. The Compose templates set some values of their own: `.env.compose` has `DATABASE_TYPE=postgres`, `DATABASE_AUTOMIGRATE=true`, `RUN_MIGRATIONS=false` and `SMTP_HOST=smtp.gmail.com`, for example.
+
 :::tip
 Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. All other variables are server-side only.
 :::
