@@ -61,19 +61,19 @@ export class AuthSessionGuard {
 	async canActivate(context: ExecutionContext): Promise<boolean> {
 		// 1. Routes marked @Public() pass
 		// 2. A machine credential (ew_live_, ew_run_, ew_int_) is checked against its own store
-		// 3. Anything else is a session: bearer token or web cookie, looked up in the database
+		// 3. Anything else is a session: bearer token or session cookie, looked up in the database
 	}
 }
 ```
 
 **Behavior:**
 
-| Scenario                                                          | Result                                       |
-| ----------------------------------------------------------------- | -------------------------------------------- |
-| Valid session token in `Authorization: Bearer`, or the web cookie | Request proceeds; `request.user` populated   |
-| Valid API key in `Authorization: Bearer` or `x-api-key`           | Request proceeds as the owner of the key     |
-| Missing or invalid credential                                     | `401 Unauthorized`                           |
-| Route decorated with `@Public()`                                  | Guard skipped; request proceeds without auth |
+| Scenario                                                            | Result                                       |
+| ------------------------------------------------------------------- | -------------------------------------------- |
+| Valid session token in `Authorization: Bearer`, or a session cookie | Request proceeds; `request.user` populated   |
+| Valid API key in `Authorization: Bearer` or `x-api-key`             | Request proceeds as the owner of the key     |
+| Missing or invalid credential                                       | `401 Unauthorized`                           |
+| Route decorated with `@Public()`                                    | Guard skipped; request proceeds without auth |
 
 **Key Feature:** The guard checks both the handler method and the controller class for the `IS_PUBLIC_KEY` metadata using `getAllAndOverride`, meaning `@Public()` can be applied at either level.
 
