@@ -134,7 +134,14 @@ export default async function DeployPage({ params }: DeployPageParams) {
     // If no provider is selected, show just the selector
     if (!work.deployProvider) {
         return (
-            <DeployProviderSelector workId={work.id} providers={providers} currentProviderId="" />
+            <div className="space-y-4">
+                <AccountRequiredNote action="publish" />
+                <DeployProviderSelector
+                    workId={work.id}
+                    providers={providers}
+                    currentProviderId=""
+                />
+            </div>
         );
     }
 
@@ -147,6 +154,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
         // For owned works, show the provider selector + token configuration alert
         return (
             <div className="space-y-4">
+                <AccountRequiredNote action="publish" />
                 <DeployProviderSelector
                     workId={work.id}
                     providers={providers}
