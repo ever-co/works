@@ -19,7 +19,7 @@ The **Ever Works Platform** is the backend infrastructure for building and manag
 - Includes a **Next.js Web Dashboard** for administrators to manage works, configure pipelines, and monitor AI agents
 - Ships with **CLI tools** (public CLI and internal CLI) for development, deployment, and automation tasks
 - Runs **AI agents** on **13 AI-provider plugins** — OpenAI, Anthropic, Google (Gemini), xAI (Grok), Groq, Mistral, Ollama, LM Studio, vLLM, Ever AI, local AI on your computers, plus the OpenRouter and Vercel AI Gateway routers — the model services usable with your own API key
-- Features a **plugin system** with **117 plugins across 23 categories** — AI providers, pipelines, search, content extraction, screenshots, Git, deployment, job runtimes, secret stores, storage, databases, vector stores, DNS, email providers, notification channels, business connectors, metrics providers, data sources and utilities (see [Plugin categories](#plugin-categories) below)
+- Features a **plugin system** with **117 plugins across 23 categories** — AI providers, pipelines, search, content extraction, screenshots, Git, deployment, job runtimes, secret stores, storage, databases, vector stores, DNS, email providers, notification channels, business connectors, integrations, metrics providers, data sources, builds, identity providers, machine providers and utilities (see [Plugin categories](#plugin-categories) below)
 - Manages **background jobs** through a swappable **job-runtime** capability — Trigger.dev (the default), Temporal, BullMQ, pg-boss, Inngest, or your own [Fleet](./features/fleet.md) nodes — chosen per deployment with `EVER_WORKS_JOB_RUNTIME`
 - Includes **monitoring** via Sentry (error tracking) and PostHog (product analytics)
 
