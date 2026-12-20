@@ -76,6 +76,24 @@ interface UrlboxError {
 	readonly message?: string;
 }
 
+async function askUrlbox(link: string): Promise<Response> {
+	try {
+		return await fetch(link, { signal: AbortSignal.timeout(CREDENTIAL_CHECK_TIMEOUT_MS) });
+	} catch {
+		throw new Error('Urlbox did not answer. Try again in a moment.');
+	}
+}
+
+/** A key that does not even look like one gets a bare 404, without an error code. */
+function refusesCredentials(status: number, code: string | undefined): boolean {
+	if (code) return CREDENTIAL_ERROR_CODES.has(code);
+	return status === 401 || status === 404;
+}
+
+function couldNotCheck(status: number, code: string | undefined): boolean {
+	return !code || status === 429 || status >= 500;
+}
+
 async function readUrlboxError(response: Response): Promise<UrlboxError> {
 	try {
 		const body = (await response.json()) as { error?: UrlboxError } | null;
@@ -326,17 +344,14 @@ export class UrlboxPlugin implements IPlugin, IScreenshotPlugin {
 			return 'Urlbox credentials appear invalid.';
 		}
 
-		const response = await fetch(link, { signal: AbortSignal.timeout(CREDENTIAL_CHECK_TIMEOUT_MS) });
+		const response = await askUrlbox(link);
 		if (response.ok) return null;
 
 		const { code, message } = await readUrlboxError(response);
-		const refused = response.status === 401 || (code !== undefined && CREDENTIAL_ERROR_CODES.has(code));
-		if (refused) {
+		if (refusesCredentials(response.status, code)) {
 			return `Urlbox refused the credentials: ${message ?? code ?? 'the API key is wrong'}`;
 		}
-
-		const couldNotCheck = !code || response.status === 429 || response.status >= 500;
-		if (couldNotCheck) {
+		if (couldNotCheck(response.status, code)) {
 			throw new Error(`Urlbox answered with status ${response.status}. Try again in a moment.`);
 		}
 		return null;

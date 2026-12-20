@@ -285,6 +285,28 @@ describe('UrlboxPlugin', () => {
 			expect(result).toEqual({ success: false, message: `Urlbox refused the credentials: ${message}` });
 		});
 
+		it('reports a key that does not look like one, which Urlbox answers with a bare 404', async () => {
+			vi.mocked(fetch).mockResolvedValueOnce(new Response('Not found', { status: 404 }));
+
+			const result = await plugin.validateConnection(settings);
+
+			expect(result).toEqual({
+				success: false,
+				message: 'Urlbox refused the credentials: the API key is wrong'
+			});
+		});
+
+		it('says to try again when Urlbox does not answer in time', async () => {
+			vi.mocked(fetch).mockRejectedValueOnce(new DOMException('signal timed out', 'TimeoutError'));
+
+			const result = await plugin.validateConnection(settings);
+
+			expect(result).toEqual({
+				success: false,
+				message: 'Urlbox connection failed: Urlbox did not answer. Try again in a moment.'
+			});
+		});
+
 		it.each([
 			[502, 'Bad gateway'],
 			[429, JSON.stringify({ error: { code: 'RateLimitExceededError', message: 'Slow down' } })]
