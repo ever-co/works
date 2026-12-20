@@ -50,7 +50,7 @@ An invalid value is ignored with a startup warning and the default is used. The 
 | `PLATFORM_ENCRYPTION_KEY`      | 32-byte hex key for per-Work `PLATFORM_SYNC_SECRET` / `WEBHOOK_SECRET` data | `hex string`, 64 chars | --                       | Yes           |
 | `PLUGIN_SECRET_ENCRYPTION_KEY` | 32-byte hex key for the plugin keys and tokens people save                  | `hex string`, 64 chars | -- (saved in plain text) | In production |
 
-Keep both with your backups: without the old value, what they encrypted cannot be read again. See [Backup and Restore](./runbooks/BACKUP_AND_RESTORE.md).
+Keep a copy of both in your secret store, apart from the database backups: without the old value, what they encrypted cannot be read again. See [Backup and Restore](./runbooks/BACKUP_AND_RESTORE.md).
 
 Generate with:
 
