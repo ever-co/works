@@ -218,7 +218,7 @@ private sanitizeBody(body: any): any {
 
 2. **Validate everything** -- Every DTO should use `class-validator` decorators. The `forbidNonWhitelisted` setting catches extra properties.
 
-3. **Rotate secrets** -- Change `AUTH_SECRET` periodically; people sign in again in the browser. Keep the old `*_ENCRYPTION_KEY` values: without them, saved secrets cannot be read. Use a secret manager, not hardcoded values.
+3. **Rotate secrets** -- A new `AUTH_SECRET` signs people out of the browser unless the web has its own `COOKIE_SECRET`. Shared-view, terminal and port-tunnel tokens signed with it stop working when those features have no secret of their own, and each site deployed to a member's own cluster is rebuilt once at its next deploy. Keep the old `*_ENCRYPTION_KEY` values: without them, saved secrets cannot be read. Use a secret manager, not hardcoded values.
 
 4. **Never log secrets** -- The sanitization patterns in `SentryInterceptor` show how to strip sensitive data before external transmission.
 
