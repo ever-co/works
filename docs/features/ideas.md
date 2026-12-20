@@ -64,7 +64,7 @@ Pressed or automatic, every queued build runs through one gate (**Accept** does 
 
 - **Create a new Work, or improve an existing one.** The list of existing Works holds only the ones you may edit, in the organization you are in. A Work must have been generated at least once before an Idea can improve it.
 - **Work type**, for a new Work. The AI suggests one when it writes the Idea, and the dialog opens on it with a **Suggested** mark. You can pick any other type the [Work form](./work-kinds.md) offers; a type that is switched off there is switched off here too. **Repository** and **App** start from a repository address, so picking one opens their own form and leaves the Idea open.
-- **Plugins.** The dialog lists the plugins the AI recommends for the Idea. The ones that are ready start ticked. The ones that still need a key or a connected account start unticked, say what is missing and link to their settings. A recommended plugin that does not exist or is switched off is not listed. What you tick is turned on for that Work only.
+- **Plugins.** The dialog lists the plugins the AI recommends for the Idea. The ones that are ready start ticked. The ones that still need a key or a connected account start unticked, say what is missing and link to their settings. Save the key in the tab that opens, and the plugin is ticked when you come back. A recommended plugin that does not exist or is switched off is not listed. What you tick is turned on for that Work only.
 
 What happens next depends on the choice:
 
