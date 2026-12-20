@@ -202,7 +202,8 @@ private sanitizeBody(body: any): any {
 [x] ALLOWED_ORIGINS set to specific production domains
 [x] AUTH_SECRET set to a strong, unique secret (32+ characters)
 [x] SENTRY_DSN auth events filtered via beforeSend
-[x] DATABASE_AUTOMIGRATE=false (use migrations)
+[x] DATABASE_AUTOMIGRATE=false with RUN_MIGRATIONS=true only on a database whose tables the migrations made
+[x] DATABASE_AUTOMIGRATE=true kept on a database it created (the migrations stop on tables that already exist)
 [x] HTTPS enforced at load balancer / reverse proxy
 [x] Rate limiting configured (see rate-limiting.md)
 [x] Body size limits applied (10MB)
