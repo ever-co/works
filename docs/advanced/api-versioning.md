@@ -9,7 +9,7 @@ sidebar_position: 15
 
 ## Overview
 
-The Ever Works API is a NestJS 11 REST API that uses a flat route prefix (`api/`) with domain-based controller grouping. All routes are documented via OpenAPI/Swagger with Scalar API Reference. The API enforces authentication globally via `JwtAuthGuard`, applies rate limiting through tiered throttling, uses a global `ValidationPipe` for DTO validation, and registers interceptors for logging, Sentry error tracking, and PostHog analytics. This page documents the API's structural conventions, route organization, middleware stack, and approach to compatibility.
+The Ever Works API is a NestJS 11 REST API that uses a flat route prefix (`api/`) with domain-based controller grouping. All routes are documented via OpenAPI/Swagger with Scalar API Reference. The API enforces authentication globally via `AuthSessionGuard`, applies rate limiting through tiered throttling, uses a global `ValidationPipe` for DTO validation, and registers interceptors for logging, Sentry error tracking, and PostHog analytics. This page documents the API's structural conventions, route organization, middleware stack, and approach to compatibility.
 
 ## Architecture
 
