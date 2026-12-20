@@ -394,13 +394,18 @@ export class EverWorksGitProvider {
         const appToken = await this.serviceGitHubApp?.tokenFor(owner);
         const token = appToken || config.everWorks.git.getPat();
         if (!token && !options.fetchImpl) {
-            throw new EverWorksGitMisconfiguredError('customer GitHub PAT is empty');
+            throw new EverWorksGitMisconfiguredError(missingCredentialReason(owner));
         }
         return { token, fetchImpl: options.fetchImpl ?? fetch };
     }
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
+
+function missingCredentialReason(owner: string): string {
+    if (!config.everWorks.serviceGitHubApp.isConfigured()) return 'customer GitHub PAT is empty';
+    return `the service GitHub App gives no token for "${owner}" and the customer GitHub PAT is empty`;
+}
 
 function githubHeaders(token: string): Record<string, string> {
     return {
