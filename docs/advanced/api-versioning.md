@@ -128,6 +128,7 @@ Registered in `ApiModule` via `APP_GUARD` and `APP_INTERCEPTOR` tokens:
 @Module({
 	providers: [
 		{ provide: APP_GUARD, useClass: AuthSessionGuard }, // Authentication
+		// ...the scope and ownership guards run here, in this order
 		{ provide: APP_GUARD, useClass: UserAwareThrottlerGuard }, // Rate limiting
 		{ provide: APP_INTERCEPTOR, useClass: LoggingInterceptor }, // Debug logging
 		{ provide: APP_INTERCEPTOR, useClass: SentryInterceptor }, // Error tracking
