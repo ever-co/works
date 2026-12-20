@@ -71,7 +71,7 @@ DATABASE_NAME=ever_works
 
 ## Entities
 
-The platform defines 16 TypeORM entities:
+The platform defines 215 TypeORM entities. The core ones:
 
 | Entity                    | Table                     | Description                                                                                                           |
 | ------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------- |
@@ -82,7 +82,8 @@ The platform defines 16 TypeORM entities:
 | **WorkSchedule**          | `work_schedules`          | Scheduled update configuration: cadence, status, billing mode, failure tracking                                       |
 | **WorkAdvancedPrompts**   | `work_advanced_prompts`   | Per-work custom prompts for pipeline steps                                                                            |
 | **OAuthToken**            | `oauth_tokens`            | OAuth provider tokens with access/refresh tokens and metadata                                                         |
-| **RefreshToken**          | `refresh_tokens`          | JWT refresh tokens with family-based rotation, revocation tracking, and device info                                   |
+| **AuthSession**           | `session`                 | Sign-in sessions: only a hash of each token is stored, 7 days                                                         |
+| **RefreshToken**          | `refresh_tokens`          | Kept from earlier versions; nothing writes it since sessions moved to `session`                                       |
 | **Notification**          | `notifications`           | User notifications with type, category, read/dismissed state, expiration                                              |
 | **SubscriptionPlan**      | `subscription_plans`      | Plan definitions: max works, allowed cadences, pricing                                                                |
 | **UserSubscription**      | `user_subscriptions`      | Active subscriptions: plan, status, billing provider (Stripe/manual), period info                                     |
@@ -98,7 +99,7 @@ TypeORM's `synchronize` option is controlled by the `DATABASE_AUTOMIGRATE` envir
 
 ## Docker Compose
 
-The default `compose.yaml` uses SQLite with file-based storage:
+`docker-compose.yml` runs the API on PostgreSQL 17 from `docker-compose.infra.yml`, with the settings in `.env.compose`. `docker-compose.demo.yml` uses SQLite with file-based storage:
 
 ```yaml
 services:
@@ -110,25 +111,4 @@ services:
             - api_data:/app/apps/api/data
 ```
 
-For PostgreSQL in Docker, add a PostgreSQL service and update the API environment:
-
-```yaml
-services:
-    postgres:
-        image: postgres:16
-        environment:
-            POSTGRES_DB: ever_works
-            POSTGRES_USER: postgres
-            POSTGRES_PASSWORD: password
-        volumes:
-            - pg_data:/var/lib/postgresql/data
-
-    ever-works-api:
-        environment:
-            - DATABASE_TYPE=postgres
-            - DATABASE_HOST=postgres
-            - DATABASE_PORT=5432
-            - DATABASE_USERNAME=postgres
-            - DATABASE_PASSWORD=password
-            - DATABASE_NAME=ever_works
-```
+To run the API on PostgreSQL in Docker, use `docker-compose.yml`: the database service and its volume are already there.
