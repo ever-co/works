@@ -119,7 +119,7 @@ const nextConfig: NextConfig = {
     // Next 16 otherwise treats 127.0.0.1 as a cross-origin host and blocks
     // its own dev resources / server actions from it — which silently
     // stalls the post-login server-action redirect (waitForURL timeout).
-    allowedDevOrigins: ['127.0.0.1', 'localhost'],
+    allowedDevOrigins: ['127.0.0.1', 'localhost', 'app-e2e.ever.works'],
     images: {
         remotePatterns: [
             {
