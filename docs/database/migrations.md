@@ -155,21 +155,21 @@ If an unknown type is provided, the configuration falls back to in-memory SQLite
 
 ## Environment Variables
 
-| Variable                | Purpose                         | Default                      |
-| ----------------------- | ------------------------------- | ---------------------------- |
-| `DATABASE_TYPE`         | Driver selection                | `better-sqlite3`             |
-| `DATABASE_PATH`         | SQLite file path                | Platform-dependent           |
-| `DATABASE_URL`          | Connection URL (postgres/mysql) | -                            |
-| `DATABASE_HOST`         | Database host                   | `localhost`                  |
-| `DATABASE_PORT`         | Database port                   | `5432` (pg) / `3306` (mysql) |
-| `DATABASE_USERNAME`     | Database user                   | `postgres` / `root`          |
-| `DATABASE_PASSWORD`     | Database password               | -                            |
-| `DATABASE_NAME`         | Database name                   | `ever_works`                 |
-| `DATABASE_AUTO_MIGRATE` | Enable schema sync              | -                            |
-| `DATABASE_LOGGING`      | Enable query logging            | `false`                      |
-| `DATABASE_IN_MEMORY`    | Use in-memory SQLite            | -                            |
-| `DATABASE_SSL_MODE`     | Enable SSL/TLS                  | `false`                      |
-| `DATABASE_CA_CERT`      | CA certificate (base64)         | -                            |
+| Variable               | Purpose                         | Default                      |
+| ---------------------- | ------------------------------- | ---------------------------- |
+| `DATABASE_TYPE`        | Driver selection                | `better-sqlite3`             |
+| `DATABASE_PATH`        | SQLite file path                | Platform-dependent           |
+| `DATABASE_URL`         | Connection URL (postgres/mysql) | -                            |
+| `DATABASE_HOST`        | Database host                   | `localhost`                  |
+| `DATABASE_PORT`        | Database port                   | `5432` (pg) / `3306` (mysql) |
+| `DATABASE_USERNAME`    | Database user                   | `postgres` / `root`          |
+| `DATABASE_PASSWORD`    | Database password               | -                            |
+| `DATABASE_NAME`        | Database name                   | `ever_works`                 |
+| `DATABASE_AUTOMIGRATE` | Enable schema sync              | -                            |
+| `DATABASE_LOGGING`     | Enable query logging            | `false`                      |
+| `DATABASE_IN_MEMORY`   | Use in-memory SQLite            | -                            |
+| `DATABASE_SSL_MODE`    | Enable SSL/TLS                  | `false`                      |
+| `DATABASE_CA_CERT`     | CA certificate (base64)         | -                            |
 
 ## Migration Workflow
 
