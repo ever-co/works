@@ -206,7 +206,7 @@ The same data is available over REST: `GET /api/plugins` (optionally `?category=
 
 ## Bundled vs. distributable
 
-Every plugin manifest carries a `distribution` field. **Core** plugins are always baked into the platform image; **distributable** plugins are published to npm as `@ever-works/<id>-plugin` and installed on first enable when `PLUGIN_DISTRIBUTION_MODE=dynamic`. The split today is 36 core and 81 distributable — see [Built-in Plugins](./built-in-plugins.md) for the exact list and the classification rule.
+A plugin manifest sets `distribution` to `core` or `registry`; one that sets neither is core when it is a system plugin, and distributable otherwise. **Core** plugins are always baked into the platform image; **distributable** plugins are published to npm as `@ever-works/<id>-plugin` and installed on first enable when `PLUGIN_DISTRIBUTION_MODE=dynamic`. The split today is 36 core and 81 distributable — see [Built-in Plugins](./built-in-plugins.md) for the exact list and the classification rule.
 
 ## Documentation
 
