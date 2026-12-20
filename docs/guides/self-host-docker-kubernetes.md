@@ -223,7 +223,7 @@ docker compose config | grep -A3 AUTH_SECRET
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `AUTH_SECRET`                                  | Cookie sealing (web) and the API's sign-in secret; it also keys shared views and terminal links. Minimum 32 characters.                                       |
 | `PLATFORM_ENCRYPTION_KEY`                      | Master key for operator secrets at rest. Must decode to exactly 32 bytes — the length is not validated at boot.                                               |
-| `PLUGIN_SECRET_ENCRYPTION_KEY`                 | Encrypts the plugin keys and tokens people save (64 hex characters, `openssl rand -hex 32`). Unset, they are stored in plain text. Keep it with your backups. |
+| `PLUGIN_SECRET_ENCRYPTION_KEY`                 | Encrypts the plugin keys and tokens people save (64 hex characters, `openssl rand -hex 32`). Unset, they are stored in plain text. Store it apart from dumps. |
 | `WEB_URL` / `NEXT_PUBLIC_WEB_URL`              | Public origin of the dashboard. Required in production.                                                                                                       |
 | `ALLOWED_ORIGINS`                              | Comma-separated CORS allow-list. Must be non-empty in production.                                                                                             |
 | `DATABASE_*`                                   | Engine, host, credentials. `DATABASE_TYPE` is `sqlite`, `postgres` or `mysql`.                                                                                |
