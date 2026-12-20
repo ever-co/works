@@ -13,7 +13,7 @@ Ever Works implements multiple security layers including session and API key aut
 
 ### Sessions
 
-A person signs in with an email address and a password, with an OAuth provider, or with a link sent by email. The API creates a session and returns a random token. The database keeps only a SHA-256 hash of that token, with the IP address and browser of the sign-in. A session ends after 7 days, on logout, or when the account is disabled.
+A person signs in with an email address and a password, with an OAuth provider, or with a link sent by email. The API creates a session and returns a random token. The session keeps the IP address and browser of the sign-in. A session ends after 7 days, on logout, or when the account is disabled.
 
 There are no JSON Web Tokens and no refresh tokens. See [Authentication](../api/authentication.md) for the routes.
 

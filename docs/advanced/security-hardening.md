@@ -163,7 +163,7 @@ Passwords are hashed with bcrypt at cost 12 by default. `BCRYPT_COST` changes it
 
 ### Sessions
 
-A session token is random and opaque. The database keeps only its SHA-256 hash, so a copy of the table does not let anyone sign in. A session ends after 7 days, on logout, or on logout from all devices. There are no refresh tokens.
+A session token is random and opaque. A session ends after 7 days, on logout, or on logout from all devices. There are no refresh tokens.
 
 ## Payload Size Limits
 
