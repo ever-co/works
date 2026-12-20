@@ -36,7 +36,7 @@ export function OffTopicPromptDialog({
                         {t('offTopicDescription', { name: workName })}
                     </p>
                 </DialogHeader>
-                <DialogFooter>
+                <DialogFooter className="flex-wrap">
                     <Button type="button" variant="secondary" size="sm" onClick={onUpdateAnyway}>
                         {t('offTopicUpdateAnyway')}
                     </Button>
