@@ -53,16 +53,20 @@ interface ScreenshotOneSettings {
  *
  * Configuration mode: hybrid - allows admin-level defaults with user/work overrides.
  */
-/**
- * `true` when `url` parses and its host is exactly `host`. A substring test
- * (`url.includes(host)`) also accepts `https://evil.test/?api.example.com`
- * (CodeQL js/incomplete-url-substring-sanitization).
- */
-function urlHostIs(url: unknown, host: string): boolean {
+/** Answers with the account's usage: it needs a working key and takes no screenshot. */
+const USAGE_ENDPOINT = 'https://api.screenshotone.com/usage';
+const ACCESS_KEY_CHECK_TIMEOUT_MS = 15_000;
+
+interface ScreenshotOneError {
+	readonly error_code?: string;
+	readonly error_message?: string;
+}
+
+async function readScreenshotOneError(response: Response): Promise<ScreenshotOneError> {
 	try {
-		return new URL(String(url)).hostname === host;
+		return ((await response.json()) as ScreenshotOneError | null) ?? {};
 	} catch {
-		return false;
+		return {};
 	}
 }
 
@@ -284,20 +288,11 @@ export class ScreenshotOnePlugin implements IPlugin, IScreenshotPlugin {
 		}
 
 		try {
-			const resolvedSettings = this.mergeSettings(settings);
-			const client = this.createClient(resolvedSettings);
-			const testOptions = screenshotone.TakeOptions.url('https://example.com');
-
-			const url = resolvedSettings.secretKey
-				? await Promise.resolve(client.generateSignedTakeURL(testOptions))
-				: await Promise.resolve(client.generateTakeURL(testOptions));
-
-			const urlString = String(url);
-			if (urlHostIs(urlString, 'api.screenshotone.com')) {
-				return { success: true, message: 'ScreenshotOne connection verified.' };
+			const refusal = await this.accessKeyRefusal(accessKey);
+			if (refusal) {
+				return { success: false, message: refusal };
 			}
-
-			return { success: false, message: 'ScreenshotOne credentials appear invalid.' };
+			return { success: true, message: 'ScreenshotOne connection verified.' };
 		} catch (error) {
 			return {
 				success: false,
@@ -328,27 +323,11 @@ export class ScreenshotOnePlugin implements IPlugin, IScreenshotPlugin {
 				};
 			}
 
-			// Try to generate a URL - if credentials are invalid, this should fail
-			const client = this.createClient(resolvedSettings);
-			const testOptions = screenshotone.TakeOptions.url('https://example.com');
-
-			// Generate URL to verify credentials format
-			const url = resolvedSettings.secretKey
-				? await Promise.resolve(client.generateSignedTakeURL(testOptions))
-				: await Promise.resolve(client.generateTakeURL(testOptions));
-
-			const urlString = String(url);
-			if (urlHostIs(urlString, 'api.screenshotone.com')) {
-				return {
-					valid: true,
-					message: 'Credentials are valid'
-				};
+			const refusal = await this.accessKeyRefusal(resolvedSettings.accessKey);
+			if (refusal) {
+				return { valid: false, message: refusal };
 			}
-
-			return {
-				valid: false,
-				message: 'Invalid credentials format'
-			};
+			return { valid: true, message: 'Credentials are valid' };
 		} catch (error) {
 			return {
 				valid: false,
@@ -388,6 +367,22 @@ export class ScreenshotOnePlugin implements IPlugin, IScreenshotPlugin {
 	// ============================================================================
 	// Private Helper Methods
 	// ============================================================================
+
+	/** Why ScreenshotOne does not accept this key, or `null` when it does. Throws when it cannot tell now. */
+	private async accessKeyRefusal(accessKey: string): Promise<string | null> {
+		const usageUrl = new URL(USAGE_ENDPOINT);
+		usageUrl.searchParams.set('access_key', accessKey);
+
+		const response = await fetch(usageUrl, { signal: AbortSignal.timeout(ACCESS_KEY_CHECK_TIMEOUT_MS) });
+		if (response.ok) return null;
+
+		const { error_code: code, error_message: message } = await readScreenshotOneError(response);
+		const refused = response.status === 401 || response.status === 403 || Boolean(code?.startsWith('access_key_'));
+		if (refused) {
+			return `ScreenshotOne refused the access key: ${message ?? code ?? 'the key is wrong'}`;
+		}
+		throw new Error(`ScreenshotOne answered with status ${response.status}. Try again in a moment.`);
+	}
 
 	/**
 	 * Create a ScreenshotOne client with the resolved settings
