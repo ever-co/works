@@ -77,7 +77,7 @@ Route handlers that redirect to an absolute URL, such as the GitHub App setup an
 | `AUTH_URL`                   | Public address of the API's auth routes. Unset: `http://localhost:${PORT}/api/internal/auth-runtime` | `string`  | local API             | No       |
 | `REQUIRE_EMAIL_VERIFICATION` | `false` lets people sign in before they confirm their address                                        | `boolean` | `true`                | No       |
 | `MAGIC_LINK_ENABLED`         | `true` offers sign-in by email link                                                                  | `boolean` | `false`               | No       |
-| `BCRYPT_COST`                | Cost of password hashing; values below 10 are refused                                                | `number`  | `12`                  | No       |
+| `BCRYPT_COST`                | Cost of password hashing; values below 10 are raised to 10                                           | `number`  | `12`                  | No       |
 | `LOGIN_LOCKOUT_THRESHOLD`    | Wrong passwords in a row before the account is locked                                                | `number`  | `5`                   | No       |
 | `LOGIN_LOCKOUT_DURATION_MS`  | How long the lock lasts                                                                              | `number`  | `900000` (15 minutes) | No       |
 
