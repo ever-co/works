@@ -73,7 +73,7 @@ Creating and rotating a key needs a session: an API key cannot make another one.
 
 ```bash
 curl -X POST http://localhost:3100/api/auth/api-keys \
-  -H "Authorization: Bearer <jwt-token>" \
+  -H "Authorization: Bearer <session-token>" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "CI Pipeline",
@@ -113,7 +113,7 @@ The `key` field is only returned in this response. Copy it immediately and store
 
 ```bash
 curl http://localhost:3100/api/auth/api-keys \
-  -H "Authorization: Bearer <jwt-token>"
+  -H "Authorization: Bearer <session-token>"
 ```
 
 **Response:**
@@ -141,7 +141,7 @@ The full key is never returned in list responses — only the display prefix.
 
 ```bash
 curl -X DELETE http://localhost:3100/api/auth/api-keys/<key-id> \
-  -H "Authorization: Bearer <jwt-token>"
+  -H "Authorization: Bearer <session-token>"
 ```
 
 Revoked keys are immediately invalid. Any requests using a revoked key will return `401 Unauthorized`.

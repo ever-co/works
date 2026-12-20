@@ -42,7 +42,7 @@ All endpoints are under the `/api/screenshot` prefix and require [authentication
 
 ```
 GET /api/screenshot/check-availability
-Authorization: Bearer <jwt-token>
+Authorization: Bearer <session-token>
 ```
 
 Returns whether any screenshot provider is configured and lists available providers.
@@ -61,7 +61,7 @@ Returns whether any screenshot provider is configured and lists available provid
 
 ```
 POST /api/screenshot/capture
-Authorization: Bearer <jwt-token>
+Authorization: Bearer <session-token>
 Content-Type: application/json
 ```
 
@@ -120,7 +120,7 @@ Captures a screenshot of the specified URL and returns the result.
 
 ```
 POST /api/screenshot/get-url
-Authorization: Bearer <jwt-token>
+Authorization: Bearer <session-token>
 Content-Type: application/json
 ```
 

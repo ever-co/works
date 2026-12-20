@@ -124,7 +124,7 @@ The same thing over the API, authenticated with a session token:
 
 ```bash
 curl -X POST http://localhost:3100/api/auth/api-keys \
-  -H "Authorization: Bearer <jwt-token>" \
+  -H "Authorization: Bearer <session-token>" \
   -H "Content-Type: application/json" \
   -d '{"name": "CI Pipeline", "expiresAt": "2027-01-01T00:00:00Z"}'
 ```
