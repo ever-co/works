@@ -177,7 +177,6 @@ describe('WorksConfigRepositorySyncService', () => {
         const { service, gitFacade, eventEmitter } = createService([], {
             generationFinishedAt: new Date('2026-12-01T10:00:00Z'),
         });
-        gitFacade.repositoryExists.mockResolvedValue(false);
         gitFacade.cloneOrPull.mockRejectedValue(new Error('HTTP Error: 404 Not Found'));
 
         await service.syncWork({
@@ -186,6 +185,7 @@ describe('WorksConfigRepositorySyncService', () => {
             reason: 'provider_changed',
         });
 
+        expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
         expect(eventEmitter.emit).toHaveBeenCalledWith(
             WorksConfigSyncFailedEvent.EVENT_NAME,
             expect.objectContaining({ errorMessage: expect.stringContaining('404 Not Found') }),
