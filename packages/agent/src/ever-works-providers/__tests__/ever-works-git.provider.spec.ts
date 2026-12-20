@@ -184,6 +184,17 @@ describe('EverWorksGitProvider', () => {
 
             expect(authorizationOf(fetchImpl, 0)).toBe('Bearer ghp_test');
         });
+
+        it('names the App when it gives no token and there is no personal token', async () => {
+            process.env.EVER_WORKS_CUSTOMERS_GITHUB_PAT = '';
+            process.env.EVER_WORKS_SERVICE_GITHUB_APP_ID = '424242';
+            process.env.EVER_WORKS_SERVICE_GITHUB_APP_PRIVATE_KEY = 'unused-here';
+            const { provider } = providerWithAppToken(null);
+
+            await expect(provider.createRepository({ work: WORK })).rejects.toThrow(
+                'the service GitHub App gives no token for "ever-works-cloud"',
+            );
+        });
     });
 
     describe('createRepository', () => {
