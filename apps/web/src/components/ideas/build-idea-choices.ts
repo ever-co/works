@@ -59,6 +59,21 @@ export function initialSelection(
     };
 }
 
+/** Ticks the plugins that were set up since the options were last read; nothing else moves. */
+export function tickNewlyReady(
+    pluginIds: ReadonlySet<string>,
+    before: IdeaBuildOptions,
+    now: IdeaBuildOptions,
+): ReadonlySet<string> {
+    const neededSetup = new Set(
+        before.plugins.filter((plugin) => !isReady(plugin)).map((plugin) => plugin.pluginId),
+    );
+    const newlyReady = now.plugins.filter(
+        (plugin) => isReady(plugin) && neededSetup.has(plugin.pluginId),
+    );
+    return new Set([...pluginIds, ...newlyReady.map((plugin) => plugin.pluginId)]);
+}
+
 /** `repo` and `app` start from a repository address: no Idea text, no generated content. */
 export function startsFromRepository(kind: InitialWorkKind): boolean {
     return toIdeaBuildableWorkKind(kind) === null;

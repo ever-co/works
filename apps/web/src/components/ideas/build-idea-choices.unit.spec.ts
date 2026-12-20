@@ -5,6 +5,7 @@ import {
     initialSelection,
     newWorkChoices,
     startsFromRepository,
+    tickNewlyReady,
     visibleKinds,
     workFormHref,
 } from './build-idea-choices';
@@ -98,6 +99,19 @@ describe('initialSelection', () => {
             into: 'new-work',
             workId: null,
         });
+    });
+});
+
+describe('tickNewlyReady', () => {
+    it('ticks what was just set up and leaves the other choices alone', () => {
+        const before = options({
+            plugins: [plugin('unticked'), plugin('ticked'), plugin('locked', { setup: 'key' })],
+        });
+        const now = options({
+            plugins: [plugin('unticked'), plugin('ticked'), plugin('locked')],
+        });
+        expect([...tickNewlyReady(new Set(['ticked']), before, now)]).toEqual(['ticked', 'locked']);
+        expect([...tickNewlyReady(new Set(['ticked']), before, before)]).toEqual(['ticked']);
     });
 });
 

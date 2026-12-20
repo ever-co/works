@@ -135,6 +135,33 @@ describe('BuildIdeaDialog', () => {
         );
     });
 
+    it('ticks a plugin once it was set up in the other tab, keeping the other choices', async () => {
+        open();
+        await screen.findByTestId('build-idea-submit');
+        fireEvent.click(checkbox('build-idea-kind-directory'));
+        fireEvent.click(checkbox('build-idea-plugin-ready'));
+
+        answer({ plugins: OPTIONS.plugins.map((plugin) => ({ ...plugin, setup: null })) });
+        fireEvent.focus(window);
+
+        await waitFor(() => expect(checkbox('build-idea-plugin-locked').checked).toBe(true));
+        expect(checkbox('build-idea-plugin-locked').disabled).toBe(false);
+        expect(checkbox('build-idea-plugin-ready').checked).toBe(false);
+        expect(checkbox('build-idea-kind-directory').checked).toBe(true);
+    });
+
+    it('keeps the form when the options cannot be read again', async () => {
+        open();
+        await screen.findByTestId('build-idea-submit');
+
+        vi.mocked(getIdeaBuildOptionsAction).mockRejectedValue(new Error('offline'));
+        fireEvent.focus(window);
+
+        await waitFor(() => expect(getIdeaBuildOptionsAction).toHaveBeenCalledTimes(2));
+        expect(screen.getByTestId('build-idea-submit')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
     it('records the choices, then opens the Work form on the chosen type', async () => {
         open();
         await screen.findByTestId('build-idea-submit');

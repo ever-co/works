@@ -36,6 +36,7 @@ import {
     isReady,
     newWorkChoices,
     startsFromRepository,
+    tickNewlyReady,
     visibleKinds,
     workFormHref,
     type BuildIdeaSelection,
@@ -99,6 +100,24 @@ export function BuildIdeaDialog({ idea, open, onOpenChange, onQueued }: BuildIde
             isStale = true;
         };
     }, [open, idea.id, attempt]);
+
+    // "Set up" opens another tab: what is ready is read again when the person comes back.
+    const awaitsSetup = open && state.phase === 'ready' && !state.options.plugins.every(isReady);
+    useEffect(() => {
+        if (!awaitsSetup) return;
+        let isStale = false;
+        const refresh = async () => {
+            const result = await getIdeaBuildOptionsAction(idea.id).catch(() => null);
+            if (isStale || !result?.ok) return;
+            const { options, disabledKinds } = result;
+            setState({ phase: 'ready', options, disabledKinds: new Set(disabledKinds) });
+        };
+        window.addEventListener('focus', refresh);
+        return () => {
+            isStale = true;
+            window.removeEventListener('focus', refresh);
+        };
+    }, [awaitsSetup, idea.id]);
 
     const changeOpen = useCallback(
         (next: boolean) => {
@@ -201,6 +220,12 @@ function BuildIdeaForm({
     const [selection, setSelection] = useState<BuildIdeaSelection>(() =>
         initialSelection(options, disabledKinds),
     );
+    const [readOptions, setReadOptions] = useState(options);
+    if (options !== readOptions) {
+        const pluginIds = tickNewlyReady(selection.pluginIds, readOptions, options);
+        setReadOptions(options);
+        setSelection({ ...selection, pluginIds });
+    }
     const [error, setError] = useState<string | null>(null);
     const [isSubmitting, startSubmit] = useTransition();
 
