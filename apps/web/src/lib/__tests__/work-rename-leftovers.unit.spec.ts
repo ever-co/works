@@ -1,0 +1,54 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const MESSAGES = join(process.cwd(), 'messages');
+
+// The rename from Directory to Work left the old noun's agreement in these locales.
+const LEFTOVERS: Record<string, RegExp[]> = {
+    it: [
+        /(?<!\p{L})(?:la|una|questa|quella|tua|mia|nuova|prima|nessuna) lavor[oi](?!\p{L})/iu,
+        /(?<!\p{L})(?:della|nella|alla|dalla|sulla) lavor[oi](?!\p{L})/iu,
+        /(?<!\p{L})(?:le|delle|nelle|alle|dalle|sulle|tue|mie|tutte) lavori(?!\p{L})/iu,
+        /(?<!\p{L})ogni lavori(?!\p{L})/iu,
+        /(?<!\p{L})lavor[oi] (?:\p{L}+ )?(?:creat|aggiornat|eliminat|collegat|ignorat)[ae](?!\p{L})/iu,
+        /(?<!\p{L})(?:incluse lavori|lavori belle)(?!\p{L})/iu,
+        /^(?:Crea|Elimina|Importa|Ricarica|Distribuisci) Lavori(?: con AI| Manualmente| da GitHub)?$/iu,
+        /pulsante 'Crea Lavori'/u,
+        /lavori vuoi creare, quali elementi deve(?!\p{L})/u,
+    ],
+};
+
+type Entry = [key: string, text: string];
+
+function childKey(prefix: string, key: string): string {
+    if (prefix === '') {
+        return key;
+    }
+    return `${prefix}.${key}`;
+}
+
+function entriesOf(node: unknown, prefix: string): Entry[] {
+    if (typeof node === 'string') {
+        return [[prefix, node]];
+    }
+    if (node === null || typeof node !== 'object') {
+        return [];
+    }
+    return Object.entries(node).flatMap(([key, child]) => entriesOf(child, childKey(prefix, key)));
+}
+
+function readEntries(locale: string): Entry[] {
+    const file = join(MESSAGES, `${locale}.json`);
+    return entriesOf(JSON.parse(readFileSync(file, 'utf8')), '');
+}
+
+describe('the Work name after the rename', () => {
+    it.each(Object.keys(LEFTOVERS))('%s keeps none of the old noun agreement', (locale) => {
+        const patterns = LEFTOVERS[locale];
+        const broken = readEntries(locale).filter(([, text]) =>
+            patterns.some((pattern) => pattern.test(text)),
+        );
+        expect(broken).toEqual([]);
+    });
+});
