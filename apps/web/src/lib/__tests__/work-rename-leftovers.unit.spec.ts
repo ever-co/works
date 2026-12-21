@@ -79,6 +79,7 @@ const LEFTOVERS: Record<string, RegExp[]> = {
     ],
     tr: [/(?<!\p{L})[İi]şizi(?!\p{L})/u, /(?<!\p{L})[İi]ş[ıu]n[ıu]z/u],
     de: [/werkse(?!\p{L})/iu],
+    bg: [/(?<!\p{L})нов [Рр]абот[аи](?!\p{L})/u],
 };
 
 type Entry = [key: string, text: string];
