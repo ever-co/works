@@ -1,6 +1,7 @@
 import { digest } from './bindings';
 import { candidate } from './evidence';
 import { withSummaries } from './knowledge';
+import { publicPrefix } from './public-text';
 
 const globe = '🌐';
 const limits = [
@@ -10,6 +11,29 @@ const limits = [
 ];
 
 describe('Public text boundaries', () => {
+    it('retains the low surrogate at the last unit of a complete pair', () => {
+        const text = 'x'.repeat(158) + globe;
+        expect(publicPrefix(text + 'tail', 160)).toBe(text);
+        expect(publicPrefix(text, 160).charCodeAt(159)).toBe(globe.charCodeAt(1));
+    });
+
+    it.each(['\ud800', '\udfff'])(
+        'refuses lone units in a listing before clipping (%j)',
+        (unit) => {
+            // A Node UTF-8 round trip replaces a lone surrogate with U+FFFD.
+            expect(Buffer.from(unit).toString('utf8')).toBe('\ufffd');
+            const item = { slug: 'clock', name: 'Clock', description: 'Public' };
+            for (const invalid of [
+                { ...item, name: 'x'.repeat(159) + unit },
+                { ...item, description: 'x'.repeat(1199) + unit },
+                { ...item, name: 'x'.repeat(160) + unit },
+                { ...item, description: 'before' + unit + 'after' },
+            ]) {
+                expect(candidate('work', [invalid])).toEqual(candidate('work', []));
+            }
+        },
+    );
+
     it.each(limits)(
         'projects the signed listing with $remaining units left',
         ({ remaining, kept }) => {

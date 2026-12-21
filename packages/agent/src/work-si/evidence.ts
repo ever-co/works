@@ -1,4 +1,4 @@
-import { plainPublicText, publicPrefix } from './public-text';
+import { plainPublicText, publicPrefix, publicSourceText } from './public-text';
 import {
     BadRequestException,
     NotFoundException,
@@ -93,7 +93,7 @@ export function candidate(scope: string, items: unknown[]): WorkSiCandidate {
         const { slug, name, description } = row;
         if (!eligibleSlug(slug, seen)) continue;
         if (!nonempty(name) || !nonempty(description)) continue;
-        if (!plainPublicText(name + ' ' + description)) continue;
+        if (!publicSourceText(name + ' ' + description)) continue;
         seen.add(slug);
         sources.push({
             slug,

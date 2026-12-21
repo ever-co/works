@@ -4,6 +4,12 @@ export function plainPublicText(text: string) {
     );
 }
 
+/** Validate incoming publication text before clipping. With the Unicode flag a
+ * valid surrogate pair is a single code point outside this range. */
+export function publicSourceText(text: string) {
+    return !/[\ud800-\udfff]/u.test(text) && plainPublicText(text);
+}
+
 /** Keep the public UTF-16 limit without ending on half a supplementary character.
  * A stored KB proof may already stop at the leading surrogate. */
 export function publicPrefix(text: string, limit: number) {
