@@ -22,10 +22,12 @@ vi.mock('@/app/actions/dashboard', () => ({
 
 import { RepositoryWorkForm } from './RepositoryWorkForm';
 
-function field(container: HTMLElement, name: string): HTMLInputElement | HTMLTextAreaElement {
-    const el = container.querySelector(`[name="${name}"]`);
-    if (!el) throw new Error(`no field named ${name}`);
-    return el as HTMLInputElement | HTMLTextAreaElement;
+function field(container: Element, name: string): Element {
+    const found = container.querySelector(`[name="${name}"]`);
+    if (!found) {
+        throw new Error(`no field named ${name}`);
+    }
+    return found;
 }
 
 const TYPED: CreateWorkDraftFields = {
@@ -49,10 +51,10 @@ describe('RepositoryWorkForm — fields kept across a Connect sign-in', () => {
             <RepositoryWorkForm initialRepositoryUrl="https://github.com/a/b" draft={TYPED} />,
         );
 
-        expect(field(container, 'repositoryUrl').value).toBe(TYPED.repositoryUrl);
-        expect(field(container, 'name').value).toBe('Platform');
-        expect(field(container, 'slug').value).toBe('platform-repo');
-        expect(field(container, 'description').value).toBe('The platform monorepo');
+        expect(field(container, 'repositoryUrl')).toHaveValue(TYPED.repositoryUrl);
+        expect(field(container, 'name')).toHaveValue('Platform');
+        expect(field(container, 'slug')).toHaveValue('platform-repo');
+        expect(field(container, 'description')).toHaveValue('The platform monorepo');
     });
 
     it('keeps an edited name when the URL changes after the return', () => {
@@ -62,7 +64,7 @@ describe('RepositoryWorkForm — fields kept across a Connect sign-in', () => {
             target: { value: 'https://github.com/ever-works/directory-web-template' },
         });
 
-        expect(field(container, 'name').value).toBe('Platform');
+        expect(field(container, 'name')).toHaveValue('Platform');
     });
 
     it('tells the page what is typed', () => {

@@ -48,9 +48,13 @@ vi.mock('./detail/shared', () => ({ CollapsibleSection: () => null }));
 
 import { WorkAICreator } from './WorkAICreator';
 
-const nameField = () => document.querySelector('[name="name"]') as HTMLInputElement;
-const slugField = () => document.querySelector('[name="slug"]') as HTMLInputElement;
-const promptField = () => document.querySelector('[name="prompt"]') as HTMLTextAreaElement;
+function fieldNamed(name: string): Element {
+    const field = document.querySelector(`[name="${name}"]`);
+    if (!field) {
+        throw new Error(`no field named ${name}`);
+    }
+    return field;
+}
 const generateButton = () => screen.getByRole('button', { name: /generateButton/ });
 
 const TYPED: CreateWorkDraftFields = {
@@ -79,25 +83,25 @@ describe('WorkAICreator — fields kept across a Connect sign-in', () => {
     it('opens with the fields typed before the sign-in, over every other seed', () => {
         render(<WorkAICreator websiteTemplates={[]} initialPrompt="Seeded prompt" draft={TYPED} />);
 
-        expect(nameField().value).toBe('Remote tools');
-        expect(slugField().value).toBe('remote-tools-hub');
-        expect(promptField().value).toBe('A directory of tools for remote teams');
+        expect(fieldNamed('name')).toHaveValue('Remote tools');
+        expect(fieldNamed('slug')).toHaveValue('remote-tools-hub');
+        expect(fieldNamed('prompt')).toHaveValue('A directory of tools for remote teams');
     });
 
     it('keeps a typed slug when the name changes after the return', () => {
         render(<WorkAICreator websiteTemplates={[]} draft={TYPED} />);
 
-        fireEvent.change(nameField(), { target: { value: 'Remote tools 2' } });
+        fireEvent.change(fieldNamed('name'), { target: { value: 'Remote tools 2' } });
 
-        expect(slugField().value).toBe('remote-tools-hub');
+        expect(fieldNamed('slug')).toHaveValue('remote-tools-hub');
     });
 
     it('tells the page what is typed', () => {
         const onDraftChange = vi.fn();
         render(<WorkAICreator websiteTemplates={[]} onDraftChange={onDraftChange} />);
 
-        fireEvent.change(nameField(), { target: { value: 'Remote tools' } });
-        fireEvent.change(promptField(), { target: { value: 'A directory' } });
+        fireEvent.change(fieldNamed('name'), { target: { value: 'Remote tools' } });
+        fireEvent.change(fieldNamed('prompt'), { target: { value: 'A directory' } });
 
         expect(onDraftChange).toHaveBeenLastCalledWith(
             expect.objectContaining({ workName: 'Remote tools', prompt: 'A directory' }),
