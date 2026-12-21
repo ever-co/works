@@ -230,7 +230,7 @@ Mechanics worth knowing:
 - `manual` means the Agent is dispatched **only** by `POST /api/agents/:id/run-now` — or the **Run heartbeat now** button on its Dashboard tab.
 - An unparseable cron expression pauses the Agent and records an error log row rather than silently never firing.
 - The Agent Dashboard tab shows **Heartbeat** and **Next heartbeat** as stat tiles, and every heartbeat also appears in the account-wide Schedules view (below).
-- **Idle behavior** — _Propose work_, _Sleep_ or _Self improve_ — decides what an idle tick is allowed to become.
+- **Idle behavior** — _Propose work_, _Do nothing_ or _Observe only_ — decides what an idle tick is allowed to become.
 
 ### Budgets — the ceiling
 
