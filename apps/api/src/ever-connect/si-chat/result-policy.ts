@@ -1,0 +1,128 @@
+const TYPES = ['projects', 'tasks', 'documents', 'messages', 'employees'] as const;
+const KINDS = ['evidence', 'artifact', 'decision', 'activity'] as const;
+export type DataType = (typeof TYPES)[number];
+export type Removal = DataType | 'access';
+
+export interface ChatMember {
+    tenantId: string;
+    organizationId: string;
+    userId: string;
+}
+
+export interface ChatMessage extends ChatMember {
+    conversationId: string;
+    messageId: string;
+}
+
+/** Epochs are assigned by the authority. Rejoining or restoring a grant requires a new epoch. */
+export interface ChatAuthority extends ChatMember {
+    tieEpoch: number;
+    membershipEpoch: number;
+    sendChoicesVersion: string;
+    grants: Partial<Record<DataType, number>>;
+}
+
+export interface ProtectedAnswer {
+    answer: string;
+    results: {
+        requestId: string;
+        kind: (typeof KINDS)[number];
+        dataTypes: DataType[];
+        payload: string;
+    }[];
+}
+
+export function identifier(value: unknown): value is string {
+    return typeof value === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(value);
+}
+
+export function validMessage(value: ChatMessage) {
+    return [
+        value.tenantId,
+        value.organizationId,
+        value.userId,
+        value.conversationId,
+        value.messageId,
+    ].every(identifier);
+}
+
+export const denied = () => new Error('Protected answer unavailable');
+
+function epoch(value: number) {
+    return Number.isSafeInteger(value) && value > 0;
+}
+
+export function authority(member: ChatMember, value: ChatAuthority): ChatAuthority {
+    if (
+        value.tenantId !== member.tenantId ||
+        value.organizationId !== member.organizationId ||
+        value.userId !== member.userId ||
+        !epoch(value.tieEpoch) ||
+        !epoch(value.membershipEpoch) ||
+        !identifier(value.sendChoicesVersion) ||
+        value.sendChoicesVersion.length > 40 ||
+        !value.grants ||
+        Object.prototype.toString.call(value.grants) !== '[object Object]'
+    )
+        throw denied();
+    const grants: ChatAuthority['grants'] = {};
+    for (const [type, grant] of Object.entries(value.grants)) {
+        if (!TYPES.includes(type as DataType) || !epoch(grant)) throw denied();
+        grants[type as DataType] = grant;
+    }
+    return {
+        tenantId: member.tenantId,
+        organizationId: member.organizationId,
+        userId: member.userId,
+        tieEpoch: value.tieEpoch,
+        membershipEpoch: value.membershipEpoch,
+        sendChoicesVersion: value.sendChoicesVersion,
+        grants,
+    };
+}
+
+export function removalReason(
+    used: ChatAuthority,
+    live: ChatAuthority | null,
+): Removal | undefined {
+    if (!live || used.tieEpoch !== live.tieEpoch || used.membershipEpoch !== live.membershipEpoch)
+        return 'access';
+    return TYPES.find(
+        (type) => used.grants[type] !== undefined && used.grants[type] !== live.grants[type],
+    );
+}
+
+export function removalNotice(value: string): Removal {
+    return TYPES.find((type) => type === value) ?? 'access';
+}
+
+function text(value: unknown): string {
+    if (typeof value !== 'string' || !value.trim() || value.length > 32000) throw denied();
+    return value;
+}
+
+/** Copy only declared evidence fields and retain epochs only for the types this answer used. */
+export function project(allowed: ChatAuthority, input: ProtectedAnswer) {
+    if (!Array.isArray(input?.results) || !input.results.length || input.results.length > 32)
+        throw denied();
+    const grants: ChatAuthority['grants'] = {};
+    const results = Array.from(input.results, (row) => {
+        if (
+            !identifier(row?.requestId) ||
+            !KINDS.includes(row.kind) ||
+            !Array.isArray(row.dataTypes) ||
+            !row.dataTypes.length ||
+            row.dataTypes.length > TYPES.length
+        )
+            throw denied();
+        const dataTypes = Array.from(row.dataTypes);
+        if (new Set(dataTypes).size !== dataTypes.length) throw denied();
+        for (const type of dataTypes) {
+            if (!TYPES.includes(type) || !allowed.grants[type]) throw denied();
+            grants[type] = allowed.grants[type];
+        }
+        return { requestId: row.requestId, kind: row.kind, dataTypes, payload: text(row.payload) };
+    });
+    const answer: ProtectedAnswer = { answer: text(input.answer), results };
+    return { answer, used: { ...allowed, grants } };
+}

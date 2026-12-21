@@ -1,0 +1,329 @@
+import type { DataSource } from 'typeorm';
+import { DISPLAY_ONLY_CONTEXT } from '@ever-works/contracts';
+import type { PluginSecretEncService } from '@ever-works/agent/plugins';
+import {
+    type ChatAuthority,
+    type ChatMember,
+    type ChatMessage,
+    type ProtectedAnswer,
+    type Removal,
+    authority,
+    denied,
+    identifier,
+    project,
+    removalNotice,
+    removalReason,
+    validMessage,
+} from './result-policy';
+
+const TABLE = 'ever_si_chat_results';
+function stamp(value: number) {
+    if (!Number.isSafeInteger(value) || value < 0) throw denied();
+    return String(value).padStart(16, '0');
+}
+const purpose = 'ever-si-chat-answer-v1';
+const fields = [
+    'tenant_id',
+    'organization_id',
+    'user_id',
+    'conversation_id',
+    'message_id',
+] as const;
+type Coordinates = Record<(typeof fields)[number], string>;
+type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'> & { userId?: string };
+type Row = Coordinates & {
+    created: string;
+    due: string | null;
+    lineage: string | null;
+    payload: string | null;
+    notice: string | null;
+};
+type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decryptValue'>;
+export type CurrentAuthority = (member: ChatMember) => Promise<ChatAuthority | null>;
+
+function coordinates(ref: ChatMessage): Coordinates {
+    if (!validMessage(ref)) throw denied();
+    return {
+        tenant_id: ref.tenantId,
+        organization_id: ref.organizationId,
+        user_id: ref.userId,
+        conversation_id: ref.conversationId,
+        message_id: ref.messageId,
+    };
+}
+function reference(row: Coordinates): ChatMessage {
+    return {
+        tenantId: row.tenant_id,
+        organizationId: row.organization_id,
+        userId: row.user_id,
+        conversationId: row.conversation_id,
+        messageId: row.message_id,
+    };
+}
+
+function content(secrets: Secrets, value: string) {
+    if (!secrets.isEnabled() || !value.startsWith('enc::v1::') || Buffer.byteLength(value) > 64000)
+        throw denied();
+    return value;
+}
+
+/** Never register a timer or open storage on import. The host supplies current, server-side rights.
+ * A null authority means verified withdrawal. Unreachable or inconclusive authorities must throw. */
+export class ProtectedResults {
+    private constructor(
+        private readonly db: DataSource,
+        private readonly secrets: Secrets,
+        private readonly resolve: CurrentAuthority,
+        private readonly clock: () => number,
+        private readonly checkMs: number,
+    ) {}
+
+    static create(
+        db: DataSource,
+        secrets: Secrets,
+        resolve: CurrentAuthority,
+        env: Pick<NodeJS.ProcessEnv, string> = process.env,
+        clock: () => number = Date.now,
+    ) {
+        if (env.EVER_WORKS_SI_CHAT_ENABLED !== 'true') return;
+        const raw = env.EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN ?? '60';
+        if (!/^[1-9][0-9]?$/.test(raw) || +raw < 5 || +raw > 60) return;
+        return new ProtectedResults(db, secrets, resolve, clock, Math.floor((+raw * 60000) / 2));
+    }
+
+    private async current(ref: ChatMessage) {
+        const { tenantId, organizationId, userId } = ref;
+        const value = await this.resolve({ tenantId, organizationId, userId });
+        return value === null ? null : authority(ref, value);
+    }
+
+    /** The ordinary row must be an empty protected placeholder in this member's private thread. */
+    private async anchored(ref: ChatMessage) {
+        const column = (name: string) => this.db.driver.escape(name);
+        const row = await this.db
+            .createQueryBuilder()
+            .select('m.id', 'message_id')
+            .addSelect('c.id', 'conversation_id')
+            .addSelect('c.' + column('tenantId'), 'tenant_id')
+            .addSelect('c.' + column('organizationId'), 'organization_id')
+            .addSelect('c.' + column('userId'), 'user_id')
+            .addSelect('m.' + column('tenantId'), 'message_tenant_id')
+            .addSelect('m.' + column('organizationId'), 'message_organization_id')
+            .addSelect('m.content', 'marker')
+            .from('conversation_messages', 'm')
+            .innerJoin('conversations', 'c', 'c.id = m.' + column('conversationId'))
+            .where('m.id = :messageId AND c.id = :conversationId')
+            .andWhere('c.' + column('tenantId') + ' = :tenantId')
+            .andWhere('c.' + column('organizationId') + ' = :organizationId')
+            .andWhere('c.' + column('userId') + ' = :userId')
+            .andWhere('m.' + column('tenantId') + ' = :tenantId')
+            .andWhere('m.' + column('organizationId') + ' = :organizationId')
+            .andWhere('m.' + column('replyToMessageId') + ' IS NULL')
+            .andWhere("m.role = 'assistant' AND m.parts IS NULL AND c.kind = 'direct'")
+            .andWhere("m.status = 'sent' AND m.mentions IS NULL AND m.attachments IS NULL")
+            .andWhere(
+                'm.' +
+                    column('authorType') +
+                    " = 'system' AND m." +
+                    column('authorId') +
+                    ' IS NULL',
+            )
+            .andWhere('c.' + column('agentId') + ' IS NULL')
+            .andWhere(
+                'c.' + column('contextType') + ' IS NULL AND c.' + column('contextId') + ' IS NULL',
+            )
+            // An unaddressed thread has no participants, or only its active owner. Agent IDs
+            // on a conversation can become null independently when the agent is deleted.
+            .andWhere(
+                `NOT EXISTS (SELECT 1 FROM conversation_participants p
+                WHERE p.${column('conversationId')} = c.id
+                AND (p.${column('participantType')} <> 'user'
+                    OR p.${column('participantId')} <> :owner
+                    OR p.${column('leftAt')} IS NOT NULL))`,
+            )
+            .setParameters({ ...ref, owner: ref.userId })
+            .getRawOne<
+                Coordinates & {
+                    marker: string;
+                    message_tenant_id: string;
+                    message_organization_id: string;
+                }
+            >();
+        const keys = coordinates(ref);
+        return (
+            row?.marker === DISPLAY_ONLY_CONTEXT &&
+            row.message_tenant_id === ref.tenantId &&
+            row.message_organization_id === ref.organizationId &&
+            fields.every((key) => row[key] === keys[key])
+        );
+    }
+
+    private async find(ref: ChatMessage) {
+        const keys = coordinates(ref);
+        const row = await this.db
+            .createQueryBuilder()
+            .select('r.*')
+            .from(TABLE, 'r')
+            .where(keys)
+            .getRawOne<Row>();
+        if (!row || !fields.every((key) => row[key] === keys[key])) throw denied();
+        return row;
+    }
+
+    /** Capture authority before requesting an answer. The caller cannot supply grant epochs. */
+    async begin(message: ChatMessage) {
+        const keys = coordinates(message);
+        const ref = reference(keys);
+        if (!this.secrets.isEnabled() || !(await this.anchored(ref))) throw denied();
+        const allowed = await this.current(ref);
+        if (!allowed) throw denied();
+        return async (input: ProtectedAnswer) => {
+            const { answer, used } = project(allowed, input);
+            const lineage = JSON.stringify(used);
+            const created = stamp(this.clock());
+            const plaintext = JSON.stringify({ purpose, keys, lineage, created, answer });
+            if (Buffer.byteLength(plaintext) > 46000 || !this.secrets.isEnabled()) throw denied();
+            const payload = content(this.secrets, this.secrets.encryptValue(plaintext));
+            if (!(await this.anchored(ref)) || removalReason(used, await this.current(ref)))
+                throw denied();
+            // The message key is consumed even after removal. Never upsert a retired value.
+            await this.db
+                .createQueryBuilder()
+                .insert()
+                .into(TABLE)
+                .values({
+                    ...keys,
+                    created,
+                    lineage,
+                    payload,
+                    notice: null,
+                    due: stamp(this.clock() + this.checkMs),
+                })
+                .execute()
+                .catch(() => {
+                    // QueryFailedError may carry the original bound parameters.
+                    throw denied();
+                });
+            const row = await this.find(ref);
+            if (row.notice || (await this.review(row))) throw denied();
+        };
+    }
+
+    private async remove(row: Row, reason: Removal) {
+        const result = await this.db
+            .createQueryBuilder()
+            .update(TABLE)
+            .set({ payload: null, lineage: null, due: null, notice: reason })
+            .where(coordinates(reference(row)))
+            .andWhere('notice IS NULL')
+            .execute();
+        if (result.affected !== 1) {
+            const saved = await this.find(reference(row));
+            if (saved.payload !== null || !saved.notice) throw denied();
+            return removalNotice(saved.notice);
+        }
+        return reason;
+    }
+
+    private async review(row: Row) {
+        const ref = reference(row);
+        if (!row.lineage) throw denied();
+        const used = authority(ref, JSON.parse(row.lineage));
+        const reason = removalReason(used, await this.current(ref));
+        if (!(await this.anchored(ref))) return this.remove(row, 'access');
+        if (reason) return this.remove(row, reason);
+    }
+
+    private open(payload: string) {
+        try {
+            return JSON.parse(this.secrets.decryptValue(content(this.secrets, payload)));
+        } catch {
+            // Neither the encrypted envelope nor malformed plaintext belongs in an error.
+            throw denied();
+        }
+    }
+
+    async read(message: ChatMessage) {
+        const ref = reference(coordinates(message));
+        const row = await this.find(ref);
+        if (!(await this.anchored(ref))) throw denied();
+        const removed = (reason: Removal) => ({ handling: DISPLAY_ONLY_CONTEXT, removed: reason });
+        if (row.notice) return removed(removalNotice(row.notice));
+        const reason = await this.review(row);
+        if (reason) return removed(reason);
+        const live = await this.find(ref);
+        if (live.notice) return removed(removalNotice(live.notice));
+        if (
+            !live.payload ||
+            !live.lineage ||
+            live.lineage !== row.lineage ||
+            live.created !== row.created
+        )
+            throw denied();
+        const body = this.open(live.payload);
+        if (
+            body.purpose !== purpose ||
+            body.lineage !== live.lineage ||
+            body.created !== live.created ||
+            !fields.every((key) => body.keys[key] === live[key])
+        )
+            throw denied();
+        return {
+            handling: DISPLAY_ONLY_CONTEXT,
+            ...project(authority(ref, JSON.parse(live.lineage)), body.answer).answer,
+        };
+    }
+
+    /** No unscoped scan. Process all matching live rows in bounded, restartable pages. */
+    async sweep(scope: Organization, mode: 'changed' | 'due') {
+        const { tenantId, organizationId, userId } = scope;
+        if (
+            !identifier(tenantId) ||
+            !identifier(organizationId) ||
+            (userId !== undefined && !identifier(userId))
+        )
+            throw denied();
+        const cutoff = stamp(this.clock());
+        const counts = { checked: 0, removed: 0, pending: 0 };
+        let cursor: string | undefined;
+        for (;;) {
+            const query = this.db
+                .createQueryBuilder()
+                .select('r.*')
+                .from(TABLE, 'r')
+                .where('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
+                    tenantId,
+                    organizationId,
+                })
+                .andWhere('r.notice IS NULL');
+            if (userId) query.andWhere('r.user_id = :userId', { userId });
+            if (mode === 'due') query.andWhere('r.due <= :cutoff', { cutoff });
+            if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
+            const rows = await query.orderBy('r.message_id', 'ASC').limit(50).getRawMany<Row>();
+            if (!rows.length) return counts;
+            for (const row of rows) {
+                cursor = row.message_id;
+                if (
+                    row.tenant_id !== tenantId ||
+                    row.organization_id !== organizationId ||
+                    (userId && row.user_id !== userId)
+                )
+                    continue;
+                counts.checked++;
+                try {
+                    if (await this.review(row)) counts.removed++;
+                    else
+                        await this.db
+                            .createQueryBuilder()
+                            .update(TABLE)
+                            .set({ due: stamp(this.clock() + this.checkMs) })
+                            .where(coordinates(reference(row)))
+                            .andWhere('notice IS NULL AND due = :due', { due: row.due })
+                            .execute();
+                } catch {
+                    counts.pending++;
+                }
+            }
+        }
+    }
+}

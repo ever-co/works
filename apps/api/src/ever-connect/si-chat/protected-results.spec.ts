@@ -1,0 +1,411 @@
+import 'reflect-metadata';
+import { randomBytes } from 'node:crypto';
+import { DataSource } from 'typeorm';
+import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
+import { PluginSecretEncService } from '@ever-works/agent/plugins';
+import { CreateEverSiChatResults1798510000000 } from '../../migrations/1798510000000-CreateEverSiChatResults';
+import { ProtectedResults, type CurrentAuthority } from './protected-results';
+import { RemovalSweepJob } from './jobs/removal-sweep.job';
+import type {
+    ChatAuthority,
+    ChatMember,
+    ChatMessage,
+    DataType,
+    ProtectedAnswer,
+} from './result-policy';
+
+const enabled = { EVER_WORKS_SI_CHAT_ENABLED: 'true' };
+const one: ChatMessage = {
+    tenantId: 'tenant',
+    organizationId: 'org',
+    userId: 'member',
+    conversationId: 'conversation',
+    messageId: 'answer',
+};
+const two = { ...one, conversationId: 'another', messageId: 'second', userId: 'other' };
+const otherOrg = {
+    ...one,
+    organizationId: 'other-org',
+    conversationId: 'outside',
+    messageId: 'third',
+};
+const otherTenant = {
+    ...one,
+    tenantId: 'other-tenant',
+    conversationId: 'different',
+    messageId: 'fourth',
+};
+const mark = 'SYNTHETIC_PROTECTED_DATA';
+const key = (scope: ChatMember) =>
+    JSON.stringify([scope.tenantId, scope.organizationId, scope.userId]);
+const migration = new CreateEverSiChatResults1798510000000();
+const settings = process.env;
+let db: DataSource;
+let now: number;
+let grants: Map<string, ChatAuthority>;
+let secrets: PluginSecretEncService;
+let results: ProtectedResults;
+let job: RemovalSweepJob;
+const current: CurrentAuthority = async (member) => grants.get(key(member)) ?? null;
+const rights = (ref = one) => grants.get(key(ref))!;
+const clock = () => now;
+interface StoredRow {
+    message_id: string;
+    payload: string | null;
+    notice: string | null;
+}
+const rows = () => db.query<StoredRow[]>('SELECT * FROM ever_si_chat_results ORDER BY message_id');
+const fresh = (read: CurrentAuthority = current) =>
+    ProtectedResults.create(db, secrets, read, enabled, clock)!;
+
+function signal() {
+    let resolve!: () => void;
+    const promise = new Promise<void>((complete) => {
+        resolve = complete;
+    });
+    return { resolve, promise };
+}
+
+function answer(type: DataType = 'tasks'): ProtectedAnswer {
+    return {
+        answer: mark,
+        results: [
+            {
+                kind: 'evidence',
+                requestId: 'request',
+                dataTypes: [type],
+                payload: mark + '-source',
+            },
+            {
+                kind: 'artifact',
+                requestId: 'request',
+                dataTypes: ['documents'],
+                payload: mark + '-table',
+            },
+        ],
+    };
+}
+
+async function insertMessage(ref: ChatMessage, marker = DISPLAY_ONLY_CONTEXT) {
+    await db.query(
+        'INSERT INTO conversation_messages (id, conversationId, role, content, tenantId, organizationId) VALUES (?, ?, ?, ?, ?, ?)',
+        [ref.messageId, ref.conversationId, 'assistant', marker, ref.tenantId, ref.organizationId],
+    );
+}
+
+beforeEach(async () => {
+    process.env = { ...settings, PLUGIN_SECRET_ENCRYPTION_KEY: randomBytes(32).toString('hex') };
+    now = Date.UTC(2026, 11, 21);
+    db = await new DataSource({ type: 'better-sqlite3', database: ':memory:' }).initialize();
+    await db.query(
+        'CREATE TABLE conversations (id varchar(64) PRIMARY KEY NOT NULL, userId text, organizationId text, tenantId text, kind text, agentId text, contextType text, contextId text)',
+    );
+    await db.query(
+        "CREATE TABLE conversation_messages (id varchar(64) PRIMARY KEY NOT NULL, conversationId text, role text, content text, parts text, authorType text DEFAULT 'system', authorId text, mentions text, attachments text, status text DEFAULT 'sent', tenantId text, organizationId text, replyToMessageId text)",
+    );
+    await db.query(
+        'CREATE TABLE conversation_participants (conversationId text, participantType text, participantId text, leftAt text)',
+    );
+    grants = new Map();
+    for (const ref of [one, two, otherOrg, otherTenant]) {
+        const { tenantId, organizationId, userId, conversationId } = ref;
+        grants.set(key(ref), {
+            tenantId,
+            organizationId,
+            userId,
+            membershipEpoch: 1,
+            tieEpoch: 1,
+            sendChoicesVersion: 'first',
+            grants: { documents: 1, tasks: 1 },
+        });
+        await db.query(
+            'INSERT INTO conversations (id, userId, organizationId, tenantId, kind) VALUES (?, ?, ?, ?, ?)',
+            [conversationId, userId, organizationId, tenantId, 'direct'],
+        );
+        await insertMessage(ref);
+    }
+    const runner = db.createQueryRunner();
+    await migration.up(runner);
+    await migration.up(runner);
+    await runner.release();
+    secrets = new PluginSecretEncService();
+    results = fresh();
+    job = new RemovalSweepJob(results);
+});
+afterEach(async () => {
+    process.env = settings;
+    await db.destroy();
+});
+
+it('stays dormant without an exact switch and a bounded removal interval', () => {
+    for (const flag of [undefined, '', 'false', 'TRUE', '1']) {
+        expect(
+            ProtectedResults.create(db, secrets, current, { EVER_WORKS_SI_CHAT_ENABLED: flag }),
+        ).toBeUndefined();
+    }
+    for (const raw of ['4', '61', '0', 'NaN', ' 5', '5.1', '']) {
+        expect(
+            ProtectedResults.create(db, secrets, current, {
+                ...enabled,
+                EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN: raw,
+            }),
+        ).toBeUndefined();
+    }
+});
+
+it('seals all answer data and keeps the ordinary row content-free across a restart', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const [stored] = await rows();
+    expect(stored.payload?.startsWith('enc::v1::')).toBe(true);
+    expect(JSON.stringify(stored)).not.toContain(mark);
+    expect(JSON.stringify(await db.query('SELECT * FROM conversation_messages'))).not.toContain(
+        mark,
+    );
+    const opened = await fresh().read(one);
+    expect(opened).toEqual({ handling: DISPLAY_ONLY_CONTEXT, ...answer() });
+    expect(hasDisplayOnlyContext(opened)).toBe(true);
+    expect(await db.query('PRAGMA foreign_key_list(ever_si_chat_results)')).toEqual([
+        expect.objectContaining({ table: 'conversation_messages', on_delete: 'CASCADE' }),
+    ]);
+});
+
+it('requires a matching protected placeholder, a private thread, current rights and encryption', async () => {
+    for (const ref of [two, otherOrg, otherTenant]) {
+        const forged = { ...ref, messageId: one.messageId };
+        await expect(results.begin(forged)).rejects.toThrow();
+        await expect(results.read(forged)).rejects.toThrow();
+    }
+    const normal = { ...one, messageId: 'normal' };
+    await insertMessage(normal, 'ordinary');
+    await expect(results.begin(normal)).rejects.toThrow();
+    await db.query("UPDATE conversations SET kind = 'group' WHERE id = ?", [two.conversationId]);
+    await expect(results.begin(two)).rejects.toThrow();
+    const wrong = fresh(async () => rights(otherOrg));
+    await expect(wrong.begin(one)).rejects.toThrow();
+    const save = await results.begin(one);
+    await expect(save(answer('projects'))).rejects.toThrow();
+    await expect(save({ ...answer(), results: [] })).rejects.toThrow();
+    process.env = { ...settings, PLUGIN_SECRET_ENCRYPTION_KEY: '' };
+    secrets = new PluginSecretEncService();
+    await expect(fresh().begin(one)).rejects.toThrow();
+    expect(await rows()).toEqual([]);
+});
+
+it('removes the whole derived answer immediately but preserves unrelated grants and conversations', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const safe = { ...one, messageId: 'safe' };
+    await insertMessage(safe);
+    await (
+        await results.begin(safe)
+    )(answer('documents'));
+    rights().grants = { documents: 1 };
+    rights().sendChoicesVersion = 'narrowed';
+    const removed = { handling: DISPLAY_ONLY_CONTEXT, removed: 'tasks' };
+    expect(await results.read(one)).toEqual(removed);
+    expect(await results.read(safe)).toMatchObject({ answer: mark });
+    const [retired] = await rows();
+    expect(retired).toMatchObject({ payload: null, lineage: null, due: null, notice: 'tasks' });
+    expect(JSON.stringify(retired)).not.toContain(mark);
+    rights().grants.tasks = 2;
+    await expect((await results.begin(one))(answer())).rejects.toThrow();
+    expect(await fresh().read(one)).toEqual(removed);
+});
+
+it.each(['membership', 'tie', 'type'])(
+    'rejects stale %s epochs on a missed removal followed by reinstatement',
+    async (change: string) => {
+        const late = { ...one, messageId: 'late' };
+        await insertMessage(late);
+        const pending = await results.begin(late);
+        await (
+            await results.begin(one)
+        )(answer());
+        if (change === 'membership') rights().membershipEpoch++;
+        if (change === 'tie') rights().tieEpoch++;
+        if (change === 'type') rights().grants.tasks = 2;
+        await expect(pending(answer())).rejects.toThrow();
+        expect(await job.sendChoicesChanged(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+        expect(await fresh().read(one)).toMatchObject({
+            removed: change === 'type' ? 'tasks' : 'access',
+        });
+        expect(await rows()).toHaveLength(1);
+    },
+);
+
+it('scopes member and tie events across members, organizations and tenants, including duplicate delivery', async () => {
+    for (const ref of [one, two, otherOrg, otherTenant]) await (await results.begin(ref))(answer());
+    grants.clear();
+    expect(await job.memberLeft(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect(await job.memberLeft(one)).toEqual({ checked: 0, removed: 0, pending: 0 });
+    expect(await job.tieEnded(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    const live = (await rows()).filter((row) => row.payload !== null);
+    expect(live.map((row) => row.message_id).sort()).toEqual(['fourth', 'third']);
+});
+
+it('refuses cross-message ciphertext even with the same authority', async () => {
+    const next = { ...one, messageId: 'next' };
+    await insertMessage(next);
+    await (
+        await results.begin(one)
+    )(answer());
+    await (
+        await results.begin(next)
+    )(answer());
+    const [first] = await rows();
+    await db.query('UPDATE ever_si_chat_results SET payload = ? WHERE message_id = ?', [
+        first.payload,
+        next.messageId,
+    ]);
+    await expect(results.read(next)).rejects.toThrow();
+    await expect(results.read(one)).resolves.toMatchObject({ answer: mark });
+});
+
+it('denies an unavailable authority without erasing unconfirmed records, then catches up', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    await (
+        await results.begin(two)
+    )(answer());
+    grants.clear();
+    const faulty = fresh(async (member) => {
+        if (member.userId === one.userId) throw new Error('Temporary outage');
+        return null;
+    });
+    await expect(faulty.read(one)).rejects.toThrow();
+    expect(await new RemovalSweepJob(faulty).tieEnded(one)).toEqual({
+        checked: 2,
+        removed: 1,
+        pending: 1,
+    });
+    now += 59 * 60000;
+    expect(await job.catchUp(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect((await rows()).every((row) => row.payload === null)).toBe(true);
+});
+
+it('processes a full scoped backlog inside the hour with a new job instance', async () => {
+    for (let i = 0; i < 53; ++i) {
+        const ref = { ...one, messageId: 'entry-' + i };
+        await insertMessage(ref);
+        await (
+            await results.begin(ref)
+        )(answer());
+    }
+    expect(await job.catchUp(one)).toMatchObject({ checked: 0 });
+    rights().grants = { documents: 1 };
+    now += 30 * 60000;
+    const restarted = new RemovalSweepJob(fresh());
+    expect(await restarted.catchUp(one)).toEqual({ checked: 53, removed: 53, pending: 0 });
+    expect(await restarted.catchUp(one)).toMatchObject({ checked: 0 });
+    expect((await rows()).every((row) => row.payload === null && row.notice === 'tasks')).toBe(
+        true,
+    );
+}, 15000);
+
+it.each([
+    "UPDATE conversations SET agentId = 'agent'",
+    "UPDATE conversations SET contextType = 'task', contextId = 'task-id'",
+    "UPDATE conversation_messages SET tenantId = 'other-tenant'",
+    "UPDATE conversation_messages SET organizationId = 'other-org'",
+    'UPDATE conversation_messages SET organizationId = NULL',
+    "UPDATE conversation_messages SET replyToMessageId = 'agent-reply'",
+    "UPDATE conversation_messages SET parts = '[]'",
+    "UPDATE conversation_messages SET authorType = 'agent'",
+    "UPDATE conversation_messages SET authorId = 'agent'",
+    "UPDATE conversation_messages SET mentions = '[]'",
+    "UPDATE conversation_messages SET attachments = '[]'",
+    "UPDATE conversation_messages SET status = 'failed'",
+    "INSERT INTO conversation_participants VALUES ('conversation', 'agent', 'agent', NULL)",
+    "INSERT INTO conversation_participants VALUES ('conversation', 'user', 'other', NULL)",
+    "INSERT INTO conversation_participants VALUES ('conversation', 'user', 'member', 'left')",
+])(
+    'refuses a shared or non-private placeholder before and after generation (%s)',
+    async (statement: string) => {
+        const save = await results.begin(one);
+        await db.query(statement);
+        await expect(save(answer())).rejects.toThrow();
+        await expect(results.begin(one)).rejects.toThrow();
+        expect(await rows()).toEqual([]);
+    },
+);
+
+it('does not widen an incomplete member event to the whole organization', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    grants.clear();
+    await expect(
+        job.memberLeft({ ...one, userId: undefined } as unknown as ChatMember),
+    ).rejects.toThrow();
+    expect((await rows())[0].notice).toBeNull();
+    expect(await job.memberLeft(one)).toMatchObject({ removed: 1 });
+});
+
+it('treats a malformed authorization response as an outage, never a withdrawal', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const broken = fresh(() =>
+        Promise.resolve({ ...rights(), grants: new Map() as ChatAuthority['grants'] }),
+    );
+    await expect(broken.read(one)).rejects.toThrow();
+    expect(await new RemovalSweepJob(broken).sendChoicesChanged(one)).toEqual({
+        checked: 1,
+        removed: 0,
+        pending: 1,
+    });
+    expect(await results.read(one)).toMatchObject({ answer: mark });
+});
+
+it('never serves a previously authorized answer after a concurrent sweep retired it', async () => {
+    await db.query(
+        "INSERT INTO conversation_participants VALUES ('conversation', 'user', 'member', NULL)",
+    );
+    await (
+        await results.begin(one)
+    )(answer());
+    const started = signal();
+    const resumed = signal();
+    const reader = fresh(async () => {
+        const previous = structuredClone(rights());
+        started.resolve();
+        await resumed.promise;
+        return previous;
+    });
+    const waiting = reader.read(one);
+    await started.promise;
+    rights().grants = { documents: 1 };
+    try {
+        expect(await job.sendChoicesChanged(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    } finally {
+        resumed.resolve();
+    }
+    expect(await waiting).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'tasks' });
+});
+
+it('rejects passthrough encryption and returns a fixed notice even if a notice is malformed', async () => {
+    const passthrough = ProtectedResults.create(
+        db,
+        {
+            isEnabled: () => true,
+            encryptValue: (value) => String(value),
+            decryptValue: (value) => value,
+        },
+        current,
+        enabled,
+        clock,
+    )!;
+    await expect((await passthrough.begin(one))(answer())).rejects.toThrow();
+    expect(await rows()).toEqual([]);
+    const save = await results.begin(one);
+    await save(answer());
+    await expect(save(answer())).rejects.toThrow('Protected answer unavailable');
+    grants.clear();
+    expect(await job.tieEnded(one)).toMatchObject({ removed: 1 });
+    await db.query('UPDATE ever_si_chat_results SET notice = ?', [mark]);
+    expect(await fresh().read(one)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'access' });
+});
