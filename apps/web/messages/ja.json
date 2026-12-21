@@ -2267,6 +2267,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "概要",
+                "tasks": "タスク",
+                "agents": "エージェント"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

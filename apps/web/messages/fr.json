@@ -2298,6 +2298,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Aperçu",
+                "tasks": "Tâches",
+                "agents": "Agents"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

@@ -2267,6 +2267,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "概览",
+                "tasks": "任务",
+                "agents": "代理"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

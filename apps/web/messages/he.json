@@ -2298,6 +2298,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "סקירה כללית",
+                "tasks": "משימות",
+                "agents": "סוכנים"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

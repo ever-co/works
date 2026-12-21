@@ -2298,6 +2298,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Преглед",
+                "tasks": "Задачи",
+                "agents": "Агенти"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

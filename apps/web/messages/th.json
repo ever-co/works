@@ -2267,6 +2267,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "ภาพรวม",
+                "tasks": "งาน",
+                "agents": "เอเจนต์"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

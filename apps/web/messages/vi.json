@@ -2267,6 +2267,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Tổng quan",
+                "tasks": "Nhiệm vụ",
+                "agents": "Tác nhân"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

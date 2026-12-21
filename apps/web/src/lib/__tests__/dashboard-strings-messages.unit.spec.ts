@@ -21,6 +21,7 @@ const PATHS = [
     'dashboard.workDetail.generator.templateSwitched',
     'dashboard.workDetail.tabs.pullRequests',
     'dashboard.workDetail.tabs.tooltips.pullRequests',
+    'dashboard.missionDetail.tabs',
 ] as const;
 
 /** An identifier, the same in every language. */
@@ -31,6 +32,7 @@ const SAME_IN_EVERY_LOCALE = new Set([
 /** Where a language writes the word as English does. */
 const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
     'dashboard.workDetail.tabs.pullRequests': ['nl'],
+    'dashboard.missionDetail.tabs.agents': ['fr'],
 };
 
 const SAMPLE_VALUES = { count: 3, date: '2026-12-21 10:00', provider: 'Example' };

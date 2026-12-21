@@ -2267,6 +2267,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "개요",
+                "tasks": "작업",
+                "agents": "에이전트"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",

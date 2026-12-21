@@ -3651,6 +3651,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Overview",
+                "tasks": "Tasks",
+                "agents": "Agents"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
