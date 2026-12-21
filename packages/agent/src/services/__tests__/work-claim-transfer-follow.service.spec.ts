@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { Logger } from '@nestjs/common';
 import { Work } from '../../entities/work.entity';
 import {
     CLAIM_TRANSFER_CHECK_INTERVAL_MS,
@@ -337,11 +338,17 @@ describe('WorkClaimTransferFollowService.followCompletedTransfers', () => {
         expect(work.getRepoOwner('data')).toBe(CLAIMANT);
     });
 
-    it('never fails the caller when the invitations cannot be read', async () => {
+    it('never fails the caller when the invitations cannot be read, and logs why', async () => {
+        const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
         invitations.listForWork.mockRejectedValue(new Error('connection terminated'));
 
-        await expect(service.followCompletedTransfers(claimedWork(), NOW)).resolves.toBe(false);
-        expect(works.update).not.toHaveBeenCalled();
+        try {
+            await expect(service.followCompletedTransfers(claimedWork(), NOW)).resolves.toBe(false);
+            expect(works.update).not.toHaveBeenCalled();
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('connection terminated'));
+        } finally {
+            warn.mockRestore();
+        }
     });
 
     it('keeps a Work with no record for the repositories that stayed as it is', async () => {

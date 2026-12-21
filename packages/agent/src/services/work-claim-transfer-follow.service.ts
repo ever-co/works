@@ -291,7 +291,7 @@ export class WorkClaimTransferFollowService {
             return await this.follow(work);
         } catch (error) {
             this.logger.warn(
-                `Work ${work.id}: its claim transfers could not be checked (${errorName(error)}); asked again later.`,
+                `Work ${work.id}: its claim transfers could not be checked (${errorDetail(error)}); asked again later.`,
             );
             return false;
         }
@@ -474,6 +474,14 @@ function recordedRepositoryId(work: Work, record: RepoTransferRecord): string | 
 function errorName(error: unknown): string {
     if (error instanceof Error) {
         return error.name;
+    }
+    return 'unknown error';
+}
+
+/** An unexpected failure (the database, a malformed record) is logged with its message. */
+function errorDetail(error: unknown): string {
+    if (error instanceof Error) {
+        return `${error.name}: ${error.message}`;
     }
     return 'unknown error';
 }
