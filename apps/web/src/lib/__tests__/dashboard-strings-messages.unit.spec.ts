@@ -12,6 +12,7 @@ const PATHS = [
     'dashboard.workDetail.members.invite.modes',
     'dashboard.workDetail.members.invite.ownerClaim',
     'dashboard.workDetail.members.invite.errors.providerUsernameRequired',
+    'dashboard.workDetail.members.pendingInvitations',
 ] as const;
 
 /** An identifier, the same in every language. */

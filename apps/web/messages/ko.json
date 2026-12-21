@@ -5042,6 +5042,14 @@
                         "failed": "멤버 초대 실패. 다시 시도해 주세요."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "대기 중인 초대",
+                    "description": "수락을 기다리는 일회용 링크입니다.",
+                    "linkOnly": "(링크 전용)",
+                    "expires": "{date}에 만료",
+                    "revoke": "취소",
+                    "revoking": "취소하는 중…"
+                },
                 "confirmRemove": {
                     "title": "멤버 제거",
                     "description": "이 워크에서 {username}을(를) 제거하시겠습니까? 모든 액세스가 상실됩니다.",

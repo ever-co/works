@@ -5042,6 +5042,14 @@
                         "failed": "Gagal mengundang anggota. Silakan coba lagi."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Undangan tertunda",
+                    "description": "Tautan sekali pakai yang menunggu diterima.",
+                    "linkOnly": "(hanya tautan)",
+                    "expires": "Kedaluwarsa {date}",
+                    "revoke": "Cabut",
+                    "revoking": "Mencabut…"
+                },
                 "confirmRemove": {
                     "title": "Hapus Anggota",
                     "description": "Apakah Anda yakin ingin menghapus {username} dari karya ini? Mereka akan kehilangan semua akses.",

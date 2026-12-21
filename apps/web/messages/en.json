@@ -7304,6 +7304,14 @@
                         "failed": "Failed to invite member. Please try again."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Pending invitations",
+                    "description": "Single-use links awaiting acceptance.",
+                    "linkOnly": "(link-only)",
+                    "expires": "Expires {date}",
+                    "revoke": "Revoke",
+                    "revoking": "Revoking…"
+                },
                 "confirmRemove": {
                     "title": "Remove Member",
                     "description": "Are you sure you want to remove {username} from this Work? They will lose all access.",

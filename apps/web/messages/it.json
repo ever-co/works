@@ -5042,6 +5042,14 @@
                         "failed": "Impossibile invitare il membro. Riprova."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Inviti in sospeso",
+                    "description": "Link monouso in attesa di accettazione.",
+                    "linkOnly": "(solo link)",
+                    "expires": "Scade il {date}",
+                    "revoke": "Revoca",
+                    "revoking": "Revoca in corso…"
+                },
                 "confirmRemove": {
                     "title": "Rimuovi membro",
                     "description": "Sei sicuro di voler rimuovere {username} da questa lavori? Perderà tutto l'accesso.",

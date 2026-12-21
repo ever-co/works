@@ -5116,6 +5116,14 @@
                         "failed": "נכשל בהזמנת החבר. נסה שוב."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "הזמנות ממתינות",
+                    "description": "קישורים חד-פעמיים שממתינים לאישור.",
+                    "linkOnly": "(קישור בלבד)",
+                    "expires": "פג תוקף ב-{date}",
+                    "revoke": "בטל",
+                    "revoking": "מבטל…"
+                },
                 "confirmRemove": {
                     "title": "הסר חבר",
                     "description": "האם אתה בטוח שברצונך להסיר את {username} מעבודה זו? הם יאבדו את כל הגישה.",

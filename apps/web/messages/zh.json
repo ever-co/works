@@ -5042,6 +5042,14 @@
                         "failed": "邀请成员失败。请重试。"
                     }
                 },
+                "pendingInvitations": {
+                    "title": "待处理的邀请",
+                    "description": "等待接受的一次性链接。",
+                    "linkOnly": "（仅链接）",
+                    "expires": "过期时间：{date}",
+                    "revoke": "撤销",
+                    "revoking": "正在撤销…"
+                },
                 "confirmRemove": {
                     "title": "移除成员",
                     "description": "您确定要从此作品移除 {username} 吗？他们将失去所有访问权限。",

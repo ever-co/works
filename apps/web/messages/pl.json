@@ -5042,6 +5042,14 @@
                         "failed": "Nie udało się zaprosić członka. Spróbuj ponownie."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Oczekujące zaproszenia",
+                    "description": "Linki jednorazowe czekające na akceptację.",
+                    "linkOnly": "(tylko link)",
+                    "expires": "Wygasa {date}",
+                    "revoke": "Unieważnij",
+                    "revoking": "Unieważnianie…"
+                },
                 "confirmRemove": {
                     "title": "Usuń członka",
                     "description": "Czy na pewno chcesz usunąć {username} z tego pracy? Straci cały dostęp.",

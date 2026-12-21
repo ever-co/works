@@ -5042,6 +5042,14 @@
                         "failed": "メンバーの招待に失敗しました。もう一度お試しください。"
                     }
                 },
+                "pendingInvitations": {
+                    "title": "保留中の招待",
+                    "description": "承認を待っている使い捨てリンク。",
+                    "linkOnly": "（リンクのみ）",
+                    "expires": "有効期限: {date}",
+                    "revoke": "取り消す",
+                    "revoking": "取り消し中…"
+                },
                 "confirmRemove": {
                     "title": "メンバーを削除",
                     "description": "このワークから {username} を削除してもよろしいですか？すべてのアクセス権が失われます。",

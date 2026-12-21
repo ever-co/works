@@ -5042,6 +5042,14 @@
                         "failed": "Falha ao convidar membro. Tente novamente."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Convites pendentes",
+                    "description": "Links de uso único aguardando aceitação.",
+                    "linkOnly": "(somente link)",
+                    "expires": "Expira em {date}",
+                    "revoke": "Revogar",
+                    "revoking": "Revogando…"
+                },
                 "confirmRemove": {
                     "title": "Remover Membro",
                     "description": "Tem certeza de que deseja remover {username} deste trabalho? Eles perderão todo o acesso.",

@@ -5116,6 +5116,14 @@
                         "failed": "Fehler beim Einladen des Mitglieds. Bitte versuchen Sie es erneut."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Ausstehende Einladungen",
+                    "description": "Einmal-Links, die auf Annahme warten.",
+                    "linkOnly": "(nur Link)",
+                    "expires": "Läuft ab am {date}",
+                    "revoke": "Widerrufen",
+                    "revoking": "Wird widerrufen…"
+                },
                 "confirmRemove": {
                     "title": "Mitglied entfernen",
                     "description": "Sind Sie sicher, dass Sie {username} aus diesem Werk entfernen möchten? Sie verlieren allen Zugriff.",

@@ -5042,6 +5042,14 @@
                         "failed": "Üye davet etme başarısız. Lütfen tekrar deneyin."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Bekleyen davetler",
+                    "description": "Kabul edilmeyi bekleyen tek kullanımlık bağlantılar.",
+                    "linkOnly": "(yalnızca bağlantı)",
+                    "expires": "Son geçerlilik: {date}",
+                    "revoke": "İptal et",
+                    "revoking": "İptal ediliyor…"
+                },
                 "confirmRemove": {
                     "title": "Üye Kaldır",
                     "description": "{username}'i bu işten kaldırmak istediğinizden emin misiniz? Tüm erişimlerini kaybedecekler.",

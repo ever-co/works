@@ -5116,6 +5116,14 @@
                         "failed": "Échec de l'invitation du membre. Veuillez réessayer."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Invitations en attente",
+                    "description": "Liens à usage unique en attente d'acceptation.",
+                    "linkOnly": "(lien uniquement)",
+                    "expires": "Expire le {date}",
+                    "revoke": "Révoquer",
+                    "revoking": "Révocation…"
+                },
                 "confirmRemove": {
                     "title": "Supprimer le membre",
                     "description": "Êtes-vous sûr de vouloir supprimer {username} de ce travail ? Ils perdront tout accès.",

@@ -5042,6 +5042,14 @@
                         "failed": "Kon lid niet uitnodigen. Probeer het opnieuw."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Openstaande uitnodigingen",
+                    "description": "Links voor eenmalig gebruik die wachten op acceptatie.",
+                    "linkOnly": "(alleen link)",
+                    "expires": "Verloopt op {date}",
+                    "revoke": "Intrekken",
+                    "revoking": "Bezig met intrekken…"
+                },
                 "confirmRemove": {
                     "title": "Lid verwijderen",
                     "description": "Weet u zeker dat u {username} uit dit werk wilt verwijderen? Ze verliezen alle toegang.",

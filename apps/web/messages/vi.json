@@ -5042,6 +5042,14 @@
                         "failed": "Không thể mời thành viên. Vui lòng thử lại."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Lời mời đang chờ",
+                    "description": "Liên kết dùng một lần đang chờ được chấp nhận.",
+                    "linkOnly": "(chỉ liên kết)",
+                    "expires": "Hết hạn {date}",
+                    "revoke": "Thu hồi",
+                    "revoking": "Đang thu hồi…"
+                },
                 "confirmRemove": {
                     "title": "Xóa thành viên",
                     "description": "Bạn có chắc chắn muốn xóa {username} khỏi công việc này không? Họ sẽ mất toàn bộ quyền truy cập.",
