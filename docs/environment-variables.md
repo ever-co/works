@@ -99,6 +99,8 @@ A session lasts 7 days; this is not a setting. `JWT_SECRET` and the other `JWT_*
 
 The platform GitHub App is configured on the API with `GITHUB_APP_ID`, `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_APP_WEBHOOK_SECRET`, `GITHUB_APP_SLUG`, `GITHUB_APP_SETUP_URL` and `GITHUB_APP_CALLBACK_URL`. The [Connect Integrations guide](./guides/connect-integrations.md#2-github) has the table.
 
+Check results drive the [CI fix loop](./features/ci-auto-resume.md#what-refuses-to-resume) only when they come from `github-actions` or from a GitHub App whose slug is listed in `GITHUB_TRUSTED_CHECK_APPS` (comma-separated, for example `my-ci-app,other-ci-app`). `github-actions` is always trusted.
+
 Give the App the account permission **"Email addresses: read"**. With it, the setup callback reads the user's verified email addresses for account linking. Without it, the callback still completes: it uses the public profile email, treats that email as unverified, and logs a warning.
 
 For Actions runners on computers, also give it the repository permission **"Administration: Read and write"** and the organization permission **"Self-hosted runners: Read and write"** (the hosted App asks for both by default; see [Permissions the GitHub App needs](./features/fleet-actions-runners.md#permissions-the-github-app-needs)).
