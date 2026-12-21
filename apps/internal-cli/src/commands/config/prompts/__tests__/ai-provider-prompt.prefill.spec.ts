@@ -59,6 +59,20 @@ describe('AiProviderPromptService: a rerun of setup offers the saved values', ()
         ]);
     });
 
+    it('takes a newly typed key over the saved one', async () => {
+        const stubs = service as unknown as PromptStubs;
+        stubs.promptPasswordRequired = vi.fn().mockResolvedValue('sk-typed-over-saved-key');
+
+        const result = await service.promptAiProviderConfiguration({
+            AI_DEFAULT_PROVIDER: 'openai',
+            PLUGIN_OPENAI_API_KEY: 'sk-saved-openai-key',
+        });
+
+        expect(result.providers).toEqual([
+            expect.objectContaining({ name: 'openai', apiKey: 'sk-typed-over-saved-key' }),
+        ]);
+    });
+
     it('keeps the values an older setup saved under its own names', async () => {
         const result = await service.promptAiProviderConfiguration({
             AI_DEFAULT_PROVIDER: 'openrouter',

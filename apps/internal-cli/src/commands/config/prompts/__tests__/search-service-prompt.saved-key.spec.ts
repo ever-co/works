@@ -49,6 +49,18 @@ describe('SearchServicePromptService: a rerun of setup and the saved Tavily key'
         expect(result.tavilyApiKey).toBe('tvly-older-setup-key-123456');
     });
 
+    it('checks and takes a newly typed key over the saved one', async () => {
+        const stubs = service as unknown as PromptStubs;
+        stubs.promptPasswordRequired = vi.fn(async () => 'tvly-typed-over-saved-123456');
+
+        const result = await service.promptSearchServiceConfiguration({
+            PLUGIN_TAVILY_API_KEY: 'tvly-saved-key-123456',
+        });
+
+        expect(result.tavilyApiKey).toBe('tvly-typed-over-saved-123456');
+        expect(fetchSpy).toHaveBeenCalledTimes(1);
+    });
+
     it('still asks for a key and checks it when none is saved', async () => {
         const result = await service.promptSearchServiceConfiguration({});
 
