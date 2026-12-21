@@ -28,17 +28,16 @@ A Task is not exclusive to any one of those. The same Task can belong to a Work 
 
 Go to `/tasks` → **New Task**, or straight to `/tasks/new`. (**Browse templates**, beside it in the page header, opens the template catalog described below.)
 
-| Field                        | Required | What it does                                                                                                                                 |
-| ---------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Title**                    | Yes      | Up to **200 characters** — the input stops accepting more, and the API rejects anything longer. **Create** stays disabled while it is blank. |
-| **Description**              | No       | Free text. Rejected with a 400 if it contains a secret-like value (API keys and similar) — credentials belong in plugin settings.            |
-| **Work**                     | No       | Files the Task under a Work. Attachments only work on a Work-scoped Task, so pick one here if you plan to attach anything.                   |
-| **Priority**                 | No       | `p0`–`p4`. Defaults to **P3**.                                                                                                               |
-| **Labels**                   | No       | Comma-separated. Blank entries are dropped and each label is trimmed. See the auto-derive rule below.                                        |
-| **Acceptance checks**        | No       | Collapsed section. Plus a **Max gate attempts** picker (_Inherit from Work_, or 1–5). Left empty, the Task inherits the Work's defaults.     |
-| **Due date**, **Start date** | No       | Under **Organize**. The start date cannot be after the due date.                                                                             |
-| **Estimate (minutes)**       | No       | Under **Organize**. A whole number of minutes from 0 to 525600.                                                                              |
-| **Also work in**             | No       | Extra repositories checked out next to the Work's repository when the Task runs on one of your machines.                                     |
+| Field                 | Required | What it does                                                                                                                                 |
+| --------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Title**             | Yes      | Up to **200 characters** — the input stops accepting more, and the API rejects anything longer. **Create** stays disabled while it is blank. |
+| **Description**       | No       | Free text. Rejected with a 400 if it contains a secret-like value (API keys and similar) — credentials belong in plugin settings.            |
+| **Work**              | No       | Files the Task under a Work. Attachments only work on a Work-scoped Task, so pick one here if you plan to attach anything.                   |
+| **Priority**          | No       | `p0`–`p4`. Defaults to **P3**.                                                                                                               |
+| **Labels**            | No       | Comma-separated. Blank entries are dropped and each label is trimmed. See the auto-derive rule below.                                        |
+| **Acceptance checks** | No       | Collapsed section. Plus a **Max gate attempts** picker (_Inherit from Work_, or 1–5). Left empty, the Task inherits the Work's defaults.     |
+
+Under **Organize**, the form also takes a **Due date**, a **Start date** (not after it) and an **Estimate (minutes)** from 0 to 525600. **Also work in** adds repositories checked out beside the Work's one when the Task runs on your machine.
 
 A new Task is created in **Backlog** — the form has no status picker. It is given a per-account slug (`T-1`, `T-2`, …) that shows on every card, row and board tile. Slugs are numbered per account, so two accounts can each hold a `T-1`.
 
@@ -49,7 +48,7 @@ The Labels field mirrors the **slugified title** as you type: lowercase, every r
 The derived label is also **truncated to 80 characters**, cut on a hyphen boundary where one lands past the halfway mark and with any trailing hyphen stripped. So a long title no longer produces an uncreatable Task — it produces a shortened label.
 
 :::caution A label you type yourself is also capped at 80
-The 80-character cap is enforced by the API on every label, not just the derived one. Auto-derivation stays inside it. On the **New Task** form, a longer label you type is shortened to its first 80 characters when you create the Task, and the field says so. A longer label sent to the API is rejected and the Task is not created.
+The 80-character cap is enforced by the API on every label. The **New Task** form shortens a longer label you type to its first 80 characters and says so; the API rejects one sent directly, and the Task is not created.
 :::
 
 :::warning The Task chip on `/new` does not pre-fill this form
@@ -129,7 +128,7 @@ Task mounts at most eight of them.
 
 Five levels, `p0` (most urgent) through `p4`, defaulting to `p3`.
 
-**Priority is a filter, a label and the board's default order.** Cards and Table list Tasks by **most recently updated, descending**. On the `/tasks` board each column is sorted by **Priority** by default, and the board's sort control switches it to **Recently updated**. Priority does not change execution order and gates nothing.
+**Priority is a filter, a label and the board's default order.** Cards and Table list Tasks most recently updated first. The `/tasks` board sorts each column by **Priority** by default, or by **Recently updated**. Priority does not change execution order and gates nothing.
 
 The five levels also do not read the same everywhere. What each surface renders:
 
@@ -158,7 +157,7 @@ Changing the owners of a Task that has sub-tasks is refused: _"Task … has N su
 :::
 
 :::note Mission and Idea can be changed after creation
-The detail page's right rail has editable **Mission** and **Idea** pickers next to **Work**. **Add existing** on a Mission's or Idea's Tasks tab also links a Task to it.
+Use the pickers in the detail page's right rail, or **Add existing** on a Mission's or Idea's Tasks tab.
 :::
 
 ## Sub-tasks
@@ -191,7 +190,7 @@ The filter bar at the top is a real form — set what you want and press **Apply
 | **Priority** | One priority, or Any priority.                                                                 |
 | **Label**    | Matches a whole label, case-insensitively — `bug` finds a Task labelled `Bug`, but not `bugs`. |
 
-Below the bar, a segmented control switches between three views. Your browser remembers the choice, and the URL carries it as `?view=`, so a shared link opens the same view. A browser that never chose one starts on Cards.
+Below the bar, a segmented control switches between three views. Your browser remembers the choice and the URL carries it as `?view=`; a browser that never chose starts on Cards.
 
 | View       | What it shows                                                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------- |
@@ -202,7 +201,7 @@ Below the bar, a segmented control switches between three views. Your browser re
 Cards and Table additionally get a row of **status pills** for quick client-side narrowing, and the count badge reads `shown / total`. Those pills disappear once you have picked a Status in the filter bar (the server already filtered) and are hidden in Kanban, where the columns are the status filter; in both of those cases the badge falls back to a plain count.
 
 :::caution Done and Cancelled start with the last 7 days
-On `/tasks`, Kanban reads each column on its own: a column shows its first 50 cards, **Show N more** loads the next ones, and its count is the column's total under your filters. **Done** and **Cancelled** show the last 7 days by default; the board's completed-window control switches to 30 or 90 days or all time. On a scoped list, such as a Mission's Tasks tab, a column renders 15 cards before **Show N more**.
+On `/tasks`, each Kanban column loads on its own: its first 50 cards, **Show N more** for the next ones, and a count of its total under your filters. **Done** and **Cancelled** show the last 7 days unless you pick 30 or 90 days or all time. On a scoped list, such as a Mission's Tasks tab, a column shows 15 cards before **Show N more**.
 :::
 
 ### Working on the board
@@ -267,7 +266,7 @@ The automatic restore is a normal transition, so it has to be legal from **Block
 
 ### Who can move a Task
 
-A Task belongs to its owner (its **`userId`**), who can read, edit and move it. In an Organization, people the Task's visibility admits can also read it: its participants, the members of its Team or Work, or the whole Organization for an organization-wide Task. The list's **Shared with me** and **Organization** tabs show those Tasks. The Task's user assignees, approvers and reviewers may also move it; other readers get _"Only the owner and the assignees, approvers and reviewers of a Task can move it."_ A Task you cannot read reads as _not found_ rather than _forbidden_.
+A Task belongs to its owner (its **`userId`**), who can read, edit and move it. In an Organization, its visibility also lets its participants, its Team or Work members, or the whole Organization read it (the **Shared with me** and **Organization** tabs). Its user assignees, approvers and reviewers may also move it; other readers get _"Only the owner and the assignees, approvers and reviewers of a Task can move it."_ A Task you cannot read reads as _not found_ rather than _forbidden_.
 
 That column is who the Task **belongs to**, which is a different field from who raised it. A Task an Agent creates through its own tool is recorded as agent-created but still belongs to that Agent's owner, and is reachable only by them.
 
@@ -402,7 +401,7 @@ A Task can declare its own acceptance checks — commands that must exit `0` bef
 Leave the section empty and the Task inherits the Work's `checkDefaults` untouched. **Max gate attempts** (_Inherit from Work_, or 1–5) caps how many times a red gate sends the Agent back to fix it **within a single run**. When the cap is reached that run stops retrying and finalizes with its gate still red; the Task's own status is not changed by the budget.
 
 :::caution A Task holds at most 20 checks
-The API rejects more than **20** acceptance checks on a Task, on both create and update. The editor keeps adding rows past 20, then save stops with _"A Task can have at most 20 checks; this one has N. Remove some, then save."_ Keep the list at 20 or fewer.
+The API rejects more than **20** acceptance checks on a Task, on create and update. The editor keeps adding rows, then save stops with _"A Task can have at most 20 checks; this one has N. Remove some, then save."_
 :::
 
 The full model — how a Task's checks merge over the Work's defaults, what `off` / `warn` / `required` mean, and how to read a gate result — is in [Quality Gates](./quality-gates.md).
