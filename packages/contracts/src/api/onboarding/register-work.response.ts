@@ -10,6 +10,11 @@ export interface RegisterWorkResponse {
 	subdomain: string;
 	deploymentUrl?: string;
 	warnings?: ReadonlyArray<string>;
+	/**
+	 * Signs every webhook sent to the registration's `webhookUrl`. Returned once, in the
+	 * response that created the registration, and only when a `webhookUrl` was given.
+	 */
+	webhookSecret?: string;
 }
 
 export type RegisterWorkErrorCode =
