@@ -233,7 +233,7 @@ Open `/works/:id/kb` and drop your copy files into the upload zone — a plain `
 
 ### Create a Work-scoped Agent
 
-1. Sidebar → **Teams** → **Agents** tab → **+ New Agent**.
+1. Sidebar → **Teams** → **Agents** tab → **Create Agent Manually**.
 2. Start from a template, or choose **Start from scratch**.
 3. Choose the scope: **Work**, and select this Work. A Work-scoped Agent acts only on its one Work, and can only create or assign work to scopes equal to or narrower than its own.
 4. Name it: a landing page suits something like a "Conversion Editor" that owns the headline, the CTA and the FAQ. Optionally set **Team** and **Reports to**, then press **Create Agent**.

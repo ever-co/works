@@ -240,7 +240,7 @@ More: [Community PR Processing](../features/community-pr-processing.md), [Item S
 ## Next steps
 
 - **Seed the Knowledge Base.** Each Work has a KB workbench at `/works/:id/kb`. Drop in brand voice, inclusion criteria, the personas you are writing for, and prior research; every later run and every Agent reads from it, so the directory gets more on-brand over time instead of drifting. See [Knowledge Base & Memory](../features/knowledge-base.md).
-- **Hire a Work-scoped Agent.** From the Work, **+ New Agent** opens `/works/:id/agents/new` with the scope pinned to this Work. A Work-scoped Agent — a "Directory Curator", a "Source Auditor" — only acts on this one directory, carries its own instructions, budget and heartbeat cadence, and wakes on schedule to decide what to do next. See [Agents](../features/agents.md).
+- **Hire a Work-scoped Agent.** From the Work's **Agents** menu, **New Agent** opens `/works/:id/agents/new` with the scope pinned to this Work. A Work-scoped Agent — a "Directory Curator", a "Source Auditor" — only acts on this one directory, carries its own instructions, budget and heartbeat cadence, and wakes on schedule to decide what to do next. See [Agents](../features/agents.md).
 - **Cap the spend.** Set a budget on the Work before you leave it running unattended: [Budgets & Usage](../features/budgets-and-usage.md).
 - **Tune the writing.** [Advanced Prompts](../features/advanced-prompts.md) customises the prompts the pipeline steps use, separately from the comparison prompts.
 
