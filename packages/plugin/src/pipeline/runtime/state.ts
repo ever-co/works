@@ -6,6 +6,7 @@ import type {
 	PluginContext,
 	PluginSettings,
 	PipelineStepDefinition,
+	SettingSource,
 	StepState,
 	StepStatus
 } from '../../index.js';
@@ -35,6 +36,7 @@ export interface PipelineRuntimeHelpers<TStepId extends string> {
 		stepName?: string
 	) => void;
 	readonly resolveSettings: typeof resolveScopedSettings;
+	readonly resolveSettingSources: typeof resolveScopedSettingSources;
 	readonly buildMetrics: (startTime: number, duration: number, itemCount: number, custom?: object) => PipelineMetrics;
 	readonly finalizeCompletedState: (state: PipelineState<TStepId>) => PipelineState<TStepId>;
 	readonly buildErrorResult: (
@@ -198,6 +200,45 @@ export async function resolveScopedSettings(
 	}
 }
 
+/**
+ * Where each value {@link resolveScopedSettings} answers came from (`work`,
+ * `user`, `admin`, `env`, `platform` or `default`), by the same merge. Only
+ * sources come back, never a value. Best effort: a host without source
+ * information, or a failed read, answers an empty map.
+ */
+export async function resolveScopedSettingSources(
+	context: PluginContext | null,
+	userId: string,
+	workId: string
+): Promise<Readonly<Record<string, SettingSource>>> {
+	const sources: Record<string, SettingSource> = Object.create(null);
+	if (typeof context?.getResolvedSettings !== 'function') {
+		return sources;
+	}
+
+	try {
+		const [userResolved, workResolved] = await Promise.all([
+			context.getResolvedSettings('user', userId),
+			context.getResolvedSettings('work', workId)
+		]);
+
+		for (const [key, setting] of Object.entries(userResolved ?? {})) {
+			sources[key] = setting.source;
+		}
+		for (const [key, setting] of Object.entries(workResolved ?? {})) {
+			if (isWorkScopedOverride(setting.value)) {
+				sources[key] = setting.source;
+			}
+		}
+	} catch (err) {
+		context.logger?.warn(
+			`resolveScopedSettingSources: failed to load setting sources for user=${userId} work=${workId}: ${err instanceof Error ? err.message : String(err)}`
+		);
+	}
+
+	return sources;
+}
+
 export function buildPipelineMetrics(
 	startTime: number,
 	duration: number,
@@ -348,6 +389,7 @@ export function createPipelineRuntimeHelpers<TStepId extends string>(
 		reportProgress,
 		reportItemProgress,
 		resolveSettings: resolveScopedSettings,
+		resolveSettingSources: resolveScopedSettingSources,
 		buildMetrics,
 		finalizeCompletedState,
 		buildErrorResult,
