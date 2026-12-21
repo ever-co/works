@@ -85,6 +85,17 @@ describe('EntityAttachmentsSection labels', () => {
         expect(await screen.findByRole('alert')).toHaveTextContent('Trennen fehlgeschlagen');
     });
 
+    it('shows the message a failed detach comes with as it was written', async () => {
+        renderPanel({
+            onDetach: () => Promise.reject(new Error('This file is still used by a Task.')),
+        });
+        fireEvent.click(screen.getByTestId(`${TEST_ID}-detach-${BRIEF.id}`));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(
+            'This file is still used by a Task.',
+        );
+    });
+
     it('says the detach failed when the error message is empty', async () => {
         renderPanel({ onDetach: () => Promise.reject(new Error('')) });
         fireEvent.click(screen.getByTestId(`${TEST_ID}-detach-${BRIEF.id}`));
