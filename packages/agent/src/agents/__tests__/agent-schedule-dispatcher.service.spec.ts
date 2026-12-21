@@ -338,6 +338,46 @@ describe('AgentScheduleDispatcherService.pauseForUnschedulableCadence', () => {
         );
     });
 
+    it('pauses a recovered stuck Agent whose cadence has no next time', async () => {
+        const stuck = makeAgent({
+            id: 'a1',
+            status: AgentStatus.RUNNING,
+            heartbeatCadence: 'not a cron',
+        });
+        agentRepo.findStuckRunning = jest.fn().mockResolvedValue([stuck]);
+        agentRepo.updateById = jest.fn().mockResolvedValue(undefined);
+        agentRepo.findDueForHeartbeat = jest.fn().mockResolvedValue([]);
+
+        const summary = await svc.dispatchDue({ enqueue: jest.fn() });
+
+        expect(summary.recoveredStuck).toBe(1);
+        expect(agentRepo.writeHalt).toHaveBeenCalledWith(
+            'a1',
+            expect.objectContaining({ haltReason: AgentHaltReason.SCHEDULE }),
+        );
+        expect(agentRepo.transitionStatus).toHaveBeenCalledWith(
+            'a1',
+            AgentStatus.ACTIVE,
+            AgentStatus.PAUSED,
+        );
+    });
+
+    it('leaves a recovered stuck manual Agent active', async () => {
+        const stuck = makeAgent({ status: AgentStatus.RUNNING, heartbeatCadence: 'manual' });
+        agentRepo.findStuckRunning = jest.fn().mockResolvedValue([stuck]);
+        agentRepo.updateById = jest.fn().mockResolvedValue(undefined);
+        agentRepo.findDueForHeartbeat = jest.fn().mockResolvedValue([]);
+
+        await svc.dispatchDue({ enqueue: jest.fn() });
+
+        expect(agentRepo.updateById).toHaveBeenCalledWith(
+            stuck.id,
+            expect.objectContaining({ status: AgentStatus.ACTIVE, nextHeartbeatAt: null }),
+        );
+        expect(agentRepo.writeHalt).not.toHaveBeenCalled();
+        expect(agentRepo.transitionStatus).not.toHaveBeenCalled();
+    });
+
     it("writes one AGENT_PAUSED row in the Agent's activity", async () => {
         await svc.pauseForUnschedulableCadence(input);
 

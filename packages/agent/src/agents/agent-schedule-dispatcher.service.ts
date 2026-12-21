@@ -7,7 +7,7 @@ import { ActivityActionType, ActivityStatus } from '../entities/activity-log.typ
 import { AgentHaltReason, AgentStatus } from '../entities/agent.entity';
 import type { Agent } from '../entities/agent.entity';
 import { AgentHaltService } from './agent-halt.service';
-import { computeNextHeartbeat } from './heartbeat-cron';
+import { computeNextHeartbeat, isScheduledCadence } from './heartbeat-cron';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 
 export interface AgentDispatchEntry {
@@ -484,13 +484,22 @@ export class AgentScheduleDispatcherService {
         const stuck = await this.agentRepository.findStuckRunning(cutoff);
         let count = 0;
         for (const agent of stuck) {
-            const next = computeNextHeartbeat(agent.heartbeatCadence);
+            const cadence = agent.heartbeatCadence;
+            const next = computeNextHeartbeat(cadence);
             await this.agentRepository.updateById(agent.id, {
                 status: AgentStatus.ACTIVE,
                 nextHeartbeatAt: next,
                 lastRunStatus: 'recovered-stuck',
             });
             count += 1;
+            const scheduleLost = next === null && isScheduledCadence(cadence);
+            if (scheduleLost) {
+                await this.pauseForUnschedulableCadence({
+                    agentId: agent.id,
+                    userId: agent.userId,
+                    cadence,
+                });
+            }
         }
         if (count > 0) {
             this.logger.warn(`Recovered ${count} stuck-running Agent(s)`);
