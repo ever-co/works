@@ -1006,7 +1006,7 @@ export class KbController {
     @ApiOperation({
         summary: 'Re-run extraction for a failed or skipped KB upload',
         description:
-            'Owner / manager only. Reads the persisted bytes from storage and runs extract+materialize again. If the MIME type still has no extractor route (Phase 1B/b text passthrough only), the upload stays skipped with an updated reason.',
+            'Owner / manager only. Reads the persisted bytes from storage and runs extract+materialize again; the text of a failed PDF, DOCX or XLSX fills the empty document its first pass left. If the MIME type has no extractor route, the upload stays skipped with an updated reason.',
     })
     @ApiResponse({ status: 200, description: 'Re-extraction kicked off / completed' })
     @ApiResponse({ status: 403, description: 'Manager+ role required' })

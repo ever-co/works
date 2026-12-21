@@ -1796,6 +1796,34 @@ describe('KnowledgeBaseService', () => {
             expect(kinds).not.toContain(ActivityActionType.KB_DOCUMENT_CREATED);
         });
 
+        it('a MIME with no extractor route says what is kept and what to do, not a release plan', async () => {
+            // The reason is shown to the person in the Originals panel.
+            storage.putObject.mockResolvedValue({ key: 'kb-originals/freeform/abc.bin', url: '' });
+            const uploadRow = buildUpload({
+                mimeType: 'application/octet-stream',
+                originalFilename: 'spec.bin',
+            });
+            uploadRepo.create.mockResolvedValue(uploadRow);
+            uploadRepo.update.mockResolvedValue(uploadRow);
+            uploadRepo.findById.mockResolvedValue(uploadRow);
+
+            await service.createUpload({
+                ...buildUploadInput({
+                    mimeType: 'application/octet-stream',
+                    originalFilename: 'spec.bin',
+                }),
+                targetClass: undefined,
+            });
+
+            const skipped = uploadRepo.update.mock.calls.find(
+                (c) => (c[1] as Partial<WorkKnowledgeUpload>).extractionStatus === 'skipped',
+            );
+            const reason = (skipped?.[1] as { extractionError: string }).extractionError;
+            expect(reason).toMatch(/^No extractor route for application\/octet-stream\./);
+            expect(reason).toContain('upload a Markdown or plain-text copy');
+            expect(reason).not.toMatch(/phase|commit/i);
+        });
+
         it('viewable binary with no extractor route (image): SKIPPED branch creates a viewable stub doc', async () => {
             storage.putObject.mockResolvedValue({ key: 'kb-originals/freeform/abc.png', url: '' });
             const uploadRow = buildUpload({

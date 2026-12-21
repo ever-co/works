@@ -4406,7 +4406,7 @@ export class KnowledgeBaseService {
             await this.uploadRepository.update(upload.id, {
                 extractionStatus: KbUploadExtractionStatus.SKIPPED,
                 extractionFinishedAt: new Date(),
-                extractionError: `No extractor route for ${input.file.mimeType} yet (PDF/DOCX/XLSX/PPTX/Notion arrive in follow-up Phase 1B/c commits)`,
+                extractionError: `No extractor route for ${input.file.mimeType}. The original file is kept, but no text was taken from it. To use its text, upload a Markdown or plain-text copy.`,
             });
             await this.recordUploadActivity(
                 input.workId,
