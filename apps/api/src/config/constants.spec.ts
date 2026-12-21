@@ -655,12 +655,28 @@ describe('config/constants', () => {
 
             it('passes in dynamic mode when registry URL is set (default)', () => {
                 process.env.PLUGIN_DISTRIBUTION_MODE = 'dynamic';
-                // PLUGIN_REGISTRY_URL unset → default fallback in registryUrl();
-                // validate() reads the RAW env (intentionally) but the GitHub URL
-                // env is also unset → falls through to the throw branch.
-                // Set the primary explicitly so this test passes.
                 process.env.PLUGIN_REGISTRY_URL = 'https://registry.npmjs.org';
                 expect(() => config.plugins.validate()).not.toThrow();
+            });
+
+            it('passes in dynamic mode when both registry envs are unset (public npm applies)', () => {
+                process.env.PLUGIN_DISTRIBUTION_MODE = 'dynamic';
+                expect(config.plugins.registryUrl()).toBe('https://registry.npmjs.org');
+                expect(() => config.plugins.validate()).not.toThrow();
+            });
+
+            it('passes in dynamic mode when only the GitHub registry is cleared', () => {
+                process.env.PLUGIN_DISTRIBUTION_MODE = 'dynamic';
+                process.env.PLUGIN_REGISTRY_GITHUB_URL = '';
+                expect(() => config.plugins.validate()).not.toThrow();
+            });
+
+            it('throws in dynamic mode when the primary registry is cleared and the GitHub one is unset', () => {
+                process.env.PLUGIN_DISTRIBUTION_MODE = 'dynamic';
+                process.env.PLUGIN_REGISTRY_URL = '';
+                expect(() => config.plugins.validate()).toThrow(
+                    /PLUGIN_DISTRIBUTION_MODE=dynamic requires/,
+                );
             });
 
             it('passes in dynamic mode when only the GitHub registry is set', () => {

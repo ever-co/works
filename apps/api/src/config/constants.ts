@@ -607,12 +607,14 @@ export const config = {
         validate: (): void => {
             const mode = config.plugins.distributionMode();
             if (mode !== 'dynamic') return;
-            const primary = (process.env.PLUGIN_REGISTRY_URL ?? '').trim();
+            const rawPrimary = process.env.PLUGIN_REGISTRY_URL;
+            // Unset: `registryUrl()` falls back to public npm.
+            if (rawPrimary === undefined) return;
+            const primary = rawPrimary.trim();
             const github = (process.env.PLUGIN_REGISTRY_GITHUB_URL ?? '').trim();
-            // Default-fallback (public npm) keeps `registryUrl()` non-empty.
-            // The guard is on the RAW env: if the operator explicitly cleared
-            // PLUGIN_REGISTRY_URL, we expect them to set the GitHub fallback
-            // (or another registry URL) explicitly. Neither set → fail.
+            // If the operator explicitly cleared PLUGIN_REGISTRY_URL, we expect
+            // them to set the GitHub fallback (or another registry URL)
+            // explicitly. Neither set → fail.
             if (primary === '' && github === '') {
                 throw new Error(
                     'PLUGIN_DISTRIBUTION_MODE=dynamic requires at least one of ' +
