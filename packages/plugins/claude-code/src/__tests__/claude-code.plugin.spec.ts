@@ -383,20 +383,20 @@ describe('ClaudeCodePlugin', () => {
 		it('records in the run log which credential served the run and where it was set', async () => {
 			const settings = { authMode: 'api-key', oauthToken: 'installation-oauth-secret', version: '2.1.37' };
 			const ctx = createMockContext(settings);
-			vi.mocked(ctx.getResolvedSettings).mockImplementation(async (scope) => {
+			vi.mocked(ctx.getResolvedSettings).mockImplementation((scope) => {
 				if (scope === 'work') {
-					return {
+					return Promise.resolve({
 						oauthToken: { key: 'oauthToken', value: settings.oauthToken, source: 'env', isFallback: true },
 						authMode: { key: 'authMode', value: undefined, source: 'default', isFallback: true }
-					};
+					});
 				}
-				return {
+				return Promise.resolve({
 					authMode: { key: 'authMode', value: 'api-key', source: 'user', isFallback: false }
-				};
+				});
 			});
 			await plugin.onLoad(ctx);
 
-			const logs: Array<{ event: string; level: string; message: string; stepName?: string | null }> = [];
+			const logs: { event: string; level: string; message: string; stepName?: string | null }[] = [];
 			await plugin.execute(work, request, existing, { onLogEntry: (log) => logs.push(log) });
 
 			expect(ctx.getResolvedSettings).toHaveBeenCalledWith('user', 'user1');
@@ -418,7 +418,7 @@ describe('ClaudeCodePlugin', () => {
 			const ctx = createMockContext();
 			await plugin.onLoad(ctx);
 
-			const logs: Array<{ level: string; message: string }> = [];
+			const logs: { level: string; message: string }[] = [];
 			const result = await plugin.execute(work, request, existing, { onLogEntry: (log) => logs.push(log) });
 
 			expect(result.success).toBe(true);
