@@ -15,14 +15,14 @@ jest.mock('@ever-works/agent/agent-approvals', () => ({
     AGENT_ACTION_PROPOSAL_ACTION_TYPES: ['commit', 'pull-request'],
 }));
 jest.mock('@ever-works/agent/validation', () => ({
-    MergePolicyDto: class MergePolicyDto {},
+    MergePolicyDto: jest.fn(),
 }));
 
 import { AGENT_BUDGET_CAP_CENTS_MAX } from '@ever-works/contracts';
 import { UpdateAgentBudgetDto } from './agent.dto';
 
 /** Same options as the API's global ValidationPipe (`main.ts`). */
-async function errorsFor(body: Record<string, unknown>) {
+function errorsFor(body: Record<string, unknown>) {
     const dto = plainToInstance(UpdateAgentBudgetDto, body);
     return validate(dto, { whitelist: true, forbidNonWhitelisted: true });
 }
