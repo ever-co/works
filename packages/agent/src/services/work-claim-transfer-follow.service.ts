@@ -142,9 +142,9 @@ function followedRole(
     const resolved = resolvedName(work, role);
     const move = findMove(moves, resolved);
     if (move) {
-        const resolvesThroughNextOwner =
-            !entry && !!nextOwner && sameName(move.to, { owner: nextOwner, repo: resolved.repo });
-        if (resolvesThroughNextOwner) {
+        const recorded = !!entry;
+        const atNextOwner = isUnderOwner(move.to, nextOwner, resolved.repo);
+        if (!recorded && atNextOwner) {
             return null;
         }
         return { ...entry, owner: move.to.owner, repo: move.to.repo };
@@ -154,6 +154,14 @@ function followedRole(
         return { ...entry, owner: resolved.owner, repo: resolved.repo };
     }
     return null;
+}
+
+/** Whether `name` is `<owner>/<repo>`; never for an unknown owner. */
+function isUnderOwner(name: RepositoryName, owner: string | undefined, repo: string): boolean {
+    if (!owner) {
+        return false;
+    }
+    return sameName(name, { owner, repo });
 }
 
 /** The record with every name that moved rewritten; `null` when none did. */
@@ -431,7 +439,8 @@ function isWaitingClaim(invitation: WorkInvitation, work: Work): boolean {
 
 function isWaitingRecord(record: RepoTransferRecord): boolean {
     const waiting = record.status === 'pending_recipient_acceptance';
-    return waiting && !!record.owner && !!record.repo;
+    const named = !!record.owner && !!record.repo;
+    return waiting && named;
 }
 
 function claimantLogin(invitation: WorkInvitation): string {
