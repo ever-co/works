@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { WORK_SI_MODEL } from '@ever-works/contracts';
 import { DataSource } from 'typeorm';
 import type { User } from '../entities/user.entity';
+import { WorkSiProposal } from '../entities/work-si-proposal.entity';
 import { WorkSiRelease } from '../entities/work-si-release.entity';
 import { planWorkSi, type WorkSchema } from '../model-routing/model-route-planner.rules';
 import { ReleaseStore } from './store';
@@ -35,13 +36,14 @@ let db: DataSource;
 let store: ReleaseStore;
 let service: WorkSiService;
 let releaseId: string;
+let visibleWork: typeof work;
 let allowed: boolean;
 let deny: WorkSchema | undefined;
 let onView: () => void;
 let onDispatch: () => void;
 const requests: string[] = [];
 
-function transport(url: string) {
+function transport(url: string, input: RequestInit | undefined) {
     if (url.startsWith(gateway + '/v1/model-deployments')) {
         return Response.json({ id: 'pilot', status: 'ready', model: WORK_SI_MODEL });
     }
@@ -54,7 +56,12 @@ function transport(url: string) {
         });
     }
     if (url !== gateway + '/v1/chat/completions') throw new Error('Unexpected request');
-    const content = JSON.stringify({ answer: 'It tracks time.', sources: ['clock'] });
+    const draft = JSON.parse(String(input?.body)).work_call.schema === 'directory-draft-v1';
+    const content = JSON.stringify(
+        draft
+            ? { name: 'Timer', description: 'Timer helps people record working hours.' }
+            : { answer: 'It tracks time.', sources: ['clock'] },
+    );
     return Response.json({ model: WORK_SI_MODEL, choices: [{ message: { content } }] });
 }
 
@@ -62,17 +69,18 @@ beforeEach(async () => {
     db = await new DataSource({
         type: 'better-sqlite3',
         database: ':memory:',
-        entities: [WorkSiRelease],
+        entities: [WorkSiRelease, WorkSiProposal],
         synchronize: true,
     }).initialize();
     store = new ReleaseStore(db);
     requests.length = 0;
     deny = undefined;
     allowed = true;
+    visibleWork = work;
     onDispatch = jest.fn();
     onView = jest.fn();
-    jest.spyOn(globalThis, 'fetch').mockImplementation((url) =>
-        Promise.resolve(transport(String(url))),
+    jest.spyOn(globalThis, 'fetch').mockImplementation((url, input) =>
+        Promise.resolve(transport(String(url), input)),
     );
 });
 
@@ -129,15 +137,29 @@ async function publish(evidence = true, duplicate?: string) {
     service = new WorkSiService(
         { findByIdForAccess: () => Promise.resolve(work) } as never,
         {
+            ensureCanEdit: () => Promise.resolve({ work }),
             ensureCanManageMembers: () => Promise.resolve({ work }),
             ensureCanView: () => {
                 onView();
                 return allowed
-                    ? Promise.resolve({ work })
+                    ? Promise.resolve({ work: visibleWork })
                     : Promise.reject(new Error('Membership withdrawn'));
             },
         } as never,
         {
+            generateReviewedItem: (
+                workId: string,
+                memberId: string,
+                pipeline: string,
+                tool: (repair: boolean) => Promise<boolean>,
+            ) => {
+                expect([workId, memberId, pipeline]).toEqual([
+                    work.id,
+                    actor.id,
+                    'standard-pipeline',
+                ]);
+                return tool(false);
+            },
             getItems: () =>
                 Promise.resolve([{ slug: 'clock', name: 'Clock', description: 'Tracks time' }]),
         } as never,
@@ -227,7 +249,7 @@ it('rechecks after an asynchronous Work lookup and before reserving', async () =
         process.env[evidenceKey] = '';
         return head;
     });
-    await expect(consult()).rejects.toThrow();
+    await expect(consult()).rejects.toMatchObject({ status: 404 });
     expect(await calls()).toBe(0);
     expect(requests).toEqual([]);
 });
@@ -242,7 +264,7 @@ it.each(['grant', 'planner'])(
             if (change === 'grant') process.env[evidenceKey] = 'r'.repeat(40);
             else deny = 'public-evidence-v1';
         });
-        await expect(consult()).rejects.toThrow();
+        await expect(consult()).rejects.toMatchObject({ status: change === 'grant' ? 404 : 503 });
         expect(requests).toEqual([]);
         expect(await calls()).toBe(1);
     },
@@ -328,5 +350,72 @@ it('refuses a response when the member loses access after dispatch', async () =>
     };
     await expect(member('global')).rejects.toThrow();
     expect(requests).toEqual([gateway + '/v1/global/questions']);
+    expect(await calls()).toBe(1);
+});
+
+it.each([globalKey, evidenceKey])(
+    'checks the %s value even when an alias uses a different name',
+    async (key) => {
+        await publish(true, 'alias');
+        process.env[key === globalKey ? 'WORK_SI_GLOBAL_OTHER' : 'WORK_SI_EVIDENCE_OTHER'] =
+            process.env[key];
+        await expectUnavailable();
+    },
+);
+
+it('stops a joint request when the last membership read points at a different owner', async () => {
+    await publish();
+    const reserve = store.reserve.bind(store);
+    jest.spyOn(store, 'reserve').mockImplementationOnce(async (...args) => {
+        await reserve(...args);
+        visibleWork = { ...work, userId: 'new-owner' };
+    });
+    await expect(member('global')).rejects.toMatchObject({ status: 404 });
+    expect(requests).toEqual([]);
+    expect(await calls()).toBe(1);
+});
+
+it('charges one visitor slot for a dispatched request but returns no answer after withdrawal', async () => {
+    await publish();
+    onDispatch = () => {
+        process.env[profileKey] = '';
+    };
+    await expect(service.visitor(origin, { question })).rejects.toMatchObject({ status: 404 });
+    await expect(service.visitor(origin, { question })).rejects.toMatchObject({ status: 404 });
+    expect(requests).toEqual([gateway + '/v1/chat/completions']);
+    expect(await calls()).toBe(1);
+});
+
+it('retains the dispatched draft slot without storing a selection or retrying under another pipeline', async () => {
+    await publish();
+    const request = {
+        releaseId,
+        url: 'https://timer.example.com',
+        excerpt: 'Timer helps people record working hours. It works offline.',
+    };
+    onDispatch = () => {
+        process.env[profileKey] = '';
+    };
+    await expect(service.draft(work.id, actor, request)).rejects.toMatchObject({ status: 404 });
+    await expect(
+        service.draft(work.id, actor, { ...request, pipeline: 'agent-pipeline' }),
+    ).rejects.toMatchObject({ status: 409 });
+    expect(await db.getRepository(WorkSiProposal).find()).toEqual([
+        expect.objectContaining({ state: 'failed', selection: '' }),
+    ]);
+    expect(requests).toEqual([gateway + '/v1/chat/completions']);
+    expect(await calls()).toBe(1);
+});
+
+it('accepts a current draft with one scoped provider call', async () => {
+    await publish();
+    await expect(
+        service.draft(work.id, actor, {
+            releaseId,
+            url: 'https://timer.example.com',
+            excerpt: 'Timer helps people record working hours. It works offline.',
+        }),
+    ).resolves.toMatchObject({ item: { name: 'Timer' } });
+    expect(requests).toEqual([gateway + '/v1/chat/completions']);
     expect(await calls()).toBe(1);
 });

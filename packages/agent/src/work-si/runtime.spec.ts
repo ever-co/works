@@ -398,7 +398,7 @@ describe('Hosted Work SI', () => {
         expect(JSON.stringify(payload.messages)).not.toMatch(
             /internal|private|Another application|org1|draft/,
         );
-        expect((await runtime.status(work)).release.sourceCount).toBe(1);
+        expect((await runtime.status(work)).release).toMatchObject({ sourceCount: 1 });
         await expect(runtime.draft(runtime.binding(work), input, [draft.item])).rejects.toThrow(
             'already',
         );
