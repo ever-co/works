@@ -403,7 +403,7 @@ The platform resolves providers through a cascade:
 
 1. **Your selection** in the form (highest priority).
 2. **Work-level defaults** — if you're regenerating an existing work, the providers from the last generation are pre-selected.
-3. **Enforced default pipeline** — if you turned on **Enforce this default** for your Default Pipeline in Settings, that pipeline is preselected even when the Work has its own; you can still switch it in the form.
+3. **Enforced default pipeline**: if you turned on **Enforce this default** for your Default Pipeline in Settings, that pipeline is preselected even when the Work has its own; you can still switch it in the form.
 4. **System defaults** — each provider category has a default plugin (e.g., Tavily is the default search provider, the Local Content Extractor is the default content extractor).
 
 If you don't explicitly select providers, the platform uses the defaults. The form shows which providers are configured (green checkmark) and which are not (grayed out). You cannot select a provider that isn't configured — you need to set it up in the plugin settings first.
