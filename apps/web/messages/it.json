@@ -2794,7 +2794,7 @@
                     "logout": "Disconnessione",
                     "delegatedAccess": "Accesso delegato",
                     "identityProviderConfigChanged": "Provider di identità configurato",
-                    "appChange": "App change",
+                    "appChange": "Modifica dell'App",
                     "agentCreated": "Agente Creato",
                     "agentArchived": "Agente Archiviato",
                     "agentDeleted": "Agente Eliminato",

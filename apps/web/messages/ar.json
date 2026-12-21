@@ -2872,7 +2872,7 @@
                     "logout": "تسجيل الخروج",
                     "delegatedAccess": "وصول مفوَّض",
                     "identityProviderConfigChanged": "تم تكوين موفّر الهوية",
-                    "appChange": "App change",
+                    "appChange": "تغيير التطبيق",
                     "agentCreated": "تم إنشاء الوكيل",
                     "agentArchived": "تمت أرشفة الوكيل",
                     "agentDeleted": "تم حذف الوكيل",

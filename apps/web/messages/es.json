@@ -2872,7 +2872,7 @@
                     "logout": "Cierre de sesión",
                     "delegatedAccess": "Acceso delegado",
                     "identityProviderConfigChanged": "Proveedor de identidad configurado",
-                    "appChange": "App change",
+                    "appChange": "Cambio de la app",
                     "agentCreated": "Agente creado",
                     "agentArchived": "Agente archivado",
                     "agentDeleted": "Agente eliminado",

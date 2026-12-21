@@ -2794,7 +2794,7 @@
                     "logout": "Sessão encerrada",
                     "delegatedAccess": "Acesso delegado",
                     "identityProviderConfigChanged": "Provedor de identidade configurado",
-                    "appChange": "App change",
+                    "appChange": "Alteração do App",
                     "agentCreated": "Agente Criado",
                     "agentArchived": "Agente Arquivado",
                     "agentDeleted": "Agente Excluído",

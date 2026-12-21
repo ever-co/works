@@ -2794,7 +2794,7 @@
                     "logout": "退出登录",
                     "delegatedAccess": "委托访问",
                     "identityProviderConfigChanged": "已配置身份提供方",
-                    "appChange": "App change",
+                    "appChange": "应用变更",
                     "agentCreated": "代理已创建",
                     "agentArchived": "代理已归档",
                     "agentDeleted": "代理已删除",

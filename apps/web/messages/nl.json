@@ -2794,7 +2794,7 @@
                     "logout": "Afmelden",
                     "delegatedAccess": "Gedelegeerde toegang",
                     "identityProviderConfigChanged": "Identiteitsprovider geconfigureerd",
-                    "appChange": "App change",
+                    "appChange": "App-wijziging",
                     "agentCreated": "Agent gemaakt",
                     "agentArchived": "Agent gearchiveerd",
                     "agentDeleted": "Agent verwijderd",

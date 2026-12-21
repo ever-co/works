@@ -2872,7 +2872,7 @@
                     "logout": "התנתקות",
                     "delegatedAccess": "גישה מואצלת",
                     "identityProviderConfigChanged": "ספק הזהות הוגדר",
-                    "appChange": "App change",
+                    "appChange": "שינוי אפליקציה",
                     "agentCreated": "סוכן נוצר",
                     "agentArchived": "סוכן הועבר לארכיון",
                     "agentDeleted": "סוכן נמחק",

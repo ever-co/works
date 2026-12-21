@@ -2872,7 +2872,7 @@
                     "logout": "Изход",
                     "delegatedAccess": "Делегиран достъп",
                     "identityProviderConfigChanged": "Конфигуриран доставчик на самоличност",
-                    "appChange": "App change",
+                    "appChange": "Промяна на приложението",
                     "agentCreated": "Агент създаден",
                     "agentArchived": "Агент архивиран",
                     "agentDeleted": "Агент изтрит",

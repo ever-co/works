@@ -2794,7 +2794,7 @@
                     "logout": "ログアウト",
                     "delegatedAccess": "委任アクセス",
                     "identityProviderConfigChanged": "ID プロバイダーを設定",
-                    "appChange": "App change",
+                    "appChange": "アプリの変更",
                     "agentCreated": "エージェント作成",
                     "agentArchived": "エージェントのアーカイブ",
                     "agentDeleted": "エージェント削除",

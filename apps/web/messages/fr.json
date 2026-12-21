@@ -2872,7 +2872,7 @@
                     "logout": "Déconnexion",
                     "delegatedAccess": "Accès délégué",
                     "identityProviderConfigChanged": "Fournisseur d'identité configuré",
-                    "appChange": "App change",
+                    "appChange": "Modification de l'app",
                     "agentCreated": "Agent créé",
                     "agentArchived": "Agent archivé",
                     "agentDeleted": "Agent supprimé",

@@ -2794,7 +2794,7 @@
                     "logout": "로그아웃",
                     "delegatedAccess": "위임된 액세스",
                     "identityProviderConfigChanged": "ID 공급자 설정됨",
-                    "appChange": "App change",
+                    "appChange": "앱 변경",
                     "agentCreated": "에이전트 생성됨",
                     "agentArchived": "에이전트 보관됨",
                     "agentDeleted": "에이전트 삭제됨",

@@ -2794,7 +2794,7 @@
                     "logout": "Выход",
                     "delegatedAccess": "Делегированный доступ",
                     "identityProviderConfigChanged": "Поставщик удостоверений настроен",
-                    "appChange": "App change",
+                    "appChange": "Изменение приложения",
                     "agentCreated": "Агент создан",
                     "agentArchived": "Агент архивирован",
                     "agentDeleted": "Агент удалён",
