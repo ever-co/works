@@ -152,7 +152,7 @@ The platform ships **117 plugins**, and capabilities are resolved at call time �
 | Content extraction     | 6     | Local extractor (default), Jina, Notion, PDF, Office documents, Scrapfly                                                                                        |
 | Screenshots            | 3     | Gotenberg (default, self-hosted), ScreenshotOne, Urlbox                                                                                                         |
 | Git provider           | 1     | GitHub (plugin, OAuth and GitHub App)                                                                                                                           |
-| Deployment             | 4     | Vercel, Kubernetes, Cloudflare Workers, managed App Works — plus managed hosting on `*.ever.works`                                                              |
+| Deployment             | 4     | Vercel, Kubernetes, Cloudflare Workers, Ever Works Apps (managed, for App Works) — plus managed hosting on `*.ever.works`                                       |
 | Storage, vector stores | 4 + 2 | Local FS (default), S3, MinIO, GitHub storage; pgvector (default), Qdrant                                                                                       |
 | Email, channels        | 6 + 5 | Resend, SendGrid, Postmark, Mailgun, Mailchimp, Ever Email Router; Slack, Discord, Telegram, WhatsApp, Novu                                                     |
 
