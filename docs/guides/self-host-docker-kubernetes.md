@@ -43,7 +43,7 @@ Four application containers, two backing services. Postgres holds every Work, Ag
 
 :::caution Nothing terminates TLS for you
 
-Only the **docs** image runs a web server of its own — it is `nginx:1.27-alpine` serving the built Docusaurus site (`.deploy/docker/docs/Dockerfile`). The web, API and MCP containers publish their ports directly, with no proxy in front. Put your own TLS terminator (Traefik, nginx, Caddy, a cloud load balancer) ahead of ports 3000 and 3100 before you expose the host.
+Only the **docs** image runs a web server of its own — it is `nginx:1.31-alpine` serving the built Docusaurus site (`.deploy/docker/docs/Dockerfile`). The web, API and MCP containers publish their ports directly, with no proxy in front. Put your own TLS terminator (Traefik, nginx, Caddy, a cloud load balancer) ahead of ports 3000 and 3100 before you expose the host.
 
 :::
 
@@ -54,30 +54,29 @@ The committed `.env.compose` and `.env.demo.compose` are **templates**, and two 
 | Value                     | Why it fails as shipped                                                                                                                                                          | Fix                                                   |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `AUTH_SECRET`             | The template value `secure-cookie-secret-here` is 25 characters. `config.auth.secret()` throws below 32 — the web tier refuses to seal cookies with a shorter secret.            | `openssl rand -base64 48`                             |
-| `PLATFORM_ENCRYPTION_KEY` | Absent from both templates. `config.platformEncryptionKey()` requires it unless `NODE_ENV` is `development`, `test` or unset — and the API image sets `ENV NODE_ENV=production`. | `openssl rand -hex 32` (read the encoding note below) |
+| `PLATFORM_ENCRYPTION_KEY` | Empty in the two templates. `config.platformEncryptionKey()` requires it unless `NODE_ENV` is `development`, `test` or unset — and the API image sets `ENV NODE_ENV=production`. | `openssl rand -hex 32` (read the encoding note below) |
 
 ```bash
 # From the repository root, before the first `up`
-printf '\nAUTH_SECRET=%s\n' "$(openssl rand -base64 48)"        >> .env.compose
-printf 'PLATFORM_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 32)" >> .env.compose
-# ...then delete the original AUTH_SECRET=secure-cookie-secret-here line.
+openssl rand -base64 48   # put the output after AUTH_SECRET= in .env.compose
+openssl rand -hex 32      # put the output after PLATFORM_ENCRYPTION_KEY= in .env.compose
 ```
 
-`PLATFORM_ENCRYPTION_KEY` must decode to **exactly 32 bytes** — and nothing enforces that at boot. `config.platformEncryptionKey()` (`apps/api/src/config/constants.ts`) only checks that the variable is _present_; the length is never examined there. The decode happens lazily, the first time a secret is written: `apps/api/src/webhooks/webhook-secret.service.ts` accepts hex (64 characters), base64 (44 characters) or raw UTF-8 (32 characters), and on anything else `tryGetKey()` logs at `error` level
+`PLATFORM_ENCRYPTION_KEY` must be **64 hex characters**, which is what `openssl rand -hex 32` prints. The boot check does not look at the format: `config.platformEncryptionKey()` (`apps/api/src/config/constants.ts`) only checks that the variable is _present_, and the key is decoded only when a secret is used. The API's webhook service also accepts 44 base64 or 32 raw characters, but the services that keep each Work's webhook, sync and runtime secrets read hex only. When the webhook service cannot decode the value, it logs at `error` level
 
 ```text
 PLATFORM_ENCRYPTION_KEY is set but not 32 bytes (got 64 chars)
 ```
 
-and returns `null` — after which `encrypt()` returns the value **unchanged**, as a dev/test passthrough. The API stays up and the operator secret is stored in plaintext. There is no crash to alert you.
+and the API keeps serving while it refuses to create webhook signing secrets, since the published images run `NODE_ENV=production`. A value that is not hex also keeps the Work secrets from being created, with `PLATFORM_ENCRYPTION_KEY must be a hex string`. There is no crash to alert you.
 
-That makes a wrong-length key more dangerous than a missing one, and the trap is easy to fall into: the boot check's own error hint suggests `openssl rand -base64 48`, which produces 48 bytes / 64 base64 characters. That is right for `AUTH_SECRET` and **wrong** here. So after the first boot, grep the API log for the string and treat a hit as stop-the-line:
+The trap is easy to fall into: the boot check's own error hint suggests `openssl rand -base64 48`, which produces 48 bytes / 64 base64 characters. That is right for `AUTH_SECRET` and **wrong** here. So after the first boot, grep the API log for the key's name and treat a hit as stop-the-line:
 
 ```bash
-docker compose logs ever-works-api | grep 'PLATFORM_ENCRYPTION_KEY is set but not 32 bytes'
+docker compose logs ever-works-api | grep PLATFORM_ENCRYPTION_KEY
 ```
 
-Anything already saved through **Settings → Plugins** or the integration screens while that message was appearing was written unencrypted. Fix the key, then re-enter and rotate those credentials.
+Once secrets are saved, keep the value as it is. Another valid key starts the API normally, but the secrets saved with the old one can no longer be read.
 
 Two more values matter as soon as `NODE_ENV=production` applies, which it always does inside the published images:
 
@@ -86,13 +85,13 @@ Two more values matter as soon as `NODE_ENV=production` applies, which it always
 
 ## The five Compose files
 
-| File                         | Brings up                                                                       | Store                       | Use it when                                                               |
-| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------- |
-| `docker-compose.demo.yml`    | api, web, docs (+ mcp behind a profile)                                         | SQLite in volume `api_data` | You are evaluating and want one command, no infrastructure.               |
-| `docker-compose.infra.yml`   | `ever-works-db` (postgres:17-alpine), `ever-works-redis` (redis:7-alpine)       | Named volumes               | You run the apps natively with `pnpm dev` but want real backing services. |
-| `docker-compose.yml`         | The full platform from published images, **plus the infra file via `include:`** | Postgres + Redis            | This is the self-host default.                                            |
-| `docker-compose.build.yml`   | The same services, built from `.deploy/docker/*/Dockerfile`                     | Postgres + Redis            | You are changing the code, or you want an air-gapped build.               |
-| `docker-compose.trigger.yml` | Trigger.dev **webapp only**, behind the `trigger` profile                       | Its own Postgres + Redis    | You want the Trigger.dev UI locally. Read the warning below first.        |
+| File                         | Brings up                                                                       | Store                       | Use it when                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
+| `docker-compose.demo.yml`    | api, web, docs (+ mcp behind a profile)                                         | SQLite in volume `api_data` | You are evaluating and want one command, no infrastructure.                    |
+| `docker-compose.infra.yml`   | `ever-works-db` (postgres:17-alpine), `ever-works-redis` (redis:7-alpine)       | Named volumes               | You run the apps natively with `pnpm dev:apps` but want real backing services. |
+| `docker-compose.yml`         | The full platform from published images, **plus the infra file via `include:`** | Postgres + Redis            | This is the self-host default.                                                 |
+| `docker-compose.build.yml`   | The same services, built from `.deploy/docker/*/Dockerfile`                     | Postgres + Redis            | You are changing the code, or you want an air-gapped build.                    |
+| `docker-compose.trigger.yml` | Trigger.dev **webapp only**, behind the `trigger` profile                       | Its own Postgres + Redis    | You want the Trigger.dev UI locally. Read the warning below first.             |
 
 `docker-compose.yml` and `docker-compose.build.yml` both start with `include: ./docker-compose.infra.yml`, so Postgres and Redis come up automatically with either — you never pass `-f docker-compose.infra.yml` alongside them.
 
@@ -219,18 +218,19 @@ docker compose config | grep -A3 AUTH_SECRET
 
 ### Values you will almost certainly set
 
-| Variable                                       | Purpose                                                                                                         |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `AUTH_SECRET`                                  | Cookie sealing (web) and JWT signing (API). Minimum 32 characters.                                              |
-| `PLATFORM_ENCRYPTION_KEY`                      | Master key for operator secrets at rest. Must decode to exactly 32 bytes — the length is not validated at boot. |
-| `WEB_URL` / `NEXT_PUBLIC_WEB_URL`              | Public origin of the dashboard. Required in production.                                                         |
-| `ALLOWED_ORIGINS`                              | Comma-separated CORS allow-list. Must be non-empty in production.                                               |
-| `DATABASE_*`                                   | Engine, host, credentials. `DATABASE_TYPE` is `sqlite`, `postgres` or `mysql`.                                  |
-| `REDIS_URL` / `THROTTLER_REDIS_URL`            | Agent queues and the distributed rate limiter.                                                                  |
-| `GH_CLIENT_ID` / `GH_CLIENT_SECRET`            | GitHub sign-in. Callback defaults to `${WEB_URL}/api/oauth/github/callback`.                                    |
-| `MAILER_PROVIDER` + `SMTP_*` / `RESEND_APIKEY` | Outbound email. Unset or `none` means the faker provider — nothing is delivered.                                |
-| `STORAGE_BACKEND`                              | Where uploads land. Defaults to `local-fs`.                                                                     |
-| `EVER_WORKS_JOB_RUNTIME`                       | Which background-execution engine the instance dispatches to.                                                   |
+| Variable                                       | Purpose                                                                                                                                                       |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH_SECRET`                                  | Cookie sealing (web) and the API's sign-in secret; it also keys shared views and terminal links. Minimum 32 characters.                                       |
+| `PLATFORM_ENCRYPTION_KEY`                      | Master key for operator secrets at rest: 64 hex characters. The boot check does not look at the format.                                                       |
+| `PLUGIN_SECRET_ENCRYPTION_KEY`                 | Encrypts the plugin keys and tokens people save (64 hex characters, `openssl rand -hex 32`). Unset, they are stored in plain text. Store it apart from dumps. |
+| `WEB_URL` / `NEXT_PUBLIC_WEB_URL`              | Public origin of the dashboard. Required in production.                                                                                                       |
+| `ALLOWED_ORIGINS`                              | Comma-separated CORS allow-list. Must be non-empty in production.                                                                                             |
+| `DATABASE_*`                                   | Engine, host, credentials. `DATABASE_TYPE` is `sqlite`, `postgres` or `mysql`.                                                                                |
+| `REDIS_URL` / `THROTTLER_REDIS_URL`            | Agent queues and the distributed rate limiter.                                                                                                                |
+| `GH_CLIENT_ID` / `GH_CLIENT_SECRET`            | GitHub sign-in. Callback defaults to `${WEB_URL}/api/oauth/github/callback`.                                                                                  |
+| `MAILER_PROVIDER` + `SMTP_*` / `RESEND_APIKEY` | Outbound email. Unset or `none` means the faker provider — nothing is delivered.                                                                              |
+| `STORAGE_BACKEND`                              | Where uploads land. Defaults to `local-fs`.                                                                                                                   |
+| `EVER_WORKS_JOB_RUNTIME`                       | Which background-execution engine the instance dispatches to.                                                                                                 |
 
 The complete list, with types and defaults, is in the [Environment Variables Reference](../environment-variables.md).
 
@@ -320,7 +320,7 @@ Each environment manifest contains a Service and a Deployment for `ever-works-ap
 | Probes (web, MCP) | Liveness and readiness on `/api/health` (web, port 3000) and `/health` (MCP, port 3200)                                                         |
 | Requests → limits | API 672Mi / 300m → 3Gi / 2 cores; web 192Mi / 100m → 512Mi / 500m; MCP 96Mi / 50m → 256Mi / 250m                                                |
 | Heap              | `NODE_OPTIONS=--max-old-space-size=2048`, deliberately ~2/3 of the API memory limit so V8 collects before the container is OOM-killed           |
-| Schema            | `DATABASE_AUTOMIGRATE=false` — TypeORM `synchronize` must never run against a live database                                                     |
+| Schema            | `DATABASE_AUTOMIGRATE=false`: the migrations at start, for a database they made. A new database needs `true`, see [Upgrades](#upgrades)         |
 | Ingress           | `nginx.ingress.kubernetes.io/force-ssl-redirect`, plus `proxy-body-size: 10m` on the API so uploads are not truncated by the controller default |
 
 :::danger Never mount a volume at `/app/plugins` in bundled mode
@@ -452,15 +452,17 @@ Before running that against a stack holding real data, understand how the schema
 | TypeORM `synchronize` from entities | `DATABASE_AUTOMIGRATE` | `true`          | `false`            |
 | TypeORM migrations at API startup   | `RUN_MIGRATIONS`       | `false`         | `true`             |
 
-The Compose stack bootstraps a fresh database with entity sync and leaves migrations off, because the committed migrations are **deltas on top of a synchronised schema**: they are not idempotent, they fail with `column already exists` when both paths run together, and they fail with a missing-table error when run alone against an empty database. The Kubernetes deployment does the opposite — migrations run in-process at API startup (`.deploy/docker/api/entrypoint.sh`) and `synchronize` is forced off, because `synchronize` against a live production database can silently drop columns.
+The committed migrations are **changes on top of an existing schema**. Run alone against an empty database, they stop the API with `Table "activity_log" does not exist`. When `DATABASE_AUTOMIGRATE` is on, the API runs none of the schema migrations, whatever `RUN_MIGRATIONS` says.
 
-The practical consequence for a durable self-host: bring the database up once with `DATABASE_AUTOMIGRATE=true` against an **empty** database, then switch to `DATABASE_AUTOMIGRATE=false` with `RUN_MIGRATIONS=true` and let migrations carry you forward from there.
+So a new database starts with `DATABASE_AUTOMIGRATE=true`, the Compose default, and keeps it. Switching it to the migrations later does not work: none of them is recorded as applied, and the first ones stop the API on tables that already exist. With it on, every start brings the tables in line with the new version, and a column the new version no longer has is dropped with its data. Back up before every upgrade.
+
+The Kubernetes manifests set `DATABASE_AUTOMIGRATE=false`: the migrations run inside the API process at start. That fits a database the migrations built. For a new database on your own cluster, set it to `true`.
 
 Also on upgrade day:
 
 - **Pin the tag you are moving to**, and write down the one you are moving from. `:latest` gives you no way back.
 - **Roll one service at a time** (`docker compose up -d ever-works-api`) so a failed API start does not take the dashboard with it.
-- **Read the API logs on first boot.** The boot-time validators fail fast and name the offending variable. Then read them again for the things that do _not_ fail fast — `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` is logged at `error` level while the container keeps serving.
+- **Read the API logs on first boot.** The boot-time validators fail fast and name the offending variable. Then read them again for the things that do _not_ fail fast: `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` is logged at `error` level while the container keeps serving and refuses new webhook signing secrets.
 - **Back up first**, every time.
 
 ## Backups
@@ -481,19 +483,20 @@ Worth remembering: the platform database is not the only copy of your work. Each
 
 ## Troubleshooting
 
-| Symptom                                                                                                                          | Cause                                                                  | Fix                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| API exits instantly with `AUTH_SECRET must be at least 32 characters`                                                            | The template placeholder is 25 characters                              | Generate one with `openssl rand -base64 48`                                                              |
-| API exits with `PLATFORM_ENCRYPTION_KEY environment variable is required`                                                        | Not set, and the image runs `NODE_ENV=production`                      | `openssl rand -hex 32`                                                                                   |
-| API log shows `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` (the API stays up; secrets are written in plaintext until fixed) | Wrong encoding or length                                               | Use 64 hex characters, 44 base64 characters, or 32 raw characters — then rotate anything saved meanwhile |
-| API exits with `ALLOWED_ORIGINS must be configured in production`                                                                | Empty CORS allow-list under `NODE_ENV=production`                      | Set it to your dashboard and API origins                                                                 |
-| MCP container crash-loops on its auth mode                                                                                       | The default `hybrid` is refused when `NODE_ENV=production`             | `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`, or `shared-key-jwt` plus `EVER_WORKS_API_KEY`                   |
-| Chat and generation fail with `<capability> provider not found`                                                                  | A volume is mounted over `/app/plugins`, shadowing the bundled plugins | Remove the mount; in dynamic mode use a separate `PLUGIN_INSTALL_DIR`                                    |
-| API refuses to boot citing `PLUGIN_DISTRIBUTION_MODE=dynamic requires…`                                                          | Dynamic mode with both registry URLs cleared                           | Set `PLUGIN_REGISTRY_URL`, or the GitHub Packages fallback                                               |
-| Migrations fail with `column already exists`                                                                                     | `DATABASE_AUTOMIGRATE` and `RUN_MIGRATIONS` both on                    | Pick one path — see [Upgrades](#upgrades)                                                                |
-| API cannot reach Redis (`ECONNREFUSED 127.0.0.1:6379`)                                                                           | A stale `REDIS_URL` pointing at localhost inside the container         | `REDIS_URL=redis://ever-works-redis:6379`                                                                |
-| Port already in use on 3000 / 3100 / 5432 / 6379                                                                                 | Another local service                                                  | Remap the host side of the `ports:` mapping, or stop the conflicting process                             |
-| Trigger.dev jobs never start                                                                                                     | The bundled Compose file runs the webapp only                          | Use Trigger.dev Cloud, the upstream self-host template, or another job runtime                           |
+| Symptom                                                                                                                          | Cause                                                                    | Fix                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| API exits instantly with `AUTH_SECRET must be at least 32 characters`                                                            | The template placeholder is 25 characters                                | Generate one with `openssl rand -base64 48`                                                              |
+| API exits with `PLATFORM_ENCRYPTION_KEY environment variable is required`                                                        | Not set, and the image runs `NODE_ENV=production`                        | `openssl rand -hex 32`                                                                                   |
+| API log shows `PLATFORM_ENCRYPTION_KEY is set but not 32 bytes` or `must be a hex string` (API stays up; creating secrets fails) | Wrong encoding or length                                                 | Use 64 hex characters (`openssl rand -hex 32`), then keep that value: other keys cannot read old secrets |
+| API exits with `ALLOWED_ORIGINS must be configured in production`                                                                | Empty CORS allow-list under `NODE_ENV=production`                        | Set it to your dashboard and API origins                                                                 |
+| MCP container crash-loops on its auth mode                                                                                       | The default `hybrid` is refused when `NODE_ENV=production`               | `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`, or `shared-key-jwt` plus `EVER_WORKS_API_KEY`                   |
+| Chat and generation fail with `<capability> provider not found`                                                                  | A volume is mounted over `/app/plugins`, shadowing the bundled plugins   | Remove the mount; in dynamic mode use a separate `PLUGIN_INSTALL_DIR`                                    |
+| API refuses to boot citing `PLUGIN_DISTRIBUTION_MODE=dynamic requires…`                                                          | Dynamic mode with both registry URLs cleared                             | Set `PLUGIN_REGISTRY_URL`, or the GitHub Packages fallback                                               |
+| API stops at start with `Table "activity_log" does not exist`                                                                    | Migrations alone on an empty database                                    | Start a new database with `DATABASE_AUTOMIGRATE=true`, see [Upgrades](#upgrades)                         |
+| API stops at start with `relation "..." already exists`                                                                          | A database made by `DATABASE_AUTOMIGRATE` was switched to the migrations | Turn `DATABASE_AUTOMIGRATE` back on for that database                                                    |
+| API cannot reach Redis (`ECONNREFUSED 127.0.0.1:6379`)                                                                           | A stale `REDIS_URL` pointing at localhost inside the container           | `REDIS_URL=redis://ever-works-redis:6379`                                                                |
+| Port already in use on 3000 / 3100 / 5432 / 6379                                                                                 | Another local service                                                    | Remap the host side of the `ports:` mapping, or stop the conflicting process                             |
+| Trigger.dev jobs never start                                                                                                     | The bundled Compose file runs the webapp only                            | Use Trigger.dev Cloud, the upstream self-host template, or another job runtime                           |
 
 ## Related
 
@@ -501,7 +504,7 @@ Worth remembering: the platform database is not the only copy of your work. Each
 - [Kubernetes Deployment](../devops/kubernetes.md) — HPA shapes, secret patterns, probe tuning and multi-replica caveats
 - [DigitalOcean Deployment](../devops/digital-ocean.md) · [CI/CD Pipelines](../devops/ci-cd.md) · [Security](../devops/security.md)
 - [Environment Variables Reference](../environment-variables.md) — every variable, typed, with defaults
-- [Installation & Prerequisites](../installation.md) — running the apps natively with `pnpm dev` instead
+- [Installation & Prerequisites](../installation.md) — running the apps natively with `pnpm dev:apps` instead
 - [Job Runtimes](../features/job-runtimes.md) · [Storage Backends](../features/storage-backends.md) · [Secret Stores](../features/secret-stores.md)
 - [Plugins](../features/plugins.md) · [MCP Server](../features/mcp-server.md) · [Knowledge Base & Memory](../features/knowledge-base.md)
 - [Data Management](../features/data-management.md) · [Disaster Recovery](../devops/disaster-recovery.md)

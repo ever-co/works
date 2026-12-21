@@ -9,7 +9,7 @@ import {
     ValidateIf,
     ValidateNested,
 } from 'class-validator';
-import { ApiHideProperty, ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiHideProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { AcceptsUnknownFields } from '../../common/pipes/global-validation.pipe';
 
