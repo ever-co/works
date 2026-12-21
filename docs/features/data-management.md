@@ -183,6 +183,8 @@ Once conflicts are resolved, the import creates/updates:
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
 
+Importing an export, or pulling a GitHub Sync repository, also restores the Agents, Skills and Tasks it contains, after your Works. An Agent or Skill whose slug your account already uses is skipped and left as it is. Imported Agents start as drafts with every permission off. Tasks are always added as new Tasks, so importing the same file twice creates them twice. If the Agents, Skills and Tasks cannot be restored, your Works are still imported and the problem is listed in the import warnings.
+
 ### API Endpoints
 
 ```
