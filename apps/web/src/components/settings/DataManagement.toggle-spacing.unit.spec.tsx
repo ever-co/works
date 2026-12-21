@@ -34,16 +34,24 @@ vi.mock('@/app/actions/account-transfer', () => ({
 
 afterEach(cleanup);
 
-const PHYSICAL_SPACING = /(?:^|\s)-?(?:ml|mr|pl|pr)-/;
+const PHYSICAL_SPACING = /^-?(?:ml|mr|pl|pr)-/;
 const START_MARGIN = /(?:^|\s)-?(?:ms|ml)-/;
 
 function classOf(element: Element): string {
     return element.getAttribute('class') ?? '';
 }
 
+/** The utility itself, without variants such as `sm:` or `hover:`. */
+function utilityOf(className: string): string {
+    const variantEnd = className.lastIndexOf(':');
+    return className.slice(variantEnd + 1);
+}
+
 function physicalSpacingIn(group: HTMLElement): string[] {
-    const classes = [...group.querySelectorAll('*')].map(classOf);
-    return classes.filter((value) => PHYSICAL_SPACING.test(value));
+    const classes = [...group.querySelectorAll('*')].flatMap((element) =>
+        classOf(element).split(/\s+/),
+    );
+    return classes.filter((className) => PHYSICAL_SPACING.test(utilityOf(className)));
 }
 
 function renderPage() {
