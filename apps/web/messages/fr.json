@@ -2872,7 +2872,12 @@
                     "logout": "Déconnexion",
                     "delegatedAccess": "Accès délégué",
                     "identityProviderConfigChanged": "Fournisseur d'identité configuré",
-                    "appChange": "App change"
+                    "appChange": "App change",
+                    "agentCreated": "Agent créé",
+                    "agentArchived": "Agent archivé",
+                    "agentDeleted": "Agent supprimé",
+                    "taskBlockerRemoved": "Blocage de tâche retiré",
+                    "taskRecurrenceFired": "Occurrence suivante créée"
                 },
                 "statuses": {
                     "allStatuses": "Tous les statuts",
@@ -5088,16 +5093,41 @@
                     "success": "Membre invité avec succès.",
                     "modes": {
                         "direct": {
+                            "label": "Invitation directe",
                             "description": "Ajoutez un utilisateur existant en tant que membre immédiatement par son adresse e-mail. Ils obtiennent le rôle attribué immédiatement."
                         },
                         "link": {
-                            "description": "Générez un lien à usage unique à partager. Le destinataire peut l'utiliser pour rejoindre — ou revendiquer la propriété, si vous créez un lien de réclamation de propriétaire."
+                            "label": "Lien de réclamation",
+                            "description": "Générez un lien à usage unique à partager. Le destinataire peut l'utiliser pour rejoindre — ou revendiquer la propriété, si vous créez un lien de réclamation de propriétaire.",
+                            "submit": "Créer le lien",
+                            "createdTitle": "Invitation créée",
+                            "createdDescription": "Lien à usage unique affiché une seule fois. Partagez-le avec le destinataire.",
+                            "copy": "Copier l'URL",
+                            "copied": "Copié !",
+                            "done": "Terminé"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Propriétaire (réclamation)",
+                        "description": "Transférer la propriété du travail à l'acceptation.",
+                        "usernameLabel": "Nom d'utilisateur chez le fournisseur (par ex. identifiant GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Adresse e-mail (facultatif)",
+                        "emailPlaceholder": "laisser vide pour remise manuelle"
                     },
                     "errors": {
                         "emailRequired": "L'adresse e-mail est requise.",
+                        "providerUsernameRequired": "Le nom d'utilisateur chez le fournisseur est requis pour les invitations de réclamation de propriété.",
                         "failed": "Échec de l'invitation du membre. Veuillez réessayer."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Invitations en attente",
+                    "description": "Liens à usage unique en attente d'acceptation.",
+                    "linkOnly": "(lien uniquement)",
+                    "expires": "Expire le {date}",
+                    "revoke": "Révoquer",
+                    "revoking": "Révocation…"
                 },
                 "confirmRemove": {
                     "title": "Supprimer le membre",
@@ -5878,6 +5908,7 @@
                 "unconfiguredProviders": "{providers} non configurés. Visitez Paramètres → Plugins pour les configurer avant de générer.",
                 "operationStartedSuccessfully": "Opération démarrée avec succès",
                 "failedToStartOperation": "Échec du démarrage de l'opération",
+                "templateSwitched": "Modèle modifié. Relancez la génération pour continuer avec le nouveau modèle.",
                 "loadingFormSchema": "Chargement de la configuration du formulaire...",
                 "failedToLoadFormSchema": "Échec du chargement de la configuration du formulaire",
                 "selectOption": "Sélectionner une option",
@@ -6023,6 +6054,7 @@
                     "processing": "Traitement..."
                 },
                 "progress": "Progression",
+                "itemsGenerated": "{count, plural, one {# élément généré} other {# éléments générés}}",
                 "closeNote": "Cela peut prendre quelques minutes. Vous pouvez fermer cette page et revenir plus tard.",
                 "showLogs": "Afficher les journaux des étapes",
                 "hideLogs": "Masquer les journaux des étapes",
@@ -6862,6 +6894,7 @@
                 "noTokenAlert": {
                     "title": "Jeton {provider} requis",
                     "description": "Pour déployer votre travail, vous devez configurer votre jeton API {provider} dans les Paramètres du plugin.",
+                    "unknownProvider": "fournisseur de déploiement",
                     "configureButton": "Configurer dans les Paramètres du plugin",
                     "getTokenButton": "Obtenir le jeton API",
                     "howTo": {
@@ -6882,6 +6915,7 @@
                         "title": "Déployer le travail",
                         "description": "Déployez le dépôt de votre travail.",
                         "deployButton": "Déployer sur {provider}",
+                        "unknownProvider": "le fournisseur",
                         "deployingButton": "Déploiement en cours...",
                         "deployingStateButton": "Déploiement ({state}) en cours...",
                         "successMessage": "Votre site web a été déployé avec succès !",
@@ -11743,6 +11777,84 @@
             "apiKey": "Inscrivez-vous pour créer des clés API.",
             "schedule": "Inscrivez-vous pour exécuter ceci de façon planifiée.",
             "save": "Enregistrer mon compte"
+        },
+        "strip": {
+            "message": "Vous utilisez un compte temporaire. Inscrivez-vous pour conserver vos travaux.",
+            "deletedInDays": "Supprimé dans {days, plural, one {# jour} other {# jours}} {hours} h",
+            "deletedInHours": "Supprimé dans {hours} h",
+            "deletedSoon": "Supprimé dans moins d'une heure",
+            "action": "Enregistrer mon compte"
+        },
+        "save": {
+            "metaTitle": "Enregistrer votre compte",
+            "title": "Enregistrer votre compte",
+            "intro": "Ajoutez une adresse e-mail et un mot de passe pour conserver ce compte. Rien ne bouge : vos travaux, leurs dépôts et vos paramètres restent exactement où ils sont.",
+            "deadlineDays": "Sinon, ce compte et ses travaux seront supprimés dans {days, plural, one {# jour} other {# jours}} {hours} h.",
+            "deadlineHours": "Sinon, ce compte et ses travaux seront supprimés dans {hours} h.",
+            "deadlineSoon": "Sinon, ce compte et ses travaux seront supprimés dans moins d'une heure.",
+            "deadlineUnknown": "Sinon, ce compte et ses travaux seront supprimés au bout de quelques jours.",
+            "worksHeading": "Conservés avec votre compte",
+            "worksMore": "et {count} autres",
+            "submit": "Enregistrer mon compte",
+            "submitting": "Enregistrement…",
+            "otherAccount": "Vous connecter à un autre compte n'y déplace pas ces travaux.",
+            "usernameLabel": "Nom d’utilisateur (facultatif)",
+            "usernamePlaceholder": "jean-dupont",
+            "usernameHint": "Laissez ce champ vide pour en obtenir un à partir de votre adresse e-mail. Vous pourrez le modifier plus tard.",
+            "usernameSavedAs": "Enregistré sous {username}",
+            "startAgain": "Recommencer",
+            "signIn": "Se connecter",
+            "orSaveWith": "Ou enregistrez-le avec",
+            "providerNeedsTerms": "Acceptez d'abord les Conditions d'utilisation et la Politique de confidentialité ci-dessus",
+            "errors": {
+                "emailTaken": "Un compte existe déjà avec cette adresse e-mail. Utilisez-en une autre pour conserver ces travaux sur ce compte.",
+                "notTemporary": "Ce compte est déjà enregistré, ou il ne peut pas être enregistré ici.",
+                "tooManyAttempts": "Trop de tentatives. Patientez un moment, puis réessayez.",
+                "rejected": "Le compte n'a pas pu être enregistré avec ces informations. Vérifiez-les et réessayez.",
+                "generic": "Le compte n'a pas pu être enregistré. Réessayez.",
+                "usernameTooShort": "Utilisez au moins {length} lettres, chiffres ou tirets, ou laissez le nom d’utilisateur vide",
+                "usernameTaken": "Ce nom d’utilisateur est déjà pris. Choisissez-en un autre, ou laissez le champ vide.",
+                "usernameTakenWithSuggestion": "Ce nom d’utilisateur est déjà pris. Essayez {suggestion}, ou laissez le champ vide.",
+                "sessionEnded": "Votre session temporaire a pris fin. Si vous venez d'enregistrer ce compte, il est bien enregistré : confirmez votre adresse e-mail si on vous le demande, puis connectez-vous. Sinon, recommencez.",
+                "providerFailed": "L'enregistrement avec ce compte n'a pas pu démarrer. Réessayez.",
+                "oauth": {
+                    "identity_taken": "Ce compte {provider} appartient déjà à un autre compte, donc rien n'a été modifié. Enregistrez celui-ci avec un autre compte {provider} ou avec une adresse e-mail et un mot de passe.",
+                    "email_taken": "Un compte existe déjà avec l'adresse e-mail de ce compte {provider}, donc rien n'a été modifié. Enregistrez celui-ci autrement.",
+                    "other_identity": "Ce compte est déjà associé à un autre compte {provider}, donc rien n'a été modifié. Enregistrez-le avec ce compte {provider}, ou avec une adresse e-mail et un mot de passe.",
+                    "not_temporary": "Ce compte est déjà enregistré, ou il ne peut pas être enregistré ici.",
+                    "too_many_attempts": "Trop de tentatives. Patientez un moment, puis réessayez.",
+                    "rejected": "{provider} n'a pas confirmé la connexion. Réessayez.",
+                    "failed": "Le compte n'a pas pu être enregistré avec {provider}. Réessayez."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Votre compte est enregistré",
+            "body": "Confirmez votre adresse e-mail si on vous le demande, puis connectez-vous avec votre adresse e-mail et votre mot de passe. Vos travaux vous attendent.",
+            "bodyWithProvider": "Connectez-vous avec {provider}. Vos travaux vous attendent."
+        },
+        "saved": {
+            "title": "Compte enregistré",
+            "description": "Vos travaux restent avec vous. Désormais, connectez-vous avec votre adresse e-mail et votre mot de passe.",
+            "descriptionWithProvider": "Vos travaux restent avec vous. Désormais, connectez-vous avec {provider}."
+        },
+        "reminder": {
+            "ready": "Votre travail est prêt",
+            "kept": "Ce travail se trouve sur un compte temporaire",
+            "description": "Enregistrez votre compte pour conserver ce travail. Les comptes temporaires sont supprimés au bout de quelques jours.",
+            "action": "Enregistrer mon compte"
+        },
+        "login": {
+            "title": "Vous êtes connecté à un compte temporaire",
+            "body": "Si vous vous connectez à un autre compte, les travaux de celui-ci restent derrière vous et sont supprimés avec lui. Enregistrez d'abord ce compte pour les conserver.",
+            "action": "Enregistrer d'abord ce compte"
+        },
+        "signOut": {
+            "title": "Se déconnecter d'un compte temporaire ?",
+            "body": "Après la déconnexion, vous ne pourrez plus revenir à un compte temporaire, et ses travaux sont supprimés avec lui. Enregistrez d'abord le compte pour les conserver.",
+            "save": "Enregistrer mon compte",
+            "confirm": "Se déconnecter quand même",
+            "cancel": "Annuler"
         }
     }
 }
