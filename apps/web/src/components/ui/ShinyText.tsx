@@ -25,7 +25,7 @@ interface ShinyTextProps {
  * ("27" reads "72"). Characters outside the basic plane would be cut in half.
  */
 const NOT_SPLITTABLE =
-    /[\u0300-\u036F\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\u200C\u200D\uFB1D-\uFDFF\uFE70-\uFEFF\uD800-\uDFFF]/;
+    /[\u0300-\u036F\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\u200C-\u200D\uFB1D-\uFDFF\uFE70-\uFEFF\uD800-\uDFFF]/;
 
 function shinesLetterByLetter(text: string): boolean {
     return !NOT_SPLITTABLE.test(text);
