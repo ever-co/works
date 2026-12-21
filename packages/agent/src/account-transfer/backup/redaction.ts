@@ -1,5 +1,6 @@
 import {
     BACKUP_EXCLUSIONS,
+    hasDisplayOnlyContext,
     type BackupExclusion,
     type BackupExclusionCode,
 } from '@ever-works/contracts';
@@ -791,6 +792,55 @@ export function redactSecretBag(value: unknown): Record<string, RedactedSecret> 
     return out;
 }
 
+function redactValue(value: unknown) {
+    // A bag of named secret fields keeps its names; a single opaque
+    // secret column keeps only the fact that it was set.
+    //
+    // Which of the two a bag COLUMN gets is decided upstream, not
+    // here: `BackupRowSource.page` reads with `getRawMany()` and
+    // nothing parses JSON on the way, so a `simple-json` column
+    // arrives as the stored TEXT and takes the opaque branch, while a
+    // Postgres `json`/`jsonb` column is parsed by the driver and takes
+    // the named one. Pinned in `redaction.spec.ts` ("gives a raw JSON
+    // string the opaque shape"). It fails closed either way — the
+    // opaque shape publishes strictly less — so this is a fidelity
+    // limit, not a hole: on sqlite the owner learns that a bag was
+    // set without learning which fields to re-credential.
+    return value && typeof value === 'object' && !Array.isArray(value)
+        ? redactSecretBag(value)
+        : { wasSet: value != null && value !== '' };
+}
+
+/**
+ * Check the complete historical envelope before the usual metadata redaction loses the
+ * mark. Raw database rows contain TypeORM's simple-json TEXT. Decode that one layer so a
+ * serialized receipt in a nested property is inspected with its original quotes.
+ */
+function protectedConversation(row: Record<string, unknown>): boolean {
+    if (hasDisplayOnlyContext(row)) return true;
+    const raw = row.metadata;
+    if (raw == null) return false;
+    try {
+        const metadata = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (hasDisplayOnlyContext(metadata)) return true;
+        // The normal object-bag redaction preserves field names. They can carry a receipt too.
+        return (
+            !!metadata &&
+            typeof metadata === 'object' &&
+            hasDisplayOnlyContext(Object.keys(metadata))
+        );
+    } catch {
+        // Unreadable historical metadata cannot establish that the generated title is safe.
+        return true;
+    }
+}
+
+function conversationHistory(row: Record<string, unknown>) {
+    const { id, userId, tenantId, organizationId, createdAt, updatedAt, lastMessageAt } = row;
+    const history = { id, userId, tenantId, organizationId, createdAt, updatedAt, lastMessageAt };
+    return hasDisplayOnlyContext(history) ? null : history;
+}
+
 /**
  * Apply every rule to one row.
  *
@@ -805,6 +855,9 @@ export function redactRow(
     if (shouldDropEntirely(entityName)) {
         return null;
     }
+    if (entityName === 'Conversation' && protectedConversation(row)) {
+        return conversationHistory(row);
+    }
 
     const out: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(row)) {
@@ -812,23 +865,7 @@ export function redactRow(
             continue;
         }
         if (isRedactedColumn(entityName, key)) {
-            // A bag of named secret fields keeps its names; a single opaque
-            // secret column keeps only the fact that it was set.
-            //
-            // Which of the two a bag COLUMN gets is decided upstream, not
-            // here: `BackupRowSource.page` reads with `getRawMany()` and
-            // nothing parses JSON on the way, so a `simple-json` column
-            // arrives as the stored TEXT and takes the opaque branch, while a
-            // Postgres `json`/`jsonb` column is parsed by the driver and takes
-            // the named one. Pinned in `redaction.spec.ts` ("gives a raw JSON
-            // string the opaque shape"). It fails closed either way — the
-            // opaque shape publishes strictly less — so this is a fidelity
-            // limit, not a hole: on sqlite the owner learns that a bag was
-            // set without learning which fields to re-credential.
-            out[key] =
-                value && typeof value === 'object' && !Array.isArray(value)
-                    ? redactSecretBag(value)
-                    : { wasSet: value != null && value !== '' };
+            out[key] = redactValue(value);
             continue;
         }
         out[key] = value;
