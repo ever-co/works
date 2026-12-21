@@ -59,11 +59,14 @@ describe('ComparisonsPageClient header on a narrow screen', () => {
         expect(row).toContainElement(screen.getByRole('button', { name: 'Generate Next' }));
     });
 
-    it('stacks the title over the actions below the small breakpoint', () => {
+    it('stacks the title over the actions, title first, below the small breakpoint', () => {
         renderPage();
 
-        const header = actionsRow().parentElement;
-        expect(header).toContainElement(screen.getByRole('heading', { name: 'Comparisons' }));
+        const row = actionsRow();
+        const heading = screen.getByRole('heading', { name: 'Comparisons' });
+        const header = row.parentElement;
         expect(header).toHaveClass('flex-col', 'sm:flex-row');
+        expect(header?.firstElementChild).toContainElement(heading);
+        expect(header?.lastElementChild).toBe(row);
     });
 });
