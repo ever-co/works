@@ -5,7 +5,11 @@ import type {
 	DesktopExecutionPolicyView,
 	DesktopNodeBridge
 } from '../shared/ipc-contract';
-import { EXECUTION_POLICY_CHOICES, executionPolicyToggle } from './execution-policy-choices';
+import {
+	EXECUTION_POLICY_CHOICES,
+	executionPolicyAfterOutcome,
+	executionPolicyToggle
+} from './execution-policy-choices';
 
 const SAVE_FAILED = 'The execution policy could not be saved, so nothing changed. Try again.';
 
@@ -24,7 +28,7 @@ export function ExecutionPolicyPanel({ bridge }: { bridge: DesktopNodeBridge }) 
 		setSaving(true);
 		try {
 			const result = await bridge.setExecutionPolicy(executionPolicyToggle(current, key));
-			setPolicy(result.policy);
+			setPolicy(executionPolicyAfterOutcome(current, result));
 			setOutcome(result);
 		} catch {
 			setOutcome({ ok: false, policy: current, notices: [], error: SAVE_FAILED });
