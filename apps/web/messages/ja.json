@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} が設定されていません。生成前に Settings → Plugins を訪れて設定してください。",
                 "operationStartedSuccessfully": "操作が正常に開始されました",
                 "failedToStartOperation": "操作の開始に失敗しました",
+                "templateSwitched": "テンプレートを変更しました。新しいテンプレートで続けるには、生成をもう一度開始してください。",
                 "loadingFormSchema": "フォーム構成を読み込み中...",
                 "failedToLoadFormSchema": "フォーム構成の読み込みに失敗しました",
                 "selectOption": "オプションを選択",

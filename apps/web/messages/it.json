@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} non configurati. Visita Impostazioni → Plugin per configurarli prima di generare.",
                 "operationStartedSuccessfully": "Operazione avviata con successo",
                 "failedToStartOperation": "Impossibile avviare l'operazione",
+                "templateSwitched": "Modello cambiato. Avvia di nuovo la generazione per continuare con il nuovo modello.",
                 "loadingFormSchema": "Caricamento configurazione modulo...",
                 "failedToLoadFormSchema": "Impossibile caricare la configurazione del modulo",
                 "selectOption": "Seleziona un'opzione",

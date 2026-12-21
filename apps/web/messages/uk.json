@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} не налаштовано. Відвідайте Налаштування → Плагіни, щоб налаштувати перед генерацією.",
                 "operationStartedSuccessfully": "Операцію успішно запущено",
                 "failedToStartOperation": "Не вдалося запустити операцію",
+                "templateSwitched": "Шаблон змінено. Запустіть генерацію знову, щоб продовжити з новим шаблоном.",
                 "loadingFormSchema": "Завантаження конфігурації форми...",
                 "failedToLoadFormSchema": "Не вдалося завантажити конфігурацію форми",
                 "selectOption": "Виберіть опцію",

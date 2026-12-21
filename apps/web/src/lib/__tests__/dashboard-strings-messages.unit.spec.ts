@@ -16,6 +16,7 @@ const PATHS = [
     'dashboard.workDetail.deploy.noTokenAlert.unknownProvider',
     'dashboard.workDetail.deploy.form.deployment.unknownProvider',
     'dashboard.workDetail.progress.itemsGenerated',
+    'dashboard.workDetail.generator.templateSwitched',
 ] as const;
 
 /** An identifier, the same in every language. */

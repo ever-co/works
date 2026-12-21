@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} 未配置。请访问 设置 → 插件 在生成前进行设置。",
                 "operationStartedSuccessfully": "操作启动成功",
                 "failedToStartOperation": "启动操作失败",
+                "templateSwitched": "模板已更改。请重新开始生成，以使用新模板继续。",
                 "loadingFormSchema": "正在加载表单配置...",
                 "failedToLoadFormSchema": "加载表单配置失败",
                 "selectOption": "选择选项",

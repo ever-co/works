@@ -8091,6 +8091,7 @@
                 "unconfiguredProviders": "{providers} not configured. Visit Settings → Plugins to set up before generating.",
                 "operationStartedSuccessfully": "Operation started successfully",
                 "failedToStartOperation": "Failed to start operation",
+                "templateSwitched": "Template changed. Start generation again to continue with the new template.",
                 "loadingFormSchema": "Loading form configuration...",
                 "failedToLoadFormSchema": "Failed to load form configuration",
                 "selectOption": "Select an option",

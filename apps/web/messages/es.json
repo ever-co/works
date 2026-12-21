@@ -5903,6 +5903,7 @@
                 "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Plugins para configurarlo antes de generar.",
                 "operationStartedSuccessfully": "Operación iniciada correctamente",
                 "failedToStartOperation": "Error al iniciar la operación",
+                "templateSwitched": "Plantilla cambiada. Inicie la generación de nuevo para continuar con la nueva plantilla.",
                 "loadingFormSchema": "Cargando configuración del formulario...",
                 "failedToLoadFormSchema": "Error al cargar la configuración del formulario",
                 "selectOption": "Selecciona una opción",

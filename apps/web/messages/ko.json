@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers}가 구성되지 않았습니다. 생성 전에 설정 → 플러그인으로 이동하여 설정하세요.",
                 "operationStartedSuccessfully": "작업이 성공적으로 시작되었습니다",
                 "failedToStartOperation": "작업 시작에 실패했습니다",
+                "templateSwitched": "템플릿이 변경되었습니다. 새 템플릿으로 계속하려면 생성을 다시 시작하세요.",
                 "loadingFormSchema": "양식 구성 로딩 중...",
                 "failedToLoadFormSchema": "양식 구성 로딩에 실패했습니다",
                 "selectOption": "옵션 선택",

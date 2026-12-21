@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} yapılandırılmamış. Oluşturmadan önce Ayarlar → Eklentiler'e giderek ayarlayın.",
                 "operationStartedSuccessfully": "İşlem başarıyla başlatıldı",
                 "failedToStartOperation": "İşlem başlatılamadı",
+                "templateSwitched": "Şablon değiştirildi. Yeni şablonla devam etmek için oluşturmayı yeniden başlatın.",
                 "loadingFormSchema": "Form yapılandırması yükleniyor...",
                 "failedToLoadFormSchema": "Form yapılandırması yüklenemedi",
                 "selectOption": "Bir seçenek seçin",

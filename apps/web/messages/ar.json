@@ -5903,6 +5903,7 @@
                 "unconfiguredProviders": "{providers} غير مُهيأ. قم بزيارة الإعدادات → الإضافات لإعدادها قبل التوليد.",
                 "operationStartedSuccessfully": "تم بدء العملية بنجاح",
                 "failedToStartOperation": "فشل في بدء العملية",
+                "templateSwitched": "تم تغيير القالب. ابدأ التوليد مرة أخرى للمتابعة بالقالب الجديد.",
                 "loadingFormSchema": "جارٍ تحميل تكوين النموذج...",
                 "failedToLoadFormSchema": "فشل في تحميل تكوين النموذج",
                 "selectOption": "اختر خيارًا",

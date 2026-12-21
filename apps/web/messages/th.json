@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} ยังไม่ได้ตั้งค่า ไปที่การตั้งค่า → ปลั๊กอิน เพื่อตั้งค่าก่อนสร้าง",
                 "operationStartedSuccessfully": "เริ่มใช้งานสำเร็จ",
                 "failedToStartOperation": "ไม่สามารถเริ่มใช้งานได้",
+                "templateSwitched": "เปลี่ยนเทมเพลตแล้ว เริ่มการสร้างอีกครั้งเพื่อดำเนินการต่อด้วยเทมเพลตใหม่",
                 "loadingFormSchema": "กำลังโหลดการตั้งค่าฟอร์ม...",
                 "failedToLoadFormSchema": "ไม่สามารถโหลดการตั้งค่าฟอร์มได้",
                 "selectOption": "เลือกตัวเลือก",

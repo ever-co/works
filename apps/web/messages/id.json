@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} belum dikonfigurasi. Kunjungi Pengaturan → Plugin untuk menyiapkannya sebelum menghasilkan.",
                 "operationStartedSuccessfully": "Operasi dimulai dengan sukses",
                 "failedToStartOperation": "Gagal memulai operasi",
+                "templateSwitched": "Template diubah. Mulai pembuatan lagi untuk melanjutkan dengan template baru.",
                 "loadingFormSchema": "Memuat konfigurasi formulir...",
                 "failedToLoadFormSchema": "Gagal memuat konfigurasi formulir",
                 "selectOption": "Pilih opsi",

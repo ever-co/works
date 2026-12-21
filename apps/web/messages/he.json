@@ -5903,6 +5903,7 @@
                 "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני היצירה.",
                 "operationStartedSuccessfully": "הפעולה התחילה בהצלחה",
                 "failedToStartOperation": "נכשל בהתחלת הפעולה",
+                "templateSwitched": "התבנית שונתה. הפעל שוב את היצירה כדי להמשיך עם התבנית החדשה.",
                 "loadingFormSchema": "טוען הגדרת טופס...",
                 "failedToLoadFormSchema": "נכשל בטעינת הגדרת הטופס",
                 "selectOption": "בחר אפשרות",

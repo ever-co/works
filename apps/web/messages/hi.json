@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} कॉन्फ़िगर नहीं किया गया। जनरेट करने से पहले Settings → Plugins पर जाएँ और सेटअप करें।",
                 "operationStartedSuccessfully": "क्रिया सफलतापूर्वक शुरू हो गई",
                 "failedToStartOperation": "क्रिया शुरू करने में विफल",
+                "templateSwitched": "टेम्प्लेट बदल दिया गया। नए टेम्प्लेट के साथ जारी रखने के लिए जनरेशन फिर से शुरू करें।",
                 "loadingFormSchema": "फ़ॉर्म कॉन्फ़िगरेशन लोड हो रहा है...",
                 "failedToLoadFormSchema": "फ़ॉर्म कॉन्फ़िगरेशन लोड करने में विफल",
                 "selectOption": "एक विकल्प चुनें",

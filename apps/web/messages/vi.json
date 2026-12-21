@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} chưa được cấu hình. Truy cập Cài đặt → Plugins để thiết lập trước khi tạo.",
                 "operationStartedSuccessfully": "Hoạt động đã bắt đầu thành công",
                 "failedToStartOperation": "Không thể bắt đầu hoạt động",
+                "templateSwitched": "Đã thay đổi mẫu. Hãy bắt đầu tạo lại để tiếp tục với mẫu mới.",
                 "loadingFormSchema": "Đang tải cấu hình biểu mẫu...",
                 "failedToLoadFormSchema": "Không thể tải cấu hình biểu mẫu",
                 "selectOption": "Chọn một tùy chọn",

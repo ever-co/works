@@ -5903,6 +5903,7 @@
                 "unconfiguredProviders": "{providers} nicht konfiguriert. Besuchen Sie Einstellungen → Plugins, um vor der Generierung einzurichten.",
                 "operationStartedSuccessfully": "Vorgang erfolgreich gestartet",
                 "failedToStartOperation": "Fehler beim Starten des Vorgangs",
+                "templateSwitched": "Vorlage geändert. Starten Sie die Generierung erneut, um mit der neuen Vorlage fortzufahren.",
                 "loadingFormSchema": "Lade Formular-Konfiguration…",
                 "failedToLoadFormSchema": "Fehler beim Laden der Formular-Konfiguration",
                 "selectOption": "Option auswählen",

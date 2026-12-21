@@ -5829,6 +5829,7 @@
                 "unconfiguredProviders": "{providers} nieskonfigurowane. Odwiedź Ustawienia → Wtyczki, aby skonfigurować przed generowaniem.",
                 "operationStartedSuccessfully": "Operacja rozpoczęta pomyślnie",
                 "failedToStartOperation": "Nie udało się uruchomić operacji",
+                "templateSwitched": "Szablon został zmieniony. Uruchom generowanie ponownie, aby kontynuować z nowym szablonem.",
                 "loadingFormSchema": "Ładowanie konfiguracji formularza...",
                 "failedToLoadFormSchema": "Nie udało się załadować konfiguracji formularza",
                 "selectOption": "Wybierz opcję",
