@@ -95,4 +95,12 @@ describe('AttachmentStrip tile badges', () => {
         const folderCount = screen.getByText('1');
         expect(classOf(folderCount)).not.toMatch(PHYSICAL_SIDE);
     });
+
+    it('lets a file name run in its own direction, cut with an ellipsis', () => {
+        renderStrip();
+
+        const name = screen.getByText('trail-notes.txt');
+        expect(name).toHaveAttribute('dir', 'auto');
+        expect(name).toHaveClass('truncate');
+    });
 });

@@ -100,8 +100,12 @@ function stateTagOf(a: ComposerFileAttachment): string {
 function Caption({ name, meta }: { readonly name: string; readonly meta: string }) {
     return (
         <span className="mt-1 block w-16">
-            <span className="block truncate text-[11px] font-medium leading-tight text-text dark:text-text-dark">
-                {name}
+            {/* A name runs in its own direction, so a Latin name on a right-to-left
+                page keeps its start and ends in an ellipsis. */}
+            <span className="block text-[11px] font-medium leading-tight text-text dark:text-text-dark">
+                <span dir="auto" className="inline-block max-w-full truncate align-top">
+                    {name}
+                </span>
             </span>
             <span className="block truncate text-[10px] leading-tight text-text-muted dark:text-text-muted-dark">
                 {meta}
