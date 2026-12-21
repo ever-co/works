@@ -242,9 +242,15 @@ describe('fleet agent-task dispatch — delegated runs with a narrowed scope (G9
             ).toBeLessThan(planner.plan.mock.invocationCallOrder[0]);
             expect(planner.plan).toHaveBeenCalledWith(payload());
             expect(store.enqueue).toHaveBeenCalledTimes(1);
-            // The same job the model-cli wiring spec pins, byte for byte.
+            // The same job the model-cli wiring spec pins, byte for byte
+            // (control 18: its acceptance check requires `shell-commands`).
             const request = store.enqueue.mock.calls[0][0];
-            expect(request.requiredCapabilities).toEqual(['workspace', 'git-push', 'claude-code']);
+            expect(request.requiredCapabilities).toEqual([
+                'workspace',
+                'git-push',
+                'claude-code',
+                'shell-commands',
+            ]);
             expect(request.payload).toEqual({
                 taskId: 'task-1',
                 agentId: 'agent-1',

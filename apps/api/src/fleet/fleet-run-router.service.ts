@@ -29,6 +29,7 @@ import type {
     NodeJobRuntimePlugin,
 } from '@ever-works/job-runtime-node-plugin';
 import {
+    agentTaskPlanRunsShellCommands,
     agentTaskRequiredCapabilities,
     legacyAgentTaskRunsShellCommands,
 } from './fleet-agent-task-capabilities';
@@ -514,9 +515,10 @@ export class FleetRunRouterService {
         // machine that only has Codex (and vice versa). ONE definition,
         // shared with the routing decision above, so the row can never
         // demand a tag the router did not count against.
+        const shellCommands = plan ? agentTaskPlanRunsShellCommands(plan) : steps.length > 0;
         const requiredCapabilities = agentTaskRequiredCapabilities(
             plan ? plan.execution.provider : null,
-            { shellCommands: steps.length > 0 },
+            { shellCommands },
         );
 
         const leaseTtlSec = config.fleetNode.getLeaseTtlSeconds();

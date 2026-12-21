@@ -6,7 +6,10 @@ import type { FleetExecutionPreferenceService, FleetJobService } from '@ever-wor
 import { NodeDispatcherFactory, NodeJobRuntimePlugin } from '@ever-works/job-runtime-node-plugin';
 import { QUEUED_REASON_WAITING_FOR_RUNNER } from '@ever-works/contracts';
 import type { FleetNodeView, FleetRunnerAvailability } from '@ever-works/contracts';
-import { createFleetAwareAgentTaskExecuteDispatcher } from '../fleet-agent-task.dispatcher';
+import {
+    createFleetAwareAgentTaskExecuteDispatcher,
+    type FleetAgentTaskPlan,
+} from '../fleet-agent-task.dispatcher';
 import { FleetRunRouterService } from '../fleet-run-router.service';
 import { FleetRunnerStatusService } from '../fleet-runner-status.service';
 
@@ -492,6 +495,30 @@ describe('fleet run routing (local-runner preference matrix)', () => {
             ...over,
         });
 
+        const REFUSES = runner('refuses');
+        const ALLOWS = runner('allows', {
+            capabilities: ['git-push', 'claude-code', 'shell-commands'],
+        });
+        const commandPlan: FleetAgentTaskPlan = {
+            execution: {
+                provider: 'claude-code',
+                instructions: '# TASK\nFix it.',
+                permissionMode: 'acceptEdits',
+                timeoutSec: 1200,
+            },
+            workspace: {
+                repositoryId: 'acme/site',
+                repoUrl: 'https://github.com/acme/site.git',
+                baseRef: 'develop',
+                branch: 'task/task-1',
+            },
+            acceptanceChecks: [
+                { id: 'unit', name: 'Unit', kind: 'test', command: 'pnpm test', required: true },
+            ],
+            git: { commit: true, push: true, commitMessage: 'feat(task): agent run output' },
+        };
+        const plainPlan: FleetAgentTaskPlan = { ...commandPlan, acceptanceChecks: [] };
+
         /** The real availability read over these enrolled runners, so the counts are the lease's. */
         const enroll = (...nodes: FleetNodeView[]) => {
             const real = new FleetRunnerStatusService(
@@ -502,8 +529,93 @@ describe('fleet run routing (local-runner preference matrix)', () => {
                 real.availability(userId, eligibility),
             );
         };
+        const planning = (plan: FleetAgentTaskPlan) => {
+            planner = {
+                plan: jest.fn(async () => plan),
+                requirements: jest.fn(async () => ({
+                    requiredCapabilities: ['git-push', 'claude-code'],
+                })),
+            };
+        };
         const countedAgainst = (call: number) =>
             runners.availability.mock.calls[call][1].requiredCapabilities;
+
+        it('skips a runner that refuses shell commands and places the plan with one that allows them', async () => {
+            enroll(REFUSES, ALLOWS);
+            planning(commandPlan);
+
+            const result = await buildDispatcher().enqueue(payload());
+
+            expect(result).toEqual({ runId: 'fleet-job-1' });
+            expect(countedAgainst(1)).toEqual(['git-push', 'claude-code', 'shell-commands']);
+            await expect(runners.availability.mock.results[1].value).resolves.toMatchObject({
+                total: 1,
+                online: 1,
+                free: 1,
+                shellCommandsRefused: 1,
+            });
+            const row = store.enqueue.mock.calls[0][0];
+            expect(row.requiredCapabilities).toEqual(countedAgainst(1));
+            expect(row.queuedReason).toBeUndefined();
+            expect(delegate.enqueue).not.toHaveBeenCalled();
+        });
+
+        it('falls back to the cloud saying no runner allows shell commands, when only refusing ones are connected', async () => {
+            enroll(REFUSES, runner('offline', { status: 'offline' }));
+            planning(commandPlan);
+
+            const result = await buildDispatcher().enqueue(payload());
+
+            expect(result).toEqual({ runId: 'trigger-run-1' });
+            expect(store.enqueue).not.toHaveBeenCalled();
+            expect(notifications.notifyFleetRunnerFallback).toHaveBeenCalledTimes(1);
+            expect(notifications.notifyFleetRunnerFallback).toHaveBeenCalledWith({
+                userId: 'user-1',
+                taskId: 'task-1',
+                reason: 'no-shell-command-runners',
+                runnerCount: 0,
+                fleetRunnerCount: 2,
+            });
+        });
+
+        it('under local-wait, waits for a runner that allows them with the reason on the row', async () => {
+            preferences.resolveForUser.mockResolvedValue('local-wait');
+            enroll(REFUSES);
+            planning(commandPlan);
+
+            const result = await buildDispatcher().enqueue(payload());
+
+            expect(result).toEqual({ runId: 'fleet-job-1' });
+            const row = store.enqueue.mock.calls[0][0];
+            expect(row.queuedReason).toBe(QUEUED_REASON_WAITING_FOR_RUNNER);
+            expect(row.requiredCapabilities).toContain('shell-commands');
+            expect(notifications.notifyFleetRunnerFallback).not.toHaveBeenCalled();
+        });
+
+        it('places a plan without commands on a refusing runner exactly as before', async () => {
+            enroll(REFUSES);
+            planning(plainPlan);
+
+            const result = await buildDispatcher().enqueue(payload());
+
+            expect(result).toEqual({ runId: 'fleet-job-1' });
+            expect(runners.availability).toHaveBeenCalledTimes(1);
+            expect(store.enqueue.mock.calls[0][0].requiredCapabilities).toEqual([
+                'git-push',
+                'claude-code',
+            ]);
+            expect(notifications.notifyFleetRunnerFallback).not.toHaveBeenCalled();
+        });
+
+        it('still counts a runner too old to report the policy, as before the tag existed', async () => {
+            enroll(runner('old', { version: '0.2.16' }));
+            planning(commandPlan);
+
+            const result = await buildDispatcher().enqueue(payload());
+
+            expect(result).toEqual({ runId: 'fleet-job-1' });
+            expect(store.enqueue.mock.calls[0][0].requiredCapabilities).toContain('shell-commands');
+        });
 
         it('counts the legacy command step against allowing runners from the first decision', async () => {
             process.env.FLEET_NODE_AGENT_TASK_COMMAND = 'ever-works agent run --task {taskId}';

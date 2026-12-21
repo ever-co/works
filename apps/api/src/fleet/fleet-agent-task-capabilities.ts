@@ -48,7 +48,8 @@ import { config } from '@ever-works/agent/config';
  * whose owner has not allowed them refuses such a job at run time, so it must
  * not lease one. Unlike `git-push` it depends on the job, and every caller
  * that stamps it also routes against it: the router's settings-only hint for
- * the legacy command step.
+ * the legacy command step, and the dispatcher once the model-CLI plan names
+ * its setup and checks.
  */
 export function agentTaskRequiredCapabilities(
     provider: string | null | undefined,
@@ -71,4 +72,17 @@ export function agentTaskRequiredCapabilities(
  */
 export function legacyAgentTaskRunsShellCommands(): boolean {
     return Boolean(config.fleetNode.getAgentTaskCommand());
+}
+
+/**
+ * Control 18: a model-CLI plan makes the node run shell commands when it
+ * carries a setup phase or acceptance checks; the model step alone does not.
+ */
+export function agentTaskPlanRunsShellCommands(plan: {
+    setup?: readonly unknown[];
+    acceptanceChecks?: readonly unknown[];
+}): boolean {
+    const setupCount = plan.setup?.length ?? 0;
+    const checkCount = plan.acceptanceChecks?.length ?? 0;
+    return setupCount > 0 || checkCount > 0;
 }
