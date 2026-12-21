@@ -378,20 +378,22 @@ night, not an empty range. A window where start equals end never matches.
 These are the core event types seeded into the registry. `Urgent` events bypass quiet hours;
 `Default` is where they go when you have expressed no preference.
 
-| Event key                      | Category     | Title                        | Urgent | Default           |
-| ------------------------------ | ------------ | ---------------------------- | ------ | ----------------- |
-| `ai_credits_depleted`          | `ai_credits` | AI credits depleted          | Yes    | `in-app`, `email` |
-| `ai_provider_error`            | `ai_credits` | AI provider error            | No     | `in-app`          |
-| `generation_error`             | `generation` | Generation failed            | No     | `in-app`          |
-| `schedule_paused`              | `generation` | Schedule paused              | No     | `in-app`          |
-| `git_auth_expired`             | `security`   | Git authentication expired   | Yes    | `in-app`, `email` |
-| `work_generation_finished`     | `generation` | Work generation finished     | No     | `in-app`          |
-| `work_published`               | `generation` | Work published               | No     | `in-app`          |
-| `agent_task_completed`         | `system`     | Agent task completed         | No     | `in-app`          |
-| `agent_task_failed`            | `system`     | Agent task failed            | No     | `in-app`          |
-| `agent_inbound_email_received` | `system`     | Agent received inbound email | No     | `in-app`          |
-| `mission_completed`            | `system`     | Mission completed            | No     | `in-app`          |
-| `mission_blocked`              | `system`     | Mission blocked              | Yes    | `in-app`, `email` |
+| Event key                      | Category       | Title                        | Urgent | Default           |
+| ------------------------------ | -------------- | ---------------------------- | ------ | ----------------- |
+| `ai_credits_depleted`          | `ai_credits`   | AI credits depleted          | Yes    | `in-app`, `email` |
+| `ai_provider_error`            | `ai_credits`   | AI provider error            | No     | `in-app`          |
+| `generation_error`             | `generation`   | Generation failed            | No     | `in-app`          |
+| `schedule_paused`              | `generation`   | Schedule paused              | No     | `in-app`          |
+| `git_auth_expired`             | `integrations` | Git authentication expired   | Yes    | `in-app`, `email` |
+| `work_generation_finished`     | `generation`   | Work generation finished     | No     | `in-app`          |
+| `work_published`               | `generation`   | Work published               | No     | `in-app`          |
+| `agent_task_completed`         | `system`       | Agent task completed         | No     | `in-app`          |
+| `agent_task_failed`            | `system`       | Agent task failed            | No     | `in-app`          |
+| `agent_inbound_email_received` | `system`       | Agent received inbound email | No     | `in-app`          |
+| `mission_completed`            | `system`       | Mission completed            | No     | `in-app`          |
+| `mission_blocked`              | `system`       | Mission blocked              | Yes    | `in-app`, `email` |
+
+`git_auth_expired` is registered under `integrations`, while its in-app notification is filed under `security`. To mute it, mute `security`: that mute applies to the event under either name. `integrations` itself is not a category you can mute.
 
 The registry is not frozen at those twelve. Two more sources top it up, which is why
 `GET /api/notifications/event-types` is the authoritative list for your installation:
