@@ -62,12 +62,16 @@ async function findGroup(name: string): Promise<HTMLElement> {
     return screen.findByRole('group', { name });
 }
 
+const TASK_CHAT_NOTE =
+    'Chat threads can make this much larger. Turn them on only when you need them.';
+
 describe.each(['Also export', 'Also sync'])('%s toggles', (name) => {
     it('use only inline-start and inline-end spacing, the task chat note included', async () => {
         const group = await findGroup(name);
         fireEvent.click(within(group).getByLabelText('Tasks'));
         fireEvent.click(within(group).getByLabelText('Task chat threads'));
 
+        expect(within(group).getByText(TASK_CHAT_NOTE)).toBeInTheDocument();
         expect(physicalSpacingIn(group)).toEqual([]);
     });
 
