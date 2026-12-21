@@ -66,7 +66,7 @@ describe('RunAgentNowButton', () => {
 
         await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('runStarted'));
         expect(runNowMock).toHaveBeenCalledWith('agent-1');
-        expect(runButton()).toBeDisabled();
+        await waitFor(() => expect(runButton()).toBeDisabled());
         expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonRunning');
     });
 
