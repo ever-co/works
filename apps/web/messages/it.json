@@ -6605,7 +6605,7 @@
                             "defaultView": "Visualizzazione Predefinita",
                             "viewClassic": "Classico",
                             "viewGrid": "Griglia",
-                            "viewList": "Lavoro",
+                            "viewList": "Elenco",
                             "defaultSort": "Ordinamento Predefinito",
                             "sortPopularity": "Popolarità",
                             "sortNewest": "Più Nuovi",
@@ -8664,7 +8664,7 @@
                     },
                     "1": {
                         "name": "Hub Componenti React",
-                        "prompt": "Crea un lavoro curato di componenti React open-source"
+                        "prompt": "Crea un elenco curato di componenti React open-source"
                     },
                     "2": {
                         "name": "Strumenti per Team Remoti",
@@ -8768,7 +8768,7 @@
                 "githubRequired": "Collega prima il tuo account GitHub.",
                 "slugHelp": "Identificatore adatto all'URL (solo lettere minuscole, numeri e trattini)",
                 "descriptionLabel": "Descrizione *",
-                "descriptionPlaceholder": "Un lavoro curato dei migliori strumenti e risorse AI per sviluppatori",
+                "descriptionPlaceholder": "Un elenco curato dei migliori strumenti e risorse AI per sviluppatori",
                 "advancedSettings": "Impostazioni Avanzate",
                 "advancedSubtitle": "Organizzazione, intestazioni personalizzate e altro",
                 "organizationLabel": "Crea sotto organizzazione",
@@ -8830,7 +8830,7 @@
                     },
                     "awesomeReadme": {
                         "title": "Lista Awesome",
-                        "description": "Repository di lavori curati con README in markdown"
+                        "description": "Repository di elenchi curati con README in markdown"
                     }
                 },
                 "analyzing": {

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const MESSAGES = join(process.cwd(), 'messages');
 
-// The rename from Directory to Work left the old noun's agreement in these locales.
+// The rename from Directory to Work left the old noun's agreement, and turned some other words into Work.
 const LEFTOVERS: Record<string, RegExp[]> = {
     it: [
         /(?<!\p{L})(?:la|una|questa|quella|tua|mia|nuova|prima|nessuna) lavor[oi](?!\p{L})/iu,
@@ -83,6 +83,15 @@ const LEFTOVERS: Record<string, RegExp[]> = {
     ar: [/(?<![\p{L}\p{M}])أنشئ أعمال جميلة/u],
 };
 
+const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
+    it: [
+        ['dashboard.workDetail.settings.websiteConfig.sections.homepage.viewList', /lavor/iu],
+        ['dashboard.workCreation.ai.examplePrompts.1.prompt', /lavor/iu],
+        ['dashboard.workCreation.manual.descriptionPlaceholder', /lavor/iu],
+        ['dashboard.workCreation.import.supportedFormats.awesomeReadme.description', /lavor/iu],
+    ],
+};
+
 type Entry = [key: string, text: string];
 
 function childKey(prefix: string, key: string): string {
@@ -107,6 +116,13 @@ function readEntries(locale: string): Entry[] {
     return entriesOf(JSON.parse(readFileSync(file, 'utf8')), '');
 }
 
+function isBroken(text: string | undefined, pattern: RegExp): boolean {
+    if (text === undefined) {
+        return true;
+    }
+    return pattern.test(text);
+}
+
 describe('the Work name after the rename', () => {
     it.each(Object.keys(LEFTOVERS))('%s keeps none of the old noun agreement', (locale) => {
         const patterns = LEFTOVERS[locale];
@@ -115,4 +131,15 @@ describe('the Work name after the rename', () => {
         );
         expect(broken).toEqual([]);
     });
+
+    it.each(Object.keys(WRONG_BY_KEY))(
+        '%s keeps none of the listed strings the rename broke',
+        (locale) => {
+            const texts = new Map(readEntries(locale));
+            const broken = WRONG_BY_KEY[locale]
+                .filter(([key, pattern]) => isBroken(texts.get(key), pattern))
+                .map(([key]) => [key, texts.get(key)]);
+            expect(broken).toEqual([]);
+        },
+    );
 });
