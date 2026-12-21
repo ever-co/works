@@ -969,7 +969,7 @@ export const HELP_ARTICLES = [
                 text: 'Invitation rules worth knowing',
                 level: 3,
             },
-            { id: 'roles-exactly-one-today', text: 'Roles: exactly one, today', level: 3 },
+            { id: 'roles-exactly-one-today', text: 'Roles: admin and member', level: 3 },
             { id: 'tenant-vs-organization', text: 'Tenant vs. Organization', level: 2 },
             { id: 'register-a-company', text: 'Register a Company', level: 2 },
             { id: 'how-to-register-one', text: 'How to register one', level: 3 },
