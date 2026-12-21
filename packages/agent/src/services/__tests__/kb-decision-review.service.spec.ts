@@ -248,6 +248,66 @@ describe('KnowledgeBaseService — decision docs + review states (Wave 5 M4-M7)'
             expect(result.decision?.status).toBe('archived');
         });
 
+        it('proposed → superseded records the chain and takes the proposal out of review', async () => {
+            const doc = buildDocument({
+                decision: { status: KbDecisionStatus.PROPOSED },
+                reviewState: KbReviewState.PROPOSED,
+            });
+            const survivor = buildDocument({
+                id: SURVIVOR_ID,
+                slug: 'context-store-v2',
+                decision: { status: KbDecisionStatus.ACCEPTED },
+            });
+            docRepo.findById.mockImplementation(async (_workId, id) =>
+                id === SURVIVOR_ID ? survivor : doc,
+            );
+            docRepo.update.mockImplementation(async (id, patch) =>
+                id === SURVIVOR_ID ? { ...survivor, ...patch } : { ...doc, ...patch },
+            );
+
+            const result = await service.transitionDecisionStatus(
+                WORK_ID,
+                DOC_ID,
+                USER_ID,
+                KbDecisionStatus.SUPERSEDED,
+                { supersededByDocId: SURVIVOR_ID },
+            );
+
+            expect(result.decision).toMatchObject({
+                status: 'superseded',
+                supersededByDocId: SURVIVOR_ID,
+                supersededBySlug: 'context-store-v2',
+            });
+            expect(result.reviewState).toBe('accepted');
+            expect(docRepo.update).toHaveBeenCalledWith(
+                SURVIVOR_ID,
+                expect.objectContaining({
+                    decision: expect.objectContaining({
+                        status: KbDecisionStatus.ACCEPTED,
+                        supersedesDocId: DOC_ID,
+                    }),
+                }),
+            );
+        });
+
+        it('accepted → superseded leaves the review state alone', async () => {
+            const doc = buildDocument({ decision: { status: KbDecisionStatus.ACCEPTED } });
+            docRepo.findById.mockResolvedValue(doc);
+            docRepo.update.mockImplementation(async (id, patch) => ({ ...doc, ...patch }));
+
+            await service.transitionDecisionStatus(
+                WORK_ID,
+                DOC_ID,
+                USER_ID,
+                KbDecisionStatus.SUPERSEDED,
+            );
+
+            expect(docRepo.update).toHaveBeenCalledWith(
+                DOC_ID,
+                expect.not.objectContaining({ reviewState: expect.anything() }),
+            );
+        });
+
         it('proposed → archived succeeds (rejecting a proposal)', async () => {
             const doc = buildDocument({ decision: { status: KbDecisionStatus.PROPOSED } });
             docRepo.findById.mockResolvedValue(doc);
@@ -269,6 +329,8 @@ describe('KnowledgeBaseService — decision docs + review states (Wave 5 M4-M7)'
             [KbDecisionStatus.ARCHIVED, KbDecisionStatus.ACCEPTED],
             [KbDecisionStatus.SUPERSEDED, KbDecisionStatus.ACCEPTED],
             [KbDecisionStatus.ACCEPTED, KbDecisionStatus.ACCEPTED],
+            [KbDecisionStatus.SUPERSEDED, KbDecisionStatus.SUPERSEDED],
+            [KbDecisionStatus.ARCHIVED, KbDecisionStatus.SUPERSEDED],
         ])('%s → %s is rejected with ConflictException', async (current, next) => {
             const doc = buildDocument({ decision: { status: current } });
             docRepo.findById.mockResolvedValue(doc);
