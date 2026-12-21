@@ -49,6 +49,7 @@
                 "everIdDisabled": "Ever ID ile oturum açma burada kullanılamıyor.",
                 "providerUnavailable": "Ever ID yanıt vermiyor. Bir dakika sonra tekrar deneyin veya başka bir yolla oturum açın.",
                 "transactionInvalid": "Bu oturum açma işleminin süresi doldu veya zaten kullanıldı. Baştan başlayın.",
+                "signInExpired": "Ever ID bu oturum açma işlemini, çok uzun sürdüğü veya zaten kullanıldığı için reddetti. Baştan başlayın.",
                 "emailNotVerified": "Önce Ever ID'de e-posta adresinizi doğrulayın, ardından tekrar deneyin.",
                 "emailInUse": "Bu e-posta adresi zaten bir Ever Works hesabı tarafından kullanılıyor. O hesapta her zamanki gibi oturum açın, ardından Ever ID'yi Ayarlar → Güvenlik bölümünden bağlayın.",
                 "signUpNotAllowed": "Burada Ever ID ile yeni hesap oluşturulamaz. Bir yöneticiden davet isteyin.",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "Yeniden oluşturuldu",
                     "matched": "Eşleşen"
                 }
+            },
+            "buildDialog": {
+                "title": "Bu Fikri yap",
+                "loading": "Yapım seçenekleri yükleniyor…",
+                "loadFailed": "Yapım seçenekleri yüklenemedi.",
+                "tryAgain": "Tekrar dene",
+                "openForm": "Work formunu aç",
+                "into": {
+                    "label": "Bu Fikir ne yapsın?",
+                    "new-work": "Yeni bir Work oluştur",
+                    "existing-work": "Mevcut bir Work'ü geliştir"
+                },
+                "kind": {
+                    "label": "Work türü",
+                    "suggested": "Önerilen",
+                    "soon": "Yakında",
+                    "repositoryNote": "Depoyu sonraki adımda seçersiniz. Bu Fikir o Work'e bağlanmaz."
+                },
+                "work": {
+                    "label": "Geliştirilecek Work",
+                    "hint": "İçeriği bu Fikirle güncellenir. En az bir kez oluşturulmuş olmalıdır.",
+                    "empty": "Bu Fikrin geliştirebileceği bir Work'ünüz henüz yok.",
+                    "search": "Works ara…",
+                    "noMatch": "Bu aramayla eşleşen Work yok.",
+                    "more": "Yalnızca en son değiştirilen Works listelenir."
+                },
+                "plugins": {
+                    "label": "Eklentiler",
+                    "hint": "Yalnızca bu Work için açılır.",
+                    "alwaysOn": "Her zaman açık",
+                    "needs": {
+                        "key": "Anahtar gerekiyor",
+                        "account": "Bağlı bir hesap gerekiyor"
+                    },
+                    "setUp": "Ayarla"
+                },
+                "cancel": "İptal",
+                "continue": "Work formuna geç",
+                "build": "Yap",
+                "improve": "Bu Work'ü geliştir",
+                "improving": "{name} bu Fikirle güncelleniyor",
+                "failed": "Yapım başlamadı. Lütfen tekrar deneyin."
             },
             "detail": {
                 "live": "Canlı",
@@ -5783,6 +5826,10 @@
                 "recreateWork": "İşi Yeniden Oluştur",
                 "showAdvancedOptions": "Gelişmiş Seçenekleri Göster",
                 "hideAdvancedOptions": "Gelişmiş Seçenekleri Gizle",
+                "offTopicTitle": "Bu istem başka bir konuyla ilgili görünüyor",
+                "offTopicDescription": "“{name}” ile eşleşmiyor gibi görünüyor. Bu işi yine de güncelleyebilir veya bu istemden yeni bir iş oluşturabilirsiniz.",
+                "offTopicUpdateAnyway": "Yine de güncelle",
+                "offTopicCreateNew": "Yeni iş oluştur",
                 "cancel": "İptal",
                 "companyInformation": "Şirket Bilgileri",
                 "companyInfoDescription": "Markalı içerik için isteğe bağlı şirket detayları",
@@ -6813,6 +6860,8 @@
                         "autoUpdateDescription": "Her saat şablon güncellemelerini kontrol edin ve otomatik uygulayın.",
                         "useBeta": "Şablonun beta sürümünü kullan",
                         "useBetaDescription": "Kararlı ana dal yerine stage dalını kullanın.",
+                        "redeploy": "Şablon güncellemelerinden sonra yeniden dağıt",
+                        "redeployDescription": "Açık olduğunda her şablon güncellemesi bu siteyi yeniden dağıtır. Yeniden dağıtım GitHub çağrıları yapar ve bunlar, sahibin GitHub hesabının saatlik sınırından düşülür. Kapalıyken site yeni şablonu bir sonraki dağıtımında alır.",
                         "lastUpdated": "Son güncelleme",
                         "lastChecked": "Son kontrol",
                         "lastError": "Son hata",

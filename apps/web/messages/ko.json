@@ -49,6 +49,7 @@
                 "everIdDisabled": "여기서는 Ever ID로 로그인할 수 없습니다.",
                 "providerUnavailable": "Ever ID가 응답하지 않습니다. 1분 후에 다시 시도하거나 다른 방법으로 로그인하세요.",
                 "transactionInvalid": "이 로그인은 만료되었거나 이미 사용되었습니다. 처음부터 다시 시작하세요.",
+                "signInExpired": "시간이 너무 오래 걸렸거나 이미 사용되어 Ever ID가 이 로그인을 거부했습니다. 처음부터 다시 시작하세요.",
                 "emailNotVerified": "먼저 Ever ID에서 이메일 주소를 인증한 다음 다시 시도하세요.",
                 "emailInUse": "이 이메일 주소는 이미 Ever Works 계정에서 사용 중입니다. 평소처럼 해당 계정에 로그인한 다음 설정 → 보안에서 Ever ID를 연결하세요.",
                 "signUpNotAllowed": "여기서는 Ever ID로 새 계정을 만들 수 없습니다. 관리자에게 초대를 요청하세요.",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "재생성됨",
                     "matched": "일치"
                 }
+            },
+            "buildDialog": {
+                "title": "이 아이디어 빌드",
+                "loading": "빌드 옵션 불러오는 중…",
+                "loadFailed": "빌드 옵션을 불러오지 못했습니다.",
+                "tryAgain": "다시 시도",
+                "openForm": "Work 양식 열기",
+                "into": {
+                    "label": "이 아이디어로 무엇을 할까요?",
+                    "new-work": "새 Work 만들기",
+                    "existing-work": "기존 Work 개선하기"
+                },
+                "kind": {
+                    "label": "Work 유형",
+                    "suggested": "추천",
+                    "soon": "출시 예정",
+                    "repositoryNote": "저장소는 다음 단계에서 선택합니다. 이 아이디어는 해당 Work에 연결되지 않습니다."
+                },
+                "work": {
+                    "label": "개선할 Work",
+                    "hint": "이 아이디어로 콘텐츠가 업데이트됩니다. 한 번 이상 생성된 Work여야 합니다.",
+                    "empty": "이 아이디어로 개선할 수 있는 Work가 아직 없습니다.",
+                    "search": "Works 검색…",
+                    "noMatch": "검색과 일치하는 Work가 없습니다.",
+                    "more": "최근에 변경한 Works만 표시됩니다."
+                },
+                "plugins": {
+                    "label": "플러그인",
+                    "hint": "이 Work에만 켜집니다.",
+                    "alwaysOn": "항상 켜짐",
+                    "needs": {
+                        "key": "키 필요",
+                        "account": "연결된 계정 필요"
+                    },
+                    "setUp": "설정하기"
+                },
+                "cancel": "취소",
+                "continue": "Work 양식으로 계속",
+                "build": "빌드",
+                "improve": "이 Work 개선하기",
+                "improving": "이 아이디어로 {name} 업데이트 중",
+                "failed": "빌드가 시작되지 않았습니다. 다시 시도해 주세요."
             },
             "detail": {
                 "live": "실시간",
@@ -5783,6 +5826,10 @@
                 "recreateWork": "워크 재생성",
                 "showAdvancedOptions": "고급 옵션 표시",
                 "hideAdvancedOptions": "고급 옵션 숨기기",
+                "offTopicTitle": "이 프롬프트는 다른 주제인 것 같습니다",
+                "offTopicDescription": "“{name}”와(과) 맞지 않는 것 같습니다. 그래도 이 워크를 업데이트하거나, 이 프롬프트로 새 워크를 만들 수 있습니다.",
+                "offTopicUpdateAnyway": "그래도 업데이트",
+                "offTopicCreateNew": "새 워크 생성",
                 "cancel": "취소",
                 "companyInformation": "회사 정보",
                 "companyInfoDescription": "브랜드 콘텐츠를 위한 선택적 회사 세부 정보",
@@ -6813,6 +6860,8 @@
                         "autoUpdateDescription": "매시간 템플릿 업데이트를 확인하고 자동 적용",
                         "useBeta": "템플릿 베타 버전 사용",
                         "useBetaDescription": "안정적인 main 브랜치 대신 stage 브랜치를 사용",
+                        "redeploy": "템플릿 업데이트 후 다시 배포",
+                        "redeployDescription": "켜면 템플릿이 업데이트될 때마다 이 사이트를 다시 배포합니다. 다시 배포하면 GitHub 호출이 발생하며, 소유자 GitHub 계정의 시간당 한도에 포함됩니다. 꺼져 있는 동안에는 다음 배포 때 새 템플릿이 사이트에 적용됩니다.",
                         "lastUpdated": "마지막 업데이트",
                         "lastChecked": "마지막 확인",
                         "lastError": "마지막 오류",

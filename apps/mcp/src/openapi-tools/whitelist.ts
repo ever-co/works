@@ -287,7 +287,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		annotations: { destructiveHint: true }
 	},
 
-	// Ideas / Work-Proposals (13)
+	// Ideas / Work-Proposals (16)
 	{ method: 'POST', path: '/api/me/work-proposals', toolName: 'create_idea' },
 	{
 		method: 'GET',
@@ -331,9 +331,21 @@ export const WHITELIST: WhitelistEntry[] = [
 		toolName: 'dismiss_idea',
 		annotations: { destructiveHint: true }
 	},
+	{
+		method: 'GET',
+		path: '/api/me/work-proposals/{id}/build-options',
+		toolName: 'get_idea_build_options',
+		annotations: { readOnlyHint: true }
+	},
+	{
+		method: 'PUT',
+		path: '/api/me/work-proposals/{id}/build-choices',
+		toolName: 'set_idea_build_choices'
+	},
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/build', toolName: 'build_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/retry', toolName: 'retry_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/rebuild', toolName: 'rebuild_idea' },
+	{ method: 'POST', path: '/api/me/work-proposals/{id}/improve', toolName: 'improve_work_with_idea' },
 	{ method: 'POST', path: '/api/me/work-proposals/{id}/accept', toolName: 'accept_idea' },
 
 	// Account-wide usage (1)
