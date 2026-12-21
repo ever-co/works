@@ -5245,6 +5245,10 @@
                     "extendedAnalysisLabel": "Genişletilmiş Analiz",
                     "extendedAnalysisDescription": "Her karşılaştırmanın yanında derinlemesine analiz oluşturun"
                 },
+                "schedule": {
+                    "label": "Zamanlamaya göre oluştur",
+                    "description": "Bir sonraki karşılaştırmayı, Comparison Generator eklentisinde ayarlanan sıklıkta kendiliğinden yazar. Her 6 saatte bir denetlenir."
+                },
                 "manualForm": {
                     "title": "İki Öğeyi Karşılaştır",
                     "itemA": "Öğe A",
@@ -5286,6 +5290,9 @@
                     "noRemaining": "Oluşturulacak kalan çift yok",
                     "consecutiveErrors": "3 ardışık hata sonrası durduruldu",
                     "deleted": "Karşılaştırma silindi",
+                    "scheduleOn": "Zamanlanmış karşılaştırmalar açıldı",
+                    "scheduleOff": "Zamanlanmış karşılaştırmalar kapatıldı",
+                    "scheduleFailed": "Zamanlama kaydedilemedi. Tekrar deneyin.",
                     "aiConfigSaved": "YZ modeli ayarları kaydedildi",
                     "aiConfigFailed": "YZ yapılandırması kaydedilemedi"
                 },
