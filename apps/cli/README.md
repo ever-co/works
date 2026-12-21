@@ -28,6 +28,6 @@ Every command and group accepts `--help`, for example `ever-works fleet commands
 - `ever-works fleet` - Your computers: sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners
 - `ever-works completion <bash|zsh|fish>` - Print a shell completion script
 
-Documentation: https://docs.ever.works/cli/
+Documentation: [docs.ever.works/cli](https://docs.ever.works/cli/)
 
-Website: https://ever.works
+Website: [ever.works](https://ever.works)
