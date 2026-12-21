@@ -5974,6 +5974,7 @@
                     "processing": "处理中..."
                 },
                 "progress": "进度",
+                "itemsGenerated": "{count, plural, other {已生成 # 个项目}}",
                 "closeNote": "这可能需要几分钟。您可以关闭此页面并稍后返回。",
                 "showLogs": "显示步骤日志",
                 "hideLogs": "隐藏步骤日志",

@@ -8236,6 +8236,7 @@
                     "processing": "Processing..."
                 },
                 "progress": "Progress",
+                "itemsGenerated": "{count, plural, one {# item generated} other {# items generated}}",
                 "closeNote": "This may take a few minutes. You can close this page and come back later.",
                 "showLogs": "Show step logs",
                 "hideLogs": "Hide step logs",

@@ -15,6 +15,7 @@ const PATHS = [
     'dashboard.workDetail.members.pendingInvitations',
     'dashboard.workDetail.deploy.noTokenAlert.unknownProvider',
     'dashboard.workDetail.deploy.form.deployment.unknownProvider',
+    'dashboard.workDetail.progress.itemsGenerated',
 ] as const;
 
 /** An identifier, the same in every language. */

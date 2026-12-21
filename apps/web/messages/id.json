@@ -5974,6 +5974,7 @@
                     "processing": "Memproses..."
                 },
                 "progress": "Kemajuan",
+                "itemsGenerated": "{count, plural, other {# item dibuat}}",
                 "closeNote": "Ini mungkin memakan waktu beberapa menit. Anda dapat menutup halaman ini dan kembali nanti.",
                 "showLogs": "Tampilkan log langkah",
                 "hideLogs": "Sembunyikan log langkah",

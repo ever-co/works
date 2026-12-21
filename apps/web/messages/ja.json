@@ -5974,6 +5974,7 @@
                     "processing": "処理中..."
                 },
                 "progress": "進捗",
+                "itemsGenerated": "{count, plural, other {# 件のアイテムを生成しました}}",
                 "closeNote": "数分かかる場合があります。このページを閉じて後で戻ることができます。",
                 "showLogs": "ステップ ログを表示",
                 "hideLogs": "ステップ ログを非表示",

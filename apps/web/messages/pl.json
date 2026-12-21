@@ -5974,6 +5974,7 @@
                     "processing": "Przetwarzanie..."
                 },
                 "progress": "Postęp",
+                "itemsGenerated": "{count, plural, one {Wygenerowano # element} few {Wygenerowano # elementy} many {Wygenerowano # elementów} other {Wygenerowano # elementu}}",
                 "closeNote": "To może zająć kilka minut. Możesz zamknąć tę stronę i wrócić później.",
                 "showLogs": "Pokaż logi kroków",
                 "hideLogs": "Ukryj logi kroków",

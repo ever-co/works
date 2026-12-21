@@ -5974,6 +5974,7 @@
                     "processing": "Đang xử lý..."
                 },
                 "progress": "Tiến độ",
+                "itemsGenerated": "{count, plural, other {Đã tạo # mục}}",
                 "closeNote": "Có thể mất vài phút. Bạn có thể đóng trang này và quay lại sau.",
                 "showLogs": "Hiển thị nhật ký bước",
                 "hideLogs": "Ẩn nhật ký bước",

@@ -6048,6 +6048,7 @@
                     "processing": "Procesando..."
                 },
                 "progress": "Progreso",
+                "itemsGenerated": "{count, plural, one {# elemento generado} other {# elementos generados}}",
                 "closeNote": "Esto puede tomar unos minutos. Puedes cerrar esta página y volver más tarde.",
                 "showLogs": "Mostrar registros de pasos",
                 "hideLogs": "Ocultar registros de pasos",

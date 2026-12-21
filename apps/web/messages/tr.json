@@ -5974,6 +5974,7 @@
                     "processing": "İşleniyor..."
                 },
                 "progress": "İlerleme",
+                "itemsGenerated": "{count, plural, other {# öğe oluşturuldu}}",
                 "closeNote": "Bu birkaç dakika sürebilir. Bu sayfayı kapatıp daha sonra geri dönebilirsiniz.",
                 "showLogs": "Adım günlüklerini göster",
                 "hideLogs": "Adım günlüklerini gizle",

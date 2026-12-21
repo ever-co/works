@@ -5974,6 +5974,7 @@
                     "processing": "Verwerken..."
                 },
                 "progress": "Voortgang",
+                "itemsGenerated": "{count, plural, one {# item gegenereerd} other {# items gegenereerd}}",
                 "closeNote": "Dit kan enkele minuten duren. Je kunt deze pagina sluiten en later terugkomen.",
                 "showLogs": "Staplogs tonen",
                 "hideLogs": "Staplogs verbergen",
