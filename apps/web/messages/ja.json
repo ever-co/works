@@ -49,6 +49,7 @@
                 "everIdDisabled": "ここでは Ever ID でのサインインを利用できません。",
                 "providerUnavailable": "Ever ID が応答していません。1 分ほどしてからもう一度お試しいただくか、別の方法でサインインしてください。",
                 "transactionInvalid": "このサインインは期限切れか、すでに使用されています。最初からやり直してください。",
+                "signInExpired": "時間がかかりすぎたか、すでに使用されているため、Ever ID がこのサインインを受け付けませんでした。最初からやり直してください。",
                 "emailNotVerified": "先に Ever ID でメールアドレスを確認してから、もう一度お試しください。",
                 "emailInUse": "このメールアドレスはすでに Ever Works アカウントで使用されています。いつもの方法でそのアカウントにサインインし、設定 → セキュリティで Ever ID を接続してください。",
                 "signUpNotAllowed": "ここでは Ever ID で新しいアカウントを作成できません。管理者に招待を依頼してください。",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "再構築済み",
                     "matched": "一致"
                 }
+            },
+            "buildDialog": {
+                "title": "このアイデアをビルド",
+                "loading": "ビルドオプションを読み込み中…",
+                "loadFailed": "ビルドオプションを読み込めませんでした。",
+                "tryAgain": "再試行",
+                "openForm": "Work フォームを開く",
+                "into": {
+                    "label": "このアイデアで何をしますか？",
+                    "new-work": "新しい Work を作成",
+                    "existing-work": "既存の Work を改善"
+                },
+                "kind": {
+                    "label": "Work のタイプ",
+                    "suggested": "おすすめ",
+                    "soon": "近日公開",
+                    "repositoryNote": "リポジトリは次のステップで選びます。このアイデアはその Work に紐づきません。"
+                },
+                "work": {
+                    "label": "改善する Work",
+                    "hint": "このアイデアで内容が更新されます。一度以上生成済みの Work が対象です。",
+                    "empty": "このアイデアで改善できる Work はまだありません。",
+                    "search": "Works を検索…",
+                    "noMatch": "検索に一致する Work はありません。",
+                    "more": "最近変更した Works のみ表示しています。"
+                },
+                "plugins": {
+                    "label": "プラグイン",
+                    "hint": "この Work でのみ有効になります。",
+                    "alwaysOn": "常に有効",
+                    "needs": {
+                        "key": "キーが必要",
+                        "account": "アカウント連携が必要"
+                    },
+                    "setUp": "設定する"
+                },
+                "cancel": "キャンセル",
+                "continue": "Work フォームへ進む",
+                "build": "ビルド",
+                "improve": "この Work を改善",
+                "improving": "このアイデアで {name} を更新しています",
+                "failed": "ビルドを開始できませんでした。もう一度お試しください。"
             },
             "detail": {
                 "live": "ライブ",
@@ -9720,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "サイドバーを展開",
-                "collapseSidebar": "サイドバーを折りたたみ"
+                "collapseSidebar": "サイドバーを折りたたみ",
+                "closeSidebar": "サイドバーを閉じる"
             },
             "profileMenu": {
                 "accountSettings": "アカウント設定",

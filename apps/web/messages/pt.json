@@ -49,6 +49,7 @@
                 "everIdDisabled": "Entrar com o Ever ID não está disponível aqui.",
                 "providerUnavailable": "O Ever ID não está respondendo. Tente novamente em um minuto ou entre de outra forma.",
                 "transactionInvalid": "Esse login expirou ou já foi usado. Comece de novo.",
+                "signInExpired": "O Ever ID recusou este login porque demorou demais ou já foi usado. Comece de novo.",
                 "emailNotVerified": "Primeiro verifique seu endereço de e-mail no Ever ID e tente novamente.",
                 "emailInUse": "Uma conta do Ever Works já usa este endereço de e-mail. Entre nela como você costuma fazer e depois conecte o Ever ID em Configurações → Segurança.",
                 "signUpNotAllowed": "Não é possível criar contas novas com o Ever ID aqui. Peça um convite a um administrador.",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "Recriado",
                     "matched": "Correspondência"
                 }
+            },
+            "buildDialog": {
+                "title": "Construir esta Ideia",
+                "loading": "Carregando as opções…",
+                "loadFailed": "Não foi possível carregar as opções de construção.",
+                "tryAgain": "Tentar novamente",
+                "openForm": "Abrir o formulário de Work",
+                "into": {
+                    "label": "O que esta Ideia deve fazer?",
+                    "new-work": "Criar um novo Work",
+                    "existing-work": "Melhorar um Work existente"
+                },
+                "kind": {
+                    "label": "Tipo de Work",
+                    "suggested": "Sugerido",
+                    "soon": "Em breve",
+                    "repositoryNote": "Você escolhe o repositório na próxima etapa. Esta Ideia não fica ligada a esse Work."
+                },
+                "work": {
+                    "label": "Work a melhorar",
+                    "hint": "O conteúdo é atualizado com esta Ideia. Ele precisa ter sido gerado pelo menos uma vez.",
+                    "empty": "Você ainda não tem um Work que esta Ideia possa melhorar.",
+                    "search": "Buscar Works…",
+                    "noMatch": "Nenhum Work corresponde a essa busca.",
+                    "more": "Só aparecem os Works alterados mais recentemente."
+                },
+                "plugins": {
+                    "label": "Plugins",
+                    "hint": "Ativados apenas para este Work.",
+                    "alwaysOn": "Sempre ativo",
+                    "needs": {
+                        "key": "Precisa de uma chave",
+                        "account": "Precisa de uma conta conectada"
+                    },
+                    "setUp": "Configurar"
+                },
+                "cancel": "Cancelar",
+                "continue": "Continuar para o formulário de Work",
+                "build": "Construir",
+                "improve": "Melhorar este Work",
+                "improving": "Atualizando {name} com esta Ideia",
+                "failed": "A construção não começou. Tente novamente."
             },
             "detail": {
                 "live": "Ao vivo",
@@ -9720,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Expandir barra lateral",
-                "collapseSidebar": "Recolher barra lateral"
+                "collapseSidebar": "Recolher barra lateral",
+                "closeSidebar": "Fechar barra lateral"
             },
             "profileMenu": {
                 "accountSettings": "Configurações da Conta",

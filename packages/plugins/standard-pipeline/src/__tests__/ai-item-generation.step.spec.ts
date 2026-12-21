@@ -91,8 +91,6 @@ describe('AiItemGenerationStep', () => {
 			expect(mockExecContext.aiFacade.askJson).toHaveBeenCalled();
 		});
 
-		// Note: ai-item-generation step uses ?? operator which converts null to undefined.
-		// Fields without .default() in the schema need actual values, not null.
 		it('should generate items on successful AI response', async () => {
 			mockExecContext.aiFacade.askJson = vi
 				.fn()
@@ -258,6 +256,79 @@ describe('AiItemGenerationStep', () => {
 
 			expect(mockExecContext.logger.error).toHaveBeenCalled();
 			expect(result.initialAiItems).toEqual([]);
+		});
+
+		it('should add a warning when AI generation fails', async () => {
+			mockExecContext.aiFacade.askJson = vi
+				.fn()
+				.mockResolvedValueOnce({
+					result: { can_proceed: true },
+					usage: null,
+					cost: null
+				})
+				.mockRejectedValueOnce(new Error('No ai-provider provider configured or available'));
+
+			const result = await step.run(mockContext, mockExecContext);
+
+			expect(result.warnings).toContain(
+				'AI item generation failed: No ai-provider provider configured or available'
+			);
+		});
+
+		it('should keep internal hosts out of the AI generation warning', async () => {
+			mockExecContext.aiFacade.askJson = vi
+				.fn()
+				.mockResolvedValueOnce({
+					result: { can_proceed: true },
+					usage: null,
+					cost: null
+				})
+				.mockRejectedValueOnce(new Error('Request to http://10.0.0.5:11434/v1 failed with 503: upstream down'));
+
+			const result = await step.run(mockContext, mockExecContext);
+
+			expect(result.warnings).toContain('AI item generation failed: HTTP 503 Service Unavailable');
+			expect(result.warnings.join(' ')).not.toContain('10.0.0.5');
+		});
+
+		it('should keep an item whose source URL, brand and logo are null', async () => {
+			mockExecContext.aiFacade.askJson = vi
+				.fn()
+				.mockResolvedValueOnce({
+					result: { can_proceed: true },
+					usage: null,
+					cost: null
+				})
+				.mockResolvedValueOnce({
+					result: {
+						items: [
+							{
+								name: 'Stoneware Mug',
+								description: 'A wheel-thrown stoneware mug with a speckled glaze.\nPrice: $32',
+								source_url: null,
+								featured: null,
+								brand: null,
+								brand_logo_url: null,
+								images: null
+							}
+						]
+					},
+					usage: null,
+					cost: null
+				});
+
+			const result = await step.run(mockContext, mockExecContext);
+
+			expect(result.initialAiItems).toHaveLength(1);
+			expect(result.initialAiItems[0]).toMatchObject({
+				name: 'Stoneware Mug',
+				slug: 'stoneware-mug',
+				featured: false,
+				images: []
+			});
+			expect(result.initialAiItems[0].source_url).toBeUndefined();
+			expect(result.initialAiItems[0].brand).toBeUndefined();
+			expect(result.initialAiItems[0].brand_logo_url).toBeUndefined();
 		});
 
 		it('should add warning when AI returns 0 items', async () => {

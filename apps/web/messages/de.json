@@ -49,6 +49,7 @@
                 "everIdDisabled": "Die Anmeldung mit Ever ID ist hier nicht verfügbar.",
                 "providerUnavailable": "Ever ID antwortet nicht. Versuchen Sie es in einer Minute erneut oder melden Sie sich auf andere Weise an.",
                 "transactionInvalid": "Diese Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie von vorn.",
+                "signInExpired": "Ever ID hat diese Anmeldung abgelehnt, weil sie zu lange gedauert hat oder bereits verwendet wurde. Beginnen Sie von vorn.",
                 "emailNotVerified": "Bestätigen Sie zuerst Ihre E-Mail-Adresse bei Ever ID und versuchen Sie es dann erneut.",
                 "emailInUse": "Diese E-Mail-Adresse wird bereits von einem Ever Works-Konto verwendet. Melden Sie sich dort wie gewohnt an und verbinden Sie Ever ID dann unter Einstellungen → Sicherheit.",
                 "signUpNotAllowed": "Hier können mit Ever ID keine neuen Konten erstellt werden. Bitten Sie einen Administrator um eine Einladung.",
@@ -2561,6 +2562,48 @@
                     "rebuilt": "Neu erstellt",
                     "matched": "Zugeordnet"
                 }
+            },
+            "buildDialog": {
+                "title": "Diese Idee bauen",
+                "loading": "Build-Optionen werden geladen…",
+                "loadFailed": "Die Build-Optionen konnten nicht geladen werden.",
+                "tryAgain": "Erneut versuchen",
+                "openForm": "Work-Formular öffnen",
+                "into": {
+                    "label": "Was soll diese Idee tun?",
+                    "new-work": "Ein neues Work erstellen",
+                    "existing-work": "Ein bestehendes Work verbessern"
+                },
+                "kind": {
+                    "label": "Work-Typ",
+                    "suggested": "Empfohlen",
+                    "soon": "Bald",
+                    "repositoryNote": "Das Repository wählst du im nächsten Schritt. Diese Idee wird nicht mit dem Work verknüpft."
+                },
+                "work": {
+                    "label": "Zu verbesserndes Work",
+                    "hint": "Sein Inhalt wird mit dieser Idee aktualisiert. Es muss mindestens einmal generiert worden sein.",
+                    "empty": "Du hast noch kein Work, das diese Idee verbessern kann.",
+                    "search": "Works suchen…",
+                    "noMatch": "Kein Work passt zu dieser Suche.",
+                    "more": "Nur deine zuletzt geänderten Works werden angezeigt."
+                },
+                "plugins": {
+                    "label": "Plugins",
+                    "hint": "Nur für dieses Work aktiviert.",
+                    "alwaysOn": "Immer aktiv",
+                    "needs": {
+                        "key": "Benötigt einen Schlüssel",
+                        "account": "Benötigt ein verbundenes Konto"
+                    },
+                    "setUp": "Einrichten"
+                },
+                "cancel": "Abbrechen",
+                "continue": "Weiter zum Work-Formular",
+                "build": "Bauen",
+                "improve": "Dieses Work verbessern",
+                "improving": "{name} wird mit dieser Idee aktualisiert",
+                "failed": "Der Build wurde nicht gestartet. Bitte versuche es erneut."
             },
             "detail": {
                 "live": "Live",
@@ -9793,7 +9836,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Sidebar erweitern",
-                "collapseSidebar": "Sidebar ausklappen"
+                "collapseSidebar": "Sidebar einklappen",
+                "closeSidebar": "Sidebar schließen"
             },
             "profileMenu": {
                 "accountSettings": "Kontoeinstellungen",

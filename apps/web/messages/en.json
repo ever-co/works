@@ -50,6 +50,7 @@
                 "everIdDisabled": "Signing in with Ever ID isn't available here.",
                 "providerUnavailable": "Ever ID isn't responding. Try again in a minute, or sign in another way.",
                 "transactionInvalid": "That sign-in expired or was already used. Start again.",
+                "signInExpired": "Ever ID refused this sign-in because it took too long or was already used. Start again.",
                 "emailNotVerified": "Verify your e-mail address with Ever ID first, then try again.",
                 "emailInUse": "An Ever Works account already uses this e-mail address. Sign in to it the way you usually do, then connect Ever ID in Settings → Security.",
                 "signUpNotAllowed": "New accounts can't be created with Ever ID here. Ask an administrator for an invitation.",
@@ -3914,6 +3915,48 @@
                     "rebuilt": "Rebuilt",
                     "matched": "Matched"
                 }
+            },
+            "buildDialog": {
+                "title": "Build this Idea",
+                "loading": "Loading build options…",
+                "loadFailed": "Couldn't load the build options.",
+                "tryAgain": "Try again",
+                "openForm": "Open the Work form",
+                "into": {
+                    "label": "What should this Idea do?",
+                    "new-work": "Create a new Work",
+                    "existing-work": "Improve an existing Work"
+                },
+                "kind": {
+                    "label": "Work type",
+                    "suggested": "Suggested",
+                    "soon": "Soon",
+                    "repositoryNote": "You choose the repository in the next step. This Idea is not linked to that Work."
+                },
+                "work": {
+                    "label": "Work to improve",
+                    "hint": "Its content is updated with this Idea. It must have been generated at least once.",
+                    "empty": "You have no Work this Idea can improve yet.",
+                    "search": "Search Works…",
+                    "noMatch": "No Work matches that search.",
+                    "more": "Only your most recently changed Works are listed."
+                },
+                "plugins": {
+                    "label": "Plugins",
+                    "hint": "Turned on for this Work only.",
+                    "alwaysOn": "Always on",
+                    "needs": {
+                        "key": "Needs a key",
+                        "account": "Needs a connected account"
+                    },
+                    "setUp": "Set up"
+                },
+                "cancel": "Cancel",
+                "continue": "Continue to the Work form",
+                "build": "Build",
+                "improve": "Improve this Work",
+                "improving": "Updating {name} with this Idea",
+                "failed": "The build did not start. Please try again."
             },
             "detail": {
                 "live": "Live",
@@ -12487,7 +12530,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Expand sidebar",
-                "collapseSidebar": "Collapse sidebar"
+                "collapseSidebar": "Collapse sidebar",
+                "closeSidebar": "Close sidebar"
             },
             "profileMenu": {
                 "accountSettings": "Account Settings",
