@@ -63,10 +63,14 @@ function choose(name: string, value: string) {
     fireEvent.click(input);
 }
 
-function reachAddressStep(direction: EmailAddressDirection, next: string) {
+function reachProviderStep(direction: EmailAddressDirection, next: string) {
     choose('email-direction', direction);
     fireEvent.click(screen.getByRole('button', { name: next }));
-    choose('email-provider', 'postmark');
+}
+
+function reachAddressStep(direction: EmailAddressDirection, next: string, provider = 'postmark') {
+    reachProviderStep(direction, next);
+    choose('email-provider', provider);
     fireEvent.click(screen.getByRole('button', { name: next }));
 }
 
@@ -185,5 +189,65 @@ describe('AddEmailAddressWizard in the page language', () => {
         expect(sent.textContent).toBe(
             'We emailed a confirmation link to agents@example.com. Open it and click “Confirm this address”. Agents can send from it once it is confirmed. The link works for 24 hours.',
         );
+    });
+
+    it('names the providers that can receive in German', () => {
+        renderIn('de');
+        reachProviderStep('inbound', 'Weiter');
+
+        expect(
+            screen.getByText(
+                'Nur Postmark, Mailgun und Ever Email Router können E-Mails empfangen. Das Plugin des gewählten Anbieters muss unter Einstellungen → Plugins aktiviert und eingerichtet sein.',
+            ),
+        ).toBeTruthy();
+    });
+
+    it('names the providers that can send and receive in German', () => {
+        renderIn('de');
+        reachProviderStep('both', 'Weiter');
+
+        expect(
+            screen.getByText(/^Nur Postmark und Mailgun können E-Mails senden und empfangen\./),
+        ).toBeTruthy();
+    });
+
+    it('explains how Postmark signs its webhook in German', () => {
+        renderIn('de');
+        reachAddressStep('inbound', 'Weiter');
+
+        expect(
+            screen.getByText(
+                'Setzen Sie im Postmark-Plugin das Feld „Inbound webhook secret“ (Einstellungen → Plugins) und registrieren Sie die URL damit als Basic-Auth: https://postmark:<secret>@…',
+            ),
+        ).toBeTruthy();
+    });
+
+    it('explains the shared router in French', () => {
+        renderIn('fr');
+        reachAddressStep('inbound', 'Suivant', 'ever-email-router');
+
+        expect(
+            screen.getByText(/^Utilisez une adresse du domaine du routeur : @ever\.email/),
+        ).toBeTruthy();
+    });
+
+    it('keeps the English provider notes as they were', () => {
+        renderIn('en');
+        reachAddressStep('inbound', 'Next', 'mailgun');
+
+        expect(
+            screen.getByText(
+                'Set the Mailgun plugin\'s "Webhook signing key" (Settings → Plugins) and point a Mailgun route\'s forward() at the URL.',
+            ),
+        ).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+        choose('email-provider', 'postmark');
+        fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+
+        expect(
+            screen.getByText(
+                'Set the Postmark plugin\'s "Inbound webhook secret" (Settings → Plugins) and register the URL with it as Basic auth: https://postmark:<secret>@…',
+            ),
+        ).toBeTruthy();
     });
 });

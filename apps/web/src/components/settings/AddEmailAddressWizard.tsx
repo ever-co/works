@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +20,7 @@ import {
     sendEmailAddressVerificationAction,
 } from '@/app/actions/email-addresses';
 import type { EmailAddress, EmailAddressDirection } from '@/lib/api/email-addresses';
-import { EMAIL_PROVIDERS, providersFor, receivingProvidersNote } from './email-providers';
+import { EMAIL_PROVIDERS, providersFor, receivingProviderNames } from './email-providers';
 
 /**
  * EW-650 spec §2.1 / EW-P4-3 — the add-address wizard that replaces the old
@@ -37,6 +37,11 @@ const DIRECTIONS: ReadonlyArray<EmailAddressDirection> = ['outbound', 'inbound',
 /** The confirmation email is sent in English, so the wizard names its button as the email shows it. */
 const EMAIL_CONFIRM_BUTTON = 'Confirm this address';
 
+function receivingNoteKey(direction: EmailAddressDirection) {
+    if (direction === 'both') return 'receivingNote.both';
+    return 'receivingNote.inbound';
+}
+
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface Props {
@@ -51,6 +56,7 @@ type Step = 1 | 2 | 3 | 4;
 
 export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: Props) {
     const t = useTranslations('notifications-v2.emails.wizard');
+    const locale = useLocale();
     const tEmails = useTranslations('notifications-v2.emails');
     const [isPending, startTransition] = useTransition();
     const [step, setStep] = useState<Step>(1);
@@ -220,7 +226,9 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                             ))}
                             {receives && (
                                 <p className="text-xs text-muted-foreground">
-                                    {receivingProvidersNote(direction)}
+                                    {t(receivingNoteKey(direction), {
+                                        providers: receivingProviderNames(direction, locale),
+                                    })}
                                 </p>
                             )}
                         </fieldset>
@@ -266,7 +274,9 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
                                         {t('webhookTitle', { provider: provider.name })}
                                     </p>
                                     <code className="block break-all">{webhookUrl}</code>
-                                    {provider.inboundSecret && <p>{provider.inboundSecret}</p>}
+                                    {provider.inboundSecret && (
+                                        <p>{t(`inboundSecret.${provider.inboundSecret}`)}</p>
+                                    )}
                                     <p>{t('webhookSecretRequired')}</p>
                                 </div>
                             )}
