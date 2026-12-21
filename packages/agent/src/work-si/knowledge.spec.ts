@@ -6,9 +6,27 @@ import { DomainEventRelayState } from '../entities/domain-event-relay-state.enti
 import { DomainEventRetentionService } from '../domain-events/domain-event-retention.service';
 import { knowledgeKey } from '../domain-events/knowledge-retention';
 import { WorkSiRelease } from '../entities/work-si-release.entity';
-import { digest, type Binding } from './bindings';
+import { WORK_SI_MODEL } from '@ever-works/contracts';
+import { WorkSiTraining } from '../entities/work-si-training.entity';
+import type { User } from '../entities/user.entity';
+import { planWorkSi } from '../model-routing/model-route-planner.rules';
+import { HostedModelGateway } from './gateway';
+import { WorkSiService } from './work-si.service';
+import { SiteRegistry, digest, type Binding } from './bindings';
 import { ReleaseStore } from './store';
-import { publicSummaries, validKnowledge, withSummaries, type KnowledgeRow } from './knowledge';
+import {
+    publicSummaries,
+    validKnowledge,
+    withSummaries,
+    type KnowledgeGrant,
+    type KnowledgeRow,
+} from './knowledge';
+
+jest.mock('../database/repositories/work.repository', () => ({ WorkRepository: jest.fn() }));
+jest.mock('../services/work-ownership.service', () => ({ WorkOwnershipService: jest.fn() }));
+jest.mock('../generators/data-generator/data-generator.service', () => ({
+    DataGeneratorService: jest.fn(),
+}));
 
 const grant = {
     documentId: 'c125d079-80d4-400a-a99d-9b99d41c2b72',
@@ -231,7 +249,7 @@ it.each(
             const store = new ReleaseStore(db);
             const key = 'k'.repeat(40);
             let seq = 0;
-            const emit = (change: Partial<DomainEvent>) =>
+            const emit = (change: Partial<Omit<DomainEvent, 'data' | 'previous'>>) =>
                 events.insert({
                     id: 'evt_' + ++seq,
                     seq: retained ? seq : null,
@@ -339,3 +357,243 @@ it.each(
         }
     },
 );
+
+describe('Signed publication dates', () => {
+    const checkedAt = Date.parse('2026-12-20T12:00:00Z');
+    const seconds = checkedAt / 1000;
+    const endpoint = 'https://api.example.com/api/work-si/ask';
+    const work = {
+        id: 'demo',
+        userId: 'owner',
+        tenantId: 'tenant',
+        organizationId: null,
+        kind: 'directory',
+        websiteTemplateId: 'classic',
+        configCache: { aiChat: { enabled: true, connection: 'work-si', endpoint } },
+    };
+    const owner = { id: work.userId } as User;
+    const items = [{ slug: 'clock', name: 'Clock', description: 'No exports.' }];
+    const profile = {
+        id: 'pilot',
+        label: 'Self-hosted',
+        gateway: 'http://127.0.0.1:7311',
+        tokenEnv: 'WORK_SI_TOKEN_PILOT',
+        workPolicy: { payer: 'workspace', schemas: ['directory-answer-v1'] },
+    };
+    const sourceRef = digest({ slug: 'clock', title: 'Clock', description: 'No exports.' });
+    let db: DataSource;
+    let store: ReleaseStore;
+
+    beforeEach(async () => {
+        jest.spyOn(Date, 'now').mockReturnValue(checkedAt);
+        db = await new DataSource({
+            type: 'better-sqlite3',
+            database: ':memory:',
+            synchronize: true,
+            entities: [
+                WorkSiRelease,
+                WorkSiTraining,
+                parent,
+                new EntitySchema<KnowledgeRow>(model),
+            ],
+        }).initialize();
+        await db
+            .getRepository('Work')
+            .insert({ id: work.id, userId: work.userId, tenantId: work.tenantId });
+        await db.getRepository<KnowledgeRow>('WorkKnowledgeDocument').insert(row);
+        store = new ReleaseStore(db);
+    });
+
+    afterEach(async () => {
+        jest.restoreAllMocks();
+        if (db?.isInitialized) await db.destroy();
+    });
+
+    async function fixture(knowledge: KnowledgeGrant[], licenseExpiry = seconds + 60) {
+        const assignment = {
+            workId: work.id,
+            userId: work.userId,
+            tenantId: work.tenantId,
+            origin: binding.origin,
+            endpoint,
+            profiles: [profile],
+            limit: 3,
+            payer: 'workspace',
+            epoch: 1,
+            knowledge,
+            training: {
+                tokenEnv: 'WORK_SI_TRAINING_TOKEN_PILOT',
+                policyEpoch: 1,
+                expiresAt: licenseExpiry,
+                licenses: [{ sourceRef, rightsRef: 'license1' }],
+            },
+        };
+        const key = 's'.repeat(40);
+        const settings = {
+            WORK_SI_ENABLED: 'true',
+            WORK_SI_SIGNING_KEY: key,
+            WORK_SI_TRAINING_ENABLED: 'true',
+            WORK_SI_PUBLIC_BINDINGS: JSON.stringify([assignment]),
+            WORK_SI_TOKEN_PILOT: 'p'.repeat(40),
+            WORK_SI_TRAINING_TOKEN_PILOT: 't'.repeat(40),
+        };
+        jest.replaceProperty(process, 'env', { NODE_ENV: 'test', ...settings });
+        jest.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'));
+        const site = new SiteRegistry(settings).resolve(work);
+        if (!site) throw new Error('Invalid test binding');
+        const ready = { id: 'model', status: 'ready' as const, model: WORK_SI_MODEL };
+        const provision = jest
+            .spyOn(HostedModelGateway.prototype, 'provision')
+            .mockResolvedValue(ready);
+        jest.spyOn(HostedModelGateway.prototype, 'inspect').mockResolvedValue(ready);
+        const complete = jest
+            .spyOn(HostedModelGateway.prototype, 'complete')
+            .mockRejectedValue(new Error('Unexpected completion'));
+        const service = new WorkSiService(
+            { findByIdForAccess: () => Promise.resolve(work) } as never,
+            {
+                ensureCanManageMembers: () => Promise.resolve({ work }),
+                ensureIsOwner: () => Promise.resolve({ work }),
+            } as never,
+            { getItems: () => Promise.resolve(items) } as never,
+            store,
+            { planWorkSi },
+        );
+        const preview = await service.preview(work.id, owner);
+        const request = {
+            profile: profile.id,
+            revision: 0,
+            digest: preview.digest,
+            slugs: ['clock'],
+        };
+        const activate = () => service.activate(work.id, owner, request);
+        return { key, service, site, preview, activate, provision, complete };
+    }
+
+    it('preserves a historical signed release, exact retry and withdrawal', async () => {
+        const { service, site, key, activate, provision, preview } = await fixture([
+            { ...grant, expiresAt: checkedAt - 1000 },
+        ]);
+        const operation = digest([
+            site.scope,
+            work.userId,
+            0,
+            preview.digest,
+            profile.id,
+            ['clock'],
+        ]);
+        await store.publish(site, key, 0, {
+            id: 'historical',
+            scope: site.scope,
+            operation,
+            sources: preview.sources,
+            knowledgeDigest: digest(await store.knowledge(site)),
+            approvedBy: work.userId,
+            profile: profile.id,
+            deployment: 'model',
+            activatedAt: '2026-12-19T13:00:00.000Z',
+        });
+        expect((await store.read(site, key)).release?.id).toBe('historical');
+        await expect(activate()).resolves.toEqual({ status: 'ready', id: 'historical' });
+        expect(provision).not.toHaveBeenCalled();
+        await expect(service.revoke(work.id, owner, { revision: 1 })).resolves.toEqual({
+            status: 'revoked',
+        });
+        expect(await store.read(site, key)).toMatchObject({ revision: 2, release: undefined });
+    });
+
+    it('honors earlier second-based license deadlines', async () => {
+        const { activate, service } = await fixture([]);
+        await activate();
+        const view = await service.trainingView(work.id, owner);
+        const decision = {
+            action: 'approve',
+            revision: 0,
+            digest: view.digest,
+            sourceRefs: [sourceRef],
+            confirmRights: true,
+        };
+        const approved = await service.trainingDecision(work.id, owner, decision);
+        expect(approved.approval?.expiresAt).toBe(seconds + 60);
+    });
+
+    it('can withdraw a prior signed approval with a historical expiry', async () => {
+        const { activate, service, key } = await fixture([], checkedAt - 1000);
+        await activate();
+        const view = await service.trainingView(work.id, owner);
+        const approval = {
+            consentRef: 'earlier',
+            sourceRefs: [sourceRef],
+            expiresAt: seconds + 60,
+        };
+        await store.training.append(work.id, key, 0, {
+            actor: work.userId,
+            digest: view.digest,
+            recordedAt: seconds - 100,
+            approval,
+        });
+        expect((await service.trainingView(work.id, owner)).approval).toEqual(approval);
+        const withdrawn = await service.trainingDecision(work.id, owner, {
+            action: 'withdraw',
+            revision: 1,
+        });
+        expect(withdrawn.revision).toBe(2);
+        expect(withdrawn.approval).toBeUndefined();
+    });
+
+    it('rechecks the signed correction at answer time without changing the public source shape', async () => {
+        const effectiveAt = seconds - 300;
+        const expiresAt = seconds + 10;
+        const { activate, service, site, key, complete } = await fixture([
+            { ...grant, correctedAt: effectiveAt, expiresAt },
+        ]);
+        await activate();
+        const head = await store.read(site, key);
+
+        const observations: { checked: number; digest?: string }[] = [];
+        const read = store.read.bind(store);
+        jest.spyOn(store, 'read').mockImplementation(async (scope, signingKey) => {
+            const result = await read(scope, signingKey);
+            if (result.release)
+                observations.push({
+                    checked: Date.now() / 1000,
+                    digest: result.release.knowledgeDigest,
+                });
+            return result;
+        });
+        const proof = await store.knowledge(site);
+        expect(proof).toMatchObject([
+            { correctedAt: effectiveAt, receipt: { revision: grant.revision } },
+        ]);
+        expect(digest(proof)).toBe(head.release?.knowledgeDigest);
+        const completion = JSON.stringify({ answer: row.description, sources: ['clock'] });
+        complete.mockImplementationOnce(() => {
+            jest.mocked(Date.now).mockReturnValue(checkedAt + 5000);
+            return Promise.resolve(completion);
+        });
+        const ask = () =>
+            service.visitor(binding.origin, { question: 'Does Clock export reports?' });
+        const reply = await ask();
+        expect(observations[0]).toEqual({ checked: seconds, digest: digest(proof) });
+        expect(observations.at(-1)).toEqual({ checked: seconds + 5, digest: digest(proof) });
+        expect(reply.work_si_release).toBe(head.release?.id);
+        expect(reply.claims).toEqual([
+            {
+                source: 'clock',
+                path: '/item/clock',
+                digest: digest({ slug: 'clock', title: 'Clock', description: row.description }),
+                span: { field: 'description', start: 0, end: row.description?.length },
+            },
+        ]);
+        expect(JSON.stringify(reply)).not.toContain(grant.documentId);
+        complete.mockImplementationOnce(() => {
+            jest.mocked(Date.now).mockReturnValue(expiresAt * 1000);
+            return Promise.resolve(completion);
+        });
+        await expect(ask()).rejects.toMatchObject({ status: 404 });
+        expect((await store.read(site, key)).release).toBeUndefined();
+        jest.mocked(Date.now).mockReturnValue(checkedAt);
+        await expect(ask()).rejects.toMatchObject({ status: 404 });
+        expect(complete).toHaveBeenCalledTimes(2);
+    });
+});
