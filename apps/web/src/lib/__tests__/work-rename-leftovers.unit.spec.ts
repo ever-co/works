@@ -91,6 +91,10 @@ const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
         ['dashboard.workCreation.import.supportedFormats.awesomeReadme.description', /lavor/iu],
     ],
     ar: [['dashboard.workCard.role.manager', /عمل/u]],
+    vi: [
+        ['auth.forgotPassword.success.checkSpam', /công việc/iu],
+        ['dashboard.workCreation.import.supportedFormats.dataRepo.description', /công việc/iu],
+    ],
 };
 
 type Entry = [key: string, text: string];
