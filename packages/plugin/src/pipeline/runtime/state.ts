@@ -211,9 +211,8 @@ export async function resolveScopedSettingSources(
 	userId: string,
 	workId: string
 ): Promise<Readonly<Record<string, SettingSource>>> {
-	const sources: Record<string, SettingSource> = Object.create(null);
 	if (typeof context?.getResolvedSettings !== 'function') {
-		return sources;
+		return {};
 	}
 
 	try {
@@ -222,21 +221,23 @@ export async function resolveScopedSettingSources(
 			context.getResolvedSettings('work', workId)
 		]);
 
-		for (const [key, setting] of Object.entries(userResolved ?? {})) {
+		const sources: Record<string, SettingSource> = Object.create(null);
+		for (const [key, setting] of Object.entries(userResolved)) {
 			sources[key] = setting.source;
 		}
-		for (const [key, setting] of Object.entries(workResolved ?? {})) {
+		for (const [key, setting] of Object.entries(workResolved)) {
 			if (isWorkScopedOverride(setting.value)) {
 				sources[key] = setting.source;
 			}
 		}
+		return sources;
 	} catch (err) {
+		// A partial map could name the wrong source, so a failed read answers none.
 		context.logger?.warn(
 			`resolveScopedSettingSources: failed to load setting sources for user=${userId} work=${workId}: ${err instanceof Error ? err.message : String(err)}`
 		);
+		return {};
 	}
-
-	return sources;
 }
 
 export function buildPipelineMetrics(

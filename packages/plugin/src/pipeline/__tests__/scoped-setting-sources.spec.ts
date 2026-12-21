@@ -89,6 +89,20 @@ describe('resolveScopedSettingSources', () => {
 		await expect(resolveScopedSettingSources(answeringNothing, USER_ID, WORK_ID)).resolves.toEqual({});
 	});
 
+	it('answers no source at all when one read comes back malformed', async () => {
+		const context = {
+			logger: { warn: vi.fn() },
+			getResolvedSettings: vi.fn((scope?: SettingScope) => {
+				if (scope === 'user') {
+					return Promise.resolve(resolved({ apiKey: ['member-key', 'user'] }));
+				}
+				return Promise.resolve({ oauthToken: null });
+			})
+		} as unknown as PluginContext;
+
+		await expect(resolveScopedSettingSources(context, USER_ID, WORK_ID)).resolves.toEqual({});
+	});
+
 	it('answers an empty map and warns when the read fails', async () => {
 		const warn = vi.fn();
 		const context = {
