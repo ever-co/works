@@ -164,7 +164,13 @@ describe('ConversationRepository', () => {
 
             expect(result).toEqual({ conversations: rows, total: 1 });
             expect(convRepo.findAndCount).toHaveBeenCalledWith({
-                where: { userId: 'u1' },
+                where: {
+                    userId: 'u1',
+                    title: expect.objectContaining({ type: 'raw' }),
+                    model: expect.objectContaining({ type: 'raw' }),
+                    providerId: expect.objectContaining({ type: 'raw' }),
+                    metadata: expect.objectContaining({ type: 'raw' }),
+                },
                 order: { updatedAt: 'DESC' },
                 take: 50,
                 skip: 0,
@@ -465,7 +471,17 @@ describe('ConversationRepository — named Conversations', () => {
 
         const options = convRepo.findAndCount.mock.calls[0][0];
         expect(options.where).toEqual([
-            { userId: 'u1', tenantId: 't1', organizationId: 'o1', kind: 'direct', agentId: 'a1' },
+            {
+                userId: 'u1',
+                tenantId: 't1',
+                organizationId: 'o1',
+                kind: 'direct',
+                agentId: 'a1',
+                title: expect.objectContaining({ type: 'raw' }),
+                model: expect.objectContaining({ type: 'raw' }),
+                providerId: expect.objectContaining({ type: 'raw' }),
+                metadata: expect.objectContaining({ type: 'raw' }),
+            },
         ]);
         expect(options.order).toEqual({
             lastMessageAt: { direction: 'DESC', nulls: 'LAST' },

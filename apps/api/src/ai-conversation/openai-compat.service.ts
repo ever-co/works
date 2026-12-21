@@ -203,7 +203,8 @@ export class OpenAiCompatService {
                 return;
             }
 
-            res.destroy(error instanceof Error ? error : new Error(message));
+            if (error instanceof DisplayOnlyContextException) res.destroy();
+            else res.destroy(error instanceof Error ? error : new Error(message));
         } finally {
             // A refusal left for the filter leaves the response to it, unended.
             if (!demoRefusal && !res.destroyed && !res.writableEnded) {

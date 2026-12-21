@@ -18,11 +18,17 @@ export function requireOrdinaryChat(value: unknown): void {
     }
 }
 
-/** Error.message is non-enumerable. Inspect it alongside attached provider data. */
+/** Standard Error messages and causes are non-enumerable. Inspect the chain once. */
 export function ordinaryChatError(error: unknown): unknown {
-    return hasDisplayOnlyContext([error, error instanceof Error ? error.message : undefined])
-        ? new DisplayOnlyContextException()
-        : error;
+    const fields = [error];
+    const seen = new Set<Error>();
+    let current = error;
+    while (current instanceof Error && !seen.has(current)) {
+        seen.add(current);
+        fields.push(current.message, current.cause);
+        current = current.cause;
+    }
+    return hasDisplayOnlyContext(fields) ? new DisplayOnlyContextException() : error;
 }
 
 /** Inspect the original body before whitelisting can discard a protected tool result. */

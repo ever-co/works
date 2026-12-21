@@ -172,7 +172,7 @@ describe('OpenAiCompatService', () => {
                 await service.handleStreamingCompletion(input, scope, res);
                 expect(res.write).not.toHaveBeenCalled();
                 expect(JSON.stringify(res.end.mock.calls)).not.toContain(content);
-                if (headersSent) expect(res.destroy).toHaveBeenCalled();
+                if (headersSent) expect(res.destroy.mock.calls).toEqual([[]]);
                 else expect(res.status).toHaveBeenCalledWith(502);
             },
         );
@@ -185,11 +185,22 @@ describe('OpenAiCompatService', () => {
                 );
                 await service.handleStreamingCompletion(input, scope, res);
                 expect(res.write).not.toHaveBeenCalled();
-                if (headersSent) expect(res.destroy).toHaveBeenCalledTimes(1);
+                if (headersSent) expect(res.destroy.mock.calls).toEqual([[]]);
                 else expect(res.status).toHaveBeenCalledWith(502);
                 expect(JSON.stringify(res.end.mock.calls)).not.toContain(content);
-                expect(String(res.destroy.mock.calls[0]?.[0])).not.toContain(content);
             }
+        });
+
+        it('passes through an ordinary mapping failure without masking the original error', async () => {
+            const failure = new Error('ordinary mapping failure');
+            // A non-enumerable property is read by the mapper, after the envelope check.
+            const response = Object.defineProperty({}, 'choices', {
+                get() {
+                    throw failure;
+                },
+            });
+            aiFacade.createChatCompletion.mockResolvedValue(response as never);
+            await expect(service.handleCompletion(input, scope)).rejects.toBe(failure);
         });
     });
 

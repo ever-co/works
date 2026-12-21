@@ -1,4 +1,8 @@
-import { ordinaryChatError, OrdinaryChatGuard } from './ordinary-chat.guard';
+import {
+    DisplayOnlyContextException,
+    ordinaryChatError,
+    OrdinaryChatGuard,
+} from './ordinary-chat.guard';
 import {
     Controller,
     UseGuards,
@@ -81,7 +85,8 @@ export class OpenAiCompatController {
         } catch (cause) {
             const error = ordinaryChatError(cause);
             if (res.headersSent || res.writableEnded) {
-                res.destroy(error instanceof Error ? error : new Error('streaming aborted'));
+                if (error instanceof DisplayOnlyContextException) res.destroy();
+                else res.destroy(error instanceof Error ? error : new Error('streaming aborted'));
                 return;
             }
             // Platform demo mode (R39): a refusal of the demo's AI policy goes to the global

@@ -71,8 +71,30 @@ describe('OpenAiCompatController', () => {
             res,
         );
         expect(res.status).toHaveBeenCalledWith(422);
-        expect(res.json).toHaveBeenCalledTimes(1);
+        expect(res.json).toHaveBeenCalledWith({
+            error: {
+                type: 'provider_unavailable',
+                message: 'This reply can only be viewed in its original panel.',
+            },
+        });
         expect(JSON.stringify(res.json.mock.calls)).not.toContain(content);
+    });
+
+    it('closes an already-started marked stream without forwarding an error or writing a body', async () => {
+        const cause = new Error('urn:ever:conversation:display-only:v1');
+        const wrapped = new Error('temporary synthetic reply', { cause });
+        service.handleStreamingCompletion.mockRejectedValue(wrapped);
+        res.headersSent = true;
+        await controller.chatCompletions(
+            auth,
+            undefined,
+            undefined,
+            { messages: [], stream: true } as never,
+            res,
+        );
+        expect(res.destroy.mock.calls).toEqual([[]]);
+        expect(res.write).not.toHaveBeenCalled();
+        expect(res.json).not.toHaveBeenCalled();
     });
 
     it('streaming branch sets SSE headers and delegates to handleStreamingCompletion', async () => {

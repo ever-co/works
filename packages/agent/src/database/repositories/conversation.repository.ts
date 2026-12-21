@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository, type FindOptionsWhere } from 'typeorm';
+import { In, Raw, Repository, type FindOptionsWhere } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type {
     ConversationAttachmentRef,
@@ -88,6 +88,43 @@ export interface ListConversationSummariesFilter {
 
 /** Characters of a Conversation's first message a list row shows when it has no name. */
 export const CONVERSATION_PREVIEW_CHARS = 160;
+
+// Apply the same conservative receipt check to list fields and previews. These
+// are text columns (including simple-json), so the query works on both stores.
+const DISPLAY_FILTER = {
+    displayOnly: '%' + DISPLAY_ONLY_CONTEXT + '%',
+    receiptEscape: '\\',
+    receiptProof: '%"proof"%',
+    receiptDigest: '%"digest"%',
+    receiptExpiry: '%"expiresAt"%',
+    receiptRun: '%"run"%',
+    // Both proof and digest are 64-character strings. Common key names alone
+    // must not suppress ordinary notes, even when all four occur together.
+    receiptValues: `%"${'_'.repeat(64)}"%"${'_'.repeat(64)}"%`,
+};
+
+/** Only TypeORM column aliases and the two fixed preview columns reach here. */
+function ordinaryStoredField(column: string): string {
+    const field = `COALESCE(${column}, '')`;
+    // A JSON string embedded in simple-json escapes each receipt quote. Only
+    // normalize for matching, without copying a raw value into the projection.
+    const text = `REPLACE(${field}, :receiptEscape, '')`;
+    return `(${field} NOT LIKE :displayOnly AND NOT (
+        ${text} LIKE :receiptProof AND ${text} LIKE :receiptDigest AND
+        ${text} LIKE :receiptExpiry AND ${text} LIKE :receiptRun AND
+        ${text} LIKE :receiptValues
+    ))`;
+}
+
+/** Filter before counting and paging. The list projection itself omits metadata. */
+function ordinaryListFields(): FindOptionsWhere<Conversation> {
+    return {
+        metadata: Raw(ordinaryStoredField, DISPLAY_FILTER),
+        title: Raw(ordinaryStoredField, DISPLAY_FILTER),
+        providerId: Raw(ordinaryStoredField, DISPLAY_FILTER),
+        model: Raw(ordinaryStoredField, DISPLAY_FILTER),
+    };
+}
 
 /**
  * Columns a named-Conversation list row carries. The legacy `findByUser`
@@ -185,7 +222,7 @@ export class ConversationRepository {
         options?: { limit?: number; offset?: number },
     ): Promise<{ conversations: Conversation[]; total: number }> {
         const [conversations, total] = await this.conversationRepo.findAndCount({
-            where: { userId },
+            where: { userId, ...ordinaryListFields() },
             order: { updatedAt: 'DESC' },
             take: options?.limit ?? 50,
             skip: options?.offset ?? 0,
@@ -382,6 +419,7 @@ export class ConversationRepository {
             where: ownershipWhere<Conversation>(userId, scope).map((branch) => ({
                 ...branch,
                 ...extra,
+                ...ordinaryListFields(),
             })),
             order: { lastMessageAt: { direction: 'DESC', nulls: 'LAST' }, updatedAt: 'DESC' },
             take: filter.limit ?? 50,
@@ -485,26 +523,8 @@ export class ConversationRepository {
             .where('m.conversationId IN (:...conversationIds)', { conversationIds })
             .andWhere('m.authorType = :authorType', { authorType: 'user' })
             // Test the whole row before truncating a preview, including its serialized tool parts.
-            .andWhere(
-                "(m.content NOT LIKE :displayOnly AND COALESCE(m.parts, '') NOT LIKE :displayOnly)",
-                {
-                    displayOnly: '%' + DISPLAY_ONLY_CONTEXT + '%',
-                },
-            )
-            .andWhere(
-                ['m.content', "COALESCE(m.parts, '')"]
-                    .map(
-                        (field) =>
-                            `NOT (${field} LIKE :receiptProof AND ${field} LIKE :receiptDigest AND ${field} LIKE :receiptExpiry AND ${field} LIKE :receiptRun)`,
-                    )
-                    .join(' AND '),
-                {
-                    receiptProof: '%"proof"%',
-                    receiptDigest: '%"digest"%',
-                    receiptExpiry: '%"expiresAt"%',
-                    receiptRun: '%"run"%',
-                },
-            )
+            .andWhere(ordinaryStoredField('m.content'), DISPLAY_FILTER)
+            .andWhere(ordinaryStoredField('m.parts'), DISPLAY_FILTER)
             // Compared inside the database, column to column — the same
             // precision note as `findMessagesPaged`.
             .andWhere(
