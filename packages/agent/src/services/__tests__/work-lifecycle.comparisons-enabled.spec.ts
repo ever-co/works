@@ -84,7 +84,7 @@ describe('WorkLifecycleService — scheduled comparisons switch', () => {
         expect(workRepo.update.mock.calls[0][1]).not.toHaveProperty('comparisonsEnabled');
     });
 
-    it.each(['repo', 'app'])('refuses to turn it on for a %s Work', async (kind) => {
+    it.each(['repo', 'app', 'project'])('refuses to turn it on for a %s Work', async (kind) => {
         const { workRepo, save } = build(kind);
 
         const refusal = save({ comparisonsEnabled: true });
@@ -94,7 +94,7 @@ describe('WorkLifecycleService — scheduled comparisons switch', () => {
         expect(workRepo.update).not.toHaveBeenCalled();
     });
 
-    it.each(['repo', 'app'])('still lets a %s Work turn it off', async (kind) => {
+    it.each(['repo', 'app', 'project'])('still lets a %s Work turn it off', async (kind) => {
         const { workRepo, save } = build(kind);
 
         await save({ comparisonsEnabled: false });
