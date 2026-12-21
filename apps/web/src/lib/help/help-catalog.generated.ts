@@ -1182,11 +1182,7 @@ export const HELP_ARTICLES = [
         docsUrl: 'https://docs.ever.works/features/settings-map',
         headings: [
             { id: 'account-and-platform', text: 'Account and platform', level: 2 },
-            {
-                id: 'email-addresses-is-a-v0-shell',
-                text: 'Adding an email address',
-                level: 3,
-            },
+            { id: 'adding-an-email-address', text: 'Adding an email address', level: 3 },
             { id: 'the-plugins-section', text: 'The Plugins section', level: 2 },
             { id: 'usage--credits', text: 'Usage & Credits', level: 2 },
             { id: 'the-costs-tab', text: 'The Costs tab', level: 3 },
