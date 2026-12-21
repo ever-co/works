@@ -83,7 +83,7 @@ curl -X POST http://localhost:3100/api/works/$WORK_ID/kb/uploads \
   -F "targetClass=brand" \
   -F "autoClassify=true"
 
-ever works kb upload $WORK_ID ./brand-guide.pdf --class brand --title "Brand guide v3"
+ever-works kb upload $WORK_ID ./brand-guide.pdf --class brand --title "Brand guide v3"
 ```
 
 Uploads are capped at `KB_UPLOAD_MAX_BYTES`, 200 MB by default. The server computes a SHA-256 and deduplicates against originals already in the Work, so re-uploading the same bytes does not create a second row.
@@ -353,11 +353,11 @@ There is no `kb.unlock` tool (unlocking is a person's decision (works-security l
 ### CLI
 
 ```bash
-ever works kb list $WORK_ID --class brand --limit 50
-ever works kb get $WORK_ID brand/voice --json | jq '.tags'
-ever works kb upload $WORK_ID ./calls/2026-09-01.mp3 --class research
-ever works kb lock $WORK_ID legal/disclaimer --mode full
-ever works kb unlock $WORK_ID legal/disclaimer
+ever-works kb list $WORK_ID --class brand --limit 50
+ever-works kb get $WORK_ID brand/voice --json | jq '.tags'
+ever-works kb upload $WORK_ID ./calls/2026-09-01.mp3 --class research
+ever-works kb lock $WORK_ID legal/disclaimer --mode full
+ever-works kb unlock $WORK_ID legal/disclaimer
 ```
 
 `ever-works kb lock --mode` takes the two modes the API accepts, `full` and `additions-only`; the workbench toggle and the `kb.lock` MCP tool set the same two.
