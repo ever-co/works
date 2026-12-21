@@ -106,10 +106,29 @@ describe('OnboardingTerminalService', () => {
             deliveryResult: { ok: true, status: 200 },
         });
 
-        await svc.notify(baseInput);
+        await svc.notify(baseInput, { includeSubscriptions: true });
         expect(delivery.deliver).toHaveBeenCalledTimes(2);
         expect(webhookSubs.markSuccess).toHaveBeenCalledTimes(2);
         expect(webhookSubs.markSuccess.mock.calls.map((c) => c[0])).toEqual(['sub-1', 'sub-2']);
+    });
+
+    it('sends nothing to the subscriptions when the option is left out', async () => {
+        const { svc, webhookSubs, delivery } = create({
+            onboardingRow: {
+                id: 'ob-1',
+                webhookUrl: 'https://hooks.example.com/p',
+                accountId: 'acc-1',
+            },
+            subscriptions: [
+                { id: 'sub-1', url: 'https://hooks.example.com/x', secretEncrypted: 's1' },
+            ],
+        });
+
+        await svc.notify(baseInput);
+
+        expect(webhookSubs.listActiveForWork).not.toHaveBeenCalled();
+        expect(delivery.deliver).toHaveBeenCalledTimes(1);
+        expect(delivery.deliver.mock.calls[0][0].url).toBe('https://hooks.example.com/p');
     });
 
     it('skips the subscriptions when asked to, and still delivers the per-request hook', async () => {
@@ -139,7 +158,7 @@ describe('OnboardingTerminalService', () => {
         });
         webhookSubs.incrementFailure.mockResolvedValueOnce(6);
 
-        await svc.notify(baseInput);
+        await svc.notify(baseInput, { includeSubscriptions: true });
         expect(webhookSubs.incrementFailure).toHaveBeenCalledWith('sub-1');
         expect(webhookSubs.markFailed).toHaveBeenCalledWith('sub-1');
     });

@@ -22,7 +22,7 @@ export interface TerminalNotification {
 }
 
 export interface TerminalNotifyOptions {
-    /** Also post to the active webhook subscriptions of the Work (on unless set to false). */
+    /** Also post to the active webhook subscriptions of the Work (off unless set to true). */
     readonly includeSubscriptions?: boolean;
 }
 
@@ -39,8 +39,8 @@ export interface TerminalFanoutResult {
  * Side effects (each best-effort, never throw out of this method):
  *   1. Resolve the OnboardingRequest row to find the agent's webhookUrl,
  *      subdomain, and (eventually) accountId-scoped webhook subscriptions.
- *   2. POST a signed webhook to every active subscription URL plus the
- *      per-request URL when present.
+ *   2. POST a signed webhook to the per-request URL when present, and to
+ *      every active subscription URL when the caller asks for it.
  *   3. Commit `.works/state.json` to the manifest repo if the agent opted
  *      in by configuring the marker (always on at v1).
  *   4. Persist delivery result counters onto the WebhookSubscription row.
@@ -93,7 +93,7 @@ export class OnboardingTerminalService {
             webhookResult = await this.deliverRegistrationWebhook(row.id, row.webhookUrl, payload);
         }
 
-        const includeSubscriptions = options.includeSubscriptions !== false;
+        const includeSubscriptions = options.includeSubscriptions === true;
         if (row.accountId && includeSubscriptions) {
             const subs = await this.webhookSubs.listActiveForWork(input.workId).catch(() => []);
             for (const sub of subs) {
