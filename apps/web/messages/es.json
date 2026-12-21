@@ -11801,5 +11801,10 @@
             "schedule": "Regístrate para ejecutar esto de forma programada.",
             "save": "Guardar mi cuenta"
         }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Este Trabajo pertenece a una organización de la que no formas parte, por lo que no puede pasar a tu cuenta. Pide a la persona que te invitó que te añada al Trabajo como administrador."
+        }
     }
 }

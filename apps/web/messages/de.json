@@ -11744,5 +11744,10 @@
             "schedule": "Registrieren Sie sich, um das nach Zeitplan auszuführen.",
             "save": "Mein Konto speichern"
         }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Dieses Work gehört zu einer Organisation, der Sie nicht angehören, und kann daher nicht in Ihr Konto übertragen werden. Bitten Sie stattdessen die Person, die Sie eingeladen hat, Sie dem Work als Verwalter hinzuzufügen."
+        }
     }
 }

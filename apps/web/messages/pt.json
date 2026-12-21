@@ -11745,5 +11745,10 @@
             "schedule": "Cadastre-se para executar isto de forma agendada.",
             "save": "Salvar minha conta"
         }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Este Work pertence a uma organização da qual você não faz parte, por isso não pode ser transferido para a sua conta. Peça à pessoa que convidou você para adicioná-lo ao Work como gerente."
+        }
     }
 }

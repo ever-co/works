@@ -11745,5 +11745,10 @@
             "schedule": "Zarejestruj się, aby uruchamiać to według harmonogramu.",
             "save": "Zapisz moje konto"
         }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Ten Work należy do organizacji, do której nie należysz, więc nie można go przenieść na Twoje konto. Poproś osobę, która Cię zaprosiła, aby zamiast tego dodała Cię do Work jako menedżera."
+        }
     }
 }
