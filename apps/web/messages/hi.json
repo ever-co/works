@@ -1180,6 +1180,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "अभी चलाएँ",
+                    "runStarted": "रन शुरू हो गया। इसे गतिविधि टैब में देखें।",
+                    "runAlreadyStarting": "इस एजेंट का एक रन पहले से शुरू हो रहा है।",
+                    "runBusy": "अभी बहुत सारे रन चल रहे हैं। थोड़ी देर में फिर से कोशिश करें।",
+                    "runFailed": "रन शुरू नहीं हो सका। फिर से कोशिश करें।",
+                    "runReasonPaused": "इसे अभी चलाने के लिए एजेंट को फिर शुरू करें।",
+                    "runReasonDraft": "इसे अभी चलाने के लिए एजेंट को सक्रिय करें।",
+                    "runReasonRunning": "एक रन चल रहा है। इसे गतिविधि टैब में देखें।",
+                    "runReasonArchived": "इसे अभी चलाने के लिए एजेंट को पुनर्स्थापित करें।",
                     "pause": "रोकें",
                     "resume": "फिर शुरू करें",
                     "activate": "सक्रिय करें",
@@ -2494,6 +2503,14 @@
                 "uploading": "चैट शुरू करने से पहले अटैचमेंट का अपलोड पूरा होने तक प्रतीक्षा करें।",
                 "uploadFailed": "चैट शुरू करने से पहले विफल अटैचमेंट हटाएँ।",
                 "startInChat": "चैट में शुरू करें",
+                "examples": {
+                    "aiCodingAgents": "उदा. \"इस साल आए सबसे अच्छे AI कोडिंग एजेंट की चुनी हुई सूची\"",
+                    "fintechLanding": "उदा. \"मेरे फ़िनटेक स्टार्टअप के लिए हीरो, प्राइसिंग और CTA वाला लैंडिंग पेज\"",
+                    "reactState": "उदा. \"Awesome list: बेंचमार्क के साथ React की सबसे अच्छी स्टेट-मैनेजमेंट लाइब्रेरी\"",
+                    "mcpDirectory": "उदा. \"MCP सर्वर की डायरेक्टरी: क्षमताएँ, भाषा, इंस्टॉल कमांड, सोर्स रिपॉज़िटरी\"",
+                    "sdkKnowledgeBase": "उदा. \"हमारे ओपन-सोर्स SDK के लिए सर्च और वर्ज़निंग वाला नॉलेज बेस\"",
+                    "indieGameBlog": "उदा. \"इंडी गेम डेवलपमेंट पर ब्लॉग, जिसमें पोस्टमॉर्टम और टूलिंग की श्रेणियाँ हों\""
+                },
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -3345,6 +3362,15 @@
                 "exportDescription": "अपने खाते का डेटा डाउनलोड करें जिसमें कार्य, प्लगइन सेटिंग्स और प्रोफ़ाइल जानकारी JSON फ़ाइल के रूप में शामिल है।",
                 "includeSecrets": "गुप्त सेटिंग्स शामिल करें (API कुंजियाँ, टोकन) — मास्क किए गए मानों के रूप में निर्यात किया गया",
                 "secretsWarning": "गुप्त सेटिंग्स मास्क किए गए मानों के रूप में निर्यात की जाएंगी। आयात करने से पहले आपको उन्हें वास्तविक क्रेडेंशियल्स से मैन्युअल रूप से बदलना होगा।",
+                "sections": {
+                    "alsoExport": "यह भी निर्यात करें",
+                    "alsoSync": "यह भी सिंक करें",
+                    "agents": "एजेंट",
+                    "skills": "कौशल और उनकी बाइंडिंग्स",
+                    "tasks": "टास्क",
+                    "taskChat": "टास्क के चैट थ्रेड",
+                    "taskChatNote": "चैट थ्रेड से आकार काफ़ी बढ़ सकता है। इन्हें तभी चालू करें जब ज़रूरत हो।"
+                },
                 "exportButton": "डेटा निर्यात करें",
                 "exporting": "निर्यात हो रहा है...",
                 "exportSuccess": "डेटा सफलतापूर्वक निर्यात हो गया",
@@ -3625,6 +3651,9 @@
                     "revokeSuccess": "API कुंजी सफलतापूर्वक रद्द की गई",
                     "revokeError": "API कुंजी रद्द करने में विफल",
                     "copyError": "क्लिपबोर्ड पर कॉपी करने में विफल"
+                },
+                "integration": {
+                    "ownerOnly": "केवल वर्कस्पेस का मालिक या किसी संगठन का एडमिन इंटीग्रेशन कुंजियाँ बना सकता है। एडमिन अपनी बनाई कुंजियाँ संभालता है।"
                 }
             },
             "billing": {
@@ -5504,6 +5533,10 @@
                     "extendedAnalysisLabel": "विस्तारित विश्लेषण",
                     "extendedAnalysisDescription": "प्रत्येक तुलना के साथ गहन गहन विश्लेषण उत्पन्न करें"
                 },
+                "schedule": {
+                    "label": "शेड्यूल पर बनाएँ",
+                    "description": "Comparison Generator प्लगइन में तय की गई आवृत्ति पर अगली तुलना अपने आप लिखता है। हर 6 घंटे में जाँच होती है।"
+                },
                 "manualForm": {
                     "title": "दो आइटम तुलना करें",
                     "itemA": "आइटम ए",
@@ -5545,6 +5578,9 @@
                     "noRemaining": "उत्पन्न करने के लिए कोई शेष जोड़ियाँ नहीं",
                     "consecutiveErrors": "3 लगातार त्रुटियों के बाद रोका गया",
                     "deleted": "तुलना हटा दी गई",
+                    "scheduleOn": "शेड्यूल की गई तुलनाएँ चालू की गईं",
+                    "scheduleOff": "शेड्यूल की गई तुलनाएँ बंद की गईं",
+                    "scheduleFailed": "शेड्यूल सहेजा नहीं जा सका। फिर से कोशिश करें।",
                     "aiConfigSaved": "एआई मॉडल सेटिंग्स सहेजी गईं",
                     "aiConfigFailed": "एआई कॉन्फ़िग सहेजने में विफल"
                 },
@@ -8967,12 +9003,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "{work} पर बदलाव शुरू करें?",
+                "titleUnnamed": "यह बदलाव शुरू करें?",
+                "body": "{agent} इस पर काम करेगा। एक एजेंट रन शुरू होगा; रन का बिल आपके वर्कस्पेस को जाता है।",
+                "bodyNoAgent": "एक एजेंट इस पर काम करेगा। एक एजेंट रन शुरू होगा; रन का बिल आपके वर्कस्पेस को जाता है।",
+                "start": "शुरू करें",
+                "cancel": "रद्द करें"
             }
         },
         "newPage": {
@@ -10314,11 +10350,11 @@
                 "unableToSend": "संदेश भेजने में असमर्थ"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "फ़ाइलें अटैच करें",
+                "remove": "अटैचमेंट हटाएँ",
                 "preview": "{name} का पूर्वावलोकन करें",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "फ़ाइल 25 MB की सीमा से बड़ी है",
+                "failed": "अपलोड विफल"
             },
             "dictation": {
                 "provider": "वॉइस प्रदाता",
@@ -10340,23 +10376,39 @@
                 "context": "{value} संदर्भ"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "शुरू हो रहा है…",
+                "cancelled": "रद्द",
+                "started": "{work} पर {slug} शुरू हुआ।",
+                "startedUnnamed": "{slug} शुरू हुआ।",
+                "awaitingOwner": "App कार्य के मालिक को भेजा गया, जो तय करते हैं कि यह कब शुरू होगा।",
+                "refused": "बदलाव शुरू नहीं हो सका।",
+                "openTask": "टास्क खोलें",
+                "stepRun": "रन",
+                "stepPullRequest": "पुल रिक्वेस्ट",
+                "stepBuild": "बिल्ड",
+                "stepDeployment": "तैनाती",
+                "stepLive": "लाइव",
+                "stateDone": "{step}: पूरा",
+                "stateActive": "{step}: जारी",
+                "stateFailed": "{step}: विफल",
+                "statePending": "{step}: शुरू नहीं हुआ",
+                "pollingStopped": "अपडेट की जाँच बंद हो गई। स्थिति देखने के लिए टास्क खोलें।"
+            },
+            "sendFailure": {
+                "rateLimited": "नहीं भेजा गया: आप दर सीमा से तेज़ भेज रहे हैं। कुछ भी नहीं खोया।",
+                "providerUnavailable": "नहीं भेजा गया: मॉडल प्रदाता अभी उपलब्ध नहीं है।",
+                "offline": "नहीं भेजा गया: आप ऑफ़लाइन हैं।",
+                "network": "नहीं भेजा गया: संदेश पहुँचने से पहले कनेक्शन टूट गया।",
+                "secretDetected": "नहीं भेजा गया: लगता है इस संदेश में कोई क्रेडेंशियल है। इसे कनेक्शन की सेटिंग्स में सहेजें।",
+                "tooLong": "नहीं भेजा गया: यह संदेश बहुत लंबा है ({max} में से {size})।",
+                "capacityLimited": "नहीं भेजा गया: अभी बहुत सारे एजेंट रन चल रहे हैं। किसी एक के पूरा होने पर फिर कोशिश करें।",
+                "forbidden": "नहीं भेजा गया: अब आपके पास इस बातचीत की पहुँच नहीं है।",
+                "attachInstead": "फ़ाइल के रूप में अटैच करें",
+                "retry": "पुनः प्रयास",
+                "discard": "छोड़ें",
+                "sending": "भेजा जा रहा है…",
+                "budgetRefused": "{agent} ने जवाब नहीं दिया: इस अवधि के लिए एजेंट की खर्च सीमा पूरी हो गई।",
+                "openCaps": "सीमाएँ खोलें"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11913,7 +11965,59 @@
                 "invalidUrl": "https://github.com/owner/repo जैसा URL डालें",
                 "cancel": "रद्द करें",
                 "add": "जोड़ें"
+            },
+            "dictation": {
+                "start": "डिक्टेशन शुरू करें",
+                "title": "अपना प्रॉम्प्ट बोलकर लिखवाएँ",
+                "listening": "सुन रहा है…",
+                "discard": "डिक्टेशन रद्द करें",
+                "stopAndKeep": "डिक्टेशन रोकें और टेक्स्ट रखें"
+            },
+            "attachment": {
+                "list": "अटैचमेंट",
+                "preview": "{name} का पूर्वावलोकन",
+                "download": "डाउनलोड करें",
+                "downloadName": "{name} डाउनलोड करें",
+                "retry": "अपलोड फिर से आज़माएँ",
+                "retryName": "{name} का अपलोड फिर से आज़माएँ",
+                "remove": "{name} हटाएँ",
+                "githubRepo": "GitHub रिपॉज़िटरी"
+            },
+            "folder": {
+                "files": "{name} में फ़ाइलें",
+                "expand": "फ़ोल्डर {name} खोलें",
+                "collapse": "फ़ोल्डर {name} बंद करें",
+                "expandTitle": "{name} — खोलने के लिए क्लिक करें",
+                "collapseTitle": "{name} — बंद करने के लिए क्लिक करें",
+                "remove": "फ़ोल्डर {name} हटाएँ",
+                "failed": "{count} में से {failed} विफल",
+                "uploading": "{progress}% · {count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+                "ready": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}} · {size}"
+            },
+            "preview": {
+                "dialog": "अटैचमेंट का पूर्वावलोकन: {name}",
+                "position": "{count} में से {index}",
+                "close": "अटैचमेंट पूर्वावलोकन बंद करें",
+                "closeTitle": "बंद करें (Esc)",
+                "previous": "पिछला अटैचमेंट",
+                "next": "अगला अटैचमेंट",
+                "reading": "फ़ाइल पढ़ी जा रही है…",
+                "truncated": "इस फ़ाइल के पहले {size} दिखाए जा रहे हैं।",
+                "unreadable": "यह फ़ाइल पढ़ी नहीं जा सकी।"
             }
+        },
+        "uploadErrors": {
+            "aborted": "अपलोड रद्द हुआ",
+            "invalidScope": "वर्कस्पेस का दायरा अमान्य है",
+            "network": "अपलोड के दौरान नेटवर्क त्रुटि",
+            "timeout": "अपलोड का समय समाप्त हो गया",
+            "malformed": "अपलोड सफल रहा, पर जवाब गड़बड़ था",
+            "invalidResponse": "अपलोड का जवाब मान्य JSON नहीं था",
+            "rejected": "अपलोड विफल रहा ({status})",
+            "tooLarge": "यह फ़ाइल अपलोड सीमा से बड़ी है।",
+            "typeNotAllowed": "इस तरह की फ़ाइल अपलोड नहीं की जा सकती।",
+            "typeMismatch": "इस फ़ाइल की सामग्री उसके प्रकार से मेल नहीं खाती।",
+            "empty": "यह फ़ाइल खाली है।"
         },
         "recordEdit": {
             "titleLabel": "Title",

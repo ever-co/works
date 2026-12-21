@@ -1235,6 +1235,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "تشغيل الآن",
+                    "runStarted": "بدأ التشغيل. تابعه في علامة تبويب النشاط.",
+                    "runAlreadyStarting": "هناك تشغيل لهذا الوكيل قيد البدء بالفعل.",
+                    "runBusy": "توجد عمليات تشغيل كثيرة جارية الآن. حاول مرة أخرى بعد قليل.",
+                    "runFailed": "تعذر بدء التشغيل. حاول مرة أخرى.",
+                    "runReasonPaused": "استأنف الوكيل لتشغيله الآن.",
+                    "runReasonDraft": "فعّل الوكيل لتشغيله الآن.",
+                    "runReasonRunning": "هناك تشغيل جارٍ. تابعه في علامة تبويب النشاط.",
+                    "runReasonArchived": "استعد الوكيل من الأرشيف لتشغيله الآن.",
                     "pause": "إيقاف مؤقت",
                     "resume": "استئناف",
                     "activate": "تفعيل",
@@ -2525,7 +2534,15 @@
                 "minLength": "Description must be at least 10 characters.",
                 "uploading": "انتظر حتى يكتمل رفع المرفقات قبل بدء المحادثة.",
                 "uploadFailed": "أزل المرفقات التي فشل رفعها قبل بدء المحادثة.",
-                "startInChat": "ابدأ في المحادثة"
+                "startInChat": "ابدأ في المحادثة",
+                "examples": {
+                    "aiCodingAgents": "مثال: «قائمة منتقاة بأفضل وكلاء البرمجة بالذكاء الاصطناعي الصادرة هذا العام»",
+                    "fintechLanding": "مثال: «صفحة هبوط لشركتي الناشئة في التقنية المالية فيها قسم رئيسي وأسعار ودعوة لاتخاذ إجراء»",
+                    "reactState": "مثال: «قائمة awesome: أفضل مكتبات إدارة الحالة في React مع قياسات الأداء»",
+                    "mcpDirectory": "مثال: «دليل خوادم MCP: القدرات واللغة وأمر التثبيت ومستودع المصدر»",
+                    "sdkKnowledgeBase": "مثال: «قاعدة معرفة لحزمة SDK مفتوحة المصدر لدينا مع بحث وإصدارات»",
+                    "indieGameBlog": "مثال: «مدونة عن تطوير الألعاب المستقلة مع تصنيفات لمراجعات ما بعد الإطلاق والأدوات»"
+                }
             },
             "toggles": {
                 "showAccepted": "Show accepted",
@@ -3419,6 +3436,15 @@
                 "exportDescription": "تحميل بيانات حسابك بما في ذلك الأعمال، إعدادات الإضافات، ومعلومات الملف الشخصي كملف JSON.",
                 "includeSecrets": "تضمين الإعدادات السرية (مفاتيح API، الرموز) — يتم تصديرها كقيم مقنعة",
                 "secretsWarning": "ستُصدر الإعدادات السرية كقيم مقنعة. ستحتاج إلى استبدالها يدويًا بالبيانات الاعتمادية الحقيقية قبل الاستيراد.",
+                "sections": {
+                    "alsoExport": "تصدير أيضًا",
+                    "alsoSync": "مزامنة أيضًا",
+                    "agents": "الوكلاء",
+                    "skills": "المهارات وربطاتها",
+                    "tasks": "المهام",
+                    "taskChat": "سلاسل محادثات المهام",
+                    "taskChatNote": "قد تجعل سلاسل المحادثة الحجم أكبر بكثير. فعّلها فقط عندما تحتاج إليها."
+                },
                 "exportButton": "تصدير البيانات",
                 "exporting": "جاري التصدير...",
                 "exportSuccess": "تم تصدير البيانات بنجاح",
@@ -3699,6 +3725,9 @@
                     "revokeSuccess": "تم إلغاء مفتاح API بنجاح",
                     "revokeError": "فشل في إلغاء مفتاح API",
                     "copyError": "فشل في النسخ إلى الحافظة"
+                },
+                "integration": {
+                    "ownerOnly": "يمكن لمالك مساحة العمل أو مسؤول المؤسسة فقط إنشاء مفاتيح التكامل. يدير المسؤول المفاتيح التي أنشأها."
                 }
             },
             "billing": {
@@ -5578,6 +5607,10 @@
                     "extendedAnalysisLabel": "تحليل موسع",
                     "extendedAnalysisDescription": "توليد تحليل عميق مفصل إلى جانب كل مقارنة"
                 },
+                "schedule": {
+                    "label": "إنشاء وفق جدول زمني",
+                    "description": "يكتب المقارنة التالية تلقائيًا بالوتيرة المحددة في إضافة Comparison Generator. يتم التحقق كل 6 ساعات."
+                },
                 "manualForm": {
                     "title": "مقارنة عنصرين",
                     "itemA": "العنصر أ",
@@ -5619,6 +5652,9 @@
                     "noRemaining": "لا توجد أزواج متبقية للتوليد",
                     "consecutiveErrors": "تم الإيقاف بعد 3 أخطاء متتالية",
                     "deleted": "تم حذف المقارنة",
+                    "scheduleOn": "تم تشغيل المقارنات المجدولة",
+                    "scheduleOff": "تم إيقاف المقارنات المجدولة",
+                    "scheduleFailed": "تعذّر حفظ الجدول الزمني. حاول مرة أخرى.",
                     "aiConfigSaved": "تم حفظ إعدادات نموذج الذكاء الاصطناعي",
                     "aiConfigFailed": "فشل في حفظ إعدادات الذكاء الاصطناعي"
                 },
@@ -9041,12 +9077,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "بدء تغيير على {work}؟",
+                "titleUnnamed": "بدء هذا التغيير؟",
+                "body": "سيعمل {agent} عليه. سيبدأ تشغيل وكيل؛ وتُحتسب التشغيلات على مساحة عملك.",
+                "bodyNoAgent": "سيعمل وكيل عليه. سيبدأ تشغيل وكيل؛ وتُحتسب التشغيلات على مساحة عملك.",
+                "start": "بدء",
+                "cancel": "إلغاء"
             }
         },
         "newPage": {
@@ -10387,11 +10423,11 @@
                 "unableToSend": "تعذر إرسال الرسالة"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "إرفاق ملفات",
+                "remove": "إزالة المرفق",
                 "preview": "معاينة {name}",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "حجم الملف أكبر من حد 25 ميغابايت",
+                "failed": "فشل الرفع"
             },
             "dictation": {
                 "provider": "مزوّد الصوت",
@@ -10413,23 +10449,39 @@
                 "context": "سياق {value}"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "جارٍ البدء…",
+                "cancelled": "ملغى",
+                "started": "بدأ {slug} على {work}.",
+                "startedUnnamed": "بدأ {slug}.",
+                "awaitingOwner": "قُدّم إلى مالك عمل App، وهو من يقرر متى يبدأ.",
+                "refused": "تعذّر بدء التغيير.",
+                "openTask": "فتح المهمة",
+                "stepRun": "التشغيل",
+                "stepPullRequest": "طلب السحب",
+                "stepBuild": "البناء",
+                "stepDeployment": "النشر",
+                "stepLive": "مباشر",
+                "stateDone": "{step}: اكتمل",
+                "stateActive": "{step}: قيد التنفيذ",
+                "stateFailed": "{step}: فشل",
+                "statePending": "{step}: لم يبدأ",
+                "pollingStopped": "توقف التحقق من التحديثات. افتح المهمة لمعرفة حالتها."
+            },
+            "sendFailure": {
+                "rateLimited": "لم يُرسل: أنت ترسل أسرع مما يسمح به حد المعدل. لم يُفقد شيء.",
+                "providerUnavailable": "لم يُرسل: مزوّد النموذج غير متاح الآن.",
+                "offline": "لم يُرسل: أنت غير متصل.",
+                "network": "لم يُرسل: انقطع الاتصال قبل وصول الرسالة.",
+                "secretDetected": "لم يُرسل: يبدو أن هذه الرسالة تحتوي على بيانات اعتماد. احفظها في إعدادات الاتصال بدلًا من ذلك.",
+                "tooLong": "لم يُرسل: هذه الرسالة طويلة جدًا ({size} من {max}).",
+                "capacityLimited": "لم يُرسل: هناك عدد كبير جدًا من تشغيلات الوكلاء قيد التنفيذ الآن. أعد المحاولة عندما ينتهي أحدها.",
+                "forbidden": "لم يُرسل: لم تعد لديك صلاحية الوصول إلى هذه المحادثة.",
+                "attachInstead": "إرفاق كملف",
+                "retry": "إعادة المحاولة",
+                "discard": "تجاهل",
+                "sending": "جارٍ الإرسال…",
+                "budgetRefused": "لم يرد {agent}: تم بلوغ حد إنفاق الوكيل لهذه الفترة.",
+                "openCaps": "فتح الحدود"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -10682,14 +10734,14 @@
             },
             "forkDialog": {
                 "title": "شُتّت القالب القياسي",
-                "description": "أنسخ قالبًا قياسيًا على GitHub الخاص بك، أضفه إلى كتالوجك، واجعله الافتراضي للأعمال الجديدة。",
+                "description": "أنسخ قالبًا قياسيًا على GitHub الخاص بك، أضفه إلى كتالوجك، واجعله الافتراضي للأعمال الجديدة.",
                 "sourceLabel": "مصدر القالب",
                 "targetLabel": "وجهة الشُتّت",
                 "targetPlaceholder": "حدد حسابًا أو مؤسسة على GitHub",
                 "targetHelp": "سيتم إنشاء الشُتّت تحت {target}.",
                 "personalTarget": "حساب شخصي ({login})",
                 "organizationTarget": "منظمة ({login})",
-                "noTargets": "وصّل GitHub وحمّل مؤسساتك قبل شُتّت قالب。",
+                "noTargets": "وصّل GitHub وحمّل مؤسساتك قبل شُتّت قالب.",
                 "resultLabel": "مستودع جديد",
                 "none": "الحساب المحدد لديك",
                 "cancel": "إلغاء",
@@ -10697,34 +10749,34 @@
             },
             "archiveDialog": {
                 "title": "أرشفة قالب مخصص",
-                "description": "أَرْشِفْ هذا القالب من كتالوجك. يمكنك أرشفة القوالب فقط التي لا تُعيّن حاليًا لأي أعمال。",
+                "description": "أَرْشِفْ هذا القالب من كتالوجك. يمكنك أرشفة القوالب فقط التي لا تُعيّن حاليًا لأي أعمال.",
                 "templateLabel": "القالب",
                 "cancel": "إلغاء",
                 "submit": "أرشفة القالب"
             },
             "empty": {
                 "title": "لم يتم العثور على قوالب",
-                "default": "لا توجد قوالب تتوافق مع هذا العرض بعد。",
-                "search": "جرّب مصطلح بحث مختلف أو امسح الفلتر الحالي。",
+                "default": "لا توجد قوالب تتوافق مع هذا العرض بعد.",
+                "search": "جرّب مصطلح بحث مختلف أو امسح الفلتر الحالي.",
                 "resetFilters": "إعادة تعيين الفلاتر"
             },
             "messages": {
-                "repositoryUrlRequired": "مطلوب رابط مستودع GitHub。",
+                "repositoryUrlRequired": "مطلوب رابط مستودع GitHub.",
                 "repositoryUrlInvalid": "أدخل رابط مستودع GitHub صالح مثل https://github.com/owner/repository.",
-                "forkTargetRequired": "اختر حسابًا أو مؤسسة على GitHub للشُتّت。",
-                "addSuccess": "تم حفظ القالب من عنوان URL لـ GitHub。",
-                "addFailed": "فشل حفظ القالب。",
-                "updateSuccess": "تم تحديث تفاصيل القالب。",
-                "updateFailed": "فشل تحديث تفاصيل القالب。",
-                "archiveSuccess": "تم أرشفة القالب من كتالوجك。",
-                "archiveFailed": "فشل أرشفة القالب。",
-                "forkSuccess": "تم شُتّت {repository}, أضيف إلى كتالوجك، وتم تعيينه كافتراضي لك。",
-                "forkExisting": "{repository} كان موجودًا بالفعل في كتالوجك وهو الآن القالب المشَتّت الافتراضي لك。",
-                "forkFailed": "فشل شُتّت القالب。",
-                "refreshSuccess": "تم تحديث كتالوج القوالب。",
-                "refreshFailed": "فشل تحديث القوالب。",
-                "defaultUpdated": "تم تحديث القالب الافتراضي。",
-                "defaultFailed": "فشل تحديث القالب الافتراضي。",
+                "forkTargetRequired": "اختر حسابًا أو مؤسسة على GitHub للشُتّت.",
+                "addSuccess": "تم حفظ القالب من عنوان URL لـ GitHub.",
+                "addFailed": "فشل حفظ القالب.",
+                "updateSuccess": "تم تحديث تفاصيل القالب.",
+                "updateFailed": "فشل تحديث تفاصيل القالب.",
+                "archiveSuccess": "تم أرشفة القالب من كتالوجك.",
+                "archiveFailed": "فشل أرشفة القالب.",
+                "forkSuccess": "تم شُتّت {repository}, أضيف إلى كتالوجك، وتم تعيينه كافتراضي لك.",
+                "forkExisting": "{repository} كان موجودًا بالفعل في كتالوجك وهو الآن القالب المشَتّت الافتراضي لك.",
+                "forkFailed": "فشل شُتّت القالب.",
+                "refreshSuccess": "تم تحديث كتالوج القوالب.",
+                "refreshFailed": "فشل تحديث القوالب.",
+                "defaultUpdated": "تم تحديث القالب الافتراضي.",
+                "defaultFailed": "فشل تحديث القالب الافتراضي.",
                 "customizeFailed": "فشل بدء تخصيص القالب.",
                 "customizationSucceeded": "اكتمل تخصيص القالب.",
                 "customizationFailed": "فشل تخصيص القالب.",
@@ -10834,9 +10886,9 @@
             "state": {
                 "defaultBadge": "الافتراضي الموروث",
                 "inheritedTitle": "استخدام القالب الافتراضي",
-                "inheritedDescription": "سيتبع هذا العمل القالب الافتراضي الحالي الخاص بك حتى تقوم بتثبيت قالب معين。",
+                "inheritedDescription": "سيتبع هذا العمل القالب الافتراضي الحالي الخاص بك حتى تقوم بتثبيت قالب معين.",
                 "pinnedTitle": "قالب مثبت",
-                "pinnedDescription": "سيستمر هذا العمل في استخدام هذا القالب حتى إذا تغير الافتراضي لاحقًا。"
+                "pinnedDescription": "سيستمر هذا العمل في استخدام هذا القالب حتى إذا تغير الافتراضي لاحقًا."
             },
             "noBlueprintsForKind": "لا توجد مخططات لهذا النوع من الأعمال بعد."
         },
@@ -11912,7 +11964,59 @@
                 "invalidUrl": "أدخل عنوان URL مثل https://github.com/owner/repo",
                 "cancel": "إلغاء",
                 "add": "إضافة"
+            },
+            "dictation": {
+                "start": "بدء الإملاء",
+                "title": "أملِ طلبك",
+                "listening": "جارٍ الاستماع…",
+                "discard": "تجاهل الإملاء",
+                "stopAndKeep": "إيقاف الإملاء والاحتفاظ بالنص"
+            },
+            "attachment": {
+                "list": "المرفقات",
+                "preview": "معاينة {name}",
+                "download": "تنزيل",
+                "downloadName": "تنزيل {name}",
+                "retry": "إعادة محاولة الرفع",
+                "retryName": "إعادة محاولة رفع {name}",
+                "remove": "إزالة {name}",
+                "githubRepo": "مستودع GitHub"
+            },
+            "folder": {
+                "files": "الملفات في {name}",
+                "expand": "توسيع المجلد {name}",
+                "collapse": "طي المجلد {name}",
+                "expandTitle": "{name} — انقر للتوسيع",
+                "collapseTitle": "{name} — انقر للطي",
+                "remove": "إزالة المجلد {name}",
+                "failed": "فشل {failed} من {count}",
+                "uploading": "{progress}% · {count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                "ready": "{count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} · {size}"
+            },
+            "preview": {
+                "dialog": "معاينة المرفق: {name}",
+                "position": "{index} من {count}",
+                "close": "إغلاق معاينة المرفق",
+                "closeTitle": "إغلاق (Esc)",
+                "previous": "المرفق السابق",
+                "next": "المرفق التالي",
+                "reading": "جارٍ قراءة الملف…",
+                "truncated": "يُعرض أول {size} من هذا الملف.",
+                "unreadable": "تعذّرت قراءة هذا الملف."
             }
+        },
+        "uploadErrors": {
+            "aborted": "أُلغي الرفع",
+            "invalidScope": "نطاق مساحة العمل غير صالح",
+            "network": "خطأ في الشبكة أثناء الرفع",
+            "timeout": "انتهت مهلة الرفع",
+            "malformed": "نجح الرفع لكن الاستجابة كانت مشوّهة",
+            "invalidResponse": "استجابة الرفع ليست JSON صالحًا",
+            "rejected": "فشل الرفع ({status})",
+            "tooLarge": "هذا الملف أكبر من حد الرفع.",
+            "typeNotAllowed": "لا يمكن رفع هذا النوع من الملفات.",
+            "typeMismatch": "محتوى هذا الملف لا يطابق نوعه.",
+            "empty": "هذا الملف فارغ."
         },
         "recordEdit": {
             "titleLabel": "Title",
