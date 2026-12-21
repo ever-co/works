@@ -148,6 +148,11 @@ export function reportPipelineItemProgress(
 	});
 }
 
+/** A value resolved for the Work replaces the member's whenever it is set. */
+function isWorkScopedOverride(workValue: unknown): boolean {
+	return workValue !== undefined && workValue !== null;
+}
+
 export async function resolveScopedSettings(
 	context: PluginContext | null,
 	userId: string,
@@ -163,7 +168,7 @@ export async function resolveScopedSettings(
 
 		const merged: PluginSettings = { ...userSettings };
 		for (const key in workSettings) {
-			if (workSettings[key] !== undefined && workSettings[key] !== null) {
+			if (isWorkScopedOverride(workSettings[key])) {
 				merged[key] = workSettings[key];
 			}
 		}
