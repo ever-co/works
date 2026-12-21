@@ -34,6 +34,7 @@ describe('German wording', () => {
     ])('says %s in the passive, not as a first-person verb', (path) => {
         const message = german(path);
 
+        expect(typeof message, `${path} is missing from de.json`).toBe('string');
         expect(message).toMatch(/wird verarbeitet…$/i);
         expect(message).not.toMatch(/^Bearbeite\b/);
     });
