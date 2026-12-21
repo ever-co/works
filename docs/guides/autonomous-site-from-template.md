@@ -106,10 +106,10 @@ Skip this step and the loop looks armed but never builds. **Build** can only tak
 
 ### How to: start a scheduled Mission with auto-build on
 
-1. Click **+ New** in the sidebar to open `/new`, keep the **Mission** chip selected, describe the ongoing goal, and submit. For a deterministic, no-AI path use **Create manually** → `/missions/new`, which asks for **Title**, **Description**, **Type** (_One-shot — run once_ / _Scheduled — run repeatedly_) and **Schedule**. The hint under the field is exact: _"Five-field cron expression. Example: 0 9 \* \* \* runs every day at 09:00."_
+1. Click the round **+** at the top of the sidebar and pick **Mission**: it opens `/new` with the **Mission** chip picked. Describe the ongoing goal, say it should run on a schedule, and submit; the chat creates a one-shot Mission unless you ask for a recurring one. For a deterministic, no-AI path use **Create manually** → `/missions/new`, which asks for **Title**, **Description**, **Type** (_One-shot — run once_ / _Scheduled — run repeatedly_) and **Schedule**. The hint under the field is exact: _"Five-field cron expression. Example: 0 9 \* \* \* runs every day at 09:00."_
 2. Prefer to start from a template? On `/templates?kind=mission` press **Use** (**Use this Template**) — Mission cards are the only ones that carry it. You land on `/new?type=mission&template=<id>` with the prompt seeded from the template's name and description, and the spawned Mission inherits the template's cadence, auto-build flag, outstanding-Ideas cap and guardrails. Anything you set yourself overrides them. See [Mission Templates](../features/mission-templates.md).
 3. Open the Mission at `/missions/:id` and fill the **Mission settings** block:
-    - **Schedule (cron, UTC)** — leave it empty for a one-shot Mission.
+    - **Schedule (cron, UTC)** appears only on a scheduled Mission, where it edits the cron. A one-shot Mission has no such field, and this page cannot turn it into a scheduled one: ask the chat.
     - **Auto-build Works from spawned Ideas** — the switch that removes the human step between an Idea and a Work.
     - **Inherit user-level default cap**, or an explicit **Outstanding-Ideas cap (-1 = unlimited)**.
     - Press **Save settings** (_"Mission settings saved"_).
