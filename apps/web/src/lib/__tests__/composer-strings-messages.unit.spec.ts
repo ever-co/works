@@ -3,14 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { localeNames, readLocaleBundle } from './locale-messages';
 
 /**
- * The Missions quick-add checks and the prompt composer's upload announcements were English
- * literals. Every locale must carry them translated, with the same placeholders as English,
- * and each plural must format for one, a few and many files.
+ * The Missions quick-add checks, the Missions and Agents example prompts, and the prompt
+ * composer's upload announcements and attach menu were English literals. Every locale must carry
+ * them translated, with the same placeholders as English, and each plural must format for one, a
+ * few and many files.
  */
 const PATHS = [
     'dashboard.missionsPage.quickAdd.uploading',
     'dashboard.missionsPage.quickAdd.uploadFailed',
     'dashboard.missionsPage.quickAdd.startInChat',
+    'dashboard.missionsPage.quickAdd.examples',
+    'dashboard.agentsPage.prompt.examples',
     'common.promptComposer',
 ] as const;
 
@@ -52,7 +55,7 @@ const enLeaves = PATHS.flatMap((path) => leaves(en, path));
 describe('Missions quick-add and composer upload strings', () => {
     it('covers every path in en.json', () => {
         expect(localeNames()).toHaveLength(21);
-        expect(enLeaves).toHaveLength(7);
+        expect(enLeaves).toHaveLength(34);
     });
 
     it.each(localeNames())('is complete, valid and translated in %s', (locale) => {
