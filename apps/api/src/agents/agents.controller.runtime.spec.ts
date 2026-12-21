@@ -138,6 +138,11 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
                 missionId: null,
                 ideaId: null,
             }),
+            // `GET /:id/budget` reads the Agent and its cap row in one owner-gated call.
+            getBudget: jest.fn().mockResolvedValue({
+                agent: { id: agentId, userId: 'u1' },
+                budget: null,
+            }),
         };
         files = {};
         exportService = {};

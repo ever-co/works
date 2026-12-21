@@ -146,6 +146,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PUT /api/agents/:id/guardrails': {
         exempt: 'Guardrails are not part of the agent integration DTO.',
     },
+    'PUT /api/agents/:id/budget': {
+        exempt: 'The spending cap (agent_budgets) is not part of the agent integration DTO.',
+    },
     'DELETE /api/agents/:id': { events: ['agent.archived', 'agent.deleted'] },
     'POST /api/agents/:id/pause': { events: ['agent.status_changed'] },
     'POST /api/agents/:id/resume': { events: ['agent.status_changed'] },
