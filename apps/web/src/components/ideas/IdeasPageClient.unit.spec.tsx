@@ -142,6 +142,15 @@ describe('IdeasPageClient (Phase 5 PR N)', () => {
         expect(screen.getByText('Idea old')).toBeTruthy();
     });
 
+    it('titles the quick-add submit through its message', () => {
+        const { container } = render(<IdeasPageClient initialIdeas={[]} />);
+        const addBtn = container.querySelector(
+            'button[data-testid="ideas-quick-add-submit"]',
+        ) as HTMLButtonElement;
+        expect(addBtn).toHaveAttribute('title', 'quickAdd.startInChat');
+        expect(addBtn).toHaveAttribute('aria-label', 'quickAdd.startInChat');
+    });
+
     it('renders a load error instead of masking it as an empty state', () => {
         render(<IdeasPageClient initialIdeas={[]} loadError="API unavailable" />);
         expect(screen.getByRole('alert').textContent).toContain('Could not load Ideas.');
