@@ -13,12 +13,12 @@ Work Members lets you invite collaborators to work on a work together. Each memb
 
 | Role        | Description                                                 | Assignable?   |
 | ----------- | ----------------------------------------------------------- | ------------- |
-| **Owner**   | Full access — reserved for the work creator                 | No (implicit) |
+| **Owner**   | Full access; the Work's creator, or whoever claimed it      | No (implicit) |
 | **Manager** | Can invite/remove members, edit content, trigger generation | Yes           |
 | **Editor**  | Can edit content and items, cannot manage members           | Yes           |
 | **Viewer**  | Read-only access                                            | Yes           |
 
-The work creator is always the Owner. The API's `members` list leaves the creator out; the Members screen shows the creator first, with a **Creator** badge. The Owner of a Work does not change: an [owner-claim link](#owner-claim-links) hands over the Work's repositories, and the Work stays with its creator.
+The account that creates a Work is its Owner, until an [owner-claim link](#owner-claim-links) hands the Work to someone else. The API's `members` list leaves the Owner out; the Members screen shows the Owner first, with a **Creator** badge.
 
 ### Permission Matrix
 
@@ -43,7 +43,7 @@ Open a Work, then **Settings → Members** (`/works/<id>/settings/members`). The
 
 The screen lists:
 
-- the creator first, with a **Creator** badge;
+- the Owner first, with a **Creator** badge;
 - each member, with their email and role. Pick another role (Viewer, Editor or Manager) from the menu on the row to change it. The delete button removes the member after you confirm;
 - **Pending invitations**: the claim links nobody has accepted yet, each with its role, the email or git login it was made for, and when it expires. **Revoke** cancels one. The section is hidden while there are none.
 
@@ -92,16 +92,16 @@ The page names the Work and the role the link gives, and when the link expires. 
 | This invitation has already been accepted. | Someone already used it                |
 | This invitation has expired.               | It is past its expiry date             |
 
-Accepting is also refused when the signed-in account is already a member of the Work, or is the Work's creator.
+Accepting is also refused when the signed-in account is already a member of the Work, or is the Work's Owner.
 
 ### Owner-claim links
 
-An owner-claim link hands a Work's repositories over to another person's git account. Only the Work's creator can create one.
+An owner-claim link hands a Work, and the repositories it created, over to another person. Only the Work's Owner can create one.
 
 1. In **Claim link** mode, choose **Owner (claim)** and enter the recipient's git provider login (their GitHub login, for example). The email address is optional here.
 2. The recipient opens the link. The page asks them to sign in with the account linked to that login.
 3. They press **Accept and start transfer**. The signed-in Ever Works account must have that login connected on the Work's git provider; any other account sees "The signed-in account does not match the recipient on this invitation."
-4. Ever Works asks the git provider to transfer each repository this Work created to that login, using the creator's own connection. Any other repository, such as one another Work also uses, is kept where it is, and the page lists each kept repository with the reason. Only the GitHub plugin can transfer repositories.
+4. Ever Works asks the git provider to transfer each repository this Work created to that login, using the Owner's own connection. Any other repository, such as one another Work also uses, is kept where it is, and the page lists each kept repository with the reason. Only the GitHub plugin can transfer repositories.
 
 The page then shows the outcome:
 
@@ -111,7 +111,7 @@ The page then shows the outcome:
 | Pending   | The transfer waits for them to accept it on the git provider, with a link to the provider's transfer page when it gives one. |
 | Failed    | The transfer did not go through. The acceptance is recorded, and the recipient is asked to contact the inviter to retry.     |
 
-Accepting an owner claim moves the repositories only. The Work itself stays with its creator in Ever Works, and the claim does not add the recipient as a member.
+Accepting the claim makes the recipient the Work's Owner at once, even while a repository transfer still waits on the git provider, and the page links to the Work. The previous Owner stays on the Work as a Manager, and the new Owner can remove them like any other member. A personal Work moves into the new Owner's personal workspace. A Work of an Organization stays in that Organization, so only an account of the same workspace can claim it; anyone else sees "This Work belongs to an organization you are not part of, so it cannot move to your account. Ask the person who invited you to add you to the Work as a manager instead." The Work's activity feed records the hand-over.
 
 ## API
 
@@ -152,7 +152,7 @@ curl http://localhost:3100/api/works/<work-id>/members \
 }
 ```
 
-The `owner` field always shows the work creator. The `members` array contains only explicit membership records (the owner is not included).
+The `owner` field shows the Work's Owner. The `members` array contains only explicit membership records (the owner is not included).
 
 ### Invite a Member
 
@@ -184,7 +184,7 @@ curl -X POST http://localhost:3100/api/works/<work-id>/members \
 | Status | Reason                                          |
 | ------ | ----------------------------------------------- |
 | `400`  | Role is `owner` or invalid                      |
-| `400`  | Email belongs to the work creator               |
+| `400`  | Email belongs to the Work's Owner               |
 | `400`  | User is already a member                        |
 | `400`  | The invitee's email address is not verified yet |
 | `404`  | No registered user found for that email         |
@@ -235,7 +235,7 @@ curl -X POST http://localhost:3100/api/works/<work-id>/members/leave \
 ```
 
 :::warning
-The work creator (Owner) cannot leave their own work. Only invited members can use this endpoint.
+The Owner cannot leave their own Work. Only invited members can use this endpoint.
 :::
 
 ### Invitation Link Endpoints
