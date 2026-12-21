@@ -19,7 +19,7 @@ jest.mock('../../auth', () => ({
     CurrentUser: () => () => undefined,
 }));
 
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, HttpException, HttpStatus } from '@nestjs/common';
 import { SearchController } from './search.controller';
 import { NoProviderError } from '@ever-works/agent/facades';
 import type { SearchFacadeService } from '@ever-works/agent/facades';
@@ -386,6 +386,21 @@ describe('SearchController', () => {
                     message: 'No search provider configured. Enable a search plugin in settings.',
                 });
             }
+        });
+
+        it('keeps the status of an HTTP error, such as the 402 of a reached budget cap', async () => {
+            pluginRegistry.getEnabledPluginsScoped.mockResolvedValue([registered('tavily')]);
+            pluginSettings.getSettings.mockResolvedValue({});
+            const budgetReached = new HttpException(
+                { status: 'error', message: 'Monthly budget cap reached' },
+                HttpStatus.PAYMENT_REQUIRED,
+            );
+            searchFacade.search.mockRejectedValue(budgetReached);
+
+            const dto = { query: 'q', workId: 'w-1' } as any;
+
+            await expect(controller.search(auth, dto)).rejects.toBe(budgetReached);
+            expect(budgetReached.getStatus()).toBe(402);
         });
 
         it('wraps generic Error rejection in BadRequestException with the original message', async () => {
