@@ -126,10 +126,14 @@ describe('AgentBudgetCapForm', () => {
     });
 
     it('disables the controls while the save is in flight', async () => {
-        let answerSaved = () => undefined as void;
+        let answerSaved: () => void = () => {
+            throw new Error('setAgentBudgetCapAction was not called');
+        };
         setCapMock.mockReturnValueOnce(
             new Promise((done) => {
-                answerSaved = () => done({ ok: true, budget: capped(8000) });
+                answerSaved = () => {
+                    done({ ok: true, budget: capped(8000) });
+                };
             }),
         );
         renderForm(capped(5000));
