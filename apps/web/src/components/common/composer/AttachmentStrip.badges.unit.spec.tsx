@@ -27,7 +27,7 @@ function fileAttachment(
     };
 }
 
-const ATTACHMENTS: ReadonlyArray<ComposerAttachment> = [
+const ATTACHMENTS: readonly ComposerAttachment[] = [
     fileAttachment('trail-notes.txt', { error: UPLOAD_ERROR }),
     fileAttachment('route-map.pdf', {
         file: new File(['x'], 'route-map.pdf', { type: 'application/pdf' }),
@@ -42,15 +42,19 @@ const ATTACHMENTS: ReadonlyArray<ComposerAttachment> = [
     },
 ];
 
-function renderStrip() {
+type PageDirection = 'ltr' | 'rtl';
+
+function renderStrip(direction: PageDirection) {
     render(
         <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
-            <AttachmentStrip
-                attachments={ATTACHMENTS}
-                onRemove={vi.fn()}
-                onRetry={vi.fn()}
-                onPreview={vi.fn()}
-            />
+            <div dir={direction}>
+                <AttachmentStrip
+                    attachments={ATTACHMENTS}
+                    onRemove={vi.fn()}
+                    onRetry={vi.fn()}
+                    onPreview={vi.fn()}
+                />
+            </div>
         </NextIntlClientProvider>,
     );
 }
@@ -69,38 +73,44 @@ function cornerBadges(): HTMLElement[] {
     ];
 }
 
-describe('AttachmentStrip tile badges', () => {
-    it('keeps the retry badge on the tile, off the reason under it', () => {
-        renderStrip();
+describe.each<PageDirection>(['ltr', 'rtl'])(
+    'AttachmentStrip tile badges in a %s page',
+    (direction) => {
+        it('keeps the retry badge on the tile, off the reason under it', () => {
+            renderStrip(direction);
 
-        const retry = screen.getByRole('button', { name: 'Retry upload of trail-notes.txt' });
-        const anchor = retry.parentElement;
-        if (!anchor) {
-            throw new Error('the retry badge has no parent');
-        }
+            const retry = screen.getByRole('button', { name: 'Retry upload of trail-notes.txt' });
+            const anchor = retry.parentElement;
+            if (!anchor) {
+                throw new Error('the retry badge has no parent');
+            }
 
-        expect(anchor).toHaveClass('relative');
-        expect(within(anchor).getByTitle(`trail-notes.txt — ${UPLOAD_ERROR}`)).toBeInTheDocument();
-        expect(within(anchor).queryByText(UPLOAD_ERROR)).toBeNull();
-        expect(screen.getByText(UPLOAD_ERROR)).toBeInTheDocument();
-    });
+            expect(anchor).toHaveClass('relative');
+            expect(
+                within(anchor).getByRole('button', { name: 'Preview trail-notes.txt' }),
+            ).toBeInTheDocument();
+            expect(within(anchor).queryByText(UPLOAD_ERROR)).toBeNull();
+            expect(screen.getByText(UPLOAD_ERROR)).toBeInTheDocument();
+        });
 
-    it('places every corner badge from the inline start or end', () => {
-        renderStrip();
+        it('places every corner badge from the inline start or end', () => {
+            renderStrip(direction);
 
-        for (const badge of cornerBadges()) {
-            expect(classOf(badge)).not.toMatch(PHYSICAL_SIDE);
-            expect(classOf(badge)).toMatch(INLINE_SIDE);
-        }
-        const folderCount = screen.getByText('1');
-        expect(classOf(folderCount)).not.toMatch(PHYSICAL_SIDE);
-    });
+            for (const badge of cornerBadges()) {
+                expect(classOf(badge)).not.toMatch(PHYSICAL_SIDE);
+                expect(classOf(badge)).toMatch(INLINE_SIDE);
+            }
+            const folderTile = screen.getByRole('button', { name: 'Expand folder docs' });
+            const folderCount = within(folderTile).getByText('1');
+            expect(classOf(folderCount)).not.toMatch(PHYSICAL_SIDE);
+        });
 
-    it('lets a file name run in its own direction, cut with an ellipsis', () => {
-        renderStrip();
+        it('lets a file name run in its own direction, cut with an ellipsis', () => {
+            renderStrip(direction);
 
-        const name = screen.getByText('trail-notes.txt');
-        expect(name).toHaveAttribute('dir', 'auto');
-        expect(name).toHaveClass('truncate');
-    });
-});
+            const name = screen.getByText('trail-notes.txt');
+            expect(name).toHaveAttribute('dir', 'auto');
+            expect(name).toHaveClass('truncate');
+        });
+    },
+);
