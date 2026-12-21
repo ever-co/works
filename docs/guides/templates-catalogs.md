@@ -410,7 +410,7 @@ After a PR merges, the platform picks the change up on its next uncached read �
 - **Sync from base overwrites.** Your customization commits are replaced by the base's code; re-run the prompt afterwards.
 - **Five blueprints are placeholders.** `company`, `store`, `blog`, `landing-page` and `awesome` are listed but not selectable until their template repositories are public. See [Store Builder](../features/store-builder.md) and [Company Builder](../features/company-builder.md).
 - **Skill and single-Task template browsers are curated in-app lists**, not repo-backed catalogs. The installable Skills catalog is a separate system.
-- **Imported company Agents arrive paused.** A human enables each heartbeat — importing an org chart never starts a workforce on its own.
+- **Imported company Agents arrive in draft.** A human enables each heartbeat — importing an org chart never starts a workforce on its own.
 
 ## Related
 

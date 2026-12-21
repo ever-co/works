@@ -340,7 +340,7 @@ Being straight about the edges:
 - **The Goal loop only reaches agents in the Goal's scope.** The controls exist on `/goals/:id`. An unpinned Goal routes to its Work's default Agent or to the agents of its scope; with none there, every advance answers `no-candidate-agent` until you pin one under **Adjust limits**. The dependable path from a number to work getting done is still a Mission with Agents on it; the Goal reports.
 - **Per-Agent budget caps have no control yet.** The **Budgets** tab and `GET /api/agents/:id/budget` show what an Agent spends, but nothing sets its cap; rely on the account-wide and per-Mission caps.
 - **Teams grant nothing.** Team membership, the Lead/Member roles and the Manager agent are all descriptive. Permissions come from [Work Members](../features/work-members.md), the Agent's own permission flags, and guardrails.
-- **[Company Builder](../features/company-builder.md)** — the organization-as-a-registered-business direction — is still ahead. Prebuilt company templates that arrive with teams, rosters, manager agents and nesting already wired do work today; imported Agents arrive **paused**, so review them before starting anything.
+- **[Company Builder](../features/company-builder.md)** — the organization-as-a-registered-business direction — is still ahead. Prebuilt company templates that arrive with teams, rosters, manager agents and nesting already wired do work today; imported Agents arrive in **draft** with no heartbeat, so review them before starting anything.
 
 ## Related
 
