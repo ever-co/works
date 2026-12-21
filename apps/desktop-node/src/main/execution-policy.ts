@@ -84,7 +84,10 @@ export async function changeExecutionPolicy(
 		current = await store.load();
 	} catch (error) {
 		store.logger.warn(`Could not read the execution policy: ${errorMessage(error)}`);
-		return refused(null, 'The node configuration could not be read, so nothing changed. The log below says why; try again.');
+		return refused(
+			null,
+			'The node configuration could not be read, so nothing changed. The log below says why; try again.'
+		);
 	}
 	if (!current) {
 		return refused(null, 'Enroll this machine before changing its execution policy.');
@@ -99,7 +102,10 @@ export async function changeExecutionPolicy(
 		await store.save(updated);
 	} catch (error) {
 		store.logger.warn(`Could not save the execution policy: ${errorMessage(error)}`);
-		return refused(current, 'The execution policy could not be saved, so nothing changed. The log below says why; try again.');
+		return refused(
+			current,
+			'The execution policy could not be saved, so nothing changed. The log below says why; try again.'
+		);
 	}
 	const notices = executionPolicyChangeNotices(next);
 	store.logger.info(`Execution policy: ${describeExecutionPolicy(next)}`);

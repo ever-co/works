@@ -40,7 +40,9 @@ export function ExecutionPolicyPanel({ bridge }: { bridge: DesktopNodeBridge }) 
 				What jobs may make this machine do. It is decided here only: the platform cannot change it. A change
 				reconnects the node, so running work picks it up.
 			</p>
-			{loadFailed && <div className="error-note">The execution policy could not be read. Reopen this window.</div>}
+			{loadFailed && (
+				<div className="error-note">The execution policy could not be read. Reopen this window.</div>
+			)}
 			{!policy && !loadFailed && <p className="muted">Loading the execution policy…</p>}
 			{policy &&
 				EXECUTION_POLICY_CHOICES.map((choice) => (

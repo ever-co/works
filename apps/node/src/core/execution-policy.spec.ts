@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	applyExecutionPolicyChange,
-	describeExecutionPolicy,
-	executionPolicyChangeNotices
-} from './execution-policy';
+import { applyExecutionPolicyChange, describeExecutionPolicy, executionPolicyChangeNotices } from './execution-policy';
 import { DEFAULT_NODE_EXECUTION_POLICY } from './types';
 
 /**
