@@ -250,6 +250,42 @@ describe('AccountImportService', () => {
             expect(result.workCount).toBe(1);
         });
 
+        it('counts the Agents, Skills and Tasks a version 2 file restores', async () => {
+            const { service, mocks } = makeService();
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            payload.data.agents = [agentRow('ceo'), agentRow('devops')];
+            payload.data.skills = [skillRow('release-notes')];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result.valid).toBe(true);
+            expect(result).toMatchObject({ agentCount: 2, skillCount: 1, taskCount: 0 });
+        });
+
+        it('adds no Agents, Skills or Tasks count to a preview whose file restores none', async () => {
+            const { service, mocks } = makeService();
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const v1 = makePayload([makeWork({ slug: 'a' })]);
+            const emptyV2 = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            emptyV2.data.agents = [];
+            emptyV2.data.tasks = [];
+
+            for (const payload of [v1, emptyV2]) {
+                const result = await service.previewImport('user-1', payload);
+                expect(result.valid).toBe(true);
+                expect(result).not.toHaveProperty('agentCount');
+                expect(result).not.toHaveProperty('skillCount');
+                expect(result).not.toHaveProperty('taskCount');
+            }
+        });
+
         it('reports version=0 in the envelope when payload.version is missing', async () => {
             const { service } = makeService();
             const result = await service.previewImport('user-1', {} as any);

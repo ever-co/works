@@ -457,7 +457,7 @@ export class AccountImportService {
             }
         }
 
-        return {
+        const preview: ImportPreview = {
             valid: true,
             errors: [],
             version: payload.version,
@@ -470,6 +470,13 @@ export class AccountImportService {
             conflicts,
             missingPlugins,
         };
+        const tail = readImportTail(payload);
+        if (tail) {
+            preview.agentCount = tail.agents.length;
+            preview.skillCount = tail.skills.length;
+            preview.taskCount = tail.tasks.length;
+        }
+        return preview;
     }
 
     async applyImport(

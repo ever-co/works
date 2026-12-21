@@ -114,6 +114,18 @@ describe('GitHubSyncService pull restores Agents, Skills and Tasks', () => {
         return { sync, tail, syncConfigRepository };
     }
 
+    it('counts the pushed Agents, Skills and Tasks in the pull preview', async () => {
+        const { sync, tail } = makeServices();
+        await sync.pushToGitHub('user-1');
+
+        const preview = await sync.pullFromGitHub('user-1');
+
+        expect(preview.valid).toBe(true);
+        expect(preview.version).toBe(2);
+        expect(preview).toMatchObject({ agentCount: 1, skillCount: 1, taskCount: 1 });
+        expect(tail.agentExport.importOne).not.toHaveBeenCalled();
+    });
+
     it('creates the pushed Agents, Skills and Tasks on pull', async () => {
         const { sync, tail, syncConfigRepository } = makeServices();
         await sync.pushToGitHub('user-1');

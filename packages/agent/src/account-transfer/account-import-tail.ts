@@ -41,7 +41,9 @@ function tailRows<T>(section: unknown): T[] {
  * The Agents, Skills and Tasks a file asks to restore. Only a version 2 file carries them;
  * a version 1 file, or a version 2 file whose sections are empty, gives `undefined`.
  */
-export function readImportTail(payload: AccountExportPayload): AccountExportV2Tail | undefined {
+export function readImportTail(
+    payload: AccountExportPayload,
+): Required<AccountExportV2Tail> | undefined {
     if (payload.version !== 2) {
         return undefined;
     }
