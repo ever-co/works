@@ -678,6 +678,33 @@ export class AgentRepository {
     }
 
     /**
+     * Move a due heartbeat to its next slot WITHOUT running it: the idle tick
+     * of a `noop` Agent. Only the schedule moves. `lastRunAt`, `lastRunStatus`
+     * and `errorCount` keep describing the last heartbeat that ran, and the
+     * status stays `active`, so a skipped tick reads neither as a run nor as
+     * a stuck or failed Agent.
+     *
+     * The same guards as {@link tryClaimForRun}, so it loses cleanly to a
+     * concurrent claim, a pause or a cadence change. `false` when it lost.
+     */
+    async skipDueHeartbeat(
+        agentId: string,
+        dueAt: Date,
+        nextHeartbeatAt: Date | null,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('nextHeartbeatAt = :dueAt', { dueAt })
+            .andWhere('heartbeatPausedAt IS NULL')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * FU-2 (post-review) — manual run-now variant. Permissive about
      * `nextHeartbeatAt` (manual agents may have no scheduled heartbeat)
      * and accepts ACTIVE *or* ERROR (operator hitting "Run now" on a

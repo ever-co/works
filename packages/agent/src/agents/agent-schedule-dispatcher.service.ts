@@ -2,7 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { config } from '../config';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
-import { AgentStatus } from '../entities/agent.entity';
+import { AgentIdleBehavior, AgentStatus } from '../entities/agent.entity';
 import type { Agent } from '../entities/agent.entity';
 import { computeNextHeartbeat } from './heartbeat-cron';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
@@ -110,6 +110,49 @@ export class AgentScheduleDispatcherService {
     }
 
     /**
+     * The idle tick of a `noop` Agent: a scheduled heartbeat with no open
+     * Task assigned to it (agents/spec.md §5.2). Only the scheduled sweep
+     * asks; run-now and Task or chat runs never skip.
+     *
+     * Never throws: when the Tasks cannot be read the heartbeat runs, as it
+     * did before the setting was honoured.
+     */
+    private async isIdleNoopTick(agent: Agent): Promise<boolean> {
+        if (agent.idleBehavior !== AgentIdleBehavior.NOOP) return false;
+        try {
+            const hasWork = await this.agentRepository.hasOpenAssignedTasks(agent.id);
+            return !hasWork;
+        } catch (err) {
+            this.logger.warn(
+                `Open Tasks of Agent ${agent.id} could not be read, running its heartbeat: ${err}`,
+            );
+            return false;
+        }
+    }
+
+    /**
+     * Skip an idle `noop` tick the way the dispatch gate skips a deferred
+     * one (nothing claimed, nothing created), except that the schedule moves
+     * to the next slot: an idle Agent would otherwise be re-offered on every
+     * sweep and its next heartbeat would read as overdue.
+     */
+    private async skipIdleTick(agent: Agent): Promise<AgentDispatchEntry> {
+        const dueAt = agent.nextHeartbeatAt ?? null;
+        const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
+        let moved = false;
+        if (dueAt) {
+            moved = await this.agentRepository.skipDueHeartbeat(agent.id, dueAt, nextSlot);
+        }
+        if (!moved) {
+            return this.entry(agent, { outcome: 'skipped', message: 'already claimed' });
+        }
+        this.logger.log(
+            `Agent ${agent.id} has nothing assigned and idles with noop: tick skipped.`,
+        );
+        return this.entry(agent, { outcome: 'skipped', message: 'idle-noop' });
+    }
+
+    /**
      * Caller is the Trigger.dev cron wrapper, which knows how to enqueue
      * downstream `agent-heartbeat` runs. Passing the trigger in keeps
      * this package free of a `@trigger.dev/sdk` runtime dependency.
@@ -158,6 +201,14 @@ export class AgentScheduleDispatcherService {
             // did not, leaving the run orphaned in `queued`.
             let createdRun: { id: string } | null = null;
             try {
+                // A `noop` Agent with nothing assigned skips its tick before
+                // anything is claimed or created: no run, no AI call.
+                if (await this.isIdleNoopTick(agent)) {
+                    summary.entries.push(await this.skipIdleTick(agent));
+                    summary.skipped += 1;
+                    continue;
+                }
+
                 // Run orchestration — the concurrency valve applies to the
                 // heartbeat cron too. Checked BEFORE the CAS claim so a
                 // refusal costs nothing to undo: the Agent keeps its
