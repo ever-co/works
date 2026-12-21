@@ -3137,7 +3137,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> a été archivé",
+                "agentDeleted": "<b>{actor}</b> a été supprimé",
                 "missionNothingToFile": "<b>{actor}</b> n’a rien trouvé de nouveau à créer aujourd’hui sur les App Works ou Repository Works d’une Mission",
+                "taskBlockerAdded": "<b>{actor}</b> a ajouté un blocage à une tâche",
+                "taskBlockerRemoved": "<b>{actor}</b> a retiré un blocage d'une tâche",
                 "appSpecNewerAccepted": "<b>{actor}</b> a accepté {hasVersion, select, yes {un fichier App spec en version {version}} other {un fichier App spec plus récent}} tel qu’il est lu{hasWork, select, yes { pour « {work} »} other {}}"
             }
         },

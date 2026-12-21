@@ -3063,7 +3063,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> · архівовано",
+                "agentDeleted": "<b>{actor}</b> · видалено",
                 "missionNothingToFile": "<b>{actor}</b> сьогодні не знайшов нічого нового для створення в App Works або Repository Works місії",
+                "taskBlockerAdded": "<b>{actor}</b> · додано блокування завдання",
+                "taskBlockerRemoved": "<b>{actor}</b> · знято блокування завдання",
                 "appSpecNewerAccepted": "<b>{actor}</b> прийняв {hasVersion, select, yes {файл App spec версії {version}} other {новіший файл App spec}} у тому вигляді, у якому він читається{hasWork, select, yes { для «{work}»} other {}}"
             }
         },

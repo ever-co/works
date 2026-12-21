@@ -3063,7 +3063,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> 보관됨",
+                "agentDeleted": "<b>{actor}</b> 삭제됨",
                 "missionNothingToFile": "<b>{actor}</b>이(가) 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못했습니다",
+                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가됨",
+                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거됨",
                 "appSpecNewerAccepted": "<b>{actor}</b>이(가) {hasVersion, select, yes {버전 {version} App spec 파일} other {더 새로운 App spec 파일}}을 읽힌 그대로 승인했습니다{hasWork, select, yes { (“{work}”)} other {}}"
             }
         },

@@ -3063,7 +3063,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> đã được lưu trữ",
+                "agentDeleted": "<b>{actor}</b> đã bị xóa",
                 "missionNothingToFile": "<b>{actor}</b> hôm nay không tìm thấy gì mới để ghi vào App Works hoặc Repository Works của một Nhiệm vụ",
+                "taskBlockerAdded": "<b>{actor}</b> đã thêm chặn cho một nhiệm vụ",
+                "taskBlockerRemoved": "<b>{actor}</b> đã gỡ chặn khỏi một nhiệm vụ",
                 "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp App spec phiên bản {version}} other {một tệp App spec mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
             }
         },

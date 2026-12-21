@@ -3063,7 +3063,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> został zarchiwizowany",
+                "agentDeleted": "<b>{actor}</b> został usunięty",
                 "missionNothingToFile": "<b>{actor}</b> nie znalazł dziś niczego nowego do zapisania w App Works lub Repository Works misji",
+                "taskBlockerAdded": "<b>{actor}</b> · dodano blokadę zadania",
+                "taskBlockerRemoved": "<b>{actor}</b> · usunięto blokadę zadania",
                 "appSpecNewerAccepted": "<b>{actor}</b> zaakceptował {hasVersion, select, yes {plik App spec w wersji {version}} other {nowszy plik App spec}} w postaci, w jakiej jest odczytywany{hasWork, select, yes { dla „{work}”} other {}}"
             }
         },

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, render } from '@testing-library/react';
-import { NextIntlClientProvider, type AbstractIntlMessages } from 'next-intl';
+import { createTranslator, NextIntlClientProvider, type AbstractIntlMessages } from 'next-intl';
 import { afterEach, describe, expect, it } from 'vitest';
 import { localeMessages, localeNames, readLocaleBundle } from '@/lib/__tests__/locale-messages';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
@@ -20,6 +20,19 @@ const ACTION_TYPES_SOURCE = 'packages/agent/src/entities/activity-log.types.ts';
 const NARRATION_SOURCE = 'packages/agent/src/activity-log/feed-narration.ts';
 const MISSING = '<missing message>';
 
+const LIFECYCLE_NARRATION_KEYS = [
+    'agentArchived',
+    'agentDeleted',
+    'taskBlockerAdded',
+    'taskBlockerRemoved',
+] as const;
+const NARRATION_VALUES = {
+    actor: 'Example agent',
+    b: (chunks: string) => `<b>${chunks}</b>`,
+};
+
+type Messages = ReturnType<typeof localeMessages>;
+
 /** Types whose label is the same word in English and in these locales. */
 const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
     app_fork: ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt'],
@@ -28,6 +41,13 @@ const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
     export: ['de', 'fr'],
     user_login: ['pt'],
 };
+
+/** A locale's own file, typed like the English one it mirrors. */
+function ownBundle(locale: string): Messages {
+    return JSON.parse(
+        readFileSync(resolve(process.cwd(), 'messages', `${locale}.json`), 'utf8'),
+    ) as Messages;
+}
 
 function readSource(path: string): string {
     return readFileSync(resolve(REPO_ROOT, path), 'utf8');
@@ -149,5 +169,36 @@ describe('ActivityTypeBadge: every type the API writes', () => {
         }
 
         expect(missing).toEqual([]);
+    });
+
+    it('translates the Live Feed lines for archived and deleted agents and task blockers', () => {
+        const english = ownBundle('en');
+        const problems: string[] = [];
+
+        for (const locale of localeNames()) {
+            const messages = ownBundle(locale);
+            const narrate = createTranslator({
+                locale,
+                messages,
+                namespace: 'dashboard.feed.narration',
+                onError: () => undefined,
+                getMessageFallback: () => MISSING,
+            });
+            for (const key of LIFECYCLE_NARRATION_KEYS) {
+                const line = narrate.markup(key, NARRATION_VALUES);
+                if (!line.includes('<b>Example agent</b>')) {
+                    problems.push(`${locale}: ${key} renders "${line}"`);
+                    continue;
+                }
+                const englishLine = english.dashboard.feed.narration[key];
+                const sameAsEnglish =
+                    locale !== 'en' && messages.dashboard.feed.narration[key] === englishLine;
+                if (sameAsEnglish) {
+                    problems.push(`${locale}: ${key} is the English text`);
+                }
+            }
+        }
+
+        expect(problems).toEqual([]);
     });
 });

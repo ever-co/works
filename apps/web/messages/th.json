@@ -3063,7 +3063,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> ถูกเก็บถาวรแล้ว",
+                "agentDeleted": "<b>{actor}</b> ถูกลบแล้ว",
                 "missionNothingToFile": "<b>{actor}</b> ไม่พบสิ่งใหม่ที่จะบันทึกลงใน App Works หรือ Repository Works ของภารกิจในวันนี้",
+                "taskBlockerAdded": "<b>{actor}</b> เพิ่มตัวบล็อกให้งาน",
+                "taskBlockerRemoved": "<b>{actor}</b> นำตัวบล็อกออกจากงาน",
                 "appSpecNewerAccepted": "<b>{actor}</b> ยอมรับ{hasVersion, select, yes {ไฟล์ App spec เวอร์ชัน {version}} other {ไฟล์ App spec ที่ใหม่กว่า}}ตามที่อ่านได้{hasWork, select, yes { สำหรับ “{work}”} other {}}"
             }
         },

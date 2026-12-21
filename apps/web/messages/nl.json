@@ -3063,7 +3063,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> is gearchiveerd",
+                "agentDeleted": "<b>{actor}</b> is verwijderd",
                 "missionNothingToFile": "<b>{actor}</b> vond vandaag niets nieuws om aan te maken op de App Works of Repository Works van een Missie",
+                "taskBlockerAdded": "<b>{actor}</b> heeft een blokkade aan een taak toegevoegd",
+                "taskBlockerRemoved": "<b>{actor}</b> heeft een blokkade van een taak verwijderd",
                 "appSpecNewerAccepted": "<b>{actor}</b> heeft {hasVersion, select, yes {een App spec-bestand van versie {version}} other {een nieuwer App spec-bestand}} geaccepteerd zoals het wordt gelezen{hasWork, select, yes { voor “{work}”} other {}}"
             }
         },

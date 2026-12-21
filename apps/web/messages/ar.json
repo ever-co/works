@@ -3137,7 +3137,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "تمت أرشفة <b>{actor}</b>",
+                "agentDeleted": "تم حذف <b>{actor}</b>",
                 "missionNothingToFile": "<b>{actor}</b> لم يجد اليوم شيئًا جديدًا لتسجيله على أعمال التطبيقات أو المستودعات الخاصة بمهمة",
+                "taskBlockerAdded": "<b>{actor}</b> · تمت إضافة عائق إلى مهمة",
+                "taskBlockerRemoved": "<b>{actor}</b> · تمت إزالة عائق من مهمة",
                 "appSpecNewerAccepted": "<b>{actor}</b> قبِل {hasVersion, select, yes {ملف App spec بالإصدار {version}} other {ملف App spec أحدث}} كما تُقرأ{hasWork, select, yes { لـ “{work}”} other {}}"
             }
         },

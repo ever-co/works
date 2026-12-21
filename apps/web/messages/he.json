@@ -3137,7 +3137,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> הועבר לארכיון",
+                "agentDeleted": "<b>{actor}</b> נמחק",
                 "missionNothingToFile": "<b>{actor}</b> לא מצא היום שום דבר חדש לתייק ב-App Works או ב-Repository Works של משימה",
+                "taskBlockerAdded": "<b>{actor}</b> · נוספה חסימה למשימה",
+                "taskBlockerRemoved": "<b>{actor}</b> · הוסרה חסימה ממשימה",
                 "appSpecNewerAccepted": "<b>{actor}</b> אישר {hasVersion, select, yes {קובץ App spec בגרסה {version}} other {קובץ App spec חדש יותר}} כפי שהוא נקרא{hasWork, select, yes { עבור “{work}”} other {}}"
             }
         },
