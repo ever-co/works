@@ -96,7 +96,10 @@ describe('detectInformationalServices: ai_provider', () => {
         for (const name of declared) {
             const before = process.env[name];
             process.env[name] = 'sk-example';
-            expect({ name, configured: aiProvider()?.configured }).toEqual({ name, configured: true });
+            expect({ name, configured: aiProvider()?.configured }).toEqual({
+                name,
+                configured: true,
+            });
             if (before === undefined) delete process.env[name];
             else process.env[name] = before;
         }

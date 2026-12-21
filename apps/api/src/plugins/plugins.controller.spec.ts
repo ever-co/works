@@ -748,48 +748,56 @@ describe('PluginsController', () => {
             else process.env.FEATURE_DYNAMIC_PLUGINS = previous;
         });
 
-        it.each([undefined, 'true', ''])('serves every route when the flag is %p', async (value) => {
-            if (value === undefined) delete process.env.FEATURE_DYNAMIC_PLUGINS;
-            else process.env.FEATURE_DYNAMIC_PLUGINS = value;
+        it.each([undefined, 'true', ''])(
+            'serves every route when the flag is %p',
+            async (value) => {
+                if (value === undefined) delete process.env.FEATURE_DYNAMIC_PLUGINS;
+                else process.env.FEATURE_DYNAMIC_PLUGINS = value;
 
-            await expect(controller.getCatalog()).resolves.toMatchObject({
-                entries: [{ pluginId: 'notion-extractor' }],
-                degraded: false,
-            });
-            await expect(controller.getInstallStatus('notion-extractor')).resolves.toEqual({
-                installState: 'installed',
-            });
-            await expect(controller.installPlugin('notion-extractor', {} as any)).resolves.toEqual({
-                pluginId: 'notion-extractor',
-                install: { installState: 'installed' },
-            });
-            await expect(controller.uninstallPlugin('notion-extractor')).resolves.toEqual({
-                installState: 'installed',
-            });
-        });
+                await expect(controller.getCatalog()).resolves.toMatchObject({
+                    entries: [{ pluginId: 'notion-extractor' }],
+                    degraded: false,
+                });
+                await expect(controller.getInstallStatus('notion-extractor')).resolves.toEqual({
+                    installState: 'installed',
+                });
+                await expect(
+                    controller.installPlugin('notion-extractor', {} as any),
+                ).resolves.toEqual({
+                    pluginId: 'notion-extractor',
+                    install: { installState: 'installed' },
+                });
+                await expect(controller.uninstallPlugin('notion-extractor')).resolves.toEqual({
+                    installState: 'installed',
+                });
+            },
+        );
 
-        it.each(['false', 'FALSE'])('turns the catalog and install routes off for %p', async (value) => {
-            process.env.FEATURE_DYNAMIC_PLUGINS = value;
+        it.each(['false', 'FALSE'])(
+            'turns the catalog and install routes off for %p',
+            async (value) => {
+                process.env.FEATURE_DYNAMIC_PLUGINS = value;
 
-            await expect(controller.getCatalog()).resolves.toMatchObject({
-                entries: [],
-                degraded: true,
-                degradedReason: expect.stringContaining('FEATURE_DYNAMIC_PLUGINS'),
-            });
-            await expect(controller.getInstallStatus('notion-extractor')).rejects.toBeInstanceOf(
-                NotFoundException,
-            );
-            await expect(
-                controller.installPlugin('notion-extractor', {} as any),
-            ).rejects.toBeInstanceOf(NotFoundException);
-            await expect(controller.uninstallPlugin('notion-extractor')).rejects.toBeInstanceOf(
-                NotFoundException,
-            );
-            expect(catalogService.listCatalog).not.toHaveBeenCalled();
-            expect(catalogService.getInstallState).not.toHaveBeenCalled();
-            expect(installer.install).not.toHaveBeenCalled();
-            expect(installer.uninstall).not.toHaveBeenCalled();
-        });
+                await expect(controller.getCatalog()).resolves.toMatchObject({
+                    entries: [],
+                    degraded: true,
+                    degradedReason: expect.stringContaining('FEATURE_DYNAMIC_PLUGINS'),
+                });
+                await expect(
+                    controller.getInstallStatus('notion-extractor'),
+                ).rejects.toBeInstanceOf(NotFoundException);
+                await expect(
+                    controller.installPlugin('notion-extractor', {} as any),
+                ).rejects.toBeInstanceOf(NotFoundException);
+                await expect(controller.uninstallPlugin('notion-extractor')).rejects.toBeInstanceOf(
+                    NotFoundException,
+                );
+                expect(catalogService.listCatalog).not.toHaveBeenCalled();
+                expect(catalogService.getInstallState).not.toHaveBeenCalled();
+                expect(installer.install).not.toHaveBeenCalled();
+                expect(installer.uninstall).not.toHaveBeenCalled();
+            },
+        );
 
         it('leaves the plugin list and enable routes alone when it is off', async () => {
             process.env.FEATURE_DYNAMIC_PLUGINS = 'false';
