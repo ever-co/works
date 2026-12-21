@@ -77,6 +77,7 @@ const LEFTOVERS: Record<string, RegExp[]> = {
         /(?<!\p{L})elke werk(?![\p{L}-])/iu,
         /(?<!(?:het|dit|dat|je|jouw|uw|mijn|ons|onze|hun|zijn|haar) )(?<!\p{L})nieuwe werk(?![\p{L}-])/iu,
     ],
+    tr: [/(?<!\p{L})[İi]şizi(?!\p{L})/u, /(?<!\p{L})[İi]ş[ıu]n[ıu]z/u],
 };
 
 type Entry = [key: string, text: string];
