@@ -4,6 +4,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
+import { NextIntlClientProvider } from 'next-intl';
+import { uploadFile } from '@/lib/api/uploads';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { PromptComposer, buildAttachmentRefs, type ComposerAttachment } from './PromptComposer';
 
 vi.mock('@/lib/api/uploads', () => ({
@@ -40,12 +43,13 @@ function folderFile(relativePath: string) {
     return file;
 }
 
-/** Controlled wrapper — the composer is a controlled input. */
-function Harness(props: { readonly initial?: string } = {}) {
+/** Controlled wrapper — the composer is a controlled input, rendered in a page's language. */
+function Harness(props: { readonly initial?: string; readonly locale?: string } = {}) {
     const [value, setValue] = useState(props.initial ?? '');
     const [attachments, setAttachments] = useState<ReadonlyArray<ComposerAttachment>>([]);
+    const locale = props.locale ?? 'en';
     return (
-        <>
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
             <PromptComposer
                 value={value}
                 onChange={setValue}
@@ -56,7 +60,7 @@ function Harness(props: { readonly initial?: string } = {}) {
                 onAttachmentsChange={setAttachments}
             />
             <output data-testid="ref-count">{buildAttachmentRefs(attachments).length}</output>
-        </>
+        </NextIntlClientProvider>
     );
 }
 
@@ -69,6 +73,49 @@ beforeEach(() => {
 afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+});
+
+function uploadAnnouncement(): string {
+    return document.querySelector('[aria-live="polite"]')?.textContent ?? '';
+}
+
+function pickWithPendingUpload(locale: string) {
+    vi.mocked(uploadFile).mockImplementationOnce(() => new Promise(() => undefined));
+    render(<Harness locale={locale} />);
+    fireEvent.change(screen.getByTestId(`${TEST_ID}-file-input`), {
+        target: { files: [pdfFile()] },
+    });
+}
+
+describe('PromptComposer upload announcements', () => {
+    it('announces an upload and its progress in the page language', async () => {
+        pickWithPendingUpload('de');
+
+        await waitFor(() => {
+            expect(uploadAnnouncement()).toBe('1 Datei wird hochgeladen');
+        });
+        expect(screen.getByLabelText('Wird hochgeladen: 0 Prozent')).toBeInTheDocument();
+    });
+
+    it('announces an attached file in the page language once the upload ends', async () => {
+        render(<Harness locale="de" />);
+        fireEvent.change(screen.getByTestId(`${TEST_ID}-file-input`), {
+            target: { files: [pdfFile()] },
+        });
+
+        await waitFor(() => {
+            expect(uploadAnnouncement()).toBe('1 Datei angehängt');
+        });
+    });
+
+    it('keeps the English announcements as they read before', async () => {
+        pickWithPendingUpload('en');
+
+        await waitFor(() => {
+            expect(uploadAnnouncement()).toBe('Uploading 1 file');
+        });
+        expect(screen.getByLabelText('Uploading 0 percent')).toBeInTheDocument();
+    });
 });
 
 describe('PromptComposer attachments', () => {

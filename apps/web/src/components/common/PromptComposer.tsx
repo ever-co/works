@@ -24,6 +24,7 @@ import {
     type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { AttachmentStrip } from './composer/AttachmentStrip';
@@ -431,6 +432,7 @@ export function PromptComposer({
     attachmentsEnabled = true,
     onAttachmentsChange,
 }: PromptComposerProps) {
+    const tComposer = useTranslations('common.promptComposer');
     const [focused, setFocused] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -710,12 +712,11 @@ export function PromptComposer({
         const files = attachments.filter((a) => a.kind !== 'github-repo');
         const uploading = files.filter((a) => a.uploading).length;
         const failed = files.filter((a) => a.error).length;
-        if (uploading > 0) return `Uploading ${uploading} file${uploading === 1 ? '' : 's'}`;
-        if (failed > 0) return `${failed} upload${failed === 1 ? '' : 's'} failed`;
-        if (files.length > 0)
-            return `${files.length} file${files.length === 1 ? '' : 's'} attached`;
+        if (uploading > 0) return tComposer('status.uploading', { count: uploading });
+        if (failed > 0) return tComposer('status.failed', { count: failed });
+        if (files.length > 0) return tComposer('status.attached', { count: files.length });
         return '';
-    }, [attachments]);
+    }, [attachments, tComposer]);
 
     // NOTE (skills / invocation slugs): this composer deliberately has NO
     // `/slug` autocomplete. Its text never becomes an agent chat message —

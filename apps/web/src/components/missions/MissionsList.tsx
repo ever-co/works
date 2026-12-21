@@ -94,14 +94,14 @@ export function MissionsList({
             (a) => (a.kind === 'file' || a.kind === 'folder-file') && a.uploading,
         );
         if (uploadsInProgress) {
-            toast.error('Wait for attachments to finish uploading before starting the chat.');
+            toast.error(t('quickAdd.uploading'));
             return;
         }
         const failedUploads = attachments.some(
             (a) => (a.kind === 'file' || a.kind === 'folder-file') && a.error,
         );
         if (failedUploads) {
-            toast.error('Remove failed attachments before starting the chat.');
+            toast.error(t('quickAdd.uploadFailed'));
             return;
         }
         // The quick-add composer no longer creates a Mission inline.
@@ -153,7 +153,7 @@ export function MissionsList({
                     submitting={submitting}
                     placeholderExamples={MISSION_PLACEHOLDERS}
                     ariaLabel={t('quickAdd.label')}
-                    submitTitle="Start in chat"
+                    submitTitle={t('quickAdd.startInChat')}
                     testId="missions-quick-add"
                     onAttachmentsChange={setAttachments}
                 />
