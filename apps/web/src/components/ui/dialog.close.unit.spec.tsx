@@ -24,7 +24,7 @@ function renderClose(locale: string) {
 }
 
 describe('DialogClose', () => {
-    afterEach(() => cleanup());
+    afterEach(cleanup);
 
     it('sits at the end of the line so a right-to-left title starts clear of it', () => {
         renderClose('ar');
