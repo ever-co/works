@@ -34,6 +34,7 @@ import type {
 	AuthenticateRequest,
 	ConnectionStatusView,
 	DesktopConsentsView,
+	DesktopExecutionPolicyOutcome,
 	EnrollRequest,
 	EnrollOutcome,
 	NodeIdentityView,
@@ -61,6 +62,12 @@ import {
 	runtimeConsentOptions,
 	saveDesktopConsents
 } from './consents';
+import {
+	changeExecutionPolicy,
+	registerExecutionPolicyIpc,
+	toExecutionPolicyView,
+	type ExecutionPolicyStore
+} from './execution-policy';
 import {
 	NODE_API_HOST_FILE,
 	desktopEnvFilePaths,
@@ -372,6 +379,29 @@ function bootstrap(): void {
 		return consents;
 	};
 
+	const executionPolicyStore: ExecutionPolicyStore = {
+		load: () => loadConfig(fs, configPath),
+		save: (next) => saveConfig(fs, configPath, next, { platform: process.platform }),
+		logger
+	};
+
+	/**
+	 * Control 18 — save a change from the status window. The runtime reads the policy when it
+	 * starts, so a running connection restarts to apply it (the command line asks for a restart).
+	 */
+	const setExecutionPolicy = async (request: unknown): Promise<DesktopExecutionPolicyOutcome> => {
+		const result = await changeExecutionPolicy(executionPolicyStore, request);
+		if (!result.saved) {
+			return result.outcome;
+		}
+		config = result.saved;
+		if (runtime) {
+			await disconnect();
+			connect();
+		}
+		return result.outcome;
+	};
+
 	const enroll = async (request: EnrollRequest): Promise<EnrollOutcome> => {
 		// The renderer is not a trust boundary: re-validate here.
 		const hosts = currentApiHosts();
@@ -489,6 +519,10 @@ function bootstrap(): void {
 	ipcMain.handle(IpcChannels.unenroll, () => unenroll());
 	ipcMain.handle(IpcChannels.getConsents, (): DesktopConsentsView => ({ ...consents }));
 	ipcMain.handle(IpcChannels.setConsents, (_event, next: DesktopConsentsView) => setConsents(next));
+	registerExecutionPolicyIpc(ipcMain, {
+		get: () => toExecutionPolicyView(config),
+		set: (request) => setExecutionPolicy(request)
+	});
 
 	// -----------------------------------------------------------------------
 	// Window & tray
