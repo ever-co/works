@@ -24,7 +24,14 @@ describe('normalizeRequestedWorkKind', () => {
     });
 
     it('answers exactly what normalizeCreateWorkKind answers for every catalog kind', () => {
-        for (const kind of [...USER_SELECTABLE_WORK_KINDS, 'default', 'landing', ' Blog ', '', undefined]) {
+        for (const kind of [
+            ...USER_SELECTABLE_WORK_KINDS,
+            'default',
+            'landing',
+            ' Blog ',
+            '',
+            undefined,
+        ]) {
             expect(normalizeRequestedWorkKind(kind)).toBe(normalizeCreateWorkKind(kind));
         }
     });
