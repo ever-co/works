@@ -23,8 +23,11 @@ import { matchesCron, parseCron } from '../missions/cron-matcher';
  * a sane Agent cadence would express.
  *
  * Returns `null` if no match is found in the lookahead window, OR
- * if the cron expression fails to parse — callers must handle null
- * (the dispatcher pauses the Agent + emits an error log row).
+ * if the cron expression fails to parse — callers must handle null:
+ * for a scheduled cadence (see `isScheduledCadence`) the Agent has
+ * nothing left to run on, and
+ * `AgentScheduleDispatcherService.pauseForUnschedulableCadence` pauses
+ * it with a stated reason, an activity row and an error log line.
  */
 export function computeNextHeartbeat(
     cadence: string | null,
