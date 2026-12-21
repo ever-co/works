@@ -1180,6 +1180,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "Şimdi çalıştır",
+                    "runStarted": "Çalıştırma başladı. Aktivite sekmesinden takip edin.",
+                    "runAlreadyStarting": "Bu ajanın bir çalıştırması zaten başlıyor.",
+                    "runBusy": "Şu anda çok fazla çalıştırma sürüyor. Biraz sonra tekrar deneyin.",
+                    "runFailed": "Çalıştırma başlatılamadı. Tekrar deneyin.",
+                    "runReasonPaused": "Şimdi çalıştırmak için ajanı sürdürün.",
+                    "runReasonDraft": "Şimdi çalıştırmak için ajanı etkinleştirin.",
+                    "runReasonRunning": "Bir çalıştırma sürüyor. Aktivite sekmesinden takip edin.",
+                    "runReasonArchived": "Şimdi çalıştırmak için ajanı arşivden geri yükleyin.",
                     "pause": "Duraklat",
                     "resume": "Sürdür",
                     "activate": "Etkinleştir",
@@ -2494,6 +2503,14 @@
                 "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
                 "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
                 "startInChat": "Sohbette başlat",
+                "examples": {
+                    "aiCodingAgents": "örn. “Bu yıl çıkan en iyi yapay zekâ kodlama ajanlarının seçilmiş listesi”",
+                    "fintechLanding": "örn. “Fintek girişimim için hero bölümü, fiyatlandırma ve CTA içeren bir açılış sayfası”",
+                    "reactState": "örn. “Awesome listesi: kıyaslamalarıyla birlikte en iyi React durum yönetimi kütüphaneleri”",
+                    "mcpDirectory": "örn. “MCP sunucuları dizini: yetenekler, dil, kurulum komutu, kaynak deposu”",
+                    "sdkKnowledgeBase": "örn. “Açık kaynak SDK’mız için arama ve sürümleme içeren bir bilgi bankası”",
+                    "indieGameBlog": "örn. “Bağımsız oyun geliştirme üzerine, postmortem ve araç kategorileri olan bir blog”"
+                },
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -3345,6 +3362,15 @@
                 "exportDescription": "İşler, eklenti ayarları ve profil bilgilerini içeren hesap verilerinizi JSON dosyası olarak indirin.",
                 "includeSecrets": "Gizli ayarları dahil et (API anahtarları, token'lar) — maskelenmiş değerler olarak dışa aktarılır",
                 "secretsWarning": "Gizli ayarlar maskelenmiş değerler olarak dışa aktarılacaktır. İçe aktarmadan önce bunları gerçek kimlik bilgilerinizle manuel olarak değiştirmeniz gerekecek.",
+                "sections": {
+                    "alsoExport": "Bunları da dışa aktar",
+                    "alsoSync": "Bunları da eşitle",
+                    "agents": "Ajanlar",
+                    "skills": "Yetenekler ve bağlantıları",
+                    "tasks": "Görevler",
+                    "taskChat": "Görev sohbet dizileri",
+                    "taskChatNote": "Sohbet dizileri boyutu çok büyütebilir. Yalnızca gerektiğinde açın."
+                },
                 "exportButton": "Veriyi Dışa Aktar",
                 "exporting": "Dışa aktarılıyor...",
                 "exportSuccess": "Veri başarıyla dışa aktarıldı",
@@ -3625,6 +3651,9 @@
                     "revokeSuccess": "API anahtarı başarıyla iptal edildi",
                     "revokeError": "API anahtarı iptal edilemedi",
                     "copyError": "Panoya kopyalanamadı"
+                },
+                "integration": {
+                    "ownerOnly": "Entegrasyon anahtarlarını yalnızca çalışma alanı sahibi veya bir kuruluş yöneticisi oluşturabilir. Yönetici, kendi oluşturduğu anahtarları yönetir."
                 }
             },
             "billing": {
@@ -5504,6 +5533,10 @@
                     "extendedAnalysisLabel": "Genişletilmiş Analiz",
                     "extendedAnalysisDescription": "Her karşılaştırmanın yanında derinlemesine analiz oluşturun"
                 },
+                "schedule": {
+                    "label": "Zamanlamaya göre oluştur",
+                    "description": "Bir sonraki karşılaştırmayı, Comparison Generator eklentisinde ayarlanan sıklıkta kendiliğinden yazar. Her 6 saatte bir denetlenir."
+                },
                 "manualForm": {
                     "title": "İki Öğeyi Karşılaştır",
                     "itemA": "Öğe A",
@@ -5545,6 +5578,9 @@
                     "noRemaining": "Oluşturulacak kalan çift yok",
                     "consecutiveErrors": "3 ardışık hata sonrası durduruldu",
                     "deleted": "Karşılaştırma silindi",
+                    "scheduleOn": "Zamanlanmış karşılaştırmalar açıldı",
+                    "scheduleOff": "Zamanlanmış karşılaştırmalar kapatıldı",
+                    "scheduleFailed": "Zamanlama kaydedilemedi. Tekrar deneyin.",
                     "aiConfigSaved": "YZ modeli ayarları kaydedildi",
                     "aiConfigFailed": "YZ yapılandırması kaydedilemedi"
                 },
@@ -8804,12 +8840,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "{work} üzerinde bir değişiklik başlatılsın mı?",
+                "titleUnnamed": "Bu değişiklik başlatılsın mı?",
+                "body": "{agent} bunun üzerinde çalışacak. Bir ajan çalıştırması başlayacak; çalıştırmalar çalışma alanınıza faturalandırılır.",
+                "bodyNoAgent": "Bir ajan bunun üzerinde çalışacak. Bir ajan çalıştırması başlayacak; çalıştırmalar çalışma alanınıza faturalandırılır.",
+                "start": "Başlat",
+                "cancel": "İptal"
             }
         },
         "newPage": {
@@ -10151,11 +10187,11 @@
                 "unableToSend": "Mesaj gönderilemedi"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "Dosya ekle",
+                "remove": "Eki kaldır",
                 "preview": "{name} ön izlemesi",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "Dosya 25 MB sınırından büyük",
+                "failed": "Yükleme başarısız"
             },
             "dictation": {
                 "provider": "Ses sağlayıcısı",
@@ -10208,23 +10244,39 @@
                 "openAttachment": "{name} öğesini aç"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "Başlatılıyor…",
+                "cancelled": "İptal edildi",
+                "started": "{slug}, {work} üzerinde başlatıldı.",
+                "startedUnnamed": "{slug} başlatıldı.",
+                "awaitingOwner": "App Work'ün sahibine iletildi; ne zaman başlayacağına o karar verir.",
+                "refused": "Değişiklik başlatılamadı.",
+                "openTask": "Görevi aç",
+                "stepRun": "Çalıştırma",
+                "stepPullRequest": "Pull Request",
+                "stepBuild": "Derleme",
+                "stepDeployment": "Dağıtım",
+                "stepLive": "Yayında",
+                "stateDone": "{step}: tamamlandı",
+                "stateActive": "{step}: sürüyor",
+                "stateFailed": "{step}: başarısız",
+                "statePending": "{step}: başlamadı",
+                "pollingStopped": "Güncellemeler artık denetlenmiyor. Durumunu görmek için görevi açın."
+            },
+            "sendFailure": {
+                "rateLimited": "Gönderilmedi: hız sınırının izin verdiğinden daha hızlı gönderiyorsunuz. Hiçbir şey kaybolmadı.",
+                "providerUnavailable": "Gönderilmedi: model sağlayıcısı şu anda kullanılamıyor.",
+                "offline": "Gönderilmedi: çevrimdışısınız.",
+                "network": "Gönderilmedi: mesaj ulaşmadan bağlantı koptu.",
+                "secretDetected": "Gönderilmedi: bu mesaj bir kimlik bilgisi içeriyor gibi görünüyor. Bunun yerine bağlantının ayarlarında saklayın.",
+                "tooLong": "Gönderilmedi: bu mesaj çok uzun ({size} / {max}).",
+                "capacityLimited": "Gönderilmedi: şu anda çok fazla ajan çalıştırması sürüyor. Biri bittiğinde yeniden deneyin.",
+                "forbidden": "Gönderilmedi: bu sohbete artık erişiminiz yok.",
+                "attachInstead": "Dosya olarak ekle",
+                "retry": "Yeniden dene",
+                "discard": "Vazgeç",
+                "sending": "Gönderiliyor…",
+                "budgetRefused": "{agent} yanıt vermedi: ajanın bu dönemki harcama limitine ulaşıldı.",
+                "openCaps": "Limitleri aç"
             },
             "panel": {
                 "back": "Geri",
@@ -11801,7 +11853,59 @@
                 "invalidUrl": "https://github.com/owner/repo gibi bir URL girin",
                 "cancel": "İptal",
                 "add": "Ekle"
+            },
+            "dictation": {
+                "start": "Dikteyi başlat",
+                "title": "İsteminizi dikte edin",
+                "listening": "Dinleniyor…",
+                "discard": "Dikteyi at",
+                "stopAndKeep": "Dikteyi durdur ve metni koru"
+            },
+            "attachment": {
+                "list": "Ekler",
+                "preview": "{name} önizlemesi",
+                "download": "İndir",
+                "downloadName": "{name} dosyasını indir",
+                "retry": "Yüklemeyi yeniden dene",
+                "retryName": "{name} yüklemesini yeniden dene",
+                "remove": "{name} öğesini kaldır",
+                "githubRepo": "GitHub deposu"
+            },
+            "folder": {
+                "files": "{name} içindeki dosyalar",
+                "expand": "{name} klasörünü genişlet",
+                "collapse": "{name} klasörünü daralt",
+                "expandTitle": "{name}: genişletmek için tıklayın",
+                "collapseTitle": "{name}: daraltmak için tıklayın",
+                "remove": "{name} klasörünü kaldır",
+                "failed": "Başarısız: {failed} / {count}",
+                "uploading": "%{progress} · {count, plural, other {# dosya}}",
+                "ready": "{count, plural, other {# dosya}} · {size}"
+            },
+            "preview": {
+                "dialog": "Ek önizlemesi: {name}",
+                "position": "{index} / {count}",
+                "close": "Ek önizlemesini kapat",
+                "closeTitle": "Kapat (Esc)",
+                "previous": "Önceki ek",
+                "next": "Sonraki ek",
+                "reading": "Dosya okunuyor…",
+                "truncated": "Bu dosyanın ilk {size} kısmı gösteriliyor.",
+                "unreadable": "Bu dosya okunamadı."
             }
+        },
+        "uploadErrors": {
+            "aborted": "Yükleme iptal edildi",
+            "invalidScope": "Geçersiz çalışma alanı kapsamı",
+            "network": "Yükleme sırasında ağ hatası",
+            "timeout": "Yükleme zaman aşımına uğradı",
+            "malformed": "Yükleme başarılı oldu ancak yanıt bozuk",
+            "invalidResponse": "Yükleme yanıtı geçerli bir JSON değildi",
+            "rejected": "Yükleme başarısız oldu ({status})",
+            "tooLarge": "Bu dosya yükleme sınırını aşıyor.",
+            "typeNotAllowed": "Bu dosya türü yüklenemez.",
+            "typeMismatch": "Bu dosyanın içeriği türüyle eşleşmiyor.",
+            "empty": "Bu dosya boş."
         },
         "recordEdit": {
             "titleLabel": "Title",

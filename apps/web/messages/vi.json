@@ -1180,6 +1180,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "Chạy ngay",
+                    "runStarted": "Đã bắt đầu chạy. Theo dõi trong tab Hoạt động.",
+                    "runAlreadyStarting": "Một lần chạy của agent này đang bắt đầu.",
+                    "runBusy": "Hiện có quá nhiều lần chạy đang diễn ra. Hãy thử lại sau giây lát.",
+                    "runFailed": "Không thể bắt đầu lần chạy. Hãy thử lại.",
+                    "runReasonPaused": "Tiếp tục agent để chạy ngay.",
+                    "runReasonDraft": "Kích hoạt agent để chạy ngay.",
+                    "runReasonRunning": "Đang có một lần chạy. Theo dõi trong tab Hoạt động.",
+                    "runReasonArchived": "Khôi phục agent từ kho lưu trữ để chạy ngay.",
                     "pause": "Tạm dừng",
                     "resume": "Tiếp tục",
                     "activate": "Kích hoạt",
@@ -2494,6 +2503,14 @@
                 "uploading": "Hãy chờ tệp đính kèm tải lên xong trước khi bắt đầu trò chuyện.",
                 "uploadFailed": "Hãy xóa các tệp đính kèm tải lên thất bại trước khi bắt đầu trò chuyện.",
                 "startInChat": "Bắt đầu trong trò chuyện",
+                "examples": {
+                    "aiCodingAgents": "vd. “Danh sách tuyển chọn những agent lập trình AI tốt nhất ra mắt năm nay”",
+                    "fintechLanding": "vd. “Trang đích cho startup fintech của tôi với phần hero, bảng giá và CTA”",
+                    "reactState": "vd. “Danh sách awesome: các thư viện quản lý state tốt nhất cho React kèm benchmark”",
+                    "mcpDirectory": "vd. “Danh bạ máy chủ MCP: tính năng, ngôn ngữ, lệnh cài đặt, kho mã nguồn”",
+                    "sdkKnowledgeBase": "vd. “Cơ sở tri thức cho SDK mã nguồn mở của chúng tôi, có tìm kiếm và quản lý phiên bản”",
+                    "indieGameBlog": "vd. “Blog về phát triển game indie với các chuyên mục về postmortem và công cụ”"
+                },
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -3345,6 +3362,15 @@
                 "exportDescription": "Tải xuống dữ liệu tài khoản của bạn bao gồm công việc, cài đặt plugin và thông tin hồ sơ dưới dạng tệp JSON.",
                 "includeSecrets": "Bao gồm cài đặt bí mật (khóa API, token) — xuất dưới dạng giá trị bị che",
                 "secretsWarning": "Cài đặt bí mật sẽ được xuất dưới dạng giá trị bị che. Bạn cần thay thế thủ công chúng bằng thông tin xác thực thực trước khi nhập.",
+                "sections": {
+                    "alsoExport": "Xuất thêm",
+                    "alsoSync": "Đồng bộ thêm",
+                    "agents": "Agents",
+                    "skills": "Skills và các ràng buộc",
+                    "tasks": "Tasks",
+                    "taskChat": "Chuỗi trò chuyện của Tasks",
+                    "taskChatNote": "Chuỗi trò chuyện có thể làm dung lượng tăng lên nhiều. Chỉ bật khi bạn thật sự cần."
+                },
                 "exportButton": "Xuất dữ liệu",
                 "exporting": "Đang xuất...",
                 "exportSuccess": "Xuất dữ liệu thành công",
@@ -3625,6 +3651,9 @@
                     "revokeSuccess": "Thu hồi khóa API thành công",
                     "revokeError": "Không thể thu hồi khóa API",
                     "copyError": "Không thể sao chép vào bảng tạm"
+                },
+                "integration": {
+                    "ownerOnly": "Chỉ chủ sở hữu không gian làm việc hoặc quản trị viên của tổ chức mới có thể tạo khóa tích hợp. Quản trị viên quản lý các khóa do mình tạo."
                 }
             },
             "billing": {
@@ -5504,6 +5533,10 @@
                     "extendedAnalysisLabel": "Phân tích mở rộng",
                     "extendedAnalysisDescription": "Tạo phân tích sâu chi tiết kèm theo mỗi so sánh"
                 },
+                "schedule": {
+                    "label": "Tạo theo lịch",
+                    "description": "Tự viết bài so sánh tiếp theo theo tần suất đặt trong plugin Comparison Generator. Kiểm tra mỗi 6 giờ."
+                },
                 "manualForm": {
                     "title": "So sánh hai mục",
                     "itemA": "Mục A",
@@ -5545,6 +5578,9 @@
                     "noRemaining": "Không còn cặp để tạo",
                     "consecutiveErrors": "Dừng sau 3 lỗi liên tiếp",
                     "deleted": "Đã xóa so sánh",
+                    "scheduleOn": "Đã bật so sánh theo lịch",
+                    "scheduleOff": "Đã tắt so sánh theo lịch",
+                    "scheduleFailed": "Không lưu được lịch. Hãy thử lại.",
                     "aiConfigSaved": "Đã lưu cài đặt mô hình AI",
                     "aiConfigFailed": "Không thể lưu cấu hình AI"
                 },
@@ -8804,12 +8840,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "Bắt đầu một thay đổi trên {work}?",
+                "titleUnnamed": "Bắt đầu thay đổi này?",
+                "body": "{agent} sẽ xử lý. Một lượt chạy tác nhân sẽ bắt đầu; các lượt chạy được tính phí vào không gian làm việc của bạn.",
+                "bodyNoAgent": "Một tác nhân sẽ xử lý. Một lượt chạy tác nhân sẽ bắt đầu; các lượt chạy được tính phí vào không gian làm việc của bạn.",
+                "start": "Bắt đầu",
+                "cancel": "Hủy"
             }
         },
         "newPage": {
@@ -10151,11 +10187,11 @@
                 "unableToSend": "Không thể gửi tin nhắn"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "Đính kèm tệp",
+                "remove": "Xóa tệp đính kèm",
                 "preview": "Xem trước {name}",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "Tệp lớn hơn giới hạn 25 MB",
+                "failed": "Tải lên thất bại"
             },
             "dictation": {
                 "provider": "Nhà cung cấp giọng nói",
@@ -10208,23 +10244,39 @@
                 "openAttachment": "Mở {name}"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
+                "starting": "Đang bắt đầu…",
+                "cancelled": "Đã hủy",
+                "started": "Đã bắt đầu {slug} trên {work}.",
+                "startedUnnamed": "Đã bắt đầu {slug}.",
+                "awaitingOwner": "Đã gửi cho chủ sở hữu App Work, người quyết định khi nào bắt đầu.",
+                "refused": "Không thể bắt đầu thay đổi.",
+                "openTask": "Mở Task",
+                "stepRun": "Lượt chạy",
                 "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "stepBuild": "Bản dựng",
+                "stepDeployment": "Triển khai",
+                "stepLive": "Đang hoạt động",
+                "stateDone": "{step}: xong",
+                "stateActive": "{step}: đang chạy",
+                "stateFailed": "{step}: thất bại",
+                "statePending": "{step}: chưa bắt đầu",
+                "pollingStopped": "Đã ngừng kiểm tra cập nhật. Mở Task để xem tiến độ."
+            },
+            "sendFailure": {
+                "rateLimited": "Chưa gửi: bạn đang gửi nhanh hơn giới hạn tốc độ cho phép. Không có gì bị mất.",
+                "providerUnavailable": "Chưa gửi: nhà cung cấp mô hình hiện không khả dụng.",
+                "offline": "Chưa gửi: bạn đang ngoại tuyến.",
+                "network": "Chưa gửi: kết nối bị ngắt trước khi tin nhắn đến nơi.",
+                "secretDetected": "Chưa gửi: tin nhắn này có vẻ chứa thông tin xác thực. Hãy lưu nó trong cài đặt của kết nối.",
+                "tooLong": "Chưa gửi: tin nhắn này quá dài ({size} trên {max}).",
+                "capacityLimited": "Chưa gửi: hiện có quá nhiều lượt chạy tác nhân. Hãy thử lại khi một lượt kết thúc.",
+                "forbidden": "Chưa gửi: bạn không còn quyền truy cập cuộc trò chuyện này.",
+                "attachInstead": "Đính kèm dưới dạng tệp",
+                "retry": "Thử lại",
+                "discard": "Bỏ",
+                "sending": "Đang gửi…",
+                "budgetRefused": "{agent} không trả lời: đã đạt hạn mức chi tiêu của tác nhân cho kỳ này.",
+                "openCaps": "Mở hạn mức"
             },
             "panel": {
                 "back": "Quay lại",
@@ -11801,7 +11853,59 @@
                 "invalidUrl": "Nhập URL dạng https://github.com/owner/repo",
                 "cancel": "Hủy",
                 "add": "Thêm"
+            },
+            "dictation": {
+                "start": "Bắt đầu đọc chính tả",
+                "title": "Đọc lời nhắc của bạn",
+                "listening": "Đang nghe…",
+                "discard": "Hủy đọc chính tả",
+                "stopAndKeep": "Dừng đọc và giữ văn bản"
+            },
+            "attachment": {
+                "list": "Tệp đính kèm",
+                "preview": "Xem trước {name}",
+                "download": "Tải xuống",
+                "downloadName": "Tải xuống {name}",
+                "retry": "Thử tải lên lại",
+                "retryName": "Thử tải {name} lên lại",
+                "remove": "Xóa {name}",
+                "githubRepo": "Kho GitHub"
+            },
+            "folder": {
+                "files": "Các tệp trong {name}",
+                "expand": "Mở rộng thư mục {name}",
+                "collapse": "Thu gọn thư mục {name}",
+                "expandTitle": "{name}: nhấp để mở rộng",
+                "collapseTitle": "{name}: nhấp để thu gọn",
+                "remove": "Xóa thư mục {name}",
+                "failed": "Thất bại: {failed}/{count}",
+                "uploading": "{progress}% · {count, plural, other {# tệp}}",
+                "ready": "{count, plural, other {# tệp}} · {size}"
+            },
+            "preview": {
+                "dialog": "Xem trước tệp đính kèm: {name}",
+                "position": "{index}/{count}",
+                "close": "Đóng bản xem trước tệp đính kèm",
+                "closeTitle": "Đóng (Esc)",
+                "previous": "Tệp đính kèm trước",
+                "next": "Tệp đính kèm tiếp theo",
+                "reading": "Đang đọc tệp…",
+                "truncated": "Đang hiển thị {size} đầu tiên của tệp này.",
+                "unreadable": "Không thể đọc tệp này."
             }
+        },
+        "uploadErrors": {
+            "aborted": "Đã hủy tải lên",
+            "invalidScope": "Phạm vi không gian làm việc không hợp lệ",
+            "network": "Lỗi mạng khi tải lên",
+            "timeout": "Tải lên quá thời gian",
+            "malformed": "Tải lên thành công nhưng phản hồi bị lỗi định dạng",
+            "invalidResponse": "Phản hồi tải lên không phải JSON hợp lệ",
+            "rejected": "Tải lên thất bại ({status})",
+            "tooLarge": "Tệp này vượt quá giới hạn tải lên.",
+            "typeNotAllowed": "Không thể tải lên loại tệp này.",
+            "typeMismatch": "Nội dung tệp không khớp với loại tệp.",
+            "empty": "Tệp này trống."
         },
         "recordEdit": {
             "titleLabel": "Title",
