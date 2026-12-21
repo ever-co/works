@@ -92,11 +92,14 @@ describe('RunAgentNowButton', () => {
     });
 
     it('is busy while the request is in flight', async () => {
-        let answerSkipped = () => undefined as void;
+        let answerSkipped: () => void = () => {
+            throw new Error('runAgentNowAction was not called');
+        };
         runNowMock.mockReturnValueOnce(
             new Promise((done) => {
-                answerSkipped = () =>
+                answerSkipped = () => {
                     done({ ok: true, outcome: 'skipped', reason: 'already-claimed' });
+                };
             }),
         );
         render(<RunAgentNowButton agentId="agent-1" status="active" />);
