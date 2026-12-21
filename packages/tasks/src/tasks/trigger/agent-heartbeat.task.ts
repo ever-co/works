@@ -25,14 +25,14 @@ export interface AgentHeartbeatPayload {
 interface HeartbeatAgent {
     id: string;
     userId: string;
-    heartbeatCadence: string | null;
+    heartbeatCadence?: string | null;
 }
 
 /**
  * True when a scheduled cadence produced no next slot. A manual cadence
  * answers null by design and is released as before.
  */
-function scheduleLost(cadence: string | null, nextSlot: Date | null): boolean {
+function scheduleLost(cadence: string | null | undefined, nextSlot: Date | null): boolean {
     if (nextSlot !== null) return false;
     return isScheduledCadence(cadence);
 }
