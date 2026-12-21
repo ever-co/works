@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type Dispatch } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { setAgentBudgetCapAction } from '@/app/actions/agents';
@@ -12,7 +12,7 @@ import { capCentsToInput, capInputToCents } from './agent-budget-cap';
 interface Props {
     agentId: string;
     snapshot: AgentBudgetSnapshot;
-    onSaved: (next: AgentBudgetSnapshot) => void;
+    onSaved: Dispatch<AgentBudgetSnapshot>;
 }
 
 type SuccessKey = 'capSaved' | 'capRemoved';
@@ -72,7 +72,9 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
                         inputMode="decimal"
                         placeholder="50.00"
                         value={capInput}
-                        onChange={(event) => setCapInput(event.target.value)}
+                        onChange={(event) => {
+                            setCapInput(event.target.value);
+                        }}
                         disabled={saving}
                         aria-invalid={error !== null}
                         data-testid="agent-budget-cap-input"
