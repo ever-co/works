@@ -539,6 +539,15 @@ describe('WorkProposalsApiService', () => {
                 expect(moves.acceptInternal).not.toHaveBeenCalled();
             });
 
+            it('reports a failed link after the update started', async () => {
+                const { svc, moves, ideaBuilds } = makeImprove();
+                moves.acceptInternal.mockRejectedValue(new Error('Database unavailable'));
+                await expect(svc.improveWork('u1', 'p1', input)).rejects.toThrow(
+                    'Database unavailable',
+                );
+                expect(ideaBuilds.startImprovement).toHaveBeenCalledTimes(1);
+            });
+
             it('starts nothing on a Work the person may not edit', async () => {
                 const { svc, moves, buildChoices, ideaBuilds } = makeImprove();
                 buildChoices.resolve.mockRejectedValue(new ForbiddenException());
