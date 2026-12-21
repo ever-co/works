@@ -63,7 +63,7 @@ A few whose scope is easy to guess wrong:
 | **Metrics**               | Read-only metric collectors. This is where [Goals](./goals.md) get their numbers.                                                                                                           |
 
 :::note Memory Frameworks and RAG Pipelines are contracts, not products yet
-Both categories exist in the manifest schema, but **no plugin ships under either one**. Since a chip only appears for a category that has a registered plugin, you will not see them on the page. The per-Work Knowledge Base is unaffected — it does not go through them.
+Both categories exist in the manifest schema, but **no plugin ships under either one**. **Forms**, **Themes** and **App Dependencies** have no plugin today either. Since a chip only appears for a category that has a registered plugin, you will not see any of these five on the page. The per-Work Knowledge Base is unaffected — it does not go through them.
 :::
 
 ### Where each category is documented in full

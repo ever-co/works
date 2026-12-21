@@ -109,6 +109,8 @@ The platform has 13 AI provider plugins. The eleven model services below are acc
 
 These are the plugins' default model families as of 2026-11-05 (sources: each plugin's README and the vendor model list it cites); availability depends on your account/plan/region, the picker accepts a custom model id and keeps existing saved selections. See [AI & Generation](/ai-agents) for details, and [Bring Your Own AI Provider](./guides/bring-your-own-ai-provider.md) for the setup walkthrough.
 
+The other two serve no models of their own: **Ever AI** answers through Ever Platform for a self-hosted installation connected to it, and **Local AI on your computers** (`fleet-local-ai`) runs each request on the model servers of your own fleet nodes.
+
 ## Plugin System
 
 The platform uses a **capability-driven plugin architecture**. All external integrations — AI providers, search engines, deployment, screenshots, and more — are implemented as plugins. At the time of writing the repository holds **117 plugin packages** under `packages/plugins/`, spread across 23 categories (AI providers, pipelines, search, content extractors, connectors, job runtimes, secret stores, storage, vector stores, notification channels, email providers, metrics, and more), and new plugins can be added without modifying core code. See [Plugin System](/plugin-system) for details.
