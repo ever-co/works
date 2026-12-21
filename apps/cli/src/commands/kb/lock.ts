@@ -35,7 +35,7 @@ async function resolveDocId(
 }
 
 export const lockCommand = new Command('lock')
-    .description('Lock a Knowledge Base document (full or additions-only)')
+    .description(`Lock a Knowledge Base document (${KB_LOCK_MODES.join(' or ')})`)
     .argument('<workId>', 'Work UUID')
     .argument('<idOrPath>', 'KB document UUID or path')
     .requiredOption('--mode <mode>', `Lock mode: ${LOCK_MODE_CHOICES}`)
