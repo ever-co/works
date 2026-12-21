@@ -143,16 +143,16 @@ Cap resolution, in order:
 
 Every tick reports one outcome, and **Run now** surfaces it as a toast:
 
-| Outcome         | Toast                                                        | What happened                                                                                                                             |
-| --------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `spawned`       | New Ideas spawned                                            | One or more Ideas were created (and queued, if auto-build is on).                                                                         |
-| `cap-hit`       | Outstanding-Ideas cap reached; nothing spawned               | Un-built Ideas are at or above the cap. Build or dismiss some, or raise it.                                                               |
-| `no-ideas`      | Tick ran but generated no Ideas                              | The generator returned nothing this cycle.                                                                                                |
-| `cron-no-match` | Tick ran (cron skipped)                                      | The schedule did not fire on this minute. **Run now** bypasses the cron.                                                                  |
-| `tasks-filed`   | Tasks filed on the Mission's App or Repository Works         | A Mission whose output includes Tasks filed one or more on its App or Repository Works. When Ideas were spawned too, the toast says both. |
-| `no-tasks`      | Nothing new to file on the Mission's App or Repository Works | The Task step ran and filed nothing.                                                                                                      |
-| `queued`        | Tick queued                                                  | The tick was handed to a background worker.                                                                                               |
-| `failed`        | Run now failed                                               | The generator threw. Existing Ideas and Works are untouched.                                                                              |
+| Outcome         | Toast                                                        | What happened                                                                                                                |
+| --------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `spawned`       | New Ideas spawned                                            | One or more Ideas were created (and queued, if auto-build is on).                                                            |
+| `cap-hit`       | Outstanding-Ideas cap reached; nothing spawned               | Un-built Ideas are at or above the cap. Build or dismiss some, or raise it.                                                  |
+| `no-ideas`      | Tick ran but generated no Ideas                              | The generator returned nothing this cycle.                                                                                   |
+| `cron-no-match` | Tick ran (cron skipped)                                      | The schedule did not fire on this minute. **Run now** bypasses the cron.                                                     |
+| `tasks-filed`   | Tasks filed on the Mission's App or Repository Works         | The tick filed one or more Tasks on the Mission's App or Repository Works. When Ideas were spawned too, the toast says both. |
+| `no-tasks`      | Nothing new to file on the Mission's App or Repository Works | The Task step ran and filed nothing.                                                                                         |
+| `queued`        | Tick queued                                                  | The tick was handed to a background worker.                                                                                  |
+| `failed`        | Run now failed                                               | The generator threw. Existing Ideas and Works are untouched.                                                                 |
 
 **Run now** is gated by status the same way every other transition is: on a COMPLETED Mission it answers `400` with _"...cannot be run from status 'completed'"_, and on a Mission that is not yours, `404 "Mission not found"`.
 
