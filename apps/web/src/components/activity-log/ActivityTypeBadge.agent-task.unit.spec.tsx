@@ -52,7 +52,7 @@ function bundle(locale: string) {
     };
 }
 
-describe('ActivityTypeBadge — the agent and task rows', () => {
+describe('ActivityTypeBadge: the agent and task rows', () => {
     afterEach(() => cleanup());
 
     it.each(AGENT_TASK_TYPES)(

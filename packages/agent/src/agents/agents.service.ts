@@ -294,7 +294,7 @@ export class AgentsService {
         // Record visibility (EW-P1-3) — the shared / org tabs and the readable get.
         // Appended LAST + @Optional(): absent means reads stay owner-only.
         @Optional() private readonly accessPolicy?: RecordAccessPolicy,
-        // Activity log — the created / archived / deleted rows. Written here
+        // Activity log: the created / archived / deleted rows. Written here
         // rather than in the controller because every create path (the
         // routes, templates, roster seeding, company import, the agent tool)
         // converges on this service. Appended LAST + @Optional(): absent,
