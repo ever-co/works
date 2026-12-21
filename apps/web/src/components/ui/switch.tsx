@@ -16,6 +16,18 @@ export interface SwitchProps {
     'data-testid'?: string;
 }
 
+// The track lays its knob out from the inline start, so in a right-to-left
+// page the knob starts at the right edge and has to slide the other way.
+const KNOB_ON = 'translate-x-[19px] rtl:-translate-x-[19px]';
+const KNOB_OFF = 'translate-x-[3px] rtl:-translate-x-[3px]';
+
+function knobPosition(checked: boolean): string {
+    if (checked) {
+        return KNOB_ON;
+    }
+    return KNOB_OFF;
+}
+
 const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
     (
         {
@@ -65,7 +77,7 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
                     <span
                         className={cn(
                             'inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform',
-                            checked ? 'translate-x-[19px]' : 'translate-x-[3px]',
+                            knobPosition(checked),
                         )}
                     />
                 </button>
