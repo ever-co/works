@@ -10,6 +10,7 @@ import { ActivityActionType, ActivityStatus } from '../../entities/activity-log.
  */
 const NOW = new Date('2026-12-02T09:00:30Z');
 const SLOT = new Date('2026-12-02T09:00:00Z');
+const NEXT_SLOT = '2026-12-03T09:00:00.000Z';
 
 function template(overrides: Partial<Task> = {}): Task {
     return {
@@ -81,7 +82,7 @@ describe('TaskRecurrenceDispatcherService fire activity row', () => {
             source: 'schedule',
             scheduleId: 'recurring_task:tmpl-1',
             scheduledFor: SLOT.toISOString(),
-            nextOccurrenceAt: summary.entries[0].nextOccurrenceAt,
+            nextOccurrenceAt: NEXT_SLOT,
             instanceId: 'inst-1',
             instanceSlug: 'T-42',
             resourceType: 'task',
