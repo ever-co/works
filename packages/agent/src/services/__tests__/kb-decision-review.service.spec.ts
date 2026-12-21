@@ -310,7 +310,7 @@ describe('KnowledgeBaseService — decision docs + review states (Wave 5 M4-M7)'
             expect(result.decision?.status).toBe('superseded');
             expect(result.decision?.supersededByDocId).toBeUndefined();
             expect(result.reviewState).toBe('accepted');
-            expect(docRepo.update).toHaveBeenCalledTimes(1);
+            expect(docRepo.update.mock.calls).toHaveLength(1);
         });
 
         it('accepted → superseded leaves the review state alone', async () => {
