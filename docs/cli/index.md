@@ -138,7 +138,7 @@ The distribution subcommands only find plugins to install when the platform runs
 | `ever-works kb list <workId>`              | `--class <class>`, `--tag <tag>`, `--q <query>`, `--limit <n>` (default `20`), `--offset <n>` (default `0`) | Lists Knowledge Base documents, with blended search    |
 | `ever-works kb get <workId> <idOrPath>`    | `--json`                                                                                                    | Prints a document as rendered markdown, or the raw DTO |
 | `ever-works kb upload <workId> <filePath>` | `--title <title>`, `--class <class>`                                                                        | Uploads a local file into the Work's Knowledge Base    |
-| `ever-works kb lock <workId> <idOrPath>`   | `--mode <full\|content>` (required)                                                                         | Locks a document, fully or content-only                |
+| `ever-works kb lock <workId> <idOrPath>`   | `--mode <full\|additions-only>` (required)                                                                  | Locks a document, fully or for additions only          |
 | `ever-works kb unlock <workId> <idOrPath>` | none                                                                                                        | Removes the lock                                       |
 
 `<idOrPath>` accepts either the document UUID or its path, for example `runbooks/deploy.md`.

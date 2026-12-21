@@ -360,11 +360,7 @@ ever works kb lock $WORK_ID legal/disclaimer --mode full
 ever works kb unlock $WORK_ID legal/disclaimer
 ```
 
-:::note One rough edge on `kb lock`
-
-The API accepts exactly two lock modes, `full` and `additions-only`. The CLI's own validator accepts `full` and `content`, so `ever works kb lock … --mode full` is the combination that works end to end today. For an `additions-only` lock, use the workbench toggle, the `kb.lock` MCP tool, or `POST /api/works/:id/kb/documents/:docId/lock` directly.
-
-:::
+`ever-works kb lock --mode` takes the two modes the API accepts, `full` and `additions-only`; the workbench toggle and the `kb.lock` MCP tool set the same two.
 
 The CLI deliberately ships no `create` or `update` — Markdown bodies are miserable to pass as flags. Use the workbench, the MCP tools, or `kb upload` for file-driven creation. Full argument reference: [KB over MCP & CLI](../kb/mcp-cli-reference.md).
 

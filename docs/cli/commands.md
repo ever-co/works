@@ -602,11 +602,7 @@ The command prints the upload ID, filename, MIME type, size, SHA-256 and extract
 
 Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb unlock` accept a path as well as a UUID: the CLI resolves the path to an ID through the get-by-path route before issuing the mutation, because the lock endpoints are pinned to a UUID.
 
-:::note Lock modes differ by surface
-
-The API accepts exactly two modes, `full` and `additions-only`. The CLI's own validator accepts `full` and `content`, so `ever-works kb lock ... --mode full` is the combination that works end to end today. For an additions-only lock, use the workbench toggle at `/works/:id/kb`, the `kb.lock` MCP tool, or `POST /api/works/:id/kb/documents/:docId/lock` directly.
-
-:::
+`--mode` takes the two modes the API accepts: `full` stops every write, and `additions-only` lets agent runs add to the document without changing what is there. Any other value is refused by the CLI before a request is sent. The workbench toggle at `/works/:id/kb` and the `kb.lock` MCP tool set the same two modes.
 
 ### How to load a work's Knowledge Base from your machine
 
