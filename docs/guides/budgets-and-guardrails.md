@@ -113,10 +113,10 @@ Only plugins that actually produce billable usage are offered, and only ones ena
 | ------------------------ | ------------------------------------------------ |
 | `ai-provider`            | openai, anthropic, google, groq, mistral, ollama |
 | `search`                 | tavily, brave, exa, perplexity, firecrawl        |
-| `screenshot`             | screenshotone, urlbox, scrapfly                  |
+| `screenshot`             | gotenberg, screenshotone, urlbox                 |
 | `content-extractor`      | notion-extractor, pdf-extractor, scrapfly        |
 
-Capping anything else — a git provider, a deployment plugin — would be a no-op, because no usage rows are ever recorded for those categories. If the picker says _"Enable an AI, search, screenshot or content-extractor plugin for this directory to set a per-plugin cap"_, enable one on the Work's [Plugins](../features/plugins.md) tab first.
+Capping anything else — a git provider, a deployment plugin — would be a no-op, because no usage rows are ever recorded for those categories. If the picker says _"Enable an AI, search, screenshot or content-extractor plugin for this Work to set a per-plugin cap"_, enable one on the Work's [Plugins](../features/plugins.md) tab first.
 
 Below the caps, **Spend by plugin** is a read-only breakdown for the current period — plugin, capability, units, cost — and **Download CSV** in the page header exports the same usage rows for the Work.
 
@@ -147,6 +147,8 @@ A refusal is never silent. It surfaces as a failed operation with the reason rec
 
 Before any of that, a run has to get **capacity**. Every path that enqueues an agent run — task fan-out, board runs, resume, an `@agent` mention in a task chat, the heartbeat cron, run-now, and `POST /api/agents/:id/assign-task` — passes through one dispatch gate, which evaluates three policies in a fixed order.
 
+Ahead of those three, the gate holds a run with its own queued reason while the platform's global stop flag is on (`kill-switch`), while its Agent is paused (`agent-paused`) or while its Work is paused (`work-paused`). An App Work that has spent its budget for the period holds its runs as `work-budget`. A run held by the stop flag is released when the flag is cleared, and one held by a pause when the Agent or Work is resumed.
+
 ```mermaid
 flowchart LR
     A["New agent run"] --> W{"Per-Work valve"}
@@ -173,7 +175,7 @@ Two things matter for day-to-day operation:
 - **A parked run is not a lost run.** It is created with `status: queued` and a `queuedReason`, and the **Sessions** view (**Sidebar → Teams → Sessions**) shows _"Waiting for a concurrency slot"_ on the row. When a run reaches a terminal state, the gate promotes the **oldest** parked run for that Work; a stuck-run sweeper is the safety net behind that.
 - **The two queued reasons behave differently.** `concurrency-limit` drains automatically. `insufficient-credits` does not — a credit-parked run is waiting for a top-up, not for capacity, and stays visibly queued until you add credits. A run that never gets capacity inside the bound files a `queued-too-long` escalation.
 
-The gate is **fail-open** by design: if its own counting query breaks, the run is dispatched anyway. A broken safety valve must never stop legitimate work.
+The gate is **fail-open** by design: if its own counting query breaks, the run is dispatched anyway. A broken safety valve must never stop legitimate work. The stop flag and an Agent's pause are the exceptions: when either cannot be read, the run is held.
 
 Credit enforcement itself follows the money — it is on when a billing provider is configured, and self-hosted plan codes carry no credit limit at all. See [Credits & Billing](../features/credits-and-billing.md).
 
@@ -187,7 +189,7 @@ Guardrails are a per-Agent policy evaluated **before** a proposed side-effectful
 | `autoApproveActionTypes` | list, optional                    | Narrows `autonomous` to just these types; omitted means every type is eligible         |
 | `blockedActionTypes`     | list, optional                    | Never allowed, in **either** mode                                                      |
 
-The action types are a fixed set: `spawn_agent`, `schedule_task`, `send_message`, `budget_override`, `other`. A type can never be on both lists — the server refuses the overlap, and the card unticks the other side for you.
+The action types are a fixed set: `spawn_agent`, `schedule_task`, `send_message`, `budget_override`, `merge_pull_request`, `other`. A `merge_pull_request` proposal always queues for a person, in either mode. A type can never be on both lists — the server refuses the overlap, and the card unticks the other side for you.
 
 Two properties are worth internalising before you relax anything:
 
@@ -196,7 +198,7 @@ Two properties are worth internalising before you relax anything:
 
 Set them at **Sidebar → Teams → Agents → your Agent** (`/agents/:id`) → the **Guardrails** card: pick a **Dispatch mode**, tick the action types, then **Save guardrails**. **Reset to default** puts you back to queue-everything. Over the API it is a whole-object `PUT /api/agents/:id/guardrails`, and `{"guardrails": null}` restores the default.
 
-Pending proposals land in the **Action approvals** block on the dashboard home (`/`) with their action-type and risk badges — **Approve** or **Reject** per row, or **Approve all** for the visible queue. The same items are in the [Inbox](../features/inbox.md) if you prefer one queue for everything. Full detail, including escalations and human-in-the-loop questions, is in [Approvals & Escalations](../features/approvals-and-escalations.md).
+Pending proposals land in the **Action approvals** block on the dashboard home (`/`) with their action-type and risk badges — **Approve** or **Reject** per row, or **Approve all** for the visible queue. **Approve all** leaves merges, email drafts, an Agent's edits to its own files, escalation closures and held acts on a computer for you to decide one by one. The same items are in the [Inbox](../features/inbox.md) if you prefer one queue for everything. Full detail, including escalations and human-in-the-loop questions, is in [Approvals & Escalations](../features/approvals-and-escalations.md).
 
 ## Tool grants: what an Agent may call
 
@@ -308,7 +310,7 @@ Relax in this order, one step at a time: guardrail mode → merge policy → per
 Being straight about the edges, so you do not build a plan on a ceiling that is still being wired:
 
 - **Per-Agent spend caps are a readout, not a limit.** The data model (`hour` / `day` / `week` / `month` / `unlimited`, cap, currency, overage flag) and the pre-run check both exist — a run that fails the check is marked failed and records `agent_budget_exceeded`. But there is no dashboard or public-API surface to **write** an Agent's cap row today, and `GET /api/agents/:id/budget` reports a rolling-30-day spend with `capCents: null`. Put the ceilings that must hold on the Work and the account.
-- **Approval records the decision; execution is a follow-up.** Approving a proposal marks it `approved` and stamps who decided it and when. Automatically resuming or executing the approved action is a later increment, and there is no public endpoint that _creates_ a proposal — they are minted by the platform on an Agent's behalf, so a brand-new account's queue is legitimately empty.
+- **Approval executes only some actions.** Approving a proposal marks it `approved` and stamps who decided it and when. A person's approval also releases a held email draft, applies an Agent's edit to its own files or its closure of an escalation, and runs a held act on a computer; an approved `merge_pull_request` is what the merge gate requires before it merges that pull request. For the other types the approval is a record only: automatically resuming or executing the approved action is a later increment, and there is no public endpoint that _creates_ a proposal — they are minted by the platform on an Agent's behalf, so a brand-new account's queue is legitimately empty.
 - **Environments bind on managed-agent runs only.** Every other pipeline receives the resolved Environment and ignores it.
 - **The tenant scope has almost no write surface.** Merge policy and tool grants both resolve a tenant layer; tool grants can be written at the tenant scope for your own tenant over the API, but the merge policy's tenant ceiling is set out of band and there is no dashboard screen for either.
 - **Concurrency valves are environment variables.** There is no per-Work override in the product yet; on managed hosting the defaults (10 per Work, 25 per org) apply, and self-hosted operators change them in the deployment.
