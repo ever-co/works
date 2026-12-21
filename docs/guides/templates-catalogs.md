@@ -269,15 +269,15 @@ This is `PUT /api/templates/default` and it is per user and per kind. New Works 
 
 ### How to: switch a Work's template
 
-Two screens touch a Work's template, and they do different jobs. **Generator** is where you choose the template _before_ the Work's repository exists; **Deploy** is where you replace the template of a Work that already has one.
+Two screens touch a Work's template, and they do different jobs. The **Worker** tab is where you choose the template _before_ the Work's repository exists; **Deploy** is where you replace the template of a Work that already has one.
 
-#### Before the first build — Generator
+#### Before the first build — Worker
 
-1. Open the Work and go to **Generator** (`/works/:id/generator`).
+1. Open the Work and go to the **Worker** tab (`/works/:id/generator`), sub-tab **Work**.
 2. Pick a template in the selector. Its helper text reads: _Choose the Work template that will be used when the Work repository is first created._
 3. Start the generation. The choice is saved against the Work immediately before the run begins.
 
-Once the Work repository has been created, this selector is disabled and its helper text changes to _Template selection is locked after the first website generation._ So the Generator is not a general-purpose place to re-template an existing Work — it is where the first choice is made.
+Once the Work repository has been created, this selector is disabled and its helper text changes to _Template selection is locked after the first website generation._ So the Worker tab is not a general-purpose place to re-template an existing Work — it is where the first choice is made.
 
 A **Change anyway** link sits next to that locked helper text. Clicking it re-enables the selector; if you then pick a different template and start generation, the same **Switch Work template?** confirmation described below appears, and after confirming, the toast tells you to start generation again to continue with the new template.
 
