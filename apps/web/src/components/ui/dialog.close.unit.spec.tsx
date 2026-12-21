@@ -26,13 +26,16 @@ function renderClose(locale: string) {
 describe('DialogClose', () => {
     afterEach(cleanup);
 
-    it('sits at the end of the line so a right-to-left title starts clear of it', () => {
-        renderClose('ar');
+    it.each(['ar', 'he'])(
+        'sits at the end of the line so a right-to-left title starts clear of it (%s)',
+        (locale) => {
+            renderClose(locale);
 
-        const close = screen.getByRole('button');
-        expect(close).toHaveClass('end-4');
-        expect(close).not.toHaveClass('right-4');
-    });
+            const close = screen.getByRole('button');
+            expect(close).toHaveClass('end-4');
+            expect(close).not.toHaveClass('right-4');
+        },
+    );
 
     it('keeps the same class in left-to-right pages, where the inline end is the right edge', () => {
         renderClose('en');
