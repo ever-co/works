@@ -2190,6 +2190,35 @@ describe('KnowledgeBaseService', () => {
                 expect(docRepo.update).not.toHaveBeenCalled();
             });
 
+            it('says to unlock first when the linked document with text is locked', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                docRepo.findById.mockResolvedValue({
+                    ...linkedDocument('Notes the owner typed.'),
+                    locked: true,
+                    lockMode: 'additions-only' as KbLockMode,
+                });
+
+                const error = await wired
+                    .retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID)
+                    .catch((e: unknown) => e);
+
+                expect(error).toBeInstanceOf(ConflictException);
+                expect((error as ConflictException).message).toContain(
+                    'unlock freeform/q3-report.md first',
+                );
+            });
+
+            it('does not mention unlocking when the linked document is not locked', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                docRepo.findById.mockResolvedValue(linkedDocument('Notes the owner typed.'));
+
+                const error = await wired
+                    .retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID)
+                    .catch((e: unknown) => e);
+
+                expect((error as ConflictException).message).not.toContain('unlock');
+            });
+
             it('creates a document when the linked one was deleted since', async () => {
                 const wired = await serviceWithWorkingExtractor();
                 const created = buildDocument({

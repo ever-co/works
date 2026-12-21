@@ -4275,9 +4275,19 @@ export class KnowledgeBaseService {
         if (!linked) return null;
         const isEmptyStub = this.bodyOf(linked).trim().length === 0;
         if (isEmptyStub) return linked;
-        throw new ConflictException(
-            `Upload ${upload.id} already produced a KB document (${linked.id}) that has text. Edit ${linked.path} directly, or delete it and retry.`,
-        );
+        throw new ConflictException(this.retryConflictMessage(upload, linked));
+    }
+
+    /** Either lock refuses both a rewrite and a deletion, so the way out of a locked one starts with unlocking it. */
+    private retryConflictMessage(
+        upload: WorkKnowledgeUpload,
+        linked: WorkKnowledgeDocument,
+    ): string {
+        const produced = `Upload ${upload.id} already produced a KB document (${linked.id}) that has text.`;
+        if (this.isTextLocked(linked)) {
+            return `${produced} It is locked: unlock ${linked.path} first, then edit it directly, or delete it and retry.`;
+        }
+        return `${produced} Edit ${linked.path} directly, or delete it and retry.`;
     }
 
     /**
