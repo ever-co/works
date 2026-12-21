@@ -145,7 +145,7 @@ Turning a plugin **off** is confirmation-gated (`disable_plugin`, `disable_work_
 
 > Generate the next comparison for this work.
 
-Open `/works/:id/generator/comparisons` first so the Work id comes from the URL. `generate_comparison` auto-picks the next best pair of items and generates the page; `get_comparison_generation_status` reports progress on an in-flight run and `get_remaining_comparison_count` says how many pairs are left. For a specific pair, say which two — that routes to `generate_manual_comparison`, whose body takes `itemASlug` and `itemBSlug`.
+Open `/works/:id/generator/comparisons` first so the Work id comes from the URL. `generate_comparison` auto-picks the next best pair of items and generates the page; `get_comparison_generation_status` reports progress on an in-flight run and `get_remaining_comparison_count` says how many pairs are left. For a specific pair, say which two — that routes to `generate_manual_comparison`, whose body takes `itemASlug` and `itemBSlug`. Both start a paid generation, so the assistant shows a confirmation card first.
 
 Deleting one (`delete_comparison`) is confirmation-gated.
 
