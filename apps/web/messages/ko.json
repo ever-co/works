@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Idea 범위의 새 에이전트 만들기",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -929,6 +930,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "채팅을 시작하기 전에 첨부 파일 업로드가 끝날 때까지 기다려 주세요.",
+                "uploadFailed": "채팅을 시작하기 전에 업로드에 실패한 첨부 파일을 제거하세요.",
+                "startInChat": "채팅에서 시작",
+                "examples": {
+                    "aiCodingAssistants": "예: \"최고의 AI 코딩 어시스턴트를 선별하고 매주 목록 업데이트하기\"",
+                    "climateTech": "예: \"원격 근무가 가능한 기후테크 기업 디렉터리 운영하기\"",
+                    "mcpServers": "예: \"매주 출시되는 새 MCP 서버를 추적하고 눈에 띄는 서버에 태그 달기\"",
+                    "observability": "예: \"투자자를 위한 오픈 소스 관측성 도구 비교를 매달 새로 발행하기\"",
+                    "eslintRules": "예: \"TypeScript ESLint 규칙 awesome 리스트를 최신 릴리스에 맞춰 유지하기\"",
+                    "tailwindLibraries": "예: \"Tailwind 컴포넌트 라이브러리 전문 디렉터리를 만들고 메타데이터 업데이트하기\""
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             }
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "관리자 없음",
                     "save": "저장",
                     "saving": "저장 중…"
+                },
+                "idleBehavior": {
+                    "propose": "작업 제안",
+                    "noop": "아무것도 하지 않음",
+                    "observe": "관찰만"
                 }
             },
             "guardrails": {
@@ -1258,7 +1275,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "예: \"AI 안전 논문을 모아 매주 요약하는 리서치 어시스턴트\"",
+                    "contentEditor": "예: \"디렉터리 설명을 일관된 어조로 다시 쓰는 콘텐츠 편집자\"",
+                    "releaseNotes": "예: \"저장소를 지켜보고 릴리스 노트 초안을 제안하는 작성자\"",
+                    "prTriage": "예: \"커뮤니티의 새 PR에 라벨을 달고 리뷰어를 제안하는 PR 분류 에이전트\""
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2277,6 +2300,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "개요",
+                "tasks": "작업",
+                "agents": "에이전트"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2473,6 +2501,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "채팅을 시작하기 전에 첨부 파일 업로드가 끝날 때까지 기다려 주세요.",
+                "uploadFailed": "채팅을 시작하기 전에 업로드에 실패한 첨부 파일을 제거하세요.",
+                "startInChat": "채팅에서 시작",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2480,15 +2511,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "조치 필요",
+                "all": "전체",
+                "pending": "대기 중",
+                "queued": "대기 중",
+                "building": "빌드 중",
+                "failed": "실패",
+                "accepted": "수락됨",
+                "dismissed": "거절됨",
+                "done": "완료",
+                "doneTooltip": "Works가 된 아이디어입니다. 카드를 클릭하면 해당 Work가 열립니다."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2502,7 +2534,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "이 아이디어는 더 이상 사용할 수 없습니다."
+                "ideaGone": "이 아이디어는 더 이상 사용할 수 없습니다.",
+                "ideaDismissError": "아이디어를 무시하지 못했습니다."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2804,12 +2837,204 @@
                     "logout": "로그아웃",
                     "delegatedAccess": "위임된 액세스",
                     "identityProviderConfigChanged": "ID 공급자 설정됨",
-                    "appChange": "App change",
+                    "appChange": "앱 변경",
                     "agentCreated": "에이전트 생성됨",
                     "agentArchived": "에이전트 보관됨",
                     "agentDeleted": "에이전트 삭제됨",
                     "taskBlockerRemoved": "작업 차단 요소 제거됨",
-                    "taskRecurrenceFired": "다음 반복 생성됨"
+                    "taskRecurrenceFired": "다음 반복 생성됨",
+                    "itemAdded": "항목 추가됨",
+                    "itemUpdated": "항목 업데이트됨",
+                    "itemRemoved": "항목 제거됨",
+                    "pluginInstalled": "플러그인 설치됨",
+                    "pluginInstallFailed": "플러그인 설치 실패",
+                    "pluginUninstalled": "플러그인 설치 제거됨",
+                    "templateAdded": "템플릿 추가됨",
+                    "templateUpdated": "템플릿 업데이트됨",
+                    "templateArchived": "템플릿 보관됨",
+                    "templateForked": "템플릿 포크됨",
+                    "templateDefaultSet": "기본 템플릿 설정됨",
+                    "scheduleUpdated": "스케줄 업데이트됨",
+                    "scheduleDeleted": "스케줄 삭제됨",
+                    "schedulePaused": "스케줄 일시중지됨",
+                    "scheduleResumed": "스케줄 재개됨",
+                    "export": "내보내기",
+                    "settingsUpdated": "설정 업데이트됨",
+                    "websiteSettingsUpdated": "웹사이트 설정 업데이트됨",
+                    "promptsUpdated": "프롬프트 업데이트됨",
+                    "worksConfigSync": "워크 구성 동기화됨",
+                    "providerConnected": "공급자 연결됨",
+                    "relayTokenIssued": "릴레이 토큰 발급됨",
+                    "chatConversation": "채팅 대화",
+                    "communityPrMerged": "커뮤니티 풀 리퀘스트 병합됨",
+                    "websiteUserRegistered": "웹사이트 사용자 가입됨",
+                    "websiteItemSubmitted": "웹사이트 항목 제출됨",
+                    "websiteReportFiled": "웹사이트 신고 접수됨",
+                    "websiteReportResolved": "웹사이트 신고 처리됨",
+                    "dataSyncSuccess": "데이터 동기화 성공",
+                    "dataSyncSkipped": "데이터 동기화 건너뜀",
+                    "dataSyncFailed": "데이터 동기화 실패",
+                    "kbUploadCreated": "파일 업로드됨",
+                    "kbUploadDeduped": "중복 업로드 건너뜀",
+                    "kbUploadExtracted": "업로드 텍스트 추출됨",
+                    "kbUploadExtractionFailed": "업로드 텍스트 추출 실패",
+                    "kbUploadExtractionSkipped": "업로드 텍스트 추출 건너뜀",
+                    "kbUploadTombstoned": "업로드 누락으로 표시됨",
+                    "kbUploadRevived": "업로드 복원됨",
+                    "kbUploadTranscribed": "업로드 전사됨",
+                    "kbUploadTranscriptionFailed": "업로드 전사 실패",
+                    "kbDocumentCreated": "문서 생성됨",
+                    "kbDocumentUpdated": "문서 업데이트됨",
+                    "kbDocumentDeleted": "문서 삭제됨",
+                    "kbDocumentLocked": "문서 잠김",
+                    "kbDocumentUnlocked": "문서 잠금 해제됨",
+                    "kbDocumentRestored": "문서 복원됨",
+                    "kbDocumentLockViolation": "잠긴 문서 편집 차단됨",
+                    "kbDocumentArchived": "문서 보관됨",
+                    "kbDocumentUnarchived": "문서 보관 해제됨",
+                    "kbDocumentFiled": "문서 분류됨",
+                    "kbDocumentExported": "문서 내보냄",
+                    "kbReconcileCompleted": "지식 베이스 재조정됨",
+                    "kbContextTruncated": "지식 컨텍스트 잘림",
+                    "kbWikilinkRewritten": "문서 링크 업데이트됨",
+                    "kbReembedStarted": "검색 인덱스 새로 고침 시작됨",
+                    "kbReembedCompleted": "검색 인덱스 새로 고침됨",
+                    "kbReembedFailed": "검색 인덱스 새로 고침 실패",
+                    "memoryFolderCreated": "Memory 폴더 생성됨",
+                    "memoryFolderDeleted": "Memory 폴더 삭제됨",
+                    "memoryFolderSynced": "Memory 폴더 동기화됨",
+                    "memoryFolderRenamed": "Memory 폴더 이름 변경됨",
+                    "missionCreated": "미션 생성됨",
+                    "missionPaused": "미션 일시중지됨",
+                    "missionResumed": "미션 재개됨",
+                    "missionCompleted": "미션 완료됨",
+                    "missionFailed": "미션 실패",
+                    "missionDeleted": "미션 삭제됨",
+                    "missionTick": "미션 틱",
+                    "missionTickCapped": "미션 틱 한도에서 보류됨",
+                    "missionNothingToFile": "미션에서 등록할 항목 없음",
+                    "goalLoopStarted": "목표 시작됨",
+                    "goalLoopPaused": "목표 일시중지됨",
+                    "goalLoopResumed": "목표 재개됨",
+                    "goalLoopCancelled": "목표 취소됨",
+                    "goalLoopCompleted": "목표 달성됨",
+                    "goalIterationDispatched": "목표 반복 시작됨",
+                    "goalIterationNudged": "목표 반복 재촉됨",
+                    "goalLimitTripped": "목표 한도에서 중지됨",
+                    "goalDodUpdated": "완료 정의 업데이트됨",
+                    "goalArchived": "목표 보관됨",
+                    "goalUnarchived": "목표 보관 해제됨",
+                    "ideaGenerated": "아이디어 생성됨",
+                    "ideaDismissed": "아이디어 거절됨",
+                    "ideaQueued": "아이디어 대기열에 추가됨",
+                    "ideaAccepted": "아이디어 수락됨",
+                    "ideaFailed": "아이디어 빌드 실패",
+                    "ideaRebuildStarted": "아이디어 재빌드 시작됨",
+                    "ideaDeleted": "아이디어 삭제됨",
+                    "agentPaused": "에이전트 일시중지됨",
+                    "agentResumed": "에이전트 재개됨",
+                    "agentUnarchived": "에이전트 보관 해제됨",
+                    "agentHeartbeatStarted": "하트비트 실행 시작됨",
+                    "agentHeartbeatCompleted": "하트비트 실행 완료됨",
+                    "agentHeartbeatFailed": "하트비트 실행 실패",
+                    "agentRunStarted": "에이전트 실행 시작됨",
+                    "agentRunCompleted": "에이전트 실행 완료됨",
+                    "agentRunFailed": "에이전트 실행 실패",
+                    "agentRunCancelled": "에이전트 실행 취소됨",
+                    "agentRunTriggered": "에이전트 실행 요청됨",
+                    "agentTaskAssigned": "에이전트에 작업 할당됨",
+                    "agentFileEdited": "에이전트가 파일을 편집함",
+                    "agentFileReverted": "에이전트 파일 편집 되돌림",
+                    "agentFileEditFailed": "에이전트 파일 편집 실패",
+                    "agentBudgetExceeded": "에이전트 예산 한도 도달",
+                    "agentExported": "에이전트 내보냄",
+                    "agentImported": "에이전트 가져옴",
+                    "agentBlockedOnCredential": "에이전트 자격 증명 대기 중",
+                    "agentRunHeld": "에이전트 실행 보류됨",
+                    "agentRunsReleased": "에이전트 실행 보류 해제됨",
+                    "agentCollaboratorEnabled": "협업자 활성화됨",
+                    "agentCollaboratorDisabled": "협업자 비활성화됨",
+                    "agentCollaboratorRemoved": "협업자 제거됨",
+                    "agentComputerControlled": "에이전트가 컴퓨터를 사용함",
+                    "environmentCreated": "환경 생성됨",
+                    "environmentUpdated": "환경 업데이트됨",
+                    "environmentPublished": "환경 게시됨",
+                    "environmentDeleted": "환경 삭제됨",
+                    "skillInstalled": "기술 설치됨",
+                    "skillAttachedToAgent": "에이전트에 기술 부여됨",
+                    "skillInvoked": "기술 사용됨",
+                    "skillFileEdited": "기술 파일 편집됨",
+                    "skillEnabled": "기술 활성화됨",
+                    "skillDisabled": "기술 비활성화됨",
+                    "repoConnectionCreated": "저장소 연결됨",
+                    "repoConnectionUpdated": "저장소 연결 업데이트됨",
+                    "repoConnectionDeleted": "저장소 연결 해제됨",
+                    "repoConnectionImported": "저장소 연결 가져옴",
+                    "repoAttachedToAgent": "에이전트에 저장소 부여됨",
+                    "repoDetachedFromAgent": "에이전트에서 저장소 제거됨",
+                    "taskCreated": "작업 생성됨",
+                    "taskUpdated": "작업 업데이트됨",
+                    "taskDeleted": "작업 삭제됨",
+                    "taskAssigned": "작업 할당됨",
+                    "taskAssigneeAdded": "작업 담당자 추가됨",
+                    "taskAssigneeRemoved": "작업 담당자 제거됨",
+                    "taskBlockerAdded": "작업 차단 요소 추가됨",
+                    "taskTransitioned": "작업 이동됨",
+                    "taskCommented": "작업에 댓글 작성됨",
+                    "taskCompleted": "작업 완료됨",
+                    "taskMerged": "작업 병합됨",
+                    "taskMergeRefused": "작업 병합 거부됨",
+                    "externalEventIngested": "외부 이벤트 수신됨",
+                    "gitPushed": "Git 푸시",
+                    "gitCommitted": "Git 커밋",
+                    "gitMerged": "풀 리퀘스트 병합됨",
+                    "mcpConnectionCreated": "MCP 연결 생성됨",
+                    "mcpConnectionUpdated": "MCP 연결 업데이트됨",
+                    "mcpConnectionDeleted": "MCP 연결 삭제됨",
+                    "mcpConnectionTested": "MCP 연결 테스트됨",
+                    "mcpBindingUpdated": "MCP 도구 업데이트됨",
+                    "inboxItemCreated": "결정 요청됨",
+                    "inboxItemAnswered": "결정 응답됨",
+                    "memoryFactCreated": "Memory 사실 추가됨",
+                    "memoryFactUpdated": "Memory 사실 업데이트됨",
+                    "memoryFactForgotten": "Memory 사실 잊힘",
+                    "memoryFactRestored": "Memory 사실 복원됨",
+                    "memoryFactAccepted": "Memory 사실 수락됨",
+                    "memoryFactDiscarded": "Memory 사실 폐기됨",
+                    "memoryFactsCleared": "Memory 사실 모두 삭제됨",
+                    "contextFileUpdated": "컨텍스트 파일 업데이트됨",
+                    "contextFileRestored": "컨텍스트 파일 복원됨",
+                    "contextFileModeChanged": "컨텍스트 파일 모드 변경됨",
+                    "contextBudgetExceeded": "컨텍스트 예산 한도 도달",
+                    "modelAccountAdded": "모델 계정 추가됨",
+                    "modelAccountUpdated": "모델 계정 업데이트됨",
+                    "modelAccountReordered": "모델 계정 순서 변경됨",
+                    "modelAccountPaused": "모델 계정 일시중지됨",
+                    "modelAccountResumed": "모델 계정 재개됨",
+                    "modelAccountReconnected": "모델 계정 다시 연결됨",
+                    "modelAccountRemoved": "모델 계정 제거됨",
+                    "modelPolicyUpdated": "모델 정책 업데이트됨",
+                    "sharedViewEnabled": "공유 보기 활성화됨",
+                    "sharedViewDisabled": "공유 보기 비활성화됨",
+                    "sharedViewRegenerated": "공유 보기 링크 재생성됨",
+                    "sharedViewSectionsChanged": "공유 보기 섹션 변경됨",
+                    "sharedViewIndexingChanged": "공유 보기 색인 설정 변경됨",
+                    "workspaceBackupCreated": "워크스페이스 백업 생성됨",
+                    "workspaceBackupDownloaded": "워크스페이스 백업 다운로드됨",
+                    "workspaceBackupDeleted": "워크스페이스 백업 삭제됨",
+                    "appSpec": "앱 스펙",
+                    "appBuild": "앱 빌드",
+                    "appDeploy": "앱 배포",
+                    "appJob": "앱 작업",
+                    "appSmoke": "앱 스모크 테스트",
+                    "appHealth": "앱 상태 점검",
+                    "appEnv": "앱 환경",
+                    "appDependency": "앱 종속성",
+                    "appUpstreamPr": "업스트림 풀 리퀘스트",
+                    "integrationWrite": "연동 쓰기",
+                    "integrationKeyCreated": "연동 키 생성됨",
+                    "integrationKeyRotated": "연동 키 교체됨",
+                    "integrationKeyRevoked": "연동 키 취소됨"
                 },
                 "statuses": {
                     "allStatuses": "모든 상태",
@@ -2881,7 +3106,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> 보관됨",
+                "agentDeleted": "<b>{actor}</b> 삭제됨",
                 "missionNothingToFile": "<b>{actor}</b>이(가) 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못했습니다",
+                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가됨",
+                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거됨",
                 "appSpecNewerAccepted": "<b>{actor}</b>이(가) {hasVersion, select, yes {버전 {version} App spec 파일} other {더 새로운 App spec 파일}}을 읽힌 그대로 승인했습니다{hasWork, select, yes { (“{work}”)} other {}}"
             }
         },
@@ -4989,7 +5218,7 @@
                     "generator": "Work를 일회성 또는 예약된 일정으로 생성",
                     "deploy": "Work 배포",
                     "tasks": "이 워크의 작업",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "이 워크의 저장소에 열려 있는 풀 리퀘스트와 에이전트의 리뷰",
                     "builds": "리포지토리에서 빌드된 컨테이너 이미지"
                 },
                 "tasks": "작업",
@@ -4997,7 +5226,7 @@
                 "pages": "페이지",
                 "articles": "문서",
                 "products": "상품",
-                "pullRequests": "Pull requests",
+                "pullRequests": "풀 리퀘스트",
                 "builds": "빌드"
             },
             "members": {
@@ -5986,7 +6215,14 @@
                     "categoriesTagsProcessing": "카테고리 및 태그 처리",
                     "sourcesValidation": "소스 검증",
                     "badgesProcessing": "품질 배지 처리",
+                    "imageCapture": "이미지 캡처",
                     "markdownGeneration": "마크다운 콘텐츠 생성",
+                    "prepareContext": "컨텍스트 준비",
+                    "generateItems": "항목 생성",
+                    "collectResults": "결과 수집",
+                    "captureScreenshots": "스크린샷 캡처",
+                    "cleanup": "정리",
+                    "syncing": "소스 저장소와 동기화",
                     "processing": "처리 중..."
                 },
                 "progress": "진행 상황",
@@ -10375,7 +10611,8 @@
                 "inheritedDescription": "특정 템플릿을 고정할 때까지 이 작업은 현재 기본 템플릿을 따릅니다.",
                 "pinnedTitle": "고정된 템플릿",
                 "pinnedDescription": "기본값이 나중에 바뀌어도 이 작업은 이 템플릿을 계속 사용합니다."
-            }
+            },
+            "noBlueprintsForKind": "이 종류의 워크에는 아직 블루프린트가 없습니다."
         },
         "workPlugins": {
             "title": "워크 플러그인",
@@ -11488,6 +11725,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {파일 #개 업로드 중}}",
+                "failed": "{count, plural, other {업로드 #개 실패}}",
+                "attached": "{count, plural, other {파일 #개 첨부됨}}"
+            },
+            "uploadingPercent": "업로드 중: {progress}퍼센트",
+            "uploadFailed": "업로드 실패",
+            "attachButton": "첨부 파일 추가",
+            "attachTitle": "이미지, 파일 또는 폴더 추가",
+            "attachTitleWithRepo": "이미지, 파일, 폴더 또는 GitHub 저장소 추가",
+            "attachMenuLabel": "첨부 옵션",
+            "attachMenu": {
+                "image": {
+                    "label": "사진 추가",
+                    "hint": "또는 스크린샷 붙여넣기"
+                },
+                "file": {
+                    "label": "파일 업로드",
+                    "hint": "PDF, 문서, 데이터, 코드"
+                },
+                "folder": {
+                    "label": "폴더 업로드",
+                    "hint": "폴더 안의 모든 항목"
+                },
+                "github": {
+                    "label": "GitHub 저장소 가져오기",
+                    "hint": "공개 저장소 URL"
+                }
+            },
+            "githubForm": {
+                "label": "GitHub 저장소 URL",
+                "invalidUrl": "https://github.com/owner/repo 형식의 URL을 입력하세요",
+                "cancel": "취소",
+                "add": "추가"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11638,21 +11912,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "이메일 주소",
+            "subtitle": "에이전트용으로 테넌트가 관리하는 수신 및 발신 주소입니다.",
+            "addAddress": "주소 추가",
+            "empty": "아직 이메일 주소가 없습니다. <strong>주소 추가</strong>를 클릭해 Postmark / Resend / Mailgun / Sendgrid / Mailchimp 받은편지함을 등록하세요.",
+            "disabledMarker": "(비활성화됨)",
+            "notConfirmed": "확인되지 않음: 에이전트가 아직 이 주소로 보낼 수 없습니다",
+            "directions": {
+                "inbound": "수신",
+                "outbound": "발신",
+                "both": "둘 다"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "주소",
+                "direction": "방향",
+                "provider": "제공자",
+                "verified": "확인됨"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "편집",
+                "disable": "비활성화",
+                "remove": "제거",
+                "verify": "확인 메일 다시 보내기",
+                "enable": "활성화",
+                "sendConfirmation": "확인 메일 보내기"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address}은(는) 이미 확인되었습니다",
+                "confirmationSent": "{address}(으)로 확인 메일을 보냈습니다",
+                "removed": "{address}을(를) 제거했습니다"
+            },
+            "removeDialog": {
+                "title": "{address}을(를) 제거할까요?",
+                "description": "이 주소에 배정된 에이전트는 이 주소로 보내고 받는 것을 멈춥니다. 메시지 기록도 함께 제거됩니다. 기록을 유지하려면 대신 주소를 비활성화하세요.",
+                "cancel": "취소",
+                "confirm": "제거"
             }
         },
         "channels": {
@@ -11866,6 +12160,11 @@
             "save": "내 계정 저장",
             "confirm": "그래도 로그아웃",
             "cancel": "취소"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "이 Work는 회원님이 속하지 않은 조직의 것이므로 회원님의 계정으로 옮길 수 없습니다. 대신 초대한 사람에게 회원님을 Work의 관리자로 추가해 달라고 요청하세요."
         }
     }
 }
