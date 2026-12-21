@@ -11937,6 +11937,54 @@
                 "description": "割り当てられたエージェントは、このアドレスでの送受信を停止します。メッセージ履歴も一緒に削除されます。履歴を残すには、代わりにアドレスを無効にしてください。",
                 "cancel": "キャンセル",
                 "confirm": "削除"
+            },
+            "wizard": {
+                "title": "メールアドレスを追加",
+                "step": "ステップ {step}/4",
+                "directionQuestion": "このアドレスの用途は？",
+                "directions": {
+                    "outbound": {
+                        "label": "送信",
+                        "hint": "エージェントがこのアドレスからメールを送信します。"
+                    },
+                    "inbound": {
+                        "label": "受信",
+                        "hint": "このアドレス宛てのメールがエージェントに届きます。"
+                    },
+                    "both": {
+                        "label": "送受信",
+                        "hint": "1 つのメールボックスで両方に対応します。"
+                    }
+                },
+                "providerQuestion": "どのプロバイダーで処理しますか？",
+                "receivingNote": {
+                    "inbound": "メールを受信できるのは {providers} のみです。選択したプロバイダーのプラグインを 設定 → プラグイン で有効にして設定する必要があります。",
+                    "both": "メールを送受信できるのは {providers} のみです。選択したプロバイダーのプラグインを 設定 → プラグイン で有効にして設定する必要があります。"
+                },
+                "address": "メールアドレス",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "送信者名（任意）",
+                "senderNamePlaceholder": "Acme サポート",
+                "defaultForReplies": "返信のデフォルトアドレスとして使用する",
+                "webhookTitle": "この受信 Webhook を {provider} に登録してください:",
+                "webhookSecretRequired": "有効なシークレットのない受信 Webhook は拒否されるため、シークレットを設定するまでメールは届きません。",
+                "inboundSecret": {
+                    "postmark": "Postmark プラグインの「Inbound webhook secret」を設定し（設定 → プラグイン）、それを Basic 認証として URL を登録します: https://postmark:'<'secret>@…",
+                    "mailgun": "Mailgun プラグインの「Webhook signing key」を設定し（設定 → プラグイン）、Mailgun のルートの forward() をこの URL に向けます。",
+                    "everEmailRouter": "ルーターのドメインのアドレスを使用してください: オペレーターが EVER_EMAIL_DOMAIN を設定していない限り @ever.email です（メールボックスごとに所有者は 1 人）。オペレーターが EVER_EMAIL_ROUTER_SECRET を設定すると、共有ルーターがこの URL に送信するため、自分で登録するものはありません。"
+                },
+                "invalidAddress": "有効なメールアドレスを入力してください。",
+                "added": "<strong>{address}</strong> を追加しました。",
+                "confirmationSent": "{address} に確認リンクを送信しました。リンクを開いて「{action}」をクリックしてください。確認が済むと、エージェントはこのアドレスから送信できます。リンクの有効期間は 24 時間です。",
+                "beforeConfirm": "エージェントがこのアドレスから送信する前に、そのメールを読めることを確認してください。アドレス宛てに確認リンクを送信します。",
+                "receivingOnly": "受信には確認は不要です。メールを振り分けるには、エージェントの受信トレイページでアドレスをエージェントに割り当ててください。",
+                "back": "戻る",
+                "next": "次へ",
+                "adding": "追加中…",
+                "sending": "送信中…",
+                "sendConfirmation": "確認メールを送信",
+                "later": "後で",
+                "done": "完了"
             }
         },
         "channels": {

@@ -14906,6 +14906,54 @@
                 "description": "Agents assigned to it stop sending and receiving through it. Its message history is removed with it. To keep the history, disable the address instead.",
                 "cancel": "Cancel",
                 "confirm": "Remove"
+            },
+            "wizard": {
+                "title": "Add an email address",
+                "step": "Step {step} of 4",
+                "directionQuestion": "What is this address for?",
+                "directions": {
+                    "outbound": {
+                        "label": "Send",
+                        "hint": "Agents send email from this address."
+                    },
+                    "inbound": {
+                        "label": "Receive",
+                        "hint": "Email to this address reaches an agent."
+                    },
+                    "both": {
+                        "label": "Send and receive",
+                        "hint": "One mailbox for both."
+                    }
+                },
+                "providerQuestion": "Which provider handles it?",
+                "receivingNote": {
+                    "inbound": "Only {providers} can receive mail. The chosen provider's plugin must be enabled and configured under Settings → Plugins.",
+                    "both": "Only {providers} can send and receive mail. The chosen provider's plugin must be enabled and configured under Settings → Plugins."
+                },
+                "address": "Email address",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "Sender name (optional)",
+                "senderNamePlaceholder": "Acme Support",
+                "defaultForReplies": "Use as the default address for replies",
+                "webhookTitle": "Register this inbound webhook at {provider}:",
+                "webhookSecretRequired": "Inbound webhooks without a valid secret are refused, so mail only arrives once the secret is set.",
+                "inboundSecret": {
+                    "postmark": "Set the Postmark plugin's \"Inbound webhook secret\" (Settings → Plugins) and register the URL with it as Basic auth: https://postmark:'<'secret>@…",
+                    "mailgun": "Set the Mailgun plugin's \"Webhook signing key\" (Settings → Plugins) and point a Mailgun route's forward() at the URL.",
+                    "everEmailRouter": "Use an address on the router domain: @ever.email unless the operator set EVER_EMAIL_DOMAIN (one owner per mailbox). The shared router already posts to this URL once the operator sets EVER_EMAIL_ROUTER_SECRET; there is nothing to register yourself."
+                },
+                "invalidAddress": "Enter a valid email address.",
+                "added": "<strong>{address}</strong> was added.",
+                "confirmationSent": "We emailed a confirmation link to {address}. Open it and click “{action}”. Agents can send from it once it is confirmed. The link works for 24 hours.",
+                "beforeConfirm": "Before agents can send from it, confirm you can read its mail: we send a confirmation link to the address.",
+                "receivingOnly": "Receiving needs no confirmation. Assign the address to an agent on the agent's inbox page to route its mail.",
+                "back": "Back",
+                "next": "Next",
+                "adding": "Adding…",
+                "sending": "Sending…",
+                "sendConfirmation": "Send confirmation email",
+                "later": "Later",
+                "done": "Done"
             }
         },
         "channels": {

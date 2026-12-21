@@ -11937,6 +11937,54 @@
                 "description": "分配给它的代理将停止通过它收发邮件。其消息历史会一并移除。如需保留历史，请改为停用该地址。",
                 "cancel": "取消",
                 "confirm": "移除"
+            },
+            "wizard": {
+                "title": "添加电子邮件地址",
+                "step": "第 {step} 步，共 4 步",
+                "directionQuestion": "这个地址用于什么？",
+                "directions": {
+                    "outbound": {
+                        "label": "发送",
+                        "hint": "代理从此地址发送电子邮件。"
+                    },
+                    "inbound": {
+                        "label": "接收",
+                        "hint": "发往此地址的邮件会送达代理。"
+                    },
+                    "both": {
+                        "label": "发送和接收",
+                        "hint": "一个邮箱同时用于两者。"
+                    }
+                },
+                "providerQuestion": "由哪个提供商处理？",
+                "receivingNote": {
+                    "inbound": "只有 {providers} 可以接收邮件。所选提供商的插件必须在 设置 → 插件 中启用并配置。",
+                    "both": "只有 {providers} 可以发送和接收邮件。所选提供商的插件必须在 设置 → 插件 中启用并配置。"
+                },
+                "address": "电子邮件地址",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "发件人名称（可选）",
+                "senderNamePlaceholder": "Acme 支持团队",
+                "defaultForReplies": "用作回复的默认地址",
+                "webhookTitle": "在 {provider} 注册此入站 Webhook：",
+                "webhookSecretRequired": "没有有效密钥的入站 Webhook 会被拒绝，因此只有设置密钥后邮件才会到达。",
+                "inboundSecret": {
+                    "postmark": "设置 Postmark 插件的“Inbound webhook secret”（设置 → 插件），并将其作为 Basic 认证注册该 URL：https://postmark:'<'secret>@…",
+                    "mailgun": "设置 Mailgun 插件的“Webhook signing key”（设置 → 插件），并将某个 Mailgun 路由的 forward() 指向该 URL。",
+                    "everEmailRouter": "使用路由器域名下的地址：除非运营者设置了 EVER_EMAIL_DOMAIN，否则为 @ever.email（每个邮箱一个所有者）。运营者设置 EVER_EMAIL_ROUTER_SECRET 后，共享路由器就会向此 URL 发送，您无需自行注册。"
+                },
+                "invalidAddress": "请输入有效的电子邮件地址。",
+                "added": "已添加 <strong>{address}</strong>。",
+                "confirmationSent": "我们已向 {address} 发送确认链接。请打开链接并点击“{action}”。确认后，代理即可从该地址发送。链接 24 小时内有效。",
+                "beforeConfirm": "在代理可以从该地址发送之前，请确认您能读取它的邮件：我们会向该地址发送确认链接。",
+                "receivingOnly": "接收无需确认。在代理的收件箱页面将该地址分配给代理，即可路由其邮件。",
+                "back": "返回",
+                "next": "下一步",
+                "adding": "正在添加…",
+                "sending": "正在发送…",
+                "sendConfirmation": "发送确认邮件",
+                "later": "稍后",
+                "done": "完成"
             }
         },
         "channels": {

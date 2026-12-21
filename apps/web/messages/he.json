@@ -11993,6 +11993,54 @@
                 "description": "סוכנים המשויכים אליה יפסיקו לשלוח ולקבל דרכה. היסטוריית ההודעות שלה תוסר יחד איתה. כדי לשמור את ההיסטוריה, השבת את הכתובת במקום זאת.",
                 "cancel": "ביטול",
                 "confirm": "הסר"
+            },
+            "wizard": {
+                "title": "הוספת כתובת דואר אלקטרוני",
+                "step": "שלב {step} מתוך 4",
+                "directionQuestion": "למה משמשת הכתובת הזו?",
+                "directions": {
+                    "outbound": {
+                        "label": "שליחה",
+                        "hint": "סוכנים שולחים דואר אלקטרוני מהכתובת הזו."
+                    },
+                    "inbound": {
+                        "label": "קבלה",
+                        "hint": "דואר לכתובת הזו מגיע לסוכן."
+                    },
+                    "both": {
+                        "label": "שליחה וקבלה",
+                        "hint": "תיבת דואר אחת לשניהם."
+                    }
+                },
+                "providerQuestion": "איזה ספק מטפל בה?",
+                "receivingNote": {
+                    "inbound": "רק {providers} יכולים לקבל דואר. התוסף של הספק שנבחר חייב להיות מופעל ומוגדר בהגדרות ← תוספים.",
+                    "both": "רק {providers} יכולים לשלוח ולקבל דואר. התוסף של הספק שנבחר חייב להיות מופעל ומוגדר בהגדרות ← תוספים."
+                },
+                "address": "כתובת דואר אלקטרוני",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "שם השולח (אופציונלי)",
+                "senderNamePlaceholder": "התמיכה של Acme",
+                "defaultForReplies": "השתמש ככתובת ברירת המחדל לתשובות",
+                "webhookTitle": "רשום את ה-webhook הנכנס הזה אצל {provider}:",
+                "webhookSecretRequired": "Webhooks נכנסים ללא סוד תקף נדחים, כך שדואר מגיע רק אחרי שהסוד מוגדר.",
+                "inboundSecret": {
+                    "postmark": "הגדר את השדה \"Inbound webhook secret\" בתוסף Postmark (הגדרות ← תוספים) ורשום איתו את כתובת ה-URL כאימות Basic: https://postmark:'<'secret>@…",
+                    "mailgun": "הגדר את השדה \"Webhook signing key\" בתוסף Mailgun (הגדרות ← תוספים) והפנה את forward() של נתיב ב-Mailgun לכתובת ה-URL.",
+                    "everEmailRouter": "השתמש בכתובת בדומיין של הנתב: @ever.email, אלא אם המפעיל הגדיר EVER_EMAIL_DOMAIN (בעלים אחד לכל תיבת דואר). הנתב המשותף כבר שולח לכתובת ה-URL הזו ברגע שהמפעיל מגדיר EVER_EMAIL_ROUTER_SECRET; אין צורך לרשום דבר בעצמך."
+                },
+                "invalidAddress": "הזן כתובת דואר אלקטרוני תקינה.",
+                "added": "<strong>{address}</strong> נוספה.",
+                "confirmationSent": "שלחנו קישור אישור אל {address}. פתח אותו ולחץ על \"{action}\". סוכנים יוכלו לשלוח ממנה אחרי שתאושר. הקישור תקף ל-24 שעות.",
+                "beforeConfirm": "לפני שסוכנים יוכלו לשלוח ממנה, אשר שאתה יכול לקרוא את הדואר שלה: אנחנו שולחים קישור אישור לכתובת.",
+                "receivingOnly": "קבלה לא דורשת אישור. הקצה את הכתובת לסוכן בדף תיבת הדואר הנכנס של הסוכן כדי לנתב אליו את הדואר שלה.",
+                "back": "חזור",
+                "next": "הבא",
+                "adding": "מוסיף…",
+                "sending": "שולח…",
+                "sendConfirmation": "שלח הודעת אישור",
+                "later": "מאוחר יותר",
+                "done": "סיום"
             }
         },
         "channels": {

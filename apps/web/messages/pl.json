@@ -11937,6 +11937,54 @@
                 "description": "Przypisani agenci przestaną przez niego wysyłać i odbierać wiadomości. Jego historia wiadomości zostanie usunięta razem z nim. Aby zachować historię, wyłącz zamiast tego adres.",
                 "cancel": "Anuluj",
                 "confirm": "Usuń"
+            },
+            "wizard": {
+                "title": "Dodaj adres e-mail",
+                "step": "Krok {step} z 4",
+                "directionQuestion": "Do czego służy ten adres?",
+                "directions": {
+                    "outbound": {
+                        "label": "Wysyłanie",
+                        "hint": "Agenci wysyłają e-maile z tego adresu."
+                    },
+                    "inbound": {
+                        "label": "Odbieranie",
+                        "hint": "Poczta wysłana na ten adres trafia do agenta."
+                    },
+                    "both": {
+                        "label": "Wysyłanie i odbieranie",
+                        "hint": "Jedna skrzynka do obu celów."
+                    }
+                },
+                "providerQuestion": "Który dostawca go obsługuje?",
+                "receivingNote": {
+                    "inbound": "Tylko {providers} mogą odbierać pocztę. Wtyczka wybranego dostawcy musi być włączona i skonfigurowana w Ustawienia → Wtyczki.",
+                    "both": "Tylko {providers} mogą wysyłać i odbierać pocztę. Wtyczka wybranego dostawcy musi być włączona i skonfigurowana w Ustawienia → Wtyczki."
+                },
+                "address": "Adres e-mail",
+                "addressPlaceholder": "agenci@twoja-domena.com",
+                "senderName": "Nazwa nadawcy (opcjonalnie)",
+                "senderNamePlaceholder": "Wsparcie Acme",
+                "defaultForReplies": "Używaj jako domyślnego adresu dla odpowiedzi",
+                "webhookTitle": "Zarejestruj ten przychodzący webhook u dostawcy {provider}:",
+                "webhookSecretRequired": "Przychodzące webhooki bez prawidłowego sekretu są odrzucane, więc poczta dociera dopiero po ustawieniu sekretu.",
+                "inboundSecret": {
+                    "postmark": "Ustaw pole „Inbound webhook secret” we wtyczce Postmark (Ustawienia → Wtyczki) i zarejestruj adres URL z tym sekretem jako uwierzytelnianie Basic: https://postmark:'<'secret>@…",
+                    "mailgun": "Ustaw pole „Webhook signing key” we wtyczce Mailgun (Ustawienia → Wtyczki) i skieruj forward() trasy Mailgun na ten adres URL.",
+                    "everEmailRouter": "Użyj adresu w domenie routera: @ever.email, chyba że operator ustawił EVER_EMAIL_DOMAIN (jeden właściciel na skrzynkę). Wspólny router wysyła już na ten adres URL, gdy tylko operator ustawi EVER_EMAIL_ROUTER_SECRET; nie musisz niczego rejestrować."
+                },
+                "invalidAddress": "Wpisz prawidłowy adres e-mail.",
+                "added": "Dodano <strong>{address}</strong>.",
+                "confirmationSent": "Wysłaliśmy link potwierdzający na adres {address}. Otwórz go i kliknij „{action}”. Agenci będą mogli wysyłać z tego adresu po jego potwierdzeniu. Link jest ważny przez 24 godziny.",
+                "beforeConfirm": "Zanim agenci będą mogli wysyłać z tego adresu, potwierdź, że możesz czytać jego pocztę: wysyłamy link potwierdzający na ten adres.",
+                "receivingOnly": "Odbieranie nie wymaga potwierdzenia. Przypisz adres do agenta na stronie skrzynki odbiorczej tego agenta, aby kierować do niego pocztę.",
+                "back": "Wstecz",
+                "next": "Dalej",
+                "adding": "Dodawanie…",
+                "sending": "Wysyłanie…",
+                "sendConfirmation": "Wyślij e-mail z potwierdzeniem",
+                "later": "Później",
+                "done": "Gotowe"
             }
         },
         "channels": {

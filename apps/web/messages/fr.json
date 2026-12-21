@@ -11936,6 +11936,54 @@
                 "description": "Les agents qui lui sont affectés cessent d'envoyer et de recevoir par cette adresse. Son historique de messages est supprimé avec elle. Pour conserver l'historique, désactivez plutôt l'adresse.",
                 "cancel": "Annuler",
                 "confirm": "Supprimer"
+            },
+            "wizard": {
+                "title": "Ajouter une adresse e-mail",
+                "step": "Étape {step} sur 4",
+                "directionQuestion": "À quoi sert cette adresse ?",
+                "directions": {
+                    "outbound": {
+                        "label": "Envoyer",
+                        "hint": "Les agents envoient des e-mails depuis cette adresse."
+                    },
+                    "inbound": {
+                        "label": "Recevoir",
+                        "hint": "Les e-mails envoyés à cette adresse parviennent à un agent."
+                    },
+                    "both": {
+                        "label": "Envoyer et recevoir",
+                        "hint": "Une seule boîte pour les deux."
+                    }
+                },
+                "providerQuestion": "Quel fournisseur la gère ?",
+                "receivingNote": {
+                    "inbound": "Seuls {providers} peuvent recevoir des e-mails. Le plugin du fournisseur choisi doit être activé et configuré dans Paramètres → Plugins.",
+                    "both": "Seuls {providers} peuvent envoyer et recevoir des e-mails. Le plugin du fournisseur choisi doit être activé et configuré dans Paramètres → Plugins."
+                },
+                "address": "Adresse e-mail",
+                "addressPlaceholder": "agents@votre-domaine.com",
+                "senderName": "Nom de l'expéditeur (facultatif)",
+                "senderNamePlaceholder": "Support Acme",
+                "defaultForReplies": "Utiliser comme adresse par défaut pour les réponses",
+                "webhookTitle": "Enregistrez ce webhook entrant chez {provider} :",
+                "webhookSecretRequired": "Les webhooks entrants sans secret valide sont refusés : les e-mails n'arrivent qu'une fois le secret défini.",
+                "inboundSecret": {
+                    "postmark": "Renseignez le champ « Inbound webhook secret » du plugin Postmark (Paramètres → Plugins) et enregistrez l'URL avec ce secret en authentification Basic : https://postmark:'<'secret>@…",
+                    "mailgun": "Renseignez le champ « Webhook signing key » du plugin Mailgun (Paramètres → Plugins) et dirigez le forward() d'une route Mailgun vers l'URL.",
+                    "everEmailRouter": "Utilisez une adresse du domaine du routeur : @ever.email, sauf si l'opérateur a défini EVER_EMAIL_DOMAIN (un propriétaire par boîte). Le routeur partagé envoie déjà vers cette URL dès que l'opérateur définit EVER_EMAIL_ROUTER_SECRET ; vous n'avez rien à enregistrer."
+                },
+                "invalidAddress": "Saisissez une adresse e-mail valide.",
+                "added": "<strong>{address}</strong> a été ajoutée.",
+                "confirmationSent": "Nous avons envoyé un lien de confirmation à {address}. Ouvrez-le et cliquez sur « {action} ». Les agents pourront envoyer depuis cette adresse une fois confirmée. Le lien est valable 24 heures.",
+                "beforeConfirm": "Avant que les agents puissent envoyer depuis cette adresse, confirmez que vous pouvez lire ses e-mails : nous envoyons un lien de confirmation à l'adresse.",
+                "receivingOnly": "La réception ne demande aucune confirmation. Attribuez l'adresse à un agent depuis la page de boîte de réception de l'agent pour acheminer ses e-mails.",
+                "back": "Retour",
+                "next": "Suivant",
+                "adding": "Ajout…",
+                "sending": "Envoi…",
+                "sendConfirmation": "Envoyer l'e-mail de confirmation",
+                "later": "Plus tard",
+                "done": "Terminé"
             }
         },
         "channels": {

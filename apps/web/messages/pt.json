@@ -11937,6 +11937,54 @@
                 "description": "Os agentes atribuídos a ele param de enviar e receber por ele. O histórico de mensagens é removido junto. Para manter o histórico, desative o endereço em vez disso.",
                 "cancel": "Cancelar",
                 "confirm": "Remover"
+            },
+            "wizard": {
+                "title": "Adicionar um endereço de e-mail",
+                "step": "Etapa {step} de 4",
+                "directionQuestion": "Para que serve este endereço?",
+                "directions": {
+                    "outbound": {
+                        "label": "Enviar",
+                        "hint": "Os agentes enviam e-mails deste endereço."
+                    },
+                    "inbound": {
+                        "label": "Receber",
+                        "hint": "E-mails enviados a este endereço chegam a um agente."
+                    },
+                    "both": {
+                        "label": "Enviar e receber",
+                        "hint": "Uma caixa de correio para ambos."
+                    }
+                },
+                "providerQuestion": "Qual provedor o gerencia?",
+                "receivingNote": {
+                    "inbound": "Apenas {providers} podem receber e-mails. O plugin do provedor escolhido precisa estar ativado e configurado em Configurações → Plugins.",
+                    "both": "Apenas {providers} podem enviar e receber e-mails. O plugin do provedor escolhido precisa estar ativado e configurado em Configurações → Plugins."
+                },
+                "address": "Endereço de e-mail",
+                "addressPlaceholder": "agentes@seu-dominio.com",
+                "senderName": "Nome do remetente (opcional)",
+                "senderNamePlaceholder": "Suporte Acme",
+                "defaultForReplies": "Usar como endereço padrão para respostas",
+                "webhookTitle": "Registre este webhook de entrada em {provider}:",
+                "webhookSecretRequired": "Webhooks de entrada sem um segredo válido são recusados, então os e-mails só chegam depois que o segredo for definido.",
+                "inboundSecret": {
+                    "postmark": "Defina o campo “Inbound webhook secret” do plugin Postmark (Configurações → Plugins) e registre a URL com ele como autenticação Basic: https://postmark:'<'secret>@…",
+                    "mailgun": "Defina o campo “Webhook signing key” do plugin Mailgun (Configurações → Plugins) e aponte o forward() de uma rota do Mailgun para a URL.",
+                    "everEmailRouter": "Use um endereço no domínio do roteador: @ever.email, a menos que o operador tenha definido EVER_EMAIL_DOMAIN (um proprietário por caixa de correio). O roteador compartilhado já envia para esta URL assim que o operador define EVER_EMAIL_ROUTER_SECRET; não há nada para você registrar."
+                },
+                "invalidAddress": "Informe um endereço de e-mail válido.",
+                "added": "<strong>{address}</strong> foi adicionado.",
+                "confirmationSent": "Enviamos um link de confirmação para {address}. Abra-o e clique em “{action}”. Os agentes poderão enviar deste endereço assim que ele for confirmado. O link vale por 24 horas.",
+                "beforeConfirm": "Antes que os agentes possam enviar deste endereço, confirme que você consegue ler os e-mails dele: enviamos um link de confirmação para o endereço.",
+                "receivingOnly": "Receber não exige confirmação. Atribua o endereço a um agente na página da caixa de entrada do agente para direcionar os e-mails dele.",
+                "back": "Voltar",
+                "next": "Avançar",
+                "adding": "Adicionando…",
+                "sending": "Enviando…",
+                "sendConfirmation": "Enviar e-mail de confirmação",
+                "later": "Mais tarde",
+                "done": "Concluído"
             }
         },
         "channels": {

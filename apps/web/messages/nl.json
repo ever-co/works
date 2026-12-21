@@ -11937,6 +11937,54 @@
                 "description": "Agents die eraan zijn toegewezen, versturen en ontvangen er niet meer via. De berichtgeschiedenis wordt mee verwijderd. Schakel het adres liever uit om de geschiedenis te bewaren.",
                 "cancel": "Annuleren",
                 "confirm": "Verwijderen"
+            },
+            "wizard": {
+                "title": "E-mailadres toevoegen",
+                "step": "Stap {step} van 4",
+                "directionQuestion": "Waarvoor is dit adres?",
+                "directions": {
+                    "outbound": {
+                        "label": "Verzenden",
+                        "hint": "Agents verzenden e-mail vanaf dit adres."
+                    },
+                    "inbound": {
+                        "label": "Ontvangen",
+                        "hint": "E-mail naar dit adres komt bij een agent terecht."
+                    },
+                    "both": {
+                        "label": "Verzenden en ontvangen",
+                        "hint": "Eén mailbox voor beide."
+                    }
+                },
+                "providerQuestion": "Welke provider verwerkt het?",
+                "receivingNote": {
+                    "inbound": "Alleen {providers} kunnen e-mail ontvangen. De plug-in van de gekozen provider moet zijn ingeschakeld en ingesteld onder Instellingen → Plug-ins.",
+                    "both": "Alleen {providers} kunnen e-mail verzenden en ontvangen. De plug-in van de gekozen provider moet zijn ingeschakeld en ingesteld onder Instellingen → Plug-ins."
+                },
+                "address": "E-mailadres",
+                "addressPlaceholder": "agents@jouw-domein.com",
+                "senderName": "Afzendernaam (optioneel)",
+                "senderNamePlaceholder": "Acme Klantenservice",
+                "defaultForReplies": "Gebruiken als standaardadres voor antwoorden",
+                "webhookTitle": "Registreer deze inkomende webhook bij {provider}:",
+                "webhookSecretRequired": "Inkomende webhooks zonder geldig geheim worden geweigerd, dus e-mail komt pas binnen als het geheim is ingesteld.",
+                "inboundSecret": {
+                    "postmark": "Stel in de Postmark-plug-in het veld “Inbound webhook secret” in (Instellingen → Plug-ins) en registreer de URL daarmee als Basic-authenticatie: https://postmark:'<'secret>@…",
+                    "mailgun": "Stel in de Mailgun-plug-in het veld “Webhook signing key” in (Instellingen → Plug-ins) en laat forward() van een Mailgun-route naar de URL wijzen.",
+                    "everEmailRouter": "Gebruik een adres op het routerdomein: @ever.email, tenzij de beheerder EVER_EMAIL_DOMAIN heeft ingesteld (één eigenaar per mailbox). De gedeelde router stuurt al naar deze URL zodra de beheerder EVER_EMAIL_ROUTER_SECRET instelt; je hoeft zelf niets te registreren."
+                },
+                "invalidAddress": "Voer een geldig e-mailadres in.",
+                "added": "<strong>{address}</strong> is toegevoegd.",
+                "confirmationSent": "We hebben een bevestigingslink naar {address} gestuurd. Open hem en klik op “{action}”. Agents kunnen vanaf het adres verzenden zodra het bevestigd is. De link is 24 uur geldig.",
+                "beforeConfirm": "Bevestig, voordat agents vanaf het adres kunnen verzenden, dat je de e-mail ervan kunt lezen: we sturen een bevestigingslink naar het adres.",
+                "receivingOnly": "Ontvangen vereist geen bevestiging. Wijs het adres toe aan een agent op de inboxpagina van die agent om de e-mail ervan door te sturen.",
+                "back": "Terug",
+                "next": "Volgende",
+                "adding": "Toevoegen…",
+                "sending": "Verzenden…",
+                "sendConfirmation": "Bevestigingsmail versturen",
+                "later": "Later",
+                "done": "Klaar"
             }
         },
         "channels": {

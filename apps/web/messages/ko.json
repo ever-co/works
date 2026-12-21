@@ -11937,6 +11937,54 @@
                 "description": "이 주소에 배정된 에이전트는 이 주소로 보내고 받는 것을 멈춥니다. 메시지 기록도 함께 제거됩니다. 기록을 유지하려면 대신 주소를 비활성화하세요.",
                 "cancel": "취소",
                 "confirm": "제거"
+            },
+            "wizard": {
+                "title": "이메일 주소 추가",
+                "step": "{step}/4단계",
+                "directionQuestion": "이 주소의 용도는 무엇인가요?",
+                "directions": {
+                    "outbound": {
+                        "label": "보내기",
+                        "hint": "에이전트가 이 주소에서 이메일을 보냅니다."
+                    },
+                    "inbound": {
+                        "label": "받기",
+                        "hint": "이 주소로 오는 이메일이 에이전트에게 전달됩니다."
+                    },
+                    "both": {
+                        "label": "보내기 및 받기",
+                        "hint": "하나의 메일함으로 둘 다 처리합니다."
+                    }
+                },
+                "providerQuestion": "어떤 제공업체가 처리하나요?",
+                "receivingNote": {
+                    "inbound": "메일을 받을 수 있는 것은 {providers}뿐입니다. 선택한 제공업체의 플러그인을 설정 → 플러그인에서 활성화하고 구성해야 합니다.",
+                    "both": "메일을 보내고 받을 수 있는 것은 {providers}뿐입니다. 선택한 제공업체의 플러그인을 설정 → 플러그인에서 활성화하고 구성해야 합니다."
+                },
+                "address": "이메일 주소",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "보낸 사람 이름(선택)",
+                "senderNamePlaceholder": "Acme 지원팀",
+                "defaultForReplies": "답장의 기본 주소로 사용",
+                "webhookTitle": "이 수신 웹훅을 {provider}에 등록하세요:",
+                "webhookSecretRequired": "유효한 비밀 값이 없는 수신 웹훅은 거부되므로, 비밀 값을 설정해야 메일이 도착합니다.",
+                "inboundSecret": {
+                    "postmark": "Postmark 플러그인의 \"Inbound webhook secret\"을 설정하고(설정 → 플러그인) 이 값을 Basic 인증으로 사용해 URL을 등록하세요: https://postmark:'<'secret>@…",
+                    "mailgun": "Mailgun 플러그인의 \"Webhook signing key\"를 설정하고(설정 → 플러그인) Mailgun 라우트의 forward()가 이 URL을 가리키도록 하세요.",
+                    "everEmailRouter": "라우터 도메인의 주소를 사용하세요: 운영자가 EVER_EMAIL_DOMAIN을 설정하지 않았다면 @ever.email입니다(메일함마다 소유자 1명). 운영자가 EVER_EMAIL_ROUTER_SECRET을 설정하면 공유 라우터가 이 URL로 전송하므로 직접 등록할 것은 없습니다."
+                },
+                "invalidAddress": "유효한 이메일 주소를 입력하세요.",
+                "added": "<strong>{address}</strong>이(가) 추가되었습니다.",
+                "confirmationSent": "{address}(으)로 확인 링크를 보냈습니다. 링크를 열고 \"{action}\"을(를) 클릭하세요. 확인되면 에이전트가 이 주소에서 보낼 수 있습니다. 링크는 24시간 동안 유효합니다.",
+                "beforeConfirm": "에이전트가 이 주소에서 보내기 전에 이 주소의 메일을 읽을 수 있는지 확인하세요. 주소로 확인 링크를 보냅니다.",
+                "receivingOnly": "받기에는 확인이 필요 없습니다. 메일을 전달하려면 에이전트의 받은편지함 페이지에서 주소를 에이전트에 할당하세요.",
+                "back": "뒤로",
+                "next": "다음",
+                "adding": "추가 중…",
+                "sending": "보내는 중…",
+                "sendConfirmation": "확인 이메일 보내기",
+                "later": "나중에",
+                "done": "완료"
             }
         },
         "channels": {

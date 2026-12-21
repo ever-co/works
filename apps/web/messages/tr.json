@@ -11937,6 +11937,54 @@
                 "description": "Atanan ajanlar bu adres üzerinden gönderip almayı bırakır. Mesaj geçmişi de onunla birlikte kaldırılır. Geçmişi korumak için bunun yerine adresi devre dışı bırakın.",
                 "cancel": "İptal",
                 "confirm": "Kaldır"
+            },
+            "wizard": {
+                "title": "E-posta adresi ekle",
+                "step": "Adım {step}/4",
+                "directionQuestion": "Bu adres ne için?",
+                "directions": {
+                    "outbound": {
+                        "label": "Gönder",
+                        "hint": "Ajanlar bu adresten e-posta gönderir."
+                    },
+                    "inbound": {
+                        "label": "Al",
+                        "hint": "Bu adrese gelen e-posta bir ajana ulaşır."
+                    },
+                    "both": {
+                        "label": "Gönder ve al",
+                        "hint": "İkisi için tek posta kutusu."
+                    }
+                },
+                "providerQuestion": "Hangi sağlayıcı yönetiyor?",
+                "receivingNote": {
+                    "inbound": "Yalnızca {providers} e-posta alabilir. Seçilen sağlayıcının eklentisi Ayarlar → Eklentiler altında etkinleştirilmiş ve yapılandırılmış olmalıdır.",
+                    "both": "Yalnızca {providers} e-posta gönderip alabilir. Seçilen sağlayıcının eklentisi Ayarlar → Eklentiler altında etkinleştirilmiş ve yapılandırılmış olmalıdır."
+                },
+                "address": "E-posta adresi",
+                "addressPlaceholder": "ajanlar@alan-adiniz.com",
+                "senderName": "Gönderen adı (isteğe bağlı)",
+                "senderNamePlaceholder": "Acme Destek",
+                "defaultForReplies": "Yanıtlar için varsayılan adres olarak kullan",
+                "webhookTitle": "Bu gelen webhook'u {provider} üzerinde kaydedin:",
+                "webhookSecretRequired": "Geçerli bir gizli anahtarı olmayan gelen webhook'lar reddedilir, bu yüzden e-posta ancak gizli anahtar ayarlandığında gelir.",
+                "inboundSecret": {
+                    "postmark": "Postmark eklentisinin \"Inbound webhook secret\" alanını ayarlayın (Ayarlar → Eklentiler) ve URL'yi bununla Basic kimlik doğrulaması olarak kaydedin: https://postmark:'<'secret>@…",
+                    "mailgun": "Mailgun eklentisinin \"Webhook signing key\" alanını ayarlayın (Ayarlar → Eklentiler) ve bir Mailgun rotasının forward() çağrısını bu URL'ye yönlendirin.",
+                    "everEmailRouter": "Yönlendirici alan adında bir adres kullanın: operatör EVER_EMAIL_DOMAIN ayarlamadıysa @ever.email (posta kutusu başına bir sahip). Operatör EVER_EMAIL_ROUTER_SECRET ayarladığında paylaşılan yönlendirici bu URL'ye zaten gönderir; sizin kaydetmeniz gereken bir şey yok."
+                },
+                "invalidAddress": "Geçerli bir e-posta adresi girin.",
+                "added": "<strong>{address}</strong> eklendi.",
+                "confirmationSent": "{address} adresine bir onay bağlantısı gönderdik. Bağlantıyı açıp \"{action}\" düğmesine tıklayın. Adres onaylandığında ajanlar bu adresten gönderebilir. Bağlantı 24 saat geçerlidir.",
+                "beforeConfirm": "Ajanların bu adresten gönderebilmesi için önce adresin postasını okuyabildiğinizi onaylayın: adrese bir onay bağlantısı göndeririz.",
+                "receivingOnly": "Almak için onay gerekmez. Postasını yönlendirmek için adresi, ajanın gelen kutusu sayfasından bir ajana atayın.",
+                "back": "Geri",
+                "next": "İleri",
+                "adding": "Ekleniyor…",
+                "sending": "Gönderiliyor…",
+                "sendConfirmation": "Onay e-postası gönder",
+                "later": "Sonra",
+                "done": "Bitti"
             }
         },
         "channels": {

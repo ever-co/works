@@ -11937,6 +11937,54 @@
                 "description": "Các tác nhân được gán sẽ ngừng gửi và nhận qua địa chỉ này. Lịch sử tin nhắn cũng bị xóa theo. Để giữ lịch sử, hãy tắt địa chỉ thay vì xóa.",
                 "cancel": "Hủy",
                 "confirm": "Xóa"
+            },
+            "wizard": {
+                "title": "Thêm địa chỉ email",
+                "step": "Bước {step}/4",
+                "directionQuestion": "Địa chỉ này dùng để làm gì?",
+                "directions": {
+                    "outbound": {
+                        "label": "Gửi",
+                        "hint": "Tác nhân gửi email từ địa chỉ này."
+                    },
+                    "inbound": {
+                        "label": "Nhận",
+                        "hint": "Email gửi đến địa chỉ này sẽ đến một tác nhân."
+                    },
+                    "both": {
+                        "label": "Gửi và nhận",
+                        "hint": "Một hộp thư cho cả hai."
+                    }
+                },
+                "providerQuestion": "Nhà cung cấp nào xử lý địa chỉ này?",
+                "receivingNote": {
+                    "inbound": "Chỉ {providers} có thể nhận thư. Plugin của nhà cung cấp đã chọn phải được bật và cấu hình trong Cài đặt → Plugin.",
+                    "both": "Chỉ {providers} có thể gửi và nhận thư. Plugin của nhà cung cấp đã chọn phải được bật và cấu hình trong Cài đặt → Plugin."
+                },
+                "address": "Địa chỉ email",
+                "addressPlaceholder": "agents@ten-mien-cua-ban.com",
+                "senderName": "Tên người gửi (không bắt buộc)",
+                "senderNamePlaceholder": "Hỗ trợ Acme",
+                "defaultForReplies": "Dùng làm địa chỉ mặc định để trả lời",
+                "webhookTitle": "Đăng ký webhook nhận này tại {provider}:",
+                "webhookSecretRequired": "Webhook nhận không có bí mật hợp lệ sẽ bị từ chối, nên thư chỉ đến sau khi bí mật được đặt.",
+                "inboundSecret": {
+                    "postmark": "Đặt trường \"Inbound webhook secret\" của plugin Postmark (Cài đặt → Plugin) và đăng ký URL với giá trị đó dưới dạng Basic auth: https://postmark:'<'secret>@…",
+                    "mailgun": "Đặt trường \"Webhook signing key\" của plugin Mailgun (Cài đặt → Plugin) và trỏ forward() của một route Mailgun tới URL này.",
+                    "everEmailRouter": "Dùng một địa chỉ trên tên miền của router: @ever.email, trừ khi nhà vận hành đã đặt EVER_EMAIL_DOMAIN (mỗi hộp thư một chủ sở hữu). Router dùng chung đã gửi tới URL này ngay khi nhà vận hành đặt EVER_EMAIL_ROUTER_SECRET; bạn không cần tự đăng ký gì."
+                },
+                "invalidAddress": "Nhập địa chỉ email hợp lệ.",
+                "added": "Đã thêm <strong>{address}</strong>.",
+                "confirmationSent": "Chúng tôi đã gửi liên kết xác nhận tới {address}. Mở liên kết và nhấp \"{action}\". Tác nhân có thể gửi từ địa chỉ này sau khi được xác nhận. Liên kết có hiệu lực trong 24 giờ.",
+                "beforeConfirm": "Trước khi tác nhân có thể gửi từ địa chỉ này, hãy xác nhận bạn đọc được thư của nó: chúng tôi gửi liên kết xác nhận tới địa chỉ.",
+                "receivingOnly": "Nhận thư không cần xác nhận. Gán địa chỉ cho một tác nhân trên trang hộp thư đến của tác nhân để định tuyến thư của nó.",
+                "back": "Quay lại",
+                "next": "Tiếp",
+                "adding": "Đang thêm…",
+                "sending": "Đang gửi…",
+                "sendConfirmation": "Gửi email xác nhận",
+                "later": "Để sau",
+                "done": "Xong"
             }
         },
         "channels": {

@@ -11937,6 +11937,54 @@
                 "description": "Agen yang ditugaskan ke alamat ini berhenti mengirim dan menerima melaluinya. Riwayat pesannya ikut dihapus. Untuk menyimpan riwayat, nonaktifkan alamat ini saja.",
                 "cancel": "Batal",
                 "confirm": "Hapus"
+            },
+            "wizard": {
+                "title": "Tambah alamat email",
+                "step": "Langkah {step} dari 4",
+                "directionQuestion": "Alamat ini untuk apa?",
+                "directions": {
+                    "outbound": {
+                        "label": "Kirim",
+                        "hint": "Agen mengirim email dari alamat ini."
+                    },
+                    "inbound": {
+                        "label": "Terima",
+                        "hint": "Email ke alamat ini sampai ke agen."
+                    },
+                    "both": {
+                        "label": "Kirim dan terima",
+                        "hint": "Satu kotak surat untuk keduanya."
+                    }
+                },
+                "providerQuestion": "Penyedia mana yang menanganinya?",
+                "receivingNote": {
+                    "inbound": "Hanya {providers} yang dapat menerima email. Plugin penyedia yang dipilih harus diaktifkan dan dikonfigurasi di Pengaturan → Plugin.",
+                    "both": "Hanya {providers} yang dapat mengirim dan menerima email. Plugin penyedia yang dipilih harus diaktifkan dan dikonfigurasi di Pengaturan → Plugin."
+                },
+                "address": "Alamat email",
+                "addressPlaceholder": "agen@domain-anda.com",
+                "senderName": "Nama pengirim (opsional)",
+                "senderNamePlaceholder": "Dukungan Acme",
+                "defaultForReplies": "Gunakan sebagai alamat default untuk balasan",
+                "webhookTitle": "Daftarkan webhook masuk ini di {provider}:",
+                "webhookSecretRequired": "Webhook masuk tanpa rahasia yang valid ditolak, jadi email baru masuk setelah rahasia diatur.",
+                "inboundSecret": {
+                    "postmark": "Atur kolom \"Inbound webhook secret\" di plugin Postmark (Pengaturan → Plugin) dan daftarkan URL dengan nilai itu sebagai Basic auth: https://postmark:'<'secret>@…",
+                    "mailgun": "Atur kolom \"Webhook signing key\" di plugin Mailgun (Pengaturan → Plugin) dan arahkan forward() sebuah route Mailgun ke URL tersebut.",
+                    "everEmailRouter": "Gunakan alamat di domain router: @ever.email kecuali operator mengatur EVER_EMAIL_DOMAIN (satu pemilik per kotak surat). Router bersama sudah mengirim ke URL ini begitu operator mengatur EVER_EMAIL_ROUTER_SECRET; Anda tidak perlu mendaftarkan apa pun."
+                },
+                "invalidAddress": "Masukkan alamat email yang valid.",
+                "added": "<strong>{address}</strong> telah ditambahkan.",
+                "confirmationSent": "Kami telah mengirim tautan konfirmasi ke {address}. Buka tautan itu dan klik \"{action}\". Agen dapat mengirim dari alamat ini setelah dikonfirmasi. Tautan berlaku selama 24 jam.",
+                "beforeConfirm": "Sebelum agen dapat mengirim dari alamat ini, konfirmasikan bahwa Anda dapat membaca emailnya: kami mengirim tautan konfirmasi ke alamat tersebut.",
+                "receivingOnly": "Menerima tidak memerlukan konfirmasi. Tetapkan alamat ke agen di halaman kotak masuk agen untuk meneruskan emailnya.",
+                "back": "Kembali",
+                "next": "Berikutnya",
+                "adding": "Menambahkan…",
+                "sending": "Mengirim…",
+                "sendConfirmation": "Kirim email konfirmasi",
+                "later": "Nanti",
+                "done": "Selesai"
             }
         },
         "channels": {
