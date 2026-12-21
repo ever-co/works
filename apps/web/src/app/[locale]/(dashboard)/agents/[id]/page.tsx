@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Bot, CalendarClock, Clock, HeartPulse, Monitor, Moon, TriangleAlert } from 'lucide-react';
 import { agentsAPI, type Agent } from '@/lib/api/agents';
-import { isAgentIdleBehavior, type AgentIdleBehavior } from '@/lib/api/agents.shared';
+import { isAgentIdleBehavior } from '@/lib/api/agents.shared';
 import { AgentAttachmentsPanel } from '@/components/agents/AgentAttachmentsPanel';
 import { AgentGuardrailsCard } from '@/components/agents/AgentGuardrailsCard';
 import { AgentSessionsBlock } from '@/components/agents/AgentSessionsBlock';
@@ -28,14 +28,6 @@ const STATUS_TONE: Record<Agent['status'], string> = {
     error: 'bg-danger/10 text-danger',
     archived: 'bg-text-muted/10 text-text-muted',
 };
-
-/** A stored value outside the enum (an imported envelope) shows as written. */
-function idleBehaviorLabel(value: string, t: (behavior: AgentIdleBehavior) => string): string {
-    if (isAgentIdleBehavior(value)) {
-        return t(value);
-    }
-    return value;
-}
 
 function initialsOf(name: string): string {
     return (
@@ -88,6 +80,11 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     const showWatchComputer = isFleetEnabled();
     const tComputer = await getTranslations('dashboard.computer');
     const tIdleBehavior = await getTranslations('dashboard.agentsPage.settings.idleBehavior');
+    // A stored value outside the enum (an imported envelope) shows as written.
+    let idleBehaviorLabel: string = agent.idleBehavior;
+    if (isAgentIdleBehavior(agent.idleBehavior)) {
+        idleBehaviorLabel = tIdleBehavior(agent.idleBehavior);
+    }
 
     return (
         <div className="p-6 space-y-4 max-w-screen-2xl mx-auto">
@@ -159,7 +156,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                     {agent.heartbeatCadence ?? 'Manual'}
                 </StatTile>
                 <StatTile icon={Moon} label="Idle behavior">
-                    {idleBehaviorLabel(agent.idleBehavior, tIdleBehavior)}
+                    {idleBehaviorLabel}
                 </StatTile>
                 <StatTile icon={Clock} label="Last run">
                     {agent.lastRunAt ? <ShowDateTime value={agent.lastRunAt} /> : '—'}
