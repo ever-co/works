@@ -54,11 +54,20 @@ Per-Agent JSON envelope round-trip (Phase 6a, N5 override).
 
 - Status transitions are guarded by the state-machine in
   `AgentsService.transition()`. Disallowed moves return 400.
-- Activity-log rows are emitted on every mutation:
-  `AGENT_CREATED / UPDATED / PAUSED / RESUMED / ARCHIVED / DELETED /
-FILE_EDITED / FILE_REVERTED / FILE_EDIT_FAILED / BUDGET_EXCEEDED /
-EXPORTED / IMPORTED / HEARTBEAT_STARTED / HEARTBEAT_COMPLETED /
-HEARTBEAT_FAILED / RUN_CANCELLED`.
+- Activity-log rows, for the person who acted:
+  `AGENT_CREATED / PAUSED / RESUMED / ARCHIVED / UNARCHIVED / DELETED /
+FILE_EDITED / FILE_REVERTED / BUDGET_EXCEEDED / EXPORTED / IMPORTED /
+HEARTBEAT_COMPLETED / HEARTBEAT_FAILED / RUN_TRIGGERED / RUN_CANCELLED /
+TASK_ASSIGNED`. `FILE_REVERTED` is a save refused because the file
+  changed elsewhere (status `failed`).
+- `PATCH /api/agents/:id` writes no activity row: there is no
+  `AGENT_UPDATED` type. File edits are `FILE_EDITED`.
+- `AGENT_HEARTBEAT_STARTED` and `AGENT_FILE_EDIT_FAILED` are defined but
+  not written. Every heartbeat run already writes one row when it ends
+  (`HEARTBEAT_COMPLETED` or `HEARTBEAT_FAILED`), and a cadence can fire
+  every minute. Agent files are stored in the database, and an edit that
+  is refused (name, size, a secret in the body) is answered to the caller
+  instead of logged.
 - Heartbeat dispatch lives in `agent-heartbeat-dispatcher.task.ts`
   (Trigger.dev cron). Per-Agent runs land in `agent-heartbeat.task.ts`
   with a CAS-claim on `agents.nextHeartbeatAt`.
