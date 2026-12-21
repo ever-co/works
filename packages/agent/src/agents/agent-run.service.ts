@@ -512,7 +512,7 @@ export class AgentRunService {
             context.runId,
         );
 
-        // 2b. agents/spec.md §5.2 — an idle scheduled heartbeat of an
+        // 2b. agents/spec.md §5.2: an idle scheduled heartbeat of an
         // `observe` Agent only reads: its prompt says so and its write tools
         // are withheld in the tool loop.
         const observeOnly = await this.isObserveOnlyHeartbeat(context, agent);
@@ -2585,7 +2585,7 @@ export class AgentRunService {
     }
 
     /**
-     * agents/spec.md §5.2 — is this the idle tick of an `observe` Agent? A
+     * agents/spec.md §5.2: is this the idle tick of an `observe` Agent? A
      * scheduled heartbeat (not Run now, which records `manual`) of an Agent
      * with no open Task assigned. Every other run, and every run of a
      * `propose` or `noop` Agent, is unchanged and reads nothing extra.

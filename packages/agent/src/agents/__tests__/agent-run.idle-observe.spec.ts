@@ -11,7 +11,7 @@ import type { AgentAiDispatchFacade, AgentAiDispatchResult } from '../agent-ai-d
 import type { AgentToolDescriptor, AgentToolService } from '../agent-tool.service';
 
 /**
- * agents/spec.md §5.2 — the idle tick of an `observe` Agent only reads.
+ * agents/spec.md §5.2: the idle tick of an `observe` Agent only reads.
  *
  * A scheduled heartbeat with no open Task assigned is offered the reading
  * tools alone and told the tick is read-only. Run now, a heartbeat with
@@ -102,7 +102,7 @@ const FULL_SURFACE = [
     'createSubAgent',
 ];
 
-describe('AgentRunService — idle heartbeat of an observe Agent', () => {
+describe('AgentRunService: idle heartbeat of an observe Agent', () => {
     /* eslint-disable @typescript-eslint/no-explicit-any */
     let agents: any;
     let runs: any;
