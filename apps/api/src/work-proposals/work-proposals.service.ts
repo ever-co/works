@@ -1,4 +1,11 @@
-import { BadRequestException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import {
+    BadRequestException,
+    Inject,
+    Injectable,
+    Logger,
+    Optional,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import type { RecordListView } from '@ever-works/contracts';
 import { RecordAccessPolicy } from '@ever-works/agent/record-visibility';
 import type { OwnershipScope } from '@ever-works/agent/database';
@@ -11,10 +18,15 @@ import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { UserRepository } from '@ever-works/agent/database';
 import {
     IDEA_BUILD_EXECUTE_DISPATCHER,
+    IdeaBuildChoicesService,
+    IdeaBuildExecutorService,
+    type IdeaBuildChoicesInput,
     type IdeaBuildExecuteDispatcher,
+    type IdeaBuildOptions,
 } from '@ever-works/agent/work-agent';
 import {
     DEFAULT_MAX_PENDING_WORK_PROPOSALS,
+    type IdeaBuildChoiceColumns,
     UserResearchService,
     UserResearchLimitsService,
     UserResearchRateLimitedError,
@@ -72,6 +84,11 @@ export class WorkProposalsApiService {
         // Record visibility (EW-P1-3) — the shared / org tabs and the readable get.
         // Appended LAST + @Optional(): absent means Ideas stay owner-only.
         @Optional() private readonly accessPolicy?: RecordAccessPolicy,
+        // The type, plugins and target Work of a build. Appended LAST + @Optional():
+        // absent, a request that names none of them works as before.
+        @Optional() private readonly buildChoices?: IdeaBuildChoicesService,
+        // Starts the update of `improveWork`. Appended LAST + @Optional().
+        @Optional() private readonly ideaBuilds?: IdeaBuildExecutorService,
     ) {}
 
     /**
@@ -153,10 +170,132 @@ export class WorkProposalsApiService {
         // at the newest link). The shared helper lives on the agent-side
         // service so the Goal-completion handler can call it with
         // `[BUILDING]` instead.
-        return this.proposals.acceptInternal(userId, proposalId, workId, [
+        const accepted = await this.proposals.acceptInternal(userId, proposalId, workId, [
             WorkProposalStatus.PENDING,
             WorkProposalStatus.ACCEPTED,
         ]);
+        if (accepted) {
+            await this.turnOnChosenPlugins(userId, proposalId, workId);
+        }
+        return accepted;
+    }
+
+    /**
+     * The Build dialog records its choices on the Idea, then the person creates the
+     * Work and links it here before its content is generated. This is where the
+     * plugins they chose are turned on for it.
+     */
+    private async turnOnChosenPlugins(
+        userId: string,
+        proposalId: string,
+        workId: string,
+    ): Promise<void> {
+        if (!this.buildChoices) return;
+        const proposal = await this.proposals.getForUser(userId, proposalId);
+        const pluginIds = proposal?.buildPluginIds ?? [];
+        if (pluginIds.length === 0) return;
+        await this.buildChoices.turnOnPlugins(userId, workId, pluginIds);
+    }
+
+    /** What the Build dialog offers for this Idea; `null` when it is not the caller's. */
+    async buildOptions(
+        userId: string,
+        proposalId: string,
+        scope: { organizationId?: string | null } = {},
+    ): Promise<(IdeaBuildOptions & { automaticBuilds: boolean }) | null> {
+        const proposal = await this.proposals.getForUser(userId, proposalId);
+        if (!proposal) return null;
+        const [options, automaticBuilds] = await Promise.all([
+            this.requireBuildChoices().options(userId, proposal, scope),
+            this.buildsRunUnattended(userId),
+        ]);
+        return { ...options, automaticBuilds };
+    }
+
+    /** Record the choices of the next build, without starting one. */
+    async recordBuildChoices(
+        userId: string,
+        proposalId: string,
+        input: IdeaBuildChoicesInput,
+    ): Promise<WorkProposal | null> {
+        const existing = await this.proposals.getForUser(userId, proposalId);
+        if (!existing) return null;
+        if (existing.status === WorkProposalStatus.BUILDING) {
+            throw new BadRequestException('This Idea is being built. Wait for the build to end.');
+        }
+        const choices = await this.resolveBuildChoices(userId, existing, input);
+        if (Object.keys(choices).length === 0) return existing;
+        return this.proposals.recordBuildChoices(userId, proposalId, choices);
+    }
+
+    /**
+     * Improve an existing Work with this Idea, without the build queue. The Idea is
+     * linked to the Work only once the update has started: a refused start (already
+     * generating, never generated) leaves it unbuilt, with the choices recorded.
+     */
+    async improveWork(
+        userId: string,
+        proposalId: string,
+        input: { targetWorkId: string; pluginIds?: string[] | null },
+    ): Promise<WorkProposal | null> {
+        const ideaBuilds = this.ideaBuilds;
+        if (!ideaBuilds) {
+            throw new ServiceUnavailableException('Updating a Work is not available.');
+        }
+        const existing = await this.proposals.getForUser(userId, proposalId);
+        if (!existing) return null;
+        // A queued build that runs on its own would improve the same Work a second time.
+        const isWaitingForItsBuild =
+            existing.status === WorkProposalStatus.QUEUED &&
+            (await this.buildsRunUnattended(userId));
+        if (isWaitingForItsBuild) {
+            throw new BadRequestException(
+                'This Idea is already queued for a build. Wait for the build to end.',
+            );
+        }
+        const idea = await this.recordBuildChoices(userId, proposalId, input);
+        if (!idea) return null;
+        const user = await this.users.findById(userId);
+        if (!user) return null;
+
+        await ideaBuilds.startImprovement(idea, user, input.targetWorkId);
+        await this.proposals.acceptInternal(userId, proposalId, input.targetWorkId, [
+            WorkProposalStatus.PENDING,
+            WorkProposalStatus.ACCEPTED,
+        ]);
+        return (await this.proposals.getForUser(userId, proposalId)) ?? idea;
+    }
+
+    private async resolveBuildChoices(
+        userId: string,
+        idea: WorkProposal,
+        input: IdeaBuildChoicesInput,
+    ): Promise<IdeaBuildChoiceColumns> {
+        const asksForNothing =
+            input.kind === undefined &&
+            input.pluginIds === undefined &&
+            input.targetWorkId === undefined;
+        if (asksForNothing) return {};
+        return this.requireBuildChoices().resolve(userId, idea, input);
+    }
+
+    private requireBuildChoices(): IdeaBuildChoicesService {
+        if (!this.buildChoices) {
+            throw new ServiceUnavailableException('Build choices are not available.');
+        }
+        return this.buildChoices;
+    }
+
+    /**
+     * Whether a queued build really produces a Work: the executor is on and not in
+     * dry-run mode, and this person's Work Agent is on and not in dry-run mode.
+     */
+    private async buildsRunUnattended(userId: string): Promise<boolean> {
+        const executor = config.ideaBuildExecutor;
+        const executorBuilds = executor.isEnabled() && !executor.isDryRun();
+        if (!executorBuilds || !this.ideaBuildDispatcher) return false;
+        const preferences = await this.workAgent.getPreferences(userId);
+        return preferences.enabled && !preferences.guardrails.dryRunByDefault;
     }
 
     /** Linked Works for the Idea (review §23.1 provenance panel). */
@@ -208,6 +347,7 @@ export class WorkProposalsApiService {
     async build(
         userId: string,
         proposalId: string,
+        input: IdeaBuildChoicesInput = {},
     ): Promise<{ proposal: WorkProposal; goal: WorkBuildRequestDto } | null> {
         const existing = await this.proposals.getForUser(userId, proposalId);
         if (!existing) return null;
@@ -219,7 +359,8 @@ export class WorkProposalsApiService {
                 `Idea cannot be queued for build from status "${existing.status}". Allowed: pending, failed.`,
             );
         }
-        const proposal = await this.proposals.queueForBuild(userId, proposalId);
+        const choices = await this.resolveBuildChoices(userId, existing, input);
+        const proposal = await this.proposals.queueForBuild(userId, proposalId, choices);
         if (!proposal) return null;
 
         const { buildRequest: goal } = await this.workAgent.createBuildRequest(userId, {
@@ -243,6 +384,7 @@ export class WorkProposalsApiService {
     async retry(
         userId: string,
         proposalId: string,
+        input: IdeaBuildChoicesInput = {},
     ): Promise<{ proposal: WorkProposal; goal: WorkBuildRequestDto } | null> {
         const existing = await this.proposals.getForUser(userId, proposalId);
         if (!existing) return null;
@@ -251,7 +393,8 @@ export class WorkProposalsApiService {
                 `Retry is only valid for FAILED Ideas. Current status: "${existing.status}".`,
             );
         }
-        const proposal = await this.proposals.retryFailed(userId, proposalId);
+        const choices = await this.resolveBuildChoices(userId, existing, input);
+        const proposal = await this.proposals.retryFailed(userId, proposalId, choices);
         if (!proposal) return null;
 
         const { buildRequest: goal } = await this.workAgent.createBuildRequest(userId, {
@@ -276,6 +419,7 @@ export class WorkProposalsApiService {
     async rebuild(
         userId: string,
         proposalId: string,
+        input: IdeaBuildChoicesInput = {},
     ): Promise<{ proposal: WorkProposal; goal: WorkBuildRequestDto } | null> {
         const existing = await this.proposals.getForUser(userId, proposalId);
         if (!existing) return null;
@@ -284,7 +428,8 @@ export class WorkProposalsApiService {
                 `Rebuild is only valid for ACCEPTED (Done) Ideas. Current status: "${existing.status}".`,
             );
         }
-        const proposal = await this.proposals.beginRebuild(userId, proposalId);
+        const choices = await this.resolveBuildChoices(userId, existing, input);
+        const proposal = await this.proposals.beginRebuild(userId, proposalId, choices);
         if (!proposal) return null;
 
         const { buildRequest: goal } = await this.workAgent.createBuildRequest(userId, {
