@@ -61,6 +61,12 @@ const LEFTOVERS: Record<string, RegExp[]> = {
         /(?<![\p{L}\p{M}])(?:की|वाली) कार्य (?:बना|उत्पन्न)/u,
         /(?<![\p{L}\p{M}])(?:आपकी|अपनी) सभी कार्य(?:,|$)/u,
     ],
+    fr: [
+        /(?<!\p{L})[Ll]['’][Tt]ravail(?!\p{L})/u,
+        /(?<!\p{L})[Dd]['’][Tt]rava(?:il|ux)(?!\p{L})/u,
+        /(?<!\p{L})[Cc]et [Tt]ravail(?!\p{L})/u,
+        /(?<!\p{L})[Nn]ouvel [Tt]ravail(?!\p{L})/u,
+    ],
 };
 
 type Entry = [key: string, text: string];
