@@ -1185,6 +1185,7 @@
                     "runAlreadyStarting": "Uruchomienie tego agenta już się rozpoczyna.",
                     "runBusy": "Trwa teraz zbyt wiele uruchomień. Spróbuj ponownie za chwilę.",
                     "runFailed": "Nie udało się rozpocząć uruchomienia. Spróbuj ponownie.",
+                    "runRefused": "Nie udało się rozpocząć uruchomienia. Sprawdź, czy agent jest aktywny, i przeczytaj komunikaty u góry strony.",
                     "runReasonPaused": "Wznów agenta, aby uruchomić go teraz.",
                     "runReasonDraft": "Aktywuj agenta, aby uruchomić go teraz.",
                     "runReasonRunning": "Trwa uruchomienie. Śledź je na karcie Aktywność.",

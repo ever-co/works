@@ -1185,6 +1185,7 @@
                     "runAlreadyStarting": "Bu ajanın bir çalıştırması zaten başlıyor.",
                     "runBusy": "Şu anda çok fazla çalıştırma sürüyor. Biraz sonra tekrar deneyin.",
                     "runFailed": "Çalıştırma başlatılamadı. Tekrar deneyin.",
+                    "runRefused": "Çalıştırma başlatılamadı. Ajanın etkin olduğunu kontrol edin ve sayfanın üstündeki bildirimleri okuyun.",
                     "runReasonPaused": "Şimdi çalıştırmak için ajanı sürdürün.",
                     "runReasonDraft": "Şimdi çalıştırmak için ajanı etkinleştirin.",
                     "runReasonRunning": "Bir çalıştırma sürüyor. Aktivite sekmesinden takip edin.",

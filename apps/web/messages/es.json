@@ -1240,6 +1240,7 @@
                     "runAlreadyStarting": "Ya se está iniciando una ejecución de este agente.",
                     "runBusy": "Hay demasiadas ejecuciones en curso ahora mismo. Inténtalo de nuevo en un momento.",
                     "runFailed": "No se pudo iniciar la ejecución. Inténtalo de nuevo.",
+                    "runRefused": "No se pudo iniciar la ejecución. Comprueba que el agente esté activo y lee los avisos de la parte superior de la página.",
                     "runReasonPaused": "Reanuda el agente para ejecutarlo ahora.",
                     "runReasonDraft": "Activa el agente para ejecutarlo ahora.",
                     "runReasonRunning": "Hay una ejecución en curso. Síguela en la pestaña Actividad.",

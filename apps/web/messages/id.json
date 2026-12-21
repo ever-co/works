@@ -1185,6 +1185,7 @@
                     "runAlreadyStarting": "Proses agen ini sudah mulai berjalan.",
                     "runBusy": "Terlalu banyak proses yang berjalan saat ini. Coba lagi sebentar lagi.",
                     "runFailed": "Tidak dapat memulai proses. Coba lagi.",
+                    "runRefused": "Tidak dapat memulai proses. Pastikan agen aktif dan baca pemberitahuan di bagian atas halaman.",
                     "runReasonPaused": "Lanjutkan agen untuk menjalankannya sekarang.",
                     "runReasonDraft": "Aktifkan agen untuk menjalankannya sekarang.",
                     "runReasonRunning": "Ada proses yang sedang berjalan. Pantau di tab Aktivitas.",

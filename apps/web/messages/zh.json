@@ -1185,6 +1185,7 @@
                     "runAlreadyStarting": "此代理的一次运行已在启动中。",
                     "runBusy": "当前进行中的运行过多，请稍后重试。",
                     "runFailed": "无法开始运行，请重试。",
+                    "runRefused": "无法开始运行。请确认该代理已激活，并查看页面顶部的提示。",
                     "runReasonPaused": "恢复该代理后即可立即运行。",
                     "runReasonDraft": "激活该代理后即可立即运行。",
                     "runReasonRunning": "正在运行中。可在“活动”标签页中查看。",

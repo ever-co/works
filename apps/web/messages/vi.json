@@ -1185,6 +1185,7 @@
                     "runAlreadyStarting": "Một lần chạy của agent này đang bắt đầu.",
                     "runBusy": "Hiện có quá nhiều lần chạy đang diễn ra. Hãy thử lại sau giây lát.",
                     "runFailed": "Không thể bắt đầu lần chạy. Hãy thử lại.",
+                    "runRefused": "Không thể bắt đầu lần chạy. Hãy kiểm tra agent đang hoạt động và đọc thông báo ở đầu trang.",
                     "runReasonPaused": "Tiếp tục agent để chạy ngay.",
                     "runReasonDraft": "Kích hoạt agent để chạy ngay.",
                     "runReasonRunning": "Đang có một lần chạy. Theo dõi trong tab Hoạt động.",

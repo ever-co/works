@@ -1185,6 +1185,7 @@
                     "runAlreadyStarting": "Er start al een run van deze agent.",
                     "runBusy": "Er lopen nu te veel runs. Probeer het zo opnieuw.",
                     "runFailed": "Kon de run niet starten. Probeer het opnieuw.",
+                    "runRefused": "Kon de run niet starten. Controleer of de agent actief is en lees de meldingen bovenaan de pagina.",
                     "runReasonPaused": "Hervat de agent om hem nu uit te voeren.",
                     "runReasonDraft": "Activeer de agent om hem nu uit te voeren.",
                     "runReasonRunning": "Er loopt een run. Volg hem op het tabblad Activiteit.",

@@ -1240,6 +1240,7 @@
                     "runAlreadyStarting": "Ein Lauf dieses Agenten startet bereits.",
                     "runBusy": "Gerade laufen zu viele Läufe. Versuche es gleich noch einmal.",
                     "runFailed": "Der Lauf konnte nicht gestartet werden. Versuche es erneut.",
+                    "runRefused": "Der Lauf konnte nicht gestartet werden. Prüfe, ob der Agent aktiv ist, und lies die Hinweise oben auf der Seite.",
                     "runReasonPaused": "Setze den Agenten fort, um ihn jetzt auszuführen.",
                     "runReasonDraft": "Aktiviere den Agenten, um ihn jetzt auszuführen.",
                     "runReasonRunning": "Ein Lauf ist im Gange. Verfolge ihn im Tab Aktivität.",
