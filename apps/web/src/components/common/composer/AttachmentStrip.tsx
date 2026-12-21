@@ -236,53 +236,56 @@ function FileTile({
             className={ITEM}
             data-testid={testId ? `${testId}-attachment-${stateTagOf(attachment)}` : undefined}
         >
-            {/* Element type comes from the file, never from upload state, so the
+            {/* The bottom badges sit on the tile's corners, not on the caption below it. */}
+            <div className="relative">
+                {/* Element type comes from the file, never from upload state, so the
                 tile never remounts (or loses focus) when an upload lands. */}
-            {onOpen ? (
-                <button
-                    type="button"
-                    onClick={onOpen}
-                    aria-label={t('attachment.preview', { name: displayName })}
-                    title={
-                        error
-                            ? `${displayName} — ${error}`
-                            : `${displayName} · ${formatBytes(file.size)}`
-                    }
-                    className={tileClass}
-                >
-                    <TileFace attachment={attachment} />
-                </button>
-            ) : (
-                <span
-                    className={tileClass}
-                    title={error ? `${displayName} — ${error}` : displayName}
-                >
-                    <TileFace attachment={attachment} />
-                </span>
-            )}
+                {onOpen ? (
+                    <button
+                        type="button"
+                        onClick={onOpen}
+                        aria-label={t('attachment.preview', { name: displayName })}
+                        title={
+                            error
+                                ? `${displayName} — ${error}`
+                                : `${displayName} · ${formatBytes(file.size)}`
+                        }
+                        className={tileClass}
+                    >
+                        <TileFace attachment={attachment} />
+                    </button>
+                ) : (
+                    <span
+                        className={tileClass}
+                        title={error ? `${displayName} — ${error}` : displayName}
+                    >
+                        <TileFace attachment={attachment} />
+                    </span>
+                )}
+
+                {/* Outside the tile button so a badge click never also opens the preview. */}
+                {error ? (
+                    <RetryButton
+                        label={t('attachment.retryName', { name: displayName })}
+                        onClick={onRetry}
+                        className={cn(BADGE, '-bottom-1 -left-1')}
+                    />
+                ) : null}
+
+                {downloadHref ? (
+                    <a
+                        href={downloadHref}
+                        download={displayName}
+                        aria-label={t('attachment.downloadName', { name: displayName })}
+                        title={t('attachment.download')}
+                        className={cn(BADGE, '-bottom-1 -right-1', BADGE_REVEAL)}
+                    >
+                        <Download className="size-3" aria-hidden="true" />
+                    </a>
+                ) : null}
+            </div>
 
             <Caption name={displayName} meta={meta} />
-
-            {/* Outside the tile button so a badge click never also opens the preview. */}
-            {error ? (
-                <RetryButton
-                    label={t('attachment.retryName', { name: displayName })}
-                    onClick={onRetry}
-                    className={cn(BADGE, '-bottom-1 -left-1')}
-                />
-            ) : null}
-
-            {downloadHref ? (
-                <a
-                    href={downloadHref}
-                    download={displayName}
-                    aria-label={t('attachment.downloadName', { name: displayName })}
-                    title={t('attachment.download')}
-                    className={cn(BADGE, '-bottom-1 -right-1', BADGE_REVEAL)}
-                >
-                    <Download className="size-3" aria-hidden="true" />
-                </a>
-            ) : null}
 
             <RemoveButton
                 label={t('attachment.remove', { name: displayName })}

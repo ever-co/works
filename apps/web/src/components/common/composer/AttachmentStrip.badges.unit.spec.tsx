@@ -1,0 +1,71 @@
+// The tile badges sit on the tile's corners, mirror in right-to-left pages and leave the caption readable.
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { AttachmentStrip } from './AttachmentStrip';
+import type { ComposerAttachment, ComposerFileAttachment } from './attachments';
+
+afterEach(cleanup);
+
+const UPLOAD_ERROR = 'This file type is not accepted';
+
+function fileAttachment(
+    name: string,
+    overrides: Partial<ComposerFileAttachment> = {},
+): ComposerFileAttachment {
+    return {
+        kind: 'file',
+        localId: name,
+        file: new File(['x'], name, { type: 'text/plain' }),
+        displayName: name,
+        progress: 100,
+        uploading: false,
+        ...overrides,
+    };
+}
+
+const ATTACHMENTS: ReadonlyArray<ComposerAttachment> = [
+    fileAttachment('trail-notes.txt', { error: UPLOAD_ERROR }),
+    fileAttachment('route-map.pdf', {
+        file: new File(['x'], 'route-map.pdf', { type: 'application/pdf' }),
+        url: '/api/uploads/user-1/route-map.pdf',
+    }),
+    fileAttachment('docs/intro.md', { kind: 'folder-file' }),
+    {
+        kind: 'github-repo',
+        localId: 'repo',
+        url: 'https://github.com/example/app',
+        displayName: 'example/app',
+    },
+];
+
+function renderStrip() {
+    render(
+        <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
+            <AttachmentStrip
+                attachments={ATTACHMENTS}
+                onRemove={vi.fn()}
+                onRetry={vi.fn()}
+                onPreview={vi.fn()}
+            />
+        </NextIntlClientProvider>,
+    );
+}
+
+describe('AttachmentStrip tile badges', () => {
+    it('keeps the retry badge on the tile, off the reason under it', () => {
+        renderStrip();
+
+        const retry = screen.getByRole('button', { name: 'Retry upload of trail-notes.txt' });
+        const anchor = retry.parentElement;
+        if (!anchor) {
+            throw new Error('the retry badge has no parent');
+        }
+
+        expect(anchor).toHaveClass('relative');
+        expect(within(anchor).getByTitle(`trail-notes.txt — ${UPLOAD_ERROR}`)).toBeInTheDocument();
+        expect(within(anchor).queryByText(UPLOAD_ERROR)).toBeNull();
+        expect(screen.getByText(UPLOAD_ERROR)).toBeInTheDocument();
+    });
+});
