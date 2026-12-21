@@ -22,7 +22,11 @@ import type {
 	ValidationError,
 	ValidationResult
 } from '@ever-works/plugin';
-import { BrowserAutomationNotProvisionedError, BrowserNavigationBlockedError, labeledChoices } from '@ever-works/plugin';
+import {
+	BrowserAutomationNotProvisionedError,
+	BrowserNavigationBlockedError,
+	labeledChoices
+} from '@ever-works/plugin';
 import {
 	MAX_ACT_STEPS,
 	MAX_EXTRACT_NODES,

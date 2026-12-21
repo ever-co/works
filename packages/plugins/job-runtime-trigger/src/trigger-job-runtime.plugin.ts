@@ -225,7 +225,8 @@ export class TriggerJobRuntimePlugin implements IJobRuntimeProvider {
 			accessToken: {
 				type: 'string',
 				title: 'Trigger.dev Personal Access Token (PAT)',
-				description: 'Tenant-supplied management PAT (tr_pat_*). Required unless the mode is "Inherit (platform default)".',
+				description:
+					'Tenant-supplied management PAT (tr_pat_*). Required unless the mode is "Inherit (platform default)".',
 				'x-secret': true,
 				'x-scope': 'tenant'
 			},
