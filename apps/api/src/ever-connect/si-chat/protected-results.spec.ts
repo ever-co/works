@@ -3,42 +3,23 @@ import { randomBytes } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
 import { PluginSecretEncService } from '@ever-works/agent/plugins';
-import { CreateEverSiChatResults1798510000000 } from '../../migrations/1798510000000-CreateEverSiChatResults';
 import { ProtectedResults, type CurrentAuthority } from './protected-results';
 import { RemovalSweepJob } from './jobs/removal-sweep.job';
-import type {
-    ChatAuthority,
-    ChatMember,
-    ChatMessage,
-    DataType,
-    ProtectedAnswer,
-} from './result-policy';
+import type { ChatAuthority, ChatMember } from './result-policy';
+import {
+    answer,
+    insertMessage,
+    key,
+    mark,
+    one,
+    otherOrg,
+    otherTenant,
+    seedResults,
+    signal,
+    two,
+} from './protected-results.helper-spec';
 
 const enabled = { EVER_WORKS_SI_CHAT_ENABLED: 'true' };
-const one: ChatMessage = {
-    tenantId: 'tenant',
-    organizationId: 'org',
-    userId: 'member',
-    conversationId: 'conversation',
-    messageId: 'answer',
-};
-const two = { ...one, conversationId: 'another', messageId: 'second', userId: 'other' };
-const otherOrg = {
-    ...one,
-    organizationId: 'other-org',
-    conversationId: 'outside',
-    messageId: 'third',
-};
-const otherTenant = {
-    ...one,
-    tenantId: 'other-tenant',
-    conversationId: 'different',
-    messageId: 'fourth',
-};
-const mark = 'SYNTHETIC_PROTECTED_DATA';
-const key = (scope: ChatMember) =>
-    JSON.stringify([scope.tenantId, scope.organizationId, scope.userId]);
-const migration = new CreateEverSiChatResults1798510000000();
 const settings = process.env;
 let db: DataSource;
 let now: number;
@@ -58,75 +39,11 @@ const rows = () => db.query<StoredRow[]>('SELECT * FROM ever_si_chat_results ORD
 const fresh = (read: CurrentAuthority = current) =>
     ProtectedResults.create(db, secrets, read, enabled, clock)!;
 
-function signal() {
-    let resolve!: () => void;
-    const promise = new Promise<void>((complete) => {
-        resolve = complete;
-    });
-    return { resolve, promise };
-}
-
-function answer(type: DataType = 'tasks'): ProtectedAnswer {
-    return {
-        answer: mark,
-        results: [
-            {
-                kind: 'evidence',
-                requestId: 'request',
-                dataTypes: [type],
-                payload: mark + '-source',
-            },
-            {
-                kind: 'artifact',
-                requestId: 'request',
-                dataTypes: ['documents'],
-                payload: mark + '-table',
-            },
-        ],
-    };
-}
-
-async function insertMessage(ref: ChatMessage, marker = DISPLAY_ONLY_CONTEXT) {
-    await db.query(
-        'INSERT INTO conversation_messages (id, conversationId, role, content, tenantId, organizationId) VALUES (?, ?, ?, ?, ?, ?)',
-        [ref.messageId, ref.conversationId, 'assistant', marker, ref.tenantId, ref.organizationId],
-    );
-}
-
 beforeEach(async () => {
     process.env = { ...settings, PLUGIN_SECRET_ENCRYPTION_KEY: randomBytes(32).toString('hex') };
     now = Date.UTC(2026, 11, 21);
     db = await new DataSource({ type: 'better-sqlite3', database: ':memory:' }).initialize();
-    await db.query(
-        'CREATE TABLE conversations (id varchar(64) PRIMARY KEY NOT NULL, userId text, organizationId text, tenantId text, kind text, agentId text, contextType text, contextId text)',
-    );
-    await db.query(
-        "CREATE TABLE conversation_messages (id varchar(64) PRIMARY KEY NOT NULL, conversationId text, role text, content text, parts text, authorType text DEFAULT 'system', authorId text, mentions text, attachments text, status text DEFAULT 'sent', tenantId text, organizationId text, replyToMessageId text)",
-    );
-    await db.query(
-        'CREATE TABLE conversation_participants (conversationId text, participantType text, participantId text, leftAt text)',
-    );
-    grants = new Map();
-    for (const ref of [one, two, otherOrg, otherTenant]) {
-        const { tenantId, organizationId, userId, conversationId } = ref;
-        grants.set(key(ref), {
-            tenantId,
-            organizationId,
-            userId,
-            membershipEpoch: 1,
-            tieEpoch: 1,
-            sendChoicesVersion: 'first',
-            grants: { documents: 1, tasks: 1 },
-        });
-        await db.query(
-            'INSERT INTO conversations (id, userId, organizationId, tenantId, kind) VALUES (?, ?, ?, ?, ?)',
-            [conversationId, userId, organizationId, tenantId, 'direct'],
-        );
-        await insertMessage(ref);
-    }
-    const runner = db.createQueryRunner();
-    await migration.up(runner);
-    await runner.release();
+    grants = await seedResults(db);
     secrets = new PluginSecretEncService();
     results = fresh();
     job = new RemovalSweepJob(results);
@@ -177,7 +94,7 @@ it('requires a matching protected placeholder, a private thread, current rights 
         await expect(results.read(forged)).rejects.toThrow();
     }
     const normal = { ...one, messageId: 'normal' };
-    await insertMessage(normal, 'ordinary');
+    await insertMessage(db, normal, 'ordinary');
     await expect(results.begin(normal)).rejects.toThrow();
     await db.query("UPDATE conversations SET kind = 'group' WHERE id = ?", [two.conversationId]);
     await expect(results.begin(two)).rejects.toThrow();
@@ -197,7 +114,7 @@ it('removes the whole derived answer immediately but preserves unrelated grants 
         await results.begin(one)
     )(answer());
     const safe = { ...one, messageId: 'safe' };
-    await insertMessage(safe);
+    await insertMessage(db, safe);
     await (
         await results.begin(safe)
     )(answer('documents'));
@@ -218,7 +135,7 @@ it.each(['membership', 'tie', 'type'])(
     'rejects stale %s epochs on a missed removal followed by reinstatement',
     async (change: string) => {
         const late = { ...one, messageId: 'late' };
-        await insertMessage(late);
+        await insertMessage(db, late);
         const pending = await results.begin(late);
         await (
             await results.begin(one)
@@ -247,7 +164,7 @@ it('scopes member and tie events across members, organizations and tenants, incl
 
 it('refuses cross-message ciphertext even with the same authority', async () => {
     const next = { ...one, messageId: 'next' };
-    await insertMessage(next);
+    await insertMessage(db, next);
     await (
         await results.begin(one)
     )(answer());
@@ -289,7 +206,7 @@ it('denies an unavailable authority without erasing unconfirmed records, then ca
 it('processes a full scoped backlog inside the hour with a new job instance', async () => {
     for (let i = 0; i < 53; ++i) {
         const ref = { ...one, messageId: 'entry-' + i };
-        await insertMessage(ref);
+        await insertMessage(db, ref);
         await (
             await results.begin(ref)
         )(answer());
@@ -482,7 +399,7 @@ it('distinguishes infrastructure failure from a duplicate and never exposes a bo
 it('bounds each check and resumes a serialized cursor after a restart with fresh authority', async () => {
     for (let i = 0; i < 102; i++) {
         const ref = { ...one, messageId: 'entry-' + String(i).padStart(3, '0') };
-        await insertMessage(ref);
+        await insertMessage(db, ref);
         await (
             await results.begin(ref)
         )(answer());
@@ -522,8 +439,8 @@ it('checks the aggregate plaintext limit in UTF-8 bytes before sealing', async (
     const overhead = Buffer.byteLength(String(encrypt.mock.calls[0][0])) - 1;
     const edge = { ...one, messageId: 'filled' };
     const over = { ...one, messageId: 'excess' };
-    await insertMessage(edge);
-    await insertMessage(over);
+    await insertMessage(db, edge);
+    await insertMessage(db, over);
     const exact = 'x'.repeat(46000 - overhead);
     await (
         await results.begin(edge)
