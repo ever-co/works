@@ -363,20 +363,20 @@ By default every bundled plugin ships inside the API image and is discovered at 
 
 The alternative pulls distributable plugins from an npm-compatible registry on first enable:
 
-| Variable                                  | Default                      | Notes                                                                                                                          |
-| ----------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `PLUGIN_DISTRIBUTION_MODE`                | `bundled`                    | Anything other than `dynamic` coerces to `bundled` — fail-safe.                                                                |
-| `FEATURE_DYNAMIC_PLUGINS`                 | unset (on)                   | Exactly `false` turns the plugin catalog off (it answers empty) and refuses install-status, install and uninstall with a 404.  |
-| `PLUGIN_REGISTRY_URL`                     | `https://registry.npmjs.org` | Unset means public npm; point it at your mirror. Set to an empty value in dynamic mode, it needs `PLUGIN_REGISTRY_GITHUB_URL`. |
-| `PLUGIN_REGISTRY_GITHUB_URL`              | `https://npm.pkg.github.com` | Used when an allowlist row's `source` is `github-packages`.                                                                    |
-| `PLUGIN_REGISTRY_TOKEN`                   | unset                        | Bearer token. Secret — never logged.                                                                                           |
-| `PLUGIN_INSTALL_DIR`                      | `/app/plugins`               | **Must be writable in dynamic mode.** Use a separate path in Kubernetes.                                                       |
-| `PLUGIN_LAZY_LOAD`                        | unset                        | Both modes. Exactly `false` (lower case) loads the plugins on disk at startup (API and worker).                                |
-| `PLUGIN_EAGER_BUILTINS`                   | `false`                      | Both modes. Exactly `true` (lower case) loads the built-in plugins at startup (API and worker).                                |
-| `PLUGIN_LOAD_CONCURRENCY`                 | `6`                          | Both modes. How many plugins one list or lookup loads at a time (API and worker).                                              |
-| `PLUGIN_WARMUP_TIMEOUT_MS`                | `60000`                      | Dynamic mode only. The longest the API waits at startup for one plugin's fetch. `0` means no limit.                            |
-| `PLUGIN_FACADE_INSTALL_ON_USE`            | `false`                      | Dynamic mode only. A replica fetches and registers a plugin another replica installed, on first use.                           |
-| `PLUGIN_SANDBOX_SESSIONS_VIA_JOB_RUNTIME` | `false`                      | Both modes. Sandbox sessions run inside the API (`false`) or as a background job (`true`).                                     |
+| Variable                                  | Default                      | Notes                                                                                                                               |
+| ----------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `PLUGIN_DISTRIBUTION_MODE`                | `bundled`                    | Anything other than `dynamic` coerces to `bundled` — fail-safe.                                                                     |
+| `FEATURE_DYNAMIC_PLUGINS`                 | unset (on)                   | `false`, in any case, turns the plugin catalog off (it answers empty) and refuses install-status, install and uninstall with a 404. |
+| `PLUGIN_REGISTRY_URL`                     | `https://registry.npmjs.org` | Unset means public npm; point it at your mirror. Set to an empty value in dynamic mode, it needs `PLUGIN_REGISTRY_GITHUB_URL`.      |
+| `PLUGIN_REGISTRY_GITHUB_URL`              | `https://npm.pkg.github.com` | Used when an allowlist row's `source` is `github-packages`.                                                                         |
+| `PLUGIN_REGISTRY_TOKEN`                   | unset                        | Bearer token. Secret — never logged.                                                                                                |
+| `PLUGIN_INSTALL_DIR`                      | `/app/plugins`               | **Must be writable in dynamic mode.** Use a separate path in Kubernetes.                                                            |
+| `PLUGIN_LAZY_LOAD`                        | unset                        | Both modes. Exactly `false` (lower case) loads the plugins on disk at startup (API and worker).                                     |
+| `PLUGIN_EAGER_BUILTINS`                   | `false`                      | Both modes. Exactly `true` (lower case) loads the built-in plugins at startup (API and worker).                                     |
+| `PLUGIN_LOAD_CONCURRENCY`                 | `6`                          | Both modes. How many plugins one list or lookup loads at a time (API and worker).                                                   |
+| `PLUGIN_WARMUP_TIMEOUT_MS`                | `60000`                      | Dynamic mode only. The longest the API waits at startup for one plugin's fetch. `0` means no limit.                                 |
+| `PLUGIN_FACADE_INSTALL_ON_USE`            | `false`                      | Dynamic mode only. A replica fetches and registers a plugin another replica installed, on first use.                                |
+| `PLUGIN_SANDBOX_SESSIONS_VIA_JOB_RUNTIME` | `false`                      | Both modes. Sandbox sessions run inside the API (`false`) or as a background job (`true`).                                          |
 
 Selecting `dynamic` with `PLUGIN_REGISTRY_URL` set to an empty value and no GitHub registry URL fails at boot with a message naming the fix, rather than surfacing later as a confusing 502 on the first install. Left unset, `PLUGIN_REGISTRY_URL` falls back to public npm. The image is built differently too: `--build-arg PLUGIN_DISTRIBUTION_MODE=dynamic` keeps only the core plugins inside it, and everything else is fetched at runtime.
 
