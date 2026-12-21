@@ -58,7 +58,7 @@ Package manager is pinned: `pnpm@10.33.3`. Run `pnpm install` after adding deps.
 Ever Works uses Jest **and** Vitest, split by build tooling (see the repo's own
 `docs/testing/overview.md`), plus Playwright for web e2e:
 
-- **Jest** — `packages/agent` (~26 suites / ~719 tests, `packages/agent/jest.config.js`) and `apps/api` (`apps/api/jest.config.js`). These are the SWC/NestJS packages. Test files are `*.spec.ts`.
+- **Jest** — `packages/agent` (~1,400 suites, `packages/agent/jest.config.js`) and `apps/api` (`apps/api/jest.config.js`). These are the SWC/NestJS packages. Test files are `*.spec.ts`.
   - `cd packages/agent && pnpm test` · `pnpm test:cov` · `npx jest --testPathPatterns='generators'`
   - `cd apps/api && pnpm test`
 - **Vitest** — `packages/plugin`, every `packages/plugins/*`, and `apps/web` unit tests. Test files are `*.spec.ts`.
