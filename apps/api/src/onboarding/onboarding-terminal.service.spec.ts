@@ -200,6 +200,36 @@ describe('OnboardingTerminalService', () => {
         });
     });
 
+    it('still writes the marker when the webhook cannot be signed', async () => {
+        const savedEnv = process.env.NODE_ENV;
+        const savedSecret = process.env.WEBHOOK_FALLBACK_SECRET;
+        process.env.NODE_ENV = 'production';
+        delete process.env.WEBHOOK_FALLBACK_SECRET;
+        try {
+            const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+            const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('gh-token') };
+            const { svc, delivery } = create({
+                onboardingRow: {
+                    id: 'ob-1',
+                    webhookUrl: 'https://hooks.example.com/p',
+                    accountId: 'acc-1',
+                    repoUrlCanonical: 'https://github.com/octocat/awesome-mcp',
+                },
+                stateMarker,
+                gitFacade,
+            });
+
+            const result = await svc.notify(baseInput);
+
+            expect(delivery.deliver).not.toHaveBeenCalled();
+            expect(result.webhook).toBeUndefined();
+            expect(result.markerWritten).toBe(true);
+        } finally {
+            restoreEnv('NODE_ENV', savedEnv);
+            restoreEnv('WEBHOOK_FALLBACK_SECRET', savedSecret);
+        }
+    });
+
     it('passes failure metadata into the payload', async () => {
         const { svc, delivery } = create();
         await svc.notify({
@@ -214,3 +244,11 @@ describe('OnboardingTerminalService', () => {
         expect(arg.payload.failureMessage).toBe('spec.domain invalid');
     });
 });
+
+function restoreEnv(name: string, value: string | undefined): void {
+    if (value === undefined) {
+        delete process.env[name];
+        return;
+    }
+    process.env[name] = value;
+}

@@ -9,6 +9,7 @@ import {
 import { OnboardingRequestRepository } from '@ever-works/agent/onboarding';
 import type { OnboardingRequest } from '@ever-works/agent/entities';
 import { GitFacadeService } from '@ever-works/agent/facades';
+import { getErrorMessage } from '@ever-works/agent/utils';
 
 export interface TerminalNotification {
     readonly onboardingId: string;
@@ -81,7 +82,7 @@ export class OnboardingTerminalService {
 
         let webhookResult: DeliveryResult | undefined;
         if (row.webhookUrl) {
-            webhookResult = await this.deliveryFor(row.webhookUrl, payload);
+            webhookResult = await this.deliverRegistrationWebhook(row.id, row.webhookUrl, payload);
         }
 
         if (row.accountId) {
@@ -105,6 +106,22 @@ export class OnboardingTerminalService {
         }
 
         return { webhook: webhookResult, markerWritten };
+    }
+
+    /** A webhook that cannot be sent is logged and leaves the rest of the fan-out running. */
+    private async deliverRegistrationWebhook(
+        onboardingId: string,
+        url: string,
+        payload: StateMarkerPayload,
+    ): Promise<DeliveryResult | undefined> {
+        try {
+            return await this.deliveryFor(url, payload);
+        } catch (err) {
+            this.logger.warn(
+                `onboarding.terminal.webhook_failed id=${onboardingId} reason=${getErrorMessage(err)}`,
+            );
+            return undefined;
+        }
     }
 
     private async writeStateMarker(
