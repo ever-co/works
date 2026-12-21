@@ -231,6 +231,14 @@ function sanitizeImportedPrompt(value: string | null | undefined): string | null
     return sanitizePrompt(trimmed, MAX_IMPORTED_PROMPT_LENGTH);
 }
 
+function isSupportedExportVersion(version: number): boolean {
+    return version === 1 || version === 2;
+}
+
+function unsupportedExportVersionMessage(version: number): string {
+    return `Unsupported export version: ${version}. Only versions 1 and 2 are supported.`;
+}
+
 @Injectable()
 export class AccountImportService {
     private readonly logger = new Logger(AccountImportService.name);
@@ -275,12 +283,10 @@ export class AccountImportService {
             };
         }
 
-        if (payload.version !== 1) {
+        if (!isSupportedExportVersion(payload.version)) {
             return {
                 valid: false,
-                errors: [
-                    `Unsupported export version: ${payload.version}. Only version 1 is supported.`,
-                ],
+                errors: [unsupportedExportVersionMessage(payload.version)],
                 version: payload.version || 0,
                 includesSecrets: false,
                 hasMaskedSecrets: false,
@@ -485,11 +491,9 @@ export class AccountImportService {
             result.errors.push('Invalid payload: expected a JSON object');
             return result;
         }
-        if (payload.version !== 1 && payload.version !== 2) {
+        if (!isSupportedExportVersion(payload.version)) {
             result.success = false;
-            result.errors.push(
-                `Unsupported export version: ${payload.version}. Only versions 1 and 2 are supported.`,
-            );
+            result.errors.push(unsupportedExportVersionMessage(payload.version));
             return result;
         }
         if (!Array.isArray(payload.data?.works) || !Array.isArray(payload.data?.userPlugins)) {

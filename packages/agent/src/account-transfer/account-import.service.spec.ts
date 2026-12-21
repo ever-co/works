@@ -17,6 +17,7 @@ import type {
     ExportedWork,
     ExportedWorkPlugin,
 } from './types';
+import type { ExportedSkill } from './agents-skills-tasks-types';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
@@ -213,12 +214,41 @@ describe('AccountImportService', () => {
 
         it('rejects unsupported version with a versioned error message', async () => {
             const { service } = makeService();
-            const result = await service.previewImport('user-1', { version: 2 } as any);
+            const result = await service.previewImport('user-1', { version: 3 } as any);
             expect(result.valid).toBe(false);
             expect(result.errors).toEqual([
-                'Unsupported export version: 2. Only version 1 is supported.',
+                'Unsupported export version: 3. Only versions 1 and 2 are supported.',
             ]);
+            expect(result.version).toBe(3);
+        });
+
+        it('accepts a version 2 payload, the one an export with Agents or Skills writes', async () => {
+            const { service, mocks } = makeService();
+            mocks.pluginRepository.findByPluginId.mockResolvedValue({ id: 'p1' });
+            const skill: ExportedSkill = {
+                __kind: 'skill',
+                ownerType: 'tenant',
+                ownerSourceId: null,
+                slug: 'weekly-digest',
+                title: 'Weekly digest',
+                description: 'Summarise the week',
+                frontmatter: {},
+                instructionsMd: '# Weekly digest',
+                sourceCatalogSlug: null,
+                sourceCatalogVersion: null,
+                version: '1.0.0',
+                bindings: [],
+            };
+            const payload = makePayload([makeWork({ slug: 'a' })]);
+            payload.version = 2;
+            payload.data.skills = [skill];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result.valid).toBe(true);
+            expect(result.errors).toEqual([]);
             expect(result.version).toBe(2);
+            expect(result.workCount).toBe(1);
         });
 
         it('reports version=0 in the envelope when payload.version is missing', async () => {
