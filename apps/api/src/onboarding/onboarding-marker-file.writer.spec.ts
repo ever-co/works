@@ -68,7 +68,7 @@ describe('OnboardingMarkerFileWriter', () => {
         expect(gitFacade.add).toHaveBeenCalledWith('github', checkout, MARKER_PATH);
         expect(gitFacade.commit).toHaveBeenCalledWith('github', checkout, 'chore(state): deployed');
         expect(gitFacade.push).toHaveBeenCalledWith(
-            { dir: checkout },
+            { dir: checkout, owner: 'octocat', repo: 'awesome-mcp' },
             { providerId: 'github', token: 'registrant-token' },
         );
         expect(gitFacade.removeLocalDir).toHaveBeenCalledTimes(1);

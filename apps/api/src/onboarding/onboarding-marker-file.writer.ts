@@ -35,12 +35,13 @@ export class OnboardingMarkerFileWriter implements MarkerFileWriter {
         };
         const gitOptions: GitFacadeOptions = { providerId: GIT_PROVIDER_ID, token: args.token };
         await withOwnCheckouts(this.gitFacade, CHECKOUT_SCOPE, [clone], gitOptions, ([dir]) =>
-            this.commitMarker(dir, args, gitOptions),
+            this.commitMarker(dir, coords, args, gitOptions),
         );
     }
 
     private async commitMarker(
         dir: string,
+        coords: { owner: string; repo: string },
         args: MarkerFileWrite,
         gitOptions: GitFacadeOptions,
     ): Promise<void> {
@@ -57,7 +58,9 @@ export class OnboardingMarkerFileWriter implements MarkerFileWriter {
             return;
         }
         await this.gitFacade.commit(GIT_PROVIDER_ID, dir, args.commitMessage);
-        await this.gitFacade.push({ dir }, gitOptions);
+        // Named, so the push goes to the URL computed for the repository, never one read from
+        // the checkout's config.
+        await this.gitFacade.push({ dir, owner: coords.owner, repo: coords.repo }, gitOptions);
     }
 }
 
