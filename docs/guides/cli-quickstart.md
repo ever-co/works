@@ -58,7 +58,7 @@ Or run it without installing:
 npx ever-works-cli work list
 ```
 
-`ever-works --version` prints the package version. `ever-works` with no arguments prints the top-level help on stderr and exits 1 (`ever-works --help` prints it on stdout and exits 0); `ever-works work` with no subcommand prints the `work` group's own menu (create, list, generate, update, submit-item, remove-item, regenerate-markdown, update-website, deploy, delete, status, plugins, register).
+`ever-works --version` prints the package version. `ever-works` with no arguments prints the top-level help on stdout and exits 0, like `ever-works --help`; `ever-works work` with no subcommand prints the `work` group's own menu (create, list, generate, update, submit-item, remove-item, regenerate-markdown, update-website, deploy, delete, status, plugins, register).
 
 ## 2. Sign in
 
@@ -372,11 +372,11 @@ ever-works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
 
 ### Exit codes and errors
 
-| Code | Meaning                                                                                        |
-| ---- | ---------------------------------------------------------------------------------------------- |
-| `0`  | Success                                                                                        |
-| `1`  | Validation error, file not found, server 4xx/5xx, or an expired session                        |
-| `2`  | `work register` only: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url` |
+| Code | Meaning                                                                                                       |
+| ---- | ------------------------------------------------------------------------------------------------------------- |
+| `0`  | Success                                                                                                       |
+| `1`  | Validation error, file not found, server 4xx/5xx, an expired session, or a request that never reached the API |
+| `2`  | `work register` only: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`                |
 
 API failures are printed by a shared handler that shows the server's message, and a `404` on a Work adds _"Work not found"_. A `401` on any request prints `Authentication failed. Please login again with "ever-works auth login".` and exits `1` at once — re-run `ever-works auth login`.
 

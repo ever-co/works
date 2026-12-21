@@ -258,7 +258,7 @@ ever-works work register \
 
 Poll the printed status URL (`GET /api/register-work/:id`, same `X-GitHub-Token` header) to follow the build, or pass `--webhook-url` and let the platform call you.
 
-A failure at the transport layer (DNS, TLS, a refused connection) never reaches step 5: the command prints `Network error` plus the underlying message and returns without setting an exit code, so the process still ends at `0`. See [Exit Codes](#exit-codes).
+A failure at the transport layer (DNS, TLS, a refused connection) never reaches step 5: the command prints `Network error` plus the underlying message and exits `1`. See [Exit Codes](#exit-codes).
 
 Unlike every other `work` command, `work register` authenticates with a **GitHub token** rather than your CLI session, and defaults to the hosted API instead of the URL compiled into the build, so it works on a fresh machine that has never run `ever-works auth login`.
 
@@ -550,7 +550,7 @@ ever-works kb unlock $WORK legal/disclaimer
 
 `kb list` prints a compact table (ID, class, status, lock marker, path and title, with the tag slugs on a second line) followed by the total and the pagination window that produced it.
 
-`--class` is validated server-side against the document classes `brand`, `legal`, `seo`, `style`, `glossary`, `competitors`, `personas`, `research`, `output`, `freeform` and `decision`. Anything else comes back as a `400`, including the `note`, `runbook` and `brief` examples printed in the command's own `--help` text. `--q` is a blended lexical and semantic search over titles and descriptions (200 characters maximum). `--limit` must be at least `1`: the CLI accepts `0`, but the API rejects it.
+`--class` is validated server-side against the document classes `brand`, `legal`, `seo`, `style`, `glossary`, `competitors`, `personas`, `research`, `output`, `freeform` and `decision`. Anything else comes back as a `400`; the command's `--help` gives `brand`, `research` and `decision` as examples. `--q` is a blended lexical and semantic search over titles and descriptions (200 characters maximum). `--limit` must be at least `1`: the CLI accepts `0`, but the API rejects it.
 
 ### KB Get
 
@@ -627,15 +627,9 @@ The API accepts exactly two modes, `full` and `additions-only`. The CLI's own va
 | `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet` and `completion`: a bad value the command checks itself, or a missing `--yes` or `--confirm-name` |
 | `124` | `fleet`: a command timed out                                                                                                                                                                                                                      |
 
-Running `ever-works` or a group such as `ever-works auth`, `ever-works kb` or `ever-works fleet` without a subcommand prints its help on stderr and exits `1`; `ever-works --help` prints it on stdout and exits `0`. `ever-works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
+Running `ever-works` with no arguments prints the help on stdout and exits `0`, like `ever-works --help`. A group such as `ever-works auth`, `ever-works kb` or `ever-works fleet` run without a subcommand prints its help on stderr and exits `1`. `ever-works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 
 When the API answers `401`, the HTTP client prints `Authentication failed. Please login again with "ever-works auth login".` and exits `1` at once. On a `404` the shared error handler adds a resource-not-found hint that names the work when the message mentions one. Argument validation failures (`--limit`, `--mode`) print their own message and exit `1`. Every interactive command routes its catch block through the same shared handler and then exits `1`, so a failure part-way through a prompt flow is reported the same way as a failed request.
-
-:::note `work register` can fail without a non-zero exit
-
-A transport-level failure (DNS, TLS, a refused connection) happens before any HTTP response arrives, so `work register` prints `Network error` followed by the underlying message and then returns **without** setting an exit code, leaving the process at `0`. Only an HTTP-level rejection exits `1`. Scripts that gate on this command should look for the printed **Onboarding ID**, or poll the status URL, rather than trusting `$?` on its own.
-
-:::
 
 ## Related
 

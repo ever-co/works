@@ -72,7 +72,7 @@ Commands:
   help [command]      display help for command
 ```
 
-Running `ever-works` with no arguments prints the same help on stderr and exits `1`; `ever-works --help` prints it on stdout and exits `0`. Running `ever-works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `ever-works kb upload --help`.
+Running `ever-works` with no arguments prints the same help on stdout and exits `0`, like `ever-works --help`. Running `ever-works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `ever-works kb upload --help`.
 
 ## Command groups
 
