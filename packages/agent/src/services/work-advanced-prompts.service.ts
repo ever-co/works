@@ -97,7 +97,7 @@ export class WorkAdvancedPromptsService {
 
     /**
      * Get prompts for generation pipeline (internal use, no auth).
-     * Used by ItemsGeneratorService to load prompts during generation.
+     * Generation runs read through GenerationAdvancedPromptsService instead.
      */
     async getPromptsForGeneration(workId: string): Promise<WorkAdvancedPrompts | null> {
         const prompts = await this.repository.findByWorkId(workId);
