@@ -504,12 +504,28 @@ describe('AgentScheduleDispatcherService.dispatchDue: which trigger enqueues', (
         const summary = await dispatcherWith(undefined).dispatchDue(delivered);
 
         expect(summary).toEqual(expect.objectContaining({ dueCount: 0, dispatched: 0, failed: 0 }));
-        expect(agentRepo.findStuckRunning).not.toHaveBeenCalled();
         expect(agentRepo.findDueForHeartbeat).not.toHaveBeenCalled();
         expect(agentRepo.tryClaimForRun).not.toHaveBeenCalled();
         expect(runRepo.createQueued).not.toHaveBeenCalled();
         expect(runRepo.markDispatchFailed).not.toHaveBeenCalled();
         expect(agentRepo.releaseAfterRun).not.toHaveBeenCalled();
+    });
+
+    it('still recovers stuck Agents when nothing can enqueue', async () => {
+        const stuck = makeAgent({ id: 'a2', status: AgentStatus.RUNNING });
+        agentRepo.findStuckRunning.mockResolvedValueOnce([stuck]);
+
+        const summary = await dispatcherWith(undefined).dispatchDue();
+
+        expect(summary.recoveredStuck).toBe(1);
+        expect(agentRepo.updateById).toHaveBeenCalledWith(
+            'a2',
+            expect.objectContaining({
+                status: AgentStatus.ACTIVE,
+                lastRunStatus: 'recovered-stuck',
+            }),
+        );
+        expect(agentRepo.tryClaimForRun).not.toHaveBeenCalled();
     });
 
     it('receives the bound trigger from a global module, as the API provides it', async () => {

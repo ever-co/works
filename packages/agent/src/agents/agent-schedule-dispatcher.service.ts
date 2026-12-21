@@ -230,6 +230,8 @@ export class AgentScheduleDispatcherService {
             return emptyDispatchSummary(limit);
         }
 
+        const recoveredStuck = await this.recoverStuckRunning();
+
         const heartbeatTrigger = this.resolveTrigger(trigger);
         if (!heartbeatTrigger) {
             // Nothing could enqueue the runs: claiming would move each due
@@ -238,10 +240,8 @@ export class AgentScheduleDispatcherService {
             this.logger.warn(
                 'No heartbeat trigger can enqueue runs (none passed, none bound), no Agent claimed this sweep',
             );
-            return emptyDispatchSummary(limit);
+            return { ...emptyDispatchSummary(limit), recoveredStuck };
         }
-
-        const recoveredStuck = await this.recoverStuckRunning();
 
         const due = await this.agentRepository.findDueForHeartbeat(limit);
         const summary: AgentDispatchSummary = {
