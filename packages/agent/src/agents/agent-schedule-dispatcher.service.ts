@@ -59,6 +59,19 @@ export interface UnschedulableCadenceInput {
 /** Longest stretch of a cadence quoted in the error log line. */
 const LOGGED_CADENCE_MAX_CHARS = 100;
 
+/** The summary of a sweep that dispatched nothing. */
+function emptyDispatchSummary(limit: number): AgentDispatchSummary {
+    return {
+        limit,
+        dueCount: 0,
+        dispatched: 0,
+        skipped: 0,
+        failed: 0,
+        recoveredStuck: 0,
+        entries: [],
+    };
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6.2.
  *
@@ -197,15 +210,7 @@ export class AgentScheduleDispatcherService {
             this.logger.warn(
                 'Agent dispatcher disabled (AGENTS_DISPATCHER_ENABLED=false), skipping',
             );
-            return {
-                limit,
-                dueCount: 0,
-                dispatched: 0,
-                skipped: 0,
-                failed: 0,
-                recoveredStuck: 0,
-                entries: [],
-            };
+            return emptyDispatchSummary(limit);
         }
 
         const recoveredStuck = await this.recoverStuckRunning();
