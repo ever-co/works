@@ -1474,7 +1474,7 @@
             }
         },
         "tasksPage": {
-            "title": "कार्य",
+            "title": "टास्क",
             "subtitle": "लोगों या एजेंट्स को असाइन किए गए ट्रैक करने योग्य कार्य आइटम।",
             "empty": {
                 "title": "अभी तक कोई कार्य नहीं।",
@@ -2217,7 +2217,7 @@
             "entity": {
                 "agent": "एजेंट",
                 "skill": "कौशल",
-                "task": "कार्य"
+                "task": "टास्क"
             }
         },
         "budgetSummary": {
@@ -4977,7 +4977,7 @@
                     "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
                     "builds": "आपकी रिपॉज़िटरी से बनी कंटेनर इमेज"
                 },
-                "tasks": "कार्य",
+                "tasks": "टास्क",
                 "posts": "पोस्ट",
                 "pages": "पृष्ठ",
                 "articles": "लेख",
@@ -9751,7 +9751,7 @@
                 "goals": "Goals",
                 "ideas": "Ideas",
                 "works": "कार्य",
-                "tasks": "कार्य",
+                "tasks": "टास्क",
                 "agents": "एजेंट",
                 "memory": "Memory",
                 "plugins": "प्लगइन्स",

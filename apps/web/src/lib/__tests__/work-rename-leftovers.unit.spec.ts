@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -112,6 +112,9 @@ const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
     ],
 };
 
+// Thai still says งาน for both sidebar labels; it waits for a decision on its Works label.
+const SIDEBAR_SAME_FOR_NOW = new Set(['th']);
+
 type Entry = [key: string, text: string];
 
 function childKey(prefix: string, key: string): string {
@@ -143,6 +146,19 @@ function isBroken(text: string | undefined, pattern: RegExp): boolean {
     return pattern.test(text);
 }
 
+function isLocaleFile(file: string): boolean {
+    return file.endsWith('.json');
+}
+
+function localeOf(file: string): string {
+    return file.slice(0, -'.json'.length);
+}
+
+const SIDEBAR_LOCALES = readdirSync(MESSAGES)
+    .filter(isLocaleFile)
+    .map(localeOf)
+    .filter((locale) => !SIDEBAR_SAME_FOR_NOW.has(locale));
+
 describe('the Work name after the rename', () => {
     it.each(Object.keys(LEFTOVERS))('%s keeps none of the old noun agreement', (locale) => {
         const patterns = LEFTOVERS[locale];
@@ -162,4 +178,12 @@ describe('the Work name after the rename', () => {
             expect(broken).toEqual([]);
         },
     );
+
+    it.each(SIDEBAR_LOCALES)('%s names Works and Tasks differently in the sidebar', (locale) => {
+        const texts = new Map(readEntries(locale));
+        const works = texts.get('dashboard.sidebar.navigation.works');
+        const tasks = texts.get('dashboard.sidebar.navigation.tasks');
+        expect(works).toBeDefined();
+        expect(works).not.toEqual(tasks);
+    });
 });
