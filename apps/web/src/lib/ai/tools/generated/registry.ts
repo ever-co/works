@@ -1110,6 +1110,7 @@ export const OPERATION_REGISTRY: OperationSpec[] = [
         body: true,
         bodyHint:
             'path, title, class ("brand" | "legal" | "seo" | "style" | "glossary" | "competitors" | "personas" | "research" | "output" | "freeform" | "decision"), body (Markdown), optional description, tags[].',
+        bodyListFields: ['tags'],
     },
     {
         toolName: 'update_kb_document',
@@ -1122,6 +1123,7 @@ export const OPERATION_REGISTRY: OperationSpec[] = [
         params: [id('Work id'), { name: 'docId', in: 'path', required: true, type: 'string' }],
         body: true,
         bodyHint: 'Any of: title, description, body (Markdown), tags[].',
+        bodyListFields: ['tags'],
     },
     {
         toolName: 'delete_kb_document',
