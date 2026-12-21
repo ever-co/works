@@ -67,6 +67,12 @@ const LEFTOVERS: Record<string, RegExp[]> = {
         /(?<!\p{L})[Cc]et [Tt]ravail(?!\p{L})/u,
         /(?<!\p{L})[Nn]ouvel [Tt]ravail(?!\p{L})/u,
     ],
+    he: [
+        /(?<!\p{L})העבודה הראשון(?!\p{L})/u,
+        /(?:^|(?<!\p{L})כל )עבודה הוא(?!\p{L})/u,
+        /הפריסה ופרסמו אותו(?!\p{L})/u,
+        /(?<!\p{L})העבודה(?: שלך| שלכם)?(?: עדיין)? לא מכיל(?!\p{L})/u,
+    ],
 };
 
 type Entry = [key: string, text: string];
