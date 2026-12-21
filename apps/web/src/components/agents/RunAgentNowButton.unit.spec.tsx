@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-const { runNowMock, toastSuccess, toastInfo, toastError } = vi.hoisted(() => ({
+const { runNowMock, runEndMock, toastSuccess, toastInfo, toastError } = vi.hoisted(() => ({
     runNowMock: vi.fn(),
+    runEndMock: vi.fn(),
     toastSuccess: vi.fn(),
     toastInfo: vi.fn(),
     toastError: vi.fn(),
@@ -20,6 +21,7 @@ vi.mock('sonner', () => ({
     toast: { success: toastSuccess, info: toastInfo, error: toastError },
 }));
 vi.mock('@/app/actions/agents', () => ({ runAgentNowAction: runNowMock }));
+vi.mock('@/lib/hooks/use-agent-run-end', () => ({ useAgentRunEnd: runEndMock }));
 
 import { RunAgentNowButton } from './RunAgentNowButton';
 
@@ -30,6 +32,7 @@ function runButton() {
 describe('RunAgentNowButton', () => {
     beforeEach(() => {
         runNowMock.mockReset();
+        runEndMock.mockReset();
         toastSuccess.mockReset();
         toastInfo.mockReset();
         toastError.mockReset();
@@ -68,6 +71,22 @@ describe('RunAgentNowButton', () => {
         expect(runNowMock).toHaveBeenCalledWith('agent-1');
         await waitFor(() => expect(runButton()).toBeDisabled());
         expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonRunning');
+    });
+
+    it('watches the run it started and is available again once that run ends', async () => {
+        runNowMock.mockResolvedValueOnce({ ok: true, outcome: 'dispatched', runId: 'run-1' });
+        render(<RunAgentNowButton agentId="agent-1" status="active" />);
+        expect(runEndMock).toHaveBeenLastCalledWith('agent-1', null, expect.any(Function));
+
+        fireEvent.click(runButton());
+        await waitFor(() => expect(runButton()).toBeDisabled());
+        expect(runEndMock).toHaveBeenLastCalledWith('agent-1', 'run-1', expect.any(Function));
+
+        const onEnded = runEndMock.mock.lastCall?.[2] as () => void;
+        act(() => onEnded());
+
+        expect(runButton()).toBeEnabled();
+        expect(screen.queryByTestId('agent-run-now-reason')).toBeNull();
     });
 
     it('is busy while the request is in flight', async () => {

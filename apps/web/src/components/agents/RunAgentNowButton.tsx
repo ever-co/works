@@ -8,6 +8,7 @@ import { runAgentNowAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import { Tooltip } from '@/components/ui/tooltip';
 import type { AgentStatus } from '@/lib/api/agents.shared';
+import { useAgentRunEnd } from '@/lib/hooks/use-agent-run-end';
 import { runNowBlockReason, runNowSkipMessageKey } from './agent-run-now';
 
 interface Props {
@@ -18,14 +19,17 @@ interface Props {
 /**
  * Starts one run of the Agent now, whatever its heartbeat cadence: a manual
  * Agent has no schedule row to run it from. Disabled, with the reason, for
- * the statuses the API refuses.
+ * the statuses the API refuses, and while the run it started is open (the
+ * API refuses a second one until then).
  */
 export function RunAgentNowButton({ agentId, status }: Props) {
     const t = useTranslations('dashboard.agentsPage.settings.identity');
     const [isStarting, startStarting] = useTransition();
-    const [hasStarted, setHasStarted] = useState(false);
+    const [startedRunId, setStartedRunId] = useState<string | null>(null);
     const reasonId = useId();
+    const hasStarted = startedRunId !== null;
     const blockReason = runNowBlockReason(status, hasStarted);
+    useAgentRunEnd(agentId, startedRunId, () => setStartedRunId(null));
     const isBlocked = blockReason !== null;
 
     const runNow = () => {
@@ -37,7 +41,7 @@ export function RunAgentNowButton({ agentId, status }: Props) {
                     return;
                 }
                 if (result.outcome === 'dispatched') {
-                    setHasStarted(true);
+                    setStartedRunId(result.runId ?? null);
                     toast.success(t('runStarted'));
                     return;
                 }
