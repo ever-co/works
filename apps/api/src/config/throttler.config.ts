@@ -1,4 +1,12 @@
-import { ThrottlerModuleOptions } from '@nestjs/throttler';
+import { Logger, SetMetadata } from '@nestjs/common';
+import type { ThrottlerModuleOptions } from '@nestjs/throttler';
+
+export const CONFIGURED_THROTTLE = Symbol('requireConfiguredThrottle');
+export const RequireConfiguredThrottle = () => SetMetadata(CONFIGURED_THROTTLE, true);
+
+type ApiThrottlerConfig = Exclude<ThrottlerModuleOptions, unknown[]> & {
+    sharedStorageRequested?: true;
+};
 
 /**
  * H-17 / H-18 — distributed throttler config with optional Redis backend.
@@ -9,9 +17,9 @@ import { ThrottlerModuleOptions } from '@nestjs/throttler';
  *
  * **`THROTTLER_REDIS_URL` set:** every replica reads/writes the same Redis
  * counters, so a 5/hour limit means 5/hour cluster-wide regardless of pod
- * count. This requires `@nest-lab/throttler-storage-redis` (added in a
- * follow-up PR) — for now we read the env var and log a warning if it's
- * set but the storage package isn't installed.
+ * count. When initialization fails, routes marked with
+ * `@RequireConfiguredThrottle()` reject requests. Other routes keep
+ * their existing per-process limits.
  *
  * Operators can also tune each tier via env to tighten under attack
  * without redeploying:
@@ -27,7 +35,7 @@ function envNum(key: string, fallback: number): number {
     return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-export const throttlerConfig: ThrottlerModuleOptions = {
+export const throttlerConfig: ApiThrottlerConfig = {
     throttlers: [
         {
             name: 'short',
@@ -47,46 +55,32 @@ export const throttlerConfig: ThrottlerModuleOptions = {
     ],
 };
 
-/**
- * H-17/H-18: tries to load `@nest-lab/throttler-storage-redis` lazily. If
- * the dep isn't installed yet we fall back to in-memory and surface a
- * warning at boot so the operator notices the discrepancy.
- *
- * Returns either a `ThrottlerModuleOptions` with the Redis storage wired
- * in, or the in-memory config above unchanged.
- */
-export async function buildThrottlerConfig(): Promise<ThrottlerModuleOptions> {
+// Record the operator's choice at boot even if the package or its constructor fails.
+export async function buildThrottlerConfig(): Promise<ApiThrottlerConfig> {
     const redisUrl = process.env.THROTTLER_REDIS_URL?.trim();
-    if (!redisUrl) {
-        return throttlerConfig;
-    }
+    if (!redisUrl) return throttlerConfig;
 
+    const shared: ApiThrottlerConfig = { ...throttlerConfig, sharedStorageRequested: true };
     try {
-        // Dynamic import so the dep is optional. If the storage package
-        // isn't installed (current state), we noisily fall back rather
-        // than failing the bootstrap.
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore — peer dep, may not be installed
-        const mod = await import('@nest-lab/throttler-storage-redis').catch(() => null);
-        if (!mod) {
-            // eslint-disable-next-line no-console
-            console.warn(
-                '[throttler] THROTTLER_REDIS_URL is set but @nest-lab/throttler-storage-redis is not installed — falling back to in-memory throttler. Install the package to enable distributed limits.',
-            );
-            return throttlerConfig;
-        }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const ThrottlerStorageRedisService = (mod as any).ThrottlerStorageRedisService;
-        return {
-            ...throttlerConfig,
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            storage: new ThrottlerStorageRedisService(redisUrl) as any,
-        };
-    } catch (err) {
-        // eslint-disable-next-line no-console
-        console.warn(
-            `[throttler] failed to initialize Redis storage (${(err as Error).message}); falling back to in-memory throttler.`,
+        const { ThrottlerStorageRedisService } = await import('@nest-lab/throttler-storage-redis');
+        const storage = new ThrottlerStorageRedisService(redisUrl);
+        // Without an error listener the driver prints the raw stack. Warn once per outage.
+        let warned = false;
+        storage.redis.on('error', () => {
+            if (warned) return;
+            warned = true;
+            Logger.warn('Shared request counter connection unavailable.', 'Throttler');
+        });
+        storage.redis.on('ready', () => {
+            warned = false;
+        });
+        return { ...shared, storage };
+    } catch {
+        // The driver exception may contain a connection string or credentials.
+        Logger.warn(
+            'Shared storage unavailable. Routes requiring it are blocked. Other routes use local limits.',
+            'Throttler',
         );
-        return throttlerConfig;
+        return shared;
     }
 }
