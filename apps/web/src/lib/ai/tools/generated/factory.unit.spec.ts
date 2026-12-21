@@ -117,6 +117,12 @@ describe('buildGeneratedTools', () => {
         expect(callApi).not.toHaveBeenCalled();
     });
 
+    it('still refuses numbers, which could be ids, under a declared list field', async () => {
+        const result = await run(tools.tag_thing, { body: { tags: [1, 2] } });
+        expect(result.bulkRejected).toBe(true);
+        expect(callApi).not.toHaveBeenCalled();
+    });
+
     it('still refuses an undeclared list sent next to a declared one', async () => {
         const result = await run(tools.tag_thing, { body: { tags: ['a', 'b'], ids: ['x', 'y'] } });
         expect(result.bulkRejected).toBe(true);

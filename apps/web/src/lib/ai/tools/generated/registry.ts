@@ -105,9 +105,9 @@ export interface OperationSpec {
     };
     /**
      * Body keys that hold a list belonging to the ONE record being written
-     * (a document's tags). The no-bulk guard lets them carry several plain
-     * strings or numbers; any other list, or an entry that is itself an
-     * object or a list, is still refused as bulk.
+     * (a document's tags). The no-bulk guard lets them carry several
+     * strings; any other list, or an entry that is not a string (an object,
+     * a list, a number that could be an id), is still refused as bulk.
      */
     bodyListFields?: readonly string[];
     /**

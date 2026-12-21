@@ -295,7 +295,7 @@ function buildDescription(spec: OperationSpec): string {
  * was bypassed by legitimate-looking fields such as `to`, `cc`, `channelIds`,
  * `events`, `tags`, and `categories`. The one exception is a body key the
  * operation declares in `bodyListFields` (the tags of the one document being
- * written), and only while every entry is a plain string or number.
+ * written), and only while every entry is a string.
  */
 function detectBulk(value: unknown, listFields: readonly string[] = []): string | null {
     if (!value || typeof value !== 'object') return null;
@@ -310,11 +310,7 @@ function detectBulk(value: unknown, listFields: readonly string[] = []): string 
 
 function isListOfOneRecord(key: string, list: unknown[], listFields: readonly string[]): boolean {
     if (!listFields.includes(key)) return false;
-    return list.every(isPlainListEntry);
-}
-
-function isPlainListEntry(entry: unknown): boolean {
-    return typeof entry === 'string' || typeof entry === 'number';
+    return list.every((entry) => typeof entry === 'string');
 }
 
 function deriveTarget(args: Record<string, unknown>): string | undefined {
