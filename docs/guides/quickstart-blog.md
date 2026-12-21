@@ -15,7 +15,7 @@ Read [What is early about the blog kind](#what-is-early-about-the-blog-kind) at 
 
 ```mermaid
 flowchart LR
-    A["+ New → Blog chip<br/>/new"] --> B["Blog Work created<br/>web template by default"]
+    A["+ → More… → Blog chip<br/>/new"] --> B["Blog Work created<br/>web template by default"]
     B --> C["Memory tab<br/>/works/:id/kb"]
     C --> D["Worker tab<br/>/works/:id/generator"]
     D --> E["Posts tab<br/>/works/:id/items"]
@@ -35,7 +35,7 @@ flowchart LR
 
 ## Step 1 — Create the Blog Work
 
-1. Click **+ New** in the sidebar (`/new`). The chip row reads Mission · Idea · Agent · Task · **Website** · **Landing Page** · **Blog** · **Directory** · **Awesome Repo** · **Knowledge Base** · Repository · Company, followed by a **Store** chip, which shows **Soon** while its `works-store` flag is off and creates a Store Work when it is on. An **App** chip joins the row, before Company, only where App Works are switched on.
+1. Click the round **+** at the top of the sidebar and choose **More…** (`/new`). The chip row reads Mission · Idea · Agent · Task · **Website** · **Landing Page** · **Blog** · **Directory** · **Awesome Repo** · **Knowledge Base** · Repository · Company, followed by a **Store** chip, which shows **Soon** while its `works-store` flag is off and creates a Store Work when it is on. An **App** chip joins the row, before Company, only where App Works are switched on.
 2. Click the **Blog** chip. Two things happen at once. Its one-line description appears under the row — _"A blog with categories, RSS, code highlighting, and SEO-ready content."_ — and the chip's **first** example is written into the composer as real, editable text: _"Personal blog about indie game development with postmortems and tooling tags"_. Focus returns to the box with the caret at the end, so you can send it as-is or rewrite it.
 
     The chip will not overwrite your own words. A seed lands in an empty box, or replaces a seed the page put there itself when you flip to a different chip; anything you typed, pasted or dictated is left alone (`apps/web/src/components/common/composer/use-prompt-seed.ts`). The chip's four other examples never enter the box — they cycle as grey placeholder hints while the composer is empty and unfocused, and they are worth reading as a menu of what this kind is for: _"Engineering blog with RSS, code-highlighting, author pages, and OG previews"_, _"AI research summaries blog — daily 200-word paper rundowns with citations"_, _"Founder journal — weekly progress logs tagged for revenue, hiring, product"_, _"Recipe blog with structured data, ingredient scaler, and category filters"_.

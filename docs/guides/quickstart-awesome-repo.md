@@ -46,7 +46,7 @@ Use this when the list does not exist yet. The chip is a live Work kind on both 
 
 ### How to: start an awesome list from a prompt
 
-1. Click **+ New** in the sidebar — it opens `/new`, the one composer for Missions, Ideas, Agents, Tasks and Works.
+1. Click the round **+** at the top of the sidebar and choose **More…**: it opens `/new`, the one composer for Missions, Ideas, Agents, Tasks and Works.
 2. Click the **Awesome Repo** chip. Its description reads _"An awesome-list repo — markdown index, categorized links, and refreshable metadata."_, and picking the chip rewrites the placeholder examples to awesome-list ones, such as _"Awesome list of self-hostable open-source SaaS alternatives — categorized + docker-ready"_.
 3. Type what you want the list to cover, then submit. The prompt is sent into the chat panel as _"I want to create a awesome list repo. …"_ and you are forwarded to the Work canvas at `/works/new?mode=ai&kind=awesome-repo`. You can skip the composer and deep-link to that URL directly; `?kind=awesome-repo` pre-selects the chip.
 4. On the canvas — **New Work — with AI** — fill in:

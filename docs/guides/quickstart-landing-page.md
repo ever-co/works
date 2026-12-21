@@ -40,7 +40,7 @@ Steps 1, 2, 4 and 5 need only the first two rows. Step 3 is optional.
 
 ## Step 1 — Create the Landing Page Work
 
-1. Open **+ New** in the sidebar (`/new`), or go straight to `/works/new`.
+1. Click the round **+** at the top of the sidebar and choose **More…** (`/new`), or go straight to `/works/new`.
 2. Type what the page is for, then pick the **Landing Page** chip. The composer's placeholder examples show the level of detail that works well — _"Waitlist landing page for an AI customer-support copilot with a hero demo and FAQ"_, _"Webinar registration page with speaker bios, agenda, and a countdown timer"_.
 3. Fill in the name — the slug follows it automatically, and you can edit it to override. The right-hand sidebar carries **Git Provider** and, if you want a deploy target now, **Deploy Provider**; the account or organization goes in the **Repository Owner** card. **Advanced Settings** — present when the kind has a generator form schema — holds the pipeline and the AI / search / screenshot / content-extractor plugin slots; leave them alone unless you have a reason to override the defaults.
 4. Press **Generate with AI**. Three repositories are provisioned — `{slug}-data`, `{slug}` and `{slug}-website` — and you land on the Work workspace at `/works/:id`.
