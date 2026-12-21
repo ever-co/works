@@ -22,7 +22,8 @@ flowchart TD
 
     E --> F[NestJS Pipeline]
     F --> G[AuthSessionGuard - Authentication]
-    G --> H[UserAwareThrottlerGuard - Rate Limiting]
+    G --> G2[Scope and ownership guards]
+    G2 --> H[UserAwareThrottlerGuard - Rate Limiting]
     H --> I[ValidationPipe - DTO Validation]
     I --> J[LoggingInterceptor]
     J --> K[SentryInterceptor]
