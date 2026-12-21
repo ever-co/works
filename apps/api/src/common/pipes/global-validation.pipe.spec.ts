@@ -93,6 +93,18 @@ describe('chat completions request through the global pipe', () => {
         });
     });
 
+    it('refuses a null body provider too', async () => {
+        const body = { messages: [{ role: 'user', content: 'Hello' }], provider: null };
+
+        await expect(
+            pipe.transform(body, bodyOf(OpenAiChatCompletionRequestDto)),
+        ).rejects.toMatchObject({
+            response: {
+                message: expect.arrayContaining([expect.stringContaining('X-Provider-Override')]),
+            },
+        });
+    });
+
     it('still validates the fields chat completions declares', async () => {
         const body = { messages: 'Hello', seed: 7 };
 
