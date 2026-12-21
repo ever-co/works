@@ -201,6 +201,15 @@ describe('template-catalog DTOs validation', () => {
             expect(await validate(dto)).toHaveLength(0);
         });
 
+        it('accepts null for previewImageUrl and betaBranch', async () => {
+            const dto = plainToInstance(UpdateCustomTemplateDto, {
+                kind: 'website',
+                previewImageUrl: null,
+                betaBranch: null,
+            });
+            expect(await validate(dto)).toHaveLength(0);
+        });
+
         it('still rejects a blank or malformed previewImageUrl, branch or betaBranch', async () => {
             const dto = plainToInstance(UpdateCustomTemplateDto, {
                 kind: 'website',
