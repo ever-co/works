@@ -265,6 +265,19 @@ test.describe('v1 OpenAI-compat — accepted bodies (validation passes, keyless 
             res.status(),
         );
     });
+
+    test('provider in the body → 400 pointing to the X-Provider-Override header', async ({
+        request,
+    }, testInfo) => {
+        const token = await freshToken(request, testInfo.title);
+        const res = await request.post(url(V1_COMPLETIONS), {
+            headers: authedHeaders(token),
+            data: { ...validBody(), provider: 'openai' },
+        });
+        expect(res.status(), 'a body provider is refused, not stripped').toBe(400);
+        const body = await res.json();
+        expect((body.message as string[]).join(' ')).toMatch(/X-Provider-Override/);
+    });
 });
 
 test.describe('v1 OpenAI-compat — streaming acceptance', () => {
