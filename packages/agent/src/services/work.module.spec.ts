@@ -363,6 +363,8 @@ describe('WorkModule', () => {
                 AgentRepository,
                 // The cleanup service is available only through the cleanup alias.
                 AnonymousUserWorkCleanupService,
+                // Only WorkQueryService follows claim transfers.
+                WorkClaimTransferFollowService,
             ]);
             for (const provider of providers) {
                 // Check classes here. The quota factory and cleanup alias have separate checks.
