@@ -1235,6 +1235,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "Jetzt ausführen",
+                    "runStarted": "Lauf gestartet. Verfolge ihn im Tab Aktivität.",
+                    "runAlreadyStarting": "Ein Lauf dieses Agenten startet bereits.",
+                    "runBusy": "Gerade laufen zu viele Läufe. Versuche es gleich noch einmal.",
+                    "runFailed": "Der Lauf konnte nicht gestartet werden. Versuche es erneut.",
+                    "runReasonPaused": "Setze den Agenten fort, um ihn jetzt auszuführen.",
+                    "runReasonDraft": "Aktiviere den Agenten, um ihn jetzt auszuführen.",
+                    "runReasonRunning": "Ein Lauf ist im Gange. Verfolge ihn im Tab Aktivität.",
+                    "runReasonArchived": "Stelle den Agenten wieder her, um ihn jetzt auszuführen.",
                     "pause": "Pausieren",
                     "resume": "Fortsetzen",
                     "activate": "Aktivieren",
@@ -2525,7 +2534,15 @@
                 "minLength": "Description must be at least 10 characters.",
                 "uploading": "Warten Sie, bis die Anhänge hochgeladen sind, bevor Sie den Chat starten.",
                 "uploadFailed": "Entfernen Sie fehlgeschlagene Anhänge, bevor Sie den Chat starten.",
-                "startInChat": "Im Chat starten"
+                "startInChat": "Im Chat starten",
+                "examples": {
+                    "aiCodingAgents": "z. B. „Eine kuratierte Liste der besten KI-Coding-Agenten, die dieses Jahr erschienen sind“",
+                    "fintechLanding": "z. B. „Landingpage für mein Fintech-Start-up mit Hero-Bereich, Preisen und Call-to-Action“",
+                    "reactState": "z. B. „Awesome-Liste: die besten State-Management-Bibliotheken für React mit Benchmarks“",
+                    "mcpDirectory": "z. B. „Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository“",
+                    "sdkKnowledgeBase": "z. B. „Wissensdatenbank für unser Open-Source-SDK mit Suche und Versionierung“",
+                    "indieGameBlog": "z. B. „Blog über Indie-Spieleentwicklung mit Kategorien für Postmortems und Tools“"
+                }
             },
             "toggles": {
                 "showAccepted": "Show accepted",
@@ -3419,6 +3436,15 @@
                 "exportDescription": "Laden Sie Ihre Kontodaten inklusive Werke, Plugin-Einstellungen und Profilinformationen als JSON-Datei herunter.",
                 "includeSecrets": "Geheime Einstellungen (API-Schlüssel, Tokens) einbeziehen — als maskierte Werte exportiert",
                 "secretsWarning": "Geheime Einstellungen werden als maskierte Werte exportiert. Sie müssen sie manuell vor dem Importieren durch echte Anmeldeinformationen ersetzen.",
+                "sections": {
+                    "alsoExport": "Zusätzlich exportieren",
+                    "alsoSync": "Zusätzlich synchronisieren",
+                    "agents": "Agenten",
+                    "skills": "Fähigkeiten und ihre Bindungen",
+                    "tasks": "Aufgaben",
+                    "taskChat": "Chatverläufe der Aufgaben",
+                    "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen."
+                },
                 "exportButton": "Daten exportieren",
                 "exporting": "Exportiere…",
                 "exportSuccess": "Daten erfolgreich exportiert",
@@ -3699,6 +3725,9 @@
                     "revokeSuccess": "API-Schlüssel erfolgreich widerrufen",
                     "revokeError": "Fehler beim Widerrufen des API-Schlüssels",
                     "copyError": "Fehler beim Kopieren in die Zwischenablage"
+                },
+                "integration": {
+                    "ownerOnly": "Nur der Inhaber des Arbeitsbereichs oder ein Admin einer Organisation kann Integrationsschlüssel erstellen. Ein Admin verwaltet die Schlüssel, die er erstellt hat."
                 }
             },
             "billing": {
@@ -5578,6 +5607,10 @@
                     "extendedAnalysisLabel": "Erweiterte Analyse",
                     "extendedAnalysisDescription": "Generieren Sie eine detaillierte Tiefenanalyse neben jedem Vergleich"
                 },
+                "schedule": {
+                    "label": "Nach Zeitplan erstellen",
+                    "description": "Schreibt den nächsten Vergleich selbstständig im Rhythmus, der im Plugin Comparison Generator eingestellt ist. Wird alle 6 Stunden geprüft."
+                },
                 "manualForm": {
                     "title": "Zwei Elemente vergleichen",
                     "itemA": "Element A",
@@ -5619,6 +5652,9 @@
                     "noRemaining": "Keine verbleibenden Paare zum Generieren",
                     "consecutiveErrors": "Nach 3 aufeinanderfolgenden Fehlern gestoppt",
                     "deleted": "Vergleich gelöscht",
+                    "scheduleOn": "Geplante Vergleiche aktiviert",
+                    "scheduleOff": "Geplante Vergleiche deaktiviert",
+                    "scheduleFailed": "Der Zeitplan konnte nicht gespeichert werden. Versuchen Sie es erneut.",
                     "aiConfigSaved": "KI-Modelleinstellungen gespeichert",
                     "aiConfigFailed": "Fehler beim Speichern der KI-Konfiguration"
                 },
@@ -8884,12 +8920,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "Eine Änderung an {work} starten?",
+                "titleUnnamed": "Diese Änderung starten?",
+                "body": "{agent} arbeitet daran. Ein Agentenlauf startet; Läufe werden Ihrem Workspace berechnet.",
+                "bodyNoAgent": "Ein Agent arbeitet daran. Ein Agentenlauf startet; Läufe werden Ihrem Workspace berechnet.",
+                "start": "Starten",
+                "cancel": "Abbrechen"
             }
         },
         "newPage": {
@@ -10230,11 +10266,11 @@
                 "unableToSend": "Nachricht konnte nicht gesendet werden"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "Dateien anhängen",
+                "remove": "Anhang entfernen",
                 "preview": "Vorschau von {name}",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "Die Datei ist größer als das Limit von 25 MB",
+                "failed": "Upload fehlgeschlagen"
             },
             "dictation": {
                 "provider": "Sprachanbieter",
@@ -10256,23 +10292,39 @@
                 "context": "{value} Kontext"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
+                "starting": "Wird gestartet…",
+                "cancelled": "Abgebrochen",
+                "started": "{slug} für {work} gestartet.",
+                "startedUnnamed": "{slug} gestartet.",
+                "awaitingOwner": "Für den Eigentümer des App-Werks eingereicht, der entscheidet, wann es losgeht.",
+                "refused": "Die Änderung konnte nicht gestartet werden.",
+                "openTask": "Aufgabe öffnen",
+                "stepRun": "Lauf",
+                "stepPullRequest": "Pull Request",
                 "stepBuild": "Build",
-                "stepDeployment": "Deployment",
+                "stepDeployment": "Bereitstellung",
                 "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "stateDone": "{step}: erledigt",
+                "stateActive": "{step}: läuft",
+                "stateFailed": "{step}: fehlgeschlagen",
+                "statePending": "{step}: nicht gestartet",
+                "pollingStopped": "Die Suche nach Updates wurde beendet. Öffnen Sie die Aufgabe, um den Stand zu sehen."
+            },
+            "sendFailure": {
+                "rateLimited": "Nicht gesendet: Sie senden schneller, als das Ratenlimit erlaubt. Nichts ist verloren gegangen.",
+                "providerUnavailable": "Nicht gesendet: Der Modellanbieter ist gerade nicht erreichbar.",
+                "offline": "Nicht gesendet: Sie sind offline.",
+                "network": "Nicht gesendet: Die Verbindung brach ab, bevor die Nachricht ankam.",
+                "secretDetected": "Nicht gesendet: Diese Nachricht scheint Zugangsdaten zu enthalten. Speichern Sie sie stattdessen in den Einstellungen der Verbindung.",
+                "tooLong": "Nicht gesendet: Diese Nachricht ist zu lang ({size} von {max}).",
+                "capacityLimited": "Nicht gesendet: Gerade laufen zu viele Agentenläufe. Versuchen Sie es erneut, sobald einer fertig ist.",
+                "forbidden": "Nicht gesendet: Sie haben keinen Zugriff mehr auf diese Unterhaltung.",
+                "attachInstead": "Als Datei anhängen",
+                "retry": "Erneut versuchen",
+                "discard": "Verwerfen",
+                "sending": "Wird gesendet…",
+                "budgetRefused": "{agent} hat nicht geantwortet: Die Ausgabenobergrenze des Agenten für diesen Zeitraum ist erreicht.",
+                "openCaps": "Obergrenzen öffnen"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11755,7 +11807,59 @@
                 "invalidUrl": "Geben Sie eine URL wie https://github.com/owner/repo ein",
                 "cancel": "Abbrechen",
                 "add": "Hinzufügen"
+            },
+            "dictation": {
+                "start": "Diktat starten",
+                "title": "Prompt diktieren",
+                "listening": "Hört zu…",
+                "discard": "Diktat verwerfen",
+                "stopAndKeep": "Diktat beenden und Text behalten"
+            },
+            "attachment": {
+                "list": "Anhänge",
+                "preview": "Vorschau von {name}",
+                "download": "Herunterladen",
+                "downloadName": "{name} herunterladen",
+                "retry": "Upload wiederholen",
+                "retryName": "Upload von {name} wiederholen",
+                "remove": "{name} entfernen",
+                "githubRepo": "GitHub-Repository"
+            },
+            "folder": {
+                "files": "Dateien in {name}",
+                "expand": "Ordner {name} aufklappen",
+                "collapse": "Ordner {name} zuklappen",
+                "expandTitle": "{name}: zum Aufklappen klicken",
+                "collapseTitle": "{name}: zum Zuklappen klicken",
+                "remove": "Ordner {name} entfernen",
+                "failed": "{failed} von {count} fehlgeschlagen",
+                "uploading": "{progress} % · {count, plural, one {# Datei} other {# Dateien}}",
+                "ready": "{count, plural, one {# Datei} other {# Dateien}} · {size}"
+            },
+            "preview": {
+                "dialog": "Anhangsvorschau: {name}",
+                "position": "{index} von {count}",
+                "close": "Anhangsvorschau schließen",
+                "closeTitle": "Schließen (Esc)",
+                "previous": "Vorheriger Anhang",
+                "next": "Nächster Anhang",
+                "reading": "Datei wird gelesen…",
+                "truncated": "Die ersten {size} dieser Datei werden angezeigt.",
+                "unreadable": "Diese Datei konnte nicht gelesen werden."
             }
+        },
+        "uploadErrors": {
+            "aborted": "Upload abgebrochen",
+            "invalidScope": "Ungültiger Arbeitsbereich",
+            "network": "Netzwerkfehler beim Upload",
+            "timeout": "Zeitüberschreitung beim Upload",
+            "malformed": "Upload erfolgreich, aber die Antwort war fehlerhaft",
+            "invalidResponse": "Die Upload-Antwort war kein gültiges JSON",
+            "rejected": "Upload fehlgeschlagen ({status})",
+            "tooLarge": "Diese Datei ist größer als das Upload-Limit.",
+            "typeNotAllowed": "Dieser Dateityp kann nicht hochgeladen werden.",
+            "typeMismatch": "Der Inhalt dieser Datei passt nicht zu ihrem Typ.",
+            "empty": "Diese Datei ist leer."
         },
         "recordEdit": {
             "titleLabel": "Title",

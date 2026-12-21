@@ -1180,6 +1180,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "今すぐ実行",
+                    "runStarted": "実行を開始しました。アクティビティタブで確認できます。",
+                    "runAlreadyStarting": "このエージェントの実行はすでに開始中です。",
+                    "runBusy": "現在実行中の処理が多すぎます。しばらくしてからもう一度お試しください。",
+                    "runFailed": "実行を開始できませんでした。もう一度お試しください。",
+                    "runReasonPaused": "今すぐ実行するにはエージェントを再開してください。",
+                    "runReasonDraft": "今すぐ実行するにはエージェントを有効化してください。",
+                    "runReasonRunning": "実行中です。アクティビティタブで確認できます。",
+                    "runReasonArchived": "今すぐ実行するにはエージェントを復元してください。",
                     "pause": "一時停止",
                     "resume": "再開",
                     "activate": "有効化",
@@ -2494,6 +2503,14 @@
                 "uploading": "チャットを開始する前に、添付ファイルのアップロードが完了するまでお待ちください。",
                 "uploadFailed": "チャットを開始する前に、アップロードに失敗した添付ファイルを削除してください。",
                 "startInChat": "チャットで開始",
+                "examples": {
+                    "aiCodingAgents": "例: 「今年リリースされた最高のAIコーディングエージェントを厳選したリスト」",
+                    "fintechLanding": "例: 「ヒーロー、料金、CTAを備えた、私のフィンテック系スタートアップのランディングページ」",
+                    "reactState": "例: 「Awesomeリスト：ベンチマーク付きのReact状態管理ライブラリのおすすめ」",
+                    "mcpDirectory": "例: 「MCPサーバーのディレクトリ：機能、言語、インストールコマンド、ソースリポジトリ」",
+                    "sdkKnowledgeBase": "例: 「検索とバージョン管理を備えた、オープンソースSDKのナレッジベース」",
+                    "indieGameBlog": "例: 「ポストモーテムとツールのカテゴリを設けたインディーゲーム開発のブログ」"
+                },
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -3345,6 +3362,15 @@
                 "exportDescription": "ワーク、プラグイン設定、プロフィール情報を含むアカウントデータを JSON ファイルとしてダウンロードします。",
                 "includeSecrets": "シークレット設定（API キー、トークン）を含める — マスクされた値としてエクスポート",
                 "secretsWarning": "シークレット設定はマスクされた値としてエクスポートされます。インポート前に実際の認証情報に手動で置き換える必要があります。",
+                "sections": {
+                    "alsoExport": "あわせてエクスポート",
+                    "alsoSync": "あわせて同期",
+                    "agents": "エージェント",
+                    "skills": "スキルとそのバインド",
+                    "tasks": "タスク",
+                    "taskChat": "タスクのチャットスレッド",
+                    "taskChatNote": "チャットスレッドを含めるとサイズが大きく増えることがあります。必要なときだけオンにしてください。"
+                },
                 "exportButton": "データをエクスポート",
                 "exporting": "エクスポート中...",
                 "exportSuccess": "データが正常にエクスポートされました",
@@ -3625,6 +3651,9 @@
                     "revokeSuccess": "API キーが正常に取り消されました",
                     "revokeError": "API キーの取り消しに失敗しました",
                     "copyError": "クリップボードへのコピーに失敗しました"
+                },
+                "integration": {
+                    "ownerOnly": "統合キーを作成できるのは、ワークスペースのオーナーまたは組織の管理者だけです。管理者は自分が作成したキーを管理します。"
                 }
             },
             "billing": {
@@ -5504,6 +5533,10 @@
                     "extendedAnalysisLabel": "拡張分析",
                     "extendedAnalysisDescription": "各比較に沿った詳細な深掘り分析を生成"
                 },
+                "schedule": {
+                    "label": "スケジュールに従って生成",
+                    "description": "Comparison Generator プラグインで設定した頻度で、次の比較を自動で作成します。6 時間ごとに確認します。"
+                },
                 "manualForm": {
                     "title": "2つのアイテムを比較",
                     "itemA": "アイテム A",
@@ -5545,6 +5578,9 @@
                     "noRemaining": "生成する残りのペアがありません",
                     "consecutiveErrors": "3回の連続エラー後に停止",
                     "deleted": "比較が削除されました",
+                    "scheduleOn": "スケジュール比較をオンにしました",
+                    "scheduleOff": "スケジュール比較をオフにしました",
+                    "scheduleFailed": "スケジュールを保存できませんでした。もう一度お試しください。",
                     "aiConfigSaved": "AIモデル設定が保存されました",
                     "aiConfigFailed": "AI設定の保存に失敗しました"
                 },
@@ -8810,12 +8846,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "{work} で変更を開始しますか？",
+                "titleUnnamed": "この変更を開始しますか？",
+                "body": "{agent} が対応します。エージェントの実行が始まります。実行の費用はワークスペースに請求されます。",
+                "bodyNoAgent": "エージェントが対応します。エージェントの実行が始まります。実行の費用はワークスペースに請求されます。",
+                "start": "開始",
+                "cancel": "キャンセル"
             }
         },
         "newPage": {
@@ -10157,11 +10193,11 @@
                 "unableToSend": "メッセージの送信ができません"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "ファイルを添付",
+                "remove": "添付ファイルを削除",
                 "preview": "{name} をプレビュー",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "ファイルが 25 MB の上限を超えています",
+                "failed": "アップロードに失敗しました"
             },
             "dictation": {
                 "provider": "音声プロバイダー",
@@ -10183,23 +10219,39 @@
                 "context": "コンテキスト {value}"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "開始中…",
+                "cancelled": "キャンセル済み",
+                "started": "{work} で {slug} を開始しました。",
+                "startedUnnamed": "{slug} を開始しました。",
+                "awaitingOwner": "App Work のオーナーに提出しました。開始のタイミングはオーナーが決めます。",
+                "refused": "変更を開始できませんでした。",
+                "openTask": "タスクを開く",
+                "stepRun": "実行",
+                "stepPullRequest": "プルリクエスト",
+                "stepBuild": "ビルド",
+                "stepDeployment": "デプロイ",
+                "stepLive": "公開中",
+                "stateDone": "{step}: 完了",
+                "stateActive": "{step}: 進行中",
+                "stateFailed": "{step}: 失敗",
+                "statePending": "{step}: 未開始",
+                "pollingStopped": "更新の確認を停止しました。状況はタスクを開いて確認してください。"
+            },
+            "sendFailure": {
+                "rateLimited": "送信されませんでした: レート制限を超える速さで送信しています。失われたものはありません。",
+                "providerUnavailable": "送信されませんでした: モデルプロバイダーは現在利用できません。",
+                "offline": "送信されませんでした: オフラインです。",
+                "network": "送信されませんでした: メッセージが届く前に接続が切れました。",
+                "secretDetected": "送信されませんでした: このメッセージには認証情報が含まれているようです。接続の設定に保存してください。",
+                "tooLong": "送信されませんでした: メッセージが長すぎます ({size}/{max})。",
+                "capacityLimited": "送信されませんでした: 実行中のエージェントが多すぎます。いずれかが終わってから再試行してください。",
+                "forbidden": "送信されませんでした: この会話へのアクセス権がなくなりました。",
+                "attachInstead": "ファイルとして添付",
+                "retry": "再試行",
+                "discard": "破棄",
+                "sending": "送信中…",
+                "budgetRefused": "{agent} は返信しませんでした: この期間のエージェントの支出上限に達しました。",
+                "openCaps": "上限を開く"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11756,7 +11808,59 @@
                 "invalidUrl": "https://github.com/owner/repo のようなURLを入力してください",
                 "cancel": "キャンセル",
                 "add": "追加"
+            },
+            "dictation": {
+                "start": "音声入力を開始",
+                "title": "プロンプトを音声入力",
+                "listening": "聞き取り中…",
+                "discard": "音声入力を破棄",
+                "stopAndKeep": "音声入力を停止してテキストを残す"
+            },
+            "attachment": {
+                "list": "添付ファイル",
+                "preview": "{name} をプレビュー",
+                "download": "ダウンロード",
+                "downloadName": "{name} をダウンロード",
+                "retry": "アップロードを再試行",
+                "retryName": "{name} のアップロードを再試行",
+                "remove": "{name} を削除",
+                "githubRepo": "GitHubリポジトリ"
+            },
+            "folder": {
+                "files": "{name} 内のファイル",
+                "expand": "フォルダー {name} を展開",
+                "collapse": "フォルダー {name} を折りたたむ",
+                "expandTitle": "{name}：クリックで展開",
+                "collapseTitle": "{name}：クリックで折りたたむ",
+                "remove": "フォルダー {name} を削除",
+                "failed": "{count} 件中 {failed} 件が失敗",
+                "uploading": "{progress}% · {count, plural, other {# 件のファイル}}",
+                "ready": "{count, plural, other {# 件のファイル}} · {size}"
+            },
+            "preview": {
+                "dialog": "添付ファイルのプレビュー: {name}",
+                "position": "{index} / {count}",
+                "close": "添付ファイルのプレビューを閉じる",
+                "closeTitle": "閉じる (Esc)",
+                "previous": "前の添付ファイル",
+                "next": "次の添付ファイル",
+                "reading": "ファイルを読み込み中…",
+                "truncated": "このファイルの最初の {size} を表示しています。",
+                "unreadable": "このファイルを読み込めませんでした。"
             }
+        },
+        "uploadErrors": {
+            "aborted": "アップロードを中止しました",
+            "invalidScope": "ワークスペースの指定が無効です",
+            "network": "アップロード中にネットワークエラーが発生しました",
+            "timeout": "アップロードがタイムアウトしました",
+            "malformed": "アップロードは成功しましたが、応答の形式が不正でした",
+            "invalidResponse": "アップロードの応答が有効なJSONではありませんでした",
+            "rejected": "アップロードに失敗しました ({status})",
+            "tooLarge": "このファイルはアップロードの上限を超えています。",
+            "typeNotAllowed": "この種類のファイルはアップロードできません。",
+            "typeMismatch": "このファイルの内容が種類と一致しません。",
+            "empty": "このファイルは空です。"
         },
         "recordEdit": {
             "titleLabel": "Title",
