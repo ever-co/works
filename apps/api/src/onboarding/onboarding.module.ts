@@ -27,6 +27,7 @@ import { OnboardingController } from './onboarding.controller';
 import { OnboardingService } from './onboarding.service';
 import { OnboardingTerminalService } from './onboarding-terminal.service';
 import { OnboardingMarkerFileWriter } from './onboarding-marker-file.writer';
+import { OnboardingTerminalListener } from './onboarding-terminal.listener';
 import { OnboardingAccountAdapter } from './onboarding-account.adapter';
 import { OnboardingWorkAdapter } from './onboarding-work.adapter';
 import { WellKnownController } from './well-known.controller';
@@ -83,6 +84,7 @@ import { UsersModule } from '../users/users.module';
     providers: [
         OnboardingService,
         OnboardingTerminalService,
+        OnboardingTerminalListener,
         OnboardingAccountAdapter,
         OnboardingWorkAdapter,
         WorksManifestService,
