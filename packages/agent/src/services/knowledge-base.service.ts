@@ -1611,6 +1611,7 @@ export class KnowledgeBaseService {
         // checks the base fingerprint against that row again.
         const updated = await this.writeAtRevision(workId, docId, existing, (row) => {
             this.assertBaseContent(row, options.baseContentHash);
+            this.assertAdditionsOnlyKept(row, input.body);
             return this.contentPatch(row, userId, input);
         });
 
@@ -1742,7 +1743,7 @@ export class KnowledgeBaseService {
         await this.assertMoveKeepsOrgInheritance(workId, oldPath, newPath);
 
         const linking = await this.findLinkingDocuments(workId, docId, oldPath, newPath);
-        const lockedLinking = linking.filter((doc) => this.isFullyLocked(doc));
+        const lockedLinking = linking.filter((doc) => this.isTextLocked(doc));
         if (lockedLinking.length > 0) {
             const names = lockedLinking
                 .slice(0, 5)
@@ -1798,6 +1799,12 @@ export class KnowledgeBaseService {
                 const before = this.bodyOf(row);
                 const { body } = rewriteKbDocumentLinks(before, { workId, oldPath, newPath });
                 self.rewrote = body !== before;
+                if (self.rewrote) {
+                    this.refuseUnderAdditionsLock(
+                        row,
+                        'renaming it would rewrite the links it has to itself',
+                    );
+                }
                 const content = this.revisionPatch(row, {
                     title: row.title,
                     description: row.description,
@@ -1852,6 +1859,10 @@ export class KnowledgeBaseService {
                 }
                 if (this.isFullyLocked(fresh)) {
                     skip(fresh, 'The document is fully locked.');
+                    continue;
+                }
+                if (this.isLockedForAdditions(fresh)) {
+                    skip(fresh, 'The document is locked for additions only.');
                     continue;
                 }
                 // Whether the round that ended the write had links to rewrite (a
@@ -2140,6 +2151,42 @@ export class KnowledgeBaseService {
 
     private isFullyLocked(doc: WorkKnowledgeDocument): boolean {
         return doc.locked && doc.lockMode === KbLockMode.FULL;
+    }
+
+    private isLockedForAdditions(doc: WorkKnowledgeDocument): boolean {
+        return doc.locked && doc.lockMode === KbLockMode.ADDITIONS_ONLY;
+    }
+
+    /** Either lock: the document's existing text cannot be rewritten. */
+    private isTextLocked(doc: WorkKnowledgeDocument): boolean {
+        if (this.isFullyLocked(doc)) return true;
+        return this.isLockedForAdditions(doc);
+    }
+
+    /**
+     * 403 when `row` is locked for additions and `nextBody` changes its
+     * existing text. An addition is text after the existing body; only the
+     * whitespace at its very end may change, as an editor adding a line does.
+     */
+    private assertAdditionsOnlyKept(
+        row: WorkKnowledgeDocument,
+        nextBody: string | undefined,
+    ): void {
+        if (nextBody === undefined) return;
+        if (!this.isLockedForAdditions(row)) return;
+        const existingText = this.bodyOf(row).trimEnd();
+        if (nextBody.startsWith(existingText)) return;
+        throw new ForbiddenException(
+            `KB document is locked (mode=additions-only): its existing text cannot change. Keep it as it is and add new text after it, or unlock the document first: ${row.path}`,
+        );
+    }
+
+    /** 403 for a write an additions-only lock refuses whatever the text: `consequence` says why. */
+    private refuseUnderAdditionsLock(doc: WorkKnowledgeDocument, consequence: string): void {
+        if (!this.isLockedForAdditions(doc)) return;
+        throw new ForbiddenException(
+            `KB document is locked (mode=additions-only): ${consequence}. Unlock it first: ${doc.path}`,
+        );
     }
 
     /**
@@ -2473,6 +2520,7 @@ export class KnowledgeBaseService {
             throw new NotFoundException(`KB document not found: ${docId}`);
         }
         this.assertNotLockedFull(existing);
+        this.refuseUnderAdditionsLock(existing, 'deleting it would remove its existing text');
 
         // EW-642 slice 2 — wipe the chunk set from the resolved vector
         // store + the coordinate row BEFORE the DB delete. Doing it
@@ -2618,6 +2666,10 @@ export class KnowledgeBaseService {
             throw new NotFoundException(`KB document not found: ${docId}`);
         }
         this.assertNotLockedFull(existing);
+        this.refuseUnderAdditionsLock(
+            existing,
+            'restoring an earlier version would replace its existing text',
+        );
 
         const result = await this.mirrorService.restoreDocumentFromGit(workId, docId, commitSha);
         if (!result.restored) {
@@ -3144,7 +3196,10 @@ export class KnowledgeBaseService {
             null,
             docId,
             existing,
-            (row) => this.contentPatch(row, userId, input),
+            (row) => {
+                this.assertAdditionsOnlyKept(row, input.body);
+                return this.contentPatch(row, userId, input);
+            },
             () => this.documentRepository.findOrgById(organizationId, docId),
         );
         await this.recordDocumentUpdated(userId, existing, updated, input);

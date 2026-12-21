@@ -15,6 +15,7 @@ import { RuntimeBindingStamperService } from '../../tasks/runtime-binding-stampe
 import { OrganizationRepository } from '../../database/repositories/organization.repository';
 import { WorkRepository } from '../../database/repositories/work.repository';
 import { KnowledgeBaseBufferExtractorService } from '../knowledge-base-buffer-extractor.service';
+import { KnowledgeBaseGitMirrorService } from '../knowledge-base-git-mirror.service';
 import { WorkKnowledgeDocumentRepository } from '../../database/repositories/work-knowledge-document.repository';
 import { WorkKnowledgeUploadRepository } from '../../database/repositories/work-knowledge-upload.repository';
 import { WorkKnowledgeTagRepository } from '../../database/repositories/work-knowledge-tag.repository';
@@ -1039,6 +1040,122 @@ describe('KnowledgeBaseService', () => {
             await service.updateDocument(WORK_ID, existing.id, USER_ID, { title: 'New title' });
 
             expect(embedDispatcher.dispatchKbEmbedDocument).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('the additions-only lock', () => {
+        // Its promise (web banner, docs, MCP tool): appending is fine, edits
+        // or deletions of existing lines are refused by the server. Only the
+        // full lock was ever checked, so every write below used to land.
+        const EXISTING = '# Glossary\n\nLead: a person who may buy.\n';
+        const lockedForAdditions = () =>
+            buildDocument({
+                id: 'doc-77',
+                path: 'glossary/terms.md',
+                locked: true,
+                lockMode: 'additions-only' as KbLockMode,
+                metadata: { body: EXISTING },
+            });
+
+        beforeEach(() => {
+            docRepo.findById.mockResolvedValue(lockedForAdditions());
+            docRepo.update.mockImplementation(async (_id, patch) => ({
+                ...lockedForAdditions(),
+                ...patch,
+            }));
+        });
+
+        it('saves text added after the existing body', async () => {
+            const appended = `${EXISTING}\nChurn: a customer who leaves.\n`;
+
+            const result = await service.updateDocument(WORK_ID, 'doc-77', USER_ID, {
+                body: appended,
+            });
+
+            expect(result.body).toBe(appended);
+            expect(docRepo.update).toHaveBeenCalledTimes(1);
+        });
+
+        it('lets only the trailing whitespace of the existing body change', async () => {
+            const appended = `${EXISTING.trimEnd()} Also called a prospect.`;
+
+            await expect(
+                service.updateDocument(WORK_ID, 'doc-77', USER_ID, { body: appended }),
+            ).resolves.toBeDefined();
+        });
+
+        it.each([
+            ['a rewritten line', EXISTING.replace('may buy', 'will buy')],
+            ['a deleted line', '# Glossary\n'],
+            ['text added before the existing body', `Intro.\n${EXISTING}`],
+        ])('refuses %s (403) and writes nothing', async (_label, body) => {
+            const error = await service
+                .updateDocument(WORK_ID, 'doc-77', USER_ID, { body })
+                .catch((e: unknown) => e);
+
+            expect(error).toBeInstanceOf(ForbiddenException);
+            expect((error as ForbiddenException).message).toContain('locked (mode=additions-only)');
+            expect(docRepo.update).not.toHaveBeenCalled();
+        });
+
+        it('keeps the title, description and tags editable', async () => {
+            await service.updateDocument(WORK_ID, 'doc-77', USER_ID, {
+                title: 'Sales glossary',
+                description: 'Words the sales team uses',
+                tags: ['sales'],
+            });
+
+            expect(docRepo.update).toHaveBeenCalledWith(
+                'doc-77',
+                expect.objectContaining({ title: 'Sales glossary' }),
+                expect.anything(),
+            );
+        });
+
+        it('refuses a delete (403) before anything is removed', async () => {
+            await expect(service.deleteDocument(WORK_ID, 'doc-77', USER_ID)).rejects.toBeInstanceOf(
+                ForbiddenException,
+            );
+            expect(docRepo.delete).not.toHaveBeenCalled();
+        });
+
+        it('refuses a restore of an earlier version (403) before the mirror writes it', async () => {
+            const mirror = { restoreDocumentFromGit: jest.fn() };
+            const moduleRef: TestingModule = await Test.createTestingModule({
+                providers: [
+                    KnowledgeBaseService,
+                    { provide: WorkKnowledgeDocumentRepository, useValue: docRepo },
+                    { provide: WorkKnowledgeUploadRepository, useValue: uploadRepo },
+                    { provide: WorkKnowledgeTagRepository, useValue: tagRepo },
+                    {
+                        provide: WorkKnowledgeCitationRepository,
+                        useValue: { listForDocument: jest.fn().mockResolvedValue([]) },
+                    },
+                    { provide: WorkOwnershipService, useValue: ownership },
+                    { provide: KnowledgeBaseGitMirrorService, useValue: mirror },
+                ],
+            }).compile();
+            ownership.ensureCanEdit.mockResolvedValue({ role: 'owner' } as any);
+
+            await expect(
+                moduleRef
+                    .get(KnowledgeBaseService)
+                    .restoreDocumentFromHistory(WORK_ID, 'doc-77', USER_ID, 'abc1234'),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+            expect(mirror.restoreDocumentFromGit).not.toHaveBeenCalled();
+        });
+
+        it('holds for an organization document too', async () => {
+            docRepo.findOrgById.mockResolvedValue({
+                ...lockedForAdditions(),
+                workId: null,
+                organizationId: ORG_ID,
+            });
+
+            await expect(
+                service.updateOrgDocument(ORG_ID, 'doc-77', USER_ID, { body: '# Glossary\n' }),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+            expect(docRepo.update).not.toHaveBeenCalled();
         });
     });
 
