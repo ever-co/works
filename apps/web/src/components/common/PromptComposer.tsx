@@ -1310,8 +1310,8 @@ export function PromptComposer({
                             <button
                                 type="button"
                                 onClick={startDictation}
-                                aria-label="Start dictation"
-                                title="Dictate your prompt"
+                                aria-label={tComposer('dictation.start')}
+                                title={tComposer('dictation.title')}
                                 disabled={inputDisabled}
                                 className={toolbarButtonClass}
                                 data-testid={testId ? `${testId}-mic` : undefined}

@@ -392,6 +392,22 @@ describe('PromptComposer dictation', () => {
         expect(screen.getByText('Listening…')).toHaveClass('sr-only');
     });
 
+    it('names the dictation controls in the page language', async () => {
+        render(<Harness locale="de" />);
+        const mic = await screen.findByRole('button', { name: 'Diktat starten' });
+        expect(mic).toHaveAttribute('title', 'Prompt diktieren');
+
+        fireEvent.click(mic);
+
+        expect(await screen.findByText('Hört zu…')).toHaveClass('sr-only');
+        expect(screen.getByTestId(`${TEST_ID}-voice-cancel`)).toHaveAccessibleName(
+            'Diktat verwerfen',
+        );
+        expect(screen.getByTestId(`${TEST_ID}-voice-done`)).toHaveAccessibleName(
+            'Diktat beenden und Text behalten',
+        );
+    });
+
     it('appends final transcripts and puts the prompt back on discard', async () => {
         render(<Harness initial="Build me" />);
         fireEvent.click(await screen.findByTestId(`${TEST_ID}-mic`));
