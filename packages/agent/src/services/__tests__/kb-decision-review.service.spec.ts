@@ -358,37 +358,45 @@ describe('KnowledgeBaseService — decision docs + review states (Wave 5 M4-M7)'
             ).rejects.toBeInstanceOf(BadRequestException);
         });
 
-        it('superseding by itself is rejected with BadRequestException', async () => {
-            const doc = buildDocument({ decision: { status: KbDecisionStatus.ACCEPTED } });
-            docRepo.findById.mockResolvedValue(doc);
+        it.each([KbDecisionStatus.ACCEPTED, KbDecisionStatus.PROPOSED])(
+            'superseding a %s decision by itself is rejected with BadRequestException',
+            async (current) => {
+                const doc = buildDocument({ decision: { status: current } });
+                docRepo.findById.mockResolvedValue(doc);
 
-            await expect(
-                service.transitionDecisionStatus(
-                    WORK_ID,
-                    DOC_ID,
-                    USER_ID,
-                    KbDecisionStatus.SUPERSEDED,
-                    { supersededByDocId: DOC_ID },
-                ),
-            ).rejects.toBeInstanceOf(BadRequestException);
-        });
+                await expect(
+                    service.transitionDecisionStatus(
+                        WORK_ID,
+                        DOC_ID,
+                        USER_ID,
+                        KbDecisionStatus.SUPERSEDED,
+                        { supersededByDocId: DOC_ID },
+                    ),
+                ).rejects.toBeInstanceOf(BadRequestException);
+                expect(docRepo.update).not.toHaveBeenCalled();
+            },
+        );
 
-        it('a missing superseding document is rejected with NotFoundException', async () => {
-            const doc = buildDocument({ decision: { status: KbDecisionStatus.ACCEPTED } });
-            docRepo.findById.mockImplementation(async (_workId, id) =>
-                id === DOC_ID ? doc : null,
-            );
+        it.each([KbDecisionStatus.ACCEPTED, KbDecisionStatus.PROPOSED])(
+            'superseding a %s decision by a missing document is rejected with NotFoundException',
+            async (current) => {
+                const doc = buildDocument({ decision: { status: current } });
+                docRepo.findById.mockImplementation(async (_workId, id) =>
+                    id === DOC_ID ? doc : null,
+                );
 
-            await expect(
-                service.transitionDecisionStatus(
-                    WORK_ID,
-                    DOC_ID,
-                    USER_ID,
-                    KbDecisionStatus.SUPERSEDED,
-                    { supersededByDocId: SURVIVOR_ID },
-                ),
-            ).rejects.toBeInstanceOf(NotFoundException);
-        });
+                await expect(
+                    service.transitionDecisionStatus(
+                        WORK_ID,
+                        DOC_ID,
+                        USER_ID,
+                        KbDecisionStatus.SUPERSEDED,
+                        { supersededByDocId: SURVIVOR_ID },
+                    ),
+                ).rejects.toBeInstanceOf(NotFoundException);
+                expect(docRepo.update).not.toHaveBeenCalled();
+            },
+        );
     });
 
     // ─── M7 — review-state defaults on creation ────────────────────────
