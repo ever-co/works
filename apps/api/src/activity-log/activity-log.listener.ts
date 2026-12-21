@@ -329,6 +329,8 @@ export class ActivityLogListener {
         if (!latestEntry) {
             return [];
         }
+        // The outcome's own rows were all found above, so a deployment id
+        // recorded here can only be another deployment's.
         const isAnotherDeploymentsEntry =
             Boolean(deploymentId) && Boolean(latestEntry.details?.deploymentId);
         if (isAnotherDeploymentsEntry) {
