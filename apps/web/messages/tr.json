@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Idea kapsamında yeni bir ajan oluştur",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
+                "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
+                "startInChat": "Sohbette başlat",
+                "examples": {
+                    "aiCodingAssistants": "örn. “En iyi yapay zekâ kodlama asistanlarını seç ve listeyi her hafta güncelle”",
+                    "climateTech": "örn. “Uzaktan çalışmaya uygun iklim teknolojisi şirketlerinden oluşan bir dizin tut”",
+                    "mcpServers": "örn. “Her hafta çıkan yeni MCP sunucularını takip et ve öne çıkanları işaretle”",
+                    "observability": "örn. “Her ay yatırımcılara yönelik, açık kaynak gözlemlenebilirlik araçlarının güncel bir karşılaştırmasını yayınla”",
+                    "eslintRules": "örn. “TypeScript ESLint kurallarından oluşan bir awesome listesini en son sürümlerle güncel tut”",
+                    "tailwindLibraries": "örn. “Tailwind bileşen kütüphaneleri için niş bir dizin kur ve meta verilerini güncelle”"
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "Yönetici yok",
                     "save": "Kaydet",
                     "saving": "Kaydediliyor…"
+                },
+                "idleBehavior": {
+                    "propose": "İş öner",
+                    "noop": "Hiçbir şey yapma",
+                    "observe": "Yalnızca gözlemle"
                 }
             },
             "guardrails": {
@@ -1248,7 +1265,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "örn. “Yapay zekâ güvenliği makalelerini toplayıp her hafta özetleyen araştırma asistanı”",
+                    "contentEditor": "örn. “Dizin açıklamalarımızı tutarlı bir üslupla yeniden yazan içerik editörü”",
+                    "releaseNotes": "örn. “Bir depoyu izleyip sürüm notu taslakları öneren sürüm notu yazarı”",
+                    "prTriage": "örn. “Topluluktan gelen yeni PR'ları etiketleyip gözden geçirenler öneren PR ön değerlendirme ajanı”"
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2267,6 +2290,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Genel Bakış",
+                "tasks": "Görevler",
+                "agents": "Ajanlar"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2463,6 +2491,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
+                "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
+                "startInChat": "Sohbette başlat",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2470,15 +2501,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "İşlem bekleyen",
+                "all": "Tümü",
+                "pending": "Beklemede",
+                "queued": "Sırada",
+                "building": "Yapılıyor",
+                "failed": "Başarısız",
+                "accepted": "Kabul edildi",
+                "dismissed": "Reddedildi",
+                "done": "Tamamlandı",
+                "doneTooltip": "Works'e dönüşen fikirler. Work'ünü açmak için bir karta tıklayın."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2492,7 +2524,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Bu fikir artık kullanılamıyor."
+                "ideaGone": "Bu fikir artık kullanılamıyor.",
+                "ideaDismissError": "Fikir reddedilemedi."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2697,7 +2730,7 @@
                 "quickTips": {
                     "title": "Hızlı İpuçları",
                     "tip1": "Panodaki 'İş Oluştur' düğmesine tıklayarak ilk işinizi oluşturun.",
-                    "tip2": "İşizi ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
+                    "tip2": "İşinizi ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
                     "tip3": "İşlerinizi depolar olarak senkronize etmek ve dağıtmak için GitHub hesabınızı bağlayın.",
                     "tip4": "Bu Yardım ve Kaynaklar panelini yeniden açmak için istediğiniz zaman ? tuşuna basın."
                 },
@@ -2794,7 +2827,204 @@
                     "logout": "Oturum Kapatma",
                     "delegatedAccess": "Yetki Devredilmiş Erişim",
                     "identityProviderConfigChanged": "Kimlik Sağlayıcı Yapılandırıldı",
-                    "appChange": "App change"
+                    "appChange": "Uygulama Değişikliği",
+                    "agentCreated": "Ajan Oluşturuldu",
+                    "agentArchived": "Ajan Arşivlendi",
+                    "agentDeleted": "Ajan Silindi",
+                    "taskBlockerRemoved": "Görev Engeli Kaldırıldı",
+                    "taskRecurrenceFired": "Sonraki Tekrar Oluşturuldu",
+                    "itemAdded": "Öğe Eklendi",
+                    "itemUpdated": "Öğe Güncellendi",
+                    "itemRemoved": "Öğe Kaldırıldı",
+                    "pluginInstalled": "Eklenti Yüklendi",
+                    "pluginInstallFailed": "Eklenti Yüklenemedi",
+                    "pluginUninstalled": "Eklenti Kaldırıldı",
+                    "templateAdded": "Şablon Eklendi",
+                    "templateUpdated": "Şablon Güncellendi",
+                    "templateArchived": "Şablon Arşivlendi",
+                    "templateForked": "Şablon Çatallandı",
+                    "templateDefaultSet": "Varsayılan Şablon Ayarlandı",
+                    "scheduleUpdated": "Zamanlama Güncellendi",
+                    "scheduleDeleted": "Zamanlama Silindi",
+                    "schedulePaused": "Zamanlama Duraklatıldı",
+                    "scheduleResumed": "Zamanlama Sürdürüldü",
+                    "export": "Dışa Aktar",
+                    "settingsUpdated": "Ayarlar Güncellendi",
+                    "websiteSettingsUpdated": "Web Sitesi Ayarları Güncellendi",
+                    "promptsUpdated": "İstemler Güncellendi",
+                    "worksConfigSync": "İş Yapılandırması Senkronize Edildi",
+                    "providerConnected": "Sağlayıcı Bağlandı",
+                    "relayTokenIssued": "Röle Belirteci Verildi",
+                    "chatConversation": "Sohbet Konuşması",
+                    "communityPrMerged": "Topluluk Pull Request'i Birleştirildi",
+                    "websiteUserRegistered": "Web Sitesi Kullanıcısı Kaydoldu",
+                    "websiteItemSubmitted": "Web Sitesinden Öğe Gönderildi",
+                    "websiteReportFiled": "Web Sitesinden Rapor Gönderildi",
+                    "websiteReportResolved": "Web Sitesi Raporu Çözüldü",
+                    "dataSyncSuccess": "Veri Senkronizasyonu Başarılı",
+                    "dataSyncSkipped": "Veri Senkronizasyonu Atlandı",
+                    "dataSyncFailed": "Veri Senkronizasyonu Başarısız",
+                    "kbUploadCreated": "Dosya Yüklendi",
+                    "kbUploadDeduped": "Yinelenen Yükleme Atlandı",
+                    "kbUploadExtracted": "Yüklemeden Metin Çıkarıldı",
+                    "kbUploadExtractionFailed": "Yüklemeden Metin Çıkarılamadı",
+                    "kbUploadExtractionSkipped": "Yüklemeden Metin Çıkarma Atlandı",
+                    "kbUploadTombstoned": "Yükleme Eksik Olarak İşaretlendi",
+                    "kbUploadRevived": "Yükleme Geri Yüklendi",
+                    "kbUploadTranscribed": "Yükleme Metne Döküldü",
+                    "kbUploadTranscriptionFailed": "Yükleme Metne Dökülemedi",
+                    "kbDocumentCreated": "Belge Oluşturuldu",
+                    "kbDocumentUpdated": "Belge Güncellendi",
+                    "kbDocumentDeleted": "Belge Silindi",
+                    "kbDocumentLocked": "Belge Kilitlendi",
+                    "kbDocumentUnlocked": "Belge Kilidi Açıldı",
+                    "kbDocumentRestored": "Belge Geri Yüklendi",
+                    "kbDocumentLockViolation": "Kilitli Belge Düzenlemesi Engellendi",
+                    "kbDocumentArchived": "Belge Arşivlendi",
+                    "kbDocumentUnarchived": "Belge Arşivden Çıkarıldı",
+                    "kbDocumentFiled": "Belge Dosyalandı",
+                    "kbDocumentExported": "Belge Dışa Aktarıldı",
+                    "kbReconcileCompleted": "Bilgi Tabanı Uzlaştırıldı",
+                    "kbContextTruncated": "Bilgi Bağlamı Kısaltıldı",
+                    "kbWikilinkRewritten": "Belge Bağlantıları Güncellendi",
+                    "kbReembedStarted": "Arama Dizini Yenilemesi Başladı",
+                    "kbReembedCompleted": "Arama Dizini Yenilendi",
+                    "kbReembedFailed": "Arama Dizini Yenilenemedi",
+                    "memoryFolderCreated": "Memory Klasörü Oluşturuldu",
+                    "memoryFolderDeleted": "Memory Klasörü Silindi",
+                    "memoryFolderSynced": "Memory Klasörü Senkronize Edildi",
+                    "memoryFolderRenamed": "Memory Klasörü Yeniden Adlandırıldı",
+                    "missionCreated": "Misyon Oluşturuldu",
+                    "missionPaused": "Misyon Duraklatıldı",
+                    "missionResumed": "Misyon Sürdürüldü",
+                    "missionCompleted": "Misyon Tamamlandı",
+                    "missionFailed": "Misyon Başarısız Oldu",
+                    "missionDeleted": "Misyon Silindi",
+                    "missionTick": "Misyon Döngüsü",
+                    "missionTickCapped": "Misyon Döngüsü Sınırda Bekletildi",
+                    "missionNothingToFile": "Misyon Kaydedecek Bir Şey Bulamadı",
+                    "goalLoopStarted": "Hedef Başlatıldı",
+                    "goalLoopPaused": "Hedef Duraklatıldı",
+                    "goalLoopResumed": "Hedef Sürdürüldü",
+                    "goalLoopCancelled": "Hedef İptal Edildi",
+                    "goalLoopCompleted": "Hedefe Ulaşıldı",
+                    "goalIterationDispatched": "Hedef Yinelemesi Başlatıldı",
+                    "goalIterationNudged": "Hedef Yinelemesi Dürtüldü",
+                    "goalLimitTripped": "Hedef Sınırda Durduruldu",
+                    "goalDodUpdated": "Bitti Tanımı Güncellendi",
+                    "goalArchived": "Hedef Arşivlendi",
+                    "goalUnarchived": "Hedef Arşivden Çıkarıldı",
+                    "ideaGenerated": "Fikirler Üretildi",
+                    "ideaDismissed": "Fikir Reddedildi",
+                    "ideaQueued": "Fikir Sıraya Alındı",
+                    "ideaAccepted": "Fikir Kabul Edildi",
+                    "ideaFailed": "Fikir Derlemesi Başarısız",
+                    "ideaRebuildStarted": "Fikir Yeniden Derlemesi Başladı",
+                    "ideaDeleted": "Fikir Silindi",
+                    "agentPaused": "Ajan Duraklatıldı",
+                    "agentResumed": "Ajan Sürdürüldü",
+                    "agentUnarchived": "Ajan Arşivden Çıkarıldı",
+                    "agentHeartbeatStarted": "Kalp Atışı Çalıştırması Başladı",
+                    "agentHeartbeatCompleted": "Kalp Atışı Çalıştırması Tamamlandı",
+                    "agentHeartbeatFailed": "Kalp Atışı Çalıştırması Başarısız",
+                    "agentRunStarted": "Ajan Çalıştırması Başladı",
+                    "agentRunCompleted": "Ajan Çalıştırması Tamamlandı",
+                    "agentRunFailed": "Ajan Çalıştırması Başarısız",
+                    "agentRunCancelled": "Ajan Çalıştırması İptal Edildi",
+                    "agentRunTriggered": "Ajan Çalıştırması İstendi",
+                    "agentTaskAssigned": "Ajana Görev Atandı",
+                    "agentFileEdited": "Ajan Bir Dosyayı Düzenledi",
+                    "agentFileReverted": "Ajanın Dosya Düzenlemesi Geri Alındı",
+                    "agentFileEditFailed": "Ajanın Dosya Düzenlemesi Başarısız",
+                    "agentBudgetExceeded": "Ajan Bütçe Sınırına Ulaştı",
+                    "agentExported": "Ajan Dışa Aktarıldı",
+                    "agentImported": "Ajan İçe Aktarıldı",
+                    "agentBlockedOnCredential": "Ajan Kimlik Bilgisi Bekliyor",
+                    "agentRunHeld": "Ajan Çalıştırması Bekletildi",
+                    "agentRunsReleased": "Ajan Çalıştırmaları Serbest Bırakıldı",
+                    "agentCollaboratorEnabled": "Ortak Çalışan Etkinleştirildi",
+                    "agentCollaboratorDisabled": "Ortak Çalışan Devre Dışı",
+                    "agentCollaboratorRemoved": "Ortak Çalışan Kaldırıldı",
+                    "agentComputerControlled": "Ajan Bilgisayarı Kullandı",
+                    "environmentCreated": "Ortam Oluşturuldu",
+                    "environmentUpdated": "Ortam Güncellendi",
+                    "environmentPublished": "Ortam Yayımlandı",
+                    "environmentDeleted": "Ortam Silindi",
+                    "skillInstalled": "Yetenek Yüklendi",
+                    "skillAttachedToAgent": "Yetenek Ajana Verildi",
+                    "skillInvoked": "Yetenek Kullanıldı",
+                    "skillFileEdited": "Yetenek Dosyası Düzenlendi",
+                    "skillEnabled": "Yetenek Etkinleştirildi",
+                    "skillDisabled": "Yetenek Devre Dışı",
+                    "repoConnectionCreated": "Depo Bağlandı",
+                    "repoConnectionUpdated": "Depo Bağlantısı Güncellendi",
+                    "repoConnectionDeleted": "Depo Bağlantısı Kesildi",
+                    "repoConnectionImported": "Depo Bağlantıları İçe Aktarıldı",
+                    "repoAttachedToAgent": "Depo Ajana Verildi",
+                    "repoDetachedFromAgent": "Depo Ajandan Kaldırıldı",
+                    "taskCreated": "Görev Oluşturuldu",
+                    "taskUpdated": "Görev Güncellendi",
+                    "taskDeleted": "Görev Silindi",
+                    "taskAssigned": "Görev Atandı",
+                    "taskAssigneeAdded": "Görev Sorumlusu Eklendi",
+                    "taskAssigneeRemoved": "Görev Sorumlusu Kaldırıldı",
+                    "taskBlockerAdded": "Görev Engeli Eklendi",
+                    "taskTransitioned": "Görev Taşındı",
+                    "taskCommented": "Göreve Yorum Yapıldı",
+                    "taskCompleted": "Görev Tamamlandı",
+                    "taskMerged": "Görev Birleştirildi",
+                    "taskMergeRefused": "Görev Birleştirme Reddedildi",
+                    "externalEventIngested": "Dış Olay Alındı",
+                    "gitPushed": "Git İtme",
+                    "gitCommitted": "Git İşleme",
+                    "gitMerged": "Pull Request Birleştirildi",
+                    "mcpConnectionCreated": "MCP Bağlantısı Oluşturuldu",
+                    "mcpConnectionUpdated": "MCP Bağlantısı Güncellendi",
+                    "mcpConnectionDeleted": "MCP Bağlantısı Silindi",
+                    "mcpConnectionTested": "MCP Bağlantısı Test Edildi",
+                    "mcpBindingUpdated": "MCP Araçları Güncellendi",
+                    "inboxItemCreated": "Karar İstendi",
+                    "inboxItemAnswered": "Karar Yanıtlandı",
+                    "memoryFactCreated": "Memory Bilgisi Eklendi",
+                    "memoryFactUpdated": "Memory Bilgisi Güncellendi",
+                    "memoryFactForgotten": "Memory Bilgisi Unutuldu",
+                    "memoryFactRestored": "Memory Bilgisi Geri Yüklendi",
+                    "memoryFactAccepted": "Memory Bilgisi Kabul Edildi",
+                    "memoryFactDiscarded": "Memory Bilgisi Atıldı",
+                    "memoryFactsCleared": "Memory Bilgileri Temizlendi",
+                    "contextFileUpdated": "Bağlam Dosyası Güncellendi",
+                    "contextFileRestored": "Bağlam Dosyası Geri Yüklendi",
+                    "contextFileModeChanged": "Bağlam Dosyası Modu Değiştirildi",
+                    "contextBudgetExceeded": "Bağlam Bütçesi Sınırına Ulaşıldı",
+                    "modelAccountAdded": "Model Hesabı Eklendi",
+                    "modelAccountUpdated": "Model Hesabı Güncellendi",
+                    "modelAccountReordered": "Model Hesapları Yeniden Sıralandı",
+                    "modelAccountPaused": "Model Hesabı Duraklatıldı",
+                    "modelAccountResumed": "Model Hesabı Sürdürüldü",
+                    "modelAccountReconnected": "Model Hesabı Yeniden Bağlandı",
+                    "modelAccountRemoved": "Model Hesabı Kaldırıldı",
+                    "modelPolicyUpdated": "Model Politikası Güncellendi",
+                    "sharedViewEnabled": "Paylaşılan Görünüm Etkinleştirildi",
+                    "sharedViewDisabled": "Paylaşılan Görünüm Devre Dışı",
+                    "sharedViewRegenerated": "Paylaşılan Görünüm Bağlantısı Yenilendi",
+                    "sharedViewSectionsChanged": "Paylaşılan Görünüm Bölümleri Değiştirildi",
+                    "sharedViewIndexingChanged": "Paylaşılan Görünüm Dizinlemesi Değiştirildi",
+                    "workspaceBackupCreated": "Çalışma Alanı Yedeği Oluşturuldu",
+                    "workspaceBackupDownloaded": "Çalışma Alanı Yedeği İndirildi",
+                    "workspaceBackupDeleted": "Çalışma Alanı Yedeği Silindi",
+                    "appSpec": "Uygulama Belirtimi",
+                    "appBuild": "Uygulama Derlemesi",
+                    "appDeploy": "Uygulama Dağıtımı",
+                    "appJob": "Uygulama İşlemi",
+                    "appSmoke": "Uygulama Duman Testi",
+                    "appHealth": "Uygulama Sağlığı",
+                    "appEnv": "Uygulama Ortamı",
+                    "appDependency": "Uygulama Bağımlılığı",
+                    "appUpstreamPr": "Kaynak Depoya Pull Request",
+                    "integrationWrite": "Entegrasyon Yazması",
+                    "integrationKeyCreated": "Entegrasyon Anahtarı Oluşturuldu",
+                    "integrationKeyRotated": "Entegrasyon Anahtarı Değiştirildi",
+                    "integrationKeyRevoked": "Entegrasyon Anahtarı İptal Edildi"
                 },
                 "statuses": {
                     "allStatuses": "Tüm Durumlar",
@@ -2866,7 +3096,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> arşivlendi",
+                "agentDeleted": "<b>{actor}</b> silindi",
                 "missionNothingToFile": "<b>{actor}</b> bugün bir Görevin App Works veya Repository Works’üne kaydedecek yeni bir şey bulamadı",
+                "taskBlockerAdded": "<b>{actor}</b> bir göreve engel ekledi",
+                "taskBlockerRemoved": "<b>{actor}</b> bir görevin engelini kaldırdı",
                 "appSpecNewerAccepted": "<b>{actor}</b> {hasVersion, select, yes {{version} sürümlü bir App spec dosyasını} other {daha yeni bir App spec dosyasını}} okunduğu hâliyle kabul etti{hasWork, select, yes { (“{work}” için)} other {}}"
             }
         },
@@ -4974,7 +5208,7 @@
                     "generator": "Work'i tek seferlik veya zamanlanmış üret",
                     "deploy": "Work'i dağıt",
                     "tasks": "Bu Work için görevler",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Bu Work'ün depolarındaki açık Pull Request'ler, ajanın incelemesiyle",
                     "builds": "Deponuzdan derlenen container imajları"
                 },
                 "tasks": "Görevler",
@@ -4982,7 +5216,7 @@
                 "pages": "Sayfalar",
                 "articles": "Makaleler",
                 "products": "Ürünler",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Request'ler",
                 "builds": "Derlemeler"
             },
             "members": {
@@ -5014,16 +5248,41 @@
                     "success": "Üye başarıyla davet edildi.",
                     "modes": {
                         "direct": {
+                            "label": "Doğrudan davet",
                             "description": "Mevcut bir kullanıcıyı e-posta adresiyle hemen üye olarak ekleyin. Atanan rolü hemen alır."
                         },
                         "link": {
-                            "description": "Paylaşmak için tek kullanımlık bir bağlantı oluşturun. Alıcı bu bağlantıyı kullanarak katılabilir — veya sahip olma talebinde bulunabilir, eğer bir sahip-claim bağlantısı oluşturduysanız."
+                            "label": "Talep bağlantısı",
+                            "description": "Paylaşmak için tek kullanımlık bir bağlantı oluşturun. Alıcı bu bağlantıyı kullanarak katılabilir — veya sahip olma talebinde bulunabilir, eğer bir sahip-claim bağlantısı oluşturduysanız.",
+                            "submit": "Bağlantı oluştur",
+                            "createdTitle": "Davet oluşturuldu",
+                            "createdDescription": "Tek kullanımlık bağlantı yalnızca bir kez gösterilir. Alıcıyla paylaşın.",
+                            "copy": "URL'yi kopyala",
+                            "copied": "Kopyalandı!",
+                            "done": "Tamam"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Sahip (talep)",
+                        "description": "Kabul edildiğinde işin sahipliğini devreder.",
+                        "usernameLabel": "Sağlayıcı kullanıcı adı (ör. GitHub kullanıcı adı)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "E-posta adresi (isteğe bağlı)",
+                        "emailPlaceholder": "elle iletmek için boş bırakın"
                     },
                     "errors": {
                         "emailRequired": "E-posta adresi gereklidir.",
+                        "providerUsernameRequired": "Sahiplik talebi davetleri için sağlayıcı kullanıcı adı gereklidir.",
                         "failed": "Üye davet etme başarısız. Lütfen tekrar deneyin."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Bekleyen davetler",
+                    "description": "Kabul edilmeyi bekleyen tek kullanımlık bağlantılar.",
+                    "linkOnly": "(yalnızca bağlantı)",
+                    "expires": "Son geçerlilik: {date}",
+                    "revoke": "İptal et",
+                    "revoking": "İptal ediliyor…"
                 },
                 "confirmRemove": {
                     "title": "Üye Kaldır",
@@ -5161,7 +5420,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Oluşturma Başlatılmadı",
-                    "description": "İşizi içerikle doldurmak için öğe oluşturmaya başlayın.",
+                    "description": "İşinizi içerikle doldurmak için öğe oluşturmaya başlayın.",
                     "action": "Work'i Başlat"
                 },
                 "generating": {
@@ -5506,7 +5765,7 @@
                 "title": "İş Öğeleri",
                 "subtitle": "İşinizdeki öğeleri yönetin ve düzenleyin",
                 "noItemsTitle": "Henüz Öğeler Yok",
-                "noItemsDescription": "İşınızda henüz öğe yok. İşizi içerikle doldurmak için öğe oluşturun.",
+                "noItemsDescription": "İşinizde henüz öğe yok. İşinizi içerikle doldurmak için öğe oluşturun.",
                 "generateItems": "Öğe Oluştur",
                 "searchPlaceholder": "Öğe ara...",
                 "allCategories": "Tüm Kategoriler",
@@ -5811,6 +6070,7 @@
                 "unconfiguredProviders": "{providers} yapılandırılmamış. Oluşturmadan önce Ayarlar → Eklentiler'e giderek ayarlayın.",
                 "operationStartedSuccessfully": "İşlem başarıyla başlatıldı",
                 "failedToStartOperation": "İşlem başlatılamadı",
+                "templateSwitched": "Şablon değiştirildi. Yeni şablonla devam etmek için oluşturmayı yeniden başlatın.",
                 "loadingFormSchema": "Form yapılandırması yükleniyor...",
                 "failedToLoadFormSchema": "Form yapılandırması yüklenemedi",
                 "selectOption": "Bir seçenek seçin",
@@ -5952,10 +6212,18 @@
                     "categoriesTagsProcessing": "Kategorileri ve etiketleri işliyor",
                     "sourcesValidation": "Kaynakları doğruluyor",
                     "badgesProcessing": "Kalite rozetlerini işliyor",
+                    "imageCapture": "Görseller yakalanıyor",
                     "markdownGeneration": "Markdown içeriği oluşturuyor",
+                    "prepareContext": "Bağlam hazırlanıyor",
+                    "generateItems": "Öğeler oluşturuluyor",
+                    "collectResults": "Sonuçlar toplanıyor",
+                    "captureScreenshots": "Ekran görüntüleri alınıyor",
+                    "cleanup": "Temizleniyor",
+                    "syncing": "Kaynak depoyla senkronize ediliyor",
                     "processing": "İşleniyor..."
                 },
                 "progress": "İlerleme",
+                "itemsGenerated": "{count, plural, other {# öğe oluşturuldu}}",
                 "closeNote": "Bu birkaç dakika sürebilir. Bu sayfayı kapatıp daha sonra geri dönebilirsiniz.",
                 "showLogs": "Adım günlüklerini göster",
                 "hideLogs": "Adım günlüklerini gizle",
@@ -6795,6 +7063,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token Gerekli",
                     "description": "İşini dağıtmak için {provider} API token'ınızı Eklenti Ayarlarında yapılandırmanız gerekir.",
+                    "unknownProvider": "Dağıtım sağlayıcısı",
                     "configureButton": "Eklenti Ayarlarında Yapılandır",
                     "getTokenButton": "API Token Al",
                     "howTo": {
@@ -6815,6 +7084,7 @@
                         "title": "İşi Dağıt",
                         "description": "İş deponuzu dağıtın.",
                         "deployButton": "{provider}'a Dağıt",
+                        "unknownProvider": "Sağlayıcı",
                         "deployingButton": "Dağıtılıyor...",
                         "deployingStateButton": "Dağıtılıyor ({state})...",
                         "successMessage": "Web siteniz başarıyla dağıtıldı!",
@@ -8621,7 +8891,7 @@
         },
         "workCreation": {
             "title": "Yeni İş Oluştur",
-            "subtitle": "İşizi nasıl oluşturmak istediğinizi seçin",
+            "subtitle": "İşinizi nasıl oluşturmak istediğinizi seçin",
             "backToOptions": "Seçeneklere dön",
             "sidebar": {
                 "selectedProvider": "Git Sağlayıcısı",
@@ -8983,7 +9253,7 @@
                     "providerNotConfigured": "{provider} yapılandırılmamış. İçe aktarmadan önce Ayarlar → Eklentiler'e gidin."
                 },
                 "success": {
-                    "started": "İçe aktarma başladı! İşunuza yönlendiriliyor...",
+                    "started": "İçe aktarma başladı! İşinize yönlendiriliyor...",
                     "linked": "İş başarıyla bağlandı"
                 },
                 "slugConflict": {
@@ -10338,7 +10608,8 @@
                 "inheritedDescription": "Bu iş, belirli bir şablonu sabitleyeene kadar geçerli varsayılan şablonu takip edecek.",
                 "pinnedTitle": "Sabitlenen şablon",
                 "pinnedDescription": "Bu iş, varsayılanınız değiştirilse bile bu şablonu kullanmaya devam edecek."
-            }
+            },
+            "noBlueprintsForKind": "Bu iş türü için henüz blueprint yok."
         },
         "workPlugins": {
             "title": "İş Eklentileri",
@@ -11451,6 +11722,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {# dosya yükleniyor}}",
+                "failed": "{count, plural, other {# yükleme başarısız oldu}}",
+                "attached": "{count, plural, other {# dosya eklendi}}"
+            },
+            "uploadingPercent": "Yükleniyor: yüzde {progress}",
+            "uploadFailed": "Yükleme başarısız oldu",
+            "attachButton": "Ek ekle",
+            "attachTitle": "Görsel, dosya veya klasör ekle",
+            "attachTitleWithRepo": "Görsel, dosya, klasör veya bir GitHub deposu ekle",
+            "attachMenuLabel": "Ek seçenekleri",
+            "attachMenu": {
+                "image": {
+                    "label": "Fotoğraf ekle",
+                    "hint": "Ya da bir ekran görüntüsü yapıştır"
+                },
+                "file": {
+                    "label": "Dosya yükle",
+                    "hint": "PDF, belgeler, veriler, kod"
+                },
+                "folder": {
+                    "label": "Klasör yükle",
+                    "hint": "İçindeki her şey"
+                },
+                "github": {
+                    "label": "GitHub deposunu içe aktar",
+                    "hint": "Herkese açık depo URL'si"
+                }
+            },
+            "githubForm": {
+                "label": "GitHub deposu URL'si",
+                "invalidUrl": "https://github.com/owner/repo gibi bir URL girin",
+                "cancel": "İptal",
+                "add": "Ekle"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11601,21 +11909,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "E-posta Adresleri",
+            "subtitle": "Ajanlar için kiracı tarafından yönetilen gelen ve giden adresler.",
+            "addAddress": "Adres ekle",
+            "empty": "Henüz e-posta adresi yok. Bir Postmark / Resend / Mailgun / Sendgrid / Mailchimp gelen kutusu kaydetmek için <strong>Adres ekle</strong>'ye tıklayın.",
+            "disabledMarker": "(devre dışı)",
+            "notConfirmed": "Onaylanmadı: ajanlar henüz bu adresten gönderim yapamaz",
+            "directions": {
+                "inbound": "Gelen",
+                "outbound": "Giden",
+                "both": "Her ikisi"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Adres",
+                "direction": "Yön",
+                "provider": "Sağlayıcı",
+                "verified": "Doğrulandı"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Düzenle",
+                "disable": "Devre dışı bırak",
+                "remove": "Kaldır",
+                "verify": "Doğrulamayı yeniden gönder",
+                "enable": "Etkinleştir",
+                "sendConfirmation": "Onay gönder"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} zaten onaylandı",
+                "confirmationSent": "Onay e-postası {address} adresine gönderildi",
+                "removed": "{address} kaldırıldı"
+            },
+            "removeDialog": {
+                "title": "{address} kaldırılsın mı?",
+                "description": "Atanan ajanlar bu adres üzerinden gönderip almayı bırakır. Mesaj geçmişi de onunla birlikte kaldırılır. Geçmişi korumak için bunun yerine adresi devre dışı bırakın.",
+                "cancel": "İptal",
+                "confirm": "Kaldır"
             }
         },
         "channels": {
@@ -11751,6 +12079,89 @@
             "apiKey": "API anahtarı oluşturmak için kaydolun.",
             "schedule": "Bunu zamanlanmış olarak çalıştırmak için kaydolun.",
             "save": "Hesabımı kaydet"
+        },
+        "strip": {
+            "message": "Geçici bir hesap kullanıyorsunuz. İşlerinizi korumak için kaydolun.",
+            "deletedInDays": "{days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek",
+            "deletedInHours": "{hours} sa sonra silinecek",
+            "deletedSoon": "Bir saatten kısa süre içinde silinecek",
+            "action": "Hesabımı kaydet"
+        },
+        "save": {
+            "metaTitle": "Hesabınızı kaydedin",
+            "title": "Hesabınızı kaydedin",
+            "intro": "Bu hesabı korumak için bir e-posta adresi ve şifre ekleyin. Hiçbir şey taşınmaz: işleriniz, depoları ve ayarlarınız tam olarak oldukları yerde kalır.",
+            "deadlineDays": "Aksi halde bu hesap ve işleri {days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek.",
+            "deadlineHours": "Aksi halde bu hesap ve işleri {hours} sa sonra silinecek.",
+            "deadlineSoon": "Aksi halde bu hesap ve işleri bir saatten kısa süre içinde silinecek.",
+            "deadlineUnknown": "Aksi halde bu hesap ve işleri birkaç gün sonra silinecek.",
+            "worksHeading": "Hesabınızla birlikte korunanlar",
+            "worksMore": "ve {count} tane daha",
+            "submit": "Hesabımı kaydet",
+            "submitting": "Kaydediliyor…",
+            "otherAccount": "Başka bir hesaba giriş yapmak bu işleri o hesaba taşımaz.",
+            "usernameLabel": "Kullanıcı adı (isteğe bağlı)",
+            "usernamePlaceholder": "ayse-yilmaz",
+            "usernameHint": "E-posta adresinize göre bir ad almak için boş bırakın. Daha sonra değiştirebilirsiniz.",
+            "usernameSavedAs": "{username} olarak kaydedilecek",
+            "startAgain": "Baştan başla",
+            "signIn": "Giriş yap",
+            "orSaveWith": "Veya şununla kaydedin",
+            "providerNeedsTerms": "Önce yukarıdaki Hizmet Şartları ile Gizlilik Politikası metinlerini kabul edin",
+            "errors": {
+                "emailTaken": "Bu e-posta adresinin zaten bir hesabı var. Bu işleri bu hesapta tutmak için başka bir e-posta adresi kullanın.",
+                "notTemporary": "Bu hesap zaten kaydedilmiş ya da burada kaydedilemiyor.",
+                "tooManyAttempts": "Çok fazla deneme yapıldı. Bir süre bekleyip tekrar deneyin.",
+                "rejected": "Hesap bu bilgilerle kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
+                "generic": "Hesap kaydedilemedi. Tekrar deneyin.",
+                "usernameTooShort": "En az {length} harf, rakam veya tire kullanın ya da kullanıcı adını boş bırakın",
+                "usernameTaken": "Bu kullanıcı adı alınmış. Başka bir ad seçin ya da boş bırakın.",
+                "usernameTakenWithSuggestion": "Bu kullanıcı adı alınmış. {suggestion} adını deneyin ya da boş bırakın.",
+                "sessionEnded": "Geçici oturumunuz sona erdi. Bu hesabı az önce kaydettiyseniz hesap kaydedildi: istenirse e-posta adresinizi doğrulayın, ardından giriş yapın. Aksi halde baştan başlayın.",
+                "providerFailed": "Bu hesapla kaydetme başlatılamadı. Tekrar deneyin.",
+                "oauth": {
+                    "identity_taken": "Bu {provider} hesabı zaten başka bir hesaba ait, bu yüzden hiçbir şey değiştirilmedi. Bu hesabı başka bir {provider} hesabıyla ya da bir e-posta adresi ve şifreyle kaydedin.",
+                    "email_taken": "Bu {provider} hesabının e-posta adresinin zaten bir hesabı var, bu yüzden hiçbir şey değiştirilmedi. Bu hesabı başka bir yolla kaydedin.",
+                    "other_identity": "Bu hesap zaten farklı bir {provider} hesabına bağlı, bu yüzden hiçbir şey değiştirilmedi. Hesabı o {provider} hesabıyla ya da bir e-posta adresi ve şifreyle kaydedin.",
+                    "not_temporary": "Bu hesap zaten kaydedilmiş ya da burada kaydedilemiyor.",
+                    "too_many_attempts": "Çok fazla deneme yapıldı. Bir süre bekleyip tekrar deneyin.",
+                    "rejected": "{provider} girişi onaylamadı. Tekrar deneyin.",
+                    "failed": "Hesap {provider} ile kaydedilemedi. Tekrar deneyin."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Hesabınız kaydedildi",
+            "body": "İstenirse e-posta adresinizi doğrulayın, ardından e-posta adresiniz ve şifrenizle giriş yapın. İşleriniz sizi bekliyor.",
+            "bodyWithProvider": "{provider} ile giriş yapın. İşleriniz sizi bekliyor."
+        },
+        "saved": {
+            "title": "Hesap kaydedildi",
+            "description": "İşleriniz sizinle kalır. Bundan sonra e-posta adresiniz ve şifrenizle giriş yapın.",
+            "descriptionWithProvider": "İşleriniz sizinle kalır. Bundan sonra {provider} ile giriş yapın."
+        },
+        "reminder": {
+            "ready": "İşiniz hazır",
+            "kept": "Bu iş geçici bir hesapta",
+            "description": "Bu işi korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
+            "action": "Hesabımı kaydet"
+        },
+        "login": {
+            "title": "Geçici bir hesapla giriş yaptınız",
+            "body": "Başka bir hesaba giriş yaparsanız bu hesabın işleri geride kalır ve hesapla birlikte silinir. Onları korumak için önce bu hesabı kaydedin.",
+            "action": "Önce bu hesabı kaydet"
+        },
+        "signOut": {
+            "title": "Geçici hesabın oturumu kapatılsın mı?",
+            "body": "Oturumu kapattıktan sonra geçici bir hesaba geri dönemezsiniz ve hesabın işleri onunla birlikte silinir. Onları korumak için önce hesabı kaydedin.",
+            "save": "Hesabımı kaydet",
+            "confirm": "Yine de oturumu kapat",
+            "cancel": "İptal"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Bu Work üyesi olmadığınız bir kuruluşa ait olduğu için hesabınıza taşınamaz. Bunun yerine sizi davet eden kişiden sizi Work'e yönetici olarak eklemesini isteyin."
         }
     }
 }

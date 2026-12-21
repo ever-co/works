@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Buat agen baru yang terbatas pada Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Tunggu hingga lampiran selesai diunggah sebelum memulai obrolan.",
+                "uploadFailed": "Hapus lampiran yang gagal diunggah sebelum memulai obrolan.",
+                "startInChat": "Mulai di obrolan",
+                "examples": {
+                    "aiCodingAssistants": "mis. \"Pilih asisten coding AI terbaik dan perbarui daftarnya setiap minggu\"",
+                    "climateTech": "mis. \"Kelola direktori perusahaan teknologi iklim yang mendukung kerja jarak jauh\"",
+                    "mcpServers": "mis. \"Pantau server MCP baru yang rilis setiap minggu dan tandai yang paling menonjol\"",
+                    "observability": "mis. \"Terbitkan perbandingan terbaru alat observabilitas open source untuk investor setiap bulan\"",
+                    "eslintRules": "mis. \"Jaga awesome list aturan ESLint untuk TypeScript tetap sesuai dengan rilis terbaru\"",
+                    "tailwindLibraries": "mis. \"Buat direktori khusus pustaka komponen Tailwind dan perbarui metadatanya\""
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "Tanpa manajer",
                     "save": "Simpan",
                     "saving": "Menyimpan…"
+                },
+                "idleBehavior": {
+                    "propose": "Usulkan pekerjaan",
+                    "noop": "Tidak melakukan apa pun",
+                    "observe": "Hanya mengamati"
                 }
             },
             "guardrails": {
@@ -1248,7 +1265,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "mis. \"Asisten riset yang mengumpulkan makalah keamanan AI dan merangkumnya setiap minggu\"",
+                    "contentEditor": "mis. \"Editor konten yang menulis ulang deskripsi direktori kami dengan gaya yang konsisten\"",
+                    "releaseNotes": "mis. \"Penulis catatan rilis yang memantau repositori dan mengusulkan draf\"",
+                    "prTriage": "mis. \"Agen triase PR yang memberi label pada PR baru dari komunitas dan menyarankan peninjau\""
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2267,6 +2290,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Ringkasan",
+                "tasks": "Tugas",
+                "agents": "Agen"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2463,6 +2491,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Tunggu hingga lampiran selesai diunggah sebelum memulai obrolan.",
+                "uploadFailed": "Hapus lampiran yang gagal diunggah sebelum memulai obrolan.",
+                "startInChat": "Mulai di obrolan",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2470,15 +2501,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Perlu tindakan",
+                "all": "Semua",
+                "pending": "Tertunda",
+                "queued": "Antre",
+                "building": "Membangun",
+                "failed": "Gagal",
+                "accepted": "Diterima",
+                "dismissed": "Ditolak",
+                "done": "Selesai",
+                "doneTooltip": "Ide yang sudah menjadi Works. Klik kartu untuk membuka Work-nya."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2492,7 +2524,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Ide ini sudah tidak tersedia lagi."
+                "ideaGone": "Ide ini sudah tidak tersedia lagi.",
+                "ideaDismissError": "Tidak dapat menolak ide."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2794,7 +2827,204 @@
                     "logout": "Keluar",
                     "delegatedAccess": "Akses yang Didelegasikan",
                     "identityProviderConfigChanged": "Penyedia Identitas Dikonfigurasi",
-                    "appChange": "App change"
+                    "appChange": "Perubahan Aplikasi",
+                    "agentCreated": "Agen Dibuat",
+                    "agentArchived": "Agen Diarsipkan",
+                    "agentDeleted": "Agen Dihapus",
+                    "taskBlockerRemoved": "Penghambat Tugas Dihapus",
+                    "taskRecurrenceFired": "Pengulangan Berikutnya Dibuat",
+                    "itemAdded": "Item Ditambahkan",
+                    "itemUpdated": "Item Diperbarui",
+                    "itemRemoved": "Item Dihapus",
+                    "pluginInstalled": "Plugin Dipasang",
+                    "pluginInstallFailed": "Pemasangan Plugin Gagal",
+                    "pluginUninstalled": "Plugin Dicopot",
+                    "templateAdded": "Template Ditambahkan",
+                    "templateUpdated": "Template Diperbarui",
+                    "templateArchived": "Template Diarsipkan",
+                    "templateForked": "Template Di-fork",
+                    "templateDefaultSet": "Template Default Ditetapkan",
+                    "scheduleUpdated": "Jadwal Diperbarui",
+                    "scheduleDeleted": "Jadwal Dihapus",
+                    "schedulePaused": "Jadwal Dijeda",
+                    "scheduleResumed": "Jadwal Dilanjutkan",
+                    "export": "Ekspor",
+                    "settingsUpdated": "Pengaturan Diperbarui",
+                    "websiteSettingsUpdated": "Pengaturan Situs Web Diperbarui",
+                    "promptsUpdated": "Prompt Diperbarui",
+                    "worksConfigSync": "Konfigurasi Karya Disinkronkan",
+                    "providerConnected": "Penyedia Terhubung",
+                    "relayTokenIssued": "Token Relay Diterbitkan",
+                    "chatConversation": "Percakapan Chat",
+                    "communityPrMerged": "Pull Request Komunitas Digabungkan",
+                    "websiteUserRegistered": "Pengguna Situs Web Terdaftar",
+                    "websiteItemSubmitted": "Item Situs Web Dikirim",
+                    "websiteReportFiled": "Laporan Situs Web Diajukan",
+                    "websiteReportResolved": "Laporan Situs Web Diselesaikan",
+                    "dataSyncSuccess": "Sinkronisasi Data Berhasil",
+                    "dataSyncSkipped": "Sinkronisasi Data Dilewati",
+                    "dataSyncFailed": "Sinkronisasi Data Gagal",
+                    "kbUploadCreated": "Berkas Diunggah",
+                    "kbUploadDeduped": "Unggahan Duplikat Dilewati",
+                    "kbUploadExtracted": "Teks Unggahan Diekstrak",
+                    "kbUploadExtractionFailed": "Ekstraksi Teks Unggahan Gagal",
+                    "kbUploadExtractionSkipped": "Ekstraksi Teks Unggahan Dilewati",
+                    "kbUploadTombstoned": "Unggahan Ditandai Hilang",
+                    "kbUploadRevived": "Unggahan Dipulihkan",
+                    "kbUploadTranscribed": "Unggahan Ditranskripsi",
+                    "kbUploadTranscriptionFailed": "Transkripsi Unggahan Gagal",
+                    "kbDocumentCreated": "Dokumen Dibuat",
+                    "kbDocumentUpdated": "Dokumen Diperbarui",
+                    "kbDocumentDeleted": "Dokumen Dihapus",
+                    "kbDocumentLocked": "Dokumen Dikunci",
+                    "kbDocumentUnlocked": "Kunci Dokumen Dibuka",
+                    "kbDocumentRestored": "Dokumen Dipulihkan",
+                    "kbDocumentLockViolation": "Edit Dokumen Terkunci Diblokir",
+                    "kbDocumentArchived": "Dokumen Diarsipkan",
+                    "kbDocumentUnarchived": "Dokumen Dikeluarkan dari Arsip",
+                    "kbDocumentFiled": "Dokumen Dicatat",
+                    "kbDocumentExported": "Dokumen Diekspor",
+                    "kbReconcileCompleted": "Basis Pengetahuan Direkonsiliasi",
+                    "kbContextTruncated": "Konteks Pengetahuan Dipangkas",
+                    "kbWikilinkRewritten": "Tautan Dokumen Diperbarui",
+                    "kbReembedStarted": "Penyegaran Indeks Pencarian Dimulai",
+                    "kbReembedCompleted": "Indeks Pencarian Disegarkan",
+                    "kbReembedFailed": "Penyegaran Indeks Pencarian Gagal",
+                    "memoryFolderCreated": "Folder Memory Dibuat",
+                    "memoryFolderDeleted": "Folder Memory Dihapus",
+                    "memoryFolderSynced": "Folder Memory Disinkronkan",
+                    "memoryFolderRenamed": "Folder Memory Diganti Nama",
+                    "missionCreated": "Misi Dibuat",
+                    "missionPaused": "Misi Dijeda",
+                    "missionResumed": "Misi Dilanjutkan",
+                    "missionCompleted": "Misi Selesai",
+                    "missionFailed": "Misi Gagal",
+                    "missionDeleted": "Misi Dihapus",
+                    "missionTick": "Siklus Misi",
+                    "missionTickCapped": "Siklus Misi Ditahan di Batas",
+                    "missionNothingToFile": "Misi Tidak Menemukan yang Perlu Dicatat",
+                    "goalLoopStarted": "Sasaran Dimulai",
+                    "goalLoopPaused": "Sasaran Dijeda",
+                    "goalLoopResumed": "Sasaran Dilanjutkan",
+                    "goalLoopCancelled": "Sasaran Dibatalkan",
+                    "goalLoopCompleted": "Sasaran Tercapai",
+                    "goalIterationDispatched": "Iterasi Sasaran Dimulai",
+                    "goalIterationNudged": "Iterasi Sasaran Didorong",
+                    "goalLimitTripped": "Sasaran Dihentikan di Batas",
+                    "goalDodUpdated": "Definisi Selesai Diperbarui",
+                    "goalArchived": "Sasaran Diarsipkan",
+                    "goalUnarchived": "Sasaran Dikeluarkan dari Arsip",
+                    "ideaGenerated": "Ide Dihasilkan",
+                    "ideaDismissed": "Ide Ditolak",
+                    "ideaQueued": "Ide Masuk Antrean",
+                    "ideaAccepted": "Ide Diterima",
+                    "ideaFailed": "Build Ide Gagal",
+                    "ideaRebuildStarted": "Pembangunan Ulang Ide Dimulai",
+                    "ideaDeleted": "Ide Dihapus",
+                    "agentPaused": "Agen Dijeda",
+                    "agentResumed": "Agen Dilanjutkan",
+                    "agentUnarchived": "Agen Dikeluarkan dari Arsip",
+                    "agentHeartbeatStarted": "Eksekusi Heartbeat Dimulai",
+                    "agentHeartbeatCompleted": "Eksekusi Heartbeat Selesai",
+                    "agentHeartbeatFailed": "Eksekusi Heartbeat Gagal",
+                    "agentRunStarted": "Eksekusi Agen Dimulai",
+                    "agentRunCompleted": "Eksekusi Agen Selesai",
+                    "agentRunFailed": "Eksekusi Agen Gagal",
+                    "agentRunCancelled": "Eksekusi Agen Dibatalkan",
+                    "agentRunTriggered": "Eksekusi Agen Diminta",
+                    "agentTaskAssigned": "Tugas Ditetapkan ke Agen",
+                    "agentFileEdited": "Agen Mengedit Berkas",
+                    "agentFileReverted": "Edit Berkas Agen Dikembalikan",
+                    "agentFileEditFailed": "Edit Berkas Agen Gagal",
+                    "agentBudgetExceeded": "Anggaran Agen Tercapai",
+                    "agentExported": "Agen Diekspor",
+                    "agentImported": "Agen Diimpor",
+                    "agentBlockedOnCredential": "Agen Menunggu Kredensial",
+                    "agentRunHeld": "Eksekusi Agen Ditahan",
+                    "agentRunsReleased": "Eksekusi Agen Dilepas",
+                    "agentCollaboratorEnabled": "Kolaborator Diaktifkan",
+                    "agentCollaboratorDisabled": "Kolaborator Dinonaktifkan",
+                    "agentCollaboratorRemoved": "Kolaborator Dihapus",
+                    "agentComputerControlled": "Agen Menggunakan Komputer",
+                    "environmentCreated": "Lingkungan Dibuat",
+                    "environmentUpdated": "Lingkungan Diperbarui",
+                    "environmentPublished": "Lingkungan Diterbitkan",
+                    "environmentDeleted": "Lingkungan Dihapus",
+                    "skillInstalled": "Keterampilan Dipasang",
+                    "skillAttachedToAgent": "Keterampilan Diberikan ke Agen",
+                    "skillInvoked": "Keterampilan Digunakan",
+                    "skillFileEdited": "Berkas Keterampilan Diedit",
+                    "skillEnabled": "Keterampilan Diaktifkan",
+                    "skillDisabled": "Keterampilan Dinonaktifkan",
+                    "repoConnectionCreated": "Repositori Terhubung",
+                    "repoConnectionUpdated": "Koneksi Repositori Diperbarui",
+                    "repoConnectionDeleted": "Repositori Diputus",
+                    "repoConnectionImported": "Koneksi Repositori Diimpor",
+                    "repoAttachedToAgent": "Repositori Diberikan ke Agen",
+                    "repoDetachedFromAgent": "Repositori Dilepas dari Agen",
+                    "taskCreated": "Tugas Dibuat",
+                    "taskUpdated": "Tugas Diperbarui",
+                    "taskDeleted": "Tugas Dihapus",
+                    "taskAssigned": "Tugas Ditetapkan",
+                    "taskAssigneeAdded": "Penerima Tugas Ditambahkan",
+                    "taskAssigneeRemoved": "Penerima Tugas Dihapus",
+                    "taskBlockerAdded": "Penghambat Tugas Ditambahkan",
+                    "taskTransitioned": "Tugas Dipindahkan",
+                    "taskCommented": "Tugas Dikomentari",
+                    "taskCompleted": "Tugas Selesai",
+                    "taskMerged": "Tugas Digabungkan",
+                    "taskMergeRefused": "Penggabungan Tugas Ditolak",
+                    "externalEventIngested": "Peristiwa Eksternal Diterima",
+                    "gitPushed": "Push Git",
+                    "gitCommitted": "Commit Git",
+                    "gitMerged": "Pull Request Digabungkan",
+                    "mcpConnectionCreated": "Koneksi MCP Dibuat",
+                    "mcpConnectionUpdated": "Koneksi MCP Diperbarui",
+                    "mcpConnectionDeleted": "Koneksi MCP Dihapus",
+                    "mcpConnectionTested": "Koneksi MCP Diuji",
+                    "mcpBindingUpdated": "Alat MCP Diperbarui",
+                    "inboxItemCreated": "Keputusan Diminta",
+                    "inboxItemAnswered": "Keputusan Dijawab",
+                    "memoryFactCreated": "Fakta Memory Ditambahkan",
+                    "memoryFactUpdated": "Fakta Memory Diperbarui",
+                    "memoryFactForgotten": "Fakta Memory Dilupakan",
+                    "memoryFactRestored": "Fakta Memory Dipulihkan",
+                    "memoryFactAccepted": "Fakta Memory Diterima",
+                    "memoryFactDiscarded": "Fakta Memory Dibuang",
+                    "memoryFactsCleared": "Semua Fakta Memory Dihapus",
+                    "contextFileUpdated": "Berkas Konteks Diperbarui",
+                    "contextFileRestored": "Berkas Konteks Dipulihkan",
+                    "contextFileModeChanged": "Mode Berkas Konteks Diubah",
+                    "contextBudgetExceeded": "Anggaran Konteks Tercapai",
+                    "modelAccountAdded": "Akun Model Ditambahkan",
+                    "modelAccountUpdated": "Akun Model Diperbarui",
+                    "modelAccountReordered": "Urutan Akun Model Diubah",
+                    "modelAccountPaused": "Akun Model Dijeda",
+                    "modelAccountResumed": "Akun Model Dilanjutkan",
+                    "modelAccountReconnected": "Akun Model Dihubungkan Ulang",
+                    "modelAccountRemoved": "Akun Model Dihapus",
+                    "modelPolicyUpdated": "Kebijakan Model Diperbarui",
+                    "sharedViewEnabled": "Tampilan Bersama Diaktifkan",
+                    "sharedViewDisabled": "Tampilan Bersama Dinonaktifkan",
+                    "sharedViewRegenerated": "Tautan Tampilan Bersama Dibuat Ulang",
+                    "sharedViewSectionsChanged": "Bagian Tampilan Bersama Diubah",
+                    "sharedViewIndexingChanged": "Pengindeksan Tampilan Bersama Diubah",
+                    "workspaceBackupCreated": "Cadangan Ruang Kerja Dibuat",
+                    "workspaceBackupDownloaded": "Cadangan Ruang Kerja Diunduh",
+                    "workspaceBackupDeleted": "Cadangan Ruang Kerja Dihapus",
+                    "appSpec": "Spesifikasi Aplikasi",
+                    "appBuild": "Build Aplikasi",
+                    "appDeploy": "Penerapan Aplikasi",
+                    "appJob": "Job Aplikasi",
+                    "appSmoke": "Smoke Test Aplikasi",
+                    "appHealth": "Kesehatan Aplikasi",
+                    "appEnv": "Lingkungan Aplikasi",
+                    "appDependency": "Dependensi Aplikasi",
+                    "appUpstreamPr": "Pull Request ke Repositori Sumber",
+                    "integrationWrite": "Penulisan oleh Integrasi",
+                    "integrationKeyCreated": "Kunci Integrasi Dibuat",
+                    "integrationKeyRotated": "Kunci Integrasi Dirotasi",
+                    "integrationKeyRevoked": "Kunci Integrasi Dicabut"
                 },
                 "statuses": {
                     "allStatuses": "Semua Status",
@@ -2866,7 +3096,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> diarsipkan",
+                "agentDeleted": "<b>{actor}</b> dihapus",
                 "missionNothingToFile": "<b>{actor}</b> tidak menemukan hal baru untuk dicatat di App Works atau Repository Works sebuah Misi hari ini",
+                "taskBlockerAdded": "<b>{actor}</b> menambahkan penghambat ke tugas",
+                "taskBlockerRemoved": "<b>{actor}</b> menghapus penghambat dari tugas",
                 "appSpecNewerAccepted": "<b>{actor}</b> menerima {hasVersion, select, yes {file App spec versi {version}} other {file App spec yang lebih baru}} sebagaimana terbaca{hasWork, select, yes { untuk “{work}”} other {}}"
             }
         },
@@ -4974,7 +5208,7 @@
                     "generator": "Buat Work, sekali atau terjadwal",
                     "deploy": "Deploy Work",
                     "tasks": "Tugas untuk Work ini",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Pull Request terbuka di repositori Work ini, dengan tinjauan agen",
                     "builds": "Image kontainer yang di-build dari repositori Anda"
                 },
                 "tasks": "Tugas",
@@ -4982,7 +5216,7 @@
                 "pages": "Halaman",
                 "articles": "Artikel",
                 "products": "Produk",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Request",
                 "builds": "Build"
             },
             "members": {
@@ -5014,16 +5248,41 @@
                     "success": "Anggota berhasil diundang.",
                     "modes": {
                         "direct": {
+                            "label": "Undangan langsung",
                             "description": "Tambahkan pengguna yang sudah ada sebagai anggota segera melalui emailnya. Mereka mendapatkan peran yang ditetapkan segera."
                         },
                         "link": {
-                            "description": "Hasilkan tautan sekali pakai untuk dibagikan. Penerima dapat menukarnya untuk bergabung — atau mengklaim kepemilikan, jika Anda membuat tautan klaim kepemilikan."
+                            "label": "Tautan klaim",
+                            "description": "Hasilkan tautan sekali pakai untuk dibagikan. Penerima dapat menukarnya untuk bergabung — atau mengklaim kepemilikan, jika Anda membuat tautan klaim kepemilikan.",
+                            "submit": "Buat tautan",
+                            "createdTitle": "Undangan dibuat",
+                            "createdDescription": "Tautan sekali pakai hanya ditampilkan sekali. Bagikan kepada penerima.",
+                            "copy": "Salin URL",
+                            "copied": "Disalin!",
+                            "done": "Selesai"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Pemilik (klaim)",
+                        "description": "Alihkan kepemilikan karya saat diterima.",
+                        "usernameLabel": "Nama pengguna penyedia (mis. login GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Alamat email (opsional)",
+                        "emailPlaceholder": "kosongkan untuk kirim manual"
                     },
                     "errors": {
                         "emailRequired": "Alamat email wajib diisi.",
+                        "providerUsernameRequired": "Nama pengguna penyedia wajib diisi untuk undangan klaim kepemilikan.",
                         "failed": "Gagal mengundang anggota. Silakan coba lagi."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Undangan tertunda",
+                    "description": "Tautan sekali pakai yang menunggu diterima.",
+                    "linkOnly": "(hanya tautan)",
+                    "expires": "Kedaluwarsa {date}",
+                    "revoke": "Cabut",
+                    "revoking": "Mencabut…"
                 },
                 "confirmRemove": {
                     "title": "Hapus Anggota",
@@ -5811,6 +6070,7 @@
                 "unconfiguredProviders": "{providers} belum dikonfigurasi. Kunjungi Pengaturan → Plugin untuk menyiapkannya sebelum menghasilkan.",
                 "operationStartedSuccessfully": "Operasi dimulai dengan sukses",
                 "failedToStartOperation": "Gagal memulai operasi",
+                "templateSwitched": "Template diubah. Mulai pembuatan lagi untuk melanjutkan dengan template baru.",
                 "loadingFormSchema": "Memuat konfigurasi formulir...",
                 "failedToLoadFormSchema": "Gagal memuat konfigurasi formulir",
                 "selectOption": "Pilih opsi",
@@ -5952,10 +6212,18 @@
                     "categoriesTagsProcessing": "Memproses kategori dan tag",
                     "sourcesValidation": "Memvalidasi sumber",
                     "badgesProcessing": "Memproses lencana kualitas",
+                    "imageCapture": "Mengambil gambar",
                     "markdownGeneration": "Menghasilkan konten markdown",
+                    "prepareContext": "Menyiapkan konteks",
+                    "generateItems": "Menghasilkan item",
+                    "collectResults": "Mengumpulkan hasil",
+                    "captureScreenshots": "Mengambil tangkapan layar",
+                    "cleanup": "Membersihkan",
+                    "syncing": "Menyinkronkan dengan repositori sumber",
                     "processing": "Memproses..."
                 },
                 "progress": "Kemajuan",
+                "itemsGenerated": "{count, plural, other {# item dibuat}}",
                 "closeNote": "Ini mungkin memakan waktu beberapa menit. Anda dapat menutup halaman ini dan kembali nanti.",
                 "showLogs": "Tampilkan log langkah",
                 "hideLogs": "Sembunyikan log langkah",
@@ -6795,6 +7063,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token Diperlukan",
                     "description": "Untuk menyebarkan karya Anda, Anda perlu mengonfigurasi token API {provider} Anda di Pengaturan Plugin.",
+                    "unknownProvider": "Penyedia Penyebaran",
                     "configureButton": "Konfigurasi di Pengaturan Plugin",
                     "getTokenButton": "Dapatkan Token API",
                     "howTo": {
@@ -6815,6 +7084,7 @@
                         "title": "Sebarkan Karya",
                         "description": "Sebarkan repositori Karya Anda.",
                         "deployButton": "Sebarkan ke {provider}",
+                        "unknownProvider": "Penyedia",
                         "deployingButton": "Menyusun...",
                         "deployingStateButton": "Menyusun ({state})...",
                         "successMessage": "Situs web Anda telah berhasil disebarkan!",
@@ -10338,7 +10608,8 @@
                 "inheritedDescription": "Kerja ini akan mengikuti template default Anda saat ini hingga Anda menempelkan satu yang spesifik.",
                 "pinnedTitle": "Template yang ditempelkan",
                 "pinnedDescription": "Kerja ini akan terus menggunakan template ini meski default Anda berubah nanti."
-            }
+            },
+            "noBlueprintsForKind": "Belum ada blueprint untuk jenis Karya ini."
         },
         "workPlugins": {
             "title": "Plugin Karya",
@@ -11451,6 +11722,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {Mengunggah # berkas}}",
+                "failed": "{count, plural, other {# unggahan gagal}}",
+                "attached": "{count, plural, other {# berkas terlampir}}"
+            },
+            "uploadingPercent": "Mengunggah: {progress} persen",
+            "uploadFailed": "Unggahan gagal",
+            "attachButton": "Tambahkan lampiran",
+            "attachTitle": "Tambahkan gambar, berkas, atau folder",
+            "attachTitleWithRepo": "Tambahkan gambar, berkas, folder, atau repositori GitHub",
+            "attachMenuLabel": "Opsi lampiran",
+            "attachMenu": {
+                "image": {
+                    "label": "Tambahkan foto",
+                    "hint": "Atau tempel tangkapan layar"
+                },
+                "file": {
+                    "label": "Unggah berkas",
+                    "hint": "PDF, dokumen, data, kode"
+                },
+                "folder": {
+                    "label": "Unggah folder",
+                    "hint": "Semua isinya"
+                },
+                "github": {
+                    "label": "Impor repositori GitHub",
+                    "hint": "URL repositori publik"
+                }
+            },
+            "githubForm": {
+                "label": "URL repositori GitHub",
+                "invalidUrl": "Masukkan URL seperti https://github.com/owner/repo",
+                "cancel": "Batal",
+                "add": "Tambahkan"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11601,21 +11909,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Alamat Email",
+            "subtitle": "Alamat masuk dan keluar yang dikelola tenant untuk agen.",
+            "addAddress": "Tambah alamat",
+            "empty": "Belum ada alamat email. Klik <strong>Tambah alamat</strong> untuk mendaftarkan kotak masuk Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(nonaktif)",
+            "notConfirmed": "Belum dikonfirmasi: agen belum dapat mengirim dari alamat ini",
+            "directions": {
+                "inbound": "Masuk",
+                "outbound": "Keluar",
+                "both": "Keduanya"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Alamat",
+                "direction": "Arah",
+                "provider": "Penyedia",
+                "verified": "Terverifikasi"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Ubah",
+                "disable": "Nonaktifkan",
+                "remove": "Hapus",
+                "verify": "Kirim ulang verifikasi",
+                "enable": "Aktifkan",
+                "sendConfirmation": "Kirim konfirmasi"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} sudah dikonfirmasi",
+                "confirmationSent": "Email konfirmasi dikirim ke {address}",
+                "removed": "{address} dihapus"
+            },
+            "removeDialog": {
+                "title": "Hapus {address}?",
+                "description": "Agen yang ditugaskan ke alamat ini berhenti mengirim dan menerima melaluinya. Riwayat pesannya ikut dihapus. Untuk menyimpan riwayat, nonaktifkan alamat ini saja.",
+                "cancel": "Batal",
+                "confirm": "Hapus"
             }
         },
         "channels": {
@@ -11751,6 +12079,89 @@
             "apiKey": "Daftar untuk membuat kunci API.",
             "schedule": "Daftar untuk menjalankan ini sesuai jadwal.",
             "save": "Simpan akun saya"
+        },
+        "strip": {
+            "message": "Anda menggunakan akun sementara. Daftar untuk menyimpan karya Anda.",
+            "deletedInDays": "Dihapus dalam {days, plural, other {# hari}} {hours} jam",
+            "deletedInHours": "Dihapus dalam {hours} jam",
+            "deletedSoon": "Dihapus dalam waktu kurang dari satu jam",
+            "action": "Simpan akun saya"
+        },
+        "save": {
+            "metaTitle": "Simpan akun Anda",
+            "title": "Simpan akun Anda",
+            "intro": "Tambahkan email dan kata sandi untuk mempertahankan akun ini. Tidak ada yang dipindahkan: karya Anda, repositorinya, dan pengaturan Anda tetap berada di tempatnya.",
+            "deadlineDays": "Tanpa itu, akun ini dan karyanya akan dihapus dalam {days, plural, other {# hari}} {hours} jam.",
+            "deadlineHours": "Tanpa itu, akun ini dan karyanya akan dihapus dalam {hours} jam.",
+            "deadlineSoon": "Tanpa itu, akun ini dan karyanya akan dihapus dalam waktu kurang dari satu jam.",
+            "deadlineUnknown": "Tanpa itu, akun ini dan karyanya akan dihapus setelah beberapa hari.",
+            "worksHeading": "Tetap bersama akun Anda",
+            "worksMore": "dan {count} lainnya",
+            "submit": "Simpan akun saya",
+            "submitting": "Menyimpan…",
+            "otherAccount": "Masuk ke akun lain tidak memindahkan karya ini ke akun tersebut.",
+            "usernameLabel": "Nama pengguna (opsional)",
+            "usernamePlaceholder": "budi-santoso",
+            "usernameHint": "Biarkan kosong untuk mendapatkan nama berdasarkan email Anda. Anda dapat mengubahnya nanti.",
+            "usernameSavedAs": "Akan disimpan sebagai {username}",
+            "startAgain": "Mulai lagi",
+            "signIn": "Masuk",
+            "orSaveWith": "Atau simpan dengan",
+            "providerNeedsTerms": "Setujui dulu Syarat Layanan dan Kebijakan Privasi di atas",
+            "errors": {
+                "emailTaken": "Email ini sudah memiliki akun. Gunakan email lain untuk menyimpan karya ini di akun ini.",
+                "notTemporary": "Akun ini sudah disimpan, atau tidak dapat disimpan di sini.",
+                "tooManyAttempts": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+                "rejected": "Akun tidak dapat disimpan dengan data ini. Periksa data tersebut, lalu coba lagi.",
+                "generic": "Akun tidak dapat disimpan. Coba lagi.",
+                "usernameTooShort": "Gunakan setidaknya {length} huruf, angka, atau tanda hubung, atau biarkan nama pengguna kosong",
+                "usernameTaken": "Nama pengguna ini sudah dipakai. Pilih yang lain, atau biarkan kosong.",
+                "usernameTakenWithSuggestion": "Nama pengguna ini sudah dipakai. Coba {suggestion}, atau biarkan kosong.",
+                "sessionEnded": "Sesi sementara Anda telah berakhir. Jika Anda baru saja menyimpan akun ini, akun ini sudah tersimpan: konfirmasi email Anda jika diminta, lalu masuk. Jika tidak, mulai lagi.",
+                "providerFailed": "Penyimpanan dengan akun ini tidak dapat dimulai. Coba lagi.",
+                "oauth": {
+                    "identity_taken": "Akun {provider} ini sudah dimiliki akun lain, jadi tidak ada yang diubah. Simpan akun ini dengan akun {provider} lain atau dengan email dan kata sandi.",
+                    "email_taken": "Email akun {provider} ini sudah memiliki akun, jadi tidak ada yang diubah. Simpan akun ini dengan cara lain.",
+                    "other_identity": "Akun ini sudah terhubung ke akun {provider} lain, jadi tidak ada yang diubah. Simpan dengan akun {provider} tersebut, atau dengan email dan kata sandi.",
+                    "not_temporary": "Akun ini sudah disimpan, atau tidak dapat disimpan di sini.",
+                    "too_many_attempts": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+                    "rejected": "{provider} tidak mengonfirmasi proses masuk. Coba lagi.",
+                    "failed": "Akun tidak dapat disimpan dengan {provider}. Coba lagi."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Akun Anda sudah disimpan",
+            "body": "Konfirmasi email Anda jika diminta, lalu masuk dengan email dan kata sandi Anda. Karya Anda sudah menunggu.",
+            "bodyWithProvider": "Masuk dengan {provider}. Karya Anda sudah menunggu."
+        },
+        "saved": {
+            "title": "Akun disimpan",
+            "description": "Karya Anda tetap bersama Anda. Mulai sekarang, masuk dengan email dan kata sandi Anda.",
+            "descriptionWithProvider": "Karya Anda tetap bersama Anda. Mulai sekarang, masuk dengan {provider}."
+        },
+        "reminder": {
+            "ready": "Karya Anda sudah siap",
+            "kept": "Karya ini ada di akun sementara",
+            "description": "Simpan akun Anda agar karya ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
+            "action": "Simpan akun saya"
+        },
+        "login": {
+            "title": "Anda masuk dengan akun sementara",
+            "body": "Jika Anda masuk ke akun lain, karya akun ini tertinggal dan ikut dihapus bersamanya. Simpan akun ini dulu agar karyanya tidak hilang.",
+            "action": "Simpan akun ini dulu"
+        },
+        "signOut": {
+            "title": "Keluar dari akun sementara?",
+            "body": "Setelah keluar, Anda tidak bisa kembali ke akun sementara, dan karyanya ikut dihapus bersamanya. Simpan akun ini dulu agar karyanya tidak hilang.",
+            "save": "Simpan akun saya",
+            "confirm": "Tetap keluar",
+            "cancel": "Batal"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Work ini milik organisasi yang Anda bukan anggotanya, sehingga tidak dapat dipindahkan ke akun Anda. Sebagai gantinya, minta orang yang mengundang Anda untuk menambahkan Anda ke Work sebagai manajer."
         }
     }
 }

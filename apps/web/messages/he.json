@@ -321,7 +321,7 @@
     "onboarding": {
         "label": "מתחילים",
         "title": "ברוכים הבאים ל-Ever Works",
-        "subtitle": "בנו ופרסמו את העבודה הראשון שלכם תוך דקות.",
+        "subtitle": "בנו ופרסמו את העבודה הראשונה שלכם תוך דקות.",
         "skipButton": "דלג כרגע",
         "nextButton": "הבא",
         "stepIndex": "שלב {index}",
@@ -329,7 +329,7 @@
             "welcome": {
                 "title": "מה זה Ever Works?",
                 "description": "Ever Works היא בונה עבודות קוד פתוח. צרו מדריכי תוכן מובנים — כלים, משרות, קישורים, מוצרים — ופרסמו אותם כאתרי אינטרנט חיים.",
-                "detail": "בואו נגדיר אתכם. חברו את הספקים שלכם למטה, ואז צרו את העבודה הראשון שלכם.",
+                "detail": "בואו נגדיר אתכם. חברו את הספקים שלכם למטה, ואז צרו את העבודה הראשונה שלכם.",
                 "feature1": {
                     "title": "תוכן המופעל על ידי AI",
                     "description": "הפקו ועשירו פריטי עבודה באופן אוטומטי באמצעות ספק ה-AI שלכם"
@@ -340,13 +340,13 @@
                 },
                 "feature3": {
                     "title": "מבוסס Git",
-                    "description": "כל עבודה הוא מאגר GitHub שבבעלותכם ובשליטתכם"
+                    "description": "כל עבודה היא מאגר GitHub שבבעלותכם ובשליטתכם"
                 }
             },
             "work": {
-                "title": "צרו את העבודה הראשון שלכם",
-                "description": "עבודה הוא מרכז התוכן שלכם. הוסיפו פריטים, הגדירו את הפריסה ופרסמו אותו בקליק אחד.",
-                "detail": "אתם מוכנים לחלוטין! צרו את העבודה הראשון שלכם כדי להתחיל לבנות ולפרסם תוכן.",
+                "title": "צרו את העבודה הראשונה שלכם",
+                "description": "עבודה היא מרכז התוכן שלכם. הוסיפו פריטים, הגדירו את הפריסה ופרסמו אותה בקליק אחד.",
+                "detail": "אתם מוכנים לחלוטין! צרו את העבודה הראשונה שלכם כדי להתחיל לבנות ולפרסם תוכן.",
                 "action": "צור עבודה"
             },
             "publish": {
@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "דחה",
                 "dismissAria": "דחה רעיון זה",
+                "createAgent": "צור סוכן חדש בהיקף Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -893,6 +894,17 @@
                 "label": "התחל משימה חדשה",
                 "submitTitle": "צור משימה",
                 "minLength": "התיאור חייב להכיל לפחות 10 תווים.",
+                "uploading": "המתינו לסיום העלאת הקבצים המצורפים לפני התחלת הצ'אט.",
+                "uploadFailed": "הסירו קבצים מצורפים שהעלאתם נכשלה לפני התחלת הצ'אט.",
+                "startInChat": "התחל בצ'אט",
+                "examples": {
+                    "aiCodingAssistants": "לדוגמה \"לאסוף את עוזרי התכנות הטובים ביותר מבוססי AI ולעדכן את הרשימה בכל שבוע\"",
+                    "climateTech": "לדוגמה \"לנהל מדריך של חברות אקלים-טק שמאפשרות עבודה מרחוק\"",
+                    "mcpServers": "לדוגמה \"לעקוב אחרי שרתי MCP חדשים שיוצאים בכל שבוע ולסמן את הבולטים שבהם\"",
+                    "observability": "לדוגמה \"לפרסם בכל חודש השוואה עדכנית של כלי ניטור בקוד פתוח, מיועדת למשקיעים\"",
+                    "eslintRules": "לדוגמה \"לשמור רשימת awesome של כללי ESLint ל-TypeScript מעודכנת לגרסאות האחרונות\"",
+                    "tailwindLibraries": "לדוגמה \"להקים מדריך נישה של ספריות רכיבים ל-Tailwind ולעדכן את המטא-נתונים שלהן\""
+                },
                 "created": "המשימה נוצרה",
                 "error": "לא ניתן ליצור משימה. אנא נסה שוב."
             },
@@ -1202,7 +1214,13 @@
             "prompt": {
                 "label": "תאר את הסוכן שאתה רוצה",
                 "minLength": "תאר את הסוכן שלך במילים נוספות.",
-                "submitTitle": "בנה את הסוכן הזה"
+                "submitTitle": "בנה את הסוכן הזה",
+                "examples": {
+                    "researchAssistant": "לדוגמה \"עוזר מחקר שאוסף מאמרים על בטיחות AI ומסכם אותם בכל שבוע\"",
+                    "contentEditor": "לדוגמה \"עורך תוכן שכותב מחדש את התיאורים במדריך שלנו בקול אחיד\"",
+                    "releaseNotes": "לדוגמה \"כותב הערות גרסה שעוקב אחרי מאגר ומציע טיוטות\"",
+                    "prTriage": "לדוגמה \"סוכן מיון PR שמתייג PR חדשים מהקהילה ומציע סוקרים\""
+                }
             },
             "chips": {
                 "viewAll": "הצג הכל",
@@ -1231,6 +1249,11 @@
                     "reportsToNone": "ללא מנהל",
                     "save": "שמור",
                     "saving": "שומר…"
+                },
+                "idleBehavior": {
+                    "propose": "הצעת עבודה",
+                    "noop": "לא לעשות דבר",
+                    "observe": "צפייה בלבד"
                 }
             },
             "guardrails": {
@@ -2298,6 +2321,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "סקירה כללית",
+                "tasks": "משימות",
+                "agents": "סוכנים"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2494,22 +2522,26 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "submitTitle": "הוסף רעיון",
-                "minLength": "Description must be at least 10 characters."
+                "minLength": "Description must be at least 10 characters.",
+                "uploading": "המתינו לסיום העלאת הקבצים המצורפים לפני התחלת הצ'אט.",
+                "uploadFailed": "הסירו קבצים מצורפים שהעלאתם נכשלה לפני התחלת הצ'אט.",
+                "startInChat": "התחל בצ'אט"
             },
             "toggles": {
                 "showAccepted": "Show accepted",
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "דורשות טיפול",
+                "all": "הכול",
+                "pending": "ממתינות",
+                "queued": "בתור",
+                "building": "בבנייה",
+                "failed": "נכשלו",
+                "accepted": "התקבלו",
+                "dismissed": "נדחו",
+                "done": "הושלמו",
+                "doneTooltip": "רעיונות שהפכו ל-Works. לחץ על כרטיס כדי לפתוח את ה-Work שלו."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2523,7 +2555,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "רעיון זה אינו זמין עוד."
+                "ideaGone": "רעיון זה אינו זמין עוד.",
+                "ideaDismissError": "לא ניתן לדחות את הרעיון."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2872,7 +2905,204 @@
                     "logout": "התנתקות",
                     "delegatedAccess": "גישה מואצלת",
                     "identityProviderConfigChanged": "ספק הזהות הוגדר",
-                    "appChange": "App change"
+                    "appChange": "שינוי אפליקציה",
+                    "agentCreated": "סוכן נוצר",
+                    "agentArchived": "סוכן הועבר לארכיון",
+                    "agentDeleted": "סוכן נמחק",
+                    "taskBlockerRemoved": "חסימת משימה הוסרה",
+                    "taskRecurrenceFired": "המופע הבא נוצר",
+                    "itemAdded": "פריט נוסף",
+                    "itemUpdated": "פריט עודכן",
+                    "itemRemoved": "פריט הוסר",
+                    "pluginInstalled": "תוסף הותקן",
+                    "pluginInstallFailed": "התקנת תוסף נכשלה",
+                    "pluginUninstalled": "תוסף הוסר",
+                    "templateAdded": "תבנית נוספה",
+                    "templateUpdated": "תבנית עודכנה",
+                    "templateArchived": "תבנית הועברה לארכיון",
+                    "templateForked": "פורק של תבנית נוצר",
+                    "templateDefaultSet": "תבנית ברירת מחדל הוגדרה",
+                    "scheduleUpdated": "לוח זמנים עודכן",
+                    "scheduleDeleted": "לוח זמנים נמחק",
+                    "schedulePaused": "לוח זמנים הושהה",
+                    "scheduleResumed": "לוח זמנים חודש",
+                    "export": "ייצוא",
+                    "settingsUpdated": "הגדרות עודכנו",
+                    "websiteSettingsUpdated": "הגדרות האתר עודכנו",
+                    "promptsUpdated": "הנחיות עודכנו",
+                    "worksConfigSync": "תצורת העבודות סונכרנה",
+                    "providerConnected": "ספק חובר",
+                    "relayTokenIssued": "אסימון ממסר הונפק",
+                    "chatConversation": "שיחת צ'אט",
+                    "communityPrMerged": "בקשת משיכה קהילתית מוזגה",
+                    "websiteUserRegistered": "משתמש נרשם באתר",
+                    "websiteItemSubmitted": "פריט נשלח באתר",
+                    "websiteReportFiled": "דיווח הוגש באתר",
+                    "websiteReportResolved": "דיווח באתר טופל",
+                    "dataSyncSuccess": "סנכרון נתונים הצליח",
+                    "dataSyncSkipped": "סנכרון נתונים דולג",
+                    "dataSyncFailed": "סנכרון נתונים נכשל",
+                    "kbUploadCreated": "קובץ הועלה",
+                    "kbUploadDeduped": "העלאה כפולה דולגה",
+                    "kbUploadExtracted": "טקסט הופק מהעלאה",
+                    "kbUploadExtractionFailed": "הפקת טקסט מהעלאה נכשלה",
+                    "kbUploadExtractionSkipped": "הפקת טקסט מהעלאה דולגה",
+                    "kbUploadTombstoned": "העלאה סומנה כחסרה",
+                    "kbUploadRevived": "העלאה שוחזרה",
+                    "kbUploadTranscribed": "העלאה תומללה",
+                    "kbUploadTranscriptionFailed": "תמלול העלאה נכשל",
+                    "kbDocumentCreated": "מסמך נוצר",
+                    "kbDocumentUpdated": "מסמך עודכן",
+                    "kbDocumentDeleted": "מסמך נמחק",
+                    "kbDocumentLocked": "מסמך ננעל",
+                    "kbDocumentUnlocked": "נעילת מסמך בוטלה",
+                    "kbDocumentRestored": "מסמך שוחזר",
+                    "kbDocumentLockViolation": "עריכת מסמך נעול נחסמה",
+                    "kbDocumentArchived": "מסמך הועבר לארכיון",
+                    "kbDocumentUnarchived": "מסמך הוצא מהארכיון",
+                    "kbDocumentFiled": "מסמך תויק",
+                    "kbDocumentExported": "ייצוא מסמך",
+                    "kbReconcileCompleted": "התאמת מאגר הידע הושלמה",
+                    "kbContextTruncated": "הקשר הידע קוצר",
+                    "kbWikilinkRewritten": "קישורי מסמך עודכנו",
+                    "kbReembedStarted": "רענון אינדקס החיפוש התחיל",
+                    "kbReembedCompleted": "אינדקס החיפוש רוענן",
+                    "kbReembedFailed": "רענון אינדקס החיפוש נכשל",
+                    "memoryFolderCreated": "תיקיית Memory נוצרה",
+                    "memoryFolderDeleted": "תיקיית Memory נמחקה",
+                    "memoryFolderSynced": "תיקיית Memory סונכרנה",
+                    "memoryFolderRenamed": "שם תיקיית Memory שונה",
+                    "missionCreated": "Mission נוצרה",
+                    "missionPaused": "Mission הושהתה",
+                    "missionResumed": "Mission חודשה",
+                    "missionCompleted": "Mission הושלמה",
+                    "missionFailed": "Mission נכשלה",
+                    "missionDeleted": "Mission נמחקה",
+                    "missionTick": "פעימת Mission",
+                    "missionTickCapped": "פעימת Mission נעצרה במגבלה",
+                    "missionNothingToFile": "Mission לא מצאה מה לתייק",
+                    "goalLoopStarted": "יעד הופעל",
+                    "goalLoopPaused": "יעד הושהה",
+                    "goalLoopResumed": "יעד חודש",
+                    "goalLoopCancelled": "יעד בוטל",
+                    "goalLoopCompleted": "יעד הושג",
+                    "goalIterationDispatched": "איטרציית יעד התחילה",
+                    "goalIterationNudged": "איטרציית יעד זורזה",
+                    "goalLimitTripped": "יעד נעצר במגבלה",
+                    "goalDodUpdated": "הגדרת הסיום עודכנה",
+                    "goalArchived": "יעד הועבר לארכיון",
+                    "goalUnarchived": "יעד הוצא מהארכיון",
+                    "ideaGenerated": "רעיונות נוצרו",
+                    "ideaDismissed": "רעיון נדחה",
+                    "ideaQueued": "רעיון נכנס לתור",
+                    "ideaAccepted": "רעיון התקבל",
+                    "ideaFailed": "בניית רעיון נכשלה",
+                    "ideaRebuildStarted": "בנייה מחדש של רעיון התחילה",
+                    "ideaDeleted": "רעיון נמחק",
+                    "agentPaused": "סוכן הושהה",
+                    "agentResumed": "סוכן חודש",
+                    "agentUnarchived": "סוכן הוצא מהארכיון",
+                    "agentHeartbeatStarted": "ריצת פעימה התחילה",
+                    "agentHeartbeatCompleted": "ריצת פעימה הושלמה",
+                    "agentHeartbeatFailed": "ריצת פעימה נכשלה",
+                    "agentRunStarted": "ריצת סוכן התחילה",
+                    "agentRunCompleted": "ריצת סוכן הושלמה",
+                    "agentRunFailed": "ריצת סוכן נכשלה",
+                    "agentRunCancelled": "ריצת סוכן בוטלה",
+                    "agentRunTriggered": "ריצת סוכן התבקשה",
+                    "agentTaskAssigned": "משימה הוקצתה לסוכן",
+                    "agentFileEdited": "סוכן ערך קובץ",
+                    "agentFileReverted": "עריכת קובץ סוכן בוטלה",
+                    "agentFileEditFailed": "עריכת קובץ סוכן נכשלה",
+                    "agentBudgetExceeded": "תקציב הסוכן מוצה",
+                    "agentExported": "ייצוא סוכן",
+                    "agentImported": "ייבוא סוכן",
+                    "agentBlockedOnCredential": "סוכן ממתין לפרטי גישה",
+                    "agentRunHeld": "ריצת סוכן עוכבה",
+                    "agentRunsReleased": "ריצות סוכן שוחררו",
+                    "agentCollaboratorEnabled": "משתף פעולה הופעל",
+                    "agentCollaboratorDisabled": "משתף פעולה הושבת",
+                    "agentCollaboratorRemoved": "משתף פעולה הוסר",
+                    "agentComputerControlled": "סוכן השתמש במחשב",
+                    "environmentCreated": "סביבה נוצרה",
+                    "environmentUpdated": "סביבה עודכנה",
+                    "environmentPublished": "סביבה פורסמה",
+                    "environmentDeleted": "סביבה נמחקה",
+                    "skillInstalled": "מיומנות הותקנה",
+                    "skillAttachedToAgent": "מיומנות ניתנה לסוכן",
+                    "skillInvoked": "נעשה שימוש במיומנות",
+                    "skillFileEdited": "קובץ מיומנות נערך",
+                    "skillEnabled": "מיומנות הופעלה",
+                    "skillDisabled": "מיומנות הושבתה",
+                    "repoConnectionCreated": "מאגר חובר",
+                    "repoConnectionUpdated": "חיבור מאגר עודכן",
+                    "repoConnectionDeleted": "מאגר נותק",
+                    "repoConnectionImported": "חיבורי מאגרים יובאו",
+                    "repoAttachedToAgent": "מאגר ניתן לסוכן",
+                    "repoDetachedFromAgent": "מאגר הוסר מסוכן",
+                    "taskCreated": "משימה נוצרה",
+                    "taskUpdated": "משימה עודכנה",
+                    "taskDeleted": "משימה נמחקה",
+                    "taskAssigned": "משימה הוקצתה",
+                    "taskAssigneeAdded": "אחראי נוסף למשימה",
+                    "taskAssigneeRemoved": "אחראי הוסר ממשימה",
+                    "taskBlockerAdded": "חסימת משימה נוספה",
+                    "taskTransitioned": "משימה הועברה",
+                    "taskCommented": "תגובה נוספה למשימה",
+                    "taskCompleted": "משימה הושלמה",
+                    "taskMerged": "משימה מוזגה",
+                    "taskMergeRefused": "מיזוג משימה נדחה",
+                    "externalEventIngested": "אירוע חיצוני התקבל",
+                    "gitPushed": "דחיפת Git",
+                    "gitCommitted": "קומיט Git",
+                    "gitMerged": "בקשת משיכה מוזגה",
+                    "mcpConnectionCreated": "חיבור MCP נוצר",
+                    "mcpConnectionUpdated": "חיבור MCP עודכן",
+                    "mcpConnectionDeleted": "חיבור MCP נמחק",
+                    "mcpConnectionTested": "חיבור MCP נבדק",
+                    "mcpBindingUpdated": "כלי MCP עודכנו",
+                    "inboxItemCreated": "התבקשה החלטה",
+                    "inboxItemAnswered": "התקבלה החלטה",
+                    "memoryFactCreated": "עובדת Memory נוספה",
+                    "memoryFactUpdated": "עובדת Memory עודכנה",
+                    "memoryFactForgotten": "עובדת Memory נשכחה",
+                    "memoryFactRestored": "עובדת Memory שוחזרה",
+                    "memoryFactAccepted": "עובדת Memory אושרה",
+                    "memoryFactDiscarded": "עובדת Memory נדחתה",
+                    "memoryFactsCleared": "עובדות Memory נוקו",
+                    "contextFileUpdated": "קובץ הקשר עודכן",
+                    "contextFileRestored": "קובץ הקשר שוחזר",
+                    "contextFileModeChanged": "מצב קובץ הקשר שונה",
+                    "contextBudgetExceeded": "תקציב ההקשר מוצה",
+                    "modelAccountAdded": "חשבון מודל נוסף",
+                    "modelAccountUpdated": "חשבון מודל עודכן",
+                    "modelAccountReordered": "סדר חשבונות המודל שונה",
+                    "modelAccountPaused": "חשבון מודל הושהה",
+                    "modelAccountResumed": "חשבון מודל חודש",
+                    "modelAccountReconnected": "חשבון מודל חובר מחדש",
+                    "modelAccountRemoved": "חשבון מודל הוסר",
+                    "modelPolicyUpdated": "מדיניות המודלים עודכנה",
+                    "sharedViewEnabled": "תצוגה משותפת הופעלה",
+                    "sharedViewDisabled": "תצוגה משותפת הושבתה",
+                    "sharedViewRegenerated": "קישור התצוגה המשותפת נוצר מחדש",
+                    "sharedViewSectionsChanged": "מקטעי התצוגה המשותפת שונו",
+                    "sharedViewIndexingChanged": "אינדוקס התצוגה המשותפת שונה",
+                    "workspaceBackupCreated": "גיבוי סביבת עבודה נוצר",
+                    "workspaceBackupDownloaded": "גיבוי סביבת עבודה הורד",
+                    "workspaceBackupDeleted": "גיבוי סביבת עבודה נמחק",
+                    "appSpec": "מפרט אפליקציה",
+                    "appBuild": "בניית אפליקציה",
+                    "appDeploy": "פריסת אפליקציה",
+                    "appJob": "תהליך אפליקציה",
+                    "appSmoke": "בדיקת עשן לאפליקציה",
+                    "appHealth": "תקינות אפליקציה",
+                    "appEnv": "סביבת אפליקציה",
+                    "appDependency": "תלות אפליקציה",
+                    "appUpstreamPr": "בקשת משיכה למאגר המקור",
+                    "integrationWrite": "כתיבה דרך אינטגרציה",
+                    "integrationKeyCreated": "מפתח אינטגרציה נוצר",
+                    "integrationKeyRotated": "מפתח אינטגרציה הוחלף",
+                    "integrationKeyRevoked": "מפתח אינטגרציה בוטל"
                 },
                 "statuses": {
                     "allStatuses": "כל הסטטוסים",
@@ -2940,7 +3170,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> הועבר לארכיון",
+                "agentDeleted": "<b>{actor}</b> נמחק",
                 "missionNothingToFile": "<b>{actor}</b> לא מצא היום שום דבר חדש לתייק ב-App Works או ב-Repository Works של משימה",
+                "taskBlockerAdded": "<b>{actor}</b> · נוספה חסימה למשימה",
+                "taskBlockerRemoved": "<b>{actor}</b> · הוסרה חסימה ממשימה",
                 "appSpecNewerAccepted": "<b>{actor}</b> אישר {hasVersion, select, yes {קובץ App spec בגרסה {version}} other {קובץ App spec חדש יותר}} כפי שהוא נקרא{hasWork, select, yes { עבור “{work}”} other {}}"
             }
         },
@@ -5048,7 +5282,7 @@
                     "generator": "צור Work, חד-פעמי או על פי לוח זמנים",
                     "deploy": "פרוס Work",
                     "tasks": "משימות עבור Work זה",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "בקשות משיכה פתוחות במאגרים של Work זה, עם הסקירה של הסוכן",
                     "builds": "אימג'ים של קונטיינרים שנבנו מהמאגר שלך"
                 },
                 "tasks": "משימות",
@@ -5056,7 +5290,7 @@
                 "pages": "עמודים",
                 "articles": "מאמרים",
                 "products": "מוצרים",
-                "pullRequests": "Pull requests",
+                "pullRequests": "בקשות משיכה",
                 "builds": "בניות"
             },
             "members": {
@@ -5088,16 +5322,41 @@
                     "success": "החבר הוזמן בהצלחה.",
                     "modes": {
                         "direct": {
+                            "label": "הזמנה ישירה",
                             "description": "הוסף משתמש קיים כחבר באופן מיידי באמצעות כתובת האימייל שלו. הוא יקבל את התפקיד שהוקצה מיד."
                         },
                         "link": {
-                            "description": "צור קישור חד-פעמי לשיתוף. הנמען יוכל לממש אותו כדי להצטרף — או לבקש בעלות, אם יצרת קישור בעלות."
+                            "label": "קישור תביעה",
+                            "description": "צור קישור חד-פעמי לשיתוף. הנמען יוכל לממש אותו כדי להצטרף — או לבקש בעלות, אם יצרת קישור בעלות.",
+                            "submit": "צור קישור",
+                            "createdTitle": "ההזמנה נוצרה",
+                            "createdDescription": "קישור חד-פעמי שמוצג פעם אחת בלבד. שתף אותו עם הנמען.",
+                            "copy": "העתק כתובת URL",
+                            "copied": "הועתק!",
+                            "done": "סיום"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "בעלים (תביעה)",
+                        "description": "העברת הבעלות על העבודה עם הקבלה.",
+                        "usernameLabel": "שם משתמש אצל הספק (למשל שם משתמש ב-GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "כתובת דוא\"ל (אופציונלי)",
+                        "emailPlaceholder": "השאר ריק כדי למסור ידנית"
                     },
                     "errors": {
                         "emailRequired": "כתובת דוא\"ל נדרשת.",
+                        "providerUsernameRequired": "בהזמנות לתביעת בעלות נדרש שם משתמש אצל הספק.",
                         "failed": "נכשל בהזמנת החבר. נסה שוב."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "הזמנות ממתינות",
+                    "description": "קישורים חד-פעמיים שממתינים לאישור.",
+                    "linkOnly": "(קישור בלבד)",
+                    "expires": "פג תוקף ב-{date}",
+                    "revoke": "בטל",
+                    "revoking": "מבטל…"
                 },
                 "confirmRemove": {
                     "title": "הסר חבר",
@@ -5580,7 +5839,7 @@
                 "title": "פריטי העבודה",
                 "subtitle": "נהל וארגן את הפריטים בעבודה שלך",
                 "noItemsTitle": "עדיין אין פריטים",
-                "noItemsDescription": "העבודה שלך עדיין לא מכיל פריטים כלשהם. צור פריטים כדי למלא את העבודה בתוכן.",
+                "noItemsDescription": "העבודה שלך עדיין לא מכילה פריטים כלשהם. צור פריטים כדי למלא את העבודה בתוכן.",
                 "generateItems": "צור פריטים",
                 "searchPlaceholder": "חפש פריטים...",
                 "allCategories": "כל הקטגוריות",
@@ -5885,6 +6144,7 @@
                 "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני היצירה.",
                 "operationStartedSuccessfully": "הפעולה התחילה בהצלחה",
                 "failedToStartOperation": "נכשל בהתחלת הפעולה",
+                "templateSwitched": "התבנית שונתה. הפעל שוב את היצירה כדי להמשיך עם התבנית החדשה.",
                 "loadingFormSchema": "טוען הגדרת טופס...",
                 "failedToLoadFormSchema": "נכשל בטעינת הגדרת הטופס",
                 "selectOption": "בחר אפשרות",
@@ -6026,10 +6286,18 @@
                     "categoriesTagsProcessing": "מעבד קטגוריות ותגיות",
                     "sourcesValidation": "מאמת מקורות",
                     "badgesProcessing": "מעבד תגיות איכות",
+                    "imageCapture": "מצלם תמונות",
                     "markdownGeneration": "מייצר תוכן Markdown",
+                    "prepareContext": "מכין הקשר",
+                    "generateItems": "מייצר פריטים",
+                    "collectResults": "אוסף תוצאות",
+                    "captureScreenshots": "מצלם צילומי מסך",
+                    "cleanup": "מנקה",
+                    "syncing": "מסנכרן עם מאגר המקור",
                     "processing": "מעבד..."
                 },
                 "progress": "התקדמות",
+                "itemsGenerated": "{count, plural, one {נוצר פריט אחד} other {נוצרו # פריטים}}",
                 "closeNote": "זה עשוי לקחת מספר דקות. ניתן לסגור את הדף ולחזור מאוחר יותר.",
                 "showLogs": "הצג יומני שלבים",
                 "hideLogs": "הסתר יומני שלבים",
@@ -6869,6 +7137,7 @@
                 "noTokenAlert": {
                     "title": "נדרש אסימון {provider}",
                     "description": "כדי לפרוס את העבודה שלך, עליך להגדיר את אסימון API של {provider} בהגדרות התוסף.",
+                    "unknownProvider": "ספק פריסה",
                     "configureButton": "הגדר בהגדרות התוסף",
                     "getTokenButton": "קבל אסימון API",
                     "howTo": {
@@ -6889,6 +7158,7 @@
                         "title": "פרוס עבודה",
                         "description": "פרוס את מאגר העבודה שלך.",
                         "deployButton": "פרוס ל-{provider}",
+                        "unknownProvider": "ספק",
                         "deployingButton": "מפריס...",
                         "deployingStateButton": "מפריס ({state})...",
                         "successMessage": "האתר שלך פורס בהצלחה!",
@@ -10411,7 +10681,8 @@
                 "inheritedDescription": "העבודה הזו תעקוב אחר תבנית ברירת המחדל הנוכחית שלך עד שתצמיד תבנית ספציפית.",
                 "pinnedTitle": "תבנית מוצמדת",
                 "pinnedDescription": "העבודה הזו תמשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
-            }
+            },
+            "noBlueprintsForKind": "עדיין אין שרטוטים לסוג עבודה זה."
         },
         "workPlugins": {
             "title": "תוספי עבודה",
@@ -11450,6 +11721,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {מעלה קובץ אחד} other {מעלה # קבצים}}",
+                "failed": "{count, plural, one {העלאה אחת נכשלה} other {# העלאות נכשלו}}",
+                "attached": "{count, plural, one {צורף קובץ אחד} other {צורפו # קבצים}}"
+            },
+            "uploadingPercent": "מעלה: {progress} אחוז",
+            "uploadFailed": "ההעלאה נכשלה",
+            "attachButton": "הוספת קובץ מצורף",
+            "attachTitle": "הוספת תמונות, קבצים או תיקיות",
+            "attachTitleWithRepo": "הוספת תמונות, קבצים, תיקיות או מאגר GitHub",
+            "attachMenuLabel": "אפשרויות צירוף",
+            "attachMenu": {
+                "image": {
+                    "label": "הוספת תמונות",
+                    "hint": "או הדבקת צילום מסך"
+                },
+                "file": {
+                    "label": "העלאת קבצים",
+                    "hint": "PDF, מסמכים, נתונים, קוד"
+                },
+                "folder": {
+                    "label": "העלאת תיקייה",
+                    "hint": "כל מה שבתוכה"
+                },
+                "github": {
+                    "label": "ייבוא מאגר GitHub",
+                    "hint": "כתובת URL של מאגר ציבורי"
+                }
+            },
+            "githubForm": {
+                "label": "כתובת ה-URL של מאגר GitHub",
+                "invalidUrl": "יש להזין כתובת URL כמו https://github.com/owner/repo",
+                "cancel": "ביטול",
+                "add": "הוספה"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11660,7 +11968,14 @@
             "title": "כתובות דואר אלקטרוני",
             "subtitle": "כתובות נכנסות + יוצאות מנוהלות על ידי הדייר לסוכנים.",
             "addAddress": "הוסף כתובת",
-            "empty": "אין עדיין כתובות דואר אלקטרוני. לחץ הוסף כתובת כדי לרשום תיבת דואר Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "empty": "אין עדיין כתובות דואר אלקטרוני. לחץ <strong>הוסף כתובת</strong> כדי לרשום תיבת דואר Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(מושבתת)",
+            "notConfirmed": "לא מאושרת: סוכנים עדיין לא יכולים לשלוח ממנה",
+            "directions": {
+                "inbound": "נכנס",
+                "outbound": "יוצא",
+                "both": "שניהם"
+            },
             "columns": {
                 "address": "כתובת",
                 "direction": "כיוון",
@@ -11671,7 +11986,20 @@
                 "edit": "ערוך",
                 "disable": "השבת",
                 "remove": "הסר",
-                "verify": "שלח אימות מחדש"
+                "verify": "שלח אימות מחדש",
+                "enable": "הפעל",
+                "sendConfirmation": "שלח אישור"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} כבר מאושרת",
+                "confirmationSent": "הודעת אישור נשלחה אל {address}",
+                "removed": "{address} הוסרה"
+            },
+            "removeDialog": {
+                "title": "להסיר את {address}?",
+                "description": "סוכנים המשויכים אליה יפסיקו לשלוח ולקבל דרכה. היסטוריית ההודעות שלה תוסר יחד איתה. כדי לשמור את ההיסטוריה, השבת את הכתובת במקום זאת.",
+                "cancel": "ביטול",
+                "confirm": "הסר"
             }
         },
         "channels": {
@@ -11807,6 +12135,89 @@
             "apiKey": "הירשמו כדי ליצור מפתחות API.",
             "schedule": "הירשמו כדי להריץ את זה לפי לוח זמנים.",
             "save": "שמירת החשבון שלי"
+        },
+        "strip": {
+            "message": "אתם משתמשים בחשבון זמני. הירשמו כדי לשמור את העבודות שלכם.",
+            "deletedInDays": "יימחק בעוד {days, plural, one {יום אחד} two {יומיים} other {# ימים}} ו-{hours} שע׳",
+            "deletedInHours": "יימחק בעוד {hours} שע׳",
+            "deletedSoon": "יימחק בעוד פחות משעה",
+            "action": "שמירת החשבון שלי"
+        },
+        "save": {
+            "metaTitle": "שמירת החשבון שלכם",
+            "title": "שמירת החשבון שלכם",
+            "intro": "הוסיפו אימייל וסיסמה כדי לשמור את החשבון הזה. שום דבר לא זז: העבודות שלכם, המאגרים שלהן וההגדרות שלכם נשארים בדיוק במקומם.",
+            "deadlineDays": "אחרת, החשבון הזה והעבודות שלו יימחקו בעוד {days, plural, one {יום אחד} two {יומיים} other {# ימים}} ו-{hours} שע׳.",
+            "deadlineHours": "אחרת, החשבון הזה והעבודות שלו יימחקו בעוד {hours} שע׳.",
+            "deadlineSoon": "אחרת, החשבון הזה והעבודות שלו יימחקו בעוד פחות משעה.",
+            "deadlineUnknown": "אחרת, החשבון הזה והעבודות שלו יימחקו אחרי כמה ימים.",
+            "worksHeading": "נשמרות עם החשבון שלכם",
+            "worksMore": "ועוד {count}",
+            "submit": "שמירת החשבון שלי",
+            "submitting": "שומר…",
+            "otherAccount": "התחברות לחשבון אחר לא מעבירה אליו את העבודות האלה.",
+            "usernameLabel": "שם משתמש (אופציונלי)",
+            "usernamePlaceholder": "israel-israeli",
+            "usernameHint": "השאירו ריק כדי לקבל שם שמבוסס על האימייל שלכם. אפשר לשנות אותו מאוחר יותר.",
+            "usernameSavedAs": "יישמר בשם {username}",
+            "startAgain": "להתחיל מחדש",
+            "signIn": "התחברות",
+            "orSaveWith": "או שמרו באמצעות",
+            "providerNeedsTerms": "קודם אשרו את תנאי השירות ואת מדיניות הפרטיות שלמעלה",
+            "errors": {
+                "emailTaken": "לאימייל הזה כבר יש חשבון. השתמשו באימייל אחר כדי לשמור את העבודות האלה בחשבון הזה.",
+                "notTemporary": "החשבון הזה כבר שמור, או שלא ניתן לשמור אותו כאן.",
+                "tooManyAttempts": "יותר מדי ניסיונות. המתינו קצת ואז נסו שוב.",
+                "rejected": "לא ניתן היה לשמור את החשבון עם הפרטים האלה. בדקו אותם ונסו שוב.",
+                "generic": "לא ניתן היה לשמור את החשבון. נסו שוב.",
+                "usernameTooShort": "השתמשו לפחות ב-{length} אותיות, ספרות או מקפים, או השאירו את שם המשתמש ריק",
+                "usernameTaken": "שם המשתמש הזה תפוס. בחרו שם אחר, או השאירו ריק.",
+                "usernameTakenWithSuggestion": "שם המשתמש הזה תפוס. נסו {suggestion}, או השאירו ריק.",
+                "sessionEnded": "הסשן הזמני שלכם הסתיים. אם שמרתם את החשבון הזה זה עתה, הוא שמור: אשרו את האימייל אם תתבקשו, ואז התחברו. אחרת, התחילו מחדש.",
+                "providerFailed": "לא ניתן היה להתחיל לשמור עם החשבון הזה. נסו שוב.",
+                "oauth": {
+                    "identity_taken": "חשבון ה-{provider} הזה כבר שייך לחשבון אחר, ולכן שום דבר לא השתנה. שמרו את החשבון הזה עם חשבון {provider} אחר או עם אימייל וסיסמה.",
+                    "email_taken": "לאימייל של חשבון ה-{provider} הזה כבר יש חשבון, ולכן שום דבר לא השתנה. שמרו את החשבון הזה בדרך אחרת.",
+                    "other_identity": "החשבון הזה כבר מחובר לחשבון {provider} אחר, ולכן שום דבר לא השתנה. שמרו אותו עם חשבון ה-{provider} ההוא, או עם אימייל וסיסמה.",
+                    "not_temporary": "החשבון הזה כבר שמור, או שלא ניתן לשמור אותו כאן.",
+                    "too_many_attempts": "יותר מדי ניסיונות. המתינו קצת ואז נסו שוב.",
+                    "rejected": "{provider} לא אישר את ההתחברות. נסו שוב.",
+                    "failed": "לא ניתן היה לשמור את החשבון באמצעות {provider}. נסו שוב."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "החשבון שלכם נשמר",
+            "body": "אשרו את האימייל אם תתבקשו, ואז התחברו עם האימייל והסיסמה שלכם. העבודות שלכם מחכות לכם.",
+            "bodyWithProvider": "התחברו באמצעות {provider}. העבודות שלכם מחכות לכם."
+        },
+        "saved": {
+            "title": "החשבון נשמר",
+            "description": "העבודות שלכם נשארות איתכם. מעכשיו, התחברו עם האימייל והסיסמה שלכם.",
+            "descriptionWithProvider": "העבודות שלכם נשארות איתכם. מעכשיו, התחברו באמצעות {provider}."
+        },
+        "reminder": {
+            "ready": "העבודה שלכם מוכנה",
+            "kept": "העבודה הזו נמצאת בחשבון זמני",
+            "description": "שמרו את החשבון שלכם כדי לשמור עליה. חשבונות זמניים נמחקים אחרי כמה ימים.",
+            "action": "שמירת החשבון שלי"
+        },
+        "login": {
+            "title": "אתם מחוברים לחשבון זמני",
+            "body": "התחברות לחשבון אחר משאירה מאחור את העבודות של החשבון הזה, והן נמחקות יחד איתו. שמרו קודם את החשבון הזה כדי לשמור עליהן.",
+            "action": "קודם לשמור את החשבון הזה"
+        },
+        "signOut": {
+            "title": "להתנתק מחשבון זמני?",
+            "body": "אחרי ההתנתקות אי אפשר לחזור לחשבון זמני, והעבודות שלו נמחקות יחד איתו. שמרו קודם את החשבון כדי לשמור עליהן.",
+            "save": "שמירת החשבון שלי",
+            "confirm": "להתנתק בכל זאת",
+            "cancel": "ביטול"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "ה-Work הזה שייך לארגון שאינך חבר בו, ולכן אי אפשר להעביר אותו לחשבון שלך. בקש מהאדם שהזמין אותך להוסיף אותך ל-Work כמנהל במקום זאת."
         }
     }
 }

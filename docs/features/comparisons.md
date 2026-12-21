@@ -150,14 +150,15 @@ This is separate from the [Advanced Prompts](./advanced-prompts.md) that customi
 
 All endpoints require [authentication](../api/authentication.md). Base path: `/api/works/:id/comparisons`.
 
-| Method   | Endpoint                                     | Description                             |
-| -------- | -------------------------------------------- | --------------------------------------- |
-| `GET`    | `/api/works/:id/comparisons`                 | List all comparisons                    |
-| `GET`    | `/api/works/:id/comparisons/remaining-count` | Count remaining un-generated pairs      |
-| `GET`    | `/api/works/:id/comparisons/:slug`           | Get a comparison with markdown          |
-| `POST`   | `/api/works/:id/comparisons/generate`        | Auto-generate next comparison           |
-| `POST`   | `/api/works/:id/comparisons/generate-manual` | Generate comparison for a specific pair |
-| `DELETE` | `/api/works/:id/comparisons/:slug`           | Delete a comparison                     |
+| Method   | Endpoint                                       | Description                             |
+| -------- | ---------------------------------------------- | --------------------------------------- |
+| `GET`    | `/api/works/:id/comparisons`                   | List all comparisons                    |
+| `GET`    | `/api/works/:id/comparisons/remaining-count`   | Count remaining un-generated pairs      |
+| `GET`    | `/api/works/:id/comparisons/generation-status` | Progress of a comparison run in flight  |
+| `GET`    | `/api/works/:id/comparisons/:slug`             | Get a comparison with markdown          |
+| `POST`   | `/api/works/:id/comparisons/generate`          | Auto-generate next comparison           |
+| `POST`   | `/api/works/:id/comparisons/generate-manual`   | Generate comparison for a specific pair |
+| `DELETE` | `/api/works/:id/comparisons/:slug`             | Delete a comparison                     |
 
 ### List All Comparisons
 
@@ -226,7 +227,7 @@ curl -X POST http://localhost:3100/api/works/:id/comparisons/generate-manual \
   -d '{"itemASlug": "netlify", "itemBSlug": "vercel"}'
 ```
 
-Returns `400` if the slugs are the same, if either slug is missing, or if the comparison already exists.
+Returns `400` if the slugs are the same or if either slug is missing. If the comparison already exists, the call answers `202` with `status: "skipped"`.
 
 ### Delete a Comparison
 
@@ -241,7 +242,7 @@ Deleting a comparison removes its YAML, markdown, and extended markdown files fr
 
 ## Data Storage
 
-Comparisons are stored in the data repository under the `comparisons/` work:
+Comparisons are stored in the data repository under the `comparisons/` folder:
 
 ```
 comparisons/

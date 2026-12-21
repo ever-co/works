@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Отхвърляне",
                 "dismissAria": "Отхвърлете тази идея",
+                "createAgent": "Създаване на нов агент, ограничен до Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -893,6 +894,17 @@
                 "label": "Започни нова мисия",
                 "submitTitle": "Създай мисия",
                 "minLength": "Описанието трябва да съдържа поне 10 символа.",
+                "uploading": "Изчакайте прикачените файлове да се качат, преди да започнете чата.",
+                "uploadFailed": "Премахнете прикачените файлове, които не успяха да се качат, преди да започнете чата.",
+                "startInChat": "Започни в чата",
+                "examples": {
+                    "aiCodingAssistants": "напр. „Подбирай най-добрите AI асистенти за програмиране и обновявай списъка всяка седмица“",
+                    "climateTech": "напр. „Поддържай каталог с компании за климатични технологии, които позволяват дистанционна работа“",
+                    "mcpServers": "напр. „Следи новите MCP сървъри, излизащи всяка седмица, и отбелязвай най-интересните“",
+                    "observability": "напр. „Публикувай всеки месец ново сравнение на инструменти с отворен код за наблюдаемост, насочено към инвеститори“",
+                    "eslintRules": "напр. „Поддържай awesome списък с правила на ESLint за TypeScript в крак с най-новите версии“",
+                    "tailwindLibraries": "напр. „Създай нишов каталог с библиотеки с компоненти за Tailwind и обновявай метаданните им“"
+                },
                 "created": "Мисията е създадена",
                 "error": "Не можа да се създаде мисия. Моля, опитай отново."
             },
@@ -1202,7 +1214,13 @@
             "prompt": {
                 "label": "Опиши агента, който искаш",
                 "minLength": "Опиши агента си с още няколко думи.",
-                "submitTitle": "Изгради този агент"
+                "submitTitle": "Изгради този агент",
+                "examples": {
+                    "researchAssistant": "напр. „Изследователски асистент, който събира статии за безопасността на AI и ги обобщава всяка седмица“",
+                    "contentEditor": "напр. „Редактор на съдържание, който пренаписва описанията в нашия каталог в единен стил“",
+                    "releaseNotes": "напр. „Автор на бележки към версиите, който следи хранилище и предлага чернови“",
+                    "prTriage": "напр. „Агент за сортиране на PR, който етикетира новите PR от общността и предлага рецензенти“"
+                }
             },
             "chips": {
                 "viewAll": "Виж всички",
@@ -1231,6 +1249,11 @@
                     "reportsToNone": "Без мениджър",
                     "save": "Запазване",
                     "saving": "Запазване…"
+                },
+                "idleBehavior": {
+                    "propose": "Предлагане на работа",
+                    "noop": "Без действие",
+                    "observe": "Само наблюдение"
                 }
             },
             "guardrails": {
@@ -2298,6 +2321,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Преглед",
+                "tasks": "Задачи",
+                "agents": "Агенти"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2494,22 +2522,26 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "submitTitle": "Добави идея",
-                "minLength": "Description must be at least 10 characters."
+                "minLength": "Description must be at least 10 characters.",
+                "uploading": "Изчакайте прикачените файлове да се качат, преди да започнете чата.",
+                "uploadFailed": "Премахнете прикачените файлове, които не успяха да се качат, преди да започнете чата.",
+                "startInChat": "Започни в чата"
             },
             "toggles": {
                 "showAccepted": "Show accepted",
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "За действие",
+                "all": "Всички",
+                "pending": "Чакащи",
+                "queued": "В опашка",
+                "building": "Изгражда се",
+                "failed": "Неуспешни",
+                "accepted": "Приети",
+                "dismissed": "Отхвърлени",
+                "done": "Готови",
+                "doneTooltip": "Идеи, станали Works. Щракни върху карта, за да отвориш нейния Work."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2523,7 +2555,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Тази идея вече не е налична."
+                "ideaGone": "Тази идея вече не е налична.",
+                "ideaDismissError": "Идеята не можа да бъде отхвърлена."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2872,7 +2905,204 @@
                     "logout": "Изход",
                     "delegatedAccess": "Делегиран достъп",
                     "identityProviderConfigChanged": "Конфигуриран доставчик на самоличност",
-                    "appChange": "App change"
+                    "appChange": "Промяна на приложението",
+                    "agentCreated": "Агент създаден",
+                    "agentArchived": "Агент архивиран",
+                    "agentDeleted": "Агент изтрит",
+                    "taskBlockerRemoved": "Блокер на задача премахнат",
+                    "taskRecurrenceFired": "Създадено следващо повторение",
+                    "itemAdded": "Елемент добавен",
+                    "itemUpdated": "Елемент актуализиран",
+                    "itemRemoved": "Елемент премахнат",
+                    "pluginInstalled": "Плагин инсталиран",
+                    "pluginInstallFailed": "Неуспешна инсталация на плагин",
+                    "pluginUninstalled": "Плагин деинсталиран",
+                    "templateAdded": "Шаблон добавен",
+                    "templateUpdated": "Шаблон актуализиран",
+                    "templateArchived": "Шаблон архивиран",
+                    "templateForked": "Шаблон разклонен",
+                    "templateDefaultSet": "Зададен шаблон по подразбиране",
+                    "scheduleUpdated": "График актуализиран",
+                    "scheduleDeleted": "График изтрит",
+                    "schedulePaused": "График на пауза",
+                    "scheduleResumed": "График възобновен",
+                    "export": "Експорт",
+                    "settingsUpdated": "Настройки актуализирани",
+                    "websiteSettingsUpdated": "Настройки на уебсайта актуализирани",
+                    "promptsUpdated": "Подсказки актуализирани",
+                    "worksConfigSync": "Конфигурация на работите синхронизирана",
+                    "providerConnected": "Доставчик свързан",
+                    "relayTokenIssued": "Токен за препращане издаден",
+                    "chatConversation": "Разговор в чата",
+                    "communityPrMerged": "Заявка от общността слята",
+                    "websiteUserRegistered": "Потребител на уебсайта регистриран",
+                    "websiteItemSubmitted": "Елемент изпратен през уебсайта",
+                    "websiteReportFiled": "Сигнал от уебсайта подаден",
+                    "websiteReportResolved": "Сигнал от уебсайта решен",
+                    "dataSyncSuccess": "Успешна синхронизация на данни",
+                    "dataSyncSkipped": "Синхронизация на данни пропусната",
+                    "dataSyncFailed": "Неуспешна синхронизация на данни",
+                    "kbUploadCreated": "Файл качен",
+                    "kbUploadDeduped": "Дублирано качване пропуснато",
+                    "kbUploadExtracted": "Текст от файла извлечен",
+                    "kbUploadExtractionFailed": "Неуспешно извличане на текст",
+                    "kbUploadExtractionSkipped": "Извличане на текст пропуснато",
+                    "kbUploadTombstoned": "Файл маркиран като липсващ",
+                    "kbUploadRevived": "Файл възстановен",
+                    "kbUploadTranscribed": "Файл транскрибиран",
+                    "kbUploadTranscriptionFailed": "Неуспешна транскрипция на файл",
+                    "kbDocumentCreated": "Документ създаден",
+                    "kbDocumentUpdated": "Документ актуализиран",
+                    "kbDocumentDeleted": "Документ изтрит",
+                    "kbDocumentLocked": "Документ заключен",
+                    "kbDocumentUnlocked": "Документ отключен",
+                    "kbDocumentRestored": "Документ възстановен",
+                    "kbDocumentLockViolation": "Блокирана редакция на заключен документ",
+                    "kbDocumentArchived": "Документ архивиран",
+                    "kbDocumentUnarchived": "Документ разархивиран",
+                    "kbDocumentFiled": "Документ подреден в папка",
+                    "kbDocumentExported": "Документ експортиран",
+                    "kbReconcileCompleted": "База знания съгласувана",
+                    "kbContextTruncated": "Контекст от знания съкратен",
+                    "kbWikilinkRewritten": "Връзки в документите актуализирани",
+                    "kbReembedStarted": "Обновяване на индекса за търсене стартирано",
+                    "kbReembedCompleted": "Индекс за търсене обновен",
+                    "kbReembedFailed": "Неуспешно обновяване на индекса за търсене",
+                    "memoryFolderCreated": "Папка в Memory създадена",
+                    "memoryFolderDeleted": "Папка в Memory изтрита",
+                    "memoryFolderSynced": "Папка в Memory синхронизирана",
+                    "memoryFolderRenamed": "Папка в Memory преименувана",
+                    "missionCreated": "Мисия създадена",
+                    "missionPaused": "Мисия на пауза",
+                    "missionResumed": "Мисия възобновена",
+                    "missionCompleted": "Мисия завършена",
+                    "missionFailed": "Неуспешна мисия",
+                    "missionDeleted": "Мисия изтрита",
+                    "missionTick": "Цикъл на мисия",
+                    "missionTickCapped": "Цикъл на мисия спрян на лимита",
+                    "missionNothingToFile": "Мисията няма какво да заведе",
+                    "goalLoopStarted": "Цел стартирана",
+                    "goalLoopPaused": "Цел на пауза",
+                    "goalLoopResumed": "Цел възобновена",
+                    "goalLoopCancelled": "Цел отменена",
+                    "goalLoopCompleted": "Цел постигната",
+                    "goalIterationDispatched": "Итерация на цел стартирана",
+                    "goalIterationNudged": "Итерация на цел подканена",
+                    "goalLimitTripped": "Цел спряна на лимита",
+                    "goalDodUpdated": "Критерии за завършеност актуализирани",
+                    "goalArchived": "Цел архивирана",
+                    "goalUnarchived": "Цел разархивирана",
+                    "ideaGenerated": "Идеи генерирани",
+                    "ideaDismissed": "Идея отхвърлена",
+                    "ideaQueued": "Идея добавена в опашката",
+                    "ideaAccepted": "Идея приета",
+                    "ideaFailed": "Неуспешно изграждане на идея",
+                    "ideaRebuildStarted": "Повторно изграждане на идея стартирано",
+                    "ideaDeleted": "Идея изтрита",
+                    "agentPaused": "Агент на пауза",
+                    "agentResumed": "Агент възобновен",
+                    "agentUnarchived": "Агент разархивиран",
+                    "agentHeartbeatStarted": "Изпълнение по пулс стартирано",
+                    "agentHeartbeatCompleted": "Изпълнение по пулс завършено",
+                    "agentHeartbeatFailed": "Неуспешно изпълнение по пулс",
+                    "agentRunStarted": "Изпълнение на агент стартирано",
+                    "agentRunCompleted": "Изпълнение на агент завършено",
+                    "agentRunFailed": "Неуспешно изпълнение на агент",
+                    "agentRunCancelled": "Изпълнение на агент отменено",
+                    "agentRunTriggered": "Изпълнение на агент заявено",
+                    "agentTaskAssigned": "Задача възложена на агент",
+                    "agentFileEdited": "Файл редактиран от агент",
+                    "agentFileReverted": "Редакция на файл от агент отменена",
+                    "agentFileEditFailed": "Неуспешна редакция на файл от агент",
+                    "agentBudgetExceeded": "Бюджет на агент достигнат",
+                    "agentExported": "Агент експортиран",
+                    "agentImported": "Агент импортиран",
+                    "agentBlockedOnCredential": "Агент чака удостоверения",
+                    "agentRunHeld": "Изпълнение на агент задържано",
+                    "agentRunsReleased": "Изпълнения на агент освободени",
+                    "agentCollaboratorEnabled": "Сътрудник активиран",
+                    "agentCollaboratorDisabled": "Сътрудник деактивиран",
+                    "agentCollaboratorRemoved": "Сътрудник премахнат",
+                    "agentComputerControlled": "Компютър използван от агент",
+                    "environmentCreated": "Среда създадена",
+                    "environmentUpdated": "Среда актуализирана",
+                    "environmentPublished": "Среда публикувана",
+                    "environmentDeleted": "Среда изтрита",
+                    "skillInstalled": "Умение инсталирано",
+                    "skillAttachedToAgent": "Умение добавено към агент",
+                    "skillInvoked": "Умение използвано",
+                    "skillFileEdited": "Файл на умение редактиран",
+                    "skillEnabled": "Умение активирано",
+                    "skillDisabled": "Умение деактивирано",
+                    "repoConnectionCreated": "Хранилище свързано",
+                    "repoConnectionUpdated": "Връзка с хранилище актуализирана",
+                    "repoConnectionDeleted": "Хранилище разкачено",
+                    "repoConnectionImported": "Връзки с хранилища импортирани",
+                    "repoAttachedToAgent": "Хранилище добавено към агент",
+                    "repoDetachedFromAgent": "Хранилище премахнато от агент",
+                    "taskCreated": "Задача създадена",
+                    "taskUpdated": "Задача актуализирана",
+                    "taskDeleted": "Задача изтрита",
+                    "taskAssigned": "Задача възложена",
+                    "taskAssigneeAdded": "Изпълнител на задача добавен",
+                    "taskAssigneeRemoved": "Изпълнител на задача премахнат",
+                    "taskBlockerAdded": "Блокер на задача добавен",
+                    "taskTransitioned": "Задача преместена",
+                    "taskCommented": "Задача коментирана",
+                    "taskCompleted": "Задача завършена",
+                    "taskMerged": "Задача слята",
+                    "taskMergeRefused": "Сливане на задача отказано",
+                    "externalEventIngested": "Външно събитие получено",
+                    "gitPushed": "Git качване",
+                    "gitCommitted": "Git комит",
+                    "gitMerged": "Заявка за сливане слята",
+                    "mcpConnectionCreated": "MCP връзка създадена",
+                    "mcpConnectionUpdated": "MCP връзка актуализирана",
+                    "mcpConnectionDeleted": "MCP връзка изтрита",
+                    "mcpConnectionTested": "MCP връзка тествана",
+                    "mcpBindingUpdated": "MCP инструменти актуализирани",
+                    "inboxItemCreated": "Решение поискано",
+                    "inboxItemAnswered": "Решение взето",
+                    "memoryFactCreated": "Факт в Memory добавен",
+                    "memoryFactUpdated": "Факт в Memory актуализиран",
+                    "memoryFactForgotten": "Факт в Memory забравен",
+                    "memoryFactRestored": "Факт в Memory възстановен",
+                    "memoryFactAccepted": "Факт в Memory приет",
+                    "memoryFactDiscarded": "Факт в Memory отхвърлен",
+                    "memoryFactsCleared": "Факти в Memory изчистени",
+                    "contextFileUpdated": "Контекстен файл актуализиран",
+                    "contextFileRestored": "Контекстен файл възстановен",
+                    "contextFileModeChanged": "Режим на контекстен файл променен",
+                    "contextBudgetExceeded": "Бюджет на контекста достигнат",
+                    "modelAccountAdded": "Акаунт за модел добавен",
+                    "modelAccountUpdated": "Акаунт за модел актуализиран",
+                    "modelAccountReordered": "Акаунти за модели пренаредени",
+                    "modelAccountPaused": "Акаунт за модел на пауза",
+                    "modelAccountResumed": "Акаунт за модел възобновен",
+                    "modelAccountReconnected": "Акаунт за модел свързан отново",
+                    "modelAccountRemoved": "Акаунт за модел премахнат",
+                    "modelPolicyUpdated": "Политика за модели актуализирана",
+                    "sharedViewEnabled": "Споделен изглед активиран",
+                    "sharedViewDisabled": "Споделен изглед деактивиран",
+                    "sharedViewRegenerated": "Връзка към споделен изглед генерирана наново",
+                    "sharedViewSectionsChanged": "Секции на споделен изглед променени",
+                    "sharedViewIndexingChanged": "Индексиране на споделен изглед променено",
+                    "workspaceBackupCreated": "Резервно копие на пространството създадено",
+                    "workspaceBackupDownloaded": "Резервно копие на пространството изтеглено",
+                    "workspaceBackupDeleted": "Резервно копие на пространството изтрито",
+                    "appSpec": "Спецификация на приложението",
+                    "appBuild": "Компилация на приложението",
+                    "appDeploy": "Деплой на приложението",
+                    "appJob": "Задание на приложението",
+                    "appSmoke": "Smoke тест на приложението",
+                    "appHealth": "Състояние на приложението",
+                    "appEnv": "Среда на приложението",
+                    "appDependency": "Зависимост на приложението",
+                    "appUpstreamPr": "Заявка към изходното хранилище",
+                    "integrationWrite": "Запис от интеграция",
+                    "integrationKeyCreated": "Ключ за интеграция създаден",
+                    "integrationKeyRotated": "Ключ за интеграция сменен",
+                    "integrationKeyRevoked": "Ключ за интеграция отменен"
                 },
                 "statuses": {
                     "allStatuses": "Всички статуси",
@@ -2940,7 +3170,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> беше архивиран",
+                "agentDeleted": "<b>{actor}</b> беше изтрит",
                 "missionNothingToFile": "<b>{actor}</b> не намери днес нищо ново за завеждане в App или Repository Works на мисия",
+                "taskBlockerAdded": "<b>{actor}</b> добави блокер към задача",
+                "taskBlockerRemoved": "<b>{actor}</b> премахна блокер от задача",
                 "appSpecNewerAccepted": "<b>{actor}</b> прие {hasVersion, select, yes {файл App spec версия {version}} other {по-нов файл App spec}} така, както се чете{hasWork, select, yes { за „{work}“} other {}}"
             }
         },
@@ -5048,7 +5282,7 @@
                     "generator": "Генериране на Work — еднократно или по график",
                     "deploy": "Разгръщане на Work",
                     "tasks": "Задачи за тази работа",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Отворени заявки за сливане в хранилищата на тази работа, с прегледа на агента",
                     "builds": "Контейнерни образи, изградени от вашето хранилище"
                 },
                 "tasks": "Задачи",
@@ -5056,7 +5290,7 @@
                 "pages": "Страници",
                 "articles": "Статии",
                 "products": "Продукти",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Заявки за сливане",
                 "builds": "Билдове"
             },
             "members": {
@@ -5088,16 +5322,41 @@
                     "success": "Членът беше поканен успешно.",
                     "modes": {
                         "direct": {
+                            "label": "Директна покана",
                             "description": "Добавете съществуващ потребител като член веднага чрез имейл му. Те получават дозначената роля веднага."
                         },
                         "link": {
-                            "description": "Генерирайте единоразова връзка за споделяне. Получавателят я активира за присъединяване — или за заяви собственика, ако създадете връзка за заявка на собственост."
+                            "label": "Линк за заявяване",
+                            "description": "Генерирайте единоразова връзка за споделяне. Получавателят я активира за присъединяване — или за заяви собственика, ако създадете връзка за заявка на собственост.",
+                            "submit": "Създай линк",
+                            "createdTitle": "Поканата е създадена",
+                            "createdDescription": "Еднократен линк, показва се само веднъж. Споделете го с получателя.",
+                            "copy": "Копирай URL",
+                            "copied": "Копирано!",
+                            "done": "Готово"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Владелец (прехвърляне)",
+                        "description": "Прехвърля собствеността върху работата при приемане.",
+                        "usernameLabel": "Потребителско име при доставчика (напр. име в GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Имейл адрес (по избор)",
+                        "emailPlaceholder": "оставете празно за ръчно предаване"
                     },
                     "errors": {
                         "emailRequired": "Имейл адресът е задължителен.",
+                        "providerUsernameRequired": "За покани за прехвърляне на собственост е нужно потребителско име при доставчика.",
                         "failed": "Неуспешно поканване на член. Моля, опитайте отново."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Чакащи покани",
+                    "description": "Еднократни линкове, които чакат приемане.",
+                    "linkOnly": "(само линк)",
+                    "expires": "Изтича на {date}",
+                    "revoke": "Оттегли",
+                    "revoking": "Оттегляне…"
                 },
                 "confirmRemove": {
                     "title": "Премахни член",
@@ -5885,6 +6144,7 @@
                 "unconfiguredProviders": "{providers} не са конфигурирани. Отидете в Настройки → Добавки, за да ги настроите преди генериране.",
                 "operationStartedSuccessfully": "Операцията започна успешно",
                 "failedToStartOperation": "Неуспешно стартиране на операцията",
+                "templateSwitched": "Шаблонът е променен. Стартирайте генерирането отново, за да продължите с новия шаблон.",
                 "loadingFormSchema": "Зареждане на конфигурацията на формата...",
                 "failedToLoadFormSchema": "Неуспешно зареждане на конфигурацията на формата",
                 "selectOption": "Изберете опция",
@@ -6026,10 +6286,18 @@
                     "categoriesTagsProcessing": "Обработка на категории и етикети",
                     "sourcesValidation": "Валидиране на източници",
                     "badgesProcessing": "Обработка на значки за качество",
+                    "imageCapture": "Заснемане на изображения",
                     "markdownGeneration": "Генериране на markdown съдържание",
+                    "prepareContext": "Подготовка на контекста",
+                    "generateItems": "Генериране на елементи",
+                    "collectResults": "Събиране на резултатите",
+                    "captureScreenshots": "Заснемане на екранни снимки",
+                    "cleanup": "Почистване",
+                    "syncing": "Синхронизиране с изходното хранилище",
                     "processing": "Обработка..."
                 },
                 "progress": "Напредък",
+                "itemsGenerated": "{count, plural, one {# генериран елемент} other {# генерирани елемента}}",
                 "closeNote": "Това може да отнеме няколко минути. Можете да затворите тази страница и да се върнете по-късно.",
                 "showLogs": "Покажи логове на стъпките",
                 "hideLogs": "Скрий логове на стъпките",
@@ -6869,6 +7137,7 @@
                 "noTokenAlert": {
                     "title": "{provider} токен е задължителен",
                     "description": "За да разположите работата си, трябва да конфигурирате {provider} API токен в Настройки на плъгина.",
+                    "unknownProvider": "Доставчик за разполагане",
                     "configureButton": "Конфигурирай в Настройки на плъгина",
                     "getTokenButton": "Вземи API токен",
                     "howTo": {
@@ -6889,6 +7158,7 @@
                         "title": "Разположи работата",
                         "description": "Разположете репозитория на вашата работа.",
                         "deployButton": "Разположи в {provider}",
+                        "unknownProvider": "Доставчик",
                         "deployingButton": "Разполага се...",
                         "deployingStateButton": "Разполага се ({state})...",
                         "successMessage": "Уебсайтът ви беше успешно разположен!",
@@ -8693,7 +8963,7 @@
             }
         },
         "workCreation": {
-            "title": "Създаване на нов работа",
+            "title": "Създаване на нова работа",
             "subtitle": "Изберете как искате да създадете работата си",
             "backToOptions": "Назад към опциите",
             "promptLabel": "Какъв вид работа искаш да изградиш?",
@@ -10411,7 +10681,8 @@
                 "inheritedDescription": "Тази работа ще следва вашия текущ подразбиращ шаблон, докато не закрепите конкретен.",
                 "pinnedTitle": "Закрепен шаблон",
                 "pinnedDescription": "Тази работа ще продължава да използва този шаблон, дори ако вашият подразбиращ шаблон се промени по-късно."
-            }
+            },
+            "noBlueprintsForKind": "Все още няма заготовки за този вид работа."
         },
         "workPlugins": {
             "title": "Плъгини на работа",
@@ -11450,6 +11721,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Качва се # файл} other {Качват се # файла}}",
+                "failed": "{count, plural, one {# качване е неуспешно} other {# качвания са неуспешни}}",
+                "attached": "{count, plural, one {# прикачен файл} other {# прикачени файла}}"
+            },
+            "uploadingPercent": "Качване: {progress} процента",
+            "uploadFailed": "Качването не успя",
+            "attachButton": "Добави прикачен файл",
+            "attachTitle": "Добави изображения, файлове или папки",
+            "attachTitleWithRepo": "Добави изображения, файлове, папки или хранилище в GitHub",
+            "attachMenuLabel": "Опции за прикачване",
+            "attachMenu": {
+                "image": {
+                    "label": "Добави снимки",
+                    "hint": "Или постави екранна снимка"
+                },
+                "file": {
+                    "label": "Качи файлове",
+                    "hint": "PDF, документи, данни, код"
+                },
+                "folder": {
+                    "label": "Качи папка",
+                    "hint": "Всичко в нея"
+                },
+                "github": {
+                    "label": "Импортирай хранилище от GitHub",
+                    "hint": "URL на публично хранилище"
+                }
+            },
+            "githubForm": {
+                "label": "URL на хранилището в GitHub",
+                "invalidUrl": "Въведи URL като https://github.com/owner/repo",
+                "cancel": "Отказ",
+                "add": "Добави"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11603,7 +11911,14 @@
             "title": "Имейл адреси",
             "subtitle": "Адреси за входяща и изходяща поща, управлявани от клиента, за агенти.",
             "addAddress": "Добави адрес",
-            "empty": "Все още няма имейл адреси. Натисни Добави адрес, за да регистрираш Postmark / Resend / Mailgun / Sendgrid / Mailchimp поща.",
+            "empty": "Все още няма имейл адреси. Натисни <strong>Добави адрес</strong>, за да регистрираш Postmark / Resend / Mailgun / Sendgrid / Mailchimp поща.",
+            "disabledMarker": "(деактивиран)",
+            "notConfirmed": "Непотвърден: агентите още не могат да изпращат от него",
+            "directions": {
+                "inbound": "Входящ",
+                "outbound": "Изходящ",
+                "both": "И двете"
+            },
             "columns": {
                 "address": "Адрес",
                 "direction": "Посока",
@@ -11614,7 +11929,20 @@
                 "edit": "Редактирай",
                 "disable": "Деактивирай",
                 "remove": "Премахни",
-                "verify": "Изпрати отново потвърждение"
+                "verify": "Изпрати отново потвърждение",
+                "enable": "Активирай",
+                "sendConfirmation": "Изпрати потвърждение"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} вече е потвърден",
+                "confirmationSent": "Имейл за потвърждение е изпратен до {address}",
+                "removed": "{address} е премахнат"
+            },
+            "removeDialog": {
+                "title": "Да се премахне ли {address}?",
+                "description": "Агентите, свързани с него, спират да изпращат и получават през него. Историята на съобщенията му се премахва заедно с него. За да запазиш историята, деактивирай адреса вместо това.",
+                "cancel": "Отказ",
+                "confirm": "Премахни"
             }
         },
         "channels": {
@@ -11750,6 +12078,89 @@
             "apiKey": "Регистрирайте се, за да създавате API ключове.",
             "schedule": "Регистрирайте се, за да изпълнявате това по график.",
             "save": "Запазване на акаунта ми"
+        },
+        "strip": {
+            "message": "Използвате временен акаунт. Регистрирайте се, за да запазите работите си.",
+            "deletedInDays": "Изтриване след {days, plural, one {# ден} other {# дни}} {hours} ч.",
+            "deletedInHours": "Изтриване след {hours} ч.",
+            "deletedSoon": "Изтриване след по-малко от час",
+            "action": "Запазване на акаунта ми"
+        },
+        "save": {
+            "metaTitle": "Запазете акаунта си",
+            "title": "Запазете акаунта си",
+            "intro": "Добавете имейл и парола, за да запазите този акаунт. Нищо не се премества: работите ви, техните хранилища и настройките ви остават точно там, където са.",
+            "deadlineDays": "Иначе този акаунт и работите му ще бъдат изтрити след {days, plural, one {# ден} other {# дни}} {hours} ч.",
+            "deadlineHours": "Иначе този акаунт и работите му ще бъдат изтрити след {hours} ч.",
+            "deadlineSoon": "Иначе този акаунт и работите му ще бъдат изтрити след по-малко от час.",
+            "deadlineUnknown": "Иначе този акаунт и работите му ще бъдат изтрити след няколко дни.",
+            "worksHeading": "Остават с акаунта ви",
+            "worksMore": "и още {count}",
+            "submit": "Запазване на акаунта ми",
+            "submitting": "Запазване…",
+            "otherAccount": "Влизането в друг акаунт не премества тези работи в него.",
+            "usernameLabel": "Потребителско име (по избор)",
+            "usernamePlaceholder": "ivan-petrov",
+            "usernameHint": "Оставете полето празно, за да получите име въз основа на имейла си. Можете да го промените по-късно.",
+            "usernameSavedAs": "Ще бъде запазено като {username}",
+            "startAgain": "Започване отначало",
+            "signIn": "Вход",
+            "orSaveWith": "Или запазете с",
+            "providerNeedsTerms": "Първо приемете Условията за ползване и Политиката за поверителност по-горе",
+            "errors": {
+                "emailTaken": "Вече има акаунт с този имейл. Използвайте друг имейл, за да запазите тези работи в този акаунт.",
+                "notTemporary": "Този акаунт вече е запазен или не може да бъде запазен тук.",
+                "tooManyAttempts": "Твърде много опити. Изчакайте малко и опитайте отново.",
+                "rejected": "Акаунтът не можа да бъде запазен с тези данни. Проверете ги и опитайте отново.",
+                "generic": "Акаунтът не можа да бъде запазен. Опитайте отново.",
+                "usernameTooShort": "Използвайте поне {length} букви, цифри или тирета или оставете потребителското име празно",
+                "usernameTaken": "Това потребителско име е заето. Изберете друго или оставете полето празно.",
+                "usernameTakenWithSuggestion": "Това потребителско име е заето. Опитайте {suggestion} или оставете полето празно.",
+                "sessionEnded": "Временната ви сесия приключи. Ако току-що сте запазили този акаунт, той е запазен: потвърдете имейла си, ако бъдете помолени, и след това влезте. В противен случай започнете отначало.",
+                "providerFailed": "Запазването с този акаунт не можа да започне. Опитайте отново.",
+                "oauth": {
+                    "identity_taken": "Този акаунт в {provider} вече принадлежи на друг акаунт, затова нищо не е променено. Запазете този с друг акаунт в {provider} или с имейл и парола.",
+                    "email_taken": "Вече има акаунт с имейла на този акаунт в {provider}, затова нищо не е променено. Запазете този по друг начин.",
+                    "other_identity": "Този акаунт вече е свързан с друг акаунт в {provider}, затова нищо не е променено. Запазете го с онзи акаунт в {provider} или с имейл и парола.",
+                    "not_temporary": "Този акаунт вече е запазен или не може да бъде запазен тук.",
+                    "too_many_attempts": "Твърде много опити. Изчакайте малко и опитайте отново.",
+                    "rejected": "{provider} не потвърди влизането. Опитайте отново.",
+                    "failed": "Акаунтът не можа да бъде запазен с {provider}. Опитайте отново."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Акаунтът ви е запазен",
+            "body": "Потвърдете имейла си, ако бъдете помолени, и след това влезте с имейла и паролата си. Работите ви очакват.",
+            "bodyWithProvider": "Влезте с {provider}. Работите ви очакват."
+        },
+        "saved": {
+            "title": "Акаунтът е запазен",
+            "description": "Работите остават при вас. Отсега нататък влизайте с имейла и паролата си.",
+            "descriptionWithProvider": "Работите остават при вас. Отсега нататък влизайте с {provider}."
+        },
+        "reminder": {
+            "ready": "Работата ви е готова",
+            "kept": "Тази работа е във временен акаунт",
+            "description": "Запазете акаунта си, за да не я загубите. Временните акаунти се изтриват след няколко дни.",
+            "action": "Запазване на акаунта ми"
+        },
+        "login": {
+            "title": "Влезли сте във временен акаунт",
+            "body": "Ако влезете в друг акаунт, работите на този остават тук и се изтриват заедно с него. Първо запазете този акаунт, за да не ги загубите.",
+            "action": "Първо запазете този акаунт"
+        },
+        "signOut": {
+            "title": "Изход от временен акаунт?",
+            "body": "След изход не можете да се върнете към временен акаунт, а работите му се изтриват заедно с него. Първо запазете акаунта, за да не ги загубите.",
+            "save": "Запазване на акаунта ми",
+            "confirm": "Изход въпреки това",
+            "cancel": "Отказ"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Тази Работа принадлежи на организация, от която не сте част, затова не може да бъде прехвърлена във вашия акаунт. Помолете човека, който ви е поканил, да ви добави към Работата като управител."
         }
     }
 }

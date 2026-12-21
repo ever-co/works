@@ -321,7 +321,7 @@
     "onboarding": {
         "label": "Начало работы",
         "title": "Добро пожаловать в Ever Works",
-        "subtitle": "Создайте и опубликуйте свой первый работа за считанные минуты.",
+        "subtitle": "Создайте и опубликуйте свою первую работу за считанные минуты.",
         "skipButton": "Пропустить пока",
         "nextButton": "Далее",
         "stepIndex": "Шаг {index}",
@@ -329,7 +329,7 @@
             "welcome": {
                 "title": "Что такое Ever Works?",
                 "description": "Ever Works — это конструктор работ с открытым исходным кодом. Создавайте структурированные работы контента — инструменты, вакансии, ссылки, продукты — и публикуйте их как живые веб-сайты.",
-                "detail": "Давайте настроим вас. Подключите свои провайдеры ниже, затем создайте свой первый работа.",
+                "detail": "Давайте настроим вас. Подключите свои провайдеры ниже, затем создайте свою первую работу.",
                 "feature1": {
                     "title": "Контент на базе ИИ",
                     "description": "Автоматически генерируйте и обогащайте элементы работы с помощью вашего провайдера ИИ."
@@ -340,18 +340,18 @@
                 },
                 "feature3": {
                     "title": "На базе Git",
-                    "description": "Каждый работа — это репозиторий GitHub, которым вы владеете и управляете."
+                    "description": "Каждая работа — это репозиторий GitHub, которым вы владеете и управляете."
                 }
             },
             "work": {
-                "title": "Создайте свой первый работа",
+                "title": "Создайте свою первую работу",
                 "description": "Работа — это ваш центр контента. Добавляйте элементы, настраивайте макет и публикуйте одним кликом.",
-                "detail": "Вы все настроили! Создайте свой первый работа, чтобы начать создание и публикацию контента.",
-                "action": "Создать работа"
+                "detail": "Вы все настроили! Создайте свою первую работу, чтобы начать создание и публикацию контента.",
+                "action": "Создать работу"
             },
             "publish": {
                 "title": "Запустить",
-                "description": "Подключите Vercel или GitHub, чтобы развернуть ваш работа как публичный веб-сайт — без настройки хостинга.",
+                "description": "Подключите Vercel или GitHub, чтобы развернуть вашу работу как публичный веб-сайт — без настройки хостинга.",
                 "action": "Настроить публикацию"
             }
         },
@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Создать нового агента в рамках Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Дождитесь окончания загрузки вложений, прежде чем начинать чат.",
+                "uploadFailed": "Удалите вложения, которые не удалось загрузить, прежде чем начинать чат.",
+                "startInChat": "Начать в чате",
+                "examples": {
+                    "aiCodingAssistants": "например, «Отбирать лучших ИИ-ассистентов для программирования и обновлять список каждую неделю»",
+                    "climateTech": "например, «Вести каталог климатических технологических компаний, где можно работать удалённо»",
+                    "mcpServers": "например, «Отслеживать новые MCP-серверы, выходящие каждую неделю, и отмечать самые заметные»",
+                    "observability": "например, «Каждый месяц публиковать свежее сравнение open-source инструментов наблюдаемости для инвесторов»",
+                    "eslintRules": "например, «Поддерживать awesome-список правил ESLint для TypeScript в актуальном состоянии с последними релизами»",
+                    "tailwindLibraries": "например, «Запустить нишевый каталог библиотек компонентов Tailwind и обновлять их метаданные»"
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "Без менеджера",
                     "save": "Сохранить",
                     "saving": "Сохранение…"
+                },
+                "idleBehavior": {
+                    "propose": "Предлагать работу",
+                    "noop": "Ничего не делать",
+                    "observe": "Только наблюдать"
                 }
             },
             "guardrails": {
@@ -1248,7 +1265,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "например, «Ассистент-исследователь, который собирает статьи о безопасности ИИ и каждую неделю делает по ним сводку»",
+                    "contentEditor": "например, «Редактор, который переписывает описания в нашем каталоге в едином стиле»",
+                    "releaseNotes": "например, «Составитель заметок к релизам, который следит за репозиторием и предлагает черновики»",
+                    "prTriage": "например, «Агент для разбора PR, который размечает новые PR от сообщества и предлагает ревьюеров»"
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2267,6 +2290,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Обзор",
+                "tasks": "Задачи",
+                "agents": "Агенты"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2463,6 +2491,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Дождитесь окончания загрузки вложений, прежде чем начинать чат.",
+                "uploadFailed": "Удалите вложения, которые не удалось загрузить, прежде чем начинать чат.",
+                "startInChat": "Начать в чате",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2470,15 +2501,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Требуют действий",
+                "all": "Все",
+                "pending": "Ожидают",
+                "queued": "В очереди",
+                "building": "Сборка",
+                "failed": "С ошибкой",
+                "accepted": "Принятые",
+                "dismissed": "Отклонённые",
+                "done": "Готовые",
+                "doneTooltip": "Идеи, ставшие Works. Нажмите на карточку, чтобы открыть её Work."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2492,7 +2524,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Эта идея больше недоступна."
+                "ideaGone": "Эта идея больше недоступна.",
+                "ideaDismissError": "Не удалось отклонить идею."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2696,15 +2729,15 @@
                 },
                 "quickTips": {
                     "title": "Быстрые советы",
-                    "tip1": "Создайте первый работа, нажав кнопку «Создать работа» на панели управления.",
-                    "tip2": "Используйте AI-генератор, чтобы автоматически заполнить работа релевантными элементами.",
+                    "tip1": "Создайте первую работу, нажав кнопку «Создать работу» на панели управления.",
+                    "tip2": "Используйте AI-генератор, чтобы автоматически заполнить работу релевантными элементами.",
                     "tip3": "Подключите аккаунт GitHub, чтобы синхронизировать и развернуть работы как репозитории.",
                     "tip4": "Нажмите ? в любой момент, чтобы снова открыть эту панель «Помощь и ресурсы»."
                 },
                 "shortcuts": {
                     "title": "Горячие клавиши",
                     "search": "Поиск работ",
-                    "newWork": "Создать новый работа",
+                    "newWork": "Создать новую работу",
                     "help": "Открыть справку",
                     "hint": "Используйте Cmd на Mac или Ctrl на Windows/Linux"
                 },
@@ -2773,9 +2806,9 @@
                     "appFork": "Форк",
                     "appActions": "Унаследованные рабочие процессы",
                     "appUpstream": "Исходный репозиторий",
-                    "workCreated": "Работа создан",
-                    "workUpdated": "Работа обновлён",
-                    "workDeleted": "Работа удалён",
+                    "workCreated": "Работа создана",
+                    "workUpdated": "Работа обновлена",
+                    "workDeleted": "Работа удалена",
                     "pluginEnabled": "Плагин включён",
                     "pluginDisabled": "Плагин выключен",
                     "pluginConfigured": "Плагин настроен",
@@ -2794,7 +2827,204 @@
                     "logout": "Выход",
                     "delegatedAccess": "Делегированный доступ",
                     "identityProviderConfigChanged": "Поставщик удостоверений настроен",
-                    "appChange": "App change"
+                    "appChange": "Изменение приложения",
+                    "agentCreated": "Агент создан",
+                    "agentArchived": "Агент архивирован",
+                    "agentDeleted": "Агент удалён",
+                    "taskBlockerRemoved": "Блокировка задачи снята",
+                    "taskRecurrenceFired": "Создано следующее повторение",
+                    "itemAdded": "Элемент добавлен",
+                    "itemUpdated": "Элемент обновлён",
+                    "itemRemoved": "Элемент удалён",
+                    "pluginInstalled": "Плагин установлен",
+                    "pluginInstallFailed": "Ошибка установки плагина",
+                    "pluginUninstalled": "Плагин удалён",
+                    "templateAdded": "Шаблон добавлен",
+                    "templateUpdated": "Шаблон обновлён",
+                    "templateArchived": "Шаблон архивирован",
+                    "templateForked": "Создан форк шаблона",
+                    "templateDefaultSet": "Задан шаблон по умолчанию",
+                    "scheduleUpdated": "Расписание обновлено",
+                    "scheduleDeleted": "Расписание удалено",
+                    "schedulePaused": "Расписание приостановлено",
+                    "scheduleResumed": "Расписание возобновлено",
+                    "export": "Экспорт",
+                    "settingsUpdated": "Настройки обновлены",
+                    "websiteSettingsUpdated": "Настройки сайта обновлены",
+                    "promptsUpdated": "Промпты обновлены",
+                    "worksConfigSync": "Конфигурация работ синхронизирована",
+                    "providerConnected": "Провайдер подключён",
+                    "relayTokenIssued": "Токен релея выдан",
+                    "chatConversation": "Диалог в чате",
+                    "communityPrMerged": "Пул-реквест сообщества слит",
+                    "websiteUserRegistered": "Пользователь сайта зарегистрирован",
+                    "websiteItemSubmitted": "Элемент отправлен через сайт",
+                    "websiteReportFiled": "Подана жалоба на сайте",
+                    "websiteReportResolved": "Жалоба с сайта решена",
+                    "dataSyncSuccess": "Синхронизация данных выполнена",
+                    "dataSyncSkipped": "Синхронизация данных пропущена",
+                    "dataSyncFailed": "Ошибка синхронизации данных",
+                    "kbUploadCreated": "Файл загружен",
+                    "kbUploadDeduped": "Дубликат файла пропущен",
+                    "kbUploadExtracted": "Текст из файла извлечён",
+                    "kbUploadExtractionFailed": "Ошибка извлечения текста из файла",
+                    "kbUploadExtractionSkipped": "Извлечение текста из файла пропущено",
+                    "kbUploadTombstoned": "Файл помечен как отсутствующий",
+                    "kbUploadRevived": "Файл восстановлен",
+                    "kbUploadTranscribed": "Файл расшифрован",
+                    "kbUploadTranscriptionFailed": "Ошибка расшифровки файла",
+                    "kbDocumentCreated": "Документ создан",
+                    "kbDocumentUpdated": "Документ обновлён",
+                    "kbDocumentDeleted": "Документ удалён",
+                    "kbDocumentLocked": "Документ заблокирован",
+                    "kbDocumentUnlocked": "Документ разблокирован",
+                    "kbDocumentRestored": "Документ восстановлен",
+                    "kbDocumentLockViolation": "Правка заблокированного документа отклонена",
+                    "kbDocumentArchived": "Документ архивирован",
+                    "kbDocumentUnarchived": "Документ возвращён из архива",
+                    "kbDocumentFiled": "Документ размещён",
+                    "kbDocumentExported": "Документ экспортирован",
+                    "kbReconcileCompleted": "База знаний сверена",
+                    "kbContextTruncated": "Контекст знаний обрезан",
+                    "kbWikilinkRewritten": "Ссылки в документе обновлены",
+                    "kbReembedStarted": "Начато обновление поискового индекса",
+                    "kbReembedCompleted": "Поисковый индекс обновлён",
+                    "kbReembedFailed": "Ошибка обновления поискового индекса",
+                    "memoryFolderCreated": "Папка Memory создана",
+                    "memoryFolderDeleted": "Папка Memory удалена",
+                    "memoryFolderSynced": "Папка Memory синхронизирована",
+                    "memoryFolderRenamed": "Папка Memory переименована",
+                    "missionCreated": "Миссия создана",
+                    "missionPaused": "Миссия приостановлена",
+                    "missionResumed": "Миссия возобновлена",
+                    "missionCompleted": "Миссия завершена",
+                    "missionFailed": "Сбой миссии",
+                    "missionDeleted": "Миссия удалена",
+                    "missionTick": "Цикл миссии",
+                    "missionTickCapped": "Цикл миссии задержан лимитом",
+                    "missionNothingToFile": "Миссия не нашла ничего для создания",
+                    "goalLoopStarted": "Цель запущена",
+                    "goalLoopPaused": "Цель приостановлена",
+                    "goalLoopResumed": "Цель возобновлена",
+                    "goalLoopCancelled": "Цель отменена",
+                    "goalLoopCompleted": "Цель достигнута",
+                    "goalIterationDispatched": "Итерация цели запущена",
+                    "goalIterationNudged": "Напоминание по итерации цели",
+                    "goalLimitTripped": "Цель остановлена по лимиту",
+                    "goalDodUpdated": "Критерии готовности обновлены",
+                    "goalArchived": "Цель архивирована",
+                    "goalUnarchived": "Цель возвращена из архива",
+                    "ideaGenerated": "Идеи сгенерированы",
+                    "ideaDismissed": "Идея отклонена",
+                    "ideaQueued": "Идея поставлена в очередь",
+                    "ideaAccepted": "Идея принята",
+                    "ideaFailed": "Ошибка сборки идеи",
+                    "ideaRebuildStarted": "Начата пересборка идеи",
+                    "ideaDeleted": "Идея удалена",
+                    "agentPaused": "Агент приостановлен",
+                    "agentResumed": "Агент возобновлён",
+                    "agentUnarchived": "Агент возвращён из архива",
+                    "agentHeartbeatStarted": "Сигнальный запуск начат",
+                    "agentHeartbeatCompleted": "Сигнальный запуск завершён",
+                    "agentHeartbeatFailed": "Сбой сигнального запуска",
+                    "agentRunStarted": "Запуск агента начат",
+                    "agentRunCompleted": "Запуск агента завершён",
+                    "agentRunFailed": "Сбой запуска агента",
+                    "agentRunCancelled": "Запуск агента отменён",
+                    "agentRunTriggered": "Запрошен запуск агента",
+                    "agentTaskAssigned": "Задача назначена агенту",
+                    "agentFileEdited": "Агент изменил файл",
+                    "agentFileReverted": "Правка файла агента отменена",
+                    "agentFileEditFailed": "Ошибка правки файла агента",
+                    "agentBudgetExceeded": "Бюджет агента исчерпан",
+                    "agentExported": "Агент экспортирован",
+                    "agentImported": "Агент импортирован",
+                    "agentBlockedOnCredential": "Агент ожидает учётные данные",
+                    "agentRunHeld": "Запуск агента задержан",
+                    "agentRunsReleased": "Запуски агента разблокированы",
+                    "agentCollaboratorEnabled": "Соавтор включён",
+                    "agentCollaboratorDisabled": "Соавтор выключен",
+                    "agentCollaboratorRemoved": "Соавтор удалён",
+                    "agentComputerControlled": "Агент использовал компьютер",
+                    "environmentCreated": "Среда создана",
+                    "environmentUpdated": "Среда обновлена",
+                    "environmentPublished": "Среда опубликована",
+                    "environmentDeleted": "Среда удалена",
+                    "skillInstalled": "Навык установлен",
+                    "skillAttachedToAgent": "Навык выдан агенту",
+                    "skillInvoked": "Навык использован",
+                    "skillFileEdited": "Файл навыка изменён",
+                    "skillEnabled": "Навык включён",
+                    "skillDisabled": "Навык выключен",
+                    "repoConnectionCreated": "Репозиторий подключён",
+                    "repoConnectionUpdated": "Подключение репозитория обновлено",
+                    "repoConnectionDeleted": "Репозиторий отключён",
+                    "repoConnectionImported": "Подключения репозиториев импортированы",
+                    "repoAttachedToAgent": "Репозиторий выдан агенту",
+                    "repoDetachedFromAgent": "Репозиторий отозван у агента",
+                    "taskCreated": "Задача создана",
+                    "taskUpdated": "Задача обновлена",
+                    "taskDeleted": "Задача удалена",
+                    "taskAssigned": "Задача назначена",
+                    "taskAssigneeAdded": "Исполнитель задачи добавлен",
+                    "taskAssigneeRemoved": "Исполнитель задачи удалён",
+                    "taskBlockerAdded": "Блокировка задачи установлена",
+                    "taskTransitioned": "Задача перемещена",
+                    "taskCommented": "Комментарий к задаче",
+                    "taskCompleted": "Задача выполнена",
+                    "taskMerged": "Изменения задачи слиты",
+                    "taskMergeRefused": "Слияние задачи отклонено",
+                    "externalEventIngested": "Получено внешнее событие",
+                    "gitPushed": "Git-пуш",
+                    "gitCommitted": "Git-коммит",
+                    "gitMerged": "Пул-реквест слит",
+                    "mcpConnectionCreated": "Подключение MCP создано",
+                    "mcpConnectionUpdated": "Подключение MCP обновлено",
+                    "mcpConnectionDeleted": "Подключение MCP удалено",
+                    "mcpConnectionTested": "Подключение MCP проверено",
+                    "mcpBindingUpdated": "Инструменты MCP обновлены",
+                    "inboxItemCreated": "Запрошено решение",
+                    "inboxItemAnswered": "Решение принято",
+                    "memoryFactCreated": "Факт Memory добавлен",
+                    "memoryFactUpdated": "Факт Memory обновлён",
+                    "memoryFactForgotten": "Факт Memory забыт",
+                    "memoryFactRestored": "Факт Memory восстановлен",
+                    "memoryFactAccepted": "Факт Memory принят",
+                    "memoryFactDiscarded": "Факт Memory отброшен",
+                    "memoryFactsCleared": "Факты Memory очищены",
+                    "contextFileUpdated": "Файл контекста обновлён",
+                    "contextFileRestored": "Файл контекста восстановлен",
+                    "contextFileModeChanged": "Режим файла контекста изменён",
+                    "contextBudgetExceeded": "Бюджет контекста исчерпан",
+                    "modelAccountAdded": "Аккаунт модели добавлен",
+                    "modelAccountUpdated": "Аккаунт модели обновлён",
+                    "modelAccountReordered": "Порядок аккаунтов моделей изменён",
+                    "modelAccountPaused": "Аккаунт модели приостановлен",
+                    "modelAccountResumed": "Аккаунт модели возобновлён",
+                    "modelAccountReconnected": "Аккаунт модели переподключён",
+                    "modelAccountRemoved": "Аккаунт модели удалён",
+                    "modelPolicyUpdated": "Политика моделей обновлена",
+                    "sharedViewEnabled": "Общее представление включено",
+                    "sharedViewDisabled": "Общее представление выключено",
+                    "sharedViewRegenerated": "Ссылка на общее представление обновлена",
+                    "sharedViewSectionsChanged": "Разделы общего представления изменены",
+                    "sharedViewIndexingChanged": "Индексация общего представления изменена",
+                    "workspaceBackupCreated": "Резервная копия рабочего пространства создана",
+                    "workspaceBackupDownloaded": "Резервная копия рабочего пространства скачана",
+                    "workspaceBackupDeleted": "Резервная копия рабочего пространства удалена",
+                    "appSpec": "Спецификация приложения",
+                    "appBuild": "Сборка приложения",
+                    "appDeploy": "Развертывание приложения",
+                    "appJob": "Задание приложения",
+                    "appSmoke": "Smoke-тест приложения",
+                    "appHealth": "Работоспособность приложения",
+                    "appEnv": "Среда приложения",
+                    "appDependency": "Зависимость приложения",
+                    "appUpstreamPr": "Пул-реквест в исходный репозиторий",
+                    "integrationWrite": "Запись через интеграцию",
+                    "integrationKeyCreated": "Ключ интеграции создан",
+                    "integrationKeyRotated": "Ключ интеграции сменён",
+                    "integrationKeyRevoked": "Ключ интеграции отозван"
                 },
                 "statuses": {
                     "allStatuses": "Все статусы",
@@ -2866,7 +3096,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> перемещён в архив",
+                "agentDeleted": "<b>{actor}</b> удалён",
                 "missionNothingToFile": "<b>{actor}</b> сегодня не нашёл ничего нового для создания в App Works или Repository Works миссии",
+                "taskBlockerAdded": "<b>{actor}</b> · установлена блокировка задачи",
+                "taskBlockerRemoved": "<b>{actor}</b> · снята блокировка задачи",
                 "appSpecNewerAccepted": "<b>{actor}</b> принял {hasVersion, select, yes {файл App spec версии {version}} other {более новый файл App spec}} в том виде, в каком он читается{hasWork, select, yes { для «{work}»} other {}}"
             }
         },
@@ -2881,7 +3115,7 @@
             "recent": "Works",
             "viewAll": "Показать все ({count})",
             "search": "Поиск работ…",
-            "create": "Создать работа",
+            "create": "Создать работу",
             "showing": "Показаны {current} из {total} работ",
             "searchFailed": "Ошибка поиска работ. Попробуйте снова.",
             "pagination": {
@@ -2890,12 +3124,12 @@
             },
             "empty": {
                 "title": "Пока нет работ",
-                "description": "Создайте первый AI-работа, чтобы начать организовывать и демонстрировать контент.",
-                "action": "Создать первый работа",
+                "description": "Создайте первую AI-работу, чтобы начать организовывать и демонстрировать контент.",
+                "action": "Создать первую работу",
                 "notFound": {
                     "title": "Работы не найдены",
                     "withSearch": "Попробуйте изменить запрос поиска",
-                    "withoutSearch": "Создайте первый AI-работа, чтобы начать"
+                    "withoutSearch": "Создайте первую AI-работу, чтобы начать"
                 }
             },
             "viewMode": {
@@ -3204,7 +3438,7 @@
                     "title": "Пайплайн по умолчанию",
                     "description": "Выберите, какой пайплайн используется по умолчанию при генерации элементов работы.",
                     "autoLabel": "Авто",
-                    "autoDescription": "Использовать системно-разрешенный пайплайн для каждого работы",
+                    "autoDescription": "Использовать системно-разрешенный пайплайн для каждой работы",
                     "enforceLabel": "Применять этот по умолчанию",
                     "enforceDescription": "Всегда предвыбирать этот пайплайн, даже если у работы настроен свой пайплайн. Вы все равно можете вручную переключать пайплайны в форме.",
                     "saveFailed": "Не удалось сохранить пайплайн по умолчанию"
@@ -4849,13 +5083,13 @@
         },
         "workCard": {
             "status": {
-                "active": "Активен",
+                "active": "Активна",
                 "notStarted": "Не запущен",
                 "generating": "Генерируется",
                 "generated": "Сгенерирован",
                 "error": "Ошибка",
                 "cancelled": "Отменен",
-                "idle": "Неактивен",
+                "idle": "Неактивна",
                 "opening": "Открывается"
             },
             "role": {
@@ -4865,7 +5099,7 @@
                 "viewer": "Зритель"
             },
             "shared": {
-                "tooltip": "Предоставлен вам как {role}"
+                "tooltip": "Предоставлена вам как {role}"
             },
             "noDescription": "Описание не указано",
             "items": "{count} элементов",
@@ -4884,7 +5118,7 @@
         },
         "workList": {
             "title": "Ваши работы",
-            "createButton": "Создать работа"
+            "createButton": "Создать работу"
         },
         "workDetail": {
             "appCost": {
@@ -4974,7 +5208,7 @@
                     "generator": "Сгенерировать Work — разово или по расписанию",
                     "deploy": "Развернуть Work",
                     "tasks": "Задачи этой работы",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Открытые пул-реквесты в репозиториях этой работы с ревью агента",
                     "builds": "Образы контейнеров, собранные из вашего репозитория"
                 },
                 "tasks": "Задачи",
@@ -4982,12 +5216,12 @@
                 "pages": "Страницы",
                 "articles": "Статьи",
                 "products": "Товары",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Пул-реквесты",
                 "builds": "Сборки"
             },
             "members": {
                 "title": "Участники команды",
-                "subtitle": "Управляйте доступом к этому работе и разрешениями участников.",
+                "subtitle": "Управляйте доступом к этой работе и разрешениями участников.",
                 "inviteMember": "Пригласить участника",
                 "noMembers": "Пока нет участников команды. Пригласите кого-нибудь для совместной работы.",
                 "roles": {
@@ -4999,13 +5233,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Полный контроль, включая удаление и управление участниками.",
-                    "manager": "Может редактировать работа и управлять участниками, но не может удалять.",
+                    "manager": "Может редактировать работу и управлять участниками, но не может удалять.",
                     "editor": "Может редактировать содержимое работы и запускать генерации.",
                     "viewer": "Только чтение для просмотра работы."
                 },
                 "invite": {
                     "title": "Пригласить участника команды",
-                    "description": "Добавьте нового участника для совместной работы над этим работаом.",
+                    "description": "Добавьте нового участника для совместной работы над этой работой.",
                     "emailLabel": "Адрес электронной почты",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Роль",
@@ -5014,20 +5248,45 @@
                     "success": "Участник успешно приглашен.",
                     "modes": {
                         "direct": {
+                            "label": "Прямое приглашение",
                             "description": "Добавьте существующего пользователя в качестве участника сразу по их email. Они получат назначенную роль немедленно。"
                         },
                         "link": {
-                            "description": "Создайте одноразовую ссылку для совместного использования. Получатель активирует её, чтобы присоединиться — или претендовать на право собственности, если вы создали ссылку на запрос права собственности。"
+                            "label": "Ссылка-приглашение",
+                            "description": "Создайте одноразовую ссылку для совместного использования. Получатель активирует её, чтобы присоединиться — или претендовать на право собственности, если вы создали ссылку на запрос права собственности。",
+                            "submit": "Создать ссылку",
+                            "createdTitle": "Приглашение создано",
+                            "createdDescription": "Одноразовая ссылка показывается только один раз. Отправьте её получателю.",
+                            "copy": "Копировать URL",
+                            "copied": "Скопировано!",
+                            "done": "Готово"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Владелец (передача)",
+                        "description": "Передаёт владение работой при принятии.",
+                        "usernameLabel": "Имя пользователя у провайдера (например, логин GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Адрес электронной почты (необязательно)",
+                        "emailPlaceholder": "не заполняйте для ручной передачи"
                     },
                     "errors": {
                         "emailRequired": "Адрес электронной почты обязателен.",
+                        "providerUsernameRequired": "Для приглашений на передачу владения требуется имя пользователя у провайдера.",
                         "failed": "Не удалось пригласить участника. Пожалуйста, попробуйте снова."
                     }
                 },
+                "pendingInvitations": {
+                    "title": "Ожидающие приглашения",
+                    "description": "Одноразовые ссылки, ожидающие принятия.",
+                    "linkOnly": "(только ссылка)",
+                    "expires": "Истекает {date}",
+                    "revoke": "Отозвать",
+                    "revoking": "Отзыв…"
+                },
                 "confirmRemove": {
                     "title": "Удалить участника",
-                    "description": "Вы уверены, что хотите удалить {username} из этого работы? Они потеряют весь доступ.",
+                    "description": "Вы уверены, что хотите удалить {username} из этой работы? Они потеряют весь доступ.",
                     "confirm": "Удалить",
                     "cancel": "Отмена"
                 },
@@ -5042,7 +5301,7 @@
                 "page": {
                     "title": "Запланированные обновления",
                     "subtitle": "Автоматизируйте обновления для {name} с заданной периодичностью и обработкой ошибок.",
-                    "fallbackName": "этот работа",
+                    "fallbackName": "эта работа",
                     "loadFailed": "Не удалось загрузить настройки расписания.",
                     "providerCategories": {
                         "pipeline": "Пайплайн",
@@ -5175,7 +5434,7 @@
                 },
                 "generated": {
                     "title": "Генерация завершена",
-                    "description": "Ваш работа успешно заполнен элементами.",
+                    "description": "Ваша работа успешно заполнена элементами.",
                     "withWarnings": "Завершено с предупреждениями:",
                     "viewItems": "Просмотреть элементы",
                     "regenerate": "Регенерировать"
@@ -5398,7 +5657,7 @@
                 "mainRepo": "Репозиторий {provider}",
                 "gitProvider": "Провайдер Git",
                 "organization": "Организация",
-                "created": "Создан",
+                "created": "Создана",
                 "lastUpdated": "Последнее обновление",
                 "readmeHeader": "Заголовок README",
                 "readmeFooter": "Подвал README",
@@ -5449,8 +5708,8 @@
                 "title": "Activity Feed",
                 "subtitle": "Всё, что происходит с этой работой",
                 "noActivity": "Активности пока нет",
-                "created": "Работа создан",
-                "workCreated": "Работа успешно создан",
+                "created": "Работа создана",
+                "workCreated": "Работа успешно создана",
                 "justNow": "Только что",
                 "empty": {
                     "title": "No activity yet",
@@ -5504,9 +5763,9 @@
             },
             "items": {
                 "title": "Элементы работы",
-                "subtitle": "Управляйте и организуйте элементы вашего работы",
+                "subtitle": "Управляйте и организуйте элементы вашей работы",
                 "noItemsTitle": "Пока нет элементов",
-                "noItemsDescription": "В вашем работе пока нет элементов. Сгенерируйте элементы, чтобы заполнить работа контентом.",
+                "noItemsDescription": "В вашей работе пока нет элементов. Сгенерируйте элементы, чтобы заполнить работу контентом.",
                 "generateItems": "Сгенерировать элементы",
                 "searchPlaceholder": "Поиск элементов...",
                 "allCategories": "Все категории",
@@ -5579,7 +5838,7 @@
                     "adding": "Добавление...",
                     "addItem": "Добавить элемент",
                     "success": "Элемент успешно добавлен",
-                    "successDescription": "Элемент добавлен в ваш работа",
+                    "successDescription": "Элемент добавлен в вашу работу",
                     "failed": "Не удалось добавить элемент",
                     "error": "Произошла ошибка при добавлении элемента",
                     "errors": {
@@ -5811,6 +6070,7 @@
                 "unconfiguredProviders": "{providers} не настроены. Перейдите в Настройки → Плагины, чтобы настроить перед генерацией.",
                 "operationStartedSuccessfully": "Операция успешно запущена",
                 "failedToStartOperation": "Не удалось запустить операцию",
+                "templateSwitched": "Шаблон изменён. Запустите генерацию снова, чтобы продолжить с новым шаблоном.",
                 "loadingFormSchema": "Загрузка конфигурации формы...",
                 "failedToLoadFormSchema": "Не удалось загрузить конфигурацию формы",
                 "selectOption": "Выберите вариант",
@@ -5952,10 +6212,18 @@
                     "categoriesTagsProcessing": "Обработка категорий и тегов",
                     "sourcesValidation": "Валидация источников",
                     "badgesProcessing": "Обработка бейджей качества",
+                    "imageCapture": "Захват изображений",
                     "markdownGeneration": "Генерация markdown-контента",
+                    "prepareContext": "Подготовка контекста",
+                    "generateItems": "Генерация элементов",
+                    "collectResults": "Сбор результатов",
+                    "captureScreenshots": "Создание скриншотов",
+                    "cleanup": "Очистка",
+                    "syncing": "Синхронизация с исходным репозиторием",
                     "processing": "Обработка..."
                 },
                 "progress": "Прогресс",
+                "itemsGenerated": "{count, plural, one {Создан # элемент} few {Создано # элемента} many {Создано # элементов} other {Создано # элемента}}",
                 "closeNote": "Это может занять несколько минут. Вы можете закрыть эту страницу и вернуться позже.",
                 "showLogs": "Показать логи шагов",
                 "hideLogs": "Скрыть логи шагов",
@@ -6421,7 +6689,7 @@
                 "customHeaderPlaceholder": "Добавить пользовательский контент в заголовок README",
                 "overwriteDefaultHeader": "Перезаписать заголовок по умолчанию",
                 "customFooter": "Пользовательский нижний колонтитул",
-                "cantDeleteWhileGenerating": "Нельзя удалить работа во время генерации элементов.",
+                "cantDeleteWhileGenerating": "Нельзя удалить работу во время генерации элементов.",
                 "customFooterPlaceholder": "Добавить пользовательский контент в нижний колонтитул README",
                 "overwriteDefaultFooter": "Перезаписать нижний колонтитул по умолчанию",
                 "dangerZone": "Зона опасности",
@@ -6440,10 +6708,10 @@
                 "confirmWorkName": "Введите имя работы для подтверждения",
                 "confirmWorkNameDescription": "Введите \"{name}\" для подтверждения удаления",
                 "deleteNameMismatch": "Имя работы не совпадает",
-                "deleteButton": "Удалить работа",
+                "deleteButton": "Удалить работу",
                 "deleteConfirmButton": "Да, удалить",
-                "deleteSuccess": "Работа успешно удален",
-                "deleteFailed": "Не удалось удалить работа",
+                "deleteSuccess": "Работа успешно удалена",
+                "deleteFailed": "Не удалось удалить работу",
                 "yesDelete": "Да, удалить",
                 "cancel": "Отмена",
                 "saveChanges": "Сохранить изменения",
@@ -6489,7 +6757,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Оценка релевантности",
-                            "description": "Дополнительные инструкции для фильтрации веб-страниц по релевантности теме вашего работы.",
+                            "description": "Дополнительные инструкции для фильтрации веб-страниц по релевантности теме вашей работы.",
                             "placeholder": "например, Включать только страницы, сосредоточенные на open-source проектах..."
                         },
                         "itemGeneration": {
@@ -6555,7 +6823,7 @@
                         "siteName": {
                             "title": "Идентичность сайта",
                             "label": "Название сайта",
-                            "placeholder": "Мой работа",
+                            "placeholder": "Моя работа",
                             "helper": "Название, отображаемое в заголовке сайта и вкладке браузера"
                         },
                         "siteUrl": {
@@ -6643,7 +6911,7 @@
                 },
                 "committer": {
                     "title": "Автор коммитов Git",
-                    "description": "Переопределить имя и email автора коммитов Git в этом работе. Оставьте пустым, чтобы использовать настройки уровня пользователя или аккаунта по умолчанию.",
+                    "description": "Переопределить имя и email автора коммитов Git в этой работе. Оставьте пустым, чтобы использовать настройки уровня пользователя или аккаунта по умолчанию.",
                     "nameLabel": "Имя автора",
                     "emailLabel": "Email автора",
                     "save": "Сохранить автора",
@@ -6794,7 +7062,8 @@
                 },
                 "noTokenAlert": {
                     "title": "{provider} Токен обязателен",
-                    "description": "Чтобы развернуть ваш работа, настройте токен API {provider} в настройках плагина.",
+                    "description": "Чтобы развернуть вашу работу, настройте токен API {provider} в настройках плагина.",
+                    "unknownProvider": "Провайдер развертывания",
                     "configureButton": "Настроить в настройках плагина",
                     "getTokenButton": "Получить токен API",
                     "howTo": {
@@ -6802,7 +7071,7 @@
                         "step1": "Нажмите «Получить токен API», чтобы открыть панель управления провайдера",
                         "step2": "Создайте новый токен с правами развертывания",
                         "step3": "Настройте токен API {provider} в Настройках плагина > {provider}",
-                        "step4": "Вернитесь сюда, чтобы развернуть ваш работа"
+                        "step4": "Вернитесь сюда, чтобы развернуть вашу работу"
                     }
                 },
                 "sharedNoTokenAlert": {
@@ -6815,12 +7084,13 @@
                         "title": "Развернуть работу",
                         "description": "Разверните репозиторий вашей работы.",
                         "deployButton": "Развернуть на {provider}",
+                        "unknownProvider": "Провайдер",
                         "deployingButton": "Развертывание...",
                         "deployingStateButton": "Развертывание ({state})...",
                         "successMessage": "Ваш сайт успешно развернут!",
                         "teamSelection": {
                             "title": "Выбрать команду",
-                            "description": "Выберите команду для развертывания этого работы.",
+                            "description": "Выберите команду для развертывания этой работы.",
                             "label": "Команда",
                             "placeholder": "Выберите команду",
                             "confirmButton": "Развернуть в команду",
@@ -6885,7 +7155,7 @@
                         "title": "Настроить перед развертыванием",
                         "description": "Просмотрите и настройте параметры сайта перед развертыванием",
                         "siteName": "Название сайта",
-                        "siteNamePlaceholder": "Мой работа",
+                        "siteNamePlaceholder": "Моя работа",
                         "siteNameHelper": "Название, отображаемое на вашем сайте (по умолчанию: Acme)",
                         "tabGeneral": "Общие",
                         "tabHeader": "Шапка",
@@ -8620,8 +8890,8 @@
             "submitTitle": "Create"
         },
         "workCreation": {
-            "title": "Создать новый работа",
-            "subtitle": "Выберите, как вы хотите создать свой работа",
+            "title": "Создать новую работу",
+            "subtitle": "Выберите, как вы хотите создать свою работу",
             "backToOptions": "Назад к вариантам",
             "sidebar": {
                 "selectedProvider": "Провайдер Git",
@@ -8648,26 +8918,26 @@
             },
             "ai": {
                 "title": "Создать с помощью ИИ",
-                "subtitle": "Опишите идею вашего работы на естественном языке и позвольте ИИ заняться настройкой",
+                "subtitle": "Опишите идею вашей работы на естественном языке и позвольте ИИ заняться настройкой",
                 "getStarted": "Начать",
-                "formTitle": "Создать работа с помощью ИИ",
+                "formTitle": "Создать работу с помощью ИИ",
                 "formSubtitle": "Опишите идею работы и позвольте ИИ настроить и сгенерировать начальный контент",
                 "workNameLabel": "Название работы",
                 "workNamePlaceholder": "e.g., Awesome AI Tools",
                 "workNameHelp": "ИИ предложит название, если оставить пустым",
-                "promptLabel": "Опишите ваш работа",
+                "promptLabel": "Опишите вашу работу",
                 "slugChecking": "Проверка доступности…",
                 "slugAvailable": "{slug} доступен",
                 "slugTakenName": "{slug} уже существует в ваших работах",
                 "slugUseSuggestion": "Использовать {suggestion}",
                 "slugCheckError": "Не удалось проверить доступность — вы всё равно можете продолжить",
                 "githubRequired": "Сначала подключите аккаунт GitHub.",
-                "promptPlaceholder": "Опишите, какой работа вы хотите создать, какие элементы он должен содержать и любые конкретные требования...",
+                "promptPlaceholder": "Опишите, какую работу вы хотите создать, какие элементы она должна содержать и любые конкретные требования...",
                 "inspirationText": "Нужен вдохновение? Попробуйте одно из этих:",
                 "examplePrompts": {
                     "0": {
                         "name": "Инструменты ИИ для разработчиков",
-                        "prompt": "Создайте работа лучших инструментов ИИ для разработчиков"
+                        "prompt": "Создайте работу лучших инструментов ИИ для разработчиков"
                     },
                     "1": {
                         "name": "Хаб компонентов React",
@@ -8675,7 +8945,7 @@
                     },
                     "2": {
                         "name": "Инструменты для удаленных команд",
-                        "prompt": "Сгенерируйте работа приложений для продуктивности удаленных команд"
+                        "prompt": "Сгенерируйте работу приложений для продуктивности удаленных команд"
                     },
                     "3": {
                         "name": "Устойчивая мода",
@@ -8691,7 +8961,7 @@
                     },
                     "6": {
                         "name": "Инструменты для инди-мейкеров",
-                        "prompt": "Создайте работа с каталогом инструментов и сервисов для инди-мейкеров и соло-основателей"
+                        "prompt": "Создайте работу с каталогом инструментов и сервисов для инди-мейкеров и соло-основателей"
                     },
                     "7": {
                         "name": "Дизайн-вдохновение",
@@ -8709,9 +8979,9 @@
                 "generatingButton": "Генерация работы...",
                 "cancelButton": "Отмена",
                 "noteTitle": "Примечание:",
-                "noteText": "Генерация ИИ обычно занимает 2-5 минут в зависимости от сложности запроса. Вы будете уведомлены, когда работа будет готов.",
+                "noteText": "Генерация ИИ обычно занимает 2-5 минут в зависимости от сложности запроса. Вы будете уведомлены, когда работа будет готова.",
                 "errors": {
-                    "promptRequired": "Пожалуйста, опишите, какой работа вы хотите создать",
+                    "promptRequired": "Пожалуйста, опишите, какую работу вы хотите создать",
                     "unconfiguredProviders": "{providers} не настроены. Перейдите в Настройки → Плагины, чтобы настроить перед генерацией.",
                     "nameRequired": "Название работы обязательно",
                     "slugRequired": "Слаг работы обязателен",
@@ -8719,12 +8989,12 @@
                     "slugTooLong": "Slug может содержать не более {max} символов. Сократите его.",
                     "descriptionRequired": "Описание работы обязательно",
                     "githubRequired": "Сначала подключите аккаунт GitHub.",
-                    "createFailed": "Не удалось создать работа"
+                    "createFailed": "Не удалось создать работу"
                 },
                 "success": {
                     "started": "Создание работы начато!",
                     "generating": "ИИ генерирует контент. Это может занять несколько минут...",
-                    "created": "Работа успешно создан!"
+                    "created": "Работа успешно создана!"
                 },
                 "advancedSettings": "Расширенные настройки",
                 "advancedSubtitle": "Настройте организацию и параметры репозитория",
@@ -8759,10 +9029,10 @@
             },
             "manual": {
                 "title": "Создать вручную",
-                "subtitle": "Настройте работа с полным контролем над всеми параметрами",
+                "subtitle": "Настройте работу с полным контролем над всеми параметрами",
                 "configureNow": "Настроить сейчас",
-                "formTitle": "Создать работа вручную",
-                "formSubtitle": "Настройте работа с полным контролем над всеми параметрами",
+                "formTitle": "Создать работу вручную",
+                "formSubtitle": "Настройте работу с полным контролем над всеми параметрами",
                 "proposalBanner": {
                     "title": "Pre-filled from an AI suggestion.",
                     "subtitle": "Tweak anything before creating."
@@ -8779,7 +9049,7 @@
                 "advancedSettings": "Расширенные настройки",
                 "advancedSubtitle": "Организация, пользовательские заголовки и другое",
                 "organizationLabel": "Создать в организации",
-                "organizationHelp": "Создать этот работа в организации GitHub вместо личного аккаунта",
+                "organizationHelp": "Создать эту работу в организации GitHub вместо личного аккаунта",
                 "organizationNameLabel": "Название организации",
                 "organizationNamePlaceholder": "my-organization",
                 "websiteTemplateHelperText": "Выберите шаблон работы, который будет использоваться при первом создании репозитория работы.",
@@ -8789,24 +9059,24 @@
                 "footerLabel": "Пользовательский футер README",
                 "footerPlaceholder": "Добавить пользовательский контент в конец файла README",
                 "footerOverwrite": "Полностью заменить стандартный футер",
-                "createButton": "Создать работа",
+                "createButton": "Создать работу",
                 "creatingButton": "Создание работы...",
                 "cancelButton": "Отмена",
                 "nameRequired": "Название работы обязательно",
                 "slugRequired": "Слаг работы обязателен",
                 "descriptionRequired": "Описание работы обязательно",
-                "createFailed": "Не удалось создать работа",
+                "createFailed": "Не удалось создать работу",
                 "success": {
-                    "created": "Работа успешно создан!"
+                    "created": "Работа успешно создана!"
                 }
             },
             "import": {
                 "title": "Импортировать существующий",
-                "subtitle": "Импортировать работа из существующего репозитория GitHub",
+                "subtitle": "Импортировать работу из существующего репозитория GitHub",
                 "importNow": "Импортировать сейчас",
                 "aiProviderSettings": "Провайдер ИИ",
                 "aiProviderSettingsDescription": "Выберите провайдер ИИ для разбора README",
-                "formTitle": "Импортировать работа из GitHub",
+                "formTitle": "Импортировать работу из GitHub",
                 "formSubtitle": "Импортировать элементы из существующего репозитория GitHub для создания работы",
                 "sync": {
                     "title": "Поддерживать синхронизацию",
@@ -8866,7 +9136,7 @@
                 "advancedSubtitle": "Настройте организацию и параметры репозитория",
                 "attribution": {
                     "title": "Ссылка на источник:",
-                    "text": "Этот работа будет ссылаться на {url} как на источник"
+                    "text": "Эта работа будет ссылаться на {url} как на источник"
                 },
                 "research": {
                     "title": "Режим импорта и исследования",
@@ -8901,13 +9171,13 @@
                     }
                 },
                 "analyzeButton": "Анализировать репозиторий",
-                "importButton": "Импортировать работа",
+                "importButton": "Импортировать работу",
                 "importingButton": "Импорт...",
                 "backButton": "Назад",
                 "cancelButton": "Отмена",
                 "importing": {
                     "title": "Импорт работы",
-                    "subtitle": "Настройка вашего работы из исходного репозитория..."
+                    "subtitle": "Настройка вашей работы из исходного репозитория..."
                 },
                 "repositorySelector": {
                     "title": "Выберите репозиторий",
@@ -8978,13 +9248,13 @@
                     "noAnalysis": "Сначала проанализируйте репозиторий",
                     "githubRequired": "Сначала подключите аккаунт GitHub",
                     "providerRequired": "Пожалуйста, сначала выберите провайдера Git",
-                    "importFailed": "Не удалось импортировать работа",
-                    "linkFailed": "Не удалось связать работа",
+                    "importFailed": "Не удалось импортировать работу",
+                    "linkFailed": "Не удалось связать работу",
                     "providerNotConfigured": "{provider} не настроен. Перейдите в Настройки → Плагины, чтобы настроить перед импортом."
                 },
                 "success": {
-                    "started": "Импорт начат! Перенаправление в ваш работа...",
-                    "linked": "Работа успешно связан"
+                    "started": "Импорт начат! Перенаправление в вашу работу...",
+                    "linked": "Работа успешно связана"
                 },
                 "slugConflict": {
                     "title": "Конфликт имени репозитория",
@@ -10338,7 +10608,8 @@
                 "inheritedDescription": "Эта работа будет следовать вашему текущему шаблону по умолчанию, пока вы не закрепите конкретный。",
                 "pinnedTitle": "Закреплённый шаблон",
                 "pinnedDescription": "Эта работа будет продолжать использовать этот шаблон даже если ваше значение по умолчанию изменится позже。"
-            }
+            },
+            "noBlueprintsForKind": "Для этого вида работы заготовок пока нет."
         },
         "workPlugins": {
             "title": "Плагины работы",
@@ -11202,7 +11473,7 @@
             "dashboard": "Панель управления",
             "activity": "Журнал активности",
             "works": "Работы",
-            "newWork": "Новый работа",
+            "newWork": "Новая работа",
             "work": "Работа",
             "overview": "Обзор",
             "items": "Элементы",
@@ -11266,15 +11537,15 @@
             },
             "oauthRequired": "Требуется подключение OAuth. Пожалуйста, сначала подключите аккаунт {provider}.",
             "githubRequired": "Требуется подключение GitHub. Пожалуйста, сначала подключите аккаунт GitHub.",
-            "createSuccess": "Работа успешно создан!",
-            "createFailed": "Не удалось создать работа",
-            "updateSuccess": "Работа успешно обновлен!",
-            "updateFailed": "Не удалось обновить работа",
+            "createSuccess": "Работа успешно создана!",
+            "createFailed": "Не удалось создать работу",
+            "updateSuccess": "Работа успешно обновлена!",
+            "updateFailed": "Не удалось обновить работу",
             "invalidGeneratedData": "Не удалось сгенерировать валидные данные работы",
             "aiGenerationStarted": "Создание работы начато! ИИ генерирует контент...",
             "invalidId": "Неверный ID работы",
-            "deleteSuccess": "Работа успешно удален",
-            "deleteFailed": "Не удалось удалить работа",
+            "deleteSuccess": "Работа успешно удалена",
+            "deleteFailed": "Не удалось удалить работу",
             "fetchFailed": "Не удалось загрузить работы",
             "organization": {
                 "requiredWhenOwnerProvided": "Организация должна быть включена, когда указан владелец"
@@ -11283,7 +11554,7 @@
                 "invalidUrl": "Пожалуйста, введите действительный URL",
                 "analyzeFailed": "Не удалось проанализировать репозиторий",
                 "started": "Импорт успешно запущен",
-                "failed": "Не удалось импортировать работа",
+                "failed": "Не удалось импортировать работу",
                 "fetchReposFailed": "Не удалось загрузить репозитории"
             },
             "app": {
@@ -11451,6 +11722,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Загружается # файл} few {Загружаются # файла} many {Загружаются # файлов} other {Загружаются # файла}}",
+                "failed": "{count, plural, one {# загрузка не удалась} few {# загрузки не удались} many {# загрузок не удалось} other {# загрузки не удалось}}",
+                "attached": "{count, plural, one {Прикреплён # файл} few {Прикреплено # файла} many {Прикреплено # файлов} other {Прикреплено # файла}}"
+            },
+            "uploadingPercent": "Загрузка: {progress} процентов",
+            "uploadFailed": "Не удалось загрузить",
+            "attachButton": "Добавить вложение",
+            "attachTitle": "Добавить изображения, файлы или папки",
+            "attachTitleWithRepo": "Добавить изображения, файлы, папки или репозиторий GitHub",
+            "attachMenuLabel": "Параметры вложений",
+            "attachMenu": {
+                "image": {
+                    "label": "Добавить фото",
+                    "hint": "Или вставьте снимок экрана"
+                },
+                "file": {
+                    "label": "Загрузить файлы",
+                    "hint": "PDF, документы, данные, код"
+                },
+                "folder": {
+                    "label": "Загрузить папку",
+                    "hint": "Всё её содержимое"
+                },
+                "github": {
+                    "label": "Импортировать репозиторий GitHub",
+                    "hint": "URL публичного репозитория"
+                }
+            },
+            "githubForm": {
+                "label": "URL репозитория GitHub",
+                "invalidUrl": "Введите URL, например https://github.com/owner/repo",
+                "cancel": "Отмена",
+                "add": "Добавить"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11601,21 +11909,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Адреса электронной почты",
+            "subtitle": "Входящие и исходящие адреса для агентов, которыми управляет арендатор.",
+            "addAddress": "Добавить адрес",
+            "empty": "Адресов электронной почты пока нет. Нажмите <strong>Добавить адрес</strong>, чтобы зарегистрировать ящик Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(отключён)",
+            "notConfirmed": "Не подтверждён: агенты пока не могут отправлять с него",
+            "directions": {
+                "inbound": "Входящий",
+                "outbound": "Исходящий",
+                "both": "Оба"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Адрес",
+                "direction": "Направление",
+                "provider": "Провайдер",
+                "verified": "Подтверждён"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Изменить",
+                "disable": "Отключить",
+                "remove": "Удалить",
+                "verify": "Отправить подтверждение повторно",
+                "enable": "Включить",
+                "sendConfirmation": "Отправить подтверждение"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} уже подтверждён",
+                "confirmationSent": "Письмо с подтверждением отправлено на {address}",
+                "removed": "{address} удалён"
+            },
+            "removeDialog": {
+                "title": "Удалить {address}?",
+                "description": "Назначенные агенты перестанут отправлять и получать через него. История сообщений удаляется вместе с ним. Чтобы сохранить историю, лучше отключите адрес.",
+                "cancel": "Отмена",
+                "confirm": "Удалить"
             }
         },
         "channels": {
@@ -11751,6 +12079,89 @@
             "apiKey": "Зарегистрируйтесь, чтобы создавать ключи API.",
             "schedule": "Зарегистрируйтесь, чтобы запускать это по расписанию.",
             "save": "Сохранить мой аккаунт"
+        },
+        "strip": {
+            "message": "Вы используете временный аккаунт. Зарегистрируйтесь, чтобы сохранить свои работы.",
+            "deletedInDays": "Удаление через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} {hours} ч",
+            "deletedInHours": "Удаление через {hours} ч",
+            "deletedSoon": "Удаление менее чем через час",
+            "action": "Сохранить мой аккаунт"
+        },
+        "save": {
+            "metaTitle": "Сохраните свой аккаунт",
+            "title": "Сохраните свой аккаунт",
+            "intro": "Добавьте email и пароль, чтобы сохранить этот аккаунт. Ничего не переносится: ваши работы, их репозитории и ваши настройки остаются там же, где и были.",
+            "deadlineDays": "Иначе этот аккаунт и его работы будут удалены через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} {hours} ч.",
+            "deadlineHours": "Иначе этот аккаунт и его работы будут удалены через {hours} ч.",
+            "deadlineSoon": "Иначе этот аккаунт и его работы будут удалены менее чем через час.",
+            "deadlineUnknown": "Иначе этот аккаунт и его работы будут удалены через несколько дней.",
+            "worksHeading": "Сохранятся вместе с аккаунтом",
+            "worksMore": "и ещё {count}",
+            "submit": "Сохранить мой аккаунт",
+            "submitting": "Сохранение…",
+            "otherAccount": "Если войти в другой аккаунт, эти работы туда не перенесутся.",
+            "usernameLabel": "Имя пользователя (необязательно)",
+            "usernamePlaceholder": "ivan-ivanov",
+            "usernameHint": "Оставьте поле пустым, чтобы получить имя на основе вашего email. Его можно изменить позже.",
+            "usernameSavedAs": "Будет сохранено как {username}",
+            "startAgain": "Начать заново",
+            "signIn": "Войти",
+            "orSaveWith": "Или сохраните с помощью",
+            "providerNeedsTerms": "Сначала примите Условия использования и Политику конфиденциальности выше",
+            "errors": {
+                "emailTaken": "С этим email уже есть аккаунт. Используйте другой email, чтобы сохранить эти работы в этом аккаунте.",
+                "notTemporary": "Этот аккаунт уже сохранён или его нельзя сохранить здесь.",
+                "tooManyAttempts": "Слишком много попыток. Подождите немного и повторите попытку.",
+                "rejected": "Не удалось сохранить аккаунт с этими данными. Проверьте их и повторите попытку.",
+                "generic": "Не удалось сохранить аккаунт. Повторите попытку.",
+                "usernameTooShort": "Используйте не менее {length} букв, цифр или дефисов либо оставьте имя пользователя пустым",
+                "usernameTaken": "Это имя пользователя занято. Выберите другое или оставьте поле пустым.",
+                "usernameTakenWithSuggestion": "Это имя пользователя занято. Попробуйте {suggestion} или оставьте поле пустым.",
+                "sessionEnded": "Ваш временный сеанс завершён. Если вы только что сохранили этот аккаунт, он сохранён: подтвердите email, если потребуется, а затем войдите. Иначе начните заново.",
+                "providerFailed": "Не удалось начать сохранение с этим аккаунтом. Повторите попытку.",
+                "oauth": {
+                    "identity_taken": "Этот аккаунт {provider} уже принадлежит другому аккаунту, поэтому ничего не изменено. Сохраните этот аккаунт с другим аккаунтом {provider} или с email и паролем.",
+                    "email_taken": "С email этого аккаунта {provider} уже есть аккаунт, поэтому ничего не изменено. Сохраните этот аккаунт другим способом.",
+                    "other_identity": "Этот аккаунт уже связан с другим аккаунтом {provider}, поэтому ничего не изменено. Сохраните его с тем аккаунтом {provider} или с email и паролем.",
+                    "not_temporary": "Этот аккаунт уже сохранён или его нельзя сохранить здесь.",
+                    "too_many_attempts": "Слишком много попыток. Подождите немного и повторите попытку.",
+                    "rejected": "{provider} не подтвердил вход. Повторите попытку.",
+                    "failed": "Не удалось сохранить аккаунт через {provider}. Повторите попытку."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Ваш аккаунт сохранён",
+            "body": "Подтвердите email, если потребуется, а затем войдите с помощью email и пароля. Ваши работы ждут вас.",
+            "bodyWithProvider": "Войдите через {provider}. Ваши работы ждут вас."
+        },
+        "saved": {
+            "title": "Аккаунт сохранён",
+            "description": "Ваши работы остаются с вами. Теперь входите с помощью email и пароля.",
+            "descriptionWithProvider": "Ваши работы остаются с вами. Теперь входите через {provider}."
+        },
+        "reminder": {
+            "ready": "Ваша работа готова",
+            "kept": "Эта работа находится во временном аккаунте",
+            "description": "Сохраните аккаунт, чтобы не потерять её. Временные аккаунты удаляются через несколько дней.",
+            "action": "Сохранить мой аккаунт"
+        },
+        "login": {
+            "title": "Вы вошли во временный аккаунт",
+            "body": "Если войти в другой аккаунт, работы этого аккаунта останутся здесь и будут удалены вместе с ним. Сначала сохраните этот аккаунт, чтобы не потерять их.",
+            "action": "Сначала сохранить этот аккаунт"
+        },
+        "signOut": {
+            "title": "Выйти из временного аккаунта?",
+            "body": "После выхода вернуться во временный аккаунт нельзя, а его работы будут удалены вместе с ним. Сначала сохраните аккаунт, чтобы не потерять их.",
+            "save": "Сохранить мой аккаунт",
+            "confirm": "Всё равно выйти",
+            "cancel": "Отмена"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Этот Work принадлежит организации, в которую вы не входите, поэтому его нельзя перенести в ваш аккаунт. Попросите пригласившего вас человека добавить вас в Work как менеджера."
         }
     }
 }

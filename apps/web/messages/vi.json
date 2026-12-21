@@ -146,7 +146,7 @@
             "success": {
                 "title": "Reset instructions sent — if the account exists",
                 "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
-                "checkSpam": "Nếu bạn không thấy email, hãy kiểm tra công việc spam."
+                "checkSpam": "Nếu bạn không thấy email, hãy kiểm tra thư mục spam."
             },
             "errors": {
                 "failed": "Không thể gửi email đặt lại. Vui lòng thử lại."
@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Tạo tác nhân mới giới hạn trong Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Hãy chờ tệp đính kèm tải lên xong trước khi bắt đầu trò chuyện.",
+                "uploadFailed": "Hãy xóa các tệp đính kèm tải lên thất bại trước khi bắt đầu trò chuyện.",
+                "startInChat": "Bắt đầu trong trò chuyện",
+                "examples": {
+                    "aiCodingAssistants": "vd. “Tuyển chọn những trợ lý lập trình AI tốt nhất và cập nhật danh sách hằng tuần”",
+                    "climateTech": "vd. “Duy trì danh bạ các công ty công nghệ khí hậu cho phép làm việc từ xa”",
+                    "mcpServers": "vd. “Theo dõi các máy chủ MCP mới ra mắt mỗi tuần và gắn thẻ những cái nổi bật”",
+                    "observability": "vd. “Mỗi tháng đăng một bản so sánh mới về các công cụ quan sát hệ thống mã nguồn mở dành cho nhà đầu tư”",
+                    "eslintRules": "vd. “Giữ một danh sách awesome về các quy tắc ESLint cho TypeScript luôn khớp với các bản phát hành mới nhất”",
+                    "tailwindLibraries": "vd. “Dựng một danh bạ chuyên biệt về thư viện component Tailwind và cập nhật siêu dữ liệu”"
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "Không có quản lý",
                     "save": "Lưu",
                     "saving": "Đang lưu…"
+                },
+                "idleBehavior": {
+                    "propose": "Đề xuất công việc",
+                    "noop": "Không làm gì",
+                    "observe": "Chỉ quan sát"
                 }
             },
             "guardrails": {
@@ -1248,7 +1265,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "vd. “Trợ lý nghiên cứu thu thập các bài báo về an toàn AI và tóm tắt chúng hằng tuần”",
+                    "contentEditor": "vd. “Biên tập viên viết lại mô tả trong danh bạ của chúng tôi với một giọng văn thống nhất”",
+                    "releaseNotes": "vd. “Người soạn ghi chú phát hành theo dõi một kho mã và đề xuất bản nháp”",
+                    "prTriage": "vd. “Agent phân loại PR gắn nhãn các PR mới từ cộng đồng và gợi ý người review”"
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2267,6 +2290,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Tổng quan",
+                "tasks": "Nhiệm vụ",
+                "agents": "Tác nhân"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2463,6 +2491,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Hãy chờ tệp đính kèm tải lên xong trước khi bắt đầu trò chuyện.",
+                "uploadFailed": "Hãy xóa các tệp đính kèm tải lên thất bại trước khi bắt đầu trò chuyện.",
+                "startInChat": "Bắt đầu trong trò chuyện",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2470,15 +2501,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Cần xử lý",
+                "all": "Tất cả",
+                "pending": "Đang chờ",
+                "queued": "Trong hàng đợi",
+                "building": "Đang dựng",
+                "failed": "Thất bại",
+                "accepted": "Đã chấp nhận",
+                "dismissed": "Đã loại bỏ",
+                "done": "Hoàn tất",
+                "doneTooltip": "Các ý tưởng đã trở thành Works. Nhấp vào thẻ để mở Work của nó."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2492,7 +2524,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Ý tưởng này không còn khả dụng."
+                "ideaGone": "Ý tưởng này không còn khả dụng.",
+                "ideaDismissError": "Không thể bỏ qua ý tưởng."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2794,7 +2827,204 @@
                     "logout": "Đăng xuất",
                     "delegatedAccess": "Quyền truy cập được ủy quyền",
                     "identityProviderConfigChanged": "Đã cấu hình nhà cung cấp danh tính",
-                    "appChange": "App change"
+                    "appChange": "Thay đổi Ứng dụng",
+                    "agentCreated": "Tác nhân Đã Tạo",
+                    "agentArchived": "Tác nhân Đã Lưu trữ",
+                    "agentDeleted": "Tác nhân Đã Xóa",
+                    "taskBlockerRemoved": "Đã Gỡ Chặn Nhiệm vụ",
+                    "taskRecurrenceFired": "Đã Tạo Lần Lặp Tiếp theo",
+                    "itemAdded": "Mục Đã Thêm",
+                    "itemUpdated": "Mục Đã Cập nhật",
+                    "itemRemoved": "Mục Đã Gỡ",
+                    "pluginInstalled": "Plugin Đã Cài đặt",
+                    "pluginInstallFailed": "Cài đặt Plugin Thất bại",
+                    "pluginUninstalled": "Plugin Đã Gỡ cài đặt",
+                    "templateAdded": "Mẫu Đã Thêm",
+                    "templateUpdated": "Mẫu Đã Cập nhật",
+                    "templateArchived": "Mẫu Đã Lưu trữ",
+                    "templateForked": "Mẫu Đã Fork",
+                    "templateDefaultSet": "Mẫu Mặc định Đã Đặt",
+                    "scheduleUpdated": "Lịch Đã Cập nhật",
+                    "scheduleDeleted": "Lịch Đã Xóa",
+                    "schedulePaused": "Lịch Đã Tạm dừng",
+                    "scheduleResumed": "Lịch Đã Tiếp tục",
+                    "export": "Xuất",
+                    "settingsUpdated": "Cài đặt Đã Cập nhật",
+                    "websiteSettingsUpdated": "Cài đặt Trang web Đã Cập nhật",
+                    "promptsUpdated": "Lời nhắc Đã Cập nhật",
+                    "worksConfigSync": "Cấu hình Công việc Đã Đồng bộ",
+                    "providerConnected": "Nhà cung cấp Đã Kết nối",
+                    "relayTokenIssued": "Token Chuyển tiếp Đã Cấp",
+                    "chatConversation": "Cuộc trò chuyện",
+                    "communityPrMerged": "Pull Request Cộng đồng Đã Hợp nhất",
+                    "websiteUserRegistered": "Người dùng Trang web Đã Đăng ký",
+                    "websiteItemSubmitted": "Mục Trang web Đã Gửi",
+                    "websiteReportFiled": "Báo cáo Trang web Đã Gửi",
+                    "websiteReportResolved": "Báo cáo Trang web Đã Xử lý",
+                    "dataSyncSuccess": "Đồng bộ Dữ liệu Thành công",
+                    "dataSyncSkipped": "Đồng bộ Dữ liệu Đã Bỏ qua",
+                    "dataSyncFailed": "Đồng bộ Dữ liệu Thất bại",
+                    "kbUploadCreated": "Tệp Đã Tải lên",
+                    "kbUploadDeduped": "Tệp Trùng lặp Đã Bỏ qua",
+                    "kbUploadExtracted": "Văn bản Tệp Tải lên Đã Trích xuất",
+                    "kbUploadExtractionFailed": "Trích xuất Văn bản Tệp Tải lên Thất bại",
+                    "kbUploadExtractionSkipped": "Trích xuất Văn bản Tệp Tải lên Đã Bỏ qua",
+                    "kbUploadTombstoned": "Tệp Tải lên Đã Đánh dấu Thiếu",
+                    "kbUploadRevived": "Tệp Tải lên Đã Khôi phục",
+                    "kbUploadTranscribed": "Tệp Tải lên Đã Chép lời",
+                    "kbUploadTranscriptionFailed": "Chép lời Tệp Tải lên Thất bại",
+                    "kbDocumentCreated": "Tài liệu Đã Tạo",
+                    "kbDocumentUpdated": "Tài liệu Đã Cập nhật",
+                    "kbDocumentDeleted": "Tài liệu Đã Xóa",
+                    "kbDocumentLocked": "Tài liệu Đã Khóa",
+                    "kbDocumentUnlocked": "Tài liệu Đã Mở khóa",
+                    "kbDocumentRestored": "Tài liệu Đã Khôi phục",
+                    "kbDocumentLockViolation": "Đã Chặn Sửa Tài liệu Bị khóa",
+                    "kbDocumentArchived": "Tài liệu Đã Lưu trữ",
+                    "kbDocumentUnarchived": "Tài liệu Đã Bỏ lưu trữ",
+                    "kbDocumentFiled": "Tài liệu Đã Phân loại",
+                    "kbDocumentExported": "Tài liệu Đã Xuất",
+                    "kbReconcileCompleted": "Cơ sở Tri thức Đã Đối chiếu",
+                    "kbContextTruncated": "Ngữ cảnh Tri thức Đã Rút gọn",
+                    "kbWikilinkRewritten": "Liên kết Tài liệu Đã Cập nhật",
+                    "kbReembedStarted": "Làm mới Chỉ mục Tìm kiếm Đã Bắt đầu",
+                    "kbReembedCompleted": "Chỉ mục Tìm kiếm Đã Làm mới",
+                    "kbReembedFailed": "Làm mới Chỉ mục Tìm kiếm Thất bại",
+                    "memoryFolderCreated": "Thư mục Memory Đã Tạo",
+                    "memoryFolderDeleted": "Thư mục Memory Đã Xóa",
+                    "memoryFolderSynced": "Thư mục Memory Đã Đồng bộ",
+                    "memoryFolderRenamed": "Thư mục Memory Đã Đổi tên",
+                    "missionCreated": "Sứ mệnh Đã Tạo",
+                    "missionPaused": "Sứ mệnh Đã Tạm dừng",
+                    "missionResumed": "Sứ mệnh Đã Tiếp tục",
+                    "missionCompleted": "Sứ mệnh Đã Hoàn thành",
+                    "missionFailed": "Sứ mệnh Thất bại",
+                    "missionDeleted": "Sứ mệnh Đã Xóa",
+                    "missionTick": "Lượt Sứ mệnh",
+                    "missionTickCapped": "Lượt Sứ mệnh Dừng ở Giới hạn",
+                    "missionNothingToFile": "Sứ mệnh Không có Gì để Ghi",
+                    "goalLoopStarted": "Mục tiêu Đã Bắt đầu",
+                    "goalLoopPaused": "Mục tiêu Đã Tạm dừng",
+                    "goalLoopResumed": "Mục tiêu Đã Tiếp tục",
+                    "goalLoopCancelled": "Mục tiêu Đã Hủy",
+                    "goalLoopCompleted": "Mục tiêu Đã Đạt",
+                    "goalIterationDispatched": "Lần lặp Mục tiêu Đã Bắt đầu",
+                    "goalIterationNudged": "Lần lặp Mục tiêu Đã Nhắc",
+                    "goalLimitTripped": "Mục tiêu Dừng ở Giới hạn",
+                    "goalDodUpdated": "Định nghĩa Hoàn thành Đã Cập nhật",
+                    "goalArchived": "Mục tiêu Đã Lưu trữ",
+                    "goalUnarchived": "Mục tiêu Đã Bỏ lưu trữ",
+                    "ideaGenerated": "Ý tưởng Đã Tạo",
+                    "ideaDismissed": "Ý tưởng Đã Loại bỏ",
+                    "ideaQueued": "Ý tưởng Đã Xếp hàng",
+                    "ideaAccepted": "Ý tưởng Đã Chấp nhận",
+                    "ideaFailed": "Dựng Ý tưởng Thất bại",
+                    "ideaRebuildStarted": "Dựng lại Ý tưởng Đã Bắt đầu",
+                    "ideaDeleted": "Ý tưởng Đã Xóa",
+                    "agentPaused": "Tác nhân Đã Tạm dừng",
+                    "agentResumed": "Tác nhân Đã Tiếp tục",
+                    "agentUnarchived": "Tác nhân Đã Bỏ lưu trữ",
+                    "agentHeartbeatStarted": "Lượt chạy Nhịp đập Đã Bắt đầu",
+                    "agentHeartbeatCompleted": "Lượt chạy Nhịp đập Đã Hoàn tất",
+                    "agentHeartbeatFailed": "Lượt chạy Nhịp đập Thất bại",
+                    "agentRunStarted": "Lượt chạy Tác nhân Đã Bắt đầu",
+                    "agentRunCompleted": "Lượt chạy Tác nhân Đã Hoàn tất",
+                    "agentRunFailed": "Lượt chạy Tác nhân Thất bại",
+                    "agentRunCancelled": "Lượt chạy Tác nhân Đã Hủy",
+                    "agentRunTriggered": "Lượt chạy Tác nhân Đã Yêu cầu",
+                    "agentTaskAssigned": "Nhiệm vụ Đã Giao cho Tác nhân",
+                    "agentFileEdited": "Tác nhân Đã Sửa Tệp",
+                    "agentFileReverted": "Chỉnh sửa Tệp của Tác nhân Đã Hoàn tác",
+                    "agentFileEditFailed": "Sửa Tệp của Tác nhân Thất bại",
+                    "agentBudgetExceeded": "Tác nhân Đã Chạm Ngân sách",
+                    "agentExported": "Tác nhân Đã Xuất",
+                    "agentImported": "Tác nhân Đã Nhập",
+                    "agentBlockedOnCredential": "Tác nhân Đang Chờ Thông tin Xác thực",
+                    "agentRunHeld": "Lượt chạy Tác nhân Đã Tạm giữ",
+                    "agentRunsReleased": "Lượt chạy Tác nhân Đã Giải phóng",
+                    "agentCollaboratorEnabled": "Cộng tác viên Đã Bật",
+                    "agentCollaboratorDisabled": "Cộng tác viên Đã Tắt",
+                    "agentCollaboratorRemoved": "Cộng tác viên Đã Xóa",
+                    "agentComputerControlled": "Tác nhân Đã Dùng Máy tính",
+                    "environmentCreated": "Môi trường Đã Tạo",
+                    "environmentUpdated": "Môi trường Đã Cập nhật",
+                    "environmentPublished": "Môi trường Đã Xuất bản",
+                    "environmentDeleted": "Môi trường Đã Xóa",
+                    "skillInstalled": "Kỹ năng Đã Cài đặt",
+                    "skillAttachedToAgent": "Kỹ năng Đã Giao cho Tác nhân",
+                    "skillInvoked": "Kỹ năng Đã Dùng",
+                    "skillFileEdited": "Tệp Kỹ năng Đã Sửa",
+                    "skillEnabled": "Kỹ năng Đã Bật",
+                    "skillDisabled": "Kỹ năng Đã Tắt",
+                    "repoConnectionCreated": "Kho lưu trữ Đã Kết nối",
+                    "repoConnectionUpdated": "Kết nối Kho lưu trữ Đã Cập nhật",
+                    "repoConnectionDeleted": "Kho lưu trữ Đã Ngắt kết nối",
+                    "repoConnectionImported": "Kết nối Kho lưu trữ Đã Nhập",
+                    "repoAttachedToAgent": "Kho lưu trữ Đã Giao cho Tác nhân",
+                    "repoDetachedFromAgent": "Kho lưu trữ Đã Gỡ khỏi Tác nhân",
+                    "taskCreated": "Nhiệm vụ Đã Tạo",
+                    "taskUpdated": "Nhiệm vụ Đã Cập nhật",
+                    "taskDeleted": "Nhiệm vụ Đã Xóa",
+                    "taskAssigned": "Nhiệm vụ Đã Giao",
+                    "taskAssigneeAdded": "Người Phụ trách Nhiệm vụ Đã Thêm",
+                    "taskAssigneeRemoved": "Người Phụ trách Nhiệm vụ Đã Gỡ",
+                    "taskBlockerAdded": "Đã Thêm Chặn Nhiệm vụ",
+                    "taskTransitioned": "Nhiệm vụ Đã Di chuyển",
+                    "taskCommented": "Đã Bình luận về Nhiệm vụ",
+                    "taskCompleted": "Nhiệm vụ Đã Hoàn thành",
+                    "taskMerged": "Nhiệm vụ Đã Hợp nhất",
+                    "taskMergeRefused": "Hợp nhất Nhiệm vụ Bị Từ chối",
+                    "externalEventIngested": "Sự kiện Bên ngoài Đã Nhận",
+                    "gitPushed": "Đẩy lên Git",
+                    "gitCommitted": "Commit Git",
+                    "gitMerged": "Pull Request Đã Hợp nhất",
+                    "mcpConnectionCreated": "Kết nối MCP Đã Tạo",
+                    "mcpConnectionUpdated": "Kết nối MCP Đã Cập nhật",
+                    "mcpConnectionDeleted": "Kết nối MCP Đã Xóa",
+                    "mcpConnectionTested": "Kết nối MCP Đã Kiểm tra",
+                    "mcpBindingUpdated": "Công cụ MCP Đã Cập nhật",
+                    "inboxItemCreated": "Đã Yêu cầu Quyết định",
+                    "inboxItemAnswered": "Đã Trả lời Quyết định",
+                    "memoryFactCreated": "Dữ kiện Memory Đã Thêm",
+                    "memoryFactUpdated": "Dữ kiện Memory Đã Cập nhật",
+                    "memoryFactForgotten": "Dữ kiện Memory Đã Quên",
+                    "memoryFactRestored": "Dữ kiện Memory Đã Khôi phục",
+                    "memoryFactAccepted": "Dữ kiện Memory Đã Chấp nhận",
+                    "memoryFactDiscarded": "Dữ kiện Memory Đã Loại bỏ",
+                    "memoryFactsCleared": "Các Dữ kiện Memory Đã Xóa",
+                    "contextFileUpdated": "Tệp Ngữ cảnh Đã Cập nhật",
+                    "contextFileRestored": "Tệp Ngữ cảnh Đã Khôi phục",
+                    "contextFileModeChanged": "Chế độ Tệp Ngữ cảnh Đã Thay đổi",
+                    "contextBudgetExceeded": "Ngân sách Ngữ cảnh Đã Chạm Giới hạn",
+                    "modelAccountAdded": "Tài khoản Mô hình Đã Thêm",
+                    "modelAccountUpdated": "Tài khoản Mô hình Đã Cập nhật",
+                    "modelAccountReordered": "Tài khoản Mô hình Đã Sắp xếp lại",
+                    "modelAccountPaused": "Tài khoản Mô hình Đã Tạm dừng",
+                    "modelAccountResumed": "Tài khoản Mô hình Đã Tiếp tục",
+                    "modelAccountReconnected": "Tài khoản Mô hình Đã Kết nối lại",
+                    "modelAccountRemoved": "Tài khoản Mô hình Đã Gỡ",
+                    "modelPolicyUpdated": "Chính sách Mô hình Đã Cập nhật",
+                    "sharedViewEnabled": "Chế độ xem Chia sẻ Đã Bật",
+                    "sharedViewDisabled": "Chế độ xem Chia sẻ Đã Tắt",
+                    "sharedViewRegenerated": "Liên kết Chế độ xem Chia sẻ Đã Tạo lại",
+                    "sharedViewSectionsChanged": "Phần Chế độ xem Chia sẻ Đã Thay đổi",
+                    "sharedViewIndexingChanged": "Lập chỉ mục Chế độ xem Chia sẻ Đã Thay đổi",
+                    "workspaceBackupCreated": "Bản sao lưu Không gian làm việc Đã Tạo",
+                    "workspaceBackupDownloaded": "Bản sao lưu Không gian làm việc Đã Tải xuống",
+                    "workspaceBackupDeleted": "Bản sao lưu Không gian làm việc Đã Xóa",
+                    "appSpec": "Đặc tả Ứng dụng",
+                    "appBuild": "Bản dựng Ứng dụng",
+                    "appDeploy": "Triển khai Ứng dụng",
+                    "appJob": "Tác vụ Ứng dụng",
+                    "appSmoke": "Kiểm tra Khói Ứng dụng",
+                    "appHealth": "Tình trạng Ứng dụng",
+                    "appEnv": "Môi trường Ứng dụng",
+                    "appDependency": "Phụ thuộc Ứng dụng",
+                    "appUpstreamPr": "Pull Request Kho nguồn",
+                    "integrationWrite": "Ghi Tích hợp",
+                    "integrationKeyCreated": "Khóa Tích hợp Đã Tạo",
+                    "integrationKeyRotated": "Khóa Tích hợp Đã Xoay",
+                    "integrationKeyRevoked": "Khóa Tích hợp Đã Thu hồi"
                 },
                 "statuses": {
                     "allStatuses": "Tất cả Trạng thái",
@@ -2866,7 +3096,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> đã được lưu trữ",
+                "agentDeleted": "<b>{actor}</b> đã bị xóa",
                 "missionNothingToFile": "<b>{actor}</b> hôm nay không tìm thấy gì mới để ghi vào App Works hoặc Repository Works của một Nhiệm vụ",
+                "taskBlockerAdded": "<b>{actor}</b> đã thêm chặn cho một nhiệm vụ",
+                "taskBlockerRemoved": "<b>{actor}</b> đã gỡ chặn khỏi một nhiệm vụ",
                 "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp App spec phiên bản {version}} other {một tệp App spec mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
             }
         },
@@ -4974,7 +5208,7 @@
                     "generator": "Tạo Work một lần hoặc theo lịch",
                     "deploy": "Triển khai Work",
                     "tasks": "Nhiệm vụ cho Work này",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Các pull request đang mở trong các kho của Work này, kèm đánh giá của tác nhân",
                     "builds": "Các container image được dựng từ kho mã của bạn"
                 },
                 "tasks": "Nhiệm vụ",
@@ -4982,7 +5216,7 @@
                 "pages": "Trang",
                 "articles": "Bài viết",
                 "products": "Sản phẩm",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull request",
                 "builds": "Bản dựng"
             },
             "members": {
@@ -5014,16 +5248,41 @@
                     "success": "Đã mời thành viên thành công.",
                     "modes": {
                         "direct": {
+                            "label": "Mời trực tiếp",
                             "description": "Thêm người dùng hiện có thành thành viên ngay lập tức qua email của họ. Họ sẽ ngay lập tức nhận vai trò được gán."
                         },
                         "link": {
-                            "description": "Tạo liên kết dùng một lần để chia sẻ. Người nhận sẽ đổi lấy để tham gia — hoặc yêu cầu quyền sở hữu nếu bạn tạo liên kết yêu cầu quyền sở hữu."
+                            "label": "Liên kết nhận quyền",
+                            "description": "Tạo liên kết dùng một lần để chia sẻ. Người nhận sẽ đổi lấy để tham gia — hoặc yêu cầu quyền sở hữu nếu bạn tạo liên kết yêu cầu quyền sở hữu.",
+                            "submit": "Tạo liên kết",
+                            "createdTitle": "Đã tạo lời mời",
+                            "createdDescription": "Liên kết dùng một lần chỉ hiển thị một lần. Hãy chia sẻ với người nhận.",
+                            "copy": "Sao chép URL",
+                            "copied": "Đã sao chép!",
+                            "done": "Xong"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Chủ sở hữu (nhận quyền)",
+                        "description": "Chuyển quyền sở hữu công việc khi chấp nhận.",
+                        "usernameLabel": "Tên người dùng tại nhà cung cấp (ví dụ: tên đăng nhập GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Địa chỉ email (không bắt buộc)",
+                        "emailPlaceholder": "để trống để tự gửi"
                     },
                     "errors": {
                         "emailRequired": "Địa chỉ email là bắt buộc.",
+                        "providerUsernameRequired": "Lời mời nhận quyền sở hữu cần tên người dùng tại nhà cung cấp.",
                         "failed": "Không thể mời thành viên. Vui lòng thử lại."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Lời mời đang chờ",
+                    "description": "Liên kết dùng một lần đang chờ được chấp nhận.",
+                    "linkOnly": "(chỉ liên kết)",
+                    "expires": "Hết hạn {date}",
+                    "revoke": "Thu hồi",
+                    "revoking": "Đang thu hồi…"
                 },
                 "confirmRemove": {
                     "title": "Xóa thành viên",
@@ -5811,6 +6070,7 @@
                 "unconfiguredProviders": "{providers} chưa được cấu hình. Truy cập Cài đặt → Plugins để thiết lập trước khi tạo.",
                 "operationStartedSuccessfully": "Hoạt động đã bắt đầu thành công",
                 "failedToStartOperation": "Không thể bắt đầu hoạt động",
+                "templateSwitched": "Đã thay đổi mẫu. Hãy bắt đầu tạo lại để tiếp tục với mẫu mới.",
                 "loadingFormSchema": "Đang tải cấu hình biểu mẫu...",
                 "failedToLoadFormSchema": "Không thể tải cấu hình biểu mẫu",
                 "selectOption": "Chọn một tùy chọn",
@@ -5952,10 +6212,18 @@
                     "categoriesTagsProcessing": "Xử lý danh mục và thẻ",
                     "sourcesValidation": "Xác thực nguồn",
                     "badgesProcessing": "Xử lý huy hiệu chất lượng",
+                    "imageCapture": "Chụp hình ảnh",
                     "markdownGeneration": "Tạo nội dung markdown",
+                    "prepareContext": "Chuẩn bị ngữ cảnh",
+                    "generateItems": "Tạo mục",
+                    "collectResults": "Thu thập kết quả",
+                    "captureScreenshots": "Chụp ảnh màn hình",
+                    "cleanup": "Dọn dẹp",
+                    "syncing": "Đồng bộ với kho nguồn",
                     "processing": "Đang xử lý..."
                 },
                 "progress": "Tiến độ",
+                "itemsGenerated": "{count, plural, other {Đã tạo # mục}}",
                 "closeNote": "Có thể mất vài phút. Bạn có thể đóng trang này và quay lại sau.",
                 "showLogs": "Hiển thị nhật ký bước",
                 "hideLogs": "Ẩn nhật ký bước",
@@ -6795,6 +7063,7 @@
                 "noTokenAlert": {
                     "title": "Cần Token {provider}",
                     "description": "Để triển khai công việc của bạn, bạn cần cấu hình token API {provider} trong Cài đặt Plugin.",
+                    "unknownProvider": "Nhà cung cấp triển khai",
                     "configureButton": "Cấu hình trong Cài đặt Plugin",
                     "getTokenButton": "Lấy Token API",
                     "howTo": {
@@ -6815,6 +7084,7 @@
                         "title": "Triển khai Công việc",
                         "description": "Triển khai kho lưu trữ Công việc của bạn.",
                         "deployButton": "Triển khai đến {provider}",
+                        "unknownProvider": "Nhà cung cấp",
                         "deployingButton": "Đang triển khai...",
                         "deployingStateButton": "Đang triển khai ({state})...",
                         "successMessage": "Trang web của bạn đã được triển khai thành công!",
@@ -8833,7 +9103,7 @@
                     "title": "Định Dạng Kho Hỗ Trợ",
                     "dataRepo": {
                         "title": "Kho Dữ Liệu",
-                        "description": "Các kho có .works/works.yml và cấu trúc công việc data/"
+                        "description": "Các kho có .works/works.yml và cấu trúc thư mục data/"
                     },
                     "awesomeReadme": {
                         "title": "Danh Sách Awesome",
@@ -10338,7 +10608,8 @@
                 "inheritedDescription": "Công việc này sẽ tuân theo mẫu mặc định hiện tại của bạn cho đến khi bạn ghim một mẫu cụ thể.",
                 "pinnedTitle": "Mẫu đã ghim",
                 "pinnedDescription": "Công việc này sẽ tiếp tục sử dụng mẫu này ngay cả khi mặc định của bạn thay đổi sau này."
-            }
+            },
+            "noBlueprintsForKind": "Chưa có blueprint nào cho loại Công việc này."
         },
         "workPlugins": {
             "title": "Plugin công việc",
@@ -11451,6 +11722,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {Đang tải lên # tệp}}",
+                "failed": "{count, plural, other {# lượt tải lên thất bại}}",
+                "attached": "{count, plural, other {Đã đính kèm # tệp}}"
+            },
+            "uploadingPercent": "Đang tải lên: {progress} phần trăm",
+            "uploadFailed": "Tải lên thất bại",
+            "attachButton": "Thêm tệp đính kèm",
+            "attachTitle": "Thêm hình ảnh, tệp hoặc thư mục",
+            "attachTitleWithRepo": "Thêm hình ảnh, tệp, thư mục hoặc một kho GitHub",
+            "attachMenuLabel": "Tùy chọn đính kèm",
+            "attachMenu": {
+                "image": {
+                    "label": "Thêm ảnh",
+                    "hint": "Hoặc dán ảnh chụp màn hình"
+                },
+                "file": {
+                    "label": "Tải tệp lên",
+                    "hint": "PDF, tài liệu, dữ liệu, mã"
+                },
+                "folder": {
+                    "label": "Tải thư mục lên",
+                    "hint": "Mọi thứ bên trong"
+                },
+                "github": {
+                    "label": "Nhập kho GitHub",
+                    "hint": "URL của kho công khai"
+                }
+            },
+            "githubForm": {
+                "label": "URL kho GitHub",
+                "invalidUrl": "Nhập URL dạng https://github.com/owner/repo",
+                "cancel": "Hủy",
+                "add": "Thêm"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11601,21 +11909,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Địa chỉ email",
+            "subtitle": "Các địa chỉ gửi đến và gửi đi do tenant quản lý cho tác nhân.",
+            "addAddress": "Thêm địa chỉ",
+            "empty": "Chưa có địa chỉ email nào. Nhấp <strong>Thêm địa chỉ</strong> để đăng ký hộp thư Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(đã tắt)",
+            "notConfirmed": "Chưa xác nhận: tác nhân chưa thể gửi từ địa chỉ này",
+            "directions": {
+                "inbound": "Đến",
+                "outbound": "Đi",
+                "both": "Cả hai"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Địa chỉ",
+                "direction": "Chiều",
+                "provider": "Nhà cung cấp",
+                "verified": "Đã xác minh"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Sửa",
+                "disable": "Tắt",
+                "remove": "Xóa",
+                "verify": "Gửi lại xác minh",
+                "enable": "Bật",
+                "sendConfirmation": "Gửi xác nhận"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} đã được xác nhận",
+                "confirmationSent": "Đã gửi email xác nhận đến {address}",
+                "removed": "Đã xóa {address}"
+            },
+            "removeDialog": {
+                "title": "Xóa {address}?",
+                "description": "Các tác nhân được gán sẽ ngừng gửi và nhận qua địa chỉ này. Lịch sử tin nhắn cũng bị xóa theo. Để giữ lịch sử, hãy tắt địa chỉ thay vì xóa.",
+                "cancel": "Hủy",
+                "confirm": "Xóa"
             }
         },
         "channels": {
@@ -11751,6 +12079,89 @@
             "apiKey": "Đăng ký để tạo khóa API.",
             "schedule": "Đăng ký để chạy tác vụ này theo lịch.",
             "save": "Lưu tài khoản của tôi"
+        },
+        "strip": {
+            "message": "Bạn đang dùng tài khoản tạm thời. Hãy đăng ký để giữ lại các công việc của bạn.",
+            "deletedInDays": "Bị xóa sau {days, plural, other {# ngày}} {hours} giờ",
+            "deletedInHours": "Bị xóa sau {hours} giờ",
+            "deletedSoon": "Bị xóa sau chưa đầy một giờ",
+            "action": "Lưu tài khoản của tôi"
+        },
+        "save": {
+            "metaTitle": "Lưu tài khoản của bạn",
+            "title": "Lưu tài khoản của bạn",
+            "intro": "Thêm email và mật khẩu để giữ lại tài khoản này. Không có gì bị di chuyển: các công việc của bạn, kho lưu trữ của chúng và phần cài đặt của bạn vẫn ở nguyên chỗ cũ.",
+            "deadlineDays": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau {days, plural, other {# ngày}} {hours} giờ.",
+            "deadlineHours": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau {hours} giờ.",
+            "deadlineSoon": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau chưa đầy một giờ.",
+            "deadlineUnknown": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau vài ngày.",
+            "worksHeading": "Được giữ cùng tài khoản của bạn",
+            "worksMore": "và {count} công việc khác",
+            "submit": "Lưu tài khoản của tôi",
+            "submitting": "Đang lưu…",
+            "otherAccount": "Đăng nhập vào tài khoản khác sẽ không chuyển các công việc này sang tài khoản đó.",
+            "usernameLabel": "Tên người dùng (không bắt buộc)",
+            "usernamePlaceholder": "nguyen-van-a",
+            "usernameHint": "Để trống để nhận một tên dựa trên email của bạn. Bạn có thể đổi tên sau.",
+            "usernameSavedAs": "Sẽ được lưu là {username}",
+            "startAgain": "Bắt đầu lại",
+            "signIn": "Đăng nhập",
+            "orSaveWith": "Hoặc lưu bằng",
+            "providerNeedsTerms": "Trước tiên, hãy chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật ở trên",
+            "errors": {
+                "emailTaken": "Email này đã có tài khoản. Hãy dùng email khác để giữ các công việc này trong tài khoản này.",
+                "notTemporary": "Tài khoản này đã được lưu, hoặc không thể lưu tại đây.",
+                "tooManyAttempts": "Quá nhiều lần thử. Hãy đợi một lúc rồi thử lại.",
+                "rejected": "Không thể lưu tài khoản với các thông tin này. Hãy kiểm tra lại rồi thử lại.",
+                "generic": "Không thể lưu tài khoản. Hãy thử lại.",
+                "usernameTooShort": "Dùng ít nhất {length} chữ cái, chữ số hoặc dấu gạch ngang, hoặc để trống tên người dùng",
+                "usernameTaken": "Tên người dùng này đã được sử dụng. Hãy chọn tên khác hoặc để trống.",
+                "usernameTakenWithSuggestion": "Tên người dùng này đã được sử dụng. Hãy thử {suggestion} hoặc để trống.",
+                "sessionEnded": "Phiên tạm thời của bạn đã kết thúc. Nếu bạn vừa lưu tài khoản này thì tài khoản đã được lưu: hãy xác nhận email nếu được yêu cầu, rồi đăng nhập. Nếu không, hãy bắt đầu lại.",
+                "providerFailed": "Không thể bắt đầu lưu bằng tài khoản này. Hãy thử lại.",
+                "oauth": {
+                    "identity_taken": "Tài khoản {provider} này đã thuộc về một tài khoản khác, nên không có gì thay đổi. Hãy lưu tài khoản này bằng một tài khoản {provider} khác hoặc bằng email và mật khẩu.",
+                    "email_taken": "Email của tài khoản {provider} này đã có tài khoản, nên không có gì thay đổi. Hãy lưu tài khoản này theo cách khác.",
+                    "other_identity": "Tài khoản này đã được liên kết với một tài khoản {provider} khác, nên không có gì thay đổi. Hãy lưu bằng tài khoản {provider} đó, hoặc bằng email và mật khẩu.",
+                    "not_temporary": "Tài khoản này đã được lưu, hoặc không thể lưu tại đây.",
+                    "too_many_attempts": "Quá nhiều lần thử. Hãy đợi một lúc rồi thử lại.",
+                    "rejected": "{provider} không xác nhận lượt đăng nhập. Hãy thử lại.",
+                    "failed": "Không thể lưu tài khoản bằng {provider}. Hãy thử lại."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Tài khoản của bạn đã được lưu",
+            "body": "Hãy xác nhận email nếu được yêu cầu, rồi đăng nhập bằng email và mật khẩu của bạn. Các công việc của bạn đang chờ.",
+            "bodyWithProvider": "Đăng nhập bằng {provider}. Các công việc của bạn đang chờ."
+        },
+        "saved": {
+            "title": "Đã lưu tài khoản",
+            "description": "Các công việc vẫn ở lại với bạn. Từ giờ, hãy đăng nhập bằng email và mật khẩu của bạn.",
+            "descriptionWithProvider": "Các công việc vẫn ở lại với bạn. Từ giờ, hãy đăng nhập bằng {provider}."
+        },
+        "reminder": {
+            "ready": "Công việc của bạn đã sẵn sàng",
+            "kept": "Công việc này nằm trong một tài khoản tạm thời",
+            "description": "Hãy lưu tài khoản để giữ lại công việc này. Tài khoản tạm thời sẽ bị xóa sau vài ngày.",
+            "action": "Lưu tài khoản của tôi"
+        },
+        "login": {
+            "title": "Bạn đang đăng nhập bằng một tài khoản tạm thời",
+            "body": "Nếu đăng nhập vào tài khoản khác, các công việc của tài khoản này sẽ bị bỏ lại và bị xóa cùng với nó. Hãy lưu tài khoản này trước để giữ lại chúng.",
+            "action": "Lưu tài khoản này trước"
+        },
+        "signOut": {
+            "title": "Đăng xuất khỏi tài khoản tạm thời?",
+            "body": "Sau khi đăng xuất, bạn không thể quay lại tài khoản tạm thời, và các công việc của nó sẽ bị xóa cùng với nó. Hãy lưu tài khoản trước để giữ lại chúng.",
+            "save": "Lưu tài khoản của tôi",
+            "confirm": "Vẫn đăng xuất",
+            "cancel": "Hủy"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Work này thuộc về một tổ chức mà bạn không tham gia, nên không thể chuyển sang tài khoản của bạn. Thay vào đó, hãy nhờ người đã mời bạn thêm bạn vào Work với vai trò quản lý."
         }
     }
 }

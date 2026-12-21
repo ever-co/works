@@ -1255,6 +1255,28 @@ describe('DeployController', () => {
             );
         });
 
+        it("checks a team member's batch deploy with the owner's credentials, as the single route does", async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({
+                work: buildWork(),
+                isCreator: false,
+            });
+            deployService.deployBatch.mockResolvedValue({
+                totalRequested: 1,
+                successfullyStarted: 1,
+                failed: 0,
+                results: [{ workId: 'a', slug: 'a', status: 'pending', message: 'ok' }],
+            });
+
+            await controller.batchDeploy(auth, { works: [{ workId: 'a' }] } as any);
+
+            expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
+                expect.anything(),
+                'owner-1',
+                undefined,
+                undefined,
+            );
+        });
+
         it('does NOT start verification for pending results with missing workId (defensive)', async () => {
             ownershipService.ensureCanEdit.mockResolvedValue({
                 work: buildWork(),
@@ -2000,6 +2022,35 @@ describe('DeployController', () => {
                 deploymentId: 'dep-new',
                 message: 'Rollback started',
             });
+        });
+
+        it("rollback: a member's rollback row records the deployment it started, which deploys as the owner", async () => {
+            const work = buildWork({ user: { id: 'owner-1' } });
+            ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: false });
+            deploymentRepository.findById.mockResolvedValue({
+                id: 'dep-old',
+                workId: 'work-1',
+                environment: 'production',
+                branch: 'main',
+                commitSha: 'b'.repeat(40),
+            });
+            deployService.deploy.mockResolvedValue({ dispatched: true, deploymentId: 'dep-new' });
+
+            await controller.rollback(auth, 'work-1', { deploymentId: 'dep-old' } as any);
+
+            expect(deployService.deploy).toHaveBeenCalledWith(
+                'work-1',
+                'owner-1',
+                expect.any(Object),
+            );
+            expect(activityLogService.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    userId: 'caller-1',
+                    action: 'deployment.rollback',
+                    status: 'in_progress',
+                    details: { rolledBackFromDeploymentId: 'dep-old', deploymentId: 'dep-new' },
+                }),
+            );
         });
 
         it('batchDeploy: the verifier starts for the website Work only', async () => {

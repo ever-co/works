@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "สร้างเอเจนต์ใหม่ที่จำกัดอยู่ใน Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "รอให้อัปโหลดไฟล์แนบเสร็จก่อนเริ่มแชต",
+                "uploadFailed": "นำไฟล์แนบที่อัปโหลดไม่สำเร็จออกก่อนเริ่มแชต",
+                "startInChat": "เริ่มในแชต",
+                "examples": {
+                    "aiCodingAssistants": "เช่น “คัดเลือกผู้ช่วยเขียนโค้ด AI ที่ดีที่สุดและอัปเดตรายการทุกสัปดาห์”",
+                    "climateTech": "เช่น “ดูแลไดเรกทอรีบริษัทเทคโนโลยีภูมิอากาศที่เปิดให้ทำงานทางไกล”",
+                    "mcpServers": "เช่น “ติดตามเซิร์ฟเวอร์ MCP ใหม่ที่ออกทุกสัปดาห์และติดแท็กตัวที่โดดเด่น”",
+                    "observability": "เช่น “เผยแพร่การเปรียบเทียบเครื่องมือ observability แบบโอเพนซอร์สฉบับใหม่สำหรับนักลงทุนทุกเดือน”",
+                    "eslintRules": "เช่น “ดูแล awesome list ของกฎ ESLint สำหรับ TypeScript ให้ทันรุ่นล่าสุดเสมอ”",
+                    "tailwindLibraries": "เช่น “สร้างไดเรกทอรีเฉพาะทางของไลบรารีคอมโพเนนต์ Tailwind และอัปเดตเมทาดาทา”"
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "ไม่มีผู้จัดการ",
                     "save": "บันทึก",
                     "saving": "กำลังบันทึก…"
+                },
+                "idleBehavior": {
+                    "propose": "เสนองาน",
+                    "noop": "ไม่ทำอะไร",
+                    "observe": "สังเกตการณ์เท่านั้น"
                 }
             },
             "guardrails": {
@@ -1248,7 +1265,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "เช่น “ผู้ช่วยวิจัยที่รวบรวมบทความด้านความปลอดภัยของ AI และสรุปให้ทุกสัปดาห์”",
+                    "contentEditor": "เช่น “บรรณาธิการเนื้อหาที่เขียนคำอธิบายในไดเรกทอรีของเราใหม่ด้วยน้ำเสียงเดียวกัน”",
+                    "releaseNotes": "เช่น “ผู้ร่างบันทึกประจำรุ่นที่เฝ้าดูรีโพสิทอรีและเสนอฉบับร่าง”",
+                    "prTriage": "เช่น “เอเจนต์คัดกรอง PR ที่ติดป้ายกำกับ PR ใหม่จากชุมชนและแนะนำผู้รีวิว”"
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2267,6 +2290,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "ภาพรวม",
+                "tasks": "งาน",
+                "agents": "เอเจนต์"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2463,6 +2491,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "รอให้อัปโหลดไฟล์แนบเสร็จก่อนเริ่มแชต",
+                "uploadFailed": "นำไฟล์แนบที่อัปโหลดไม่สำเร็จออกก่อนเริ่มแชต",
+                "startInChat": "เริ่มในแชต",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2470,15 +2501,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "ต้องดำเนินการ",
+                "all": "ทั้งหมด",
+                "pending": "รอดำเนินการ",
+                "queued": "อยู่ในคิว",
+                "building": "กำลังสร้าง",
+                "failed": "ล้มเหลว",
+                "accepted": "ยอมรับแล้ว",
+                "dismissed": "ปฏิเสธแล้ว",
+                "done": "เสร็จแล้ว",
+                "doneTooltip": "ไอเดียที่กลายเป็น Works แล้ว คลิกการ์ดเพื่อเปิด Work ของไอเดียนั้น"
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2492,7 +2524,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "ไอเดียนี้ไม่พร้อมใช้งานอีกต่อไป"
+                "ideaGone": "ไอเดียนี้ไม่พร้อมใช้งานอีกต่อไป",
+                "ideaDismissError": "ไม่สามารถปัดตกไอเดียได้"
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2794,7 +2827,204 @@
                     "logout": "ออกจากระบบ",
                     "delegatedAccess": "การเข้าถึงที่ได้รับมอบสิทธิ์",
                     "identityProviderConfigChanged": "ตั้งค่าผู้ให้บริการข้อมูลประจำตัวแล้ว",
-                    "appChange": "App change"
+                    "appChange": "การเปลี่ยนแปลงแอป",
+                    "agentCreated": "สร้างเอเจนต์แล้ว",
+                    "agentArchived": "เก็บเอเจนต์ถาวรแล้ว",
+                    "agentDeleted": "ลบเอเจนต์แล้ว",
+                    "taskBlockerRemoved": "นำตัวบล็อกงานออกแล้ว",
+                    "taskRecurrenceFired": "สร้างรอบถัดไปแล้ว",
+                    "itemAdded": "เพิ่มรายการแล้ว",
+                    "itemUpdated": "อัปเดตรายการแล้ว",
+                    "itemRemoved": "นำรายการออกแล้ว",
+                    "pluginInstalled": "ติดตั้งส่วนเสริมแล้ว",
+                    "pluginInstallFailed": "ติดตั้งส่วนเสริมไม่สำเร็จ",
+                    "pluginUninstalled": "ถอนการติดตั้งส่วนเสริมแล้ว",
+                    "templateAdded": "เพิ่มเทมเพลตแล้ว",
+                    "templateUpdated": "อัปเดตเทมเพลตแล้ว",
+                    "templateArchived": "เก็บเทมเพลตถาวรแล้ว",
+                    "templateForked": "ฟอร์กเทมเพลตแล้ว",
+                    "templateDefaultSet": "ตั้งเทมเพลตเริ่มต้นแล้ว",
+                    "scheduleUpdated": "อัปเดตตารางเวลาแล้ว",
+                    "scheduleDeleted": "ลบตารางเวลาแล้ว",
+                    "schedulePaused": "หยุดตารางเวลาชั่วคราวแล้ว",
+                    "scheduleResumed": "เริ่มตารางเวลาต่อแล้ว",
+                    "export": "ส่งออก",
+                    "settingsUpdated": "อัปเดตการตั้งค่าแล้ว",
+                    "websiteSettingsUpdated": "อัปเดตการตั้งค่าเว็บไซต์แล้ว",
+                    "promptsUpdated": "อัปเดตพรอมต์แล้ว",
+                    "worksConfigSync": "ซิงค์การตั้งค่างานแล้ว",
+                    "providerConnected": "เชื่อมต่อผู้ให้บริการแล้ว",
+                    "relayTokenIssued": "ออกโทเค็นรีเลย์แล้ว",
+                    "chatConversation": "บทสนทนาในแชต",
+                    "communityPrMerged": "ผสานพูลรีเควสต์จากชุมชนแล้ว",
+                    "websiteUserRegistered": "ผู้ใช้เว็บไซต์ลงทะเบียนแล้ว",
+                    "websiteItemSubmitted": "ส่งรายการจากเว็บไซต์แล้ว",
+                    "websiteReportFiled": "ส่งรายงานจากเว็บไซต์แล้ว",
+                    "websiteReportResolved": "จัดการรายงานจากเว็บไซต์แล้ว",
+                    "dataSyncSuccess": "ซิงค์ข้อมูลสำเร็จ",
+                    "dataSyncSkipped": "ข้ามการซิงค์ข้อมูลแล้ว",
+                    "dataSyncFailed": "ซิงค์ข้อมูลไม่สำเร็จ",
+                    "kbUploadCreated": "อัปโหลดไฟล์แล้ว",
+                    "kbUploadDeduped": "ข้ามไฟล์ที่อัปโหลดซ้ำแล้ว",
+                    "kbUploadExtracted": "ดึงข้อความจากไฟล์อัปโหลดแล้ว",
+                    "kbUploadExtractionFailed": "ดึงข้อความจากไฟล์อัปโหลดไม่สำเร็จ",
+                    "kbUploadExtractionSkipped": "ข้ามการดึงข้อความจากไฟล์อัปโหลดแล้ว",
+                    "kbUploadTombstoned": "ทำเครื่องหมายไฟล์อัปโหลดว่าหายไปแล้ว",
+                    "kbUploadRevived": "กู้คืนไฟล์อัปโหลดแล้ว",
+                    "kbUploadTranscribed": "ถอดเสียงไฟล์อัปโหลดแล้ว",
+                    "kbUploadTranscriptionFailed": "ถอดเสียงไฟล์อัปโหลดไม่สำเร็จ",
+                    "kbDocumentCreated": "สร้างเอกสารแล้ว",
+                    "kbDocumentUpdated": "อัปเดตเอกสารแล้ว",
+                    "kbDocumentDeleted": "ลบเอกสารแล้ว",
+                    "kbDocumentLocked": "ล็อกเอกสารแล้ว",
+                    "kbDocumentUnlocked": "ปลดล็อกเอกสารแล้ว",
+                    "kbDocumentRestored": "กู้คืนเอกสารแล้ว",
+                    "kbDocumentLockViolation": "บล็อกการแก้ไขเอกสารที่ล็อกไว้แล้ว",
+                    "kbDocumentArchived": "เก็บเอกสารถาวรแล้ว",
+                    "kbDocumentUnarchived": "นำเอกสารออกจากที่เก็บถาวรแล้ว",
+                    "kbDocumentFiled": "จัดเก็บเอกสารแล้ว",
+                    "kbDocumentExported": "ส่งออกเอกสารแล้ว",
+                    "kbReconcileCompleted": "ปรับฐานความรู้ให้ตรงกันแล้ว",
+                    "kbContextTruncated": "ตัดทอนบริบทความรู้แล้ว",
+                    "kbWikilinkRewritten": "อัปเดตลิงก์เอกสารแล้ว",
+                    "kbReembedStarted": "เริ่มรีเฟรชดัชนีการค้นหาแล้ว",
+                    "kbReembedCompleted": "รีเฟรชดัชนีการค้นหาแล้ว",
+                    "kbReembedFailed": "รีเฟรชดัชนีการค้นหาไม่สำเร็จ",
+                    "memoryFolderCreated": "สร้างโฟลเดอร์ Memory แล้ว",
+                    "memoryFolderDeleted": "ลบโฟลเดอร์ Memory แล้ว",
+                    "memoryFolderSynced": "ซิงค์โฟลเดอร์ Memory แล้ว",
+                    "memoryFolderRenamed": "เปลี่ยนชื่อโฟลเดอร์ Memory แล้ว",
+                    "missionCreated": "สร้างภารกิจแล้ว",
+                    "missionPaused": "หยุดภารกิจชั่วคราวแล้ว",
+                    "missionResumed": "ดำเนินภารกิจต่อแล้ว",
+                    "missionCompleted": "ภารกิจเสร็จสิ้นแล้ว",
+                    "missionFailed": "ภารกิจล้มเหลว",
+                    "missionDeleted": "ลบภารกิจแล้ว",
+                    "missionTick": "รอบของภารกิจ",
+                    "missionTickCapped": "พักรอบภารกิจไว้ที่ขีดจำกัด",
+                    "missionNothingToFile": "ภารกิจไม่พบสิ่งที่จะบันทึก",
+                    "goalLoopStarted": "เริ่มเป้าหมายแล้ว",
+                    "goalLoopPaused": "หยุดเป้าหมายชั่วคราวแล้ว",
+                    "goalLoopResumed": "ดำเนินเป้าหมายต่อแล้ว",
+                    "goalLoopCancelled": "ยกเลิกเป้าหมายแล้ว",
+                    "goalLoopCompleted": "บรรลุเป้าหมายแล้ว",
+                    "goalIterationDispatched": "เริ่มรอบของเป้าหมายแล้ว",
+                    "goalIterationNudged": "กระตุ้นรอบของเป้าหมายแล้ว",
+                    "goalLimitTripped": "เป้าหมายหยุดที่ขีดจำกัด",
+                    "goalDodUpdated": "อัปเดตเกณฑ์การเสร็จสิ้นแล้ว",
+                    "goalArchived": "เก็บเป้าหมายถาวรแล้ว",
+                    "goalUnarchived": "นำเป้าหมายออกจากที่เก็บถาวรแล้ว",
+                    "ideaGenerated": "สร้างความคิดแล้ว",
+                    "ideaDismissed": "ปฏิเสธความคิดแล้ว",
+                    "ideaQueued": "เพิ่มความคิดเข้าคิวแล้ว",
+                    "ideaAccepted": "ยอมรับความคิดแล้ว",
+                    "ideaFailed": "สร้างจากความคิดไม่สำเร็จ",
+                    "ideaRebuildStarted": "เริ่มสร้างใหม่จากความคิดแล้ว",
+                    "ideaDeleted": "ลบความคิดแล้ว",
+                    "agentPaused": "หยุดเอเจนต์ชั่วคราวแล้ว",
+                    "agentResumed": "เริ่มเอเจนต์ต่อแล้ว",
+                    "agentUnarchived": "นำเอเจนต์ออกจากที่เก็บถาวรแล้ว",
+                    "agentHeartbeatStarted": "เริ่มการรันตามเสียงเต้นหัวใจแล้ว",
+                    "agentHeartbeatCompleted": "การรันตามเสียงเต้นหัวใจเสร็จแล้ว",
+                    "agentHeartbeatFailed": "การรันตามเสียงเต้นหัวใจไม่สำเร็จ",
+                    "agentRunStarted": "เอเจนต์เริ่มรันแล้ว",
+                    "agentRunCompleted": "เอเจนต์รันเสร็จแล้ว",
+                    "agentRunFailed": "เอเจนต์รันไม่สำเร็จ",
+                    "agentRunCancelled": "ยกเลิกการรันของเอเจนต์แล้ว",
+                    "agentRunTriggered": "ขอให้เอเจนต์รันแล้ว",
+                    "agentTaskAssigned": "มอบหมายงานให้เอเจนต์แล้ว",
+                    "agentFileEdited": "เอเจนต์แก้ไขไฟล์แล้ว",
+                    "agentFileReverted": "ย้อนการแก้ไขไฟล์ของเอเจนต์แล้ว",
+                    "agentFileEditFailed": "เอเจนต์แก้ไขไฟล์ไม่สำเร็จ",
+                    "agentBudgetExceeded": "เอเจนต์ใช้งบประมาณครบแล้ว",
+                    "agentExported": "ส่งออกเอเจนต์แล้ว",
+                    "agentImported": "นำเข้าเอเจนต์แล้ว",
+                    "agentBlockedOnCredential": "เอเจนต์รอข้อมูลรับรอง",
+                    "agentRunHeld": "พักการรันของเอเจนต์ไว้แล้ว",
+                    "agentRunsReleased": "ปล่อยการรันของเอเจนต์แล้ว",
+                    "agentCollaboratorEnabled": "เปิดใช้งานผู้ร่วมงานแล้ว",
+                    "agentCollaboratorDisabled": "ปิดใช้งานผู้ร่วมงานแล้ว",
+                    "agentCollaboratorRemoved": "นำผู้ร่วมงานออกแล้ว",
+                    "agentComputerControlled": "เอเจนต์ใช้คอมพิวเตอร์แล้ว",
+                    "environmentCreated": "สร้างสภาพแวดล้อมแล้ว",
+                    "environmentUpdated": "อัปเดตสภาพแวดล้อมแล้ว",
+                    "environmentPublished": "เผยแพร่สภาพแวดล้อมแล้ว",
+                    "environmentDeleted": "ลบสภาพแวดล้อมแล้ว",
+                    "skillInstalled": "ติดตั้งทักษะแล้ว",
+                    "skillAttachedToAgent": "มอบทักษะให้เอเจนต์แล้ว",
+                    "skillInvoked": "ใช้ทักษะแล้ว",
+                    "skillFileEdited": "แก้ไขไฟล์ทักษะแล้ว",
+                    "skillEnabled": "เปิดใช้งานทักษะแล้ว",
+                    "skillDisabled": "ปิดใช้งานทักษะแล้ว",
+                    "repoConnectionCreated": "เชื่อมต่อที่เก็บแล้ว",
+                    "repoConnectionUpdated": "อัปเดตการเชื่อมต่อที่เก็บแล้ว",
+                    "repoConnectionDeleted": "ยกเลิกการเชื่อมต่อที่เก็บแล้ว",
+                    "repoConnectionImported": "นำเข้าการเชื่อมต่อที่เก็บแล้ว",
+                    "repoAttachedToAgent": "มอบที่เก็บให้เอเจนต์แล้ว",
+                    "repoDetachedFromAgent": "นำที่เก็บออกจากเอเจนต์แล้ว",
+                    "taskCreated": "สร้างงานแล้ว",
+                    "taskUpdated": "อัปเดตงานแล้ว",
+                    "taskDeleted": "ลบงานแล้ว",
+                    "taskAssigned": "มอบหมายงานแล้ว",
+                    "taskAssigneeAdded": "เพิ่มผู้รับผิดชอบงานแล้ว",
+                    "taskAssigneeRemoved": "นำผู้รับผิดชอบงานออกแล้ว",
+                    "taskBlockerAdded": "เพิ่มตัวบล็อกงานแล้ว",
+                    "taskTransitioned": "ย้ายงานแล้ว",
+                    "taskCommented": "แสดงความคิดเห็นในงานแล้ว",
+                    "taskCompleted": "งานเสร็จสิ้นแล้ว",
+                    "taskMerged": "ผสานงานแล้ว",
+                    "taskMergeRefused": "ปฏิเสธการผสานงานแล้ว",
+                    "externalEventIngested": "ได้รับเหตุการณ์ภายนอกแล้ว",
+                    "gitPushed": "การพุช Git",
+                    "gitCommitted": "การคอมมิต Git",
+                    "gitMerged": "ผสานพูลรีเควสต์แล้ว",
+                    "mcpConnectionCreated": "สร้างการเชื่อมต่อ MCP แล้ว",
+                    "mcpConnectionUpdated": "อัปเดตการเชื่อมต่อ MCP แล้ว",
+                    "mcpConnectionDeleted": "ลบการเชื่อมต่อ MCP แล้ว",
+                    "mcpConnectionTested": "ทดสอบการเชื่อมต่อ MCP แล้ว",
+                    "mcpBindingUpdated": "อัปเดตเครื่องมือ MCP แล้ว",
+                    "inboxItemCreated": "ขอการตัดสินใจแล้ว",
+                    "inboxItemAnswered": "ตอบคำขอการตัดสินใจแล้ว",
+                    "memoryFactCreated": "เพิ่มข้อเท็จจริงใน Memory แล้ว",
+                    "memoryFactUpdated": "อัปเดตข้อเท็จจริงใน Memory แล้ว",
+                    "memoryFactForgotten": "ลืมข้อเท็จจริงใน Memory แล้ว",
+                    "memoryFactRestored": "กู้คืนข้อเท็จจริงใน Memory แล้ว",
+                    "memoryFactAccepted": "ยอมรับข้อเท็จจริงใน Memory แล้ว",
+                    "memoryFactDiscarded": "ทิ้งข้อเท็จจริงใน Memory แล้ว",
+                    "memoryFactsCleared": "ล้างข้อเท็จจริงใน Memory แล้ว",
+                    "contextFileUpdated": "อัปเดตไฟล์บริบทแล้ว",
+                    "contextFileRestored": "กู้คืนไฟล์บริบทแล้ว",
+                    "contextFileModeChanged": "เปลี่ยนโหมดไฟล์บริบทแล้ว",
+                    "contextBudgetExceeded": "ใช้งบประมาณบริบทครบแล้ว",
+                    "modelAccountAdded": "เพิ่มบัญชีโมเดลแล้ว",
+                    "modelAccountUpdated": "อัปเดตบัญชีโมเดลแล้ว",
+                    "modelAccountReordered": "จัดลำดับบัญชีโมเดลใหม่แล้ว",
+                    "modelAccountPaused": "หยุดบัญชีโมเดลชั่วคราวแล้ว",
+                    "modelAccountResumed": "ใช้บัญชีโมเดลต่อแล้ว",
+                    "modelAccountReconnected": "เชื่อมต่อบัญชีโมเดลใหม่แล้ว",
+                    "modelAccountRemoved": "นำบัญชีโมเดลออกแล้ว",
+                    "modelPolicyUpdated": "อัปเดตนโยบายโมเดลแล้ว",
+                    "sharedViewEnabled": "เปิดใช้งานมุมมองที่แชร์แล้ว",
+                    "sharedViewDisabled": "ปิดใช้งานมุมมองที่แชร์แล้ว",
+                    "sharedViewRegenerated": "สร้างลิงก์มุมมองที่แชร์ใหม่แล้ว",
+                    "sharedViewSectionsChanged": "เปลี่ยนส่วนของมุมมองที่แชร์แล้ว",
+                    "sharedViewIndexingChanged": "เปลี่ยนการจัดทำดัชนีของมุมมองที่แชร์แล้ว",
+                    "workspaceBackupCreated": "สร้างข้อมูลสำรองของพื้นที่ทำงานแล้ว",
+                    "workspaceBackupDownloaded": "ดาวน์โหลดข้อมูลสำรองของพื้นที่ทำงานแล้ว",
+                    "workspaceBackupDeleted": "ลบข้อมูลสำรองของพื้นที่ทำงานแล้ว",
+                    "appSpec": "สเปกแอป",
+                    "appBuild": "บิลด์แอป",
+                    "appDeploy": "การเผยแพร่แอป",
+                    "appJob": "จ็อบของแอป",
+                    "appSmoke": "การทดสอบ Smoke ของแอป",
+                    "appHealth": "สุขภาพแอป",
+                    "appEnv": "สภาพแวดล้อมแอป",
+                    "appDependency": "การพึ่งพาของแอป",
+                    "appUpstreamPr": "พูลรีเควสต์ไปยังที่เก็บต้นทาง",
+                    "integrationWrite": "การเขียนผ่านการผสานรวม",
+                    "integrationKeyCreated": "สร้างคีย์การผสานรวมแล้ว",
+                    "integrationKeyRotated": "หมุนคีย์การผสานรวมแล้ว",
+                    "integrationKeyRevoked": "เพิกถอนคีย์การผสานรวมแล้ว"
                 },
                 "statuses": {
                     "allStatuses": "สถานะทั้งหมด",
@@ -2866,7 +3096,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> ถูกเก็บถาวรแล้ว",
+                "agentDeleted": "<b>{actor}</b> ถูกลบแล้ว",
                 "missionNothingToFile": "<b>{actor}</b> ไม่พบสิ่งใหม่ที่จะบันทึกลงใน App Works หรือ Repository Works ของภารกิจในวันนี้",
+                "taskBlockerAdded": "<b>{actor}</b> เพิ่มตัวบล็อกให้งาน",
+                "taskBlockerRemoved": "<b>{actor}</b> นำตัวบล็อกออกจากงาน",
                 "appSpecNewerAccepted": "<b>{actor}</b> ยอมรับ{hasVersion, select, yes {ไฟล์ App spec เวอร์ชัน {version}} other {ไฟล์ App spec ที่ใหม่กว่า}}ตามที่อ่านได้{hasWork, select, yes { สำหรับ “{work}”} other {}}"
             }
         },
@@ -4974,7 +5208,7 @@
                     "generator": "สร้าง Work ครั้งเดียวหรือตามตารางเวลา",
                     "deploy": "ปรับใช้ Work",
                     "tasks": "งานสำหรับ Work นี้",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "พูลรีเควสต์ที่เปิดอยู่ในรีโพสิทอรีของ Work นี้ พร้อมการรีวิวของเอเจนต์",
                     "builds": "อิมเมจคอนเทนเนอร์ที่บิลด์จากรีโพสิทอรีของคุณ"
                 },
                 "tasks": "งาน",
@@ -4982,7 +5216,7 @@
                 "pages": "หน้า",
                 "articles": "บทความ",
                 "products": "สินค้า",
-                "pullRequests": "Pull requests",
+                "pullRequests": "พูลรีเควสต์",
                 "builds": "บิลด์"
             },
             "members": {
@@ -5014,16 +5248,41 @@
                     "success": "เชิญสมาชิกเรียบร้อยแล้ว",
                     "modes": {
                         "direct": {
+                            "label": "เชิญโดยตรง",
                             "description": "เพิ่มผู้ใช้ที่มีอยู่เป็นสมาชิกทันทีโดยใช้อีเมลของพวกเขา พวกเขาจะได้รับบทบาทที่ได้รับมอบหมายทันที"
                         },
                         "link": {
-                            "description": "สร้างลิงก์ใช้ครั้งเดียวเพื่อแชร์ ผู้รับสามารถแลกใช้เพื่อเข้าร่วม — หรืออ้างสิทธิ์เป็นเจ้าของ หากคุณสร้างลิงก์อ้างสิทธิ์เป็นเจ้าของ"
+                            "label": "ลิงก์อ้างสิทธิ์",
+                            "description": "สร้างลิงก์ใช้ครั้งเดียวเพื่อแชร์ ผู้รับสามารถแลกใช้เพื่อเข้าร่วม — หรืออ้างสิทธิ์เป็นเจ้าของ หากคุณสร้างลิงก์อ้างสิทธิ์เป็นเจ้าของ",
+                            "submit": "สร้างลิงก์",
+                            "createdTitle": "สร้างคำเชิญแล้ว",
+                            "createdDescription": "ลิงก์ใช้ครั้งเดียวจะแสดงเพียงครั้งเดียว แชร์ให้ผู้รับ",
+                            "copy": "คัดลอก URL",
+                            "copied": "คัดลอกแล้ว!",
+                            "done": "เสร็จสิ้น"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "เจ้าของ (อ้างสิทธิ์)",
+                        "description": "โอนความเป็นเจ้าของงานเมื่อยอมรับ",
+                        "usernameLabel": "ชื่อผู้ใช้ของผู้ให้บริการ (เช่น ชื่อล็อกอิน GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "ที่อยู่อีเมล (ไม่บังคับ)",
+                        "emailPlaceholder": "เว้นว่างไว้เพื่อส่งด้วยตนเอง"
                     },
                     "errors": {
                         "emailRequired": "ต้องระบุที่อยู่อีเมล",
+                        "providerUsernameRequired": "คำเชิญอ้างสิทธิ์ความเป็นเจ้าของต้องระบุชื่อผู้ใช้ของผู้ให้บริการ",
                         "failed": "ไม่สามารถเชิญสมาชิกได้ โปรดลองอีกครั้ง"
                     }
+                },
+                "pendingInvitations": {
+                    "title": "คำเชิญที่รอดำเนินการ",
+                    "description": "ลิงก์ใช้ครั้งเดียวที่รอการยอมรับ",
+                    "linkOnly": "(ลิงก์เท่านั้น)",
+                    "expires": "หมดอายุ {date}",
+                    "revoke": "เพิกถอน",
+                    "revoking": "กำลังเพิกถอน…"
                 },
                 "confirmRemove": {
                     "title": "ลบสมาชิก",
@@ -5811,6 +6070,7 @@
                 "unconfiguredProviders": "{providers} ยังไม่ได้ตั้งค่า ไปที่การตั้งค่า → ปลั๊กอิน เพื่อตั้งค่าก่อนสร้าง",
                 "operationStartedSuccessfully": "เริ่มใช้งานสำเร็จ",
                 "failedToStartOperation": "ไม่สามารถเริ่มใช้งานได้",
+                "templateSwitched": "เปลี่ยนเทมเพลตแล้ว เริ่มการสร้างอีกครั้งเพื่อดำเนินการต่อด้วยเทมเพลตใหม่",
                 "loadingFormSchema": "กำลังโหลดการตั้งค่าฟอร์ม...",
                 "failedToLoadFormSchema": "ไม่สามารถโหลดการตั้งค่าฟอร์มได้",
                 "selectOption": "เลือกตัวเลือก",
@@ -5952,10 +6212,18 @@
                     "categoriesTagsProcessing": "กำลังประมวลผลหมวดหมู่และแท็ก",
                     "sourcesValidation": "กำลังตรวจสอบแหล่งที่มา",
                     "badgesProcessing": "กำลังประมวลผลเครื่องหมายคุณภาพ",
+                    "imageCapture": "กำลังจับภาพ",
                     "markdownGeneration": "กำลังสร้างเนื้อหา Markdown",
+                    "prepareContext": "กำลังเตรียมบริบท",
+                    "generateItems": "กำลังสร้างรายการ",
+                    "collectResults": "กำลังรวบรวมผลลัพธ์",
+                    "captureScreenshots": "กำลังจับภาพหน้าจอ",
+                    "cleanup": "กำลังเก็บกวาด",
+                    "syncing": "กำลังซิงค์กับรีโพสิทอรีต้นทาง",
                     "processing": "กำลังประมวลผล..."
                 },
                 "progress": "ความคืบหน้า",
+                "itemsGenerated": "{count, plural, other {สร้างแล้ว # รายการ}}",
                 "closeNote": "อาจใช้เวลาสองสามนาที คุณสามารถปิดหน้าหน้านี้และกลับมาในภายหลัง",
                 "showLogs": "แสดงบันทึกขั้นตอน",
                 "hideLogs": "ซ่อนบันทึกขั้นตอน",
@@ -6795,6 +7063,7 @@
                 "noTokenAlert": {
                     "title": "{provider} ต้องใช้โทเค็น",
                     "description": "เพื่อปรับใช้งานของคุณ คุณต้องกำหนดค่าโทเค็น API {provider} ใน การตั้งค่าปลั๊กอิน",
+                    "unknownProvider": "ผู้ให้บริการการปรับใช้",
                     "configureButton": "กำหนดค่าใน การตั้งค่าปลั๊กอิน",
                     "getTokenButton": "รับโทเค็น API",
                     "howTo": {
@@ -6815,6 +7084,7 @@
                         "title": "ปรับใช้งาน",
                         "description": "ปรับใช้คลังงานของคุณ",
                         "deployButton": "ปรับใช้ไปยัง {provider}",
+                        "unknownProvider": "ผู้ให้บริการ",
                         "deployingButton": "กำลังปรับใช้...",
                         "deployingStateButton": "กำลังปรับใช้ ({state})...",
                         "successMessage": "เว็บไซต์ของคุณถูกปรับใช้เรียบร้อยแล้ว!",
@@ -10338,7 +10608,8 @@
                 "inheritedDescription": "งานนี้จะปฏิบัติตามเทมเพลตเริ่มต้นปัจจุบันของคุณจนกว่าคุณจะยึดติดกับเทมเพลตที่เฉพาะเจาะจง",
                 "pinnedTitle": "เทมเพลตที่ยึดติด",
                 "pinnedDescription": "งานนี้จะยังคงใช้เทมเพลตนี้ต่อไปแม้ว่าเทมเพลตเริ่มต้นของคุณจะเปลี่ยนแปลงในภายหลัง"
-            }
+            },
+            "noBlueprintsForKind": "ยังไม่มีบลูปริ้นท์สำหรับงานประเภทนี้"
         },
         "workPlugins": {
             "title": "ส่วนเสริมงาน",
@@ -11451,6 +11722,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {กำลังอัปโหลด # ไฟล์}}",
+                "failed": "{count, plural, other {อัปโหลดไม่สำเร็จ # รายการ}}",
+                "attached": "{count, plural, other {แนบแล้ว # ไฟล์}}"
+            },
+            "uploadingPercent": "กำลังอัปโหลด {progress} เปอร์เซ็นต์",
+            "uploadFailed": "อัปโหลดไม่สำเร็จ",
+            "attachButton": "เพิ่มไฟล์แนบ",
+            "attachTitle": "เพิ่มรูปภาพ ไฟล์ หรือโฟลเดอร์",
+            "attachTitleWithRepo": "เพิ่มรูปภาพ ไฟล์ โฟลเดอร์ หรือรีโพสิทอรี GitHub",
+            "attachMenuLabel": "ตัวเลือกไฟล์แนบ",
+            "attachMenu": {
+                "image": {
+                    "label": "เพิ่มรูปภาพ",
+                    "hint": "หรือวางภาพหน้าจอ"
+                },
+                "file": {
+                    "label": "อัปโหลดไฟล์",
+                    "hint": "PDF เอกสาร ข้อมูล โค้ด"
+                },
+                "folder": {
+                    "label": "อัปโหลดโฟลเดอร์",
+                    "hint": "ทุกอย่างที่อยู่ข้างใน"
+                },
+                "github": {
+                    "label": "นำเข้ารีโพสิทอรี GitHub",
+                    "hint": "URL ของรีโพสิทอรีสาธารณะ"
+                }
+            },
+            "githubForm": {
+                "label": "URL ของรีโพสิทอรี GitHub",
+                "invalidUrl": "ป้อน URL เช่น https://github.com/owner/repo",
+                "cancel": "ยกเลิก",
+                "add": "เพิ่ม"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11601,21 +11909,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "ที่อยู่อีเมล",
+            "subtitle": "ที่อยู่ขาเข้าและขาออกสำหรับเอเจนต์ที่ผู้เช่าจัดการเอง",
+            "addAddress": "เพิ่มที่อยู่",
+            "empty": "ยังไม่มีที่อยู่อีเมล คลิก <strong>เพิ่มที่อยู่</strong> เพื่อลงทะเบียนกล่องจดหมาย Postmark / Resend / Mailgun / Sendgrid / Mailchimp",
+            "disabledMarker": "(ปิดใช้งาน)",
+            "notConfirmed": "ยังไม่ยืนยัน: เอเจนต์ยังส่งจากที่อยู่นี้ไม่ได้",
+            "directions": {
+                "inbound": "ขาเข้า",
+                "outbound": "ขาออก",
+                "both": "ทั้งสองทาง"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "ที่อยู่",
+                "direction": "ทิศทาง",
+                "provider": "ผู้ให้บริการ",
+                "verified": "ยืนยันแล้ว"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "แก้ไข",
+                "disable": "ปิดใช้งาน",
+                "remove": "ลบ",
+                "verify": "ส่งการยืนยันอีกครั้ง",
+                "enable": "เปิดใช้งาน",
+                "sendConfirmation": "ส่งการยืนยัน"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} ได้รับการยืนยันแล้ว",
+                "confirmationSent": "ส่งอีเมลยืนยันไปที่ {address} แล้ว",
+                "removed": "ลบ {address} แล้ว"
+            },
+            "removeDialog": {
+                "title": "ลบ {address} ใช่ไหม",
+                "description": "เอเจนต์ที่ได้รับมอบหมายจะหยุดส่งและรับผ่านที่อยู่นี้ ประวัติข้อความจะถูกลบไปด้วย หากต้องการเก็บประวัติไว้ ให้ปิดใช้งานที่อยู่แทน",
+                "cancel": "ยกเลิก",
+                "confirm": "ลบ"
             }
         },
         "channels": {
@@ -11751,6 +12079,89 @@
             "apiKey": "สมัครใช้งานเพื่อสร้างคีย์ API",
             "schedule": "สมัครใช้งานเพื่อรันสิ่งนี้ตามกำหนดเวลา",
             "save": "บันทึกบัญชีของฉัน"
+        },
+        "strip": {
+            "message": "คุณกำลังใช้บัญชีชั่วคราว สมัครใช้งานเพื่อเก็บงานของคุณไว้",
+            "deletedInDays": "จะถูกลบใน {days, plural, other {# วัน}} {hours} ชม.",
+            "deletedInHours": "จะถูกลบใน {hours} ชม.",
+            "deletedSoon": "จะถูกลบในไม่ถึงหนึ่งชั่วโมง",
+            "action": "บันทึกบัญชีของฉัน"
+        },
+        "save": {
+            "metaTitle": "บันทึกบัญชีของคุณ",
+            "title": "บันทึกบัญชีของคุณ",
+            "intro": "เพิ่มอีเมลและรหัสผ่านเพื่อเก็บบัญชีนี้ไว้ ไม่มีอะไรถูกย้าย งานของคุณ รวมถึง repository ของงานและการตั้งค่าของคุณ ยังอยู่ที่เดิมทุกอย่าง",
+            "deadlineDays": "หากไม่บันทึก บัญชีนี้และงานในบัญชีจะถูกลบใน {days, plural, other {# วัน}} {hours} ชม.",
+            "deadlineHours": "หากไม่บันทึก บัญชีนี้และงานในบัญชีจะถูกลบใน {hours} ชม.",
+            "deadlineSoon": "หากไม่บันทึก บัญชีนี้และงานในบัญชีจะถูกลบในไม่ถึงหนึ่งชั่วโมง",
+            "deadlineUnknown": "หากไม่บันทึก บัญชีนี้และงานในบัญชีจะถูกลบหลังจากผ่านไปสองสามวัน",
+            "worksHeading": "เก็บไว้กับบัญชีของคุณ",
+            "worksMore": "และอีก {count} รายการ",
+            "submit": "บันทึกบัญชีของฉัน",
+            "submitting": "กำลังบันทึก…",
+            "otherAccount": "การเข้าสู่ระบบบัญชีอื่นจะไม่ย้ายงานเหล่านี้ไปยังบัญชีนั้น",
+            "usernameLabel": "ชื่อผู้ใช้ (ไม่บังคับ)",
+            "usernamePlaceholder": "somchai-jaidee",
+            "usernameHint": "เว้นว่างไว้เพื่อรับชื่อที่สร้างจากอีเมลของคุณ คุณเปลี่ยนได้ภายหลัง",
+            "usernameSavedAs": "จะบันทึกเป็น {username}",
+            "startAgain": "เริ่มใหม่",
+            "signIn": "เข้าสู่ระบบ",
+            "orSaveWith": "หรือบันทึกด้วย",
+            "providerNeedsTerms": "โปรดยอมรับเงื่อนไขการให้บริการและนโยบายความเป็นส่วนตัวด้านบนก่อน",
+            "errors": {
+                "emailTaken": "อีเมลนี้มีบัญชีอยู่แล้ว ใช้อีเมลอื่นเพื่อเก็บงานเหล่านี้ไว้ในบัญชีนี้",
+                "notTemporary": "บัญชีนี้ถูกบันทึกแล้ว หรือไม่สามารถบันทึกที่นี่ได้",
+                "tooManyAttempts": "ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง",
+                "rejected": "ไม่สามารถบันทึกบัญชีด้วยข้อมูลนี้ได้ โปรดตรวจสอบแล้วลองอีกครั้ง",
+                "generic": "ไม่สามารถบันทึกบัญชีได้ โปรดลองอีกครั้ง",
+                "usernameTooShort": "ใช้ตัวอักษร ตัวเลข หรือขีดกลางอย่างน้อย {length} ตัว หรือเว้นชื่อผู้ใช้ว่างไว้",
+                "usernameTaken": "ชื่อผู้ใช้นี้ถูกใช้แล้ว โปรดเลือกชื่ออื่น หรือเว้นว่างไว้",
+                "usernameTakenWithSuggestion": "ชื่อผู้ใช้นี้ถูกใช้แล้ว ลองใช้ {suggestion} หรือเว้นว่างไว้",
+                "sessionEnded": "เซสชันชั่วคราวของคุณสิ้นสุดแล้ว หากคุณเพิ่งบันทึกบัญชีนี้ บัญชีถูกบันทึกแล้ว โปรดยืนยันอีเมลหากระบบขอ แล้วเข้าสู่ระบบ หากไม่ใช่ โปรดเริ่มใหม่",
+                "providerFailed": "ไม่สามารถเริ่มบันทึกด้วยบัญชีนี้ได้ โปรดลองอีกครั้ง",
+                "oauth": {
+                    "identity_taken": "บัญชี {provider} นี้เป็นของบัญชีอื่นอยู่แล้ว จึงไม่มีการเปลี่ยนแปลงใด ๆ โปรดบันทึกบัญชีนี้ด้วยบัญชี {provider} อื่น หรือด้วยอีเมลและรหัสผ่าน",
+                    "email_taken": "อีเมลของบัญชี {provider} นี้มีบัญชีอยู่แล้ว จึงไม่มีการเปลี่ยนแปลงใด ๆ โปรดบันทึกบัญชีนี้ด้วยวิธีอื่น",
+                    "other_identity": "บัญชีนี้เชื่อมต่อกับบัญชี {provider} อื่นอยู่แล้ว จึงไม่มีการเปลี่ยนแปลงใด ๆ โปรดบันทึกด้วยบัญชี {provider} นั้น หรือด้วยอีเมลและรหัสผ่าน",
+                    "not_temporary": "บัญชีนี้ถูกบันทึกแล้ว หรือไม่สามารถบันทึกที่นี่ได้",
+                    "too_many_attempts": "ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง",
+                    "rejected": "{provider} ไม่ได้ยืนยันการเข้าสู่ระบบ โปรดลองอีกครั้ง",
+                    "failed": "ไม่สามารถบันทึกบัญชีด้วย {provider} ได้ โปรดลองอีกครั้ง"
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "บันทึกบัญชีของคุณแล้ว",
+            "body": "โปรดยืนยันอีเมลหากระบบขอ แล้วเข้าสู่ระบบด้วยอีเมลและรหัสผ่านของคุณ งานของคุณรออยู่",
+            "bodyWithProvider": "เข้าสู่ระบบด้วย {provider} งานของคุณรออยู่"
+        },
+        "saved": {
+            "title": "บันทึกบัญชีแล้ว",
+            "description": "งานของคุณยังอยู่กับคุณ จากนี้ไปให้เข้าสู่ระบบด้วยอีเมลและรหัสผ่านของคุณ",
+            "descriptionWithProvider": "งานของคุณยังอยู่กับคุณ จากนี้ไปให้เข้าสู่ระบบด้วย {provider}"
+        },
+        "reminder": {
+            "ready": "งานของคุณพร้อมแล้ว",
+            "kept": "งานนี้อยู่ในบัญชีชั่วคราว",
+            "description": "บันทึกบัญชีของคุณเพื่อเก็บงานนี้ไว้ บัญชีชั่วคราวจะถูกลบหลังจากผ่านไปสองสามวัน",
+            "action": "บันทึกบัญชีของฉัน"
+        },
+        "login": {
+            "title": "คุณเข้าสู่ระบบด้วยบัญชีชั่วคราวอยู่",
+            "body": "หากเข้าสู่ระบบบัญชีอื่น งานของบัญชีนี้จะถูกทิ้งไว้และถูกลบไปพร้อมกับบัญชี โปรดบันทึกบัญชีนี้ก่อนเพื่อเก็บงานไว้",
+            "action": "บันทึกบัญชีนี้ก่อน"
+        },
+        "signOut": {
+            "title": "ออกจากระบบบัญชีชั่วคราวหรือไม่",
+            "body": "หลังจากออกจากระบบ คุณจะกลับเข้าบัญชีชั่วคราวไม่ได้อีก และงานของบัญชีจะถูกลบไปพร้อมกับบัญชี โปรดบันทึกบัญชีก่อนเพื่อเก็บงานไว้",
+            "save": "บันทึกบัญชีของฉัน",
+            "confirm": "ออกจากระบบต่อ",
+            "cancel": "ยกเลิก"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Work นี้เป็นขององค์กรที่คุณไม่ได้เป็นสมาชิก จึงย้ายมาที่บัญชีของคุณไม่ได้ โปรดขอให้ผู้ที่เชิญคุณเพิ่มคุณเข้า Work ในฐานะผู้จัดการแทน"
         }
     }
 }
