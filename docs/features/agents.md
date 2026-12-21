@@ -167,7 +167,7 @@ You can also **export and import** an Agent as a JSON envelope to back it up, sh
 2. Give it a `name` and `title`, and describe its `capabilities`.
 3. Pick a provider/model (or keep your account default).
 4. Choose a scope — Tenant for a company-wide role, or a specific Mission/Idea/Work.
-5. Create it (starts in `draft`), then open the **Dashboard** tab and click **Start**, optionally setting a heartbeat cadence and budget.
+5. Create it (starts in `draft`), then open its **Settings** tab and click **Activate**, optionally setting a heartbeat cadence and budget.
 
 You can also drive everything from the **platform chat** — _"Create a CEO agent for my company mission and run it daily."_ The chat's generated tool registry covers the Agent surface directly, with these tools and no others:
 
