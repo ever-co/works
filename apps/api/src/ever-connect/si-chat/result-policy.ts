@@ -52,6 +52,16 @@ function epoch(value: number) {
     return Number.isSafeInteger(value) && value > 0;
 }
 
+function grantEpochs(input: ChatAuthority['grants']) {
+    if (!input || Object.prototype.toString.call(input) !== '[object Object]') throw denied();
+    const grants: ChatAuthority['grants'] = {};
+    for (const [type, grant] of Object.entries(input)) {
+        if (!TYPES.includes(type as DataType) || !epoch(grant)) throw denied();
+        grants[type as DataType] = grant;
+    }
+    return grants;
+}
+
 export function authority(member: ChatMember, value: ChatAuthority): ChatAuthority {
     if (
         value.tenantId !== member.tenantId ||
@@ -60,16 +70,10 @@ export function authority(member: ChatMember, value: ChatAuthority): ChatAuthori
         !epoch(value.tieEpoch) ||
         !epoch(value.membershipEpoch) ||
         !identifier(value.sendChoicesVersion) ||
-        value.sendChoicesVersion.length > 40 ||
-        !value.grants ||
-        Object.prototype.toString.call(value.grants) !== '[object Object]'
+        value.sendChoicesVersion.length > 40
     )
         throw denied();
-    const grants: ChatAuthority['grants'] = {};
-    for (const [type, grant] of Object.entries(value.grants)) {
-        if (!TYPES.includes(type as DataType) || !epoch(grant)) throw denied();
-        grants[type as DataType] = grant;
-    }
+    const grants = grantEpochs(value.grants);
     return {
         tenantId: member.tenantId,
         organizationId: member.organizationId,

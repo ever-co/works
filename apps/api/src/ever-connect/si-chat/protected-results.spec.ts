@@ -126,7 +126,6 @@ beforeEach(async () => {
     }
     const runner = db.createQueryRunner();
     await migration.up(runner);
-    await migration.up(runner);
     await runner.release();
     secrets = new PluginSecretEncService();
     results = fresh();
@@ -408,4 +407,56 @@ it('rejects passthrough encryption and returns a fixed notice even if a notice i
     expect(await job.tieEnded(one)).toMatchObject({ removed: 1 });
     await db.query('UPDATE ever_si_chat_results SET notice = ?', [mark]);
     expect(await fresh().read(one)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'access' });
+});
+
+it.each([null, '', '{', '{}', '[]', '{"grants":{}}'])(
+    'retires corrupt stored lineage as a generic notice without a retry loop (%s)',
+    async (bad: string | null) => {
+        await (
+            await results.begin(one)
+        )(answer());
+        await (
+            await results.begin(two)
+        )(answer());
+        await db.query('UPDATE ever_si_chat_results SET lineage = ? WHERE message_id = ?', [
+            bad,
+            one.messageId,
+        ]);
+        const unreachable = fresh(() => Promise.reject(new Error('Unavailable')));
+        const check = new RemovalSweepJob(unreachable);
+        expect(await check.sendChoicesChanged(one)).toEqual({ checked: 2, removed: 1, pending: 1 });
+        expect(await check.memberLeft(one)).toEqual({ checked: 0, removed: 0, pending: 0 });
+        expect(await results.read(one)).toEqual({
+            handling: DISPLAY_ONLY_CONTEXT,
+            removed: 'access',
+        });
+        expect(await results.read(two)).toMatchObject({ answer: mark });
+    },
+);
+
+it('retires a corrupt grant map during a read without returning any result fields', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const [{ lineage }] = await db.query('SELECT lineage FROM ever_si_chat_results');
+    await db.query('UPDATE ever_si_chat_results SET lineage = ?', [
+        JSON.stringify({ ...JSON.parse(lineage), grants: {} }),
+    ]);
+    expect(await results.read(one)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'access' });
+    expect((await rows())[0]).toMatchObject({
+        payload: null,
+        lineage: null,
+        due: null,
+        notice: 'access',
+    });
+});
+
+it('preserves active grants across unrelated send-choice version changes', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    rights().sendChoicesVersion = 'other-change';
+    rights().grants.projects = 2;
+    expect(await job.sendChoicesChanged(one)).toEqual({ checked: 1, removed: 0, pending: 0 });
+    expect(await results.read(one)).toMatchObject({ answer: mark });
 });

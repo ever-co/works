@@ -61,6 +61,37 @@ function reference(row: Coordinates): ChatMessage {
     };
 }
 
+/** Stored policy is a canonical projection. Missing, malformed or empty provenance cannot
+ * justify keeping an answer. Do not treat an unavailable live authority as corrupted data. */
+function storedAuthority(ref: ChatMessage, lineage: string | null) {
+    if (!lineage) return;
+    try {
+        const used = authority(ref, JSON.parse(lineage));
+        if (Object.keys(used.grants).length && JSON.stringify(used) === lineage) return used;
+    } catch {
+        // Do not surface the original JSON or parser diagnostic.
+        return;
+    }
+}
+
+function targetScope({ tenantId, organizationId, userId }: Organization) {
+    if (
+        !identifier(tenantId) ||
+        !identifier(organizationId) ||
+        (userId !== undefined && !identifier(userId))
+    )
+        throw denied();
+    return { tenantId, organizationId, userId };
+}
+
+function sameScope(row: Row, scope: Organization) {
+    return (
+        row.tenant_id === scope.tenantId &&
+        row.organization_id === scope.organizationId &&
+        (scope.userId === undefined || row.user_id === scope.userId)
+    );
+}
+
 function content(secrets: Secrets, value: string) {
     if (!secrets.isEnabled() || !value.startsWith('enc::v1::') || Buffer.byteLength(value) > 64000)
         throw denied();
@@ -205,7 +236,7 @@ export class ProtectedResults {
                     throw denied();
                 });
             const row = await this.find(ref);
-            if (row.notice || (await this.review(row))) throw denied();
+            if (row.notice || 'reason' in (await this.review(row))) throw denied();
         };
     }
 
@@ -229,11 +260,12 @@ export class ProtectedResults {
 
     private async review(row: Row) {
         const ref = reference(row);
-        if (!row.lineage) throw denied();
-        const used = authority(ref, JSON.parse(row.lineage));
+        const used = storedAuthority(ref, row.lineage);
+        if (!used) return this.remove(row, 'access');
         const reason = removalReason(used, await this.current(ref));
         if (!(await this.anchored(ref))) return this.remove(row, 'access');
         if (reason) return this.remove(row, reason);
+        return { used };
     }
 
     private open(payload: string) {
@@ -245,23 +277,23 @@ export class ProtectedResults {
         }
     }
 
+    /** May retire a stale answer. A returned view is for immediate display only. */
     async read(message: ChatMessage) {
         const ref = reference(coordinates(message));
         const row = await this.find(ref);
         if (!(await this.anchored(ref))) throw denied();
         const removed = (reason: Removal) => ({ handling: DISPLAY_ONLY_CONTEXT, removed: reason });
         if (row.notice) return removed(removalNotice(row.notice));
-        const retirement = await this.review(row);
-        if (retirement) return removed(retirement.reason);
+        const review = await this.review(row);
+        if ('reason' in review) return removed(review.reason);
         const live = await this.find(ref);
         if (live.notice) return removed(removalNotice(live.notice));
-        if (
-            !live.payload ||
-            !live.lineage ||
-            live.lineage !== row.lineage ||
-            live.created !== row.created
-        )
-            throw denied();
+        if (live.lineage !== row.lineage || live.created !== row.created) throw denied();
+        return this.reveal(live, review.used);
+    }
+
+    private reveal(live: Row, used: ChatAuthority) {
+        if (!live.payload) throw denied();
         const body = this.open(live.payload);
         if (
             body.purpose !== purpose ||
@@ -272,59 +304,55 @@ export class ProtectedResults {
             throw denied();
         return {
             handling: DISPLAY_ONLY_CONTEXT,
-            ...project(authority(ref, JSON.parse(live.lineage)), body.answer).answer,
+            ...project(used, body.answer).answer,
         };
+    }
+
+    private page(scope: Organization, cutoff?: string, cursor?: string) {
+        const { tenantId, organizationId, userId } = scope;
+        const query = this.db
+            .createQueryBuilder()
+            .select('r.*')
+            .from(TABLE, 'r')
+            .where('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
+                tenantId,
+                organizationId,
+            })
+            .andWhere('r.notice IS NULL');
+        if (userId) query.andWhere('r.user_id = :userId', { userId });
+        if (cutoff) query.andWhere('r.due <= :cutoff', { cutoff });
+        if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
+        return query.orderBy('r.message_id', 'ASC').limit(50).getRawMany<Row>();
+    }
+
+    private async recheck(row: Row) {
+        const reviewed = await this.review(row);
+        if ('reason' in reviewed) return reviewed.changed;
+        await this.db
+            .createQueryBuilder()
+            .update(TABLE)
+            .set({ due: stamp(this.clock() + this.checkMs) })
+            .where(coordinates(reference(row)))
+            .andWhere('notice IS NULL AND due = :due', { due: row.due })
+            .execute();
+        return false;
     }
 
     /** No unscoped scan. Process all matching live rows in bounded, restartable pages. */
     async sweep(scope: Organization, mode: 'changed' | 'due') {
-        const { tenantId, organizationId, userId } = scope;
-        if (
-            !identifier(tenantId) ||
-            !identifier(organizationId) ||
-            (userId !== undefined && !identifier(userId))
-        )
-            throw denied();
-        const cutoff = stamp(this.clock());
+        const target = targetScope(scope);
+        const cutoff = mode === 'due' ? stamp(this.clock()) : undefined;
         const counts = { checked: 0, removed: 0, pending: 0 };
         let cursor: string | undefined;
         for (;;) {
-            const query = this.db
-                .createQueryBuilder()
-                .select('r.*')
-                .from(TABLE, 'r')
-                .where('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
-                    tenantId,
-                    organizationId,
-                })
-                .andWhere('r.notice IS NULL');
-            if (userId) query.andWhere('r.user_id = :userId', { userId });
-            if (mode === 'due') query.andWhere('r.due <= :cutoff', { cutoff });
-            if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
-            const rows = await query.orderBy('r.message_id', 'ASC').limit(50).getRawMany<Row>();
+            const rows = await this.page(target, cutoff, cursor);
             if (!rows.length) return counts;
             for (const row of rows) {
                 cursor = row.message_id;
-                if (
-                    row.tenant_id !== tenantId ||
-                    row.organization_id !== organizationId ||
-                    (userId && row.user_id !== userId)
-                )
-                    continue;
+                if (!sameScope(row, target)) continue;
                 counts.checked++;
                 try {
-                    const retirement = await this.review(row);
-                    if (retirement) {
-                        if (retirement.changed) counts.removed++;
-                        continue;
-                    }
-                    await this.db
-                        .createQueryBuilder()
-                        .update(TABLE)
-                        .set({ due: stamp(this.clock() + this.checkMs) })
-                        .where(coordinates(reference(row)))
-                        .andWhere('notice IS NULL AND due = :due', { due: row.due })
-                        .execute();
+                    if (await this.recheck(row)) counts.removed++;
                 } catch {
                     counts.pending++;
                 }
