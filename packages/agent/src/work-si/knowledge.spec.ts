@@ -605,4 +605,42 @@ describe('Signed publication dates', () => {
         await expect(ask()).rejects.toMatchObject({ status: 404 });
         expect(complete).toHaveBeenCalledTimes(2);
     });
+
+    it('refuses a past millisecond deadline before provisioning or signing a new release', async () => {
+        const { activate, provision, site, key } = await fixture([
+            { ...grant, expiresAt: checkedAt - 1000 },
+        ]);
+        expect(await store.knowledge(site)).toHaveLength(1);
+        await expect(activate()).rejects.toMatchObject({ status: 400 });
+        expect(provision).not.toHaveBeenCalled();
+        expect(await store.read(site, key)).toEqual({ revision: 0, calls: 0 });
+    });
+
+    it('rejects a past millisecond license deadline before minting a shorter approval', async () => {
+        const { activate, service, key } = await fixture([], checkedAt - 1000);
+        await activate();
+        const view = await service.trainingView(work.id, owner);
+        expect(view.examples.map((x) => x.sourceRef)).toEqual([sourceRef]);
+        const decision = {
+            action: 'approve',
+            revision: 0,
+            digest: view.digest,
+            sourceRefs: [sourceRef],
+            confirmRights: true,
+        };
+        await expect(service.trainingDecision(work.id, owner, decision)).rejects.toMatchObject({
+            status: 400,
+        });
+        expect((await store.training.latest(work.id, key)).revision).toBe(0);
+    });
+
+    it('accepts a Unix deadline through the final second of year 9999', async () => {
+        const { activate, site, key } = await fixture([
+            { ...grant, expiresAt: Date.parse('9999-12-31T23:59:59Z') / 1000 },
+        ]);
+        await expect(activate()).resolves.toMatchObject({ status: 'ready' });
+        expect((await store.read(site, key)).release?.sources[0].description).toBe(
+            'No exports. · Exports CSV reports.',
+        );
+    });
 });

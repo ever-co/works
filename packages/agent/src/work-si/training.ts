@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { WORK_SI_MODEL, type WorkSiTrainingView } from '@ever-works/contracts';
 import { digest, type SiteRegistry } from './bindings';
 import { bad, record } from './evidence';
+import { publicationSecond } from './publication-dates';
 import { publicEnabled, type Directory, type DirectoryLoader } from './runtime';
 import { stale, type ReleaseStore } from './store';
 import { trainingProgress } from './training-progress';
@@ -23,6 +24,7 @@ function selection(view: WorkSiTrainingView, input: unknown) {
         confirmRights,
     } = record(input, ['action', 'revision', 'digest', 'sourceRefs', 'confirmRights']);
     if (reviewed !== view.digest) throw stale();
+    if (!publicationSecond(view.licenseExpiry)) throw bad();
     if (
         confirmRights !== true ||
         !Array.isArray(sourceRefs) ||
