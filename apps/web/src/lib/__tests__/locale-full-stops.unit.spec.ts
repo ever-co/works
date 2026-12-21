@@ -39,7 +39,8 @@ describe('locale punctuation', () => {
     });
 
     it.each(otherLocales)('%s has no ideographic full stop', (locale) => {
-        const tree = JSON.parse(readFileSync(resolve(MESSAGES_DIR, `${locale}.json`), 'utf8')) as Tree;
+        const file = resolve(MESSAGES_DIR, `${locale}.json`);
+        const tree = JSON.parse(readFileSync(file, 'utf8')) as Tree;
         expect(messagesWith(tree, IDEOGRAPHIC_FULL_STOP)).toEqual([]);
     });
 });
