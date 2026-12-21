@@ -9,7 +9,7 @@ description: Choose where a Work is published — the managed *.ever.works addre
 
 Every Work whose kind produces a site — Website, Landing Page, Blog, Directory, Awesome Repo, Knowledge Base, Store — ends up at a public address. This guide covers the whole path: picking a deploy target, wiring its credentials, running a deploy from the **Deploy** tab, attaching your own domain and verifying its DNS, and moving a Work from one provider to another later.
 
-Routes are written the way you would type them, without the locale prefix — the address bar shows `/en/works/:id/deploy`, this guide says `/works/:id/deploy`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/works/:id/deploy` has no locale prefix.
 
 ## The four deploy targets
 

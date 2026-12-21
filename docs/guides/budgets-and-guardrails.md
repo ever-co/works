@@ -14,7 +14,7 @@ A workforce that runs while you sleep is only worth having if you can say, preci
 
 They are separate on purpose. A cheap action can still be destructive, and an expensive one can be perfectly routine. This guide walks every ceiling the platform ships, says where each one is set, what happens when it is reached, and ends with a checklist you can apply to a brand-new team in about ten minutes.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/agents`, this guide says `/agents`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/agents` has no locale prefix.
 
 ```mermaid
 flowchart TD

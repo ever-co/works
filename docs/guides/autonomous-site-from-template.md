@@ -18,7 +18,7 @@ Four decisions make the loop:
 | **How far it may go**        | Budgets at account, Mission and Work scope       | The spend ceiling, and what pauses when it is reached.                   |
 | **When you get pulled in**   | Guardrails, the Inbox and the approvals queue    | The moments a human still decides.                                       |
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/templates`, this guide says `/templates`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/templates` has no locale prefix.
 
 ```mermaid
 flowchart LR

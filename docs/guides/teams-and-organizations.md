@@ -11,7 +11,7 @@ Ever Works has three separate ideas that all sound like "who works on this", and
 
 Read it in order the first time. Each step below builds on the one before it, and the first step is not optional — Teams do not exist outside an Organization.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/teams`, this guide says `/teams`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/teams` has no locale prefix.
 
 ## The three layers, and which one you want
 

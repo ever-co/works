@@ -16,7 +16,7 @@ There are two genuinely different ways in:
 - **The list does not exist yet** — start from the **Awesome Repo** chip on `/new` and let the pipeline research it from a prompt.
 - **The list already exists** — import the README at `/works/new?mode=import`, where the source becomes _research seed_ rather than content to copy, and an **expansion factor** decides how far past it the run goes.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/works/new`, this guide says `/works/new`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/works/new` has no locale prefix.
 
 ```mermaid
 flowchart LR

@@ -11,7 +11,7 @@ A **Landing Page** is the most focused thing you can build in Ever Works: one pa
 
 This quickstart takes you from an empty account to a live URL in six steps, and it is explicit about the places where you still do the work yourself.
 
-Routes are written the way you would type them, without the locale prefix — the address bar shows `/en/works/new`, this guide says `/works/new`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/works/new` has no locale prefix.
 
 ```mermaid
 flowchart LR

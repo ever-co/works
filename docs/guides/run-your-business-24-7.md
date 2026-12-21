@@ -11,7 +11,7 @@ Building a website is one afternoon. **Running** the thing afterwards — writin
 
 It assumes you already have at least one [Work](../features/creating-a-work.md) — a directory, a blog, a landing page. If you do not, build one first with the [Directory quickstart](./quickstart-directory.md), then come back.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/agents`, this guide says `/agents`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/agents` has no locale prefix.
 
 ```mermaid
 flowchart TD

@@ -16,7 +16,7 @@ There are four different mechanisms behind the word "integration", and mixing th
 - **Notification channels** are an outbound-only family for alerts, digests and agent pings, with their own settings screen and a test button.
 - **The event spine** is the single pipeline underneath all of them: dedupe, Activity, Memory, Meetings.
 
-Dashboard routes are written the way you type them, without the locale prefix — the address bar shows `/en/plugins`, this guide says `/plugins`. API examples use `https://api.ever.works`; on a self-hosted install, swap in your own API origin.
+Dashboard routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/plugins` has no locale prefix. API examples use `https://api.ever.works`; on a self-hosted install, swap in your own API origin.
 
 ```mermaid
 flowchart LR

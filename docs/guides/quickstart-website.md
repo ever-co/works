@@ -9,7 +9,7 @@ description: Ship a multi-page marketing site as a Website Work — the chip, th
 
 This guide takes you from an empty dashboard to a deployed, agent-maintained marketing site on your own domain. It uses the **Website** Work kind — a multi-page site for a business, service or brand, as opposed to a one-page landing page or a [directory](../features/creating-a-work.md).
 
-Routes are written the way you would type them, without the locale prefix — the address bar shows `/en/works`, this guide says `/works`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/works` has no locale prefix.
 
 ```mermaid
 flowchart LR

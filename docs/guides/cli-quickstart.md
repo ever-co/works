@@ -23,7 +23,7 @@ Two things to know before you start, because they shape everything below:
 - **Most `work` commands are interactive.** They prompt with `inquirer` and take no flags. That makes them excellent for a terminal session and unsuitable for a cron job — see [Scripting the CLI](#scripting-the-cli) for the subset that is non-interactive.
 - **The CLI is a client, not a second platform.** Everything it does exists over REST too, so anything the CLI has not grown a command for yet is still reachable with `curl`, the MCP server ([what it is](../features/mcp-server.md), [how to connect a client](./mcp-server-setup.md)), or the dashboard chat rail.
 
-Dashboard routes in this guide are written the way you would type them, without the locale prefix — the address bar shows `/en/settings/plugins`, this guide says `/settings/plugins`.
+Dashboard routes in this guide are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/settings/plugins` has no locale prefix.
 
 ```mermaid
 flowchart LR

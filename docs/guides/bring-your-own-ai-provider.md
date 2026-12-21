@@ -11,7 +11,7 @@ Ever Works never hard-wires a model. Every AI call — generating a Work, writin
 
 This guide takes you from the choice in the setup wizard to a provider configured, tiered, overridden per Work, and visible in your usage reports.
 
-Routes are written without the locale prefix — the address bar shows `/en/settings/plugins/ai-provider`, this guide says `/settings/plugins/ai-provider`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/settings/plugins/ai-provider` has no locale prefix.
 
 ```mermaid
 flowchart LR

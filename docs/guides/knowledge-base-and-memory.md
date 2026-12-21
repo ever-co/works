@@ -11,7 +11,7 @@ An agent that starts every run from a blank prompt will rewrite your brand voice
 
 Ever Works ships that place in four layers: a **Knowledge Base** per [Work](../features/creating-a-work.md), the **originals** those documents were extracted from, an organization-wide **Memory** that fans every Work's KB into one searchable catalog, and the **Agent definition files** that carry an agent's identity across every run it will ever do. This guide walks the whole loop — seed it, write it, review what the agents added, ask it questions, and keep it clean.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/works`, this guide says `/works`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/works` has no locale prefix.
 
 ```mermaid
 flowchart TD

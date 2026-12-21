@@ -14,7 +14,7 @@ An import does one of two things, and the difference matters:
 - **Copy.** The source is read once and written into three new repositories created under your account or organization. The source is never modified.
 - **Link.** The repository you already own becomes the Work's data repository. Nothing is copied, nothing is moved, and the platform commits back into it — which is why linking requires write access.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/works/new`, this guide says `/works/new`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/works/new` has no locale prefix.
 
 ```mermaid
 flowchart TD

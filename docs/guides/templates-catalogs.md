@@ -11,7 +11,7 @@ Ever Works uses the word **template** for several different things, and they are
 
 This guide puts them all on one page: what each system holds, which screen it appears on, what you can do to it (fork it, add your own, restyle it with an AI agent, pull the base's updates back down), and how to contribute to the public catalog repositories that back the external ones.
 
-Routes are written the way you type them, without the locale prefix — the address bar shows `/en/templates`, this guide says `/templates`.
+Routes are written the way the address bar shows them: the dashboard keeps your language in a cookie, so a path such as `/templates` has no locale prefix.
 
 ## The template systems, side by side
 
