@@ -58,7 +58,6 @@ import {
     saveCreateWorkDraft,
     type CreateWorkDraft,
     type CreateWorkDraftFields,
-    type CreateWorkDraftForm,
 } from '@/lib/works/create-work-draft.shared';
 
 export type CreationMode = 'ai' | 'manual' | 'import';
@@ -194,10 +193,7 @@ interface NewWorkClientProps {
 }
 
 /** The form on screen that keeps a draft, mirroring the render below. */
-function draftFormShown(
-    kind: InitialWorkKind,
-    mode: CreationMode | null,
-): CreateWorkDraftForm | null {
+function draftFormShown(kind: InitialWorkKind, mode: CreationMode | null) {
     if (mode === null || mode === 'import') {
         return null;
     }
@@ -211,8 +207,8 @@ function draftFormShown(
 }
 
 /** A returned draft remounts the forms once, so they open with its fields. */
-function draftFormKey(draft: CreateWorkDraft | null): string {
-    if (draft) {
+function draftFormKey(hasReturnedDraft: boolean): string {
+    if (hasReturnedDraft) {
         return 'returned-draft';
     }
     return 'blank';
@@ -308,7 +304,9 @@ export default function NewWorkClient({
         : selectedKind;
 
     const returnedDraft = useReturnedCreateWorkDraft(returnedFromConnect);
-    const formDraftRef = useRef<CreateWorkDraft | null>(null);
+    const hasReturnedDraft = returnedDraft !== null;
+    const formKey = draftFormKey(hasReturnedDraft);
+    const formDraftRef = useRef<CreateWorkDraft>(null);
     const keepCreatorDraft = useCallback((fields: CreateWorkDraftFields) => {
         formDraftRef.current = { form: 'ai-creator', fields };
     }, []);
@@ -318,11 +316,11 @@ export default function NewWorkClient({
     const prepareConnect = (): string => {
         const shownForm = draftFormShown(effectiveKind, creationMode);
         const draft = formDraftRef.current;
-        let draftToKeep: CreateWorkDraft | null = null;
         if (draft?.form === shownForm) {
-            draftToKeep = draft;
+            saveCreateWorkDraft(draft);
+        } else {
+            saveCreateWorkDraft(null);
         }
-        saveCreateWorkDraft(draftToKeep);
         if (creationMode === null) {
             return ROUTES.DASHBOARD_WORKS_NEW;
         }
@@ -572,7 +570,7 @@ export default function NewWorkClient({
                     keeps its own form regardless of the selected kind. */}
                 {effectiveKind === 'repo' && creationMode !== 'import' && (
                     <RepositoryWorkForm
-                        key={draftFormKey(returnedDraft)}
+                        key={formKey}
                         gitProvider={selectedProviderId || undefined}
                         initialRepositoryUrl={repositoryUrlSeed || initialPrompt}
                         draft={draftFieldsFor(returnedDraft, 'repository')}
@@ -605,7 +603,7 @@ export default function NewWorkClient({
                        and the form starts empty so we don't re-prompt
                        them inside the canvas. */
                         <WorkAICreator
-                            key={draftFormKey(returnedDraft)}
+                            key={formKey}
                             gitProvider={selectedProviderId || undefined}
                             gitConnected={gitConnected}
                             managedGitStorage={managedGitStorage}
