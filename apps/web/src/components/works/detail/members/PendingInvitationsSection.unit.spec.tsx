@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkInvitation } from '@/lib/api/invitations';
@@ -84,5 +84,31 @@ describe('PendingInvitationsSection', () => {
 
         expect(screen.getByRole('button', { name: 'Révocation…' })).toBeDisabled();
         expect(mocks.revokeInvitation).toHaveBeenCalledWith('work-1', 'inv-1');
+    });
+
+    it('drops the row once the link is revoked', async () => {
+        mocks.revokeInvitation.mockResolvedValue({ ok: true, data: true });
+        renderSection('fr');
+
+        fireEvent.click(screen.getAllByRole('button', { name: 'Révoquer' })[0]);
+
+        await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(2));
+        expect(screen.queryByText('colleague@example.com')).toBeNull();
+    });
+
+    it('keeps the row and says why when the revoke fails', async () => {
+        mocks.revokeInvitation.mockResolvedValue({
+            ok: false,
+            error: 'Failed to revoke invitation. Please try again.',
+        });
+        renderSection('fr');
+
+        fireEvent.click(screen.getAllByRole('button', { name: 'Révoquer' })[0]);
+
+        expect(
+            await screen.findByText('Failed to revoke invitation. Please try again.'),
+        ).toBeInTheDocument();
+        expect(screen.getAllByRole('listitem')).toHaveLength(3);
+        expect(screen.getAllByRole('button', { name: 'Révoquer' })).toHaveLength(3);
     });
 });

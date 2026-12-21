@@ -122,4 +122,32 @@ describe('InviteMemberDialog', () => {
         expect(screen.getByRole('button', { name: "Copier l'URL" })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Terminé' })).toBeInTheDocument();
     });
+
+    it('creates an owner claim for the login that was typed', async () => {
+        mocks.createInvitation.mockResolvedValue({ ok: true, data: { claimUrl: null } });
+        renderDialog('en');
+        openOwnerClaim('Claim link');
+        fireEvent.change(screen.getByLabelText('Provider username (e.g. GitHub login)'), {
+            target: { value: 'example-user' },
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Create link' }));
+
+        await waitFor(() =>
+            expect(mocks.createInvitation).toHaveBeenCalledWith('work-1', {
+                role: 'owner-claim',
+                email: undefined,
+                expectedProviderUsername: 'example-user',
+            }),
+        );
+    });
+
+    it('asks for the email of a direct invite in the language of the page', () => {
+        renderDialog('fr');
+
+        fireEvent.click(screen.getByRole('button', { name: "Envoyer l'invitation" }));
+
+        expect(screen.getByText("L'adresse e-mail est requise.")).toBeInTheDocument();
+        expect(mocks.inviteMember).not.toHaveBeenCalled();
+    });
 });
