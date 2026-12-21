@@ -73,7 +73,7 @@ export function DataManagement() {
                         </div>
                     </div>
 
-                    <div className="space-y-3 pl-11">
+                    <div className="space-y-3 ps-11">
                         <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
                             <input
                                 type="checkbox"
@@ -195,7 +195,7 @@ export function DataManagement() {
                         </div>
                     </div>
 
-                    <div className="pl-11">
+                    <div className="ps-11">
                         {!showImport ? (
                             <Button
                                 variant="secondary"
@@ -230,7 +230,7 @@ export function DataManagement() {
                         </div>
                     </div>
 
-                    <div className="pl-11">
+                    <div className="ps-11">
                         <GitHubSync />
                     </div>
                 </div>

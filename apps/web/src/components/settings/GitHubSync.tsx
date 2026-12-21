@@ -160,7 +160,7 @@ export function GitHubSync() {
                         {t('connectGitHub')}
                     </span>
                 </div>
-                <p className="text-sm text-text-muted dark:text-text-muted-dark leading-relaxed pl-11">
+                <p className="text-sm text-text-muted dark:text-text-muted-dark leading-relaxed ps-11">
                     {t('connectGitHubDescription')}
                 </p>
             </div>
@@ -418,7 +418,7 @@ export function GitHubSync() {
                     disabled={isPending}
                     variant="ghost"
                     size="sm"
-                    className="h-8 px-3 text-destructive hover:text-destructive hover:bg-destructive/10 gap-1.5 active:scale-[0.97] transition-all duration-150 ml-auto"
+                    className="h-8 px-3 text-destructive hover:text-destructive hover:bg-destructive/10 gap-1.5 active:scale-[0.97] transition-all duration-150 ms-auto"
                 >
                     <Trash2 className="w-3.5 h-3.5" />
                     {t('disconnect')}

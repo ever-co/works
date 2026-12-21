@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { getSyncStatus } from '@/app/actions/account-transfer';
 import { DataManagement } from './DataManagement';
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -45,6 +46,14 @@ function physicalSpacingIn(group: HTMLElement): string[] {
     return classes.filter((value) => PHYSICAL_SPACING.test(value));
 }
 
+function renderPage() {
+    render(
+        <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
+            <DataManagement />
+        </NextIntlClientProvider>,
+    );
+}
+
 function toggleRow(group: HTMLElement, label: string): HTMLLabelElement {
     const row = within(group).getByLabelText(label).closest('label');
     if (!row) {
@@ -54,11 +63,7 @@ function toggleRow(group: HTMLElement, label: string): HTMLLabelElement {
 }
 
 async function findGroup(name: string): Promise<HTMLElement> {
-    render(
-        <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
-            <DataManagement />
-        </NextIntlClientProvider>,
-    );
+    renderPage();
     return screen.findByRole('group', { name });
 }
 
@@ -84,5 +89,26 @@ describe.each(['Also export', 'Also sync'])('%s toggles', (name) => {
             expect(classOf(toggleRow(group, label))).not.toMatch(START_MARGIN);
         }
         expect(classOf(toggleRow(group, 'Task chat threads'))).toMatch(START_MARGIN);
+    });
+});
+
+describe('Data settings blocks', () => {
+    it('indent their content and place Disconnect from the inline start', async () => {
+        renderPage();
+        await screen.findByRole('button', { name: 'Disconnect' });
+
+        expect(physicalSpacingIn(document.body)).toEqual([]);
+    });
+
+    it('indent the GitHub connect note from the inline start', async () => {
+        vi.mocked(getSyncStatus).mockResolvedValueOnce({
+            success: true,
+            data: { configured: false, hasOAuth: false },
+            error: null,
+        });
+        renderPage();
+        await screen.findByText('Connect GitHub');
+
+        expect(physicalSpacingIn(document.body)).toEqual([]);
     });
 });
