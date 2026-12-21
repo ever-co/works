@@ -3727,7 +3727,85 @@
                     "copyError": "Échec de la copie dans le presse-papiers"
                 },
                 "integration": {
-                    "ownerOnly": "Seul le propriétaire de l'espace de travail ou un admin d'organisation peut créer des clés d'intégration. Un admin gère les clés qu'il a créées."
+                    "title": "Clés d’intégration",
+                    "subtitle": "Des clés pour d’autres systèmes, comme Ever Gauzy. Chaque clé est liée à des organisations, ne dispose que des permissions que vous accordez et ne peut jamais gérer les clés, votre compte ni la facturation.",
+                    "create": "Nouvelle clé d’intégration",
+                    "empty": "Aucune clé d’intégration pour le moment.",
+                    "ownerOnly": "Seul le propriétaire de l'espace de travail ou un admin d'organisation peut créer des clés d'intégration. Un admin gère les clés qu'il a créées.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Intégration"
+                    },
+                    "columns": {
+                        "name": "Nom",
+                        "key": "Clé",
+                        "pins": "Organisations",
+                        "scopes": "Permissions",
+                        "lastUsed": "Dernière utilisation",
+                        "actions": "Actions"
+                    },
+                    "scopeCount": "{count, plural, one {# permission} other {# permissions}}",
+                    "graceUntil": "L’ancienne clé fonctionne jusqu’au {date}",
+                    "dialog": {
+                        "title": "Nouvelle clé d’intégration",
+                        "nameLabel": "Nom",
+                        "namePlaceholder": "p. ex. Ever Gauzy : Acme",
+                        "descriptionLabel": "Description (facultatif)",
+                        "presetLabel": "Préréglage",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Personnalisé"
+                        },
+                        "presetHint": "Le préréglage Ever Gauzy accorde toutes les permissions sauf la création d’organisations (org:write) et l’envoi d’e-mails (email:write). Ne cochez ces deux permissions que si vous en avez besoin.",
+                        "organizationsLabel": "Organisations",
+                        "organizationsHint": "La clé ne fonctionne que dans les organisations que vous choisissez.",
+                        "noOrganizations": "Créez d’abord une organisation : les clés d’intégration sont liées à des organisations.",
+                        "scopesLabel": "Permissions",
+                        "expirationLabel": "Expiration",
+                        "createButton": "Créer la clé",
+                        "cancel": "Annuler",
+                        "keyCreated": "Clé d’intégration créée",
+                        "keyWarning": "Copiez cette clé maintenant et collez-la dans l’autre système. Vous ne pourrez plus la voir.",
+                        "copy": "Copier dans le presse-papiers",
+                        "copied": "Copié !",
+                        "done": "Terminé"
+                    },
+                    "rotate": {
+                        "action": "Renouveler",
+                        "title": "Renouveler la clé d’intégration",
+                        "description": "Un nouveau secret remplace le secret actuel de « {name} ». Le secret actuel continue de fonctionner pendant le délai de grâce : vous pouvez ainsi mettre à jour l’autre système sans interruption de service.",
+                        "graceLabel": "Délai de grâce",
+                        "grace": {
+                            "0": "Aucun (désactiver l’ancien secret maintenant)",
+                            "1": "1 heure",
+                            "24": "24 heures",
+                            "72": "3 jours",
+                            "168": "7 jours"
+                        },
+                        "confirm": "Renouveler",
+                        "cancel": "Annuler",
+                        "rotated": "Nouveau secret créé",
+                        "warning": "Copiez le nouveau secret maintenant. Vous ne pourrez plus le voir."
+                    },
+                    "revoke": {
+                        "title": "Révoquer la clé d’intégration",
+                        "description": "Révoquer « {name} » ? Tous les systèmes qui l’utilisent sont immédiatement déconnectés. Cette action est irréversible.",
+                        "cancel": "Annuler",
+                        "confirm": "Révoquer"
+                    },
+                    "messages": {
+                        "nameRequired": "Veuillez entrer un nom pour la clé",
+                        "organizationsRequired": "Choisissez au moins une organisation",
+                        "scopesRequired": "Choisissez au moins une permission",
+                        "createSuccess": "Clé d’intégration créée",
+                        "createError": "Échec de la création de la clé d’intégration",
+                        "rotateSuccess": "Clé renouvelée",
+                        "rotateError": "Échec du renouvellement de la clé",
+                        "revokeSuccess": "Clé d’intégration révoquée",
+                        "revokeError": "Échec de la révocation de la clé d’intégration",
+                        "copyError": "Échec de la copie dans le presse-papiers"
+                    }
                 }
             },
             "billing": {

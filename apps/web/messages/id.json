@@ -3653,7 +3653,85 @@
                     "copyError": "Gagal menyalin ke clipboard"
                 },
                 "integration": {
-                    "ownerOnly": "Hanya pemilik ruang kerja atau admin organisasi yang dapat membuat kunci integrasi. Admin mengelola kunci yang dibuatnya."
+                    "title": "Kunci integrasi",
+                    "subtitle": "Kunci untuk sistem lain, seperti Ever Gauzy. Setiap kunci terikat pada organisasi, hanya membawa cakupan yang Anda berikan, dan tidak pernah bisa mengelola kunci, akun Anda, atau penagihan.",
+                    "create": "Kunci integrasi baru",
+                    "empty": "Belum ada kunci integrasi.",
+                    "ownerOnly": "Hanya pemilik ruang kerja atau admin organisasi yang dapat membuat kunci integrasi. Admin mengelola kunci yang dibuatnya.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integrasi"
+                    },
+                    "columns": {
+                        "name": "Nama",
+                        "key": "Kunci",
+                        "pins": "Organisasi",
+                        "scopes": "Cakupan",
+                        "lastUsed": "Terakhir digunakan",
+                        "actions": "Aksi"
+                    },
+                    "scopeCount": "{count, plural, other {# cakupan}}",
+                    "graceUntil": "Kunci sebelumnya berlaku hingga {date}",
+                    "dialog": {
+                        "title": "Kunci integrasi baru",
+                        "nameLabel": "Nama",
+                        "namePlaceholder": "mis. Ever Gauzy: Acme",
+                        "descriptionLabel": "Deskripsi (opsional)",
+                        "presetLabel": "Prasetel",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Kustom"
+                        },
+                        "presetHint": "Prasetel Ever Gauzy memberikan semua cakupan kecuali membuat organisasi (org:write) dan mengirim email (email:write). Centang keduanya hanya jika Anda membutuhkannya.",
+                        "organizationsLabel": "Organisasi",
+                        "organizationsHint": "Kunci hanya berfungsi di dalam organisasi yang Anda pilih.",
+                        "noOrganizations": "Buat organisasi terlebih dahulu: kunci integrasi terikat pada organisasi.",
+                        "scopesLabel": "Cakupan",
+                        "expirationLabel": "Kedaluwarsa",
+                        "createButton": "Buat kunci",
+                        "cancel": "Batal",
+                        "keyCreated": "Kunci integrasi dibuat",
+                        "keyWarning": "Salin kunci ini sekarang dan tempelkan ke sistem lain. Anda tidak akan bisa melihatnya lagi.",
+                        "copy": "Salin ke clipboard",
+                        "copied": "Disalin!",
+                        "done": "Selesai"
+                    },
+                    "rotate": {
+                        "action": "Putar",
+                        "title": "Putar kunci integrasi",
+                        "description": "Rahasia baru menggantikan rahasia saat ini untuk \"{name}\". Rahasia saat ini tetap berfungsi selama masa tenggang, sehingga Anda dapat memperbarui sistem lain tanpa waktu henti.",
+                        "graceLabel": "Masa tenggang",
+                        "grace": {
+                            "0": "Tidak ada (hentikan rahasia lama sekarang)",
+                            "1": "1 jam",
+                            "24": "24 jam",
+                            "72": "3 hari",
+                            "168": "7 hari"
+                        },
+                        "confirm": "Putar",
+                        "cancel": "Batal",
+                        "rotated": "Rahasia baru dibuat",
+                        "warning": "Salin rahasia baru sekarang. Anda tidak akan bisa melihatnya lagi."
+                    },
+                    "revoke": {
+                        "title": "Cabut kunci integrasi",
+                        "description": "Cabut \"{name}\"? Setiap sistem yang menggunakannya langsung terputus. Aksi ini tidak dapat dibatalkan.",
+                        "cancel": "Batal",
+                        "confirm": "Cabut"
+                    },
+                    "messages": {
+                        "nameRequired": "Masukkan nama untuk kunci",
+                        "organizationsRequired": "Pilih setidaknya satu organisasi",
+                        "scopesRequired": "Pilih setidaknya satu cakupan",
+                        "createSuccess": "Kunci integrasi dibuat",
+                        "createError": "Gagal membuat kunci integrasi",
+                        "rotateSuccess": "Kunci diputar",
+                        "rotateError": "Gagal memutar kunci",
+                        "revokeSuccess": "Kunci integrasi dicabut",
+                        "revokeError": "Gagal mencabut kunci integrasi",
+                        "copyError": "Gagal menyalin ke clipboard"
+                    }
                 }
             },
             "billing": {

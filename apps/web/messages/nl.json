@@ -3653,7 +3653,85 @@
                     "copyError": "Kon niet kopiëren naar klembord"
                 },
                 "integration": {
-                    "ownerOnly": "Alleen de eigenaar van de werkruimte of een beheerder van een organisatie kan integratiesleutels maken. Een beheerder beheert de zelf gemaakte sleutels."
+                    "title": "Integratiesleutels",
+                    "subtitle": "Sleutels voor andere systemen, zoals Ever Gauzy. Elke sleutel is gekoppeld aan organisaties, heeft alleen de bereiken die je toekent en kan nooit sleutels, je account of de facturering beheren.",
+                    "create": "Nieuwe integratiesleutel",
+                    "empty": "Nog geen integratiesleutels.",
+                    "ownerOnly": "Alleen de eigenaar van de werkruimte of een beheerder van een organisatie kan integratiesleutels maken. Een beheerder beheert de zelf gemaakte sleutels.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integratie"
+                    },
+                    "columns": {
+                        "name": "Naam",
+                        "key": "Sleutel",
+                        "pins": "Organisaties",
+                        "scopes": "Bereiken",
+                        "lastUsed": "Laatst gebruikt",
+                        "actions": "Acties"
+                    },
+                    "scopeCount": "{count, plural, one {# bereik} other {# bereiken}}",
+                    "graceUntil": "Vorige sleutel werkt tot {date}",
+                    "dialog": {
+                        "title": "Nieuwe integratiesleutel",
+                        "nameLabel": "Naam",
+                        "namePlaceholder": "bijv. Ever Gauzy voor Acme",
+                        "descriptionLabel": "Beschrijving (optioneel)",
+                        "presetLabel": "Voorinstelling",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Aangepast"
+                        },
+                        "presetHint": "De voorinstelling Ever Gauzy kent alle bereiken toe, behalve organisaties aanmaken (org:write) en e-mail verzenden (email:write). Vink die twee alleen aan als je ze nodig hebt.",
+                        "organizationsLabel": "Organisaties",
+                        "organizationsHint": "De sleutel werkt alleen binnen de organisaties die je kiest.",
+                        "noOrganizations": "Maak eerst een organisatie aan: integratiesleutels zijn gekoppeld aan organisaties.",
+                        "scopesLabel": "Bereiken",
+                        "expirationLabel": "Vervaldatum",
+                        "createButton": "Sleutel aanmaken",
+                        "cancel": "Annuleren",
+                        "keyCreated": "Integratiesleutel aangemaakt",
+                        "keyWarning": "Kopieer deze sleutel nu en plak hem in het andere systeem. Je kunt hem niet meer bekijken.",
+                        "copy": "Kopiëren naar klembord",
+                        "copied": "Gekopieerd!",
+                        "done": "Klaar"
+                    },
+                    "rotate": {
+                        "action": "Roteren",
+                        "title": "Integratiesleutel roteren",
+                        "description": "Een nieuw geheim vervangt het huidige voor \"{name}\". Het huidige geheim blijft werken tijdens de overgangsperiode, zodat je het andere systeem zonder onderbreking kunt bijwerken.",
+                        "graceLabel": "Overgangsperiode",
+                        "grace": {
+                            "0": "Geen (oude geheim nu stopzetten)",
+                            "1": "1 uur",
+                            "24": "24 uur",
+                            "72": "3 dagen",
+                            "168": "7 dagen"
+                        },
+                        "confirm": "Roteren",
+                        "cancel": "Annuleren",
+                        "rotated": "Nieuw geheim aangemaakt",
+                        "warning": "Kopieer het nieuwe geheim nu. Je kunt het niet meer bekijken."
+                    },
+                    "revoke": {
+                        "title": "Integratiesleutel intrekken",
+                        "description": "\"{name}\" intrekken? Elk systeem dat deze sleutel gebruikt, wordt direct ontkoppeld. Dit kan niet ongedaan worden gemaakt.",
+                        "cancel": "Annuleren",
+                        "confirm": "Intrekken"
+                    },
+                    "messages": {
+                        "nameRequired": "Voer een naam in voor de sleutel",
+                        "organizationsRequired": "Kies minstens één organisatie",
+                        "scopesRequired": "Kies minstens één bereik",
+                        "createSuccess": "Integratiesleutel aangemaakt",
+                        "createError": "Kon de integratiesleutel niet aanmaken",
+                        "rotateSuccess": "Sleutel geroteerd",
+                        "rotateError": "Kon de sleutel niet roteren",
+                        "revokeSuccess": "Integratiesleutel ingetrokken",
+                        "revokeError": "Kon de integratiesleutel niet intrekken",
+                        "copyError": "Kon niet kopiëren naar klembord"
+                    }
                 }
             },
             "billing": {

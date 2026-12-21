@@ -3653,7 +3653,85 @@
                     "copyError": "Errore nella copia negli appunti"
                 },
                 "integration": {
-                    "ownerOnly": "Solo il proprietario dello spazio di lavoro o un admin di un'organizzazione può creare chiavi di integrazione. Un admin gestisce le chiavi che ha creato."
+                    "title": "Chiavi di integrazione",
+                    "subtitle": "Chiavi per altri sistemi, come Ever Gauzy. Ogni chiave è vincolata a delle organizzazioni, ha solo gli ambiti che concedi e non può mai gestire le chiavi, il tuo account o la fatturazione.",
+                    "create": "Nuova chiave di integrazione",
+                    "empty": "Nessuna chiave di integrazione.",
+                    "ownerOnly": "Solo il proprietario dello spazio di lavoro o un admin di un'organizzazione può creare chiavi di integrazione. Un admin gestisce le chiavi che ha creato.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integrazione"
+                    },
+                    "columns": {
+                        "name": "Nome",
+                        "key": "Chiave",
+                        "pins": "Organizzazioni",
+                        "scopes": "Ambiti",
+                        "lastUsed": "Ultimo uso",
+                        "actions": "Azioni"
+                    },
+                    "scopeCount": "{count, plural, one {# ambito} other {# ambiti}}",
+                    "graceUntil": "La chiave precedente funziona fino al {date}",
+                    "dialog": {
+                        "title": "Nuova chiave di integrazione",
+                        "nameLabel": "Nome",
+                        "namePlaceholder": "es. Ever Gauzy: Acme",
+                        "descriptionLabel": "Descrizione (facoltativa)",
+                        "presetLabel": "Preimpostazione",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Personalizzata"
+                        },
+                        "presetHint": "La preimpostazione Ever Gauzy concede tutti gli ambiti tranne la creazione di organizzazioni (org:write) e l'invio di email (email:write). Seleziona questi due solo se ti servono.",
+                        "organizationsLabel": "Organizzazioni",
+                        "organizationsHint": "La chiave funziona solo all'interno delle organizzazioni che scegli.",
+                        "noOrganizations": "Crea prima un'organizzazione: le chiavi di integrazione sono vincolate alle organizzazioni.",
+                        "scopesLabel": "Ambiti",
+                        "expirationLabel": "Scadenza",
+                        "createButton": "Crea chiave",
+                        "cancel": "Annulla",
+                        "keyCreated": "Chiave di integrazione creata",
+                        "keyWarning": "Copia questa chiave ora e incollala nell'altro sistema. Non potrai più vederla.",
+                        "copy": "Copia negli appunti",
+                        "copied": "Copiato!",
+                        "done": "Fatto"
+                    },
+                    "rotate": {
+                        "action": "Ruota",
+                        "title": "Ruota chiave di integrazione",
+                        "description": "Un nuovo segreto sostituisce quello attuale per \"{name}\". Il segreto attuale continua a funzionare durante il periodo di tolleranza, così puoi aggiornare l'altro sistema senza interruzioni.",
+                        "graceLabel": "Periodo di tolleranza",
+                        "grace": {
+                            "0": "Nessuno (disattiva subito il vecchio segreto)",
+                            "1": "1 ora",
+                            "24": "24 ore",
+                            "72": "3 giorni",
+                            "168": "7 giorni"
+                        },
+                        "confirm": "Ruota",
+                        "cancel": "Annulla",
+                        "rotated": "Nuovo segreto creato",
+                        "warning": "Copia ora il nuovo segreto. Non potrai più vederlo."
+                    },
+                    "revoke": {
+                        "title": "Revoca chiave di integrazione",
+                        "description": "Revocare \"{name}\"? Tutti i sistemi che la usano vengono scollegati immediatamente. Questa azione non è reversibile.",
+                        "cancel": "Annulla",
+                        "confirm": "Revoca"
+                    },
+                    "messages": {
+                        "nameRequired": "Inserisci un nome per la chiave",
+                        "organizationsRequired": "Scegli almeno un'organizzazione",
+                        "scopesRequired": "Scegli almeno un ambito",
+                        "createSuccess": "Chiave di integrazione creata",
+                        "createError": "Errore nella creazione della chiave di integrazione",
+                        "rotateSuccess": "Chiave ruotata",
+                        "rotateError": "Errore nella rotazione della chiave",
+                        "revokeSuccess": "Chiave di integrazione revocata",
+                        "revokeError": "Errore nella revoca della chiave di integrazione",
+                        "copyError": "Errore nella copia negli appunti"
+                    }
                 }
             },
             "billing": {

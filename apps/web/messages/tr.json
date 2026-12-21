@@ -3653,7 +3653,85 @@
                     "copyError": "Panoya kopyalanamadı"
                 },
                 "integration": {
-                    "ownerOnly": "Entegrasyon anahtarlarını yalnızca çalışma alanı sahibi veya bir kuruluş yöneticisi oluşturabilir. Yönetici, kendi oluşturduğu anahtarları yönetir."
+                    "title": "Entegrasyon anahtarları",
+                    "subtitle": "Ever Gauzy gibi diğer sistemler için anahtarlar. Her anahtar kuruluşlara sabitlenir, yalnızca verdiğiniz kapsamları taşır ve anahtarları, hesabınızı veya faturalamayı asla yönetemez.",
+                    "create": "Yeni entegrasyon anahtarı",
+                    "empty": "Henüz entegrasyon anahtarı yok.",
+                    "ownerOnly": "Entegrasyon anahtarlarını yalnızca çalışma alanı sahibi veya bir kuruluş yöneticisi oluşturabilir. Yönetici, kendi oluşturduğu anahtarları yönetir.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Entegrasyon"
+                    },
+                    "columns": {
+                        "name": "Ad",
+                        "key": "Anahtar",
+                        "pins": "Kuruluşlar",
+                        "scopes": "Kapsamlar",
+                        "lastUsed": "Son kullanım",
+                        "actions": "Eylemler"
+                    },
+                    "scopeCount": "{count, plural, one {# kapsam} other {# kapsam}}",
+                    "graceUntil": "Önceki anahtar {date} tarihine kadar çalışır",
+                    "dialog": {
+                        "title": "Yeni entegrasyon anahtarı",
+                        "nameLabel": "Ad",
+                        "namePlaceholder": "ör. Ever Gauzy: Acme",
+                        "descriptionLabel": "Açıklama (isteğe bağlı)",
+                        "presetLabel": "Ön ayar",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Özel"
+                        },
+                        "presetHint": "Ever Gauzy ön ayarı, kuruluş oluşturma (org:write) ve e-posta gönderme (email:write) dışındaki tüm kapsamları verir. Bu ikisini yalnızca ihtiyacınız varsa işaretleyin.",
+                        "organizationsLabel": "Kuruluşlar",
+                        "organizationsHint": "Anahtar yalnızca seçtiğiniz kuruluşların içinde çalışır.",
+                        "noOrganizations": "Önce bir kuruluş oluşturun: entegrasyon anahtarları kuruluşlara sabitlenir.",
+                        "scopesLabel": "Kapsamlar",
+                        "expirationLabel": "Sona erme",
+                        "createButton": "Anahtar oluştur",
+                        "cancel": "İptal",
+                        "keyCreated": "Entegrasyon anahtarı oluşturuldu",
+                        "keyWarning": "Bu anahtarı şimdi kopyalayın ve diğer sisteme yapıştırın. Tekrar göremeyeceksiniz.",
+                        "copy": "Panoya kopyala",
+                        "copied": "Kopyalandı!",
+                        "done": "Tamam"
+                    },
+                    "rotate": {
+                        "action": "Değiştir",
+                        "title": "Entegrasyon anahtarını değiştir",
+                        "description": "Yeni bir gizli anahtar, \"{name}\" için mevcut olanın yerini alır. Mevcut gizli anahtar ek süre boyunca çalışmaya devam eder, böylece diğer sistemi kesinti olmadan güncelleyebilirsiniz.",
+                        "graceLabel": "Ek süre",
+                        "grace": {
+                            "0": "Yok (eski gizli anahtarı şimdi durdur)",
+                            "1": "1 saat",
+                            "24": "24 saat",
+                            "72": "3 gün",
+                            "168": "7 gün"
+                        },
+                        "confirm": "Değiştir",
+                        "cancel": "İptal",
+                        "rotated": "Yeni gizli anahtar oluşturuldu",
+                        "warning": "Yeni gizli anahtarı şimdi kopyalayın. Tekrar göremeyeceksiniz."
+                    },
+                    "revoke": {
+                        "title": "Entegrasyon anahtarını iptal et",
+                        "description": "\"{name}\" iptal edilsin mi? Onu kullanan tüm sistemlerin bağlantısı hemen kesilir. Bu işlem geri alınamaz.",
+                        "cancel": "İptal",
+                        "confirm": "İptal et"
+                    },
+                    "messages": {
+                        "nameRequired": "Lütfen anahtar için bir ad girin",
+                        "organizationsRequired": "En az bir kuruluş seçin",
+                        "scopesRequired": "En az bir kapsam seçin",
+                        "createSuccess": "Entegrasyon anahtarı oluşturuldu",
+                        "createError": "Entegrasyon anahtarı oluşturulamadı",
+                        "rotateSuccess": "Anahtar değiştirildi",
+                        "rotateError": "Anahtar değiştirilemedi",
+                        "revokeSuccess": "Entegrasyon anahtarı iptal edildi",
+                        "revokeError": "Entegrasyon anahtarı iptal edilemedi",
+                        "copyError": "Panoya kopyalanamadı"
+                    }
                 }
             },
             "billing": {

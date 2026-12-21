@@ -3653,7 +3653,85 @@
                     "copyError": "Nie udało się skopiować do schowka"
                 },
                 "integration": {
-                    "ownerOnly": "Klucze integracji może tworzyć tylko właściciel obszaru roboczego lub administrator organizacji. Administrator zarządza kluczami, które sam utworzył."
+                    "title": "Klucze integracji",
+                    "subtitle": "Klucze dla innych systemów, takich jak Ever Gauzy. Każdy klucz jest przypisany do organizacji, ma tylko przyznane przez Ciebie zakresy i nigdy nie może zarządzać kluczami, Twoim kontem ani rozliczeniami.",
+                    "create": "Nowy klucz integracji",
+                    "empty": "Brak kluczy integracji.",
+                    "ownerOnly": "Klucze integracji może tworzyć tylko właściciel obszaru roboczego lub administrator organizacji. Administrator zarządza kluczami, które sam utworzył.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integracja"
+                    },
+                    "columns": {
+                        "name": "Nazwa",
+                        "key": "Klucz",
+                        "pins": "Organizacje",
+                        "scopes": "Zakresy",
+                        "lastUsed": "Ostatnio używany",
+                        "actions": "Akcje"
+                    },
+                    "scopeCount": "{count, plural, one {# zakres} few {# zakresy} many {# zakresów} other {# zakresu}}",
+                    "graceUntil": "Poprzedni klucz działa do {date}",
+                    "dialog": {
+                        "title": "Nowy klucz integracji",
+                        "nameLabel": "Nazwa",
+                        "namePlaceholder": "np. Ever Gauzy dla Acme",
+                        "descriptionLabel": "Opis (opcjonalnie)",
+                        "presetLabel": "Ustawienie wstępne",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Niestandardowe"
+                        },
+                        "presetHint": "Ustawienie wstępne Ever Gauzy przyznaje wszystkie zakresy oprócz tworzenia organizacji (org:write) i wysyłania e-maili (email:write). Zaznacz te dwa tylko wtedy, gdy ich potrzebujesz.",
+                        "organizationsLabel": "Organizacje",
+                        "organizationsHint": "Klucz działa tylko w wybranych przez Ciebie organizacjach.",
+                        "noOrganizations": "Najpierw utwórz organizację: klucze integracji są przypisane do organizacji.",
+                        "scopesLabel": "Zakresy",
+                        "expirationLabel": "Ważność",
+                        "createButton": "Utwórz klucz",
+                        "cancel": "Anuluj",
+                        "keyCreated": "Klucz integracji utworzony",
+                        "keyWarning": "Skopiuj ten klucz teraz i wklej go w drugim systemie. Nie będziesz mógł go ponownie zobaczyć.",
+                        "copy": "Kopiuj do schowka",
+                        "copied": "Skopiowano!",
+                        "done": "Gotowe"
+                    },
+                    "rotate": {
+                        "action": "Zmień",
+                        "title": "Zmień klucz integracji",
+                        "description": "Nowy sekret zastąpi obecny dla \"{name}\". Obecny sekret działa nadal przez okres przejściowy, więc możesz zaktualizować drugi system bez przerwy w działaniu.",
+                        "graceLabel": "Okres przejściowy",
+                        "grace": {
+                            "0": "Brak (wyłącz stary sekret od razu)",
+                            "1": "1 godzina",
+                            "24": "24 godziny",
+                            "72": "3 dni",
+                            "168": "7 dni"
+                        },
+                        "confirm": "Zmień",
+                        "cancel": "Anuluj",
+                        "rotated": "Utworzono nowy sekret",
+                        "warning": "Skopiuj nowy sekret teraz. Nie będziesz mógł go ponownie zobaczyć."
+                    },
+                    "revoke": {
+                        "title": "Unieważnij klucz integracji",
+                        "description": "Unieważnić \"{name}\"? Każdy system, który go używa, zostanie natychmiast odłączony. Tej czynności nie można cofnąć.",
+                        "cancel": "Anuluj",
+                        "confirm": "Unieważnij"
+                    },
+                    "messages": {
+                        "nameRequired": "Wprowadź nazwę klucza",
+                        "organizationsRequired": "Wybierz co najmniej jedną organizację",
+                        "scopesRequired": "Wybierz co najmniej jeden zakres",
+                        "createSuccess": "Klucz integracji utworzony",
+                        "createError": "Nie udało się utworzyć klucza integracji",
+                        "rotateSuccess": "Klucz zmieniony",
+                        "rotateError": "Nie udało się zmienić klucza",
+                        "revokeSuccess": "Klucz integracji unieważniony",
+                        "revokeError": "Nie udało się unieważnić klucza integracji",
+                        "copyError": "Nie udało się skopiować do schowka"
+                    }
                 }
             },
             "billing": {

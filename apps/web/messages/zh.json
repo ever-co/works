@@ -3653,7 +3653,85 @@
                     "copyError": "复制到剪贴板失败"
                 },
                 "integration": {
-                    "ownerOnly": "只有工作区所有者或组织管理员可以创建集成密钥。管理员管理自己创建的密钥。"
+                    "title": "集成密钥",
+                    "subtitle": "供其他系统（例如 Ever Gauzy）使用的密钥。每个密钥都绑定到特定组织，只拥有您授予的权限范围，并且永远无法管理密钥、您的账户或计费。",
+                    "create": "新建集成密钥",
+                    "empty": "尚无集成密钥。",
+                    "ownerOnly": "只有工作区所有者或组织管理员可以创建集成密钥。管理员管理自己创建的密钥。",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "集成"
+                    },
+                    "columns": {
+                        "name": "名称",
+                        "key": "密钥",
+                        "pins": "组织",
+                        "scopes": "权限范围",
+                        "lastUsed": "最后使用",
+                        "actions": "操作"
+                    },
+                    "scopeCount": "{count, plural, other {# 个权限范围}}",
+                    "graceUntil": "旧密钥在 {date} 之前仍可使用",
+                    "dialog": {
+                        "title": "新建集成密钥",
+                        "nameLabel": "名称",
+                        "namePlaceholder": "例如：Ever Gauzy - Acme",
+                        "descriptionLabel": "描述（可选）",
+                        "presetLabel": "预设",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "自定义"
+                        },
+                        "presetHint": "Ever Gauzy 预设会授予除创建组织 (org:write) 和发送电子邮件 (email:write) 之外的所有权限范围。仅在需要时才勾选这两项。",
+                        "organizationsLabel": "组织",
+                        "organizationsHint": "此密钥仅在您选择的组织内有效。",
+                        "noOrganizations": "请先创建组织：集成密钥需要绑定到组织。",
+                        "scopesLabel": "权限范围",
+                        "expirationLabel": "到期",
+                        "createButton": "创建密钥",
+                        "cancel": "取消",
+                        "keyCreated": "集成密钥已创建",
+                        "keyWarning": "立即复制此密钥并粘贴到其他系统中。您将无法再次查看它。",
+                        "copy": "复制到剪贴板",
+                        "copied": "已复制！",
+                        "done": "完成"
+                    },
+                    "rotate": {
+                        "action": "轮换",
+                        "title": "轮换集成密钥",
+                        "description": "新密钥将替换 \"{name}\" 的当前密钥。当前密钥在宽限期内仍可使用，因此您可以在不中断服务的情况下更新其他系统。",
+                        "graceLabel": "宽限期",
+                        "grace": {
+                            "0": "无（立即停用旧密钥）",
+                            "1": "1 小时",
+                            "24": "24 小时",
+                            "72": "3 天",
+                            "168": "7 天"
+                        },
+                        "confirm": "轮换",
+                        "cancel": "取消",
+                        "rotated": "新密钥已创建",
+                        "warning": "立即复制新密钥。您将无法再次查看它。"
+                    },
+                    "revoke": {
+                        "title": "撤销集成密钥",
+                        "description": "撤销 \"{name}\"？所有使用它的系统将立即断开连接。此操作无法撤销。",
+                        "cancel": "取消",
+                        "confirm": "撤销"
+                    },
+                    "messages": {
+                        "nameRequired": "请输入密钥的名称",
+                        "organizationsRequired": "请至少选择一个组织",
+                        "scopesRequired": "请至少选择一个权限范围",
+                        "createSuccess": "集成密钥已创建",
+                        "createError": "创建集成密钥失败",
+                        "rotateSuccess": "密钥已轮换",
+                        "rotateError": "轮换密钥失败",
+                        "revokeSuccess": "集成密钥已撤销",
+                        "revokeError": "撤销集成密钥失败",
+                        "copyError": "复制到剪贴板失败"
+                    }
                 }
             },
             "billing": {

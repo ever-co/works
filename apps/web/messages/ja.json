@@ -3653,7 +3653,85 @@
                     "copyError": "クリップボードへのコピーに失敗しました"
                 },
                 "integration": {
-                    "ownerOnly": "統合キーを作成できるのは、ワークスペースのオーナーまたは組織の管理者だけです。管理者は自分が作成したキーを管理します。"
+                    "title": "統合キー",
+                    "subtitle": "Ever Gauzy などの他のシステム向けのキーです。各キーは特定の組織に固定され、付与したスコープのみを持ち、キー、アカウント、請求を管理することはできません。",
+                    "create": "新しい統合キー",
+                    "empty": "統合キーはまだありません。",
+                    "ownerOnly": "統合キーを作成できるのは、ワークスペースのオーナーまたは組織の管理者だけです。管理者は自分が作成したキーを管理します。",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "統合"
+                    },
+                    "columns": {
+                        "name": "名前",
+                        "key": "キー",
+                        "pins": "組織",
+                        "scopes": "スコープ",
+                        "lastUsed": "最終使用",
+                        "actions": "操作"
+                    },
+                    "scopeCount": "{count, plural, other {# 個のスコープ}}",
+                    "graceUntil": "以前のキーは {date} まで有効です",
+                    "dialog": {
+                        "title": "新しい統合キー",
+                        "nameLabel": "名前",
+                        "namePlaceholder": "例: Ever Gauzy - Acme",
+                        "descriptionLabel": "説明（任意）",
+                        "presetLabel": "プリセット",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "カスタム"
+                        },
+                        "presetHint": "Ever Gauzy プリセットは、組織の作成 (org:write) とメール送信 (email:write) を除くすべてのスコープを付与します。この2つは必要な場合にのみチェックしてください。",
+                        "organizationsLabel": "組織",
+                        "organizationsHint": "このキーは選択した組織の中でのみ機能します。",
+                        "noOrganizations": "先に組織を作成してください。統合キーは組織に固定されます。",
+                        "scopesLabel": "スコープ",
+                        "expirationLabel": "有効期限",
+                        "createButton": "キーを作成",
+                        "cancel": "キャンセル",
+                        "keyCreated": "統合キーが作成されました",
+                        "keyWarning": "このキーを今すぐコピーして、他のシステムに貼り付けてください。再度表示することはできません。",
+                        "copy": "クリップボードにコピー",
+                        "copied": "コピーしました！",
+                        "done": "完了"
+                    },
+                    "rotate": {
+                        "action": "ローテーション",
+                        "title": "統合キーをローテーション",
+                        "description": "\"{name}\" の現在のシークレットを新しいシークレットに置き換えます。現在のシークレットは猶予期間中も引き続き使用できるため、ダウンタイムなしで他のシステムを更新できます。",
+                        "graceLabel": "猶予期間",
+                        "grace": {
+                            "0": "なし（古いシークレットを今すぐ無効化）",
+                            "1": "1時間",
+                            "24": "24時間",
+                            "72": "3日間",
+                            "168": "7日間"
+                        },
+                        "confirm": "ローテーション",
+                        "cancel": "キャンセル",
+                        "rotated": "新しいシークレットを作成しました",
+                        "warning": "新しいシークレットを今すぐコピーしてください。再度表示することはできません。"
+                    },
+                    "revoke": {
+                        "title": "統合キーを取り消す",
+                        "description": "\"{name}\" を取り消しますか？このキーを使用しているすべてのシステムの接続が直ちに解除されます。この操作は元に戻せません。",
+                        "cancel": "キャンセル",
+                        "confirm": "取り消す"
+                    },
+                    "messages": {
+                        "nameRequired": "キーの名前を入力してください",
+                        "organizationsRequired": "組織を1つ以上選択してください",
+                        "scopesRequired": "スコープを1つ以上選択してください",
+                        "createSuccess": "統合キーが作成されました",
+                        "createError": "統合キーの作成に失敗しました",
+                        "rotateSuccess": "キーをローテーションしました",
+                        "rotateError": "キーのローテーションに失敗しました",
+                        "revokeSuccess": "統合キーが取り消されました",
+                        "revokeError": "統合キーの取り消しに失敗しました",
+                        "copyError": "クリップボードへのコピーに失敗しました"
+                    }
                 }
             },
             "billing": {

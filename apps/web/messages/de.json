@@ -3727,7 +3727,85 @@
                     "copyError": "Fehler beim Kopieren in die Zwischenablage"
                 },
                 "integration": {
-                    "ownerOnly": "Nur der Inhaber des Arbeitsbereichs oder ein Admin einer Organisation kann Integrationsschlüssel erstellen. Ein Admin verwaltet die Schlüssel, die er erstellt hat."
+                    "title": "Integrationsschlüssel",
+                    "subtitle": "Schlüssel für andere Systeme wie Ever Gauzy. Jeder Schlüssel ist an Organisationen gebunden, verfügt nur über die Berechtigungen, die Sie erteilen, und kann niemals Schlüssel, Ihr Konto oder die Abrechnung verwalten.",
+                    "create": "Neuer Integrationsschlüssel",
+                    "empty": "Noch keine Integrationsschlüssel.",
+                    "ownerOnly": "Nur der Inhaber des Arbeitsbereichs oder ein Admin einer Organisation kann Integrationsschlüssel erstellen. Ein Admin verwaltet die Schlüssel, die er erstellt hat.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integration"
+                    },
+                    "columns": {
+                        "name": "Name",
+                        "key": "Schlüssel",
+                        "pins": "Organisationen",
+                        "scopes": "Berechtigungen",
+                        "lastUsed": "Zuletzt verwendet",
+                        "actions": "Aktionen"
+                    },
+                    "scopeCount": "{count, plural, one {# Berechtigung} other {# Berechtigungen}}",
+                    "graceUntil": "Der vorherige Schlüssel funktioniert bis {date}",
+                    "dialog": {
+                        "title": "Neuer Integrationsschlüssel",
+                        "nameLabel": "Name",
+                        "namePlaceholder": "z. B. Ever Gauzy: Acme",
+                        "descriptionLabel": "Beschreibung (optional)",
+                        "presetLabel": "Voreinstellung",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Benutzerdefiniert"
+                        },
+                        "presetHint": "Die Voreinstellung Ever Gauzy erteilt alle Berechtigungen außer dem Erstellen von Organisationen (org:write) und dem Senden von E-Mails (email:write). Aktivieren Sie diese beiden nur, wenn Sie sie benötigen.",
+                        "organizationsLabel": "Organisationen",
+                        "organizationsHint": "Der Schlüssel funktioniert nur in den Organisationen, die Sie auswählen.",
+                        "noOrganizations": "Erstellen Sie zuerst eine Organisation: Integrationsschlüssel sind an Organisationen gebunden.",
+                        "scopesLabel": "Berechtigungen",
+                        "expirationLabel": "Ablauf",
+                        "createButton": "Schlüssel erstellen",
+                        "cancel": "Abbrechen",
+                        "keyCreated": "Integrationsschlüssel erstellt",
+                        "keyWarning": "Kopieren Sie diesen Schlüssel jetzt und fügen Sie ihn in das andere System ein. Sie werden ihn nicht mehr sehen können.",
+                        "copy": "In Zwischenablage kopieren",
+                        "copied": "Kopiert!",
+                        "done": "Fertig"
+                    },
+                    "rotate": {
+                        "action": "Rotieren",
+                        "title": "Integrationsschlüssel rotieren",
+                        "description": "Ein neues Geheimnis ersetzt das aktuelle von „{name}“. Das aktuelle Geheimnis funktioniert während der Übergangsfrist weiter, sodass Sie das andere System ohne Ausfallzeit aktualisieren können.",
+                        "graceLabel": "Übergangsfrist",
+                        "grace": {
+                            "0": "Keine (altes Geheimnis sofort deaktivieren)",
+                            "1": "1 Stunde",
+                            "24": "24 Stunden",
+                            "72": "3 Tage",
+                            "168": "7 Tage"
+                        },
+                        "confirm": "Rotieren",
+                        "cancel": "Abbrechen",
+                        "rotated": "Neues Geheimnis erstellt",
+                        "warning": "Kopieren Sie das neue Geheimnis jetzt. Sie werden es nicht mehr sehen können."
+                    },
+                    "revoke": {
+                        "title": "Integrationsschlüssel widerrufen",
+                        "description": "Möchten Sie „{name}“ widerrufen? Alle Systeme, die diesen Schlüssel verwenden, werden sofort getrennt. Dies kann nicht rückgängig gemacht werden.",
+                        "cancel": "Abbrechen",
+                        "confirm": "Widerrufen"
+                    },
+                    "messages": {
+                        "nameRequired": "Bitte geben Sie einen Namen für den Schlüssel ein",
+                        "organizationsRequired": "Wählen Sie mindestens eine Organisation aus",
+                        "scopesRequired": "Wählen Sie mindestens eine Berechtigung aus",
+                        "createSuccess": "Integrationsschlüssel erstellt",
+                        "createError": "Fehler beim Erstellen des Integrationsschlüssels",
+                        "rotateSuccess": "Schlüssel rotiert",
+                        "rotateError": "Fehler beim Rotieren des Schlüssels",
+                        "revokeSuccess": "Integrationsschlüssel widerrufen",
+                        "revokeError": "Fehler beim Widerrufen des Integrationsschlüssels",
+                        "copyError": "Fehler beim Kopieren in die Zwischenablage"
+                    }
                 }
             },
             "billing": {

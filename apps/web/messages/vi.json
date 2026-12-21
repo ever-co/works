@@ -3653,7 +3653,85 @@
                     "copyError": "Không thể sao chép vào bảng tạm"
                 },
                 "integration": {
-                    "ownerOnly": "Chỉ chủ sở hữu không gian làm việc hoặc quản trị viên của tổ chức mới có thể tạo khóa tích hợp. Quản trị viên quản lý các khóa do mình tạo."
+                    "title": "Khóa tích hợp",
+                    "subtitle": "Khóa dành cho các hệ thống khác, chẳng hạn Ever Gauzy. Mỗi khóa được gắn với các tổ chức cụ thể, chỉ có những phạm vi bạn cấp và không bao giờ có thể quản lý khóa, tài khoản hoặc thanh toán của bạn.",
+                    "create": "Khóa tích hợp mới",
+                    "empty": "Chưa có khóa tích hợp nào.",
+                    "ownerOnly": "Chỉ chủ sở hữu không gian làm việc hoặc quản trị viên của tổ chức mới có thể tạo khóa tích hợp. Quản trị viên quản lý các khóa do mình tạo.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Tích hợp"
+                    },
+                    "columns": {
+                        "name": "Tên",
+                        "key": "Khóa",
+                        "pins": "Tổ chức",
+                        "scopes": "Phạm vi",
+                        "lastUsed": "Sử dụng lần cuối",
+                        "actions": "Thao tác"
+                    },
+                    "scopeCount": "{count, plural, other {# phạm vi}}",
+                    "graceUntil": "Khóa trước đó vẫn hoạt động đến {date}",
+                    "dialog": {
+                        "title": "Khóa tích hợp mới",
+                        "nameLabel": "Tên",
+                        "namePlaceholder": "ví dụ: Ever Gauzy - Acme",
+                        "descriptionLabel": "Mô tả (tùy chọn)",
+                        "presetLabel": "Cấu hình sẵn",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Tùy chỉnh"
+                        },
+                        "presetHint": "Cấu hình sẵn Ever Gauzy cấp mọi phạm vi, trừ tạo tổ chức (org:write) và gửi email (email:write). Chỉ đánh dấu hai phạm vi này nếu bạn cần.",
+                        "organizationsLabel": "Tổ chức",
+                        "organizationsHint": "Khóa chỉ hoạt động trong các tổ chức bạn chọn.",
+                        "noOrganizations": "Hãy tạo một tổ chức trước: khóa tích hợp được gắn với tổ chức.",
+                        "scopesLabel": "Phạm vi",
+                        "expirationLabel": "Hết hạn",
+                        "createButton": "Tạo khóa",
+                        "cancel": "Hủy",
+                        "keyCreated": "Đã tạo khóa tích hợp",
+                        "keyWarning": "Sao chép khóa này ngay bây giờ và dán vào hệ thống kia. Bạn sẽ không thể xem lại nó.",
+                        "copy": "Sao chép vào bảng tạm",
+                        "copied": "Đã sao chép!",
+                        "done": "Xong"
+                    },
+                    "rotate": {
+                        "action": "Xoay",
+                        "title": "Xoay khóa tích hợp",
+                        "description": "Một khóa bí mật mới sẽ thay thế khóa bí mật hiện tại của \"{name}\". Khóa bí mật hiện tại vẫn hoạt động trong thời gian ân hạn, nên bạn có thể cập nhật hệ thống kia mà không bị gián đoạn.",
+                        "graceLabel": "Thời gian ân hạn",
+                        "grace": {
+                            "0": "Không có (dừng khóa bí mật cũ ngay)",
+                            "1": "1 giờ",
+                            "24": "24 giờ",
+                            "72": "3 ngày",
+                            "168": "7 ngày"
+                        },
+                        "confirm": "Xoay",
+                        "cancel": "Hủy",
+                        "rotated": "Đã tạo khóa bí mật mới",
+                        "warning": "Sao chép khóa bí mật mới ngay bây giờ. Bạn sẽ không thể xem lại nó."
+                    },
+                    "revoke": {
+                        "title": "Thu hồi khóa tích hợp",
+                        "description": "Thu hồi \"{name}\"? Mọi hệ thống đang dùng khóa này sẽ bị ngắt kết nối ngay lập tức. Hành động này không thể hoàn tác.",
+                        "cancel": "Hủy",
+                        "confirm": "Thu hồi"
+                    },
+                    "messages": {
+                        "nameRequired": "Vui lòng nhập tên cho khóa",
+                        "organizationsRequired": "Chọn ít nhất một tổ chức",
+                        "scopesRequired": "Chọn ít nhất một phạm vi",
+                        "createSuccess": "Đã tạo khóa tích hợp",
+                        "createError": "Không thể tạo khóa tích hợp",
+                        "rotateSuccess": "Đã xoay khóa",
+                        "rotateError": "Không thể xoay khóa",
+                        "revokeSuccess": "Đã thu hồi khóa tích hợp",
+                        "revokeError": "Không thể thu hồi khóa tích hợp",
+                        "copyError": "Không thể sao chép vào bảng tạm"
+                    }
                 }
             },
             "billing": {

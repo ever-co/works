@@ -3653,7 +3653,85 @@
                     "copyError": "Falha ao copiar para a área de transferência"
                 },
                 "integration": {
-                    "ownerOnly": "Somente o proprietário do espaço de trabalho ou um administrador de organização pode criar chaves de integração. Um administrador gerencia as chaves que criou."
+                    "title": "Chaves de integração",
+                    "subtitle": "Chaves para outros sistemas, como o Ever Gauzy. Cada chave fica vinculada a organizações, tem apenas os escopos que você conceder e nunca pode gerenciar chaves, sua conta nem a cobrança.",
+                    "create": "Nova chave de integração",
+                    "empty": "Nenhuma chave de integração ainda.",
+                    "ownerOnly": "Somente o proprietário do espaço de trabalho ou um administrador de organização pode criar chaves de integração. Um administrador gerencia as chaves que criou.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integração"
+                    },
+                    "columns": {
+                        "name": "Nome",
+                        "key": "Chave",
+                        "pins": "Organizações",
+                        "scopes": "Escopos",
+                        "lastUsed": "Último uso",
+                        "actions": "Ações"
+                    },
+                    "scopeCount": "{count, plural, one {# escopo} other {# escopos}}",
+                    "graceUntil": "A chave anterior funciona até {date}",
+                    "dialog": {
+                        "title": "Nova chave de integração",
+                        "nameLabel": "Nome",
+                        "namePlaceholder": "ex.: Ever Gauzy para a Acme",
+                        "descriptionLabel": "Descrição (opcional)",
+                        "presetLabel": "Predefinição",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Personalizada"
+                        },
+                        "presetHint": "A predefinição Ever Gauzy concede todos os escopos, exceto criar organizações (org:write) e enviar e-mails (email:write). Marque esses dois apenas se precisar deles.",
+                        "organizationsLabel": "Organizações",
+                        "organizationsHint": "A chave funciona apenas dentro das organizações que você escolher.",
+                        "noOrganizations": "Crie uma organização primeiro: as chaves de integração ficam vinculadas a organizações.",
+                        "scopesLabel": "Escopos",
+                        "expirationLabel": "Expiração",
+                        "createButton": "Criar chave",
+                        "cancel": "Cancelar",
+                        "keyCreated": "Chave de integração criada",
+                        "keyWarning": "Copie esta chave agora e cole-a no outro sistema. Você não poderá vê-la novamente.",
+                        "copy": "Copiar para a área de transferência",
+                        "copied": "Copiado!",
+                        "done": "Concluído"
+                    },
+                    "rotate": {
+                        "action": "Rotacionar",
+                        "title": "Rotacionar chave de integração",
+                        "description": "Um novo segredo substitui o atual de \"{name}\". O segredo atual continua funcionando durante o período de carência, para que você possa atualizar o outro sistema sem interrupção.",
+                        "graceLabel": "Período de carência",
+                        "grace": {
+                            "0": "Nenhum (desativar o segredo antigo agora)",
+                            "1": "1 hora",
+                            "24": "24 horas",
+                            "72": "3 dias",
+                            "168": "7 dias"
+                        },
+                        "confirm": "Rotacionar",
+                        "cancel": "Cancelar",
+                        "rotated": "Novo segredo criado",
+                        "warning": "Copie o novo segredo agora. Você não poderá vê-lo novamente."
+                    },
+                    "revoke": {
+                        "title": "Revogar chave de integração",
+                        "description": "Revogar \"{name}\"? Todos os sistemas que a usam são desconectados imediatamente. Esta ação não pode ser desfeita.",
+                        "cancel": "Cancelar",
+                        "confirm": "Revogar"
+                    },
+                    "messages": {
+                        "nameRequired": "Por favor, digite um nome para a chave",
+                        "organizationsRequired": "Escolha pelo menos uma organização",
+                        "scopesRequired": "Escolha pelo menos um escopo",
+                        "createSuccess": "Chave de integração criada",
+                        "createError": "Falha ao criar a chave de integração",
+                        "rotateSuccess": "Chave rotacionada",
+                        "rotateError": "Falha ao rotacionar a chave",
+                        "revokeSuccess": "Chave de integração revogada",
+                        "revokeError": "Falha ao revogar a chave de integração",
+                        "copyError": "Falha ao copiar para a área de transferência"
+                    }
                 }
             },
             "billing": {
