@@ -8,7 +8,12 @@ import type {
 	PipelineMetrics,
 	StepStatus
 } from '@ever-works/plugin';
-import { buildCancelledPipelineResult, buildErrorPipelineResult, createEmptyPipelineOutputs } from '@ever-works/plugin';
+import {
+	buildCancelledPipelineResult,
+	buildErrorPipelineResult,
+	createEmptyPipelineOutputs,
+	readScopedSettings
+} from '@ever-works/plugin';
 import type { ZapierStepId, ZapierPipelineMetrics } from '../types.js';
 import { ZAPIER_STEP_IDS } from '../types.js';
 import { STEP_DEFINITIONS } from '../steps.js';
@@ -82,18 +87,7 @@ export async function resolveSettings(
 	if (!context) return {};
 
 	try {
-		const [userSettings, workSettings] = await Promise.all([
-			context.getSettings('user', userId),
-			context.getSettings('work', workId)
-		]);
-
-		for (const key in workSettings) {
-			if (workSettings[key] !== undefined && workSettings[key] !== null) {
-				userSettings[key] = workSettings[key];
-			}
-		}
-
-		return userSettings;
+		return await readScopedSettings(context, userId, workId);
 	} catch {
 		return {};
 	}
