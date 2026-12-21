@@ -1144,10 +1144,12 @@
                 "skills": "कौशल",
                 "budgets": "बजट",
                 "settings": "सेटिंग्स",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "क्षमताएँ"
+                "terminal": "टर्मिनल",
+                "collaborators": "सहयोगी",
+                "mcpServers": "MCP सर्वर",
+                "capabilities": "क्षमताएँ",
+                "computer": "कंप्यूटर",
+                "inbox": "इनबॉक्स"
             },
             "newDialog": {
                 "title": "नए एजेंट",

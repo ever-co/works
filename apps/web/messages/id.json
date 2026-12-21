@@ -1138,16 +1138,18 @@
                 "lastRunUnknown": "unknown"
             },
             "tabs": {
-                "dashboard": "Dashboard",
+                "dashboard": "Dasbor",
                 "activity": "Aktivitas",
                 "instructions": "Petunjuk",
                 "skills": "Keterampilan",
                 "budgets": "Anggaran",
                 "settings": "Pengaturan",
                 "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Kemampuan"
+                "collaborators": "Kolaborator",
+                "mcpServers": "Server MCP",
+                "capabilities": "Kemampuan",
+                "computer": "Komputer",
+                "inbox": "Kotak masuk"
             },
             "newDialog": {
                 "title": "Agen Baru",

@@ -1144,10 +1144,12 @@
                 "skills": "技能",
                 "budgets": "预算",
                 "settings": "设置",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "能力"
+                "terminal": "终端",
+                "collaborators": "协作者",
+                "mcpServers": "MCP 服务器",
+                "capabilities": "能力",
+                "computer": "计算机",
+                "inbox": "收件箱"
             },
             "newDialog": {
                 "title": "新代理",

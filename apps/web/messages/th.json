@@ -1144,10 +1144,12 @@
                 "skills": "ทักษะ",
                 "budgets": "งบประมาณ",
                 "settings": "การตั้งค่า",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "ความสามารถ"
+                "terminal": "เทอร์มินัล",
+                "collaborators": "ผู้ร่วมงาน",
+                "mcpServers": "เซิร์ฟเวอร์ MCP",
+                "capabilities": "ความสามารถ",
+                "computer": "คอมพิวเตอร์",
+                "inbox": "กล่องจดหมาย"
             },
             "newDialog": {
                 "title": "เอเจนต์ใหม่",

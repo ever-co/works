@@ -1175,10 +1175,12 @@
                 "skills": "المهارات",
                 "budgets": "الميزانيات",
                 "settings": "الإعدادات",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "القدرات"
+                "terminal": "الطرفية",
+                "collaborators": "المتعاونون",
+                "mcpServers": "خوادم MCP",
+                "capabilities": "القدرات",
+                "computer": "الحاسوب",
+                "inbox": "صندوق الوارد"
             },
             "newDialog": {
                 "title": "وكيل جديد",

@@ -1144,10 +1144,12 @@
                 "skills": "スキル",
                 "budgets": "予算",
                 "settings": "設定",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "機能"
+                "terminal": "ターミナル",
+                "collaborators": "コラボレーター",
+                "mcpServers": "MCP サーバー",
+                "capabilities": "機能",
+                "computer": "コンピューター",
+                "inbox": "受信トレイ"
             },
             "newDialog": {
                 "title": "新しいエージェント",

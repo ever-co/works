@@ -1145,9 +1145,11 @@
                 "budgets": "Budżety",
                 "settings": "Ustawienia",
                 "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Możliwości"
+                "collaborators": "Współpracownicy",
+                "mcpServers": "Serwery MCP",
+                "capabilities": "Możliwości",
+                "computer": "Komputer",
+                "inbox": "Skrzynka odbiorcza"
             },
             "newDialog": {
                 "title": "Nowy Agent",

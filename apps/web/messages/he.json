@@ -1175,10 +1175,12 @@
                 "skills": "מיומנויות",
                 "budgets": "תקציבים",
                 "settings": "הגדרות",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "יכולות"
+                "terminal": "מסוף",
+                "collaborators": "משתפי פעולה",
+                "mcpServers": "שרתי MCP",
+                "capabilities": "יכולות",
+                "computer": "מחשב",
+                "inbox": "דואר נכנס"
             },
             "newDialog": {
                 "title": "סוכן חדש",

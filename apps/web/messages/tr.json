@@ -1145,9 +1145,11 @@
                 "budgets": "Bütçeler",
                 "settings": "Ayarlar",
                 "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Yetkinlikler"
+                "collaborators": "Ortak çalışanlar",
+                "mcpServers": "MCP sunucuları",
+                "capabilities": "Yetkinlikler",
+                "computer": "Bilgisayar",
+                "inbox": "Gelen kutusu"
             },
             "newDialog": {
                 "title": "Yeni Ajan",

@@ -1144,10 +1144,12 @@
                 "skills": "Kỹ năng",
                 "budgets": "Ngân sách",
                 "settings": "Cài đặt",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Khả năng"
+                "terminal": "Dòng lệnh",
+                "collaborators": "Cộng tác viên",
+                "mcpServers": "Máy chủ MCP",
+                "capabilities": "Khả năng",
+                "computer": "Máy tính",
+                "inbox": "Hộp thư đến"
             },
             "newDialog": {
                 "title": "Agent mới",

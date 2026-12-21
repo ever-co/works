@@ -1144,10 +1144,12 @@
                 "skills": "기술",
                 "budgets": "예산",
                 "settings": "설정",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "기능"
+                "terminal": "터미널",
+                "collaborators": "협업자",
+                "mcpServers": "MCP 서버",
+                "capabilities": "기능",
+                "computer": "컴퓨터",
+                "inbox": "받은편지함"
             },
             "newDialog": {
                 "title": "새 에이전트",

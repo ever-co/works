@@ -1145,9 +1145,11 @@
                 "budgets": "Budgetten",
                 "settings": "Instellingen",
                 "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Mogelijkheden"
+                "collaborators": "Medewerkers",
+                "mcpServers": "MCP-servers",
+                "capabilities": "Mogelijkheden",
+                "computer": "Computer",
+                "inbox": "Inbox"
             },
             "newDialog": {
                 "title": "Nieuwe Agent",

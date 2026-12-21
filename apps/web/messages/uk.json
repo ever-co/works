@@ -1144,10 +1144,12 @@
                 "skills": "Навички",
                 "budgets": "Бюджети",
                 "settings": "Налаштування",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Можливості"
+                "terminal": "Термінал",
+                "collaborators": "Співпрацівники",
+                "mcpServers": "MCP-сервери",
+                "capabilities": "Можливості",
+                "computer": "Комп'ютер",
+                "inbox": "Вхідні"
             },
             "newDialog": {
                 "title": "Новий Агент",
