@@ -290,6 +290,29 @@ describe('KnowledgeBaseService — decision docs + review states (Wave 5 M4-M7)'
             );
         });
 
+        it('proposed → superseded without a survivor takes the proposal out of review and links nothing', async () => {
+            const doc = buildDocument({
+                decision: { status: KbDecisionStatus.PROPOSED },
+                reviewState: KbReviewState.PROPOSED,
+            });
+            docRepo.findById.mockResolvedValue(doc);
+            docRepo.update.mockImplementation((_id, patch) =>
+                Promise.resolve({ ...doc, ...patch }),
+            );
+
+            const result = await service.transitionDecisionStatus(
+                WORK_ID,
+                DOC_ID,
+                USER_ID,
+                KbDecisionStatus.SUPERSEDED,
+            );
+
+            expect(result.decision?.status).toBe('superseded');
+            expect(result.decision?.supersededByDocId).toBeUndefined();
+            expect(result.reviewState).toBe('accepted');
+            expect(docRepo.update).toHaveBeenCalledTimes(1);
+        });
+
         it('accepted → superseded leaves the review state alone', async () => {
             const doc = buildDocument({ decision: { status: KbDecisionStatus.ACCEPTED } });
             docRepo.findById.mockResolvedValue(doc);
@@ -320,6 +343,10 @@ describe('KnowledgeBaseService — decision docs + review states (Wave 5 M4-M7)'
                 KbDecisionStatus.ARCHIVED,
             );
             expect(result.decision?.status).toBe('archived');
+            expect(docRepo.update).toHaveBeenCalledWith(
+                DOC_ID,
+                expect.not.objectContaining({ reviewState: expect.anything() }),
+            );
         });
     });
 
