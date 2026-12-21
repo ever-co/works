@@ -366,7 +366,7 @@ Several families have a singular alias: `node`, `sessions`, `command`, `checkout
 - `--json` is accepted by every fleet command except `session attach`. The commands built on the shared fleet runner (status, nodes except `git-identity`, `session read`, `session end`, `session rename`, `commands list`, `commands get`, `commands cancel`, logs, services, processes, docker, ports, operations, tools, virtual, cloud, usage and runners) print `{ "ok": true, "data": … }` or `{ "ok": false, "error": { "code", "hint", "details" } }` on stdout. The other commands print the API's answer as JSON directly: `commands run` and `schedules list` print one object per line.
 - Without `--json`, the output is a compact table, and a refusal prints its code and hint on stderr.
 
-**Confirmations.** A command the platform wants confirmed is first refused with `confirmation_required` and a summary. On a terminal, the CLI asks once (`[y/N]`) and repeats the call; without a terminal it exits `2` with the summary, and you run it again with the flag:
+**Confirmations.** A command the platform wants confirmed is first refused with `confirmation_required` and a summary. For the commands that take `--yes`, the CLI asks once on a terminal (`[y/N]`) and repeats the call; without a terminal it exits `2` with the summary, and you run it again with the flag. A `--confirm-name` is never asked for at a prompt. The checkout commands and `nodes git-identity --set` never ask: without their `--confirm` (or `--confirm-name`) they print what to confirm and exit `1`.
 
 | Flag                    | Meaning                                                                                                           |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -376,7 +376,7 @@ Several families have a singular alias: `node`, `sessions`, `command`, `checkout
 | `--confirm`             | The confirmation flag of `checkouts sync`, `checkouts archive`, `checkouts delete` and `nodes git-identity --set` |
 | `--no-wait`             | Answer with the operation ID at once; follow it with `fleet operations get <id>`                                  |
 
-**Exit codes.** `0` success, `1` the action failed or was refused, `2` a bad value the command checks itself or a missing confirmation, `124` a command timed out. A missing required option, such as `--on`, is reported by the argument parser and exits `1`.
+**Exit codes.** `0` success, `1` the action failed or was refused, `2` a bad value the command checks itself or a missing `--yes` or `--confirm-name`, `124` a command timed out. A missing required option, such as `--on`, is reported by the argument parser and exits `1`.
 
 ### Status, computers and tools
 
@@ -626,12 +626,12 @@ The API accepts exactly two modes, `full` and `additions-only`. The CLI's own va
 
 ## Exit Codes
 
-| Code  | When                                                                                                                                                                                                                               |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately                                                                        |
-| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message. Also a usage error caught by the argument parser, and a group run without a subcommand                                                      |
-| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet` and `completion`: a bad value the command checks itself, or a missing confirmation |
-| `124` | `fleet`: a command timed out                                                                                                                                                                                                       |
+| Code  | When                                                                                                                                                                                                                                              |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately                                                                                       |
+| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                     |
+| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet` and `completion`: a bad value the command checks itself, or a missing `--yes` or `--confirm-name` |
+| `124` | `fleet`: a command timed out                                                                                                                                                                                                                      |
 
 Running `ever-works` or a group such as `ever-works auth`, `ever-works kb` or `ever-works fleet` without a subcommand prints its help on stderr and exits `1`; `ever-works --help` prints it on stdout and exits `0`. `ever-works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 
