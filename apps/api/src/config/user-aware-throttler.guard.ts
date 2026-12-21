@@ -1,7 +1,6 @@
 import {
     ExecutionContext,
     HttpException,
-    HttpStatus,
     Injectable,
     ServiceUnavailableException,
 } from '@nestjs/common';
@@ -100,11 +99,7 @@ export class UserAwareThrottlerGuard extends ThrottlerGuard {
         try {
             return await super.canActivate(context);
         } catch (error) {
-            if (
-                error instanceof HttpException &&
-                error.getStatus() === HttpStatus.TOO_MANY_REQUESTS
-            )
-                throw error;
+            if (error instanceof HttpException && error.getStatus() === 429) throw error;
             throw new ServiceUnavailableException('Shared request limits unavailable.');
         }
     }
