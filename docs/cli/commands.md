@@ -354,6 +354,178 @@ They are registered and appear in `ever-works plugins --help`, but their handler
 
 They are affected by the same problem as the distribution subcommands above. See [Agent Plugins Subcommands](./plugin-commands.md#agent-plugins-subcommands).
 
+## Fleet (`fleet`)
+
+`ever-works fleet` works with the computers you enrolled in Fleet, or that are shared with you, through the same routes, answers and refusals as the Fleet pages of the web app, the Agent tools and the MCP server. What each family does is described in [Fleet](../features/fleet.md) and the pages it links to; this section lists the commands and their options as the CLI declares them (`apps/cli/src/commands/fleet/`).
+
+Several families have a singular alias: `node`, `sessions`, `command`, `checkout`, `log`, `service`, `process`, `port`, `operation`, `schedule` and `task`.
+
+### Common options and output
+
+- `--on <computer>` names a computer by its ID or by its name (case-insensitive).
+- `--json` is accepted by every fleet command except `session attach`. The commands built on the shared fleet runner (status, nodes except `git-identity`, `session read`, `session end`, `session rename`, `commands list`, `commands get`, `commands cancel`, logs, services, processes, docker, ports, operations, tools, virtual, cloud, usage and runners) print `{ "ok": true, "data": … }` or `{ "ok": false, "error": { "code", "hint", "details" } }` on stdout. The other commands print the API's answer as JSON directly: `commands run` and `schedules list` print one object per line.
+- Without `--json`, the output is a compact table, and a refusal prints its code and hint on stderr.
+
+**Confirmations.** A command the platform wants confirmed is first refused with `confirmation_required` and a summary. On a terminal, the CLI asks once (`[y/N]`) and repeats the call; without a terminal it exits `2` with the summary, and you run it again with the flag:
+
+| Flag                    | Meaning                                                                                                           |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `--yes`                 | Confirm the command (`-y` also works on `commands run` and `schedules`)                                           |
+| `--ack-blast-radius`    | With `--yes`, also accept the wider effect the summary describes                                                  |
+| `--confirm-name <name>` | For a destructive command: type the target's exact name. A prompt never stands in for it                          |
+| `--confirm`             | The confirmation flag of `checkouts sync`, `checkouts archive`, `checkouts delete` and `nodes git-identity --set` |
+| `--no-wait`             | Answer with the operation ID at once; follow it with `fleet operations get <id>`                                  |
+
+**Exit codes.** `0` success, `1` the action failed or was refused, `2` a bad value the command checks itself or a missing confirmation, `124` a command timed out. A missing required option, such as `--on`, is reported by the argument parser and exits `1`.
+
+### Status, computers and tools
+
+| Command                             | Arguments and options                                                                          | What it does                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `fleet status`                      | none                                                                                           | How the fleet is: computers, what needs a look, the stop switch                      |
+| `fleet nodes list`                  | `--own`, `--kind <desktop-node\|node\|k8s>`, `--status <enrolling\|online\|offline\|disabled>` | Lists your computers, and those shared with you unless `--own`                       |
+| `fleet nodes get`                   | `--on <computer>` (required)                                                                   | One computer: status, platform, consents, last health, your role                     |
+| `fleet nodes health`                | `--on <computer>` (required), `--range <1h\|24h\|7d\|90d>`                                     | A computer's CPU, memory, disk, load, state and its fix; `--range` adds history      |
+| `fleet nodes needs-a-look`          | `--on <computer>`                                                                              | What needs a look, on every computer or one                                          |
+| `fleet nodes git-identity <nodeId>` | `--set`, `--confirm`, `--fresh`                                                                | Reads a computer's global git identity, or sets it to your Ever Works name and email |
+| `fleet nodes wake`                  | `--on <computer>` (required)                                                                   | Wakes an offline computer through another of yours on its network (Wake-on-LAN)      |
+| `fleet tools`                       | `--family <family>`, `--planned`                                                               | The fleet tool catalogue shared by Agents, the MCP server and the CLI, read locally  |
+
+`fleet tools` needs no session: the catalogue is built into the CLI. `--planned` adds the tools of families that have not shipped yet.
+
+### Sessions
+
+| Command                                | Arguments and options                                                                                                                       | What it does                                                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `fleet session list`                   | `--node <id>`, `--state <live\|ended>`, `--limit <n>` (default `50`)                                                                        | Lists sessions on your computers                                                                                                 |
+| `fleet session read <id>`              | none                                                                                                                                        | One session: state, computer, and its last screen                                                                                |
+| `fleet session attach <sessionId>`     | `--watch`, `--drive` (the default)                                                                                                          | Attaches this terminal to a session; `Ctrl-]` then `d` detaches                                                                  |
+| `fleet session question <id>`          | none                                                                                                                                        | Shows what a session is waiting for                                                                                              |
+| `fleet session answer <id> [option]`   | `--text <text>`, `--key <key>`                                                                                                              | Answers it with an option ID from `session question`, or free text                                                               |
+| `fleet session start`                  | `--task <taskId>` (required), `--node <id>` (required), `--agent <id>`, `--worktree`, `--clone`, `--checkout <id>`, `--message-file <path>` | Hands a Task to an Agent session on one of your computers                                                                        |
+| `fleet session actions <id>`           | none                                                                                                                                        | Lists the actions a session offers, and why the others are hidden                                                                |
+| `fleet session action <id> <actionId>` | `--prompt-file <path>`                                                                                                                      | Types one action into the session: `commit`, `commitPush`, `pullRequest`, `review`, `fixComments`, `resolveConflicts` or `recap` |
+| `fleet session end <id>`               | `--yes`, `--ack-blast-radius`, `--no-wait`                                                                                                  | Ends a session and stops its process                                                                                             |
+| `fleet session rename <id> <title>`    | none                                                                                                                                        | Renames a session                                                                                                                |
+
+Without `--agent`, `session start` uses the first Run-with-agent candidate. Without `--message-file`, the first message is prefilled from the Task. See [Fleet Sessions](../features/fleet-sessions.md) and [Tasks and GitHub](../features/fleet-tasks-and-github.md).
+
+### Commands and checkouts
+
+| Command                             | Arguments and options                                                                                     | What it does                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `fleet commands run <command...>`   | `--on <computers>` (required, comma-separated), `--timeout <seconds>`, `--cwd <dir>`, `--yes`             | Runs one command on one or more computers and streams what each prints                               |
+| `fleet commands list`               | none                                                                                                      | Your recent commands on your computers                                                               |
+| `fleet commands get <id>`           | none                                                                                                      | One command: its runs on each computer and their output                                              |
+| `fleet commands cancel <id>`        | none                                                                                                      | Stops a running command on every computer it still runs on                                           |
+| `fleet checkouts list`              | `--node <id>`, `--state <creating\|ready\|missing\|archived>`                                             | Lists checkouts (git clones and worktrees) on your computers                                         |
+| `fleet checkouts get <id>`          | none                                                                                                      | Shows one checkout                                                                                   |
+| `fleet checkouts create`            | `--node <id>` (required), `--repo <url>`, `--worktree-of <checkoutId>`, `--branch <name>`, `--base <ref>` | Creates a fresh clone (`--repo`) or a worktree of a checkout (`--worktree-of`)                       |
+| `fleet checkouts sync <id> <op>`    | `--confirm`                                                                                               | `fetch`, `pull` (fast-forward only) or `push`; a pull or push needs `--confirm`                      |
+| `fleet checkouts archive <id>`      | `--confirm`                                                                                               | Moves a checkout to the bin; the folder is not touched                                               |
+| `fleet checkouts delete <id>`       | `--forget`, `--clean-up`, `--confirm`, `--confirm-name <folder>`                                          | Deletes a checkout Ever Works created, or forgets one found on the computer (`--forget`)             |
+| `fleet checkouts changes <id>`      | none                                                                                                      | Shows a checkout's uncommitted diff, read on its computer (at most 1 MiB)                            |
+| `fleet checkouts pull-request <id>` | `--title <title>` (required, at most 70 characters), `--body <body>`, `--draft`                           | Opens the pull request of a checkout's pushed branch through the GitHub App, or updates the open one |
+
+Put the command after `--`: `ever-works fleet commands run --on build-01,build-02 -- uname -a`. `--timeout` defaults to 600 seconds (at most 3600) and `--cwd` to the machine owner's home. Without `--json`, each line streams as `<computer> ▸ <line>`, followed by one end line per computer and a summary; the command exits `0` when every computer succeeded, `1` when any failed or was refused, and `124` when any timed out. `checkouts delete --clean-up` only deletes a worktree whose pull request is merged or closed and that no session uses. See [Fleet Commands](../features/fleet-commands.md) and [Fleet Checkouts](../features/fleet-checkouts.md).
+
+### Logs, services, processes, Docker, ports and operations
+
+Every command in this table needs `--on <computer>` except the `operations` ones. The commands that change something, except `operations cancel`, also accept `--yes`, `--ack-blast-radius` and `--no-wait`.
+
+| Command                                          | Arguments and options                                                                                          | What it does                                                                         |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `fleet logs sources`                             | none                                                                                                           | A computer's log sources: System, Files, Containers, Services                        |
+| `fleet logs read`                                | `--source <id>` (required), `--lines <1-500>`, `--filter <text>`                                               | The newest lines of one source, secret-scanned on the machine                        |
+| `fleet services list`                            | none                                                                                                           | The services on a computer, failed first                                             |
+| `fleet services action <service> <action>`       | `--scope <system\|user>`, `--manager <launchd\|brew>` (macOS)                                                  | `start`, `stop`, `restart`, `enable` or `disable` one service                        |
+| `fleet processes list`                           | none                                                                                                           | The processes on a computer, busiest first                                           |
+| `fleet processes signal <pid> [signal]`          | none                                                                                                           | Sends a signal to one process: `TERM` by default, `KILL`, `HUP`, `INT` and others    |
+| `fleet docker containers`                        | none                                                                                                           | Docker containers on a computer                                                      |
+| `fleet docker images`                            | none                                                                                                           | Docker images on a computer                                                          |
+| `fleet docker compose`                           | none                                                                                                           | Docker Compose projects on a computer                                                |
+| `fleet docker container <container> <action>`    | `--confirm-name <name>`                                                                                        | `start`, `stop`, `restart`, `pause`, `unpause` or `remove` one container             |
+| `fleet docker pull <ref>`                        | none                                                                                                           | Pulls an image, for example `nginx:1.27`                                             |
+| `fleet docker image-remove <image>`              | none                                                                                                           | Removes an image                                                                     |
+| `fleet docker prune`                             | `--unused`                                                                                                     | Removes dangling images, or every image no container uses with `--unused`            |
+| `fleet docker compose-action <project> <action>` | `--service <service>`                                                                                          | `up`, `down`, `restart`, `stop`, `start` or `pull` on a Compose project              |
+| `fleet ports list`                               | none                                                                                                           | The TCP ports a computer listens on, web servers first                               |
+| `fleet ports open <port>`                        | `--target <desktop\|preview-profile>`                                                                          | Opens a computer's web server on that machine, in its desktop or its preview browser |
+| `fleet ports preview-close <port>`               | none                                                                                                           | Closes your preview tunnel to a port                                                 |
+| `fleet operations list`                          | `--state <running\|done\|failed\|cancelled\|interrupted>`, `--on <computer>`, `--limit <1-100>` (default `20`) | Your recent long operations, newest first, kept one hour after they end              |
+| `fleet operations get <id>`                      | none                                                                                                           | One operation: state, progress, result or error                                      |
+| `fleet operations cancel <id>`                   | none                                                                                                           | Asks the computer to stop a running operation                                        |
+
+See [Fleet Logs](../features/fleet-logs.md), [Services and Docker](../features/fleet-services-docker.md) and [Fleet Ports](../features/fleet-ports.md).
+
+### Schedules and Tasks
+
+| Command                                | Arguments and options                                                                                                                                                                     | What it does                                                                       |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `fleet schedules create`               | `--on <computer>`, `--name <name>`, `--command <command>` (all required), `--folder <dir>`, `--every <interval>`, `--at <HH:MM>`, `--weekdays`, `--days <days>`, `--cron <expr>`, `--yes` | Schedules a command on one computer, on that computer's own clock                  |
+| `fleet schedules list`                 | `--on <computer>`                                                                                                                                                                         | Your schedules on computers                                                        |
+| `fleet schedules get <id>`             | none                                                                                                                                                                                      | One schedule                                                                       |
+| `fleet schedules update <id>`          | `--on`, `--name`, `--command`, `--folder`, `--every`, `--at`, `--weekdays`, `--days`, `--cron`, `--yes`                                                                                   | Changes a schedule; `--on` moves it to another computer                            |
+| `fleet schedules run <id>`             | `--yes`                                                                                                                                                                                   | Runs a schedule now; the next run does not move                                    |
+| `fleet schedules pause <id>`           | `--yes`                                                                                                                                                                                   | Pauses a schedule and keeps its cadence                                            |
+| `fleet schedules resume <id>`          | `--yes`                                                                                                                                                                                   | Resumes a paused schedule                                                          |
+| `fleet schedules runs <id>`            | none                                                                                                                                                                                      | The last runs of a schedule, newest first                                          |
+| `fleet schedules delete <id>`          | `--yes`                                                                                                                                                                                   | Deletes a schedule; its runs stay readable for 30 days                             |
+| `fleet tasks handoff-options <taskId>` | `--agent <id>`                                                                                                                                                                            | Where a Task could be fixed: computers (and why not), checkouts, the first message |
+
+The command of a schedule runs in the machine owner's login shell, in their home unless `--folder` is given. When it runs: `--every 30m` (or `1h`), `--at 09:00` with `--weekdays` or `--days mon,wed,fri`, or a five-field `--cron` expression. See [Fleet Schedules](../features/fleet-schedules.md).
+
+### Virtual and cloud computers
+
+| Command                                     | Arguments and options                                                                                                        | What it does                                                                                  |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `fleet virtual list`                        | `--on <host>`                                                                                                                | The virtual computers on one host, or on every host you may see                               |
+| `fleet virtual options`                     | `--system <id>`                                                                                                              | Which computers can host a new virtual computer of a system, and why the others cannot        |
+| `fleet virtual create <name>`               | `--system <id>` (required), `--on <host>`, `--cpus <2\|4\|8>`, `--memory <4\|8\|16>`, `--disk <64\|128\|256>`, `--yes`       | Creates a virtual computer on a host, or on the host with the most free memory                |
+| `fleet virtual start <computer>`            | `--yes`                                                                                                                      | Starts a virtual computer                                                                     |
+| `fleet virtual stop <computer>`             | `--yes`                                                                                                                      | Stops a virtual computer                                                                      |
+| `fleet virtual power <computer> <action>`   | `--yes`                                                                                                                      | `start` or `stop`                                                                             |
+| `fleet virtual resize <computer>`           | `--cpus <n>`, `--memory <gb>`, `--yes`                                                                                       | Changes a stopped virtual computer's CPUs and memory                                          |
+| `fleet virtual rebuild <computer>`          | `--yes`                                                                                                                      | Re-creates a Container from the current image, keeping its home and registration              |
+| `fleet virtual destroy <computer>`          | `--confirm-name <name>`, `--yes`                                                                                             | Destroys the machine and its disk on the host, then its registration; job history is kept     |
+| `fleet cloud providers`                     | none                                                                                                                         | The machine providers enabled for you                                                         |
+| `fleet cloud options <provider>`            | none                                                                                                                         | Regions and sizes with the provider's current list prices                                     |
+| `fleet cloud list`                          | none                                                                                                                         | Your cloud computers and what they cost                                                       |
+| `fleet cloud create <name>`                 | `--provider <id>`, `--region <id>`, `--size <id>` (all required), `--acknowledge-price <cents>`, `--software <ids>`, `--yes` | Creates a cloud computer on your provider account; it bills until destroyed                   |
+| `fleet cloud power <computer> <action>`     | `--yes`                                                                                                                      | `on` or `off`; the provider may still bill a computer that is off                             |
+| `fleet cloud destroy <computer>`            | `--confirm-name <name>`, `--yes`                                                                                             | Destroys the machine and its disk at the provider, then its registration; job history is kept |
+| `fleet cloud usage [computer]`              | none                                                                                                                         | Cost per hour now, this month and projected, as list-price estimates                          |
+| `fleet cloud idle-policy <computer> <mode>` | `--after <1-72>` (default 3)                                                                                                 | `nothing`, `tell-me` or `power-off` after that many idle hours                                |
+
+A virtual computer's name, like a cloud computer's, is 2 to 39 lower-case letters, digits and hyphens. `--system` takes one of `windows-11`, `windows-10`, `windows-server-2025`, `windows-server-2022`, `ubuntu-26.04`, `ubuntu-24.04`, `debian-13`, `fedora`, `alpine` or `arch`. The defaults are 4 CPUs, 8 GB of memory and, for Windows only, a 64 GB disk. `cloud create` needs `--acknowledge-price` set to the monthly price in cents that `fleet cloud options` printed; `--software` defaults to `docker,node,claude-code,codex`. See [Virtual Computers](../features/fleet-virtual-computers.md) and [Cloud Computers](../features/fleet-cloud-computers.md).
+
+### Usage and Actions runners
+
+| Command                                         | Arguments and options                                                                                                | What it does                                                                                         |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `fleet usage`                                   | `--days <1\|7\|30\|90>` (default 7), `--on <computer>`, `--model <model>`, `--csv`                                   | What the model work on your computers would cost at list price; `--csv` gives the same figures       |
+| `fleet runners list`                            | `--on <computer>`                                                                                                    | The GitHub Actions runners on one computer, or on every computer you may see                         |
+| `fleet runners jobs`                            | `--targets <list>`                                                                                                   | Queued and running jobs of the watched repositories and organisations, with why no runner takes them |
+| `fleet runners install <computer>`              | `--repo <owner/name>` or `--org <login>`, `--count <1-16>` (default 1), `--names <list>`, `--labels <list>`, `--yes` | Installs runners for a repository or organisation your GitHub App covers                             |
+| `fleet runners start <computer> <runner>`       | `--yes`                                                                                                              | Starts a runner                                                                                      |
+| `fleet runners stop <computer> <runner>`        | `--yes`                                                                                                              | Stops a runner; a job in progress finishes                                                           |
+| `fleet runners restart <computer> <runner>`     | `--yes`                                                                                                              | Restarts a runner's service                                                                          |
+| `fleet runners reinstall <computer> <runner>`   | `--yes`                                                                                                              | Reinstalls a runner with GitHub's latest build                                                       |
+| `fleet runners remove <computer> <runner>`      | `--confirm-name <name>`, `--yes`                                                                                     | Deregisters the runner at GitHub, uninstalls its service and deletes its folder                      |
+| `fleet runners cancel-run <repository> <runId>` | `--run-number <n>`, `--yes`                                                                                          | Cancels a whole workflow run of one of your repositories                                             |
+
+See [Fleet Usage](../features/fleet-usage.md) and [Actions Runners](../features/fleet-actions-runners.md).
+
+## Shell completion (`completion`)
+
+```bash
+ever-works completion bash > ~/.ever-works-completion.bash && echo 'source ~/.ever-works-completion.bash' >> ~/.bashrc
+ever-works completion zsh  > "${fpath[1]}/_ever-works"
+ever-works completion fish > ~/.config/fish/completions/ever-works.fish
+```
+
+Prints a completion script for `bash`, `zsh` or `fish`, built from the commands, aliases and options this CLI registers, so it never offers a command that does not exist. It reads nothing from the platform and needs no session. Any other shell name prints an error and exits `2`.
+
 ## Knowledge Base (`kb`)
 
 Drive a work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`ever-works kb ...`, not under `work`), and every subcommand takes the work's UUID as its first argument. Copy that UUID from the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
