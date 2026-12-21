@@ -399,8 +399,14 @@ describe('SearchController', () => {
 
             const dto = { query: 'q', workId: 'w-1' } as any;
 
-            await expect(controller.search(auth, dto)).rejects.toBe(budgetReached);
-            expect(budgetReached.getStatus()).toBe(402);
+            const caught = await controller.search(auth, dto).catch((e: unknown) => e);
+
+            expect(caught).toBeInstanceOf(HttpException);
+            expect((caught as HttpException).getStatus()).toBe(HttpStatus.PAYMENT_REQUIRED);
+            expect((caught as HttpException).getResponse()).toEqual({
+                status: 'error',
+                message: 'Monthly budget cap reached',
+            });
         });
 
         it('wraps generic Error rejection in BadRequestException with the original message', async () => {
