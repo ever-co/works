@@ -32,9 +32,12 @@ describe('OnboardingTerminalService', () => {
                 id: string;
                 webhookUrl: string | null;
                 accountId: string | null;
+                repoUrlCanonical: string;
             }>;
             deliveryResult?: { ok: boolean; status?: number };
             subscriptions?: Array<{ id: string; url: string; secretEncrypted: string }>;
+            stateMarker?: { write: jest.Mock };
+            gitFacade?: { getAccessToken: jest.Mock };
         } = {},
     ) => {
         const onboardingRepo = {
@@ -63,6 +66,8 @@ describe('OnboardingTerminalService', () => {
             onboardingRepo as any,
             webhookSubs as any,
             delivery as any,
+            (overrides.stateMarker ?? null) as any,
+            (overrides.gitFacade ?? null) as any,
         );
         return { svc, onboardingRepo, webhookSubs, delivery };
     };
@@ -118,6 +123,81 @@ describe('OnboardingTerminalService', () => {
         await svc.notify(baseInput);
         expect(webhookSubs.incrementFailure).toHaveBeenCalledWith('sub-1');
         expect(webhookSubs.markFailed).toHaveBeenCalledWith('sub-1');
+    });
+
+    describe('state marker', () => {
+        const registeredRow = {
+            id: 'ob-1',
+            webhookUrl: null,
+            accountId: 'acc-1',
+            repoUrlCanonical: 'https://github.com/octocat/awesome-mcp',
+        };
+
+        it('writes the marker to the registered repository with the registering account credential', async () => {
+            const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+            const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('gh-token') };
+            const { svc } = create({ onboardingRow: registeredRow, stateMarker, gitFacade });
+
+            const result = await svc.notify(baseInput);
+
+            expect(gitFacade.getAccessToken).toHaveBeenCalledWith({
+                providerId: 'github',
+                userId: 'acc-1',
+            });
+            expect(stateMarker.write).toHaveBeenCalledWith({
+                repoUrl: 'https://github.com/octocat/awesome-mcp',
+                token: 'gh-token',
+                state: expect.objectContaining({
+                    status: 'deployed',
+                    workId: 'w-1',
+                    subdomain: 'mydir.ever.works',
+                    deploymentUrl: 'https://mydir.ever.works',
+                }),
+            });
+            expect(result.markerWritten).toBe(true);
+        });
+
+        it('skips the marker when the registering account has no GitHub credential', async () => {
+            const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+            const gitFacade = { getAccessToken: jest.fn().mockResolvedValue(null) };
+            const { svc } = create({ onboardingRow: registeredRow, stateMarker, gitFacade });
+
+            const result = await svc.notify(baseInput);
+
+            expect(stateMarker.write).not.toHaveBeenCalled();
+            expect(result.markerWritten).toBe(false);
+        });
+
+        it('skips the marker when no account registered the Work', async () => {
+            const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+            const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('gh-token') };
+            const { svc } = create({
+                onboardingRow: { ...registeredRow, accountId: null },
+                stateMarker,
+                gitFacade,
+            });
+
+            const result = await svc.notify(baseInput);
+
+            expect(gitFacade.getAccessToken).not.toHaveBeenCalled();
+            expect(stateMarker.write).not.toHaveBeenCalled();
+            expect(result.markerWritten).toBe(false);
+        });
+
+        it('reports the marker unwritten, without throwing, when the write fails', async () => {
+            const stateMarker = { write: jest.fn().mockRejectedValue(new Error('push rejected')) };
+            const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('gh-token') };
+            const { svc } = create({
+                onboardingRow: { ...registeredRow, webhookUrl: 'https://hooks.example.com/p' },
+                stateMarker,
+                gitFacade,
+            });
+
+            const result = await svc.notify(baseInput);
+
+            expect(result.markerWritten).toBe(false);
+            expect(result.webhook?.ok).toBe(true);
+        });
     });
 
     it('passes failure metadata into the payload', async () => {

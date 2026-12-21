@@ -7,6 +7,8 @@ import {
     WebhookSubscriptionRepository,
 } from '@ever-works/agent/onboarding';
 import { OnboardingRequestRepository } from '@ever-works/agent/onboarding';
+import type { OnboardingRequest } from '@ever-works/agent/entities';
+import { GitFacadeService } from '@ever-works/agent/facades';
 
 export interface TerminalNotification {
     readonly onboardingId: string;
@@ -37,10 +39,9 @@ export interface TerminalFanoutResult {
  *      in by configuring the marker (always on at v1).
  *   4. Persist delivery result counters onto the WebhookSubscription row.
  *
- * The state-marker write requires a `MarkerFileWriter` implementation that
- * holds the GitHub credential — that wiring lands with T9d/T11 follow-up.
- * For v1 we no-op the marker step when no writer is wired so the rest of
- * the fan-out still runs in development.
+ * The marker is written with the GitHub credential of the account that
+ * registered the Work. It is skipped when no marker service is bound or that
+ * account has no GitHub credential, and a failed write is logged, never thrown.
  */
 @Injectable()
 export class OnboardingTerminalService {
@@ -55,6 +56,9 @@ export class OnboardingTerminalService {
         @Optional()
         @Inject(StateMarkerService)
         private readonly stateMarker: StateMarkerService | null = null,
+        @Optional()
+        @Inject(GitFacadeService)
+        private readonly gitFacade: GitFacadeService | null = null,
     ) {}
 
     async notify(input: TerminalNotification): Promise<TerminalFanoutResult> {
@@ -97,12 +101,39 @@ export class OnboardingTerminalService {
 
         let markerWritten = false;
         if (this.stateMarker) {
-            // The token + writer wiring is done at the call site via T9d.
-            // The default service is null in v1 and this branch is skipped.
-            markerWritten = false;
+            markerWritten = await this.writeStateMarker(this.stateMarker, row, payload);
         }
 
         return { webhook: webhookResult, markerWritten };
+    }
+
+    private async writeStateMarker(
+        stateMarker: StateMarkerService,
+        row: OnboardingRequest,
+        state: StateMarkerPayload,
+    ): Promise<boolean> {
+        const token = await this.registrantGitToken(row);
+        if (!token) {
+            this.logger.warn(
+                `onboarding.terminal.marker_skipped id=${row.id} reason=no_credential`,
+            );
+            return false;
+        }
+        try {
+            await stateMarker.write({ repoUrl: row.repoUrlCanonical, token, state });
+            return true;
+        } catch {
+            // StateMarkerService already logged why the write failed.
+            this.logger.warn(`onboarding.terminal.marker_failed id=${row.id}`);
+            return false;
+        }
+    }
+
+    private async registrantGitToken(row: OnboardingRequest): Promise<string | null> {
+        if (!row.accountId || !this.gitFacade) {
+            return null;
+        }
+        return this.gitFacade.getAccessToken({ providerId: 'github', userId: row.accountId });
     }
 
     /** Test seam — the per-request webhook uses a per-account secret in the
