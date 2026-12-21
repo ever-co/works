@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Perlu tindakan",
+                "all": "Semua",
+                "pending": "Tertunda",
+                "queued": "Antre",
+                "building": "Membangun",
+                "failed": "Gagal",
+                "accepted": "Diterima",
+                "dismissed": "Ditolak",
+                "done": "Selesai",
+                "doneTooltip": "Ide yang sudah menjadi Works. Klik kartu untuk membuka Work-nya."
             },
             "gears": {
                 "menuLabel": "Settings",

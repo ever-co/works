@@ -2506,15 +2506,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "تتطلب إجراءً",
+                "all": "الكل",
+                "pending": "قيد الانتظار",
+                "queued": "في قائمة الانتظار",
+                "building": "قيد البناء",
+                "failed": "فشلت",
+                "accepted": "مقبولة",
+                "dismissed": "مرفوضة",
+                "done": "منجزة",
+                "doneTooltip": "أفكار أصبحت Works. انقر على بطاقة لفتح الـ Work الخاص بها."
             },
             "gears": {
                 "menuLabel": "Settings",

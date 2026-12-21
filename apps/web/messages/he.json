@@ -2506,15 +2506,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "דורשות טיפול",
+                "all": "הכול",
+                "pending": "ממתינות",
+                "queued": "בתור",
+                "building": "בבנייה",
+                "failed": "נכשלו",
+                "accepted": "התקבלו",
+                "dismissed": "נדחו",
+                "done": "הושלמו",
+                "doneTooltip": "רעיונות שהפכו ל-Works. לחץ על כרטיס כדי לפתוח את ה-Work שלו."
             },
             "gears": {
                 "menuLabel": "Settings",

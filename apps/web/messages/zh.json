@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "待处理",
+                "all": "全部",
+                "pending": "待定",
+                "queued": "排队中",
+                "building": "构建中",
+                "failed": "失败",
+                "accepted": "已接受",
+                "dismissed": "已忽略",
+                "done": "已完成",
+                "doneTooltip": "已成为 Works 的想法。点击卡片打开其 Work。"
             },
             "gears": {
                 "menuLabel": "Settings",

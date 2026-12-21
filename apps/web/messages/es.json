@@ -2506,15 +2506,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Por atender",
+                "all": "Todas",
+                "pending": "Pendientes",
+                "queued": "En cola",
+                "building": "Construyendo",
+                "failed": "Fallidas",
+                "accepted": "Aceptadas",
+                "dismissed": "Descartadas",
+                "done": "Hechas",
+                "doneTooltip": "Ideas que se convirtieron en Works. Haz clic en una tarjeta para abrir su Work."
             },
             "gears": {
                 "menuLabel": "Settings",

@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "対応が必要",
+                "all": "すべて",
+                "pending": "保留中",
+                "queued": "待機中",
+                "building": "ビルド中",
+                "failed": "失敗",
+                "accepted": "承認済み",
+                "dismissed": "却下",
+                "done": "完了",
+                "doneTooltip": "Works になったアイデア。カードをクリックするとその Work が開きます。"
             },
             "gears": {
                 "menuLabel": "Settings",

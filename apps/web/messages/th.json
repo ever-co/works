@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "ต้องดำเนินการ",
+                "all": "ทั้งหมด",
+                "pending": "รอดำเนินการ",
+                "queued": "อยู่ในคิว",
+                "building": "กำลังสร้าง",
+                "failed": "ล้มเหลว",
+                "accepted": "ยอมรับแล้ว",
+                "dismissed": "ปฏิเสธแล้ว",
+                "done": "เสร็จแล้ว",
+                "doneTooltip": "ไอเดียที่กลายเป็น Works แล้ว คลิกการ์ดเพื่อเปิด Work ของไอเดียนั้น"
             },
             "gears": {
                 "menuLabel": "Settings",

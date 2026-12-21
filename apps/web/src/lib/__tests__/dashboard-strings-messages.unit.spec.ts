@@ -23,6 +23,7 @@ const PATHS = [
     'dashboard.workDetail.tabs.tooltips.pullRequests',
     'dashboard.missionDetail.tabs',
     'notifications-v2.emails',
+    'dashboard.ideasPage.filters',
 ] as const;
 
 /** An identifier, the same in every language. */

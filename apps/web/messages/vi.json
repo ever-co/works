@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Cần xử lý",
+                "all": "Tất cả",
+                "pending": "Đang chờ",
+                "queued": "Trong hàng đợi",
+                "building": "Đang dựng",
+                "failed": "Thất bại",
+                "accepted": "Đã chấp nhận",
+                "dismissed": "Đã loại bỏ",
+                "done": "Hoàn tất",
+                "doneTooltip": "Các ý tưởng đã trở thành Works. Nhấp vào thẻ để mở Work của nó."
             },
             "gears": {
                 "menuLabel": "Settings",

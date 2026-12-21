@@ -2506,15 +2506,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Zu erledigen",
+                "all": "Alle",
+                "pending": "Ausstehend",
+                "queued": "In Warteschlange",
+                "building": "Wird gebaut",
+                "failed": "Fehlgeschlagen",
+                "accepted": "Angenommen",
+                "dismissed": "Verworfen",
+                "done": "Fertig",
+                "doneTooltip": "Ideen, aus denen Works wurden. Klicken Sie auf eine Karte, um ihr Work zu öffnen."
             },
             "gears": {
                 "menuLabel": "Settings",

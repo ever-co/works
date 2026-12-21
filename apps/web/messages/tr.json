@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "İşlem bekleyen",
+                "all": "Tümü",
+                "pending": "Beklemede",
+                "queued": "Sırada",
+                "building": "Yapılıyor",
+                "failed": "Başarısız",
+                "accepted": "Kabul edildi",
+                "dismissed": "Reddedildi",
+                "done": "Tamamlandı",
+                "doneTooltip": "Works'e dönüşen fikirler. Work'ünü açmak için bir karta tıklayın."
             },
             "gears": {
                 "menuLabel": "Settings",

@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "조치 필요",
+                "all": "전체",
+                "pending": "대기 중",
+                "queued": "대기 중",
+                "building": "빌드 중",
+                "failed": "실패",
+                "accepted": "수락됨",
+                "dismissed": "거절됨",
+                "done": "완료",
+                "doneTooltip": "Works가 된 아이디어입니다. 카드를 클릭하면 해당 Work가 열립니다."
             },
             "gears": {
                 "menuLabel": "Settings",

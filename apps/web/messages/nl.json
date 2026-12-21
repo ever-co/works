@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Te behandelen",
+                "all": "Alle",
+                "pending": "In afwachting",
+                "queued": "In wachtrij",
+                "building": "Bouwen",
+                "failed": "Mislukt",
+                "accepted": "Geaccepteerd",
+                "dismissed": "Afgewezen",
+                "done": "Klaar",
+                "doneTooltip": "Ideeën die Works zijn geworden. Klik op een kaart om de bijbehorende Work te openen."
             },
             "gears": {
                 "menuLabel": "Settings",

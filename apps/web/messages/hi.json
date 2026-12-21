@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "कार्रवाई योग्य",
+                "all": "सभी",
+                "pending": "लंबित",
+                "queued": "कतार में",
+                "building": "बन रहा है",
+                "failed": "विफल",
+                "accepted": "स्वीकृत",
+                "dismissed": "खारिज",
+                "done": "पूर्ण",
+                "doneTooltip": "ऐसे विचार जो Works बन गए। किसी कार्ड पर क्लिक करके उसका Work खोलें।"
             },
             "gears": {
                 "menuLabel": "Settings",

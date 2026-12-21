@@ -3859,6 +3859,7 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
+                "actionable": "Actionable",
                 "all": "All",
                 "pending": "Pending",
                 "queued": "Queued",

@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Потребують дій",
+                "all": "Усі",
+                "pending": "Очікують",
+                "queued": "У черзі",
+                "building": "Збірка",
+                "failed": "З помилкою",
+                "accepted": "Прийняті",
+                "dismissed": "Відхилені",
+                "done": "Готові",
+                "doneTooltip": "Ідеї, що стали Works. Натисніть на картку, щоб відкрити її Work."
             },
             "gears": {
                 "menuLabel": "Settings",

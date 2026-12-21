@@ -2475,15 +2475,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Требуют действий",
+                "all": "Все",
+                "pending": "Ожидают",
+                "queued": "В очереди",
+                "building": "Сборка",
+                "failed": "С ошибкой",
+                "accepted": "Принятые",
+                "dismissed": "Отклонённые",
+                "done": "Готовые",
+                "doneTooltip": "Идеи, ставшие Works. Нажмите на карточку, чтобы открыть её Work."
             },
             "gears": {
                 "menuLabel": "Settings",

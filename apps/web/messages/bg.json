@@ -2506,15 +2506,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "За действие",
+                "all": "Всички",
+                "pending": "Чакащи",
+                "queued": "В опашка",
+                "building": "Изгражда се",
+                "failed": "Неуспешни",
+                "accepted": "Приети",
+                "dismissed": "Отхвърлени",
+                "done": "Готови",
+                "doneTooltip": "Идеи, станали Works. Щракни върху карта, за да отвориш нейния Work."
             },
             "gears": {
                 "menuLabel": "Settings",
