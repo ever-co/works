@@ -121,8 +121,8 @@ function lastUpdate(): Record<string, unknown> {
 describe('AgentSettingsClient — Idle behavior', () => {
     beforeEach(() => {
         updateAgentAction.mockReset();
-        updateAgentAction.mockImplementation(async (_id: string, input: Record<string, unknown>) =>
-            agent(String(input.idleBehavior ?? 'propose')),
+        updateAgentAction.mockImplementation((_id: string, input: Record<string, unknown>) =>
+            Promise.resolve(agent(String(input.idleBehavior ?? 'propose'))),
         );
     });
 

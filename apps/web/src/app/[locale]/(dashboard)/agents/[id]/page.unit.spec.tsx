@@ -1,4 +1,3 @@
-import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
@@ -15,7 +14,7 @@ vi.mock('next/navigation', () => ({
     },
 }));
 vi.mock('next-intl/server', () => ({
-    getTranslations: async () => (key: string) => `label:${key}`,
+    getTranslations: () => Promise.resolve((key: string) => `label:${key}`),
 }));
 vi.mock('@/lib/api/agents', () => ({
     agentsAPI: { get: getAgent, listAttachments: vi.fn().mockResolvedValue([]) },
