@@ -1,4 +1,4 @@
-import { plainPublicText } from './public-text';
+import { plainPublicText, publicPrefix } from './public-text';
 import {
     BadRequestException,
     NotFoundException,
@@ -97,8 +97,8 @@ export function candidate(scope: string, items: unknown[]): WorkSiCandidate {
         seen.add(slug);
         sources.push({
             slug,
-            title: name.trim().slice(0, 160),
-            description: description.trim().slice(0, 1200),
+            title: publicPrefix(name.trim(), 160),
+            description: publicPrefix(description.trim(), 1200),
         });
     }
     sources.sort((a, b) => (a.slug < b.slug ? -1 : Number(a.slug > b.slug)));

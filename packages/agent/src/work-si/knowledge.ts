@@ -1,4 +1,4 @@
-import { plainPublicText } from './public-text';
+import { plainPublicText, publicPrefix } from './public-text';
 import type { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entity';
 import type { Binding } from './bindings';
 import type { WorkSiSource } from '@ever-works/contracts';
@@ -124,6 +124,7 @@ export function publicSummaries(binding: Binding, rows: KnowledgeRow[], now = Da
             {
                 slug: grant.itemSlug,
                 version: row.version,
+                // Preserve the signed proof. Clip the public text in withSummaries.
                 text: value.slice(0, 600),
                 ...(correctedAt ? { correctedAt } : {}),
             },
@@ -150,7 +151,9 @@ export function withSummaries(
                 ...source,
                 description: summary.correctedAt
                     ? summary.text
-                    : source.description.slice(0, 600) + ' · ' + summary.text,
+                    : publicPrefix(source.description, 600) +
+                      ' · ' +
+                      publicPrefix(summary.text, 600),
             },
         ];
     });
