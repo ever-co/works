@@ -4849,13 +4849,13 @@
         },
         "workCard": {
             "status": {
-                "active": "Активний",
+                "active": "Активна",
                 "notStarted": "Не розпочато",
                 "generating": "Генерується",
                 "generated": "Згенеровано",
                 "error": "Помилка",
                 "cancelled": "Скасовано",
-                "idle": "Неактивний",
+                "idle": "Неактивна",
                 "opening": "Відкривається"
             },
             "role": {

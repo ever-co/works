@@ -101,6 +101,8 @@ const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
         ['dashboard.workDetail.items.noItemsDescription', /каталоз/iu],
         ['dashboard.workDetail.items.addModal.featuredHelp', /каталоз/iu],
         ['dashboard.workDetail.settings.committer.description', /каталоз/iu],
+        ['dashboard.workCard.status.active', /^Активний$/u],
+        ['dashboard.workCard.status.idle', /^Неактивний$/u],
     ],
     ru: [
         ['dashboard.workCard.status.active', /^Активен$/u],
