@@ -22,7 +22,7 @@ import {
     clearCreateWorkDraft,
     draftFlag,
     draftText,
-    type CreateWorkDraftFields,
+    type CreateWorkDraftProps,
 } from '@/lib/works/create-work-draft.shared';
 
 /**
@@ -48,7 +48,7 @@ import {
 // callers that already import it from the form keep working.
 export { parseRepositoryUrl };
 
-export interface RepositoryWorkFormProps {
+export interface RepositoryWorkFormProps extends CreateWorkDraftProps {
     /** Git provider plugin id selected in the sidebar (connection gate on the action). */
     gitProvider?: string;
     /**
@@ -56,10 +56,6 @@ export interface RepositoryWorkFormProps {
      * picking the Repository chip, when it already looks like a repo URL.
      */
     initialRepositoryUrl?: string;
-    /** Fields typed before a Connect sign-in left the page; they win over the seed. */
-    draft?: CreateWorkDraftFields | null;
-    /** Told the typed fields on every change, so the page can keep them across a Connect sign-in. */
-    onDraftChange?: (fields: CreateWorkDraftFields) => void;
 }
 
 type RepositoryCoordinates = ReturnType<typeof parseRepositoryUrl>;

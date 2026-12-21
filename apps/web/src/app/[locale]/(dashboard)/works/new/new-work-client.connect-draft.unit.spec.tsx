@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import {
     CREATE_WORK_DRAFT_STORAGE_KEY,
     type CreateWorkDraftFields,
+    type CreateWorkDraftProps,
 } from '@/lib/works/create-work-draft.shared';
 
 vi.mock('next-intl', () => ({
@@ -18,14 +19,9 @@ vi.mock('@/lib/hooks/use-start-from-prompt', () => ({
     useStartFromPrompt: () => vi.fn(),
 }));
 
-interface DraftFormProbeProps {
-    draft?: CreateWorkDraftFields | null;
-    onDraftChange?: (fields: CreateWorkDraftFields) => void;
-}
-
 /** Stands in for a form: reports what "was typed" and shows the draft it opened with. */
 function draftFormProbe(testId: string, typed: CreateWorkDraftFields) {
-    return function DraftFormProbe({ draft, onDraftChange }: DraftFormProbeProps) {
+    return function DraftFormProbe({ draft, onDraftChange }: CreateWorkDraftProps) {
         useEffect(() => {
             onDraftChange?.(typed);
         }, [onDraftChange]);

@@ -60,7 +60,7 @@ import {
     clearCreateWorkDraft,
     draftFlag,
     draftText,
-    type CreateWorkDraftFields,
+    type CreateWorkDraftProps,
 } from '@/lib/works/create-work-draft.shared';
 
 type InitialWorkKind =
@@ -91,7 +91,7 @@ function aiCreatableKind(kind?: InitialWorkKind): AiCreatableWorkKind | undefine
     return kind && kind !== 'repo' && kind !== 'app' ? kind : undefined;
 }
 
-interface WorkAICreatorProps {
+interface WorkAICreatorProps extends CreateWorkDraftProps {
     gitProvider?: string;
     gitConnected?: boolean;
     /**
@@ -107,10 +107,6 @@ interface WorkAICreatorProps {
     proposal?: WorkProposal;
     initialPrompt?: string;
     initialKind?: InitialWorkKind;
-    /** Fields typed before a Connect sign-in left the page; they win over every other seed. */
-    draft?: CreateWorkDraftFields | null;
-    /** Told the typed fields on every change, so the page can keep them across a Connect sign-in. */
-    onDraftChange?: (fields: CreateWorkDraftFields) => void;
 }
 
 function openingSlug(proposal?: WorkProposal): string {

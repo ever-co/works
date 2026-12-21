@@ -1,3 +1,4 @@
+import type { Dispatch } from 'react';
 import { ROUTES } from '@/lib/constants';
 
 /**
@@ -14,6 +15,14 @@ export type CreateWorkDraftForm = 'ai-creator' | 'repository';
 export interface CreateWorkDraft {
     form: CreateWorkDraftForm;
     fields: CreateWorkDraftFields;
+}
+
+/** What a create form takes to keep its typed fields across a Connect sign-in. */
+export interface CreateWorkDraftProps {
+    /** Fields typed before a Connect sign-in left the page; they win over the form's other seeds. */
+    draft?: CreateWorkDraftFields | null;
+    /** Told the typed fields on every change, so the page can keep them across a Connect sign-in. */
+    onDraftChange?: Dispatch<CreateWorkDraftFields>;
 }
 
 export const CREATE_WORK_DRAFT_STORAGE_KEY = 'ever-works:create-work-draft';
