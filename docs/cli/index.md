@@ -129,7 +129,7 @@ Most `work` and `plugins` commands are **interactive**: they prompt with a searc
 | `ever-works plugins agent-plugins catalog`     | `-s, --search <text>`                                                                           | Shows the skills these packages contribute to the catalog      |
 | `ever-works plugins agent-plugins descriptor`  | `-o, --output <dir>`, `-u, --url <url>`                                                         | Writes the Ever Works MCP server as an Agent Plugins package   |
 
-The distribution subcommands only find plugins to install when the platform runs in dynamic plugin mode (`PLUGIN_DISTRIBUTION_MODE=dynamic`). In this version, those four subcommands and the four `agent-plugins` ones stop with an `is not a function` error before sending their request, and exit `1`; call the API endpoints directly for now. See [Known Issue](./plugin-commands.md#known-issue-the-non-interactive-subcommands-fail).
+The distribution subcommands only find plugins to install when the platform runs in dynamic plugin mode (`PLUGIN_DISTRIBUTION_MODE=dynamic`).
 
 ### `kb`
 

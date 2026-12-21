@@ -326,12 +326,6 @@ graph LR
 
 Installs are rate-limited to **5 per minute per user**. On a bundled-mode deployment, `GET /api/plugins/catalog` returns an **empty catalog** marked as degraded rather than an error.
 
-:::caution The dynamic and Agent Plugins subcommands are not usable from the CLI yet
-
-They are registered and appear in `ever-works plugins --help`, but their handlers call raw `get`/`post`/`delete` verbs on the CLI's API service, which exposes only typed per-endpoint methods (`apps/cli/src/services/api.service.ts`). Each one therefore prints `An error occurred:` with an `is not a function` message before a request leaves your machine, and exits `1`. The same holds for the four `plugins agent-plugins` subcommands below. Until that wiring lands, call the REST endpoints directly, or manage plugins from `/settings/plugins`.
-
-:::
-
 ### How to install a distributable plugin
 
 1. Confirm the platform runs in dynamic mode: `PLUGIN_DISTRIBUTION_MODE=dynamic` on the API. In bundled mode there is nothing to install and the catalog comes back empty.
