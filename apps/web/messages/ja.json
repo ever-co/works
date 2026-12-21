@@ -929,6 +929,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "チャットを開始する前に、添付ファイルのアップロードが完了するまでお待ちください。",
+                "uploadFailed": "チャットを開始する前に、アップロードに失敗した添付ファイルを削除してください。",
+                "startInChat": "チャットで開始",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             }
@@ -11477,6 +11480,14 @@
                 "link": "リンク"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {# 件のファイルをアップロード中}}",
+                "failed": "{count, plural, other {# 件のアップロードに失敗しました}}",
+                "attached": "{count, plural, other {# 件のファイルを添付済み}}"
+            },
+            "uploadingPercent": "アップロード中: {progress} パーセント"
         },
         "recordEdit": {
             "titleLabel": "Title",

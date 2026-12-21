@@ -893,6 +893,9 @@
                 "label": "התחל משימה חדשה",
                 "submitTitle": "צור משימה",
                 "minLength": "התיאור חייב להכיל לפחות 10 תווים.",
+                "uploading": "המתינו לסיום העלאת הקבצים המצורפים לפני התחלת הצ'אט.",
+                "uploadFailed": "הסירו קבצים מצורפים שהעלאתם נכשלה לפני התחלת הצ'אט.",
+                "startInChat": "התחל בצ'אט",
                 "created": "המשימה נוצרה",
                 "error": "לא ניתן ליצור משימה. אנא נסה שוב."
             },
@@ -11476,6 +11479,14 @@
                 "link": "קישור"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {מעלה קובץ אחד} other {מעלה # קבצים}}",
+                "failed": "{count, plural, one {העלאה אחת נכשלה} other {# העלאות נכשלו}}",
+                "attached": "{count, plural, one {צורף קובץ אחד} other {צורפו # קבצים}}"
+            },
+            "uploadingPercent": "מעלה: {progress} אחוז"
         },
         "recordEdit": {
             "titleLabel": "Title",

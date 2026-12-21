@@ -893,6 +893,9 @@
                 "label": "Neue Mission starten",
                 "submitTitle": "Mission erstellen",
                 "minLength": "Die Beschreibung muss mindestens 10 Zeichen enthalten.",
+                "uploading": "Warten Sie, bis die Anhänge hochgeladen sind, bevor Sie den Chat starten.",
+                "uploadFailed": "Entfernen Sie fehlgeschlagene Anhänge, bevor Sie den Chat starten.",
+                "startInChat": "Im Chat starten",
                 "created": "Mission erstellt",
                 "error": "Mission konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
             },
@@ -11476,6 +11479,14 @@
                 "link": "Link"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {# Datei wird hochgeladen} other {# Dateien werden hochgeladen}}",
+                "failed": "{count, plural, one {# Upload fehlgeschlagen} other {# Uploads fehlgeschlagen}}",
+                "attached": "{count, plural, one {# Datei angehängt} other {# Dateien angehängt}}"
+            },
+            "uploadingPercent": "Wird hochgeladen: {progress} Prozent"
         },
         "recordEdit": {
             "titleLabel": "Title",

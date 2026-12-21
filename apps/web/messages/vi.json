@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Hãy chờ tệp đính kèm tải lên xong trước khi bắt đầu trò chuyện.",
+                "uploadFailed": "Hãy xóa các tệp đính kèm tải lên thất bại trước khi bắt đầu trò chuyện.",
+                "startInChat": "Bắt đầu trong trò chuyện",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "Liên kết"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {Đang tải lên # tệp}}",
+                "failed": "{count, plural, other {# lượt tải lên thất bại}}",
+                "attached": "{count, plural, other {Đã đính kèm # tệp}}"
+            },
+            "uploadingPercent": "Đang tải lên: {progress} phần trăm"
         },
         "recordEdit": {
             "titleLabel": "Title",

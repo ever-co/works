@@ -929,6 +929,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Wacht tot de bijlagen zijn geüpload voordat je de chat start.",
+                "uploadFailed": "Verwijder mislukte bijlagen voordat je de chat start.",
+                "startInChat": "Starten in de chat",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             }
@@ -11477,6 +11480,14 @@
                 "link": "Link"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {# bestand wordt geüpload} other {# bestanden worden geüpload}}",
+                "failed": "{count, plural, one {# upload mislukt} other {# uploads mislukt}}",
+                "attached": "{count, plural, one {# bestand bijgevoegd} other {# bestanden bijgevoegd}}"
+            },
+            "uploadingPercent": "Uploaden: {progress} procent"
         },
         "recordEdit": {
             "titleLabel": "Title",

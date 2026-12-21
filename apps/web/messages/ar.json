@@ -893,6 +893,9 @@
                 "label": "ابدأ مهمة جديدة",
                 "submitTitle": "إنشاء مهمة",
                 "minLength": "يجب أن تكون الوصف على الأقل 10 أحرف.",
+                "uploading": "انتظر حتى يكتمل رفع المرفقات قبل بدء المحادثة.",
+                "uploadFailed": "أزل المرفقات التي فشل رفعها قبل بدء المحادثة.",
+                "startInChat": "ابدأ في المحادثة",
                 "created": "تم إنشاء المهمة",
                 "error": "لم يتمكن من إنشاء المهمة. يرجى المحاولة مرة أخرى."
             },
@@ -11476,6 +11479,14 @@
                 "link": "رابط"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {جارٍ رفع ملف واحد} two {جارٍ رفع ملفين} few {جارٍ رفع # ملفات} many {جارٍ رفع # ملفًا} other {جارٍ رفع # ملف}}",
+                "failed": "{count, plural, one {فشل رفع ملف واحد} two {فشل رفع ملفين} few {فشل رفع # ملفات} many {فشل رفع # ملفًا} other {فشل رفع # ملف}}",
+                "attached": "{count, plural, one {تم إرفاق ملف واحد} two {تم إرفاق ملفين} few {تم إرفاق # ملفات} many {تم إرفاق # ملفًا} other {تم إرفاق # ملف}}"
+            },
+            "uploadingPercent": "جارٍ الرفع: {progress} بالمئة"
         },
         "recordEdit": {
             "titleLabel": "Title",

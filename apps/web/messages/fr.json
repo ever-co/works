@@ -893,6 +893,9 @@
                 "label": "Démarrer une nouvelle Mission",
                 "submitTitle": "Créer la Mission",
                 "minLength": "La description doit comporter au moins 10 caractères.",
+                "uploading": "Attendez la fin de l'envoi des pièces jointes avant de démarrer le chat.",
+                "uploadFailed": "Retirez les pièces jointes dont l'envoi a échoué avant de démarrer le chat.",
+                "startInChat": "Démarrer dans le chat",
                 "created": "Mission créée",
                 "error": "Impossible de créer la Mission. Veuillez réessayer."
             },
@@ -11476,6 +11479,14 @@
                 "link": "Lien"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Envoi de # fichier} other {Envoi de # fichiers}}",
+                "failed": "{count, plural, one {# envoi a échoué} other {# envois ont échoué}}",
+                "attached": "{count, plural, one {# fichier joint} other {# fichiers joints}}"
+            },
+            "uploadingPercent": "Envoi : {progress} pour cent"
         },
         "recordEdit": {
             "titleLabel": "Title",

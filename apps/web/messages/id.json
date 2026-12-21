@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Tunggu hingga lampiran selesai diunggah sebelum memulai obrolan.",
+                "uploadFailed": "Hapus lampiran yang gagal diunggah sebelum memulai obrolan.",
+                "startInChat": "Mulai di obrolan",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "Tautan"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {Mengunggah # berkas}}",
+                "failed": "{count, plural, other {# unggahan gagal}}",
+                "attached": "{count, plural, other {# berkas terlampir}}"
+            },
+            "uploadingPercent": "Mengunggah: {progress} persen"
         },
         "recordEdit": {
             "titleLabel": "Title",

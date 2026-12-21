@@ -893,6 +893,9 @@
                 "label": "Започни нова мисия",
                 "submitTitle": "Създай мисия",
                 "minLength": "Описанието трябва да съдържа поне 10 символа.",
+                "uploading": "Изчакайте прикачените файлове да се качат, преди да започнете чата.",
+                "uploadFailed": "Премахнете прикачените файлове, които не успяха да се качат, преди да започнете чата.",
+                "startInChat": "Започни в чата",
                 "created": "Мисията е създадена",
                 "error": "Не можа да се създаде мисия. Моля, опитай отново."
             },
@@ -11476,6 +11479,14 @@
                 "link": "Връзка"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Качва се # файл} other {Качват се # файла}}",
+                "failed": "{count, plural, one {# качване е неуспешно} other {# качвания са неуспешни}}",
+                "attached": "{count, plural, one {# прикачен файл} other {# прикачени файла}}"
+            },
+            "uploadingPercent": "Качване: {progress} процента"
         },
         "recordEdit": {
             "titleLabel": "Title",

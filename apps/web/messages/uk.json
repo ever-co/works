@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Дочекайтеся завершення завантаження вкладень, перш ніж починати чат.",
+                "uploadFailed": "Видаліть вкладення, які не вдалося завантажити, перш ніж починати чат.",
+                "startInChat": "Почати в чаті",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "Посилання"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Завантажується # файл} few {Завантажуються # файли} many {Завантажуються # файлів} other {Завантажуються # файлу}}",
+                "failed": "{count, plural, one {# завантаження не вдалося} few {# завантаження не вдалися} many {# завантажень не вдалося} other {# завантаження не вдалося}}",
+                "attached": "{count, plural, one {Прикріплено # файл} few {Прикріплено # файли} many {Прикріплено # файлів} other {Прикріплено # файлу}}"
+            },
+            "uploadingPercent": "Завантаження: {progress} відсотків"
         },
         "recordEdit": {
             "titleLabel": "Title",

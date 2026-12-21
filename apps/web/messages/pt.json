@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Aguarde o fim do envio dos anexos antes de iniciar o chat.",
+                "uploadFailed": "Remova os anexos com falha antes de iniciar o chat.",
+                "startInChat": "Iniciar no chat",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "Link"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Enviando # arquivo} other {Enviando # arquivos}}",
+                "failed": "{count, plural, one {# envio falhou} other {# envios falharam}}",
+                "attached": "{count, plural, one {# arquivo anexado} other {# arquivos anexados}}"
+            },
+            "uploadingPercent": "Enviando: {progress} por cento"
         },
         "recordEdit": {
             "titleLabel": "Title",

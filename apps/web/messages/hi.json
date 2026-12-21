@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "चैट शुरू करने से पहले अटैचमेंट का अपलोड पूरा होने तक प्रतीक्षा करें।",
+                "uploadFailed": "चैट शुरू करने से पहले विफल अटैचमेंट हटाएँ।",
+                "startInChat": "चैट में शुरू करें",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "लिंक"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {# फ़ाइल अपलोड हो रही है} other {# फ़ाइलें अपलोड हो रही हैं}}",
+                "failed": "{count, plural, one {# अपलोड विफल रहा} other {# अपलोड विफल रहे}}",
+                "attached": "{count, plural, one {# फ़ाइल संलग्न है} other {# फ़ाइलें संलग्न हैं}}"
+            },
+            "uploadingPercent": "अपलोड हो रहा है: {progress} प्रतिशत"
         },
         "recordEdit": {
             "titleLabel": "Title",

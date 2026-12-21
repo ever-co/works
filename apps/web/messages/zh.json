@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "请等待附件上传完成后再开始聊天。",
+                "uploadFailed": "请先移除上传失败的附件，再开始聊天。",
+                "startInChat": "在聊天中开始",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "链接"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {正在上传 # 个文件}}",
+                "failed": "{count, plural, other {# 个文件上传失败}}",
+                "attached": "{count, plural, other {已附加 # 个文件}}"
+            },
+            "uploadingPercent": "正在上传：{progress}%"
         },
         "recordEdit": {
             "titleLabel": "Title",

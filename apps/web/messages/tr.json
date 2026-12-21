@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
+                "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
+                "startInChat": "Sohbette başlat",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "Bağlantı"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {# dosya yükleniyor}}",
+                "failed": "{count, plural, other {# yükleme başarısız oldu}}",
+                "attached": "{count, plural, other {# dosya eklendi}}"
+            },
+            "uploadingPercent": "Yükleniyor: yüzde {progress}"
         },
         "recordEdit": {
             "titleLabel": "Title",

@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "รอให้อัปโหลดไฟล์แนบเสร็จก่อนเริ่มแชต",
+                "uploadFailed": "นำไฟล์แนบที่อัปโหลดไม่สำเร็จออกก่อนเริ่มแชต",
+                "startInChat": "เริ่มในแชต",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "ลิงก์"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {กำลังอัปโหลด # ไฟล์}}",
+                "failed": "{count, plural, other {อัปโหลดไม่สำเร็จ # รายการ}}",
+                "attached": "{count, plural, other {แนบแล้ว # ไฟล์}}"
+            },
+            "uploadingPercent": "กำลังอัปโหลด {progress} เปอร์เซ็นต์"
         },
         "recordEdit": {
             "titleLabel": "Title",

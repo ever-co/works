@@ -929,6 +929,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "채팅을 시작하기 전에 첨부 파일 업로드가 끝날 때까지 기다려 주세요.",
+                "uploadFailed": "채팅을 시작하기 전에 업로드에 실패한 첨부 파일을 제거하세요.",
+                "startInChat": "채팅에서 시작",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             }
@@ -11477,6 +11480,14 @@
                 "link": "링크"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {파일 #개 업로드 중}}",
+                "failed": "{count, plural, other {업로드 #개 실패}}",
+                "attached": "{count, plural, other {파일 #개 첨부됨}}"
+            },
+            "uploadingPercent": "업로드 중: {progress}퍼센트"
         },
         "recordEdit": {
             "titleLabel": "Title",

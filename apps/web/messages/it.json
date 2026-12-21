@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Attendi il termine del caricamento degli allegati prima di avviare la chat.",
+                "uploadFailed": "Rimuovi gli allegati non caricati prima di avviare la chat.",
+                "startInChat": "Avvia nella chat",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "Link"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Caricamento di # file} other {Caricamento di # file}}",
+                "failed": "{count, plural, one {# caricamento non riuscito} other {# caricamenti non riusciti}}",
+                "attached": "{count, plural, one {# file allegato} other {# file allegati}}"
+            },
+            "uploadingPercent": "Caricamento: {progress} percento"
         },
         "recordEdit": {
             "titleLabel": "Title",

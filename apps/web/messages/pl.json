@@ -921,6 +921,9 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Poczekaj, aż załączniki zostaną przesłane, zanim rozpoczniesz czat.",
+                "uploadFailed": "Usuń nieprzesłane załączniki przed rozpoczęciem czatu.",
+                "startInChat": "Rozpocznij na czacie",
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -11477,6 +11480,14 @@
                 "link": "Link"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Przesyłanie # pliku} few {Przesyłanie # plików} many {Przesyłanie # plików} other {Przesyłanie # pliku}}",
+                "failed": "{count, plural, one {# przesyłanie nie powiodło się} few {# przesyłania nie powiodły się} many {# przesyłań nie powiodło się} other {# przesyłania nie powiodło się}}",
+                "attached": "{count, plural, one {Załączono # plik} few {Załączono # pliki} many {Załączono # plików} other {Załączono # pliku}}"
+            },
+            "uploadingPercent": "Przesyłanie: {progress} procent"
         },
         "recordEdit": {
             "titleLabel": "Title",
