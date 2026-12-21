@@ -127,6 +127,7 @@ export class WorkSiController {
     }
 
     @Put('release')
+    @RequireConfiguredThrottle()
     @Throttle({ long: { limit: 10, ttl: 60000 } })
     async activate(
         @Param('workId') id: string,

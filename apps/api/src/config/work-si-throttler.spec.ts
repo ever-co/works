@@ -1,12 +1,13 @@
 import 'reflect-metadata';
 import { EventEmitter } from 'node:events';
 import { inspect } from 'node:util';
-import { Logger, ServiceUnavailableException } from '@nestjs/common';
+import { Logger, RequestMethod, ServiceUnavailableException } from '@nestjs/common';
+import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { ExecutionContextHost } from '@nestjs/core/helpers/execution-context-host';
 import { ThrottlerException, type ThrottlerStorage } from '@nestjs/throttler';
 import { WorkSiController, WorkSiVisitorController } from '../works/work-si.controller';
-import { buildThrottlerConfig } from './throttler.config';
+import { buildThrottlerConfig, CONFIGURED_THROTTLE } from './throttler.config';
 import { UserAwareThrottlerGuard } from './user-aware-throttler.guard';
 
 // Only the storage constructor and the dependencies behind the route handlers are replaced.
@@ -59,7 +60,7 @@ function counter(): ThrottlerStorage & { redis: EventEmitter } {
 
 async function guard(local: ThrottlerStorage) {
     const options = await buildThrottlerConfig();
-    const storage = Array.isArray(options) ? local : (options.storage ?? local);
+    const storage = options.storage ?? local;
     return new UserAwareThrottlerGuard(options, storage, new Reflector());
 }
 
@@ -94,7 +95,14 @@ describe('configured distributed Work SI limits', () => {
                 ServiceUnavailableException,
             );
         }
-        for (const action of ['ask', 'submitFeedback', 'draft', 'memberQuestion', 'consult']) {
+        for (const action of [
+            'ask',
+            'submitFeedback',
+            'draft',
+            'memberQuestion',
+            'consult',
+            'activate',
+        ]) {
             await expect(api.canActivate(request(false, action))).rejects.toBeInstanceOf(
                 ServiceUnavailableException,
             );
@@ -103,6 +111,17 @@ describe('configured distributed Work SI limits', () => {
         await expect(api.canActivate(request(false, 'revoke'))).resolves.toBe(true);
         await expect(api.canActivate(request(false, 'status'))).resolves.toBe(true);
         expect(local.increment).toHaveBeenCalled();
+    });
+
+    it('does not silently accept a storage implementation without driver events', async () => {
+        mockStorage.mockReturnValue({ increment: jest.fn() });
+        const local = counter();
+        const api = await guard(local);
+        await expect(api.canActivate(request(true, 'ask'))).rejects.toBeInstanceOf(
+            ServiceUnavailableException,
+        );
+        expect(Logger.warn).toHaveBeenCalledTimes(1);
+        expect(local.increment).not.toHaveBeenCalled();
     });
 
     it('logs one safe connection warning per outage without forwarding driver stacks', async () => {
@@ -172,5 +191,46 @@ describe('configured distributed Work SI limits', () => {
         await expect(api.canActivate(request(true, 'ask'))).resolves.toBe(true);
         expect(local.increment).toHaveBeenCalled();
         expect(mockStorage).not.toHaveBeenCalled();
+    });
+});
+
+it('protects every public, metered and hosted operation while keeping local controls available', () => {
+    const reflector = new Reflector();
+    function routes(controller: typeof WorkSiController | typeof WorkSiVisitorController) {
+        const paths: Record<string, boolean> = {};
+        for (const name of Object.getOwnPropertyNames(controller.prototype)) {
+            const handler = Object.getOwnPropertyDescriptor(controller.prototype, name)?.value;
+            if (typeof handler !== 'function') continue;
+            const verb = reflector.get<RequestMethod>(METHOD_METADATA, handler);
+            if (verb === undefined) continue;
+            const path = reflector.get<string>(PATH_METADATA, handler);
+            paths[RequestMethod[verb] + ' ' + path] =
+                reflector.getAllAndOverride<boolean>(CONFIGURED_THROTTLE, [handler, controller]) ===
+                true;
+        }
+        return paths;
+    }
+    expect(routes(WorkSiVisitorController)).toEqual({
+        'GET manifest': true,
+        'POST training-material': true,
+        'POST public-evidence': true,
+        'POST ask': true,
+    });
+    expect(routes(WorkSiController)).toEqual({
+        'GET /': false,
+        'GET training': false,
+        'PUT training': false,
+        'POST feedback': true,
+        'GET feedback': false,
+        'PUT feedback': false,
+        'GET preview': false,
+        'PUT release': true,
+        'GET consultation': false,
+        'POST consultation': true,
+        'POST global-ask': true,
+        'POST draft': true,
+        'POST draft/review': false,
+        'POST revoke': false,
+        'POST ask': true,
     });
 });

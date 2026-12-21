@@ -91,7 +91,7 @@ export class UserAwareThrottlerGuard extends ThrottlerGuard {
 
     private async enforceSharedLimit(context: ExecutionContext): Promise<boolean> {
         if (
-            Array.isArray(this.options) ||
+            !('storage' in this.options) ||
             !this.options.storage ||
             this.options.storage !== this.storageService
         ) {
