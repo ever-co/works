@@ -118,11 +118,10 @@ const REQUESTABLE_WORK_KINDS: ReadonlySet<string> = new Set<string>([
 
 /**
  * Normalize the `kind` of a create REQUEST — the `CreateWorkDto` and
- * `QuickCreateWorkDto` transforms. Same rules as `normalizeCreateWorkKind`,
- * plus one: `campaign` and `project` are minted by their own flows and are
- * not offered by the create endpoints, so a request naming one becomes
- * `'default'` like any other value outside the catalog. The result is
- * always a member of the DTOs' `@IsIn` list, which stays as the guard.
+ * `QuickCreateWorkDto` transforms. Same rules as `normalizeCreateWorkKind`:
+ * a kind with its own create route (`campaign`, `project`) is kept, so the
+ * DTOs' `@IsIn` refuses it with that route ({@link requestedWorkKindRefusal}),
+ * and any other value outside the catalog becomes `'default'`.
  *
  * Programmatic callers (the create service, the account import) keep
  * `normalizeCreateWorkKind`.
@@ -132,7 +131,9 @@ export function normalizeRequestedWorkKind(value?: string | null): WorkKind | un
     if (kind === undefined) {
         return undefined;
     }
-    if (REQUESTABLE_WORK_KINDS.has(kind)) {
+    const isRequestable = REQUESTABLE_WORK_KINDS.has(kind);
+    const hasOwnRoute = OWN_CREATE_ROUTE_BY_KIND.has(kind);
+    if (isRequestable || hasOwnRoute) {
         return kind;
     }
     return 'default';

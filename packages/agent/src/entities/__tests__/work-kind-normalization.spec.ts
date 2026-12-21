@@ -8,8 +8,13 @@ import {
 } from '../work.entity';
 
 describe('normalizeRequestedWorkKind', () => {
-    it('only ever answers a kind the create DTOs accept', () => {
-        const accepted = new Set<string>([...USER_SELECTABLE_WORK_KINDS, 'default']);
+    it('only ever answers a kind the create DTOs accept, or one they refuse with its route', () => {
+        const accepted = new Set<string>([
+            ...USER_SELECTABLE_WORK_KINDS,
+            'default',
+            'campaign',
+            'project',
+        ]);
         for (const kind of [...WORK_KINDS, 'landing', 'LANDING', 'nope', '<b>x</b>', 42, null]) {
             const result = normalizeRequestedWorkKind(kind as string);
             if (result !== undefined) {
@@ -18,9 +23,9 @@ describe('normalizeRequestedWorkKind', () => {
         }
     });
 
-    it('coerces the kinds minted by their own flows to default', () => {
-        expect(normalizeRequestedWorkKind('campaign')).toBe('default');
-        expect(normalizeRequestedWorkKind('project')).toBe('default');
+    it('keeps campaign and project for the DTOs to refuse, and coerces company to default', () => {
+        expect(normalizeRequestedWorkKind('campaign')).toBe('campaign');
+        expect(normalizeRequestedWorkKind('Project')).toBe('project');
         expect(normalizeRequestedWorkKind('company')).toBe('default');
     });
 
