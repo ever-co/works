@@ -1,0 +1,106 @@
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import type { Agent } from '@/lib/api/agents';
+
+/**
+ * The Identity header is where the Agent's actions live (Pause / Resume,
+ * Archive, Delete): Run now sits there too, next to Resume, so the fix for
+ * a paused Agent is one click away from the disabled button. The page's
+ * other cards are stubbed: only the header is under test.
+ */
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key,
+}));
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() } }));
+vi.mock('@/i18n/navigation', () => ({
+    useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
+    Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
+        <a href={href}>{children}</a>
+    ),
+}));
+vi.mock('@/app/actions/agents', () => ({
+    pauseAgentAction: vi.fn(),
+    resumeAgentAction: vi.fn(),
+    unarchiveAgentAction: vi.fn(),
+    updateAgentAction: vi.fn(),
+    runAgentNowAction: vi.fn(),
+}));
+vi.mock('@/app/actions/dashboard/teams', () => ({
+    addTeamMemberAction: vi.fn(),
+    removeTeamMemberAction: vi.fn(),
+}));
+vi.mock('@/components/record-visibility', () => ({ RecordVisibilityPanel: () => null }));
+vi.mock('@/components/markdown/MarkdownField', () => ({
+    MarkdownField: () => null,
+    isOverMarkdownLimit: () => false,
+}));
+vi.mock('@/components/agents/AgentScorecardCard', () => ({ AgentScorecardCard: () => null }));
+vi.mock('@/components/agents/ArchiveAgentDialog', () => ({ ArchiveAgentDialog: () => null }));
+vi.mock('@/components/agents/DeleteAgentDialog', () => ({ DeleteAgentDialog: () => null }));
+vi.mock('@/components/policy/MergePolicyCard', () => ({ MergePolicyCard: () => null }));
+vi.mock('@/components/plugins/form/PluginModelSelect', () => ({ PluginModelSelect: () => null }));
+vi.mock('@/components/anonymous/AccountRequiredNote', () => ({
+    AccountRequiredNote: () => null,
+}));
+vi.mock('@/components/ui/searchable-select', () => ({ SearchableSelect: () => null }));
+vi.mock('@/components/ui/select', () => ({ Select: () => null }));
+
+import { AgentSettingsClient } from './AgentSettingsClient';
+
+function agent(status: Agent['status']): Agent {
+    return {
+        id: 'agent-1',
+        userId: 'user-1',
+        name: 'Researcher',
+        slug: 'researcher',
+        title: null,
+        capabilities: null,
+        status,
+        scope: 'tenant',
+        aiProviderId: null,
+        modelId: null,
+        environmentId: null,
+        heartbeatCadence: null,
+        idleBehavior: 'propose',
+        maxSkillContextTokens: 4000,
+        pauseAfterFailures: 3,
+        errorCount: 0,
+        permissions: {
+            canCreateAgents: false,
+            canAssignTasks: false,
+            canEditSkills: false,
+            canEditAgentFiles: false,
+            canSpend: false,
+            canCommitToRepo: false,
+            canOpenPullRequests: false,
+            canCallExternalTools: false,
+        },
+        mergePolicy: null,
+    } as unknown as Agent;
+}
+
+function actionsRow(): HTMLElement {
+    const run = screen.getByTestId('agent-run-now');
+    const row = run.closest('div');
+    if (!row) throw new Error('Run now is not inside the actions row');
+    return row as HTMLElement;
+}
+
+describe('AgentSettingsClient — Run now', () => {
+    it('offers Run now beside Pause for an active manual Agent', () => {
+        render(<AgentSettingsClient agent={agent('active')} />);
+
+        expect(screen.getByTestId('agent-run-now')).toBeEnabled();
+        const row = within(actionsRow());
+        expect(row.getByText('pause')).toBeInTheDocument();
+        expect(row.getByTestId('agent-settings-archive')).toBeInTheDocument();
+    });
+
+    it('disables Run now for a paused Agent, next to the Resume that fixes it', () => {
+        render(<AgentSettingsClient agent={agent('paused')} />);
+
+        expect(screen.getByTestId('agent-run-now')).toBeDisabled();
+        expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonPaused');
+        expect(within(actionsRow()).getByText('resume')).toBeInTheDocument();
+    });
+});
