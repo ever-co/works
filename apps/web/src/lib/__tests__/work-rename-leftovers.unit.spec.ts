@@ -73,6 +73,10 @@ const LEFTOVERS: Record<string, RegExp[]> = {
         /הפריסה ופרסמו אותו(?!\p{L})/u,
         /(?<!\p{L})העבודה(?: שלך| שלכם)?(?: עדיין)? לא מכיל(?!\p{L})/u,
     ],
+    nl: [
+        /(?<!\p{L})elke werk(?![\p{L}-])/iu,
+        /(?<!(?:het|dit|dat|je|jouw|uw|mijn|ons|onze|hun|zijn|haar) )(?<!\p{L})nieuwe werk(?![\p{L}-])/iu,
+    ],
 };
 
 type Entry = [key: string, text: string];
