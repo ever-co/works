@@ -54,8 +54,8 @@ function makeService(agent: Agent | null, existing: AgentBudget | null = null) {
         findByAgentId: jest.fn().mockResolvedValue(existing),
         upsert: jest
             .fn()
-            .mockImplementation(async (agentId: string, data: Partial<AgentBudget>) =>
-                makeBudget({ ...existing, ...data, agentId }),
+            .mockImplementation((agentId: string, data: Partial<AgentBudget>) =>
+                Promise.resolve(makeBudget({ ...existing, ...data, agentId })),
             ),
         deleteByAgentId: jest.fn().mockResolvedValue(undefined),
     };
