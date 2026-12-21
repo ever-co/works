@@ -135,6 +135,7 @@ flowchart TD
     P --> G
     G --> E
     Q --> R[Waits for a top-up]
+    KS --> KR[Clearing the flag re-admits it]
     AP --> AR[Resuming the Agent re-admits it]
     WPQ --> WR[Resuming the Work re-admits it]
 ```
