@@ -3,6 +3,7 @@ import { WORK_KINDS } from '@ever-works/contracts';
 import {
     normalizeCreateWorkKind,
     normalizeRequestedWorkKind,
+    requestedWorkKindRefusal,
     USER_SELECTABLE_WORK_KINDS,
 } from '../work.entity';
 
@@ -39,5 +40,26 @@ describe('normalizeRequestedWorkKind', () => {
     it('leaves normalizeCreateWorkKind as it was for programmatic callers', () => {
         expect(normalizeCreateWorkKind('campaign')).toBe('campaign');
         expect(normalizeCreateWorkKind('project')).toBe('project');
+    });
+});
+
+describe('requestedWorkKindRefusal', () => {
+    it('names the route that creates a campaign or a project Work', () => {
+        expect(requestedWorkKindRefusal('campaign')).toBe(
+            'kind "campaign" is not created by this endpoint: use POST /api/works/from-campaign-template',
+        );
+        expect(requestedWorkKindRefusal('project')).toBe(
+            'kind "project" is not created by this endpoint: use POST /api/works/projects',
+        );
+    });
+
+    it('lists the accepted kinds for anything else', () => {
+        const generic = `kind must be one of the following values: ${[
+            ...USER_SELECTABLE_WORK_KINDS,
+            'default',
+        ].join(', ')}`;
+        for (const kind of ['nope', 'constructor', '__proto__', 42, undefined]) {
+            expect(requestedWorkKindRefusal(kind)).toBe(generic);
+        }
     });
 });
