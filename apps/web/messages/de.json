@@ -6727,7 +6727,7 @@
                     },
                     "sourceTypes": {
                         "dataRepo": "Datenrepository",
-                        "awesomeReadme": "Awesome README",
+                        "awesomeReadme": "Awesome-README",
                         "linkExisting": "Verknüpfte bestehende Repositories",
                         "worksConfig": ".works/works.yml"
                     }
@@ -6970,7 +6970,7 @@
                             "addLink": "Link hinzufügen",
                             "noLinks": "Keine benutzerdefinierten Links hinzugefügt",
                             "labelPlaceholder": "Link-Beschriftung",
-                            "pathPlaceholder": "/about or https://...",
+                            "pathPlaceholder": "/about oder https://...",
                             "targetSelf": "Gleicher Tab",
                             "targetBlank": "Neuer Tab"
                         }
@@ -6986,37 +6986,37 @@
                     "saveFailed": "Fehler beim Speichern der Committer-Einstellungen"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "Aktivitäts-Feed-Synchronisierung",
+                    "subtitle": "Legen Sie fest, wie die Plattform von Nutzerereignissen auf der bereitgestellten Website dieses Verzeichnisses erfährt (Registrierungen, eingereichte Einträge, Meldungen).",
+                    "defaultBadge": "Standard",
+                    "modeLegend": "Übertragungsart der Aktivitäts-Feed-Synchronisierung",
                     "modes": {
                         "pull": {
                             "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "description": "Die Plattform ruft die bereitgestellte Website bei Bedarf mit einem HMAC-Geheimnis pro Work ab. Die Vorlage muss dafür einen Endpunkt `/_platform/events` bereitstellen."
                         },
                         "push": {
                             "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "description": "Die bereitgestellte Website sendet jedes Ereignis per POST mit einem gemeinsamen Bearer-Token an die Plattform. Lockerere Kopplung: Die Vorlage muss nur vier Fetch-Aufrufe auslösen."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "Deaktiviert",
+                            "description": "Website-Ereignisse werden nicht im Feed angezeigt. Das Aktivitätsprotokoll der Plattform und der Generierungsverlauf erscheinen weiterhin."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "Zum Modus {mode} gewechselt",
+                    "modeUpdateFailed": "Synchronisierungsmodus konnte nicht aktualisiert werden",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "Synchronisierungsgeheimnis rotieren",
+                        "description": "Erzeugt ein neues HMAC-Geheimnis. Die bereitgestellte Website verwendet den neuen Wert erst nach der nächsten Bereitstellung. Eine erneute Bereitstellung ist erforderlich.",
+                        "action": "Geheimnis rotieren"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "Synchronisierungsgeheimnis des Aktivitäts-Feeds rotieren? Die bereitgestellte Website schlägt fehl, bis Sie eine erneute Bereitstellung auslösen.",
+                    "rotateSuccess": "Geheimnis rotiert. Stellen Sie dieses Verzeichnis erneut bereit, damit die Änderung wirksam wird.",
+                    "rotateFailed": "Synchronisierungsgeheimnis konnte nicht rotiert werden",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "Letzter erfolgreicher Abruf: {time}",
+                        "lastError": "Letzter Fehler: {error}"
                     }
                 },
                 "providerRepoTitle": "{provider}-Repository",
@@ -7027,42 +7027,205 @@
                 "providerRepoUpdateFailed": "Repository-Einstellung konnte nicht aktualisiert werden",
                 "providerRepoDisabledNote": "Die Generierung ist aus. Das vorhandene Repository bleibt unverändert — es wird lediglich nicht mehr aktualisiert.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "Aufgabenisolierung",
+                    "subtitle": "Jede isolierte Aufgabe auf einem eigenen Branch statt auf der Hauptlinie des Works ausführen.",
+                    "enableLabel": "Aufgaben in Worktree-Branches isolieren",
+                    "enableDescription": "Wenn deaktiviert, arbeiten Agenten direkt mit den Repositories des Works. Wenn aktiviert, erhält jede Aufgabe einen eigenen Branch, der vom Basis-Branch abzweigt.",
+                    "baseBranchLabel": "Basis-Branch",
+                    "baseBranchDescription": "Branch, von dem die Branches der Aufgaben abzweigen. Leer lassen, um den Standard-Branch des Repositorys zu verwenden.",
+                    "baseBranchPlaceholder": "Standard-Branch des Repositorys",
+                    "baseBranchSave": "Speichern",
+                    "targetRepoLabel": "Ziel-Repository",
+                    "targetRepoWorkOutput": "Ausgabe-Repository des Works",
+                    "targetRepoLinked": "Verknüpftes Repository (demnächst)",
+                    "cleanupLabel": "Branch-Bereinigung",
+                    "cleanupOnMerge": "Branch nach dem Mergen löschen",
+                    "cleanupManual": "Branches behalten (manuell bereinigen)",
+                    "saved": "Einstellungen zur Aufgabenisolierung aktualisiert",
+                    "saveFailed": "Einstellungen zur Aufgabenisolierung konnten nicht aktualisiert werden"
+                },
+                "defaultAgent": {
+                    "title": "Standard-Agent",
+                    "subtitle": "Der Agent, der neue Aufgaben dieses Works ausführt, wenn niemand einen auswählt: Run, die Aufgaben einer Mission, die erste Iteration eines Ziels und App-Änderungen versuchen es zuerst mit ihm.",
+                    "label": "Standard-Agent",
+                    "description": "Nutzen Sie dies für einen Agenten, der mehrere Works bedient. Ohne Standard führt der einzige Agent des Works dessen Aufgaben aus. Ein Agent, den Sie später archivieren, wird übersprungen.",
+                    "none": "Kein Standard (einzigen Agenten des Works verwenden)",
+                    "ownerOnly": "Nur der Eigentümer des Works kann den Standard-Agenten ändern. Er führt die Aufgaben des Eigentümers aus.",
+                    "saved": "Standard-Agent aktualisiert",
+                    "saveFailed": "Standard-Agent konnte nicht aktualisiert werden"
+                },
+                "workSi": {
+                    "title": "Gehostetes Work SI",
+                    "feedback": {
+                        "flag": "Problem melden",
+                        "privacy": "Senden Sie den Grund und die zitierten Einträge an den Eigentümer des Works. Ihre Frage und die Antwort sind nicht Teil der Meldung.",
+                        "incorrect": "Falsche Antwort",
+                        "stale": "Veraltete Informationen",
+                        "citation": "Fehlende oder falsche Quellenangabe",
+                        "send": "Meldung senden",
+                        "sent": "Meldung an den Eigentümer des Works gesendet.",
+                        "error": "Die Meldung konnte nicht gespeichert werden. Fragen Sie erneut, um eine neue Antwort zu erhalten.",
+                        "queue": "Meldungen zu Antworten prüfen",
+                        "loadingError": "Die aktuellen Meldungen konnten nicht geladen werden. Laden Sie das Release neu und versuchen Sie es erneut.",
+                        "saveError": "Diese Meldung konnte nicht aktualisiert werden. Aktualisieren Sie die Liste und versuchen Sie es erneut.",
+                        "refresh": "Meldungen aktualisieren",
+                        "close": "Meldungen schließen",
+                        "done": "Keine offenen Meldungen für dieses Release.",
+                        "scope": "Hier erscheinen nur Meldungen zum aktiven Release. Das Prüfen einer Meldung gibt keine Daten für das Training frei.",
+                        "reviewed": "Als geprüft markieren",
+                        "dismissed": "Verwerfen",
+                        "empty": "Keine zitierten Einträge",
+                        "work": "Work SI",
+                        "global": "Work SI und Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Änderungen am aktiven Release",
+                        "summary": "{added} neu · {changed} aktualisiert · {retained} unverändert · {removed} entfernt",
+                        "profile": "Das Modell läuft künftig auf einem anderen Profil.",
+                        "removeHint": "Jeder zuvor freigegebene Eintrag, der nicht ausgewählt ist, wird aus Work SI entfernt. Seine Seite im Verzeichnis bleibt veröffentlicht.",
+                        "added": "Neu",
+                        "changed": "Aktualisiert",
+                        "retained": "Unverändert",
+                        "stale": "Das Release hat sich geändert. Laden Sie das aktuelle Release neu und prüfen Sie die Quellen erneut."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Frage zu diesem Verzeichnis",
+                        "description": "Senden Sie nur diese Frage an das Modell des Verzeichnisses. Verwenden Sie öffentliche Informationen. Diese Anfrage wird auf das Kontingent des Works angerechnet.",
+                        "global": "Auch Ever SI bitten, die öffentlichen Belege zu prüfen",
+                        "ask": "Work SI fragen",
+                        "both": "Work SI und Ever SI fragen",
+                        "empty": "Kein freigegebener Eintrag stützt eine Antwort.",
+                        "sources": "Verzeichnisquellen",
+                        "clear": "Leeren",
+                        "error": "Das Release oder der Zugriff hat sich möglicherweise geändert. Öffnen Sie die Auswahl erneut, um es noch einmal zu prüfen."
+                    },
+                    "training": {
+                        "title": "Freigabe für das Fine-Tuning",
+                        "review": "Lizenzierte Beispiele prüfen",
+                        "help": "Wählen Sie genau die Beispiele aus, die ein Trainingsdienst für dieses Work bis zu 24 Stunden lang lesen darf. Die Freigabe startet keinen Job und genehmigt keine Ausgaben.",
+                        "empty": "Keine lizenzierten Beispiele passen zum aktuellen Release.",
+                        "active": "{count, plural, one {# Beispiel freigegeben} other {# Beispiele freigegeben}} bis {until} UTC.",
+                        "license": "Lizenzreferenz {id}",
+                        "rights": "Ich bin berechtigt, diese Beispiele für das Fine-Tuning von Qwen4 35B für dieses Work zu verwenden.",
+                        "receipt": "Freigabe-ID {id}",
+                        "approve": "{count, plural, one {# Beispiel} other {# Beispiele}} freigeben",
+                        "stage": {
+                            "preparing": "Trainingsjob wird vorbereitet",
+                            "running": "Training läuft",
+                            "review": "Trainingsergebnis muss geprüft werden",
+                            "registered": "Modell zur Prüfung registriert",
+                            "cancelled": "Training abgebrochen",
+                            "stopped": "Training gestoppt",
+                            "expired": "Modellregistrierung abgelaufen"
+                        },
+                        "provider": {
+                            "customer": "Kundeninfrastruktur",
+                            "local": "Selbst gehostete Infrastruktur",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Versuch {attempt, number}",
+                        "reserved": "{units} Recheneinheiten reserviert · Kosten ausstehend",
+                        "measured": "{units} Recheneinheiten verbraucht · {cost}",
+                        "wiped": "Temporäre Trainingsdateien gelöscht",
+                        "wipePending": "Bereinigung temporärer Dateien nicht bestätigt",
+                        "unavailable": "Keine verifizierte Trainingsaktualisierung für diese Freigabe",
+                        "refresh": "Trainingsfortschritt prüfen",
+                        "withdrawHint": "Der Widerruf blockiert künftige Lesezugriffe. Kopien, die ein Trainingsdienst bereits erhalten hat, kann er nicht löschen.",
+                        "withdraw": "Trainingsfreigabe widerrufen",
+                        "withdrawn": "Trainingsfreigabe widerrufen.",
+                        "error": "Die aktuelle Freigabe konnte nicht überprüft werden. Laden Sie das Modell neu und prüfen Sie den Zugriff, bevor Sie es erneut versuchen."
+                    },
+                    "readyHint": "Prüfen Sie Ihre Quellen und aktivieren Sie oben ein Modell, um dieses Verzeichnis zu verbinden.",
+                    "draftTitle": "Eintrag mit Work SI entwerfen",
+                    "discoverable": "Solange der Chat mit Work SI aktiviert ist, kann jeder diese Einträge über den öffentlichen Feed des Verzeichnisses abrufen.",
+                    "pipeline": "Generierungs-Pipeline",
+                    "standard": "Standard · ein Versuch",
+                    "agent": "Agent · eine Korrektur erlaubt",
+                    "decisionError": "Die Prüfentscheidung konnte nicht gespeichert werden. Prüfen Sie Ihren Zugriff und das aktuelle Release.",
+                    "rejectDraft": "Entwurf ablehnen",
+                    "rejected": "Entwurf abgelehnt. Es wurde kein Eintrag hinzugefügt.",
+                    "excerpt": "Fügen Sie 30–6.000 Zeichen aus der öffentlichen Quelle ein. Work SI erhält diesen Text und die HTTPS-Adresse oben. Entfernen Sie private Angaben und verwenden Sie eine Adresse ohne Query-Parameter.",
+                    "draftAction": "Entwurf erstellen",
+                    "draftError": "Es wurde kein Entwurf erstellt. Prüfen Sie die Quelle, suchen Sie nach einem Duplikat und stellen Sie sicher, dass dieses Work ein aktives Modell hat.",
+                    "applyDraft": "Diesen Namen und diese Beschreibung verwenden",
+                    "manage": "Modell und Quellen verwalten",
+                    "profile": "Freigegebene Infrastruktur",
+                    "review": "Verzeichnisquellen prüfen",
+                    "active": "{count, plural, one {# freigegebener Eintrag} other {# freigegebene Einträge}} · {remaining, plural, one {# Anfrage übrig} other {# Anfragen übrig}}",
+                    "approve": "Geben Sie nur öffentliche Informationen frei. Besucher können den ausgewählten Text sehen. Das Aktivieren eines Modells kann Rechenkosten verursachen und erlaubt bis zu {limit} Anfragen für dieses Release. Es startet kein Training.",
+                    "all": "Alle {count} Einträge auswählen",
+                    "empty": "Es wurden keine geeigneten Verzeichniseinträge gefunden.",
+                    "activate": "Mit {count, plural, one {# Eintrag} other {# Einträgen}} aktivieren",
+                    "check": "Modellbereitschaft prüfen",
+                    "pending": "Das Modell wird gestartet. Das vorherige Release bleibt aktiv, bis das neue Modell bereit ist.",
+                    "published": "Release aktiv. Wählen Sie Work SI als Chat-Dienst und speichern Sie die Chat-Einstellungen, um es Besuchern anzuzeigen.",
+                    "revoke": "Release widerrufen",
+                    "confirmRevoke": "Das aktuelle Release sofort nicht mehr ausliefern? Die Chat-Platzierung bleibt gespeichert.",
+                    "revokeNow": "Ausliefern beenden",
+                    "cancel": "Abbrechen",
+                    "revoked": "Release widerrufen. Schalten Sie den Chat aus oder wählen Sie einen anderen Dienst, bevor Sie die Website veröffentlichen.",
+                    "error": "Die Anfrage konnte nicht abgeschlossen werden. Laden Sie das aktuelle Release neu und prüfen Sie die Quellen erneut.",
+                    "reload": "Neu laden"
+                },
+                "directoryChat": {
+                    "title": "KI-Chat des Verzeichnisses",
+                    "subtitle": "Legen Sie fest, wer Besuchern antwortet und wo der Chat in diesem Verzeichnis erscheint.",
+                    "visibility": "Chat für Besucher anzeigen",
+                    "on": "Ein",
+                    "off": "Aus",
+                    "inherit": "Diese Website folgt der Standardeinstellung der Vorlage. Wählen Sie Ein oder Aus, um sie zu überschreiben.",
+                    "offHelp": "Besucher können das Verzeichnis weiterhin durchsuchen. Ihr Chat-Layout bleibt für später gespeichert.",
+                    "connection": "Chat-Dienst",
+                    "work-si": "Work SI für dieses Work",
+                    "custom": "Selbst gehostetes Work SI oder eigener Endpunkt",
+                    "template": "Anbieter der Classic-Vorlage",
+                    "available": "Dieses Work hat einen öffentlichen Endpunkt für Work SI.",
+                    "unavailable": "Diesem Work ist kein öffentlicher Endpunkt für Work SI zugewiesen. Bitten Sie Ihren Administrator, einen zuzuweisen, oder wählen Sie einen selbst gehosteten Dienst.",
+                    "changed": "Der zugewiesene Endpunkt für Work SI hat sich geändert. Speichern Sie, um das Verzeichnis zu aktualisieren.",
+                    "nativeHelp": "Die Classic-Vorlage benötigt einen eigenen Schlüssel für einen KI-Anbieter auf dem Server der Website.",
+                    "endpoint": "Öffentlicher Chat-Endpunkt",
+                    "required": "Geben Sie einen öffentlichen Chat-Endpunkt ein, um den Chat zu aktivieren. Geben Sie niemals einen Schlüssel oder ein Token an.",
+                    "endpointHelp": "Besucher senden Fragen direkt an diese Adresse. Verwenden Sie HTTPS oder einen Pfad auf dieser Website. Geben Sie niemals einen Schlüssel oder ein Token an.",
+                    "invalid": "Geben Sie eine öffentliche HTTPS-URL oder einen Pfad ein, der mit einem einzelnen Schrägstrich beginnt. Lassen Sie Anmeldedaten, Query-Strings und Fragmente weg.",
+                    "placement": "Chat-Position",
+                    "sidebar-left": "Seitenleiste links",
+                    "sidebar-right": "Seitenleiste rechts",
+                    "floating-left": "Unten links",
+                    "floating-right": "Unten rechts",
+                    "page": "Ganze Seite",
+                    "canvas": "Chat und Arbeitsfläche",
+                    "classicLayouts": "Weitere Classic-Layouts",
+                    "floating": "Schwebend",
+                    "sidebar": "Seitenleiste",
+                    "hero-takeover": "Anstelle des Hero-Bereichs",
+                    "loadFailed": "Die Chat-Einstellungen dieses Works konnten nicht gelesen werden.",
+                    "unsupported": "Die ausgewählte Website-Vorlage unterstützt keinen Verzeichnis-Chat.",
+                    "retry": "Erneut versuchen",
+                    "save": "Chat-Einstellungen speichern",
+                    "saved": "Chat-Einstellungen gespeichert. Die Änderung erscheint, sobald das Verzeichnis aktualisiert oder erneut bereitgestellt wird.",
+                    "saveFailed": "Die Chat-Einstellungen konnten nicht gespeichert werden. Prüfen Sie die Verbindung und versuchen Sie es erneut."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "Qualitäts-Gates",
+                    "subtitle": "Standard-Abnahmeprüfungen, die von Agenten ausgeführte Aufgaben dieses Works bestehen müssen, bevor sie einen Pull Request öffnen.",
+                    "saved": "Einstellungen der Qualitäts-Gates gespeichert",
+                    "saveFailed": "Einstellungen der Qualitäts-Gates konnten nicht gespeichert werden",
+                    "policyLabel": "Prüfrichtlinie",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "Prüfungen laufen nie. Bisheriges Verhalten: Das Gate ist für dieses Work deaktiviert.",
+                        "warn": "Prüfungen laufen und melden Ergebnisse, aber ein rotes Gate blockiert die Aufgabe nicht.",
+                        "required": "Ein rotes oder übersprungenes Gate hindert die Aufgabe daran, einen Pull Request zu öffnen."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "Aus: Prüfungen nie ausführen",
+                    "policyWarn": "Warnen: nur ausführen und melden",
+                    "policyRequired": "Erforderlich: Rot blockiert",
+                    "maxAttemptsLabel": "Max. Gate-Versuche",
+                    "maxAttemptsDescription": "Wie oft ein Lauf nach einem roten Gate erneut versuchen darf, bevor er aufgibt und um Hilfe bittet (1–5).",
+                    "defaultsLabel": "Standardprüfungen",
+                    "defaultsDescription": "Wird von jeder Aufgabe dieses Works übernommen. Eine Prüfung einer Aufgabe mit derselben ID überschreibt den Standard.",
+                    "defaultsSave": "Standardprüfungen speichern",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7080,39 +7243,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "Routing-Zuordnungen für eingehende Ereignisse",
+                    "subtitle": "Ordnen Sie diesem Work die externen Container zu, deren Ereignisse zu ihm gehören. Eingehende Ereignisse mit einer dieser Kennungen werden hierher geleitet, statt kontoweit zu bleiben. Repositories sind nicht aufgeführt: Repository-Ereignisse werden bereits über die Repositories geleitet, die dieses Work angibt.",
+                    "add": "Hinzufügen",
+                    "save": "Zuordnungen speichern",
+                    "saved": "Routing-Zuordnungen gespeichert",
+                    "saveFailed": "Die Routing-Zuordnungen konnten nicht gespeichert werden",
+                    "remove": "{id} entfernen",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "Chat-Kanäle",
+                            "helper": "IDs von Chat-Kanälen, deren Nachrichten zu diesem Work gehören (zum Beispiel eine Slack-Kanal-ID wie C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "Tracker-Teams",
+                            "helper": "Team-Schlüssel des Issue-Trackers, deren Issues zu diesem Work gehören (zum Beispiel die Team-Kennung ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "Dokumentdatenbanken",
+                            "helper": "IDs von Dokumentdatenbanken, deren Seiten zu diesem Work gehören (zum Beispiel die ID einer Wiki- oder Doku-Datenbank).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
                             "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "helper": "IDs wiederkehrender Meetings, deren Transkripte und Notizen zu diesem Work gehören.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "Diese Kennung ist für diese Art bereits eingetragen.",
+                        "tooLong": "Kennungen dürfen höchstens {max} Zeichen lang sein.",
+                        "tooMany": "Höchstens {max} Kennungen pro Art."
                     }
                 }
             },

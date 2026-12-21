@@ -6366,7 +6366,7 @@
                 "tabs": {
                     "general": "ทั่วไป",
                     "members": "สมาชิก",
-                    "budgets": "Budgets",
+                    "budgets": "งบประมาณ",
                     "appSpec": "สเปกแอป",
                     "navigationLabel": "แท็บการตั้งค่า"
                 },
@@ -6568,67 +6568,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "งบประมาณและการใช้งาน",
                     "description": "กำหนดเพดานค่าใช้จ่ายรายเดือนสำหรับงานนี้ การแจ้งเตือนจะทำงานที่ 75%, 90%, 100%; เมื่อถึง 100% การเรียกปลั๊กอินใหม่จะถูกบล็อก เว้นแต่อนุญาตให้ใช้เกินได้",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · ใช้ไป {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "เพดานรวม",
+                        "capLabel": "เพดานรายเดือน ({currency})",
+                        "allowOverageLabel": "อนุญาตให้ใช้เกินเพดาน (เตือนแต่ไม่บล็อกที่ 100%)",
+                        "createButton": "สร้างเพดานรวม",
+                        "saveButton": "บันทึก",
+                        "removeButton": "นำออก",
+                        "rowSpend": "ใช้ไป {spent} จาก {cap} ({percent}%)",
+                        "overageSuffix": " · อนุญาตให้ใช้เกินเพดาน",
+                        "errorPositive": "ป้อนค่าเพดานที่เป็นบวก (เช่น 50.00)",
+                        "createSuccess": "สร้างงบประมาณรวมสำเร็จ",
+                        "createError": "สร้างงบประมาณรวมไม่สำเร็จ",
+                        "updateSuccess": "อัปเดตงบประมาณรวมสำเร็จ",
+                        "updateError": "อัปเดตงบประมาณรวมไม่สำเร็จ",
+                        "deleteSuccess": "ลบงบประมาณรวมสำเร็จ",
+                        "deleteError": "ลบงบประมาณรวมไม่สำเร็จ"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "เพดานต่อปลั๊กอิน",
+                        "subheading": "ไม่บังคับ ใช้กำหนดเพดานให้ปลั๊กอินเดียวควบคู่กับเพดานรวม",
+                        "empty": "ยังไม่มีเพดานต่อปลั๊กอิน เพิ่มได้ด้านล่าง",
+                        "rowSpend": "ใช้ไป {spent} จาก {cap} ({percent}%)",
+                        "overageSuffix": " · อนุญาตให้ใช้เกินเพดาน",
+                        "addHeading": "เพิ่มเพดานปลั๊กอิน",
+                        "pluginIdLabel": "ปลั๊กอิน",
+                        "pluginIdPlaceholder": "เช่น openai",
+                        "pluginSelectPlaceholder": "เลือกปลั๊กอิน…",
                         "noEligiblePlugins": "เปิดใช้ปลั๊กอิน AI, การค้นหา, ภาพหน้าจอ หรือการดึงเนื้อหาสำหรับงานนี้ เพื่อกำหนดเพดานต่อปลั๊กอิน",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "ปลั๊กอินที่มีสิทธิ์ทั้งหมดมีเพดานแล้ว",
+                        "noMatchingPlugins": "ไม่มีปลั๊กอินที่ตรงกับการค้นหานี้",
+                        "capLabel": "เพดานรายเดือน ({currency})",
+                        "allowOverageLabel": "อนุญาตให้ใช้เกินเพดาน",
+                        "addButton": "เพิ่มเพดาน",
+                        "saveButton": "บันทึก",
+                        "deleteAria": "ลบงบประมาณ",
+                        "errorPluginRequired": "ต้องระบุรหัสปลั๊กอิน",
+                        "errorPluginDuplicate": "มีงบประมาณสำหรับปลั๊กอินนี้อยู่แล้ว",
+                        "errorPositive": "ป้อนค่าเพดานที่เป็นบวก",
+                        "createSuccess": "สร้างงบประมาณปลั๊กอินสำเร็จ",
+                        "createError": "สร้างงบประมาณปลั๊กอินไม่สำเร็จ",
+                        "updateSuccess": "อัปเดตงบประมาณปลั๊กอินสำเร็จ",
+                        "updateError": "อัปเดตงบประมาณปลั๊กอินไม่สำเร็จ",
+                        "deleteSuccess": "ลบงบประมาณปลั๊กอินสำเร็จ",
+                        "deleteError": "ลบงบประมาณปลั๊กอินไม่สำเร็จ"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "ค่าใช้จ่ายตามปลั๊กอิน",
+                        "subheading": "{period}: รายละเอียดแบบอ่านอย่างเดียวจาก PluginUsageEvent",
+                        "empty": "ไม่มีการใช้งานที่บันทึกไว้ในช่วงนี้",
+                        "columnPlugin": "ปลั๊กอิน",
+                        "columnCapability": "ความสามารถ",
+                        "columnUnits": "หน่วย",
+                        "columnCost": "ค่าใช้จ่าย"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "ดาวน์โหลด CSV",
+                        "downloadingCsv": "กำลังเตรียม CSV…",
+                        "csvFailed": "ส่งออก CSV ไม่สำเร็จ"
                     }
                 },
                 "sourceSettings": "คลังต้นทาง",
@@ -6653,7 +6653,7 @@
                     },
                     "sourceTypes": {
                         "dataRepo": "คลังข้อมูล",
-                        "awesomeReadme": "Awesome README",
+                        "awesomeReadme": "README แบบ Awesome",
                         "linkExisting": "เชื่อมโยงคลังที่มีอยู่",
                         "worksConfig": ".works/works.yml"
                     }
@@ -6739,9 +6739,9 @@
                 "visibilityWarningNotRestored": "ดาวและผู้ติดตามจะไม่ถูกคืนหากคุณตั้งค่าคลังเป็นสาธารณะอีกครั้ง",
                 "visibilityConfirmPrivate": "ใช่ ตั้งค่าเป็นส่วนตัว",
                 "advancedPrompts": {
-                    "title": "Standard Pipeline",
+                    "title": "ไปป์ไลน์มาตรฐาน",
                     "subtitle": "พรอมต์แบบกำหนดเอง",
-                    "comparisonTitle": "Comparison",
+                    "comparisonTitle": "การเปรียบเทียบ",
                     "comparisonSubtitle": "พรอมต์แบบกำหนดเอง",
                     "save": "บันทึกพรอมต์",
                     "saveSuccess": "บันทึกพรอมต์ขั้นสูงเรียบร้อยแล้ว",
@@ -6749,12 +6749,12 @@
                     "saveComparisonSuccess": "บันทึกพรอมต์เปรียบเทียบเรียบร้อยแล้ว",
                     "prompts": {
                         "relevanceAssessment": {
-                            "title": "Relevance Assessment",
+                            "title": "การประเมินความเกี่ยวข้อง",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการกรองหน้าเว็บตามความเกี่ยวข้องกับหัวข้องานของคุณ",
                             "placeholder": "เช่น รวมเฉพาะหน้าที่เน้นโครงการโอเพ่นซอร์สเท่านั้น..."
                         },
                         "itemGeneration": {
-                            "title": "Item Generation",
+                            "title": "การสร้างรายการ",
                             "description": "คำแนะนำเพิ่มเติมสำหรับรายการเริ่มต้นที่สร้างโดย AI ก่อนการค้นหาเว็บ",
                             "placeholder": "เช่น เน้นโซลูชันระดับองค์กรที่มีการบำรุงรักษาที่ใช้งานอยู่..."
                         },
@@ -6764,27 +6764,27 @@
                             "placeholder": "เช่น ให้ความสำคัญกับเครื่องมือที่มีลิงก์เอกสารอย่างเป็นทางการ..."
                         },
                         "searchQuery": {
-                            "title": "Search Query Generation",
+                            "title": "การสร้างคำค้นหา",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการสร้างคำค้นหาเพื่อค้นหาเนื้อหา",
                             "placeholder": "เช่น รวมคำค้นหาที่มุ่งเป้าไปที่คลัง GitHub และเอกสารอย่างเป็นทางการ..."
                         },
                         "categorization": {
-                            "title": "Categorization",
+                            "title": "การจัดหมวดหมู่",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการจัดหมวดหมู่และแท็กที่ดึงรายการ",
                             "placeholder": "เช่น ใช้หมวดหมู่อาชีพ เช่น 'CLI Tools', 'Libraries', 'Frameworks'..."
                         },
                         "deduplication": {
-                            "title": "Deduplication",
+                            "title": "การลบรายการซ้ำ",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการระบุและลบรายการที่ซ้ำซ้อน",
                             "placeholder": "เช่น พิจารณารายการที่มีคลัง GitHub คล้ายกันว่าเป็นรายการซ้ำ..."
                         },
                         "sourceValidation": {
-                            "title": "Source Validation",
+                            "title": "การตรวจสอบแหล่งที่มา",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการตรวจสอบ URL แหล่งที่มารายการ",
                             "placeholder": "เช่น ชอบเว็บไซต์โครงการอย่างเป็นทางการมากกว่าการรีวิวจากบุคคลที่สาม..."
                         },
                         "comparisonCustomPrompt": {
-                            "title": "Custom Prompt",
+                            "title": "พรอมต์แบบกำหนดเอง",
                             "description": "คำแนะนำเพิ่มเติมที่ต่อท้ายพรอมต์การสร้างการเปรียบเทียบ",
                             "placeholder": "เช่น \"Focus on pricing differences\", \"Write in a casual tone\""
                         }
@@ -6814,7 +6814,7 @@
                     },
                     "sections": {
                         "siteName": {
-                            "title": "Site Identity",
+                            "title": "อัตลักษณ์เว็บไซต์",
                             "label": "ชื่อเว็บไซต์",
                             "placeholder": "งานของฉัน",
                             "helper": "ชื่อที่แสดงในส่วนหัวเว็บไซต์และแท็บเบราว์เซอร์"
@@ -6825,7 +6825,7 @@
                             "helper": "URL ของบริษัทหรือเว็บไซต์งานของคุณ"
                         },
                         "global": {
-                            "title": "Global Features",
+                            "title": "ฟีเจอร์ส่วนกลาง",
                             "categories": "หมวดหมู่",
                             "categoriesHelper": "แสดงการกรองและนำทางหมวดหมู่",
                             "collections": "คอลเลกชัน",
@@ -6838,7 +6838,7 @@
                             "surveysHelper": "เปิดใช้งานฟังก์ชันแบบสำรวจ"
                         },
                         "header": {
-                            "title": "Header Settings",
+                            "title": "การตั้งค่าส่วนหัว",
                             "submit": "ปุ่มส่ง",
                             "submitHelper": "แสดงปุ่มส่งรายการในส่วนหัว",
                             "pricing": "ลิงก์ราคา",
@@ -6851,21 +6851,21 @@
                             "themeSelectorHelper": "อนุญาตให้ผู้ใช้สลับระหว่างธีม",
                             "defaults": "ค่าเริ่มต้น",
                             "defaultLayout": "Layout เริ่มต้น",
-                            "layoutHome1": "Home 1",
-                            "layoutHome2": "Home 2",
-                            "layoutHome3": "Home 3",
+                            "layoutHome1": "หน้าหลัก 1",
+                            "layoutHome2": "หน้าหลัก 2",
+                            "layoutHome3": "หน้าหลัก 3",
                             "defaultTheme": "ธีมเริ่มต้น",
                             "themeLight": "สว่าง",
                             "themeDark": "มืด",
                             "themeSystem": "ระบบ",
                             "defaultPagination": "Pagination เริ่มต้น",
                             "paginationStandard": "มาตรฐาน",
-                            "paginationInfinite": "Infinite Scroll",
-                            "paginationLoadMore": "Load More"
+                            "paginationInfinite": "เลื่อนดูต่อเนื่องไม่สิ้นสุด",
+                            "paginationLoadMore": "โหลดเพิ่มเติม"
                         },
                         "homepage": {
-                            "title": "Homepage Settings",
-                            "hero": "Hero Section",
+                            "title": "การตั้งค่าหน้าหลัก",
+                            "hero": "ส่วน hero",
                             "heroHelper": "แสดงส่วน hero พร้อมชื่อเรื่องและคำอธิบาย",
                             "search": "แถบค้นหา",
                             "searchHelper": "แสดงแถบค้นหาในหน้าหลัก",
@@ -6880,7 +6880,7 @@
                             "sortAlphabetical": "ตามตัวอักษร"
                         },
                         "footer": {
-                            "title": "Footer Settings",
+                            "title": "การตั้งค่าส่วนท้าย",
                             "subscribe": "สมัครรับจดหมายข่าว",
                             "subscribeHelper": "แสดงฟอร์มสมัครรับจดหมายข่าว",
                             "version": "แสดงเวอร์ชัน",
@@ -6889,7 +6889,7 @@
                             "themeSelectorHelper": "แสดงตัวสลับธีมในส่วนท้าย"
                         },
                         "customMenu": {
-                            "title": "Custom Menu Links",
+                            "title": "ลิงก์เมนูแบบกำหนดเอง",
                             "description": "เพิ่มลิงก์แบบกำหนดเองลงในนำทางส่วนหัวและส่วนท้ายของเว็บไซต์",
                             "headerLinks": "ลิงก์ส่วนหัว",
                             "footerLinks": "ลิงก์ส่วนท้าย",
@@ -6903,7 +6903,7 @@
                     }
                 },
                 "committer": {
-                    "title": "Git Committer",
+                    "title": "ผู้ Commit ของ Git",
                     "description": "แทนที่ชื่อและอีเมลของผู้ commit สำหรับ git commits ในงานนี้ ทิ้งว่างเพื่อใช้การตั้งค่าของผู้ใช้หรือค่าเริ่มต้นของบัญชี",
                     "nameLabel": "ชื่อผู้ Commit",
                     "emailLabel": "อีเมลผู้ Commit",
@@ -6912,37 +6912,37 @@
                     "saveFailed": "ไม่สามารถบันทึกการตั้งค่า Committer ได้"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "การซิงค์ฟีดกิจกรรม",
+                    "subtitle": "เลือกวิธีที่แพลตฟอร์มรับรู้เหตุการณ์ฝั่งผู้ใช้จากเว็บไซต์ที่ปรับใช้ของไดเรกทอรีนี้ (การสมัคร การส่งรายการ รายงาน)",
+                    "defaultBadge": "ค่าเริ่มต้น",
+                    "modeLegend": "วิธีส่งข้อมูลของการซิงค์ฟีดกิจกรรม",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "ดึงข้อมูล",
+                            "description": "แพลตฟอร์มดึงข้อมูลจากเว็บไซต์ที่ปรับใช้เมื่อต้องการ โดยใช้ซีเคร็ต HMAC แยกตาม Work เทมเพลตต้องเปิดเอนด์พอยต์ `/_platform/events`"
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "ส่งข้อมูล",
+                            "description": "เว็บไซต์ที่ปรับใช้จะ POST แต่ละเหตุการณ์ไปยังแพลตฟอร์มพร้อมโทเค็น bearer ที่ใช้ร่วมกัน ผูกกันน้อยกว่า: เทมเพลตเพียงเรียก fetch สี่ครั้ง"
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "ปิดใช้งาน",
+                            "description": "เหตุการณ์ของเว็บไซต์จะไม่แสดงในฟีด บันทึกกิจกรรมของแพลตฟอร์มและประวัติการสร้างยังคงแสดงอยู่"
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "เปลี่ยนเป็นโหมด{mode}แล้ว",
+                    "modeUpdateFailed": "อัปเดตโหมดการซิงค์ไม่สำเร็จ",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "หมุนเวียนซีเคร็ตการซิงค์",
+                        "description": "สร้างซีเคร็ต HMAC ใหม่ เว็บไซต์ที่ปรับใช้จะเริ่มใช้ค่าใหม่หลังการปรับใช้ครั้งถัดไปเท่านั้น จึงต้องปรับใช้ใหม่",
+                        "action": "หมุนเวียนซีเคร็ต"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "หมุนเวียนซีเคร็ตการซิงค์ฟีดกิจกรรมหรือไม่? เว็บไซต์ที่ปรับใช้จะเริ่มล้มเหลวจนกว่าคุณจะสั่งปรับใช้ใหม่",
+                    "rotateSuccess": "หมุนเวียนซีเคร็ตแล้ว ปรับใช้ไดเรกทอรีนี้ใหม่เพื่อให้ค่าใหม่มีผล",
+                    "rotateFailed": "หมุนเวียนซีเคร็ตการซิงค์ไม่สำเร็จ",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "ดึงข้อมูลสำเร็จล่าสุด: {time}",
+                        "lastError": "ข้อผิดพลาดล่าสุด: {error}"
                     }
                 },
                 "providerRepoTitle": "คลัง {provider}",
@@ -6953,42 +6953,205 @@
                 "providerRepoUpdateFailed": "อัปเดตการตั้งค่าคลังไม่สำเร็จ",
                 "providerRepoDisabledNote": "การสร้างถูกปิดอยู่ คลังที่มีอยู่ยังคงเดิม เพียงแต่จะไม่ถูกอัปเดตอีก",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "การแยกงาน",
+                    "subtitle": "รันงานที่แยกไว้แต่ละงานบน branch ของตัวเองแทนสายหลักของ Work",
+                    "enableLabel": "แยกงานไว้ใน branch ของ worktree",
+                    "enableDescription": "เมื่อปิด เอเจนต์จะทำงานกับรีโพซิทอรีของ Work โดยตรง เมื่อเปิด งานแต่ละงานจะได้ branch ของตัวเองที่แตกออกมาจาก branch ฐาน",
+                    "baseBranchLabel": "Branch ฐาน",
+                    "baseBranchDescription": "Branch ที่ branch ของงานแตกออกมา เว้นว่างไว้เพื่อใช้ branch เริ่มต้นของรีโพซิทอรี",
+                    "baseBranchPlaceholder": "Branch เริ่มต้นของรีโพซิทอรี",
+                    "baseBranchSave": "บันทึก",
+                    "targetRepoLabel": "รีโพซิทอรีเป้าหมาย",
+                    "targetRepoWorkOutput": "รีโพซิทอรีผลลัพธ์ของ Work",
+                    "targetRepoLinked": "รีโพซิทอรีที่เชื่อมโยง (เร็วๆ นี้)",
+                    "cleanupLabel": "การล้าง branch",
+                    "cleanupOnMerge": "ลบ branch เมื่อ merge แล้ว",
+                    "cleanupManual": "เก็บ branch ไว้ (ล้างด้วยตนเอง)",
+                    "saved": "อัปเดตการตั้งค่าการแยกงานแล้ว",
+                    "saveFailed": "อัปเดตการตั้งค่าการแยกงานไม่สำเร็จ"
+                },
+                "defaultAgent": {
+                    "title": "เอเจนต์เริ่มต้น",
+                    "subtitle": "เอเจนต์ที่รันงานใหม่ของ Work นี้เมื่อไม่มีใครเลือกเอเจนต์: “รัน” งานของภารกิจ รอบแรกของเป้าหมาย และการเปลี่ยนแปลงแอป จะลองใช้เอเจนต์นี้ก่อน",
+                    "label": "เอเจนต์เริ่มต้น",
+                    "description": "ใช้กับเอเจนต์ที่ให้บริการหลาย Works หากไม่มีค่าเริ่มต้น เอเจนต์เพียงตัวเดียวของ Work จะรันงานของ Work นั้น เอเจนต์ที่คุณเก็บถาวรในภายหลังจะถูกข้าม",
+                    "none": "ไม่มีค่าเริ่มต้น (ใช้เอเจนต์เพียงตัวเดียวของ Work)",
+                    "ownerOnly": "เฉพาะเจ้าของ Work เท่านั้นที่เปลี่ยนเอเจนต์เริ่มต้นได้ เอเจนต์นี้รันงานของเจ้าของ",
+                    "saved": "อัปเดตเอเจนต์เริ่มต้นแล้ว",
+                    "saveFailed": "อัปเดตเอเจนต์เริ่มต้นไม่สำเร็จ"
+                },
+                "workSi": {
+                    "title": "Work SI แบบโฮสต์",
+                    "feedback": {
+                        "flag": "รายงานปัญหา",
+                        "privacy": "ส่งเหตุผลและรายการที่อ้างอิงไปยังเจ้าของ Work คำถามและคำตอบของคุณจะไม่อยู่ในรายงาน",
+                        "incorrect": "คำตอบไม่ถูกต้อง",
+                        "stale": "ข้อมูลล้าสมัย",
+                        "citation": "การอ้างอิงขาดหายหรือไม่ถูกต้อง",
+                        "send": "ส่งรายงาน",
+                        "sent": "ส่งรายงานถึงเจ้าของ Work แล้ว",
+                        "error": "บันทึกรายงานไม่ได้ ถามอีกครั้งเพื่อรับคำตอบใหม่",
+                        "queue": "ตรวจสอบรายงานคำตอบ",
+                        "loadingError": "โหลดรายงานปัจจุบันไม่ได้ โหลดรีลีสใหม่แล้วลองอีกครั้ง",
+                        "saveError": "อัปเดตรายงานนี้ไม่ได้ รีเฟรชรายการแล้วลองอีกครั้ง",
+                        "refresh": "รีเฟรชรายงาน",
+                        "close": "ปิดรายงาน",
+                        "done": "ไม่มีรายงานที่เปิดอยู่สำหรับรีลีสนี้",
+                        "scope": "ที่นี่แสดงเฉพาะรายงานของรีลีสที่ใช้งานอยู่ การตรวจสอบรายงานไม่ได้เป็นการอนุมัติข้อมูลสำหรับการฝึก",
+                        "reviewed": "ทำเครื่องหมายว่าตรวจสอบแล้ว",
+                        "dismissed": "ปิดทิ้ง",
+                        "empty": "ไม่มีรายการที่อ้างอิง",
+                        "work": "Work SI",
+                        "global": "Work SI และ Ever SI"
+                    },
+                    "comparison": {
+                        "title": "การเปลี่ยนแปลงในรีลีสที่ใช้งานอยู่",
+                        "summary": "ใหม่ {added} · อัปเดต {changed} · ไม่เปลี่ยนแปลง {retained} · นำออก {removed}",
+                        "profile": "โมเดลจะรันบนโปรไฟล์อื่น",
+                        "removeHint": "รายการที่เคยอนุมัติไว้แต่ไม่ได้เลือกจะถูกนำออกจาก Work SI หน้าไดเรกทอรีของรายการนั้นจะยังคงเผยแพร่อยู่",
+                        "added": "ใหม่",
+                        "changed": "อัปเดตแล้ว",
+                        "retained": "ไม่เปลี่ยนแปลง",
+                        "stale": "รีลีสเปลี่ยนไปแล้ว โหลดรีลีสปัจจุบันใหม่และตรวจสอบแหล่งที่มาอีกครั้ง"
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "คำถามเกี่ยวกับไดเรกทอรีนี้",
+                        "description": "ส่งเฉพาะคำถามนี้ไปยังโมเดลของไดเรกทอรี ใช้ข้อมูลสาธารณะ คำขอนี้นับรวมในโควตาของ Work",
+                        "global": "ให้ Ever SI ตรวจสอบหลักฐานสาธารณะด้วย",
+                        "ask": "ถาม Work SI",
+                        "both": "ถาม Work SI และ Ever SI",
+                        "empty": "ไม่มีรายการที่อนุมัติซึ่งรองรับคำตอบได้",
+                        "sources": "แหล่งที่มาของไดเรกทอรี",
+                        "clear": "ล้าง",
+                        "error": "รีลีสหรือสิทธิ์เข้าถึงอาจเปลี่ยนไปแล้ว เปิดตัวสลับอีกครั้งเพื่อตรวจสอบใหม่"
+                    },
+                    "training": {
+                        "title": "การอนุมัติการ fine-tune",
+                        "review": "ตรวจสอบตัวอย่างที่มีสัญญาอนุญาต",
+                        "help": "เลือกตัวอย่างที่ผู้ฝึกโมเดลอ่านได้สำหรับ Work นี้ได้นานสูงสุด 24 ชั่วโมง การอนุมัติไม่ได้เริ่มกระบวนการฝึกหรืออนุญาตให้ใช้จ่าย",
+                        "empty": "ไม่มีตัวอย่างที่มีสัญญาอนุญาตซึ่งตรงกับรีลีสปัจจุบัน",
+                        "active": "อนุมัติ {count, plural, other {# ตัวอย่าง}} แล้วจนถึง {until} UTC",
+                        "license": "หมายเลขอ้างอิงสัญญาอนุญาต {id}",
+                        "rights": "ฉันมีสิทธิ์ใช้ตัวอย่างเหล่านี้เพื่อ fine-tune Qwen4 35B สำหรับ Work นี้",
+                        "receipt": "รหัสการอนุมัติ {id}",
+                        "approve": "อนุมัติ {count, plural, other {# ตัวอย่าง}}",
+                        "stage": {
+                            "preparing": "กำลังเตรียมกระบวนการฝึก",
+                            "running": "กำลังฝึก",
+                            "review": "ผลการฝึกต้องได้รับการตรวจสอบ",
+                            "registered": "ลงทะเบียนโมเดลเพื่อตรวจสอบแล้ว",
+                            "cancelled": "ยกเลิกการฝึกแล้ว",
+                            "stopped": "หยุดการฝึกแล้ว",
+                            "expired": "การลงทะเบียนโมเดลหมดอายุแล้ว"
+                        },
+                        "provider": {
+                            "customer": "โครงสร้างพื้นฐานของลูกค้า",
+                            "local": "โครงสร้างพื้นฐานแบบโฮสต์เอง",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · ครั้งที่ {attempt, number}",
+                        "reserved": "จองหน่วยประมวลผล {units} หน่วย · รอคิดค่าใช้จ่าย",
+                        "measured": "ใช้หน่วยประมวลผล {units} หน่วย · {cost}",
+                        "wiped": "ล้างไฟล์การฝึกชั่วคราวแล้ว",
+                        "wipePending": "ยังไม่ยืนยันการล้างไฟล์ชั่วคราว",
+                        "unavailable": "ไม่มีความคืบหน้าการฝึกที่ยืนยันแล้วสำหรับการอนุมัตินี้",
+                        "refresh": "ตรวจสอบความคืบหน้าการฝึก",
+                        "withdrawHint": "การถอนการอนุมัติจะบล็อกการอ่านในอนาคต แต่ลบสำเนาที่ผู้ฝึกได้รับไปแล้วไม่ได้",
+                        "withdraw": "ถอนการอนุมัติการฝึก",
+                        "withdrawn": "ถอนการอนุมัติการฝึกแล้ว",
+                        "error": "ยืนยันการอนุมัติปัจจุบันไม่ได้ โหลดโมเดลใหม่และตรวจสอบสิทธิ์เข้าถึงก่อนลองอีกครั้ง"
+                    },
+                    "readyHint": "ตรวจสอบแหล่งที่มาของคุณและเปิดใช้งานโมเดลด้านบนเพื่อเชื่อมต่อไดเรกทอรีนี้",
+                    "draftTitle": "ร่างรายการด้วย Work SI",
+                    "discoverable": "ทุกคนดูรายการเหล่านี้ได้ผ่านฟีดไดเรกทอรีสาธารณะขณะที่แชท Work SI เปิดใช้งานอยู่",
+                    "pipeline": "ไปป์ไลน์การสร้าง",
+                    "standard": "มาตรฐาน · พยายามหนึ่งครั้ง",
+                    "agent": "เอเจนต์ · แก้ไขได้หนึ่งครั้ง",
+                    "decisionError": "บันทึกผลการตรวจสอบไม่ได้ ตรวจสอบสิทธิ์เข้าถึงของคุณและรีลีสปัจจุบัน",
+                    "rejectDraft": "ปฏิเสธฉบับร่าง",
+                    "rejected": "ปฏิเสธฉบับร่างแล้ว ไม่มีการเพิ่มรายการ",
+                    "excerpt": "วางข้อความ 30–6,000 อักขระจากแหล่งที่มาสาธารณะ Work SI จะได้รับข้อความนี้และที่อยู่ HTTPS ด้านบน ลบรายละเอียดส่วนตัวออกและใช้ที่อยู่ที่ไม่มีพารามิเตอร์คิวรี",
+                    "draftAction": "สร้างฉบับร่าง",
+                    "draftError": "ไม่ได้สร้างฉบับร่าง ตรวจสอบแหล่งที่มา ดูว่ามีรายการซ้ำหรือไม่ และยืนยันว่า Work นี้มีโมเดลที่ใช้งานอยู่",
+                    "applyDraft": "ใช้ชื่อและคำอธิบายนี้",
+                    "manage": "จัดการโมเดลและแหล่งที่มา",
+                    "profile": "โครงสร้างพื้นฐานที่อนุมัติ",
+                    "review": "ตรวจสอบแหล่งที่มาของไดเรกทอรี",
+                    "active": "{count, plural, other {อนุมัติแล้ว # รายการ}} · {remaining, plural, other {เหลือคำขอ # ครั้ง}}",
+                    "approve": "อนุมัติเฉพาะข้อมูลสาธารณะ ผู้เยี่ยมชมจะเห็นข้อความที่เลือก การเปิดใช้งานโมเดลอาจมีค่าประมวลผลและอนุญาตคำขอได้สูงสุด {limit} ครั้งในรีลีสนี้ แต่ไม่ได้เริ่มการฝึก",
+                    "all": "เลือกทั้งหมด {count} รายการ",
+                    "empty": "ไม่พบรายการในไดเรกทอรีที่มีสิทธิ์",
+                    "activate": "เปิดใช้งานด้วย {count, plural, other {# รายการ}}",
+                    "check": "ตรวจสอบความพร้อมของโมเดล",
+                    "pending": "โมเดลกำลังเริ่มทำงาน รีลีสก่อนหน้าจะยังใช้งานอยู่จนกว่าโมเดลใหม่จะพร้อม",
+                    "published": "รีลีสใช้งานอยู่ เลือก Work SI เป็นบริการแชทและบันทึกการตั้งค่าแชทเพื่อแสดงต่อผู้เยี่ยมชม",
+                    "revoke": "เพิกถอนรีลีส",
+                    "confirmRevoke": "หยุดให้บริการรีลีสปัจจุบันทันทีหรือไม่? ตำแหน่งแชทจะยังบันทึกอยู่",
+                    "revokeNow": "หยุดให้บริการ",
+                    "cancel": "ยกเลิก",
+                    "revoked": "เพิกถอนรีลีสแล้ว ปิดแชทหรือเลือกบริการอื่นก่อนเผยแพร่เว็บไซต์",
+                    "error": "ดำเนินการคำขอไม่สำเร็จ โหลดรีลีสปัจจุบันใหม่และตรวจสอบแหล่งที่มาอีกครั้ง",
+                    "reload": "โหลดใหม่"
+                },
+                "directoryChat": {
+                    "title": "แชท AI ของไดเรกทอรี",
+                    "subtitle": "เลือกผู้ที่ตอบผู้เยี่ยมชมและตำแหน่งที่แชทปรากฏบนไดเรกทอรีนี้",
+                    "visibility": "แสดงแชทต่อผู้เยี่ยมชม",
+                    "on": "เปิด",
+                    "off": "ปิด",
+                    "inherit": "เว็บไซต์นี้ใช้ค่าเริ่มต้นของเทมเพลต เลือก “เปิด” หรือ “ปิด” เพื่อแทนที่ค่านี้",
+                    "offHelp": "ผู้เยี่ยมชมยังค้นหาในไดเรกทอรีได้ เลย์เอาต์แชทของคุณจะถูกบันทึกไว้ใช้ภายหลัง",
+                    "connection": "บริการแชท",
+                    "work-si": "Work SI สำหรับ Work นี้",
+                    "custom": "Work SI แบบโฮสต์เองหรือเอนด์พอยต์แบบกำหนดเอง",
+                    "template": "ผู้ให้บริการของเทมเพลต Classic",
+                    "available": "Work นี้มีเอนด์พอยต์ Work SI สาธารณะ",
+                    "unavailable": "ยังไม่ได้กำหนดเอนด์พอยต์ Work SI สาธารณะให้ Work นี้ ขอให้ผู้ดูแลระบบกำหนดให้หรือเลือกบริการแบบโฮสต์เอง",
+                    "changed": "เอนด์พอยต์ Work SI ที่กำหนดไว้เปลี่ยนไปแล้ว บันทึกเพื่ออัปเดตไดเรกทอรี",
+                    "nativeHelp": "เทมเพลต Classic ต้องมีคีย์ผู้ให้บริการ AI ของตัวเองบนเซิร์ฟเวอร์เว็บไซต์",
+                    "endpoint": "เอนด์พอยต์แชทสาธารณะ",
+                    "required": "ป้อนเอนด์พอยต์แชทสาธารณะเพื่อเปิดใช้แชท ห้ามใส่คีย์หรือโทเค็น",
+                    "endpointHelp": "ผู้เยี่ยมชมจะส่งคำถามไปยังที่อยู่นี้โดยตรง ใช้ HTTPS หรือพาธบนเว็บไซต์นี้ ห้ามใส่คีย์หรือโทเค็น",
+                    "invalid": "ป้อน URL แบบ HTTPS สาธารณะหรือพาธที่ขึ้นต้นด้วยเครื่องหมายทับหนึ่งตัว ไม่ต้องใส่ข้อมูลรับรอง สตริงคิวรี และแฟรกเมนต์",
+                    "placement": "ตำแหน่งแชท",
+                    "sidebar-left": "แถบด้านข้างซ้าย",
+                    "sidebar-right": "แถบด้านข้างขวา",
+                    "floating-left": "ล่างซ้าย",
+                    "floating-right": "ล่างขวา",
+                    "page": "เต็มหน้า",
+                    "canvas": "แชทและแคนวาส",
+                    "classicLayouts": "เลย์เอาต์ Classic เพิ่มเติม",
+                    "floating": "ลอย",
+                    "sidebar": "แถบด้านข้าง",
+                    "hero-takeover": "แทนที่ส่วน hero",
+                    "loadFailed": "อ่านการตั้งค่าแชทของ Work นี้ไม่ได้",
+                    "unsupported": "เทมเพลตเว็บไซต์ที่เลือกไม่รองรับแชทของไดเรกทอรี",
+                    "retry": "ลองอีกครั้ง",
+                    "save": "บันทึกการตั้งค่าแชท",
+                    "saved": "บันทึกการตั้งค่าแชทแล้ว การเปลี่ยนแปลงจะปรากฏเมื่อไดเรกทอรีรีเฟรชหรือปรับใช้ใหม่",
+                    "saveFailed": "บันทึกการตั้งค่าแชทไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "เกตคุณภาพ",
+                    "subtitle": "การตรวจสอบเพื่อการยอมรับเริ่มต้นที่งานซึ่งเอเจนต์ดำเนินการภายใต้ Work นี้ต้องผ่านก่อนเปิด pull request",
+                    "saved": "บันทึกการตั้งค่าเกตคุณภาพแล้ว",
+                    "saveFailed": "บันทึกการตั้งค่าเกตคุณภาพไม่สำเร็จ",
+                    "policyLabel": "นโยบายการตรวจสอบ",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "การตรวจสอบจะไม่รันเลย ลักษณะการทำงานเดิม: เกตถูกปิดสำหรับ Work นี้",
+                        "warn": "การตรวจสอบจะรันและรายงานผล แต่เกตสีแดงจะไม่บล็อกงาน",
+                        "required": "เกตสีแดงหรือที่ถูกข้ามจะบล็อกไม่ให้งานเปิด pull request"
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "ปิด: ไม่รันการตรวจสอบเลย",
+                    "policyWarn": "เตือน: รันและรายงานผลเท่านั้น",
+                    "policyRequired": "บังคับ: สีแดงจะบล็อก",
+                    "maxAttemptsLabel": "จำนวนครั้งสูงสุดของเกต",
+                    "maxAttemptsDescription": "จำนวนครั้งที่การรันลองใหม่ได้หลังเกตเป็นสีแดง ก่อนจะยอมแพ้และขอความช่วยเหลือ (1–5)",
+                    "defaultsLabel": "การตรวจสอบเริ่มต้น",
+                    "defaultsDescription": "ทุกงานภายใต้ Work นี้จะสืบทอดค่านี้ การตรวจสอบของงานที่มี id เดียวกันจะแทนที่ค่าเริ่มต้น",
+                    "defaultsSave": "บันทึกการตรวจสอบเริ่มต้น",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7006,39 +7169,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "การอ้างสิทธิ์การกำหนดเส้นทางเหตุการณ์ที่นำเข้า",
+                    "subtitle": "อ้างสิทธิ์คอนเทนเนอร์ภายนอกที่เหตุการณ์เป็นของ Work นี้ เหตุการณ์ที่นำเข้าซึ่งมีตัวระบุเหล่านี้จะถูกส่งมาที่นี่แทนที่จะอยู่ในระดับบัญชี รีโพซิทอรีไม่ได้แสดงไว้ที่นี่ เพราะเหตุการณ์ของรีโพซิทอรีถูกส่งผ่านรีโพซิทอรีที่ Work นี้ประกาศไว้อยู่แล้ว",
+                    "add": "เพิ่ม",
+                    "save": "บันทึกการอ้างสิทธิ์",
+                    "saved": "บันทึกการอ้างสิทธิ์การกำหนดเส้นทางแล้ว",
+                    "saveFailed": "บันทึกการอ้างสิทธิ์การกำหนดเส้นทางไม่ได้",
+                    "remove": "นำ {id} ออก",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "ช่องแชท",
+                            "helper": "ID ของช่องแชทที่ข้อความเป็นของ Work นี้ (เช่น ID ช่อง Slack อย่าง C0123456789)",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "ทีมในระบบติดตาม",
+                            "helper": "คีย์ทีมในระบบติดตามปัญหาที่ issue เป็นของ Work นี้ (เช่น ตัวระบุทีม ENG)",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "ฐานข้อมูลเอกสาร",
+                            "helper": "ID ของฐานข้อมูลเอกสารที่หน้าต่างๆ เป็นของ Work นี้ (เช่น ID ของฐานข้อมูล wiki หรือเอกสาร)",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "การประชุม",
+                            "helper": "ID ของการประชุมที่จัดซ้ำซึ่งบันทึกถอดเสียงและโน้ตเป็นของ Work นี้",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "ตัวระบุนี้ถูกอ้างสิทธิ์ภายใต้ประเภทนี้แล้ว",
+                        "tooLong": "ตัวระบุมีได้สูงสุด {max} อักขระ",
+                        "tooMany": "สูงสุด {max} ตัวระบุต่อประเภท"
                     }
                 }
             },
