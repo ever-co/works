@@ -31,6 +31,46 @@ const fields = [
 ] as const;
 type Coordinates = Record<(typeof fields)[number], string>;
 type Organization = Pick<ChatMember, 'tenantId' | 'organizationId'> & { userId?: string };
+type SweepMode = 'changed' | 'due';
+const pageSize = 50;
+const maxPages = 2;
+
+/** Private scheduler checkpoint. Never accept this from a request or event payload. */
+export type SweepCursor = Organization & { mode: SweepMode; after: string };
+export interface SweepResult {
+    checked: number;
+    removed: number;
+    pending: number;
+    next?: SweepCursor;
+}
+
+export class ProtectedResultStorageError extends Error {
+    constructor() {
+        super('Protected answer storage unavailable');
+        this.name = 'ProtectedResultStorageError';
+    }
+}
+
+// Expected duplicate or missing-parent conflicts are denials. Other write failures
+// need a distinct operational signal, with no bound query arguments or driver details.
+function insertFailure(error: unknown): never {
+    const code = (error as { code?: unknown })?.code;
+    if (
+        typeof code === 'string' &&
+        [
+            '23505',
+            '23503',
+            'SQLITE_CONSTRAINT_PRIMARYKEY',
+            'SQLITE_CONSTRAINT_UNIQUE',
+            'SQLITE_CONSTRAINT_FOREIGNKEY',
+            'ER_DUP_ENTRY',
+            'ER_NO_REFERENCED_ROW_2',
+        ].includes(code)
+    )
+        throw denied();
+    throw new ProtectedResultStorageError();
+}
+
 type Row = Coordinates & {
     created: string;
     due: string | null;
@@ -38,6 +78,7 @@ type Row = Coordinates & {
     payload: string | null;
     notice: string | null;
 };
+type SweepRow = Coordinates & Pick<Row, 'due' | 'lineage'>;
 type Secrets = Pick<PluginSecretEncService, 'isEnabled' | 'encryptValue' | 'decryptValue'>;
 export type CurrentAuthority = (member: ChatMember) => Promise<ChatAuthority | null>;
 
@@ -84,7 +125,21 @@ function targetScope({ tenantId, organizationId, userId }: Organization) {
     return { tenantId, organizationId, userId };
 }
 
-function sameScope(row: Row, scope: Organization) {
+function resume(scope: Organization, mode: SweepMode, next?: SweepCursor) {
+    if (next === undefined) return;
+    if (
+        !next ||
+        next.mode !== mode ||
+        next.tenantId !== scope.tenantId ||
+        next.organizationId !== scope.organizationId ||
+        next.userId !== scope.userId ||
+        !identifier(next.after)
+    )
+        throw denied();
+    return next.after;
+}
+
+function sameScope(row: Coordinates, scope: Organization) {
     return (
         row.tenant_id === scope.tenantId &&
         row.organization_id === scope.organizationId &&
@@ -231,16 +286,13 @@ export class ProtectedResults {
                     due: stamp(this.clock() + this.checkMs),
                 })
                 .execute()
-                .catch(() => {
-                    // QueryFailedError may carry the original bound parameters.
-                    throw denied();
-                });
+                .catch(insertFailure);
             const row = await this.find(ref);
             if (row.notice || 'reason' in (await this.review(row))) throw denied();
         };
     }
 
-    private async remove(row: Row, reason: Removal) {
+    private async remove(row: Coordinates, reason: Removal) {
         const result = await this.db
             .createQueryBuilder()
             .update(TABLE)
@@ -258,7 +310,7 @@ export class ProtectedResults {
         return { reason, changed: true };
     }
 
-    private async review(row: Row) {
+    private async review(row: SweepRow) {
         const ref = reference(row);
         const used = storedAuthority(ref, row.lineage);
         if (!used) return this.remove(row, 'access');
@@ -312,7 +364,8 @@ export class ProtectedResults {
         const { tenantId, organizationId, userId } = scope;
         const query = this.db
             .createQueryBuilder()
-            .select('r.*')
+            // The recheck never needs the encrypted result body.
+            .select([...fields, 'lineage', 'due'].map((field) => 'r.' + field))
             .from(TABLE, 'r')
             .where('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
                 tenantId,
@@ -322,10 +375,13 @@ export class ProtectedResults {
         if (userId) query.andWhere('r.user_id = :userId', { userId });
         if (cutoff) query.andWhere('r.due <= :cutoff', { cutoff });
         if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
-        return query.orderBy('r.message_id', 'ASC').limit(50).getRawMany<Row>();
+        return query
+            .orderBy('message_id', 'ASC')
+            .limit(pageSize + 1)
+            .getRawMany<SweepRow>();
     }
 
-    private async recheck(row: Row) {
+    private async recheck(row: SweepRow) {
         const reviewed = await this.review(row);
         if ('reason' in reviewed) return reviewed.changed;
         await this.db
@@ -338,17 +394,15 @@ export class ProtectedResults {
         return false;
     }
 
-    /** No unscoped scan. Process all matching live rows in bounded, restartable pages. */
-    async sweep(scope: Organization, mode: 'changed' | 'due') {
+    /** At most two pages per call. Continue only from the same host's durable job state. */
+    async sweep(scope: Organization, mode: SweepMode, next?: SweepCursor): Promise<SweepResult> {
         const target = targetScope(scope);
+        let after = resume(target, mode, next);
         const cutoff = mode === 'due' ? stamp(this.clock()) : undefined;
-        const counts = { checked: 0, removed: 0, pending: 0 };
-        let cursor: string | undefined;
-        for (;;) {
-            const rows = await this.page(target, cutoff, cursor);
-            if (!rows.length) return counts;
-            for (const row of rows) {
-                cursor = row.message_id;
+        const counts: SweepResult = { checked: 0, removed: 0, pending: 0 };
+        for (let page = 0; page < maxPages; page++) {
+            const rows = await this.page(target, cutoff, after);
+            for (const row of rows.slice(0, pageSize)) {
                 if (!sameScope(row, target)) continue;
                 counts.checked++;
                 try {
@@ -357,6 +411,10 @@ export class ProtectedResults {
                     counts.pending++;
                 }
             }
+            if (rows.length <= pageSize) return counts;
+            after = rows[pageSize - 1].message_id;
         }
+        if (!after) throw denied();
+        return { ...counts, next: { ...target, mode, after } };
     }
 }

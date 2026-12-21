@@ -460,3 +460,53 @@ it('preserves active grants across unrelated send-choice version changes', async
     expect(await job.sendChoicesChanged(one)).toEqual({ checked: 1, removed: 0, pending: 0 });
     expect(await results.read(one)).toMatchObject({ answer: mark });
 });
+
+it('distinguishes infrastructure failure from a duplicate and never exposes a bound value', async () => {
+    await db.query(
+        "CREATE TRIGGER unavailable BEFORE INSERT ON ever_si_chat_results BEGIN SELECT RAISE(ABORT, 'SYNTHETIC_PROTECTED_DATA'); END",
+    );
+    const save = await results.begin(one);
+    const error = await save(answer()).then(
+        () => null,
+        (failure: unknown) => failure,
+    );
+    expect(error).toMatchObject({
+        name: 'ProtectedResultStorageError',
+        message: 'Protected answer storage unavailable',
+    });
+    expect(JSON.stringify(error)).not.toContain(mark);
+    expect(JSON.stringify(error)).not.toContain('enc::');
+    expect(await rows()).toEqual([]);
+});
+
+it('bounds each check and resumes a serialized cursor after a restart with fresh authority', async () => {
+    for (let i = 0; i < 102; i++) {
+        const ref = { ...one, messageId: 'entry-' + String(i).padStart(3, '0') };
+        await insertMessage(ref);
+        await (
+            await results.begin(ref)
+        )(answer());
+    }
+    const first = await job.memberLeft(one);
+    expect(first).toMatchObject({ checked: 100, removed: 0, pending: 0 });
+    expect(first.next).toBeDefined();
+    const cursor = JSON.parse(JSON.stringify(first.next));
+    expect(JSON.stringify(cursor)).not.toContain(mark);
+    const restarted = new RemovalSweepJob(fresh());
+    await expect(restarted.memberLeft(two, cursor)).rejects.toThrow();
+    await expect(restarted.memberLeft(otherOrg, cursor)).rejects.toThrow();
+    await expect(restarted.memberLeft(otherTenant, cursor)).rejects.toThrow();
+    await expect(restarted.sendChoicesChanged(one, cursor)).rejects.toThrow();
+    await expect(restarted.catchUp(one, cursor)).rejects.toThrow();
+    await expect(restarted.memberLeft(one, { ...cursor, after: '' })).rejects.toThrow();
+    rights().membershipEpoch++;
+    expect(await restarted.memberLeft(one, cursor)).toEqual({ checked: 2, removed: 2, pending: 0 });
+    expect(await restarted.memberLeft(one, cursor)).toEqual({ checked: 0, removed: 0, pending: 0 });
+    expect(await results.read({ ...one, messageId: 'entry-101' })).toEqual({
+        handling: DISPLAY_ONLY_CONTEXT,
+        removed: 'access',
+    });
+    // A replay of the original event still covers the first 100 under their current grants.
+    expect(await restarted.memberLeft(one)).toEqual({ checked: 100, removed: 100, pending: 0 });
+    expect((await rows()).every((row) => row.payload === null)).toBe(true);
+}, 30000);
