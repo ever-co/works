@@ -48,6 +48,7 @@ const env = {
             userId: 'previous-owner',
             origin: 'https://previous.example.com',
             evidenceTokenEnv: 'WORK_SI_EVIDENCE_PREVIOUS',
+            globalTokenEnv: 'WORK_SI_GLOBAL_PREVIOUS',
         },
     ]),
     WORK_SI_TOKEN_PILOT: 't'.repeat(40),
