@@ -5014,14 +5014,31 @@
                     "success": "Membro convidado com sucesso.",
                     "modes": {
                         "direct": {
+                            "label": "Convite direto",
                             "description": "Adicione um usuário existente como membro imediatamente pelo e‑mail. Eles recebem a função atribuída imediatamente."
                         },
                         "link": {
-                            "description": "Gere um link de uso único para compartilhar. O destinatário o resgata para entrar — ou reivindicar a propriedade, se você criar um link de reivindicação de dono."
+                            "label": "Link de resgate",
+                            "description": "Gere um link de uso único para compartilhar. O destinatário o resgata para entrar — ou reivindicar a propriedade, se você criar um link de reivindicação de dono.",
+                            "submit": "Criar link",
+                            "createdTitle": "Convite criado",
+                            "createdDescription": "Link de uso único exibido apenas uma vez. Compartilhe-o com o destinatário.",
+                            "copy": "Copiar URL",
+                            "copied": "Copiado!",
+                            "done": "Concluído"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Proprietário (resgate)",
+                        "description": "Transfere a propriedade do trabalho ao aceitar.",
+                        "usernameLabel": "Nome de usuário no provedor (ex.: login do GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Endereço de e-mail (opcional)",
+                        "emailPlaceholder": "deixe em branco para entregar manualmente"
                     },
                     "errors": {
                         "emailRequired": "Endereço de e-mail é obrigatório.",
+                        "providerUsernameRequired": "O nome de usuário no provedor é obrigatório para convites de resgate de propriedade.",
                         "failed": "Falha ao convidar membro. Tente novamente."
                     }
                 },

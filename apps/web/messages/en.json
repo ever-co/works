@@ -7276,14 +7276,31 @@
                     "success": "Member invited successfully.",
                     "modes": {
                         "direct": {
+                            "label": "Direct invite",
                             "description": "Add an existing user as a member right away by their email. They get the assigned role immediately."
                         },
                         "link": {
-                            "description": "Generate a single-use link to share. The recipient redeems it to join — or claim ownership, if you create an owner-claim link."
+                            "label": "Claim link",
+                            "description": "Generate a single-use link to share. The recipient redeems it to join — or claim ownership, if you create an owner-claim link.",
+                            "submit": "Create link",
+                            "createdTitle": "Invitation created",
+                            "createdDescription": "Single-use link shown only once. Share it with the recipient.",
+                            "copy": "Copy URL",
+                            "copied": "Copied!",
+                            "done": "Done"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Owner (claim)",
+                        "description": "Transfer work ownership on accept.",
+                        "usernameLabel": "Provider username (e.g. GitHub login)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Email address (optional)",
+                        "emailPlaceholder": "leave blank to deliver manually"
                     },
                     "errors": {
                         "emailRequired": "Email address is required.",
+                        "providerUsernameRequired": "Provider username is required for owner-claim invitations.",
                         "failed": "Failed to invite member. Please try again."
                     }
                 },

@@ -5088,14 +5088,31 @@
                     "success": "Mitglied erfolgreich eingeladen.",
                     "modes": {
                         "direct": {
+                            "label": "Direkte Einladung",
                             "description": "Fügen Sie einen bestehenden Benutzer per E-Mail sofort als Mitglied hinzu. Sie erhalten sofort die zugewiesene Rolle."
                         },
                         "link": {
-                            "description": "Erzeugen Sie einen Einmal-Link zum Teilen. Der Empfänger löst ihn ein, um beizutreten — oder beansprucht die Eigentümerschaft, wenn Sie einen Eigentümer-Claim-Link erzeugen."
+                            "label": "Einladungslink",
+                            "description": "Erzeugen Sie einen Einmal-Link zum Teilen. Der Empfänger löst ihn ein, um beizutreten — oder beansprucht die Eigentümerschaft, wenn Sie einen Eigentümer-Claim-Link erzeugen.",
+                            "submit": "Link erstellen",
+                            "createdTitle": "Einladung erstellt",
+                            "createdDescription": "Einmal-Link, der nur einmal angezeigt wird. Teilen Sie ihn mit dem Empfänger.",
+                            "copy": "URL kopieren",
+                            "copied": "Kopiert!",
+                            "done": "Fertig"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Eigentümer (Übernahme)",
+                        "description": "Überträgt die Eigentümerschaft des Werks bei Annahme.",
+                        "usernameLabel": "Benutzername beim Anbieter (z. B. GitHub-Login)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "E-Mail-Adresse (optional)",
+                        "emailPlaceholder": "leer lassen, um den Link selbst zu übergeben"
                     },
                     "errors": {
                         "emailRequired": "E-Mail-Adresse ist erforderlich.",
+                        "providerUsernameRequired": "Für Einladungen zur Eigentümerübernahme ist der Benutzername beim Anbieter erforderlich.",
                         "failed": "Fehler beim Einladen des Mitglieds. Bitte versuchen Sie es erneut."
                     }
                 },

@@ -5014,14 +5014,31 @@
                     "success": "Członek został pomyślnie zaproszony.",
                     "modes": {
                         "direct": {
+                            "label": "Zaproszenie bezpośrednie",
                             "description": "Dodaj istniejącego użytkownika jako członka od razu za pomocą ich adresu e-mail. Otrzymają przypisaną rolę od razu."
                         },
                         "link": {
-                            "description": "Wygeneruj jednorazowy link do udostępnienia. Odbiorca może go wykorzystać, aby dołączyć — lub przejąć własność, jeśli utworzysz link do żądania własności."
+                            "label": "Link do odebrania",
+                            "description": "Wygeneruj jednorazowy link do udostępnienia. Odbiorca może go wykorzystać, aby dołączyć — lub przejąć własność, jeśli utworzysz link do żądania własności.",
+                            "submit": "Utwórz link",
+                            "createdTitle": "Zaproszenie utworzone",
+                            "createdDescription": "Link jednorazowy, wyświetlany tylko raz. Udostępnij go odbiorcy.",
+                            "copy": "Kopiuj URL",
+                            "copied": "Skopiowano!",
+                            "done": "Gotowe"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Właściciel (przejęcie)",
+                        "description": "Przekazuje własność pracy po akceptacji.",
+                        "usernameLabel": "Nazwa użytkownika u dostawcy (np. login GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Adres e-mail (opcjonalnie)",
+                        "emailPlaceholder": "zostaw puste, aby przekazać ręcznie"
                     },
                     "errors": {
                         "emailRequired": "Adres e-mail jest wymagany.",
+                        "providerUsernameRequired": "Nazwa użytkownika u dostawcy jest wymagana dla zaproszeń do przejęcia własności.",
                         "failed": "Nie udało się zaprosić członka. Spróbuj ponownie."
                     }
                 },

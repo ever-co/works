@@ -5014,14 +5014,31 @@
                     "success": "Üye başarıyla davet edildi.",
                     "modes": {
                         "direct": {
+                            "label": "Doğrudan davet",
                             "description": "Mevcut bir kullanıcıyı e-posta adresiyle hemen üye olarak ekleyin. Atanan rolü hemen alır."
                         },
                         "link": {
-                            "description": "Paylaşmak için tek kullanımlık bir bağlantı oluşturun. Alıcı bu bağlantıyı kullanarak katılabilir — veya sahip olma talebinde bulunabilir, eğer bir sahip-claim bağlantısı oluşturduysanız."
+                            "label": "Talep bağlantısı",
+                            "description": "Paylaşmak için tek kullanımlık bir bağlantı oluşturun. Alıcı bu bağlantıyı kullanarak katılabilir — veya sahip olma talebinde bulunabilir, eğer bir sahip-claim bağlantısı oluşturduysanız.",
+                            "submit": "Bağlantı oluştur",
+                            "createdTitle": "Davet oluşturuldu",
+                            "createdDescription": "Tek kullanımlık bağlantı yalnızca bir kez gösterilir. Alıcıyla paylaşın.",
+                            "copy": "URL'yi kopyala",
+                            "copied": "Kopyalandı!",
+                            "done": "Tamam"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Sahip (talep)",
+                        "description": "Kabul edildiğinde işin sahipliğini devreder.",
+                        "usernameLabel": "Sağlayıcı kullanıcı adı (ör. GitHub kullanıcı adı)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "E-posta adresi (isteğe bağlı)",
+                        "emailPlaceholder": "elle iletmek için boş bırakın"
                     },
                     "errors": {
                         "emailRequired": "E-posta adresi gereklidir.",
+                        "providerUsernameRequired": "Sahiplik talebi davetleri için sağlayıcı kullanıcı adı gereklidir.",
                         "failed": "Üye davet etme başarısız. Lütfen tekrar deneyin."
                     }
                 },

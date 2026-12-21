@@ -5088,14 +5088,31 @@
                     "success": "Membre invité avec succès.",
                     "modes": {
                         "direct": {
+                            "label": "Invitation directe",
                             "description": "Ajoutez un utilisateur existant en tant que membre immédiatement par son adresse e-mail. Ils obtiennent le rôle attribué immédiatement."
                         },
                         "link": {
-                            "description": "Générez un lien à usage unique à partager. Le destinataire peut l'utiliser pour rejoindre — ou revendiquer la propriété, si vous créez un lien de réclamation de propriétaire."
+                            "label": "Lien de réclamation",
+                            "description": "Générez un lien à usage unique à partager. Le destinataire peut l'utiliser pour rejoindre — ou revendiquer la propriété, si vous créez un lien de réclamation de propriétaire.",
+                            "submit": "Créer le lien",
+                            "createdTitle": "Invitation créée",
+                            "createdDescription": "Lien à usage unique affiché une seule fois. Partagez-le avec le destinataire.",
+                            "copy": "Copier l'URL",
+                            "copied": "Copié !",
+                            "done": "Terminé"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Propriétaire (réclamation)",
+                        "description": "Transférer la propriété du travail à l'acceptation.",
+                        "usernameLabel": "Nom d'utilisateur chez le fournisseur (par ex. identifiant GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Adresse e-mail (facultatif)",
+                        "emailPlaceholder": "laisser vide pour la remettre vous-même"
                     },
                     "errors": {
                         "emailRequired": "L'adresse e-mail est requise.",
+                        "providerUsernameRequired": "Le nom d'utilisateur chez le fournisseur est requis pour les invitations de réclamation de propriété.",
                         "failed": "Échec de l'invitation du membre. Veuillez réessayer."
                     }
                 },

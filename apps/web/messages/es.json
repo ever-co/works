@@ -5088,14 +5088,31 @@
                     "success": "Miembro invitado exitosamente.",
                     "modes": {
                         "direct": {
+                            "label": "Invitación directa",
                             "description": "Agregue un usuario existente como miembro de inmediato por su correo electrónico. Obtendrá el rol asignado inmediatamente."
                         },
                         "link": {
-                            "description": "Genere un enlace de un solo uso para compartir. El destinatario lo canjea para unirse — o reclamar la propiedad, si crea un enlace de reclamación de propietario."
+                            "label": "Enlace de reclamación",
+                            "description": "Genere un enlace de un solo uso para compartir. El destinatario lo canjea para unirse — o reclamar la propiedad, si crea un enlace de reclamación de propietario.",
+                            "submit": "Crear enlace",
+                            "createdTitle": "Invitación creada",
+                            "createdDescription": "Enlace de un solo uso que se muestra una sola vez. Compártalo con el destinatario.",
+                            "copy": "Copiar URL",
+                            "copied": "¡Copiado!",
+                            "done": "Listo"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Propietario (reclamación)",
+                        "description": "Transfiere la propiedad del trabajo al aceptar.",
+                        "usernameLabel": "Nombre de usuario del proveedor (p. ej., usuario de GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Dirección de correo electrónico (opcional)",
+                        "emailPlaceholder": "déjelo en blanco para entregarlo manualmente"
                     },
                     "errors": {
                         "emailRequired": "La dirección de correo electrónico es obligatoria.",
+                        "providerUsernameRequired": "El nombre de usuario del proveedor es obligatorio para las invitaciones de reclamación de propiedad.",
                         "failed": "No se pudo invitar al miembro. Inténtalo de nuevo."
                     }
                 },

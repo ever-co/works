@@ -5014,14 +5014,31 @@
                     "success": "Membro invitato con successo.",
                     "modes": {
                         "direct": {
+                            "label": "Invito diretto",
                             "description": "Aggiungi immediatamente un utente esistente come membro tramite la loro email. Otterranno subito il ruolo assegnato."
                         },
                         "link": {
-                            "description": "Genera un link monouso da condividere. Il destinatario lo riscatta per unirsi — o per rivendicare la proprietà, se crei un link di richiesta di proprietà."
+                            "label": "Link di rivendicazione",
+                            "description": "Genera un link monouso da condividere. Il destinatario lo riscatta per unirsi — o per rivendicare la proprietà, se crei un link di richiesta di proprietà.",
+                            "submit": "Crea link",
+                            "createdTitle": "Invito creato",
+                            "createdDescription": "Link monouso mostrato una sola volta. Condividilo con il destinatario.",
+                            "copy": "Copia URL",
+                            "copied": "Copiato!",
+                            "done": "Fine"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Proprietario (rivendicazione)",
+                        "description": "Trasferisce la proprietà del lavoro all'accettazione.",
+                        "usernameLabel": "Nome utente presso il fornitore (ad es. login GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Indirizzo email (facoltativo)",
+                        "emailPlaceholder": "lascia vuoto per consegnarlo manualmente"
                     },
                     "errors": {
                         "emailRequired": "L'indirizzo email è obbligatorio.",
+                        "providerUsernameRequired": "Il nome utente presso il fornitore è obbligatorio per gli inviti di rivendicazione della proprietà.",
                         "failed": "Impossibile invitare il membro. Riprova."
                     }
                 },

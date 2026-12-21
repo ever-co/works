@@ -5014,14 +5014,31 @@
                     "success": "メンバーの招待が成功しました。",
                     "modes": {
                         "direct": {
+                            "label": "直接招待",
                             "description": "メールアドレスで既存のユーザーをすぐにメンバーとして追加します。割り当てられたロールがすぐに付与されます。"
                         },
                         "link": {
-                            "description": "共有用の使い捨てリンクを生成します。受信者はそのリンクを利用して参加できます（オーナー請求リンクを作成した場合は、所有権を主張することもできます）。"
+                            "label": "請求リンク",
+                            "description": "共有用の使い捨てリンクを生成します。受信者はそのリンクを利用して参加できます（オーナー請求リンクを作成した場合は、所有権を主張することもできます）。",
+                            "submit": "リンクを作成",
+                            "createdTitle": "招待を作成しました",
+                            "createdDescription": "使い捨てリンクは一度だけ表示されます。受信者と共有してください。",
+                            "copy": "URL をコピー",
+                            "copied": "コピーしました！",
+                            "done": "完了"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "オーナー（請求）",
+                        "description": "承認時にワークの所有権を移転します。",
+                        "usernameLabel": "プロバイダーのユーザー名（例: GitHub のログイン名）",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "メールアドレス（任意）",
+                        "emailPlaceholder": "空欄にすると手動で届けます"
                     },
                     "errors": {
                         "emailRequired": "メールアドレスが必要です。",
+                        "providerUsernameRequired": "オーナー請求の招待にはプロバイダーのユーザー名が必要です。",
                         "failed": "メンバーの招待に失敗しました。もう一度お試しください。"
                     }
                 },

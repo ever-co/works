@@ -5014,14 +5014,31 @@
                     "success": "Lid succesvol uitgenodigd.",
                     "modes": {
                         "direct": {
+                            "label": "Directe uitnodiging",
                             "description": "Voeg een bestaande gebruiker direct als lid toe via hun e‑mail. Ze krijgen meteen de toegewezen rol."
                         },
                         "link": {
-                            "description": "Genereer een eenmalige link om te delen. De ontvanger kan deze inwisselen om lid te worden — of eigendom te claimen, als je een eigenaarsclaim-link maakt."
+                            "label": "Uitnodigingslink",
+                            "description": "Genereer een eenmalige link om te delen. De ontvanger kan deze inwisselen om lid te worden — of eigendom te claimen, als je een eigenaarsclaim-link maakt.",
+                            "submit": "Link maken",
+                            "createdTitle": "Uitnodiging gemaakt",
+                            "createdDescription": "Link voor eenmalig gebruik, wordt maar één keer getoond. Deel hem met de ontvanger.",
+                            "copy": "URL kopiëren",
+                            "copied": "Gekopieerd!",
+                            "done": "Klaar"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Eigenaar (overdracht)",
+                        "description": "Draagt het eigendom van het werk over bij acceptatie.",
+                        "usernameLabel": "Gebruikersnaam bij de aanbieder (bijv. GitHub-login)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "E-mailadres (optioneel)",
+                        "emailPlaceholder": "leeg laten om zelf te bezorgen"
                     },
                     "errors": {
                         "emailRequired": "E-mailadres is verplicht.",
+                        "providerUsernameRequired": "Voor uitnodigingen tot eigendomsoverdracht is de gebruikersnaam bij de aanbieder verplicht.",
                         "failed": "Kon lid niet uitnodigen. Probeer het opnieuw."
                     }
                 },

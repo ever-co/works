@@ -5014,14 +5014,31 @@
                     "success": "Đã mời thành viên thành công.",
                     "modes": {
                         "direct": {
+                            "label": "Mời trực tiếp",
                             "description": "Thêm người dùng hiện có thành thành viên ngay lập tức qua email của họ. Họ sẽ ngay lập tức nhận vai trò được gán."
                         },
                         "link": {
-                            "description": "Tạo liên kết dùng một lần để chia sẻ. Người nhận sẽ đổi lấy để tham gia — hoặc yêu cầu quyền sở hữu nếu bạn tạo liên kết yêu cầu quyền sở hữu."
+                            "label": "Liên kết nhận quyền",
+                            "description": "Tạo liên kết dùng một lần để chia sẻ. Người nhận sẽ đổi lấy để tham gia — hoặc yêu cầu quyền sở hữu nếu bạn tạo liên kết yêu cầu quyền sở hữu.",
+                            "submit": "Tạo liên kết",
+                            "createdTitle": "Đã tạo lời mời",
+                            "createdDescription": "Liên kết dùng một lần chỉ hiển thị một lần. Hãy chia sẻ với người nhận.",
+                            "copy": "Sao chép URL",
+                            "copied": "Đã sao chép!",
+                            "done": "Xong"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Chủ sở hữu (nhận quyền)",
+                        "description": "Chuyển quyền sở hữu công việc khi chấp nhận.",
+                        "usernameLabel": "Tên người dùng tại nhà cung cấp (ví dụ: tên đăng nhập GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Địa chỉ email (không bắt buộc)",
+                        "emailPlaceholder": "để trống để tự gửi"
                     },
                     "errors": {
                         "emailRequired": "Địa chỉ email là bắt buộc.",
+                        "providerUsernameRequired": "Lời mời nhận quyền sở hữu cần tên người dùng tại nhà cung cấp.",
                         "failed": "Không thể mời thành viên. Vui lòng thử lại."
                     }
                 },

@@ -5014,14 +5014,31 @@
                     "success": "멤버 초대 성공.",
                     "modes": {
                         "direct": {
+                            "label": "직접 초대",
                             "description": "이메일을 사용하여 기존 사용자를 바로 멤버로 추가합니다. 할당된 역할을 즉시 받게 됩니다."
                         },
                         "link": {
-                            "description": "공유용 일회용 링크를 생성합니다. 수신자는 해당 링크를 사용하여 참여하거나, 소유자 청구 링크를 만든 경우 소유권을 주장할 수 있습니다."
+                            "label": "청구 링크",
+                            "description": "공유용 일회용 링크를 생성합니다. 수신자는 해당 링크를 사용하여 참여하거나, 소유자 청구 링크를 만든 경우 소유권을 주장할 수 있습니다.",
+                            "submit": "링크 만들기",
+                            "createdTitle": "초대가 생성되었습니다",
+                            "createdDescription": "일회용 링크는 한 번만 표시됩니다. 수신자와 공유하세요.",
+                            "copy": "URL 복사",
+                            "copied": "복사됨!",
+                            "done": "완료"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "소유자(청구)",
+                        "description": "수락 시 워크 소유권을 이전합니다.",
+                        "usernameLabel": "제공자 사용자 이름(예: GitHub 로그인)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "이메일 주소(선택 사항)",
+                        "emailPlaceholder": "직접 전달하려면 비워 두세요"
                     },
                     "errors": {
                         "emailRequired": "이메일 주소가 필요합니다.",
+                        "providerUsernameRequired": "소유권 청구 초대에는 제공자 사용자 이름이 필요합니다.",
                         "failed": "멤버 초대 실패. 다시 시도해 주세요."
                     }
                 },

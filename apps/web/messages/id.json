@@ -5014,14 +5014,31 @@
                     "success": "Anggota berhasil diundang.",
                     "modes": {
                         "direct": {
+                            "label": "Undangan langsung",
                             "description": "Tambahkan pengguna yang sudah ada sebagai anggota segera melalui emailnya. Mereka mendapatkan peran yang ditetapkan segera."
                         },
                         "link": {
-                            "description": "Hasilkan tautan sekali pakai untuk dibagikan. Penerima dapat menukarnya untuk bergabung — atau mengklaim kepemilikan, jika Anda membuat tautan klaim kepemilikan."
+                            "label": "Tautan klaim",
+                            "description": "Hasilkan tautan sekali pakai untuk dibagikan. Penerima dapat menukarnya untuk bergabung — atau mengklaim kepemilikan, jika Anda membuat tautan klaim kepemilikan.",
+                            "submit": "Buat tautan",
+                            "createdTitle": "Undangan dibuat",
+                            "createdDescription": "Tautan sekali pakai hanya ditampilkan sekali. Bagikan kepada penerima.",
+                            "copy": "Salin URL",
+                            "copied": "Disalin!",
+                            "done": "Selesai"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Pemilik (klaim)",
+                        "description": "Alihkan kepemilikan karya saat diterima.",
+                        "usernameLabel": "Nama pengguna penyedia (mis. login GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Alamat email (opsional)",
+                        "emailPlaceholder": "kosongkan untuk mengirim secara manual"
                     },
                     "errors": {
                         "emailRequired": "Alamat email wajib diisi.",
+                        "providerUsernameRequired": "Nama pengguna penyedia wajib diisi untuk undangan klaim kepemilikan.",
                         "failed": "Gagal mengundang anggota. Silakan coba lagi."
                     }
                 },
