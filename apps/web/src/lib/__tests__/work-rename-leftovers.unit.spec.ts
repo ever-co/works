@@ -95,6 +95,13 @@ const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
         ['auth.forgotPassword.success.checkSpam', /công việc/iu],
         ['dashboard.workCreation.import.supportedFormats.dataRepo.description', /công việc/iu],
     ],
+    uk: [
+        ['dashboard.workDetail.schedule.card.empty.description', /каталоз/iu],
+        ['dashboard.workDetail.items.subtitle', /каталоз/iu],
+        ['dashboard.workDetail.items.noItemsDescription', /каталоз/iu],
+        ['dashboard.workDetail.items.addModal.featuredHelp', /каталоз/iu],
+        ['dashboard.workDetail.settings.committer.description', /каталоз/iu],
+    ],
 };
 
 type Entry = [key: string, text: string];
