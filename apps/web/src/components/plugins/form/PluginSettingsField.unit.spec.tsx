@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { PluginSettingsField } from './PluginSettingsField';
@@ -26,13 +26,18 @@ const LABELED_SCHEMA = {
 } as PluginSettingsSchemaProperty;
 
 function renderField(
-    onChange: (value: unknown) => void,
+    onChange: Mock,
     schema: PluginSettingsSchemaProperty = SCHEMA,
     value = 'public-only',
 ) {
     render(
         <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
-            <PluginSettingsField name="networkPolicy" schema={schema} value={value} onChange={onChange} />
+            <PluginSettingsField
+                name="networkPolicy"
+                schema={schema}
+                value={value}
+                onChange={onChange}
+            />
         </NextIntlClientProvider>,
     );
 }
