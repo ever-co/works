@@ -30,7 +30,7 @@ Every Agent carries:
 - **A scope** — exactly one of **Tenant**, **Mission**, **Idea**, or **Work**. Scope decides where the Agent shows up and what it's allowed to act on.
 - **A provider + model** — defaults to your account default; override per Agent.
 - **A heartbeat** — an optional cron cadence so the Agent wakes up and decides what to do next, even with nothing assigned.
-- **A budget** — a per-Agent spend cap (hourly / daily / weekly / monthly / unlimited). No screen or API route sets one yet: the **Budgets** tab only shows it.
+- **A budget** — a per-Agent spend cap (hourly / daily / weekly / monthly / unlimited). Its owner sets or removes it on the **Budgets** tab or with `PUT /api/agents/:id/budget`.
 - **A permission set** — granular flags (`canAssignTasks`, `canEditAgentFiles`, `canCommitToRepo`, `canCreateAgents`, `canCallExternalTools`, …) that gate what tools the Agent may call. Every flag defaults to `false`.
 - **An avatar** — initials, a curated icon, or an uploaded image.
 
@@ -114,7 +114,7 @@ Agents cannot read each other's definition files. Shared knowledge flows through
 
 ## Budgets & guardrails
 
-Every Agent can have one budget row, though no screen or API route creates it yet. Before any AI call, the platform checks the Agent's remaining headroom for the current interval and short-circuits the run if the cap is hit (logging `AGENT_BUDGET_EXCEEDED`). Repeated failures auto-pause an Agent so a misbehaving worker can't run away with your spend. See [Budgets & Usage](./budgets-and-usage.md).
+Every Agent can have one budget row, which its owner sets on the **Budgets** tab or with `PUT /api/agents/:id/budget` (a first cap is monthly, in USD). Before any AI call, the platform checks the Agent's remaining headroom for the current interval and short-circuits the run if the cap is hit (logging `AGENT_BUDGET_EXCEEDED`). Repeated failures auto-pause an Agent so a misbehaving worker can't run away with your spend. See [Budgets & Usage](./budgets-and-usage.md).
 
 Two more fuses sit beside the budget:
 
