@@ -11,9 +11,9 @@ The **Ever Works Desktop App** is an Electron shell around the platform, and it 
 
 A second, smaller app ships beside it: the **Desktop Node**, which lends this machine to a platform you already use as an execution node. Both are covered below.
 
-:::caution Status: built in CI, no public installer yet
+:::caution Status: installers ship with each platform release
 
-The desktop shell (`apps/desktop`) and the desktop node (`apps/desktop-node`) are implemented and unit-tested, and `.github/workflows/desktop-build.yml` packages installers on every push to `stage` and `main` (each is a platform release), with the self-contained runtime staged on every cell. Those installers are uploaded as **workflow artifacts** — `ever-works-desktop-windows`, `ever-works-desktop-macos`, `ever-works-desktop-linux`, retained 14 days — and at the time of writing there is no public download page for them. So today you either take an artifact from a workflow run or [build it yourself](#build-it-yourself). The concept page [Desktop App](../features/desktop-app.md) describes where the local experience is headed.
+The desktop shell (`apps/desktop`) and the desktop node (`apps/desktop-node`) are implemented and unit-tested, and `.github/workflows/desktop-build.yml` packages installers on every push to `stage` and `main` (each is a platform release), with the self-contained runtime staged on every cell. Each cell attaches its installers to the GitHub release of that platform version (`vX.Y.Z`) on `ever-co/works-desktop`: a prerelease from `stage`, the latest release from `main`. [ever.works/downloads](https://ever.works/downloads) lists them. When the version tag does not appear within 30 minutes, the installers are packaged but not published. So today you download an installer from that release, take one from a workflow run (see [Installers in CI](#installers-in-ci)), or [build it yourself](#build-it-yourself). The concept page [Desktop App](../features/desktop-app.md) describes where the local experience is headed.
 
 :::
 
@@ -30,11 +30,11 @@ The choice is made in the wizard's **mode** step and stored in the desktop confi
 
 Before the wizard offers anything, the shell resolves _where the API and web services would come from_. It tries three things in order and reports the first that answers:
 
-| Layout        | What it is                                                                                                                                                                                  | Toolchain on your machine                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `bundled`     | The runtime payload shipped inside the installer at `resources/app-bundle` — built API, Next.js standalone server and their production dependencies, described by a `bundle-manifest.json`. | **None.** Both services run on Electron's own Node.js, so no checkout, no Node.js, no pnpm.                |
-| `repo`        | A monorepo checkout: an explicit `EVER_WORKS_REPO_ROOT`, or the development checkout two levels above the app path (recognised by its `pnpm-workspace.yaml`).                               | **Node.js 22+ and pnpm on `PATH`** — the wizard's prerequisite step makes both blocking.                   |
-| `unavailable` | Neither of the above.                                                                                                                                                                       | Local-stack mode is disabled and the wizard says why, instead of spawning a command that will never exist. |
+| Layout        | What it is                                                                                                                                                                                  | Toolchain on your machine                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `bundled`     | The runtime payload shipped inside the installer at `resources/app-bundle` — built API, Next.js standalone server and their production dependencies, described by a `bundle-manifest.json`. | **None.** Both services run on Electron's own Node.js, so no checkout, no Node.js, no pnpm.                        |
+| `repo`        | A monorepo checkout: an explicit `EVER_WORKS_REPO_ROOT`, or the development checkout two levels above the app path (recognised by its `pnpm-workspace.yaml`).                               | **Node.js 26+ (22 to 25 with a warning) and pnpm on `PATH`** — the wizard's prerequisite step makes both blocking. |
+| `unavailable` | Neither of the above.                                                                                                                                                                       | Local-stack mode is disabled and the wizard says why, instead of spawning a command that will never exist.         |
 
 The mode card tells you which one you got: a green **Bundled runtime** badge (with the bundle version), an amber **From source checkout** badge (with the resolved repo path), or a red **Unavailable** badge.
 
@@ -79,11 +79,11 @@ flowchart TD
 2. **Pick the mode.** On **How do you want to run Ever Works?**, choose **Run Ever Works on this machine**. Check the badge on the card — **Bundled runtime** means nothing else is needed; **From source checkout** means step 3's toolchain checks are real.
 3. **Clear the prerequisite check.** The **Prerequisite check** step probes three tools and prints each one's version:
 
-    | Tool        | Required?                                                       | Why                                                 |
-    | ----------- | --------------------------------------------------------------- | --------------------------------------------------- |
-    | Node.js 22+ | Only on a source checkout — informational on a bundled install. | Runs the API and web services from the checkout.    |
-    | pnpm        | Only on a source checkout — informational on a bundled install. | Same.                                               |
-    | Docker      | Never — optional.                                               | Gates the docker-compose database option in step 4. |
+    | Tool        | Required?                                                                                            | Why                                                 |
+    | ----------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+    | Node.js 26+ | Only on a source checkout — informational on a bundled install. 22 to 25 still pass, with a warning. | Runs the API and web services from the checkout.    |
+    | pnpm        | Only on a source checkout — informational on a bundled install.                                      | Same.                                               |
+    | Docker      | Never — optional.                                                                                    | Gates the docker-compose database option in step 4. |
 
     On a bundled install both toolchain rows read _"not needed — this install runs the bundled platform runtime"_. Fix anything red, press **Re-check**, then **Continue**.
 
@@ -110,7 +110,7 @@ flowchart TD
 
     The two databases the app creates (embedded SQLite and the docker-compose Postgres) start empty, so the env file turns on schema creation from the entities (`DATABASE_AUTOMIGRATE=true`) and turns off startup migrations (`RUN_MIGRATIONS=false`), the same pair the compose stack uses: the migrations are changes on top of that schema and cannot build it from nothing. An external Postgres keeps the API's own defaults (migrations on, schema creation off).
 
-    The **Provision Postgres + Redis via docker-compose.infra.yml** checkbox is separate from the database choice (BullMQ users on SQLite still want the Redis). Ticking it makes the next step run `docker compose -f docker-compose.infra.yml up -d`, which brings up `ever-works-db` (Postgres 17-alpine, `:5432`) and `ever-works-redis` (Redis 7-alpine, `:6379`) with named volumes.
+    The **Provision Postgres + Redis via docker-compose.infra.yml** checkbox is separate from the database choice (BullMQ users on SQLite still want the Redis). Ticking it makes the next step run `docker compose -f docker-compose.infra.yml up -d`, which brings up `ever-works-db` (Postgres 17-alpine, `:5432`) and `ever-works-redis` (Redis 7-alpine, `:6379`) with named volumes. Choosing **Local Postgres via docker-compose infra** needs that checkbox ticked: without it the step will not advance.
 
     :::note The compose option is a source-checkout affordance
 
@@ -229,20 +229,22 @@ Two repo-specific gotchas:
 | macOS   | `.dmg`, `.zip`      | `ever-works-desktop-macos`   |
 | Linux   | `.AppImage`, `.deb` | `ever-works-desktop-linux`   |
 
+Besides the release (see the status note at the top), each run keeps its own copy. When the `CI_ARTIFACTS_S3_*` settings are present, the files go to the CI artifact storage instead of a workflow artifact: the job summary lists a download link per file, valid 7 days, and the files are deleted after 14 days. Without those settings (forks, for example) they are the workflow artifacts in the table, retained 14 days.
+
 Code-signing certificates never live in the repository: the workflow maps repository secrets into the packaging script's environment. Windows installers are signed with Azure Trusted Signing (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`; Ever's account `ever`, certificate profile `ever-public-trust`, publisher `Ever Co. LTD`), or with a PFX certificate (`DESKTOP_WINDOWS_CERTIFICATE_BASE64` and its password) when Azure is not configured; macOS uses `DESKTOP_MACOS_CERTIFICATE_BASE64`, its password and the Apple notarization trio. When any of them are missing — which is always the case for forks and for pull requests from forks — the build **degrades to unsigned** and prints a `::warning` naming the missing secrets, never their values. Linux artifacts are unsigned by design.
 
 ## Troubleshooting
 
-| What you see                                                               | What it means                                                                                                                                                |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The local-stack card is greyed out with **Unavailable**                    | No bundled payload and no checkout. Install a build that bundles the runtime, set `EVER_WORKS_REPO_ROOT` to a checkout, or use client mode.                  |
-| **Node.js**/**pnpm** block the prerequisite step                           | You are on a source checkout, which needs Node.js 22+ and pnpm on `PATH`. A bundled install downgrades both to informational.                                |
-| **Local Postgres via docker-compose infra** is greyed out                  | Docker was not detected. Install Docker and press **Re-check**, or choose SQLite / external Postgres.                                                        |
-| `Docker is not available — cannot provision docker-compose infrastructure` | The compose checkbox was ticked with no Docker. Untick it, or install Docker.                                                                                |
-| **Test connection** returns **Failed** with an HTTP status                 | The API URL is wrong or the instance is unhealthy. Try `<apiUrl>/api/health` in a browser; if the web app is not on `app.<domain>`, set the API URL by hand. |
-| **Test connection** returns **Failed** with a transport error              | DNS, TLS or the network — the message names the exact URL it could not reach.                                                                                |
-| The URL is refused before any probe runs                                   | It carries credentials or uses a non-HTTP scheme. Both are rejected rather than silently rewritten.                                                          |
-| A service badge sits on `starting`, then `crashed`                         | Read the log pane on the **Boot services** step; it streams both processes' output. Common cause: the database or Redis named in the env file is not up.     |
+| What you see                                                               | What it means                                                                                                                                                            |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The local-stack card is greyed out with **Unavailable**                    | No bundled payload and no checkout. Install a build that bundles the runtime, set `EVER_WORKS_REPO_ROOT` to a checkout, or use client mode.                              |
+| **Node.js**/**pnpm** block the prerequisite step                           | You are on a source checkout, which needs Node.js 22 or later (26 is what the platform supports) and pnpm on `PATH`. A bundled install downgrades both to informational. |
+| **Local Postgres via docker-compose infra** is greyed out                  | Docker was not detected. Install Docker and press **Re-check**, or choose SQLite / external Postgres.                                                                    |
+| `Docker is not available — cannot provision docker-compose infrastructure` | The compose checkbox was ticked with no Docker. Untick it, or install Docker.                                                                                            |
+| **Test connection** returns **Failed** with an HTTP status                 | The API URL is wrong or the instance is unhealthy. Try `<apiUrl>/api/health` in a browser; if the web app is not on `app.<domain>`, set the API URL by hand.             |
+| **Test connection** returns **Failed** with a transport error              | DNS, TLS or the network — the message names the exact URL it could not reach.                                                                                            |
+| The URL is refused before any probe runs                                   | It carries credentials or uses a non-HTTP scheme. Both are rejected rather than silently rewritten.                                                                      |
+| A service badge sits on `starting`, then `crashed`                         | Read the log pane on the **Boot services** step; it streams both processes' output. Common cause: the database or Redis named in the env file is not up.                 |
 
 ## Related
 

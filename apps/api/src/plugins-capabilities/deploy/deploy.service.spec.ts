@@ -2095,6 +2095,26 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         expect(event.payload.providerName).toBe('kubernetes');
     });
 
+    it('names the deployment row it created in DeploymentDispatchedEvent', async () => {
+        const { service, eventEmitter, deploymentRepository } = buildService({
+            plugin: {
+                id: 'k8s',
+                providerName: 'kubernetes',
+                getWorkflowFilenames: () => ['deploy_k8s.yaml'],
+                getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+            },
+        });
+        deploymentRepository.create.mockResolvedValueOnce({ id: 'deployment-7' });
+
+        const result = await service.deploy('work-1', 'user-1', {});
+
+        const emitCall = eventEmitter.emit.mock.calls.find(
+            (c: any[]) => c[0] === 'deployment.dispatched',
+        );
+        expect(emitCall?.[1].payload.deploymentId).toBe('deployment-7');
+        expect(result.deploymentId).toBe('deployment-7');
+    });
+
     it('does not emit DeploymentDispatchedEvent when dispatch fails entirely', async () => {
         const { service, githubPlugin, eventEmitter } = buildService({
             plugin: {
@@ -4042,6 +4062,101 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             );
             await expect(service.describeDeploy('work-1', 'user-1')).resolves.toMatchObject({
                 target: 'cloudflare:platform',
+            });
+        });
+
+        describe('describeCloudflareHostname (the hostname a deploy publishes, with no side effect)', () => {
+            const memberZonePlugin = () => {
+                const plugin = cloudflarePlugin();
+                plugin.getDeploymentSecrets.mockResolvedValue({
+                    CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32),
+                    CLOUDFLARE_WORKER_NAME: 'ew-crm',
+                    CLOUDFLARE_HOSTNAME: 'crm.acme.dev',
+                });
+                return plugin;
+            };
+
+            it('names the member’s own zone, from the settings the deploy hands the plugin', async () => {
+                const plugin = memberZonePlugin();
+                const built = buildService({
+                    plugin,
+                    deployProvider: 'cloudflare',
+                    token: 'cf-member-token',
+                    settings: { accountId: 'a'.repeat(32), zoneName: 'acme.dev' },
+                });
+                (built.work as any).managedSubdomain = 'crm';
+
+                await expect(
+                    built.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBe('crm.acme.dev');
+
+                expect(built.deployFacade.getPluginAndTokenAndSettings).toHaveBeenCalledWith({
+                    userId: 'owner-1',
+                    workId: 'work-1',
+                });
+                expect(plugin.getDeploymentSecrets).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        zoneName: 'acme.dev',
+                        managedSubdomain: 'crm',
+                        platformManaged: false,
+                    }),
+                );
+                expect(built.githubPlugin.setActionSecret).not.toHaveBeenCalled();
+                expect(built.githubPlugin.dispatchWorkflow).not.toHaveBeenCalled();
+                expect(built.deploymentRepository.create).not.toHaveBeenCalled();
+                expect(built.subdomainAllocator.allocate).not.toHaveBeenCalled();
+                expect(built.workRepository.update).not.toHaveBeenCalled();
+            });
+
+            it('is null before a label is allocated, and for another provider', async () => {
+                const unallocated = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'cloudflare',
+                    token: 'cf-member-token',
+                });
+                await expect(
+                    unallocated.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
+                expect(unallocated.subdomainAllocator.allocate).not.toHaveBeenCalled();
+
+                const vercel = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'vercel',
+                });
+                (vercel.work as any).managedSubdomain = 'crm';
+                await expect(
+                    vercel.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
+            });
+
+            it('is null when the deploy context cannot be resolved', async () => {
+                const missing = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'cloudflare',
+                });
+                missing.deployFacade.getPluginAndTokenAndSettings.mockRejectedValue(
+                    new Error('No deploy credentials'),
+                );
+                await expect(
+                    missing.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
+
+                // The platform token on a repository outside the Ever Works orgs: the deploy refuses it.
+                const refused = buildService({
+                    plugin: memberZonePlugin(),
+                    deployProvider: 'cloudflare',
+                    token: 'cf-platform-token',
+                    websiteOwner: 'acme',
+                });
+                (refused.work as any).managedSubdomain = 'crm';
+                const resolved = await refused.deployFacade.getPluginAndTokenAndSettings();
+                refused.deployFacade.getPluginAndTokenAndSettings.mockResolvedValue({
+                    ...resolved,
+                    settingSources: { apiToken: 'env' },
+                });
+                await expect(
+                    refused.service.describeCloudflareHostname('work-1', 'owner-1'),
+                ).resolves.toBeNull();
             });
         });
     });
