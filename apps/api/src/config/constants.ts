@@ -474,15 +474,18 @@ export const config = {
             (process.env.FEATURE_ZERO_FRICTION_ONBOARDING ?? 'true').toLowerCase() !== 'false',
 
         /**
-         * EW-693 — opt-in switch for the dynamic plugin distribution
-         * feature surface (catalog endpoint, install/uninstall API,
-         * admin allowlist). Independent of `config.plugins.distributionMode`
-         * so an operator can pre-deploy the runtime in `bundled` mode
-         * and flip this on later. Default `false`; in `bundled` mode
-         * the new surfaces simply 501 / return empty until enabled.
+         * EW-693 — switch for the dynamic plugin catalog: `GET
+         * /api/plugins/catalog`, `GET /api/plugins/:id/install-status` and
+         * `POST` / `DELETE /api/plugins/:id/install` (`PluginsController`).
+         * Independent of `config.plugins.distributionMode`, which alone
+         * decides whether an install can happen. Default `true`: those
+         * routes answered before this flag was read, so only an explicit
+         * `false` turns them off (the catalog then answers empty and
+         * degraded, the other three 404). The admin allowlist stays up,
+         * because the enable flow still installs in `dynamic` mode.
          */
         dynamicPlugins: () =>
-            (process.env.FEATURE_DYNAMIC_PLUGINS ?? 'false').toLowerCase() === 'true',
+            (process.env.FEATURE_DYNAMIC_PLUGINS ?? 'true').toLowerCase() !== 'false',
     },
 
     /**
