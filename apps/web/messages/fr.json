@@ -12256,8 +12256,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Utiliser l'invitation",
+        "page": {
+            "unavailableTitle": "Invitation indisponible",
+            "ownerClaimTitle": "Revendiquer la propriété de {workName}",
+            "inviteTitle": "Vous êtes invité à rejoindre {workName}",
+            "signInAs": "Connectez-vous avec le compte associé à <account>@{username}</account> pour accepter.",
+            "roleOnAccept": "Rôle après acceptation : <value>{role}</value>",
+            "upstream": "Dépôt d'origine : <link>{url}</link>",
+            "expires": "Expire le {date}"
+        },
+        "form": {
+            "accepted": "Invitation acceptée",
+            "transferPending": "Le transfert du dépôt est en attente. Acceptez-le chez votre fournisseur Git pour finaliser la passation.",
+            "openTransferPage": "Ouvrir la page de transfert →",
+            "transferCompleted": "Transfert du dépôt terminé.",
+            "transferFailed": "La tentative de transfert du dépôt a échoué. L'invitation est enregistrée : contactez la personne qui vous a invité pour qu'elle réessaie.",
+            "accessGranted": "Vous avez désormais accès à <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Ce dépôt n'a pas été transféré et reste là où il est :} other {Ces dépôts n'ont pas été transférés et restent là où ils sont :}}",
+            "noReason": "Aucune raison n'a été indiquée.",
+            "goToWork": "Aller à {workName} →",
+            "accepting": "Acceptation…",
+            "acceptAndTransfer": "Accepter et lancer le transfert",
+            "accept": "Accepter l'invitation",
+            "transferNote": "L'acceptation lancera le transfert du dépôt. Vous devrez peut-être le confirmer ensuite chez votre fournisseur Git."
+        },
         "errors": {
-            "outsideOrganization": "Ce Work appartient à une organisation dont vous ne faites pas partie, il ne peut donc pas être transféré sur votre compte. Demandez plutôt à la personne qui vous a invité de vous ajouter au Work en tant que gestionnaire."
+            "outsideOrganization": "Ce Work appartient à une organisation dont vous ne faites pas partie, il ne peut donc pas être transféré sur votre compte. Demandez plutôt à la personne qui vous a invité de vous ajouter au Work en tant que gestionnaire.",
+            "notFound": "Ce lien d'invitation n'est pas valide.",
+            "revoked": "Cette invitation a été révoquée.",
+            "alreadyAccepted": "Cette invitation a déjà été acceptée.",
+            "expired": "Cette invitation a expiré.",
+            "invalidToken": "Le jeton est mal formé.",
+            "loadFailed": "Nous n'avons pas pu charger cette invitation. Rouvrez le lien plus tard.",
+            "mismatch": "Le compte connecté ne correspond pas au destinataire de cette invitation.",
+            "stateChanged": "Quelqu'un d'autre vient d'accepter ou de révoquer cette invitation.",
+            "claimFailed": "Nous n'avons pas pu utiliser cette invitation. Veuillez réessayer."
         }
     }
 }

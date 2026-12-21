@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Riscatta l'invito",
+        "page": {
+            "unavailableTitle": "Invito non disponibile",
+            "ownerClaimTitle": "Rivendica la proprietà di {workName}",
+            "inviteTitle": "Hai ricevuto un invito per {workName}",
+            "signInAs": "Accedi con l'account collegato a <account>@{username}</account> per accettare.",
+            "roleOnAccept": "Ruolo dopo l'accettazione: <value>{role}</value>",
+            "upstream": "Repository di origine: <link>{url}</link>",
+            "expires": "Scade il {date}"
+        },
+        "form": {
+            "accepted": "Invito accettato",
+            "transferPending": "Il trasferimento del repository è in attesa. Accettalo presso il tuo fornitore Git per completare il passaggio di consegne.",
+            "openTransferPage": "Apri la pagina di trasferimento →",
+            "transferCompleted": "Trasferimento del repository completato.",
+            "transferFailed": "Il tentativo di trasferire il repository non è riuscito. L'invito è registrato: chiedi alla persona che ti ha invitato di riprovare.",
+            "accessGranted": "Ora hai accesso a <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Questo repository non è stato trasferito e resta dov'è:} other {Questi repository non sono stati trasferiti e restano dove sono:}}",
+            "noReason": "Nessun motivo indicato.",
+            "goToWork": "Vai a {workName} →",
+            "accepting": "Accettazione in corso…",
+            "acceptAndTransfer": "Accetta e avvia il trasferimento",
+            "accept": "Accetta l'invito",
+            "transferNote": "Accettando, verrà avviato il trasferimento del repository. Potrebbe essere necessario confermarlo poi presso il tuo fornitore Git."
+        },
         "errors": {
-            "outsideOrganization": "Questo Work appartiene a un'organizzazione di cui non fai parte, quindi non può passare al tuo account. Chiedi invece alla persona che ti ha invitato di aggiungerti al Work come gestore."
+            "outsideOrganization": "Questo Work appartiene a un'organizzazione di cui non fai parte, quindi non può passare al tuo account. Chiedi invece alla persona che ti ha invitato di aggiungerti al Work come gestore.",
+            "notFound": "Questo link di invito non è valido.",
+            "revoked": "Questo invito è stato revocato.",
+            "alreadyAccepted": "Questo invito è già stato accettato.",
+            "expired": "Questo invito è scaduto.",
+            "invalidToken": "Il token non è formattato correttamente.",
+            "loadFailed": "Non siamo riusciti a caricare questo invito. Riapri il link più tardi.",
+            "mismatch": "L'account con cui hai effettuato l'accesso non corrisponde al destinatario di questo invito.",
+            "stateChanged": "Qualcun altro ha appena accettato o revocato questo invito.",
+            "claimFailed": "Non siamo riusciti a riscattare l'invito. Riprova."
         }
     }
 }

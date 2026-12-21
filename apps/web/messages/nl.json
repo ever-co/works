@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Uitnodiging inwisselen",
+        "page": {
+            "unavailableTitle": "Uitnodiging niet beschikbaar",
+            "ownerClaimTitle": "Eigendom van {workName} claimen",
+            "inviteTitle": "U bent uitgenodigd voor {workName}",
+            "signInAs": "Log in met het account dat aan <account>@{username}</account> is gekoppeld om te accepteren.",
+            "roleOnAccept": "Rol na acceptatie: <value>{role}</value>",
+            "upstream": "Upstream: <link>{url}</link>",
+            "expires": "Verloopt op {date}"
+        },
+        "form": {
+            "accepted": "Uitnodiging geaccepteerd",
+            "transferPending": "De overdracht van de repository staat nog open. Accepteer deze bij uw Git-provider om de overname af te ronden.",
+            "openTransferPage": "Overdrachtspagina openen →",
+            "transferCompleted": "Overdracht van de repository voltooid.",
+            "transferFailed": "De poging om de repository over te dragen is mislukt. De uitnodiging is vastgelegd: neem contact op met degene die u heeft uitgenodigd om het opnieuw te proberen.",
+            "accessGranted": "U hebt nu toegang tot <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Deze repository is niet overgedragen en blijft waar hij is:} other {Deze repositories zijn niet overgedragen en blijven waar ze zijn:}}",
+            "noReason": "Er is geen reden opgegeven.",
+            "goToWork": "Naar {workName} →",
+            "accepting": "Bezig met accepteren…",
+            "acceptAndTransfer": "Accepteren en overdracht starten",
+            "accept": "Uitnodiging accepteren",
+            "transferNote": "Door te accepteren start de overdracht van de repository. Mogelijk moet u dit daarna bevestigen bij uw Git-provider."
+        },
         "errors": {
-            "outsideOrganization": "Dit Work hoort bij een organisatie waar u geen deel van uitmaakt, dus het kan niet naar uw account worden verplaatst. Vraag de persoon die u heeft uitgenodigd om u in plaats daarvan als beheerder aan het Work toe te voegen."
+            "outsideOrganization": "Dit Work hoort bij een organisatie waar u geen deel van uitmaakt, dus het kan niet naar uw account worden verplaatst. Vraag de persoon die u heeft uitgenodigd om u in plaats daarvan als beheerder aan het Work toe te voegen.",
+            "notFound": "Deze uitnodigingslink is ongeldig.",
+            "revoked": "Deze uitnodiging is ingetrokken.",
+            "alreadyAccepted": "Deze uitnodiging is al geaccepteerd.",
+            "expired": "Deze uitnodiging is verlopen.",
+            "invalidToken": "Het token heeft een ongeldig formaat.",
+            "loadFailed": "We konden deze uitnodiging niet laden. Probeer de link later opnieuw.",
+            "mismatch": "Het ingelogde account komt niet overeen met de ontvanger van deze uitnodiging.",
+            "stateChanged": "Iemand anders heeft deze uitnodiging zojuist geaccepteerd of ingetrokken.",
+            "claimFailed": "We konden het inwisselen van de uitnodiging niet afronden. Probeer het opnieuw."
         }
     }
 }

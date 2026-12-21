@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Odbiór zaproszenia",
+        "page": {
+            "unavailableTitle": "Zaproszenie niedostępne",
+            "ownerClaimTitle": "Przejmij własność {workName}",
+            "inviteTitle": "Masz zaproszenie do {workName}",
+            "signInAs": "Aby zaakceptować, zaloguj się na konto powiązane z <account>@{username}</account>.",
+            "roleOnAccept": "Rola po akceptacji: <value>{role}</value>",
+            "upstream": "Repozytorium źródłowe: <link>{url}</link>",
+            "expires": "Wygasa {date}"
+        },
+        "form": {
+            "accepted": "Zaproszenie zaakceptowane",
+            "transferPending": "Przeniesienie repozytorium oczekuje na akceptację. Zaakceptuj je u swojego dostawcy Git, aby dokończyć przekazanie.",
+            "openTransferPage": "Otwórz stronę przeniesienia →",
+            "transferCompleted": "Przeniesienie repozytorium zakończone.",
+            "transferFailed": "Próba przeniesienia repozytorium nie powiodła się. Zaproszenie zostało zapisane: skontaktuj się z osobą, która Cię zaprosiła, aby spróbować ponownie.",
+            "accessGranted": "Masz teraz dostęp do <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {To repozytorium nie zostało przeniesione i pozostaje tam, gdzie jest:} few {Te repozytoria nie zostały przeniesione i pozostają tam, gdzie są:} many {Te repozytoria nie zostały przeniesione i pozostają tam, gdzie są:} other {Te repozytoria nie zostały przeniesione i pozostają tam, gdzie są:}}",
+            "noReason": "Nie podano powodu.",
+            "goToWork": "Przejdź do {workName} →",
+            "accepting": "Akceptowanie…",
+            "acceptAndTransfer": "Zaakceptuj i rozpocznij przeniesienie",
+            "accept": "Zaakceptuj zaproszenie",
+            "transferNote": "Akceptacja rozpocznie przeniesienie repozytorium. Później może być konieczne potwierdzenie u Twojego dostawcy Git."
+        },
         "errors": {
-            "outsideOrganization": "Ten Work należy do organizacji, do której nie należysz, więc nie można go przenieść na Twoje konto. Poproś osobę, która Cię zaprosiła, aby zamiast tego dodała Cię do Work jako menedżera."
+            "outsideOrganization": "Ten Work należy do organizacji, do której nie należysz, więc nie można go przenieść na Twoje konto. Poproś osobę, która Cię zaprosiła, aby zamiast tego dodała Cię do Work jako menedżera.",
+            "notFound": "Ten link z zaproszeniem jest nieprawidłowy.",
+            "revoked": "To zaproszenie zostało unieważnione.",
+            "alreadyAccepted": "To zaproszenie zostało już zaakceptowane.",
+            "expired": "To zaproszenie wygasło.",
+            "invalidToken": "Token ma nieprawidłowy format.",
+            "loadFailed": "Nie udało się wczytać tego zaproszenia. Spróbuj otworzyć link ponownie później.",
+            "mismatch": "Zalogowane konto nie odpowiada odbiorcy tego zaproszenia.",
+            "stateChanged": "Ktoś inny właśnie zaakceptował lub unieważnił to zaproszenie.",
+            "claimFailed": "Nie udało się dokończyć odbioru zaproszenia. Spróbuj ponownie."
         }
     }
 }

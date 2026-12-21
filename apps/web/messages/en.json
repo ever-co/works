@@ -18569,8 +18569,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Claim invitation",
+        "page": {
+            "unavailableTitle": "Invitation unavailable",
+            "ownerClaimTitle": "Claim ownership of {workName}",
+            "inviteTitle": "You're invited to {workName}",
+            "signInAs": "Sign in with the account linked to <account>@{username}</account> to accept.",
+            "roleOnAccept": "Role on accept: <value>{role}</value>",
+            "upstream": "Upstream: <link>{url}</link>",
+            "expires": "Expires {date}"
+        },
+        "form": {
+            "accepted": "Invitation accepted",
+            "transferPending": "The repository transfer is pending. Accept it on your git provider to finish handover.",
+            "openTransferPage": "Open transfer page →",
+            "transferCompleted": "Repository transfer completed.",
+            "transferFailed": "The repository transfer attempt failed. The invitation is recorded — contact the inviter to retry.",
+            "accessGranted": "You now have access to <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {This repository was not transferred and stays where it is:} other {These repositories were not transferred and stay where they are:}}",
+            "noReason": "No reason was given.",
+            "goToWork": "Go to {workName} →",
+            "accepting": "Accepting…",
+            "acceptAndTransfer": "Accept and start transfer",
+            "accept": "Accept invitation",
+            "transferNote": "Accepting will initiate the repository transfer. You may need to confirm on your git provider afterward."
+        },
         "errors": {
-            "outsideOrganization": "This Work belongs to an organization you are not part of, so it cannot move to your account. Ask the person who invited you to add you to the Work as a manager instead."
+            "outsideOrganization": "This Work belongs to an organization you are not part of, so it cannot move to your account. Ask the person who invited you to add you to the Work as a manager instead.",
+            "notFound": "This invitation link is invalid.",
+            "revoked": "This invitation has been revoked.",
+            "alreadyAccepted": "This invitation has already been accepted.",
+            "expired": "This invitation has expired.",
+            "invalidToken": "The token is malformed.",
+            "loadFailed": "We could not load this invitation. Try the link again later.",
+            "mismatch": "The signed-in account does not match the recipient on this invitation.",
+            "stateChanged": "Someone else just accepted or revoked this invitation.",
+            "claimFailed": "We could not complete the claim. Please try again."
         }
     }
 }

@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Nhận lời mời",
+        "page": {
+            "unavailableTitle": "Lời mời không khả dụng",
+            "ownerClaimTitle": "Nhận quyền sở hữu {workName}",
+            "inviteTitle": "Bạn được mời tham gia {workName}",
+            "signInAs": "Hãy đăng nhập bằng tài khoản được liên kết với <account>@{username}</account> để chấp nhận.",
+            "roleOnAccept": "Vai trò khi chấp nhận: <value>{role}</value>",
+            "upstream": "Kho nguồn: <link>{url}</link>",
+            "expires": "Hết hạn {date}"
+        },
+        "form": {
+            "accepted": "Đã chấp nhận lời mời",
+            "transferPending": "Việc chuyển kho lưu trữ đang chờ xử lý. Hãy chấp nhận việc chuyển trên nhà cung cấp Git của bạn để hoàn tất bàn giao.",
+            "openTransferPage": "Mở trang chuyển giao →",
+            "transferCompleted": "Đã hoàn tất chuyển kho lưu trữ.",
+            "transferFailed": "Lần thử chuyển kho lưu trữ đã thất bại. Lời mời đã được ghi nhận, hãy liên hệ người đã mời bạn để thử lại.",
+            "accessGranted": "Bạn hiện có quyền truy cập vào <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, other {Kho lưu trữ dưới đây không được chuyển và vẫn ở nguyên vị trí:}}",
+            "noReason": "Không có lý do nào được nêu.",
+            "goToWork": "Đi đến {workName} →",
+            "accepting": "Đang chấp nhận…",
+            "acceptAndTransfer": "Chấp nhận và bắt đầu chuyển",
+            "accept": "Chấp nhận lời mời",
+            "transferNote": "Khi chấp nhận, việc chuyển kho lưu trữ sẽ bắt đầu. Sau đó, bạn có thể cần xác nhận trên nhà cung cấp Git của mình."
+        },
         "errors": {
-            "outsideOrganization": "Work này thuộc về một tổ chức mà bạn không tham gia, nên không thể chuyển sang tài khoản của bạn. Thay vào đó, hãy nhờ người đã mời bạn thêm bạn vào Work với vai trò quản lý."
+            "outsideOrganization": "Work này thuộc về một tổ chức mà bạn không tham gia, nên không thể chuyển sang tài khoản của bạn. Thay vào đó, hãy nhờ người đã mời bạn thêm bạn vào Work với vai trò quản lý.",
+            "notFound": "Liên kết lời mời này không hợp lệ.",
+            "revoked": "Lời mời này đã bị thu hồi.",
+            "alreadyAccepted": "Lời mời này đã được chấp nhận.",
+            "expired": "Lời mời này đã hết hạn.",
+            "invalidToken": "Token không đúng định dạng.",
+            "loadFailed": "Không thể tải lời mời này. Vui lòng mở lại liên kết sau.",
+            "mismatch": "Tài khoản đang đăng nhập không khớp với người nhận của lời mời này.",
+            "stateChanged": "Người khác vừa chấp nhận hoặc thu hồi lời mời này.",
+            "claimFailed": "Không thể hoàn tất việc nhận quyền sở hữu. Vui lòng thử lại."
         }
     }
 }

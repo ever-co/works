@@ -12256,8 +12256,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Einladung einlösen",
+        "page": {
+            "unavailableTitle": "Einladung nicht verfügbar",
+            "ownerClaimTitle": "Eigentümerschaft von {workName} übernehmen",
+            "inviteTitle": "Sie wurden zu {workName} eingeladen",
+            "signInAs": "Melden Sie sich zum Annehmen mit dem Konto an, das mit <account>@{username}</account> verknüpft ist.",
+            "roleOnAccept": "Rolle nach der Annahme: <value>{role}</value>",
+            "upstream": "Upstream: <link>{url}</link>",
+            "expires": "Läuft ab am {date}"
+        },
+        "form": {
+            "accepted": "Einladung angenommen",
+            "transferPending": "Die Übertragung des Repositorys steht noch aus. Nehmen Sie sie bei Ihrem Git-Anbieter an, um die Übergabe abzuschließen.",
+            "openTransferPage": "Übertragungsseite öffnen →",
+            "transferCompleted": "Übertragung des Repositorys abgeschlossen.",
+            "transferFailed": "Der Versuch, das Repository zu übertragen, ist fehlgeschlagen. Die Einladung ist gespeichert: Bitten Sie die Person, die Sie eingeladen hat, es erneut zu versuchen.",
+            "accessGranted": "Sie haben jetzt Zugriff auf <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Dieses Repository wurde nicht übertragen und bleibt, wo es ist:} other {Diese Repositories wurden nicht übertragen und bleiben, wo sie sind:}}",
+            "noReason": "Es wurde kein Grund angegeben.",
+            "goToWork": "Zu {workName} →",
+            "accepting": "Wird angenommen…",
+            "acceptAndTransfer": "Annehmen und Übertragung starten",
+            "accept": "Einladung annehmen",
+            "transferNote": "Mit der Annahme wird die Übertragung des Repositorys gestartet. Eventuell müssen Sie sie anschließend bei Ihrem Git-Anbieter bestätigen."
+        },
         "errors": {
-            "outsideOrganization": "Dieses Work gehört zu einer Organisation, der Sie nicht angehören, und kann daher nicht in Ihr Konto übertragen werden. Bitten Sie stattdessen die Person, die Sie eingeladen hat, Sie dem Work als Verwalter hinzuzufügen."
+            "outsideOrganization": "Dieses Work gehört zu einer Organisation, der Sie nicht angehören, und kann daher nicht in Ihr Konto übertragen werden. Bitten Sie stattdessen die Person, die Sie eingeladen hat, Sie dem Work als Verwalter hinzuzufügen.",
+            "notFound": "Dieser Einladungslink ist ungültig.",
+            "revoked": "Diese Einladung wurde widerrufen.",
+            "alreadyAccepted": "Diese Einladung wurde bereits angenommen.",
+            "expired": "Diese Einladung ist abgelaufen.",
+            "invalidToken": "Das Token ist fehlerhaft.",
+            "loadFailed": "Wir konnten diese Einladung nicht laden. Öffnen Sie den Link später erneut.",
+            "mismatch": "Das angemeldete Konto stimmt nicht mit dem Empfänger dieser Einladung überein.",
+            "stateChanged": "Jemand anderes hat diese Einladung gerade angenommen oder widerrufen.",
+            "claimFailed": "Die Einladung konnte nicht eingelöst werden. Bitte versuchen Sie es erneut."
         }
     }
 }

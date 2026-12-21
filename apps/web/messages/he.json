@@ -12313,8 +12313,42 @@
         }
     },
     "claim": {
+        "metaTitle": "מימוש הזמנה",
+        "page": {
+            "unavailableTitle": "ההזמנה אינה זמינה",
+            "ownerClaimTitle": "תביעת בעלות על {workName}",
+            "inviteTitle": "הוזמנת אל {workName}",
+            "signInAs": "התחבר עם החשבון המקושר אל <account>@{username}</account> כדי לאשר.",
+            "roleOnAccept": "תפקיד לאחר האישור: <value>{role}</value>",
+            "upstream": "מקור: <link>{url}</link>",
+            "expires": "פג תוקף ב-{date}"
+        },
+        "form": {
+            "accepted": "ההזמנה אושרה",
+            "transferPending": "העברת המאגר ממתינה. אשר אותה אצל ספק ה-Git כדי להשלים את המסירה.",
+            "openTransferPage": "פתח את דף ההעברה →",
+            "transferCompleted": "העברת המאגר הושלמה.",
+            "transferFailed": "ניסיון העברת המאגר נכשל. ההזמנה נרשמה: פנה לאדם שהזמין אותך כדי לנסות שוב.",
+            "accessGranted": "כעת יש לך גישה אל <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {המאגר הזה לא הועבר ונשאר במקומו:} two {המאגרים האלה לא הועברו ונשארים במקומם:} other {המאגרים האלה לא הועברו ונשארים במקומם:}}",
+            "noReason": "לא צוינה סיבה.",
+            "goToWork": "עבור אל {workName} →",
+            "accepting": "מאשר…",
+            "acceptAndTransfer": "אשר והתחל בהעברה",
+            "accept": "אשר את ההזמנה",
+            "transferNote": "האישור יתחיל את העברת המאגר. ייתכן שתצטרך לאשר גם אצל ספק ה-Git לאחר מכן."
+        },
         "errors": {
-            "outsideOrganization": "ה-Work הזה שייך לארגון שאינך חבר בו, ולכן אי אפשר להעביר אותו לחשבון שלך. בקש מהאדם שהזמין אותך להוסיף אותך ל-Work כמנהל במקום זאת."
+            "outsideOrganization": "ה-Work הזה שייך לארגון שאינך חבר בו, ולכן אי אפשר להעביר אותו לחשבון שלך. בקש מהאדם שהזמין אותך להוסיף אותך ל-Work כמנהל במקום זאת.",
+            "notFound": "קישור ההזמנה הזה אינו תקף.",
+            "revoked": "ההזמנה הזו בוטלה.",
+            "alreadyAccepted": "ההזמנה הזו כבר אושרה.",
+            "expired": "תוקף ההזמנה הזו פג.",
+            "invalidToken": "האסימון פגום.",
+            "loadFailed": "לא הצלחנו לטעון את ההזמנה הזו. נסה את הקישור שוב מאוחר יותר.",
+            "mismatch": "החשבון המחובר אינו תואם לנמען של ההזמנה הזו.",
+            "stateChanged": "מישהו אחר אישר או ביטל את ההזמנה הזו זה עתה.",
+            "claimFailed": "לא הצלחנו להשלים את מימוש ההזמנה. נסה שוב."
         }
     }
 }

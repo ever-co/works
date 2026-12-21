@@ -12313,8 +12313,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Canjear invitación",
+        "page": {
+            "unavailableTitle": "Invitación no disponible",
+            "ownerClaimTitle": "Reclamar la propiedad de {workName}",
+            "inviteTitle": "Te han invitado a {workName}",
+            "signInAs": "Inicia sesión con la cuenta vinculada a <account>@{username}</account> para aceptar.",
+            "roleOnAccept": "Rol al aceptar: <value>{role}</value>",
+            "upstream": "Repositorio original: <link>{url}</link>",
+            "expires": "Caduca el {date}"
+        },
+        "form": {
+            "accepted": "Invitación aceptada",
+            "transferPending": "La transferencia del repositorio está pendiente. Acéptala en tu proveedor de Git para completar el traspaso.",
+            "openTransferPage": "Abrir la página de transferencia →",
+            "transferCompleted": "Transferencia del repositorio completada.",
+            "transferFailed": "El intento de transferir el repositorio falló. La invitación quedó registrada: pide a la persona que te invitó que lo vuelva a intentar.",
+            "accessGranted": "Ahora tienes acceso a <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Este repositorio no se transfirió y se queda donde está:} other {Estos repositorios no se transfirieron y se quedan donde están:}}",
+            "noReason": "No se indicó ningún motivo.",
+            "goToWork": "Ir a {workName} →",
+            "accepting": "Aceptando…",
+            "acceptAndTransfer": "Aceptar e iniciar la transferencia",
+            "accept": "Aceptar invitación",
+            "transferNote": "Al aceptar se iniciará la transferencia del repositorio. Es posible que después tengas que confirmarla en tu proveedor de Git."
+        },
         "errors": {
-            "outsideOrganization": "Este Trabajo pertenece a una organización de la que no formas parte, por lo que no puede pasar a tu cuenta. Pide a la persona que te invitó que te añada al Trabajo como administrador."
+            "outsideOrganization": "Este Trabajo pertenece a una organización de la que no formas parte, por lo que no puede pasar a tu cuenta. Pide a la persona que te invitó que te añada al Trabajo como administrador.",
+            "notFound": "Este enlace de invitación no es válido.",
+            "revoked": "Esta invitación se ha revocado.",
+            "alreadyAccepted": "Esta invitación ya se ha aceptado.",
+            "expired": "Esta invitación ha caducado.",
+            "invalidToken": "El token no tiene un formato válido.",
+            "loadFailed": "No pudimos cargar esta invitación. Vuelve a abrir el enlace más tarde.",
+            "mismatch": "La cuenta con la que iniciaste sesión no coincide con el destinatario de esta invitación.",
+            "stateChanged": "Otra persona acaba de aceptar o revocar esta invitación.",
+            "claimFailed": "No pudimos canjear la invitación. Inténtalo de nuevo."
         }
     }
 }

@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Klaim undangan",
+        "page": {
+            "unavailableTitle": "Undangan tidak tersedia",
+            "ownerClaimTitle": "Klaim kepemilikan {workName}",
+            "inviteTitle": "Anda diundang ke {workName}",
+            "signInAs": "Masuk dengan akun yang tertaut ke <account>@{username}</account> untuk menerima undangan ini.",
+            "roleOnAccept": "Peran setelah diterima: <value>{role}</value>",
+            "upstream": "Repositori sumber: <link>{url}</link>",
+            "expires": "Kedaluwarsa {date}"
+        },
+        "form": {
+            "accepted": "Undangan diterima",
+            "transferPending": "Pengalihan repositori masih tertunda. Terima pengalihan tersebut di penyedia Git Anda untuk menyelesaikan serah terima.",
+            "openTransferPage": "Buka halaman pengalihan →",
+            "transferCompleted": "Pengalihan repositori selesai.",
+            "transferFailed": "Upaya pengalihan repositori gagal. Undangan sudah tercatat: hubungi orang yang mengundang Anda untuk mencoba lagi.",
+            "accessGranted": "Sekarang Anda memiliki akses ke <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, other {Repositori berikut tidak dialihkan dan tetap berada di tempatnya:}}",
+            "noReason": "Tidak ada alasan yang diberikan.",
+            "goToWork": "Buka {workName} →",
+            "accepting": "Menerima…",
+            "acceptAndTransfer": "Terima dan mulai pengalihan",
+            "accept": "Terima undangan",
+            "transferNote": "Menerima undangan akan memulai pengalihan repositori. Setelah itu, Anda mungkin perlu mengonfirmasinya di penyedia Git Anda."
+        },
         "errors": {
-            "outsideOrganization": "Work ini milik organisasi yang Anda bukan anggotanya, sehingga tidak dapat dipindahkan ke akun Anda. Sebagai gantinya, minta orang yang mengundang Anda untuk menambahkan Anda ke Work sebagai manajer."
+            "outsideOrganization": "Work ini milik organisasi yang Anda bukan anggotanya, sehingga tidak dapat dipindahkan ke akun Anda. Sebagai gantinya, minta orang yang mengundang Anda untuk menambahkan Anda ke Work sebagai manajer.",
+            "notFound": "Tautan undangan ini tidak valid.",
+            "revoked": "Undangan ini telah dicabut.",
+            "alreadyAccepted": "Undangan ini sudah diterima.",
+            "expired": "Undangan ini telah kedaluwarsa.",
+            "invalidToken": "Format token tidak valid.",
+            "loadFailed": "Kami tidak dapat memuat undangan ini. Coba buka tautannya lagi nanti.",
+            "mismatch": "Akun yang sedang masuk tidak cocok dengan penerima undangan ini.",
+            "stateChanged": "Orang lain baru saja menerima atau mencabut undangan ini.",
+            "claimFailed": "Kami tidak dapat menyelesaikan klaim. Harap coba lagi."
         }
     }
 }

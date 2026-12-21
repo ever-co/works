@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "认领邀请",
+        "page": {
+            "unavailableTitle": "邀请不可用",
+            "ownerClaimTitle": "认领 {workName} 的所有权",
+            "inviteTitle": "您已受邀加入 {workName}",
+            "signInAs": "请使用与 <account>@{username}</account> 关联的账户登录以接受邀请。",
+            "roleOnAccept": "接受后的角色：<value>{role}</value>",
+            "upstream": "上游仓库：<link>{url}</link>",
+            "expires": "过期时间：{date}"
+        },
+        "form": {
+            "accepted": "已接受邀请",
+            "transferPending": "仓库转移正在等待处理。请在您的 Git 提供商处接受转移以完成交接。",
+            "openTransferPage": "打开转移页面 →",
+            "transferCompleted": "仓库转移已完成。",
+            "transferFailed": "仓库转移尝试失败。邀请已记录，请联系邀请人重试。",
+            "accessGranted": "您现在可以访问 <link>{workName}</link>。",
+            "keptRepositories": "{count, plural, other {以下仓库未转移，仍保留在原处：}}",
+            "noReason": "未提供原因。",
+            "goToWork": "前往 {workName} →",
+            "accepting": "正在接受…",
+            "acceptAndTransfer": "接受并开始转移",
+            "accept": "接受邀请",
+            "transferNote": "接受后将开始仓库转移。之后您可能需要在 Git 提供商处确认。"
+        },
         "errors": {
-            "outsideOrganization": "此 Work 属于您未加入的组织，因此无法转移到您的账户。请改为让邀请您的人将您以管理员身份添加到该 Work。"
+            "outsideOrganization": "此 Work 属于您未加入的组织，因此无法转移到您的账户。请改为让邀请您的人将您以管理员身份添加到该 Work。",
+            "notFound": "此邀请链接无效。",
+            "revoked": "此邀请已被撤销。",
+            "alreadyAccepted": "此邀请已被接受。",
+            "expired": "此邀请已过期。",
+            "invalidToken": "令牌格式错误。",
+            "loadFailed": "无法加载此邀请。请稍后再次打开该链接。",
+            "mismatch": "当前登录的账户与此邀请的接收者不匹配。",
+            "stateChanged": "其他人刚刚接受或撤销了此邀请。",
+            "claimFailed": "无法完成认领。请重试。"
         }
     }
 }

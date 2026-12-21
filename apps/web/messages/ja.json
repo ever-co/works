@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "招待の受け取り",
+        "page": {
+            "unavailableTitle": "招待を利用できません",
+            "ownerClaimTitle": "{workName} の所有権を請求",
+            "inviteTitle": "{workName} に招待されています",
+            "signInAs": "承認するには、<account>@{username}</account> と連携しているアカウントでサインインしてください。",
+            "roleOnAccept": "承認後の役割: <value>{role}</value>",
+            "upstream": "上流リポジトリ: <link>{url}</link>",
+            "expires": "有効期限: {date}"
+        },
+        "form": {
+            "accepted": "招待を承認しました",
+            "transferPending": "リポジトリの移転は保留中です。引き継ぎを完了するには、Git プロバイダーで移転を承認してください。",
+            "openTransferPage": "移転ページを開く →",
+            "transferCompleted": "リポジトリの移転が完了しました。",
+            "transferFailed": "リポジトリの移転に失敗しました。招待は記録されています。再試行するには、招待した人に連絡してください。",
+            "accessGranted": "<link>{workName}</link> にアクセスできるようになりました。",
+            "keptRepositories": "{count, plural, other {次のリポジトリは移転されず、現在の場所に残ります:}}",
+            "noReason": "理由は示されていません。",
+            "goToWork": "{workName} へ移動 →",
+            "accepting": "承認中…",
+            "acceptAndTransfer": "承認して移転を開始",
+            "accept": "招待を承認",
+            "transferNote": "承認するとリポジトリの移転が始まります。その後、Git プロバイダーでの確認が必要になる場合があります。"
+        },
         "errors": {
-            "outsideOrganization": "この Work はあなたが所属していない組織のものなので、あなたのアカウントに移すことはできません。代わりに、招待した人に Work の管理者として追加してもらってください。"
+            "outsideOrganization": "この Work はあなたが所属していない組織のものなので、あなたのアカウントに移すことはできません。代わりに、招待した人に Work の管理者として追加してもらってください。",
+            "notFound": "この招待リンクは無効です。",
+            "revoked": "この招待は取り消されています。",
+            "alreadyAccepted": "この招待はすでに承認されています。",
+            "expired": "この招待は期限切れです。",
+            "invalidToken": "トークンの形式が正しくありません。",
+            "loadFailed": "この招待を読み込めませんでした。後でもう一度リンクを開いてください。",
+            "mismatch": "サインイン中のアカウントが、この招待の受信者と一致しません。",
+            "stateChanged": "ほかの人がたった今この招待を承認したか、取り消しました。",
+            "claimFailed": "請求を完了できませんでした。もう一度お試しください。"
         }
     }
 }

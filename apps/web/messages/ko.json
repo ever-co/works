@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "초대 받기",
+        "page": {
+            "unavailableTitle": "초대를 사용할 수 없음",
+            "ownerClaimTitle": "{workName} 소유권 청구",
+            "inviteTitle": "{workName}에 초대되었습니다",
+            "signInAs": "수락하려면 <account>@{username}</account>에 연결된 계정으로 로그인하세요.",
+            "roleOnAccept": "수락 시 역할: <value>{role}</value>",
+            "upstream": "업스트림 저장소: <link>{url}</link>",
+            "expires": "{date}에 만료"
+        },
+        "form": {
+            "accepted": "초대를 수락했습니다",
+            "transferPending": "저장소 이전이 대기 중입니다. 인계를 마치려면 Git 제공자에서 이전을 수락하세요.",
+            "openTransferPage": "이전 페이지 열기 →",
+            "transferCompleted": "저장소 이전이 완료되었습니다.",
+            "transferFailed": "저장소 이전 시도가 실패했습니다. 초대는 기록되었으니 다시 시도하려면 초대한 사람에게 문의하세요.",
+            "accessGranted": "이제 <link>{workName}</link>에 액세스할 수 있습니다.",
+            "keptRepositories": "{count, plural, other {다음 저장소는 이전되지 않았으며 현재 위치에 그대로 남아 있습니다:}}",
+            "noReason": "사유가 제공되지 않았습니다.",
+            "goToWork": "{workName}(으)로 이동 →",
+            "accepting": "수락하는 중…",
+            "acceptAndTransfer": "수락하고 이전 시작",
+            "accept": "초대 수락",
+            "transferNote": "수락하면 저장소 이전이 시작됩니다. 이후 Git 제공자에서 확인해야 할 수 있습니다."
+        },
         "errors": {
-            "outsideOrganization": "이 Work는 회원님이 속하지 않은 조직의 것이므로 회원님의 계정으로 옮길 수 없습니다. 대신 초대한 사람에게 회원님을 Work의 관리자로 추가해 달라고 요청하세요."
+            "outsideOrganization": "이 Work는 회원님이 속하지 않은 조직의 것이므로 회원님의 계정으로 옮길 수 없습니다. 대신 초대한 사람에게 회원님을 Work의 관리자로 추가해 달라고 요청하세요.",
+            "notFound": "이 초대 링크는 유효하지 않습니다.",
+            "revoked": "이 초대는 취소되었습니다.",
+            "alreadyAccepted": "이 초대는 이미 수락되었습니다.",
+            "expired": "이 초대는 만료되었습니다.",
+            "invalidToken": "토큰 형식이 잘못되었습니다.",
+            "loadFailed": "이 초대를 불러올 수 없습니다. 나중에 링크를 다시 열어 주세요.",
+            "mismatch": "로그인한 계정이 이 초대의 수신자와 일치하지 않습니다.",
+            "stateChanged": "방금 다른 사람이 이 초대를 수락하거나 취소했습니다.",
+            "claimFailed": "청구를 완료할 수 없습니다. 다시 시도해 주세요."
         }
     }
 }

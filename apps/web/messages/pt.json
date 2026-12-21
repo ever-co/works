@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Resgate de convite",
+        "page": {
+            "unavailableTitle": "Convite indisponível",
+            "ownerClaimTitle": "Reivindicar a propriedade de {workName}",
+            "inviteTitle": "Você recebeu um convite para {workName}",
+            "signInAs": "Para aceitar, entre com a conta vinculada a <account>@{username}</account>.",
+            "roleOnAccept": "Função ao aceitar: <value>{role}</value>",
+            "upstream": "Repositório de origem: <link>{url}</link>",
+            "expires": "Expira em {date}"
+        },
+        "form": {
+            "accepted": "Convite aceito",
+            "transferPending": "A transferência do repositório está pendente. Aceite-a no seu provedor Git para concluir a passagem de propriedade.",
+            "openTransferPage": "Abrir página de transferência →",
+            "transferCompleted": "Transferência do repositório concluída.",
+            "transferFailed": "A tentativa de transferência do repositório falhou. O convite foi registrado: entre em contato com quem convidou você para tentar novamente.",
+            "accessGranted": "Agora você tem acesso a <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {Este repositório não foi transferido e permanece onde está:} other {Estes repositórios não foram transferidos e permanecem onde estão:}}",
+            "noReason": "Nenhum motivo foi informado.",
+            "goToWork": "Ir para {workName} →",
+            "accepting": "Aceitando…",
+            "acceptAndTransfer": "Aceitar e iniciar a transferência",
+            "accept": "Aceitar convite",
+            "transferNote": "Ao aceitar, a transferência do repositório será iniciada. Talvez seja necessário confirmá-la depois no seu provedor Git."
+        },
         "errors": {
-            "outsideOrganization": "Este Work pertence a uma organização da qual você não faz parte, por isso não pode ser transferido para a sua conta. Peça à pessoa que convidou você para adicioná-lo ao Work como gerente."
+            "outsideOrganization": "Este Work pertence a uma organização da qual você não faz parte, por isso não pode ser transferido para a sua conta. Peça à pessoa que convidou você para adicioná-lo ao Work como gerente.",
+            "notFound": "Este link de convite é inválido.",
+            "revoked": "Este convite foi revogado.",
+            "alreadyAccepted": "Este convite já foi aceito.",
+            "expired": "Este convite expirou.",
+            "invalidToken": "O token tem um formato inválido.",
+            "loadFailed": "Não foi possível carregar este convite. Tente abrir o link novamente mais tarde.",
+            "mismatch": "A conta conectada não corresponde ao destinatário deste convite.",
+            "stateChanged": "Outra pessoa acabou de aceitar ou revogar este convite.",
+            "claimFailed": "Não foi possível concluir o resgate. Tente novamente."
         }
     }
 }

@@ -12257,8 +12257,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Davet kabulü",
+        "page": {
+            "unavailableTitle": "Davet kullanılamıyor",
+            "ownerClaimTitle": "{workName} sahipliğini talep edin",
+            "inviteTitle": "{workName} için davet edildiniz",
+            "signInAs": "Kabul etmek için <account>@{username}</account> ile bağlantılı hesapla oturum açın.",
+            "roleOnAccept": "Kabul sonrası rol: <value>{role}</value>",
+            "upstream": "Kaynak depo: <link>{url}</link>",
+            "expires": "Son geçerlilik: {date}"
+        },
+        "form": {
+            "accepted": "Davet kabul edildi",
+            "transferPending": "Depo aktarımı beklemede. Devri tamamlamak için aktarımı Git sağlayıcınızda kabul edin.",
+            "openTransferPage": "Aktarım sayfasını aç →",
+            "transferCompleted": "Depo aktarımı tamamlandı.",
+            "transferFailed": "Depo aktarımı denemesi başarısız oldu. Davet kaydedildi: yeniden denemek için sizi davet eden kişiyle iletişime geçin.",
+            "accessGranted": "<link>{workName}</link> artık erişiminize açık.",
+            "keptRepositories": "{count, plural, one {Bu depo aktarılmadı ve olduğu yerde kalıyor:} other {Bu depolar aktarılmadı ve oldukları yerde kalıyor:}}",
+            "noReason": "Bir neden belirtilmedi.",
+            "goToWork": "{workName} sayfasına git →",
+            "accepting": "Kabul ediliyor…",
+            "acceptAndTransfer": "Kabul et ve aktarımı başlat",
+            "accept": "Daveti kabul et",
+            "transferNote": "Kabul ettiğinizde depo aktarımı başlatılır. Ardından Git sağlayıcınızda onay vermeniz gerekebilir."
+        },
         "errors": {
-            "outsideOrganization": "Bu Work üyesi olmadığınız bir kuruluşa ait olduğu için hesabınıza taşınamaz. Bunun yerine sizi davet eden kişiden sizi Work'e yönetici olarak eklemesini isteyin."
+            "outsideOrganization": "Bu Work üyesi olmadığınız bir kuruluşa ait olduğu için hesabınıza taşınamaz. Bunun yerine sizi davet eden kişiden sizi Work'e yönetici olarak eklemesini isteyin.",
+            "notFound": "Bu davet bağlantısı geçersiz.",
+            "revoked": "Bu davet iptal edildi.",
+            "alreadyAccepted": "Bu davet zaten kabul edildi.",
+            "expired": "Bu davetin süresi doldu.",
+            "invalidToken": "Jetonun biçimi hatalı.",
+            "loadFailed": "Bu davet yüklenemedi. Bağlantıyı daha sonra tekrar deneyin.",
+            "mismatch": "Oturum açtığınız hesap bu davetin alıcısıyla eşleşmiyor.",
+            "stateChanged": "Başka biri bu daveti az önce kabul etti veya iptal etti.",
+            "claimFailed": "Talep tamamlanamadı. Lütfen tekrar deneyin."
         }
     }
 }
