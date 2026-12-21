@@ -227,3 +227,68 @@ describe('Whole public quotations', () => {
         expect(result.claims[0].source).toBe('third');
     });
 });
+
+describe('Citation passage selection', () => {
+    const source = (description: string) => ({ slug: 'clock', title: 'Clock', description });
+    const slices = (answer: string, rows: (typeof sources)[number][]) => {
+        const output = JSON.stringify({ answer, sources: rows.map((row) => row.slug) });
+        const { claims } = groundedAnswer('test', 'v1', rows, output);
+        return claims.map(({ source: slug, span }) =>
+            rows.find((row) => row.slug === slug)?.description.slice(span?.start, span?.end),
+        );
+    };
+
+    it.each([
+        ['Does not export CSV. · Does export CSV.', 'Does export CSV.', 'Does export CSV.'],
+        ['CSVを出力できません。CSVを出力できます。', 'CSVを出力できます。', 'CSVを出力できます。'],
+        ['无法导出 CSV。导出 CSV。', '导出 CSV。', '导出 CSV。'],
+        ['Does export CSV. · Does not export CSV.', 'Does export CSV', 'Does export CSV.'],
+        ['Does not export CSV. · Does export CSV.', 'Does export CSV', 'Does export CSV.'],
+        [
+            'Usage 🌐. · Reports do not cover 3.5 hours. Reports cover 3.5 hours.',
+            'Reports cover 3.5 hours.',
+            'Reports cover 3.5 hours.',
+        ],
+    ])('prefers the quoted passage in %s', (description, answer, expected) => {
+        expect(slices(answer, [source(description)])).toEqual([expected]);
+    });
+
+    it('keeps the complete description when several sentences are quoted', () => {
+        const description = 'Runs offline. Tracks time.';
+        const clock = source(description);
+        const pilot = { slug: 'pilot', title: 'Pilot', description: 'Saves hours. Exports CSV.' };
+        expect(slices(description, [clock])).toEqual([description]);
+        const answer = 'Pilot — ' + pilot.description + '\nClock — ' + description;
+        expect(slices(answer, [clock, pilot])).toEqual([description, pilot.description]);
+    });
+
+    it('does not use a different cited listing’s quotation to select a passage', () => {
+        const clock = source('Syncs. Does not export CSV. · Does export CSV.');
+        const pilot = { slug: 'pilot', title: 'Pilot', description: 'Does export CSV.' };
+        const quote = 'Pilot — ' + pilot.description;
+        for (const line of [quote, quote + '\n' + quote]) {
+            expect(slices(line + '\nClock syncs.', [clock, pilot])).toEqual([
+                'Syncs.',
+                pilot.description,
+            ]);
+        }
+    });
+
+    it('prefers an exact passage over a punctuation variant or an earlier tied pair', () => {
+        expect(slices('Exports CSV.', [source('Exports CSV · Exports CSV.')])).toEqual([
+            'Exports CSV.',
+        ]);
+        const sourceText = 'Saves hours. Exports hours. Tracks hours offline.';
+        expect(slices('It tracks hours offline.', [source(sourceText)])).toEqual([
+            'Tracks hours offline.',
+        ]);
+    });
+
+    it('keeps context for an unresolved tie or a translation and narrows a clear paraphrase', () => {
+        const conflict = 'Time export is free. Time export is paid.';
+        expect(slices('Time export options.', [source(conflict)])).toEqual([conflict]);
+        const description = 'Runs offline. Tracks time.';
+        expect(slices('稼働時間を記録できます。', [source(description)])).toEqual([description]);
+        expect(slices('It tracks time.', [source(description)])).toEqual(['Tracks time.']);
+    });
+});
