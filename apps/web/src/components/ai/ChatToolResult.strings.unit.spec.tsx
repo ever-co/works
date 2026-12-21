@@ -2,12 +2,16 @@
 // model stay in English, because the server-side confirmation check reads them.
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { ChatToolResult } from './ChatToolResult';
 
-const { sendMessage } = vi.hoisted(() => ({ sendMessage: vi.fn() }));
+const { sendMessage, connectOAuthProvider, toastError } = vi.hoisted(() => ({
+    sendMessage: vi.fn(),
+    connectOAuthProvider: vi.fn(),
+    toastError: vi.fn(),
+}));
 
 vi.mock('./ChatProvider', () => ({ useChatContext: () => ({ sendMessage }) }));
 vi.mock('./canvas/CanvasProvider', () => ({ useCanvasOptional: () => null }));
@@ -16,7 +20,8 @@ vi.mock('./ChatChangeCard', () => ({
     ChatChangeCard: () => null,
     isAppChangeCardOutput: () => false,
 }));
-vi.mock('@/app/actions/dashboard/oauth', () => ({ connectOAuthProvider: vi.fn() }));
+vi.mock('@/app/actions/dashboard/oauth', () => ({ connectOAuthProvider }));
+vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
 vi.mock('nextjs-toploader/app', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: ReactNode; href: string }) => (
@@ -29,6 +34,8 @@ vi.mock('@/i18n/navigation', () => ({
 afterEach(() => {
     cleanup();
     sendMessage.mockReset();
+    connectOAuthProvider.mockReset();
+    toastError.mockReset();
 });
 
 type ResultProps = Parameters<typeof ChatToolResult>[0];
@@ -137,5 +144,92 @@ describe('ChatToolResult confirmation card', () => {
         expect(sendMessage).toHaveBeenCalledWith(
             'No, cancel updateAgent for Demo — do not proceed.',
         );
+    });
+});
+
+function searchResults(count: number) {
+    return Array.from({ length: count }, (_, index) => ({
+        title: `Result ${index + 1}`,
+        url: `https://example.com/${index + 1}`,
+    }));
+}
+
+describe('ChatToolResult result cards', () => {
+    it('says in German that search is unavailable', () => {
+        renderIn('de', {
+            toolName: 'webSearch',
+            state: 'output-available',
+            output: {
+                success: false,
+                message: 'No provider',
+                setupUrl: 'https://example.com/setup',
+            },
+        });
+
+        expect(screen.getByText('Suche nicht verfügbar')).toBeInTheDocument();
+        expect(
+            screen.getByRole('link', { name: 'Suchanbieter konfigurieren' }),
+        ).toBeInTheDocument();
+    });
+
+    it('says in German that search found nothing', () => {
+        renderIn('de', {
+            toolName: 'webSearch',
+            state: 'output-available',
+            output: { success: true, results: [] },
+        });
+
+        expect(screen.getByText('Keine Ergebnisse gefunden')).toBeInTheDocument();
+    });
+
+    it('counts the hidden search results in German', () => {
+        renderIn('de', {
+            toolName: 'webSearch',
+            state: 'output-available',
+            output: { success: true, results: searchResults(8) },
+        });
+
+        expect(screen.getByText('+3 weitere Ergebnisse')).toBeInTheDocument();
+    });
+
+    it('counts one hidden search result in the English singular', () => {
+        renderIn('en', {
+            toolName: 'webSearch',
+            state: 'output-available',
+            output: { success: true, results: searchResults(6) },
+        });
+
+        expect(screen.getByText('+1 more result')).toBeInTheDocument();
+    });
+
+    it('labels a canvas artifact and the stats row in German', () => {
+        renderIn('de', {
+            toolName: 'renderChart',
+            state: 'output-available',
+            output: { __canvas: true, artifact: { id: 'a1', title: 'Weekly visits' } },
+        });
+        expect(screen.getByText('· im Canvas')).toBeInTheDocument();
+
+        cleanup();
+        renderIn('de', {
+            toolName: 'getWorkStats',
+            state: 'output-available',
+            output: { totalWorks: 2, totalItems: 40, activeWebsites: 1 },
+        });
+        expect(screen.getByText('Werke')).toBeInTheDocument();
+        expect(screen.getByText('Elemente')).toBeInTheDocument();
+    });
+
+    it('says in German that connecting the git provider failed', async () => {
+        connectOAuthProvider.mockResolvedValue({ success: false });
+        renderIn('de', {
+            toolName: 'checkGitConnection',
+            state: 'output-available',
+            output: { connected: false, availableProviders: [{ id: 'github', name: 'GitHub' }] },
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: 'GitHub' }));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('Verbindung fehlgeschlagen'));
     });
 });

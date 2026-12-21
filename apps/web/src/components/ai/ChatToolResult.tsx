@@ -603,6 +603,7 @@ function SecretOnceBox({ label, entries }: { label: string; entries: SecretOnceE
 
 /** Compact chip shown in chat when the agent rendered something to the canvas. */
 function CanvasChip({ artifact }: { artifact: CanvasArtifact }) {
+    const t = useTranslations('dashboard.aiChat');
     const canvas = useCanvasOptional();
     return (
         <button
@@ -617,7 +618,7 @@ function CanvasChip({ artifact }: { artifact: CanvasArtifact }) {
         >
             <BarChart3 className="w-3 h-3 text-primary dark:text-primary-400 shrink-0" />
             <span className="truncate">{artifact.title}</span>
-            <span className="text-text-muted dark:text-text-muted-dark">· in canvas</span>
+            <span className="text-text-muted dark:text-text-muted-dark">· {t('inCanvas')}</span>
         </button>
     );
 }
@@ -691,15 +692,16 @@ function WorkDetail({ output }: { output: unknown }) {
 }
 
 function Stats({ output }: { output: unknown }) {
+    const t = useTranslations('dashboard.aiChat.stats');
     const data = output as StatsOutput;
     if (!data) return null;
 
     return (
         <div className="flex gap-2 mt-1">
             {[
-                { label: 'Works', value: data.totalWorks ?? 0 },
-                { label: 'Items', value: data.totalItems ?? 0 },
-                { label: 'Websites', value: data.activeWebsites ?? 0 },
+                { label: t('works'), value: data.totalWorks ?? 0 },
+                { label: t('items'), value: data.totalItems ?? 0 },
+                { label: t('websites'), value: data.activeWebsites ?? 0 },
             ].map((s) => (
                 <div
                     key={s.label}
@@ -745,7 +747,7 @@ function GitConnection({ output }: { output: unknown }) {
             if (result.success && result.url) {
                 window.location.href = result.url;
             } else {
-                toast.error(result.error || 'Failed to connect');
+                toast.error(result.error || t('connectFailed'));
                 setPendingId(null);
             }
         });
@@ -841,6 +843,7 @@ function DeployConnection({ output }: { output: unknown }) {
 }
 
 function WebSearchResult({ output }: { output: unknown }) {
+    const t = useTranslations('dashboard.aiChat.searchResults');
     const data = output as WebSearchOutput;
     if (!data) return null;
 
@@ -853,7 +856,7 @@ function WebSearchResult({ output }: { output: unknown }) {
                 <div className="flex items-center gap-2 mb-2">
                     <AlertCircle className="w-4 h-4 text-warning" />
                     <span className="text-xs font-medium text-text dark:text-text-dark">
-                        Search unavailable
+                        {t('unavailable')}
                     </span>
                 </div>
                 <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-2">
@@ -868,7 +871,7 @@ function WebSearchResult({ output }: { output: unknown }) {
                         )}
                     >
                         <ExternalLink className="w-3 h-3" />
-                        Configure search provider
+                        {t('configure')}
                     </Link>
                 )}
             </div>
@@ -879,7 +882,7 @@ function WebSearchResult({ output }: { output: unknown }) {
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-text-muted dark:text-text-muted-dark">
                 <Check className="w-2.5 h-2.5" />
-                No results found
+                {t('noResults')}
             </span>
         );
     }
@@ -896,7 +899,7 @@ function WebSearchResult({ output }: { output: unknown }) {
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-text-muted dark:text-text-muted-dark">
                 <Check className="w-2.5 h-2.5" />
-                No results found
+                {t('noResults')}
             </span>
         );
     }
@@ -922,7 +925,7 @@ function WebSearchResult({ output }: { output: unknown }) {
             ))}
             {data.results.length > 5 && (
                 <span className="block px-2.5 text-[10px] text-text-muted dark:text-text-muted-dark">
-                    +{data.results.length - 5} more results
+                    {t('moreResults', { count: data.results.length - 5 })}
                 </span>
             )}
         </div>
