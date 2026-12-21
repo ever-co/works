@@ -213,7 +213,7 @@ The `syncResolvedPipeline` method auto-selects the backend-resolved pipeline ID 
 
 ## useSidebarPersistence
 
-Persists sidebar width and collapsed state using `useLocalStorage`.
+Persists sidebar width and collapsed state using `useLocalStorage`. No component calls it at present: the dashboard keeps the collapsed state in the `sidebar-collapsed` cookie.
 
 ```typescript
 function useSidebarPersistence(): {
