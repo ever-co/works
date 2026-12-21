@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { localeMessages, localeNames } from '@/lib/__tests__/locale-messages';
 
 const mocks = vi.hoisted(() => ({ inviteMember: vi.fn(), createInvitation: vi.fn() }));
 
@@ -78,6 +78,19 @@ describe('InviteMemberDialog', () => {
             'leave blank to deliver manually',
         );
     });
+
+    // At 375 px the email field shows about 40 characters; a longer hint is cut off mid-word.
+    it.each(localeNames())(
+        'keeps the owner-claim email hint short enough for a phone in %s',
+        (locale) => {
+            const hint =
+                localeMessages(locale).dashboard.workDetail.members.invite.ownerClaim
+                    .emailPlaceholder;
+            const characters = Array.from(hint).length;
+
+            expect(characters).toBeLessThanOrEqual(35);
+        },
+    );
 
     it('explains the owner claim, and asks for the username, in the language of the page', () => {
         renderDialog('fr');

@@ -5034,7 +5034,7 @@
                         "usernameLabel": "Nome utente presso il fornitore (ad es. login GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Indirizzo email (facoltativo)",
-                        "emailPlaceholder": "lascia vuoto per consegnarlo manualmente"
+                        "emailPlaceholder": "lascia vuoto per consegna manuale"
                     },
                     "errors": {
                         "emailRequired": "L'indirizzo email è obbligatorio.",

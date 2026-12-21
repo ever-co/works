@@ -5034,7 +5034,7 @@
                         "usernameLabel": "Имя пользователя у провайдера (например, логин GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Адрес электронной почты (необязательно)",
-                        "emailPlaceholder": "оставьте пустым, чтобы передать вручную"
+                        "emailPlaceholder": "не заполняйте для ручной передачи"
                     },
                     "errors": {
                         "emailRequired": "Адрес электронной почты обязателен.",

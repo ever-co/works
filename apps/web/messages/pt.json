@@ -5034,7 +5034,7 @@
                         "usernameLabel": "Nome de usuário no provedor (ex.: login do GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Endereço de e-mail (opcional)",
-                        "emailPlaceholder": "deixe em branco para entregar manualmente"
+                        "emailPlaceholder": "deixe vazio para entrega manual"
                     },
                     "errors": {
                         "emailRequired": "Endereço de e-mail é obrigatório.",

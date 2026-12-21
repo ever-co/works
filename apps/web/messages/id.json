@@ -5034,7 +5034,7 @@
                         "usernameLabel": "Nama pengguna penyedia (mis. login GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Alamat email (opsional)",
-                        "emailPlaceholder": "kosongkan untuk mengirim secara manual"
+                        "emailPlaceholder": "kosongkan untuk kirim manual"
                     },
                     "errors": {
                         "emailRequired": "Alamat email wajib diisi.",

@@ -5034,7 +5034,7 @@
                         "usernameLabel": "प्रदाता उपयोगकर्ता नाम (जैसे GitHub लॉगिन)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "ईमेल पता (वैकल्पिक)",
-                        "emailPlaceholder": "मैन्युअल रूप से देने के लिए खाली छोड़ें"
+                        "emailPlaceholder": "स्वयं भेजने के लिए खाली छोड़ें"
                     },
                     "errors": {
                         "emailRequired": "ईमेल पता आवश्यक है।",

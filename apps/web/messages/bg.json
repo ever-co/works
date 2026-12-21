@@ -5108,7 +5108,7 @@
                         "usernameLabel": "Потребителско име при доставчика (напр. име в GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Имейл адрес (по избор)",
-                        "emailPlaceholder": "оставете празно, за да го предадете ръчно"
+                        "emailPlaceholder": "оставете празно за ръчно предаване"
                     },
                     "errors": {
                         "emailRequired": "Имейл адресът е задължителен.",

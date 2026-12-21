@@ -5108,7 +5108,7 @@
                         "usernameLabel": "Benutzername beim Anbieter (z. B. GitHub-Login)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "E-Mail-Adresse (optional)",
-                        "emailPlaceholder": "leer lassen, um den Link selbst zu übergeben"
+                        "emailPlaceholder": "leer lassen für manuelle Übergabe"
                     },
                     "errors": {
                         "emailRequired": "E-Mail-Adresse ist erforderlich.",
