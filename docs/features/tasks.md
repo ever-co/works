@@ -28,14 +28,17 @@ A Task is not exclusive to any one of those. The same Task can belong to a Work 
 
 Go to `/tasks` → **New Task**, or straight to `/tasks/new`. (**Browse templates**, beside it in the page header, opens the template catalog described below.)
 
-| Field                 | Required | What it does                                                                                                                                 |
-| --------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Title**             | Yes      | Up to **200 characters** — the input stops accepting more, and the API rejects anything longer. **Create** stays disabled while it is blank. |
-| **Description**       | No       | Free text. Rejected with a 400 if it contains a secret-like value (API keys and similar) — credentials belong in plugin settings.            |
-| **Work**              | No       | Files the Task under a Work. Attachments only work on a Work-scoped Task, so pick one here if you plan to attach anything.                   |
-| **Priority**          | No       | `p0`–`p4`. Defaults to **P3**.                                                                                                               |
-| **Labels**            | No       | Comma-separated. Blank entries are dropped and each label is trimmed. See the auto-derive rule below.                                        |
-| **Acceptance checks** | No       | Collapsed section. Plus a **Max gate attempts** picker (_Inherit from Work_, or 1–5). Left empty, the Task inherits the Work's defaults.     |
+| Field                        | Required | What it does                                                                                                                                 |
+| ---------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Title**                    | Yes      | Up to **200 characters** — the input stops accepting more, and the API rejects anything longer. **Create** stays disabled while it is blank. |
+| **Description**              | No       | Free text. Rejected with a 400 if it contains a secret-like value (API keys and similar) — credentials belong in plugin settings.            |
+| **Work**                     | No       | Files the Task under a Work. Attachments only work on a Work-scoped Task, so pick one here if you plan to attach anything.                   |
+| **Priority**                 | No       | `p0`–`p4`. Defaults to **P3**.                                                                                                               |
+| **Labels**                   | No       | Comma-separated. Blank entries are dropped and each label is trimmed. See the auto-derive rule below.                                        |
+| **Acceptance checks**        | No       | Collapsed section. Plus a **Max gate attempts** picker (_Inherit from Work_, or 1–5). Left empty, the Task inherits the Work's defaults.     |
+| **Due date**, **Start date** | No       | Under **Organize**. The start date cannot be after the due date.                                                                             |
+| **Estimate (minutes)**       | No       | Under **Organize**. A whole number of minutes from 0 to 525600.                                                                              |
+| **Also work in**             | No       | Extra repositories checked out next to the Work's repository when the Task runs on one of your machines.                                     |
 
 A new Task is created in **Backlog** — the form has no status picker. It is given a per-account slug (`T-1`, `T-2`, …) that shows on every card, row and board tile. Slugs are numbered per account, so two accounts can each hold a `T-1`.
 
@@ -45,8 +48,8 @@ The Labels field mirrors the **slugified title** as you type: lowercase, every r
 
 The derived label is also **truncated to 80 characters**, cut on a hyphen boundary where one lands past the halfway mark and with any trailing hyphen stripped. So a long title no longer produces an uncreatable Task — it produces a shortened label.
 
-:::caution A label you type yourself is still capped at 80
-The 80-character cap is enforced by the API on every label, not just the derived one. Auto-derivation stays inside it; a longer label you type (or paste from a template) is rejected and the Task is not created.
+:::caution A label you type yourself is also capped at 80
+The 80-character cap is enforced by the API on every label, not just the derived one. Auto-derivation stays inside it. On the **New Task** form, a longer label you type is shortened to its first 80 characters when you create the Task, and the field says so. A longer label sent to the API is rejected and the Task is not created.
 :::
 
 :::warning The Task chip on `/new` does not pre-fill this form
@@ -126,7 +129,7 @@ Task mounts at most eight of them.
 
 Five levels, `p0` (most urgent) through `p4`, defaulting to `p3`.
 
-**Priority is a filter and a label — nothing more.** No list, board or queue is ordered by it: every Task list is sorted by **most recently updated, descending**, unconditionally, and the board columns keep that same order. Priority does not change execution order and gates nothing.
+**Priority is a filter, a label and the board's default order.** Cards and Table list Tasks by **most recently updated, descending**. On the `/tasks` board each column is sorted by **Priority** by default, and the board's sort control switches it to **Recently updated**. Priority does not change execution order and gates nothing.
 
 The five levels also do not read the same everywhere. What each surface renders:
 
@@ -146,7 +149,7 @@ There are three ways a Task ends up under a scope:
 
 - **At create time** — the **Work** picker on `/tasks/new`. Mission and Idea have no picker on the form; they are set only by the `?missionId=` / `?ideaId=` the Tasks tab on a Mission or Idea adds for you.
 - **From the scope's Tasks tab** — **New Task** carries the scope through, and **Add existing** opens a picker of your other Tasks. The picker reads up to 200 of your most recently updated Tasks, drops cancelled ones and any already on this scope, and has its own search box.
-- **On the Task detail page** — the **Work** row in the right rail is an editable picker. Changing it re-files the Task immediately.
+- **On the Task detail page**: the **Work**, **Mission** and **Idea** rows in the right rail are editable pickers. Changing one re-files the Task immediately.
 
 Each per-row overflow menu on a scoped Tasks tab also offers a detach, behind a confirmation dialog. It clears just that one owner and leaves the others alone; the Task itself survives and returns to the global list.
 
@@ -154,8 +157,8 @@ Each per-row overflow menu on a scoped Tasks tab also offers a detach, behind a 
 Changing the owners of a Task that has sub-tasks is refused: _"Task … has N sub-task(s); re-file or detach them before changing its owners so parent and child scopes cannot diverge."_ Move or detach the children first.
 :::
 
-:::note Mission and Idea associations are read-only after creation
-The detail page shows the Mission or Idea a Task belongs to, but only Work is editable there. To change a Mission or Idea association from the UI, use **Add existing** on that Mission's or Idea's Tasks tab.
+:::note Mission and Idea can be changed after creation
+The detail page's right rail has editable **Mission** and **Idea** pickers next to **Work**. **Add existing** on a Mission's or Idea's Tasks tab also links a Task to it.
 :::
 
 ## Sub-tasks
@@ -188,7 +191,7 @@ The filter bar at the top is a real form — set what you want and press **Apply
 | **Priority** | One priority, or Any priority.                                                                 |
 | **Label**    | Matches a whole label, case-insensitively — `bug` finds a Task labelled `Bug`, but not `bugs`. |
 
-Below the bar, a segmented control switches between three views of whatever the page loaded. The choice is **not remembered** — every reload starts on Cards.
+Below the bar, a segmented control switches between three views. Your browser remembers the choice, and the URL carries it as `?view=`, so a shared link opens the same view. A browser that never chose one starts on Cards.
 
 | View       | What it shows                                                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------- |
@@ -198,13 +201,13 @@ Below the bar, a segmented control switches between three views of whatever the 
 
 Cards and Table additionally get a row of **status pills** for quick client-side narrowing, and the count badge reads `shown / total`. Those pills disappear once you have picked a Status in the filter bar (the server already filtered) and are hidden in Kanban, where the columns are the status filter; in both of those cases the badge falls back to a plain count.
 
-:::caution The board only holds the page you loaded
-Kanban lays out the current page — at most 50 Tasks — not your whole backlog, and each column renders 15 cards before a **Show N more** button. Column counts are counts of what was loaded, not totals. Use the filter bar to bring the slice you care about onto the page.
+:::caution Done and Cancelled start with the last 7 days
+On `/tasks`, Kanban reads each column on its own: a column shows its first 50 cards, **Show N more** loads the next ones, and its count is the column's total under your filters. **Done** and **Cancelled** show the last 7 days by default; the board's completed-window control switches to 30 or 90 days or all time. On a scoped list, such as a Mission's Tasks tab, a column renders 15 cards before **Show N more**.
 :::
 
 ### Working on the board
 
-Columns read **Backlog · Todo · In Progress · In Review · Blocked · Done · Cancelled**.
+Columns read **Backlog · To do · In progress · In review · Blocked · Done · Cancelled**.
 
 - **Drag a card** to another column to transition it. Columns that the state machine does not allow simply refuse the drop.
 - **Move →** on a card lists the same legal destinations as a menu.
@@ -240,7 +243,7 @@ Seven statuses, with a strict lattice. Anything not in this table is refused.
 | **In review**   | In progress, Blocked, Done, Cancelled |
 | **Blocked**     | To do, In progress, Cancelled         |
 | **Done**        | In progress (re-open)                 |
-| **Cancelled**   | — terminal, nothing leaves it         |
+| **Cancelled**   | Backlog, To do (re-open)              |
 
 On the Task detail page every status is rendered as a button: the current one is highlighted, the legal destinations are clickable, and the rest are visibly disabled. That row is the honest picture of what you can do next.
 
@@ -264,7 +267,7 @@ The automatic restore is a normal transition, so it has to be legal from **Block
 
 ### Who can move a Task
 
-Every Task endpoint matches on the Task's own **`userId`** — single reads go through an id-and-user lookup, and `task.userId = :userId` is the first predicate of the list query. Another account's Task is not visible, listable or transitionable; it reads as _not found_ rather than _forbidden_.
+A Task belongs to its owner (its **`userId`**), who can read, edit and move it. In an Organization, people the Task's visibility admits can also read it: its participants, the members of its Team or Work, or the whole Organization for an organization-wide Task. The list's **Shared with me** and **Organization** tabs show those Tasks. The Task's user assignees, approvers and reviewers may also move it; other readers get _"Only the owner and the assignees, approvers and reviewers of a Task can move it."_ A Task you cannot read reads as _not found_ rather than _forbidden_.
 
 That column is who the Task **belongs to**, which is a different field from who raised it. A Task an Agent creates through its own tool is recorded as agent-created but still belongs to that Agent's owner, and is reachable only by them.
 
@@ -398,8 +401,8 @@ A Task can declare its own acceptance checks — commands that must exit `0` bef
 
 Leave the section empty and the Task inherits the Work's `checkDefaults` untouched. **Max gate attempts** (_Inherit from Work_, or 1–5) caps how many times a red gate sends the Agent back to fix it **within a single run**. When the cap is reached that run stops retrying and finalizes with its gate still red; the Task's own status is not changed by the budget.
 
-:::caution The check editor does not enforce the 20-check cap
-The API rejects more than **20** acceptance checks on a Task, on both create and update. The editor has no such stop — it will keep adding rows, and the save fails when you submit. Keep the list under 20.
+:::caution A Task holds at most 20 checks
+The API rejects more than **20** acceptance checks on a Task, on both create and update. The editor keeps adding rows past 20, then save stops with _"A Task can have at most 20 checks; this one has N. Remove some, then save."_ Keep the list at 20 or fewer.
 :::
 
 The full model — how a Task's checks merge over the Work's defaults, what `off` / `warn` / `required` mean, and how to read a gate result — is in [Quality Gates](./quality-gates.md).
@@ -418,7 +421,7 @@ The same report is available at `GET /api/tasks/:id/decision-conflicts`, which a
 
 ## Editing a Task afterwards
 
-The detail page can edit the **description** (inline, with Save/Cancel), the **Work**, the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
+The detail page can edit the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
 
 :::caution The detail page shows title, priority and labels read-only
 No form on the Task detail page changes a Task's title, its priority or its labels once it exists. The API supports changing all three via `PATCH /api/tasks/:id`.
@@ -468,7 +471,7 @@ API: `POST /api/tasks/:id/schedule` with `{ "runAt": "<ISO datetime>" }`, and `D
 It is the **Recurring** mode of the Schedule panel above — on a Task that does not repeat yet, click **Recurring** in the right rail to reveal it.
 :::
 
-The **Recurring schedule** panel in the detail page's right rail turns a Task into a template. **Promote to recurring** opens the picker: a frequency of Daily, Weekly, Monthly or a custom RRULE, an optional end date, and an optional maximum number of occurrences (1–9999). It shows the rule it will send as a preview, and refuses to save an invalid one — or one that yields no future occurrence.
+The **Recurring schedule** panel in the detail page's right rail turns a Task into a template. **Promote to recurring** opens the picker: a frequency of Daily, Weekly, Monthly, a custom RRULE or a **Cron expression** (five fields, in UTC), an optional end date, and an optional maximum number of occurrences (1–9999). It shows the rule it will send as a preview, and refuses to save an invalid one — or one that yields no future occurrence.
 
 The platform then spawns instances on that schedule, each pointing back at the template. **Demote to one-off** turns the template back into a plain Task, behind a browser confirmation; existing instances stay, and no new ones spawn.
 
