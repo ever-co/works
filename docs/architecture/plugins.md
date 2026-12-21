@@ -148,8 +148,10 @@ with secrets decrypted in memory.
 
 ### 5. The plugin-categories registry
 
-Plugins are bucketed by their `category` field. Active categories on
-`develop` (see `PLUGIN_CATEGORIES` in `@ever-works/plugin`):
+Plugins are bucketed by their `category` field (`PLUGIN_CATEGORIES` in
+`@ever-works/plugin`). The table shows the core categories the generation
+pipeline relies on; all 23 categories in use today are listed in
+[Plugins](../features/plugins.md#categories).
 
 | Category            | What it does                                                              | Default plugin            |
 | ------------------- | ------------------------------------------------------------------------- | ------------------------- |
