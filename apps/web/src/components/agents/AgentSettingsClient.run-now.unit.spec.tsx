@@ -79,11 +79,12 @@ function agent(status: Agent['status']): Agent {
     } as unknown as Agent;
 }
 
-function actionsRow(): HTMLElement {
+/** Queries scoped to the row that holds Run now: the Identity header's actions. */
+function actionsRow() {
     const run = screen.getByTestId('agent-run-now');
     const row = run.closest('div');
     if (!row) throw new Error('Run now is not inside the actions row');
-    return row as HTMLElement;
+    return within(row);
 }
 
 describe('AgentSettingsClient — Run now', () => {
@@ -91,7 +92,7 @@ describe('AgentSettingsClient — Run now', () => {
         render(<AgentSettingsClient agent={agent('active')} />);
 
         expect(screen.getByTestId('agent-run-now')).toBeEnabled();
-        const row = within(actionsRow());
+        const row = actionsRow();
         expect(row.getByText('pause')).toBeInTheDocument();
         expect(row.getByTestId('agent-settings-archive')).toBeInTheDocument();
     });
@@ -100,7 +101,7 @@ describe('AgentSettingsClient — Run now', () => {
         render(<AgentSettingsClient agent={agent('error')} />);
 
         expect(screen.getByTestId('agent-run-now')).toBeEnabled();
-        expect(within(actionsRow()).getByText('resume')).toBeInTheDocument();
+        expect(actionsRow().getByText('resume')).toBeInTheDocument();
     });
 
     it.each([
@@ -113,7 +114,7 @@ describe('AgentSettingsClient — Run now', () => {
 
             expect(screen.getByTestId('agent-run-now')).toBeDisabled();
             expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent(reason);
-            expect(within(actionsRow()).getByText(fix)).toBeInTheDocument();
+            expect(actionsRow().getByText(fix)).toBeInTheDocument();
         },
     );
 
@@ -129,6 +130,6 @@ describe('AgentSettingsClient — Run now', () => {
 
         expect(screen.getByTestId('agent-run-now')).toBeDisabled();
         expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonArchived');
-        expect(within(actionsRow()).getByTestId('agent-settings-restore')).toBeInTheDocument();
+        expect(actionsRow().getByTestId('agent-settings-restore')).toBeInTheDocument();
     });
 });

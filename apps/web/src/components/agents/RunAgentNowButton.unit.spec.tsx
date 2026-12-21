@@ -83,21 +83,28 @@ describe('RunAgentNowButton', () => {
         expect(runEndMock).toHaveBeenLastCalledWith('agent-1', 'run-1', expect.any(Function));
 
         const onEnded = runEndMock.mock.lastCall?.[2] as () => void;
-        act(() => onEnded());
+        act(() => {
+            onEnded();
+        });
 
         expect(runButton()).toBeEnabled();
         expect(screen.queryByTestId('agent-run-now-reason')).toBeNull();
     });
 
     it('is busy while the request is in flight', async () => {
-        let resolve: (value: unknown) => void = () => undefined;
-        runNowMock.mockReturnValueOnce(new Promise((done) => (resolve = done)));
+        let answerSkipped = () => undefined as void;
+        runNowMock.mockReturnValueOnce(
+            new Promise((done) => {
+                answerSkipped = () =>
+                    done({ ok: true, outcome: 'skipped', reason: 'already-claimed' });
+            }),
+        );
         render(<RunAgentNowButton agentId="agent-1" status="active" />);
 
         fireEvent.click(runButton());
 
         await waitFor(() => expect(runButton()).toBeDisabled());
-        resolve({ ok: true, outcome: 'skipped', reason: 'already-claimed' });
+        answerSkipped();
         await waitFor(() => expect(toastInfo).toHaveBeenCalledWith('runAlreadyStarting'));
         expect(runButton()).toBeEnabled();
     });
