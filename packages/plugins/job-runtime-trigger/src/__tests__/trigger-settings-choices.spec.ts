@@ -12,8 +12,9 @@ describe('Trigger.dev tenant mode choices', () => {
 	const pkg = JSON.parse(readFileSync(join(__dirname, '..', '..', 'package.json'), 'utf8')) as {
 		everworks: { plugin: { settingsSchema: JsonSchema } };
 	};
-	const manifestProps = pkg.everworks.plugin.settingsSchema.properties ?? {};
-	const pluginProps = new TriggerJobRuntimePlugin().settingsSchema.properties ?? {};
+	const manifestSchema = pkg.everworks.plugin.settingsSchema;
+	const pluginSchema = new TriggerJobRuntimePlugin().settingsSchema;
+	const pluginProps = pluginSchema.properties ?? {};
 
 	it('labels each tenant mode as the job runtime settings page names it', () => {
 		expect(pluginProps.mode.enum).toEqual(['inherit', 'byo', 'override']);
@@ -24,9 +25,8 @@ describe('Trigger.dev tenant mode choices', () => {
 		]);
 	});
 
-	it('keeps the package.json copy of the mode and credential fields equal to the plugin schema', () => {
-		for (const field of ['mode', 'accessToken', 'secretKey', 'projectRef']) {
-			expect(manifestProps[field]).toEqual(pluginProps[field]);
-		}
+	it('keeps the package.json copy of the settings schema equal to the plugin schema', () => {
+		expect(manifestSchema.properties).toEqual(pluginSchema.properties);
+		expect(manifestSchema.allOf).toEqual(pluginSchema.allOf);
 	});
 });
