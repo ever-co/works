@@ -96,6 +96,12 @@ describe('IdeasPageClient (Phase 5 PR N)', () => {
         expect(screen.getByText('filters.failed')).toBeTruthy();
     });
 
+    it('names the Actionable status through its message, like the other statuses', () => {
+        render(<IdeasPageClient initialIdeas={[]} filters={{ status: 'actionable' }} />);
+        expect(screen.getByText('filters.actionable')).toBeTruthy();
+        expect(screen.queryByText('Actionable')).toBeNull();
+    });
+
     it('quick-add submit disabled until description >= 10 chars', () => {
         const { container } = render(<IdeasPageClient initialIdeas={[]} />);
         const textarea = container.querySelector(

@@ -296,7 +296,7 @@ export function IdeasPageClient({
                     <Select value={statusFilter} onValueChange={setStatusFilter} size="xs">
                         {STATUS_FILTER_ORDER.map((status) => (
                             <option key={status} value={status}>
-                                {status === 'actionable' ? 'Actionable' : t(`filters.${status}`)}
+                                {t(`filters.${status}`)}
                             </option>
                         ))}
                     </Select>
