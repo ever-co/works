@@ -57,7 +57,7 @@ export function ExecutionPolicyPanel({ bridge }: { bridge: DesktopNodeBridge }) 
 					</label>
 				))}
 			{outcome?.notices.map((notice) => (
-				<p className="muted" key={notice}>
+				<p className="warn-note" key={notice}>
 					{notice}
 				</p>
 			))}
