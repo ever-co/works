@@ -177,3 +177,47 @@ describe('Optional similarity availability', () => {
         expect(scorer).toHaveBeenCalledTimes(2);
     });
 });
+
+describe('Whole public quotations', () => {
+    const quote = (row: (typeof sources)[number]) => row.title + ' — ' + row.description;
+    const respond = (answer: string, ids: string[], rows = sources) =>
+        groundedAnswer('test', 'v1', rows, JSON.stringify({ answer, sources: ids }));
+
+    it('refuses another retrieved listing quoted under the wrong slug', () => {
+        expect(() => respond(quote(sources[1]), ['first'])).toThrow();
+    });
+
+    it.each(['\r\n', '\n', '\u2028', '\u2029'])(
+        'refuses a second uncited whole line after %j',
+        (separator) => {
+            const answer = quote(sources[0]) + separator + '\t' + quote(sources[1]) + ' ';
+            expect(() => respond(answer, ['first'])).toThrow();
+            expect(respond(answer, ['first', 'second']).claims.map((row) => row.source)).toEqual([
+                'first',
+                'second',
+            ]);
+        },
+    );
+
+    it('accepts a quotation supported by the selected description or an identical public copy', () => {
+        const answer = quote(sources[1]);
+        const copy = { ...sources[1], slug: 'copy' };
+        const excerpt = { ...sources[0], description: 'Included tools:\n' + answer };
+        for (const row of [copy, excerpt]) {
+            expect(respond(answer, [row.slug], [row, sources[1]]).claims).toMatchObject([
+                { source: row.slug },
+            ]);
+        }
+    });
+
+    it.each([
+        'It works in a browser.',
+        'Funciona en un navegador.',
+        'ブラウザで動作します。',
+        'פועל בדפדפן.',
+    ])('retains a supported paraphrase in the requested language (%s)', (answer) => {
+        const result = respond(answer, ['third']);
+        expect(result.answer).toBe(answer);
+        expect(result.claims[0].source).toBe('third');
+    });
+});

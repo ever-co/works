@@ -230,6 +230,27 @@ export function abstention(release: string): WorkSiAnswer {
     };
 }
 
+const publicQuote = (row: WorkSiSource) => row.title + ' — ' + row.description;
+
+// A complete public quotation of a retrieved listing needs a supporting citation.
+// Preserve paraphrases and translated answers. A quoted line may itself appear
+// verbatim inside a different approved description.
+function citedQuotes(answer: string, selected: WorkSiSource[], evidence: WorkSiSource[]) {
+    const block = (text: string) =>
+        '\n' +
+        text
+            .split(/\r\n?|[\n\u2028\u2029]/)
+            .map((line) => line.trim())
+            .join('\n') +
+        '\n';
+    const body = block(answer);
+    const approved = selected.flatMap((row) => [block(publicQuote(row)), block(row.description)]);
+    return evidence.every((row) => {
+        const quote = block(publicQuote(row));
+        return !body.includes(quote) || approved.some((text) => text.includes(quote));
+    });
+}
+
 export function groundedAnswer(
     key: string,
     release: string,
@@ -248,6 +269,7 @@ export function groundedAnswer(
     if (selected.length !== parsed.sources.length) throw invalid();
     if (!supportedDetails(parsed.answer, selected)) throw invalid();
     if (!selected.length) return abstention(release);
+    if (!citedQuotes(parsed.answer, selected, evidence)) throw invalid();
     const cards = selected.map(({ title, description, slug }) => ({
         title,
         description,
@@ -301,11 +323,7 @@ export function consultationAnswer(
     if (!response.evidence.length) return abstention(releaseId);
     const citations = response.evidence.map((row) => {
         const item = approved.find((candidate) => candidate.slug === row?.id);
-        if (
-            !item ||
-            row.url !== origin + '/item/' + item.slug ||
-            row.text !== item.title + ' — ' + item.description
-        )
+        if (!item || row.url !== origin + '/item/' + item.slug || row.text !== publicQuote(item))
             throw missing();
         return {
             source: item.slug,

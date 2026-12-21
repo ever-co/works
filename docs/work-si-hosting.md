@@ -186,6 +186,8 @@ If the optional local similarity calculation fails, only approved keyword matche
 
 Changing modes invalidates the previous approval. Review the projection and publish again. Visitors cannot override the choice. Visitor chat, authenticated questions, delegated evidence checks and item drafting use the same setting. The optional claim `span` points into the approved source description using half-open UTF-16 offsets. Check the release and source digest before slicing. It identifies relevant context. A paraphrase may have no exact text match, in which case the span can cover the entire description.
 
+When an answer reproduces a complete public listing as a separate `Title — description` line from the retrieved evidence, an approved citation must support that line. A citation for a different listing alone is insufficient. Paraphrases and translations can still be returned. Check those answers against the cited text when judging factual support.
+
 For a reviewed correction, add `correctedAt` (Unix seconds) to the existing public knowledge grant. It must precede `expiresAt`. The current approved summary replaces the stale description in full. Until the correction is effective, and after withdrawal, expiration or revision change, the affected listing is unavailable for new publication. An active release that loses the approved correction is held. A correction cannot silently fall back to the original text. Publish an updated projection after review. Ordinary summaries without this field continue to append context. Corrections and other KB-linked entries remain excluded from automatic training material.
 
 ## Company SI
