@@ -62,7 +62,7 @@ no index page and soft-404s, so always link the pages directly. **Channels** and
 with **Notifications**, are also the only in-product entry points to those pages — before they were
 added the pages existed but could be reached only by typing the URL.
 
-### Adding an email address {#email-addresses-is-a-v0-shell}
+### Adding an email address
 
 **Settings → Email Addresses** (`/settings/integrations/emails`) renders the list of registered tenant
 addresses — **Address**, **Direction**, **Provider**, **Verified**, and per-row **Send confirmation**, **Disable** and **Remove** — and an
