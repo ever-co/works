@@ -98,6 +98,43 @@ describe('OnboardingTerminalService', () => {
         expect(result.webhook?.ok).toBe(true);
     });
 
+    it('sends the body the webhook contract describes, under the delivery id it carries', async () => {
+        const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+        const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('registrant-token') };
+        const { svc, delivery } = create({
+            onboardingRow: {
+                id: 'ob-1',
+                webhookUrl: 'https://hooks.example.com/p',
+                accountId: 'acc-1',
+                repoUrlCanonical: 'https://github.com/octocat/awesome-mcp',
+            },
+            stateMarker,
+            gitFacade,
+        });
+
+        await svc.notify(baseInput);
+
+        const arg = delivery.deliver.mock.calls[0][0];
+        expect(arg.payload).toEqual({
+            event: 'onboarding.terminal',
+            deliveryId: expect.any(String),
+            occurredAt: expect.any(String),
+            onboardingId: 'ob-1',
+            workId: 'w-1',
+            status: 'deployed',
+            subdomain: 'mydir.ever.works',
+            deploymentUrl: 'https://mydir.ever.works',
+            failureCode: undefined,
+            failureMessage: undefined,
+            updatedAt: arg.payload.occurredAt,
+        });
+        expect(arg.deliveryId).toBe(arg.payload.deliveryId);
+        const marker = stateMarker.write.mock.calls[0][0].state;
+        expect(marker).not.toHaveProperty('event');
+        expect(marker).not.toHaveProperty('onboardingId');
+        expect(marker.deliveryId).toBe(arg.payload.deliveryId);
+    });
+
     it('marks subscriptions success when delivery is 2xx', async () => {
         const { svc, webhookSubs, delivery } = create({
             onboardingRow: {

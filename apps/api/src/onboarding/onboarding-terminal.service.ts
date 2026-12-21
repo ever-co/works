@@ -8,6 +8,7 @@ import {
 } from '@ever-works/agent/onboarding';
 import { OnboardingRequestRepository } from '@ever-works/agent/onboarding';
 import type { OnboardingRequest } from '@ever-works/agent/entities';
+import type { WebhookEventTerminal } from '@ever-works/contracts/api';
 import { GitFacadeService } from '@ever-works/agent/facades';
 import { getErrorMessage } from '@ever-works/agent/utils';
 import { WebhookSecretService } from '../webhooks/webhook-secret.service';
@@ -23,6 +24,9 @@ export interface TerminalNotification {
     readonly failureCode?: string;
     readonly failureMessage?: string;
 }
+
+/** The `onboarding.terminal` webhook body: the contract's fields, plus the `updatedAt` it always carried. */
+type TerminalWebhookBody = WebhookEventTerminal & Pick<StateMarkerPayload, 'updatedAt'>;
 
 export interface TerminalNotifyOptions {
     /** Also post to the active webhook subscriptions of the Work (off unless set to true). */
@@ -94,16 +98,18 @@ export class OnboardingTerminalService {
             failureMessage: input.failureMessage,
         };
 
+        const body = terminalWebhookBody(input, payload);
+
         let webhookResult: DeliveryResult | undefined;
         if (row.webhookUrl) {
-            webhookResult = await this.deliverRegistrationWebhook(row, row.webhookUrl, payload);
+            webhookResult = await this.deliverRegistrationWebhook(row, row.webhookUrl, body);
         }
 
         const includeSubscriptions = options.includeSubscriptions === true;
         if (row.accountId && includeSubscriptions) {
             const subs = await this.webhookSubs.listActiveForWork(input.workId).catch(() => []);
             for (const sub of subs) {
-                const result = await this.deliveryFor(sub.url, payload, sub.secretEncrypted);
+                const result = await this.deliveryFor(sub.url, body, sub.secretEncrypted);
                 if (result.ok) {
                     await this.webhookSubs.markSuccess(sub.id).catch(() => {});
                 } else {
@@ -127,11 +133,11 @@ export class OnboardingTerminalService {
     private async deliverRegistrationWebhook(
         row: OnboardingRequest,
         url: string,
-        payload: StateMarkerPayload,
+        body: TerminalWebhookBody,
     ): Promise<DeliveryResult | undefined> {
         try {
             const secret = this.registrationWebhookSecret(row);
-            return await this.deliveryFor(url, payload, secret);
+            return await this.deliveryFor(url, body, secret);
         } catch (err) {
             this.logger.warn(
                 `onboarding.terminal.webhook_failed id=${row.id} reason=${getErrorMessage(err)}`,
@@ -191,14 +197,15 @@ export class OnboardingTerminalService {
     /** Signs and sends one `onboarding.terminal` webhook (the server fallback secret unless given one). */
     private async deliveryFor(
         url: string,
-        payload: StateMarkerPayload,
+        body: TerminalWebhookBody,
         secret = this.resolveFallbackSecret(),
     ): Promise<DeliveryResult> {
         return this.delivery.deliver({
             url,
             secret,
-            event: 'onboarding.terminal',
-            payload: payload as unknown as Record<string, unknown>,
+            event: body.event,
+            payload: body as unknown as Record<string, unknown>,
+            deliveryId: body.deliveryId,
         });
     }
 
@@ -240,4 +247,23 @@ function cryptoRandomUuid(): string {
     // the @nestjs lifecycle imports it before crypto is hot-loaded.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('node:crypto').randomUUID();
+}
+
+function terminalWebhookBody(
+    input: TerminalNotification,
+    marker: StateMarkerPayload,
+): TerminalWebhookBody {
+    return {
+        event: 'onboarding.terminal',
+        deliveryId: marker.deliveryId,
+        occurredAt: marker.updatedAt,
+        onboardingId: input.onboardingId,
+        workId: marker.workId,
+        status: input.status,
+        subdomain: marker.subdomain,
+        deploymentUrl: marker.deploymentUrl,
+        failureCode: marker.failureCode,
+        failureMessage: marker.failureMessage,
+        updatedAt: marker.updatedAt,
+    };
 }
