@@ -259,7 +259,7 @@ export class WorkSiRuntime {
     async publicEvidence(authorization: string, input: unknown) {
         const id = this.registry.workForEvidence(authorization);
         const work = id && (await this.load(id));
-        if (!work) throw missing();
+        if (!work || !this.registry.allowsEvidence(work, authorization)) throw missing();
         const binding = this.binding(work);
         const fields = record(input, ['release', 'question']);
         const query = question({ question: fields.question });
@@ -285,6 +285,8 @@ export class WorkSiRuntime {
             url: '/item/' + slug,
         }));
         await this.checkRelease(binding, head, true);
+        const current = await this.current(binding, true);
+        if (!this.registry.allowsEvidence(current, authorization)) throw missing();
         return { release: head.release.id, audience: 'public', evidence };
     }
 

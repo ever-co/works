@@ -38,9 +38,18 @@ const assignment = {
 const env = {
     WORK_SI_ENABLED: 'true',
     WORK_SI_EVIDENCE_PILOT: 'e'.repeat(40),
+    WORK_SI_EVIDENCE_PREVIOUS: 'r'.repeat(40),
     WORK_SI_GLOBAL_PILOT: 'g'.repeat(40),
     WORK_SI_SIGNING_KEY: 's'.repeat(40),
-    WORK_SI_PUBLIC_BINDINGS: JSON.stringify([assignment]),
+    WORK_SI_PUBLIC_BINDINGS: JSON.stringify([
+        assignment,
+        {
+            ...assignment,
+            userId: 'previous-owner',
+            origin: 'https://previous.example.com',
+            evidenceTokenEnv: 'WORK_SI_EVIDENCE_PREVIOUS',
+        },
+    ]),
     WORK_SI_TOKEN_PILOT: 't'.repeat(40),
 };
 const seed = [
@@ -342,6 +351,9 @@ describe('Hosted Work SI', () => {
         await expect(
             runtime.publicEvidence('Bearer ' + env.WORK_SI_TOKEN_PILOT, request),
         ).rejects.toThrow();
+        await expect(
+            runtime.publicEvidence('Bearer ' + env.WORK_SI_EVIDENCE_PREVIOUS, request),
+        ).rejects.toMatchObject({ status: 404 });
         await expect(
             runtime.publicEvidence(auth, { ...request, release: 'stale' }),
         ).rejects.toThrow();
