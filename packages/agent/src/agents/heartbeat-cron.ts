@@ -54,3 +54,14 @@ export function computeNextHeartbeat(
     }
     return null;
 }
+
+/**
+ * True when the cadence asks for automatic heartbeats: a cron string, not
+ * `null` and not `'manual'`. A scheduled cadence for which
+ * `computeNextHeartbeat` answers `null` is one the Agent can no longer
+ * run on; a manual one answers `null` by design.
+ */
+export function isScheduledCadence(cadence: string | null | undefined): cadence is string {
+    if (!cadence) return false;
+    return cadence !== 'manual';
+}
