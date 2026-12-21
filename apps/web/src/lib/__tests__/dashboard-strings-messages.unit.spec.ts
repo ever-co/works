@@ -43,6 +43,19 @@ const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
     'dashboard.workDetail.tabs.pullRequests': ['nl'],
     'dashboard.missionDetail.tabs.agents': ['fr'],
     'notifications-v2.emails.columns.direction': ['fr'],
+    'notifications-v2.emails.wizard.addressPlaceholder': [
+        'ar',
+        'bg',
+        'he',
+        'hi',
+        'ja',
+        'ko',
+        'ru',
+        'th',
+        'uk',
+        'zh',
+    ],
+    'notifications-v2.emails.wizard.later': ['nl'],
 };
 
 const SAMPLE_VALUES = {
@@ -50,6 +63,9 @@ const SAMPLE_VALUES = {
     date: '2026-12-21 10:00',
     provider: 'Example',
     address: 'team@example.com',
+    step: 2,
+    providers: 'Postmark, Mailgun',
+    action: 'Confirm this address',
     strong: (chunks: string) => `<strong>${chunks}</strong>`,
 };
 
