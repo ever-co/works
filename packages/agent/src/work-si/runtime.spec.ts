@@ -469,6 +469,82 @@ describe('Hosted Work SI', () => {
         await expect(runtime.visitor(origin, query)).rejects.toThrow('integrity');
     });
 
+    it.each(['answer', 'catalog', 'evidence'])(
+        'withholds %s when public access changes during the final signed read',
+        async (operation) => {
+            const active = await activate();
+            if (active.status !== 'ready') throw new Error('Missing release');
+            const load = () => {
+                if (operation === 'answer') return runtime.visitor(origin, query);
+                if (operation === 'catalog') return runtime.catalogItem(work, 'clock');
+                return runtime.publicEvidence('Bearer ' + env.WORK_SI_EVIDENCE_PILOT, {
+                    release: active.id,
+                    question: query.question,
+                });
+            };
+            await expect(load()).resolves.toBeDefined();
+            const read = store.read.bind(store);
+            post.mockClear();
+            const reads = jest.spyOn(store, 'read').mockImplementation(async (binding, key) => {
+                const signed = await read(binding, key);
+                if (
+                    operation === 'answer' ? !post.mock.calls.length : reads.mock.calls.length === 1
+                )
+                    return signed;
+                if (operation === 'answer') work.userId = 'new-owner';
+                if (operation === 'catalog') work.configCache.aiChat.enabled = false;
+                if (operation === 'evidence') Object.assign(work, { pausedAt: new Date() });
+                return signed;
+            });
+            await expect(load()).rejects.toMatchObject({ status: 404 });
+            if (operation === 'answer') expect(post).toHaveBeenCalledTimes(1);
+        },
+    );
+
+    it.each(['visitor', 'consultation', 'draft'])(
+        'does not dispatch a %s after a transfer during admission',
+        async (operation) => {
+            await activate();
+            const binding = runtime.binding(work);
+            const reserve = store.reserve.bind(store);
+            const admission = jest
+                .spyOn(store, 'reserve')
+                .mockImplementationOnce(async (site, revision) => {
+                    await reserve(site, revision);
+                    work.userId = 'new-owner';
+                });
+            post.mockClear();
+            const load = () => {
+                if (operation === 'visitor') return runtime.visitor(origin, query);
+                if (operation === 'consultation')
+                    return runtime.consult(binding, { question: query.question });
+                return runtime.draft(
+                    binding,
+                    {
+                        url: 'https://timer.example.com',
+                        excerpt: 'Timer helps people record working hours.',
+                    },
+                    seed,
+                );
+            };
+            await expect(load()).rejects.toMatchObject({ status: 404 });
+            expect(admission).toHaveBeenCalledTimes(1);
+            expect(post).not.toHaveBeenCalled();
+        },
+    );
+
+    it('does not send a retired release when withdrawal overlaps admission', async () => {
+        await activate();
+        const reserve = store.reserve.bind(store);
+        jest.spyOn(store, 'reserve').mockImplementationOnce(async (binding, revision) => {
+            await reserve(binding, revision);
+            await runtime.revoke(work, { revision });
+        });
+        post.mockClear();
+        await expect(runtime.visitor(origin, query)).rejects.toMatchObject({ status: 404 });
+        expect(post).not.toHaveBeenCalled();
+    });
+
     it('fails closed on fabricated item references and suppresses late replies after revocation', async () => {
         await activate();
         post.mockResolvedValueOnce(

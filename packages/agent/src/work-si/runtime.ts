@@ -241,10 +241,23 @@ export class WorkSiRuntime {
         return work;
     }
 
+    private async reserveCall(binding: Binding, head: Head, visitor = false) {
+        await this.current(binding, visitor);
+        await this.store.reserve(binding, head.revision);
+        // Admission can overlap withdrawal. A consumed slot never authorizes a dispatch by itself.
+        await this.verifyDelivery(binding, head, visitor);
+    }
+
     private async checkRelease(binding: Binding, head: Head, visitor: boolean) {
         await this.current(binding, visitor);
+        await this.verifyDelivery(binding, head, visitor);
+    }
+
+    private async verifyDelivery(binding: Binding, head: Head, visitor: boolean) {
         const current = await this.head(binding);
         if (!current.release || current.revision !== head.revision) throw missing();
+        // A signed snapshot survives a transfer or pause. Recheck the live Work after that read.
+        await this.current(binding, visitor);
     }
 
     async catalogItem(work: Directory, slug: string) {
@@ -303,8 +316,7 @@ export class WorkSiRuntime {
         )
             throw missing();
         this.requireCapability(binding, profile.id, 'public-evidence-v1');
-        await this.current(binding, true);
-        await this.store.reserve(binding, head.revision);
+        await this.reserveCall(binding, head, true);
         const raw = await this.gateway.consult(profile, binding.globalTokenEnv, query.question);
         await this.checkRelease(binding, head, true);
         const response = verifiedConsultation(raw, release.id);
@@ -365,8 +377,7 @@ export class WorkSiRuntime {
             },
             binding.retrieval,
         );
-        await this.current(binding);
-        await this.store.reserve(binding, head.revision);
+        await this.reserveCall(binding, head);
         const completion = draftRequest(request, examples);
         if (options?.repair)
             completion.system +=
@@ -424,8 +435,7 @@ export class WorkSiRuntime {
         const key = this.registry.signingKey!;
         this.requireCapability(binding, profile.id, 'directory-answer-v1');
         const evidence = retrieve(key, release.id, release.sources, query, binding.retrieval);
-        await this.current(binding, visitor);
-        await this.store.reserve(binding, head.revision);
+        await this.reserveCall(binding, head, visitor);
         const result = await this.gateway.complete(
             profile,
             release.deployment,
