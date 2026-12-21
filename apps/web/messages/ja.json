@@ -49,6 +49,7 @@
                 "everIdDisabled": "ここでは Ever ID でのサインインを利用できません。",
                 "providerUnavailable": "Ever ID が応答していません。1 分ほどしてからもう一度お試しいただくか、別の方法でサインインしてください。",
                 "transactionInvalid": "このサインインは期限切れか、すでに使用されています。最初からやり直してください。",
+                "signInExpired": "時間がかかりすぎたか、すでに使用されているため、Ever ID がこのサインインを受け付けませんでした。最初からやり直してください。",
                 "emailNotVerified": "先に Ever ID でメールアドレスを確認してから、もう一度お試しください。",
                 "emailInUse": "このメールアドレスはすでに Ever Works アカウントで使用されています。いつもの方法でそのアカウントにサインインし、設定 → セキュリティで Ever ID を接続してください。",
                 "signUpNotAllowed": "ここでは Ever ID で新しいアカウントを作成できません。管理者に招待を依頼してください。",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "再構築済み",
                     "matched": "一致"
                 }
+            },
+            "buildDialog": {
+                "title": "このアイデアをビルド",
+                "loading": "ビルドオプションを読み込み中…",
+                "loadFailed": "ビルドオプションを読み込めませんでした。",
+                "tryAgain": "再試行",
+                "openForm": "Work フォームを開く",
+                "into": {
+                    "label": "このアイデアで何をしますか？",
+                    "new-work": "新しい Work を作成",
+                    "existing-work": "既存の Work を改善"
+                },
+                "kind": {
+                    "label": "Work のタイプ",
+                    "suggested": "おすすめ",
+                    "soon": "近日公開",
+                    "repositoryNote": "リポジトリは次のステップで選びます。このアイデアはその Work に紐づきません。"
+                },
+                "work": {
+                    "label": "改善する Work",
+                    "hint": "このアイデアで内容が更新されます。一度以上生成済みの Work が対象です。",
+                    "empty": "このアイデアで改善できる Work はまだありません。",
+                    "search": "Works を検索…",
+                    "noMatch": "検索に一致する Work はありません。",
+                    "more": "最近変更した Works のみ表示しています。"
+                },
+                "plugins": {
+                    "label": "プラグイン",
+                    "hint": "この Work でのみ有効になります。",
+                    "alwaysOn": "常に有効",
+                    "needs": {
+                        "key": "キーが必要",
+                        "account": "アカウント連携が必要"
+                    },
+                    "setUp": "設定する"
+                },
+                "cancel": "キャンセル",
+                "continue": "Work フォームへ進む",
+                "build": "ビルド",
+                "improve": "この Work を改善",
+                "improving": "このアイデアで {name} を更新しています",
+                "failed": "ビルドを開始できませんでした。もう一度お試しください。"
             },
             "detail": {
                 "live": "ライブ",
@@ -5783,6 +5826,10 @@
                 "recreateWork": "ワークを再作成",
                 "showAdvancedOptions": "詳細オプションを表示",
                 "hideAdvancedOptions": "詳細オプションを非表示",
+                "offTopicTitle": "このプロンプトは別のテーマのようです",
+                "offTopicDescription": "「{name}」の内容と合っていないようです。このままこのワークを更新するか、このプロンプトから新しいワークを作成できます。",
+                "offTopicUpdateAnyway": "このまま更新",
+                "offTopicCreateNew": "新しいワークを作成",
                 "cancel": "キャンセル",
                 "companyInformation": "会社情報",
                 "companyInfoDescription": "ブランドコンテンツ用のオプションの会社詳細",
@@ -6813,6 +6860,8 @@
                         "autoUpdateDescription": "1時間ごとにテンプレート更新をチェックし、自動的に適用します。",
                         "useBeta": "テンプレートのベータ版を使用",
                         "useBetaDescription": "安定したメインbranchの代わりにstage branchを使用します。",
+                        "redeploy": "テンプレート更新後に再デプロイ",
+                        "redeployDescription": "オンにすると、テンプレートが更新されるたびにこのサイトを再デプロイします。再デプロイではGitHubへの呼び出しが発生し、所有者のGitHubアカウントの1時間あたりの上限に加算されます。オフの間は、次回のデプロイ時に新しいテンプレートがサイトに反映されます。",
                         "lastUpdated": "最終更新",
                         "lastChecked": "最終チェック",
                         "lastError": "最終エラー",
@@ -9714,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "サイドバーを展開",
-                "collapseSidebar": "サイドバーを折りたたみ"
+                "collapseSidebar": "サイドバーを折りたたみ",
+                "closeSidebar": "サイドバーを閉じる"
             },
             "profileMenu": {
                 "accountSettings": "アカウント設定",
@@ -11683,6 +11733,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "公開するには登録してください。",
+            "share": "メンバーの招待や共有には登録してください。",
+            "payment": "プランやクレジットの購入には登録してください。",
+            "domain": "独自ドメインを追加するには登録してください。",
+            "apiKey": "API キーを作成するには登録してください。",
+            "schedule": "スケジュールで実行するには登録してください。",
+            "save": "アカウントを保存"
         }
     }
 }

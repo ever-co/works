@@ -49,6 +49,7 @@
                 "everIdDisabled": "התחברות עם Ever ID אינה זמינה כאן.",
                 "providerUnavailable": "Ever ID אינו מגיב. נסה שוב בעוד דקה, או התחבר בדרך אחרת.",
                 "transactionInvalid": "ההתחברות הזו פגה או שכבר נעשה בה שימוש. התחל מחדש.",
+                "signInExpired": "Ever ID דחה את ההתחברות הזו כי היא ארכה זמן רב מדי או שכבר נעשה בה שימוש. התחל מחדש.",
                 "emailNotVerified": "אמת קודם את כתובת האימייל שלך ב-Ever ID, ואז נסה שוב.",
                 "emailInUse": "חשבון Ever Works כבר משתמש בכתובת האימייל הזו. התחבר אליו כרגיל, ואז חבר את Ever ID בהגדרות ← אבטחה.",
                 "signUpNotAllowed": "לא ניתן ליצור כאן חשבונות חדשים עם Ever ID. בקש הזמנה ממנהל מערכת.",
@@ -2561,6 +2562,48 @@
                     "rebuilt": "נבנה מחדש",
                     "matched": "התאמה"
                 }
+            },
+            "buildDialog": {
+                "title": "בניית הרעיון הזה",
+                "loading": "טוען אפשרויות בנייה…",
+                "loadFailed": "לא ניתן היה לטעון את אפשרויות הבנייה.",
+                "tryAgain": "ניסיון נוסף",
+                "openForm": "פתיחת טופס ה-Work",
+                "into": {
+                    "label": "מה הרעיון הזה צריך לעשות?",
+                    "new-work": "יצירת Work חדש",
+                    "existing-work": "שיפור Work קיים"
+                },
+                "kind": {
+                    "label": "סוג ה-Work",
+                    "suggested": "מומלץ",
+                    "soon": "בקרוב",
+                    "repositoryNote": "בוחרים את המאגר בשלב הבא. הרעיון הזה לא יקושר ל-Work הזה."
+                },
+                "work": {
+                    "label": "ה-Work לשיפור",
+                    "hint": "התוכן שלו מתעדכן לפי הרעיון הזה. הוא חייב להיות מיוצר פעם אחת לפחות.",
+                    "empty": "עדיין אין לך Work שהרעיון הזה יכול לשפר.",
+                    "search": "חיפוש Works…",
+                    "noMatch": "אין Work התואם לחיפוש זה.",
+                    "more": "מוצגים רק ה-Works ששונו לאחרונה."
+                },
+                "plugins": {
+                    "label": "תוספים",
+                    "hint": "מופעלים עבור ה-Work הזה בלבד.",
+                    "alwaysOn": "פעיל תמיד",
+                    "needs": {
+                        "key": "נדרש מפתח",
+                        "account": "נדרש חשבון מחובר"
+                    },
+                    "setUp": "הגדרה"
+                },
+                "cancel": "ביטול",
+                "continue": "המשך לטופס ה-Work",
+                "build": "בנה",
+                "improve": "שיפור ה-Work הזה",
+                "improving": "{name} מתעדכן לפי הרעיון הזה",
+                "failed": "הבנייה לא התחילה. יש לנסות שוב."
             },
             "detail": {
                 "live": "חי",
@@ -5857,6 +5900,10 @@
                 "recreateWork": "צור מחדש את העבודה",
                 "showAdvancedOptions": "הצג אפשרויות מתקדמות",
                 "hideAdvancedOptions": "הסתר אפשרויות מתקדמות",
+                "offTopicTitle": "נראה שההנחיה הזו עוסקת בנושא אחר",
+                "offTopicDescription": "נראה שהיא לא תואמת את „{name}”. אפשר לעדכן את העבודה הזו בכל זאת, או ליצור עבודה חדשה מההנחיה הזו.",
+                "offTopicUpdateAnyway": "עדכן בכל זאת",
+                "offTopicCreateNew": "צור עבודה חדשה",
                 "cancel": "בטל",
                 "companyInformation": "מידע על החברה",
                 "companyInfoDescription": "פרטי חברה אופציונליים לתוכן ממותג",
@@ -6887,6 +6934,8 @@
                         "autoUpdateDescription": "בדוק עדכוני תבנית כל שעה והחל אוטומטית.",
                         "useBeta": "השתמש בגרסת בטא של התבנית",
                         "useBetaDescription": "השתמש בענף הבמה במקום הענף היציב הראשי.",
+                        "redeploy": "פריסה מחדש אחרי עדכוני תבנית",
+                        "redeployDescription": "כל עדכון של התבנית יפרוס את האתר מחדש. כל פריסה מבצעת קריאות ל-GitHub שנספרות במכסה השעתית של חשבון ה-GitHub של הבעלים. כל עוד האפשרות כבויה, האתר מקבל את התבנית החדשה בפריסה הבאה שלו.",
                         "lastUpdated": "עודכן לאחרונה",
                         "lastChecked": "נבדק לאחרונה",
                         "lastError": "שגיאה אחרונה",
@@ -9787,7 +9836,8 @@
             },
             "tooltips": {
                 "expandSidebar": "הרחב צד",
-                "collapseSidebar": "צמצם צד"
+                "collapseSidebar": "צמצם צד",
+                "closeSidebar": "סגור צד"
             },
             "profileMenu": {
                 "accountSettings": "הגדרות חשבון",
@@ -11739,6 +11789,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "הירשמו כדי לפרסם את זה.",
+            "share": "הירשמו כדי להזמין אנשים או לשתף את זה.",
+            "payment": "הירשמו כדי לרכוש תוכנית או קרדיטים.",
+            "domain": "הירשמו כדי להוסיף דומיין משלכם.",
+            "apiKey": "הירשמו כדי ליצור מפתחות API.",
+            "schedule": "הירשמו כדי להריץ את זה לפי לוח זמנים.",
+            "save": "שמירת החשבון שלי"
         }
     }
 }

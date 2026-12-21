@@ -49,6 +49,7 @@
                 "everIdDisabled": "La connexion avec Ever ID n'est pas disponible ici.",
                 "providerUnavailable": "Ever ID ne répond pas. Réessayez dans une minute ou connectez-vous autrement.",
                 "transactionInvalid": "Cette connexion a expiré ou a déjà été utilisée. Recommencez.",
+                "signInExpired": "Ever ID a refusé cette connexion, car elle a pris trop de temps ou a déjà été utilisée. Recommencez.",
                 "emailNotVerified": "Vérifiez d'abord votre adresse e-mail auprès d'Ever ID, puis réessayez.",
                 "emailInUse": "Un compte Ever Works utilise déjà cette adresse e-mail. Connectez-vous-y comme d'habitude, puis connectez Ever ID dans Paramètres → Sécurité.",
                 "signUpNotAllowed": "Impossible de créer de nouveaux comptes avec Ever ID ici. Demandez une invitation à un administrateur.",
@@ -2561,6 +2562,48 @@
                     "rebuilt": "Recréé",
                     "matched": "Correspondance"
                 }
+            },
+            "buildDialog": {
+                "title": "Construire cette Idée",
+                "loading": "Chargement des options…",
+                "loadFailed": "Impossible de charger les options de construction.",
+                "tryAgain": "Réessayer",
+                "openForm": "Ouvrir le formulaire de Work",
+                "into": {
+                    "label": "Que doit faire cette Idée ?",
+                    "new-work": "Créer un nouveau Work",
+                    "existing-work": "Améliorer un Work existant"
+                },
+                "kind": {
+                    "label": "Type de Work",
+                    "suggested": "Suggéré",
+                    "soon": "Bientôt",
+                    "repositoryNote": "Vous choisissez le dépôt à l'étape suivante. Cette Idée n'est pas liée à ce Work."
+                },
+                "work": {
+                    "label": "Work à améliorer",
+                    "hint": "Son contenu est mis à jour avec cette Idée. Il doit avoir été généré au moins une fois.",
+                    "empty": "Vous n'avez pas encore de Work que cette Idée puisse améliorer.",
+                    "search": "Rechercher des Works…",
+                    "noMatch": "Aucun Work ne correspond à cette recherche.",
+                    "more": "Seuls vos Works modifiés le plus récemment sont affichés."
+                },
+                "plugins": {
+                    "label": "Plugins",
+                    "hint": "Activés pour ce Work uniquement.",
+                    "alwaysOn": "Toujours actif",
+                    "needs": {
+                        "key": "Nécessite une clé",
+                        "account": "Nécessite un compte connecté"
+                    },
+                    "setUp": "Configurer"
+                },
+                "cancel": "Annuler",
+                "continue": "Continuer vers le formulaire de Work",
+                "build": "Construire",
+                "improve": "Améliorer ce Work",
+                "improving": "Mise à jour de {name} avec cette Idée",
+                "failed": "La construction n'a pas démarré. Veuillez réessayer."
             },
             "detail": {
                 "live": "En direct",
@@ -5857,6 +5900,10 @@
                 "recreateWork": "Recréer le travail",
                 "showAdvancedOptions": "Afficher les options avancées",
                 "hideAdvancedOptions": "Masquer les options avancées",
+                "offTopicTitle": "Ce prompt semble porter sur un autre sujet",
+                "offTopicDescription": "Il ne semble pas correspondre à « {name} ». Vous pouvez quand même mettre à jour ce travail, ou créer un nouveau travail à partir de ce prompt.",
+                "offTopicUpdateAnyway": "Mettre à jour quand même",
+                "offTopicCreateNew": "Créer un nouveau travail",
                 "cancel": "Annuler",
                 "companyInformation": "Informations sur l'entreprise",
                 "companyInfoDescription": "Détails optionnels sur l'entreprise pour un contenu de marque",
@@ -6887,6 +6934,8 @@
                         "autoUpdateDescription": "Vérifier les mises à jour du modèle toutes les heures et les appliquer automatiquement.",
                         "useBeta": "Utiliser la version bêta du modèle",
                         "useBetaDescription": "Utiliser la branche stage au lieu de la branche principale stable.",
+                        "redeploy": "Redéployer après les mises à jour du modèle",
+                        "redeployDescription": "Chaque mise à jour du modèle redéploie alors ce site. Un redéploiement effectue des appels à GitHub, décomptés de la limite horaire du compte GitHub du propriétaire. Tant que l'option est désactivée, le site reçoit le nouveau modèle à son prochain déploiement.",
                         "lastUpdated": "Dernière mise à jour",
                         "lastChecked": "Dernière vérification",
                         "lastError": "Dernière erreur",
@@ -9787,7 +9836,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Développer la barre latérale",
-                "collapseSidebar": "Réduire la barre latérale"
+                "collapseSidebar": "Réduire la barre latérale",
+                "closeSidebar": "Fermer la barre latérale"
             },
             "profileMenu": {
                 "accountSettings": "Paramètres du compte",
@@ -11682,6 +11732,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "Inscrivez-vous pour publier ceci.",
+            "share": "Inscrivez-vous pour inviter des personnes ou partager ceci.",
+            "payment": "Inscrivez-vous pour acheter un forfait ou des crédits.",
+            "domain": "Inscrivez-vous pour ajouter votre propre domaine.",
+            "apiKey": "Inscrivez-vous pour créer des clés API.",
+            "schedule": "Inscrivez-vous pour exécuter ceci de façon planifiée.",
+            "save": "Enregistrer mon compte"
         }
     }
 }

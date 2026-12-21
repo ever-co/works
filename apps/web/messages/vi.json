@@ -49,6 +49,7 @@
                 "everIdDisabled": "Không thể đăng nhập bằng Ever ID tại đây.",
                 "providerUnavailable": "Ever ID không phản hồi. Hãy thử lại sau một phút hoặc đăng nhập bằng cách khác.",
                 "transactionInvalid": "Lượt đăng nhập đó đã hết hạn hoặc đã được dùng. Hãy bắt đầu lại.",
+                "signInExpired": "Ever ID đã từ chối lượt đăng nhập này vì mất quá nhiều thời gian hoặc đã được dùng. Hãy bắt đầu lại.",
                 "emailNotVerified": "Hãy xác minh địa chỉ email của bạn với Ever ID trước, rồi thử lại.",
                 "emailInUse": "Một tài khoản Ever Works đã dùng địa chỉ email này. Hãy đăng nhập vào tài khoản đó như bạn vẫn làm, rồi kết nối Ever ID trong Cài đặt → Bảo mật.",
                 "signUpNotAllowed": "Không thể tạo tài khoản mới bằng Ever ID tại đây. Hãy xin lời mời từ quản trị viên.",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "Đã tạo lại",
                     "matched": "Khớp"
                 }
+            },
+            "buildDialog": {
+                "title": "Dựng Ý tưởng này",
+                "loading": "Đang tải tùy chọn dựng…",
+                "loadFailed": "Không tải được tùy chọn dựng.",
+                "tryAgain": "Thử lại",
+                "openForm": "Mở biểu mẫu Work",
+                "into": {
+                    "label": "Ý tưởng này sẽ làm gì?",
+                    "new-work": "Tạo Work mới",
+                    "existing-work": "Cải thiện Work hiện có"
+                },
+                "kind": {
+                    "label": "Loại Work",
+                    "suggested": "Đề xuất",
+                    "soon": "Sắp có",
+                    "repositoryNote": "Bạn chọn kho mã ở bước tiếp theo. Ý tưởng này sẽ không liên kết với Work đó."
+                },
+                "work": {
+                    "label": "Work cần cải thiện",
+                    "hint": "Nội dung được cập nhật theo Ý tưởng này. Work phải được tạo nội dung ít nhất một lần.",
+                    "empty": "Bạn chưa có Work nào mà Ý tưởng này có thể cải thiện.",
+                    "search": "Tìm Works…",
+                    "noMatch": "Không có Work nào khớp với tìm kiếm đó.",
+                    "more": "Chỉ hiển thị các Works bạn thay đổi gần đây nhất."
+                },
+                "plugins": {
+                    "label": "Plugin",
+                    "hint": "Chỉ bật cho Work này.",
+                    "alwaysOn": "Luôn bật",
+                    "needs": {
+                        "key": "Cần khóa",
+                        "account": "Cần tài khoản đã kết nối"
+                    },
+                    "setUp": "Thiết lập"
+                },
+                "cancel": "Hủy",
+                "continue": "Tiếp tục đến biểu mẫu Work",
+                "build": "Dựng",
+                "improve": "Cải thiện Work này",
+                "improving": "Đang cập nhật {name} theo Ý tưởng này",
+                "failed": "Quá trình dựng chưa bắt đầu. Vui lòng thử lại."
             },
             "detail": {
                 "live": "Trực tiếp",
@@ -5783,6 +5826,10 @@
                 "recreateWork": "Tái tạo Công việc",
                 "showAdvancedOptions": "Hiển thị Tùy chọn Nâng cao",
                 "hideAdvancedOptions": "Ẩn Tùy chọn Nâng cao",
+                "offTopicTitle": "Prompt này có vẻ thuộc chủ đề khác",
+                "offTopicDescription": "Prompt này có vẻ không khớp với “{name}”. Bạn vẫn có thể cập nhật công việc này, hoặc tạo công việc mới từ prompt này.",
+                "offTopicUpdateAnyway": "Vẫn cập nhật",
+                "offTopicCreateNew": "Tạo công việc mới",
                 "cancel": "Hủy",
                 "companyInformation": "Thông tin Công ty",
                 "companyInfoDescription": "Chi tiết công ty tùy chọn cho nội dung có thương hiệu",
@@ -6813,6 +6860,8 @@
                         "autoUpdateDescription": "Kiểm tra cập nhật mẫu mỗi giờ và áp dụng tự động.",
                         "useBeta": "Sử dụng phiên bản beta của mẫu",
                         "useBetaDescription": "Sử dụng nhánh stage thay vì nhánh chính ổn định.",
+                        "redeploy": "Triển khai lại sau khi mẫu được cập nhật",
+                        "redeployDescription": "Khi bật, mỗi lần mẫu được cập nhật, trang web này sẽ được triển khai lại. Mỗi lần triển khai lại thực hiện các lệnh gọi đến GitHub, được tính vào giới hạn theo giờ của tài khoản GitHub của chủ sở hữu. Khi tắt, trang web nhận mẫu mới trong lần triển khai tiếp theo.",
                         "lastUpdated": "Cập nhật lần cuối",
                         "lastChecked": "Kiểm tra lần cuối",
                         "lastError": "Lỗi lần cuối",
@@ -9714,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Mở rộng thanh bên",
-                "collapseSidebar": "Thu gọn thanh bên"
+                "collapseSidebar": "Thu gọn thanh bên",
+                "closeSidebar": "Đóng thanh bên"
             },
             "profileMenu": {
                 "accountSettings": "Cài đặt Tài khoản",
@@ -11683,6 +11733,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "Đăng ký để xuất bản nội dung này.",
+            "share": "Đăng ký để mời mọi người hoặc chia sẻ nội dung này.",
+            "payment": "Đăng ký để mua gói hoặc tín dụng.",
+            "domain": "Đăng ký để thêm tên miền riêng của bạn.",
+            "apiKey": "Đăng ký để tạo khóa API.",
+            "schedule": "Đăng ký để chạy tác vụ này theo lịch.",
+            "save": "Lưu tài khoản của tôi"
         }
     }
 }

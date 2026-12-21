@@ -49,6 +49,7 @@
                 "everIdDisabled": "Entrar com o Ever ID não está disponível aqui.",
                 "providerUnavailable": "O Ever ID não está respondendo. Tente novamente em um minuto ou entre de outra forma.",
                 "transactionInvalid": "Esse login expirou ou já foi usado. Comece de novo.",
+                "signInExpired": "O Ever ID recusou este login porque demorou demais ou já foi usado. Comece de novo.",
                 "emailNotVerified": "Primeiro verifique seu endereço de e-mail no Ever ID e tente novamente.",
                 "emailInUse": "Uma conta do Ever Works já usa este endereço de e-mail. Entre nela como você costuma fazer e depois conecte o Ever ID em Configurações → Segurança.",
                 "signUpNotAllowed": "Não é possível criar contas novas com o Ever ID aqui. Peça um convite a um administrador.",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "Recriado",
                     "matched": "Correspondência"
                 }
+            },
+            "buildDialog": {
+                "title": "Construir esta Ideia",
+                "loading": "Carregando as opções…",
+                "loadFailed": "Não foi possível carregar as opções de construção.",
+                "tryAgain": "Tentar novamente",
+                "openForm": "Abrir o formulário de Work",
+                "into": {
+                    "label": "O que esta Ideia deve fazer?",
+                    "new-work": "Criar um novo Work",
+                    "existing-work": "Melhorar um Work existente"
+                },
+                "kind": {
+                    "label": "Tipo de Work",
+                    "suggested": "Sugerido",
+                    "soon": "Em breve",
+                    "repositoryNote": "Você escolhe o repositório na próxima etapa. Esta Ideia não fica ligada a esse Work."
+                },
+                "work": {
+                    "label": "Work a melhorar",
+                    "hint": "O conteúdo é atualizado com esta Ideia. Ele precisa ter sido gerado pelo menos uma vez.",
+                    "empty": "Você ainda não tem um Work que esta Ideia possa melhorar.",
+                    "search": "Buscar Works…",
+                    "noMatch": "Nenhum Work corresponde a essa busca.",
+                    "more": "Só aparecem os Works alterados mais recentemente."
+                },
+                "plugins": {
+                    "label": "Plugins",
+                    "hint": "Ativados apenas para este Work.",
+                    "alwaysOn": "Sempre ativo",
+                    "needs": {
+                        "key": "Precisa de uma chave",
+                        "account": "Precisa de uma conta conectada"
+                    },
+                    "setUp": "Configurar"
+                },
+                "cancel": "Cancelar",
+                "continue": "Continuar para o formulário de Work",
+                "build": "Construir",
+                "improve": "Melhorar este Work",
+                "improving": "Atualizando {name} com esta Ideia",
+                "failed": "A construção não começou. Tente novamente."
             },
             "detail": {
                 "live": "Ao vivo",
@@ -5783,6 +5826,10 @@
                 "recreateWork": "Recriar Trabalho",
                 "showAdvancedOptions": "Mostrar Opções Avançadas",
                 "hideAdvancedOptions": "Ocultar Opções Avançadas",
+                "offTopicTitle": "Este prompt parece ser sobre outro tema",
+                "offTopicDescription": "Ele não parece corresponder a “{name}”. Você pode atualizar este trabalho mesmo assim ou criar um novo trabalho a partir deste prompt.",
+                "offTopicUpdateAnyway": "Atualizar mesmo assim",
+                "offTopicCreateNew": "Criar um novo trabalho",
                 "cancel": "Cancelar",
                 "companyInformation": "Informações da Empresa",
                 "companyInfoDescription": "Detalhes opcionais da empresa para conteúdo de marca",
@@ -6813,6 +6860,8 @@
                         "autoUpdateDescription": "Verificar atualizações de template a cada hora e aplicar automaticamente.",
                         "useBeta": "Usar versão beta do template",
                         "useBetaDescription": "Usar a branch stage em vez da branch principal estável.",
+                        "redeploy": "Reimplantar após atualizações do template",
+                        "redeployDescription": "Cada atualização do template reimplanta este site. Uma reimplantação faz chamadas ao GitHub, que contam para o limite por hora da conta do GitHub do proprietário. Enquanto estiver desativado, o site recebe o novo template na próxima implantação.",
                         "lastUpdated": "Última atualização",
                         "lastChecked": "Última verificação",
                         "lastError": "Último erro",
@@ -9714,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Expandir barra lateral",
-                "collapseSidebar": "Recolher barra lateral"
+                "collapseSidebar": "Recolher barra lateral",
+                "closeSidebar": "Fechar barra lateral"
             },
             "profileMenu": {
                 "accountSettings": "Configurações da Conta",
@@ -11683,6 +11733,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "Cadastre-se para publicar isto.",
+            "share": "Cadastre-se para convidar pessoas ou compartilhar isto.",
+            "payment": "Cadastre-se para comprar um plano ou créditos.",
+            "domain": "Cadastre-se para adicionar seu próprio domínio.",
+            "apiKey": "Cadastre-se para criar chaves de API.",
+            "schedule": "Cadastre-se para executar isto de forma agendada.",
+            "save": "Salvar minha conta"
         }
     }
 }
