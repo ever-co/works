@@ -10176,6 +10176,37 @@
                 "noModels": "Немає доступних моделей",
                 "context": "контекст {value}"
             },
+            "conversations": {
+                "newConversation": "Нова розмова",
+                "nameThis": "Назвати цю розмову",
+                "nameHint": "Якщо очистити назву, замість неї буде показано перше повідомлення.",
+                "nameTooLong": "Максимум символів у назві: {max}. У цій: {count}.",
+                "nameLabel": "Назва розмови",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Не вдалося зберегти назву. Спробуйте ще раз.",
+                "save": "Зберегти",
+                "cancel": "Скасувати",
+                "emptyTitle": "Розмов з {agent} поки немає.",
+                "emptyBody": "Надішліть повідомлення, щоб почати розмову.",
+                "emptyAction": "Написати {agent}",
+                "loadError": "Не вдалося завантажити розмови.",
+                "tryAgain": "Спробувати ще раз",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Місія",
+                    "task": "Завдання",
+                    "work": "Робота",
+                    "idea": "Ідея",
+                    "agent": "Агент"
+                },
+                "messagesLoadError": "Не вдалося завантажити цю розмову.",
+                "startHint": "Надішліть повідомлення, щоб почати розмову з {agent}.",
+                "placeholder": "Повідомлення для {agent}…",
+                "you": "Ви",
+                "attachments": "Прикріплені файли",
+                "attachmentFallbackName": "Вкладення",
+                "openAttachment": "Відкрити {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "Назад",
+                "switch": "Перемкнути",
+                "switchPlaceholder": "Пошук агентів і розмов…",
+                "agents": "Агенти",
                 "assistant": "Ever SI",
-                "close": "Закрити Ever SI"
+                "assistantHint": "Works, вміст і ваші дані",
+                "noAgents": "Немає відповідних агентів.",
+                "agentsLoadError": "Не вдалося завантажити ваших агентів.",
+                "close": "Закрити Ever SI",
+                "resetWidth": "Скинути ширину",
+                "resizeHint": "Перетягніть або скористайтеся клавішами зі стрілками, щоб змінити розмір. Двічі клацніть або натисніть Home, щоб скинути.",
+                "unread": "Не прочитано",
+                "aboutContext": "Виберіть агента, щоб поговорити про {name}.",
+                "notAddressable": "Зараз недоступний"
+            },
+            "mentions": {
+                "noMatch": "Жоден агент чи учасник команди не відповідає «{query}».",
+                "noMatchHint": "Продовжуйте вводити або натисніть Esc, щоб залишити це текстом.",
+                "pickerHint": "↑↓ вибір · ↵ вставити · Esc ✕",
+                "pickerLabel": "Агенти й учасники команди для згадки",
+                "loading": "Пошук…",
+                "overLimit": "Згадок в одному повідомленні: не більше {max}. Решта залишиться звичайним текстом."
             },
             "secretOnce": {
                 "copy": "Копіювати",

@@ -10176,6 +10176,37 @@
                 "noModels": "ไม่มีโมเดลที่ใช้ได้",
                 "context": "บริบท {value}"
             },
+            "conversations": {
+                "newConversation": "บทสนทนาใหม่",
+                "nameThis": "ตั้งชื่อบทสนทนานี้",
+                "nameHint": "หากล้างชื่อ จะแสดงข้อความแรกแทน",
+                "nameTooLong": "ชื่อยาวได้ไม่เกิน {max} อักขระ ชื่อนี้มี {count}",
+                "nameLabel": "ชื่อบทสนทนา",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "บันทึกชื่อไม่ได้ ลองอีกครั้ง",
+                "save": "บันทึก",
+                "cancel": "ยกเลิก",
+                "emptyTitle": "ยังไม่มีบทสนทนากับ {agent}",
+                "emptyBody": "ส่งข้อความเพื่อเริ่มบทสนทนา",
+                "emptyAction": "ส่งข้อความถึง {agent}",
+                "loadError": "โหลดบทสนทนาไม่ได้",
+                "tryAgain": "ลองอีกครั้ง",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "ภารกิจ",
+                    "task": "งาน",
+                    "work": "ผลงาน",
+                    "idea": "ความคิด",
+                    "agent": "เอเจนต์"
+                },
+                "messagesLoadError": "โหลดบทสนทนานี้ไม่ได้",
+                "startHint": "ส่งข้อความเพื่อเริ่มบทสนทนากับ {agent}",
+                "placeholder": "ข้อความถึง {agent}…",
+                "you": "คุณ",
+                "attachments": "ไฟล์ที่แนบ",
+                "attachmentFallbackName": "ไฟล์แนบ",
+                "openAttachment": "เปิด {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "กลับ",
+                "switch": "สลับ",
+                "switchPlaceholder": "ค้นหาเอเจนต์และบทสนทนา…",
+                "agents": "เอเจนต์",
                 "assistant": "Ever SI",
-                "close": "ปิด Ever SI"
+                "assistantHint": "Works เนื้อหา และข้อมูลของคุณ",
+                "noAgents": "ไม่มีเอเจนต์ที่ตรงกัน",
+                "agentsLoadError": "โหลดเอเจนต์ของคุณไม่ได้",
+                "close": "ปิด Ever SI",
+                "resetWidth": "รีเซ็ตความกว้าง",
+                "resizeHint": "ลาก หรือใช้ปุ่มลูกศร เพื่อปรับขนาด ดับเบิลคลิกหรือกด Home เพื่อรีเซ็ต",
+                "unread": "ยังไม่ได้อ่าน",
+                "aboutContext": "เลือกเอเจนต์เพื่อคุยเกี่ยวกับ {name}",
+                "notAddressable": "ติดต่อไม่ได้ในขณะนี้"
+            },
+            "mentions": {
+                "noMatch": "ไม่มีเอเจนต์หรือเพื่อนร่วมทีมที่ตรงกับ \"{query}\"",
+                "noMatchHint": "พิมพ์ต่อ หรือกด Esc เพื่อปล่อยไว้เป็นข้อความ",
+                "pickerHint": "↑↓ เลื่อน · ↵ แทรก · Esc ✕",
+                "pickerLabel": "เอเจนต์และเพื่อนร่วมทีมที่จะกล่าวถึง",
+                "loading": "กำลังค้นหา…",
+                "overLimit": "ข้อความหนึ่งรับการกล่าวถึงได้เพียง {max} รายการ ที่เหลือจะเป็นข้อความธรรมดา"
             },
             "secretOnce": {
                 "copy": "คัดลอก",

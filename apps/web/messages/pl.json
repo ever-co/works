@@ -10176,6 +10176,37 @@
                 "noModels": "Brak dostępnych modeli",
                 "context": "kontekst {value}"
             },
+            "conversations": {
+                "newConversation": "Nowa rozmowa",
+                "nameThis": "Nazwij tę rozmowę",
+                "nameHint": "Bez nazwy w jej miejscu widać pierwszą wiadomość.",
+                "nameTooLong": "Nazwa może mieć najwyżej tyle znaków: {max}. Ta ma {count}.",
+                "nameLabel": "Nazwa rozmowy",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Nie udało się zapisać nazwy. Spróbuj ponownie.",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "emptyTitle": "Na razie brak rozmów z {agent}.",
+                "emptyBody": "Wyślij wiadomość, aby zacząć rozmowę.",
+                "emptyAction": "Napisz do {agent}",
+                "loadError": "Nie udało się wczytać rozmów.",
+                "tryAgain": "Spróbuj ponownie",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Misja",
+                    "task": "Zadanie",
+                    "work": "Praca",
+                    "idea": "Pomysł",
+                    "agent": "Agent"
+                },
+                "messagesLoadError": "Nie udało się wczytać tej rozmowy.",
+                "startHint": "Wyślij wiadomość, aby zacząć rozmowę z {agent}.",
+                "placeholder": "Napisz do {agent}…",
+                "you": "Ty",
+                "attachments": "Załączone pliki",
+                "attachmentFallbackName": "Załącznik",
+                "openAttachment": "Otwórz {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "Wstecz",
+                "switch": "Przełącz",
+                "switchPlaceholder": "Szukaj agentów i rozmów…",
+                "agents": "Agenci",
                 "assistant": "Ever SI",
-                "close": "Zamknij Ever SI"
+                "assistantHint": "Works, treści i twoje dane",
+                "noAgents": "Żaden agent nie pasuje.",
+                "agentsLoadError": "Nie udało się wczytać twoich agentów.",
+                "close": "Zamknij Ever SI",
+                "resetWidth": "Przywróć szerokość",
+                "resizeHint": "Przeciągnij albo użyj strzałek, aby zmienić rozmiar. Kliknij dwukrotnie lub naciśnij Home, aby przywrócić.",
+                "unread": "Nieprzeczytane",
+                "aboutContext": "Wybierz agenta, aby porozmawiać o {name}.",
+                "notAddressable": "Obecnie nieosiągalny"
+            },
+            "mentions": {
+                "noMatch": "Żaden agent ani członek zespołu nie pasuje do „{query}”.",
+                "noMatchHint": "Pisz dalej albo naciśnij Esc, aby zostawić to jako tekst.",
+                "pickerHint": "↑↓ przesuń · ↵ wstaw · Esc ✕",
+                "pickerLabel": "Agenci i członkowie zespołu do wspomnienia",
+                "loading": "Szukanie…",
+                "overLimit": "Jedna wiadomość mieści najwyżej tyle wzmianek: {max}. Reszta zostaje zwykłym tekstem."
             },
             "secretOnce": {
                 "copy": "Kopiuj",

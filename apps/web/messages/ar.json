@@ -10249,6 +10249,37 @@
                 "noModels": "لا توجد نماذج متاحة",
                 "context": "سياق {value}"
             },
+            "conversations": {
+                "newConversation": "محادثة جديدة",
+                "nameThis": "تسمية هذه المحادثة",
+                "nameHint": "عند مسح الاسم تظهر الرسالة الأولى بدلًا منه.",
+                "nameTooLong": "لا يتجاوز الاسم {max} حرفًا. هذا الاسم {count}.",
+                "nameLabel": "اسم المحادثة",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "تعذّر حفظ الاسم. حاول مرة أخرى.",
+                "save": "حفظ",
+                "cancel": "إلغاء",
+                "emptyTitle": "لا توجد محادثات مع {agent} بعد.",
+                "emptyBody": "أرسل رسالة لبدء محادثة.",
+                "emptyAction": "مراسلة {agent}",
+                "loadError": "تعذّر تحميل المحادثات.",
+                "tryAgain": "إعادة المحاولة",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "مهمة رئيسية",
+                    "task": "مهمة",
+                    "work": "عمل",
+                    "idea": "فكرة",
+                    "agent": "وكيل"
+                },
+                "messagesLoadError": "تعذّر تحميل هذه المحادثة.",
+                "startHint": "أرسل رسالة لبدء محادثة مع {agent}.",
+                "placeholder": "رسالة إلى {agent}…",
+                "you": "أنت",
+                "attachments": "الملفات المرفقة",
+                "attachmentFallbackName": "مرفق",
+                "openAttachment": "فتح {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10269,8 +10300,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "رجوع",
+                "switch": "تبديل",
+                "switchPlaceholder": "ابحث عن الوكلاء والمحادثات…",
+                "agents": "الوكلاء",
                 "assistant": "Ever SI",
-                "close": "إغلاق Ever SI"
+                "assistantHint": "الأعمال والمحتوى وبياناتك",
+                "noAgents": "لا يوجد وكلاء مطابقون.",
+                "agentsLoadError": "تعذّر تحميل وكلائك.",
+                "close": "إغلاق Ever SI",
+                "resetWidth": "إعادة ضبط العرض",
+                "resizeHint": "اسحب، أو استخدم مفاتيح الأسهم، لتغيير الحجم. انقر نقرًا مزدوجًا أو اضغط Home لإعادة الضبط.",
+                "unread": "غير مقروء",
+                "aboutContext": "اختر وكيلًا للحديث عن {name}.",
+                "notAddressable": "غير متاح حاليًا"
+            },
+            "mentions": {
+                "noMatch": "لا يوجد وكيل أو زميل في الفريق يطابق «{query}».",
+                "noMatchHint": "تابع الكتابة، أو اضغط Esc لتركه نصًا.",
+                "pickerHint": "↑↓ تنقّل · ↵ إدراج · Esc ✕",
+                "pickerLabel": "الوكلاء وزملاء الفريق للإشارة إليهم",
+                "loading": "جارٍ البحث…",
+                "overLimit": "تصل {max} إشارات فقط في الرسالة الواحدة. يبقى الباقي نصًا عاديًا."
             },
             "secretOnce": {
                 "copy": "نسخ",

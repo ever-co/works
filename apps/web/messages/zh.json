@@ -10176,6 +10176,37 @@
                 "noModels": "没有可用模型",
                 "context": "{value} 上下文"
             },
+            "conversations": {
+                "newConversation": "新对话",
+                "nameThis": "为此对话命名",
+                "nameHint": "清空名称后，将改为显示第一条消息。",
+                "nameTooLong": "名称最多 {max} 个字符。当前为 {count} 个。",
+                "nameLabel": "对话名称",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "无法保存名称。请重试。",
+                "save": "保存",
+                "cancel": "取消",
+                "emptyTitle": "还没有与 {agent} 的对话。",
+                "emptyBody": "发送一条消息即可开始。",
+                "emptyAction": "给 {agent} 发消息",
+                "loadError": "无法加载对话。",
+                "tryAgain": "重试",
+                "contextChip": "{type}：{name}",
+                "contextTypes": {
+                    "mission": "使命",
+                    "task": "任务",
+                    "work": "作品",
+                    "idea": "想法",
+                    "agent": "代理"
+                },
+                "messagesLoadError": "无法加载此对话。",
+                "startHint": "发送一条消息，开始与 {agent} 的对话。",
+                "placeholder": "给 {agent} 发消息…",
+                "you": "你",
+                "attachments": "已附加的文件",
+                "attachmentFallbackName": "附件",
+                "openAttachment": "打开 {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "返回",
+                "switch": "切换",
+                "switchPlaceholder": "搜索代理和对话…",
+                "agents": "代理",
                 "assistant": "Ever SI",
-                "close": "关闭 Ever SI"
+                "assistantHint": "Works、内容和你的数据",
+                "noAgents": "没有匹配的代理。",
+                "agentsLoadError": "无法加载你的代理。",
+                "close": "关闭 Ever SI",
+                "resetWidth": "重置宽度",
+                "resizeHint": "拖动或使用方向键调整大小。双击或按 Home 键重置。",
+                "unread": "未读",
+                "aboutContext": "选择一个代理来讨论 {name}。",
+                "notAddressable": "当前无法联系"
+            },
+            "mentions": {
+                "noMatch": "没有与“{query}”匹配的代理或队友。",
+                "noMatchHint": "继续输入，或按 Esc 保留为文本。",
+                "pickerHint": "↑↓ 移动 · ↵ 插入 · Esc ✕",
+                "pickerLabel": "可提及的代理和队友",
+                "loading": "正在查找…",
+                "overLimit": "一条消息最多包含 {max} 个提及，其余保留为纯文本。"
             },
             "secretOnce": {
                 "copy": "复制",

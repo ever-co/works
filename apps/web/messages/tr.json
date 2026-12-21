@@ -10176,6 +10176,37 @@
                 "noModels": "Kullanılabilir model yok",
                 "context": "{value} bağlam"
             },
+            "conversations": {
+                "newConversation": "Yeni sohbet",
+                "nameThis": "Bu sohbete ad verin",
+                "nameHint": "Ad silinirse yerine ilk mesaj gösterilir.",
+                "nameTooLong": "Adlar en fazla {max} karakter olabilir. Bu ad {count} karakter.",
+                "nameLabel": "Sohbet adı",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Ad kaydedilemedi. Yeniden deneyin.",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "emptyTitle": "{agent} ile henüz sohbet yok.",
+                "emptyBody": "Başlatmak için bir mesaj gönderin.",
+                "emptyAction": "{agent} ile mesajlaş",
+                "loadError": "Sohbetler yüklenemedi.",
+                "tryAgain": "Yeniden dene",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Misyon",
+                    "task": "Görev",
+                    "work": "İş",
+                    "idea": "Fikir",
+                    "agent": "Ajan"
+                },
+                "messagesLoadError": "Bu sohbet yüklenemedi.",
+                "startHint": "{agent} ile sohbet başlatmak için bir mesaj gönderin.",
+                "placeholder": "{agent} için mesaj…",
+                "you": "Siz",
+                "attachments": "Ekli dosyalar",
+                "attachmentFallbackName": "Ek",
+                "openAttachment": "{name} öğesini aç"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "Geri",
+                "switch": "Değiştir",
+                "switchPlaceholder": "Ajanlarda ve sohbetlerde ara…",
+                "agents": "Ajanlar",
                 "assistant": "Ever SI",
-                "close": "Ever SI'ı kapat"
+                "assistantHint": "Works, içerik ve verileriniz",
+                "noAgents": "Eşleşen ajan yok.",
+                "agentsLoadError": "Ajanlarınız yüklenemedi.",
+                "close": "Ever SI'ı kapat",
+                "resetWidth": "Genişliği sıfırla",
+                "resizeHint": "Boyutlandırmak için sürükleyin veya ok tuşlarını kullanın. Sıfırlamak için çift tıklayın veya Home tuşuna basın.",
+                "unread": "Okunmadı",
+                "aboutContext": "{name} hakkında konuşmak için bir ajan seçin.",
+                "notAddressable": "Şu anda ulaşılamıyor"
+            },
+            "mentions": {
+                "noMatch": "\"{query}\" ile eşleşen ajan veya ekip arkadaşı yok.",
+                "noMatchHint": "Yazmaya devam edin ya da metin olarak bırakmak için Esc tuşuna basın.",
+                "pickerHint": "↑↓ gezin · ↵ ekle · Esc ✕",
+                "pickerLabel": "Bahsedilecek ajanlar ve ekip arkadaşları",
+                "loading": "Aranıyor…",
+                "overLimit": "Bir mesaja en fazla {max} bahsetme girer. Geri kalanı düz metin olarak kalır."
             },
             "secretOnce": {
                 "copy": "Kopyala",

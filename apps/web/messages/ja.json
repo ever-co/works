@@ -10176,6 +10176,37 @@
                 "noModels": "利用できるモデルがありません",
                 "context": "コンテキスト {value}"
             },
+            "conversations": {
+                "newConversation": "新しい会話",
+                "nameThis": "この会話に名前を付ける",
+                "nameHint": "名前を消すと、代わりに最初のメッセージが表示されます。",
+                "nameTooLong": "名前は {max} 文字までです。この名前は {count} 文字です。",
+                "nameLabel": "会話の名前",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "名前を保存できませんでした。もう一度お試しください。",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "emptyTitle": "{agent} との会話はまだありません。",
+                "emptyBody": "メッセージを送って会話を始めましょう。",
+                "emptyAction": "{agent} にメッセージ",
+                "loadError": "会話を読み込めませんでした。",
+                "tryAgain": "再試行",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "ミッション",
+                    "task": "タスク",
+                    "work": "ワーク",
+                    "idea": "アイデア",
+                    "agent": "エージェント"
+                },
+                "messagesLoadError": "この会話を読み込めませんでした。",
+                "startHint": "メッセージを送って {agent} との会話を始めましょう。",
+                "placeholder": "{agent} にメッセージ…",
+                "you": "あなた",
+                "attachments": "添付ファイル",
+                "attachmentFallbackName": "添付",
+                "openAttachment": "{name} を開く"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "戻る",
+                "switch": "切り替え",
+                "switchPlaceholder": "エージェントと会話を検索…",
+                "agents": "エージェント",
                 "assistant": "Ever SI",
-                "close": "Ever SI を閉じる"
+                "assistantHint": "Works、コンテンツ、データ",
+                "noAgents": "一致するエージェントはありません。",
+                "agentsLoadError": "エージェントを読み込めませんでした。",
+                "close": "Ever SI を閉じる",
+                "resetWidth": "幅をリセット",
+                "resizeHint": "ドラッグするか矢印キーでサイズを変更します。ダブルクリックするか Home キーでリセットします。",
+                "unread": "未読",
+                "aboutContext": "{name} について話すエージェントを選んでください。",
+                "notAddressable": "現在は宛先にできません"
+            },
+            "mentions": {
+                "noMatch": "「{query}」に一致するエージェントやチームメンバーはいません。",
+                "noMatchHint": "入力を続けるか、Esc を押してテキストのままにします。",
+                "pickerHint": "↑↓ 移動 · ↵ 挿入 · Esc ✕",
+                "pickerLabel": "メンションするエージェントとチームメンバー",
+                "loading": "検索中…",
+                "overLimit": "1 つのメッセージに入るメンションは {max} 件までです。残りは通常のテキストになります。"
             },
             "secretOnce": {
                 "copy": "コピー",

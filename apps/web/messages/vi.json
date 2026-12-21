@@ -10176,6 +10176,37 @@
                 "noModels": "Không có mô hình nào",
                 "context": "ngữ cảnh {value}"
             },
+            "conversations": {
+                "newConversation": "Cuộc trò chuyện mới",
+                "nameThis": "Đặt tên cho cuộc trò chuyện này",
+                "nameHint": "Khi xóa tên, tin nhắn đầu tiên sẽ hiển thị thay thế.",
+                "nameTooLong": "Tên dài tối đa {max} ký tự. Tên này có {count}.",
+                "nameLabel": "Tên cuộc trò chuyện",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Không thể lưu tên. Hãy thử lại.",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "emptyTitle": "Chưa có cuộc trò chuyện nào với {agent}.",
+                "emptyBody": "Gửi một tin nhắn để bắt đầu.",
+                "emptyAction": "Nhắn tin cho {agent}",
+                "loadError": "Không thể tải các cuộc trò chuyện.",
+                "tryAgain": "Thử lại",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Nhiệm vụ",
+                    "task": "Task",
+                    "work": "Công việc",
+                    "idea": "Ý tưởng",
+                    "agent": "Tác nhân"
+                },
+                "messagesLoadError": "Không thể tải cuộc trò chuyện này.",
+                "startHint": "Gửi một tin nhắn để bắt đầu trò chuyện với {agent}.",
+                "placeholder": "Nhắn cho {agent}…",
+                "you": "Bạn",
+                "attachments": "Tệp đính kèm",
+                "attachmentFallbackName": "Đính kèm",
+                "openAttachment": "Mở {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "Quay lại",
+                "switch": "Chuyển",
+                "switchPlaceholder": "Tìm tác nhân và cuộc trò chuyện…",
+                "agents": "Tác nhân",
                 "assistant": "Ever SI",
-                "close": "Đóng Ever SI"
+                "assistantHint": "Works, nội dung và dữ liệu của bạn",
+                "noAgents": "Không có tác nhân nào khớp.",
+                "agentsLoadError": "Không thể tải các tác nhân của bạn.",
+                "close": "Đóng Ever SI",
+                "resetWidth": "Đặt lại chiều rộng",
+                "resizeHint": "Kéo, hoặc dùng phím mũi tên, để đổi kích thước. Nhấp đúp hoặc nhấn Home để đặt lại.",
+                "unread": "Chưa đọc",
+                "aboutContext": "Chọn một tác nhân để trao đổi về {name}.",
+                "notAddressable": "Hiện không thể nhắn đến"
+            },
+            "mentions": {
+                "noMatch": "Không có tác nhân hoặc đồng đội nào khớp với \"{query}\".",
+                "noMatchHint": "Tiếp tục gõ, hoặc nhấn Esc để giữ nguyên dạng văn bản.",
+                "pickerHint": "↑↓ di chuyển · ↵ chèn · Esc ✕",
+                "pickerLabel": "Tác nhân và đồng đội để nhắc đến",
+                "loading": "Đang tìm…",
+                "overLimit": "Một tin nhắn chỉ nhận tối đa {max} lượt nhắc. Phần còn lại giữ nguyên là văn bản."
             },
             "secretOnce": {
                 "copy": "Sao chép",

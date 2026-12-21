@@ -10176,6 +10176,37 @@
                 "noModels": "कोई मॉडल उपलब्ध नहीं",
                 "context": "{value} संदर्भ"
             },
+            "conversations": {
+                "newConversation": "नई बातचीत",
+                "nameThis": "इस बातचीत को नाम दें",
+                "nameHint": "नाम हटाने पर उसकी जगह पहला संदेश दिखता है।",
+                "nameTooLong": "नाम अधिकतम {max} अक्षरों का हो सकता है। यह {count} का है।",
+                "nameLabel": "बातचीत का नाम",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "नाम सहेजा नहीं जा सका। फिर से कोशिश करें।",
+                "save": "सहेजें",
+                "cancel": "रद्द करें",
+                "emptyTitle": "{agent} के साथ अभी कोई बातचीत नहीं है।",
+                "emptyBody": "शुरू करने के लिए एक संदेश भेजें।",
+                "emptyAction": "{agent} को संदेश भेजें",
+                "loadError": "बातचीत लोड नहीं हो सकीं।",
+                "tryAgain": "फिर से कोशिश करें",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "मिशन",
+                    "task": "टास्क",
+                    "work": "कार्य",
+                    "idea": "विचार",
+                    "agent": "एजेंट"
+                },
+                "messagesLoadError": "यह बातचीत लोड नहीं हो सकी।",
+                "startHint": "{agent} के साथ बातचीत शुरू करने के लिए एक संदेश भेजें।",
+                "placeholder": "{agent} को संदेश…",
+                "you": "आप",
+                "attachments": "संलग्न फ़ाइलें",
+                "attachmentFallbackName": "अटैचमेंट",
+                "openAttachment": "{name} खोलें"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "वापस",
+                "switch": "बदलें",
+                "switchPlaceholder": "एजेंट और बातचीत खोजें…",
+                "agents": "एजेंट",
                 "assistant": "Ever SI",
-                "close": "Ever SI बंद करें"
+                "assistantHint": "Works, सामग्री और आपका डेटा",
+                "noAgents": "कोई एजेंट मेल नहीं खाता।",
+                "agentsLoadError": "आपके एजेंट लोड नहीं हो सके।",
+                "close": "Ever SI बंद करें",
+                "resetWidth": "चौड़ाई रीसेट करें",
+                "resizeHint": "आकार बदलने के लिए खींचें, या तीर कुंजियों का उपयोग करें। रीसेट करने के लिए डबल-क्लिक करें या Home दबाएँ।",
+                "unread": "अपठित",
+                "aboutContext": "{name} के बारे में बात करने के लिए एक एजेंट चुनें।",
+                "notAddressable": "अभी उपलब्ध नहीं"
+            },
+            "mentions": {
+                "noMatch": "कोई एजेंट या टीम साथी \"{query}\" से मेल नहीं खाता।",
+                "noMatchHint": "टाइप करते रहें, या इसे टेक्स्ट के रूप में छोड़ने के लिए Esc दबाएँ।",
+                "pickerHint": "↑↓ चलाएँ · ↵ डालें · Esc ✕",
+                "pickerLabel": "उल्लेख के लिए एजेंट और टीम साथी",
+                "loading": "खोज रहे हैं…",
+                "overLimit": "एक संदेश में केवल {max} उल्लेख जाते हैं। बाकी सामान्य टेक्स्ट रहते हैं।"
             },
             "secretOnce": {
                 "copy": "कॉपी करें",

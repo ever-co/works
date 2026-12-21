@@ -10176,6 +10176,37 @@
                 "noModels": "Geen modellen beschikbaar",
                 "context": "{value} context"
             },
+            "conversations": {
+                "newConversation": "Nieuw gesprek",
+                "nameThis": "Dit gesprek een naam geven",
+                "nameHint": "Zonder naam wordt het eerste bericht getoond.",
+                "nameTooLong": "Namen hebben maximaal {max} tekens. Deze heeft er {count}.",
+                "nameLabel": "Naam van het gesprek",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "De naam kon niet worden opgeslagen. Probeer het opnieuw.",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "emptyTitle": "Nog geen gesprekken met {agent}.",
+                "emptyBody": "Stuur een bericht om er een te beginnen.",
+                "emptyAction": "Bericht aan {agent}",
+                "loadError": "Gesprekken konden niet worden geladen.",
+                "tryAgain": "Opnieuw proberen",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Missie",
+                    "task": "Taak",
+                    "work": "Werk",
+                    "idea": "Idee",
+                    "agent": "Agent"
+                },
+                "messagesLoadError": "Dit gesprek kon niet worden geladen.",
+                "startHint": "Stuur een bericht om een gesprek met {agent} te beginnen.",
+                "placeholder": "Bericht aan {agent}…",
+                "you": "Jij",
+                "attachments": "Bijgevoegde bestanden",
+                "attachmentFallbackName": "Bijlage",
+                "openAttachment": "{name} openen"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "Terug",
+                "switch": "Wisselen",
+                "switchPlaceholder": "Agents en gesprekken zoeken…",
+                "agents": "Agents",
                 "assistant": "Ever SI",
-                "close": "Ever SI sluiten"
+                "assistantHint": "Works, inhoud en je gegevens",
+                "noAgents": "Geen agents gevonden.",
+                "agentsLoadError": "Je agents konden niet worden geladen.",
+                "close": "Ever SI sluiten",
+                "resetWidth": "Breedte herstellen",
+                "resizeHint": "Sleep, of gebruik de pijltjestoetsen, om het formaat te wijzigen. Dubbelklik of druk op Home om te herstellen.",
+                "unread": "Ongelezen",
+                "aboutContext": "Kies een agent om over {name} te praten.",
+                "notAddressable": "Nu niet bereikbaar"
+            },
+            "mentions": {
+                "noMatch": "Geen agent of teamgenoot komt overeen met \"{query}\".",
+                "noMatchHint": "Typ verder, of druk op Esc om het als tekst te laten staan.",
+                "pickerHint": "↑↓ verplaatsen · ↵ invoegen · Esc ✕",
+                "pickerLabel": "Agents en teamgenoten om te vermelden",
+                "loading": "Zoeken…",
+                "overLimit": "Er gaan maar {max} vermeldingen in één bericht. De rest blijft gewone tekst."
             },
             "secretOnce": {
                 "copy": "Kopiëren",

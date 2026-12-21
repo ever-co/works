@@ -10176,6 +10176,37 @@
                 "noModels": "Tidak ada model tersedia",
                 "context": "konteks {value}"
             },
+            "conversations": {
+                "newConversation": "Percakapan baru",
+                "nameThis": "Beri nama percakapan ini",
+                "nameHint": "Tanpa nama, pesan pertama ditampilkan sebagai gantinya.",
+                "nameTooLong": "Nama paling banyak {max} karakter. Yang ini {count}.",
+                "nameLabel": "Nama percakapan",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Nama tidak dapat disimpan. Coba lagi.",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "emptyTitle": "Belum ada percakapan dengan {agent}.",
+                "emptyBody": "Kirim pesan untuk memulainya.",
+                "emptyAction": "Kirim pesan ke {agent}",
+                "loadError": "Percakapan tidak dapat dimuat.",
+                "tryAgain": "Coba lagi",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Misi",
+                    "task": "Tugas",
+                    "work": "Karya",
+                    "idea": "Ide",
+                    "agent": "Agen"
+                },
+                "messagesLoadError": "Percakapan ini tidak dapat dimuat.",
+                "startHint": "Kirim pesan untuk memulai percakapan dengan {agent}.",
+                "placeholder": "Pesan ke {agent}…",
+                "you": "Anda",
+                "attachments": "File terlampir",
+                "attachmentFallbackName": "Lampiran",
+                "openAttachment": "Buka {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "Kembali",
+                "switch": "Ganti",
+                "switchPlaceholder": "Cari agen dan percakapan…",
+                "agents": "Agen",
                 "assistant": "Ever SI",
-                "close": "Tutup Ever SI"
+                "assistantHint": "Works, konten, dan data Anda",
+                "noAgents": "Tidak ada agen yang cocok.",
+                "agentsLoadError": "Agen Anda tidak dapat dimuat.",
+                "close": "Tutup Ever SI",
+                "resetWidth": "Atur ulang lebar",
+                "resizeHint": "Seret, atau gunakan tombol panah, untuk mengubah ukuran. Klik dua kali atau tekan Home untuk mengatur ulang.",
+                "unread": "Belum dibaca",
+                "aboutContext": "Pilih agen untuk membahas {name}.",
+                "notAddressable": "Saat ini tidak dapat dihubungi"
+            },
+            "mentions": {
+                "noMatch": "Tidak ada agen atau rekan tim yang cocok dengan \"{query}\".",
+                "noMatchHint": "Terus mengetik, atau tekan Esc untuk membiarkannya sebagai teks.",
+                "pickerHint": "↑↓ pindah · ↵ sisipkan · Esc ✕",
+                "pickerLabel": "Agen dan rekan tim untuk disebut",
+                "loading": "Mencari…",
+                "overLimit": "Hanya {max} sebutan yang masuk dalam satu pesan. Sisanya tetap teks biasa."
             },
             "secretOnce": {
                 "copy": "Salin",

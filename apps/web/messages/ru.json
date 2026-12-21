@@ -10176,6 +10176,37 @@
                 "noModels": "Нет доступных моделей",
                 "context": "контекст {value}"
             },
+            "conversations": {
+                "newConversation": "Новый разговор",
+                "nameThis": "Назвать этот разговор",
+                "nameHint": "Если очистить название, вместо него будет показано первое сообщение.",
+                "nameTooLong": "Максимум символов в названии: {max}. В этом: {count}.",
+                "nameLabel": "Название разговора",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Не удалось сохранить название. Попробуйте ещё раз.",
+                "save": "Сохранить",
+                "cancel": "Отмена",
+                "emptyTitle": "Разговоров с {agent} пока нет.",
+                "emptyBody": "Отправьте сообщение, чтобы начать разговор.",
+                "emptyAction": "Написать {agent}",
+                "loadError": "Не удалось загрузить разговоры.",
+                "tryAgain": "Повторить",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Миссия",
+                    "task": "Задача",
+                    "work": "Работа",
+                    "idea": "Идея",
+                    "agent": "Агент"
+                },
+                "messagesLoadError": "Не удалось загрузить этот разговор.",
+                "startHint": "Отправьте сообщение, чтобы начать разговор с {agent}.",
+                "placeholder": "Сообщение для {agent}…",
+                "you": "Вы",
+                "attachments": "Прикреплённые файлы",
+                "attachmentFallbackName": "Вложение",
+                "openAttachment": "Открыть {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10196,8 +10227,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "Назад",
+                "switch": "Переключить",
+                "switchPlaceholder": "Поиск агентов и разговоров…",
+                "agents": "Агенты",
                 "assistant": "Ever SI",
-                "close": "Закрыть Ever SI"
+                "assistantHint": "Works, контент и ваши данные",
+                "noAgents": "Подходящих агентов нет.",
+                "agentsLoadError": "Не удалось загрузить ваших агентов.",
+                "close": "Закрыть Ever SI",
+                "resetWidth": "Сбросить ширину",
+                "resizeHint": "Перетащите или используйте клавиши со стрелками, чтобы изменить размер. Дважды щёлкните или нажмите Home, чтобы сбросить.",
+                "unread": "Не прочитано",
+                "aboutContext": "Выберите агента, чтобы поговорить о {name}.",
+                "notAddressable": "Сейчас недоступен"
+            },
+            "mentions": {
+                "noMatch": "Нет агента или участника команды, подходящего под «{query}».",
+                "noMatchHint": "Продолжайте печатать или нажмите Esc, чтобы оставить это текстом.",
+                "pickerHint": "↑↓ выбор · ↵ вставить · Esc ✕",
+                "pickerLabel": "Агенты и участники команды для упоминания",
+                "loading": "Поиск…",
+                "overLimit": "Упоминаний в одном сообщении: не больше {max}. Остальные останутся обычным текстом."
             },
             "secretOnce": {
                 "copy": "Копировать",

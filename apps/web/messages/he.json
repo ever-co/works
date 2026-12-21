@@ -10249,6 +10249,37 @@
                 "noModels": "אין מודלים זמינים",
                 "context": "הקשר {value}"
             },
+            "conversations": {
+                "newConversation": "שיחה חדשה",
+                "nameThis": "תן שם לשיחה הזו",
+                "nameHint": "בלי שם, ההודעה הראשונה מוצגת במקומו.",
+                "nameTooLong": "שמות מוגבלים ל-{max} תווים. בשם הזה יש {count}.",
+                "nameLabel": "שם השיחה",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "לא ניתן היה לשמור את השם. נסה שוב.",
+                "save": "שמור",
+                "cancel": "ביטול",
+                "emptyTitle": "עדיין אין שיחות עם {agent}.",
+                "emptyBody": "שלח הודעה כדי להתחיל שיחה.",
+                "emptyAction": "שלח הודעה ל-{agent}",
+                "loadError": "לא ניתן היה לטעון את השיחות.",
+                "tryAgain": "נסה שוב",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "שליחות",
+                    "task": "משימה",
+                    "work": "עבודה",
+                    "idea": "רעיון",
+                    "agent": "סוכן"
+                },
+                "messagesLoadError": "לא ניתן היה לטעון את השיחה הזו.",
+                "startHint": "שלח הודעה כדי להתחיל שיחה עם {agent}.",
+                "placeholder": "הודעה ל-{agent}…",
+                "you": "אתה",
+                "attachments": "קבצים מצורפים",
+                "attachmentFallbackName": "קובץ מצורף",
+                "openAttachment": "פתח את {name}"
+            },
             "changeCard": {
                 "starting": "Starting…",
                 "cancelled": "Cancelled",
@@ -10269,8 +10300,28 @@
                 "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
             },
             "panel": {
+                "back": "חזרה",
+                "switch": "החלפה",
+                "switchPlaceholder": "חיפוש סוכנים ושיחות…",
+                "agents": "סוכנים",
                 "assistant": "Ever SI",
-                "close": "סגירת Ever SI"
+                "assistantHint": "Works, תוכן והנתונים שלך",
+                "noAgents": "אין סוכנים תואמים.",
+                "agentsLoadError": "לא ניתן היה לטעון את הסוכנים שלך.",
+                "close": "סגירת Ever SI",
+                "resetWidth": "איפוס רוחב",
+                "resizeHint": "גרור, או השתמש במקשי החיצים, כדי לשנות גודל. לחץ פעמיים או הקש Home כדי לאפס.",
+                "unread": "לא נקרא",
+                "aboutContext": "בחר סוכן כדי לדבר על {name}.",
+                "notAddressable": "לא זמין כרגע"
+            },
+            "mentions": {
+                "noMatch": "אין סוכן או חבר צוות שמתאים ל-\"{query}\".",
+                "noMatchHint": "המשך להקליד, או הקש Esc כדי להשאיר את זה כטקסט.",
+                "pickerHint": "↑↓ מעבר · ↵ הוספה · Esc ✕",
+                "pickerLabel": "סוכנים וחברי צוות לאזכור",
+                "loading": "מחפש…",
+                "overLimit": "רק {max} אזכורים נכנסים להודעה אחת. השאר נשארים טקסט רגיל."
             },
             "secretOnce": {
                 "copy": "העתקה",
