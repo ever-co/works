@@ -219,11 +219,11 @@ POST /api/works/:id/sync
 
 The manual escape valve. It bypasses the dispatcher cadence and returns `202` with the same three-gate outcome the dispatcher would have produced:
 
-| Response                                         | Meaning                                                                            |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `{ "status": "enqueued", "outcome": "success" }` | The run started and the render completed.                                          |
-| `{ "status": "skipped", "reason": … }`           | A gate declined: `retry-backoff`, `sync-in-progress`, or `generation-in-progress`. |
-| `{ "status": "failed", "errorClass": … }`        | The run failed; the class tells you whether retrying is worthwhile.                |
+| Response                                         | Meaning                                                                                                                                                                                 |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{ "status": "enqueued", "outcome": "success" }` | The run started and the render completed.                                                                                                                                               |
+| `{ "status": "skipped", "reason": … }`           | A gate declined: `retry-backoff`, `sync-in-progress`, or `generation-in-progress`; or the render gate found nothing to sync: `data-repo-too-large`, `no-data-dir` or `data-repo-empty`. |
+| `{ "status": "failed", "errorClass": … }`        | The run failed; the class tells you whether retrying is worthwhile.                                                                                                                     |
 
 Editor role or higher on the Work is required — an unknown Work returns `404`, a Work you cannot edit returns `403`.
 
