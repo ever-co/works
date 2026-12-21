@@ -183,6 +183,12 @@ describe('Whole public quotations', () => {
     const respond = (answer: string, ids: string[], rows = sources) =>
         groundedAnswer('test', 'v1', rows, JSON.stringify({ answer, sources: ids }));
 
+    it('accepts a complete public quotation of its cited listing', () => {
+        const answer = respond(quote(sources[0]), ['first']);
+        expect(answer.answer).toBe(quote(sources[0]));
+        expect(answer.claims.map((row) => row.source)).toEqual(['first']);
+    });
+
     it('refuses another retrieved listing quoted under the wrong slug', () => {
         expect(() => respond(quote(sources[1]), ['first'])).toThrow();
     });
