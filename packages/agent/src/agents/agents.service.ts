@@ -136,6 +136,12 @@ export interface AgentAttachmentListRow extends AgentAttachment {
     url?: string | null;
 }
 
+/** What {@link AgentsService.getBudget} reads: the Agent, and its budget row or `null` when no cap was ever set. */
+export interface AgentBudgetRead {
+    agent: AgentDto;
+    budget: AgentBudget | null;
+}
+
 export interface UpdateAgentInput {
     name?: string;
     title?: string | null;
@@ -1134,7 +1140,7 @@ export class AgentsService {
         userId: string,
         id: string,
         ownershipScope?: OwnershipScope,
-    ): Promise<{ agent: AgentDto; budget: AgentBudget | null }> {
+    ): Promise<AgentBudgetRead> {
         const agent = await this.requireOwned(userId, id, ownershipScope);
         const budget = await this.budgets.findByAgentId(id);
         return { agent: toAgentDto(agent), budget };
