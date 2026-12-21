@@ -33,4 +33,13 @@ describe('ShinyText', () => {
             'g',
         ]);
     });
+
+    it('still shines letter by letter in Cyrillic and Greek', () => {
+        expect(shiningBoxes('Готово')).toEqual(['Г', 'о', 'т', 'о', 'в', 'о']);
+        expect(shiningBoxes('Έτοιμο')).toEqual(['Έ', 'τ', 'ο', 'ι', 'μ', 'ο']);
+    });
+
+    it('keeps an emoji whole instead of splitting it into two broken halves', () => {
+        expect(shiningBoxes('Ready 🚀')).toEqual(['Ready 🚀']);
+    });
 });
