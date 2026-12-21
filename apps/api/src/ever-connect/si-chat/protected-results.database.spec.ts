@@ -128,6 +128,19 @@ async function setup(db: DataSource, message: ChatMessage) {
     ).rejects.toMatchObject({ code: pg ? '23503' : 'SQLITE_CONSTRAINT_FOREIGNKEY' });
 }
 
+// TypeORM's PostgreSQL table introspection can return columns in heap order. Check
+// the actual index key positions on both engines, including after a migration replay.
+async function indexColumns(db: DataSource, name: string) {
+    const sql =
+        db.options.type === 'postgres'
+            ? `SELECT pg_get_indexdef(indexrelid, n, true) AS name
+         FROM pg_index, generate_series(1, indnkeyatts) n
+         WHERE indexrelid = $1::regclass ORDER BY n`
+            : 'SELECT name FROM pragma_index_info(?) ORDER BY seqno';
+    const rows = await db.query<Array<{ name: string }>>(sql, [name]);
+    return rows.map((row) => row.name);
+}
+
 async function checkMigration(db: DataSource) {
     const pg = db.options.type === 'postgres';
     const runner = db.createQueryRunner();
@@ -136,8 +149,22 @@ async function checkMigration(db: DataSource) {
         await migration.up(runner);
         const table = await runner.getTable('ever_si_chat_results');
         expect(table?.indices.map((index) => index.name).sort()).toEqual([
+            'idx_ever_si_chat_active',
             'idx_ever_si_chat_due',
             'idx_ever_si_chat_member',
+        ]);
+        expect(await indexColumns(db, 'idx_ever_si_chat_active')).toEqual([
+            'tenant_id',
+            'organization_id',
+            'notice',
+            'message_id',
+        ]);
+        expect(await indexColumns(db, 'idx_ever_si_chat_member')).toEqual([
+            'tenant_id',
+            'organization_id',
+            'user_id',
+            'notice',
+            'message_id',
         ]);
         expect(table?.primaryColumns.map((column) => column.name)).toEqual(['message_id']);
         expect(table?.findColumnByName('message_id')?.type).toBe(pg ? 'uuid' : 'varchar');

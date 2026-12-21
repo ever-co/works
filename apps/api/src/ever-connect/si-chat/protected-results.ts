@@ -314,7 +314,16 @@ export class ProtectedResults {
         const ref = reference(row);
         const used = storedAuthority(ref, row.lineage);
         if (!used) return this.remove(row, 'access');
-        const reason = removalReason(used, await this.current(ref));
+        let live: ChatAuthority | null;
+        try {
+            live = await this.current(ref);
+        } catch {
+            // Deleting an organization clears the parent scope columns. This independent
+            // proof of detachment survives even when the former authority cannot respond.
+            if (!(await this.anchored(ref))) return this.remove(row, 'access');
+            throw denied();
+        }
+        const reason = removalReason(used, live);
         if (!(await this.anchored(ref))) return this.remove(row, 'access');
         if (reason) return this.remove(row, reason);
         return { used };
@@ -412,6 +421,8 @@ export class ProtectedResults {
                 }
             }
             if (rows.length <= pageSize) return counts;
+            // The query resumes strictly after this key. Advancing past the lookahead
+            // row itself would skip the first unchecked message on the following page.
             after = rows[pageSize - 1].message_id;
         }
         if (!after) throw denied();

@@ -510,3 +510,77 @@ it('bounds each check and resumes a serialized cursor after a restart with fresh
     expect(await restarted.memberLeft(one)).toEqual({ checked: 100, removed: 100, pending: 0 });
     expect((await rows()).every((row) => row.payload === null)).toBe(true);
 }, 30000);
+
+it('checks the aggregate plaintext limit in UTF-8 bytes before sealing', async () => {
+    const encrypt = jest.spyOn(secrets, 'encryptValue');
+    const sample = answer();
+    sample.answer = 'x';
+    sample.results[0].payload = 'a'.repeat(32000);
+    await (
+        await results.begin(one)
+    )(sample);
+    const overhead = Buffer.byteLength(String(encrypt.mock.calls[0][0])) - 1;
+    const edge = { ...one, messageId: 'filled' };
+    const over = { ...one, messageId: 'excess' };
+    await insertMessage(edge);
+    await insertMessage(over);
+    const exact = 'x'.repeat(46000 - overhead);
+    await (
+        await results.begin(edge)
+    )({ ...sample, answer: exact });
+    expect(Buffer.byteLength(String(encrypt.mock.calls[1][0]))).toBe(46000);
+    const saved = (await rows()).find((row) => row.message_id === edge.messageId)!;
+    expect(Buffer.byteLength(saved.payload!)).toBeLessThanOrEqual(64000);
+    expect(await results.read(edge)).toMatchObject({ answer: exact });
+    await expect(
+        (await results.begin(over))({ ...sample, answer: exact.slice(1) + 'é' }),
+    ).rejects.toThrow();
+    expect(encrypt).toHaveBeenCalledTimes(2);
+    expect(await rows()).toHaveLength(2);
+});
+
+it('retires detached organization data even if the authority no longer resolves it', async () => {
+    for (const ref of [one, two]) await (await results.begin(ref))(answer());
+    await db.query('UPDATE conversations SET organizationId=NULL WHERE id=?', [one.conversationId]);
+    await db.query('UPDATE conversation_messages SET organizationId=NULL WHERE id=?', [
+        one.messageId,
+    ]);
+    const unavailable = fresh(() => Promise.reject(new Error('Unavailable')));
+    expect(await new RemovalSweepJob(unavailable).tieEnded(one)).toEqual({
+        checked: 2,
+        removed: 1,
+        pending: 1,
+    });
+    expect((await rows())[0]).toMatchObject({
+        notice: 'access',
+        payload: null,
+        lineage: null,
+        due: null,
+    });
+    expect(await results.read(two)).toMatchObject({ answer: mark });
+});
+
+it('retires a bundle if the last pre-insert authority response was already stale', async () => {
+    const started = signal();
+    const resumed = signal();
+    let calls = 0;
+    const racing = fresh(async () => {
+        if (++calls !== 2) return grants.get(key(one)) ?? null;
+        const previous = structuredClone(rights());
+        started.resolve();
+        await resumed.promise;
+        return previous;
+    });
+    const writing = (await racing.begin(one))(answer());
+    await started.promise;
+    grants.clear();
+    resumed.resolve();
+    await expect(writing).rejects.toThrow('Protected answer unavailable');
+    expect((await rows())[0]).toMatchObject({
+        notice: 'access',
+        payload: null,
+        lineage: null,
+        due: null,
+    });
+    expect(await results.read(one)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'access' });
+});

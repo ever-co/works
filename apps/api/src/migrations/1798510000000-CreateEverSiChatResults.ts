@@ -46,8 +46,18 @@ export class CreateEverSiChatResults1798510000000 implements MigrationInterface 
                         columnNames: ['tenant_id', 'organization_id', 'due', 'message_id'],
                     },
                     {
+                        name: 'idx_ever_si_chat_active',
+                        columnNames: ['tenant_id', 'organization_id', 'notice', 'message_id'],
+                    },
+                    {
                         name: 'idx_ever_si_chat_member',
-                        columnNames: ['tenant_id', 'organization_id', 'user_id', 'message_id'],
+                        columnNames: [
+                            'tenant_id',
+                            'organization_id',
+                            'user_id',
+                            'notice',
+                            'message_id',
+                        ],
                     },
                 ],
             }),
