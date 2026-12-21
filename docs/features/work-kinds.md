@@ -206,13 +206,14 @@ curl -X POST "https://api.ever.works/api/works" \
 
 The response is the usual envelope — `{ "status": "success", "work": { ..., "kind": "blog", "websiteTemplateId": null } }` — and the kind is echoed by `GET /api/works/:id` and in the `GET /api/works` listing. Input is normalized at the boundary (`normalizeCreateWorkKind`, enforced by `@IsIn` on `CreateWorkDto`):
 
-| You send                                                 | Persisted                               |
-| -------------------------------------------------------- | --------------------------------------- |
-| `"blog"`, `" WEBSITE "`                                  | `blog`, `website`                       |
-| `"landing"`                                              | `landing-page`                          |
-| `"company"`                                              | `default`                               |
-| unknown string, number, `null`, `""`, or omitted         | `default`                               |
-| `"campaign"`, `"project"`, or any unknown extra property | `400` (`@IsIn`, `forbidNonWhitelisted`) |
+| You send                                         | Persisted                                                |
+| ------------------------------------------------ | -------------------------------------------------------- |
+| `"blog"`, `" WEBSITE "`                          | `blog`, `website`                                        |
+| `"landing"`                                      | `landing-page`                                           |
+| `"company"`                                      | `default`                                                |
+| unknown string, number, `null`, `""`, or omitted | `default`                                                |
+| `"campaign"`, `"project"`                        | `400` (`@IsIn`), naming the route that creates that kind |
+| any unknown extra property                       | `400` (`forbidNonWhitelisted`)                           |
 
 To pin a template at the same time, add `"websiteTemplateId": "classic"` (or `"web"`, `"minimal"`, `"web-minimal"`); an unknown id is a `400`.
 
