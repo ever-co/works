@@ -18,7 +18,7 @@ export interface SkillBudgetFit<T extends SkillBudgetCandidate> {
 }
 
 /**
- * Skills feature — Phase 10.4 greedy fit-into-budget: keep skills in
+ * Skills feature, Phase 10.4 greedy fit-into-budget: keep skills in
  * priority order (lower = higher) until the next one would push the
  * bundle over `capTokens`. A skill that does not fit is dropped whole,
  * never cut, and a smaller one after it may still fit.

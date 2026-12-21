@@ -81,7 +81,7 @@ describe('PipelineModule', () => {
         // full executor's @Optional() EnvironmentsService injection
         // (agentId → runtime Environment resolution) resolves at runtime.
         expect(names).toContain('EnvironmentsModule');
-        // Skills — SkillsModule must be in scope so the step executor's
+        // Skills: SkillsModule must be in scope so the step executor's
         // @Optional() GeneratorSkillsService injection resolves at runtime.
         expect(names).toContain('SkillsModule');
         // PluginsModule stays globally-registered via forRoot() at the
@@ -200,7 +200,7 @@ describe('PipelineModule — runtime DI resolution (row 33c)', () => {
         expect((service as any).generatorSkills).toBe(generatorSkillsStub);
     });
 
-    it('StepPipelineExecutorService — @Optional() injection leaves generatorSkills undefined when not in scope', async () => {
+    it('StepPipelineExecutorService: @Optional() injection leaves generatorSkills undefined when not in scope', async () => {
         const module: TestingModule = await Test.createTestingModule({
             providers: [StepPipelineExecutorService, PipelineBuilderService, ...baseProviders()],
         }).compile();

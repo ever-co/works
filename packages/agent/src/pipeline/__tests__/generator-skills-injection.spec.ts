@@ -24,7 +24,7 @@ import type {
 } from '@ever-works/plugin';
 
 /**
- * Skills feature — a Work generation run applies the skills bound for the
+ * Skills feature: a Work generation run applies the skills bound for the
  * generator. Drives a real `StepPipelineExecutorService` through two steps
  * that each send one `askJson` instruction, and records what reaches the
  * AI facade the pipeline facade bound for the run.

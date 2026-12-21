@@ -844,7 +844,7 @@ export class TriggerInternalController implements OnModuleInit {
         // `FleetModule`. Appended LAST + `@Optional()` per the arity rule above.
         @Optional()
         private readonly fleetAiCompletionService?: FleetAiCompletionService,
-        // Skills feature — a Work generation the Trigger.dev worker runs reads
+        // Skills feature: a Work generation the Trigger.dev worker runs reads
         // the skills bound for the generator through `resolveForGeneration()`,
         // the service's only method, over the internal RPC channel. Provided
         // and exported by the agent `SkillsModule`. Appended LAST + `@Optional()`
@@ -1069,7 +1069,7 @@ export class TriggerInternalController implements OnModuleInit {
             // Skills shelf — `skill-readiness-sweep` calls `sweepStale()`
             // here (allow-list auto-derived).
             SkillReadinessService: this.skillReadinessService,
-            // Skills feature — a worker-hosted Work generation calls
+            // Skills feature: a worker-hosted Work generation calls
             // `resolveForGeneration()` here (allow-list auto-derived).
             GeneratorSkillsService: this.generatorSkillsService,
             // APW-02 T28 — the App upstream trio. `AppUpstreamStateService` backs

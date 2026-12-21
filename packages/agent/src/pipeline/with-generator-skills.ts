@@ -9,7 +9,7 @@ import type {
 } from '@ever-works/plugin';
 
 /**
- * Skills feature — the step context a generation run hands to its steps
+ * Skills feature: the step context a generation run hands to its steps
  * when skills are bound for the generator: every `askJson` instruction
  * ends with the skills block. Pipelines send their instructions through
  * `askJson` only; the chat-completion methods stay as they are.

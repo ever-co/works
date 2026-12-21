@@ -36,7 +36,7 @@ export function renderGeneratorSkills(skills: readonly SkillBudgetCandidate[]): 
 }
 
 /**
- * Skills feature — the skills a Work generation run applies: the bindings
+ * Skills feature. The skills a Work generation run applies are the bindings
  * marked `injectIntoGenerator` that `userId` made on the Work, plus that
  * user's tenant-level ones. Never another user's: `resolveActive` filters
  * on the binding owner. Kept in priority order within

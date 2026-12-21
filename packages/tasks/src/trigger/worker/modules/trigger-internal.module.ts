@@ -600,7 +600,7 @@ export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
                 createRemoteProxy(apiClient, 'SkillReadinessService'),
             inject: [TriggerInternalApiClient],
         },
-        // Skills feature — a Work generation this worker runs reads the skills
+        // Skills feature: a Work generation this worker runs reads the skills
         // bound for the generator through `resolveForGeneration()` on this
         // proxy; the binding table lives API-side.
         {

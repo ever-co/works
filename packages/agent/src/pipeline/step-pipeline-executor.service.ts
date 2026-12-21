@@ -142,7 +142,7 @@ export class StepPipelineExecutorService {
         // `knowledgeBaseService` — deployments without the KB module
         // keep constructing identically.
         @Optional() private readonly kbToolsFacade?: KbToolsFacadeAdapter,
-        // Skills feature — the skills bound for the generator, resolved once
+        // Skills feature: the skills bound for the generator, resolved once
         // per run for the run's user and appended to every step's `askJson`.
         // Optional like the KB services: absent, steps get exactly the
         // context they got before.
@@ -194,7 +194,7 @@ export class StepPipelineExecutorService {
     }
 
     /**
-     * Skills feature — the skills block for this run, or `undefined`. Same
+     * Skills feature: the skills block for this run, or `undefined`. Same
      * posture as `resolveKbContextSafe`: a failure is logged and the run
      * goes on without skills.
      */

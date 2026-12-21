@@ -142,10 +142,10 @@ describe('TriggerInternalModule — the APW-08 T50 backfill runner proxy', () =>
 });
 
 /**
- * Skills feature — a Work generation this worker runs reads the skills bound for the
+ * Skills feature: a Work generation this worker runs reads the skills bound for the
  * generator through this proxy; the API publishes them as `GeneratorSkillsService`.
  */
-describe('TriggerInternalModule — the generator skills proxy', () => {
+describe('TriggerInternalModule: the generator skills proxy', () => {
     it('dials the API-side GeneratorSkillsService.resolveForGeneration and is exported', async () => {
         const entry = providers().find(
             (candidate) => candidate?.provide === GeneratorSkillsService,

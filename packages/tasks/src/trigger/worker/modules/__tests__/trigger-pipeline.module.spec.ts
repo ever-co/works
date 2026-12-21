@@ -3,7 +3,7 @@ import { TriggerPipelineModule } from '../trigger-pipeline.module';
 import { TriggerInternalModule } from '../trigger-internal.module';
 
 /**
- * Skills feature — the step executor this module provides takes the skills resolver
+ * Skills feature: the step executor this module provides takes the skills resolver
  * `@Optional()`, so a missing import would not fail the boot: every generation the
  * worker runs would quietly skip the skills bound for the generator. The proxy lives in
  * `TriggerInternalModule`, which must therefore be imported here.

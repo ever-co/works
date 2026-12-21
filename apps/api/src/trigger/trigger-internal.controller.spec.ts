@@ -2314,7 +2314,7 @@ describe('TriggerInternalController', () => {
     });
 
     /**
-     * Skills feature — a Work generation the Trigger.dev worker runs reads the skills
+     * Skills feature: a Work generation the Trigger.dev worker runs reads the skills
      * bound for the generator from the API, which holds the binding table.
      */
     describe('the GeneratorSkillsService remote target (generator-bound skills)', () => {
