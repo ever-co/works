@@ -110,6 +110,19 @@ describe('EmailAddressesSettings', () => {
         );
     });
 
+    it('scrolls a wide table inside its card and keeps a gap between columns', () => {
+        renderPage('de', [address({ address: 'trail-reports-inbox@example.com' })]);
+
+        expect(screen.getByRole('table').parentElement).toHaveClass('overflow-x-auto');
+        const textColumns = [
+            ...screen.getAllByRole('columnheader').slice(0, 4),
+            ...screen.getAllByRole('cell').slice(0, 4),
+        ];
+        for (const column of textColumns) {
+            expect(column).toHaveClass('pr-4');
+        }
+    });
+
     it('keeps the English page as it was', () => {
         renderPage('en', [address({ direction: 'both' })]);
 
