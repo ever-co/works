@@ -1011,7 +1011,10 @@ export class KbController {
     @ApiResponse({ status: 200, description: 'Re-extraction kicked off / completed' })
     @ApiResponse({ status: 403, description: 'Manager+ role required' })
     @ApiResponse({ status: 404, description: 'Upload not found' })
-    @ApiResponse({ status: 409, description: 'Upload already produced a KB document' })
+    @ApiResponse({
+        status: 409,
+        description: 'Upload already produced a KB document that has text',
+    })
     async retryUploadExtraction(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', new ParseUUIDPipe()) workId: string,

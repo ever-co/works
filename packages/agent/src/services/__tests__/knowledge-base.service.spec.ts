@@ -1,5 +1,6 @@
 import {
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceUnavailableException,
@@ -1934,6 +1935,133 @@ describe('KnowledgeBaseService', () => {
             expect(result).toBe(existingStub);
             expect(docRepo.create).not.toHaveBeenCalled();
             expect(docRepo.findById).toHaveBeenCalledWith(WORK_ID, existingStub.id);
+        });
+
+        describe('retryUploadExtraction of a failed PDF that left a viewable stub', () => {
+            // A failed PDF / DOCX / XLSX extraction links an empty viewable
+            // stub to its upload, so the Originals panel's Retry used to
+            // answer 409 "already produced a KB document" every time.
+            const STUB_ID = '00000000-0000-0000-0000-000000000080';
+            const EXTRACTED = '# Q3 report\n\nRevenue grew in every region.';
+            const failedPdf = () =>
+                buildUpload({
+                    mimeType: 'application/pdf',
+                    originalFilename: 'q3-report.pdf',
+                    storagePath: 'kb-originals/freeform/abc.pdf',
+                    extractionStatus: 'failed' as KbUploadExtractionStatus,
+                    extractionError: 'KB PDF extraction failed: OCR service unavailable',
+                    extractedDocumentId: STUB_ID,
+                });
+            const linkedDocument = (body: string) =>
+                buildDocument({
+                    id: STUB_ID,
+                    path: 'freeform/q3-report.md',
+                    kbDocumentClass: 'freeform' as KbDocumentClass,
+                    source: 'imported' as KbDocumentSource,
+                    sourceUploadId: failedPdf().id,
+                    metadata: { body },
+                });
+
+            async function serviceWithWorkingExtractor(): Promise<KnowledgeBaseService> {
+                const extractor = {
+                    extract: jest.fn().mockResolvedValue({ markdown: EXTRACTED, via: 'pdf' }),
+                    supports: jest.fn().mockReturnValue(true),
+                };
+                const moduleRef: TestingModule = await Test.createTestingModule({
+                    providers: [
+                        KnowledgeBaseService,
+                        { provide: WorkKnowledgeDocumentRepository, useValue: docRepo },
+                        { provide: WorkKnowledgeUploadRepository, useValue: uploadRepo },
+                        { provide: WorkKnowledgeTagRepository, useValue: tagRepo },
+                        {
+                            provide: WorkKnowledgeCitationRepository,
+                            useValue: { listForDocument: jest.fn().mockResolvedValue([]) },
+                        },
+                        { provide: WorkOwnershipService, useValue: ownership },
+                        { provide: KB_STORAGE_PLUGIN, useValue: storage },
+                        { provide: ActivityLogService, useValue: activityLog },
+                        { provide: KnowledgeBaseBufferExtractorService, useValue: extractor },
+                    ],
+                }).compile();
+                return moduleRef.get(KnowledgeBaseService);
+            }
+
+            beforeEach(() => {
+                ownership.ensureCanEdit.mockResolvedValue({ role: 'owner' } as any);
+                storage.getObject.mockResolvedValue({
+                    buffer: Buffer.from('%PDF-1.7'),
+                    mimeType: 'application/pdf',
+                });
+                uploadRepo.findById.mockResolvedValue(failedPdf());
+                uploadRepo.update.mockImplementation(async (_id, patch) => ({
+                    ...failedPdf(),
+                    ...patch,
+                }));
+            });
+
+            it('fills the empty stub with the extracted text instead of answering 409', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                let stored = linkedDocument('');
+                docRepo.findById.mockImplementation(async () => stored);
+                docRepo.update.mockImplementation(async (_id, patch) => {
+                    stored = { ...stored, ...patch } as WorkKnowledgeDocument;
+                    return stored;
+                });
+
+                const result = await wired.retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID);
+
+                expect(docRepo.create).not.toHaveBeenCalled();
+                expect(docRepo.update).toHaveBeenCalledWith(
+                    STUB_ID,
+                    expect.objectContaining({
+                        metadata: expect.objectContaining({ body: EXTRACTED }),
+                    }),
+                    expect.objectContaining({ expectedRevision: expect.any(Number) }),
+                );
+                expect(uploadRepo.update).toHaveBeenCalledWith(
+                    failedPdf().id,
+                    expect.objectContaining({
+                        extractionStatus: 'succeeded',
+                        extractedDocumentId: STUB_ID,
+                    }),
+                );
+                expect(result.document?.id).toBe(STUB_ID);
+            });
+
+            it('still answers 409 when the linked document has text, before reading the file', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                docRepo.findById.mockResolvedValue(linkedDocument('Notes the owner typed.'));
+
+                const error = await wired
+                    .retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID)
+                    .catch((e: unknown) => e);
+
+                expect(error).toBeInstanceOf(ConflictException);
+                expect((error as ConflictException).message).toContain('freeform/q3-report.md');
+                expect(storage.getObject).not.toHaveBeenCalled();
+                expect(uploadRepo.update).not.toHaveBeenCalled();
+                expect(docRepo.update).not.toHaveBeenCalled();
+            });
+
+            it('creates a document when the linked one was deleted since', async () => {
+                const wired = await serviceWithWorkingExtractor();
+                const created = buildDocument({
+                    id: '00000000-0000-0000-0000-000000000081',
+                    path: 'freeform/q3-report.md',
+                    kbDocumentClass: 'freeform' as KbDocumentClass,
+                    source: 'imported' as KbDocumentSource,
+                    metadata: { body: EXTRACTED },
+                });
+                docRepo.findById.mockImplementation(async (_workId, id) =>
+                    id === created.id ? created : null,
+                );
+                docRepo.create.mockResolvedValue(created);
+
+                const result = await wired.retryUploadExtraction(WORK_ID, failedPdf().id, USER_ID);
+
+                expect(docRepo.create).toHaveBeenCalledTimes(1);
+                expect(result.document?.id).toBe(created.id);
+            });
         });
 
         it('rejects when storage plugin is not configured', async () => {

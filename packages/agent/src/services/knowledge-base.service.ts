@@ -4168,11 +4168,7 @@ export class KnowledgeBaseService {
         if (!upload) {
             throw new NotFoundException(`KB upload not found: ${uploadId}`);
         }
-        if (upload.extractedDocumentId) {
-            throw new ConflictException(
-                `Upload ${uploadId} already produced a KB document (${upload.extractedDocumentId})`,
-            );
-        }
+        const stub = await this.retryTargetOf(workId, upload);
 
         const fetched = await this.storage.getObject(upload.storagePath);
 
@@ -4196,6 +4192,7 @@ export class KnowledgeBaseService {
             description: null,
             title: undefined,
             reviewState: opts.reviewState,
+            into: stub ?? undefined,
         });
         // Same stale-state hazard as createUpload (see comment there): the
         // extract path updates the row but returns only the document, so
@@ -4205,6 +4202,27 @@ export class KnowledgeBaseService {
         // from the earlier RUNNING-write at line 1342.)
         const terminalUpload = await this.uploadRepository.findById(workId, upload.id);
         return { upload: terminalUpload ?? current, document };
+    }
+
+    /**
+     * The document a retry fills: the empty viewable stub a failed PDF, DOCX
+     * or XLSX extraction leaves linked to its upload. Null when the upload
+     * links no document, or one deleted since: the retry creates one, as
+     * before. A linked document with text (a real extraction, or someone's
+     * edits) is never overwritten: 409.
+     */
+    private async retryTargetOf(
+        workId: string,
+        upload: WorkKnowledgeUpload,
+    ): Promise<WorkKnowledgeDocument | null> {
+        if (!upload.extractedDocumentId) return null;
+        const linked = await this.documentRepository.findById(workId, upload.extractedDocumentId);
+        if (!linked) return null;
+        const isEmptyStub = this.bodyOf(linked).trim().length === 0;
+        if (isEmptyStub) return linked;
+        throw new ConflictException(
+            `Upload ${upload.id} already produced a KB document (${linked.id}) that has text. Edit ${linked.path} directly, or delete it and retry.`,
+        );
     }
 
     /**
@@ -4258,6 +4276,8 @@ export class KnowledgeBaseService {
             title?: string;
             autoClassify?: boolean;
             reviewState?: KbReviewState;
+            /** A retry's empty stub ({@link retryTargetOf}): the text fills it instead of a new document. */
+            into?: WorkKnowledgeDocument;
         },
     ): Promise<WorkKnowledgeDocument | null> {
         let body: string | null = null;
@@ -4367,6 +4387,9 @@ export class KnowledgeBaseService {
         const title = input.title?.trim() || this.humanizeFilename(input.file.originalFilename);
 
         try {
+            if (input.into) {
+                return await this.fillUploadStub(upload, input.into, body, extractedVia, input);
+            }
             const doc = await this.createDocument({
                 workId: input.workId,
                 userId: input.userId,
@@ -4420,6 +4443,39 @@ export class KnowledgeBaseService {
             );
             throw error;
         }
+    }
+
+    /**
+     * Put a retried extraction's text into the stub the failed pass linked,
+     * so the upload keeps a single document. Written as an edit: 409
+     * `KbContentConflict` when the stub's body changed since it was read,
+     * and the stub's locks apply.
+     */
+    private async fillUploadStub(
+        upload: WorkKnowledgeUpload,
+        stub: WorkKnowledgeDocument,
+        body: string,
+        extractedVia: string | null,
+        input: {
+            workId: string;
+            userId: string;
+            file: { mimeType: string; originalFilename: string };
+            reviewState?: KbReviewState;
+        },
+    ): Promise<WorkKnowledgeDocument> {
+        const edit: UpdateDocumentInput = { body };
+        if (input.reviewState !== undefined) {
+            edit.reviewState = input.reviewState;
+        }
+        await this.updateDocument(input.workId, stub.id, input.userId, edit, {
+            baseContentHash: this.contentHashOf(stub),
+        });
+        const docRow = await this.documentRepository.findById(input.workId, stub.id);
+        if (!docRow) {
+            throw new NotFoundException(`KB document vanished mid-ingest: ${stub.id}`);
+        }
+        await this.markUploadExtracted(upload, docRow, extractedVia, input);
+        return docRow;
     }
 
     /** The upload's terminal SUCCEEDED state, linked to `docRow`, and its activity row. */
@@ -4603,9 +4659,10 @@ export class KnowledgeBaseService {
      *
      * Body is empty — no text was extracted. The upload's terminal
      * `extractionStatus` (SKIPPED / FAILED) is left exactly as the caller
-     * set it; only `extractedDocumentId` is linked to the stub, so
-     * retry-extraction still applies. Returns null (and logs) if the stub
-     * itself can't be created so a viewer gap never fails the POST.
+     * set it; only `extractedDocumentId` is linked to the stub, and a
+     * retry-extraction fills this stub ({@link retryTargetOf}). Returns null
+     * (and logs) if the stub itself can't be created so a viewer gap never
+     * fails the POST.
      */
     private async createViewableUploadStub(
         upload: WorkKnowledgeUpload,
