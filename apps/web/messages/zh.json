@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "创建限定于 Idea 的新代理",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2468,6 +2469,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "请等待附件上传完成后再开始聊天。",
+                "uploadFailed": "请先移除上传失败的附件，再开始聊天。",
+                "startInChat": "在聊天中开始",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2498,7 +2502,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "该创意已不可用。"
+                "ideaGone": "该创意已不可用。",
+                "ideaDismissError": "无法忽略该创意。"
             },
             "empty": {
                 "title": "No Ideas match these filters.",

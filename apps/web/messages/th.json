@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "สร้างเอเจนต์ใหม่ที่จำกัดอยู่ใน Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2468,6 +2469,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "รอให้อัปโหลดไฟล์แนบเสร็จก่อนเริ่มแชต",
+                "uploadFailed": "นำไฟล์แนบที่อัปโหลดไม่สำเร็จออกก่อนเริ่มแชต",
+                "startInChat": "เริ่มในแชต",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2498,7 +2502,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "ไอเดียนี้ไม่พร้อมใช้งานอีกต่อไป"
+                "ideaGone": "ไอเดียนี้ไม่พร้อมใช้งานอีกต่อไป",
+                "ideaDismissError": "ไม่สามารถปัดตกไอเดียได้"
             },
             "empty": {
                 "title": "No Ideas match these filters.",

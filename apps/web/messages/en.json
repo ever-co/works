@@ -1304,6 +1304,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Create a new Idea-scoped Agent",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -3852,7 +3853,10 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "submitTitle": "Add Idea",
-                "minLength": "Description must be at least 10 characters."
+                "minLength": "Description must be at least 10 characters.",
+                "uploading": "Wait for attachments to finish uploading before starting the chat.",
+                "uploadFailed": "Remove failed attachments before starting the chat.",
+                "startInChat": "Start in chat"
             },
             "toggles": {
                 "showAccepted": "Show accepted",
@@ -3882,7 +3886,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "This Idea is no longer available."
+                "ideaGone": "This Idea is no longer available.",
+                "ideaDismissError": "Could not dismiss Idea."
             },
             "empty": {
                 "title": "No Ideas match these filters.",

@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Idea तक सीमित नया एजेंट बनाएँ",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2468,6 +2469,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "चैट शुरू करने से पहले अटैचमेंट का अपलोड पूरा होने तक प्रतीक्षा करें।",
+                "uploadFailed": "चैट शुरू करने से पहले विफल अटैचमेंट हटाएँ।",
+                "startInChat": "चैट में शुरू करें",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2498,7 +2502,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "यह आइडिया अब उपलब्ध नहीं है।"
+                "ideaGone": "यह आइडिया अब उपलब्ध नहीं है।",
+                "ideaDismissError": "आइडिया को खारिज नहीं किया जा सका।"
             },
             "empty": {
                 "title": "No Ideas match these filters.",

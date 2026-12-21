@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Idea 범위의 새 에이전트 만들기",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2468,6 +2469,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "채팅을 시작하기 전에 첨부 파일 업로드가 끝날 때까지 기다려 주세요.",
+                "uploadFailed": "채팅을 시작하기 전에 업로드에 실패한 첨부 파일을 제거하세요.",
+                "startInChat": "채팅에서 시작",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2498,7 +2502,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "이 아이디어는 더 이상 사용할 수 없습니다."
+                "ideaGone": "이 아이디어는 더 이상 사용할 수 없습니다.",
+                "ideaDismissError": "아이디어를 무시하지 못했습니다."
             },
             "empty": {
                 "title": "No Ideas match these filters.",

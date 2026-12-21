@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Nieuwe agent maken die beperkt is tot een Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2468,6 +2469,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Wacht tot de bijlagen zijn geüpload voordat je de chat start.",
+                "uploadFailed": "Verwijder mislukte bijlagen voordat je de chat start.",
+                "startInChat": "Starten in de chat",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2498,7 +2502,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Dit idee is niet meer beschikbaar."
+                "ideaGone": "Dit idee is niet meer beschikbaar.",
+                "ideaDismissError": "Het idee kon niet worden afgewezen."
             },
             "empty": {
                 "title": "No Ideas match these filters.",

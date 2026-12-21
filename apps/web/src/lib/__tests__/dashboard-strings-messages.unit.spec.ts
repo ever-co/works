@@ -24,6 +24,11 @@ const PATHS = [
     'dashboard.missionDetail.tabs',
     'notifications-v2.emails',
     'dashboard.ideasPage.filters',
+    'dashboard.ideasPage.quickAdd.uploading',
+    'dashboard.ideasPage.quickAdd.uploadFailed',
+    'dashboard.ideasPage.quickAdd.startInChat',
+    'dashboard.ideasPage.toasts.ideaDismissError',
+    'dashboard.proposals.actions.createAgent',
     'dashboard.workDetail.items.addModal.categoriesRequired',
     'dashboard.workDetail.items.addModal.errors.requiredFields',
 ] as const;

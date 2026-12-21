@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Idea kapsamında yeni bir ajan oluştur",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2468,6 +2469,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Sohbeti başlatmadan önce eklerin yüklenmesinin bitmesini bekleyin.",
+                "uploadFailed": "Sohbeti başlatmadan önce yüklenemeyen ekleri kaldırın.",
+                "startInChat": "Sohbette başlat",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2498,7 +2502,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Bu fikir artık kullanılamıyor."
+                "ideaGone": "Bu fikir artık kullanılamıyor.",
+                "ideaDismissError": "Fikir reddedilemedi."
             },
             "empty": {
                 "title": "No Ideas match these filters.",

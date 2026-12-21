@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "דחה",
                 "dismissAria": "דחה רעיון זה",
+                "createAgent": "צור סוכן חדש בהיקף Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2499,7 +2500,10 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "submitTitle": "הוסף רעיון",
-                "minLength": "Description must be at least 10 characters."
+                "minLength": "Description must be at least 10 characters.",
+                "uploading": "המתינו לסיום העלאת הקבצים המצורפים לפני התחלת הצ'אט.",
+                "uploadFailed": "הסירו קבצים מצורפים שהעלאתם נכשלה לפני התחלת הצ'אט.",
+                "startInChat": "התחל בצ'אט"
             },
             "toggles": {
                 "showAccepted": "Show accepted",
@@ -2529,7 +2533,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "רעיון זה אינו זמין עוד."
+                "ideaGone": "רעיון זה אינו זמין עוד.",
+                "ideaDismissError": "לא ניתן לדחות את הרעיון."
             },
             "empty": {
                 "title": "No Ideas match these filters.",

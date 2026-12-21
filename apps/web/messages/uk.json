@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Створити нового агента в межах Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -2468,6 +2469,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Дочекайтеся завершення завантаження вкладень, перш ніж починати чат.",
+                "uploadFailed": "Видаліть вкладення, які не вдалося завантажити, перш ніж починати чат.",
+                "startInChat": "Почати в чаті",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2498,7 +2502,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Ця ідея більше недоступна."
+                "ideaGone": "Ця ідея більше недоступна.",
+                "ideaDismissError": "Не вдалося відхилити ідею."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
