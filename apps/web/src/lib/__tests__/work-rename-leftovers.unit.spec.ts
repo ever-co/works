@@ -37,6 +37,18 @@ const LEFTOVERS: Record<string, RegExp[]> = {
         /(?<!\p{L})робота буде готовий(?!\p{L})/iu,
         /(?<!\p{L})який робота ви хочете створити, які елементи він повинен(?!\p{L})/iu,
     ],
+    pl: [
+        /prac(?:aami|aach|eem)(?!\p{L})/iu,
+        /(?<!\p{L})(?:swój|mój|twój|nowy|ten|każdy|jaki|świetny|pierwszy) praca(?!\p{L})/iu,
+        /(?<!\p{L})(?:tego|tym|każdego|konkretnego|domyślnego|swoim) pracy(?!\p{L})/iu,
+        /(?<!\p{L})praca (?:pomyślnie )?(?:utworzony|zaktualizowany|usunięty|połączony)(?!\p{L})/iu,
+        /(?<!\p{L})praca (?:\p{L}+ )?(?:został|był|miał|gotowy|odnosił)(?!\p{L})/iu,
+        /(?<!\p{L})(?:utwórz|usuń|importuj|odtwórz|skonfiguruj|stwórz|wygeneruj|zasugeruj|wdrożyć|utworzyć|wypełnić|edytować|na) praca(?!\p{L})/iu,
+        /(?<!\p{L})praca katalogujące(?!\p{L})/iu,
+        /pracy, aby wypełnić go(?!\p{L})/iu,
+        /praca będzie miał dane, możemy go(?!\p{L})/iu,
+        /jakie elementy powinien(?!\p{L})/iu,
+    ],
 };
 
 type Entry = [key: string, text: string];
