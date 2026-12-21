@@ -77,7 +77,7 @@ Disabling a plugin at `/plugins` cascades to every Work. Enabling one does **not
 
 Saved secrets come back **partially revealed** — first four characters, a mask, last four (`sk-1••••9f2a`) — rendered read-only. Press **Modify** to replace one; there is no way to read the old value back, so if you lost it, generate a fresh key at the provider.
 
-### The eleven AI provider plugins for your own key
+### The eleven AI provider plugins for your own key or server
 
 | Provider              | Plugin ID           | Credential                                                  | Notes                                                                                                                                                                    |
 | --------------------- | ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
