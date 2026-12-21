@@ -60,7 +60,8 @@ stored request are not changed. Self-managed pipelines
 
 - `SkillBindingRepository.resolveActive()` is the single source
   of truth for "which skills apply to this AI run?". Used by
-  `AgentRunService` (Phase 10) and, for Work generator runs,
+  `AgentRunService` (Phase 10), `SkillsService.resolveActiveForAgent()`,
+  the agent's skill tools and, for Work generator runs,
   `GeneratorSkillsService`.
 - Activity-log rows: `SKILL_INSTALLED`, `SKILL_ATTACHED_TO_AGENT`,
   `SKILL_INVOKED`, `SKILL_FILE_EDITED`.
