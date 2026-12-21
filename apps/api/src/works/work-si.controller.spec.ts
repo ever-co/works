@@ -52,6 +52,9 @@ jest.mock('../auth', () => ({
 }));
 
 async function startGateway(grant: string, editorial: EditorialFixture) {
+    const origin = process.env.WORK_SI_TEST_ORIGIN;
+    if (origin && !/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))
+        throw new Error('Tests require loopback');
     const gateway = createServer(async (request, response) => {
         let body = '';
         for await (const chunk of request) body += chunk;
@@ -81,10 +84,7 @@ async function startGateway(grant: string, editorial: EditorialFixture) {
         );
     });
     await new Promise<void>((resolve) => gateway.listen(0, '127.0.0.1', resolve));
-    const url =
-        process.env.WORK_SI_TEST_ORIGIN ||
-        'http://127.0.0.1:' + (gateway.address() as AddressInfo).port;
-    if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(url)) throw new Error('Tests require loopback');
+    const url = origin || 'http://127.0.0.1:' + (gateway.address() as AddressInfo).port;
     return { gateway, url };
 }
 
@@ -103,10 +103,10 @@ async function checkDraft(
             url: 'https://timer.example.com',
             excerpt: 'Timer helps people record working hours. It works offline.',
         };
-        const post = (path: string, data: object) =>
+        const post = (path: string, data: object, authorization = member.authorization) =>
             fetch(admin + path, {
                 method: 'POST',
-                headers: member,
+                headers: { ...member, authorization },
                 body: JSON.stringify(data),
             });
         const view = await fetch(admin + '/consultation', { headers: member });
@@ -118,11 +118,7 @@ async function checkDraft(
             const calls = async () =>
                 (await db.getRepository(WorkSiRelease).findOneByOrFail({ workId: 'demo' })).calls;
             const before = await calls();
-            const denied = await fetch(admin + '/draft', {
-                method: 'POST',
-                headers: { ...member, authorization: 'Bearer integration' },
-                body: JSON.stringify({ ...source, releaseId }),
-            });
+            const denied = await post('/draft', { ...source, releaseId }, 'Bearer integration');
             expect(denied.status).toBe(403);
             expect(await db.getRepository(WorkSiProposal).count()).toBe(0);
             await editorial.check(
@@ -217,7 +213,6 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
         ]),
     };
     const previous = process.env;
-    process.env = { ...previous, ...env };
     const db = new DataSource({
         type: 'better-sqlite3',
         database: ':memory:',
@@ -231,6 +226,7 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
     });
     let app: ReturnType<TestingModule['createNestApplication']> | undefined;
     try {
+        process.env = { ...previous, ...env };
         await db.initialize();
         await db.runMigrations();
         const { ReleaseStore } = jest.requireActual('@src/work-si/store');
@@ -426,8 +422,8 @@ it('migrates, publishes, serves and revokes across the anonymous and authenticat
         expect((await fetch(admin + '/feedback', { headers: member })).status).toBe(404);
     } finally {
         process.env = previous;
+        gateway.close();
         if (app) await app.close();
         if (db.isInitialized) await db.destroy();
-        gateway.close();
     }
 }, 230000);
