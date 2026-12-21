@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Work } from '@/lib/api';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 const actions = vi.hoisted(() => ({
     deploy: vi.fn(),
@@ -130,6 +131,23 @@ describe('DeployForm: words it fills in itself', () => {
     afterEach(() => {
         cleanup();
         vi.clearAllMocks();
+        translate.mockImplementation((key: string) => key);
+    });
+
+    it('shows the deploy button in French, unknown provider included, on a French page', async () => {
+        const { createTranslator } = await vi.importActual<typeof import('next-intl')>('next-intl');
+        const french = createTranslator({
+            locale: 'fr',
+            messages: localeMessages('fr'),
+            namespace: 'dashboard.workDetail.deploy',
+        });
+        translate.mockImplementation((key: string, values?: Record<string, string>) =>
+            french(key as never, values as never),
+        );
+
+        renderForm();
+
+        expect(screen.getByRole('button', { name: 'Déployer sur le fournisseur' })).toBeTruthy();
     });
 
     it('names a provider it does not know in the language of the page', () => {
