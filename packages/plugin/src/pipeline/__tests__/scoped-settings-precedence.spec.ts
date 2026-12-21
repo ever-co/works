@@ -85,13 +85,11 @@ describe('pipeline settings precedence for one Work and its member', () => {
 	});
 
 	it("answers the member's read alone when the host gives no source information", async () => {
-		const context = {
-			logger: { warn: vi.fn() },
-			getSettings: vi.fn(() => Promise.resolve({ oauthToken: 'member-token' }))
-		} as unknown as PluginContext;
+		const getSettings = vi.fn(() => Promise.resolve({ oauthToken: 'member-token' }));
+		const context = { logger: { warn: vi.fn() }, getSettings } as unknown as PluginContext;
 
 		await expect(resolveScopedSettings(context, USER_ID, WORK_ID)).resolves.toEqual({ oauthToken: 'member-token' });
-		expect(context.getSettings).toHaveBeenCalledWith('user', USER_ID);
+		expect(getSettings).toHaveBeenCalledWith('user', USER_ID);
 	});
 });
 
