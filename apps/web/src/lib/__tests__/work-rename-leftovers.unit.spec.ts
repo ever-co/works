@@ -90,6 +90,7 @@ const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
         ['dashboard.workCreation.manual.descriptionPlaceholder', /lavor/iu],
         ['dashboard.workCreation.import.supportedFormats.awesomeReadme.description', /lavor/iu],
     ],
+    ar: [['dashboard.workCard.role.manager', /عمل/u]],
 };
 
 type Entry = [key: string, text: string];
