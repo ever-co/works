@@ -16,9 +16,9 @@ import type { PluginRepository } from '../repositories/plugin.repository';
 import type { UserPluginRepository } from '../repositories/user-plugin.repository';
 import type { WorkPluginRepository } from '../repositories/work-plugin.repository';
 
-jest.spyOn(Logger.prototype, 'log').mockImplementation(() => {});
-jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => {});
-jest.spyOn(Logger.prototype, 'debug').mockImplementation(() => {});
+jest.spyOn(Logger.prototype, 'log').mockImplementation(() => undefined);
+jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+jest.spyOn(Logger.prototype, 'debug').mockImplementation(() => undefined);
 
 /**
  * A generation's settings, read through the plugin's own shared context the way
@@ -130,7 +130,7 @@ const EVERY_LEVEL: StoredLevels = {
 };
 
 function levelsFrom(from: Exclude<SettingSource, 'default'>): StoredLevels {
-    const order: Array<keyof StoredLevels> = ['work', 'user', 'admin', 'env', 'platform'];
+    const order: (keyof StoredLevels)[] = ['work', 'user', 'admin', 'env', 'platform'];
     const levels: StoredLevels = {};
     for (const level of order.slice(order.indexOf(from))) {
         Object.assign(levels, { [level]: EVERY_LEVEL[level] });
@@ -140,7 +140,7 @@ function levelsFrom(from: Exclude<SettingSource, 'default'>): StoredLevels {
 
 describe('pipeline settings read through a plugin context, for one Work and its member', () => {
     afterEach(() => {
-        delete process.env[ENV_TOKEN];
+        Reflect.deleteProperty(process.env, ENV_TOKEN);
     });
 
     it.each<[string, Exclude<SettingSource, 'default'>, string]>([
