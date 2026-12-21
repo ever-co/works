@@ -1,4 +1,8 @@
-import { requireOrdinaryChat } from './ordinary-chat.guard';
+import {
+    DisplayOnlyContextException,
+    ordinaryChatError,
+    requireOrdinaryChat,
+} from './ordinary-chat.guard';
 import { Injectable, Logger } from '@nestjs/common';
 import { config } from '@ever-works/agent/config';
 import { DemoError } from '@ever-works/agent/demo';
@@ -121,9 +125,14 @@ export class OpenAiCompatService {
                 ? baseOptions
                 : await this.injectKbContext(baseOptions, resolved);
 
-        const response = await this.aiFacade.createChatCompletion(options, resolved);
-
-        return this.mapToOpenAiResponse(response);
+        try {
+            const response = await this.aiFacade.createChatCompletion(options, resolved);
+            requireOrdinaryChat(response);
+            return this.mapToOpenAiResponse(response);
+        } catch (error) {
+            // Direct consumers such as the chat bridge bypass the HTTP error mapping.
+            throw ordinaryChatError(error);
+        }
     }
 
     /**
@@ -149,12 +158,14 @@ export class OpenAiCompatService {
             );
 
             for await (const chunk of stream) {
+                requireOrdinaryChat(chunk);
                 const sseChunk = this.mapToOpenAiStreamChunk(chunk);
                 res.write(`data: ${JSON.stringify(sseChunk)}\n\n`);
             }
 
             res.write('data: [DONE]\n\n');
-        } catch (error) {
+        } catch (cause) {
+            const error = ordinaryChatError(cause);
             if (isDemoRefusal(error)) {
                 if (!res.headersSent) {
                     // Nothing is written yet: the filter answers with the status and `code`.
@@ -174,7 +185,7 @@ export class OpenAiCompatService {
                 return;
             }
 
-            this.logger.error('Streaming completion error', error);
+            this.logger.error('Streaming completion error');
 
             const message = this.sanitizeErrorMessage(error);
             if (!res.headersSent) {
@@ -449,6 +460,7 @@ export class OpenAiCompatService {
             if (mentions.length === 0) return options;
 
             const resolved = await this.kbMentionResolver.resolveMentions(workId, userId, mentions);
+            requireOrdinaryChat(resolved);
             const docs: KbDocumentBodyDto[] = resolved
                 .map((r) => r.document)
                 .filter((d): d is KbDocumentBodyDto => d !== null);
@@ -474,13 +486,13 @@ export class OpenAiCompatService {
                 ...options,
                 messages: [kbSystemMessage, ...options.messages],
             };
-        } catch (err) {
+        } catch (cause) {
+            const error = ordinaryChatError(cause);
+            if (error instanceof DisplayOnlyContextException) throw error;
             // Any unexpected failure → log + carry on with the
             // unmodified options. The user's conversation continues;
             // the LLM just doesn't get the extra KB grounding.
-            this.logger.warn(
-                `KB context injection failed for work=${workId}: ${(err as Error).message}. Continuing without injected KB.`,
-            );
+            this.logger.warn('KB context injection failed. Continuing without injected KB.');
             return options;
         }
     }

@@ -59,6 +59,22 @@ describe('OpenAiCompatController', () => {
         controller = new OpenAiCompatController(service as unknown as OpenAiCompatService);
     });
 
+    it('omits a marked provider error from the compatibility error body', async () => {
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const content = 'temporary synthetic reply';
+        service.handleCompletion.mockRejectedValue(Object.assign(new Error(content), { handling }));
+        await controller.chatCompletions(
+            auth,
+            undefined,
+            undefined,
+            { messages: [] } as never,
+            res,
+        );
+        expect(res.status).toHaveBeenCalledWith(422);
+        expect(res.json).toHaveBeenCalledTimes(1);
+        expect(JSON.stringify(res.json.mock.calls)).not.toContain(content);
+    });
+
     it('streaming branch sets SSE headers and delegates to handleStreamingCompletion', async () => {
         const body = { stream: true, messages: [], model: 'auto' } as any;
 

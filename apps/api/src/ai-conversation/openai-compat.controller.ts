@@ -1,4 +1,4 @@
-import { OrdinaryChatGuard } from './ordinary-chat.guard';
+import { ordinaryChatError, OrdinaryChatGuard } from './ordinary-chat.guard';
 import {
     Controller,
     UseGuards,
@@ -78,7 +78,8 @@ export class OpenAiCompatController {
                 res.setHeader('Content-Type', 'application/json');
                 res.json(result);
             }
-        } catch (error) {
+        } catch (cause) {
+            const error = ordinaryChatError(cause);
             if (res.headersSent || res.writableEnded) {
                 res.destroy(error instanceof Error ? error : new Error('streaming aborted'));
                 return;

@@ -58,6 +58,32 @@ describe('ConversationTitleService', () => {
         expect(conversationRepo.updateTitle).not.toHaveBeenCalled();
     });
 
+    it.each([
+        { handling: 'urn:ever:conversation:display-only:v1' },
+        { receipt: { run: 'one', expiresAt: 1, proof: 'a'.repeat(64), digest: 'b'.repeat(64) } },
+    ])('refuses a generated title marked outside its text', async (metadata) => {
+        conversationRepo.findById.mockResolvedValue(conversation() as never);
+        workRepository.findByUser.mockResolvedValue([]);
+        aiFacade.createChatCompletion.mockResolvedValue({
+            choices: [{ message: { content: 'temporary result' } }],
+            metadata,
+        } as never);
+        await service.maybeGenerateTitle('c-1', 'user-1');
+        expect(aiFacade.createChatCompletion).toHaveBeenCalledTimes(1);
+        expect(conversationRepo.updateTitle).not.toHaveBeenCalled();
+    });
+
+    it('checks a generated title before the length cap can remove its marker', async () => {
+        conversationRepo.findById.mockResolvedValue(conversation() as never);
+        workRepository.findByUser.mockResolvedValue([]);
+        const content = 'x'.repeat(120) + 'urn:ever:conversation:display-only:v1';
+        aiFacade.createChatCompletion.mockResolvedValue({
+            choices: [{ message: { content } }],
+        } as never);
+        await service.maybeGenerateTitle('c-1', 'user-1');
+        expect(conversationRepo.updateTitle).not.toHaveBeenCalled();
+    });
+
     it('returns silently when conversation is not found', async () => {
         conversationRepo.findById.mockResolvedValue(null as any);
 

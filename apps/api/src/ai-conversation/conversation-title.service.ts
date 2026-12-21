@@ -74,6 +74,8 @@ export class ConversationTitleService {
                 facadeOptions,
             );
 
+            // Projection and truncation can discard the mark without removing the text.
+            if (hasDisplayOnlyContext(response)) return;
             const title = response.choices[0]?.message?.content;
             if (title && typeof title === 'string' && title.trim().length > 0) {
                 // The `titleSource` check above was read BEFORE the model
@@ -95,8 +97,8 @@ export class ConversationTitleService {
                     );
                 }
             }
-        } catch (err) {
-            this.logger.debug('AI title generation failed', err);
+        } catch {
+            this.logger.debug('AI title generation failed');
         }
     }
 

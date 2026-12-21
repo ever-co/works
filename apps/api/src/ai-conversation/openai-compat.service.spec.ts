@@ -124,6 +124,75 @@ describe('OpenAiCompatService', () => {
             expect(fn).not.toHaveBeenCalled();
     });
 
+    describe('display-only provider results', () => {
+        const input = { messages: [{ role: 'user', content: 'ordinary' }] } as never;
+        const scope = { userId: 'user', workId: 'work' };
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const content = 'temporary synthetic reply';
+
+        it('refuses the whole completion before the compatibility mapping drops its marker', async () => {
+            aiFacade.createChatCompletion.mockResolvedValue({
+                choices: [{ index: 0, message: { role: 'assistant', content } }],
+                metadata: { handling },
+            } as never);
+            await expect(service.handleCompletion(input, scope)).rejects.toMatchObject({
+                status: 403,
+            });
+        });
+
+        it('withholds marked errors from direct callers that bypass the HTTP controller', async () => {
+            const error = Object.assign(new Error(content), { response: { data: { handling } } });
+            aiFacade.createChatCompletion.mockRejectedValue(error);
+            const result = service.handleCompletion(input, scope);
+            await expect(result).rejects.toMatchObject({ status: 403 });
+            await expect(result).rejects.not.toThrow(content);
+        });
+
+        it('never sends a marked knowledge result through the formatter or to a provider', async () => {
+            mockedParse.mockReturnValue([{ slug: 'fixture' }]);
+            kbMentionResolver.resolveMentions.mockResolvedValue([
+                { document: { content }, metadata: { handling } },
+            ] as never);
+            await expect(service.handleCompletion(input, scope)).rejects.toMatchObject({
+                status: 403,
+            });
+            expect(mockedFormat).not.toHaveBeenCalled();
+            expect(aiFacade.createChatCompletion).not.toHaveBeenCalled();
+        });
+
+        it.each([false, true])(
+            'blocks a marked stream frame with headersSent=%s',
+            async (headersSent) => {
+                const res = makeRes({ headersSent });
+                aiFacade.createStreamingChatCompletion.mockReturnValue(
+                    asyncIter([
+                        { choices: [{ index: 0, delta: { content } }], metadata: { handling } },
+                    ]) as never,
+                );
+                await service.handleStreamingCompletion(input, scope, res);
+                expect(res.write).not.toHaveBeenCalled();
+                expect(JSON.stringify(res.end.mock.calls)).not.toContain(content);
+                if (headersSent) expect(res.destroy).toHaveBeenCalled();
+                else expect(res.status).toHaveBeenCalledWith(502);
+            },
+        );
+
+        it('does not echo marked upstream errors through SSE or the stream error callback', async () => {
+            for (const headersSent of [false, true]) {
+                const res = makeRes({ headersSent });
+                aiFacade.createStreamingChatCompletion.mockReturnValue(
+                    asyncThrow([], new Error(JSON.stringify({ handling, content }))) as never,
+                );
+                await service.handleStreamingCompletion(input, scope, res);
+                expect(res.write).not.toHaveBeenCalled();
+                if (headersSent) expect(res.destroy).toHaveBeenCalledTimes(1);
+                else expect(res.status).toHaveBeenCalledWith(502);
+                expect(JSON.stringify(res.end.mock.calls)).not.toContain(content);
+                expect(String(res.destroy.mock.calls[0]?.[0])).not.toContain(content);
+            }
+        });
+    });
+
     describe('handleCompletion (non-streaming)', () => {
         it('maps DTO and returns OpenAI-shaped response', async () => {
             aiFacade.createChatCompletion.mockResolvedValue({

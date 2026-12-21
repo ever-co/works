@@ -54,6 +54,29 @@ describe('ConversationRepository', () => {
         expect(convRepo.update).not.toHaveBeenCalled();
     });
 
+    it('refuses protected creation and rename fields before any write or transaction', async () => {
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const title = JSON.stringify({ handling, text: 'temporary' });
+        const transaction = jest.fn();
+        Object.assign(convRepo, { manager: { transaction } });
+        await expect(service.create({ userId: 'u1', title })).rejects.toMatchObject({
+            status: 400,
+        });
+        await expect(
+            service.createWithParticipants({ userId: 'u1', title }, []),
+        ).rejects.toMatchObject({ status: 400 });
+        await expect(
+            service.createWithParticipants({ userId: 'u1' }, [
+                { participantType: 'user', participantId: handling },
+            ]),
+        ).rejects.toMatchObject({ status: 400 });
+        await expect(service.setName('c1', 'u1', title)).rejects.toMatchObject({ status: 400 });
+        expect(convRepo.create).not.toHaveBeenCalled();
+        expect(convRepo.save).not.toHaveBeenCalled();
+        expect(transaction).not.toHaveBeenCalled();
+        expect(convRepo.update).not.toHaveBeenCalled();
+    });
+
     describe('create', () => {
         it('creates and saves a conversation with the provided input', async () => {
             const created = {} as Conversation;

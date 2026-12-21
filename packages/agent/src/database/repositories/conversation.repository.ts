@@ -134,6 +134,7 @@ export class ConversationRepository {
     ) {}
 
     async create(input: CreateConversationInput): Promise<Conversation> {
+        if (hasDisplayOnlyContext(input)) throw new BadRequestException();
         const conversation = this.conversationRepo.create(input);
         return this.conversationRepo.save(conversation);
     }
@@ -151,6 +152,7 @@ export class ConversationRepository {
         input: CreateConversationInput,
         participants: readonly ConversationInitialParticipant[],
     ): Promise<Conversation> {
+        if (hasDisplayOnlyContext([input, participants])) throw new BadRequestException();
         return this.conversationRepo.manager.transaction(async (manager) => {
             const conversation = await manager.save(manager.create(Conversation, input));
             for (const participant of participants) {
@@ -413,6 +415,7 @@ export class ConversationRepository {
      * it resets the source so automatic titling may run again.
      */
     async setName(id: string, userId: string, name: string | null): Promise<boolean> {
+        if (hasDisplayOnlyContext(name)) throw new BadRequestException();
         const result = await this.conversationRepo.update({ id, userId }, {
             title: name,
             titleSource: name === null ? null : 'user',
