@@ -432,10 +432,15 @@ function ConfirmCard({
     kind?: 'destructive' | 'privileged';
     preview?: string;
 }) {
+    const t = useTranslations('dashboard.aiChat.confirmCard');
     const { sendMessage } = useChatContext();
     const [resolved, setResolved] = useState<null | 'confirmed' | 'cancelled'>(null);
 
     if (resolved) {
+        let resolvedLabel = t('cancelled');
+        if (resolved === 'confirmed') {
+            resolvedLabel = t('confirming');
+        }
         // "Confirming…" is intentionally a pending state, not a success claim:
         // the destructive tool only re-runs after the model processes the
         // confirmation message, so we can't assert it completed here.
@@ -453,9 +458,14 @@ function ConfirmCard({
                 ) : (
                     <X className="w-2.5 h-2.5" />
                 )}
-                {resolved === 'confirmed' ? 'Confirming…' : 'Cancelled'}
+                {resolvedLabel}
             </span>
         );
+    }
+
+    let consequence = t('destructive');
+    if (kind === 'privileged') {
+        consequence = t('privileged');
     }
 
     return (
@@ -463,15 +473,12 @@ function ConfirmCard({
             <div className="flex items-center gap-2 mb-1.5">
                 <ShieldAlert className="w-4 h-4 text-warning" />
                 <span className="text-xs font-medium text-text dark:text-text-dark">
-                    Confirm this action
+                    {t('title')}
                 </span>
             </div>
             <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-3">
                 {action}
-                {target ? ` (${target})` : ''}.{' '}
-                {kind === 'privileged'
-                    ? 'This changes what your agents can do, know or are told.'
-                    : 'This can’t be undone.'}
+                {target ? ` (${target})` : ''}. {consequence}
             </p>
             {preview ? (
                 // Rendered as text (React escapes it) — the content the
@@ -507,7 +514,7 @@ function ConfirmCard({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-danger text-white hover:bg-danger/90 transition-colors cursor-pointer"
                 >
                     <Check className="w-3 h-3" />
-                    Confirm
+                    {t('confirm')}
                 </button>
                 <button
                     onClick={() => {
@@ -520,7 +527,7 @@ function ConfirmCard({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-surface-secondary text-text dark:bg-surface-secondary-dark dark:text-text-dark hover:opacity-80 transition-opacity cursor-pointer"
                 >
                     <X className="w-3 h-3" />
-                    Cancel
+                    {t('cancel')}
                 </button>
             </div>
         </div>

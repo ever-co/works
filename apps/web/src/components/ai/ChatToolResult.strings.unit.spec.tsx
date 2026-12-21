@@ -2,7 +2,7 @@
 // model stay in English, because the server-side confirmation check reads them.
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { ChatToolResult } from './ChatToolResult';
@@ -76,5 +76,66 @@ describe('ChatToolResult tool lines', () => {
         });
 
         expect(screen.getByText('Werk wird synchronisiert')).toBeInTheDocument();
+    });
+});
+
+const DELETE_CONFIRMATION = {
+    __confirmationRequired: true,
+    toolName: 'deleteWork',
+    action: 'Delete the work',
+    target: 'Demo',
+};
+
+describe('ChatToolResult confirmation card', () => {
+    it('asks in German before a destructive tool runs', () => {
+        renderIn('de', {
+            toolName: 'deleteWork',
+            state: 'output-available',
+            output: DELETE_CONFIRMATION,
+        });
+
+        expect(screen.getByText('Diese Aktion bestätigen')).toBeInTheDocument();
+        expect(screen.getByText(/Das lässt sich nicht rückgängig machen\./)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Abbrechen' })).toBeInTheDocument();
+    });
+
+    it('confirms in German and still tells the model in English', () => {
+        renderIn('de', {
+            toolName: 'deleteWork',
+            state: 'output-available',
+            output: DELETE_CONFIRMATION,
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Bestätigen' }));
+
+        expect(screen.getByText('Wird bestätigt…')).toBeInTheDocument();
+        expect(sendMessage).toHaveBeenCalledWith(
+            'Yes, I confirm — proceed with deleteWork for Demo (confirmed: true, card call-1).',
+        );
+    });
+
+    it('says in German what a privileged change does, and that it was cancelled', () => {
+        renderIn('de', {
+            toolName: 'updateAgent',
+            state: 'output-available',
+            output: {
+                ...DELETE_CONFIRMATION,
+                toolName: 'updateAgent',
+                confirmationKind: 'privileged',
+            },
+        });
+
+        expect(
+            screen.getByText(
+                /Das ändert, was Ihre Agenten tun können, wissen oder gesagt bekommen\./,
+            ),
+        ).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Abbrechen' }));
+
+        expect(screen.getByText('Abgebrochen')).toBeInTheDocument();
+        expect(sendMessage).toHaveBeenCalledWith(
+            'No, cancel updateAgent for Demo — do not proceed.',
+        );
     });
 });
