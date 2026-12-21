@@ -102,6 +102,12 @@ const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
         ['dashboard.workDetail.items.addModal.featuredHelp', /каталоз/iu],
         ['dashboard.workDetail.settings.committer.description', /каталоз/iu],
     ],
+    ru: [
+        ['dashboard.workCard.status.active', /^Активен$/u],
+        ['dashboard.workCard.status.idle', /^Неактивен$/u],
+        ['dashboard.workCard.shared.tooltip', /^Предоставлен /u],
+        ['dashboard.workDetail.info.created', /^Создан$/u],
+    ],
 };
 
 type Entry = [key: string, text: string];

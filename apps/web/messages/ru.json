@@ -4849,13 +4849,13 @@
         },
         "workCard": {
             "status": {
-                "active": "Активен",
+                "active": "Активна",
                 "notStarted": "Не запущен",
                 "generating": "Генерируется",
                 "generated": "Сгенерирован",
                 "error": "Ошибка",
                 "cancelled": "Отменен",
-                "idle": "Неактивен",
+                "idle": "Неактивна",
                 "opening": "Открывается"
             },
             "role": {
@@ -4865,7 +4865,7 @@
                 "viewer": "Зритель"
             },
             "shared": {
-                "tooltip": "Предоставлен вам как {role}"
+                "tooltip": "Предоставлена вам как {role}"
             },
             "noDescription": "Описание не указано",
             "items": "{count} элементов",
@@ -5391,7 +5391,7 @@
                 "mainRepo": "Репозиторий {provider}",
                 "gitProvider": "Провайдер Git",
                 "organization": "Организация",
-                "created": "Создан",
+                "created": "Создана",
                 "lastUpdated": "Последнее обновление",
                 "readmeHeader": "Заголовок README",
                 "readmeFooter": "Подвал README",
