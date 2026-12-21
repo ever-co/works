@@ -29,7 +29,7 @@ function enrolledConfig(overrides: Partial<NodeConfig> = {}): NodeConfig {
 	return {
 		apiUrl: 'https://api.example.com',
 		nodeId: '11111111-2222-4333-8444-555555555555',
-		secret: 'ZmFrZS1zZWNyZXQtdmFsdWUtZm9yLXVuaXQtdGVzdHM',
+		secret: 'test-node-credential',
 		kind: 'desktop-node',
 		capabilities: ['os:linux'],
 		name: 'desk-01',
