@@ -78,7 +78,7 @@ export function reportProgress(
 	});
 }
 
-/** Merges user and work-level settings (work overrides user). */
+/** The member's settings, with only what the Work itself set laid over them. */
 export async function resolveSettings(
 	context: PluginContext | null,
 	userId: string,
