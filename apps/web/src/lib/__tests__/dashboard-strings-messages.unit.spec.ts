@@ -17,6 +17,7 @@ const PATHS = [
     'dashboard.workDetail.deploy.noTokenAlert.unknownProvider',
     'dashboard.workDetail.deploy.form.deployment.unknownProvider',
     'dashboard.workDetail.progress.itemsGenerated',
+    'dashboard.workDetail.progress.steps',
     'dashboard.workDetail.generator.templateSwitched',
     'dashboard.workDetail.tabs.pullRequests',
     'dashboard.workDetail.tabs.tooltips.pullRequests',
