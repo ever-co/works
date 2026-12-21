@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useCallback, useMemo, useRef, useState, useTransition } from 'react';
 import { AuthUser } from '@/lib/auth';
 import { cn } from '@/lib/utils/cn';
 import { WorkAICreator } from '@/components/works/WorkAICreator';
@@ -50,6 +50,16 @@ import type { ProviderWithConnection } from './page';
 import type { WebsiteTemplateOption } from '@/lib/api/work';
 import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
 import type { WorkProposal } from '@/lib/api/work-proposals';
+import { ROUTES } from '@/lib/constants';
+import { useReturnedCreateWorkDraft } from '@/lib/hooks/use-returned-create-work-draft';
+import {
+    createWorkReturnPath,
+    draftFieldsFor,
+    saveCreateWorkDraft,
+    type CreateWorkDraft,
+    type CreateWorkDraftFields,
+    type CreateWorkDraftForm,
+} from '@/lib/works/create-work-draft.shared';
 
 export type CreationMode = 'ai' | 'manual' | 'import';
 
@@ -175,6 +185,37 @@ interface NewWorkClientProps {
      * shows where repos actually go instead of a "Not connected" prompt.
      */
     managedGitStorage?: boolean;
+    /**
+     * True when the page is the return of the sidebar's Connect sign-in (the
+     * callback adds `oauth_provider`): only then does the form come back with
+     * the fields typed before it.
+     */
+    returnedFromConnect?: boolean;
+}
+
+/** The form on screen that keeps a draft, mirroring the render below. */
+function draftFormShown(
+    kind: InitialWorkKind,
+    mode: CreationMode | null,
+): CreateWorkDraftForm | null {
+    if (mode === null || mode === 'import') {
+        return null;
+    }
+    if (kind === 'repo') {
+        return 'repository';
+    }
+    if (kind === 'app') {
+        return null;
+    }
+    return 'ai-creator';
+}
+
+/** A returned draft remounts the forms once, so they open with its fields. */
+function draftFormKey(draft: CreateWorkDraft | null): string {
+    if (draft) {
+        return 'returned-draft';
+    }
+    return 'blank';
 }
 
 export default function NewWorkClient({
@@ -192,6 +233,7 @@ export default function NewWorkClient({
     appBlueprintHandoff = null,
     disabledKinds = [],
     managedGitStorage = false,
+    returnedFromConnect = false,
 }: NewWorkClientProps) {
     const [creationMode, setCreationMode] = useState<CreationMode | null>(
         proposal ? 'ai' : initialMode,
@@ -264,6 +306,28 @@ export default function NewWorkClient({
     const effectiveKind: InitialWorkKind = disabledSet.has(selectedKind)
         ? (WORK_KIND_ORDER.find((k) => !disabledSet.has(k)) ?? 'website')
         : selectedKind;
+
+    const returnedDraft = useReturnedCreateWorkDraft(returnedFromConnect);
+    const formDraftRef = useRef<CreateWorkDraft | null>(null);
+    const keepCreatorDraft = useCallback((fields: CreateWorkDraftFields) => {
+        formDraftRef.current = { form: 'ai-creator', fields };
+    }, []);
+    const keepRepositoryDraft = useCallback((fields: CreateWorkDraftFields) => {
+        formDraftRef.current = { form: 'repository', fields };
+    }, []);
+    const prepareConnect = (): string => {
+        const shownForm = draftFormShown(effectiveKind, creationMode);
+        const draft = formDraftRef.current;
+        let draftToKeep: CreateWorkDraft | null = null;
+        if (draft?.form === shownForm) {
+            draftToKeep = draft;
+        }
+        saveCreateWorkDraft(draftToKeep);
+        if (creationMode === null) {
+            return ROUTES.DASHBOARD_WORKS_NEW;
+        }
+        return createWorkReturnPath(window.location.search, creationMode, effectiveKind);
+    };
 
     const placeholderExamples = useMemo(
         () => PLACEHOLDERS_BY_KIND[effectiveKind] ?? PLACEHOLDERS_BY_KIND.website,
@@ -457,6 +521,7 @@ export default function NewWorkClient({
                                 onSelect={setSelectedProviderId}
                                 managedGitStorage={managedGitStorage}
                                 compact
+                                prepareConnect={prepareConnect}
                             />
                         </div>
                         {deployProviders.length > 0 && (
@@ -507,8 +572,11 @@ export default function NewWorkClient({
                     keeps its own form regardless of the selected kind. */}
                 {effectiveKind === 'repo' && creationMode !== 'import' && (
                     <RepositoryWorkForm
+                        key={draftFormKey(returnedDraft)}
                         gitProvider={selectedProviderId || undefined}
                         initialRepositoryUrl={repositoryUrlSeed || initialPrompt}
+                        draft={draftFieldsFor(returnedDraft, 'repository')}
+                        onDraftChange={keepRepositoryDraft}
                     />
                 )}
                 {/* APW-01 T22/T23 — an App Work: paste a GitHub URL, inspect, choose
@@ -537,6 +605,7 @@ export default function NewWorkClient({
                        and the form starts empty so we don't re-prompt
                        them inside the canvas. */
                         <WorkAICreator
+                            key={draftFormKey(returnedDraft)}
                             gitProvider={selectedProviderId || undefined}
                             gitConnected={gitConnected}
                             managedGitStorage={managedGitStorage}
@@ -546,6 +615,8 @@ export default function NewWorkClient({
                             proposal={proposal ?? undefined}
                             initialPrompt={initialPrompt}
                             initialKind={effectiveKind || initialKind || undefined}
+                            draft={draftFieldsFor(returnedDraft, 'ai-creator')}
+                            onDraftChange={keepCreatorDraft}
                         />
                     )}
                 {creationMode === 'import' && (
