@@ -24,6 +24,8 @@ const PATHS = [
     'dashboard.missionDetail.tabs',
     'notifications-v2.emails',
     'dashboard.ideasPage.filters',
+    'dashboard.workDetail.items.addModal.categoriesRequired',
+    'dashboard.workDetail.items.addModal.errors.requiredFields',
 ] as const;
 
 /** An identifier, the same in every language. */
