@@ -391,6 +391,7 @@ describe('ClaudeCodePlugin', () => {
 					});
 				}
 				return Promise.resolve({
+					oauthToken: { key: 'oauthToken', value: settings.oauthToken, source: 'env', isFallback: true },
 					authMode: { key: 'authMode', value: 'api-key', source: 'user', isFallback: false }
 				});
 			});

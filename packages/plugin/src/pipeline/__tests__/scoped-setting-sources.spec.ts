@@ -52,11 +52,11 @@ describe('resolveScopedSettingSources', () => {
 		const settings = await resolveScopedSettings(context, USER_ID, WORK_ID);
 		const sources = await resolveScopedSettingSources(context, USER_ID, WORK_ID);
 
-		expect(sources).toEqual({ oauthToken: 'env', apiKey: 'user', model: 'work' });
+		expect(sources).toEqual({ oauthToken: 'user', apiKey: 'user', model: 'work' });
 		for (const key of Object.keys(sources)) {
-			let expected = byScope.work[key];
-			if (sources[key] === 'user') {
-				expected = byScope.user[key];
+			let expected = byScope.user[key];
+			if (sources[key] === 'work') {
+				expected = byScope.work[key];
 			}
 			expect(settings[key]).toBe(expected.value);
 		}
@@ -73,7 +73,10 @@ describe('resolveScopedSettingSources', () => {
 
 	it('answers sources only, never a value', async () => {
 		const context = contextResolving({
-			user: resolved({ apiKey: ['sk-ant-member-secret', 'user'] }),
+			user: resolved({
+				apiKey: ['sk-ant-member-secret', 'user'],
+				oauthToken: ['sk-ant-oat-installation-secret', 'admin']
+			}),
 			work: resolved({ oauthToken: ['sk-ant-oat-installation-secret', 'admin'] })
 		});
 
@@ -96,10 +99,10 @@ describe('resolveScopedSettingSources', () => {
 		const context = {
 			logger: { warn: vi.fn() },
 			getResolvedSettings: vi.fn((scope?: SettingScope) => {
-				if (scope === 'user') {
-					return Promise.resolve(resolved({ apiKey: ['member-key', 'user'] }));
+				if (scope === 'work') {
+					return Promise.resolve(resolved({ model: ['opus', 'work'] }));
 				}
-				return Promise.resolve({ oauthToken: null });
+				return Promise.resolve({ apiKey: null });
 			})
 		} as unknown as PluginContext;
 
