@@ -98,7 +98,10 @@ describe('ActivityLogRepository deployment rows (integration)', () => {
         });
 
         it('leaves out closed rows, rows of another Work and rows with no deployment id', async () => {
-            await seed({ details: { deploymentId: DEPLOYMENT_A }, status: ActivityStatus.COMPLETED });
+            await seed({
+                details: { deploymentId: DEPLOYMENT_A },
+                status: ActivityStatus.COMPLETED,
+            });
             await seed({ details: { deploymentId: DEPLOYMENT_A }, workId: OTHER_WORK });
             await seed({ details: { providerId: 'vercel' } });
             await seed({ details: null as unknown as Record<string, unknown> });

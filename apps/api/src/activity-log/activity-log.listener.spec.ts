@@ -626,7 +626,9 @@ describe('ActivityLogListener', () => {
                 },
             );
             activityLogService.findByWorkDeployment.mockImplementation(
-                async (query: Pick<Row, 'workId' | 'actionType' | 'status'> & { deploymentId: string }) =>
+                async (
+                    query: Pick<Row, 'workId' | 'actionType' | 'status'> & { deploymentId: string },
+                ) =>
                     rows.filter(
                         (row) =>
                             row.workId === query.workId &&
@@ -656,7 +658,13 @@ describe('ActivityLogListener', () => {
 
         const succeed = (deploymentId?: string) =>
             listener.onDeploymentCompleted({
-                payload: { work, userId: OWNER, ...provider, url: 'https://my-work.app', deploymentId },
+                payload: {
+                    work,
+                    userId: OWNER,
+                    ...provider,
+                    url: 'https://my-work.app',
+                    deploymentId,
+                },
             } as DeploymentCompletedEvent);
 
         const fail = (terminalState: 'ERROR' | 'CANCELED', deploymentId?: string) =>
