@@ -379,7 +379,7 @@ API failures are printed by a shared handler that shows the server's message, an
 Honest gaps, all of which have another supported route today:
 
 - **No `work import`.** Importing a data repository, an awesome-list README, or linking an existing repo is dashboard and API only — see [Work Import](../features/work-import.md).
-- **No Agents, Tasks, Missions, Ideas, Teams or Memory commands.** The command tree is `auth`, `work`, `plugins`, `kb` and nothing else. Drive those over REST ([Agents API](../api/agents.md), [Tasks API](../api/tasks.md)) or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
+- **No Agents, Tasks, Missions, Ideas, Teams or Memory commands.** The command tree is `auth`, `work`, `plugins`, `kb`, `fleet` and `completion`, and nothing else. Drive those over REST ([Agents API](../api/agents.md), [Tasks API](../api/tasks.md)) or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
 - **No `kb create` / `kb update`.** Body editing lives in the workbench and the MCP tools; `kb upload` covers file-driven creation.
 - **No device-auth subcommand.** Connect Codex — the one pipeline that uses the device-code flow — in `/settings/plugins/pipeline`
   or through `/api/device-auth/codex/*`. The other coding-agent pipelines take a token or API key on the same settings page.
