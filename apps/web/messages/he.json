@@ -1235,6 +1235,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "הרץ עכשיו",
+                    "runStarted": "ההרצה התחילה. עקוב אחריה בלשונית פעילות.",
+                    "runAlreadyStarting": "הרצה של הסוכן הזה כבר מתחילה.",
+                    "runBusy": "יש כרגע יותר מדי הרצות פעילות. נסה שוב בעוד רגע.",
+                    "runFailed": "לא ניתן להתחיל את ההרצה. נסה שוב.",
+                    "runReasonPaused": "המשך את הסוכן כדי להריץ אותו עכשיו.",
+                    "runReasonDraft": "הפעל את הסוכן כדי להריץ אותו עכשיו.",
+                    "runReasonRunning": "יש הרצה בתהליך. עקוב אחריה בלשונית פעילות.",
+                    "runReasonArchived": "שחזר את הסוכן כדי להריץ אותו עכשיו.",
                     "pause": "השהה",
                     "resume": "המשך",
                     "activate": "הפעל",
@@ -2535,7 +2544,15 @@
                 "minLength": "Description must be at least 10 characters.",
                 "uploading": "המתינו לסיום העלאת הקבצים המצורפים לפני התחלת הצ'אט.",
                 "uploadFailed": "הסירו קבצים מצורפים שהעלאתם נכשלה לפני התחלת הצ'אט.",
-                "startInChat": "התחל בצ'אט"
+                "startInChat": "התחל בצ'אט",
+                "examples": {
+                    "aiCodingAgents": "לדוגמה \"רשימה נבחרת של סוכני התכנות הטובים ביותר מבוססי AI שיצאו השנה\"",
+                    "fintechLanding": "לדוגמה \"דף נחיתה לסטארט-אפ הפינטק שלי עם אזור פתיחה, תמחור וקריאה לפעולה\"",
+                    "reactState": "לדוגמה \"רשימת awesome: ספריות ניהול המצב הטובות ביותר ל-React עם מדדי ביצועים\"",
+                    "mcpDirectory": "לדוגמה \"מדריך של שרתי MCP: יכולות, שפה, פקודת התקנה ומאגר קוד\"",
+                    "sdkKnowledgeBase": "לדוגמה \"מאגר ידע ל-SDK בקוד פתוח שלנו עם חיפוש וניהול גרסאות\"",
+                    "indieGameBlog": "לדוגמה \"בלוג על פיתוח משחקי אינדי עם קטגוריות לתחקירים ולכלים\""
+                }
             },
             "toggles": {
                 "showAccepted": "Show accepted",
@@ -3429,6 +3446,15 @@
                 "exportDescription": "הורד את נתוני החשבון שלך כולל עבודות, הגדרות תוספים ומידע פרופיל כקובץ JSON.",
                 "includeSecrets": "כלול הגדרות סודיות (מפתחות API, אסימונים) — מיוצאות כערכים מוסתרים",
                 "secretsWarning": "הגדרות סודיות ייוצאו כערכים מוסתרים. תצטרך להחליף אותם באופן ידני באישורים אמיתיים לפני ייבוא.",
+                "sections": {
+                    "alsoExport": "לייצא גם",
+                    "alsoSync": "לסנכרן גם",
+                    "agents": "סוכנים",
+                    "skills": "מיומנויות והקישורים שלהן",
+                    "tasks": "משימות",
+                    "taskChat": "שרשורי צ׳אט של משימות",
+                    "taskChatNote": "שרשורי צ׳אט עלולים להגדיל מאוד את הנפח. כדאי להפעיל אותם רק כשצריך."
+                },
                 "exportButton": "ייצוא נתונים",
                 "exporting": "מייצא...",
                 "exportSuccess": "נתונים יוצאו בהצלחה",
@@ -3709,6 +3735,9 @@
                     "revokeSuccess": "מפתח API בוטל בהצלחה",
                     "revokeError": "נכשל לבטל מפתח API",
                     "copyError": "נכשל להעתיק ללוח"
+                },
+                "integration": {
+                    "ownerOnly": "רק הבעלים של סביבת העבודה או אדמין של ארגון יכולים ליצור מפתחות אינטגרציה. אדמין מנהל את המפתחות שיצר."
                 }
             },
             "billing": {
@@ -5588,6 +5617,10 @@
                     "extendedAnalysisLabel": "ניתוח מורחב",
                     "extendedAnalysisDescription": "ייצר ניתוח מעמיק לצד כל השוואה"
                 },
+                "schedule": {
+                    "label": "יצירה לפי לוח זמנים",
+                    "description": "כותב את ההשוואה הבאה בעצמו, בתדירות שנקבעה בתוסף Comparison Generator. הבדיקה מתבצעת כל 6 שעות."
+                },
                 "manualForm": {
                     "title": "השווה שני פריטים",
                     "itemA": "פריט A",
@@ -5629,6 +5662,9 @@
                     "noRemaining": "אין זוגות נותרים לייצור",
                     "consecutiveErrors": "הופסק לאחר 3 שגיאות רצופות",
                     "deleted": "ההשוואה נמחקה",
+                    "scheduleOn": "השוואות מתוזמנות הופעלו",
+                    "scheduleOff": "השוואות מתוזמנות כובו",
+                    "scheduleFailed": "לא ניתן היה לשמור את לוח הזמנים. נסו שוב.",
                     "aiConfigSaved": "הגדרות מודל AI נשמרו",
                     "aiConfigFailed": "נכשל בשמירת הגדרות AI"
                 },
@@ -8888,12 +8924,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "להתחיל שינוי ב-{work}?",
+                "titleUnnamed": "להתחיל את השינוי הזה?",
+                "body": "{agent} יעבוד על זה. תתחיל הרצת סוכן; הרצות מחויבות לסביבת העבודה שלך.",
+                "bodyNoAgent": "סוכן יעבוד על זה. תתחיל הרצת סוכן; הרצות מחויבות לסביבת העבודה שלך.",
+                "start": "התחל",
+                "cancel": "ביטול"
             }
         },
         "newPage": {
@@ -10234,11 +10270,11 @@
                 "unableToSend": "לא ניתן לשלוח הודעה"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "צרף קבצים",
+                "remove": "הסר קובץ מצורף",
                 "preview": "תצוגה מקדימה של {name}",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "הקובץ גדול ממגבלת 25 MB",
+                "failed": "ההעלאה נכשלה"
             },
             "dictation": {
                 "provider": "ספק קולי",
@@ -10260,23 +10296,39 @@
                 "context": "הקשר {value}"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "מתחיל…",
+                "cancelled": "בוטל",
+                "started": "{slug} התחיל ב-{work}.",
+                "startedUnnamed": "{slug} התחיל.",
+                "awaitingOwner": "הוגש לבעלים של עבודת App, שמחליט מתי היא מתחילה.",
+                "refused": "לא ניתן היה להתחיל את השינוי.",
+                "openTask": "פתח את המשימה",
+                "stepRun": "הרצה",
+                "stepPullRequest": "בקשת משיכה",
+                "stepBuild": "בנייה",
+                "stepDeployment": "פריסה",
+                "stepLive": "פעיל",
+                "stateDone": "{step}: הושלם",
+                "stateActive": "{step}: בתהליך",
+                "stateFailed": "{step}: נכשל",
+                "statePending": "{step}: לא התחיל",
+                "pollingStopped": "הפסקנו לבדוק עדכונים. פתח את המשימה כדי לראות איפה היא עומדת."
+            },
+            "sendFailure": {
+                "rateLimited": "לא נשלח: אתה שולח מהר יותר ממה שמגבלת הקצב מאפשרת. שום דבר לא אבד.",
+                "providerUnavailable": "לא נשלח: ספק המודל אינו זמין כרגע.",
+                "offline": "לא נשלח: אתה במצב לא מקוון.",
+                "network": "לא נשלח: החיבור נותק לפני שההודעה הגיעה.",
+                "secretDetected": "לא נשלח: נראה שההודעה מכילה פרטי גישה. שמור אותם בהגדרות החיבור במקום זאת.",
+                "tooLong": "לא נשלח: ההודעה ארוכה מדי ({size} מתוך {max}).",
+                "capacityLimited": "לא נשלח: יותר מדי הרצות סוכנים פועלות כרגע. נסה שוב כשאחת מהן תסתיים.",
+                "forbidden": "לא נשלח: אין לך עוד גישה לשיחה הזו.",
+                "attachInstead": "צרף כקובץ",
+                "retry": "נסה שוב",
+                "discard": "מחק",
+                "sending": "שולח…",
+                "budgetRefused": "{agent} לא ענה: מגבלת ההוצאה של הסוכן לתקופה זו מוצתה.",
+                "openCaps": "פתח את המגבלות"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11759,7 +11811,59 @@
                 "invalidUrl": "יש להזין כתובת URL כמו https://github.com/owner/repo",
                 "cancel": "ביטול",
                 "add": "הוספה"
+            },
+            "dictation": {
+                "start": "התחלת הכתבה",
+                "title": "הכתבת הבקשה",
+                "listening": "מאזין…",
+                "discard": "ביטול ההכתבה",
+                "stopAndKeep": "עצירת ההכתבה ושמירת הטקסט"
+            },
+            "attachment": {
+                "list": "קבצים מצורפים",
+                "preview": "תצוגה מקדימה של {name}",
+                "download": "הורדה",
+                "downloadName": "הורדת {name}",
+                "retry": "ניסיון חוזר להעלאה",
+                "retryName": "ניסיון חוזר להעלאת {name}",
+                "remove": "הסרת {name}",
+                "githubRepo": "מאגר GitHub"
+            },
+            "folder": {
+                "files": "קבצים ב-{name}",
+                "expand": "הרחבת התיקייה {name}",
+                "collapse": "כיווץ התיקייה {name}",
+                "expandTitle": "{name} — יש ללחוץ להרחבה",
+                "collapseTitle": "{name} — יש ללחוץ לכיווץ",
+                "remove": "הסרת התיקייה {name}",
+                "failed": "נכשלו: {failed} מתוך {count}",
+                "uploading": "{progress}% · {count, plural, one {קובץ אחד} other {# קבצים}}",
+                "ready": "{count, plural, one {קובץ אחד} other {# קבצים}} · {size}"
+            },
+            "preview": {
+                "dialog": "תצוגה מקדימה של קובץ מצורף: {name}",
+                "position": "{index} מתוך {count}",
+                "close": "סגירת התצוגה המקדימה",
+                "closeTitle": "סגירה (Esc)",
+                "previous": "הקובץ המצורף הקודם",
+                "next": "הקובץ המצורף הבא",
+                "reading": "קורא את הקובץ…",
+                "truncated": "מוצגים {size} הראשונים של הקובץ.",
+                "unreadable": "לא ניתן לקרוא את הקובץ."
             }
+        },
+        "uploadErrors": {
+            "aborted": "ההעלאה בוטלה",
+            "invalidScope": "היקף סביבת העבודה אינו תקין",
+            "network": "שגיאת רשת במהלך ההעלאה",
+            "timeout": "תם הזמן להעלאה",
+            "malformed": "ההעלאה הצליחה אבל התגובה פגומה",
+            "invalidResponse": "תגובת ההעלאה אינה JSON תקין",
+            "rejected": "ההעלאה נכשלה ({status})",
+            "tooLarge": "הקובץ גדול ממגבלת ההעלאה.",
+            "typeNotAllowed": "לא ניתן להעלות קובץ מסוג זה.",
+            "typeMismatch": "תוכן הקובץ אינו תואם את הסוג שלו.",
+            "empty": "הקובץ ריק."
         },
         "recordEdit": {
             "titleLabel": "Title",

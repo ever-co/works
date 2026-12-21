@@ -1235,6 +1235,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "Стартирай сега",
+                    "runStarted": "Изпълнението започна. Следете го в раздела Активност.",
+                    "runAlreadyStarting": "Изпълнение на този агент вече се стартира.",
+                    "runBusy": "В момента има твърде много изпълнения. Опитайте отново след малко.",
+                    "runFailed": "Изпълнението не можа да започне. Опитайте отново.",
+                    "runReasonPaused": "Възобновете агента, за да го стартирате сега.",
+                    "runReasonDraft": "Активирайте агента, за да го стартирате сега.",
+                    "runReasonRunning": "Има изпълнение в ход. Следете го в раздела Активност.",
+                    "runReasonArchived": "Възстановете агента, за да го стартирате сега.",
                     "pause": "Пауза",
                     "resume": "Възобнови",
                     "activate": "Активирай",
@@ -2535,7 +2544,15 @@
                 "minLength": "Description must be at least 10 characters.",
                 "uploading": "Изчакайте прикачените файлове да се качат, преди да започнете чата.",
                 "uploadFailed": "Премахнете прикачените файлове, които не успяха да се качат, преди да започнете чата.",
-                "startInChat": "Започни в чата"
+                "startInChat": "Започни в чата",
+                "examples": {
+                    "aiCodingAgents": "напр. „Подбран списък с най-добрите AI агенти за програмиране, излезли тази година“",
+                    "fintechLanding": "напр. „Начална страница за моя финтех стартъп с основен банер, цени и призив за действие“",
+                    "reactState": "напр. „Awesome списък: най-добрите библиотеки за управление на състоянието в React с бенчмаркове“",
+                    "mcpDirectory": "напр. „Каталог с MCP сървъри: възможности, език, команда за инсталиране, хранилище с кода“",
+                    "sdkKnowledgeBase": "напр. „База знания за нашия SDK с отворен код, с търсене и версии“",
+                    "indieGameBlog": "напр. „Блог за независима разработка на игри с категории за ретроспективи и инструменти“"
+                }
             },
             "toggles": {
                 "showAccepted": "Show accepted",
@@ -3429,6 +3446,15 @@
                 "exportDescription": "Изтеглете данните на профила си, включително работи, настройки на плъгини и информация за профила като JSON файл.",
                 "includeSecrets": "Включи секретни настройки (API ключове, токени) — експортирани като маскирани стойности",
                 "secretsWarning": "Секретните настройки ще бъдат експортирани като маскирани стойности. Ще трябва ръчно да ги замените с реални идентификационни данни преди импортиране.",
+                "sections": {
+                    "alsoExport": "Експортирай също",
+                    "alsoSync": "Синхронизирай също",
+                    "agents": "Агенти",
+                    "skills": "Умения и техните свързвания",
+                    "tasks": "Задачи",
+                    "taskChat": "Чат нишки на задачите",
+                    "taskChatNote": "Чат нишките могат значително да увеличат размера. Включвай ги само когато ти трябват."
+                },
                 "exportButton": "Експорт на данни",
                 "exporting": "Експортиране...",
                 "exportSuccess": "Данните са експортирани успешно",
@@ -3709,6 +3735,9 @@
                     "revokeSuccess": "API ключът е анулиран успешно",
                     "revokeError": "Грешка при анулиране на API ключ",
                     "copyError": "Грешка при копиране в клипборда"
+                },
+                "integration": {
+                    "ownerOnly": "Само собственикът на работното пространство или администратор на организация може да създава ключове за интеграция. Администраторът управлява ключовете, които е създал."
                 }
             },
             "billing": {
@@ -5588,6 +5617,10 @@
                     "extendedAnalysisLabel": "Разширено анализиране",
                     "extendedAnalysisDescription": "Генерирай задълбочено анализ в допълнение към всяко сравнение"
                 },
+                "schedule": {
+                    "label": "Генериране по график",
+                    "description": "Сам написва следващото сравнение с честотата, зададена в приставката Comparison Generator. Проверява се на всеки 6 часа."
+                },
                 "manualForm": {
                     "title": "Сравни два елемента",
                     "itemA": "Елемент A",
@@ -5629,6 +5662,9 @@
                     "noRemaining": "Няма останали двойки за генериране",
                     "consecutiveErrors": "Спря след 3 последователни грешки",
                     "deleted": "Сравнението е изтрито",
+                    "scheduleOn": "Сравненията по график са включени",
+                    "scheduleOff": "Сравненията по график са изключени",
+                    "scheduleFailed": "Графикът не можа да бъде запазен. Опитайте отново.",
                     "aiConfigSaved": "Настройките на ИИ модела са съхранени",
                     "aiConfigFailed": "Неуспешно съхраняване на конфигурацията на ИИ"
                 },
@@ -8888,12 +8924,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "Да се стартира ли промяна в {work}?",
+                "titleUnnamed": "Да се стартира ли тази промяна?",
+                "body": "{agent} ще работи по нея. Ще започне изпълнение на агент; изпълненията се таксуват към вашето работно пространство.",
+                "bodyNoAgent": "Агент ще работи по нея. Ще започне изпълнение на агент; изпълненията се таксуват към вашето работно пространство.",
+                "start": "Стартирай",
+                "cancel": "Отказ"
             }
         },
         "newPage": {
@@ -10234,11 +10270,11 @@
                 "unableToSend": "Не може да се изпрати съобщение"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "Прикачи файлове",
+                "remove": "Премахни прикачения файл",
                 "preview": "Преглед на {name}",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "Файлът е по-голям от лимита от 25 MB",
+                "failed": "Неуспешно качване"
             },
             "dictation": {
                 "provider": "Гласов доставчик",
@@ -10260,23 +10296,39 @@
                 "context": "{value} контекст"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "Стартира се…",
+                "cancelled": "Отменено",
+                "started": "{slug} е стартирано в {work}.",
+                "startedUnnamed": "{slug} е стартирано.",
+                "awaitingOwner": "Подадено до собственика на App Работата, който решава кога да започне.",
+                "refused": "Промяната не можа да бъде стартирана.",
+                "openTask": "Отворете задачата",
+                "stepRun": "Изпълнение",
+                "stepPullRequest": "Заявка за сливане",
+                "stepBuild": "Билд",
+                "stepDeployment": "Деплой",
+                "stepLive": "На живо",
+                "stateDone": "{step}: готово",
+                "stateActive": "{step}: в процес",
+                "stateFailed": "{step}: неуспешно",
+                "statePending": "{step}: не е започнато",
+                "pollingStopped": "Проверката за обновления спря. Отворете задачата, за да видите докъде е стигнала."
+            },
+            "sendFailure": {
+                "rateLimited": "Не е изпратено: изпращате по-бързо, отколкото позволява лимитът. Нищо не е загубено.",
+                "providerUnavailable": "Не е изпратено: доставчикът на модела в момента не е достъпен.",
+                "offline": "Не е изпратено: нямате връзка с мрежата.",
+                "network": "Не е изпратено: връзката прекъсна, преди съобщението да пристигне.",
+                "secretDetected": "Не е изпратено: това съобщение изглежда съдържа идентификационни данни. Запазете ги в настройките на връзката.",
+                "tooLong": "Не е изпратено: съобщението е твърде дълго ({size} от {max}).",
+                "capacityLimited": "Не е изпратено: в момента се изпълняват твърде много агенти. Опитайте отново, когато някой приключи.",
+                "forbidden": "Не е изпратено: вече нямате достъп до този разговор.",
+                "attachInstead": "Прикачи като файл",
+                "retry": "Опитай отново",
+                "discard": "Отхвърли",
+                "sending": "Изпращане…",
+                "budgetRefused": "{agent} не отговори: лимитът на разходите на агента за този период е достигнат.",
+                "openCaps": "Отвори лимитите"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11759,7 +11811,59 @@
                 "invalidUrl": "Въведи URL като https://github.com/owner/repo",
                 "cancel": "Отказ",
                 "add": "Добави"
+            },
+            "dictation": {
+                "start": "Започни диктовка",
+                "title": "Издиктувай заявката си",
+                "listening": "Слушам…",
+                "discard": "Откажи диктовката",
+                "stopAndKeep": "Спри диктовката и запази текста"
+            },
+            "attachment": {
+                "list": "Прикачени файлове",
+                "preview": "Преглед на {name}",
+                "download": "Изтегли",
+                "downloadName": "Изтегли {name}",
+                "retry": "Опитай качването отново",
+                "retryName": "Опитай отново качването на {name}",
+                "remove": "Премахни {name}",
+                "githubRepo": "Хранилище в GitHub"
+            },
+            "folder": {
+                "files": "Файлове в {name}",
+                "expand": "Разгъни папка {name}",
+                "collapse": "Свий папка {name}",
+                "expandTitle": "{name} — щракни, за да разгънеш",
+                "collapseTitle": "{name} — щракни, за да свиеш",
+                "remove": "Премахни папка {name}",
+                "failed": "Неуспешни: {failed} от {count}",
+                "uploading": "{progress}% · {count, plural, one {# файл} other {# файла}}",
+                "ready": "{count, plural, one {# файл} other {# файла}} · {size}"
+            },
+            "preview": {
+                "dialog": "Преглед на прикачен файл: {name}",
+                "position": "{index} от {count}",
+                "close": "Затвори прегледа на прикачения файл",
+                "closeTitle": "Затвори (Esc)",
+                "previous": "Предишен прикачен файл",
+                "next": "Следващ прикачен файл",
+                "reading": "Четене на файла…",
+                "truncated": "Показани са първите {size} от този файл.",
+                "unreadable": "Файлът не може да бъде прочетен."
             }
+        },
+        "uploadErrors": {
+            "aborted": "Качването е прекъснато",
+            "invalidScope": "Невалиден обхват на работното пространство",
+            "network": "Мрежова грешка при качването",
+            "timeout": "Времето за качване изтече",
+            "malformed": "Качването успя, но отговорът е повреден",
+            "invalidResponse": "Отговорът от качването не е валиден JSON",
+            "rejected": "Качването не успя ({status})",
+            "tooLarge": "Този файл надвишава ограничението за качване.",
+            "typeNotAllowed": "Този тип файл не може да се качи.",
+            "typeMismatch": "Съдържанието на файла не съответства на типа му.",
+            "empty": "Този файл е празен."
         },
         "recordEdit": {
             "titleLabel": "Title",

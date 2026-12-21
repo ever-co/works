@@ -1180,6 +1180,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "지금 실행",
+                    "runStarted": "실행이 시작되었습니다. 활동 탭에서 확인하세요.",
+                    "runAlreadyStarting": "이 에이전트의 실행이 이미 시작되고 있습니다.",
+                    "runBusy": "지금 진행 중인 실행이 너무 많습니다. 잠시 후 다시 시도하세요.",
+                    "runFailed": "실행을 시작할 수 없습니다. 다시 시도하세요.",
+                    "runReasonPaused": "지금 실행하려면 에이전트를 재개하세요.",
+                    "runReasonDraft": "지금 실행하려면 에이전트를 활성화하세요.",
+                    "runReasonRunning": "실행이 진행 중입니다. 활동 탭에서 확인하세요.",
+                    "runReasonArchived": "지금 실행하려면 에이전트를 복원하세요.",
                     "pause": "일시중지",
                     "resume": "재개",
                     "activate": "활성화",
@@ -2504,6 +2513,14 @@
                 "uploading": "채팅을 시작하기 전에 첨부 파일 업로드가 끝날 때까지 기다려 주세요.",
                 "uploadFailed": "채팅을 시작하기 전에 업로드에 실패한 첨부 파일을 제거하세요.",
                 "startInChat": "채팅에서 시작",
+                "examples": {
+                    "aiCodingAgents": "예: \"올해 출시된 최고의 AI 코딩 에이전트를 엄선한 목록\"",
+                    "fintechLanding": "예: \"히어로, 요금제, CTA가 있는 우리 핀테크 스타트업 랜딩 페이지\"",
+                    "reactState": "예: \"Awesome 리스트: 벤치마크를 곁들인 React 상태 관리 라이브러리 추천\"",
+                    "mcpDirectory": "예: \"MCP 서버 디렉터리: 기능, 언어, 설치 명령, 소스 저장소\"",
+                    "sdkKnowledgeBase": "예: \"검색과 버전 관리를 갖춘 우리 오픈 소스 SDK 지식 베이스\"",
+                    "indieGameBlog": "예: \"포스트모템과 도구 카테고리가 있는 인디 게임 개발 블로그\""
+                },
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -3355,6 +3372,15 @@
                 "exportDescription": "워크, 플러그인 설정 및 프로필 정보를 포함한 계정 데이터를 JSON 파일로 다운로드하세요.",
                 "includeSecrets": "비밀 설정(API 키, 토큰) 포함 — 마스킹된 값으로 내보내기",
                 "secretsWarning": "비밀 설정은 마스킹된 값으로 내보내집니다. 가져오기 전에 실제 자격 증명으로 수동으로 교체해야 합니다.",
+                "sections": {
+                    "alsoExport": "함께 내보내기",
+                    "alsoSync": "함께 동기화",
+                    "agents": "에이전트",
+                    "skills": "기술 및 바인딩",
+                    "tasks": "작업",
+                    "taskChat": "작업 채팅 스레드",
+                    "taskChatNote": "채팅 스레드를 포함하면 크기가 크게 늘어날 수 있습니다. 필요할 때만 켜세요."
+                },
                 "exportButton": "데이터 내보내기",
                 "exporting": "내보내는 중...",
                 "exportSuccess": "데이터가 성공적으로 내보내졌습니다",
@@ -3635,6 +3661,9 @@
                     "revokeSuccess": "API 키가 성공적으로 취소되었습니다",
                     "revokeError": "API 키 취소에 실패했습니다",
                     "copyError": "클립보드에 복사하는 데 실패했습니다"
+                },
+                "integration": {
+                    "ownerOnly": "워크스페이스 소유자 또는 조직 관리자만 통합 키를 만들 수 있습니다. 관리자는 자신이 만든 키를 관리합니다."
                 }
             },
             "billing": {
@@ -5514,6 +5543,10 @@
                     "extendedAnalysisLabel": "확장 분석",
                     "extendedAnalysisDescription": "각 비교와 함께 심층 분석을 생성합니다"
                 },
+                "schedule": {
+                    "label": "일정에 따라 생성",
+                    "description": "Comparison Generator 플러그인에 설정된 주기에 따라 다음 비교를 자동으로 작성합니다. 6시간마다 확인합니다."
+                },
                 "manualForm": {
                     "title": "두 항목 비교",
                     "itemA": "항목 A",
@@ -5555,6 +5588,9 @@
                     "noRemaining": "생성할 남은 쌍이 없습니다",
                     "consecutiveErrors": "3회 연속 오류 후 중지됨",
                     "deleted": "비교 삭제됨",
+                    "scheduleOn": "예약된 비교를 켰습니다",
+                    "scheduleOff": "예약된 비교를 껐습니다",
+                    "scheduleFailed": "일정을 저장하지 못했습니다. 다시 시도하세요.",
                     "aiConfigSaved": "AI 모델 설정 저장됨",
                     "aiConfigFailed": "AI 설정 저장 실패"
                 },
@@ -8814,12 +8850,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "{work}에서 변경을 시작할까요?",
+                "titleUnnamed": "이 변경을 시작할까요?",
+                "body": "{agent}이(가) 작업합니다. 에이전트 실행이 시작되며, 실행 비용은 워크스페이스에 청구됩니다.",
+                "bodyNoAgent": "에이전트가 작업합니다. 에이전트 실행이 시작되며, 실행 비용은 워크스페이스에 청구됩니다.",
+                "start": "시작",
+                "cancel": "취소"
             }
         },
         "newPage": {
@@ -10161,11 +10197,11 @@
                 "unableToSend": "메시지 전송 불가"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "파일 첨부",
+                "remove": "첨부 파일 제거",
                 "preview": "{name} 미리 보기",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "파일이 25MB 한도를 초과합니다",
+                "failed": "업로드 실패"
             },
             "dictation": {
                 "provider": "음성 공급자",
@@ -10187,23 +10223,39 @@
                 "context": "컨텍스트 {value}"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "시작 중…",
+                "cancelled": "취소됨",
+                "started": "{work}에서 {slug}을(를) 시작했습니다.",
+                "startedUnnamed": "{slug}을(를) 시작했습니다.",
+                "awaitingOwner": "App Work 소유자에게 제출했습니다. 시작 시점은 소유자가 결정합니다.",
+                "refused": "변경을 시작할 수 없습니다.",
+                "openTask": "작업 열기",
+                "stepRun": "실행",
+                "stepPullRequest": "풀 리퀘스트",
+                "stepBuild": "빌드",
+                "stepDeployment": "배포",
+                "stepLive": "운영 중",
+                "stateDone": "{step}: 완료",
+                "stateActive": "{step}: 진행 중",
+                "stateFailed": "{step}: 실패",
+                "statePending": "{step}: 시작 전",
+                "pollingStopped": "업데이트 확인을 중단했습니다. 진행 상황은 작업을 열어 확인하세요."
+            },
+            "sendFailure": {
+                "rateLimited": "전송되지 않음: 속도 제한보다 빠르게 보내고 있습니다. 잃어버린 것은 없습니다.",
+                "providerUnavailable": "전송되지 않음: 지금은 모델 제공업체를 사용할 수 없습니다.",
+                "offline": "전송되지 않음: 오프라인 상태입니다.",
+                "network": "전송되지 않음: 메시지가 도착하기 전에 연결이 끊겼습니다.",
+                "secretDetected": "전송되지 않음: 이 메시지에 자격 증명이 포함된 것 같습니다. 연결 설정에 저장하세요.",
+                "tooLong": "전송되지 않음: 메시지가 너무 깁니다({size}/{max}).",
+                "capacityLimited": "전송되지 않음: 지금 진행 중인 에이전트 실행이 너무 많습니다. 하나가 끝나면 다시 시도하세요.",
+                "forbidden": "전송되지 않음: 이 대화에 더 이상 접근할 수 없습니다.",
+                "attachInstead": "파일로 첨부",
+                "retry": "다시 시도",
+                "discard": "삭제",
+                "sending": "보내는 중…",
+                "budgetRefused": "{agent}이(가) 답하지 않았습니다: 이 기간의 에이전트 지출 한도에 도달했습니다.",
+                "openCaps": "한도 열기"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11760,7 +11812,59 @@
                 "invalidUrl": "https://github.com/owner/repo 형식의 URL을 입력하세요",
                 "cancel": "취소",
                 "add": "추가"
+            },
+            "dictation": {
+                "start": "받아쓰기 시작",
+                "title": "프롬프트 받아쓰기",
+                "listening": "듣는 중…",
+                "discard": "받아쓰기 취소",
+                "stopAndKeep": "받아쓰기를 멈추고 텍스트 유지"
+            },
+            "attachment": {
+                "list": "첨부 파일",
+                "preview": "{name} 미리보기",
+                "download": "다운로드",
+                "downloadName": "{name} 다운로드",
+                "retry": "업로드 다시 시도",
+                "retryName": "{name} 업로드 다시 시도",
+                "remove": "{name} 제거",
+                "githubRepo": "GitHub 저장소"
+            },
+            "folder": {
+                "files": "{name}의 파일",
+                "expand": "{name} 폴더 펼치기",
+                "collapse": "{name} 폴더 접기",
+                "expandTitle": "{name}: 클릭하여 펼치기",
+                "collapseTitle": "{name}: 클릭하여 접기",
+                "remove": "{name} 폴더 제거",
+                "failed": "{count}개 중 {failed}개 실패",
+                "uploading": "{progress}% · {count, plural, other {파일 #개}}",
+                "ready": "{count, plural, other {파일 #개}} · {size}"
+            },
+            "preview": {
+                "dialog": "첨부 파일 미리보기: {name}",
+                "position": "{index}/{count}",
+                "close": "첨부 파일 미리보기 닫기",
+                "closeTitle": "닫기 (Esc)",
+                "previous": "이전 첨부 파일",
+                "next": "다음 첨부 파일",
+                "reading": "파일 읽는 중…",
+                "truncated": "이 파일의 처음 {size}만 표시합니다.",
+                "unreadable": "이 파일을 읽을 수 없습니다."
             }
+        },
+        "uploadErrors": {
+            "aborted": "업로드가 중단되었습니다",
+            "invalidScope": "작업 공간 범위가 올바르지 않습니다",
+            "network": "업로드 중 네트워크 오류가 발생했습니다",
+            "timeout": "업로드 시간이 초과되었습니다",
+            "malformed": "업로드는 성공했지만 응답 형식이 잘못되었습니다",
+            "invalidResponse": "업로드 응답이 올바른 JSON이 아닙니다",
+            "rejected": "업로드 실패 ({status})",
+            "tooLarge": "이 파일은 업로드 한도를 초과합니다.",
+            "typeNotAllowed": "이 형식의 파일은 업로드할 수 없습니다.",
+            "typeMismatch": "이 파일의 내용이 형식과 일치하지 않습니다.",
+            "empty": "빈 파일입니다."
         },
         "recordEdit": {
             "titleLabel": "Title",
