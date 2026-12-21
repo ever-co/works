@@ -228,9 +228,9 @@ Template updates and branch syncs **force-push** `main`, `stage` and `develop` o
 A deployed blog that nobody tends goes stale. A **Work-scoped** [Agent](../features/agents.md) is a named worker that only ever acts on this one Work — a "Blog Editor" that files tasks, drafts, comments and improves things between your visits.
 
 1. From the Work header, open the **Agents** dropdown and choose **New Agent**. It opens `/works/:id/agents/new` with the scope pinned to this Work, so you cannot accidentally create a tenant-wide Agent from here.
-2. Give it a name and title ("Blog Editor") and describe its `capabilities` — what it is for, in plain language.
-3. Pick a provider and model, or keep the account default.
-4. Create it. The Agent starts in `draft`; open its **Dashboard** tab and click **Start**.
+2. Pick a template or **Start from scratch**, give it a **Name** ("Blog Editor"), optionally set **Team** and **Reports to**, and press **Create Agent**.
+3. The Agent starts in `draft`. On its **Settings** tab, set its **Title** and describe its **Capabilities** (what it is for, in plain language), pick an **AI provider** and model or keep the account default, and press **Save settings**.
+4. Press **Activate** on the same tab.
 5. Write its brain in the **Instructions** tab — five markdown files with autosave, stored in the Work's data repository so you own and version them:
 
     | File           | What to put in it for a blog editor                                              |
