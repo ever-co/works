@@ -255,6 +255,14 @@ describe('control 18 — the node’s local execution policy (agent-task)', () =
 		expect(commands).toHaveLength(0);
 	});
 
+	it('tells the owner of a desktop app where its switches are', async () => {
+		const { io: value } = io(OFF);
+
+		await expect(runAgentTaskJob(job({ ...modelPayload, acceptanceChecks: [check] }), value)).rejects.toThrowError(
+			/in the desktop app, use Local execution policy in the status window/
+		);
+	});
+
 	it('runs the commands once the owner allowed node-run shell commands on this machine', async () => {
 		const { commands, spawnFn } = recordingSpawn();
 		const { io: value } = io({ ...OFF, allowShellCommands: true }, { spawnFn });
