@@ -29,7 +29,9 @@ export function RunAgentNowButton({ agentId, status }: Props) {
     const reasonId = useId();
     const hasStarted = startedRunId !== null;
     const blockReason = runNowBlockReason(status, hasStarted);
-    useAgentRunEnd(agentId, startedRunId, () => setStartedRunId(null));
+    useAgentRunEnd(agentId, startedRunId, () => {
+        setStartedRunId(null);
+    });
     const isBlocked = blockReason !== null;
 
     const runNow = () => {
