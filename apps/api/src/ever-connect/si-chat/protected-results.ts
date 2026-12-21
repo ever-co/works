@@ -220,9 +220,11 @@ export class ProtectedResults {
         if (result.affected !== 1) {
             const saved = await this.find(reference(row));
             if (saved.payload !== null || !saved.notice) throw denied();
-            return removalNotice(saved.notice);
+            // A concurrent sweep already won. Readers still see the fixed notice, but
+            // only the transaction that cleared the bundle reports a removal.
+            return { reason: removalNotice(saved.notice), changed: false };
         }
-        return reason;
+        return { reason, changed: true };
     }
 
     private async review(row: Row) {
@@ -249,8 +251,8 @@ export class ProtectedResults {
         if (!(await this.anchored(ref))) throw denied();
         const removed = (reason: Removal) => ({ handling: DISPLAY_ONLY_CONTEXT, removed: reason });
         if (row.notice) return removed(removalNotice(row.notice));
-        const reason = await this.review(row);
-        if (reason) return removed(reason);
+        const retirement = await this.review(row);
+        if (retirement) return removed(retirement.reason);
         const live = await this.find(ref);
         if (live.notice) return removed(removalNotice(live.notice));
         if (
@@ -311,15 +313,18 @@ export class ProtectedResults {
                     continue;
                 counts.checked++;
                 try {
-                    if (await this.review(row)) counts.removed++;
-                    else
-                        await this.db
-                            .createQueryBuilder()
-                            .update(TABLE)
-                            .set({ due: stamp(this.clock() + this.checkMs) })
-                            .where(coordinates(reference(row)))
-                            .andWhere('notice IS NULL AND due = :due', { due: row.due })
-                            .execute();
+                    const retirement = await this.review(row);
+                    if (retirement) {
+                        if (retirement.changed) counts.removed++;
+                        continue;
+                    }
+                    await this.db
+                        .createQueryBuilder()
+                        .update(TABLE)
+                        .set({ due: stamp(this.clock() + this.checkMs) })
+                        .where(coordinates(reference(row)))
+                        .andWhere('notice IS NULL AND due = :due', { due: row.due })
+                        .execute();
                 } catch {
                     counts.pending++;
                 }

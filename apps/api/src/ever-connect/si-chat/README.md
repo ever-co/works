@@ -22,4 +22,12 @@ The database can examine the scope, timestamps and grant history without decrypt
 
 Call `sendChoicesChanged`, `tieEnded` and `memberLeft` after the corresponding change commits. Events only request a recheck. The current authority decides which results are retired. Run `catchUp` for every organization with retained rows, including ended ties. Schedule it at most halfway through the configured removal window, allowing time for the scan to finish. The window defaults to 60 minutes and accepts 5 through 60 minutes via `EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN`. Each successful check makes the row due again at the half-window. Retry pending checks and monitor completion and backlog without content.
 
-The production authority, durable epochs, protected placeholder writer, API guards, event handlers, scheduler, export checks and localized notices still need integration. The in-memory SQLite tests use a synthetic clock and minimal parent tables. PostgreSQL, MySQL and the operational removal deadline remain unverified.
+The production authority, durable epochs, protected placeholder writer, API guards, event handlers, scheduler, export checks and localized notices still need integration. The current Company SI response carries only a source, record ID and observation time per evidence item. Neither that list nor a receipt proves continuous membership, source availability or grant history. Keep its existing live authorization probe. Do not persist these responses through this adapter. Before integrating any source with independently retractable records, require an authoritative recheck for each record, including edits and expiry.
+
+## Driver checks
+
+Run the API Jest suites under `ever-connect/si-chat`. SQLite runs in memory. The database test uses minimal parent tables and TypeORM metadata, applies the migration twice, checks the foreign key and covers competing writes and removals.
+
+PostgreSQL is optional. Only run it on a fresh isolated loopback cluster with synthetic data. Provision an unprivileged login named `works_result_` followed by 16 random lowercase hexadecimal characters. Create a database and an empty schema of that name, give the login ownership of just the schema and set its search path to that schema. The role needs LOGIN and NOINHERIT with no elevated privileges. Supply `WORKS_RESULT_TEST_PORT`, `WORKS_RESULT_TEST_USER` and `WORKS_RESULT_TEST_PASSWORD` (64 random lowercase hexadecimal characters). The test has no host or connection URL setting. It creates fixtures in that empty schema and leaves them in the disposable cluster. It makes no changes to a shared database.
+
+The tests cover SQLite and a disposable PostgreSQL 19 server. MySQL and the operational removal deadline remain unverified.
