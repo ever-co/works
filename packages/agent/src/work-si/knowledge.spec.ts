@@ -9,6 +9,11 @@ import { WorkSiRelease } from '../entities/work-si-release.entity';
 import { WORK_SI_MODEL } from '@ever-works/contracts';
 import { WorkSiTraining } from '../entities/work-si-training.entity';
 import type { User } from '../entities/user.entity';
+import type { Work } from '../entities/work.entity';
+import { WorkMemberRole } from '../entities/types';
+import type { WorkRepository } from '../database/repositories/work.repository';
+import type { WorkOwnershipService, WorkAccessResult } from '../services/work-ownership.service';
+import type { DataGeneratorService } from '../generators/data-generator/data-generator.service';
 import { planWorkSi } from '../model-routing/model-route-planner.rules';
 import { signature } from './evidence';
 import { HostedModelGateway } from './gateway';
@@ -360,10 +365,21 @@ it.each(
 );
 
 describe('Signed publication dates', () => {
+    const originalEnv = process.env;
+    const originalNow = Date.now;
     const checkedAt = Date.parse('2026-12-20T12:00:00Z');
     const seconds = checkedAt / 1000;
     const endpoint = 'https://api.example.com/api/work-si/ask';
-    const work = {
+    const work: Pick<
+        Work,
+        | 'id'
+        | 'userId'
+        | 'tenantId'
+        | 'organizationId'
+        | 'kind'
+        | 'websiteTemplateId'
+        | 'configCache'
+    > = {
         id: 'demo',
         userId: 'owner',
         tenantId: 'tenant',
@@ -373,7 +389,16 @@ describe('Signed publication dates', () => {
         configCache: { aiChat: { enabled: true, connection: 'work-si', endpoint } },
     };
     const owner = { id: work.userId } as User;
-    const items = [{ slug: 'clock', name: 'Clock', description: 'No exports.' }];
+    const items = [
+        {
+            slug: 'clock',
+            name: 'Clock',
+            description: 'No exports.',
+            category: 'tools',
+            tags: [],
+            source_url: 'https://demo.example.com/item/clock',
+        },
+    ];
     const profile = {
         id: 'pilot',
         label: 'Self-hosted',
@@ -408,6 +433,8 @@ describe('Signed publication dates', () => {
     afterEach(async () => {
         jest.restoreAllMocks();
         if (db?.isInitialized) await db.destroy();
+        expect(Object.is(process.env, originalEnv)).toBe(true);
+        expect(Date.now).toBe(originalNow);
     });
 
     async function fixture(knowledge: KnowledgeGrant[], licenseExpiry = seconds + 60) {
@@ -450,13 +477,27 @@ describe('Signed publication dates', () => {
         const complete = jest
             .spyOn(HostedModelGateway.prototype, 'complete')
             .mockRejectedValue(new Error('Unexpected completion'));
+        const directory = work as Work;
+        const authorized: WorkAccessResult = {
+            work: directory,
+            member: null,
+            role: WorkMemberRole.OWNER,
+            isCreator: true,
+        };
+        const works: Pick<WorkRepository, 'findByIdForAccess'> = {
+            findByIdForAccess: () => Promise.resolve(directory),
+        };
+        const access: Pick<WorkOwnershipService, 'ensureCanManageMembers' | 'ensureIsOwner'> = {
+            ensureCanManageMembers: () => Promise.resolve(authorized),
+            ensureIsOwner: () => Promise.resolve(authorized),
+        };
+        const data: Pick<DataGeneratorService, 'getItems'> = {
+            getItems: () => Promise.resolve(items),
+        };
         const service = new WorkSiService(
-            { findByIdForAccess: () => Promise.resolve(work) } as never,
-            {
-                ensureCanManageMembers: () => Promise.resolve({ work }),
-                ensureIsOwner: () => Promise.resolve({ work }),
-            } as never,
-            { getItems: () => Promise.resolve(items) } as never,
+            works as WorkRepository,
+            access as WorkOwnershipService,
+            data as DataGeneratorService,
             store,
             { planWorkSi },
         );
@@ -606,15 +647,16 @@ describe('Signed publication dates', () => {
         expect(complete).toHaveBeenCalledTimes(2);
     });
 
-    it('refuses a past millisecond deadline before provisioning or signing a new release', async () => {
-        const { activate, provision, site, key } = await fixture([
-            { ...grant, expiresAt: checkedAt - 1000 },
-        ]);
-        expect(await store.knowledge(site)).toHaveLength(1);
-        await expect(activate()).rejects.toMatchObject({ status: 400 });
-        expect(provision).not.toHaveBeenCalled();
-        expect(await store.read(site, key)).toEqual({ revision: 0, calls: 0 });
-    });
+    it.each([checkedAt - 1000, 253_402_300_800])(
+        'refuses a millisecond deadline or expanded year (%i) before provisioning or signing',
+        async (expiresAt) => {
+            const { activate, provision, site, key } = await fixture([{ ...grant, expiresAt }]);
+            expect(await store.knowledge(site)).toHaveLength(1);
+            await expect(activate()).rejects.toMatchObject({ status: 400 });
+            expect(provision).not.toHaveBeenCalled();
+            expect(await store.read(site, key)).toEqual({ revision: 0, calls: 0 });
+        },
+    );
 
     it('rejects a past millisecond license deadline before minting a shorter approval', async () => {
         const { activate, service, key } = await fixture([], checkedAt - 1000);
