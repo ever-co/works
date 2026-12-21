@@ -5,6 +5,7 @@ import { z } from 'zod';
 // (accessToken, apiKey, token, …) the upstream API echoes back in a success or
 // error body is stripped before the payload is surfaced to the LLM.
 import { sanitizeResponse } from './api-client/sanitize.js';
+import { fenceUntrustedToolResult } from './api-client/fence-untrusted.js';
 import { McpConfigService } from './config/mcp-config.service.js';
 
 const SUBDOMAIN_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
@@ -89,13 +90,14 @@ export class RegisterWorkTool {
 			// apiKey, …) before it reaches the LLM tool result — both the success
 			// and error envelopes serialise `parsed`.
 			parsed = sanitizeResponse(parsed);
+			const fencedBody = fenceUntrustedToolResult(JSON.stringify(parsed, null, 2));
 
 			if (response.status >= 200 && response.status < 300) {
 				return {
 					content: [
 						{
 							type: 'text' as const,
-							text: JSON.stringify(parsed, null, 2)
+							text: fencedBody
 						}
 					]
 				};
@@ -106,7 +108,7 @@ export class RegisterWorkTool {
 				content: [
 					{
 						type: 'text' as const,
-						text: `Ever Works register-work failed (HTTP ${response.status}): ${JSON.stringify(parsed, null, 2)}`
+						text: `Ever Works register-work failed (HTTP ${response.status}):\n${fencedBody}`
 					}
 				]
 			};
