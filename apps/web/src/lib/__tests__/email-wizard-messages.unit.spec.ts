@@ -40,9 +40,9 @@ const SAMPLE_VALUES: Record<string, string | number> = {
 
 type Tree = { [key: string]: string | Tree };
 type Values = Record<string, string | number>;
-type Markup = Record<string, (chunks: string) => string>;
+type MarkupValues = Record<string, string | number | ((chunks: string) => string)>;
 type Translate = ((key: string, values: Values) => string) & {
-    markup: (key: string, values: Values & Markup) => string;
+    markup: (key: string, values: MarkupValues) => string;
 };
 
 function at(root: Tree, path: string): string | Tree | undefined {
