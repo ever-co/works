@@ -10,7 +10,9 @@ import {
 } from 'ever-works-node';
 import { IpcChannels } from '../shared/ipc-contract';
 import {
+	EXECUTION_POLICY_RESTART_FAILED_NOTICE,
 	changeExecutionPolicy,
+	createExecutionPolicyChanger,
 	normalizeExecutionPolicyChange,
 	registerExecutionPolicyIpc,
 	toExecutionPolicyView,
@@ -201,6 +203,88 @@ describe('desktop execution policy', () => {
 		);
 		expect(save).not.toHaveBeenCalled();
 		expect(store.logger.warn).toHaveBeenCalledWith('Could not read the execution policy: EBUSY: resource busy');
+	});
+});
+
+describe('desktop execution policy changes from the window', () => {
+	function runningNode(restart: () => Promise<void> = async () => undefined) {
+		const kept: NodeConfig[] = [];
+		let running = true;
+		return {
+			kept,
+			stop: () => {
+				running = false;
+			},
+			runtime: {
+				keep: (config: NodeConfig) => kept.push(config),
+				isRunning: () => running,
+				restart: vi.fn(restart)
+			}
+		};
+	}
+
+	it('saves two changes sent together one after the other, so neither is lost', async () => {
+		const { store, seed, stored } = configStore(enrolledConfig());
+		await seed;
+		const node = runningNode();
+		const change = createExecutionPolicyChanger(store, node.runtime);
+
+		const [first, second] = await Promise.all([
+			change({ allowShellCommands: true }),
+			change({ restrictedMode: false })
+		]);
+
+		expect(first.ok).toBe(true);
+		expect(second.policy).toEqual({ allowSkipPermissions: false, allowShellCommands: true, restrictedMode: false });
+		expect(stored().executionPolicy).toMatchObject({ allowShellCommands: true, restrictedMode: false });
+		expect(node.runtime.restart).toHaveBeenCalledTimes(2);
+		expect(node.kept.at(-1)?.executionPolicy).toMatchObject({ allowShellCommands: true, restrictedMode: false });
+	});
+
+	it('restarts a running node only after the change is saved, and not a stopped one', async () => {
+		const { store, seed } = configStore(enrolledConfig());
+		await seed;
+		const node = runningNode();
+		node.stop();
+		const change = createExecutionPolicyChanger(store, node.runtime);
+
+		const outcome = await change({ allowShellCommands: true });
+
+		expect(outcome.ok).toBe(true);
+		expect(node.kept).toHaveLength(1);
+		expect(node.runtime.restart).not.toHaveBeenCalled();
+	});
+
+	it('reports a saved change as saved when the restart fails, and says how to apply it', async () => {
+		const { store, seed, stored } = configStore(enrolledConfig());
+		await seed;
+		const node = runningNode(async () => {
+			throw new Error('a lane did not stop');
+		});
+		const change = createExecutionPolicyChanger(store, node.runtime);
+
+		const outcome = await change({ allowShellCommands: true });
+
+		expect(outcome.ok).toBe(true);
+		expect(outcome.notices.at(-1)).toBe(EXECUTION_POLICY_RESTART_FAILED_NOTICE);
+		expect(stored().executionPolicy?.allowShellCommands).toBe(true);
+		expect(store.logger.warn).toHaveBeenCalledWith(
+			'The node could not restart to apply the execution policy: a lane did not stop'
+		);
+		const next = await change({ restrictedMode: false });
+		expect(next.ok).toBe(true);
+	});
+
+	it('neither keeps nor restarts anything for a refused change', async () => {
+		const { store } = configStore(null);
+		const node = runningNode();
+		const change = createExecutionPolicyChanger(store, node.runtime);
+
+		const outcome = await change({ allowShellCommands: true });
+
+		expect(outcome.ok).toBe(false);
+		expect(node.kept).toHaveLength(0);
+		expect(node.runtime.restart).not.toHaveBeenCalled();
 	});
 });
 

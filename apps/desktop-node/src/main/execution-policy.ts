@@ -128,6 +128,58 @@ export async function changeExecutionPolicy(
 	return { outcome: { ok: true, policy: toExecutionPolicyView(updated), notices }, saved: updated };
 }
 
+/** What the main process does with a saved change: keep the config and restart a running node. */
+export interface ExecutionPolicyRuntime {
+	/** Keep the saved config as the one the next start uses. */
+	keep(config: NodeConfig): void;
+	/** Whether the node runs now, so the change only applies after a restart. */
+	isRunning(): boolean;
+	/** Stop the running node, letting work in flight report, then start it again. */
+	restart(): Promise<void>;
+}
+
+/** Added to the outcome when the change is saved but the running node did not restart. */
+export const EXECUTION_POLICY_RESTART_FAILED_NOTICE =
+	'The change is saved, but the node could not restart to apply it. Use Disconnect, then Connect.';
+
+async function applyExecutionPolicyChangeRequest(
+	store: ExecutionPolicyStore,
+	runtime: ExecutionPolicyRuntime,
+	request: unknown
+): Promise<DesktopExecutionPolicyOutcome> {
+	const result = await changeExecutionPolicy(store, request);
+	if (!result.saved) {
+		return result.outcome;
+	}
+	runtime.keep(result.saved);
+	if (!runtime.isRunning()) {
+		return result.outcome;
+	}
+	try {
+		await runtime.restart();
+	} catch (error) {
+		store.logger.warn(`The node could not restart to apply the execution policy: ${errorMessage(error)}`);
+		return { ...result.outcome, notices: [...result.outcome.notices, EXECUTION_POLICY_RESTART_FAILED_NOTICE] };
+	}
+	return result.outcome;
+}
+
+/**
+ * The handler for the window's change requests. They run one after another, so two requests
+ * never read the same config and save over each other, and never restart the node together.
+ */
+export function createExecutionPolicyChanger(
+	store: ExecutionPolicyStore,
+	runtime: ExecutionPolicyRuntime
+): (request: unknown) => Promise<DesktopExecutionPolicyOutcome> {
+	let previous: Promise<unknown> = Promise.resolve();
+	return (request) => {
+		const next = previous.then(() => applyExecutionPolicyChangeRequest(store, runtime, request));
+		previous = next.catch(() => undefined);
+		return next;
+	};
+}
+
 /** The part of Electron's `ipcMain` this module needs, so the wiring is testable without Electron. */
 export interface IpcHandleRegistry {
 	handle(channel: string, listener: (event: unknown, ...args: unknown[]) => unknown): void;

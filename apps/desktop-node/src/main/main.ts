@@ -34,7 +34,6 @@ import type {
 	AuthenticateRequest,
 	ConnectionStatusView,
 	DesktopConsentsView,
-	DesktopExecutionPolicyOutcome,
 	EnrollRequest,
 	EnrollOutcome,
 	NodeIdentityView,
@@ -63,7 +62,7 @@ import {
 	saveDesktopConsents
 } from './consents';
 import {
-	changeExecutionPolicy,
+	createExecutionPolicyChanger,
 	registerExecutionPolicyIpc,
 	toExecutionPolicyView,
 	type ExecutionPolicyStore
@@ -389,18 +388,16 @@ function bootstrap(): void {
 	 * Control 18 — save a change from the status window. The runtime reads the policy when it
 	 * starts, so a running connection restarts to apply it (the command line asks for a restart).
 	 */
-	const setExecutionPolicy = async (request: unknown): Promise<DesktopExecutionPolicyOutcome> => {
-		const result = await changeExecutionPolicy(executionPolicyStore, request);
-		if (!result.saved) {
-			return result.outcome;
-		}
-		config = result.saved;
-		if (runtime) {
+	const setExecutionPolicy = createExecutionPolicyChanger(executionPolicyStore, {
+		keep: (saved) => {
+			config = saved;
+		},
+		isRunning: () => runtime !== null,
+		restart: async () => {
 			await disconnect();
 			connect();
 		}
-		return result.outcome;
-	};
+	});
 
 	const enroll = async (request: EnrollRequest): Promise<EnrollOutcome> => {
 		// The renderer is not a trust boundary: re-validate here.
