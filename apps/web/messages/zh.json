@@ -49,6 +49,7 @@
                 "everIdDisabled": "此处无法使用 Ever ID 登录。",
                 "providerUnavailable": "Ever ID 没有响应。请一分钟后重试，或使用其他方式登录。",
                 "transactionInvalid": "此次登录已过期或已被使用。请重新开始。",
+                "signInExpired": "Ever ID 拒绝了此次登录，因为耗时过长或已被使用。请重新开始。",
                 "emailNotVerified": "请先在 Ever ID 中验证您的电子邮件地址，然后重试。",
                 "emailInUse": "已有 Ever Works 帐户使用此电子邮件地址。请按平常的方式登录该帐户，然后在 设置 → 安全 中关联 Ever ID。",
                 "signUpNotAllowed": "此处无法使用 Ever ID 创建新帐户。请向管理员申请邀请。",
@@ -2530,6 +2531,48 @@
                     "rebuilt": "已重建",
                     "matched": "匹配"
                 }
+            },
+            "buildDialog": {
+                "title": "构建该想法",
+                "loading": "正在加载构建选项…",
+                "loadFailed": "无法加载构建选项。",
+                "tryAgain": "重试",
+                "openForm": "打开 Work 表单",
+                "into": {
+                    "label": "这个想法要做什么？",
+                    "new-work": "创建新的 Work",
+                    "existing-work": "改进现有的 Work"
+                },
+                "kind": {
+                    "label": "Work 类型",
+                    "suggested": "推荐",
+                    "soon": "即将推出",
+                    "repositoryNote": "下一步再选择仓库。该想法不会关联到那个 Work。"
+                },
+                "work": {
+                    "label": "要改进的 Work",
+                    "hint": "将按该想法更新其内容。该 Work 必须至少生成过一次。",
+                    "empty": "您还没有该想法可以改进的 Work。",
+                    "search": "搜索 Works…",
+                    "noMatch": "没有与该搜索匹配的 Work。",
+                    "more": "仅列出您最近更改的 Works。"
+                },
+                "plugins": {
+                    "label": "插件",
+                    "hint": "仅为该 Work 启用。",
+                    "alwaysOn": "始终启用",
+                    "needs": {
+                        "key": "需要密钥",
+                        "account": "需要已连接的账户"
+                    },
+                    "setUp": "去设置"
+                },
+                "cancel": "取消",
+                "continue": "继续填写 Work 表单",
+                "build": "构建",
+                "improve": "改进该 Work",
+                "improving": "正在按该想法更新 {name}",
+                "failed": "构建未能开始，请重试。"
             },
             "detail": {
                 "live": "实时",
