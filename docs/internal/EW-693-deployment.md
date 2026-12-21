@@ -57,9 +57,10 @@ The strip step is **idempotent**. Re-running it is safe.
 
 `config.plugins.validate()` runs at boot from
 `AgentPluginsModule.forRootAsync` and **throws** when `dynamic` is
-selected with both `PLUGIN_REGISTRY_URL` and `PLUGIN_REGISTRY_GITHUB_URL`
-empty/whitespace. Better loud at boot than a confusing 502 on the first
-install.
+selected with `PLUGIN_REGISTRY_URL` set to an empty/whitespace value and
+`PLUGIN_REGISTRY_GITHUB_URL` not set to a URL. Unset, `PLUGIN_REGISTRY_URL`
+passes: public npm applies. Better loud at boot than a confusing 502 on the
+first install.
 
 ## Kubernetes manifest
 
