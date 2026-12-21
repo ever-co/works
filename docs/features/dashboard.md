@@ -89,7 +89,7 @@ The red-and-amber **Also broken** list, inside the **Needs you** block, collects
 
 Two more card kinds — **Schedule run failed** and **Schedule paused** — are designed into the block, but the home page does not yet compose them; today a paused schedule, or one in error, carries a paused or error badge in the **Today** panel when it falls on the day, and is visible in the **Schedules** view of [Activity](./activity.md) (`/activity?view=schedules`) and on the Work's own **Scheduled updates** page (see [Scheduled Updates](./scheduled-updates.md)).
 
-### Today
+### Today {#coming-up}
 
 **Today** lists the schedules of your local day, of every kind (Work schedules, Mission ticks, recurring Tasks, Agent heartbeats and the rest). Up to three runs that already ran today come first, dimmed, then up to six runs still due today, soonest first. Each row shows the time, the name and its kind. When more runs are due, a **+N more** link opens the full Schedules view at `/activity?view=schedules`.
 
@@ -168,7 +168,7 @@ The sidebar is the same on every dashboard page. Top to bottom:
 
 The first control after the Ever mark is the **Organization switcher** — the avatar and name of the workspace the page is in (an Organization, or your own name on a personal page) with a chevron, or **Create organization** when you have no Organization yet. Click it to open the **Organizations** menu: your personal workspace, every Organization you belong to, a check mark on the one you are in, and **Add organization**, which opens the creation dialog. Picking another workspace saves the choice on your account and reloads the Dashboard scoped to it; it stays your workspace across pages and reloads, and opens when you start the app in a new tab, until you pick another. Organizations, invitations and roles are covered in [Teams & Organizations](../advanced/teams-and-organizations.md).
 
-### Search and +
+### Search and + {#-new}
 
 Below the switcher sit a **Search…** field, which opens the search and command palette, and a round **+** button (**Create**). The **+** menu lists **Mission**, **Idea**, **Agent** and **Task**, each opening the unified picker at `/new` with that chip picked, and **More…**, which opens `/new` itself. There you choose what you are starting: a Mission, an Idea, an Agent, a Task, or a Work of a given kind (Website, Landing Page, Blog, Directory, Awesome Repo, Knowledge Base, Repository, App, Company, Store), and describe it in one prompt. Every chip, and where each one leads, is described on the [+ New page](./new-page.md).
 

@@ -98,7 +98,7 @@ If you close the wizard before finishing, an **Onboarding** badge (for example _
 dashboard header showing which step you are on, so you can pick it up
 again. Dismissing that badge does not mark setup as complete.
 
-### The eleven steps
+### The eleven steps {#the-ten-steps}
 
 With the Ever Works defaults kept, the wizard is eleven steps:
 
@@ -255,7 +255,7 @@ block hides itself if the suggestions cannot be loaded.
 
 A starting team of [Agents](./agents.md), proposed from the roles and team size you gave on the step before: a coordinator to hand open-ended work to, plus one Agent per lane. You can rename any of them, **Remove** the ones you do not need and **Add a lane**, up to 8 Agents at once. Each one asks you before it sends, spends or publishes anything. **Create my agents** sets them up; **Skip for now** creates nothing. If the proposal cannot be loaded, the step says so and you can set up Agents later from **Agents**.
 
-### Step 9 — Communication
+### Step 9 — Communication {#step-8--communication}
 
 Connect the chat workspace your team lives in, so you can talk to the
 platform without leaving the conversation.
@@ -268,7 +268,7 @@ platform without leaving the conversation.
 If your installation ships without the Slack connector, the card links out
 to **Settings → Plugins** instead of connecting inline.
 
-### Step 10 — Plugins & Integrations
+### Step 10 — Plugins & Integrations {#step-9--plugins--integrations}
 
 A short catalogue of power-user integrations, presented for discovery
 rather than configuration — the step's own copy says most people skip it.
@@ -285,7 +285,7 @@ The list is built from the plugins your installation has, minus anything
 already used by an earlier step, so it can be shorter — or empty, in which
 case the step says there are no additional integrations available.
 
-### Step 11 — Create your first Work
+### Step 11 — Create your first Work {#step-10--create-your-first-work}
 
 The last step. If you arrived with a prompt — typed on the marketing site,
 or carried in from earlier — the step reads _Ready to generate_ and shows

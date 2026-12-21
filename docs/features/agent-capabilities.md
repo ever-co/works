@@ -17,7 +17,7 @@ The **Capabilities** tab is the one page that answers "what can this Agent actua
 An Agent detail page carries these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Inbox**, **Settings**.
 :::
 
-## The sections
+## The sections {#the-seven-sections}
 
 | Section             | What it controls                                                                                                                                 | Written through                                                                         |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |

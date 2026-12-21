@@ -46,7 +46,7 @@ the managed target does, what the operator has to set, and the RBAC its credenti
 - **Web.** The Deploy tab's target card enables **Ever Works (managed)** when `GET
 /api/works/:id/app-target` reports `eligibility.managed.eligible: true`.
 
-## Dependencies (Postgres, Redis, object storage, mail)
+## Dependencies (Postgres, Redis, object storage, mail) {#dependencies-postgres-redis-object-storage}
 
 An App spec's `dependencies` are provisioned **inside the App's own `ewapp-*` namespace** by the
 same in-cluster providers the Kubernetes plugin uses on Your cluster:
