@@ -74,7 +74,7 @@ Steering and a terminal answer different questions. Steering hands the Agent a m
 
 ## Why a run sits queued — the dispatch gate
 
-`queued` does not mean "about to start". Every path that enqueues an Agent run — the Task fan-out, a board or batch run, `POST /api/agents/:id/assign-task`, resume, agent-mention chat replies, the heartbeat cron and **Run heartbeat now** — first asks the **dispatch gate** whether a run may be handed to the [job runtime](./workers.md) right now. When the answer is no, the run row is created anyway with `status='queued'` and a `queuedReason`, and only the enqueue is skipped. Nothing is lost: the work waits in the Sessions list and is promoted later.
+`queued` does not mean "about to start". Every path that enqueues an Agent run — the Task fan-out, a board or batch run, `POST /api/agents/:id/assign-task`, resume, agent-mention chat replies, the heartbeat cron and **Run now** — first asks the **dispatch gate** whether a run may be handed to the [job runtime](./workers.md) right now. When the answer is no, the run row is created anyway with `status='queued'` and a `queuedReason`, and only the enqueue is skipped. Nothing is lost: the work waits in the Sessions list and is promoted later.
 
 `POST /api/agents/:id/assign-task` says so out loud:
 
