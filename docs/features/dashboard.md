@@ -188,7 +188,7 @@ Below the switcher sit a **Search…** field, which opens the search and command
 | **Memory**    | `/memory`    | Organization-wide memory; also hosts the Meetings block, so `/meetings/*` keeps it highlighted. See [Decisions & Review](./memory-decisions.md).                    |
 | **Templates** | `/templates` | Website, Work and Mission template catalogs. See [Work Templates](./work-templates.md).                                                                             |
 | **Plugins**   | `/plugins`   | See [Plugins](./plugins.md).                                                                                                                                        |
-| **Activity**  | `/activity`  | The **Log**, **Runs**, **Live Feed**, **Schedules** and **Sessions** views. See [Activity](./activity.md).                                                          |
+| **Activity**  | `/activity`  | The **Log**, **Runs**, **Live Feed** and **Schedules** views, plus **Sessions** where that feature is on. See [Activity](./activity.md).                            |
 | **Settings**  | `/settings`  | See [The Settings Map](./settings-map.md).                                                                                                                          |
 
 ### Collapse toggle
