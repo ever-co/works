@@ -538,7 +538,7 @@ describe('Hosted Work SI', () => {
         const reserve = store.reserve.bind(store);
         jest.spyOn(store, 'reserve').mockImplementationOnce(async (binding, revision) => {
             await reserve(binding, revision);
-            await runtime.revoke(work, { revision });
+            await store.publish(binding, registry.signingKey!, revision);
         });
         post.mockClear();
         await expect(runtime.visitor(origin, query)).rejects.toMatchObject({ status: 404 });
