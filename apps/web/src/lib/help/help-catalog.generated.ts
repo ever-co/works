@@ -695,7 +695,7 @@ export const HELP_ARTICLES = [
             { id: 'tasks-skills-and-email', text: 'Tasks, skills, and email', level: 2 },
             { id: 'budgets--guardrails', text: 'Budgets & guardrails', level: 2 },
             { id: 'the-agents-workbench', text: 'The Agents workbench', level: 2 },
-            { id: 'the-ten-tabs', text: 'The ten tabs', level: 3 },
+            { id: 'the-ten-tabs', text: 'The tabs', level: 3 },
             { id: 'creating-an-agent', text: 'Creating an Agent', level: 2 },
             { id: 'see-also', text: 'See also', level: 2 },
         ],
