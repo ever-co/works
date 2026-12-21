@@ -7,7 +7,12 @@ import { digest, SiteRegistry } from './bindings';
 import { signature } from './evidence';
 import { ReleaseStore } from './store';
 import { Training } from './training';
+import { trainingProgress as progress } from './training-progress';
 import { nowSeconds, TrainingRegistry } from './training-policy';
+
+jest.mock('./training-progress', () => ({
+    trainingProgress: jest.fn(() => Promise.resolve(undefined)),
+}));
 
 const original = { id: 'demo', userId: 'owner', tenantId: 'tenant', organizationId: 'org' };
 const endpoint = 'https://api.example.com/api/work-si/ask';
@@ -48,6 +53,7 @@ describe('Work training material', () => {
     let db: DataSource;
 
     beforeEach(async () => {
+        jest.mocked(progress).mockClear();
         db = await new DataSource({
             type: 'better-sqlite3',
             database: ':memory:',
@@ -57,6 +63,7 @@ describe('Work training material', () => {
     });
 
     afterEach(async () => {
+        jest.restoreAllMocks();
         await db.destroy();
     });
 
@@ -73,7 +80,10 @@ describe('Work training material', () => {
             WORK_SI_PUBLIC_BINDINGS: JSON.stringify([before, after]),
         };
         const configCache = { aiChat: { enabled: true, connection: 'work-si', endpoint } };
-        let work = { ...original, configCache };
+        let work: typeof original & { configCache: typeof configCache; pausedAt?: Date } = {
+            ...original,
+            configCache,
+        };
         const load = jest.fn(async () => ({ ...work }));
         const registry = new SiteRegistry(env);
         const store = new ReleaseStore(db);
@@ -92,11 +102,11 @@ describe('Work training material', () => {
                 sources: [source],
             });
         };
-        const decide = async (action: 'approve' | 'withdraw') => {
+        const decide = async (action: 'approve' | 'withdraw', reviewed?: string) => {
             const { digest, revision } = await preview();
             const input =
                 action === 'approve'
-                    ? { digest, sourceRefs: [sourceRef], confirmRights: true }
+                    ? { digest: reviewed ?? digest, sourceRefs: [sourceRef], confirmRights: true }
                     : {};
             return client.decide(
                 work,
@@ -112,6 +122,10 @@ describe('Work training material', () => {
             load,
             store,
             preview,
+            ownerView: () => client.ownerView(work, work.userId),
+            pause: () => {
+                work = { ...work, pausedAt: new Date() };
+            },
             publish,
             decide,
             read,
@@ -165,9 +179,7 @@ describe('Work training material', () => {
         await expect(t.decide('approve')).rejects.toMatchObject({ status: 409 });
     });
 
-    it('lets the owner withdraw a signed legacy decision without releasing its material', async () => {
-        const t = setup({ userId: 'other' });
-        await t.publish(0);
+    async function legacy(t: ReturnType<typeof setup>) {
         const old = {
             actor: original.userId,
             recordedAt: nowSeconds(),
@@ -190,6 +202,14 @@ describe('Work training material', () => {
             revision: 1,
             receipt: JSON.stringify({ decision: old, mac }),
         });
+        return old;
+    }
+
+    it('lets the owner withdraw a signed legacy decision without releasing its material', async () => {
+        const t = setup({ userId: 'other' });
+        await t.publish(0);
+        const old = await legacy(t);
+        const receipts = db.getRepository(WorkSiTraining);
         expect((await t.preview()).approval).toEqual(old.approval);
         const token = t.env.WORK_SI_TRAINING_TOKEN_BEFORE;
         await expect(t.read(token, old.approval.consentRef)).rejects.toMatchObject({ status: 404 });
@@ -203,7 +223,85 @@ describe('Work training material', () => {
         await expect(t.read(token, renewed.consentRef)).rejects.toMatchObject({ status: 503 });
     });
 
-    it.each(['transfer', 'rotation', 'disable'])(
+    it.each([
+        { ownershipEpoch: 2 },
+        { policyEpoch: 2 },
+        { ownerScopeDigest: digest(['different']) },
+    ])('refuses a correctly signed decision for another generation %j', async (change) => {
+        const t = setup({ userId: 'other' });
+        await t.publish(0);
+        const first = await t.decide('approve');
+        const consentRef = first.approval!.consentRef;
+        const token = t.env.WORK_SI_TRAINING_TOKEN_BEFORE;
+        const key = t.env.WORK_SI_SIGNING_KEY;
+        const receipts = t.store.training;
+        const { decision, revision } = await receipts.latest(original.id, key);
+        if (!decision?.generation) throw new Error('Expected a signed ownership generation');
+        expect((await t.read(token, consentRef)).examples).toHaveLength(1);
+        expect((await t.ownerView()).approval?.consentRef).toBe(consentRef);
+        expect(progress).toHaveBeenCalledTimes(1);
+        const signed = { ...decision, generation: { ...decision.generation, ...change } };
+        await receipts.append(original.id, key, revision, signed);
+        await expect(receipts.latest(original.id, key)).resolves.toEqual({
+            decision: signed,
+            revision: revision + 1,
+        });
+        expect((await t.preview()).digest).toBe(first.digest);
+        expect((await t.preview()).approval).toBeUndefined();
+        expect((await t.ownerView()).approval).toBeUndefined();
+        expect(progress).toHaveBeenCalledTimes(1);
+        await expect(t.read(token, consentRef)).rejects.toMatchObject({ status: 404 });
+        await expect(t.decide('approve')).rejects.toMatchObject({ status: 409 });
+    });
+
+    it.each([{ userId: 'next' }, { organizationId: 'next' }, { tenantId: 'next' }])(
+        'requires a fresh review after a legacy owner scope changes %j',
+        async (delta) => {
+            const t = setup(delta);
+            await t.publish(0);
+            const old = await legacy(t);
+            const before = t.env.WORK_SI_TRAINING_TOKEN_BEFORE;
+            const after = t.env.WORK_SI_TRAINING_TOKEN_AFTER;
+            expect((await t.ownerView()).approval).toEqual(old.approval);
+            await expect(t.read(before, old.approval.consentRef)).rejects.toMatchObject({
+                status: 404,
+            });
+            t.transfer();
+            await t.publish(1);
+            const current = await t.ownerView();
+            expect(current.digest).not.toBe(old.digest);
+            expect(current.approval).toBeUndefined();
+            expect(progress).not.toHaveBeenCalled();
+            await expect(t.decide('withdraw')).rejects.toMatchObject({ status: 409 });
+            await expect(t.decide('approve', old.digest)).rejects.toMatchObject({ status: 409 });
+            for (const token of [before, after]) {
+                await expect(t.read(token, old.approval.consentRef)).rejects.toMatchObject({
+                    status: 404,
+                });
+            }
+            const renewed = (await t.decide('approve')).approval!;
+            expect(renewed.consentRef).not.toBe(old.approval.consentRef);
+            await expect(t.read(before, renewed.consentRef)).rejects.toMatchObject({ status: 404 });
+            expect((await t.read(after, renewed.consentRef)).examples).toHaveLength(1);
+        },
+    );
+
+    it('rechecks a withdrawal before the final material read', async () => {
+        const t = setup({ userId: 'next' });
+        await t.publish(0);
+        const first = (await t.decide('approve')).approval!;
+        const token = t.env.WORK_SI_TRAINING_TOKEN_BEFORE;
+        const latest = t.store.training.latest.bind(t.store.training);
+        jest.spyOn(t.store.training, 'latest').mockImplementationOnce(async (id, key) => {
+            const signed = await latest(id, key);
+            await t.decide('withdraw');
+            return signed;
+        });
+        await expect(t.read(token, first.consentRef)).rejects.toMatchObject({ status: 404 });
+        expect((await t.ownerView()).approval).toBeUndefined();
+    });
+
+    it.each(['transfer', 'rotation', 'disable', 'pause'])(
         'rejects a late %s during approval verification',
         async (action) => {
             const t = setup({ userId: 'next' });
@@ -219,6 +317,7 @@ describe('Work training material', () => {
                 const row = await latest(id, key);
                 if (++calls === 2) {
                     if (action === 'transfer') t.transfer();
+                    if (action === 'pause') t.pause();
                     if (action === 'rotation') t.env.WORK_SI_TRAINING_TOKEN_BEFORE = secret();
                     if (action === 'disable') t.env.WORK_SI_TRAINING_ENABLED = 'false';
                 }
