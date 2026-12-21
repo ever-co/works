@@ -1180,6 +1180,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "Запустити зараз",
+                    "runStarted": "Запуск розпочато. Стежте за ним на вкладці «Активність».",
+                    "runAlreadyStarting": "Запуск цього агента вже починається.",
+                    "runBusy": "Зараз триває забагато запусків. Спробуйте ще раз за хвилину.",
+                    "runFailed": "Не вдалося розпочати запуск. Спробуйте ще раз.",
+                    "runReasonPaused": "Відновіть агента, щоб запустити його зараз.",
+                    "runReasonDraft": "Активуйте агента, щоб запустити його зараз.",
+                    "runReasonRunning": "Триває запуск. Стежте за ним на вкладці «Активність».",
+                    "runReasonArchived": "Відновіть агента з архіву, щоб запустити його зараз.",
                     "pause": "Призупинити",
                     "resume": "Відновити",
                     "activate": "Активувати",
@@ -2494,6 +2503,14 @@
                 "uploading": "Дочекайтеся завершення завантаження вкладень, перш ніж починати чат.",
                 "uploadFailed": "Видаліть вкладення, які не вдалося завантажити, перш ніж починати чат.",
                 "startInChat": "Почати в чаті",
+                "examples": {
+                    "aiCodingAgents": "напр. «Добірка найкращих ШІ-агентів для програмування, що вийшли цього року»",
+                    "fintechLanding": "напр. «Лендинг для мого фінтех-стартапу з головним екраном, цінами й закликом до дії»",
+                    "reactState": "напр. «Awesome-список: найкращі бібліотеки керування станом для React із бенчмарками»",
+                    "mcpDirectory": "напр. «Каталог MCP-серверів: можливості, мова, команда встановлення, репозиторій»",
+                    "sdkKnowledgeBase": "напр. «База знань для нашого open-source SDK з пошуком і версіями»",
+                    "indieGameBlog": "напр. «Блог про розробку інді-ігор із рубриками для постмортемів та інструментів»"
+                },
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -3345,6 +3362,15 @@
                 "exportDescription": "Завантажте дані вашого облікового запису, включаючи роботи, налаштування плагінів та інформацію профілю, у файл JSON.",
                 "includeSecrets": "Включити секретні налаштування (ключі API, токени) — експортовані як замасковані значення",
                 "secretsWarning": "Секретні налаштування будуть експортовані як замасковані значення. Вам потрібно буде вручну замінити їх реальними обліковими даними перед імпортом.",
+                "sections": {
+                    "alsoExport": "Також експортувати",
+                    "alsoSync": "Також синхронізувати",
+                    "agents": "Агенти",
+                    "skills": "Навички та їхні прив'язки",
+                    "tasks": "Завдання",
+                    "taskChat": "Чати завдань",
+                    "taskChatNote": "Чати можуть значно збільшити обсяг. Вмикайте їх лише тоді, коли вони потрібні."
+                },
                 "exportButton": "Експорт даних",
                 "exporting": "Експортується...",
                 "exportSuccess": "Дані успішно експортовані",
@@ -3625,6 +3651,9 @@
                     "revokeSuccess": "Ключ API успішно відкликано",
                     "revokeError": "Не вдалося відкликати ключ API",
                     "copyError": "Не вдалося скопіювати в буфер обміну"
+                },
+                "integration": {
+                    "ownerOnly": "Створювати ключі інтеграції може лише власник робочого простору або адміністратор організації. Адміністратор керує ключами, які створив сам."
                 }
             },
             "billing": {
@@ -5504,6 +5533,10 @@
                     "extendedAnalysisLabel": "Розширений аналіз",
                     "extendedAnalysisDescription": "Згенерувати детальний глибокий аналіз поряд з кожним порівнянням"
                 },
+                "schedule": {
+                    "label": "Створювати за розкладом",
+                    "description": "Сам пише наступне порівняння з частотою, заданою в плагіні Comparison Generator. Перевірка кожні 6 годин."
+                },
                 "manualForm": {
                     "title": "Порівняти два елементи",
                     "itemA": "Елемент A",
@@ -5545,6 +5578,9 @@
                     "noRemaining": "Немає решти пар для генерації",
                     "consecutiveErrors": "Зупинено після 3 послідовних помилок",
                     "deleted": "Порівняння видалено",
+                    "scheduleOn": "Порівняння за розкладом увімкнено",
+                    "scheduleOff": "Порівняння за розкладом вимкнено",
+                    "scheduleFailed": "Не вдалося зберегти розклад. Спробуйте ще раз.",
                     "aiConfigSaved": "Налаштування моделі ШІ збережено",
                     "aiConfigFailed": "Не вдалося зберегти конфігурацію ШІ"
                 },
@@ -8804,12 +8840,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "Почати зміну в {work}?",
+                "titleUnnamed": "Почати цю зміну?",
+                "body": "Над нею працюватиме {agent}. Запуститься виконання агента; виконання оплачуються з вашого робочого простору.",
+                "bodyNoAgent": "Над нею працюватиме агент. Запуститься виконання агента; виконання оплачуються з вашого робочого простору.",
+                "start": "Почати",
+                "cancel": "Скасувати"
             }
         },
         "newPage": {
@@ -10213,11 +10249,11 @@
                 "unableToSend": "Не вдалося надіслати повідомлення"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "Прикріпити файли",
+                "remove": "Видалити вкладення",
                 "preview": "Попередній перегляд {name}",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "Файл перевищує ліміт 25 МБ",
+                "failed": "Не вдалося завантажити"
             },
             "dictation": {
                 "provider": "Голосовий провайдер",
@@ -10239,23 +10275,39 @@
                 "context": "контекст {value}"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
-                "stepPullRequest": "Pull request",
-                "stepBuild": "Build",
-                "stepDeployment": "Deployment",
-                "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "starting": "Запуск…",
+                "cancelled": "Скасовано",
+                "started": "Запущено {slug} у {work}.",
+                "startedUnnamed": "Запущено {slug}.",
+                "awaitingOwner": "Передано власнику App Work, який вирішує, коли почати.",
+                "refused": "Не вдалося запустити зміну.",
+                "openTask": "Відкрити завдання",
+                "stepRun": "Виконання",
+                "stepPullRequest": "Пул-реквест",
+                "stepBuild": "Збірка",
+                "stepDeployment": "Розгортання",
+                "stepLive": "В ефірі",
+                "stateDone": "{step}: готово",
+                "stateActive": "{step}: виконується",
+                "stateFailed": "{step}: помилка",
+                "statePending": "{step}: не розпочато",
+                "pollingStopped": "Перевірку оновлень зупинено. Відкрийте завдання, щоб побачити, на якому воно етапі."
+            },
+            "sendFailure": {
+                "rateLimited": "Не надіслано: ви надсилаєте швидше, ніж дозволяє ліміт. Нічого не втрачено.",
+                "providerUnavailable": "Не надіслано: провайдер моделі зараз недоступний.",
+                "offline": "Не надіслано: ви не в мережі.",
+                "network": "Не надіслано: з’єднання обірвалося до того, як повідомлення дійшло.",
+                "secretDetected": "Не надіслано: схоже, це повідомлення містить облікові дані. Збережіть їх у налаштуваннях підключення.",
+                "tooLong": "Не надіслано: повідомлення задовге ({size} з {max}).",
+                "capacityLimited": "Не надіслано: зараз виконується забагато запусків агентів. Повторіть, коли один із них завершиться.",
+                "forbidden": "Не надіслано: у вас більше немає доступу до цієї розмови.",
+                "attachInstead": "Прикріпити як файл",
+                "retry": "Повторити",
+                "discard": "Відхилити",
+                "sending": "Надсилання…",
+                "budgetRefused": "{agent} не відповів: досягнуто ліміту витрат агента за цей період.",
+                "openCaps": "Відкрити ліміти"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11812,7 +11864,59 @@
                 "invalidUrl": "Введіть URL, наприклад https://github.com/owner/repo",
                 "cancel": "Скасувати",
                 "add": "Додати"
+            },
+            "dictation": {
+                "start": "Почати диктування",
+                "title": "Продиктуйте запит",
+                "listening": "Слухаю…",
+                "discard": "Скасувати диктування",
+                "stopAndKeep": "Зупинити диктування й зберегти текст"
+            },
+            "attachment": {
+                "list": "Вкладення",
+                "preview": "Перегляд: {name}",
+                "download": "Завантажити",
+                "downloadName": "Завантажити: {name}",
+                "retry": "Повторити вивантаження",
+                "retryName": "Повторити вивантаження: {name}",
+                "remove": "Видалити: {name}",
+                "githubRepo": "Репозиторій GitHub"
+            },
+            "folder": {
+                "files": "Файли в {name}",
+                "expand": "Розгорнути папку {name}",
+                "collapse": "Згорнути папку {name}",
+                "expandTitle": "{name}: натисніть, щоб розгорнути",
+                "collapseTitle": "{name}: натисніть, щоб згорнути",
+                "remove": "Видалити папку {name}",
+                "failed": "Не вдалося: {failed} з {count}",
+                "uploading": "{progress}% · {count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}",
+                "ready": "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}} · {size}"
+            },
+            "preview": {
+                "dialog": "Перегляд вкладення: {name}",
+                "position": "{index} з {count}",
+                "close": "Закрити перегляд вкладення",
+                "closeTitle": "Закрити (Esc)",
+                "previous": "Попереднє вкладення",
+                "next": "Наступне вкладення",
+                "reading": "Читання файлу…",
+                "truncated": "Показано перші {size} цього файлу.",
+                "unreadable": "Не вдалося прочитати цей файл."
             }
+        },
+        "uploadErrors": {
+            "aborted": "Вивантаження перервано",
+            "invalidScope": "Недійсна область робочого простору",
+            "network": "Помилка мережі під час вивантаження",
+            "timeout": "Час вивантаження вичерпано",
+            "malformed": "Вивантаження вдалося, але відповідь пошкоджена",
+            "invalidResponse": "Відповідь на вивантаження не є коректним JSON",
+            "rejected": "Не вдалося вивантажити ({status})",
+            "tooLarge": "Цей файл перевищує ліміт вивантаження.",
+            "typeNotAllowed": "Файли цього типу вивантажувати не можна.",
+            "typeMismatch": "Вміст цього файлу не відповідає його типу.",
+            "empty": "Цей файл порожній."
         },
         "recordEdit": {
             "titleLabel": "Title",

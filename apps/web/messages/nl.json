@@ -1180,6 +1180,15 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "Nu uitvoeren",
+                    "runStarted": "Run gestart. Volg hem op het tabblad Activiteit.",
+                    "runAlreadyStarting": "Er start al een run van deze agent.",
+                    "runBusy": "Er lopen nu te veel runs. Probeer het zo opnieuw.",
+                    "runFailed": "Kon de run niet starten. Probeer het opnieuw.",
+                    "runReasonPaused": "Hervat de agent om hem nu uit te voeren.",
+                    "runReasonDraft": "Activeer de agent om hem nu uit te voeren.",
+                    "runReasonRunning": "Er loopt een run. Volg hem op het tabblad Activiteit.",
+                    "runReasonArchived": "Herstel de agent om hem nu uit te voeren.",
                     "pause": "Pauzeren",
                     "resume": "Hervatten",
                     "activate": "Activeren",
@@ -2494,6 +2503,14 @@
                 "uploading": "Wacht tot de bijlagen zijn geüpload voordat je de chat start.",
                 "uploadFailed": "Verwijder mislukte bijlagen voordat je de chat start.",
                 "startInChat": "Starten in de chat",
+                "examples": {
+                    "aiCodingAgents": "bijv. \"Een selectie van de beste AI-codeeragents die dit jaar zijn verschenen\"",
+                    "fintechLanding": "bijv. \"Landingspagina voor mijn fintech-startup met hero, prijzen en call-to-action\"",
+                    "reactState": "bijv. \"Awesome-lijst: de beste state-managementbibliotheken voor React, met benchmarks\"",
+                    "mcpDirectory": "bijv. \"Overzicht van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository\"",
+                    "sdkKnowledgeBase": "bijv. \"Kennisbank voor onze open-source-SDK met zoeken en versies\"",
+                    "indieGameBlog": "bijv. \"Blog over indiegameontwikkeling met categorieën voor postmortems en tools\""
+                },
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -3345,6 +3362,15 @@
                 "exportDescription": "Download je accountgegevens inclusief werken, plugin-instellingen en profielinformatie als een JSON-bestand.",
                 "includeSecrets": "Geheime instellingen opnemen (API-sleutels, tokens) — geëxporteerd als gemaskeerde waarden",
                 "secretsWarning": "Geheime instellingen worden geëxporteerd als gemaskeerde waarden. Je moet ze handmatig vervangen door echte credentials voordat je importeert.",
+                "sections": {
+                    "alsoExport": "Ook exporteren",
+                    "alsoSync": "Ook synchroniseren",
+                    "agents": "Agenten",
+                    "skills": "Vaardigheden en hun bindings",
+                    "tasks": "Taken",
+                    "taskChat": "Chatgesprekken van taken",
+                    "taskChatNote": "Chatgesprekken kunnen het geheel flink groter maken. Zet ze alleen aan als je ze nodig hebt."
+                },
                 "exportButton": "Gegevens exporteren",
                 "exporting": "Bezig met exporteren...",
                 "exportSuccess": "Gegevens succesvol geëxporteerd",
@@ -3625,6 +3651,9 @@
                     "revokeSuccess": "API-sleutel succesvol ingetrokken",
                     "revokeError": "Kon API-sleutel niet intrekken",
                     "copyError": "Kon niet kopiëren naar klembord"
+                },
+                "integration": {
+                    "ownerOnly": "Alleen de eigenaar van de werkruimte of een beheerder van een organisatie kan integratiesleutels maken. Een beheerder beheert de zelf gemaakte sleutels."
                 }
             },
             "billing": {
@@ -5504,6 +5533,10 @@
                     "extendedAnalysisLabel": "Uitgebreide analyse",
                     "extendedAnalysisDescription": "Genereer een diepgaande analyse naast elke vergelijking"
                 },
+                "schedule": {
+                    "label": "Volgens schema genereren",
+                    "description": "Schrijft zelf de volgende vergelijking, in het ritme dat in de plugin Comparison Generator is ingesteld. Wordt elke 6 uur gecontroleerd."
+                },
                 "manualForm": {
                     "title": "Twee items vergelijken",
                     "itemA": "Item A",
@@ -5545,6 +5578,9 @@
                     "noRemaining": "Geen resterende paren om te genereren",
                     "consecutiveErrors": "Gestopt na 3 opeenvolgende fouten",
                     "deleted": "Vergelijking verwijderd",
+                    "scheduleOn": "Geplande vergelijkingen ingeschakeld",
+                    "scheduleOff": "Geplande vergelijkingen uitgeschakeld",
+                    "scheduleFailed": "Het schema kon niet worden opgeslagen. Probeer het opnieuw.",
                     "aiConfigSaved": "AI-modelinstellingen opgeslagen",
                     "aiConfigFailed": "Kon AI-configuratie niet opslaan"
                 },
@@ -8804,12 +8840,12 @@
                 }
             },
             "requestChange": {
-                "title": "Start a change on {work}?",
-                "titleUnnamed": "Start this change?",
-                "body": "{agent} will work on it. An agent run will start; runs are billed to your workspace.",
-                "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
-                "start": "Start",
-                "cancel": "Cancel"
+                "title": "Een wijziging starten op {work}?",
+                "titleUnnamed": "Deze wijziging starten?",
+                "body": "{agent} gaat ermee aan de slag. Er start een agentrun; runs worden aan je workspace gefactureerd.",
+                "bodyNoAgent": "Een agent gaat ermee aan de slag. Er start een agentrun; runs worden aan je workspace gefactureerd.",
+                "start": "Starten",
+                "cancel": "Annuleren"
             }
         },
         "newPage": {
@@ -10213,11 +10249,11 @@
                 "unableToSend": "Bericht niet kunnen verzenden"
             },
             "attachments": {
-                "attach": "Attach files",
-                "remove": "Remove attachment",
+                "attach": "Bestanden bijvoegen",
+                "remove": "Bijlage verwijderen",
                 "preview": "Voorbeeld van {name}",
-                "tooLarge": "File is larger than the 25 MB limit",
-                "failed": "Upload failed"
+                "tooLarge": "Het bestand is groter dan de limiet van 25 MB",
+                "failed": "Uploaden mislukt"
             },
             "dictation": {
                 "provider": "Spraakprovider",
@@ -10239,23 +10275,39 @@
                 "context": "{value} context"
             },
             "changeCard": {
-                "starting": "Starting…",
-                "cancelled": "Cancelled",
-                "started": "Started {slug} on {work}.",
-                "startedUnnamed": "Started {slug}.",
-                "awaitingOwner": "Filed for the App Work's owner, who decides when it starts.",
-                "refused": "The change could not be started.",
-                "openTask": "Open the Task",
-                "stepRun": "Run",
+                "starting": "Starten…",
+                "cancelled": "Geannuleerd",
+                "started": "{slug} gestart op {work}.",
+                "startedUnnamed": "{slug} gestart.",
+                "awaitingOwner": "Ingediend bij de eigenaar van de App Work, die beslist wanneer het start.",
+                "refused": "De wijziging kon niet worden gestart.",
+                "openTask": "Open de taak",
+                "stepRun": "Uitvoering",
                 "stepPullRequest": "Pull request",
                 "stepBuild": "Build",
-                "stepDeployment": "Deployment",
+                "stepDeployment": "Implementatie",
                 "stepLive": "Live",
-                "stateDone": "{step}: done",
-                "stateActive": "{step}: in progress",
-                "stateFailed": "{step}: failed",
-                "statePending": "{step}: not started",
-                "pollingStopped": "Stopped checking for updates. Open the Task to see where it stands."
+                "stateDone": "{step}: klaar",
+                "stateActive": "{step}: bezig",
+                "stateFailed": "{step}: mislukt",
+                "statePending": "{step}: niet gestart",
+                "pollingStopped": "We controleren niet meer op updates. Open de taak om te zien hoe het ervoor staat."
+            },
+            "sendFailure": {
+                "rateLimited": "Niet verzonden: je verstuurt sneller dan de snelheidslimiet toestaat. Er is niets verloren gegaan.",
+                "providerUnavailable": "Niet verzonden: de modelprovider is nu niet beschikbaar.",
+                "offline": "Niet verzonden: je bent offline.",
+                "network": "Niet verzonden: de verbinding viel weg voordat het bericht aankwam.",
+                "secretDetected": "Niet verzonden: dit bericht lijkt inloggegevens te bevatten. Sla die op in de instellingen van de verbinding.",
+                "tooLong": "Niet verzonden: dit bericht is te lang ({size} van {max}).",
+                "capacityLimited": "Niet verzonden: er lopen nu te veel agentruns. Probeer het opnieuw zodra er een klaar is.",
+                "forbidden": "Niet verzonden: je hebt geen toegang meer tot dit gesprek.",
+                "attachInstead": "Als bestand bijvoegen",
+                "retry": "Opnieuw",
+                "discard": "Verwerpen",
+                "sending": "Verzenden…",
+                "budgetRefused": "{agent} heeft niet geantwoord: de uitgavenlimiet van de agent voor deze periode is bereikt.",
+                "openCaps": "Limieten openen"
             },
             "panel": {
                 "assistant": "Ever SI",
@@ -11812,7 +11864,59 @@
                 "invalidUrl": "Voer een URL in zoals https://github.com/owner/repo",
                 "cancel": "Annuleren",
                 "add": "Toevoegen"
+            },
+            "dictation": {
+                "start": "Dicteren starten",
+                "title": "Je prompt dicteren",
+                "listening": "Luistert…",
+                "discard": "Dictaat verwijderen",
+                "stopAndKeep": "Dicteren stoppen en tekst houden"
+            },
+            "attachment": {
+                "list": "Bijlagen",
+                "preview": "Voorbeeld van {name}",
+                "download": "Downloaden",
+                "downloadName": "{name} downloaden",
+                "retry": "Upload opnieuw proberen",
+                "retryName": "Upload van {name} opnieuw proberen",
+                "remove": "{name} verwijderen",
+                "githubRepo": "GitHub-repository"
+            },
+            "folder": {
+                "files": "Bestanden in {name}",
+                "expand": "Map {name} uitklappen",
+                "collapse": "Map {name} inklappen",
+                "expandTitle": "{name}: klik om uit te klappen",
+                "collapseTitle": "{name}: klik om in te klappen",
+                "remove": "Map {name} verwijderen",
+                "failed": "Mislukt: {failed} van {count}",
+                "uploading": "{progress}% · {count, plural, one {# bestand} other {# bestanden}}",
+                "ready": "{count, plural, one {# bestand} other {# bestanden}} · {size}"
+            },
+            "preview": {
+                "dialog": "Voorbeeld van bijlage: {name}",
+                "position": "{index} van {count}",
+                "close": "Voorbeeld van bijlage sluiten",
+                "closeTitle": "Sluiten (Esc)",
+                "previous": "Vorige bijlage",
+                "next": "Volgende bijlage",
+                "reading": "Bestand lezen…",
+                "truncated": "De eerste {size} van dit bestand worden getoond.",
+                "unreadable": "Dit bestand kan niet worden gelezen."
             }
+        },
+        "uploadErrors": {
+            "aborted": "Upload afgebroken",
+            "invalidScope": "Ongeldige werkruimte",
+            "network": "Netwerkfout tijdens uploaden",
+            "timeout": "Uploaden duurde te lang",
+            "malformed": "Upload gelukt, maar het antwoord was ongeldig",
+            "invalidResponse": "Het antwoord van de upload was geen geldige JSON",
+            "rejected": "Uploaden mislukt ({status})",
+            "tooLarge": "Dit bestand is groter dan de uploadlimiet.",
+            "typeNotAllowed": "Dit bestandstype kan niet worden geüpload.",
+            "typeMismatch": "De inhoud van dit bestand past niet bij het type.",
+            "empty": "Dit bestand is leeg."
         },
         "recordEdit": {
             "titleLabel": "Title",
