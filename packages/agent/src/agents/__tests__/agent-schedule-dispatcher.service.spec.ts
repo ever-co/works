@@ -302,9 +302,11 @@ describe('AgentScheduleDispatcherService.pauseForUnschedulableCadence', () => {
 
     beforeEach(() => {
         agentRepo = {
-            findById: jest.fn().mockResolvedValue(
-                makeAgent({ heartbeatCadence: '0 9 29 2 *', nextHeartbeatAt: null }),
-            ),
+            findById: jest
+                .fn()
+                .mockResolvedValue(
+                    makeAgent({ heartbeatCadence: '0 9 29 2 *', nextHeartbeatAt: null }),
+                ),
             writeHalt: jest.fn().mockResolvedValue(true),
             transitionStatus: jest.fn().mockResolvedValue(true),
         };
