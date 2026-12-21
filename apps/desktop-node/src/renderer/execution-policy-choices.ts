@@ -19,7 +19,7 @@ export const EXECUTION_POLICY_CHOICES: ReadonlyArray<{
 	{
 		key: 'restrictedMode',
 		label: 'Start Claude Code in restricted mode',
-		hint: 'on by default; turn it off only if Claude Code signs in through its settings file'
+		hint: 'no shell tools, no settings files; on by default'
 	}
 ];
 
