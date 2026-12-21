@@ -4979,7 +4979,7 @@
                     "generator": "Buat Work, sekali atau terjadwal",
                     "deploy": "Deploy Work",
                     "tasks": "Tugas untuk Work ini",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Pull Request terbuka di repositori Work ini, dengan tinjauan agen",
                     "builds": "Image kontainer yang di-build dari repositori Anda"
                 },
                 "tasks": "Tugas",
@@ -4987,7 +4987,7 @@
                 "pages": "Halaman",
                 "articles": "Artikel",
                 "products": "Produk",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Request",
                 "builds": "Build"
             },
             "members": {

@@ -4979,7 +4979,7 @@
                     "generator": "Genera Work, una tantum o pianificato",
                     "deploy": "Distribuisci Work",
                     "tasks": "Attività di questo Work",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Pull Request aperte nei repository di questo Work, con la revisione dell'agente",
                     "builds": "Immagini container compilate dal tuo repository"
                 },
                 "tasks": "Attività",
@@ -4987,7 +4987,7 @@
                 "pages": "Pagine",
                 "articles": "Articoli",
                 "products": "Prodotti",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Request",
                 "builds": "Build"
             },
             "members": {

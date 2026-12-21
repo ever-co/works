@@ -4979,7 +4979,7 @@
                     "generator": "Gerar Work, uma vez ou em agenda",
                     "deploy": "Implantar Work",
                     "tasks": "Tarefas deste Work",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Pull Requests abertos nos repositórios deste Work, com a revisão do agente",
                     "builds": "Imagens de contêiner geradas a partir do seu repositório"
                 },
                 "tasks": "Tarefas",
@@ -4987,7 +4987,7 @@
                 "pages": "Páginas",
                 "articles": "Artigos",
                 "products": "Produtos",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Requests",
                 "builds": "Builds"
             },
             "members": {

@@ -4979,7 +4979,7 @@
                     "generator": "สร้าง Work ครั้งเดียวหรือตามตารางเวลา",
                     "deploy": "ปรับใช้ Work",
                     "tasks": "งานสำหรับ Work นี้",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "พูลรีเควสต์ที่เปิดอยู่ในรีโพสิทอรีของ Work นี้ พร้อมการรีวิวของเอเจนต์",
                     "builds": "อิมเมจคอนเทนเนอร์ที่บิลด์จากรีโพสิทอรีของคุณ"
                 },
                 "tasks": "งาน",
@@ -4987,7 +4987,7 @@
                 "pages": "หน้า",
                 "articles": "บทความ",
                 "products": "สินค้า",
-                "pullRequests": "Pull requests",
+                "pullRequests": "พูลรีเควสต์",
                 "builds": "บิลด์"
             },
             "members": {

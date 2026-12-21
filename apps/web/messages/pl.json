@@ -4979,7 +4979,7 @@
                     "generator": "Wygeneruj Work — jednorazowo lub według harmonogramu",
                     "deploy": "Wdróż Work",
                     "tasks": "Zadania dla tego Work",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Otwarte Pull Requesty w repozytoriach tego Work, z recenzją agenta",
                     "builds": "Obrazy kontenerów zbudowane z Twojego repozytorium"
                 },
                 "tasks": "Zadania",
@@ -4987,7 +4987,7 @@
                 "pages": "Strony",
                 "articles": "Artykuły",
                 "products": "Produkty",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Requesty",
                 "builds": "Kompilacje"
             },
             "members": {

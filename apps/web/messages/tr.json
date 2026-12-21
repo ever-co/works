@@ -4979,7 +4979,7 @@
                     "generator": "Work'i tek seferlik veya zamanlanmış üret",
                     "deploy": "Work'i dağıt",
                     "tasks": "Bu Work için görevler",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Bu Work'ün depolarındaki açık Pull Request'ler, ajanın incelemesiyle",
                     "builds": "Deponuzdan derlenen container imajları"
                 },
                 "tasks": "Görevler",
@@ -4987,7 +4987,7 @@
                 "pages": "Sayfalar",
                 "articles": "Makaleler",
                 "products": "Ürünler",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Request'ler",
                 "builds": "Derlemeler"
             },
             "members": {

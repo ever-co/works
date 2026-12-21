@@ -4979,7 +4979,7 @@
                     "generator": "Work를 일회성 또는 예약된 일정으로 생성",
                     "deploy": "Work 배포",
                     "tasks": "이 워크의 작업",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "이 워크의 저장소에 열려 있는 풀 리퀘스트와 에이전트의 리뷰",
                     "builds": "리포지토리에서 빌드된 컨테이너 이미지"
                 },
                 "tasks": "작업",
@@ -4987,7 +4987,7 @@
                 "pages": "페이지",
                 "articles": "문서",
                 "products": "상품",
-                "pullRequests": "Pull requests",
+                "pullRequests": "풀 리퀘스트",
                 "builds": "빌드"
             },
             "members": {

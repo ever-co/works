@@ -4979,7 +4979,7 @@
                     "generator": "Tạo Work một lần hoặc theo lịch",
                     "deploy": "Triển khai Work",
                     "tasks": "Nhiệm vụ cho Work này",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Các pull request đang mở trong các kho của Work này, kèm đánh giá của tác nhân",
                     "builds": "Các container image được dựng từ kho mã của bạn"
                 },
                 "tasks": "Nhiệm vụ",
@@ -4987,7 +4987,7 @@
                 "pages": "Trang",
                 "articles": "Bài viết",
                 "products": "Sản phẩm",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull request",
                 "builds": "Bản dựng"
             },
             "members": {

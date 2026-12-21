@@ -5053,7 +5053,7 @@
                     "generator": "צור Work, חד-פעמי או על פי לוח זמנים",
                     "deploy": "פרוס Work",
                     "tasks": "משימות עבור Work זה",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "בקשות משיכה פתוחות במאגרים של Work זה, עם הסקירה של הסוכן",
                     "builds": "אימג'ים של קונטיינרים שנבנו מהמאגר שלך"
                 },
                 "tasks": "משימות",
@@ -5061,7 +5061,7 @@
                 "pages": "עמודים",
                 "articles": "מאמרים",
                 "products": "מוצרים",
-                "pullRequests": "Pull requests",
+                "pullRequests": "בקשות משיכה",
                 "builds": "בניות"
             },
             "members": {

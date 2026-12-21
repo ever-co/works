@@ -4979,7 +4979,7 @@
                     "generator": "Work genereren — eenmalig of volgens planning",
                     "deploy": "Work uitrollen",
                     "tasks": "Taken voor deze Work",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Openstaande pull requests in de repositories van deze Work, met de review van de agent",
                     "builds": "Container-images gebouwd vanuit je repository"
                 },
                 "tasks": "Taken",

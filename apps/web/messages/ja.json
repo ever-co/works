@@ -4979,7 +4979,7 @@
                     "generator": "Work を 1 回またはスケジュールで生成",
                     "deploy": "Work をデプロイ",
                     "tasks": "このワークのタスク",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "このワークのリポジトリで開いているプルリクエストと、エージェントのレビュー",
                     "builds": "リポジトリからビルドされたコンテナイメージ"
                 },
                 "tasks": "タスク",
@@ -4987,7 +4987,7 @@
                 "pages": "ページ",
                 "articles": "記事",
                 "products": "商品",
-                "pullRequests": "Pull requests",
+                "pullRequests": "プルリクエスト",
                 "builds": "ビルド"
             },
             "members": {

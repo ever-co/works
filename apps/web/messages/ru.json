@@ -4979,7 +4979,7 @@
                     "generator": "Сгенерировать Work — разово или по расписанию",
                     "deploy": "Развернуть Work",
                     "tasks": "Задачи этой работы",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Открытые пул-реквесты в репозиториях этой работы с ревью агента",
                     "builds": "Образы контейнеров, собранные из вашего репозитория"
                 },
                 "tasks": "Задачи",
@@ -4987,7 +4987,7 @@
                 "pages": "Страницы",
                 "articles": "Статьи",
                 "products": "Товары",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Пул-реквесты",
                 "builds": "Сборки"
             },
             "members": {

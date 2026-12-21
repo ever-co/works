@@ -4979,7 +4979,7 @@
                     "generator": "生成 Work，一次性或按计划",
                     "deploy": "部署 Work",
                     "tasks": "此 Work 的任务",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "此 Work 各仓库中打开的拉取请求，附带代理的审查",
                     "builds": "从您的仓库构建的容器镜像"
                 },
                 "tasks": "任务",
@@ -4987,7 +4987,7 @@
                 "pages": "页面",
                 "articles": "文章",
                 "products": "商品",
-                "pullRequests": "Pull requests",
+                "pullRequests": "拉取请求",
                 "builds": "构建"
             },
             "members": {

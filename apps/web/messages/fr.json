@@ -5053,7 +5053,7 @@
                     "generator": "Générer le Work, ponctuellement ou planifié",
                     "deploy": "Déployer le Work",
                     "tasks": "Tâches de ce Work",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Pull Requests ouvertes dans les dépôts de ce Work, avec la revue de l'agent",
                     "builds": "Images de conteneur construites à partir de votre dépôt"
                 },
                 "tasks": "Tâches",
@@ -5061,7 +5061,7 @@
                 "pages": "Pages",
                 "articles": "Articles",
                 "products": "Produits",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Requests",
                 "builds": "Builds"
             },
             "members": {

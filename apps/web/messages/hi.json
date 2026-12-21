@@ -4979,7 +4979,7 @@
                     "generator": "Work उत्पन्न करें, एक बार या निर्धारित समय पर",
                     "deploy": "Work परिनियोजित करें",
                     "tasks": "इस Work के कार्य",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "इस Work के रिपॉज़िटरी में खुले पुल रिक्वेस्ट, एजेंट की समीक्षा के साथ",
                     "builds": "आपकी रिपॉज़िटरी से बनी कंटेनर इमेज"
                 },
                 "tasks": "कार्य",
@@ -4987,7 +4987,7 @@
                 "pages": "पृष्ठ",
                 "articles": "लेख",
                 "products": "उत्पाद",
-                "pullRequests": "Pull requests",
+                "pullRequests": "पुल रिक्वेस्ट",
                 "builds": "बिल्ड"
             },
             "members": {

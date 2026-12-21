@@ -5053,7 +5053,7 @@
                     "generator": "توليد الـWork مرة واحدة أو وفق جدول",
                     "deploy": "نشر الـWork",
                     "tasks": "مهام هذا العمل",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "طلبات السحب المفتوحة في مستودعات هذا العمل، مع مراجعة الوكيل",
                     "builds": "صور حاويات مبنية من مستودعك"
                 },
                 "tasks": "المهام",
@@ -5061,7 +5061,7 @@
                 "pages": "الصفحات",
                 "articles": "المقالات",
                 "products": "المنتجات",
-                "pullRequests": "Pull requests",
+                "pullRequests": "طلبات السحب",
                 "builds": "عمليات البناء"
             },
             "members": {

@@ -3,10 +3,11 @@ import { createTranslator } from 'next-intl';
 import { localeNames, readLocaleBundle } from './locale-messages';
 
 /**
- * Dashboard copy that used to be written in English inside the components. `next-intl` falls back
- * to English per leaf, so a leaf missing from one bundle shows English there and nothing fails.
- * Every leaf under these paths must exist in all 21 bundles, format, keep its placeholders, and be
- * that language's own text.
+ * Dashboard copy that showed in English on translated pages: written in English inside the
+ * components, or copied in English into the other bundles. `next-intl` falls back to English per
+ * leaf, so a leaf missing from one bundle shows English there and nothing fails. Every leaf under
+ * these paths must exist in all 21 bundles, format, keep its placeholders, and be that language's
+ * own text.
  */
 const PATHS = [
     'dashboard.workDetail.members.invite.modes',
@@ -17,12 +18,19 @@ const PATHS = [
     'dashboard.workDetail.deploy.form.deployment.unknownProvider',
     'dashboard.workDetail.progress.itemsGenerated',
     'dashboard.workDetail.generator.templateSwitched',
+    'dashboard.workDetail.tabs.pullRequests',
+    'dashboard.workDetail.tabs.tooltips.pullRequests',
 ] as const;
 
 /** An identifier, the same in every language. */
 const SAME_IN_EVERY_LOCALE = new Set([
     'dashboard.workDetail.members.invite.ownerClaim.usernamePlaceholder',
 ]);
+
+/** Where a language writes the word as English does. */
+const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
+    'dashboard.workDetail.tabs.pullRequests': ['nl'],
+};
 
 const SAMPLE_VALUES = { count: 3, date: '2026-12-21 10:00', provider: 'Example' };
 
@@ -85,7 +93,9 @@ describe('dashboard copy moved out of the components', () => {
             expect(placeholders(message as string), `${locale}: ${path}`).toEqual(
                 placeholders(english),
             );
-            const mustDifferFromEnglish = !isEnglish && !SAME_IN_EVERY_LOCALE.has(path);
+            const sameInThisLocale = SAME_AS_ENGLISH_IN[path]?.includes(locale) ?? false;
+            const mustDifferFromEnglish =
+                !isEnglish && !SAME_IN_EVERY_LOCALE.has(path) && !sameInThisLocale;
             if (mustDifferFromEnglish) {
                 expect(message, `${locale}: ${path} is the English text`).not.toBe(english);
             }

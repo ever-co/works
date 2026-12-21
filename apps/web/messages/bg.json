@@ -5053,7 +5053,7 @@
                     "generator": "Генериране на Work — еднократно или по график",
                     "deploy": "Разгръщане на Work",
                     "tasks": "Задачи за тази работа",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Отворени заявки за сливане в хранилищата на тази работа, с прегледа на агента",
                     "builds": "Контейнерни образи, изградени от вашето хранилище"
                 },
                 "tasks": "Задачи",
@@ -5061,7 +5061,7 @@
                 "pages": "Страници",
                 "articles": "Статии",
                 "products": "Продукти",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Заявки за сливане",
                 "builds": "Билдове"
             },
             "members": {
