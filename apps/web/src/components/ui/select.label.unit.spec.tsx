@@ -15,6 +15,7 @@ describe('Select trigger label', () => {
 
         const label = screen.getByText('الكل');
         expect(label).toHaveClass('truncate');
+        expect(label).toHaveClass('leading-normal');
         expect(label).not.toHaveClass('leading-none');
     });
 });
