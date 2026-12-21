@@ -503,6 +503,31 @@ describe('FleetJobService — queue SLA + heartbeat promotion', () => {
             await expect(service.promoteWaitingForNode(NODE_A)).resolves.toBe(0);
         });
 
+        it('judges shell-commands the way the lease does (control 18)', async () => {
+            const commandJob = (): FleetJob => waiting({ requiredCapabilities: ['shell-commands'] });
+
+            nodes = [makeNode(NODE_A, secretA, { version: '0.2.17' })];
+            const refused = commandJob();
+            table.push(refused);
+            await expect(service.promoteWaitingForNode(NODE_A)).resolves.toBe(0);
+            expect(refused.queuedReason).toBe(QUEUED_REASON_WAITING_FOR_RUNNER);
+
+            nodes = [
+                makeNode(NODE_A, secretA, {
+                    version: '0.2.17',
+                    capabilities: ['workspace', 'shell-commands'],
+                }),
+            ];
+            await expect(service.promoteWaitingForNode(NODE_A)).resolves.toBe(1);
+            expect(refused.queuedReason).toBeNull();
+
+            nodes = [makeNode(NODE_A, secretA, { version: '0.2.16' })];
+            const older = commandJob();
+            table.push(older);
+            await expect(service.promoteWaitingForNode(NODE_A)).resolves.toBe(1);
+            expect(older.queuedReason).toBeNull();
+        });
+
         it.each([
             ['offline', { status: 'offline' }],
             ['paused', { status: 'paused' }],
