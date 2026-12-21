@@ -4386,24 +4386,7 @@ export class KnowledgeBaseService {
                 throw new NotFoundException(`KB document vanished mid-ingest: ${doc.id}`);
             }
 
-            await this.uploadRepository.update(upload.id, {
-                extractionStatus: KbUploadExtractionStatus.SUCCEEDED,
-                extractionFinishedAt: new Date(),
-                extractedDocumentId: docRow.id,
-            });
-
-            await this.recordUploadActivity(
-                input.workId,
-                input.userId,
-                ActivityActionType.KB_UPLOAD_EXTRACTED,
-                `Extracted ${input.file.originalFilename}`,
-                {
-                    uploadId: upload.id,
-                    documentId: docRow.id,
-                    extractedVia,
-                    mimeType: input.file.mimeType,
-                },
-            );
+            await this.markUploadExtracted(upload, docRow, extractedVia, input);
             await this.recordUploadActivity(
                 input.workId,
                 input.userId,
@@ -4437,6 +4420,36 @@ export class KnowledgeBaseService {
             );
             throw error;
         }
+    }
+
+    /** The upload's terminal SUCCEEDED state, linked to `docRow`, and its activity row. */
+    private async markUploadExtracted(
+        upload: WorkKnowledgeUpload,
+        docRow: WorkKnowledgeDocument,
+        extractedVia: string | null,
+        input: {
+            workId: string;
+            userId: string;
+            file: { mimeType: string; originalFilename: string };
+        },
+    ): Promise<void> {
+        await this.uploadRepository.update(upload.id, {
+            extractionStatus: KbUploadExtractionStatus.SUCCEEDED,
+            extractionFinishedAt: new Date(),
+            extractedDocumentId: docRow.id,
+        });
+        await this.recordUploadActivity(
+            input.workId,
+            input.userId,
+            ActivityActionType.KB_UPLOAD_EXTRACTED,
+            `Extracted ${input.file.originalFilename}`,
+            {
+                uploadId: upload.id,
+                documentId: docRow.id,
+                extractedVia,
+                mimeType: input.file.mimeType,
+            },
+        );
     }
 
     /**
