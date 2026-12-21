@@ -84,4 +84,11 @@ describe('EntityAttachmentsSection labels', () => {
 
         expect(await screen.findByRole('alert')).toHaveTextContent('Trennen fehlgeschlagen');
     });
+
+    it('says the detach failed when the error message is empty', async () => {
+        renderPanel({ onDetach: () => Promise.reject(new Error('')) });
+        fireEvent.click(screen.getByTestId(`${TEST_ID}-detach-${BRIEF.id}`));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('Trennen fehlgeschlagen');
+    });
 });

@@ -282,7 +282,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                     });
                 } catch (err) {
                     let message = tPanel('detachFailed');
-                    if (err instanceof Error) {
+                    if (err instanceof Error && err.message) {
                         message = err.message;
                     }
                     setError(message);
