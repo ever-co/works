@@ -349,6 +349,24 @@ describe('AgentScheduleDispatcherService', () => {
             expect(trigger.enqueue).toHaveBeenCalledTimes(1);
         });
 
+        it('noop with nothing assigned runs the tick when its cadence has no next time', async () => {
+            // Skipping would set no next heartbeat and leave the Agent
+            // active with nothing scheduled; the tick runs so the worker
+            // pauses it with the schedule as its reason.
+            const agent = makeAgent({
+                idleBehavior: AgentIdleBehavior.NOOP,
+                heartbeatCadence: 'not a cron',
+            });
+            agentRepo.findDueForHeartbeat.mockResolvedValueOnce([agent]);
+            agentRepo.tryClaimForRun.mockResolvedValueOnce(agent.nextHeartbeatAt);
+
+            const summary = await svc.dispatchDue(trigger);
+
+            expect(summary.dispatched).toBe(1);
+            expect(agentRepo.skipDueHeartbeat).not.toHaveBeenCalled();
+            expect(trigger.enqueue).toHaveBeenCalledTimes(1);
+        });
+
         it('noop runs its heartbeat when its Tasks cannot be read', async () => {
             const agent = makeAgent({ idleBehavior: AgentIdleBehavior.NOOP });
             agentRepo.findDueForHeartbeat.mockResolvedValueOnce([agent]);

@@ -210,10 +210,17 @@ export class AgentScheduleDispatcherService {
      * one (nothing claimed, nothing created), except that the schedule moves
      * to the next slot: an idle Agent would otherwise be re-offered on every
      * sweep and its next heartbeat would read as overdue.
+     *
+     * Answers null when the tick is not skipped and dispatches as usual.
+     * A cadence with no next time is one of them: moving the schedule to
+     * nothing would leave the Agent active with no heartbeat, so its tick
+     * runs and the heartbeat worker pauses it with the schedule as reason.
      */
-    private async skipIdleTick(agent: Agent): Promise<AgentDispatchEntry> {
-        const dueAt = agent.nextHeartbeatAt ?? null;
+    private async skipIdleNoopTick(agent: Agent): Promise<AgentDispatchEntry | null> {
+        if (!(await this.isIdleNoopTick(agent))) return null;
         const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
+        if (nextSlot === null) return null;
+        const dueAt = agent.nextHeartbeatAt ?? null;
         let moved = false;
         if (dueAt) {
             moved = await this.agentRepository.skipDueHeartbeat(agent.id, dueAt, nextSlot);
@@ -278,8 +285,9 @@ export class AgentScheduleDispatcherService {
             try {
                 // A `noop` Agent with nothing assigned skips its tick before
                 // anything is claimed or created: no run, no AI call.
-                if (await this.isIdleNoopTick(agent)) {
-                    summary.entries.push(await this.skipIdleTick(agent));
+                const idleSkip = await this.skipIdleNoopTick(agent);
+                if (idleSkip) {
+                    summary.entries.push(idleSkip);
                     summary.skipped += 1;
                     continue;
                 }
