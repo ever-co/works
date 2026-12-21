@@ -237,7 +237,7 @@ Open `/works/:id/kb` and drop your copy files into the upload zone — a plain `
 2. Start from a template, or choose **Start from scratch**.
 3. Choose the scope: **Work**, and select this Work. A Work-scoped Agent acts only on its one Work, and can only create or assign work to scopes equal to or narrower than its own.
 4. Name it: a landing page suits something like a "Conversion Editor" that owns the headline, the CTA and the FAQ. Optionally set **Team** and **Reports to**, then press **Create Agent**.
-5. It starts in `draft`. Open its **Settings** tab, pick a provider and model or keep your account default, optionally set a heartbeat cadence, and press **Activate**. A budget goes on its **Budgets** tab.
+5. It starts in `draft`. Open its **Settings** tab, pick a provider and model or keep your account default, optionally set a heartbeat cadence, and press **Activate**. Its **Budgets** tab shows what it spends; the caps that hold are on the Work and the account.
 
 A Work-scoped Agent's instruction files live in the Work's data repository, so its brain is versioned next to the content it writes about. See [Agents](../features/agents.md).
 
