@@ -120,7 +120,7 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
             ) : (
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm">
-                        <thead className="border-b text-left text-muted-foreground">
+                        <thead className="border-b text-start text-muted-foreground">
                             <tr>
                                 <th className="py-2 pr-4">{t('columns.address')}</th>
                                 <th className="py-2 pr-4">{t('columns.direction')}</th>
@@ -158,7 +158,7 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
                                                 '—'
                                             )}
                                         </td>
-                                        <td className="space-x-2 py-2 text-right">
+                                        <td className="space-x-2 py-2 text-end">
                                             {!a.verified && sends && !a.disabledAt && (
                                                 <Button
                                                     type="button"

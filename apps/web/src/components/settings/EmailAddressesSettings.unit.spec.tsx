@@ -123,6 +123,17 @@ describe('EmailAddressesSettings', () => {
         }
     });
 
+    it('lines headers and actions up with the reading direction', () => {
+        renderPage('ar', [address()]);
+
+        const headerRow = screen.getAllByRole('columnheader')[0].closest('thead');
+        expect(headerRow).toHaveClass('text-start');
+        expect(headerRow).not.toHaveClass('text-left');
+        const actions = screen.getAllByRole('cell').at(-1);
+        expect(actions).toHaveClass('text-end');
+        expect(actions).not.toHaveClass('text-right');
+    });
+
     it('keeps the English page as it was', () => {
         renderPage('en', [address({ direction: 'both' })]);
 
