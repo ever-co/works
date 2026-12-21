@@ -158,7 +158,7 @@ pipeline relies on; all 23 categories in use today are listed in
 | `ai-provider`       | Chat / embeddings / transcription via LangChain                           | resolved per scope        |
 | `search`            | Web search (Tavily, Brave, Exa, SerpAPI, Perplexity, Jina, Linkup, ...)   | `tavily`                  |
 | `content-extractor` | URL → markdown (local HTML, Notion, PDF, Scrapfly, ...)                   | `local-content-extractor` |
-| `screenshot`        | Page → image (ScreenshotOne, URLBox, Scrapfly)                            | `screenshotone`           |
+| `screenshot`        | Page → image (Gotenberg, ScreenshotOne, Urlbox)                           | `gotenberg`               |
 | `git-provider`      | Clone / commit / push / OAuth (GitHub)                                    | `github`                  |
 | `deployment`        | Deploy a generated site (Vercel)                                          | `vercel`                  |
 | `pipeline`          | The 15-step standard pipeline plus alt agent pipelines (Claude, Codex...) | `standard-pipeline`       |
