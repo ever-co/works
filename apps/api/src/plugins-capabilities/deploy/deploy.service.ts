@@ -190,6 +190,18 @@ export interface DeployResult {
  * - GitFacade: For repository operations and secrets
  * - WebsiteUpdateService: For repository updates
  */
+/**
+ * Whose deploy credentials a batch item uses, as on the single deploy route: a
+ * Website deploys with its owner's, whoever on the team asks, and an App Work
+ * deploys as the caller.
+ */
+function batchDeployUserId(work: Work, callerId: string): string {
+    if (isAppWorkKind(work.kind)) {
+        return callerId;
+    }
+    return work.userId;
+}
+
 @Injectable()
 export class DeployService {
     private readonly logger = new Logger(DeployService.name);
@@ -640,6 +652,7 @@ export class DeployService {
                     userId,
                     providerId: plugin.id,
                     providerName: plugin.providerName ?? plugin.name ?? plugin.id,
+                    deploymentId: deployment.id,
                 }),
             );
         }
@@ -695,6 +708,48 @@ export class DeployService {
             target: deployTargetOf(work.deployProvider, plugin.id, context),
             ...(legacyTarget ? { legacyTarget } : {}),
         };
+    }
+
+    /**
+     * The hostname a Cloudflare Workers deploy of this Work publishes it at,
+     * `<label>.<zone>`: the `CLOUDFLARE_HOSTNAME` the plugin gives that deploy,
+     * resolved as {@link describeDeploy} resolves it, with no side effect. On
+     * the member's own account the zone is theirs, not the platform's.
+     *
+     * `null` for another provider, before a label is allocated (the deploy
+     * allocates it), or when the deploy context cannot be resolved (no
+     * credential, a context the deploy would refuse).
+     */
+    async describeCloudflareHostname(workId: string, userId: string): Promise<string | null> {
+        try {
+            const { plugin, token, work, settings, settingSources } =
+                await this.deployFacade.getPluginAndTokenAndSettings({ userId, workId });
+            const isCloudflare = work.deployProvider === CLOUDFLARE_DEPLOY_PROVIDER_ID;
+            const hasLabel = Boolean(work.managedSubdomain?.trim());
+            if (!isCloudflare || !hasLabel) {
+                return null;
+            }
+            if (!plugin.getDeploymentSecrets) {
+                return null;
+            }
+            const context = this.resolveDeploymentContext(
+                work,
+                plugin.id,
+                work.getRepoOwner('website'),
+                settings ?? {},
+                token,
+                work.user as User,
+                settingSources,
+            );
+            const secrets = await plugin.getDeploymentSecrets(context.settings);
+            const hostname = secrets.CLOUDFLARE_HOSTNAME?.trim().toLowerCase();
+            return hostname || null;
+        } catch (cause) {
+            this.logger.debug(
+                `No Cloudflare hostname for work ${workId}: ${(cause as Error).message}`,
+            );
+            return null;
+        }
     }
 
     /**
@@ -776,9 +831,11 @@ export class DeployService {
                 };
             }
 
-            const { dispatched, deploymentId, queued } = await this.deploy(workId, userId, {
-                teamScope,
-            });
+            const { dispatched, deploymentId, queued } = await this.deploy(
+                workId,
+                batchDeployUserId(work, userId),
+                { teamScope },
+            );
 
             // APW-06 T34: for an App Work a RESOLVED result is always a success —
             // `deployAppWork` throws every refusal, which lands in the catch below —

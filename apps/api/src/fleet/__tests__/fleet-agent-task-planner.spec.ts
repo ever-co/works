@@ -620,7 +620,9 @@ describe('FleetAgentTaskPlannerService', () => {
                 const refusal = await refusalOf(build());
 
                 expect(refusal!.message).toContain('Agent "Ever Docs Writer" (agent-docs)');
-                expect(refusal!.message).not.toMatch(/[؜​-‏‪-‮⁠-⁤⁦-⁩﻿]/);
+                expect(refusal!.message).not.toMatch(
+                    /[\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]/,
+                );
             });
 
             it('cuts a long Agent name by code point, never through a surrogate pair', async () => {
@@ -1013,6 +1015,7 @@ describe('FleetAgentTaskPlannerService', () => {
          */
         beforeEach(() => {
             delete process.env.FLEET_NODE_REQUIRED_CAPABILITIES;
+            delete process.env.FLEET_NODE_AGENT_TASK_COMMAND;
         });
 
         it('is the operator config tags alone in command mode, and reads no Task or workspace', async () => {
@@ -1051,6 +1054,24 @@ describe('FleetAgentTaskPlannerService', () => {
             process.env.FLEET_NODE_AGENT_EXECUTION_MODE = 'model-cli';
             process.env.FLEET_NODE_AGENT_EXECUTION_PROVIDER = 'claude-code';
             pluginSettings.getResolvedSettings.mockRejectedValue(new Error('settings down'));
+
+            await expect(build().requirements(payload)).resolves.toEqual({
+                requiredCapabilities: ['git-push', 'claude-code'],
+            });
+        });
+
+        it('adds shell-commands for the operator command step, which the node runs in a shell (control 18)', async () => {
+            process.env.FLEET_NODE_AGENT_TASK_COMMAND = 'ever-works agent run --task {taskId}';
+
+            await expect(build().requirements(payload)).resolves.toEqual({
+                requiredCapabilities: ['git-push', 'shell-commands'],
+            });
+        });
+
+        it('leaves shell-commands to the built plan in model-cli mode, even with a command configured', async () => {
+            process.env.FLEET_NODE_AGENT_EXECUTION_MODE = 'model-cli';
+            process.env.FLEET_NODE_AGENT_EXECUTION_PROVIDER = 'claude-code';
+            process.env.FLEET_NODE_AGENT_TASK_COMMAND = 'ever-works agent run --task {taskId}';
 
             await expect(build().requirements(payload)).resolves.toEqual({
                 requiredCapabilities: ['git-push', 'claude-code'],

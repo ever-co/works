@@ -328,7 +328,7 @@
         "steps": {
             "welcome": {
                 "title": "Was ist Ever Works?",
-                "description": "Ever Works ist ein Open-Source-Werkersteller. Erstellen Sie strukturierte Inhaltswerkse – Tools, Jobs, Links, Produkte – und veröffentlichen Sie sie als Live-Websites.",
+                "description": "Ever Works ist ein Open-Source-Werkersteller. Erstellen Sie strukturierte Inhaltswerke – Tools, Jobs, Links, Produkte – und veröffentlichen Sie sie als Live-Websites.",
                 "detail": "Lassen Sie uns Sie einrichten. Verbinden Sie Ihre Anbieter unten, dann erstellen Sie Ihr erstes Werk.",
                 "feature1": {
                     "title": "KI-gestützter Inhalt",
@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Verwerfen",
                 "dismissAria": "Diese Idee verwerfen",
+                "createAgent": "Neuen auf eine Idea begrenzten Agenten erstellen",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -893,6 +894,17 @@
                 "label": "Neue Mission starten",
                 "submitTitle": "Mission erstellen",
                 "minLength": "Die Beschreibung muss mindestens 10 Zeichen enthalten.",
+                "uploading": "Warten Sie, bis die Anhänge hochgeladen sind, bevor Sie den Chat starten.",
+                "uploadFailed": "Entfernen Sie fehlgeschlagene Anhänge, bevor Sie den Chat starten.",
+                "startInChat": "Im Chat starten",
+                "examples": {
+                    "aiCodingAssistants": "z. B. „Die besten KI-Coding-Assistenten auswählen und die Liste jede Woche aktualisieren“",
+                    "climateTech": "z. B. „Ein Verzeichnis von Klimatech-Unternehmen pflegen, die Remote-Arbeit ermöglichen“",
+                    "mcpServers": "z. B. „Jede Woche neue MCP-Server erfassen und die herausragenden markieren“",
+                    "observability": "z. B. „Jeden Monat einen neuen Vergleich von Open-Source-Observability-Tools für Investoren veröffentlichen“",
+                    "eslintRules": "z. B. „Eine Awesome-Liste mit TypeScript-ESLint-Regeln auf dem Stand der neuesten Releases halten“",
+                    "tailwindLibraries": "z. B. „Ein Nischenverzeichnis für Tailwind-Komponentenbibliotheken aufbauen und die Metadaten aktuell halten“"
+                },
                 "created": "Mission erstellt",
                 "error": "Mission konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
             },
@@ -1202,7 +1214,13 @@
             "prompt": {
                 "label": "Beschreiben Sie den gewünschten Agenten",
                 "minLength": "Beschreiben Sie Ihren Agenten in ein paar weiteren Worten.",
-                "submitTitle": "Diesen Agenten erstellen"
+                "submitTitle": "Diesen Agenten erstellen",
+                "examples": {
+                    "researchAssistant": "z. B. „Rechercheassistent, der Paper zur KI-Sicherheit sammelt und jede Woche zusammenfasst“",
+                    "contentEditor": "z. B. „Redakteur, der die Beschreibungen in unserem Verzeichnis in einem einheitlichen Ton neu schreibt“",
+                    "releaseNotes": "z. B. „Verfasser von Release Notes, der ein Repository beobachtet und Entwürfe vorschlägt“",
+                    "prTriage": "z. B. „PR-Triage-Agent, der neue Community-PRs kennzeichnet und Reviewer vorschlägt“"
+                }
             },
             "chips": {
                 "viewAll": "Alle anzeigen",
@@ -1231,6 +1249,11 @@
                     "reportsToNone": "Kein Manager",
                     "save": "Speichern",
                     "saving": "Wird gespeichert…"
+                },
+                "idleBehavior": {
+                    "propose": "Arbeit vorschlagen",
+                    "noop": "Nichts tun",
+                    "observe": "Nur beobachten"
                 }
             },
             "guardrails": {
@@ -2298,6 +2321,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Übersicht",
+                "tasks": "Aufgaben",
+                "agents": "Agenten"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2494,22 +2522,26 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "submitTitle": "Idee hinzufügen",
-                "minLength": "Description must be at least 10 characters."
+                "minLength": "Description must be at least 10 characters.",
+                "uploading": "Warten Sie, bis die Anhänge hochgeladen sind, bevor Sie den Chat starten.",
+                "uploadFailed": "Entfernen Sie fehlgeschlagene Anhänge, bevor Sie den Chat starten.",
+                "startInChat": "Im Chat starten"
             },
             "toggles": {
                 "showAccepted": "Show accepted",
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Zu erledigen",
+                "all": "Alle",
+                "pending": "Ausstehend",
+                "queued": "In Warteschlange",
+                "building": "Wird gebaut",
+                "failed": "Fehlgeschlagen",
+                "accepted": "Angenommen",
+                "dismissed": "Verworfen",
+                "done": "Fertig",
+                "doneTooltip": "Ideen, aus denen Works wurden. Klicken Sie auf eine Karte, um ihr Work zu öffnen."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2523,7 +2555,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Diese Idee ist nicht mehr verfügbar."
+                "ideaGone": "Diese Idee ist nicht mehr verfügbar.",
+                "ideaDismissError": "Idee konnte nicht verworfen werden."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2872,7 +2905,204 @@
                     "logout": "Abmeldung",
                     "delegatedAccess": "Delegierter Zugriff",
                     "identityProviderConfigChanged": "Identitätsanbieter konfiguriert",
-                    "appChange": "App change"
+                    "appChange": "App-Änderung",
+                    "agentCreated": "Agent erstellt",
+                    "agentArchived": "Agent archiviert",
+                    "agentDeleted": "Agent gelöscht",
+                    "taskBlockerRemoved": "Aufgabenblocker entfernt",
+                    "taskRecurrenceFired": "Nächste Wiederholung erstellt",
+                    "itemAdded": "Eintrag hinzugefügt",
+                    "itemUpdated": "Eintrag aktualisiert",
+                    "itemRemoved": "Eintrag entfernt",
+                    "pluginInstalled": "Plugin installiert",
+                    "pluginInstallFailed": "Plugin-Installation fehlgeschlagen",
+                    "pluginUninstalled": "Plugin deinstalliert",
+                    "templateAdded": "Vorlage hinzugefügt",
+                    "templateUpdated": "Vorlage aktualisiert",
+                    "templateArchived": "Vorlage archiviert",
+                    "templateForked": "Vorlage geforkt",
+                    "templateDefaultSet": "Standardvorlage festgelegt",
+                    "scheduleUpdated": "Zeitplan aktualisiert",
+                    "scheduleDeleted": "Zeitplan gelöscht",
+                    "schedulePaused": "Zeitplan pausiert",
+                    "scheduleResumed": "Zeitplan fortgesetzt",
+                    "export": "Export",
+                    "settingsUpdated": "Einstellungen aktualisiert",
+                    "websiteSettingsUpdated": "Website-Einstellungen aktualisiert",
+                    "promptsUpdated": "Prompts aktualisiert",
+                    "worksConfigSync": "Werkkonfiguration synchronisiert",
+                    "providerConnected": "Anbieter verbunden",
+                    "relayTokenIssued": "Relay-Token ausgestellt",
+                    "chatConversation": "Chat-Unterhaltung",
+                    "communityPrMerged": "Community-Pull-Request zusammengeführt",
+                    "websiteUserRegistered": "Website-Nutzer registriert",
+                    "websiteItemSubmitted": "Website-Eintrag eingereicht",
+                    "websiteReportFiled": "Website-Meldung eingereicht",
+                    "websiteReportResolved": "Website-Meldung erledigt",
+                    "dataSyncSuccess": "Datensynchronisierung erfolgreich",
+                    "dataSyncSkipped": "Datensynchronisierung übersprungen",
+                    "dataSyncFailed": "Datensynchronisierung fehlgeschlagen",
+                    "kbUploadCreated": "Datei hochgeladen",
+                    "kbUploadDeduped": "Doppelter Upload übersprungen",
+                    "kbUploadExtracted": "Text aus Upload extrahiert",
+                    "kbUploadExtractionFailed": "Textextraktion aus Upload fehlgeschlagen",
+                    "kbUploadExtractionSkipped": "Textextraktion aus Upload übersprungen",
+                    "kbUploadTombstoned": "Upload als fehlend markiert",
+                    "kbUploadRevived": "Upload wiederhergestellt",
+                    "kbUploadTranscribed": "Upload transkribiert",
+                    "kbUploadTranscriptionFailed": "Transkription des Uploads fehlgeschlagen",
+                    "kbDocumentCreated": "Dokument erstellt",
+                    "kbDocumentUpdated": "Dokument aktualisiert",
+                    "kbDocumentDeleted": "Dokument gelöscht",
+                    "kbDocumentLocked": "Dokument gesperrt",
+                    "kbDocumentUnlocked": "Dokument entsperrt",
+                    "kbDocumentRestored": "Dokument wiederhergestellt",
+                    "kbDocumentLockViolation": "Änderung an gesperrtem Dokument blockiert",
+                    "kbDocumentArchived": "Dokument archiviert",
+                    "kbDocumentUnarchived": "Dokument aus Archiv geholt",
+                    "kbDocumentFiled": "Dokument abgelegt",
+                    "kbDocumentExported": "Dokument exportiert",
+                    "kbReconcileCompleted": "Wissensdatenbank abgeglichen",
+                    "kbContextTruncated": "Wissenskontext gekürzt",
+                    "kbWikilinkRewritten": "Dokumentlinks aktualisiert",
+                    "kbReembedStarted": "Suchindex-Aktualisierung gestartet",
+                    "kbReembedCompleted": "Suchindex aktualisiert",
+                    "kbReembedFailed": "Suchindex-Aktualisierung fehlgeschlagen",
+                    "memoryFolderCreated": "Memory-Ordner erstellt",
+                    "memoryFolderDeleted": "Memory-Ordner gelöscht",
+                    "memoryFolderSynced": "Memory-Ordner synchronisiert",
+                    "memoryFolderRenamed": "Memory-Ordner umbenannt",
+                    "missionCreated": "Mission erstellt",
+                    "missionPaused": "Mission pausiert",
+                    "missionResumed": "Mission fortgesetzt",
+                    "missionCompleted": "Mission abgeschlossen",
+                    "missionFailed": "Mission fehlgeschlagen",
+                    "missionDeleted": "Mission gelöscht",
+                    "missionTick": "Missionsdurchlauf",
+                    "missionTickCapped": "Missionsdurchlauf am Limit angehalten",
+                    "missionNothingToFile": "Mission fand nichts zum Anlegen",
+                    "goalLoopStarted": "Ziel gestartet",
+                    "goalLoopPaused": "Ziel pausiert",
+                    "goalLoopResumed": "Ziel fortgesetzt",
+                    "goalLoopCancelled": "Ziel abgebrochen",
+                    "goalLoopCompleted": "Ziel erreicht",
+                    "goalIterationDispatched": "Ziel-Iteration gestartet",
+                    "goalIterationNudged": "Ziel-Iteration angestoßen",
+                    "goalLimitTripped": "Ziel am Limit gestoppt",
+                    "goalDodUpdated": "Abschlusskriterien aktualisiert",
+                    "goalArchived": "Ziel archiviert",
+                    "goalUnarchived": "Ziel aus Archiv geholt",
+                    "ideaGenerated": "Ideen generiert",
+                    "ideaDismissed": "Idee verworfen",
+                    "ideaQueued": "Idee eingereiht",
+                    "ideaAccepted": "Idee angenommen",
+                    "ideaFailed": "Bau der Idee fehlgeschlagen",
+                    "ideaRebuildStarted": "Neubau der Idee gestartet",
+                    "ideaDeleted": "Idee gelöscht",
+                    "agentPaused": "Agent pausiert",
+                    "agentResumed": "Agent fortgesetzt",
+                    "agentUnarchived": "Agent aus Archiv geholt",
+                    "agentHeartbeatStarted": "Heartbeat-Lauf gestartet",
+                    "agentHeartbeatCompleted": "Heartbeat-Lauf abgeschlossen",
+                    "agentHeartbeatFailed": "Heartbeat-Lauf fehlgeschlagen",
+                    "agentRunStarted": "Agentenlauf gestartet",
+                    "agentRunCompleted": "Agentenlauf abgeschlossen",
+                    "agentRunFailed": "Agentenlauf fehlgeschlagen",
+                    "agentRunCancelled": "Agentenlauf abgebrochen",
+                    "agentRunTriggered": "Agentenlauf angefordert",
+                    "agentTaskAssigned": "Aufgabe dem Agenten zugewiesen",
+                    "agentFileEdited": "Datei vom Agenten bearbeitet",
+                    "agentFileReverted": "Dateiänderung des Agenten zurückgesetzt",
+                    "agentFileEditFailed": "Dateiänderung des Agenten fehlgeschlagen",
+                    "agentBudgetExceeded": "Agentenbudget erreicht",
+                    "agentExported": "Agent exportiert",
+                    "agentImported": "Agent importiert",
+                    "agentBlockedOnCredential": "Agent wartet auf Anmeldedaten",
+                    "agentRunHeld": "Agentenlauf zurückgehalten",
+                    "agentRunsReleased": "Agentenläufe freigegeben",
+                    "agentCollaboratorEnabled": "Mitwirkender aktiviert",
+                    "agentCollaboratorDisabled": "Mitwirkender deaktiviert",
+                    "agentCollaboratorRemoved": "Mitwirkender entfernt",
+                    "agentComputerControlled": "Computer vom Agenten gesteuert",
+                    "environmentCreated": "Umgebung erstellt",
+                    "environmentUpdated": "Umgebung aktualisiert",
+                    "environmentPublished": "Umgebung veröffentlicht",
+                    "environmentDeleted": "Umgebung gelöscht",
+                    "skillInstalled": "Fähigkeit installiert",
+                    "skillAttachedToAgent": "Fähigkeit dem Agenten zugewiesen",
+                    "skillInvoked": "Fähigkeit verwendet",
+                    "skillFileEdited": "Fähigkeitsdatei bearbeitet",
+                    "skillEnabled": "Fähigkeit aktiviert",
+                    "skillDisabled": "Fähigkeit deaktiviert",
+                    "repoConnectionCreated": "Repository verbunden",
+                    "repoConnectionUpdated": "Repository-Verbindung aktualisiert",
+                    "repoConnectionDeleted": "Repository getrennt",
+                    "repoConnectionImported": "Repository-Verbindungen importiert",
+                    "repoAttachedToAgent": "Repository dem Agenten zugewiesen",
+                    "repoDetachedFromAgent": "Repository vom Agenten entfernt",
+                    "taskCreated": "Aufgabe erstellt",
+                    "taskUpdated": "Aufgabe aktualisiert",
+                    "taskDeleted": "Aufgabe gelöscht",
+                    "taskAssigned": "Aufgabe zugewiesen",
+                    "taskAssigneeAdded": "Aufgabenbearbeiter hinzugefügt",
+                    "taskAssigneeRemoved": "Aufgabenbearbeiter entfernt",
+                    "taskBlockerAdded": "Aufgabenblocker hinzugefügt",
+                    "taskTransitioned": "Aufgabe verschoben",
+                    "taskCommented": "Aufgabe kommentiert",
+                    "taskCompleted": "Aufgabe abgeschlossen",
+                    "taskMerged": "Aufgabe zusammengeführt",
+                    "taskMergeRefused": "Zusammenführung der Aufgabe abgelehnt",
+                    "externalEventIngested": "Externes Ereignis empfangen",
+                    "gitPushed": "Git-Push",
+                    "gitCommitted": "Git-Commit",
+                    "gitMerged": "Pull Request zusammengeführt",
+                    "mcpConnectionCreated": "MCP-Verbindung erstellt",
+                    "mcpConnectionUpdated": "MCP-Verbindung aktualisiert",
+                    "mcpConnectionDeleted": "MCP-Verbindung gelöscht",
+                    "mcpConnectionTested": "MCP-Verbindung getestet",
+                    "mcpBindingUpdated": "MCP-Werkzeuge aktualisiert",
+                    "inboxItemCreated": "Entscheidung angefordert",
+                    "inboxItemAnswered": "Entscheidung getroffen",
+                    "memoryFactCreated": "Memory-Fakt hinzugefügt",
+                    "memoryFactUpdated": "Memory-Fakt aktualisiert",
+                    "memoryFactForgotten": "Memory-Fakt vergessen",
+                    "memoryFactRestored": "Memory-Fakt wiederhergestellt",
+                    "memoryFactAccepted": "Memory-Fakt angenommen",
+                    "memoryFactDiscarded": "Memory-Fakt verworfen",
+                    "memoryFactsCleared": "Memory-Fakten gelöscht",
+                    "contextFileUpdated": "Kontextdatei aktualisiert",
+                    "contextFileRestored": "Kontextdatei wiederhergestellt",
+                    "contextFileModeChanged": "Modus der Kontextdatei geändert",
+                    "contextBudgetExceeded": "Kontextbudget erreicht",
+                    "modelAccountAdded": "Modellkonto hinzugefügt",
+                    "modelAccountUpdated": "Modellkonto aktualisiert",
+                    "modelAccountReordered": "Modellkonten neu sortiert",
+                    "modelAccountPaused": "Modellkonto pausiert",
+                    "modelAccountResumed": "Modellkonto fortgesetzt",
+                    "modelAccountReconnected": "Modellkonto neu verbunden",
+                    "modelAccountRemoved": "Modellkonto entfernt",
+                    "modelPolicyUpdated": "Modellrichtlinie aktualisiert",
+                    "sharedViewEnabled": "Geteilte Ansicht aktiviert",
+                    "sharedViewDisabled": "Geteilte Ansicht deaktiviert",
+                    "sharedViewRegenerated": "Link der geteilten Ansicht erneuert",
+                    "sharedViewSectionsChanged": "Abschnitte der geteilten Ansicht geändert",
+                    "sharedViewIndexingChanged": "Indexierung der geteilten Ansicht geändert",
+                    "workspaceBackupCreated": "Backup des Arbeitsbereichs erstellt",
+                    "workspaceBackupDownloaded": "Backup des Arbeitsbereichs heruntergeladen",
+                    "workspaceBackupDeleted": "Backup des Arbeitsbereichs gelöscht",
+                    "appSpec": "App-Spezifikation",
+                    "appBuild": "App-Build",
+                    "appDeploy": "App-Bereitstellung",
+                    "appJob": "App-Job",
+                    "appSmoke": "App-Smoke-Test",
+                    "appHealth": "App-Zustand",
+                    "appEnv": "App-Umgebung",
+                    "appDependency": "App-Abhängigkeit",
+                    "appUpstreamPr": "Upstream-Pull-Request",
+                    "integrationWrite": "Schreibzugriff der Integration",
+                    "integrationKeyCreated": "Integrationsschlüssel erstellt",
+                    "integrationKeyRotated": "Integrationsschlüssel rotiert",
+                    "integrationKeyRevoked": "Integrationsschlüssel widerrufen"
                 },
                 "statuses": {
                     "allStatuses": "Alle Status",
@@ -2940,7 +3170,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> wurde archiviert",
+                "agentDeleted": "<b>{actor}</b> wurde gelöscht",
                 "missionNothingToFile": "<b>{actor}</b> fand heute nichts Neues, das in den App oder Repository Works einer Mission anzulegen wäre",
+                "taskBlockerAdded": "<b>{actor}</b> hat einer Aufgabe einen Blocker hinzugefügt",
+                "taskBlockerRemoved": "<b>{actor}</b> hat einen Blocker von einer Aufgabe entfernt",
                 "appSpecNewerAccepted": "<b>{actor}</b> hat {hasVersion, select, yes {eine App-spec-Datei der Version {version}} other {eine neuere App-spec-Datei}} so akzeptiert, wie sie gelesen wird{hasWork, select, yes { für „{work}“} other {}}"
             }
         },
@@ -5048,7 +5282,7 @@
                     "generator": "Work generieren – einmalig oder nach Zeitplan",
                     "deploy": "Work bereitstellen",
                     "tasks": "Aufgaben für diese Arbeit",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Offene Pull Requests in den Repositories dieser Arbeit, mit der Prüfung durch den Agenten",
                     "builds": "Aus Ihrem Repository gebaute Container-Images"
                 },
                 "tasks": "Aufgaben",
@@ -5056,7 +5290,7 @@
                 "pages": "Seiten",
                 "articles": "Artikel",
                 "products": "Produkte",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Requests",
                 "builds": "Builds"
             },
             "members": {
@@ -5088,16 +5322,41 @@
                     "success": "Mitglied erfolgreich eingeladen.",
                     "modes": {
                         "direct": {
+                            "label": "Direkte Einladung",
                             "description": "Fügen Sie einen bestehenden Benutzer per E-Mail sofort als Mitglied hinzu. Sie erhalten sofort die zugewiesene Rolle."
                         },
                         "link": {
-                            "description": "Erzeugen Sie einen Einmal-Link zum Teilen. Der Empfänger löst ihn ein, um beizutreten — oder beansprucht die Eigentümerschaft, wenn Sie einen Eigentümer-Claim-Link erzeugen."
+                            "label": "Einladungslink",
+                            "description": "Erzeugen Sie einen Einmal-Link zum Teilen. Der Empfänger löst ihn ein, um beizutreten — oder beansprucht die Eigentümerschaft, wenn Sie einen Eigentümer-Claim-Link erzeugen.",
+                            "submit": "Link erstellen",
+                            "createdTitle": "Einladung erstellt",
+                            "createdDescription": "Einmal-Link, der nur einmal angezeigt wird. Teilen Sie ihn mit dem Empfänger.",
+                            "copy": "URL kopieren",
+                            "copied": "Kopiert!",
+                            "done": "Fertig"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Eigentümer (Übernahme)",
+                        "description": "Überträgt die Eigentümerschaft des Werks bei Annahme.",
+                        "usernameLabel": "Benutzername beim Anbieter (z. B. GitHub-Login)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "E-Mail-Adresse (optional)",
+                        "emailPlaceholder": "leer lassen für manuelle Übergabe"
                     },
                     "errors": {
                         "emailRequired": "E-Mail-Adresse ist erforderlich.",
+                        "providerUsernameRequired": "Für Einladungen zur Eigentümerübernahme ist der Benutzername beim Anbieter erforderlich.",
                         "failed": "Fehler beim Einladen des Mitglieds. Bitte versuchen Sie es erneut."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Ausstehende Einladungen",
+                    "description": "Einmal-Links, die auf Annahme warten.",
+                    "linkOnly": "(nur Link)",
+                    "expires": "Läuft ab am {date}",
+                    "revoke": "Widerrufen",
+                    "revoking": "Wird widerrufen…"
                 },
                 "confirmRemove": {
                     "title": "Mitglied entfernen",
@@ -5240,8 +5499,8 @@
                 },
                 "generating": {
                     "title": "Generierung läuft",
-                    "description": "Bearbeite Ihre Anfrage…",
-                    "processing": "Bearbeite…",
+                    "description": "Ihre Anfrage wird verarbeitet…",
+                    "processing": "Wird verarbeitet…",
                     "stop": "Stoppen",
                     "stopping": "Stoppe…",
                     "stopRequested": "Abbruch der Generierung angefordert",
@@ -5878,6 +6137,7 @@
                 "unconfiguredProviders": "{providers} nicht konfiguriert. Besuchen Sie Einstellungen → Plugins, um vor der Generierung einzurichten.",
                 "operationStartedSuccessfully": "Vorgang erfolgreich gestartet",
                 "failedToStartOperation": "Fehler beim Starten des Vorgangs",
+                "templateSwitched": "Vorlage geändert. Starten Sie die Generierung erneut, um mit der neuen Vorlage fortzufahren.",
                 "loadingFormSchema": "Lade Formular-Konfiguration…",
                 "failedToLoadFormSchema": "Fehler beim Laden der Formular-Konfiguration",
                 "selectOption": "Option auswählen",
@@ -6019,10 +6279,18 @@
                     "categoriesTagsProcessing": "Kategorien und Tags verarbeiten",
                     "sourcesValidation": "Quellen validieren",
                     "badgesProcessing": "Qualitäts-Badges verarbeiten",
+                    "imageCapture": "Bilder aufnehmen",
                     "markdownGeneration": "Markdown-Inhalt generieren",
+                    "prepareContext": "Kontext vorbereiten",
+                    "generateItems": "Elemente generieren",
+                    "collectResults": "Ergebnisse sammeln",
+                    "captureScreenshots": "Screenshots aufnehmen",
+                    "cleanup": "Aufräumen",
+                    "syncing": "Mit dem Quell-Repository synchronisieren",
                     "processing": "Verarbeiten…"
                 },
                 "progress": "Fortschritt",
+                "itemsGenerated": "{count, plural, one {# Element generiert} other {# Elemente generiert}}",
                 "closeNote": "Dies kann einige Minuten dauern. Sie können diese Seite schließen und später zurückkommen.",
                 "showLogs": "Schritt-Logs anzeigen",
                 "hideLogs": "Schritt-Logs ausblenden",
@@ -6862,6 +7130,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token erforderlich",
                     "description": "Um Ihr Werk bereitzustellen, müssen Sie Ihr {provider}-API-Token in den Plugin-Einstellungen konfigurieren.",
+                    "unknownProvider": "Bereitstellungsanbieter",
                     "configureButton": "In Plugin-Einstellungen konfigurieren",
                     "getTokenButton": "API-Token abrufen",
                     "howTo": {
@@ -6882,6 +7151,7 @@
                         "title": "Werk bereitstellen",
                         "description": "Stellen Sie Ihr Werk-Repository bereit.",
                         "deployButton": "Zu {provider} bereitstellen",
+                        "unknownProvider": "Anbieter",
                         "deployingButton": "Wird bereitgestellt…",
                         "deployingStateButton": "Wird bereitgestellt ({state})…",
                         "successMessage": "Ihre Website wurde erfolgreich bereitgestellt!",
@@ -10404,7 +10674,8 @@
                 "inheritedDescription": "Diese Arbeit wird Ihrer aktuellen Standardvorlage folgen, bis Sie eine bestimmte festlegen.",
                 "pinnedTitle": "Fixierte Vorlage",
                 "pinnedDescription": "Diese Arbeit wird diese Vorlage weiterhin verwenden, auch wenn Ihre Standardvorlage später geändert wird."
-            }
+            },
+            "noBlueprintsForKind": "Für diese Art von Werk gibt es noch keine Blueprints."
         },
         "workPlugins": {
             "title": "Werk-Plugins",
@@ -11407,7 +11678,7 @@
             "public": "Öffentlich"
         },
         "footer": {
-            "build": "Bauen",
+            "build": "Build",
             "web": "Web",
             "api": "API"
         },
@@ -11442,6 +11713,43 @@
                 "link": "Link"
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+        },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {# Datei wird hochgeladen} other {# Dateien werden hochgeladen}}",
+                "failed": "{count, plural, one {# Upload fehlgeschlagen} other {# Uploads fehlgeschlagen}}",
+                "attached": "{count, plural, one {# Datei angehängt} other {# Dateien angehängt}}"
+            },
+            "uploadingPercent": "Wird hochgeladen: {progress} Prozent",
+            "uploadFailed": "Upload fehlgeschlagen",
+            "attachButton": "Anhang hinzufügen",
+            "attachTitle": "Bilder, Dateien oder Ordner hinzufügen",
+            "attachTitleWithRepo": "Bilder, Dateien, Ordner oder ein GitHub-Repository hinzufügen",
+            "attachMenuLabel": "Anhangsoptionen",
+            "attachMenu": {
+                "image": {
+                    "label": "Fotos hinzufügen",
+                    "hint": "Oder einen Screenshot einfügen"
+                },
+                "file": {
+                    "label": "Dateien hochladen",
+                    "hint": "PDF, Dokumente, Daten, Code"
+                },
+                "folder": {
+                    "label": "Ordner hochladen",
+                    "hint": "Alles, was darin liegt"
+                },
+                "github": {
+                    "label": "GitHub-Repository importieren",
+                    "hint": "URL eines öffentlichen Repositorys"
+                }
+            },
+            "githubForm": {
+                "label": "URL des GitHub-Repositorys",
+                "invalidUrl": "Geben Sie eine URL wie https://github.com/owner/repo ein",
+                "cancel": "Abbrechen",
+                "add": "Hinzufügen"
+            }
         },
         "recordEdit": {
             "titleLabel": "Title",
@@ -11596,7 +11904,14 @@
             "title": "E-Mail-Adressen",
             "subtitle": "Vom Mandanten verwaltete eingehende und ausgehende Adressen für Agenten.",
             "addAddress": "Adresse hinzufügen",
-            "empty": "Noch keine E-Mail-Adressen. Klicken Sie auf Adresse hinzufügen, um einen Postmark / Resend / Mailgun / Sendgrid / Mailchimp-Postfach zu registrieren.",
+            "empty": "Noch keine E-Mail-Adressen. Klicken Sie auf <strong>Adresse hinzufügen</strong>, um ein Postmark / Resend / Mailgun / Sendgrid / Mailchimp-Postfach zu registrieren.",
+            "disabledMarker": "(deaktiviert)",
+            "notConfirmed": "Nicht bestätigt: Agenten können noch nicht davon senden",
+            "directions": {
+                "inbound": "Eingehend",
+                "outbound": "Ausgehend",
+                "both": "Beides"
+            },
             "columns": {
                 "address": "Adresse",
                 "direction": "Richtung",
@@ -11607,7 +11922,20 @@
                 "edit": "Bearbeiten",
                 "disable": "Deaktivieren",
                 "remove": "Entfernen",
-                "verify": "Verifizierung erneut senden"
+                "verify": "Verifizierung erneut senden",
+                "enable": "Aktivieren",
+                "sendConfirmation": "Bestätigung senden"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} ist bereits bestätigt",
+                "confirmationSent": "Bestätigungs-E-Mail an {address} gesendet",
+                "removed": "{address} entfernt"
+            },
+            "removeDialog": {
+                "title": "{address} entfernen?",
+                "description": "Zugewiesene Agenten senden und empfangen nicht mehr darüber. Der Nachrichtenverlauf wird mit entfernt. Um den Verlauf zu behalten, deaktivieren Sie die Adresse stattdessen.",
+                "cancel": "Abbrechen",
+                "confirm": "Entfernen"
             }
         },
         "channels": {
@@ -11743,6 +12071,89 @@
             "apiKey": "Registrieren Sie sich, um API-Schlüssel zu erstellen.",
             "schedule": "Registrieren Sie sich, um das nach Zeitplan auszuführen.",
             "save": "Mein Konto speichern"
+        },
+        "strip": {
+            "message": "Sie verwenden ein temporäres Konto. Registrieren Sie sich, um Ihre Werke zu behalten.",
+            "deletedInDays": "Wird in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht",
+            "deletedInHours": "Wird in {hours} Std. gelöscht",
+            "deletedSoon": "Wird in weniger als einer Stunde gelöscht",
+            "action": "Mein Konto speichern"
+        },
+        "save": {
+            "metaTitle": "Ihr Konto speichern",
+            "title": "Ihr Konto speichern",
+            "intro": "Fügen Sie eine E-Mail-Adresse und ein Passwort hinzu, um dieses Konto zu behalten. Nichts wird verschoben: Ihre Werke, ihre Repositories und Ihre Einstellungen bleiben genau dort, wo sie sind.",
+            "deadlineDays": "Andernfalls werden dieses Konto und seine Werke in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht.",
+            "deadlineHours": "Andernfalls werden dieses Konto und seine Werke in {hours} Std. gelöscht.",
+            "deadlineSoon": "Andernfalls werden dieses Konto und seine Werke in weniger als einer Stunde gelöscht.",
+            "deadlineUnknown": "Andernfalls werden dieses Konto und seine Werke nach einigen Tagen gelöscht.",
+            "worksHeading": "Bleiben bei Ihrem Konto",
+            "worksMore": "und {count} weitere",
+            "submit": "Mein Konto speichern",
+            "submitting": "Wird gespeichert…",
+            "otherAccount": "Wenn Sie sich bei einem anderen Konto anmelden, werden diese Werke nicht dorthin verschoben.",
+            "usernameLabel": "Benutzername (optional)",
+            "usernamePlaceholder": "max-mustermann",
+            "usernameHint": "Lassen Sie das Feld leer, um einen Namen auf Basis Ihrer E-Mail-Adresse zu erhalten. Sie können ihn später ändern.",
+            "usernameSavedAs": "Wird als {username} gespeichert",
+            "startAgain": "Neu beginnen",
+            "signIn": "Anmelden",
+            "orSaveWith": "Oder speichern mit",
+            "providerNeedsTerms": "Akzeptieren Sie zuerst oben die Nutzungsbedingungen und die Datenschutzerklärung",
+            "errors": {
+                "emailTaken": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Verwenden Sie eine andere E-Mail-Adresse, um diese Werke in diesem Konto zu behalten.",
+                "notTemporary": "Dieses Konto ist bereits gespeichert oder kann hier nicht gespeichert werden.",
+                "tooManyAttempts": "Zu viele Versuche. Warten Sie eine Weile und versuchen Sie es dann erneut.",
+                "rejected": "Das Konto konnte mit diesen Angaben nicht gespeichert werden. Prüfen Sie sie und versuchen Sie es erneut.",
+                "generic": "Das Konto konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+                "usernameTooShort": "Verwenden Sie mindestens {length} Buchstaben, Ziffern oder Bindestriche, oder lassen Sie den Benutzernamen leer",
+                "usernameTaken": "Dieser Benutzername ist vergeben. Wählen Sie einen anderen, oder lassen Sie das Feld leer.",
+                "usernameTakenWithSuggestion": "Dieser Benutzername ist vergeben. Versuchen Sie {suggestion}, oder lassen Sie das Feld leer.",
+                "sessionEnded": "Ihre temporäre Sitzung ist beendet. Wenn Sie dieses Konto gerade gespeichert haben, ist es gespeichert: Bestätigen Sie Ihre E-Mail-Adresse, falls Sie dazu aufgefordert werden, und melden Sie sich dann an. Andernfalls beginnen Sie neu.",
+                "providerFailed": "Das Speichern mit diesem Konto konnte nicht gestartet werden. Versuchen Sie es erneut.",
+                "oauth": {
+                    "identity_taken": "Dieses {provider}-Konto gehört bereits zu einem anderen Konto, daher wurde nichts geändert. Speichern Sie dieses Konto mit einem anderen {provider}-Konto oder mit einer E-Mail-Adresse und einem Passwort.",
+                    "email_taken": "Für die E-Mail-Adresse dieses {provider}-Kontos gibt es bereits ein Konto, daher wurde nichts geändert. Speichern Sie dieses Konto auf andere Weise.",
+                    "other_identity": "Dieses Konto ist bereits mit einem anderen {provider}-Konto verbunden, daher wurde nichts geändert. Speichern Sie es mit diesem {provider}-Konto oder mit einer E-Mail-Adresse und einem Passwort.",
+                    "not_temporary": "Dieses Konto ist bereits gespeichert oder kann hier nicht gespeichert werden.",
+                    "too_many_attempts": "Zu viele Versuche. Warten Sie eine Weile und versuchen Sie es dann erneut.",
+                    "rejected": "{provider} hat die Anmeldung nicht bestätigt. Versuchen Sie es erneut.",
+                    "failed": "Das Konto konnte nicht mit {provider} gespeichert werden. Versuchen Sie es erneut."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Ihr Konto ist gespeichert",
+            "body": "Bestätigen Sie Ihre E-Mail-Adresse, falls Sie dazu aufgefordert werden, und melden Sie sich dann mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Ihre Werke warten auf Sie.",
+            "bodyWithProvider": "Melden Sie sich mit {provider} an. Ihre Werke warten auf Sie."
+        },
+        "saved": {
+            "title": "Konto gespeichert",
+            "description": "Ihre Werke bleiben bei Ihnen. Melden Sie sich ab jetzt mit Ihrer E-Mail-Adresse und Ihrem Passwort an.",
+            "descriptionWithProvider": "Ihre Werke bleiben bei Ihnen. Melden Sie sich ab jetzt mit {provider} an."
+        },
+        "reminder": {
+            "ready": "Ihr Werk ist fertig",
+            "kept": "Dieses Werk liegt in einem temporären Konto",
+            "description": "Speichern Sie Ihr Konto, um das Werk zu behalten. Temporäre Konten werden nach einigen Tagen gelöscht.",
+            "action": "Mein Konto speichern"
+        },
+        "login": {
+            "title": "Sie sind bei einem temporären Konto angemeldet",
+            "body": "Wenn Sie sich bei einem anderen Konto anmelden, bleiben die Werke dieses Kontos zurück und werden mit ihm gelöscht. Speichern Sie zuerst dieses Konto, um sie zu behalten.",
+            "action": "Zuerst dieses Konto speichern"
+        },
+        "signOut": {
+            "title": "Von einem temporären Konto abmelden?",
+            "body": "Nach dem Abmelden kommen Sie nicht mehr zu einem temporären Konto zurück, und seine Werke werden mit ihm gelöscht. Speichern Sie zuerst das Konto, um sie zu behalten.",
+            "save": "Mein Konto speichern",
+            "confirm": "Trotzdem abmelden",
+            "cancel": "Abbrechen"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Dieses Work gehört zu einer Organisation, der Sie nicht angehören, und kann daher nicht in Ihr Konto übertragen werden. Bitten Sie stattdessen die Person, die Sie eingeladen hat, Sie dem Work als Verwalter hinzuzufügen."
         }
     }
 }

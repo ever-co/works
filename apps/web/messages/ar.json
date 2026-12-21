@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "تجاهل",
                 "dismissAria": "تجاهل هذه الفكرة",
+                "createAgent": "إنشاء وكيل جديد مرتبط بـ Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -893,6 +894,17 @@
                 "label": "ابدأ مهمة جديدة",
                 "submitTitle": "إنشاء مهمة",
                 "minLength": "يجب أن تكون الوصف على الأقل 10 أحرف.",
+                "uploading": "انتظر حتى يكتمل رفع المرفقات قبل بدء المحادثة.",
+                "uploadFailed": "أزل المرفقات التي فشل رفعها قبل بدء المحادثة.",
+                "startInChat": "ابدأ في المحادثة",
+                "examples": {
+                    "aiCodingAssistants": "مثال: «اختر أفضل مساعدي البرمجة بالذكاء الاصطناعي وحدّث القائمة كل أسبوع»",
+                    "climateTech": "مثال: «حافظ على دليل لشركات التقنيات المناخية التي تتيح العمل عن بُعد»",
+                    "mcpServers": "مثال: «تابع خوادم MCP الجديدة التي تصدر كل أسبوع وميّز أبرزها»",
+                    "observability": "مثال: «انشر كل شهر مقارنة محدّثة لأدوات المراقبة مفتوحة المصدر موجّهة إلى المستثمرين»",
+                    "eslintRules": "مثال: «حافظ على قائمة awesome لقواعد ESLint الخاصة بـ TypeScript متوافقة مع أحدث الإصدارات»",
+                    "tailwindLibraries": "مثال: «أنشئ دليلًا متخصصًا لمكتبات مكونات Tailwind وحدّث بياناتها الوصفية»"
+                },
                 "created": "تم إنشاء المهمة",
                 "error": "لم يتمكن من إنشاء المهمة. يرجى المحاولة مرة أخرى."
             },
@@ -1202,7 +1214,13 @@
             "prompt": {
                 "label": "صف الوكيل الذي تريده",
                 "minLength": "صف وكيلك ببضع كلمات أخرى.",
-                "submitTitle": "بناء هذا الوكيل"
+                "submitTitle": "بناء هذا الوكيل",
+                "examples": {
+                    "researchAssistant": "مثال: «مساعد بحث يجمع الأوراق البحثية عن أمان الذكاء الاصطناعي ويلخّصها كل أسبوع»",
+                    "contentEditor": "مثال: «محرر محتوى يعيد كتابة أوصاف دليلنا بأسلوب موحّد»",
+                    "releaseNotes": "مثال: «كاتب ملاحظات الإصدار يتابع مستودعًا ويقترح مسودات»",
+                    "prTriage": "مثال: «وكيل لفرز طلبات الدمج يصنّف طلبات الدمج الجديدة من المجتمع ويقترح مراجعين»"
+                }
             },
             "chips": {
                 "viewAll": "عرض الكل",
@@ -1231,6 +1249,11 @@
                     "reportsToNone": "بدون مدير",
                     "save": "حفظ",
                     "saving": "جارٍ الحفظ…"
+                },
+                "idleBehavior": {
+                    "propose": "اقتراح عمل",
+                    "noop": "عدم القيام بأي شيء",
+                    "observe": "المراقبة فقط"
                 }
             },
             "guardrails": {
@@ -2298,6 +2321,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "نظرة عامة",
+                "tasks": "المهام",
+                "agents": "الوكلاء"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2494,22 +2522,26 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "submitTitle": "إضافة فكرة",
-                "minLength": "Description must be at least 10 characters."
+                "minLength": "Description must be at least 10 characters.",
+                "uploading": "انتظر حتى يكتمل رفع المرفقات قبل بدء المحادثة.",
+                "uploadFailed": "أزل المرفقات التي فشل رفعها قبل بدء المحادثة.",
+                "startInChat": "ابدأ في المحادثة"
             },
             "toggles": {
                 "showAccepted": "Show accepted",
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "تتطلب إجراءً",
+                "all": "الكل",
+                "pending": "قيد الانتظار",
+                "queued": "في قائمة الانتظار",
+                "building": "قيد البناء",
+                "failed": "فشلت",
+                "accepted": "مقبولة",
+                "dismissed": "مرفوضة",
+                "done": "منجزة",
+                "doneTooltip": "أفكار أصبحت Works. انقر على بطاقة لفتح الـ Work الخاص بها."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2523,7 +2555,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "لم تعد هذه الفكرة متاحة."
+                "ideaGone": "لم تعد هذه الفكرة متاحة.",
+                "ideaDismissError": "تعذّر تجاهل الفكرة."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2872,7 +2905,204 @@
                     "logout": "تسجيل الخروج",
                     "delegatedAccess": "وصول مفوَّض",
                     "identityProviderConfigChanged": "تم تكوين موفّر الهوية",
-                    "appChange": "App change"
+                    "appChange": "تغيير التطبيق",
+                    "agentCreated": "تم إنشاء الوكيل",
+                    "agentArchived": "تمت أرشفة الوكيل",
+                    "agentDeleted": "تم حذف الوكيل",
+                    "taskBlockerRemoved": "تمت إزالة عائق المهمة",
+                    "taskRecurrenceFired": "تم إنشاء التكرار التالي",
+                    "itemAdded": "تمت إضافة العنصر",
+                    "itemUpdated": "تم تحديث العنصر",
+                    "itemRemoved": "تمت إزالة العنصر",
+                    "pluginInstalled": "تم تثبيت الإضافة",
+                    "pluginInstallFailed": "فشل تثبيت الإضافة",
+                    "pluginUninstalled": "تم إلغاء تثبيت الإضافة",
+                    "templateAdded": "تمت إضافة القالب",
+                    "templateUpdated": "تم تحديث القالب",
+                    "templateArchived": "تمت أرشفة القالب",
+                    "templateForked": "تم تفريع القالب",
+                    "templateDefaultSet": "تم تعيين القالب الافتراضي",
+                    "scheduleUpdated": "تم تحديث الجدولة",
+                    "scheduleDeleted": "تم حذف الجدولة",
+                    "schedulePaused": "تم إيقاف الجدولة مؤقتًا",
+                    "scheduleResumed": "تم استئناف الجدولة",
+                    "export": "التصدير",
+                    "settingsUpdated": "تم تحديث الإعدادات",
+                    "websiteSettingsUpdated": "تم تحديث إعدادات الموقع",
+                    "promptsUpdated": "تم تحديث الموجهات",
+                    "worksConfigSync": "تمت مزامنة إعدادات الأعمال",
+                    "providerConnected": "تم ربط الموفّر",
+                    "relayTokenIssued": "تم إصدار رمز الترحيل",
+                    "chatConversation": "محادثة الدردشة",
+                    "communityPrMerged": "تم دمج طلب سحب من المجتمع",
+                    "websiteUserRegistered": "تم تسجيل مستخدم في الموقع",
+                    "websiteItemSubmitted": "تم إرسال عنصر عبر الموقع",
+                    "websiteReportFiled": "تم تقديم بلاغ عبر الموقع",
+                    "websiteReportResolved": "تم حل بلاغ الموقع",
+                    "dataSyncSuccess": "نجحت مزامنة البيانات",
+                    "dataSyncSkipped": "تم تخطي مزامنة البيانات",
+                    "dataSyncFailed": "فشلت مزامنة البيانات",
+                    "kbUploadCreated": "تم رفع الملف",
+                    "kbUploadDeduped": "تم تخطي رفع مكرر",
+                    "kbUploadExtracted": "تم استخراج نص الملف",
+                    "kbUploadExtractionFailed": "فشل استخراج نص الملف",
+                    "kbUploadExtractionSkipped": "تم تخطي استخراج نص الملف",
+                    "kbUploadTombstoned": "تم تمييز الملف كمفقود",
+                    "kbUploadRevived": "تمت استعادة الملف",
+                    "kbUploadTranscribed": "تم تفريغ الملف نصيًا",
+                    "kbUploadTranscriptionFailed": "فشل التفريغ النصي للملف",
+                    "kbDocumentCreated": "تم إنشاء المستند",
+                    "kbDocumentUpdated": "تم تحديث المستند",
+                    "kbDocumentDeleted": "تم حذف المستند",
+                    "kbDocumentLocked": "تم قفل المستند",
+                    "kbDocumentUnlocked": "تم إلغاء قفل المستند",
+                    "kbDocumentRestored": "تمت استعادة المستند",
+                    "kbDocumentLockViolation": "تم منع تعديل مستند مقفل",
+                    "kbDocumentArchived": "تمت أرشفة المستند",
+                    "kbDocumentUnarchived": "تم إلغاء أرشفة المستند",
+                    "kbDocumentFiled": "تم تصنيف المستند",
+                    "kbDocumentExported": "تم تصدير المستند",
+                    "kbReconcileCompleted": "تمت مطابقة قاعدة المعرفة",
+                    "kbContextTruncated": "تم اقتطاع سياق المعرفة",
+                    "kbWikilinkRewritten": "تم تحديث روابط المستندات",
+                    "kbReembedStarted": "بدأ تحديث فهرس البحث",
+                    "kbReembedCompleted": "تم تحديث فهرس البحث",
+                    "kbReembedFailed": "فشل تحديث فهرس البحث",
+                    "memoryFolderCreated": "تم إنشاء مجلد Memory",
+                    "memoryFolderDeleted": "تم حذف مجلد Memory",
+                    "memoryFolderSynced": "تمت مزامنة مجلد Memory",
+                    "memoryFolderRenamed": "تمت إعادة تسمية مجلد Memory",
+                    "missionCreated": "تم إنشاء Mission",
+                    "missionPaused": "تم إيقاف Mission مؤقتًا",
+                    "missionResumed": "تم استئناف Mission",
+                    "missionCompleted": "تم إكمال Mission",
+                    "missionFailed": "فشل تنفيذ Mission",
+                    "missionDeleted": "تم حذف Mission",
+                    "missionTick": "نبضة Mission",
+                    "missionTickCapped": "توقفت نبضة Mission عند الحد",
+                    "missionNothingToFile": "لا شيء جديد لتسجيله في Mission",
+                    "goalLoopStarted": "تم بدء الهدف",
+                    "goalLoopPaused": "تم إيقاف الهدف مؤقتًا",
+                    "goalLoopResumed": "تم استئناف الهدف",
+                    "goalLoopCancelled": "تم إلغاء الهدف",
+                    "goalLoopCompleted": "تم تحقيق الهدف",
+                    "goalIterationDispatched": "تم بدء تكرار للهدف",
+                    "goalIterationNudged": "تم تنبيه تكرار الهدف",
+                    "goalLimitTripped": "توقف الهدف عند الحد",
+                    "goalDodUpdated": "تم تحديث معايير الإنجاز",
+                    "goalArchived": "تمت أرشفة الهدف",
+                    "goalUnarchived": "تم إلغاء أرشفة الهدف",
+                    "ideaGenerated": "تم توليد أفكار",
+                    "ideaDismissed": "تم تجاهل الفكرة",
+                    "ideaQueued": "تمت إضافة الفكرة إلى قائمة الانتظار",
+                    "ideaAccepted": "تم قبول الفكرة",
+                    "ideaFailed": "فشل بناء الفكرة",
+                    "ideaRebuildStarted": "بدأت إعادة بناء الفكرة",
+                    "ideaDeleted": "تم حذف الفكرة",
+                    "agentPaused": "تم إيقاف الوكيل مؤقتًا",
+                    "agentResumed": "تم استئناف الوكيل",
+                    "agentUnarchived": "تم إلغاء أرشفة الوكيل",
+                    "agentHeartbeatStarted": "بدأ تشغيل النبض",
+                    "agentHeartbeatCompleted": "اكتمل تشغيل النبض",
+                    "agentHeartbeatFailed": "فشل تشغيل النبض",
+                    "agentRunStarted": "بدأ تشغيل الوكيل",
+                    "agentRunCompleted": "اكتمل تشغيل الوكيل",
+                    "agentRunFailed": "فشل تشغيل الوكيل",
+                    "agentRunCancelled": "تم إلغاء تشغيل الوكيل",
+                    "agentRunTriggered": "تم طلب تشغيل الوكيل",
+                    "agentTaskAssigned": "تم إسناد مهمة إلى الوكيل",
+                    "agentFileEdited": "عدّل الوكيل ملفًا",
+                    "agentFileReverted": "تم التراجع عن تعديل الوكيل للملف",
+                    "agentFileEditFailed": "فشل تعديل الوكيل للملف",
+                    "agentBudgetExceeded": "بلغ الوكيل حد الميزانية",
+                    "agentExported": "تم تصدير الوكيل",
+                    "agentImported": "تم استيراد الوكيل",
+                    "agentBlockedOnCredential": "الوكيل بانتظار بيانات الاعتماد",
+                    "agentRunHeld": "تم تعليق تشغيل الوكيل",
+                    "agentRunsReleased": "تم إطلاق تشغيلات الوكيل",
+                    "agentCollaboratorEnabled": "تم تفعيل المتعاون",
+                    "agentCollaboratorDisabled": "تم تعطيل المتعاون",
+                    "agentCollaboratorRemoved": "تمت إزالة المتعاون",
+                    "agentComputerControlled": "استخدم الوكيل الحاسوب",
+                    "environmentCreated": "تم إنشاء البيئة",
+                    "environmentUpdated": "تم تحديث البيئة",
+                    "environmentPublished": "تم نشر البيئة",
+                    "environmentDeleted": "تم حذف البيئة",
+                    "skillInstalled": "تم تثبيت المهارة",
+                    "skillAttachedToAgent": "تم منح الوكيل مهارة",
+                    "skillInvoked": "تم استخدام المهارة",
+                    "skillFileEdited": "تم تعديل ملف المهارة",
+                    "skillEnabled": "تم تفعيل المهارة",
+                    "skillDisabled": "تم تعطيل المهارة",
+                    "repoConnectionCreated": "تم ربط المستودع",
+                    "repoConnectionUpdated": "تم تحديث اتصال المستودع",
+                    "repoConnectionDeleted": "تم فصل المستودع",
+                    "repoConnectionImported": "تم استيراد اتصالات المستودعات",
+                    "repoAttachedToAgent": "تم منح الوكيل مستودعًا",
+                    "repoDetachedFromAgent": "تمت إزالة مستودع من الوكيل",
+                    "taskCreated": "تم إنشاء المهمة",
+                    "taskUpdated": "تم تحديث المهمة",
+                    "taskDeleted": "تم حذف المهمة",
+                    "taskAssigned": "تم إسناد المهمة",
+                    "taskAssigneeAdded": "تمت إضافة مكلَّف بالمهمة",
+                    "taskAssigneeRemoved": "تمت إزالة مكلَّف بالمهمة",
+                    "taskBlockerAdded": "تمت إضافة عائق للمهمة",
+                    "taskTransitioned": "تم نقل المهمة",
+                    "taskCommented": "تم التعليق على المهمة",
+                    "taskCompleted": "اكتملت المهمة",
+                    "taskMerged": "تم دمج المهمة",
+                    "taskMergeRefused": "تم رفض دمج المهمة",
+                    "externalEventIngested": "تم استلام حدث خارجي",
+                    "gitPushed": "دفع Git",
+                    "gitCommitted": "إيداع Git",
+                    "gitMerged": "تم دمج طلب السحب",
+                    "mcpConnectionCreated": "تم إنشاء اتصال MCP",
+                    "mcpConnectionUpdated": "تم تحديث اتصال MCP",
+                    "mcpConnectionDeleted": "تم حذف اتصال MCP",
+                    "mcpConnectionTested": "تم اختبار اتصال MCP",
+                    "mcpBindingUpdated": "تم تحديث أدوات MCP",
+                    "inboxItemCreated": "تم طلب قرار",
+                    "inboxItemAnswered": "تم اتخاذ القرار",
+                    "memoryFactCreated": "تمت إضافة معلومة إلى Memory",
+                    "memoryFactUpdated": "تم تحديث معلومة في Memory",
+                    "memoryFactForgotten": "تم نسيان معلومة من Memory",
+                    "memoryFactRestored": "تمت استعادة معلومة إلى Memory",
+                    "memoryFactAccepted": "تم قبول معلومة في Memory",
+                    "memoryFactDiscarded": "تم تجاهل معلومة من Memory",
+                    "memoryFactsCleared": "تم مسح معلومات Memory",
+                    "contextFileUpdated": "تم تحديث ملف السياق",
+                    "contextFileRestored": "تمت استعادة ملف السياق",
+                    "contextFileModeChanged": "تم تغيير وضع ملف السياق",
+                    "contextBudgetExceeded": "تم بلوغ حد ميزانية السياق",
+                    "modelAccountAdded": "تمت إضافة حساب نموذج",
+                    "modelAccountUpdated": "تم تحديث حساب النموذج",
+                    "modelAccountReordered": "تمت إعادة ترتيب حسابات النماذج",
+                    "modelAccountPaused": "تم إيقاف حساب النموذج مؤقتًا",
+                    "modelAccountResumed": "تم استئناف حساب النموذج",
+                    "modelAccountReconnected": "تمت إعادة ربط حساب النموذج",
+                    "modelAccountRemoved": "تمت إزالة حساب النموذج",
+                    "modelPolicyUpdated": "تم تحديث سياسة النماذج",
+                    "sharedViewEnabled": "تم تفعيل العرض المشترك",
+                    "sharedViewDisabled": "تم تعطيل العرض المشترك",
+                    "sharedViewRegenerated": "تم إنشاء رابط جديد للعرض المشترك",
+                    "sharedViewSectionsChanged": "تم تغيير أقسام العرض المشترك",
+                    "sharedViewIndexingChanged": "تم تغيير فهرسة العرض المشترك",
+                    "workspaceBackupCreated": "تم إنشاء نسخة احتياطية لمساحة العمل",
+                    "workspaceBackupDownloaded": "تم تنزيل نسخة احتياطية لمساحة العمل",
+                    "workspaceBackupDeleted": "تم حذف نسخة احتياطية لمساحة العمل",
+                    "appSpec": "مواصفات التطبيق",
+                    "appBuild": "بناء التطبيق",
+                    "appDeploy": "نشر التطبيق",
+                    "appJob": "وظيفة التطبيق",
+                    "appSmoke": "اختبار الدخان للتطبيق",
+                    "appHealth": "سلامة التطبيق",
+                    "appEnv": "بيئة التطبيق",
+                    "appDependency": "تبعية التطبيق",
+                    "appUpstreamPr": "طلب سحب إلى المصدر الأصلي",
+                    "integrationWrite": "كتابة التكامل",
+                    "integrationKeyCreated": "تم إنشاء مفتاح التكامل",
+                    "integrationKeyRotated": "تم تدوير مفتاح التكامل",
+                    "integrationKeyRevoked": "تم إبطال مفتاح التكامل"
                 },
                 "statuses": {
                     "allStatuses": "جميع الحالات",
@@ -2940,7 +3170,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "تمت أرشفة <b>{actor}</b>",
+                "agentDeleted": "تم حذف <b>{actor}</b>",
                 "missionNothingToFile": "<b>{actor}</b> لم يجد اليوم شيئًا جديدًا لتسجيله على أعمال التطبيقات أو المستودعات الخاصة بمهمة",
+                "taskBlockerAdded": "<b>{actor}</b> · تمت إضافة عائق إلى مهمة",
+                "taskBlockerRemoved": "<b>{actor}</b> · تمت إزالة عائق من مهمة",
                 "appSpecNewerAccepted": "<b>{actor}</b> قبِل {hasVersion, select, yes {ملف App spec بالإصدار {version}} other {ملف App spec أحدث}} كما تُقرأ{hasWork, select, yes { لـ “{work}”} other {}}"
             }
         },
@@ -4934,7 +5168,7 @@
             },
             "role": {
                 "owner": "المالك",
-                "manager": "العمل",
+                "manager": "المدير",
                 "editor": "المحرر",
                 "viewer": "المشاهد"
             },
@@ -5048,7 +5282,7 @@
                     "generator": "توليد الـWork مرة واحدة أو وفق جدول",
                     "deploy": "نشر الـWork",
                     "tasks": "مهام هذا العمل",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "طلبات السحب المفتوحة في مستودعات هذا العمل، مع مراجعة الوكيل",
                     "builds": "صور حاويات مبنية من مستودعك"
                 },
                 "tasks": "المهام",
@@ -5056,7 +5290,7 @@
                 "pages": "الصفحات",
                 "articles": "المقالات",
                 "products": "المنتجات",
-                "pullRequests": "Pull requests",
+                "pullRequests": "طلبات السحب",
                 "builds": "عمليات البناء"
             },
             "members": {
@@ -5088,16 +5322,41 @@
                     "success": "تم دعوة العضو بنجاح.",
                     "modes": {
                         "direct": {
+                            "label": "دعوة مباشرة",
                             "description": "أضف مستخدمًا موجودًا كعضو فورًا عبر بريده الإلكتروني. يحصل على الدور المعين فورًا."
                         },
                         "link": {
-                            "description": "أنشئ رابطًا للاستخدام مرة واحدة للمشاركة. يستخدم المستلم الرابط للانضمام — أو يدعي الملكية، إذا أنشأت رابطًا لاسترداد الملكية."
+                            "label": "رابط المطالبة",
+                            "description": "أنشئ رابطًا للاستخدام مرة واحدة للمشاركة. يستخدم المستلم الرابط للانضمام — أو يدعي الملكية، إذا أنشأت رابطًا لاسترداد الملكية.",
+                            "submit": "إنشاء الرابط",
+                            "createdTitle": "تم إنشاء الدعوة",
+                            "createdDescription": "رابط للاستخدام مرة واحدة ويظهر مرة واحدة فقط. شاركه مع المستلم.",
+                            "copy": "نسخ الرابط",
+                            "copied": "تم النسخ!",
+                            "done": "تم"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "مالك (مطالبة)",
+                        "description": "نقل ملكية العمل عند القبول.",
+                        "usernameLabel": "اسم المستخدم لدى المزود (مثل اسم الدخول في GitHub)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "عنوان البريد الإلكتروني (اختياري)",
+                        "emailPlaceholder": "اتركه فارغًا لتسليمه يدويًا"
                     },
                     "errors": {
                         "emailRequired": "عنوان البريد الإلكتروني مطلوب.",
+                        "providerUsernameRequired": "اسم المستخدم لدى المزود مطلوب لدعوات المطالبة بالملكية.",
                         "failed": "فشل في دعوة العضو. يرجى المحاولة مرة أخرى."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "الدعوات المعلقة",
+                    "description": "روابط للاستخدام مرة واحدة بانتظار القبول.",
+                    "linkOnly": "(رابط فقط)",
+                    "expires": "تنتهي في {date}",
+                    "revoke": "إبطال",
+                    "revoking": "جارٍ الإبطال…"
                 },
                 "confirmRemove": {
                     "title": "إزالة عضو",
@@ -5878,6 +6137,7 @@
                 "unconfiguredProviders": "{providers} غير مُهيأ. قم بزيارة الإعدادات → الإضافات لإعدادها قبل التوليد.",
                 "operationStartedSuccessfully": "تم بدء العملية بنجاح",
                 "failedToStartOperation": "فشل في بدء العملية",
+                "templateSwitched": "تم تغيير القالب. ابدأ التوليد مرة أخرى للمتابعة بالقالب الجديد.",
                 "loadingFormSchema": "جارٍ تحميل تكوين النموذج...",
                 "failedToLoadFormSchema": "فشل في تحميل تكوين النموذج",
                 "selectOption": "اختر خيارًا",
@@ -6019,10 +6279,18 @@
                     "categoriesTagsProcessing": "معالجة الفئات والوسوم",
                     "sourcesValidation": "التحقق من المصادر",
                     "badgesProcessing": "معالجة شارات الجودة",
+                    "imageCapture": "التقاط الصور",
                     "markdownGeneration": "توليد محتوى ماركداون",
+                    "prepareContext": "تحضير السياق",
+                    "generateItems": "توليد العناصر",
+                    "collectResults": "جمع النتائج",
+                    "captureScreenshots": "التقاط لقطات الشاشة",
+                    "cleanup": "التنظيف",
+                    "syncing": "المزامنة مع المستودع المصدر",
                     "processing": "معالجة..."
                 },
                 "progress": "التقدم",
+                "itemsGenerated": "{count, plural, one {تم إنشاء عنصر واحد} two {تم إنشاء عنصرين} few {تم إنشاء # عناصر} many {تم إنشاء # عنصرًا} other {تم إنشاء # عنصر}}",
                 "closeNote": "قد يستغرق هذا بضع دقائق. يمكنك إغلاق هذه الصفحة والعودة لاحقًا.",
                 "showLogs": "إظهار سجلات الخطوات",
                 "hideLogs": "إخفاء سجلات الخطوات",
@@ -6862,6 +7130,7 @@
                 "noTokenAlert": {
                     "title": "مطلوب رمز {provider}",
                     "description": "لنشر عملك، تحتاج إلى تكوين رمز واجهة برمجة التطبيقات {provider} في إعدادات الإضافة.",
+                    "unknownProvider": "مزود النشر",
                     "configureButton": "تكوين في إعدادات الإضافة",
                     "getTokenButton": "احصل على رمز API",
                     "howTo": {
@@ -6882,6 +7151,7 @@
                         "title": "نشر العمل",
                         "description": "انشر مستودع عملك.",
                         "deployButton": "نشر إلى {provider}",
+                        "unknownProvider": "المزود",
                         "deployingButton": "جاري النشر...",
                         "deployingStateButton": "جاري النشر ({state})...",
                         "successMessage": "تم نشر موقعك بنجاح!",
@@ -10404,7 +10674,8 @@
                 "inheritedDescription": "سيتبع هذا العمل القالب الافتراضي الحالي الخاص بك حتى تقوم بتثبيت قالب معين。",
                 "pinnedTitle": "قالب مثبت",
                 "pinnedDescription": "سيستمر هذا العمل في استخدام هذا القالب حتى إذا تغير الافتراضي لاحقًا。"
-            }
+            },
+            "noBlueprintsForKind": "لا توجد مخططات لهذا النوع من الأعمال بعد."
         },
         "workPlugins": {
             "title": "ملحقات العمل",
@@ -11131,7 +11402,7 @@
             "backToHome": "العودة إلى الصفحة الرئيسية",
             "feature": {
                 "title": "بناء أعمال باستخدام الذكاء الاصطناعي",
-                "subtitle": "أنشئ أعمال جميلة وقابلة للبحث في دقائق باستخدام اللغة الطبيعية. لا يلزم البرمجة.",
+                "subtitle": "أنشئ أعمالًا جميلة وقابلة للبحث في دقائق باستخدام اللغة الطبيعية. لا يلزم البرمجة.",
                 "badge": "مدعوم بالذكاء الاصطناعي",
                 "benefits": {
                     "ai": {
@@ -11443,6 +11714,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {جارٍ رفع ملف واحد} two {جارٍ رفع ملفين} few {جارٍ رفع # ملفات} many {جارٍ رفع # ملفًا} other {جارٍ رفع # ملف}}",
+                "failed": "{count, plural, one {فشل رفع ملف واحد} two {فشل رفع ملفين} few {فشل رفع # ملفات} many {فشل رفع # ملفًا} other {فشل رفع # ملف}}",
+                "attached": "{count, plural, one {تم إرفاق ملف واحد} two {تم إرفاق ملفين} few {تم إرفاق # ملفات} many {تم إرفاق # ملفًا} other {تم إرفاق # ملف}}"
+            },
+            "uploadingPercent": "جارٍ الرفع: {progress} بالمئة",
+            "uploadFailed": "فشل الرفع",
+            "attachButton": "إضافة مرفق",
+            "attachTitle": "إضافة صور أو ملفات أو مجلدات",
+            "attachTitleWithRepo": "إضافة صور أو ملفات أو مجلدات أو مستودع GitHub",
+            "attachMenuLabel": "خيارات المرفقات",
+            "attachMenu": {
+                "image": {
+                    "label": "إضافة صور",
+                    "hint": "أو الصق لقطة شاشة"
+                },
+                "file": {
+                    "label": "رفع ملفات",
+                    "hint": "PDF ومستندات وبيانات وشيفرة"
+                },
+                "folder": {
+                    "label": "رفع مجلد",
+                    "hint": "كل ما بداخله"
+                },
+                "github": {
+                    "label": "استيراد مستودع GitHub",
+                    "hint": "عنوان URL لمستودع عام"
+                }
+            },
+            "githubForm": {
+                "label": "عنوان URL لمستودع GitHub",
+                "invalidUrl": "أدخل عنوان URL مثل https://github.com/owner/repo",
+                "cancel": "إلغاء",
+                "add": "إضافة"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11653,7 +11961,14 @@
             "title": "عناوين البريد الإلكتروني",
             "subtitle": "عناوين واردة + صادرة تديرها مساحة العمل للوكلاء.",
             "addAddress": "إضافة عنوان",
-            "empty": "لا توجد عناوين بريد إلكتروني بعد. انقر على إضافة عنوان لتسجيل صندوق بريد Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "empty": "لا توجد عناوين بريد إلكتروني بعد. انقر على <strong>إضافة عنوان</strong> لتسجيل صندوق بريد Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(معطّل)",
+            "notConfirmed": "غير مؤكد: لا يمكن للوكلاء الإرسال منه بعد",
+            "directions": {
+                "inbound": "وارد",
+                "outbound": "صادر",
+                "both": "كلاهما"
+            },
             "columns": {
                 "address": "العنوان",
                 "direction": "الاتجاه",
@@ -11664,7 +11979,20 @@
                 "edit": "تعديل",
                 "disable": "تعطيل",
                 "remove": "إزالة",
-                "verify": "إعادة إرسال التحقق"
+                "verify": "إعادة إرسال التحقق",
+                "enable": "تفعيل",
+                "sendConfirmation": "إرسال التأكيد"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} مؤكد بالفعل",
+                "confirmationSent": "تم إرسال رسالة التأكيد إلى {address}",
+                "removed": "تمت إزالة {address}"
+            },
+            "removeDialog": {
+                "title": "إزالة {address}؟",
+                "description": "يتوقف الوكلاء المعيّنون له عن الإرسال والاستقبال من خلاله. ويُحذف سجل رسائله معه. للاحتفاظ بالسجل، عطّل العنوان بدلاً من ذلك.",
+                "cancel": "إلغاء",
+                "confirm": "إزالة"
             }
         },
         "channels": {
@@ -11800,6 +12128,89 @@
             "apiKey": "سجّل لإنشاء مفاتيح API.",
             "schedule": "سجّل لتشغيل هذا وفق جدول زمني.",
             "save": "حفظ حسابي"
+        },
+        "strip": {
+            "message": "أنت تستخدم حسابًا مؤقتًا. سجّل للاحتفاظ بأعمالك.",
+            "deletedInDays": "يُحذف بعد {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} و{hours} س",
+            "deletedInHours": "يُحذف بعد {hours} س",
+            "deletedSoon": "يُحذف خلال أقل من ساعة",
+            "action": "حفظ حسابي"
+        },
+        "save": {
+            "metaTitle": "احفظ حسابك",
+            "title": "احفظ حسابك",
+            "intro": "أضف بريدًا إلكترونيًا وكلمة مرور للاحتفاظ بهذا الحساب. لن يُنقل أي شيء: تبقى أعمالك ومستودعاتها وإعداداتك في مكانها تمامًا.",
+            "deadlineDays": "بدون ذلك، يُحذف هذا الحساب وأعماله بعد {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} و{hours} س.",
+            "deadlineHours": "بدون ذلك، يُحذف هذا الحساب وأعماله بعد {hours} س.",
+            "deadlineSoon": "بدون ذلك، يُحذف هذا الحساب وأعماله خلال أقل من ساعة.",
+            "deadlineUnknown": "بدون ذلك، يُحذف هذا الحساب وأعماله بعد بضعة أيام.",
+            "worksHeading": "تبقى مع حسابك",
+            "worksMore": "و{count} أخرى",
+            "submit": "حفظ حسابي",
+            "submitting": "جارٍ الحفظ…",
+            "otherAccount": "تسجيل الدخول إلى حساب آخر لا ينقل هذه الأعمال إليه.",
+            "usernameLabel": "اسم المستخدم (اختياري)",
+            "usernamePlaceholder": "ahmed-ali",
+            "usernameHint": "اتركه فارغًا لتحصل على اسم مبني على بريدك الإلكتروني. يمكنك تغييره لاحقًا.",
+            "usernameSavedAs": "سيُحفظ باسم {username}",
+            "startAgain": "البدء من جديد",
+            "signIn": "تسجيل الدخول",
+            "orSaveWith": "أو احفظه باستخدام",
+            "providerNeedsTerms": "اقبل أولًا شروط الخدمة وسياسة الخصوصية أعلاه",
+            "errors": {
+                "emailTaken": "يوجد حساب بهذا البريد الإلكتروني بالفعل. استخدم بريدًا إلكترونيًا آخر للاحتفاظ بهذه الأعمال في هذا الحساب.",
+                "notTemporary": "هذا الحساب محفوظ بالفعل، أو لا يمكن حفظه هنا.",
+                "tooManyAttempts": "محاولات كثيرة جداً. انتظر قليلًا، ثم حاول مرة أخرى.",
+                "rejected": "تعذّر حفظ الحساب بهذه البيانات. تحقق منها وحاول مرة أخرى.",
+                "generic": "تعذّر حفظ الحساب. حاول مرة أخرى.",
+                "usernameTooShort": "استخدم {length} أحرف أو أرقام أو شرطات على الأقل، أو اترك اسم المستخدم فارغًا",
+                "usernameTaken": "اسم المستخدم هذا مأخوذ. اختر اسمًا آخر، أو اتركه فارغًا.",
+                "usernameTakenWithSuggestion": "اسم المستخدم هذا مأخوذ. جرّب {suggestion}، أو اتركه فارغًا.",
+                "sessionEnded": "انتهت جلستك المؤقتة. إذا كنت قد حفظت هذا الحساب للتو، فهو محفوظ: أكّد بريدك الإلكتروني إذا طُلب منك ذلك، ثم سجّل الدخول. وإلا فابدأ من جديد.",
+                "providerFailed": "تعذّر بدء الحفظ بهذا الحساب. حاول مرة أخرى.",
+                "oauth": {
+                    "identity_taken": "حساب {provider} هذا مرتبط بالفعل بحساب آخر، لذلك لم يتغير شيء. احفظ هذا الحساب بحساب {provider} آخر أو ببريد إلكتروني وكلمة مرور.",
+                    "email_taken": "يوجد بالفعل حساب بالبريد الإلكتروني لحساب {provider} هذا، لذلك لم يتغير شيء. احفظ هذا الحساب بطريقة أخرى.",
+                    "other_identity": "هذا الحساب متصل بالفعل بحساب {provider} مختلف، لذلك لم يتغير شيء. احفظه بحساب {provider} ذاك، أو ببريد إلكتروني وكلمة مرور.",
+                    "not_temporary": "هذا الحساب محفوظ بالفعل، أو لا يمكن حفظه هنا.",
+                    "too_many_attempts": "محاولات كثيرة جداً. انتظر قليلًا، ثم حاول مرة أخرى.",
+                    "rejected": "لم يؤكد {provider} تسجيل الدخول. حاول مرة أخرى.",
+                    "failed": "تعذّر حفظ الحساب باستخدام {provider}. حاول مرة أخرى."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "تم حفظ حسابك",
+            "body": "أكّد بريدك الإلكتروني إذا طُلب منك ذلك، ثم سجّل الدخول ببريدك الإلكتروني وكلمة المرور. أعمالك في انتظارك.",
+            "bodyWithProvider": "سجّل الدخول باستخدام {provider}. أعمالك في انتظارك."
+        },
+        "saved": {
+            "title": "تم حفظ الحساب",
+            "description": "تبقى أعمالك معك. من الآن فصاعدًا، سجّل الدخول ببريدك الإلكتروني وكلمة المرور.",
+            "descriptionWithProvider": "تبقى أعمالك معك. من الآن فصاعدًا، سجّل الدخول باستخدام {provider}."
+        },
+        "reminder": {
+            "ready": "عملك جاهز",
+            "kept": "هذا العمل موجود في حساب مؤقت",
+            "description": "احفظ حسابك للاحتفاظ بهذا العمل. تُحذف الحسابات المؤقتة بعد بضعة أيام.",
+            "action": "حفظ حسابي"
+        },
+        "login": {
+            "title": "أنت مسجّل الدخول بحساب مؤقت",
+            "body": "عند تسجيل الدخول إلى حساب آخر، تبقى أعمال هذا الحساب خلفك وتُحذف معه. احفظ هذا الحساب أولًا للاحتفاظ بها.",
+            "action": "احفظ هذا الحساب أولًا"
+        },
+        "signOut": {
+            "title": "هل تريد تسجيل الخروج من حساب مؤقت؟",
+            "body": "لا يمكنك العودة إلى حساب مؤقت بعد تسجيل الخروج، وتُحذف أعماله معه. احفظ الحساب أولًا للاحتفاظ بها.",
+            "save": "حفظ حسابي",
+            "confirm": "تسجيل الخروج على أي حال",
+            "cancel": "إلغاء"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "هذا العمل يتبع منظمة لست عضوًا فيها، لذا لا يمكن نقله إلى حسابك. اطلب من الشخص الذي دعاك أن يضيفك إلى العمل كمدير بدلًا من ذلك."
         }
     }
 }

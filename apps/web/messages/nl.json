@@ -340,7 +340,7 @@
                 },
                 "feature3": {
                     "title": "Git-ondersteund",
-                    "description": "Elke werk is een GitHub-repository die jij bezit en beheert."
+                    "description": "Elk werk is een GitHub-repository die jij bezit en beheert."
                 }
             },
             "work": {
@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Nieuwe agent maken die beperkt is tot een Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -929,6 +930,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Wacht tot de bijlagen zijn geüpload voordat je de chat start.",
+                "uploadFailed": "Verwijder mislukte bijlagen voordat je de chat start.",
+                "startInChat": "Starten in de chat",
+                "examples": {
+                    "aiCodingAssistants": "bijv. \"De beste AI-codeerassistenten selecteren en de lijst elke week bijwerken\"",
+                    "climateTech": "bijv. \"Een overzicht bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken\"",
+                    "mcpServers": "bijv. \"Elke week nieuwe MCP-servers volgen en de opvallendste markeren\"",
+                    "observability": "bijv. \"Elke maand een nieuwe vergelijking van open-source observability-tools voor investeerders publiceren\"",
+                    "eslintRules": "bijv. \"Een awesome-lijst met TypeScript-ESLint-regels gelijk houden met de nieuwste releases\"",
+                    "tailwindLibraries": "bijv. \"Een nichegids van Tailwind-componentbibliotheken opzetten en de metadata bijwerken\""
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             }
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "Geen manager",
                     "save": "Opslaan",
                     "saving": "Opslaan…"
+                },
+                "idleBehavior": {
+                    "propose": "Werk voorstellen",
+                    "noop": "Niets doen",
+                    "observe": "Alleen observeren"
                 }
             },
             "guardrails": {
@@ -1248,7 +1265,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "bijv. \"Onderzoeksassistent die artikelen over AI-veiligheid verzamelt en elke week samenvat\"",
+                    "contentEditor": "bijv. \"Contentredacteur die de beschrijvingen in onze gids in een consistente toon herschrijft\"",
+                    "releaseNotes": "bijv. \"Schrijver van release notes die een repository volgt en concepten voorstelt\"",
+                    "prTriage": "bijv. \"PR-triage-agent die nieuwe community-PR's labelt en reviewers voorstelt\""
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2267,6 +2290,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Overzicht",
+                "tasks": "Taken",
+                "agents": "Agenten"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2463,6 +2491,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Wacht tot de bijlagen zijn geüpload voordat je de chat start.",
+                "uploadFailed": "Verwijder mislukte bijlagen voordat je de chat start.",
+                "startInChat": "Starten in de chat",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2470,15 +2501,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "Te behandelen",
+                "all": "Alle",
+                "pending": "In afwachting",
+                "queued": "In wachtrij",
+                "building": "Bouwen",
+                "failed": "Mislukt",
+                "accepted": "Geaccepteerd",
+                "dismissed": "Afgewezen",
+                "done": "Klaar",
+                "doneTooltip": "Ideeën die Works zijn geworden. Klik op een kaart om de bijbehorende Work te openen."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2492,7 +2524,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Dit idee is niet meer beschikbaar."
+                "ideaGone": "Dit idee is niet meer beschikbaar.",
+                "ideaDismissError": "Het idee kon niet worden afgewezen."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2704,7 +2737,7 @@
                 "shortcuts": {
                     "title": "Toetsenbord-snelkoppelingen",
                     "search": "Werken doorzoeken",
-                    "newWork": "Nieuwe werk maken",
+                    "newWork": "Nieuw werk maken",
                     "help": "Help openen",
                     "hint": "Gebruik Cmd op Mac of Ctrl op Windows/Linux"
                 },
@@ -2794,7 +2827,204 @@
                     "logout": "Afmelden",
                     "delegatedAccess": "Gedelegeerde toegang",
                     "identityProviderConfigChanged": "Identiteitsprovider geconfigureerd",
-                    "appChange": "App change"
+                    "appChange": "App-wijziging",
+                    "agentCreated": "Agent gemaakt",
+                    "agentArchived": "Agent gearchiveerd",
+                    "agentDeleted": "Agent verwijderd",
+                    "taskBlockerRemoved": "Taakblokkade verwijderd",
+                    "taskRecurrenceFired": "Volgende herhaling gemaakt",
+                    "itemAdded": "Item toegevoegd",
+                    "itemUpdated": "Item bijgewerkt",
+                    "itemRemoved": "Item verwijderd",
+                    "pluginInstalled": "Plugin geïnstalleerd",
+                    "pluginInstallFailed": "Plugininstallatie mislukt",
+                    "pluginUninstalled": "Plugin gedeïnstalleerd",
+                    "templateAdded": "Sjabloon toegevoegd",
+                    "templateUpdated": "Sjabloon bijgewerkt",
+                    "templateArchived": "Sjabloon gearchiveerd",
+                    "templateForked": "Fork van sjabloon gemaakt",
+                    "templateDefaultSet": "Standaardsjabloon ingesteld",
+                    "scheduleUpdated": "Schema bijgewerkt",
+                    "scheduleDeleted": "Schema verwijderd",
+                    "schedulePaused": "Schema gepauzeerd",
+                    "scheduleResumed": "Schema hervat",
+                    "export": "Exporteren",
+                    "settingsUpdated": "Instellingen bijgewerkt",
+                    "websiteSettingsUpdated": "Website-instellingen bijgewerkt",
+                    "promptsUpdated": "Prompts bijgewerkt",
+                    "worksConfigSync": "Werkconfiguratie gesynchroniseerd",
+                    "providerConnected": "Provider gekoppeld",
+                    "relayTokenIssued": "Relaytoken uitgegeven",
+                    "chatConversation": "Chatgesprek",
+                    "communityPrMerged": "Pull request van community samengevoegd",
+                    "websiteUserRegistered": "Websitegebruiker geregistreerd",
+                    "websiteItemSubmitted": "Item ingediend via website",
+                    "websiteReportFiled": "Melding ingediend via website",
+                    "websiteReportResolved": "Melding via website opgelost",
+                    "dataSyncSuccess": "Gegevenssynchronisatie geslaagd",
+                    "dataSyncSkipped": "Gegevenssynchronisatie overgeslagen",
+                    "dataSyncFailed": "Gegevenssynchronisatie mislukt",
+                    "kbUploadCreated": "Bestand geüpload",
+                    "kbUploadDeduped": "Dubbele upload overgeslagen",
+                    "kbUploadExtracted": "Tekst uit upload gehaald",
+                    "kbUploadExtractionFailed": "Tekstextractie uit upload mislukt",
+                    "kbUploadExtractionSkipped": "Tekstextractie uit upload overgeslagen",
+                    "kbUploadTombstoned": "Upload als ontbrekend gemarkeerd",
+                    "kbUploadRevived": "Upload hersteld",
+                    "kbUploadTranscribed": "Upload getranscribeerd",
+                    "kbUploadTranscriptionFailed": "Transcriptie van upload mislukt",
+                    "kbDocumentCreated": "Document gemaakt",
+                    "kbDocumentUpdated": "Document bijgewerkt",
+                    "kbDocumentDeleted": "Document verwijderd",
+                    "kbDocumentLocked": "Document vergrendeld",
+                    "kbDocumentUnlocked": "Document ontgrendeld",
+                    "kbDocumentRestored": "Document hersteld",
+                    "kbDocumentLockViolation": "Bewerking van vergrendeld document geblokkeerd",
+                    "kbDocumentArchived": "Document gearchiveerd",
+                    "kbDocumentUnarchived": "Document uit archief gehaald",
+                    "kbDocumentFiled": "Document ingedeeld",
+                    "kbDocumentExported": "Document geëxporteerd",
+                    "kbReconcileCompleted": "Kennisbank afgestemd",
+                    "kbContextTruncated": "Kenniscontext ingekort",
+                    "kbWikilinkRewritten": "Documentlinks bijgewerkt",
+                    "kbReembedStarted": "Vernieuwen van zoekindex gestart",
+                    "kbReembedCompleted": "Zoekindex vernieuwd",
+                    "kbReembedFailed": "Vernieuwen van zoekindex mislukt",
+                    "memoryFolderCreated": "Memory-map gemaakt",
+                    "memoryFolderDeleted": "Memory-map verwijderd",
+                    "memoryFolderSynced": "Memory-map gesynchroniseerd",
+                    "memoryFolderRenamed": "Memory-map hernoemd",
+                    "missionCreated": "Missie gemaakt",
+                    "missionPaused": "Missie gepauzeerd",
+                    "missionResumed": "Missie hervat",
+                    "missionCompleted": "Missie voltooid",
+                    "missionFailed": "Missie mislukt",
+                    "missionDeleted": "Missie verwijderd",
+                    "missionTick": "Missiecyclus",
+                    "missionTickCapped": "Missiecyclus tegengehouden door limiet",
+                    "missionNothingToFile": "Missie vond niets om aan te maken",
+                    "goalLoopStarted": "Doel gestart",
+                    "goalLoopPaused": "Doel gepauzeerd",
+                    "goalLoopResumed": "Doel hervat",
+                    "goalLoopCancelled": "Doel geannuleerd",
+                    "goalLoopCompleted": "Doel bereikt",
+                    "goalIterationDispatched": "Doeliteratie gestart",
+                    "goalIterationNudged": "Doeliteratie aangespoord",
+                    "goalLimitTripped": "Doel gestopt bij limiet",
+                    "goalDodUpdated": "Definitie van klaar bijgewerkt",
+                    "goalArchived": "Doel gearchiveerd",
+                    "goalUnarchived": "Doel uit archief gehaald",
+                    "ideaGenerated": "Ideeën gegenereerd",
+                    "ideaDismissed": "Idee afgewezen",
+                    "ideaQueued": "Idee in wachtrij gezet",
+                    "ideaAccepted": "Idee geaccepteerd",
+                    "ideaFailed": "Bouwen van idee mislukt",
+                    "ideaRebuildStarted": "Herbouw van idee gestart",
+                    "ideaDeleted": "Idee verwijderd",
+                    "agentPaused": "Agent gepauzeerd",
+                    "agentResumed": "Agent hervat",
+                    "agentUnarchived": "Agent uit archief gehaald",
+                    "agentHeartbeatStarted": "Heartbeat-uitvoering gestart",
+                    "agentHeartbeatCompleted": "Heartbeat-uitvoering voltooid",
+                    "agentHeartbeatFailed": "Heartbeat-uitvoering mislukt",
+                    "agentRunStarted": "Agentuitvoering gestart",
+                    "agentRunCompleted": "Agentuitvoering voltooid",
+                    "agentRunFailed": "Agentuitvoering mislukt",
+                    "agentRunCancelled": "Agentuitvoering geannuleerd",
+                    "agentRunTriggered": "Agentuitvoering aangevraagd",
+                    "agentTaskAssigned": "Taak toegewezen aan agent",
+                    "agentFileEdited": "Agent bewerkte een bestand",
+                    "agentFileReverted": "Bewerking van agentbestand teruggedraaid",
+                    "agentFileEditFailed": "Bewerking van agentbestand mislukt",
+                    "agentBudgetExceeded": "Agentbudget bereikt",
+                    "agentExported": "Agent geëxporteerd",
+                    "agentImported": "Agent geïmporteerd",
+                    "agentBlockedOnCredential": "Agent wacht op referentie",
+                    "agentRunHeld": "Agentuitvoering aangehouden",
+                    "agentRunsReleased": "Agentuitvoeringen vrijgegeven",
+                    "agentCollaboratorEnabled": "Medewerker ingeschakeld",
+                    "agentCollaboratorDisabled": "Medewerker uitgeschakeld",
+                    "agentCollaboratorRemoved": "Medewerker verwijderd",
+                    "agentComputerControlled": "Agent gebruikte de computer",
+                    "environmentCreated": "Omgeving gemaakt",
+                    "environmentUpdated": "Omgeving bijgewerkt",
+                    "environmentPublished": "Omgeving gepubliceerd",
+                    "environmentDeleted": "Omgeving verwijderd",
+                    "skillInstalled": "Vaardigheid geïnstalleerd",
+                    "skillAttachedToAgent": "Vaardigheid aan agent gegeven",
+                    "skillInvoked": "Vaardigheid gebruikt",
+                    "skillFileEdited": "Vaardigheidsbestand bewerkt",
+                    "skillEnabled": "Vaardigheid ingeschakeld",
+                    "skillDisabled": "Vaardigheid uitgeschakeld",
+                    "repoConnectionCreated": "Repository gekoppeld",
+                    "repoConnectionUpdated": "Repositorykoppeling bijgewerkt",
+                    "repoConnectionDeleted": "Repository ontkoppeld",
+                    "repoConnectionImported": "Repositorykoppelingen geïmporteerd",
+                    "repoAttachedToAgent": "Repository aan agent gegeven",
+                    "repoDetachedFromAgent": "Repository van agent verwijderd",
+                    "taskCreated": "Taak gemaakt",
+                    "taskUpdated": "Taak bijgewerkt",
+                    "taskDeleted": "Taak verwijderd",
+                    "taskAssigned": "Taak toegewezen",
+                    "taskAssigneeAdded": "Taakverantwoordelijke toegevoegd",
+                    "taskAssigneeRemoved": "Taakverantwoordelijke verwijderd",
+                    "taskBlockerAdded": "Taakblokkade toegevoegd",
+                    "taskTransitioned": "Taak verplaatst",
+                    "taskCommented": "Reactie op taak",
+                    "taskCompleted": "Taak voltooid",
+                    "taskMerged": "Taak samengevoegd",
+                    "taskMergeRefused": "Samenvoegen van taak geweigerd",
+                    "externalEventIngested": "Externe gebeurtenis ontvangen",
+                    "gitPushed": "Git-push",
+                    "gitCommitted": "Git-commit",
+                    "gitMerged": "Pull request samengevoegd",
+                    "mcpConnectionCreated": "MCP-verbinding gemaakt",
+                    "mcpConnectionUpdated": "MCP-verbinding bijgewerkt",
+                    "mcpConnectionDeleted": "MCP-verbinding verwijderd",
+                    "mcpConnectionTested": "MCP-verbinding getest",
+                    "mcpBindingUpdated": "MCP-tools bijgewerkt",
+                    "inboxItemCreated": "Beslissing gevraagd",
+                    "inboxItemAnswered": "Beslissing beantwoord",
+                    "memoryFactCreated": "Memory-feit toegevoegd",
+                    "memoryFactUpdated": "Memory-feit bijgewerkt",
+                    "memoryFactForgotten": "Memory-feit vergeten",
+                    "memoryFactRestored": "Memory-feit hersteld",
+                    "memoryFactAccepted": "Memory-feit geaccepteerd",
+                    "memoryFactDiscarded": "Memory-feit verworpen",
+                    "memoryFactsCleared": "Memory-feiten gewist",
+                    "contextFileUpdated": "Contextbestand bijgewerkt",
+                    "contextFileRestored": "Contextbestand hersteld",
+                    "contextFileModeChanged": "Modus van contextbestand gewijzigd",
+                    "contextBudgetExceeded": "Contextbudget bereikt",
+                    "modelAccountAdded": "Modelaccount toegevoegd",
+                    "modelAccountUpdated": "Modelaccount bijgewerkt",
+                    "modelAccountReordered": "Volgorde van modelaccounts gewijzigd",
+                    "modelAccountPaused": "Modelaccount gepauzeerd",
+                    "modelAccountResumed": "Modelaccount hervat",
+                    "modelAccountReconnected": "Modelaccount opnieuw gekoppeld",
+                    "modelAccountRemoved": "Modelaccount verwijderd",
+                    "modelPolicyUpdated": "Modelbeleid bijgewerkt",
+                    "sharedViewEnabled": "Gedeelde weergave ingeschakeld",
+                    "sharedViewDisabled": "Gedeelde weergave uitgeschakeld",
+                    "sharedViewRegenerated": "Link van gedeelde weergave vernieuwd",
+                    "sharedViewSectionsChanged": "Secties van gedeelde weergave gewijzigd",
+                    "sharedViewIndexingChanged": "Indexering van gedeelde weergave gewijzigd",
+                    "workspaceBackupCreated": "Werkruimteback-up gemaakt",
+                    "workspaceBackupDownloaded": "Werkruimteback-up gedownload",
+                    "workspaceBackupDeleted": "Werkruimteback-up verwijderd",
+                    "appSpec": "App-spec",
+                    "appBuild": "App-build",
+                    "appDeploy": "App-implementatie",
+                    "appJob": "App-taak",
+                    "appSmoke": "App-smoketest",
+                    "appHealth": "App-gezondheid",
+                    "appEnv": "App-omgeving",
+                    "appDependency": "App-afhankelijkheid",
+                    "appUpstreamPr": "Pull request naar upstream",
+                    "integrationWrite": "Schrijfactie via integratie",
+                    "integrationKeyCreated": "Integratiesleutel gemaakt",
+                    "integrationKeyRotated": "Integratiesleutel geroteerd",
+                    "integrationKeyRevoked": "Integratiesleutel ingetrokken"
                 },
                 "statuses": {
                     "allStatuses": "Alle statussen",
@@ -2866,7 +3096,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> is gearchiveerd",
+                "agentDeleted": "<b>{actor}</b> is verwijderd",
                 "missionNothingToFile": "<b>{actor}</b> vond vandaag niets nieuws om aan te maken op de App Works of Repository Works van een Missie",
+                "taskBlockerAdded": "<b>{actor}</b> heeft een blokkade aan een taak toegevoegd",
+                "taskBlockerRemoved": "<b>{actor}</b> heeft een blokkade van een taak verwijderd",
                 "appSpecNewerAccepted": "<b>{actor}</b> heeft {hasVersion, select, yes {een App spec-bestand van versie {version}} other {een nieuwer App spec-bestand}} geaccepteerd zoals het wordt gelezen{hasWork, select, yes { voor “{work}”} other {}}"
             }
         },
@@ -3204,7 +3438,7 @@
                     "title": "Standaardpipeline",
                     "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van werk-items.",
                     "autoLabel": "Automatisch",
-                    "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elke werk",
+                    "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk werk",
                     "enforceLabel": "Deze standaard afdwingen",
                     "enforceDescription": "Selecteer altijd deze pipeline vooraf, zelfs als een werk zijn eigen pipeline heeft geconfigureerd. Je kunt pipelines nog steeds handmatig wisselen in het formulier.",
                     "saveFailed": "Kon standaardpipeline niet opslaan"
@@ -4974,7 +5208,7 @@
                     "generator": "Work genereren — eenmalig of volgens planning",
                     "deploy": "Work uitrollen",
                     "tasks": "Taken voor deze Work",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Openstaande pull requests in de repositories van deze Work, met de review van de agent",
                     "builds": "Container-images gebouwd vanuit je repository"
                 },
                 "tasks": "Taken",
@@ -5014,16 +5248,41 @@
                     "success": "Lid succesvol uitgenodigd.",
                     "modes": {
                         "direct": {
+                            "label": "Directe uitnodiging",
                             "description": "Voeg een bestaande gebruiker direct als lid toe via hun e‑mail. Ze krijgen meteen de toegewezen rol."
                         },
                         "link": {
-                            "description": "Genereer een eenmalige link om te delen. De ontvanger kan deze inwisselen om lid te worden — of eigendom te claimen, als je een eigenaarsclaim-link maakt."
+                            "label": "Uitnodigingslink",
+                            "description": "Genereer een eenmalige link om te delen. De ontvanger kan deze inwisselen om lid te worden — of eigendom te claimen, als je een eigenaarsclaim-link maakt.",
+                            "submit": "Link maken",
+                            "createdTitle": "Uitnodiging gemaakt",
+                            "createdDescription": "Link voor eenmalig gebruik, wordt maar één keer getoond. Deel hem met de ontvanger.",
+                            "copy": "URL kopiëren",
+                            "copied": "Gekopieerd!",
+                            "done": "Klaar"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Eigenaar (overdracht)",
+                        "description": "Draagt het eigendom van het werk over bij acceptatie.",
+                        "usernameLabel": "Gebruikersnaam bij de aanbieder (bijv. GitHub-login)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "E-mailadres (optioneel)",
+                        "emailPlaceholder": "leeg laten om zelf te bezorgen"
                     },
                     "errors": {
                         "emailRequired": "E-mailadres is verplicht.",
+                        "providerUsernameRequired": "Voor uitnodigingen tot eigendomsoverdracht is de gebruikersnaam bij de aanbieder verplicht.",
                         "failed": "Kon lid niet uitnodigen. Probeer het opnieuw."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Openstaande uitnodigingen",
+                    "description": "Links voor eenmalig gebruik die wachten op acceptatie.",
+                    "linkOnly": "(alleen link)",
+                    "expires": "Verloopt op {date}",
+                    "revoke": "Intrekken",
+                    "revoking": "Bezig met intrekken…"
                 },
                 "confirmRemove": {
                     "title": "Lid verwijderen",
@@ -5804,6 +6063,7 @@
                 "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plugins om in te stellen voordat u genereert.",
                 "operationStartedSuccessfully": "Operatie succesvol gestart",
                 "failedToStartOperation": "Kon operatie niet starten",
+                "templateSwitched": "Template gewijzigd. Start de generatie opnieuw om verder te gaan met de nieuwe template.",
                 "loadingFormSchema": "Laden formulierconfiguratie...",
                 "failedToLoadFormSchema": "Kon formulierconfiguratie niet laden",
                 "selectOption": "Selecteer een optie",
@@ -5945,10 +6205,18 @@
                     "categoriesTagsProcessing": "Categorieën en tags verwerken",
                     "sourcesValidation": "Bronnen valideren",
                     "badgesProcessing": "Kwaliteitsbadges verwerken",
+                    "imageCapture": "Afbeeldingen vastleggen",
                     "markdownGeneration": "Markdown-content genereren",
+                    "prepareContext": "Context voorbereiden",
+                    "generateItems": "Items genereren",
+                    "collectResults": "Resultaten verzamelen",
+                    "captureScreenshots": "Screenshots maken",
+                    "cleanup": "Opruimen",
+                    "syncing": "Synchroniseren met de bronrepository",
                     "processing": "Verwerken..."
                 },
                 "progress": "Voortgang",
+                "itemsGenerated": "{count, plural, one {# item gegenereerd} other {# items gegenereerd}}",
                 "closeNote": "Dit kan enkele minuten duren. Je kunt deze pagina sluiten en later terugkomen.",
                 "showLogs": "Staplogs tonen",
                 "hideLogs": "Staplogs verbergen",
@@ -6788,6 +7056,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token vereist",
                     "description": "Om uw werk uit te rollen, moet u uw {provider} API-token configureren in de plug-ininstellingen.",
+                    "unknownProvider": "Uitrolprovider",
                     "configureButton": "Configureren in plug-ininstellingen",
                     "getTokenButton": "API-token ophalen",
                     "howTo": {
@@ -6808,6 +7077,7 @@
                         "title": "Work uitrollen",
                         "description": "Rol uw Work-repository uit.",
                         "deployButton": "Uitrollen naar {provider}",
+                        "unknownProvider": "Aanbieder",
                         "deployingButton": "Uitrollen...",
                         "deployingStateButton": "Uitrollen ({state})...",
                         "successMessage": "Uw website is succesvol uitgerold!",
@@ -8613,7 +8883,7 @@
             "submitTitle": "Create"
         },
         "workCreation": {
-            "title": "Nieuwe werk aanmaken",
+            "title": "Nieuw werk aanmaken",
             "subtitle": "Kies hoe je je werk wilt aanmaken",
             "backToOptions": "Terug naar opties",
             "sidebar": {
@@ -9737,7 +10007,7 @@
         "sidebar": {
             "menu": "Menu",
             "aiChat": "Ever SI",
-            "newWork": "Nieuwe werk",
+            "newWork": "Nieuw werk",
             "new": "Nieuw",
             "create": "Maken",
             "createMore": "Meer…",
@@ -10331,7 +10601,8 @@
                 "inheritedDescription": "Dit werk volgt je huidige standaardsjabloon totdat je een specifieke sjabloon vastzet.",
                 "pinnedTitle": "Vastgezette sjabloon",
                 "pinnedDescription": "Dit werk blijft deze sjabloon gebruiken, zelfs als je standaard later verandert."
-            }
+            },
+            "noBlueprintsForKind": "Er zijn nog geen blueprints voor dit soort Work."
         },
         "workPlugins": {
             "title": "Werkplug-ins",
@@ -11195,7 +11466,7 @@
             "dashboard": "Dashboard",
             "activity": "Activiteitenlogboek",
             "works": "Werken",
-            "newWork": "Nieuwe werk",
+            "newWork": "Nieuw werk",
             "work": "Werk",
             "overview": "Overzicht",
             "items": "Items",
@@ -11444,6 +11715,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {# bestand wordt geüpload} other {# bestanden worden geüpload}}",
+                "failed": "{count, plural, one {# upload mislukt} other {# uploads mislukt}}",
+                "attached": "{count, plural, one {# bestand bijgevoegd} other {# bestanden bijgevoegd}}"
+            },
+            "uploadingPercent": "Uploaden: {progress} procent",
+            "uploadFailed": "Uploaden mislukt",
+            "attachButton": "Bijlage toevoegen",
+            "attachTitle": "Afbeeldingen, bestanden of mappen toevoegen",
+            "attachTitleWithRepo": "Afbeeldingen, bestanden, mappen of een GitHub-repository toevoegen",
+            "attachMenuLabel": "Bijlageopties",
+            "attachMenu": {
+                "image": {
+                    "label": "Foto's toevoegen",
+                    "hint": "Of plak een schermafbeelding"
+                },
+                "file": {
+                    "label": "Bestanden uploaden",
+                    "hint": "PDF, documenten, data, code"
+                },
+                "folder": {
+                    "label": "Een map uploaden",
+                    "hint": "Alles wat erin staat"
+                },
+                "github": {
+                    "label": "GitHub-repository importeren",
+                    "hint": "URL van een openbare repository"
+                }
+            },
+            "githubForm": {
+                "label": "URL van de GitHub-repository",
+                "invalidUrl": "Voer een URL in zoals https://github.com/owner/repo",
+                "cancel": "Annuleren",
+                "add": "Toevoegen"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11594,21 +11902,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "E-mailadressen",
+            "subtitle": "Door de tenant beheerde inkomende en uitgaande adressen voor agents.",
+            "addAddress": "Adres toevoegen",
+            "empty": "Nog geen e-mailadressen. Klik op <strong>Adres toevoegen</strong> om een Postmark / Resend / Mailgun / Sendgrid / Mailchimp-inbox te registreren.",
+            "disabledMarker": "(uitgeschakeld)",
+            "notConfirmed": "Niet bevestigd: agents kunnen er nog niet vanaf versturen",
+            "directions": {
+                "inbound": "Inkomend",
+                "outbound": "Uitgaand",
+                "both": "Beide"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Adres",
+                "direction": "Richting",
+                "provider": "Aanbieder",
+                "verified": "Geverifieerd"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Bewerken",
+                "disable": "Uitschakelen",
+                "remove": "Verwijderen",
+                "verify": "Verificatie opnieuw versturen",
+                "enable": "Inschakelen",
+                "sendConfirmation": "Bevestiging versturen"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} is al bevestigd",
+                "confirmationSent": "Bevestigingsmail verstuurd naar {address}",
+                "removed": "{address} verwijderd"
+            },
+            "removeDialog": {
+                "title": "{address} verwijderen?",
+                "description": "Agents die eraan zijn toegewezen, versturen en ontvangen er niet meer via. De berichtgeschiedenis wordt mee verwijderd. Schakel het adres liever uit om de geschiedenis te bewaren.",
+                "cancel": "Annuleren",
+                "confirm": "Verwijderen"
             }
         },
         "channels": {
@@ -11744,6 +12072,89 @@
             "apiKey": "Registreer je om API-sleutels te maken.",
             "schedule": "Registreer je om dit volgens een schema uit te voeren.",
             "save": "Mijn account opslaan"
+        },
+        "strip": {
+            "message": "Je gebruikt een tijdelijk account. Registreer je om je werken te behouden.",
+            "deletedInDays": "Wordt verwijderd over {days, plural, one {# dag} other {# dagen}} {hours} u",
+            "deletedInHours": "Wordt verwijderd over {hours} u",
+            "deletedSoon": "Wordt binnen een uur verwijderd",
+            "action": "Mijn account opslaan"
+        },
+        "save": {
+            "metaTitle": "Je account opslaan",
+            "title": "Je account opslaan",
+            "intro": "Voeg een e-mailadres en een wachtwoord toe om dit account te behouden. Er verhuist niets: je werken, hun repositories en je instellingen blijven precies waar ze zijn.",
+            "deadlineDays": "Zonder dat worden dit account en zijn werken over {days, plural, one {# dag} other {# dagen}} {hours} u verwijderd.",
+            "deadlineHours": "Zonder dat worden dit account en zijn werken over {hours} u verwijderd.",
+            "deadlineSoon": "Zonder dat worden dit account en zijn werken binnen een uur verwijderd.",
+            "deadlineUnknown": "Zonder dat worden dit account en zijn werken na een paar dagen verwijderd.",
+            "worksHeading": "Blijven bij je account",
+            "worksMore": "en nog {count}",
+            "submit": "Mijn account opslaan",
+            "submitting": "Opslaan…",
+            "otherAccount": "Als je inlogt op een ander account, worden deze werken niet daarheen verplaatst.",
+            "usernameLabel": "Gebruikersnaam (optioneel)",
+            "usernamePlaceholder": "jan-jansen",
+            "usernameHint": "Laat dit leeg om er een te krijgen op basis van je e-mailadres. Je kunt hem later wijzigen.",
+            "usernameSavedAs": "Wordt opgeslagen als {username}",
+            "startAgain": "Opnieuw beginnen",
+            "signIn": "Inloggen",
+            "orSaveWith": "Of sla het op met",
+            "providerNeedsTerms": "Ga eerst hierboven akkoord met de Gebruiksvoorwaarden en het Privacybeleid",
+            "errors": {
+                "emailTaken": "Er bestaat al een account met dit e-mailadres. Gebruik een ander e-mailadres om deze werken op dit account te houden.",
+                "notTemporary": "Dit account is al opgeslagen, of kan hier niet worden opgeslagen.",
+                "tooManyAttempts": "Te veel pogingen. Wacht even en probeer het dan opnieuw.",
+                "rejected": "Het account kon niet met deze gegevens worden opgeslagen. Controleer ze en probeer het opnieuw.",
+                "generic": "Het account kon niet worden opgeslagen. Probeer het opnieuw.",
+                "usernameTooShort": "Gebruik minstens {length} letters, cijfers of streepjes, of laat de gebruikersnaam leeg",
+                "usernameTaken": "Deze gebruikersnaam is al in gebruik. Kies een andere, of laat het veld leeg.",
+                "usernameTakenWithSuggestion": "Deze gebruikersnaam is al in gebruik. Probeer {suggestion}, of laat het veld leeg.",
+                "sessionEnded": "Je tijdelijke sessie is beëindigd. Als je dit account net hebt opgeslagen, is het opgeslagen: bevestig je e-mailadres als daarom wordt gevraagd en log daarna in. Anders begin je opnieuw.",
+                "providerFailed": "Opslaan met dit account kon niet starten. Probeer het opnieuw.",
+                "oauth": {
+                    "identity_taken": "Dit {provider}-account hoort al bij een ander account, dus er is niets gewijzigd. Sla dit account op met een ander {provider}-account of met een e-mailadres en een wachtwoord.",
+                    "email_taken": "Er bestaat al een account met het e-mailadres van dit {provider}-account, dus er is niets gewijzigd. Sla dit account op een andere manier op.",
+                    "other_identity": "Dit account is al gekoppeld aan een ander {provider}-account, dus er is niets gewijzigd. Sla het op met dat {provider}-account, of met een e-mailadres en een wachtwoord.",
+                    "not_temporary": "Dit account is al opgeslagen, of kan hier niet worden opgeslagen.",
+                    "too_many_attempts": "Te veel pogingen. Wacht even en probeer het dan opnieuw.",
+                    "rejected": "{provider} heeft het inloggen niet bevestigd. Probeer het opnieuw.",
+                    "failed": "Het account kon niet met {provider} worden opgeslagen. Probeer het opnieuw."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "Je account is opgeslagen",
+            "body": "Bevestig je e-mailadres als daarom wordt gevraagd en log daarna in met je e-mailadres en wachtwoord. Je werken wachten op je.",
+            "bodyWithProvider": "Log in met {provider}. Je werken wachten op je."
+        },
+        "saved": {
+            "title": "Account opgeslagen",
+            "description": "Je werken blijven bij je. Log voortaan in met je e-mailadres en wachtwoord.",
+            "descriptionWithProvider": "Je werken blijven bij je. Log voortaan in met {provider}."
+        },
+        "reminder": {
+            "ready": "Je werk is klaar",
+            "kept": "Dit werk staat op een tijdelijk account",
+            "description": "Sla je account op om het te behouden. Tijdelijke accounts worden na een paar dagen verwijderd.",
+            "action": "Mijn account opslaan"
+        },
+        "login": {
+            "title": "Je bent ingelogd op een tijdelijk account",
+            "body": "Als je inlogt op een ander account, blijven de werken van dit account achter en worden ze samen met dit account verwijderd. Sla dit account eerst op om ze te behouden.",
+            "action": "Eerst dit account opslaan"
+        },
+        "signOut": {
+            "title": "Afmelden bij een tijdelijk account?",
+            "body": "Na het afmelden kun je niet meer terug naar een tijdelijk account, en de werken ervan worden samen met het account verwijderd. Sla het account eerst op om ze te behouden.",
+            "save": "Mijn account opslaan",
+            "confirm": "Toch afmelden",
+            "cancel": "Annuleren"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Dit Work hoort bij een organisatie waar u geen deel van uitmaakt, dus het kan niet naar uw account worden verplaatst. Vraag de persoon die u heeft uitgenodigd om u in plaats daarvan als beheerder aan het Work toe te voegen."
         }
     }
 }

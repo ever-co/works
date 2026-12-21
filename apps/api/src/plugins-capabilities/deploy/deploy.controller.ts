@@ -93,6 +93,14 @@ function resolveDeployProviderId(providerId: string): string {
         : providerId;
 }
 
+/** A team member deploys a shared Work with its owner's credentials, as `POST /api/deploy/works/:id` does. */
+function deployCredentialsUserId(auth: AuthenticatedUser, work: Work, isCreator: boolean): string {
+    if (isCreator) {
+        return auth.userId;
+    }
+    return work.user.id;
+}
+
 @ApiTags('Deploy')
 @ApiBearerAuth('JWT-auth')
 @Controller('api/deploy')
@@ -632,7 +640,7 @@ export class DeployController {
         description: 'Get teams from user deployment provider token',
     })
     @ApiResponse({ status: 200, description: 'List of teams' })
-    async getDeploymentTeams(@CurrentUser() auth: AuthenticatedUser) {
+    async getDeploymentTeams(@CurrentUser() _auth: AuthenticatedUser) {
         try {
             return {
                 status: 'success',
@@ -815,7 +823,7 @@ export class DeployController {
 
         for (const deployResult of result.results) {
             if (deployResult.status === 'pending' && deployResult.workId) {
-                const { work } = await this.ownershipService.ensureCanEdit(
+                const { work, isCreator } = await this.ownershipService.ensureCanEdit(
                     deployResult.workId,
                     auth.userId,
                 );
@@ -825,7 +833,7 @@ export class DeployController {
                 if (isAppWorkKind(work.kind)) continue;
                 this.deploymentVerifier.startVerification(
                     work,
-                    auth.userId,
+                    deployCredentialsUserId(auth, work, isCreator),
                     batchDeployDto.teamScope,
                     deployResult.deploymentId,
                 );
@@ -1231,7 +1239,8 @@ export class DeployController {
                 action: 'deployment.rollback',
                 status: ActivityStatus.IN_PROGRESS,
                 summary: `Rolled back ${work.name} to deployment ${target.id}`,
-                details: { rolledBackFromDeploymentId: target.id },
+                // The deployment this rollback started: its outcome closes this row too.
+                details: { rolledBackFromDeploymentId: target.id, deploymentId },
             })
             .catch(() => {});
 
