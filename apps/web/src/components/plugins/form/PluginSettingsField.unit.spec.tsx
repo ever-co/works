@@ -5,9 +5,12 @@ import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { PluginSettingsField } from './PluginSettingsField';
 
+/** Plugin descriptions name the choices by their values, as this one does. */
 const SCHEMA = {
     type: 'string',
-    title: 'Network access',
+    title: 'Sub-resource policy',
+    description:
+        '"public-only" lets a page load assets from any public host. "allowlist" restricts every asset to the navigation allowlist.',
     enum: ['public-only', 'allowlist'],
 } as PluginSettingsSchemaProperty;
 
@@ -27,17 +30,16 @@ function renderField(onChange: (value: unknown) => void) {
 describe('PluginSettingsField choices', () => {
     afterEach(() => cleanup());
 
-    it('shows each choice in a readable form and saves the raw value', () => {
+    it('shows each choice as its description names it and saves that value', () => {
         const onChange = vi.fn();
         renderField(onChange);
 
         const trigger = screen.getByRole('button', { expanded: false });
-        expect(trigger).toHaveTextContent('Public only');
-        expect(trigger).not.toHaveTextContent('public-only');
+        expect(trigger).toHaveTextContent('public-only');
 
         fireEvent.click(trigger);
-        expect(screen.getByRole('option', { name: 'Public only' })).toBeInTheDocument();
-        fireEvent.click(screen.getByRole('option', { name: 'Allowlist' }));
+        expect(screen.getByRole('option', { name: 'public-only' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('option', { name: 'allowlist' }));
 
         expect(onChange).toHaveBeenCalledWith('allowlist');
     });
