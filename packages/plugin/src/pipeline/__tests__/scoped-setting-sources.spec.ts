@@ -25,11 +25,11 @@ function valuesOf(settings: ResolvedSettings): Record<string, unknown> {
 
 /** A host whose `getSettings` answers exactly the values of its `getResolvedSettings`, as the agent's does. */
 function contextResolving(byScope: Record<'user' | 'work', ResolvedSettings>): PluginContext {
-	const read = (scope?: SettingScope): ResolvedSettings => byScope[scope as 'user' | 'work'] ?? {};
+	const read = (scope?: SettingScope): ResolvedSettings => byScope[scope as 'user' | 'work'];
 	return {
 		logger: { log: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
-		getSettings: vi.fn(async (scope?: SettingScope) => valuesOf(read(scope))),
-		getResolvedSettings: vi.fn(async (scope?: SettingScope) => read(scope))
+		getSettings: vi.fn((scope?: SettingScope) => Promise.resolve(valuesOf(read(scope)))),
+		getResolvedSettings: vi.fn((scope?: SettingScope) => Promise.resolve(read(scope)))
 	} as unknown as PluginContext;
 }
 
@@ -54,8 +54,11 @@ describe('resolveScopedSettingSources', () => {
 
 		expect(sources).toEqual({ oauthToken: 'env', apiKey: 'user', model: 'work' });
 		for (const key of Object.keys(sources)) {
-			const scope = sources[key] === 'user' ? 'user' : 'work';
-			expect(settings[key]).toBe(byScope[scope][key].value);
+			let expected = byScope.work[key];
+			if (sources[key] === 'user') {
+				expected = byScope.user[key];
+			}
+			expect(settings[key]).toBe(expected.value);
 		}
 	});
 
