@@ -18,7 +18,7 @@ import { ActivityTypeBadge } from './ActivityTypeBadge';
 const REPO_ROOT = resolve(process.cwd(), '../..');
 const ACTION_TYPES_SOURCE = 'packages/agent/src/entities/activity-log.types.ts';
 const NARRATION_SOURCE = 'packages/agent/src/activity-log/feed-narration.ts';
-const MISSING = '<missing message>';
+const MISSING = '[missing message]';
 
 const LIFECYCLE_NARRATION_KEYS = [
     'agentArchived',
@@ -28,7 +28,7 @@ const LIFECYCLE_NARRATION_KEYS = [
 ] as const;
 const NARRATION_VALUES = {
     actor: 'Example agent',
-    b: (chunks: string) => `<b>${chunks}</b>`,
+    b: (chunks: string) => `[${chunks}]`,
 };
 
 type Messages = ReturnType<typeof localeMessages>;
@@ -53,17 +53,32 @@ function readSource(path: string): string {
     return readFileSync(resolve(REPO_ROOT, path), 'utf8');
 }
 
-function serverActionTypes(): string[] {
+/** Every match of `pattern`, and how many lines `line` says should have matched. */
+function parse(
+    source: string,
+    pattern: RegExp,
+    line: RegExp,
+): { values: string[]; expected: number } {
+    const values = [...source.matchAll(pattern)].map((match) => match[1]);
+    const expected = source.split('\n').filter((text) => line.test(text)).length;
+    return { values, expected };
+}
+
+function serverActionTypes(): { values: string[]; expected: number } {
     const source = readSource(ACTION_TYPES_SOURCE);
     const start = source.indexOf('export enum ActivityActionType {');
     const end = source.indexOf('\n}', start);
     const body = source.slice(start, end);
-    return [...body.matchAll(/^\s+[A-Z0-9_]+\s*=\s*'([a-z0-9_]+)'/gm)].map((match) => match[1]);
+    return parse(body, /^\s+[A-Z0-9_]+\s*=\s*['"]([a-z0-9_]+)['"]/gm, /^\s+[A-Z0-9_]+\s*=/);
 }
 
-function narrationKeys(): string[] {
+function narrationKeys(): { values: string[]; expected: number } {
     const source = readSource(NARRATION_SOURCE);
-    return [...source.matchAll(/\bkey:\s*'([A-Za-z0-9]+)'/g)].map((match) => match[1]);
+    return parse(source, /\bkey:\s*['"]([A-Za-z0-9]+)['"]/g, /\bkey:\s*[`'"]/);
+}
+
+function ignoreError(): void {
+    // A missing message renders MISSING, which the assertions report.
 }
 
 function rawLabel(actionType: string): string {
@@ -80,7 +95,7 @@ function renderLabels(
         <NextIntlClientProvider
             locale={locale}
             messages={messages}
-            onError={() => undefined}
+            onError={ignoreError}
             getMessageFallback={() => MISSING}
         >
             {types.map((type) => (
@@ -92,9 +107,9 @@ function renderLabels(
     );
 
     const labels = new Map<string, string>();
-    for (const row of container.querySelectorAll<HTMLElement>('[data-type]')) {
-        labels.set(row.dataset.type ?? '', row.textContent ?? '');
-    }
+    container.querySelectorAll('[data-type]').forEach((row, index) => {
+        labels.set(types[index], row.textContent ?? '');
+    });
     cleanup();
     return labels;
 }
@@ -105,11 +120,15 @@ function mayEqualEnglish(type: string, locale: string): boolean {
 }
 
 describe('ActivityTypeBadge: every type the API writes', () => {
-    afterEach(() => cleanup());
+    afterEach(() => {
+        cleanup();
+    });
 
-    const types = serverActionTypes();
+    const parsed = serverActionTypes();
+    const types = parsed.values;
 
-    it('reads the action types from the API enum', () => {
+    it('reads every action type from the API enum', () => {
+        expect(types.length).toBe(parsed.expected);
         expect(types.length).toBeGreaterThanOrEqual(200);
         expect(types).toContain('agent_run_failed');
         expect(types).toContain('task_blocker_removed');
@@ -152,7 +171,9 @@ describe('ActivityTypeBadge: every type the API writes', () => {
     });
 
     it('has a Live Feed line for every narrated type on a page in every locale', () => {
-        const keys = narrationKeys();
+        const narrated = narrationKeys();
+        const keys = narrated.values;
+        expect(keys.length).toBe(narrated.expected);
         expect(keys.length).toBeGreaterThanOrEqual(48);
 
         const missing: string[] = [];
@@ -181,12 +202,12 @@ describe('ActivityTypeBadge: every type the API writes', () => {
                 locale,
                 messages,
                 namespace: 'dashboard.feed.narration',
-                onError: () => undefined,
+                onError: ignoreError,
                 getMessageFallback: () => MISSING,
             });
             for (const key of LIFECYCLE_NARRATION_KEYS) {
                 const line = narrate.markup(key, NARRATION_VALUES);
-                if (!line.includes('<b>Example agent</b>')) {
+                if (!line.includes('[Example agent]')) {
                     problems.push(`${locale}: ${key} renders "${line}"`);
                     continue;
                 }
