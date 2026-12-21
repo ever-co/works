@@ -20,7 +20,7 @@ import {
     type AgentTarget,
 } from '../../entities/agent.entity';
 import { AgentMembership } from '../../entities/agent-membership.entity';
-import { Task } from '../../entities/task.entity';
+import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
 import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import { recurringTaskDriverIds, whereActiveRecurringTemplate } from './recurring-task-drivers';
@@ -478,6 +478,54 @@ export class AgentRepository {
             }
         }
         return out;
+    }
+
+    /**
+     * Does the Agent have work waiting: an open Task (anything but Done or
+     * Cancelled) that it is an agent assignee of, or whose own `agentId` it
+     * is when the Task has no agent assignee? The same assignee-first rule
+     * {@link findRecurringTaskDrivers} resolves a Task's Agent with.
+     *
+     * Not owner-scoped on purpose: it answers one yes or no about one Agent
+     * and returns nothing of the Tasks it reads.
+     */
+    async hasOpenAssignedTasks(agentId: string): Promise<boolean> {
+        const tasksQb = this.repository.manager.createQueryBuilder(Task, 'task');
+        const assignedSql = tasksQb
+            .subQuery()
+            .select('1')
+            .from(TaskAssignee, 'assignee')
+            .where('assignee.taskId = task.id')
+            .andWhere('assignee.assigneeType = :assigneeType')
+            .andWhere('assignee.assigneeId = :agentId')
+            .getQuery();
+        const anyAgentAssigneeSql = tasksQb
+            .subQuery()
+            .select('1')
+            .from(TaskAssignee, 'anyAssignee')
+            .where('anyAssignee.taskId = task.id')
+            .andWhere('anyAssignee.assigneeType = :assigneeType')
+            .getQuery();
+        const row = await tasksQb
+            .select('task.id', 'id')
+            .where('task.status NOT IN (:...closedStatuses)', {
+                closedStatuses: [TaskStatus.DONE, TaskStatus.CANCELLED],
+            })
+            .andWhere(
+                new Brackets((assigned) => {
+                    assigned.where(`EXISTS ${assignedSql}`).orWhere(
+                        new Brackets((owned) => {
+                            owned
+                                .where('task.agentId = :agentId')
+                                .andWhere(`NOT EXISTS ${anyAgentAssigneeSql}`);
+                        }),
+                    );
+                }),
+            )
+            .setParameters({ assigneeType: 'agent', agentId })
+            .limit(1)
+            .getRawOne();
+        return row !== undefined;
     }
 
     /**
