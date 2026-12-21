@@ -7,6 +7,7 @@ import { WorkSiRelease } from '../entities/work-si-release.entity';
 import { planWorkSi, type WorkSchema } from '../model-routing/model-route-planner.rules';
 import { ReleaseStore } from './store';
 import { WorkSiService } from './work-si.service';
+import * as similarity from './hybrid';
 
 jest.mock('../database/repositories/work.repository', () => ({ WorkRepository: jest.fn() }));
 jest.mock('../services/work-ownership.service', () => ({ WorkOwnershipService: jest.fn() }));
@@ -90,7 +91,11 @@ afterEach(async () => {
     if (db.isInitialized) await db.destroy();
 });
 
-async function publish(evidence = true, duplicate?: string) {
+async function publish(
+    evidence = true,
+    duplicate?: string,
+    retrieval: similarity.RetrievalMode = 'lexical',
+) {
     const schemas = ['directory-answer-v1', 'directory-draft-v1'];
     if (evidence) schemas.push('public-evidence-v1');
     const assignment = {
@@ -99,6 +104,7 @@ async function publish(evidence = true, duplicate?: string) {
         tenantId: work.tenantId,
         organizationId: work.organizationId,
         epoch: 1,
+        retrieval,
         origin,
         endpoint,
         limit: 5,
@@ -418,4 +424,71 @@ it('accepts a current draft with one scoped provider call', async () => {
     ).resolves.toMatchObject({ item: { name: 'Timer' } });
     expect(requests).toEqual([gateway + '/v1/chat/completions']);
     expect(await calls()).toBe(1);
+});
+
+function rankingOutage() {
+    return jest.spyOn(similarity, 'hybridRank').mockImplementation(() => {
+        throw new Error('Local similarity unavailable');
+    });
+}
+
+it('keeps only the approved lexical matches when optional local similarity fails', async () => {
+    await publish(true, undefined, 'hybrid');
+    const scorer = rankingOutage();
+    await expect(service.visitor(origin, { question })).resolves.toMatchObject({
+        claims: [{ source: 'clock' }],
+    });
+    expect(scorer).toHaveBeenCalledTimes(1);
+    expect(await calls()).toBe(1);
+    expect(requests).toEqual([gateway + '/v1/chat/completions']);
+});
+
+it('abstains without a reservation or dispatch when the failed ranker has no lexical support', async () => {
+    await publish(true, undefined, 'hybrid');
+    const scorer = rankingOutage();
+    const input = { question: 'Calendars' };
+    const refusal = {
+        work_si_release: releaseId,
+        answer: 'The published directory does not have enough evidence to answer this question.',
+        claims: [],
+    };
+    await expect(service.visitor(origin, input)).resolves.toEqual(refusal);
+    await expect(service.consult(work.id, actor, input)).resolves.toEqual(refusal);
+    await expect(
+        service.publicEvidence('Bearer ' + process.env[evidenceKey], {
+            ...input,
+            release: releaseId,
+        }),
+    ).resolves.toEqual({
+        release: releaseId,
+        audience: 'public',
+        evidence: [],
+    });
+    expect(scorer).toHaveBeenCalledTimes(3);
+    expect(await calls()).toBe(0);
+    expect(requests).toEqual([]);
+});
+
+it('never lets a failed optional ranker bypass grant or membership checks', async () => {
+    await publish(true, undefined, 'hybrid');
+    rankingOutage();
+    const input = { question: 'Calendars' };
+    const read = store.read.bind(store);
+    let observations = 0;
+    jest.spyOn(store, 'read').mockImplementation(async (binding, key) => {
+        const head = await read(binding, key);
+        if (++observations === 2) process.env[profileKey] = '';
+        return head;
+    });
+    await expect(service.visitor(origin, input)).rejects.toMatchObject({ status: 404 });
+    expect(observations).toBeGreaterThanOrEqual(2);
+    process.env[profileKey] = 't'.repeat(40);
+    let checks = 0;
+    onView = () => {
+        if (++checks === 2) allowed = false;
+    };
+    await expect(service.consult(work.id, actor, input)).rejects.toThrow();
+    expect(checks).toBe(2);
+    expect(await calls()).toBe(0);
+    expect(requests).toEqual([]);
 });

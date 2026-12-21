@@ -5,6 +5,7 @@ import { prepareDraft, draftRequest, reviewedDraft } from './draft';
 import { WORK_SI_MODEL, type WorkSiActivation, type WorkSiStatus } from '@ever-works/contracts';
 import { type Binding, digest, SiteRegistry, type WorkScope } from './bindings';
 import {
+    abstention,
     bad,
     candidate,
     groundedAnswer,
@@ -239,6 +240,33 @@ export class WorkSiRuntime {
         return work;
     }
 
+    private dispatchGuard(binding: Binding, head: Head, schema: WorkSchema) {
+        const profile = binding.profiles.find((row) => row.id === head.release?.profile);
+        if (!profile) throw missing();
+        const delegated = schema === 'public-evidence-v1';
+        const grant = this.registry.dispatchGrant(binding, profile, delegated);
+        if (!grant) throw missing();
+        return () => {
+            this.requireCapability(binding, profile.id, schema);
+            if (this.registry.dispatchGrant(binding, profile, delegated) !== grant) throw missing();
+        };
+    }
+
+    private async noEvidence(
+        binding: Binding,
+        head: Head,
+        schema: WorkSchema,
+        visitor: boolean,
+        recheckAccess?: RecheckAccess,
+    ) {
+        if (!head.release) throw missing();
+        const recheck = this.dispatchGuard(binding, head, schema);
+        await this.checkRelease(binding, head, visitor);
+        if (recheckAccess) await recheckAccess();
+        recheck();
+        return abstention(head.release.id);
+    }
+
     private async dispatch<T>(
         binding: Binding,
         head: Head,
@@ -247,15 +275,7 @@ export class WorkSiRuntime {
         recheckAccess: RecheckAccess | undefined,
         send: () => Promise<T>,
     ) {
-        const profile = binding.profiles.find((row) => row.id === head.release?.profile);
-        if (!profile) throw missing();
-        const delegated = schema === 'public-evidence-v1';
-        const grant = this.registry.dispatchGrant(binding, profile, delegated);
-        if (!grant) throw missing();
-        const recheck = () => {
-            this.requireCapability(binding, profile.id, schema);
-            if (this.registry.dispatchGrant(binding, profile, delegated) !== grant) throw missing();
-        };
+        const recheck = this.dispatchGuard(binding, head, schema);
         await this.current(binding, visitor);
         if (recheckAccess) await recheckAccess();
         recheck();
@@ -344,6 +364,15 @@ export class WorkSiRuntime {
         )
             throw missing();
         this.requireCapability(binding, profile.id, 'public-evidence-v1');
+        const approved = retrieve(
+            this.registry.signingKey!,
+            release.id,
+            release.sources,
+            query,
+            binding.retrieval,
+        );
+        if (!approved.length)
+            return this.noEvidence(binding, head, 'public-evidence-v1', true, recheckAccess);
         const globalGrant = binding.globalTokenEnv;
         const raw = await this.dispatch(
             binding,
@@ -352,13 +381,6 @@ export class WorkSiRuntime {
             true,
             recheckAccess,
             () => this.gateway.consult(profile, globalGrant, query.question),
-        );
-        const approved = retrieve(
-            this.registry.signingKey!,
-            release.id,
-            release.sources,
-            query,
-            binding.retrieval,
         );
         return consultationAnswer(raw, release.id, approved, binding.origin);
     }
@@ -463,6 +485,8 @@ export class WorkSiRuntime {
         const key = this.registry.signingKey!;
         this.requireCapability(binding, profile.id, 'directory-answer-v1');
         const evidence = retrieve(key, release.id, release.sources, query, binding.retrieval);
+        if (!evidence.length)
+            return this.noEvidence(binding, head, 'directory-answer-v1', visitor, recheckAccess);
         const result = await this.dispatch(
             binding,
             head,

@@ -1,4 +1,5 @@
-import { groundedAnswer, retrieve, visitorRequest } from './evidence';
+import * as similarity from './hybrid';
+import { consultationAnswer, groundedAnswer, retrieve, visitorRequest } from './evidence';
 
 const sources = [
     { slug: 'first', title: 'Desk Mode', description: 'Tracks work by project.' },
@@ -118,5 +119,61 @@ describe('Release-scoped hybrid retrieval', () => {
                 JSON.stringify({ answer: 'Exports', sources: ['timer'], span: { start: 5 } }),
             ),
         ).toThrow();
+    });
+});
+
+describe('Optional similarity availability', () => {
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
+    it('uses a current signed follow-up only before its exact expiry', () => {
+        jest.spyOn(similarity, 'hybridRank').mockImplementation(() => {
+            throw new Error('Local similarity unavailable');
+        });
+        const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
+        const { cursor } = groundedAnswer(
+            'test',
+            'v1',
+            sources,
+            JSON.stringify({
+                answer: 'Supports offline mode.',
+                sources: ['second'],
+            }),
+        );
+        const query = { question: 'Freelancers', cursor };
+        now.mockReturnValue(1000 + 899999);
+        expect(retrieve('test', 'v1', sources, query, 'hybrid')).toEqual([sources[1]]);
+        now.mockReturnValue(1000 + 900000);
+        expect(retrieve('test', 'v1', sources, query, 'hybrid')).toEqual([]);
+    });
+
+    it('returns the fixed abstention when a current delegated release has no quotations', () => {
+        const response = { release: 'v1', evidence: [] };
+        expect(
+            consultationAnswer(response, 'v1', sources, 'https://directory.example.com'),
+        ).toEqual({
+            work_si_release: 'v1',
+            answer: 'The published directory does not have enough evidence to answer this question.',
+            claims: [],
+        });
+        expect(() =>
+            consultationAnswer(response, 'v2', sources, 'https://directory.example.com'),
+        ).toThrow();
+    });
+
+    it('retains the lexical order, strips unmatched rows and still verifies every cursor', () => {
+        const scorer = jest.spyOn(similarity, 'hybridRank').mockImplementation(() => {
+            throw new Error('Local similarity unavailable');
+        });
+        const query = { question: 'Pilot mode' };
+        expect(retrieve('test', 'v1', sources, query, 'hybrid')).toEqual([sources[1], sources[0]]);
+        expect(retrieve('test', 'v1', sources, { question: 'Freelancers' }, 'hybrid')).toEqual([]);
+        expect(() =>
+            retrieve('test', 'v1', sources, { ...query, cursor: 'invalid' }, 'hybrid'),
+        ).toThrow();
+        expect(scorer).toHaveBeenCalledTimes(2);
+        expect(retrieve('test', 'v1', sources, query, 'lexical')).toHaveLength(3);
+        expect(scorer).toHaveBeenCalledTimes(2);
     });
 });
