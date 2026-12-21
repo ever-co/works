@@ -104,6 +104,13 @@ export interface OperationSpec {
         privileged?: readonly string[];
     };
     /**
+     * Body keys that hold a list belonging to the ONE record being written
+     * (a document's tags). The no-bulk guard lets them carry several plain
+     * strings or numbers; any other list, or an entry that is itself an
+     * object or a list, is still refused as bulk.
+     */
+    bodyListFields?: readonly string[];
+    /**
      * Security: refuse the call when any string argument (path, query or
      * body, nested) carries something that looks like a credential. For tools
      * that hand a URL or text to a third party (screenshot, web search), where
