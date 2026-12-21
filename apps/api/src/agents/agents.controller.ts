@@ -56,7 +56,7 @@ import {
     PluginUsageRepository,
     getCurrentPeriodStart,
     getNextPeriodStart,
-    type AgentBudget,
+    type AgentBudgetRead,
 } from '@ever-works/agent/agents';
 import {
     AGENT_TASK_EXECUTE_DISPATCHER,
@@ -1893,12 +1893,8 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
     ): Promise<AgentBudgetSnapshot> {
-        const { agent, budget } = await this.service.getBudget(
-            auth.userId,
-            id,
-            this.scopeContext?.getScope(),
-        );
-        return this.budgetSnapshot(agent, budget);
+        const stored = await this.service.getBudget(auth.userId, id, this.scopeContext?.getScope());
+        return this.budgetSnapshot(stored);
     }
 
     @Put(':id/budget')
@@ -1926,8 +1922,8 @@ export class AgentsController {
         const scope = this.scopeContext?.getScope();
         // Cross-user 404 (never 403) and the value check both live in the service.
         await this.service.setBudgetCap(auth.userId, id, body.capCents, scope);
-        const { agent, budget } = await this.service.getBudget(auth.userId, id, scope);
-        return this.budgetSnapshot(agent, budget);
+        const stored = await this.service.getBudget(auth.userId, id, scope);
+        return this.budgetSnapshot(stored);
     }
 
     @Post(':id/assign-task')
@@ -2089,10 +2085,7 @@ export class AgentsController {
      * Budgets tab never reads "under the cap" while runs are refused.
      * Without one, the rolling 30-day readout is unchanged.
      */
-    private async budgetSnapshot(
-        agent: AgentDto,
-        budget: AgentBudget | null,
-    ): Promise<AgentBudgetSnapshot> {
+    private async budgetSnapshot({ agent, budget }: AgentBudgetRead): Promise<AgentBudgetSnapshot> {
         const isEnforced = budget !== null && budget.intervalUnit !== 'unlimited';
         if (!isEnforced) {
             return this.rollingSpendSnapshot(agent.id);
