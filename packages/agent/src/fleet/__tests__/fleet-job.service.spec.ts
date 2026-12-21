@@ -618,7 +618,10 @@ describe('FleetJobService', () => {
                 requiredCapabilities: ['git', 'shell-commands'],
             });
             const node = (id: string, overrides: Partial<FleetNode>) =>
-                Object.assign(stores.nodes.find((entry) => entry.id === id)!, overrides);
+                Object.assign(
+                    stores.nodes.find((entry) => entry.id === id)!,
+                    overrides,
+                );
 
             it('skips a node that reports its policy and refuses shell commands, for one that allows them', async () => {
                 node(NODE_A, { version: '0.2.17' });
@@ -639,8 +642,12 @@ describe('FleetJobService', () => {
                 await service.enqueue(commandJob('task-1'));
                 await service.enqueue(commandJob('task-2'));
 
-                expect(await service.lease({ nodeId: NODE_A, secret: secretA, max: 1 })).toHaveLength(1);
-                expect(await service.lease({ nodeId: NODE_B, secret: secretB, max: 1 })).toHaveLength(1);
+                expect(
+                    await service.lease({ nodeId: NODE_A, secret: secretA, max: 1 }),
+                ).toHaveLength(1);
+                expect(
+                    await service.lease({ nodeId: NODE_B, secret: secretB, max: 1 }),
+                ).toHaveLength(1);
             });
 
             it('leaves a job without commands to a refusing node, exactly as before', async () => {

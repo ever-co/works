@@ -725,9 +725,12 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
         const settings = await this.resolveSettings(payload.userId);
         const modelCli = settings.mode === 'model-cli';
         return {
-            requiredCapabilities: agentTaskRequiredCapabilities(modelCli ? settings.provider : null, {
-                shellCommands: !modelCli && legacyAgentTaskRunsShellCommands(),
-            }),
+            requiredCapabilities: agentTaskRequiredCapabilities(
+                modelCli ? settings.provider : null,
+                {
+                    shellCommands: !modelCli && legacyAgentTaskRunsShellCommands(),
+                },
+            ),
         };
     }
 

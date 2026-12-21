@@ -3376,10 +3376,7 @@ const MACHINE_REPORTED_CAPABILITIES: readonly string[] = [FLEET_SHELL_COMMANDS_C
  * it. Answers `tags` itself when they already agree, so a caller can tell
  * that nothing changed. An added tag goes first, where the cap cannot cut it.
  */
-function applyMachineReportedCapabilities(
-    tags: string[],
-    reported: readonly string[],
-): string[] {
+function applyMachineReportedCapabilities(tags: string[], reported: readonly string[]): string[] {
     let next = tags;
     for (const tag of MACHINE_REPORTED_CAPABILITIES) {
         const stored = next.includes(tag);

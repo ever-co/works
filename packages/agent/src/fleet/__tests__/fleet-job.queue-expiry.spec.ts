@@ -265,7 +265,9 @@ describe('FleetJobService — queue SLA + heartbeat promotion', () => {
             await service.expireQueued();
 
             expect(isQueueExpiredError(commands.error)).toBe(true);
-            expect(commands.error).toContain('requires git-push, shell-commands]. This job runs setup');
+            expect(commands.error).toContain(
+                'requires git-push, shell-commands]. This job runs setup',
+            );
             expect(commands.error).toContain('ever-works-node policy --allow-shell-commands on');
             expect(plain.error).not.toContain('shell commands');
         });
@@ -517,7 +519,8 @@ describe('FleetJobService — queue SLA + heartbeat promotion', () => {
         });
 
         it('judges shell-commands the way the lease does (control 18)', async () => {
-            const commandJob = (): FleetJob => waiting({ requiredCapabilities: ['shell-commands'] });
+            const commandJob = (): FleetJob =>
+                waiting({ requiredCapabilities: ['shell-commands'] });
 
             nodes = [makeNode(NODE_A, secretA, { version: '0.2.17' })];
             const refused = commandJob();

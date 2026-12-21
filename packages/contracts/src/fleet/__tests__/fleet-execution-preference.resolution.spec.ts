@@ -507,7 +507,13 @@ describe('decideFleetRouting — eligibility-aware decision shapes (self-build s
 				decideFleetRouting('local-fallback', ALL_BUSY),
 				decideFleetRouting('local-fallback', { total: 0, online: 0, free: 0, fleetTotal: 1 }),
 				decideFleetRouting('local-fallback', { total: 1, online: 0, free: 0, pinnedNodeId: PINNED }),
-				decideFleetRouting('local-fallback', { total: 0, online: 0, free: 0, fleetTotal: 1, shellCommandsRefused: 1 })
+				decideFleetRouting('local-fallback', {
+					total: 0,
+					online: 0,
+					free: 0,
+					fleetTotal: 1,
+					shellCommandsRefused: 1
+				})
 			].map((decision) => decision.fallbackReason)
 		);
 		expect([...emitted].sort()).toEqual([...FLEET_FALLBACK_REASONS].sort());

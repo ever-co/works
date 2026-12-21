@@ -711,12 +711,9 @@ describe('the node link’s tags and consents (FL-02)', () => {
 		expect(off).not.toContain('shell-commands');
 		const allowed = await detectCapabilities(runnerWith([]), environment({ shellCommandsAllowed: true }));
 		expect(allowed).toContain('shell-commands');
-		const description = await describeSelf(
-			runnerWith([]),
-			environment({ shellCommandsAllowed: true }),
-			'0.3.0',
-			['terminal']
-		);
+		const description = await describeSelf(runnerWith([]), environment({ shellCommandsAllowed: true }), '0.3.0', [
+			'terminal'
+		]);
 		expect(description.capabilities).toEqual(expect.arrayContaining(['shell-commands', 'terminal']));
 		expect(selectableCapabilities(allowed)).not.toContain('shell-commands');
 	});

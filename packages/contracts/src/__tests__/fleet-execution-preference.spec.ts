@@ -250,7 +250,13 @@ describe('decideFleetRouting — eligibility (self-build slice S / EW-775)', () 
 
 	it('names no-shell-command-runners when the only connected runners refuse shell commands (control 18)', () => {
 		expect(
-			decideFleetRouting('local-fallback', { total: 0, online: 0, free: 0, fleetTotal: 3, shellCommandsRefused: 2 })
+			decideFleetRouting('local-fallback', {
+				total: 0,
+				online: 0,
+				free: 0,
+				fleetTotal: 3,
+				shellCommandsRefused: 2
+			})
 		).toEqual({
 			target: 'cloud',
 			mode: 'local-fallback',
@@ -260,20 +266,44 @@ describe('decideFleetRouting — eligibility (self-build slice S / EW-775)', () 
 		});
 		// An allowing runner exists but is offline, and a refusing one is connected.
 		expect(
-			decideFleetRouting('local-fallback', { total: 1, online: 0, free: 0, fleetTotal: 2, shellCommandsRefused: 1 })
+			decideFleetRouting('local-fallback', {
+				total: 1,
+				online: 0,
+				free: 0,
+				fleetTotal: 2,
+				shellCommandsRefused: 1
+			})
 		).toMatchObject({ fallbackReason: 'no-shell-command-runners', runnerCount: 1 });
 	});
 
 	it('keeps the other reasons when shell commands are not what stops the job', () => {
 		// The runner that allows them is online but busy: the wait is for it.
 		expect(
-			decideFleetRouting('local-fallback', { total: 1, online: 1, free: 0, fleetTotal: 3, shellCommandsRefused: 2 })
+			decideFleetRouting('local-fallback', {
+				total: 1,
+				online: 1,
+				free: 0,
+				fleetTotal: 3,
+				shellCommandsRefused: 2
+			})
 		).toMatchObject({ fallbackReason: 'runners-busy' });
 		expect(
-			decideFleetRouting('local-fallback', { total: 0, online: 0, free: 0, fleetTotal: 3, shellCommandsRefused: 0 })
+			decideFleetRouting('local-fallback', {
+				total: 0,
+				online: 0,
+				free: 0,
+				fleetTotal: 3,
+				shellCommandsRefused: 0
+			})
 		).toMatchObject({ fallbackReason: 'no-eligible-runners' });
 		expect(
-			decideFleetRouting('local-fallback', { total: 1, online: 1, free: 1, fleetTotal: 3, shellCommandsRefused: 2 })
+			decideFleetRouting('local-fallback', {
+				total: 1,
+				online: 1,
+				free: 1,
+				fleetTotal: 3,
+				shellCommandsRefused: 2
+			})
 		).toEqual({ target: 'fleet', mode: 'local-fallback' });
 		expect(
 			decideFleetRouting('local-wait', { total: 0, online: 0, free: 0, fleetTotal: 3, shellCommandsRefused: 2 })
