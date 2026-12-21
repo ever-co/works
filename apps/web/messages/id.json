@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Basis Pengetahuan",
+                "subtitle": "Konteks institusional per Work: dokumen yang menjadi dasar pembuatan konten dan percakapan.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Dokumen",
+                        "empty": "Pohon dokumen akan muncul di sini setelah Anda mengunggah atau membuat dokumen Basis Pengetahuan.",
                         "inheritedSection": {
                             "title": "Diwarisi dari organisasi",
                             "description": "Dokumen baca-saja yang dimiliki organisasi Anda. Buka salah satu untuk melihat atau mengganti secara lokal.",
@@ -7247,25 +7247,25 @@
                     },
                     "editor": {
                         "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "empty": "Pilih dokumen di sebelah kiri untuk melihat atau mengeditnya. Seret berkas ke mana saja untuk mengunggahnya."
                     },
                     "ai": {
                         "title": "Agen ruang kerja",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Percakapan dengan agen ruang kerja akan muncul di sini. Gunakan @kb:path agar balasan berlandaskan Basis Pengetahuan."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Merek",
+                    "legal": "Hukum",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Gaya",
+                    "glossary": "Glosarium",
+                    "competitors": "Pesaing",
+                    "personas": "Persona",
+                    "research": "Riset",
+                    "output": "Keluaran",
+                    "freeform": "Bentuk bebas",
+                    "decision": "Keputusan"
                 },
                 "inherited": {
                     "bannerLabel": "Pemberitahuan dokumen warisan",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "Tidak dapat mem-fork dokumen warisan. Coba lagi atau muat ulang halaman."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Draf",
+                    "active": "Aktif",
+                    "archived": "Diarsipkan"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Terkunci",
+                    "additions-only": "Hanya penambahan"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "Dokumen ini belum memiliki isi.",
+                    "tagsLabel": "Tag"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Simpan",
+                    "saving": "Menyimpan…",
+                    "saved": "Tersimpan",
+                    "error": "Gagal menyimpan",
+                    "idle": "Tidak ada perubahan",
+                    "dirty": "Perubahan belum disimpan…",
+                    "placeholder": "Mulai mengetik untuk menambahkan konten…",
+                    "additionsOnlyBanner": "Kunci hanya-penambahan: konten baru boleh ditambahkan di akhir, tetapi pengeditan atau penghapusan baris yang sudah ada akan ditolak oleh server."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Kunci",
+                    "unlock": "Buka kunci",
+                    "modeLabel": "Mode kunci"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Unggah ke Basis Pengetahuan",
+                    "hint": "Seret dan lepas berkas di sini, atau klik Pilih berkas. Isi berkas Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, dan PPTX diekstrak otomatis.",
+                    "browse": "Pilih berkas",
+                    "dismiss": "Tutup",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "Dalam antrean",
+                        "uploading": "Mengunggah",
+                        "succeeded": "Terunggah",
+                        "failed": "Gagal"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Klasifikasikan unggahan",
+                    "subtitle": "Pilih kelas dokumen, deskripsi opsional, dan tag. Judul tiap berkas dapat diedit di bawah.",
+                    "classLabel": "Kelas dokumen",
+                    "descriptionLabel": "Deskripsi (opsional)",
+                    "tagsLabel": "Tag",
+                    "tagsPlaceholder": "Ketik untuk mencari atau menambah tag, Enter untuk konfirmasi",
+                    "tagsFetchFailed": "Tidak dapat memuat tag yang ada ({error}). Anda tetap dapat mengetik tag baru.",
+                    "titleLabel": "Judul",
+                    "removeTag": "Hapus tag {tag}",
+                    "cancel": "Batal",
+                    "confirm": "Unggah {count, plural, other {# berkas}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Penampil PDF",
+                    "tooLargeTitle": "PDF terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di pembaca PDF lokal Anda.",
+                    "download": "Unduh PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Penampil DOCX",
+                    "loading": "Merender dokumen Word…",
+                    "renderFailed": "Tidak dapat merender DOCX ini secara langsung ({error}).",
+                    "tooLargeTitle": "DOCX terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Word.",
+                    "download": "Unduh DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Penampil spreadsheet",
+                    "loading": "Merender spreadsheet…",
+                    "renderFailed": "Tidak dapat merender XLSX ini secara langsung ({error}).",
+                    "tooLargeTitle": "Spreadsheet terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Excel.",
+                    "download": "Unduh XLSX",
+                    "sheetTabsLabel": "Tab lembar kerja",
+                    "truncated": "Menampilkan {cap} baris pertama dari {total}. Unduh berkas untuk melihat sisanya.",
+                    "emptyWorkbook": "Buku kerja tidak memiliki lembar kerja"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Penampil gambar",
+                    "tooLargeTitle": "Gambar terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh.",
+                    "download": "Unduh gambar"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Penampil video",
+                    "tooLargeTitle": "Video terlalu besar untuk diputar langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pemutaran langsung {cap}. Klik untuk mengunduh dan memutarnya secara lokal.",
+                    "download": "Unduh video",
+                    "unsupported": "Browser Anda tidak mendukung pemutaran video langsung."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Penampil audio",
+                    "tooLargeTitle": "Audio terlalu besar untuk diputar langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pemutaran langsung {cap}. Klik untuk mengunduh dan memutarnya secara lokal.",
+                    "download": "Unduh audio",
+                    "unsupported": "Browser Anda tidak mendukung pemutaran audio langsung."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Cari di Basis Pengetahuan…",
+                    "dialogLabel": "Pencarian Basis Pengetahuan",
+                    "inputLabel": "Kueri pencarian",
+                    "placeholder": "Ketik untuk mencari dokumen…",
+                    "hint": "Ketik minimal {min} karakter untuk mencari.",
+                    "loading": "Mencari…",
+                    "empty": "Tidak ada dokumen yang cocok dengan \"{query}\".",
+                    "error": "Pencarian gagal ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Ketik untuk mencari dokumen Basis Pengetahuan…",
+                    "empty": "Tidak ada dokumen yang cocok dengan \"{query}\".",
+                    "listLabel": "Saran tautan wiki"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Ketik untuk mencari dokumen Basis Pengetahuan atau agen…",
+                    "empty": "Tidak ada yang cocok dengan \"{query}\".",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Dokumen",
+                        "agents": "Agen"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Memuat kutipan…",
+                    "missing": "Kutipan \"{raw}\" tidak ditemukan di basis pengetahuan ini.",
+                    "error": "Gagal menemukan sumber kutipan ({error}).",
+                    "open": "Buka dokumen",
+                    "citedLabel": "Dikutip:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Riwayat dokumen",
+                    "dialogLabel": "Riwayat dokumen Basis Pengetahuan",
+                    "close": "Tutup",
+                    "loading": "Memuat riwayat…",
+                    "error": "Gagal memuat riwayat ({error}).",
+                    "empty": "Belum ada versi sebelumnya. Hasil edit akan muncul di sini setelah dokumen dicerminkan ke Git.",
+                    "cancel": "Batal",
+                    "restore": "Pulihkan ke {sha}",
+                    "restoring": "Memulihkan…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Detail dokumen",
+                    "subtitle": "Metadata, status kunci, dan riwayat dokumen ini.",
                     "sections": {
-                        "class": "Class",
+                        "class": "Kelas",
                         "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "lock": "Kunci",
+                        "tags": "Tag",
+                        "description": "Deskripsi",
+                        "language": "Bahasa",
+                        "source": "Sumber",
+                        "counts": "Panjang",
+                        "history": "Riwayat"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Tidak terkunci",
+                    "emptyTags": "Tidak ada tag",
+                    "emptyDescription": "Tidak ada deskripsi",
+                    "wordCount": "{count, plural, other {# kata}}",
+                    "tokenCount": "{count, plural, other {# token}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Pengguna",
+                        "agent": "Agen",
+                        "imported": "Diimpor",
+                        "seeded": "Data awal"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Lihat riwayat Git",
+                    "historyComingSoon": "Tampilan riwayat Git hadir di rilis Basis Pengetahuan berikutnya."
                 },
                 "addDoc": {
                     "button": "+ Tambah",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "Terhapus {ok}, gagal {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Tinjauan",
+                    "navAria": "Antrean tinjauan: {count} dokumen menunggu tinjauan",
+                    "metaTitle": "Antrean tinjauan Basis Pengetahuan",
+                    "title": "Antrean tinjauan",
+                    "subtitle": "Catatan yang ditulis agen tidak masuk ke konteks agen sampai Anda menerimanya.",
+                    "empty": "Tidak ada yang perlu ditinjau. Dokumen baru yang ditulis agen akan muncul di sini.",
+                    "loading": "Memuat antrean tinjauan…",
+                    "retry": "Coba lagi",
+                    "source": "Dari {source}",
+                    "accept": "Terima",
+                    "editThenAccept": "Edit lalu terima",
+                    "supersede": "Gantikan",
+                    "supersedePrompt": "Digantikan oleh",
+                    "supersedePlaceholder": "Pilih keputusan yang dipertahankan…",
+                    "supersedeConfirm": "Gantikan",
+                    "archive": "Arsipkan",
+                    "cancel": "Batal",
+                    "preview": "Tampilkan atau sembunyikan pratinjau isi",
+                    "previewLoading": "Memuat pratinjau…",
+                    "previewEmpty": "Dokumen ini belum memiliki isi.",
+                    "bannerMessage": "Dokumen ini sedang menunggu tinjauan dan belum masuk ke konteks agen. Edit jika perlu, lalu terima."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Meja kerja Basis Pengetahuan",
+                    "metaTitle": "Meja kerja Basis Pengetahuan",
+                    "empty": "Pilih dokumen dari pohon, atau seret berkas ke pohon untuk mengunggahnya.",
                     "tab": {
                         "kb": "Basis Pengetahuan",
-                        "originals": "Originals",
+                        "originals": "Berkas asli",
                         "agentMemory": "Memori agen"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Belum ada berkas asli. Seret berkas ke pohon untuk mengunggahnya.",
+                        "loading": "Memuat berkas asli…",
+                        "error": "Tidak dapat memuat berkas asli.",
+                        "retry": "Coba ekstraksi lagi",
+                        "retrying": "Mencoba lagi…",
+                        "openDocument": "Buka dokumen hasil ekstraksi",
+                        "download": "Unduh berkas asli",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Menunggu",
+                            "running": "Mengekstrak…",
+                            "succeeded": "Terekstrak",
+                            "skipped": "Tidak dapat diekstrak",
+                            "failed": "Ekstraksi gagal"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Pratinjau",
+                        "savedAt": "Disimpan {seconds} dtk lalu",
+                        "saving": "Menyimpan…",
+                        "placeholder": "Mulai menulis…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Mencari dokumen…",
+                        "noMatches": "Tidak ada yang cocok. Ketik lebih banyak.",
+                        "listLabel": "Saran tautan wiki"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Mencari…",
+                        "noMatches": "Tidak ada yang cocok. Ketik lebih banyak.",
+                        "listLabel": "Saran sebutan",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Dok",
+                            "agent": "Agen"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Dokumen ini diedit di tempat lain. Muat ulang untuk melihat versi terbaru.",
+                    "reload": "Muat ulang",
                     "keepMine": "Simpan versi saya",
-                    "locked": "This document is locked.",
+                    "locked": "Dokumen ini terkunci.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Lepaskan berkas di sini untuk mengunggah",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Unggah ke Basis Pengetahuan",
+                            "targetClass": "Kelas tujuan",
+                            "tags": "Tag",
+                            "tagsPlaceholder": "Ketik tag lalu tekan Enter",
+                            "description": "Deskripsi",
+                            "descriptionPlaceholder": "Ringkasan singkat berkas yang Anda unggah",
+                            "autoClassify": "Biarkan agen mengklasifikasikan ulang setelah ekstraksi",
+                            "upload": "Unggah",
+                            "cancel": "Batal"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Mengunggah",
+                            "done": "Selesai",
+                            "failed": "Gagal"
                         }
                     },
                     "metadata": {
                         "title": "Metadata",
-                        "class": "Class",
+                        "class": "Kelas",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Tag",
+                            "add": "Tambah tag",
+                            "placeholder": "Ketik tag lalu tekan Enter",
+                            "remove": "Hapus tag {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
+                        "description": "Deskripsi",
+                        "descriptionPlaceholder": "Ringkasan singkat dokumen ini",
                         "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "statusActive": "Aktif",
+                        "statusArchived": "Diarsipkan",
+                        "statusDraft": "Draf",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Terkunci",
+                            "mode": "Mode kunci",
+                            "modeFull": "Kunci penuh",
+                            "modeAdditionsOnly": "Hanya penambahan"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Bahasa",
+                        "languagePlaceholder": "Kode BCP-47 (mis. en, en-US)",
+                        "languageInvalid": "Gunakan kode bahasa sepanjang 2 hingga 8 karakter (mis. en, en-US).",
+                        "source": "Sumber",
+                        "history": "Lihat riwayat Git",
+                        "historyComingSoon": "Hadir di tahap E",
+                        "saveFailed": "Gagal menyimpan",
+                        "lockedBanner": "Dokumen ini terkunci."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Pratinjau tidak tersedia: berkas terlalu besar",
+                            "description": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Unduh untuk melihatnya secara lokal.",
+                            "download": "Unduh berkas asli"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Pratinjau tidak tersedia untuk format ini",
+                            "description": "Tidak ada penampil langsung untuk {mime}. Unduh berkas untuk membukanya di aplikasi yang sesuai.",
+                            "download": "Unduh berkas asli"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Ganti nama",
+                        "renameTitle": "Ganti nama dokumen",
+                        "renameDescription": "Beri jalur baru. Tautan ke dokumen ini di dokumen lain dalam Work ini akan diperbarui agar sesuai.",
+                        "renamePathLabel": "Jalur",
+                        "renamePathHint": "Folder kelas dan nama berkas berakhiran .md, misalnya brand/voice.md",
+                        "renameInvalidPath": "Gunakan folder kelas dan nama berkas berakhiran .md, hanya dengan huruf, angka, tanda hubung, garis bawah, dan titik (misalnya brand/voice.md).",
+                        "renamePathTaken": "Sudah ada dokumen lain di jalur tersebut.",
+                        "renameLinkedFromLocked": "Dokumen yang terkunci menautkan ke dokumen ini. Buka kuncinya terlebih dahulu agar tautannya dapat diperbarui.",
+                        "renameOrgDocumentPath": "Jalur itu milik dokumen yang diwarisi Work ini dari organisasinya. Mengganti nama ke atau dari jalur itu tidak didukung.",
                         "renamePathNesting": "Dokumen tidak dapat disimpan di dalam jalur dokumen lain (atau menampung dokumen lain di bawah jalurnya sendiri).",
                         "renameLinksSkipped": "Nama diubah. {count, plural, other {# dokumen}} masih menautkan ke jalur lama: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Anda tidak dapat mengganti nama dokumen ini: dokumen terkunci, atau Anda tidak dapat mengedit Work ini.",
+                        "renameNotFound": "Dokumen ini sudah tidak ada. Muat ulang halaman.",
+                        "renameFailed": "Tidak dapat mengganti nama dokumen. Coba lagi.",
+                        "duplicate": "Duplikat",
+                        "lock": "Kunci",
+                        "lockFull": "Kunci penuh",
+                        "lockAdditionsOnly": "Kunci hanya-penambahan",
+                        "unlock": "Buka kunci",
+                        "archive": "Arsipkan",
+                        "delete": "Hapus",
+                        "copyPath": "Salin jalur",
+                        "copyWikilink": "Salin tautan wiki",
+                        "lockedDisabledTooltip": "Buka kunci dokumen untuk melakukan tindakan ini.",
+                        "updateFailed": "Tidak dapat menyimpan perubahan. Coba lagi.",
+                        "lockFailed": "Tidak dapat mengunci dokumen. Coba lagi.",
+                        "unlockFailed": "Tidak dapat membuka kunci dokumen. Coba lagi.",
+                        "deleteFailed": "Tidak dapat menghapus dokumen. Coba lagi.",
+                        "deleteConfirmTitle": "Hapus dokumen?",
+                        "deleteConfirmInstruction": "Ketik \"{name}\" untuk mengonfirmasi. Tindakan ini tidak dapat dibatalkan.",
+                        "deleteConfirmInput": "Nama dokumen",
+                        "deleteCancel": "Batal",
+                        "deleteConfirm": "Hapus"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Cari dokumen Basis Pengetahuan…",
+                        "empty": "Ketik untuk mencari dokumen Basis Pengetahuan.",
+                        "noResults": "Tidak ada dokumen yang cocok dengan pencarian Anda.",
+                        "failed": "Pencarian tidak dapat dijalankan.",
+                        "searching": "Mencari…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
+                            "class": "Kelas",
+                            "tags": "Tag",
                             "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "locked": "Hanya yang terkunci",
+                            "language": "Bahasa"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Riwayat Git dokumen",
+                        "placeholder": "Belum ada commit untuk dokumen ini.",
+                        "placeholderDescription": "Tugas latar belakang pencerminan Git akan mengisi daftar ini setelah edit berikutnya masuk. Jika ini terus terjadi, endpoint backend mungkin masih diluncurkan: pantau tindak lanjutnya di EW-732.",
+                        "restore": "Pulihkan",
+                        "restored": "Dipulihkan",
+                        "failed": "Gagal memulihkan",
+                        "close": "Tutup"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Cari memori",
+                    "searchPlaceholder": "Cari judul dan isi…",
+                    "clear": "Hapus filter",
+                    "typeLabel": "Tipe",
+                    "sourceLabel": "Sumber",
+                    "noMatches": "Tidak ada dokumen yang cocok dengan filter ini.",
+                    "activeCount": "{count} cocok",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "Manusia",
+                        "agent": "Agen",
+                        "synthesized": "Disintesis",
+                        "connector": "Konektor"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Ditulis oleh seseorang",
+                        "agent": "Ditulis oleh proses agen",
+                        "synthesized": "Digabungkan oleh konsolidasi memori",
+                        "connector": "Berasal dari alat yang terhubung: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Kesehatan memori",
+                    "subtitle": "Seberapa baik Basis Pengetahuan menjawab pertanyaan yang benar-benar diajukan agen.",
+                    "loading": "Mengukur kesehatan memori…",
+                    "error": "Tidak dapat memuat kesehatan memori.",
+                    "retry": "Coba lagi",
+                    "window": "{days} hari terakhir",
+                    "notMeasurable": "Belum dapat diukur",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Tingkat ketepatan pengambilan",
+                        "explainer": "Dari dokumen yang kami sajikan kepada agen, berapa banyak yang benar-benar dipakainya. Nilai rendah berarti kami menyisipkan hal yang salah.",
+                        "detail": "{cited} dari {retrieved} dokumen yang disisipkan dikutip.",
+                        "noSignal": "Belum ada yang mengutip dokumen, jadi ini belum dapat diukur: angka 0% di sini hanya tebakan, bukan fakta."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Keputusan usang",
+                        "explainer": "Keputusan final yang tidak disentuh siapa pun selama {days} hari. Nilai tinggi berarti log keputusan makin menyimpang dari cara tim benar-benar bekerja.",
+                        "detail": "{stale} dari {accepted} keputusan yang diterima sudah usang.",
+                        "none": "Belum ada keputusan yang diterima."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Menunggu tinjauan",
+                        "explainer": "Catatan yang ditulis agen tidak masuk ke konteks agen sampai seseorang menerimanya. Antrean yang terus bertambah berarti pembelajaran tercatat lalu terbuang.",
+                        "detail": "Yang tertua sudah menunggu {oldest} hari; rata-rata {average} hari.",
+                        "none": "Tidak ada yang menunggu tinjauan."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Pertanyaan yang tidak dapat kami jawab",
+                        "explainer": "Pencarian yang tidak menghasilkan apa pun. Ini diteruskan ke putaran konsolidasi berikutnya sebagai kandidat sintesis.",
+                        "occurrences": "ditanyakan {count} kali",
+                        "none": "Setiap pertanyaan dalam periode ini mendapat hasil."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Disisipkan tetapi tidak pernah dipakai",
+                        "retrievals": "disisipkan {count} kali",
+                        "none": "Semua yang disisipkan sudah dipakai."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Tanya alasannya",
+                    "title": "Mengapa dokumen ini muncul",
+                    "subtitle": "Jejak pengambilan yang tercatat: tanpa AI, tanpa tebakan.",
+                    "loading": "Memuat jejak pengambilan…",
+                    "error": "Tidak dapat memuat jejak pengambilan.",
+                    "empty": "Dokumen ini tidak diambil dalam {days} hari terakhir.",
+                    "alwaysInjected": "Selalu disisipkan (tanpa kueri)",
+                    "resultCount": "{count} dokumen dikembalikan",
+                    "citations": "Dikutip {count} kali",
+                    "total": "{count} pengambilan dalam {days} hari terakhir",
+                    "close": "Tutup"
                 }
             },
             "runsSummary": {

@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "ज्ञान आधार",
+                "subtitle": "हर Work का संस्थागत संदर्भ: वे दस्तावेज़ जिन पर जनरेशन और बातचीत आधारित होती हैं।",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "दस्तावेज़",
+                        "empty": "ज्ञान आधार में कोई दस्तावेज़ अपलोड करने या बनाने के बाद दस्तावेज़ ट्री यहाँ दिखेगा।",
                         "inheritedSection": {
                             "title": "संगठन से विरासत में मिले",
                             "description": "आपके संगठन के स्वामित्व वाले केवल-पठनीय दस्तावेज़। देखने या स्थानीय रूप से ओवरराइड करने के लिए खोलें।",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "संपादक",
+                        "empty": "देखने या संपादित करने के लिए बाईं ओर से कोई दस्तावेज़ चुनें। अपलोड करने के लिए किसी फ़ाइल को कहीं भी खींचकर छोड़ें।"
                     },
                     "ai": {
                         "title": "वर्कस्पेस एजेंट",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "वर्कस्पेस एजेंट के साथ बातचीत यहाँ दिखेगी। जवाबों को किसी दस्तावेज़ पर आधारित करने के लिए @kb:path का उपयोग करें।"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "ब्रांड",
+                    "legal": "कानूनी",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "शैली",
+                    "glossary": "शब्दावली",
+                    "competitors": "प्रतिस्पर्धी",
+                    "personas": "पर्सोना",
+                    "research": "शोध",
+                    "output": "आउटपुट",
+                    "freeform": "मुक्त",
+                    "decision": "निर्णय"
                 },
                 "inherited": {
                     "bannerLabel": "विरासत में मिले दस्तावेज़ की सूचना",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "विरासत में मिले दस्तावेज़ को फोर्क नहीं किया जा सका। पुनः प्रयास करें या पेज रिफ़्रेश करें।"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "ड्राफ्ट",
+                    "active": "सक्रिय",
+                    "archived": "संग्रहीत"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "लॉक किया गया",
+                    "additions-only": "केवल जोड़"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "इस दस्तावेज़ में अभी कोई सामग्री नहीं है।",
+                    "tagsLabel": "टैग"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "सहेजें",
+                    "saving": "सहेजा जा रहा है…",
+                    "saved": "सहेजा गया",
+                    "error": "सहेजना विफल",
+                    "idle": "कोई बदलाव नहीं",
+                    "dirty": "बिना सहेजे बदलाव…",
+                    "placeholder": "सामग्री जोड़ने के लिए टाइप करना शुरू करें…",
+                    "additionsOnlyBanner": "केवल-जोड़ लॉक: नई सामग्री अंत में जोड़ी जा सकती है, लेकिन मौजूदा पंक्तियों में बदलाव या उन्हें हटाने को सर्वर अस्वीकार कर देगा।"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "लॉक करें",
+                    "unlock": "अनलॉक करें",
+                    "modeLabel": "लॉक मोड"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "ज्ञान आधार में अपलोड करें",
+                    "hint": "फ़ाइलें यहाँ खींचकर छोड़ें, या फ़ाइलें ब्राउज़ करें पर क्लिक करें। Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV और PPTX से पाठ अपने आप निकाला जाता है।",
+                    "browse": "फ़ाइलें ब्राउज़ करें",
+                    "dismiss": "खारिज करें",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "कतार में",
+                        "uploading": "अपलोड हो रहा है",
+                        "succeeded": "अपलोड हो गया",
+                        "failed": "विफल"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "अपलोड का वर्गीकरण करें",
+                    "subtitle": "दस्तावेज़ वर्ग, वैकल्पिक विवरण और टैग चुनें। हर फ़ाइल का शीर्षक नीचे बदला जा सकता है।",
+                    "classLabel": "दस्तावेज़ वर्ग",
+                    "descriptionLabel": "विवरण (वैकल्पिक)",
+                    "tagsLabel": "टैग",
+                    "tagsPlaceholder": "खोजने या टैग जोड़ने के लिए टाइप करें, पुष्टि के लिए Enter",
+                    "tagsFetchFailed": "मौजूदा टैग लोड नहीं हो सके ({error})। आप फिर भी नए टैग टाइप कर सकते हैं।",
+                    "titleLabel": "शीर्षक",
+                    "removeTag": "टैग {tag} हटाएँ",
+                    "cancel": "रद्द करें",
+                    "confirm": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}} अपलोड करें"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF व्यूअर",
+                    "tooLargeTitle": "PDF पेज पर पूर्वावलोकन के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके अपने डिवाइस के PDF रीडर में देखने के लिए क्लिक करें।",
+                    "download": "PDF डाउनलोड करें"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX व्यूअर",
+                    "loading": "Word दस्तावेज़ रेंडर हो रहा है…",
+                    "renderFailed": "यह DOCX पेज पर रेंडर नहीं हो सका ({error})।",
+                    "tooLargeTitle": "DOCX पेज पर पूर्वावलोकन के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके Word में खोलने के लिए क्लिक करें।",
+                    "download": "DOCX डाउनलोड करें"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "स्प्रेडशीट व्यूअर",
+                    "loading": "स्प्रेडशीट रेंडर हो रही है…",
+                    "renderFailed": "यह XLSX पेज पर रेंडर नहीं हो सका ({error})।",
+                    "tooLargeTitle": "स्प्रेडशीट पेज पर पूर्वावलोकन के लिए बहुत बड़ी है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके Excel में खोलने के लिए क्लिक करें।",
+                    "download": "XLSX डाउनलोड करें",
+                    "sheetTabsLabel": "वर्कशीट टैब",
+                    "truncated": "{total} में से पहली {cap} पंक्तियाँ दिखाई जा रही हैं। बाकी देखने के लिए फ़ाइल डाउनलोड करें।",
+                    "emptyWorkbook": "वर्कबुक में कोई वर्कशीट नहीं है"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "इमेज व्यूअर",
+                    "tooLargeTitle": "इमेज पेज पर पूर्वावलोकन के लिए बहुत बड़ी है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करने के लिए क्लिक करें।",
+                    "download": "इमेज डाउनलोड करें"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "वीडियो व्यूअर",
+                    "tooLargeTitle": "वीडियो पेज पर स्ट्रीम करने के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके अपने डिवाइस पर चलाने के लिए क्लिक करें।",
+                    "download": "वीडियो डाउनलोड करें",
+                    "unsupported": "आपका ब्राउज़र पेज पर वीडियो चलाने का समर्थन नहीं करता।"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "ऑडियो व्यूअर",
+                    "tooLargeTitle": "ऑडियो पेज पर स्ट्रीम करने के लिए बहुत बड़ा है",
+                    "tooLargeBody": "यह फ़ाइल {size} की है, जो पेज पर दिखाने की {cap} सीमा से अधिक है। डाउनलोड करके अपने डिवाइस पर चलाने के लिए क्लिक करें।",
+                    "download": "ऑडियो डाउनलोड करें",
+                    "unsupported": "आपका ब्राउज़र पेज पर ऑडियो चलाने का समर्थन नहीं करता।"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "ज्ञान आधार में खोजें…",
+                    "dialogLabel": "ज्ञान आधार खोज",
+                    "inputLabel": "खोज क्वेरी",
+                    "placeholder": "दस्तावेज़ खोजने के लिए टाइप करें…",
+                    "hint": "खोजने के लिए कम से कम {min} अक्षर टाइप करें।",
+                    "loading": "खोजा जा रहा है…",
+                    "empty": "\"{query}\" से कोई दस्तावेज़ मेल नहीं खाता।",
+                    "error": "खोज विफल रही ({error})।"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "ज्ञान आधार का कोई दस्तावेज़ खोजने के लिए टाइप करें…",
+                    "empty": "\"{query}\" से कोई दस्तावेज़ मेल नहीं खाता।",
+                    "listLabel": "विकिलिंक सुझाव"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "ज्ञान आधार का कोई दस्तावेज़ या एजेंट खोजने के लिए टाइप करें…",
+                    "empty": "\"{query}\" से कुछ भी मेल नहीं खाता।",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "दस्तावेज़",
+                        "agents": "एजेंट"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "उद्धरण लोड हो रहा है…",
+                    "missing": "उद्धरण \"{raw}\" इस ज्ञान आधार में नहीं मिला।",
+                    "error": "उद्धरण का स्रोत नहीं मिल सका ({error})।",
+                    "open": "दस्तावेज़ खोलें",
+                    "citedLabel": "उद्धृत:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "दस्तावेज़ इतिहास",
+                    "dialogLabel": "ज्ञान आधार दस्तावेज़ इतिहास",
+                    "close": "बंद करें",
+                    "loading": "इतिहास लोड हो रहा है…",
+                    "error": "इतिहास लोड नहीं हो सका ({error})।",
+                    "empty": "अभी कोई पिछला संस्करण नहीं है। दस्तावेज़ के Git में मिरर होने के बाद संपादन यहाँ दिखेंगे।",
+                    "cancel": "रद्द करें",
+                    "restore": "{sha} पर पुनर्स्थापित करें",
+                    "restoring": "पुनर्स्थापित किया जा रहा है…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "दस्तावेज़ विवरण",
+                    "subtitle": "इस दस्तावेज़ का मेटाडेटा, लॉक स्थिति और इतिहास।",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "वर्ग",
+                        "status": "स्थिति",
+                        "lock": "लॉक",
+                        "tags": "टैग",
+                        "description": "विवरण",
+                        "language": "भाषा",
+                        "source": "स्रोत",
+                        "counts": "लंबाई",
+                        "history": "इतिहास"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "अनलॉक",
+                    "emptyTags": "कोई टैग नहीं",
+                    "emptyDescription": "कोई विवरण नहीं",
+                    "wordCount": "{count, plural, one {# शब्द} other {# शब्द}}",
+                    "tokenCount": "{count, plural, one {# टोकन} other {# टोकन}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "उपयोगकर्ता",
+                        "agent": "एजेंट",
+                        "imported": "आयातित",
+                        "seeded": "प्रारंभिक"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git इतिहास देखें",
+                    "historyComingSoon": "Git इतिहास दृश्य ज्ञान आधार के अगले रिलीज़ में आएगा।"
                 },
                 "addDoc": {
                     "button": "+ जोड़ें",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "{ok} हटाए गए, {failed} विफल."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "समीक्षा",
+                    "navAria": "समीक्षा कतार: {count} दस्तावेज़ समीक्षा की प्रतीक्षा में",
+                    "metaTitle": "ज्ञान आधार समीक्षा कतार",
+                    "title": "समीक्षा कतार",
+                    "subtitle": "एजेंट द्वारा लिखे गए नोट आपके स्वीकार करने तक एजेंट संदर्भ से बाहर रहते हैं।",
+                    "empty": "समीक्षा के लिए कुछ नहीं है। एजेंट द्वारा लिखे गए नए दस्तावेज़ यहाँ दिखेंगे।",
+                    "loading": "समीक्षा कतार लोड हो रही है…",
+                    "retry": "पुनः प्रयास करें",
+                    "source": "{source} से",
+                    "accept": "स्वीकारें",
+                    "editThenAccept": "संपादित करें और स्वीकारें",
+                    "supersede": "प्रतिस्थापित करें",
+                    "supersedePrompt": "इससे प्रतिस्थापित",
+                    "supersedePlaceholder": "बना रहने वाला निर्णय चुनें…",
+                    "supersedeConfirm": "प्रतिस्थापित करें",
+                    "archive": "संग्रहीत करें",
+                    "cancel": "रद्द करें",
+                    "preview": "सामग्री पूर्वावलोकन दिखाएँ या छिपाएँ",
+                    "previewLoading": "पूर्वावलोकन लोड हो रहा है…",
+                    "previewEmpty": "इस दस्तावेज़ में अभी कोई सामग्री नहीं है।",
+                    "bannerMessage": "यह दस्तावेज़ समीक्षा की प्रतीक्षा में है, इसलिए अभी एजेंट संदर्भ में नहीं जा रहा। ज़रूरत हो तो इसे संपादित करें, फिर स्वीकारें।"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "ज्ञान आधार वर्कबेंच",
+                    "metaTitle": "ज्ञान आधार वर्कबेंच",
+                    "empty": "ट्री से कोई दस्तावेज़ चुनें, या अपलोड करने के लिए कोई फ़ाइल ट्री पर खींचकर छोड़ें।",
                     "tab": {
                         "kb": "ज्ञान आधार",
-                        "originals": "Originals",
+                        "originals": "मूल फ़ाइलें",
                         "agentMemory": "एजेंट मेमोरी"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "अभी कोई मूल फ़ाइल नहीं है। अपलोड करने के लिए कोई फ़ाइल ट्री पर खींचकर छोड़ें।",
+                        "loading": "मूल फ़ाइलें लोड हो रही हैं…",
+                        "error": "मूल फ़ाइलें लोड नहीं हो सकीं।",
+                        "retry": "निकालने का पुनः प्रयास करें",
+                        "retrying": "पुनः प्रयास किया जा रहा है…",
+                        "openDocument": "निकाला गया दस्तावेज़ खोलें",
+                        "download": "मूल फ़ाइल डाउनलोड करें",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "लंबित",
+                            "running": "निकाला जा रहा है…",
+                            "succeeded": "निकाला गया",
+                            "skipped": "निकाला नहीं जा सकता",
+                            "failed": "निकालना विफल"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "पूर्वावलोकन",
+                        "savedAt": "{seconds} सेकंड पहले सहेजा गया",
+                        "saving": "सहेजा जा रहा है…",
+                        "placeholder": "लिखना शुरू करें…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "दस्तावेज़ खोजे जा रहे हैं…",
+                        "noMatches": "कोई मिलान नहीं। और टाइप करें।",
+                        "listLabel": "विकिलिंक सुझाव"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "खोजा जा रहा है…",
+                        "noMatches": "कोई मिलान नहीं। और टाइप करें।",
+                        "listLabel": "उल्लेख सुझाव",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "दस्तावेज़",
+                            "agent": "एजेंट"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "यह दस्तावेज़ कहीं और संपादित किया गया। नवीनतम संस्करण देखने के लिए फिर से लोड करें।",
+                    "reload": "फिर से लोड करें",
                     "keepMine": "मेरा संस्करण रखें",
-                    "locked": "This document is locked.",
+                    "locked": "यह दस्तावेज़ लॉक है।",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "अपलोड करने के लिए फ़ाइलें यहाँ छोड़ें",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "ज्ञान आधार में अपलोड करें",
+                            "targetClass": "लक्ष्य वर्ग",
+                            "tags": "टैग",
+                            "tagsPlaceholder": "टैग टाइप करें और Enter दबाएँ",
+                            "description": "विवरण",
+                            "descriptionPlaceholder": "अपलोड की जा रही फ़ाइलों का छोटा सारांश",
+                            "autoClassify": "निकालने के बाद एजेंट को फिर से वर्गीकृत करने दें",
+                            "upload": "अपलोड करें",
+                            "cancel": "रद्द करें"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "अपलोड हो रहा है",
+                            "done": "हो गया",
+                            "failed": "विफल"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "मेटाडेटा",
+                        "class": "वर्ग",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "टैग",
+                            "add": "टैग जोड़ें",
+                            "placeholder": "टैग टाइप करें और Enter दबाएँ",
+                            "remove": "टैग {tag} हटाएँ"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "विवरण",
+                        "descriptionPlaceholder": "इस दस्तावेज़ का छोटा सारांश",
+                        "status": "स्थिति",
+                        "statusActive": "सक्रिय",
+                        "statusArchived": "संग्रहीत",
+                        "statusDraft": "ड्राफ्ट",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "लॉक किया गया",
+                            "mode": "लॉक मोड",
+                            "modeFull": "पूर्ण लॉक",
+                            "modeAdditionsOnly": "केवल जोड़"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "भाषा",
+                        "languagePlaceholder": "BCP-47 कोड (जैसे en, en-US)",
+                        "languageInvalid": "2 से 8 अक्षरों का भाषा कोड उपयोग करें (जैसे en, en-US)।",
+                        "source": "स्रोत",
+                        "history": "Git इतिहास देखें",
+                        "historyComingSoon": "चरण E में आ रहा है",
+                        "saveFailed": "सहेजना विफल",
+                        "lockedBanner": "यह दस्तावेज़ लॉक है।"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "पूर्वावलोकन उपलब्ध नहीं: फ़ाइल बहुत बड़ी है",
+                            "description": "यह फ़ाइल {size} की है, जो पेज पर पूर्वावलोकन की {cap} सीमा से अधिक है। अपने डिवाइस पर देखने के लिए इसे डाउनलोड करें।",
+                            "download": "मूल फ़ाइल डाउनलोड करें"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "इस फ़ॉर्मैट के लिए पूर्वावलोकन उपलब्ध नहीं",
+                            "description": "{mime} के लिए पेज पर कोई व्यूअर उपलब्ध नहीं है। फ़ाइल को किसी नेटिव ऐप्लिकेशन में खोलने के लिए डाउनलोड करें।",
+                            "download": "मूल फ़ाइल डाउनलोड करें"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "नाम बदलें",
+                        "renameTitle": "दस्तावेज़ का नाम बदलें",
+                        "renameDescription": "इसे एक नया पथ दें। इस Work के दूसरे दस्तावेज़ों में इसके लिंक उसी के अनुसार अपडेट हो जाते हैं।",
+                        "renamePathLabel": "पथ",
+                        "renamePathHint": "एक वर्ग फ़ोल्डर और .md पर खत्म होने वाला फ़ाइल नाम, उदाहरण के लिए brand/voice.md",
+                        "renameInvalidPath": "एक वर्ग फ़ोल्डर और .md पर खत्म होने वाला फ़ाइल नाम उपयोग करें, जिसमें केवल अक्षर, अंक, डैश, अंडरस्कोर और बिंदु हों (उदाहरण के लिए brand/voice.md)।",
+                        "renamePathTaken": "उस पथ पर पहले से एक और दस्तावेज़ है।",
+                        "renameLinkedFromLocked": "लॉक किए गए दस्तावेज़ इस दस्तावेज़ से लिंक करते हैं। पहले उन्हें अनलॉक करें ताकि उनके लिंक अपडेट हो सकें।",
+                        "renameOrgDocumentPath": "यह पथ उस दस्तावेज़ का है जो इस Work को अपने संगठन से विरासत में मिला है। इस पथ पर या इससे नाम बदलना समर्थित नहीं है।",
                         "renamePathNesting": "कोई दस्तावेज़ किसी दूसरे दस्तावेज़ के पथ के अंदर नहीं रखा जा सकता (और न ही अपने पथ के नीचे दूसरे दस्तावेज़ रख सकता है)।",
                         "renameLinksSkipped": "नाम बदल दिया गया। {count, plural, one {# दस्तावेज़ अब भी} other {# दस्तावेज़ अब भी}} पुराने पथ से लिंक करते हैं: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "आप इस दस्तावेज़ का नाम नहीं बदल सकते: यह लॉक है, या आप इस Work को संपादित नहीं कर सकते।",
+                        "renameNotFound": "यह दस्तावेज़ अब मौजूद नहीं है। पेज फिर से लोड करें।",
+                        "renameFailed": "दस्तावेज़ का नाम नहीं बदला जा सका। पुनः प्रयास करें।",
+                        "duplicate": "डुप्लिकेट करें",
+                        "lock": "लॉक करें",
+                        "lockFull": "पूर्ण लॉक",
+                        "lockAdditionsOnly": "केवल-जोड़ लॉक",
+                        "unlock": "अनलॉक करें",
+                        "archive": "संग्रहीत करें",
+                        "delete": "हटाएँ",
+                        "copyPath": "पथ कॉपी करें",
+                        "copyWikilink": "विकिलिंक कॉपी करें",
+                        "lockedDisabledTooltip": "यह कार्रवाई करने के लिए दस्तावेज़ अनलॉक करें।",
+                        "updateFailed": "बदलाव सहेजा नहीं जा सका। पुनः प्रयास करें।",
+                        "lockFailed": "दस्तावेज़ लॉक नहीं किया जा सका। पुनः प्रयास करें।",
+                        "unlockFailed": "दस्तावेज़ अनलॉक नहीं किया जा सका। पुनः प्रयास करें।",
+                        "deleteFailed": "दस्तावेज़ हटाया नहीं जा सका। पुनः प्रयास करें।",
+                        "deleteConfirmTitle": "दस्तावेज़ हटाएँ?",
+                        "deleteConfirmInstruction": "पुष्टि के लिए \"{name}\" टाइप करें। इसे पूर्ववत नहीं किया जा सकता।",
+                        "deleteConfirmInput": "दस्तावेज़ का नाम",
+                        "deleteCancel": "रद्द करें",
+                        "deleteConfirm": "हटाएँ"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "ज्ञान आधार के दस्तावेज़ खोजें…",
+                        "empty": "ज्ञान आधार के दस्तावेज़ खोजने के लिए टाइप करें।",
+                        "noResults": "आपकी खोज से कोई दस्तावेज़ मेल नहीं खाता।",
+                        "failed": "खोज नहीं चल सकी।",
+                        "searching": "खोजा जा रहा है…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "वर्ग",
+                            "tags": "टैग",
+                            "status": "स्थिति",
+                            "locked": "केवल लॉक किए गए",
+                            "language": "भाषा"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "दस्तावेज़ का Git इतिहास",
+                        "placeholder": "इस दस्तावेज़ के लिए अभी कोई कमिट नहीं है।",
+                        "placeholderDescription": "अगला संपादन पहुँचने के बाद Git-मिरर बैकग्राउंड जॉब यह सूची भर देगा। अगर ऐसा बना रहे, तो हो सकता है बैकएंड एंडपॉइंट अभी रोल आउट हो रहा हो। आगे की प्रगति EW-732 पर देखें।",
+                        "restore": "पुनर्स्थापित करें",
+                        "restored": "पुनर्स्थापित किया गया",
+                        "failed": "पुनर्स्थापना विफल",
+                        "close": "बंद करें"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "मेमोरी खोजें",
+                    "searchPlaceholder": "शीर्षक और सामग्री खोजें…",
+                    "clear": "फ़िल्टर साफ़ करें",
+                    "typeLabel": "प्रकार",
+                    "sourceLabel": "स्रोत",
+                    "noMatches": "इन फ़िल्टर से कोई दस्तावेज़ मेल नहीं खाता।",
+                    "activeCount": "{count} मेल खाते हैं",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "मानव",
+                        "agent": "एजेंट",
+                        "synthesized": "संश्लेषित",
+                        "connector": "कनेक्टर"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "किसी व्यक्ति द्वारा लिखा गया",
+                        "agent": "एजेंट रन द्वारा लिखा गया",
+                        "synthesized": "मेमोरी समेकन द्वारा मर्ज किया गया",
+                        "connector": "कनेक्ट किए गए टूल से आया: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "मेमोरी स्वास्थ्य",
+                    "subtitle": "ज्ञान आधार एजेंटों के वास्तव में पूछे गए सवालों का कितनी अच्छी तरह जवाब दे रहा है।",
+                    "loading": "मेमोरी स्वास्थ्य मापा जा रहा है…",
+                    "error": "मेमोरी स्वास्थ्य लोड नहीं हो सका।",
+                    "retry": "पुनः प्रयास करें",
+                    "window": "पिछले {days} दिन",
+                    "notMeasurable": "अभी मापा नहीं जा सकता",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "रिकॉल हिट दर",
+                        "explainer": "हमने एजेंट के सामने जो दस्तावेज़ रखे, उनमें से उसने वास्तव में कितनों का उपयोग किया। कम दर का मतलब है कि हम गलत चीज़ें डाल रहे हैं।",
+                        "detail": "डाले गए {retrieved} दस्तावेज़ों में से {cited} उद्धृत किए गए।",
+                        "noSignal": "अभी तक किसी ने कोई दस्तावेज़ उद्धृत नहीं किया, इसलिए इसे मापा नहीं जा सकता। यहाँ 0% एक अनुमान होगा, तथ्य नहीं।"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "पुराने निर्णय",
+                        "explainer": "तय हो चुके निर्णय जिन्हें {days} दिनों से किसी ने नहीं छुआ। ज़्यादा संख्या का मतलब है कि निर्णय लॉग टीम के असली कामकाज से दूर हो रहा है।",
+                        "detail": "स्वीकृत {accepted} निर्णयों में से {stale} पुराने हैं।",
+                        "none": "अभी कोई स्वीकृत निर्णय नहीं है।"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "समीक्षा की प्रतीक्षा में",
+                        "explainer": "एजेंट द्वारा लिखे गए नोट किसी व्यक्ति के स्वीकार करने तक एजेंट संदर्भ से बाहर रहते हैं। बढ़ते बैकलॉग का मतलब है कि सीख दर्ज तो होती है, फिर बेकार चली जाती है।",
+                        "detail": "सबसे पुराना {oldest} दिनों से प्रतीक्षा में है; औसत {average} दिन।",
+                        "none": "समीक्षा के लिए कुछ भी प्रतीक्षा में नहीं है।"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "वे सवाल जिनका हम जवाब नहीं दे सके",
+                        "explainer": "ऐसी खोजें जिनसे कुछ नहीं मिला। इन्हें अगले समेकन चरण में संश्लेषण के उम्मीदवारों के रूप में भेजा जाता है।",
+                        "occurrences": "{count} बार पूछा गया",
+                        "none": "इस अवधि में हर सवाल पर कुछ न कुछ मिला।"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "डाले गए पर कभी उपयोग नहीं हुए",
+                        "retrievals": "{count} बार डाला गया",
+                        "none": "जो कुछ डाला गया, उसका उपयोग हुआ है।"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "क्यों पूछें",
+                    "title": "यह दस्तावेज़ क्यों दिखा",
+                    "subtitle": "दर्ज किया गया पुनर्प्राप्ति रिकॉर्ड: कोई AI नहीं, कोई अनुमान नहीं।",
+                    "loading": "पुनर्प्राप्ति रिकॉर्ड लोड हो रहा है…",
+                    "error": "पुनर्प्राप्ति रिकॉर्ड लोड नहीं हो सका।",
+                    "empty": "यह दस्तावेज़ पिछले {days} दिनों में पुनर्प्राप्त नहीं हुआ।",
+                    "alwaysInjected": "हमेशा डाला जाता है (कोई क्वेरी नहीं)",
+                    "resultCount": "{count} दस्तावेज़ मिले",
+                    "citations": "{count} बार उद्धृत",
+                    "total": "पिछले {days} दिनों में {count} पुनर्प्राप्तियाँ",
+                    "close": "बंद करें"
                 }
             },
             "runsSummary": {

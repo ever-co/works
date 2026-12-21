@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "База знаний",
+                "subtitle": "Институциональный контекст каждого Work: документы, на которые опираются генерация и диалоги.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Документы",
+                        "empty": "Дерево документов появится здесь, когда вы загрузите или создадите документ базы знаний.",
                         "inheritedSection": {
                             "title": "Унаследовано от организации",
                             "description": "Документы только для чтения, принадлежащие вашей организации. Откройте один, чтобы просмотреть или переопределить локально.",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Редактор",
+                        "empty": "Выберите документ слева, чтобы просмотреть или изменить его. Перетащите файл в любое место, чтобы загрузить его."
                     },
                     "ai": {
                         "title": "Агент рабочего пространства",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Здесь появится диалог с агентом рабочего пространства. Используйте @kb:path, чтобы ответы опирались на документы."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Бренд",
+                    "legal": "Юридическое",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Стиль",
+                    "glossary": "Глоссарий",
+                    "competitors": "Конкуренты",
+                    "personas": "Персоны",
+                    "research": "Исследования",
+                    "output": "Результаты",
+                    "freeform": "Свободная форма",
+                    "decision": "Решение"
                 },
                 "inherited": {
                     "bannerLabel": "Уведомление о унаследованном документе",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "Не удалось создать форк унаследованного документа. Повторите попытку или обновите страницу."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Черновик",
+                    "active": "Активен",
+                    "archived": "В архиве"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Заблокирован",
+                    "additions-only": "Только добавление"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "У этого документа пока нет содержимого.",
+                    "tagsLabel": "Теги"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Сохранить",
+                    "saving": "Сохранение…",
+                    "saved": "Сохранено",
+                    "error": "Не удалось сохранить",
+                    "idle": "Ожидание",
+                    "dirty": "Несохранённые изменения…",
+                    "placeholder": "Начните печатать, чтобы добавить содержимое…",
+                    "additionsOnlyBanner": "Блокировка «только добавление»: добавлять новое содержимое можно, но правки и удаление существующих строк сервер отклонит."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Заблокировать",
+                    "unlock": "Разблокировать",
+                    "modeLabel": "Режим блокировки"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Загрузка в базу знаний",
+                    "hint": "Перетащите файлы сюда или нажмите «Выбрать файлы». Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV и PPTX извлекаются автоматически.",
+                    "browse": "Выбрать файлы",
+                    "dismiss": "Закрыть",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "В очереди",
+                        "uploading": "Загрузка",
+                        "succeeded": "Загружено",
+                        "failed": "Ошибка"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Классификация загрузки",
+                    "subtitle": "Выберите класс документа, при желании добавьте описание и теги. Заголовки отдельных файлов можно изменить ниже.",
+                    "classLabel": "Класс документа",
+                    "descriptionLabel": "Описание (необязательно)",
+                    "tagsLabel": "Теги",
+                    "tagsPlaceholder": "Введите для поиска или добавления тега, Enter для подтверждения",
+                    "tagsFetchFailed": "Не удалось загрузить существующие теги ({error}). Вы по-прежнему можете вводить новые теги.",
+                    "titleLabel": "Заголовок",
+                    "removeTag": "Удалить тег {tag}",
+                    "cancel": "Отмена",
+                    "confirm": "Загрузить {count, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Просмотр PDF",
+                    "tooLargeTitle": "PDF слишком большой для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и открыть в локальной программе для чтения PDF.",
+                    "download": "Скачать PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Просмотр DOCX",
+                    "loading": "Отрисовка документа Word…",
+                    "renderFailed": "Не удалось показать этот DOCX на странице ({error}).",
+                    "tooLargeTitle": "DOCX слишком большой для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и открыть в Word.",
+                    "download": "Скачать DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Просмотр таблиц",
+                    "loading": "Отрисовка таблицы…",
+                    "renderFailed": "Не удалось показать этот XLSX на странице ({error}).",
+                    "tooLargeTitle": "Таблица слишком большая для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и открыть в Excel.",
+                    "download": "Скачать XLSX",
+                    "sheetTabsLabel": "Вкладки листов",
+                    "truncated": "Показаны первые {cap} из {total} строк. Скачайте файл, чтобы увидеть остальные.",
+                    "emptyWorkbook": "В книге нет листов"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Просмотр изображений",
+                    "tooLargeTitle": "Изображение слишком большое для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его.",
+                    "download": "Скачать изображение"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Просмотр видео",
+                    "tooLargeTitle": "Видео слишком большое для воспроизведения на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и воспроизвести локально.",
+                    "download": "Скачать видео",
+                    "unsupported": "Ваш браузер не поддерживает воспроизведение видео на странице."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Просмотр аудио",
+                    "tooLargeTitle": "Аудиофайл слишком большой для воспроизведения на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и воспроизвести локально.",
+                    "download": "Скачать аудио",
+                    "unsupported": "Ваш браузер не поддерживает воспроизведение аудио на странице."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Поиск по базе знаний…",
+                    "dialogLabel": "Поиск по базе знаний",
+                    "inputLabel": "Поисковый запрос",
+                    "placeholder": "Начните вводить для поиска документов…",
+                    "hint": "Введите не менее {min} символов для поиска.",
+                    "loading": "Поиск…",
+                    "empty": "Нет документов, соответствующих «{query}».",
+                    "error": "Не удалось выполнить поиск ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Начните вводить для поиска документа базы знаний…",
+                    "empty": "Нет документов, соответствующих «{query}».",
+                    "listLabel": "Подсказки вики-ссылок"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Начните вводить для поиска документа базы знаний или агента…",
+                    "empty": "Ничего не найдено по запросу «{query}».",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Документы",
+                        "agents": "Агенты"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Загрузка цитаты…",
+                    "missing": "Цитата «{raw}» не найдена в этой базе знаний.",
+                    "error": "Не удалось обработать цитату ({error}).",
+                    "open": "Открыть документ",
+                    "citedLabel": "Цитируется:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "История документа",
+                    "dialogLabel": "История документа базы знаний",
+                    "close": "Закрыть",
+                    "loading": "Загрузка истории…",
+                    "error": "Не удалось загрузить историю ({error}).",
+                    "empty": "Предыдущих версий пока нет. Правки появятся здесь, когда документ будет отражён в Git.",
+                    "cancel": "Отмена",
+                    "restore": "Восстановить до {sha}",
+                    "restoring": "Восстановление…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Сведения о документе",
+                    "subtitle": "Метаданные, состояние блокировки и история этого документа.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "Класс",
+                        "status": "Статус",
+                        "lock": "Блокировка",
+                        "tags": "Теги",
+                        "description": "Описание",
+                        "language": "Язык",
+                        "source": "Источник",
+                        "counts": "Объём",
+                        "history": "История"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Разблокирован",
+                    "emptyTags": "Нет тегов",
+                    "emptyDescription": "Нет описания",
+                    "wordCount": "{count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}",
+                    "tokenCount": "{count, plural, one {# токен} few {# токена} many {# токенов} other {# токена}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Пользователь",
+                        "agent": "Агент",
+                        "imported": "Импортирован",
+                        "seeded": "Предзагружен"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Открыть историю Git",
+                    "historyComingSoon": "Просмотр истории Git появится в следующем выпуске базы знаний."
                 },
                 "addDoc": {
                     "button": "+ Добавить",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "Удалено {ok}, не удалось {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Проверка",
+                    "navAria": "Очередь на проверку, ожидают проверки: {count}",
+                    "metaTitle": "Очередь на проверку базы знаний",
+                    "title": "Очередь на проверку",
+                    "subtitle": "Заметки, написанные агентами, не попадают в контекст агентов, пока вы их не примете.",
+                    "empty": "Проверять нечего. Новые документы, написанные агентами, появятся здесь.",
+                    "loading": "Загрузка очереди на проверку…",
+                    "retry": "Повторить",
+                    "source": "Источник: {source}",
+                    "accept": "Принять",
+                    "editThenAccept": "Изменить и принять",
+                    "supersede": "Заменить",
+                    "supersedePrompt": "Заменяется на",
+                    "supersedePlaceholder": "Выберите решение, которое останется…",
+                    "supersedeConfirm": "Заменить",
+                    "archive": "Архивировать",
+                    "cancel": "Отмена",
+                    "preview": "Показать или скрыть предпросмотр содержимого",
+                    "previewLoading": "Загрузка предпросмотра…",
+                    "previewEmpty": "У этого документа пока нет содержимого.",
+                    "bannerMessage": "Этот документ ожидает проверки и пока не попадает в контекст агентов. При необходимости измените его, затем примите."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Мастерская базы знаний",
+                    "metaTitle": "Мастерская базы знаний",
+                    "empty": "Выберите документ в дереве или перетащите файл на дерево, чтобы загрузить его.",
                     "tab": {
                         "kb": "База знаний",
-                        "originals": "Originals",
+                        "originals": "Оригиналы",
                         "agentMemory": "Память агентов"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Оригинальных файлов пока нет. Перетащите файл на дерево, чтобы загрузить его.",
+                        "loading": "Загрузка оригиналов…",
+                        "error": "Не удалось загрузить оригиналы.",
+                        "retry": "Повторить извлечение",
+                        "retrying": "Повтор…",
+                        "openDocument": "Открыть извлечённый документ",
+                        "download": "Скачать оригинал",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "В ожидании",
+                            "running": "Извлечение…",
+                            "succeeded": "Извлечено",
+                            "skipped": "Не извлекается",
+                            "failed": "Ошибка извлечения"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Предпросмотр",
+                        "savedAt": "Сохранено {seconds} с назад",
+                        "saving": "Сохранение…",
+                        "placeholder": "Начните писать…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Поиск документов…",
+                        "noMatches": "Совпадений нет. Введите больше.",
+                        "listLabel": "Подсказки вики-ссылок"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Поиск…",
+                        "noMatches": "Совпадений нет. Введите больше.",
+                        "listLabel": "Подсказки упоминаний",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Документ",
+                            "agent": "Агент"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Этот документ был изменён в другом месте. Перезагрузите, чтобы увидеть последнюю версию.",
+                    "reload": "Перезагрузить",
                     "keepMine": "Оставить мою версию",
-                    "locked": "This document is locked.",
+                    "locked": "Этот документ заблокирован.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Перетащите файлы сюда, чтобы загрузить их",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Загрузка в базу знаний",
+                            "targetClass": "Целевой класс",
+                            "tags": "Теги",
+                            "tagsPlaceholder": "Введите тег и нажмите Enter",
+                            "description": "Описание",
+                            "descriptionPlaceholder": "Краткое описание загружаемых файлов",
+                            "autoClassify": "Разрешить агенту переклассифицировать после извлечения",
+                            "upload": "Загрузить",
+                            "cancel": "Отмена"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Загрузка",
+                            "done": "Готово",
+                            "failed": "Ошибка"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Метаданные",
+                        "class": "Класс",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Теги",
+                            "add": "Добавить тег",
+                            "placeholder": "Введите тег и нажмите Enter",
+                            "remove": "Удалить тег {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "Описание",
+                        "descriptionPlaceholder": "Краткое описание этого документа",
+                        "status": "Статус",
+                        "statusActive": "Активен",
+                        "statusArchived": "В архиве",
+                        "statusDraft": "Черновик",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Заблокирован",
+                            "mode": "Режим блокировки",
+                            "modeFull": "Полная блокировка",
+                            "modeAdditionsOnly": "Только добавление"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Язык",
+                        "languagePlaceholder": "Код BCP-47 (например, en, en-US)",
+                        "languageInvalid": "Используйте код языка длиной от 2 до 8 символов (например, en, en-US).",
+                        "source": "Источник",
+                        "history": "Открыть историю Git",
+                        "historyComingSoon": "Появится на этапе E",
+                        "saveFailed": "Не удалось сохранить",
+                        "lockedBanner": "Этот документ заблокирован."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Предпросмотр недоступен: файл слишком большой",
+                            "description": "Размер файла {size}, это больше лимита предпросмотра на странице ({cap}). Скачайте его, чтобы просмотреть локально.",
+                            "download": "Скачать оригинал"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Предпросмотр недоступен для этого формата",
+                            "description": "Для {mime} нет встроенного средства просмотра. Скачайте файл, чтобы открыть его в приложении на устройстве.",
+                            "download": "Скачать оригинал"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Переименовать",
+                        "renameTitle": "Переименовать документ",
+                        "renameDescription": "Задайте новый путь. Ссылки на документ в других документах этого Work будут обновлены соответственно.",
+                        "renamePathLabel": "Путь",
+                        "renamePathHint": "Папка класса и имя файла с окончанием .md, например brand/voice.md",
+                        "renameInvalidPath": "Укажите папку класса и имя файла с окончанием .md, используя только буквы, цифры, дефисы, подчёркивания и точки (например, brand/voice.md).",
+                        "renamePathTaken": "По этому пути уже есть другой документ.",
+                        "renameLinkedFromLocked": "На этот документ ссылаются заблокированные документы. Сначала разблокируйте их, чтобы их ссылки можно было обновить.",
+                        "renameOrgDocumentPath": "Этот путь принадлежит документу, который этот Work наследует от своей организации. Переименование в этот путь или из него не поддерживается.",
                         "renamePathNesting": "Документ нельзя сохранить внутри пути другого документа (или хранить другие документы под своим путём).",
                         "renameLinksSkipped": "Переименовано. {count, plural, one {# документ всё ещё ссылается} few {# документа всё ещё ссылаются} many {# документов всё ещё ссылаются} other {# документа всё ещё ссылаются}} на старый путь: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Вы не можете переименовать этот документ: он заблокирован или у вас нет прав на изменение этого Work.",
+                        "renameNotFound": "Этот документ больше не существует. Перезагрузите страницу.",
+                        "renameFailed": "Не удалось переименовать документ. Попробуйте снова.",
+                        "duplicate": "Дублировать",
+                        "lock": "Заблокировать",
+                        "lockFull": "Полная блокировка",
+                        "lockAdditionsOnly": "Блокировка «только добавление»",
+                        "unlock": "Разблокировать",
+                        "archive": "Архивировать",
+                        "delete": "Удалить",
+                        "copyPath": "Копировать путь",
+                        "copyWikilink": "Копировать вики-ссылку",
+                        "lockedDisabledTooltip": "Разблокируйте документ, чтобы выполнить это действие.",
+                        "updateFailed": "Не удалось сохранить изменение. Попробуйте снова.",
+                        "lockFailed": "Не удалось заблокировать документ. Попробуйте снова.",
+                        "unlockFailed": "Не удалось разблокировать документ. Попробуйте снова.",
+                        "deleteFailed": "Не удалось удалить документ. Попробуйте снова.",
+                        "deleteConfirmTitle": "Удалить документ?",
+                        "deleteConfirmInstruction": "Введите «{name}», чтобы подтвердить. Действие нельзя отменить.",
+                        "deleteConfirmInput": "Название документа",
+                        "deleteCancel": "Отмена",
+                        "deleteConfirm": "Удалить"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Поиск документов базы знаний…",
+                        "empty": "Начните вводить для поиска документов базы знаний.",
+                        "noResults": "Ни один документ не соответствует запросу.",
+                        "failed": "Не удалось выполнить поиск.",
+                        "searching": "Поиск…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "Класс",
+                            "tags": "Теги",
+                            "status": "Статус",
+                            "locked": "Только заблокированные",
+                            "language": "Язык"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "История Git документа",
+                        "placeholder": "Для этого документа пока нет коммитов.",
+                        "placeholderDescription": "Фоновый процесс зеркалирования в Git заполнит этот список после следующей правки. Если ничего не меняется, возможно, эндпоинт бэкенда ещё развёртывается: следите за ходом работ в EW-732.",
+                        "restore": "Восстановить",
+                        "restored": "Восстановлено",
+                        "failed": "Не удалось восстановить",
+                        "close": "Закрыть"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Поиск по памяти",
+                    "searchPlaceholder": "Поиск по заголовкам и содержимому…",
+                    "clear": "Сбросить фильтры",
+                    "typeLabel": "Тип",
+                    "sourceLabel": "Источник",
+                    "noMatches": "Нет документов, соответствующих этим фильтрам.",
+                    "activeCount": "Совпадений: {count}",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "Человек",
+                        "agent": "Агент",
+                        "synthesized": "Синтезирован",
+                        "connector": "Коннектор"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Написано человеком",
+                        "agent": "Написано при запуске агента",
+                        "synthesized": "Объединено при консолидации памяти",
+                        "connector": "Получено из подключённого инструмента: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Состояние памяти",
+                    "subtitle": "Насколько хорошо база знаний отвечает на вопросы, которые агенты действительно задают.",
+                    "loading": "Оценка состояния памяти…",
+                    "error": "Не удалось загрузить состояние памяти.",
+                    "retry": "Повторить",
+                    "window": "Последние {days} дн.",
+                    "notMeasurable": "Пока невозможно измерить",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Доля попаданий при извлечении",
+                        "explainer": "Сколько из документов, которые мы показываем агенту, он действительно использовал. Низкое значение означает, что мы подставляем не то.",
+                        "detail": "Процитировано {cited} из {retrieved} подставленных документов.",
+                        "noSignal": "Пока ни один документ не процитирован, поэтому измерить это нельзя: 0% здесь был бы догадкой, а не фактом."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Устаревшие решения",
+                        "explainer": "Принятые решения, которые никто не трогал {days} дн. Высокое значение означает, что журнал решений расходится с тем, как команда работает на самом деле.",
+                        "detail": "Устарело {stale} из {accepted} принятых решений.",
+                        "none": "Принятых решений пока нет."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Ожидают проверки",
+                        "explainer": "Заметки, написанные агентами, не попадают в контекст агентов, пока человек их не примет. Растущая очередь означает, что знания собираются, а затем отбрасываются.",
+                        "detail": "Дней в ожидании: самый старый {oldest}, в среднем {average}.",
+                        "none": "Ничто не ожидает проверки."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Вопросы, на которые мы не смогли ответить",
+                        "explainer": "Поиски, которые ничего не вернули. Они передаются в следующий проход консолидации как кандидаты для синтеза.",
+                        "occurrences": "запросов: {count}",
+                        "none": "Каждый вопрос за этот период что-то вернул."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Подставлены, но не использованы",
+                        "retrievals": "подстановок: {count}",
+                        "none": "Всё подставленное было использовано."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Спросить почему",
+                    "title": "Почему появился этот документ",
+                    "subtitle": "Записанная история извлечений: без ИИ и без догадок.",
+                    "loading": "Загрузка истории извлечений…",
+                    "error": "Не удалось загрузить историю извлечений.",
+                    "empty": "Этот документ не извлекался за последние {days} дн.",
+                    "alwaysInjected": "Подставляется всегда (без запроса)",
+                    "resultCount": "Возвращено документов: {count}",
+                    "citations": "Цитирований: {count}",
+                    "total": "Извлечений за последние {days} дн.: {count}",
+                    "close": "Закрыть"
                 }
             },
             "runsSummary": {

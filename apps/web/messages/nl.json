@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Kennisbank",
+                "subtitle": "Institutionele context per Work: documenten die generatie en gesprekken onderbouwen.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Documenten",
+                        "empty": "De documentstructuur verschijnt hier zodra je een kennisbankdocument uploadt of maakt.",
                         "inheritedSection": {
                             "title": "Overgenomen van organisatie",
                             "description": "Alleen-lezen documenten van uw organisatie. Open er een om hem te bekijken of lokaal te overschrijven.",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Bewerker",
+                        "empty": "Selecteer links een document om het te bekijken of te bewerken. Sleep een bestand ergens naartoe om het te uploaden."
                     },
                     "ai": {
                         "title": "Werkruimte-agent",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Het gesprek met de werkruimte-agent verschijnt hier. Gebruik @kb:path om antwoorden te onderbouwen."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Merk",
+                    "legal": "Juridisch",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Stijl",
+                    "glossary": "Woordenlijst",
+                    "competitors": "Concurrenten",
+                    "personas": "Persona's",
+                    "research": "Onderzoek",
+                    "output": "Resultaten",
+                    "freeform": "Vrije vorm",
+                    "decision": "Besluit"
                 },
                 "inherited": {
                     "bannerLabel": "Melding voor overgenomen document",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "Het overgenomen document kon niet worden geforkt. Probeer opnieuw of vernieuw de pagina."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Concept",
+                    "active": "Actief",
+                    "archived": "Gearchiveerd"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Vergrendeld",
+                    "additions-only": "Alleen toevoegingen"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
+                    "emptyBody": "Dit document heeft nog geen inhoud.",
                     "tagsLabel": "Tags"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Opslaan",
+                    "saving": "Opslaan…",
+                    "saved": "Opgeslagen",
+                    "error": "Opslaan mislukt",
+                    "idle": "Inactief",
+                    "dirty": "Niet-opgeslagen wijzigingen…",
+                    "placeholder": "Begin met typen om inhoud toe te voegen…",
+                    "additionsOnlyBanner": "Vergrendeling voor alleen toevoegingen: nieuwe inhoud toevoegen mag, maar wijzigingen aan of verwijderingen van bestaande regels worden door de server geweigerd."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Vergrendelen",
+                    "unlock": "Ontgrendelen",
+                    "modeLabel": "Vergrendelingsmodus"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Uploaden naar kennisbank",
+                    "hint": "Sleep bestanden hierheen of klik op Bestanden kiezen. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV en PPTX worden automatisch geëxtraheerd.",
+                    "browse": "Bestanden kiezen",
+                    "dismiss": "Sluiten",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "In wachtrij",
+                        "uploading": "Bezig met uploaden",
+                        "succeeded": "Geüpload",
+                        "failed": "Mislukt"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
+                    "title": "Upload classificeren",
+                    "subtitle": "Kies de documentklasse, een optionele beschrijving en tags. De titels per bestand kun je hieronder bewerken.",
+                    "classLabel": "Documentklasse",
+                    "descriptionLabel": "Beschrijving (optioneel)",
                     "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "tagsPlaceholder": "Typ om een tag te zoeken of toe te voegen, Enter om te bevestigen",
+                    "tagsFetchFailed": "Bestaande tags konden niet worden geladen ({error}). Je kunt nog steeds nieuwe tags typen.",
+                    "titleLabel": "Titel",
+                    "removeTag": "Tag {tag} verwijderen",
+                    "cancel": "Annuleren",
+                    "confirm": "{count, plural, one {# bestand} other {# bestanden}} uploaden"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF-viewer",
+                    "tooLargeTitle": "PDF te groot voor een voorbeeld op de pagina",
+                    "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in je lokale PDF-lezer te bekijken.",
+                    "download": "PDF downloaden"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX-viewer",
+                    "loading": "Word-document weergeven…",
+                    "renderFailed": "Deze DOCX kon niet op de pagina worden weergegeven ({error}).",
+                    "tooLargeTitle": "DOCX te groot voor een voorbeeld op de pagina",
+                    "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Word te openen.",
+                    "download": "DOCX downloaden"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Spreadsheetviewer",
+                    "loading": "Spreadsheet weergeven…",
+                    "renderFailed": "Deze XLSX kon niet op de pagina worden weergegeven ({error}).",
+                    "tooLargeTitle": "Spreadsheet te groot voor een voorbeeld op de pagina",
+                    "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Excel te openen.",
+                    "download": "XLSX downloaden",
+                    "sheetTabsLabel": "Werkbladtabbladen",
+                    "truncated": "De eerste {cap} van {total} rijen worden getoond. Download het bestand om de rest te zien.",
+                    "emptyWorkbook": "Werkmap bevat geen werkbladen"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Afbeeldingsviewer",
+                    "tooLargeTitle": "Afbeelding te groot voor een voorbeeld op de pagina",
+                    "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden.",
+                    "download": "Afbeelding downloaden"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Videoviewer",
+                    "tooLargeTitle": "Video te groot om op de pagina af te spelen",
+                    "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en lokaal af te spelen.",
+                    "download": "Video downloaden",
+                    "unsupported": "Je browser ondersteunt het afspelen van video op de pagina niet."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Audioviewer",
+                    "tooLargeTitle": "Audio te groot om op de pagina af te spelen",
+                    "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en lokaal af te spelen.",
+                    "download": "Audio downloaden",
+                    "unsupported": "Je browser ondersteunt het afspelen van audio op de pagina niet."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Kennisbank doorzoeken…",
+                    "dialogLabel": "Zoeken in kennisbank",
+                    "inputLabel": "Zoekopdracht",
+                    "placeholder": "Typ om documenten te zoeken…",
+                    "hint": "Typ minstens {min} tekens om te zoeken.",
+                    "loading": "Zoeken…",
+                    "empty": "Geen documenten gevonden voor \"{query}\".",
+                    "error": "Zoeken mislukt ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Typ om een kennisbankdocument te zoeken…",
+                    "empty": "Geen documenten gevonden voor \"{query}\".",
+                    "listLabel": "Wikilink-suggesties"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Typ om een kennisbankdocument of agent te zoeken…",
+                    "empty": "Niets gevonden voor \"{query}\".",
                     "sections": {
-                        "docs": "Documents",
+                        "docs": "Documenten",
                         "agents": "Agents"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Bronverwijzing laden…",
+                    "missing": "Bronverwijzing \"{raw}\" niet gevonden in deze kennisbank.",
+                    "error": "Bronverwijzing kon niet worden opgezocht ({error}).",
+                    "open": "Document openen",
+                    "citedLabel": "Geciteerd:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Documentgeschiedenis",
+                    "dialogLabel": "Geschiedenis van kennisbankdocument",
+                    "close": "Sluiten",
+                    "loading": "Geschiedenis laden…",
+                    "error": "Geschiedenis laden mislukt ({error}).",
+                    "empty": "Nog geen eerdere versies. Bewerkingen verschijnen hier zodra het document naar Git is gespiegeld.",
+                    "cancel": "Annuleren",
+                    "restore": "Herstellen naar {sha}",
+                    "restoring": "Herstellen…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Documentdetails",
+                    "subtitle": "Metadata, vergrendelingsstatus en geschiedenis van dit document.",
                     "sections": {
-                        "class": "Class",
+                        "class": "Klasse",
                         "status": "Status",
-                        "lock": "Lock",
+                        "lock": "Vergrendeling",
                         "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "description": "Beschrijving",
+                        "language": "Taal",
+                        "source": "Bron",
+                        "counts": "Lengte",
+                        "history": "Geschiedenis"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
+                    "unlocked": "Ontgrendeld",
+                    "emptyTags": "Geen tags",
+                    "emptyDescription": "Geen beschrijving",
+                    "wordCount": "{count, plural, one {# woord} other {# woorden}}",
                     "tokenCount": "{count, plural, one {# token} other {# tokens}}",
                     "sources": {
-                        "user": "User",
+                        "user": "Gebruiker",
                         "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "imported": "Geïmporteerd",
+                        "seeded": "Vooraf geladen"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git-geschiedenis bekijken",
+                    "historyComingSoon": "De weergave van de Git-geschiedenis komt in de volgende kennisbankrelease."
                 },
                 "addDoc": {
                     "button": "+ Toevoegen",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "{ok} verwijderd, {failed} mislukt."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Beoordelen",
+                    "navAria": "Beoordelingswachtrij: {count} in afwachting van beoordeling",
+                    "metaTitle": "Beoordelingswachtrij van de kennisbank",
+                    "title": "Beoordelingswachtrij",
+                    "subtitle": "Door agents geschreven notities blijven buiten de agentcontext totdat je ze accepteert.",
+                    "empty": "Niets te beoordelen. Nieuwe door agents geschreven documenten verschijnen hier.",
+                    "loading": "Beoordelingswachtrij laden…",
+                    "retry": "Opnieuw proberen",
+                    "source": "Bron: {source}",
+                    "accept": "Accepteren",
+                    "editThenAccept": "Bewerken en accepteren",
+                    "supersede": "Vervangen",
+                    "supersedePrompt": "Vervangen door",
+                    "supersedePlaceholder": "Kies het besluit dat blijft…",
+                    "supersedeConfirm": "Vervangen",
+                    "archive": "Archiveren",
+                    "cancel": "Annuleren",
+                    "preview": "Inhoudsvoorbeeld tonen of verbergen",
+                    "previewLoading": "Voorbeeld laden…",
+                    "previewEmpty": "Dit document heeft nog geen inhoud.",
+                    "bannerMessage": "Dit document wacht op beoordeling en voedt de agentcontext nog niet. Bewerk het indien nodig en accepteer het daarna."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Kennisbankwerkbank",
+                    "metaTitle": "Kennisbankwerkbank",
+                    "empty": "Selecteer een document in de structuur, of sleep een bestand naar de structuur om het te uploaden.",
                     "tab": {
                         "kb": "Kennisbank",
-                        "originals": "Originals",
+                        "originals": "Originelen",
                         "agentMemory": "Agentgeheugen"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Nog geen originele bestanden. Sleep een bestand naar de structuur om het te uploaden.",
+                        "loading": "Originelen laden…",
+                        "error": "Originelen konden niet worden geladen.",
+                        "retry": "Extractie opnieuw proberen",
+                        "retrying": "Opnieuw proberen…",
+                        "openDocument": "Geëxtraheerd document openen",
+                        "download": "Origineel downloaden",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "In afwachting",
+                            "running": "Extraheren…",
+                            "succeeded": "Geëxtraheerd",
+                            "skipped": "Niet extraheerbaar",
+                            "failed": "Extractie mislukt"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Voorbeeld",
+                        "savedAt": "{seconds}s geleden opgeslagen",
+                        "saving": "Opslaan…",
+                        "placeholder": "Begin met schrijven…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Documenten zoeken…",
+                        "noMatches": "Geen resultaten. Typ verder.",
+                        "listLabel": "Wikilink-suggesties"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Zoeken…",
+                        "noMatches": "Geen resultaten. Typ verder.",
+                        "listLabel": "Vermeldingssuggesties",
                         "label": {
-                            "doc": "Doc",
+                            "doc": "Document",
                             "agent": "Agent"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Dit document is elders bewerkt. Laad opnieuw om de nieuwste versie te zien.",
+                    "reload": "Opnieuw laden",
                     "keepMine": "Mijn versie behouden",
-                    "locked": "This document is locked.",
+                    "locked": "Dit document is vergrendeld.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Zet bestanden hier neer om ze te uploaden",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
+                            "title": "Uploaden naar kennisbank",
+                            "targetClass": "Doelklasse",
                             "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "tagsPlaceholder": "Typ een tag en druk op Enter",
+                            "description": "Beschrijving",
+                            "descriptionPlaceholder": "Korte samenvatting van de bestanden die je uploadt",
+                            "autoClassify": "De agent na extractie opnieuw laten classificeren",
+                            "upload": "Uploaden",
+                            "cancel": "Annuleren"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Bezig met uploaden",
+                            "done": "Klaar",
+                            "failed": "Mislukt"
                         }
                     },
                     "metadata": {
                         "title": "Metadata",
-                        "class": "Class",
+                        "class": "Klasse",
                         "tags": {
                             "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "add": "Tag toevoegen",
+                            "placeholder": "Typ een tag en druk op Enter",
+                            "remove": "Tag {tag} verwijderen"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
+                        "description": "Beschrijving",
+                        "descriptionPlaceholder": "Korte samenvatting van dit document",
                         "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "statusActive": "Actief",
+                        "statusArchived": "Gearchiveerd",
+                        "statusDraft": "Concept",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Vergrendeld",
+                            "mode": "Vergrendelingsmodus",
+                            "modeFull": "Volledige vergrendeling",
+                            "modeAdditionsOnly": "Alleen toevoegingen"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Taal",
+                        "languagePlaceholder": "BCP-47-code (bijv. en, en-US)",
+                        "languageInvalid": "Gebruik een taalcode van 2 tot 8 tekens (bijv. en, en-US).",
+                        "source": "Bron",
+                        "history": "Git-geschiedenis bekijken",
+                        "historyComingSoon": "Gepland voor fase E",
+                        "saveFailed": "Opslaan mislukt",
+                        "lockedBanner": "Dit document is vergrendeld."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Voorbeeld niet beschikbaar: bestand te groot",
+                            "description": "Dit bestand is {size}, groter dan de limiet van {cap} voor een voorbeeld op de pagina. Download het om het lokaal te bekijken.",
+                            "download": "Origineel downloaden"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Geen voorbeeld beschikbaar voor dit formaat",
+                            "description": "Er is geen viewer op de pagina beschikbaar voor {mime}. Download het bestand om het in een systeemeigen toepassing te openen.",
+                            "download": "Origineel downloaden"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Hernoemen",
+                        "renameTitle": "Document hernoemen",
+                        "renameDescription": "Geef het een nieuw pad. Links ernaar in andere documenten van dit Work worden mee aangepast.",
+                        "renamePathLabel": "Pad",
+                        "renamePathHint": "Een klassemap en een bestandsnaam die eindigt op .md, bijvoorbeeld brand/voice.md",
+                        "renameInvalidPath": "Gebruik een klassemap en een bestandsnaam die eindigt op .md, met alleen letters, cijfers, streepjes, underscores en punten (bijvoorbeeld brand/voice.md).",
+                        "renamePathTaken": "Er staat al een ander document op dat pad.",
+                        "renameLinkedFromLocked": "Vergrendelde documenten linken naar dit document. Ontgrendel ze eerst zodat hun links kunnen worden bijgewerkt.",
+                        "renameOrgDocumentPath": "Dat pad hoort bij een document dat dit Work van zijn organisatie overneemt. Hernoemen naar of vanaf dat pad wordt niet ondersteund.",
                         "renamePathNesting": "Een document kan niet in het pad van een ander document worden opgeslagen (en geen andere documenten onder zijn eigen pad bevatten).",
                         "renameLinksSkipped": "Hernoemd. {count, plural, one {# document verwijst} other {# documenten verwijzen}} nog naar het oude pad: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Je kunt dit document niet hernoemen: het is vergrendeld, of je kunt dit Work niet bewerken.",
+                        "renameNotFound": "Dit document bestaat niet meer. Laad de pagina opnieuw.",
+                        "renameFailed": "Het document kon niet worden hernoemd. Probeer het opnieuw.",
+                        "duplicate": "Dupliceren",
+                        "lock": "Vergrendelen",
+                        "lockFull": "Volledige vergrendeling",
+                        "lockAdditionsOnly": "Vergrendeling voor alleen toevoegingen",
+                        "unlock": "Ontgrendelen",
+                        "archive": "Archiveren",
+                        "delete": "Verwijderen",
+                        "copyPath": "Pad kopiëren",
+                        "copyWikilink": "Wikilink kopiëren",
+                        "lockedDisabledTooltip": "Ontgrendel het document om deze actie uit te voeren.",
+                        "updateFailed": "De wijziging kon niet worden opgeslagen. Probeer het opnieuw.",
+                        "lockFailed": "Het document kon niet worden vergrendeld. Probeer het opnieuw.",
+                        "unlockFailed": "Het document kon niet worden ontgrendeld. Probeer het opnieuw.",
+                        "deleteFailed": "Het document kon niet worden verwijderd. Probeer het opnieuw.",
+                        "deleteConfirmTitle": "Document verwijderen?",
+                        "deleteConfirmInstruction": "Typ \"{name}\" om te bevestigen. Dit kan niet ongedaan worden gemaakt.",
+                        "deleteConfirmInput": "Documentnaam",
+                        "deleteCancel": "Annuleren",
+                        "deleteConfirm": "Verwijderen"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Kennisbankdocumenten doorzoeken…",
+                        "empty": "Typ om kennisbankdocumenten te zoeken.",
+                        "noResults": "Geen documenten gevonden voor je zoekopdracht.",
+                        "failed": "De zoekopdracht kon niet worden uitgevoerd.",
+                        "searching": "Zoeken…",
                         "filter": {
-                            "class": "Class",
+                            "class": "Klasse",
                             "tags": "Tags",
                             "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "locked": "Alleen vergrendeld",
+                            "language": "Taal"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Git-geschiedenis van het document",
+                        "placeholder": "Nog geen commits voor dit document.",
+                        "placeholderDescription": "Het achtergrondproces dat naar Git spiegelt, vult deze lijst na de volgende bewerking. Blijft dit zo, dan wordt het backend-endpoint mogelijk nog uitgerold: volg de voortgang in EW-732.",
+                        "restore": "Herstellen",
+                        "restored": "Hersteld",
+                        "failed": "Herstellen mislukt",
+                        "close": "Sluiten"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
+                    "searchLabel": "Geheugen doorzoeken",
+                    "searchPlaceholder": "Titels en inhoud doorzoeken…",
+                    "clear": "Filters wissen",
                     "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "sourceLabel": "Bron",
+                    "noMatches": "Geen documenten voldoen aan deze filters.",
+                    "activeCount": "{count} gevonden",
                     "badge": {
-                        "human": "Human",
+                        "human": "Mens",
                         "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "synthesized": "Gesynthetiseerd",
+                        "connector": "Koppeling"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Geschreven door een persoon",
+                        "agent": "Geschreven door een agentrun",
+                        "synthesized": "Samengevoegd door geheugenconsolidatie",
+                        "connector": "Afkomstig van een gekoppelde tool: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Geheugengezondheid",
+                    "subtitle": "Hoe goed de kennisbank de vragen beantwoordt die agents echt stellen.",
+                    "loading": "Geheugengezondheid meten…",
+                    "error": "Geheugengezondheid kon niet worden geladen.",
+                    "retry": "Opnieuw proberen",
+                    "window": "Afgelopen {days} dagen",
+                    "notMeasurable": "Nog niet meetbaar",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Trefkans bij ophalen",
+                        "explainer": "Van de documenten die we aan een agent voorleggen: hoeveel hij er echt heeft gebruikt. Laag betekent dat we de verkeerde dingen injecteren.",
+                        "detail": "{cited} van {retrieved} geïnjecteerde documenten zijn geciteerd.",
+                        "noSignal": "Er is nog geen document geciteerd, dus dit is niet te meten: 0% zou hier een gok zijn, geen feit."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Verouderde besluiten",
+                        "explainer": "Genomen besluiten die al {days} dagen niemand heeft aangeraakt. Hoog betekent dat het besluitenlogboek afdrijft van hoe het team echt werkt.",
+                        "detail": "{stale} van {accepted} geaccepteerde besluiten zijn verouderd.",
+                        "none": "Nog geen geaccepteerde besluiten."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Wacht op beoordeling",
+                        "explainer": "Door agents geschreven notities blijven buiten de agentcontext totdat een mens ze accepteert. Een groeiende achterstand betekent dat lessen worden vastgelegd en daarna weggegooid.",
+                        "detail": "Dagen in de wachtrij: oudste {oldest}, gemiddeld {average}.",
+                        "none": "Er wacht niets op beoordeling."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Vragen die we niet konden beantwoorden",
+                        "explainer": "Zoekopdrachten die niets opleverden. Ze gaan naar de volgende consolidatieronde als kandidaten voor synthese.",
+                        "occurrences": "{count}x gevraagd",
+                        "none": "Elke vraag in deze periode leverde iets op."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Geïnjecteerd maar nooit gebruikt",
+                        "retrievals": "{count}x geïnjecteerd",
+                        "none": "Alles wat is geïnjecteerd, is gebruikt."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Vraag waarom",
+                    "title": "Waarom dit document verscheen",
+                    "subtitle": "Het vastgelegde ophaalspoor: geen AI, geen gokwerk.",
+                    "loading": "Ophaalspoor laden…",
+                    "error": "Het ophaalspoor kon niet worden geladen.",
+                    "empty": "Dit document is de afgelopen {days} dagen niet opgehaald.",
+                    "alwaysInjected": "Altijd geïnjecteerd (geen zoekopdracht)",
+                    "resultCount": "Geretourneerde documenten: {count}",
+                    "citations": "{count}x geciteerd",
+                    "total": "Keren opgehaald in de afgelopen {days} dagen: {count}",
+                    "close": "Sluiten"
                 }
             },
             "runsSummary": {

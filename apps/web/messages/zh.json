@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "知识库",
+                "subtitle": "每个 Work 的组织专属上下文：为生成内容和对话提供依据的文档。",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "文档",
+                        "empty": "上传或创建知识库文档后，文档树将显示在这里。",
                         "inheritedSection": {
                             "title": "继承自组织",
                             "description": "由您的组织拥有的只读文档。打开以查看或在本地覆盖。",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "编辑器",
+                        "empty": "在左侧选择一个文档以查看或编辑。将文件拖到任意位置即可上传。"
                     },
                     "ai": {
                         "title": "工作区智能体",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "与工作区智能体的对话将显示在这里。使用 @kb:path 为回复提供依据。"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "品牌",
+                    "legal": "法务",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "风格",
+                    "glossary": "术语表",
+                    "competitors": "竞争对手",
+                    "personas": "用户画像",
+                    "research": "研究",
+                    "output": "产出",
+                    "freeform": "自由格式",
+                    "decision": "决策"
                 },
                 "inherited": {
                     "bannerLabel": "继承文档通知",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "无法分叉继承的文档。请重试或刷新页面。"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "草稿",
+                    "active": "有效",
+                    "archived": "已归档"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "已锁定",
+                    "additions-only": "仅限追加"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "此文档还没有正文。",
+                    "tagsLabel": "标签"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "已保存",
+                    "error": "保存失败",
+                    "idle": "空闲",
+                    "dirty": "有未保存的更改…",
+                    "placeholder": "开始输入以添加内容…",
+                    "additionsOnlyBanner": "仅限追加锁定：可以追加新内容，但对现有行的编辑或删除会被服务器拒绝。"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "锁定",
+                    "unlock": "解锁",
+                    "modeLabel": "锁定模式"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "上传到知识库",
+                    "hint": "将文件拖放到此处，或点击“浏览文件”。Markdown、HTML、PDF、DOCX、XLSX、CSV/TSV 和 PPTX 会自动提取。",
+                    "browse": "浏览文件",
+                    "dismiss": "关闭",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "排队中",
+                        "uploading": "上传中",
+                        "succeeded": "已上传",
+                        "failed": "失败"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "为上传内容分类",
+                    "subtitle": "选择文档类别，并可添加描述和标签。每个文件的标题可在下方编辑。",
+                    "classLabel": "文档类别",
+                    "descriptionLabel": "描述（可选）",
+                    "tagsLabel": "标签",
+                    "tagsPlaceholder": "输入以搜索或添加标签，按 Enter 确认",
+                    "tagsFetchFailed": "无法加载现有标签（{error}）。您仍可输入新标签。",
+                    "titleLabel": "标题",
+                    "removeTag": "移除标签 {tag}",
+                    "cancel": "取消",
+                    "confirm": "上传 {count, plural, other {# 个文件}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF 查看器",
+                    "tooLargeTitle": "PDF 过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后，在本地 PDF 阅读器中查看。",
+                    "download": "下载 PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX 查看器",
+                    "loading": "正在渲染 Word 文档…",
+                    "renderFailed": "无法内嵌渲染此 DOCX（{error}）。",
+                    "tooLargeTitle": "DOCX 过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Word 中打开。",
+                    "download": "下载 DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "电子表格查看器",
+                    "loading": "正在渲染电子表格…",
+                    "renderFailed": "无法内嵌渲染此 XLSX（{error}）。",
+                    "tooLargeTitle": "电子表格过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Excel 中打开。",
+                    "download": "下载 XLSX",
+                    "sheetTabsLabel": "工作表标签页",
+                    "truncated": "显示 {total} 行中的前 {cap} 行。下载文件以查看其余内容。",
+                    "emptyWorkbook": "工作簿中没有工作表"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "图片查看器",
+                    "tooLargeTitle": "图片过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击即可下载。",
+                    "download": "下载图片"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "视频查看器",
+                    "tooLargeTitle": "视频过大，无法内嵌播放",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在本地播放。",
+                    "download": "下载视频",
+                    "unsupported": "您的浏览器不支持内嵌播放视频。"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "音频查看器",
+                    "tooLargeTitle": "音频过大，无法内嵌播放",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在本地播放。",
+                    "download": "下载音频",
+                    "unsupported": "您的浏览器不支持内嵌播放音频。"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "搜索知识库…",
+                    "dialogLabel": "知识库搜索",
+                    "inputLabel": "搜索查询",
+                    "placeholder": "输入以搜索文档…",
+                    "hint": "请至少输入 {min} 个字符进行搜索。",
+                    "loading": "搜索中…",
+                    "empty": "没有与“{query}”匹配的文档。",
+                    "error": "搜索失败（{error}）。"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "输入以搜索知识库文档…",
+                    "empty": "没有与“{query}”匹配的文档。",
+                    "listLabel": "维基链接建议"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "输入以搜索知识库文档或智能体…",
+                    "empty": "没有与“{query}”匹配的内容。",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "文档",
+                        "agents": "智能体"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "正在加载引用…",
+                    "missing": "在此知识库中找不到引用“{raw}”。",
+                    "error": "无法解析引用（{error}）。",
+                    "open": "打开文档",
+                    "citedLabel": "引用："
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "文档历史记录",
+                    "dialogLabel": "知识库文档历史记录",
+                    "close": "关闭",
+                    "loading": "正在加载历史记录…",
+                    "error": "无法加载历史记录（{error}）。",
+                    "empty": "尚无以前的版本。文档镜像到 Git 后，编辑记录将显示在这里。",
+                    "cancel": "取消",
+                    "restore": "恢复到 {sha}",
+                    "restoring": "恢复中…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "文档详情",
+                    "subtitle": "此文档的元数据、锁定状态和历史记录。",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "类别",
+                        "status": "状态",
+                        "lock": "锁定",
+                        "tags": "标签",
+                        "description": "描述",
+                        "language": "语言",
+                        "source": "来源",
+                        "counts": "长度",
+                        "history": "历史记录"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "未锁定",
+                    "emptyTags": "无标签",
+                    "emptyDescription": "无描述",
+                    "wordCount": "{count, plural, other {# 个词}}",
+                    "tokenCount": "{count, plural, other {# 个 token}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "用户",
+                        "agent": "智能体",
+                        "imported": "导入",
+                        "seeded": "预置"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "查看 Git 历史记录",
+                    "historyComingSoon": "Git 历史记录视图将在下一次知识库更新中推出。"
                 },
                 "addDoc": {
                     "button": "+ 添加",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "已删除 {ok}，失败 {failed}。"
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "审核",
+                    "navAria": "审核队列：{count} 个文档等待审核",
+                    "metaTitle": "知识库审核队列",
+                    "title": "审核队列",
+                    "subtitle": "智能体撰写的笔记在您接受之前不会进入智能体的上下文。",
+                    "empty": "没有需要审核的内容。智能体撰写的新文档将显示在这里。",
+                    "loading": "正在加载审核队列…",
+                    "retry": "重试",
+                    "source": "来自 {source}",
+                    "accept": "接受",
+                    "editThenAccept": "编辑并接受",
+                    "supersede": "替换",
+                    "supersedePrompt": "替换为",
+                    "supersedePlaceholder": "选择要保留的决策…",
+                    "supersedeConfirm": "替换",
+                    "archive": "归档",
+                    "cancel": "取消",
+                    "preview": "切换内容预览",
+                    "previewLoading": "正在加载预览…",
+                    "previewEmpty": "此文档还没有正文。",
+                    "bannerMessage": "此文档正在等待审核，尚未用于智能体的上下文。如有需要请先编辑，然后接受。"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "知识库工作台",
+                    "metaTitle": "知识库工作台",
+                    "empty": "从文档树中选择一个文档，或将文件拖到文档树上进行上传。",
                     "tab": {
                         "kb": "知识库",
-                        "originals": "Originals",
+                        "originals": "原件",
                         "agentMemory": "智能体记忆"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "还没有原始文件。将文件拖到文档树上即可上传。",
+                        "loading": "正在加载原件…",
+                        "error": "无法加载原件。",
+                        "retry": "重试提取",
+                        "retrying": "重试中…",
+                        "openDocument": "打开提取出的文档",
+                        "download": "下载原件",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "等待中",
+                            "running": "提取中…",
+                            "succeeded": "已提取",
+                            "skipped": "无法提取",
+                            "failed": "提取失败"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "预览",
+                        "savedAt": "{seconds} 秒前已保存",
+                        "saving": "保存中…",
+                        "placeholder": "开始写作…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "正在搜索文档…",
+                        "noMatches": "没有匹配项，请继续输入。",
+                        "listLabel": "维基链接建议"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "搜索中…",
+                        "noMatches": "没有匹配项，请继续输入。",
+                        "listLabel": "提及建议",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "文档",
+                            "agent": "智能体"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "此文档已在其他地方被编辑。请重新加载以查看最新内容。",
+                    "reload": "重新加载",
                     "keepMine": "保留我的版本",
-                    "locked": "This document is locked.",
+                    "locked": "此文档已锁定。",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "将文件拖放到此处上传",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "上传到知识库",
+                            "targetClass": "目标类别",
+                            "tags": "标签",
+                            "tagsPlaceholder": "输入标签后按 Enter",
+                            "description": "描述",
+                            "descriptionPlaceholder": "简要概述您要上传的文件",
+                            "autoClassify": "提取后由智能体重新分类",
+                            "upload": "上传",
+                            "cancel": "取消"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "上传中",
+                            "done": "完成",
+                            "failed": "失败"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "元数据",
+                        "class": "类别",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "标签",
+                            "add": "添加标签",
+                            "placeholder": "输入标签后按 Enter",
+                            "remove": "移除标签 {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "描述",
+                        "descriptionPlaceholder": "简要概述此文档",
+                        "status": "状态",
+                        "statusActive": "有效",
+                        "statusArchived": "已归档",
+                        "statusDraft": "草稿",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "已锁定",
+                            "mode": "锁定模式",
+                            "modeFull": "完全锁定",
+                            "modeAdditionsOnly": "仅限追加"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "语言",
+                        "languagePlaceholder": "BCP-47 代码（例如 en、en-US）",
+                        "languageInvalid": "请使用 2 到 8 个字符的语言代码（例如 en、en-US）。",
+                        "source": "来源",
+                        "history": "查看 Git 历史记录",
+                        "historyComingSoon": "将在切片 E 中推出",
+                        "saveFailed": "保存失败",
+                        "lockedBanner": "此文档已锁定。"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "无法预览：文件过大",
+                            "description": "此文件大小为 {size}，超过了 {cap} 的内嵌预览上限。请下载后在本地查看。",
+                            "download": "下载原件"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "无法预览此格式",
+                            "description": "没有适用于 {mime} 的内嵌查看器。请下载文件，在本机应用程序中打开。",
+                            "download": "下载原件"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "重命名",
+                        "renameTitle": "重命名文档",
+                        "renameDescription": "为它指定新路径。此 Work 其他文档中指向它的链接会随之更新。",
+                        "renamePathLabel": "路径",
+                        "renamePathHint": "类别文件夹加上以 .md 结尾的文件名，例如 brand/voice.md",
+                        "renameInvalidPath": "请使用类别文件夹和以 .md 结尾的文件名，且只能包含字母、数字、短横线、下划线和点（例如 brand/voice.md）。",
+                        "renamePathTaken": "该路径已有另一个文档。",
+                        "renameLinkedFromLocked": "有已锁定的文档链接到此文档。请先解锁它们，以便更新其中的链接。",
+                        "renameOrgDocumentPath": "该路径属于此 Work 从其组织继承的文档。不支持重命名为该路径，也不支持从该路径重命名。",
                         "renamePathNesting": "文档不能存放在另一个文档的路径之内（也不能在自己的路径下存放其他文档）。",
                         "renameLinksSkipped": "已重命名。仍有 {count, plural, other {# 个文档}}链接到旧路径：{paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "无法重命名此文档：文档已锁定，或您无权编辑此 Work。",
+                        "renameNotFound": "此文档已不存在。请重新加载页面。",
+                        "renameFailed": "无法重命名文档，请重试。",
+                        "duplicate": "创建副本",
+                        "lock": "锁定",
+                        "lockFull": "完全锁定",
+                        "lockAdditionsOnly": "仅限追加锁定",
+                        "unlock": "解锁",
+                        "archive": "归档",
+                        "delete": "删除",
+                        "copyPath": "复制路径",
+                        "copyWikilink": "复制维基链接",
+                        "lockedDisabledTooltip": "请先解锁文档再执行此操作。",
+                        "updateFailed": "无法保存更改，请重试。",
+                        "lockFailed": "无法锁定文档，请重试。",
+                        "unlockFailed": "无法解锁文档，请重试。",
+                        "deleteFailed": "无法删除文档，请重试。",
+                        "deleteConfirmTitle": "删除文档？",
+                        "deleteConfirmInstruction": "输入“{name}”以确认。此操作无法撤销。",
+                        "deleteConfirmInput": "文档名称",
+                        "deleteCancel": "取消",
+                        "deleteConfirm": "删除"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "搜索知识库文档…",
+                        "empty": "输入以搜索知识库文档。",
+                        "noResults": "没有与您的搜索匹配的文档。",
+                        "failed": "无法执行搜索。",
+                        "searching": "搜索中…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "类别",
+                            "tags": "标签",
+                            "status": "状态",
+                            "locked": "仅显示已锁定",
+                            "language": "语言"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "文档 Git 历史记录",
+                        "placeholder": "此文档还没有提交。",
+                        "placeholderDescription": "下一次编辑生效后，Git 镜像后台任务会填充此列表。如果一直如此，可能是后端接口仍在发布中，后续进展请关注 EW-732。",
+                        "restore": "恢复",
+                        "restored": "已恢复",
+                        "failed": "恢复失败",
+                        "close": "关闭"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "搜索记忆",
+                    "searchPlaceholder": "搜索标题和内容…",
+                    "clear": "清除筛选",
+                    "typeLabel": "类型",
+                    "sourceLabel": "来源",
+                    "noMatches": "没有与这些筛选条件匹配的文档。",
+                    "activeCount": "{count} 个匹配",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "人工",
+                        "agent": "智能体",
+                        "synthesized": "综合生成",
+                        "connector": "连接器"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "由人撰写",
+                        "agent": "由智能体运行撰写",
+                        "synthesized": "由记忆整合合并而成",
+                        "connector": "来自已连接的工具：{source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "记忆健康度",
+                    "subtitle": "知识库对智能体实际提出的问题回答得如何。",
+                    "loading": "正在评估记忆健康度…",
+                    "error": "无法加载记忆健康度。",
+                    "retry": "重试",
+                    "window": "最近 {days} 天",
+                    "notMeasurable": "暂时无法衡量",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "召回命中率",
+                        "explainer": "在我们提供给智能体的文档中，它实际使用了多少。偏低说明我们注入了不相关的内容。",
+                        "detail": "在注入的 {retrieved} 个文档中，有 {cited} 个被引用。",
+                        "noSignal": "还没有任何内容引用过文档，因此无法衡量。此处显示 0% 只是猜测，而非事实。"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "过时的决策",
+                        "explainer": "{days} 天内无人改动过的已定决策。偏高说明决策日志正在偏离团队的实际工作方式。",
+                        "detail": "在 {accepted} 个已接受的决策中，有 {stale} 个已过时。",
+                        "none": "还没有已接受的决策。"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "待审核",
+                        "explainer": "智能体撰写的笔记在有人接受之前不会进入智能体的上下文。积压不断增加，意味着学到的内容被记录下来后又被丢弃。",
+                        "detail": "最早的已等待 {oldest} 天，平均 {average} 天。",
+                        "none": "没有等待审核的内容。"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "我们无法回答的问题",
+                        "explainer": "没有返回任何结果的搜索。它们会作为综合生成的候选项进入下一次整合。",
+                        "occurrences": "被问 {count} 次",
+                        "none": "此时间段内的每个问题都有返回结果。"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "已注入但从未使用",
+                        "retrievals": "注入 {count} 次",
+                        "none": "所有注入的内容都已被使用。"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "查看原因",
+                    "title": "此文档出现的原因",
+                    "subtitle": "记录下来的检索轨迹：不使用 AI，也不靠猜测。",
+                    "loading": "正在加载检索轨迹…",
+                    "error": "无法加载检索轨迹。",
+                    "empty": "最近 {days} 天内此文档未被检索过。",
+                    "alwaysInjected": "始终注入（无查询）",
+                    "resultCount": "返回了 {count} 个文档",
+                    "citations": "被引用 {count} 次",
+                    "total": "最近 {days} 天内检索 {count} 次",
+                    "close": "关闭"
                 }
             },
             "runsSummary": {

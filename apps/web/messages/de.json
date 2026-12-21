@@ -7307,12 +7307,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Wissensdatenbank",
+                "subtitle": "Institutioneller Kontext je Work: Dokumente, auf die sich Generierung und Unterhaltungen stützen.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Dokumente",
+                        "empty": "Der Dokumentbaum erscheint hier, sobald Sie ein Dokument in der Wissensdatenbank hochladen oder erstellen.",
                         "inheritedSection": {
                             "title": "Von der Organisation geerbt",
                             "description": "Schreibgeschützte Dokumente, die Ihrer Organisation gehören. Öffnen Sie eines, um es anzuzeigen oder lokal zu überschreiben.",
@@ -7321,25 +7321,25 @@
                     },
                     "editor": {
                         "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "empty": "Wählen Sie links ein Dokument aus, um es anzuzeigen oder zu bearbeiten. Ziehen Sie eine Datei an eine beliebige Stelle, um sie hochzuladen."
                     },
                     "ai": {
                         "title": "Workspace-Agent",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Die Unterhaltung mit dem Workspace-Agent erscheint hier. Verwenden Sie @kb:path, um Antworten auf Dokumente zu stützen."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Marke",
+                    "legal": "Rechtliches",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
+                    "style": "Stil",
+                    "glossary": "Glossar",
+                    "competitors": "Wettbewerber",
                     "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "research": "Recherche",
+                    "output": "Ergebnisse",
+                    "freeform": "Freitext",
+                    "decision": "Entscheidung"
                 },
                 "inherited": {
                     "bannerLabel": "Hinweis zu geerbtem Dokument",
@@ -7351,171 +7351,171 @@
                     "overrideErrorFallback": "Das geerbte Dokument konnte nicht geforkt werden. Versuchen Sie es erneut oder laden Sie die Seite neu."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Entwurf",
+                    "active": "Aktiv",
+                    "archived": "Archiviert"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Gesperrt",
+                    "additions-only": "Nur Ergänzungen"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
+                    "emptyBody": "Dieses Dokument hat noch keinen Inhalt.",
                     "tagsLabel": "Tags"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Speichern",
+                    "saving": "Wird gespeichert…",
+                    "saved": "Gespeichert",
+                    "error": "Speichern fehlgeschlagen",
+                    "idle": "Bereit",
+                    "dirty": "Ungespeicherte Änderungen…",
+                    "placeholder": "Beginnen Sie zu tippen, um Inhalt hinzuzufügen…",
+                    "additionsOnlyBanner": "Sperre nur für Ergänzungen: Neue Inhalte dürfen angehängt werden, Änderungen oder Löschungen bestehender Zeilen lehnt der Server jedoch ab."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Sperren",
+                    "unlock": "Entsperren",
+                    "modeLabel": "Sperrmodus"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "In die Wissensdatenbank hochladen",
+                    "hint": "Ziehen Sie Dateien hierher oder klicken Sie auf Durchsuchen. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV und PPTX werden automatisch extrahiert.",
+                    "browse": "Dateien durchsuchen",
+                    "dismiss": "Ausblenden",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "In Warteschlange",
+                        "uploading": "Wird hochgeladen",
+                        "succeeded": "Hochgeladen",
+                        "failed": "Fehlgeschlagen"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
+                    "title": "Upload klassifizieren",
+                    "subtitle": "Wählen Sie die Dokumentklasse und optional eine Beschreibung und Tags. Die Titel der einzelnen Dateien können Sie unten bearbeiten.",
+                    "classLabel": "Dokumentklasse",
+                    "descriptionLabel": "Beschreibung (optional)",
                     "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "tagsPlaceholder": "Tippen, um ein Tag zu suchen oder hinzuzufügen, Enter zum Bestätigen",
+                    "tagsFetchFailed": "Vorhandene Tags konnten nicht geladen werden ({error}). Sie können trotzdem neue Tags eingeben.",
+                    "titleLabel": "Titel",
+                    "removeTag": "Tag {tag} entfernen",
+                    "cancel": "Abbrechen",
+                    "confirm": "{count, plural, one {# Datei hochladen} other {# Dateien hochladen}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF-Anzeige",
+                    "tooLargeTitle": "PDF zu groß für die Vorschau",
+                    "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und in Ihrem lokalen PDF-Reader anzusehen.",
+                    "download": "PDF herunterladen"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX-Anzeige",
+                    "loading": "Word-Dokument wird gerendert…",
+                    "renderFailed": "Diese DOCX-Datei konnte nicht in der Vorschau dargestellt werden ({error}).",
+                    "tooLargeTitle": "DOCX zu groß für die Vorschau",
+                    "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und in Word zu öffnen.",
+                    "download": "DOCX herunterladen"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Tabellenanzeige",
+                    "loading": "Tabelle wird gerendert…",
+                    "renderFailed": "Diese XLSX-Datei konnte nicht in der Vorschau dargestellt werden ({error}).",
+                    "tooLargeTitle": "Tabelle zu groß für die Vorschau",
+                    "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und in Excel zu öffnen.",
+                    "download": "XLSX herunterladen",
+                    "sheetTabsLabel": "Arbeitsblatt-Tabs",
+                    "truncated": "Die ersten {cap} von {total} Zeilen werden angezeigt. Laden Sie die Datei herunter, um den Rest zu sehen.",
+                    "emptyWorkbook": "Die Arbeitsmappe enthält keine Arbeitsblätter"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Bildanzeige",
+                    "tooLargeTitle": "Bild zu groß für die Vorschau",
+                    "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen.",
+                    "download": "Bild herunterladen"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Videoplayer",
+                    "tooLargeTitle": "Video zu groß für die Wiedergabe hier",
+                    "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und lokal abzuspielen.",
+                    "download": "Video herunterladen",
+                    "unsupported": "Ihr Browser unterstützt keine eingebettete Videowiedergabe."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Audioplayer",
+                    "tooLargeTitle": "Audio zu groß für die Wiedergabe hier",
+                    "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und lokal abzuspielen.",
+                    "download": "Audio herunterladen",
+                    "unsupported": "Ihr Browser unterstützt keine eingebettete Audiowiedergabe."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Wissensdatenbank durchsuchen…",
+                    "dialogLabel": "Suche in der Wissensdatenbank",
+                    "inputLabel": "Suchbegriff",
+                    "placeholder": "Tippen, um Dokumente zu suchen…",
+                    "hint": "Geben Sie mindestens {min} Zeichen ein, um zu suchen.",
+                    "loading": "Wird gesucht…",
+                    "empty": "Keine Dokumente entsprechen „{query}“.",
+                    "error": "Suche fehlgeschlagen ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Tippen, um ein Dokument der Wissensdatenbank zu suchen…",
+                    "empty": "Keine Dokumente entsprechen „{query}“.",
+                    "listLabel": "Wikilink-Vorschläge"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Tippen, um ein Dokument der Wissensdatenbank oder einen Agenten zu suchen…",
+                    "empty": "Nichts entspricht „{query}“.",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Dokumente",
+                        "agents": "Agenten"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Quellenverweis wird geladen…",
+                    "missing": "Quellenverweis „{raw}“ wurde in dieser Wissensdatenbank nicht gefunden.",
+                    "error": "Quellenverweis konnte nicht aufgelöst werden ({error}).",
+                    "open": "Dokument öffnen",
+                    "citedLabel": "Zitiert:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Dokumentverlauf",
+                    "dialogLabel": "Verlauf des Dokuments in der Wissensdatenbank",
+                    "close": "Schließen",
+                    "loading": "Verlauf wird geladen…",
+                    "error": "Verlauf konnte nicht geladen werden ({error}).",
+                    "empty": "Noch keine früheren Versionen. Änderungen erscheinen hier, sobald das Dokument nach Git gespiegelt wurde.",
+                    "cancel": "Abbrechen",
+                    "restore": "{sha} wiederherstellen",
+                    "restoring": "Wird wiederhergestellt…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Dokumentdetails",
+                    "subtitle": "Metadaten, Sperrstatus und Verlauf dieses Dokuments.",
                     "sections": {
-                        "class": "Class",
+                        "class": "Klasse",
                         "status": "Status",
-                        "lock": "Lock",
+                        "lock": "Sperre",
                         "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "description": "Beschreibung",
+                        "language": "Sprache",
+                        "source": "Quelle",
+                        "counts": "Länge",
+                        "history": "Verlauf"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Entsperrt",
+                    "emptyTags": "Keine Tags",
+                    "emptyDescription": "Keine Beschreibung",
+                    "wordCount": "{count, plural, one {# Wort} other {# Wörter}}",
+                    "tokenCount": "{count, plural, one {# Token} other {# Token}}",
                     "sources": {
-                        "user": "User",
+                        "user": "Benutzer",
                         "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "imported": "Importiert",
+                        "seeded": "Vorab angelegt"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git-Verlauf anzeigen",
+                    "historyComingSoon": "Die Ansicht des Git-Verlaufs kommt mit dem nächsten Update der Wissensdatenbank."
                 },
                 "addDoc": {
                     "button": "+ Hinzufügen",
@@ -7546,262 +7546,268 @@
                     "errorPartial": "Gelöscht: {ok}, fehlgeschlagen: {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Prüfung",
+                    "navAria": "Prüf-Warteschlange: {count} Dokumente warten auf Prüfung",
+                    "metaTitle": "Prüf-Warteschlange der Wissensdatenbank",
+                    "title": "Prüf-Warteschlange",
+                    "subtitle": "Von Agenten verfasste Notizen fließen erst in den Kontext der Agenten ein, wenn Sie sie annehmen.",
+                    "empty": "Nichts zu prüfen. Neue von Agenten verfasste Dokumente erscheinen hier.",
+                    "loading": "Prüf-Warteschlange wird geladen…",
+                    "retry": "Erneut versuchen",
+                    "source": "Quelle: {source}",
+                    "accept": "Annehmen",
+                    "editThenAccept": "Bearbeiten und annehmen",
+                    "supersede": "Ersetzen",
+                    "supersedePrompt": "Ersetzt durch",
+                    "supersedePlaceholder": "Verbleibende Entscheidung auswählen…",
+                    "supersedeConfirm": "Ersetzen",
+                    "archive": "Archivieren",
+                    "cancel": "Abbrechen",
+                    "preview": "Inhaltsvorschau ein- oder ausblenden",
+                    "previewLoading": "Vorschau wird geladen…",
+                    "previewEmpty": "Dieses Dokument hat noch keinen Inhalt.",
+                    "bannerMessage": "Dieses Dokument wartet auf Prüfung und fließt noch nicht in den Kontext der Agenten ein. Bearbeiten Sie es bei Bedarf und nehmen Sie es dann an."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Arbeitsbereich der Wissensdatenbank",
+                    "metaTitle": "Arbeitsbereich der Wissensdatenbank",
+                    "empty": "Wählen Sie ein Dokument im Baum aus oder ziehen Sie eine Datei auf den Baum, um sie hochzuladen.",
                     "tab": {
                         "kb": "Wissensdatenbank",
-                        "originals": "Originals",
+                        "originals": "Originale",
                         "agentMemory": "Agenten-Speicher"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Noch keine Originaldateien. Ziehen Sie eine Datei auf den Baum, um sie hochzuladen.",
+                        "loading": "Originale werden geladen…",
+                        "error": "Originale konnten nicht geladen werden.",
+                        "retry": "Extraktion wiederholen",
+                        "retrying": "Wird wiederholt…",
+                        "openDocument": "Extrahiertes Dokument öffnen",
+                        "download": "Original herunterladen",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Ausstehend",
+                            "running": "Wird extrahiert…",
+                            "succeeded": "Extrahiert",
+                            "skipped": "Nicht extrahierbar",
+                            "failed": "Extraktion fehlgeschlagen"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Vorschau",
+                        "savedAt": "Vor {seconds} s gespeichert",
+                        "saving": "Wird gespeichert…",
+                        "placeholder": "Beginnen Sie zu schreiben…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Dokumente werden gesucht…",
+                        "noMatches": "Keine Treffer. Tippen Sie weiter.",
+                        "listLabel": "Wikilink-Vorschläge"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Wird gesucht…",
+                        "noMatches": "Keine Treffer. Tippen Sie weiter.",
+                        "listLabel": "Erwähnungsvorschläge",
                         "label": {
-                            "doc": "Doc",
+                            "doc": "Dokument",
                             "agent": "Agent"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Dieses Dokument wurde an anderer Stelle bearbeitet. Laden Sie neu, um die neueste Version zu sehen.",
+                    "reload": "Neu laden",
                     "keepMine": "Meine Version behalten",
-                    "locked": "This document is locked.",
+                    "locked": "Dieses Dokument ist gesperrt.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Dateien zum Hochladen hier ablegen",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
+                            "title": "In die Wissensdatenbank hochladen",
+                            "targetClass": "Zielklasse",
                             "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "tagsPlaceholder": "Tag eingeben und Enter drücken",
+                            "description": "Beschreibung",
+                            "descriptionPlaceholder": "Kurze Zusammenfassung der hochgeladenen Datei(en)",
+                            "autoClassify": "Agent nach der Extraktion neu klassifizieren lassen",
+                            "upload": "Hochladen",
+                            "cancel": "Abbrechen"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Wird hochgeladen",
+                            "done": "Fertig",
+                            "failed": "Fehlgeschlagen"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Metadaten",
+                        "class": "Klasse",
                         "tags": {
                             "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "add": "Tag hinzufügen",
+                            "placeholder": "Tag eingeben und Enter drücken",
+                            "remove": "Tag {tag} entfernen"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
+                        "description": "Beschreibung",
+                        "descriptionPlaceholder": "Kurze Zusammenfassung dieses Dokuments",
                         "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "statusActive": "Aktiv",
+                        "statusArchived": "Archiviert",
+                        "statusDraft": "Entwurf",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Gesperrt",
+                            "mode": "Sperrmodus",
+                            "modeFull": "Vollständige Sperre",
+                            "modeAdditionsOnly": "Nur Ergänzungen"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Sprache",
+                        "languagePlaceholder": "BCP-47-Code (z. B. en, en-US)",
+                        "languageInvalid": "Verwenden Sie einen Sprachcode mit 2 bis 8 Zeichen (z. B. en, en-US).",
+                        "source": "Quelle",
+                        "history": "Git-Verlauf anzeigen",
+                        "historyComingSoon": "Folgt in Ausbaustufe E",
+                        "saveFailed": "Speichern fehlgeschlagen",
+                        "lockedBanner": "Dieses Dokument ist gesperrt."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Vorschau nicht verfügbar: Datei zu groß",
+                            "description": "Diese Datei ist {size} groß und überschreitet die Vorschaugrenze von {cap}. Laden Sie sie herunter, um sie lokal anzusehen.",
+                            "download": "Original herunterladen"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Keine Vorschau für dieses Format verfügbar",
+                            "description": "Für {mime} gibt es keine eingebettete Anzeige. Laden Sie die Datei herunter, um sie in einer nativen Anwendung zu öffnen.",
+                            "download": "Original herunterladen"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Umbenennen",
+                        "renameTitle": "Dokument umbenennen",
+                        "renameDescription": "Geben Sie einen neuen Pfad an. Links darauf in anderen Dokumenten dieses Works werden entsprechend aktualisiert.",
+                        "renamePathLabel": "Pfad",
+                        "renamePathHint": "Ein Klassenordner und ein Dateiname mit der Endung .md, zum Beispiel brand/voice.md",
+                        "renameInvalidPath": "Verwenden Sie einen Klassenordner und einen Dateinamen mit der Endung .md, nur mit Buchstaben, Ziffern, Bindestrichen, Unterstrichen und Punkten (zum Beispiel brand/voice.md).",
+                        "renamePathTaken": "Unter diesem Pfad liegt bereits ein anderes Dokument.",
+                        "renameLinkedFromLocked": "Gesperrte Dokumente verlinken auf dieses Dokument. Entsperren Sie sie zuerst, damit ihre Links aktualisiert werden können.",
+                        "renameOrgDocumentPath": "Dieser Pfad gehört zu einem Dokument, das dieses Work von seiner Organisation erbt. Das Umbenennen auf diesen oder von diesem Pfad wird nicht unterstützt.",
                         "renamePathNesting": "Ein Dokument kann nicht im Pfad eines anderen Dokuments liegen (und keine anderen Dokumente unter seinem eigenen enthalten).",
                         "renameLinksSkipped": "Umbenannt. {count, plural, one {# Dokument verweist} other {# Dokumente verweisen}} noch auf den alten Pfad: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Sie können dieses Dokument nicht umbenennen: Es ist gesperrt, oder Sie dürfen dieses Work nicht bearbeiten.",
+                        "renameNotFound": "Dieses Dokument existiert nicht mehr. Laden Sie die Seite neu.",
+                        "renameFailed": "Das Dokument konnte nicht umbenannt werden. Versuchen Sie es erneut.",
+                        "duplicate": "Duplizieren",
+                        "lock": "Sperren",
+                        "lockFull": "Vollständige Sperre",
+                        "lockAdditionsOnly": "Sperre nur für Ergänzungen",
+                        "unlock": "Entsperren",
+                        "archive": "Archivieren",
+                        "delete": "Löschen",
+                        "copyPath": "Pfad kopieren",
+                        "copyWikilink": "Wikilink kopieren",
+                        "lockedDisabledTooltip": "Entsperren Sie das Dokument, um diese Aktion auszuführen.",
+                        "updateFailed": "Die Änderung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+                        "lockFailed": "Das Dokument konnte nicht gesperrt werden. Versuchen Sie es erneut.",
+                        "unlockFailed": "Das Dokument konnte nicht entsperrt werden. Versuchen Sie es erneut.",
+                        "deleteFailed": "Das Dokument konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+                        "deleteConfirmTitle": "Dokument löschen?",
+                        "deleteConfirmInstruction": "Geben Sie „{name}“ zur Bestätigung ein. Dies kann nicht rückgängig gemacht werden.",
+                        "deleteConfirmInput": "Dokumentname",
+                        "deleteCancel": "Abbrechen",
+                        "deleteConfirm": "Löschen"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Dokumente der Wissensdatenbank durchsuchen…",
+                        "empty": "Tippen, um Dokumente der Wissensdatenbank zu suchen.",
+                        "noResults": "Keine Dokumente entsprechen Ihrer Suche.",
+                        "failed": "Die Suche konnte nicht ausgeführt werden.",
+                        "searching": "Wird gesucht…",
                         "filter": {
-                            "class": "Class",
+                            "class": "Klasse",
                             "tags": "Tags",
                             "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "locked": "Nur gesperrte",
+                            "language": "Sprache"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Git-Verlauf des Dokuments",
+                        "placeholder": "Noch keine Commits für dieses Dokument.",
+                        "placeholderDescription": "Der Hintergrundjob für die Git-Spiegelung füllt diese Liste nach der nächsten Änderung. Bleibt sie leer, wird der Backend-Endpunkt möglicherweise noch ausgerollt: Die Nachverfolgung läuft unter EW-732.",
+                        "restore": "Wiederherstellen",
+                        "restored": "Wiederhergestellt",
+                        "failed": "Wiederherstellung fehlgeschlagen",
+                        "close": "Schließen"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Speicher durchsuchen",
+                    "searchPlaceholder": "Titel und Inhalte durchsuchen…",
+                    "clear": "Filter zurücksetzen",
+                    "typeLabel": "Typ",
+                    "sourceLabel": "Quelle",
+                    "noMatches": "Keine Dokumente entsprechen diesen Filtern.",
+                    "activeCount": "{count} Treffer",
                     "badge": {
-                        "human": "Human",
+                        "human": "Mensch",
                         "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "synthesized": "Zusammengefasst",
+                        "connector": "Konnektor"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Von einer Person verfasst",
+                        "agent": "Von einem Agentenlauf verfasst",
+                        "synthesized": "Durch Speicherkonsolidierung zusammengeführt",
+                        "connector": "Stammt aus einem verbundenen Tool: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Speicherzustand",
+                    "subtitle": "Wie gut die Wissensdatenbank die Fragen beantwortet, die Agenten tatsächlich stellen.",
+                    "loading": "Speicherzustand wird gemessen…",
+                    "error": "Speicherzustand konnte nicht geladen werden.",
+                    "retry": "Erneut versuchen",
+                    "window": "Letzte {days} Tage",
+                    "notMeasurable": "Noch nicht messbar",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Trefferquote beim Abruf",
+                        "explainer": "Wie viele der Dokumente, die wir einem Agenten vorlegen, er tatsächlich genutzt hat. Ein niedriger Wert bedeutet, dass wir das Falsche einspeisen.",
+                        "detail": "{cited} von {retrieved} eingespeisten Dokumenten wurden zitiert.",
+                        "noSignal": "Bisher wurde kein Dokument zitiert, daher lässt sich das nicht messen: 0 % wäre hier eine Vermutung, keine Tatsache."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Veraltete Entscheidungen",
+                        "explainer": "Getroffene Entscheidungen, die seit {days} Tagen niemand angefasst hat. Ein hoher Wert bedeutet, dass sich das Entscheidungsprotokoll von der tatsächlichen Arbeitsweise des Teams entfernt.",
+                        "detail": "{stale} von {accepted} angenommenen Entscheidungen sind veraltet.",
+                        "none": "Noch keine angenommenen Entscheidungen."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Wartet auf Prüfung",
+                        "explainer": "Von Agenten verfasste Notizen fließen erst in den Kontext der Agenten ein, wenn ein Mensch sie annimmt. Ein wachsender Rückstau bedeutet, dass Gelerntes erfasst und dann verworfen wird.",
+                        "detail": "Das älteste wartet seit {oldest} Tagen, im Durchschnitt {average} Tage.",
+                        "none": "Nichts wartet auf Prüfung."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Fragen, die wir nicht beantworten konnten",
+                        "explainer": "Suchen ohne Ergebnis. Sie fließen als Kandidaten für die Synthese in den nächsten Konsolidierungsdurchlauf ein.",
+                        "occurrences": "{count}× gefragt",
+                        "none": "Jede Frage in diesem Zeitraum hat etwas ergeben."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Eingespeist, aber nie genutzt",
+                        "retrievals": "{count}× eingespeist",
+                        "none": "Alles Eingespeiste wurde genutzt."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Warum?",
+                    "title": "Warum dieses Dokument angezeigt wurde",
+                    "subtitle": "Die aufgezeichnete Abrufspur: keine KI, keine Vermutungen.",
+                    "loading": "Abrufspur wird geladen…",
+                    "error": "Die Abrufspur konnte nicht geladen werden.",
+                    "empty": "Dieses Dokument wurde in den letzten {days} Tagen nicht abgerufen.",
+                    "alwaysInjected": "Immer eingespeist (keine Abfrage)",
+                    "resultCount": "Zurückgegebene Dokumente: {count}",
+                    "citations": "{count}× zitiert",
+                    "total": "Abrufe in den letzten {days} Tagen: {count}",
+                    "close": "Schließen"
                 }
             },
             "runsSummary": {

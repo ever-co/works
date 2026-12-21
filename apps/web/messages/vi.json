@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Cơ sở tri thức",
+                "subtitle": "Ngữ cảnh riêng của tổ chức cho từng Work: các tài liệu làm căn cứ cho việc tạo nội dung và các cuộc trò chuyện.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Tài liệu",
+                        "empty": "Cây tài liệu sẽ xuất hiện ở đây khi bạn tải lên hoặc tạo một tài liệu trong cơ sở tri thức.",
                         "inheritedSection": {
                             "title": "Kế thừa từ tổ chức",
                             "description": "Tài liệu chỉ đọc thuộc sở hữu của tổ chức của bạn. Mở một tài liệu để xem hoặc ghi đè cục bộ.",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Trình chỉnh sửa",
+                        "empty": "Chọn một tài liệu ở bên trái để xem hoặc chỉnh sửa. Kéo tệp vào bất kỳ đâu để tải lên."
                     },
                     "ai": {
                         "title": "Tác tử không gian làm việc",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Cuộc trò chuyện với tác nhân không gian làm việc sẽ xuất hiện ở đây. Dùng @kb:path để làm căn cứ cho câu trả lời."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Thương hiệu",
+                    "legal": "Pháp lý",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Phong cách",
+                    "glossary": "Thuật ngữ",
+                    "competitors": "Đối thủ cạnh tranh",
+                    "personas": "Chân dung người dùng",
+                    "research": "Nghiên cứu",
+                    "output": "Kết quả đầu ra",
+                    "freeform": "Tự do",
+                    "decision": "Quyết định"
                 },
                 "inherited": {
                     "bannerLabel": "Thông báo tài liệu được kế thừa",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "Không thể fork tài liệu được kế thừa. Thử lại hoặc tải lại trang."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Bản nháp",
+                    "active": "Đang hoạt động",
+                    "archived": "Đã lưu trữ"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Đã khóa",
+                    "additions-only": "Chỉ cho phép thêm"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "Tài liệu này chưa có nội dung.",
+                    "tagsLabel": "Thẻ"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Lưu",
+                    "saving": "Đang lưu…",
+                    "saved": "Đã lưu",
+                    "error": "Lưu thất bại",
+                    "idle": "Không hoạt động",
+                    "dirty": "Có thay đổi chưa lưu…",
+                    "placeholder": "Bắt đầu nhập để thêm nội dung…",
+                    "additionsOnlyBanner": "Khóa chỉ cho phép thêm: bạn có thể thêm nội dung mới, nhưng máy chủ sẽ từ chối mọi chỉnh sửa hoặc xóa đối với các dòng hiện có."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Khóa",
+                    "unlock": "Mở khóa",
+                    "modeLabel": "Chế độ khóa"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Tải lên Cơ sở tri thức",
+                    "hint": "Kéo và thả tệp vào đây, hoặc nhấp vào Duyệt tệp. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV và PPTX được trích xuất tự động.",
+                    "browse": "Duyệt tệp",
+                    "dismiss": "Đóng",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "Trong hàng đợi",
+                        "uploading": "Đang tải lên",
+                        "succeeded": "Đã tải lên",
+                        "failed": "Thất bại"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Phân loại tệp tải lên",
+                    "subtitle": "Chọn lớp tài liệu, mô tả (tùy chọn) và thẻ. Có thể chỉnh sửa tiêu đề của từng tệp ở bên dưới.",
+                    "classLabel": "Lớp tài liệu",
+                    "descriptionLabel": "Mô tả (tùy chọn)",
+                    "tagsLabel": "Thẻ",
+                    "tagsPlaceholder": "Nhập để tìm hoặc thêm thẻ, Enter để xác nhận",
+                    "tagsFetchFailed": "Không thể tải các thẻ hiện có ({error}). Bạn vẫn có thể nhập thẻ mới.",
+                    "titleLabel": "Tiêu đề",
+                    "removeTag": "Xóa thẻ {tag}",
+                    "cancel": "Hủy",
+                    "confirm": "Tải lên {count, plural, other {# tệp}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Trình xem PDF",
+                    "tooLargeTitle": "PDF quá lớn để xem trước trực tiếp",
+                    "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và xem bằng trình đọc PDF trên máy.",
+                    "download": "Tải xuống PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Trình xem DOCX",
+                    "loading": "Đang hiển thị tài liệu Word…",
+                    "renderFailed": "Không thể hiển thị trực tiếp tệp DOCX này ({error}).",
+                    "tooLargeTitle": "DOCX quá lớn để xem trước trực tiếp",
+                    "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Word.",
+                    "download": "Tải xuống DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Trình xem bảng tính",
+                    "loading": "Đang hiển thị bảng tính…",
+                    "renderFailed": "Không thể hiển thị trực tiếp tệp XLSX này ({error}).",
+                    "tooLargeTitle": "Bảng tính quá lớn để xem trước trực tiếp",
+                    "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Excel.",
+                    "download": "Tải xuống XLSX",
+                    "sheetTabsLabel": "Các thẻ trang tính",
+                    "truncated": "Đang hiển thị {cap} hàng đầu tiên trong tổng số {total} hàng. Tải tệp xuống để xem phần còn lại.",
+                    "emptyWorkbook": "Sổ làm việc không có trang tính nào"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Trình xem hình ảnh",
+                    "tooLargeTitle": "Hình ảnh quá lớn để xem trước trực tiếp",
+                    "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống.",
+                    "download": "Tải xuống hình ảnh"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Trình xem video",
+                    "tooLargeTitle": "Video quá lớn để phát trực tiếp",
+                    "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và phát trên máy.",
+                    "download": "Tải xuống video",
+                    "unsupported": "Trình duyệt của bạn không hỗ trợ phát video trực tiếp."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Trình phát âm thanh",
+                    "tooLargeTitle": "Âm thanh quá lớn để phát trực tiếp",
+                    "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và phát trên máy.",
+                    "download": "Tải xuống âm thanh",
+                    "unsupported": "Trình duyệt của bạn không hỗ trợ phát âm thanh trực tiếp."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Tìm trong cơ sở tri thức…",
+                    "dialogLabel": "Tìm kiếm trong Cơ sở tri thức",
+                    "inputLabel": "Truy vấn tìm kiếm",
+                    "placeholder": "Nhập để tìm tài liệu…",
+                    "hint": "Nhập ít nhất {min} ký tự để tìm kiếm.",
+                    "loading": "Đang tìm kiếm…",
+                    "empty": "Không có tài liệu nào khớp với \"{query}\".",
+                    "error": "Tìm kiếm thất bại ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Nhập để tìm tài liệu trong cơ sở tri thức…",
+                    "empty": "Không có tài liệu nào khớp với \"{query}\".",
+                    "listLabel": "Gợi ý liên kết wiki"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Nhập để tìm tài liệu trong cơ sở tri thức hoặc tác nhân…",
+                    "empty": "Không có kết quả nào khớp với \"{query}\".",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Tài liệu",
+                        "agents": "Tác nhân"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Đang tải trích dẫn…",
+                    "missing": "Không tìm thấy trích dẫn \"{raw}\" trong cơ sở tri thức này.",
+                    "error": "Không thể xác định trích dẫn ({error}).",
+                    "open": "Mở tài liệu",
+                    "citedLabel": "Trích dẫn:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Lịch sử tài liệu",
+                    "dialogLabel": "Lịch sử tài liệu trong Cơ sở tri thức",
+                    "close": "Đóng",
+                    "loading": "Đang tải lịch sử…",
+                    "error": "Không thể tải lịch sử ({error}).",
+                    "empty": "Chưa có phiên bản trước nào. Các chỉnh sửa sẽ xuất hiện ở đây khi tài liệu đã được đồng bộ sang Git.",
+                    "cancel": "Hủy",
+                    "restore": "Khôi phục về {sha}",
+                    "restoring": "Đang khôi phục…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Chi tiết tài liệu",
+                    "subtitle": "Siêu dữ liệu, trạng thái khóa và lịch sử của tài liệu này.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "Lớp",
+                        "status": "Trạng thái",
+                        "lock": "Khóa",
+                        "tags": "Thẻ",
+                        "description": "Mô tả",
+                        "language": "Ngôn ngữ",
+                        "source": "Nguồn",
+                        "counts": "Độ dài",
+                        "history": "Lịch sử"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Chưa khóa",
+                    "emptyTags": "Không có thẻ",
+                    "emptyDescription": "Không có mô tả",
+                    "wordCount": "{count, plural, other {# từ}}",
+                    "tokenCount": "{count, plural, other {# token}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Người dùng",
+                        "agent": "Tác nhân",
+                        "imported": "Đã nhập",
+                        "seeded": "Tạo sẵn"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Xem lịch sử Git",
+                    "historyComingSoon": "Chế độ xem lịch sử Git sẽ có trong bản cập nhật cơ sở tri thức tiếp theo."
                 },
                 "addDoc": {
                     "button": "+ Thêm",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "Đã xóa {ok}, thất bại {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Duyệt",
+                    "navAria": "Hàng chờ duyệt: {count} tài liệu đang chờ duyệt",
+                    "metaTitle": "Hàng chờ duyệt của Cơ sở tri thức",
+                    "title": "Hàng chờ duyệt",
+                    "subtitle": "Ghi chú do tác nhân viết sẽ nằm ngoài ngữ cảnh của tác nhân cho đến khi bạn chấp nhận.",
+                    "empty": "Không có gì cần duyệt. Tài liệu mới do tác nhân viết sẽ xuất hiện ở đây.",
+                    "loading": "Đang tải hàng chờ duyệt…",
+                    "retry": "Thử lại",
+                    "source": "Từ {source}",
+                    "accept": "Chấp nhận",
+                    "editThenAccept": "Sửa và chấp nhận",
+                    "supersede": "Thay thế",
+                    "supersedePrompt": "Được thay thế bằng",
+                    "supersedePlaceholder": "Chọn quyết định được giữ lại…",
+                    "supersedeConfirm": "Thay thế",
+                    "archive": "Lưu trữ",
+                    "cancel": "Hủy",
+                    "preview": "Bật/tắt xem trước nội dung",
+                    "previewLoading": "Đang tải bản xem trước…",
+                    "previewEmpty": "Tài liệu này chưa có nội dung.",
+                    "bannerMessage": "Tài liệu này đang chờ duyệt và chưa được đưa vào ngữ cảnh của tác nhân. Hãy chỉnh sửa nếu cần, rồi chấp nhận."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Bàn làm việc Cơ sở tri thức",
+                    "metaTitle": "Bàn làm việc Cơ sở tri thức",
+                    "empty": "Chọn một tài liệu trong cây, hoặc kéo tệp vào cây để tải lên.",
                     "tab": {
                         "kb": "Cơ sở tri thức",
-                        "originals": "Originals",
+                        "originals": "Bản gốc",
                         "agentMemory": "Bộ nhớ tác nhân"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Chưa có tệp gốc nào. Kéo tệp vào cây để tải lên.",
+                        "loading": "Đang tải bản gốc…",
+                        "error": "Không thể tải bản gốc.",
+                        "retry": "Thử trích xuất lại",
+                        "retrying": "Đang thử lại…",
+                        "openDocument": "Mở tài liệu đã trích xuất",
+                        "download": "Tải xuống bản gốc",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Đang chờ",
+                            "running": "Đang trích xuất…",
+                            "succeeded": "Đã trích xuất",
+                            "skipped": "Không thể trích xuất",
+                            "failed": "Trích xuất thất bại"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Xem trước",
+                        "savedAt": "Đã lưu {seconds} giây trước",
+                        "saving": "Đang lưu…",
+                        "placeholder": "Bắt đầu viết…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Đang tìm tài liệu…",
+                        "noMatches": "Không có kết quả, hãy nhập thêm.",
+                        "listLabel": "Gợi ý liên kết wiki"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Đang tìm kiếm…",
+                        "noMatches": "Không có kết quả, hãy nhập thêm.",
+                        "listLabel": "Gợi ý đề cập",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Tài liệu",
+                            "agent": "Tác nhân"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Tài liệu này đã được chỉnh sửa ở nơi khác. Tải lại để xem phiên bản mới nhất.",
+                    "reload": "Tải lại",
                     "keepMine": "Giữ phiên bản của tôi",
-                    "locked": "This document is locked.",
+                    "locked": "Tài liệu này đã bị khóa.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Thả tệp vào đây để tải lên",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Tải lên Cơ sở tri thức",
+                            "targetClass": "Lớp đích",
+                            "tags": "Thẻ",
+                            "tagsPlaceholder": "Nhập thẻ rồi nhấn Enter",
+                            "description": "Mô tả",
+                            "descriptionPlaceholder": "Tóm tắt ngắn về (các) tệp bạn đang tải lên",
+                            "autoClassify": "Để tác nhân phân loại lại sau khi trích xuất",
+                            "upload": "Tải lên",
+                            "cancel": "Hủy"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Đang tải lên",
+                            "done": "Xong",
+                            "failed": "Thất bại"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Siêu dữ liệu",
+                        "class": "Lớp",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Thẻ",
+                            "add": "Thêm thẻ",
+                            "placeholder": "Nhập thẻ rồi nhấn Enter",
+                            "remove": "Xóa thẻ {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "Mô tả",
+                        "descriptionPlaceholder": "Tóm tắt ngắn về tài liệu này",
+                        "status": "Trạng thái",
+                        "statusActive": "Đang hoạt động",
+                        "statusArchived": "Đã lưu trữ",
+                        "statusDraft": "Bản nháp",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Đã khóa",
+                            "mode": "Chế độ khóa",
+                            "modeFull": "Khóa hoàn toàn",
+                            "modeAdditionsOnly": "Chỉ cho phép thêm"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Ngôn ngữ",
+                        "languagePlaceholder": "Mã BCP-47 (vd: en, en-US)",
+                        "languageInvalid": "Dùng mã ngôn ngữ dài từ 2 đến 8 ký tự (vd: en, en-US).",
+                        "source": "Nguồn",
+                        "history": "Xem lịch sử Git",
+                        "historyComingSoon": "Sẽ có trong giai đoạn E",
+                        "saveFailed": "Lưu thất bại",
+                        "lockedBanner": "Tài liệu này đã bị khóa."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Không thể xem trước: tệp quá lớn",
+                            "description": "Tệp này có dung lượng {size}, vượt quá giới hạn xem trước trực tiếp {cap}. Hãy tải xuống để xem trên máy.",
+                            "download": "Tải xuống bản gốc"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Không thể xem trước định dạng này",
+                            "description": "Không có trình xem trực tiếp nào cho {mime}. Tải tệp xuống để mở bằng một ứng dụng trên máy.",
+                            "download": "Tải xuống bản gốc"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Đổi tên",
+                        "renameTitle": "Đổi tên tài liệu",
+                        "renameDescription": "Đặt một đường dẫn mới. Các liên kết đến tài liệu này trong những tài liệu khác của Work này sẽ được cập nhật theo.",
+                        "renamePathLabel": "Đường dẫn",
+                        "renamePathHint": "Một thư mục lớp và tên tệp kết thúc bằng .md, ví dụ brand/voice.md",
+                        "renameInvalidPath": "Dùng một thư mục lớp và tên tệp kết thúc bằng .md, chỉ gồm chữ cái, chữ số, dấu gạch ngang, dấu gạch dưới và dấu chấm (ví dụ brand/voice.md).",
+                        "renamePathTaken": "Đã có một tài liệu khác ở đường dẫn đó.",
+                        "renameLinkedFromLocked": "Có tài liệu đã khóa liên kết đến tài liệu này. Hãy mở khóa chúng trước để có thể cập nhật liên kết.",
+                        "renameOrgDocumentPath": "Đường dẫn đó thuộc về một tài liệu mà Work này kế thừa từ tổ chức. Không hỗ trợ đổi tên sang hoặc từ đường dẫn đó.",
                         "renamePathNesting": "Không thể lưu một tài liệu bên trong đường dẫn của tài liệu khác (hoặc chứa tài liệu khác dưới đường dẫn của chính nó).",
                         "renameLinksSkipped": "Đã đổi tên. {count, plural, other {# tài liệu}} vẫn liên kết đến đường dẫn cũ: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Bạn không thể đổi tên tài liệu này: tài liệu đã bị khóa, hoặc bạn không có quyền chỉnh sửa Work này.",
+                        "renameNotFound": "Tài liệu này không còn tồn tại. Hãy tải lại trang.",
+                        "renameFailed": "Không thể đổi tên tài liệu, hãy thử lại.",
+                        "duplicate": "Nhân bản",
+                        "lock": "Khóa",
+                        "lockFull": "Khóa hoàn toàn",
+                        "lockAdditionsOnly": "Khóa chỉ cho phép thêm",
+                        "unlock": "Mở khóa",
+                        "archive": "Lưu trữ",
+                        "delete": "Xóa",
+                        "copyPath": "Sao chép đường dẫn",
+                        "copyWikilink": "Sao chép liên kết wiki",
+                        "lockedDisabledTooltip": "Mở khóa tài liệu để thực hiện thao tác này.",
+                        "updateFailed": "Không thể lưu thay đổi, hãy thử lại.",
+                        "lockFailed": "Không thể khóa tài liệu, hãy thử lại.",
+                        "unlockFailed": "Không thể mở khóa tài liệu, hãy thử lại.",
+                        "deleteFailed": "Không thể xóa tài liệu, hãy thử lại.",
+                        "deleteConfirmTitle": "Xóa tài liệu?",
+                        "deleteConfirmInstruction": "Nhập \"{name}\" để xác nhận. Không thể hoàn tác.",
+                        "deleteConfirmInput": "Tên tài liệu",
+                        "deleteCancel": "Hủy",
+                        "deleteConfirm": "Xóa"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Tìm tài liệu trong Cơ sở tri thức…",
+                        "empty": "Nhập để tìm tài liệu trong cơ sở tri thức.",
+                        "noResults": "Không có tài liệu nào khớp với tìm kiếm của bạn.",
+                        "failed": "Không thể thực hiện tìm kiếm.",
+                        "searching": "Đang tìm kiếm…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "Lớp",
+                            "tags": "Thẻ",
+                            "status": "Trạng thái",
+                            "locked": "Chỉ tài liệu đã khóa",
+                            "language": "Ngôn ngữ"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Lịch sử Git của tài liệu",
+                        "placeholder": "Chưa có commit nào cho tài liệu này.",
+                        "placeholderDescription": "Tác vụ nền đồng bộ Git sẽ điền danh sách này sau khi lần chỉnh sửa tiếp theo được ghi nhận. Nếu tình trạng này kéo dài, endpoint phía backend có thể vẫn đang được triển khai: theo dõi tiếp tại EW-732.",
+                        "restore": "Khôi phục",
+                        "restored": "Đã khôi phục",
+                        "failed": "Khôi phục thất bại",
+                        "close": "Đóng"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Tìm trong bộ nhớ",
+                    "searchPlaceholder": "Tìm trong tiêu đề và nội dung…",
+                    "clear": "Xóa bộ lọc",
+                    "typeLabel": "Loại",
+                    "sourceLabel": "Nguồn",
+                    "noMatches": "Không có tài liệu nào khớp với các bộ lọc này.",
+                    "activeCount": "{count} kết quả khớp",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "Con người",
+                        "agent": "Tác nhân",
+                        "synthesized": "Tổng hợp",
+                        "connector": "Trình kết nối"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Do một người viết",
+                        "agent": "Do một lần chạy của tác nhân viết",
+                        "synthesized": "Được gộp qua quá trình hợp nhất bộ nhớ",
+                        "connector": "Đến từ một công cụ đã kết nối: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Tình trạng bộ nhớ",
+                    "subtitle": "Mức độ Cơ sở tri thức trả lời được những câu hỏi mà tác nhân thực sự đặt ra.",
+                    "loading": "Đang đo tình trạng bộ nhớ…",
+                    "error": "Không thể tải tình trạng bộ nhớ.",
+                    "retry": "Thử lại",
+                    "window": "{days} ngày qua",
+                    "notMeasurable": "Chưa thể đo",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Tỷ lệ truy hồi trúng",
+                        "explainer": "Trong số tài liệu chúng tôi đưa cho tác nhân, có bao nhiêu tài liệu thực sự được dùng. Thấp nghĩa là chúng tôi đang đưa vào những thứ không phù hợp.",
+                        "detail": "{cited} trong số {retrieved} tài liệu được đưa vào đã được trích dẫn.",
+                        "noSignal": "Chưa có gì trích dẫn tài liệu nào nên chưa thể đo chỉ số này: hiển thị 0% ở đây chỉ là phỏng đoán, không phải sự thật."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Quyết định lỗi thời",
+                        "explainer": "Các quyết định đã chốt mà không ai động đến trong {days} ngày. Cao nghĩa là nhật ký quyết định đang lệch khỏi cách nhóm thực sự làm việc.",
+                        "detail": "{stale} trong số {accepted} quyết định đã chấp nhận bị lỗi thời.",
+                        "none": "Chưa có quyết định nào được chấp nhận."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Chờ duyệt",
+                        "explainer": "Ghi chú do tác nhân viết sẽ nằm ngoài ngữ cảnh của tác nhân cho đến khi có người chấp nhận. Tồn đọng ngày càng tăng nghĩa là kiến thức thu được đang bị ghi lại rồi bỏ đi.",
+                        "detail": "Mục lâu nhất đã chờ {oldest} ngày; trung bình {average} ngày.",
+                        "none": "Không có gì đang chờ duyệt."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Câu hỏi chúng tôi chưa trả lời được",
+                        "explainer": "Các lượt tìm kiếm không trả về kết quả nào. Chúng được đưa vào lần hợp nhất tiếp theo làm ứng viên để tổng hợp.",
+                        "occurrences": "được hỏi {count} lần",
+                        "none": "Mọi câu hỏi trong khoảng thời gian này đều có kết quả."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Được đưa vào nhưng chưa từng dùng",
+                        "retrievals": "được đưa vào {count} lần",
+                        "none": "Mọi thứ được đưa vào đều đã được dùng."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Hỏi lý do",
+                    "title": "Vì sao tài liệu này xuất hiện",
+                    "subtitle": "Dấu vết truy xuất đã ghi lại: không dùng AI, không phỏng đoán.",
+                    "loading": "Đang tải dấu vết truy xuất…",
+                    "error": "Không thể tải dấu vết truy xuất.",
+                    "empty": "Tài liệu này chưa được truy xuất trong {days} ngày qua.",
+                    "alwaysInjected": "Luôn được đưa vào (không có truy vấn)",
+                    "resultCount": "Trả về {count} tài liệu",
+                    "citations": "Được trích dẫn {count} lần",
+                    "total": "{count} lượt truy xuất trong {days} ngày qua",
+                    "close": "Đóng"
                 }
             },
             "runsSummary": {

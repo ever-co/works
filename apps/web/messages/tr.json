@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Bilgi Tabanı",
+                "subtitle": "Her Work’e özel kurumsal bağlam: üretimin ve sohbetlerin dayandığı belgeler.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Belgeler",
+                        "empty": "Bir Bilgi Tabanı belgesi yüklediğinizde veya oluşturduğunuzda belge ağacı burada görünür.",
                         "inheritedSection": {
                             "title": "Kuruluştan devralındı",
                             "description": "Kuruluşunuza ait salt okunur belgeler. Görüntülemek veya yerel olarak geçersiz kılmak için birini açın.",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Düzenleyici",
+                        "empty": "Görüntülemek veya düzenlemek için soldan bir belge seçin. Yüklemek için herhangi bir yere dosya sürükleyin."
                     },
                     "ai": {
                         "title": "Çalışma alanı aracısı",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Çalışma alanı aracısıyla yapılan konuşma burada görünecek. Yanıtları bilgi tabanına dayandırmak için @kb:path kullanın."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Marka",
+                    "legal": "Hukuk",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Stil",
+                    "glossary": "Sözlük",
+                    "competitors": "Rakipler",
+                    "personas": "Personalar",
+                    "research": "Araştırma",
+                    "output": "Çıktılar",
+                    "freeform": "Serbest biçim",
+                    "decision": "Karar"
                 },
                 "inherited": {
                     "bannerLabel": "Devralınan belge bildirimi",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "Devralınan belge çatallanamadı. Tekrar deneyin veya sayfayı yenileyin."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Taslak",
+                    "active": "Etkin",
+                    "archived": "Arşivlendi"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Kilitli",
+                    "additions-only": "Yalnızca ekleme"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "Bu belgenin henüz içeriği yok.",
+                    "tagsLabel": "Etiketler"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Kaydet",
+                    "saving": "Kaydediliyor…",
+                    "saved": "Kaydedildi",
+                    "error": "Kaydedilemedi",
+                    "idle": "Değişiklik yok",
+                    "dirty": "Kaydedilmemiş değişiklikler…",
+                    "placeholder": "İçerik eklemek için yazmaya başlayın…",
+                    "additionsOnlyBanner": "Yalnızca ekleme kilidi: sona yeni içerik ekleyebilirsiniz, ancak mevcut satırlardaki düzenlemeler veya silmeler sunucu tarafından reddedilir."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Kilitle",
+                    "unlock": "Kilidi aç",
+                    "modeLabel": "Kilit modu"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Bilgi Tabanına yükle",
+                    "hint": "Dosyaları buraya sürükleyip bırakın veya Dosya seç’e tıklayın. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV ve PPTX dosyalarının içeriği otomatik olarak çıkarılır.",
+                    "browse": "Dosya seç",
+                    "dismiss": "Kapat",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "Sırada",
+                        "uploading": "Yükleniyor",
+                        "succeeded": "Yüklendi",
+                        "failed": "Başarısız"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Yüklemeyi sınıflandır",
+                    "subtitle": "Belge sınıfını, isteğe bağlı açıklamayı ve etiketleri seçin. Dosya başlıkları aşağıda tek tek düzenlenebilir.",
+                    "classLabel": "Belge sınıfı",
+                    "descriptionLabel": "Açıklama (isteğe bağlı)",
+                    "tagsLabel": "Etiketler",
+                    "tagsPlaceholder": "Aramak veya etiket eklemek için yazın, onaylamak için Enter",
+                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi ({error}). Yine de yeni etiketler yazabilirsiniz.",
+                    "titleLabel": "Başlık",
+                    "removeTag": "{tag} etiketini kaldır",
+                    "cancel": "İptal",
+                    "confirm": "{count, plural, one {# dosya} other {# dosya}} yükle"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF görüntüleyici",
+                    "tooLargeTitle": "PDF, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip yerel PDF okuyucunuzda görüntülemek için tıklayın.",
+                    "download": "PDF’yi indir"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX görüntüleyici",
+                    "loading": "Word belgesi işleniyor…",
+                    "renderFailed": "Bu DOCX sayfa içinde görüntülenemedi ({error}).",
+                    "tooLargeTitle": "DOCX, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Word’de açmak için tıklayın.",
+                    "download": "DOCX’i indir"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Elektronik tablo görüntüleyici",
+                    "loading": "Elektronik tablo işleniyor…",
+                    "renderFailed": "Bu XLSX sayfa içinde görüntülenemedi ({error}).",
+                    "tooLargeTitle": "Elektronik tablo, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Excel’de açmak için tıklayın.",
+                    "download": "XLSX’i indir",
+                    "sheetTabsLabel": "Çalışma sayfası sekmeleri",
+                    "truncated": "{total} satırın ilk {cap} tanesi gösteriliyor. Kalanını görmek için dosyayı indirin.",
+                    "emptyWorkbook": "Çalışma kitabında çalışma sayfası yok"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Görsel görüntüleyici",
+                    "tooLargeTitle": "Görsel, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirmek için tıklayın.",
+                    "download": "Görseli indir"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Video oynatıcı",
+                    "tooLargeTitle": "Video, sayfada oynatılamayacak kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi oynatma sınırı olan {cap} değerini aşıyor. İndirip cihazınızda oynatmak için tıklayın.",
+                    "download": "Videoyu indir",
+                    "unsupported": "Tarayıcınız sayfa içi video oynatmayı desteklemiyor."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Ses oynatıcı",
+                    "tooLargeTitle": "Ses dosyası, sayfada oynatılamayacak kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi oynatma sınırı olan {cap} değerini aşıyor. İndirip cihazınızda oynatmak için tıklayın.",
+                    "download": "Sesi indir",
+                    "unsupported": "Tarayıcınız sayfa içi ses oynatmayı desteklemiyor."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Bilgi tabanında ara…",
+                    "dialogLabel": "Bilgi Tabanı araması",
+                    "inputLabel": "Arama sorgusu",
+                    "placeholder": "Belgelerde aramak için yazın…",
+                    "hint": "Aramak için en az {min} karakter yazın.",
+                    "loading": "Aranıyor…",
+                    "empty": "\"{query}\" ile eşleşen belge yok.",
+                    "error": "Arama başarısız oldu ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Bir Bilgi Tabanı belgesi aramak için yazın…",
+                    "empty": "\"{query}\" ile eşleşen belge yok.",
+                    "listLabel": "Wiki bağlantısı önerileri"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Bir Bilgi Tabanı belgesi veya ajan aramak için yazın…",
+                    "empty": "\"{query}\" ile eşleşen bir şey yok.",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Belgeler",
+                        "agents": "Ajanlar"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Atıf yükleniyor…",
+                    "missing": "\"{raw}\" atfı bu bilgi tabanında bulunamadı.",
+                    "error": "Atıf çözümlenemedi ({error}).",
+                    "open": "Belgeyi aç",
+                    "citedLabel": "Atıf yapılanlar:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Belge geçmişi",
+                    "dialogLabel": "Bilgi Tabanı belge geçmişi",
+                    "close": "Kapat",
+                    "loading": "Geçmiş yükleniyor…",
+                    "error": "Geçmiş yüklenemedi ({error}).",
+                    "empty": "Henüz önceki sürüm yok. Belge Git’e yansıtıldığında düzenlemeler burada görünür.",
+                    "cancel": "İptal",
+                    "restore": "{sha} sürümüne geri yükle",
+                    "restoring": "Geri yükleniyor…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Belge ayrıntıları",
+                    "subtitle": "Bu belgenin meta verileri, kilit durumu ve geçmişi.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "Sınıf",
+                        "status": "Durum",
+                        "lock": "Kilit",
+                        "tags": "Etiketler",
+                        "description": "Açıklama",
+                        "language": "Dil",
+                        "source": "Kaynak",
+                        "counts": "Uzunluk",
+                        "history": "Geçmiş"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Kilitsiz",
+                    "emptyTags": "Etiket yok",
+                    "emptyDescription": "Açıklama yok",
+                    "wordCount": "{count, plural, one {# kelime} other {# kelime}}",
+                    "tokenCount": "{count, plural, one {# token} other {# token}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Kullanıcı",
+                        "agent": "Ajan",
+                        "imported": "İçe aktarıldı",
+                        "seeded": "Başlangıç verisi"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git geçmişini görüntüle",
+                    "historyComingSoon": "Git geçmişi görünümü bir sonraki Bilgi Tabanı sürümüyle geliyor."
                 },
                 "addDoc": {
                     "button": "+ Ekle",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "{ok} silindi, {failed} başarısız."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "İnceleme",
+                    "navAria": "İnceleme kuyruğu: inceleme bekleyen {count} belge",
+                    "metaTitle": "Bilgi Tabanı inceleme kuyruğu",
+                    "title": "İnceleme kuyruğu",
+                    "subtitle": "Ajanların yazdığı notlar, siz kabul edene kadar ajan bağlamının dışında kalır.",
+                    "empty": "İncelenecek bir şey yok. Ajanların yazdığı yeni belgeler burada görünecek.",
+                    "loading": "İnceleme kuyruğu yükleniyor…",
+                    "retry": "Tekrar dene",
+                    "source": "Kaynak: {source}",
+                    "accept": "Kabul et",
+                    "editThenAccept": "Düzenle ve kabul et",
+                    "supersede": "Değiştir",
+                    "supersedePrompt": "Yerine geçen",
+                    "supersedePlaceholder": "Geçerli kalacak kararı seçin…",
+                    "supersedeConfirm": "Değiştir",
+                    "archive": "Arşivle",
+                    "cancel": "İptal",
+                    "preview": "İçerik önizlemesini aç veya kapat",
+                    "previewLoading": "Önizleme yükleniyor…",
+                    "previewEmpty": "Bu belgenin henüz içeriği yok.",
+                    "bannerMessage": "Bu belge inceleme bekliyor ve henüz ajan bağlamına girmiyor. Gerekirse düzenleyin, ardından kabul edin."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Bilgi Tabanı çalışma masası",
+                    "metaTitle": "Bilgi Tabanı çalışma masası",
+                    "empty": "Ağaçtan bir belge seçin veya yüklemek için ağaca bir dosya sürükleyin.",
                     "tab": {
                         "kb": "Bilgi Tabanı",
-                        "originals": "Originals",
+                        "originals": "Orijinaller",
                         "agentMemory": "Ajan belleği"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Henüz orijinal dosya yok. Yüklemek için ağaca bir dosya sürükleyin.",
+                        "loading": "Orijinaller yükleniyor…",
+                        "error": "Orijinaller yüklenemedi.",
+                        "retry": "Çıkarmayı yeniden dene",
+                        "retrying": "Yeniden deneniyor…",
+                        "openDocument": "Çıkarılan belgeyi aç",
+                        "download": "Orijinali indir",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Beklemede",
+                            "running": "Çıkarılıyor…",
+                            "succeeded": "Çıkarıldı",
+                            "skipped": "Çıkarılamaz",
+                            "failed": "Çıkarma başarısız"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Önizleme",
+                        "savedAt": "{seconds} sn önce kaydedildi",
+                        "saving": "Kaydediliyor…",
+                        "placeholder": "Yazmaya başlayın…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Belgeler aranıyor…",
+                        "noMatches": "Eşleşme yok, biraz daha yazın.",
+                        "listLabel": "Wiki bağlantısı önerileri"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Aranıyor…",
+                        "noMatches": "Eşleşme yok, biraz daha yazın.",
+                        "listLabel": "Bahsetme önerileri",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Belge",
+                            "agent": "Ajan"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Bu belge başka bir yerde düzenlendi. En son hâlini görmek için yeniden yükleyin.",
+                    "reload": "Yeniden yükle",
                     "keepMine": "Benim sürümümü koru",
-                    "locked": "This document is locked.",
+                    "locked": "Bu belge kilitli.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Yüklemek için dosyaları buraya bırakın",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Bilgi Tabanına yükle",
+                            "targetClass": "Hedef sınıf",
+                            "tags": "Etiketler",
+                            "tagsPlaceholder": "Bir etiket yazıp Enter’a basın",
+                            "description": "Açıklama",
+                            "descriptionPlaceholder": "Yüklediğiniz dosyaların kısa özeti",
+                            "autoClassify": "Çıkarmadan sonra ajan yeniden sınıflandırsın",
+                            "upload": "Yükle",
+                            "cancel": "İptal"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Yükleniyor",
+                            "done": "Tamamlandı",
+                            "failed": "Başarısız"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Meta veriler",
+                        "class": "Sınıf",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Etiketler",
+                            "add": "Etiket ekle",
+                            "placeholder": "Bir etiket yazıp Enter’a basın",
+                            "remove": "{tag} etiketini kaldır"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "Açıklama",
+                        "descriptionPlaceholder": "Bu belgenin kısa özeti",
+                        "status": "Durum",
+                        "statusActive": "Etkin",
+                        "statusArchived": "Arşivlendi",
+                        "statusDraft": "Taslak",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Kilitli",
+                            "mode": "Kilit modu",
+                            "modeFull": "Tam kilit",
+                            "modeAdditionsOnly": "Yalnızca ekleme"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Dil",
+                        "languagePlaceholder": "BCP-47 kodu (ör. en, en-US)",
+                        "languageInvalid": "2 ila 8 karakterlik bir dil kodu kullanın (ör. en, en-US).",
+                        "source": "Kaynak",
+                        "history": "Git geçmişini görüntüle",
+                        "historyComingSoon": "E aşamasında geliyor",
+                        "saveFailed": "Kaydedilemedi",
+                        "lockedBanner": "Bu belge kilitli."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Önizleme kullanılamıyor: dosya çok büyük",
+                            "description": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. Cihazınızda görüntülemek için indirin.",
+                            "download": "Orijinali indir"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Bu biçim için önizleme kullanılamıyor",
+                            "description": "{mime} için sayfa içi görüntüleyici yok. Dosyayı uygun bir uygulamada açmak için indirin.",
+                            "download": "Orijinali indir"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Yeniden adlandır",
+                        "renameTitle": "Belgeyi yeniden adlandır",
+                        "renameDescription": "Yeni bir yol verin. Bu Work’ün diğer belgelerinde bu belgeye verilen bağlantılar buna göre güncellenir.",
+                        "renamePathLabel": "Yol",
+                        "renamePathHint": "Bir sınıf klasörü ve .md ile biten bir dosya adı, örneğin brand/voice.md",
+                        "renameInvalidPath": "Bir sınıf klasörü ve .md ile biten, yalnızca harf, rakam, tire, alt çizgi ve nokta içeren bir dosya adı kullanın (örneğin brand/voice.md).",
+                        "renamePathTaken": "Bu yolda zaten başka bir belge var.",
+                        "renameLinkedFromLocked": "Kilitli belgeler bu belgeye bağlantı veriyor. Bağlantılarının güncellenebilmesi için önce onların kilidini açın.",
+                        "renameOrgDocumentPath": "Bu yol, bu Work’ün kuruluşundan devraldığı bir belgeye ait. Bu yola veya bu yoldan yeniden adlandırma desteklenmiyor.",
                         "renamePathNesting": "Bir belge başka bir belgenin yolunun içinde saklanamaz (kendi yolunun altında başka belgeler de tutamaz).",
                         "renameLinksSkipped": "Yeniden adlandırıldı. {count, plural, other {# belge}} hâlâ eski yola bağlantı veriyor: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Bu belgeyi yeniden adlandıramazsınız: belge kilitli ya da bu Work’ü düzenleyemiyorsunuz.",
+                        "renameNotFound": "Bu belge artık yok. Sayfayı yeniden yükleyin.",
+                        "renameFailed": "Belge yeniden adlandırılamadı. Tekrar deneyin.",
+                        "duplicate": "Çoğalt",
+                        "lock": "Kilitle",
+                        "lockFull": "Tam kilit",
+                        "lockAdditionsOnly": "Yalnızca ekleme kilidi",
+                        "unlock": "Kilidi aç",
+                        "archive": "Arşivle",
+                        "delete": "Sil",
+                        "copyPath": "Yolu kopyala",
+                        "copyWikilink": "Wiki bağlantısını kopyala",
+                        "lockedDisabledTooltip": "Bu işlemi yapmak için belgenin kilidini açın.",
+                        "updateFailed": "Değişiklik kaydedilemedi. Tekrar deneyin.",
+                        "lockFailed": "Belge kilitlenemedi. Tekrar deneyin.",
+                        "unlockFailed": "Belgenin kilidi açılamadı. Tekrar deneyin.",
+                        "deleteFailed": "Belge silinemedi. Tekrar deneyin.",
+                        "deleteConfirmTitle": "Belge silinsin mi?",
+                        "deleteConfirmInstruction": "Onaylamak için \"{name}\" yazın. Bu işlem geri alınamaz.",
+                        "deleteConfirmInput": "Belge adı",
+                        "deleteCancel": "İptal",
+                        "deleteConfirm": "Sil"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Bilgi Tabanı belgelerinde ara…",
+                        "empty": "Bilgi Tabanı belgelerinde aramak için yazın.",
+                        "noResults": "Aramanızla eşleşen belge yok.",
+                        "failed": "Arama çalıştırılamadı.",
+                        "searching": "Aranıyor…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "Sınıf",
+                            "tags": "Etiketler",
+                            "status": "Durum",
+                            "locked": "Yalnızca kilitli",
+                            "language": "Dil"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Belgenin Git geçmişi",
+                        "placeholder": "Bu belge için henüz commit yok.",
+                        "placeholderDescription": "Git yansıtma arka plan işi, bir sonraki düzenleme kaydedildikten sonra bu listeyi dolduracak. Bu durum sürerse arka uç uç noktası hâlâ devreye alınıyor olabilir: takip için EW-732’ye bakın.",
+                        "restore": "Geri yükle",
+                        "restored": "Geri yüklendi",
+                        "failed": "Geri yükleme başarısız",
+                        "close": "Kapat"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Bellekte ara",
+                    "searchPlaceholder": "Başlıklarda ve içerikte ara…",
+                    "clear": "Filtreleri temizle",
+                    "typeLabel": "Tür",
+                    "sourceLabel": "Kaynak",
+                    "noMatches": "Bu filtrelerle eşleşen belge yok.",
+                    "activeCount": "{count} eşleşme",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "İnsan",
+                        "agent": "Ajan",
+                        "synthesized": "Sentezlenmiş",
+                        "connector": "Bağlayıcı"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Bir kişi tarafından yazıldı",
+                        "agent": "Bir ajan çalıştırması tarafından yazıldı",
+                        "synthesized": "Bellek birleştirmesiyle birleştirildi",
+                        "connector": "Bağlı bir araçtan geldi: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Bellek sağlığı",
+                    "subtitle": "Bilgi Tabanı’nın ajanların gerçekten sorduğu sorulara ne kadar iyi yanıt verdiği.",
+                    "loading": "Bellek sağlığı ölçülüyor…",
+                    "error": "Bellek sağlığı yüklenemedi.",
+                    "retry": "Tekrar dene",
+                    "window": "Son {days} gün",
+                    "notMeasurable": "Henüz ölçülemiyor",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Geri çağırma isabet oranı",
+                        "explainer": "Bir ajanın önüne koyduğumuz belgelerden kaçını gerçekten kullandığı. Düşük değer, bağlama yanlış şeyler eklediğimiz anlamına gelir.",
+                        "detail": "Bağlama eklenen {retrieved} belgeden {cited} tanesine atıf yapıldı.",
+                        "noSignal": "Henüz hiçbir şey bir belgeye atıf yapmadı, bu yüzden bu ölçülemiyor: burada %0 göstermek bir gerçek değil, bir tahmin olurdu."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Eskimiş kararlar",
+                        "explainer": "{days} gündür kimsenin dokunmadığı kesinleşmiş kararlar. Yüksek değer, karar kaydının ekibin gerçek çalışma biçiminden uzaklaştığı anlamına gelir.",
+                        "detail": "Kabul edilen {accepted} karardan {stale} tanesi eskimiş.",
+                        "none": "Henüz kabul edilmiş karar yok."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "İnceleme bekleyenler",
+                        "explainer": "Ajanların yazdığı notlar, bir insan kabul edene kadar ajan bağlamının dışında kalır. Büyüyen bir birikim, öğrenilenlerin kaydedilip sonra çöpe gittiği anlamına gelir.",
+                        "detail": "En eskisi {oldest} gündür bekliyor; ortalama {average} gün.",
+                        "none": "İnceleme bekleyen bir şey yok."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Yanıtlayamadığımız sorular",
+                        "explainer": "Hiç sonuç döndürmeyen aramalar. Bunlar bir sonraki birleştirme turuna sentez adayı olarak aktarılır.",
+                        "occurrences": "{count} kez soruldu",
+                        "none": "Bu dönemdeki her soru bir sonuç döndürdü."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Bağlama eklendi ama hiç kullanılmadı",
+                        "retrievals": "{count} kez bağlama eklendi",
+                        "none": "Bağlama eklenen her şey kullanıldı."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Nedenini sor",
+                    "title": "Bu belge neden çıktı",
+                    "subtitle": "Kaydedilmiş getirme izi: AI yok, tahmin yok.",
+                    "loading": "Getirme izi yükleniyor…",
+                    "error": "Getirme izi yüklenemedi.",
+                    "empty": "Bu belge son {days} gün içinde getirilmedi.",
+                    "alwaysInjected": "Her zaman bağlama eklenir (sorgu yok)",
+                    "resultCount": "{count} belge döndü",
+                    "citations": "{count} kez atıf yapıldı",
+                    "total": "Son {days} günde {count} getirme",
+                    "close": "Kapat"
                 }
             },
             "runsSummary": {

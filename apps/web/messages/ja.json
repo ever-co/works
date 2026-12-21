@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "ナレッジベース",
+                "subtitle": "Work ごとの組織固有のコンテキスト: 生成と会話の根拠となるドキュメントです。",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "ドキュメント",
+                        "empty": "ナレッジベースのドキュメントをアップロードまたは作成すると、ここにドキュメントツリーが表示されます。",
                         "inheritedSection": {
                             "title": "組織から継承",
                             "description": "組織が所有する読み取り専用のドキュメント。表示するか、ローカルでオーバーライドするには開いてください。",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "エディター",
+                        "empty": "左側のドキュメントを選択して表示または編集します。ファイルをどこかにドラッグするとアップロードできます。"
                     },
                     "ai": {
                         "title": "ワークスペースエージェント",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "ワークスペースエージェントとの会話がここに表示されます。@kb:path を使うと回答の根拠を指定できます。"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "ブランド",
+                    "legal": "法務",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "スタイル",
+                    "glossary": "用語集",
+                    "competitors": "競合",
+                    "personas": "ペルソナ",
+                    "research": "リサーチ",
+                    "output": "成果物",
+                    "freeform": "自由形式",
+                    "decision": "決定事項"
                 },
                 "inherited": {
                     "bannerLabel": "継承ドキュメントの通知",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "継承ドキュメントをフォークできませんでした。再試行するかページを再読み込みしてください。"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "ドラフト",
+                    "active": "有効",
+                    "archived": "アーカイブ済み"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "ロック中",
+                    "additions-only": "追記のみ"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "このドキュメントにはまだ本文がありません。",
+                    "tagsLabel": "タグ"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "保存済み",
+                    "error": "保存に失敗しました",
+                    "idle": "アイドル",
+                    "dirty": "未保存の変更…",
+                    "placeholder": "入力してコンテンツを追加…",
+                    "additionsOnlyBanner": "追記のみのロック: 新しい内容の追加はできますが、既存の行の編集や削除はサーバーで拒否されます。"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "ロック",
+                    "unlock": "ロック解除",
+                    "modeLabel": "ロックモード"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "ナレッジベースにアップロード",
+                    "hint": "ここにファイルをドラッグ＆ドロップするか、「ファイルを参照」をクリックしてください。Markdown、HTML、PDF、DOCX、XLSX、CSV/TSV、PPTX は自動的に抽出されます。",
+                    "browse": "ファイルを参照",
+                    "dismiss": "閉じる",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "待機中",
+                        "uploading": "アップロード中",
+                        "succeeded": "アップロード済み",
+                        "failed": "失敗"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "アップロードを分類",
+                    "subtitle": "ドキュメントのクラス、任意の説明、タグを選びます。ファイルごとのタイトルは下で編集できます。",
+                    "classLabel": "ドキュメントのクラス",
+                    "descriptionLabel": "説明 (任意)",
+                    "tagsLabel": "タグ",
+                    "tagsPlaceholder": "入力して検索または追加、Enter で確定",
+                    "tagsFetchFailed": "既存のタグを読み込めませんでした ({error})。新しいタグは引き続き入力できます。",
+                    "titleLabel": "タイトル",
+                    "removeTag": "タグ {tag} を削除",
+                    "cancel": "キャンセル",
+                    "confirm": "{count, plural, other {# 件のファイル}}をアップロード"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF ビューアー",
+                    "tooLargeTitle": "PDF が大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、ローカルの PDF リーダーで表示してください。",
+                    "download": "PDF をダウンロード"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX ビューアー",
+                    "loading": "Word 文書をレンダリング中…",
+                    "renderFailed": "この DOCX をインラインでレンダリングできませんでした ({error})。",
+                    "tooLargeTitle": "DOCX が大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、Word で開いてください。",
+                    "download": "DOCX をダウンロード"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "スプレッドシートビューアー",
+                    "loading": "スプレッドシートをレンダリング中…",
+                    "renderFailed": "この XLSX をインラインでレンダリングできませんでした ({error})。",
+                    "tooLargeTitle": "スプレッドシートが大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、Excel で開いてください。",
+                    "download": "XLSX をダウンロード",
+                    "sheetTabsLabel": "ワークシートのタブ",
+                    "truncated": "{total} 行のうち最初の {cap} 行を表示しています。残りを見るにはファイルをダウンロードしてください。",
+                    "emptyWorkbook": "ワークブックにワークシートがありません"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "画像ビューアー",
+                    "tooLargeTitle": "画像が大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードしてください。",
+                    "download": "画像をダウンロード"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "動画ビューアー",
+                    "tooLargeTitle": "動画が大きすぎるため、インラインでストリーミングできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、ローカルで再生してください。",
+                    "download": "動画をダウンロード",
+                    "unsupported": "お使いのブラウザーはインラインでの動画再生に対応していません。"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "音声ビューアー",
+                    "tooLargeTitle": "音声が大きすぎるため、インラインでストリーミングできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、ローカルで再生してください。",
+                    "download": "音声をダウンロード",
+                    "unsupported": "お使いのブラウザーはインラインでの音声再生に対応していません。"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "ナレッジベースを検索…",
+                    "dialogLabel": "ナレッジベースの検索",
+                    "inputLabel": "検索クエリ",
+                    "placeholder": "入力してドキュメントを検索…",
+                    "hint": "{min} 文字以上入力して検索してください。",
+                    "loading": "検索中…",
+                    "empty": "「{query}」に一致するドキュメントはありません。",
+                    "error": "検索に失敗しました ({error})。"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "入力してナレッジベースのドキュメントを検索…",
+                    "empty": "「{query}」に一致するドキュメントはありません。",
+                    "listLabel": "ウィキリンクの候補"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "入力してナレッジベースのドキュメントまたはエージェントを検索…",
+                    "empty": "「{query}」に一致するものはありません。",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "ドキュメント",
+                        "agents": "エージェント"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "引用を読み込み中…",
+                    "missing": "引用「{raw}」はこのナレッジベースに見つかりません。",
+                    "error": "引用を解決できませんでした ({error})。",
+                    "open": "ドキュメントを開く",
+                    "citedLabel": "引用元:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "ドキュメントの履歴",
+                    "dialogLabel": "ナレッジベースのドキュメント履歴",
+                    "close": "閉じる",
+                    "loading": "履歴を読み込み中…",
+                    "error": "履歴を読み込めませんでした ({error})。",
+                    "empty": "以前のバージョンはまだありません。ドキュメントが Git にミラーされると、編集内容がここに表示されます。",
+                    "cancel": "キャンセル",
+                    "restore": "{sha} に復元",
+                    "restoring": "復元中…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "ドキュメントの詳細",
+                    "subtitle": "このドキュメントのメタデータ、ロック状態、履歴です。",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "クラス",
+                        "status": "ステータス",
+                        "lock": "ロック",
+                        "tags": "タグ",
+                        "description": "説明",
+                        "language": "言語",
+                        "source": "ソース",
+                        "counts": "長さ",
+                        "history": "履歴"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "ロックなし",
+                    "emptyTags": "タグなし",
+                    "emptyDescription": "説明なし",
+                    "wordCount": "{count, plural, other {# 語}}",
+                    "tokenCount": "{count, plural, other {# トークン}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "ユーザー",
+                        "agent": "エージェント",
+                        "imported": "インポート",
+                        "seeded": "初期データ"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git 履歴を表示",
+                    "historyComingSoon": "Git 履歴ビューは次回のナレッジベース更新で提供されます。"
                 },
                 "addDoc": {
                     "button": "+ 追加",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "削除 {ok} 件、失敗 {failed} 件。"
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "レビュー",
+                    "navAria": "レビューキュー: {count} 件のドキュメントがレビュー待ちです",
+                    "metaTitle": "ナレッジベースのレビューキュー",
+                    "title": "レビューキュー",
+                    "subtitle": "エージェントが書いたメモは、承認するまでエージェントのコンテキストに含まれません。",
+                    "empty": "レビューするものはありません。エージェントが書いた新しいドキュメントはここに表示されます。",
+                    "loading": "レビューキューを読み込み中…",
+                    "retry": "もう一度試す",
+                    "source": "{source} から",
+                    "accept": "承認",
+                    "editThenAccept": "編集して承認",
+                    "supersede": "置き換え",
+                    "supersedePrompt": "置き換え先",
+                    "supersedePlaceholder": "残す決定事項を選択…",
+                    "supersedeConfirm": "置き換える",
+                    "archive": "アーカイブ",
+                    "cancel": "キャンセル",
+                    "preview": "内容のプレビューを切り替え",
+                    "previewLoading": "プレビューを読み込み中…",
+                    "previewEmpty": "このドキュメントにはまだ本文がありません。",
+                    "bannerMessage": "このドキュメントはレビュー待ちで、まだエージェントのコンテキストには使われていません。必要なら編集してから承認してください。"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "ナレッジベースのワークベンチ",
+                    "metaTitle": "ナレッジベースのワークベンチ",
+                    "empty": "ツリーからドキュメントを選択するか、ツリーにファイルをドラッグしてアップロードしてください。",
                     "tab": {
                         "kb": "ナレッジベース",
-                        "originals": "Originals",
+                        "originals": "オリジナル",
                         "agentMemory": "エージェントメモリ"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "元のファイルはまだありません。ツリーにファイルをドラッグしてアップロードしてください。",
+                        "loading": "オリジナルを読み込み中…",
+                        "error": "オリジナルを読み込めませんでした。",
+                        "retry": "抽出を再試行",
+                        "retrying": "再試行中…",
+                        "openDocument": "抽出されたドキュメントを開く",
+                        "download": "元のファイルをダウンロード",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "待機中",
+                            "running": "抽出中…",
+                            "succeeded": "抽出済み",
+                            "skipped": "抽出できません",
+                            "failed": "抽出に失敗"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "プレビュー",
+                        "savedAt": "{seconds} 秒前に保存",
+                        "saving": "保存中…",
+                        "placeholder": "書き始めてください…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "ドキュメントを検索中…",
+                        "noMatches": "一致するものがありません。さらに入力してください。",
+                        "listLabel": "ウィキリンクの候補"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "検索中…",
+                        "noMatches": "一致するものがありません。さらに入力してください。",
+                        "listLabel": "メンションの候補",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "ドキュメント",
+                            "agent": "エージェント"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "このドキュメントは別の場所で編集されました。再読み込みして最新の内容を表示してください。",
+                    "reload": "再読み込み",
                     "keepMine": "自分のバージョンを保持",
-                    "locked": "This document is locked.",
+                    "locked": "このドキュメントはロックされています。",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "ここにファイルをドロップしてアップロード",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "ナレッジベースにアップロード",
+                            "targetClass": "保存先のクラス",
+                            "tags": "タグ",
+                            "tagsPlaceholder": "タグを入力して Enter キーを押してください",
+                            "description": "説明",
+                            "descriptionPlaceholder": "アップロードするファイルの短い概要",
+                            "autoClassify": "抽出後にエージェントに再分類させる",
+                            "upload": "アップロード",
+                            "cancel": "キャンセル"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "アップロード中",
+                            "done": "完了",
+                            "failed": "失敗"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "メタデータ",
+                        "class": "クラス",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "タグ",
+                            "add": "タグを追加",
+                            "placeholder": "タグを入力して Enter キーを押してください",
+                            "remove": "タグ {tag} を削除"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "説明",
+                        "descriptionPlaceholder": "このドキュメントの短い概要",
+                        "status": "ステータス",
+                        "statusActive": "有効",
+                        "statusArchived": "アーカイブ済み",
+                        "statusDraft": "ドラフト",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "ロック中",
+                            "mode": "ロックモード",
+                            "modeFull": "完全ロック",
+                            "modeAdditionsOnly": "追記のみ"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "言語",
+                        "languagePlaceholder": "BCP-47 コード (例: en、en-US)",
+                        "languageInvalid": "2〜8 文字の言語コードを使用してください (例: en、en-US)。",
+                        "source": "ソース",
+                        "history": "Git 履歴を表示",
+                        "historyComingSoon": "スライス E で提供予定",
+                        "saveFailed": "保存に失敗しました",
+                        "lockedBanner": "このドキュメントはロックされています。"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "プレビューできません: ファイルが大きすぎます",
+                            "description": "このファイルは {size} で、インラインプレビューの上限 {cap} を超えています。ダウンロードしてローカルで表示してください。",
+                            "download": "元のファイルをダウンロード"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "この形式はプレビューできません",
+                            "description": "{mime} に対応するインラインビューアーはありません。ファイルをダウンロードして、ネイティブアプリケーションで開いてください。",
+                            "download": "元のファイルをダウンロード"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "名前を変更",
+                        "renameTitle": "ドキュメントの名前を変更",
+                        "renameDescription": "新しいパスを指定します。この Work の他のドキュメントにある、このドキュメントへのリンクも合わせて更新されます。",
+                        "renamePathLabel": "パス",
+                        "renamePathHint": "クラスのフォルダーと、.md で終わるファイル名。例: brand/voice.md",
+                        "renameInvalidPath": "クラスのフォルダーと .md で終わるファイル名を使い、英字、数字、ハイフン、アンダースコア、ドットだけを含めてください (例: brand/voice.md)。",
+                        "renamePathTaken": "そのパスには別のドキュメントが既にあります。",
+                        "renameLinkedFromLocked": "ロックされたドキュメントがこのドキュメントにリンクしています。リンクを更新できるよう、先にそれらのロックを解除してください。",
+                        "renameOrgDocumentPath": "そのパスは、この Work が組織から継承しているドキュメントのものです。そのパスへの変更や、そのパスからの変更はできません。",
                         "renamePathNesting": "ドキュメントを別のドキュメントのパスの中に保存することはできません（自分のパスの下に他のドキュメントを置くこともできません）。",
                         "renameLinksSkipped": "名前を変更しました。{count, plural, other {# 件のドキュメント}}がまだ古いパスにリンクしています: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "このドキュメントの名前は変更できません。ロックされているか、この Work を編集する権限がありません。",
+                        "renameNotFound": "このドキュメントはもう存在しません。ページを再読み込みしてください。",
+                        "renameFailed": "ドキュメントの名前を変更できませんでした。もう一度お試しください。",
+                        "duplicate": "複製",
+                        "lock": "ロック",
+                        "lockFull": "完全ロック",
+                        "lockAdditionsOnly": "追記のみのロック",
+                        "unlock": "ロック解除",
+                        "archive": "アーカイブ",
+                        "delete": "削除",
+                        "copyPath": "パスをコピー",
+                        "copyWikilink": "ウィキリンクをコピー",
+                        "lockedDisabledTooltip": "この操作を行うには、ドキュメントのロックを解除してください。",
+                        "updateFailed": "変更を保存できませんでした。もう一度お試しください。",
+                        "lockFailed": "ドキュメントをロックできませんでした。もう一度お試しください。",
+                        "unlockFailed": "ドキュメントのロックを解除できませんでした。もう一度お試しください。",
+                        "deleteFailed": "ドキュメントを削除できませんでした。もう一度お試しください。",
+                        "deleteConfirmTitle": "ドキュメントを削除しますか？",
+                        "deleteConfirmInstruction": "確認のため「{name}」と入力してください。この操作は元に戻せません。",
+                        "deleteConfirmInput": "ドキュメント名",
+                        "deleteCancel": "キャンセル",
+                        "deleteConfirm": "削除"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "ナレッジベースのドキュメントを検索…",
+                        "empty": "入力してナレッジベースのドキュメントを検索します。",
+                        "noResults": "検索に一致するドキュメントはありません。",
+                        "failed": "検索を実行できませんでした。",
+                        "searching": "検索中…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "クラス",
+                            "tags": "タグ",
+                            "status": "ステータス",
+                            "locked": "ロック中のみ",
+                            "language": "言語"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "ドキュメントの Git 履歴",
+                        "placeholder": "このドキュメントのコミットはまだありません。",
+                        "placeholderDescription": "次の編集が反映されると、Git ミラーのバックグラウンドジョブがこの一覧を作成します。この状態が続く場合は、バックエンドのエンドポイントがまだ展開中の可能性があります。続報は EW-732 で確認してください。",
+                        "restore": "復元",
+                        "restored": "復元しました",
+                        "failed": "復元に失敗しました",
+                        "close": "閉じる"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "メモリを検索",
+                    "searchPlaceholder": "タイトルと内容を検索…",
+                    "clear": "フィルターをクリア",
+                    "typeLabel": "タイプ",
+                    "sourceLabel": "ソース",
+                    "noMatches": "これらのフィルターに一致するドキュメントはありません。",
+                    "activeCount": "{count} 件が一致",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "人間",
+                        "agent": "エージェント",
+                        "synthesized": "統合生成",
+                        "connector": "コネクター"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "人が作成",
+                        "agent": "エージェントの実行で作成",
+                        "synthesized": "メモリの統合でマージ",
+                        "connector": "接続されたツールから取得: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "メモリの健全性",
+                    "subtitle": "エージェントが実際に尋ねる質問に、ナレッジベースがどれだけ答えられているかを示します。",
+                    "loading": "メモリの健全性を測定中…",
+                    "error": "メモリの健全性を読み込めませんでした。",
+                    "retry": "もう一度試す",
+                    "window": "過去 {days} 日間",
+                    "notMeasurable": "まだ測定できません",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "リコールのヒット率",
+                        "explainer": "エージェントに提示したドキュメントのうち、実際に使われた数です。低い場合は、的外れなものを注入しています。",
+                        "detail": "注入された {retrieved} 件のドキュメントのうち {cited} 件が引用されました。",
+                        "noSignal": "まだどのドキュメントも引用されていないため、測定できません。ここで 0% と表示しても、事実ではなく推測になります。"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "古くなった決定事項",
+                        "explainer": "{days} 日間誰も手を付けていない確定済みの決定事項です。高い場合は、決定ログがチームの実際の働き方からずれてきています。",
+                        "detail": "承認済みの決定事項 {accepted} 件のうち {stale} 件が古くなっています。",
+                        "none": "承認済みの決定事項はまだありません。"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "レビュー待ち",
+                        "explainer": "エージェントが書いたメモは、人が承認するまでエージェントのコンテキストに含まれません。未処理が増えているのは、学習した内容が記録されたまま捨てられていることを意味します。",
+                        "detail": "最も古いものは {oldest} 日待機しています。平均は {average} 日です。",
+                        "none": "レビュー待ちのものはありません。"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "回答できなかった質問",
+                        "explainer": "何も返さなかった検索です。これらは次回の統合処理で、統合生成の候補として使われます。",
+                        "occurrences": "{count} 回質問",
+                        "none": "この期間の質問にはすべて何らかの結果が返されました。"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "注入されたが未使用",
+                        "retrievals": "{count} 回注入",
+                        "none": "注入されたものはすべて使われています。"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "理由を見る",
+                    "title": "このドキュメントが表示された理由",
+                    "subtitle": "記録された取得履歴です。AI も推測も使っていません。",
+                    "loading": "取得履歴を読み込み中…",
+                    "error": "取得履歴を読み込めませんでした。",
+                    "empty": "このドキュメントは過去 {days} 日間に取得されていません。",
+                    "alwaysInjected": "常に注入 (クエリなし)",
+                    "resultCount": "{count} 件のドキュメントを返却",
+                    "citations": "{count} 回引用",
+                    "total": "過去 {days} 日間に {count} 回取得",
+                    "close": "閉じる"
                 }
             },
             "runsSummary": {

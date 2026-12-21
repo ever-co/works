@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "ฐานความรู้",
+                "subtitle": "บริบทขององค์กรสำหรับแต่ละ Work: เอกสารที่เป็นพื้นฐานของการสร้างเนื้อหาและการสนทนา",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "เอกสาร",
+                        "empty": "แผนผังเอกสารจะแสดงที่นี่เมื่อคุณอัปโหลดหรือสร้างเอกสารในฐานความรู้",
                         "inheritedSection": {
                             "title": "รับช่วงต่อจากองค์กร",
                             "description": "เอกสารแบบอ่านอย่างเดียวที่เป็นขององค์กรของคุณ เปิดดูหรือสร้างเวอร์ชันท้องถิ่นทับ",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "ตัวแก้ไข",
+                        "empty": "เลือกเอกสารทางด้านซ้ายเพื่อดูหรือแก้ไข ลากไฟล์มาวางที่ใดก็ได้เพื่ออัปโหลด"
                     },
                     "ai": {
                         "title": "เอเจนต์ของพื้นที่ทำงาน",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "การสนทนากับเอเจนต์ของพื้นที่ทำงานจะแสดงที่นี่ ใช้ @kb:path เพื่อให้คำตอบอ้างอิงจากเอกสาร"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "แบรนด์",
+                    "legal": "กฎหมาย",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "สไตล์",
+                    "glossary": "อภิธานศัพท์",
+                    "competitors": "คู่แข่ง",
+                    "personas": "เพอร์โซนา",
+                    "research": "งานวิจัย",
+                    "output": "ผลลัพธ์",
+                    "freeform": "รูปแบบอิสระ",
+                    "decision": "การตัดสินใจ"
                 },
                 "inherited": {
                     "bannerLabel": "การแจ้งเตือนเอกสารที่รับช่วงต่อ",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "ไม่สามารถสร้างสำเนาของเอกสารที่รับช่วงต่อได้ ลองอีกครั้งหรือรีเฟรชหน้า"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "ร่าง",
+                    "active": "ใช้งานอยู่",
+                    "archived": "เก็บถาวรแล้ว"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "ล็อกอยู่",
+                    "additions-only": "เพิ่มได้อย่างเดียว"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "เอกสารนี้ยังไม่มีเนื้อหา",
+                    "tagsLabel": "แท็ก"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "บันทึก",
+                    "saving": "กำลังบันทึก…",
+                    "saved": "บันทึกแล้ว",
+                    "error": "บันทึกไม่สำเร็จ",
+                    "idle": "ไม่มีการเปลี่ยนแปลง",
+                    "dirty": "มีการเปลี่ยนแปลงที่ยังไม่บันทึก…",
+                    "placeholder": "เริ่มพิมพ์เพื่อเพิ่มเนื้อหา…",
+                    "additionsOnlyBanner": "ล็อกแบบเพิ่มได้อย่างเดียว: เพิ่มเนื้อหาใหม่ต่อท้ายได้ แต่เซิร์ฟเวอร์จะปฏิเสธการแก้ไขหรือการลบบรรทัดที่มีอยู่"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "ล็อก",
+                    "unlock": "ปลดล็อก",
+                    "modeLabel": "โหมดล็อก"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "อัปโหลดไปยังฐานความรู้",
+                    "hint": "ลากและวางไฟล์ที่นี่ หรือคลิกเรียกดูไฟล์ ระบบจะดึงข้อความจากไฟล์ Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV และ PPTX โดยอัตโนมัติ",
+                    "browse": "เรียกดูไฟล์",
+                    "dismiss": "ปิด",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "อยู่ในคิว",
+                        "uploading": "กำลังอัปโหลด",
+                        "succeeded": "อัปโหลดแล้ว",
+                        "failed": "ล้มเหลว"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "จัดประเภทไฟล์ที่อัปโหลด",
+                    "subtitle": "เลือกคลาสของเอกสาร คำอธิบาย (ไม่บังคับ) และแท็ก แก้ไขชื่อของแต่ละไฟล์ได้ด้านล่าง",
+                    "classLabel": "คลาสของเอกสาร",
+                    "descriptionLabel": "คำอธิบาย (ไม่บังคับ)",
+                    "tagsLabel": "แท็ก",
+                    "tagsPlaceholder": "พิมพ์เพื่อค้นหาหรือเพิ่มแท็ก กด Enter เพื่อยืนยัน",
+                    "tagsFetchFailed": "ไม่สามารถโหลดแท็กที่มีอยู่ได้ ({error}) คุณยังพิมพ์แท็กใหม่ได้",
+                    "titleLabel": "ชื่อ",
+                    "removeTag": "ลบแท็ก {tag}",
+                    "cancel": "ยกเลิก",
+                    "confirm": "อัปโหลด {count, plural, other {# ไฟล์}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "ตัวแสดง PDF",
+                    "tooLargeTitle": "PDF มีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเปิดดูในโปรแกรมอ่าน PDF ในเครื่องของคุณ",
+                    "download": "ดาวน์โหลด PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "ตัวแสดง DOCX",
+                    "loading": "กำลังแสดงเอกสาร Word…",
+                    "renderFailed": "ไม่สามารถแสดง DOCX นี้ในหน้าได้ ({error})",
+                    "tooLargeTitle": "DOCX มีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเปิดใน Word",
+                    "download": "ดาวน์โหลด DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "ตัวแสดงสเปรดชีต",
+                    "loading": "กำลังแสดงสเปรดชีต…",
+                    "renderFailed": "ไม่สามารถแสดง XLSX นี้ในหน้าได้ ({error})",
+                    "tooLargeTitle": "สเปรดชีตมีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเปิดใน Excel",
+                    "download": "ดาวน์โหลด XLSX",
+                    "sheetTabsLabel": "แท็บเวิร์กชีต",
+                    "truncated": "แสดง {cap} แถวแรกจากทั้งหมด {total} แถว ดาวน์โหลดไฟล์เพื่อดูส่วนที่เหลือ",
+                    "emptyWorkbook": "เวิร์กบุ๊กไม่มีเวิร์กชีต"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "ตัวแสดงรูปภาพ",
+                    "tooLargeTitle": "รูปภาพมีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลด",
+                    "download": "ดาวน์โหลดรูปภาพ"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "ตัวแสดงวิดีโอ",
+                    "tooLargeTitle": "วิดีโอมีขนาดใหญ่เกินกว่าจะสตรีมในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเล่นในเครื่องของคุณ",
+                    "download": "ดาวน์โหลดวิดีโอ",
+                    "unsupported": "เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอในหน้า"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "ตัวแสดงเสียง",
+                    "tooLargeTitle": "ไฟล์เสียงมีขนาดใหญ่เกินกว่าจะสตรีมในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเล่นในเครื่องของคุณ",
+                    "download": "ดาวน์โหลดเสียง",
+                    "unsupported": "เบราว์เซอร์ของคุณไม่รองรับการเล่นเสียงในหน้า"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "ค้นหาในฐานความรู้…",
+                    "dialogLabel": "ค้นหาในฐานความรู้",
+                    "inputLabel": "คำค้นหา",
+                    "placeholder": "พิมพ์เพื่อค้นหาเอกสาร…",
+                    "hint": "พิมพ์อย่างน้อย {min} ตัวอักษรเพื่อค้นหา",
+                    "loading": "กำลังค้นหา…",
+                    "empty": "ไม่มีเอกสารที่ตรงกับ \"{query}\"",
+                    "error": "การค้นหาล้มเหลว ({error})"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "พิมพ์เพื่อค้นหาเอกสารในฐานความรู้…",
+                    "empty": "ไม่มีเอกสารที่ตรงกับ \"{query}\"",
+                    "listLabel": "คำแนะนำวิกิลิงก์"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "พิมพ์เพื่อค้นหาเอกสารในฐานความรู้หรือเอเจนต์…",
+                    "empty": "ไม่มีสิ่งใดตรงกับ \"{query}\"",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "เอกสาร",
+                        "agents": "เอเจนต์"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "กำลังโหลดการอ้างอิง…",
+                    "missing": "ไม่พบการอ้างอิง \"{raw}\" ในฐานความรู้นี้",
+                    "error": "ไม่สามารถระบุแหล่งที่มาของการอ้างอิงได้ ({error})",
+                    "open": "เปิดเอกสาร",
+                    "citedLabel": "อ้างอิง:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "ประวัติเอกสาร",
+                    "dialogLabel": "ประวัติเอกสารในฐานความรู้",
+                    "close": "ปิด",
+                    "loading": "กำลังโหลดประวัติ…",
+                    "error": "ไม่สามารถโหลดประวัติได้ ({error})",
+                    "empty": "ยังไม่มีเวอร์ชันก่อนหน้า การแก้ไขจะแสดงที่นี่เมื่อเอกสารถูกมิเรอร์ไปยัง Git แล้ว",
+                    "cancel": "ยกเลิก",
+                    "restore": "กู้คืนเป็น {sha}",
+                    "restoring": "กำลังกู้คืน…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "รายละเอียดเอกสาร",
+                    "subtitle": "ข้อมูลเมตา สถานะการล็อก และประวัติของเอกสารนี้",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "คลาส",
+                        "status": "สถานะ",
+                        "lock": "การล็อก",
+                        "tags": "แท็ก",
+                        "description": "คำอธิบาย",
+                        "language": "ภาษา",
+                        "source": "แหล่งที่มา",
+                        "counts": "ความยาว",
+                        "history": "ประวัติ"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "ไม่ได้ล็อก",
+                    "emptyTags": "ไม่มีแท็ก",
+                    "emptyDescription": "ไม่มีคำอธิบาย",
+                    "wordCount": "{count, plural, other {# คำ}}",
+                    "tokenCount": "{count, plural, other {# โทเค็น}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "ผู้ใช้",
+                        "agent": "เอเจนต์",
+                        "imported": "นำเข้า",
+                        "seeded": "เริ่มต้น"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "ดูประวัติ Git",
+                    "historyComingSoon": "มุมมองประวัติ Git จะมาในการอัปเดตฐานความรู้ครั้งถัดไป"
                 },
                 "addDoc": {
                     "button": "+ เพิ่ม",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "ลบสำเร็จ {ok}, ล้มเหลว {failed}"
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "ตรวจสอบ",
+                    "navAria": "คิวตรวจสอบ: เอกสาร {count} ฉบับรอการตรวจสอบ",
+                    "metaTitle": "คิวตรวจสอบของฐานความรู้",
+                    "title": "คิวตรวจสอบ",
+                    "subtitle": "บันทึกที่เอเจนต์เขียนจะไม่ถูกใช้ในบริบทของเอเจนต์จนกว่าคุณจะยอมรับ",
+                    "empty": "ไม่มีรายการให้ตรวจสอบ เอกสารใหม่ที่เอเจนต์เขียนจะแสดงที่นี่",
+                    "loading": "กำลังโหลดคิวตรวจสอบ…",
+                    "retry": "ลองอีกครั้ง",
+                    "source": "จาก {source}",
+                    "accept": "ยอมรับ",
+                    "editThenAccept": "แก้ไขและยอมรับ",
+                    "supersede": "แทนที่",
+                    "supersedePrompt": "แทนที่ด้วย",
+                    "supersedePlaceholder": "เลือกการตัดสินใจที่จะคงไว้…",
+                    "supersedeConfirm": "แทนที่",
+                    "archive": "เก็บถาวร",
+                    "cancel": "ยกเลิก",
+                    "preview": "แสดงหรือซ่อนตัวอย่างเนื้อหา",
+                    "previewLoading": "กำลังโหลดตัวอย่าง…",
+                    "previewEmpty": "เอกสารนี้ยังไม่มีเนื้อหา",
+                    "bannerMessage": "เอกสารนี้กำลังรอการตรวจสอบ และยังไม่ถูกใช้ในบริบทของเอเจนต์ แก้ไขหากจำเป็น แล้วจึงยอมรับ"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "เวิร์กเบนช์ฐานความรู้",
+                    "metaTitle": "เวิร์กเบนช์ฐานความรู้",
+                    "empty": "เลือกเอกสารจากแผนผัง หรือลากไฟล์มาวางบนแผนผังเพื่ออัปโหลด",
                     "tab": {
                         "kb": "ฐานความรู้",
-                        "originals": "Originals",
+                        "originals": "ไฟล์ต้นฉบับ",
                         "agentMemory": "หน่วยความจำเอเจนต์"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "ยังไม่มีไฟล์ต้นฉบับ ลากไฟล์มาวางบนแผนผังเพื่ออัปโหลด",
+                        "loading": "กำลังโหลดไฟล์ต้นฉบับ…",
+                        "error": "ไม่สามารถโหลดไฟล์ต้นฉบับได้",
+                        "retry": "ลองดึงข้อความอีกครั้ง",
+                        "retrying": "กำลังลองอีกครั้ง…",
+                        "openDocument": "เปิดเอกสารที่ดึงข้อความแล้ว",
+                        "download": "ดาวน์โหลดไฟล์ต้นฉบับ",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "รอดำเนินการ",
+                            "running": "กำลังดึงข้อความ…",
+                            "succeeded": "ดึงข้อความแล้ว",
+                            "skipped": "ดึงข้อความไม่ได้",
+                            "failed": "ดึงข้อความไม่สำเร็จ"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "ตัวอย่าง",
+                        "savedAt": "บันทึกเมื่อ {seconds} วินาทีที่แล้ว",
+                        "saving": "กำลังบันทึก…",
+                        "placeholder": "เริ่มเขียน…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "กำลังค้นหาเอกสาร…",
+                        "noMatches": "ไม่พบรายการที่ตรงกัน พิมพ์เพิ่มอีก",
+                        "listLabel": "คำแนะนำวิกิลิงก์"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "กำลังค้นหา…",
+                        "noMatches": "ไม่พบรายการที่ตรงกัน พิมพ์เพิ่มอีก",
+                        "listLabel": "คำแนะนำการกล่าวถึง",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "เอกสาร",
+                            "agent": "เอเจนต์"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "เอกสารนี้ถูกแก้ไขจากที่อื่น โหลดใหม่เพื่อดูเวอร์ชันล่าสุด",
+                    "reload": "โหลดใหม่",
                     "keepMine": "เก็บเวอร์ชันของฉัน",
-                    "locked": "This document is locked.",
+                    "locked": "เอกสารนี้ถูกล็อก",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "วางไฟล์ที่นี่เพื่ออัปโหลด",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "อัปโหลดไปยังฐานความรู้",
+                            "targetClass": "คลาสปลายทาง",
+                            "tags": "แท็ก",
+                            "tagsPlaceholder": "พิมพ์แท็กแล้วกด Enter",
+                            "description": "คำอธิบาย",
+                            "descriptionPlaceholder": "สรุปสั้นๆ ของไฟล์ที่คุณกำลังอัปโหลด",
+                            "autoClassify": "ให้เอเจนต์จัดประเภทใหม่หลังดึงข้อความ",
+                            "upload": "อัปโหลด",
+                            "cancel": "ยกเลิก"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "กำลังอัปโหลด",
+                            "done": "เสร็จสิ้น",
+                            "failed": "ล้มเหลว"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "ข้อมูลเมตา",
+                        "class": "คลาส",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "แท็ก",
+                            "add": "เพิ่มแท็ก",
+                            "placeholder": "พิมพ์แท็กแล้วกด Enter",
+                            "remove": "ลบแท็ก {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "คำอธิบาย",
+                        "descriptionPlaceholder": "สรุปสั้นๆ ของเอกสารนี้",
+                        "status": "สถานะ",
+                        "statusActive": "ใช้งานอยู่",
+                        "statusArchived": "เก็บถาวรแล้ว",
+                        "statusDraft": "ร่าง",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "ล็อกอยู่",
+                            "mode": "โหมดล็อก",
+                            "modeFull": "ล็อกทั้งหมด",
+                            "modeAdditionsOnly": "เพิ่มได้อย่างเดียว"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "ภาษา",
+                        "languagePlaceholder": "รหัส BCP-47 (เช่น en, en-US)",
+                        "languageInvalid": "ใช้รหัสภาษาที่ยาว 2 ถึง 8 ตัวอักษร (เช่น en, en-US)",
+                        "source": "แหล่งที่มา",
+                        "history": "ดูประวัติ Git",
+                        "historyComingSoon": "จะมาในเฟส E",
+                        "saveFailed": "บันทึกไม่สำเร็จ",
+                        "lockedBanner": "เอกสารนี้ถูกล็อก"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "แสดงตัวอย่างไม่ได้: ไฟล์มีขนาดใหญ่เกินไป",
+                            "description": "ไฟล์นี้มีขนาด {size} ซึ่งเกินขีดจำกัดการแสดงตัวอย่างในหน้าที่ {cap} ดาวน์โหลดเพื่อเปิดดูในเครื่อง",
+                            "download": "ดาวน์โหลดไฟล์ต้นฉบับ"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "ไม่มีตัวอย่างสำหรับรูปแบบนี้",
+                            "description": "ไม่มีตัวแสดงในหน้าสำหรับ {mime} ดาวน์โหลดไฟล์เพื่อเปิดในแอปพลิเคชันบนเครื่อง",
+                            "download": "ดาวน์โหลดไฟล์ต้นฉบับ"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "เปลี่ยนชื่อ",
+                        "renameTitle": "เปลี่ยนชื่อเอกสาร",
+                        "renameDescription": "กำหนดพาธใหม่ให้เอกสารนี้ ลิงก์ที่ชี้มายังเอกสารนี้ในเอกสารอื่นของ Work นี้จะได้รับการอัปเดตให้ตรงกัน",
+                        "renamePathLabel": "พาธ",
+                        "renamePathHint": "โฟลเดอร์คลาสและชื่อไฟล์ที่ลงท้ายด้วย .md เช่น brand/voice.md",
+                        "renameInvalidPath": "ใช้โฟลเดอร์คลาสและชื่อไฟล์ที่ลงท้ายด้วย .md โดยมีเฉพาะตัวอักษร ตัวเลข ขีดกลาง ขีดล่าง และจุด (เช่น brand/voice.md)",
+                        "renamePathTaken": "มีเอกสารอื่นอยู่ที่พาธนั้นแล้ว",
+                        "renameLinkedFromLocked": "มีเอกสารที่ถูกล็อกลิงก์มายังเอกสารนี้ ปลดล็อกเอกสารเหล่านั้นก่อนเพื่อให้อัปเดตลิงก์ได้",
+                        "renameOrgDocumentPath": "พาธนั้นเป็นของเอกสารที่ Work นี้รับช่วงต่อจากองค์กร ไม่รองรับการเปลี่ยนชื่อไปยังหรือจากพาธนั้น",
                         "renamePathNesting": "ไม่สามารถเก็บเอกสารไว้ภายในพาธของเอกสารอื่นได้ (และไม่สามารถมีเอกสารอื่นอยู่ใต้พาธของตัวเองได้)",
                         "renameLinksSkipped": "เปลี่ยนชื่อแล้ว {count, plural, other {เอกสาร # รายการ}}ยังคงลิงก์ไปยังพาธเดิม: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "คุณเปลี่ยนชื่อเอกสารนี้ไม่ได้: เอกสารถูกล็อก หรือคุณไม่มีสิทธิ์แก้ไข Work นี้",
+                        "renameNotFound": "เอกสารนี้ไม่มีอยู่แล้ว โหลดหน้าใหม่",
+                        "renameFailed": "เปลี่ยนชื่อเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "duplicate": "ทำสำเนา",
+                        "lock": "ล็อก",
+                        "lockFull": "ล็อกทั้งหมด",
+                        "lockAdditionsOnly": "ล็อกแบบเพิ่มได้อย่างเดียว",
+                        "unlock": "ปลดล็อก",
+                        "archive": "เก็บถาวร",
+                        "delete": "ลบ",
+                        "copyPath": "คัดลอกพาธ",
+                        "copyWikilink": "คัดลอกวิกิลิงก์",
+                        "lockedDisabledTooltip": "ปลดล็อกเอกสารเพื่อดำเนินการนี้",
+                        "updateFailed": "บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง",
+                        "lockFailed": "ล็อกเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "unlockFailed": "ปลดล็อกเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "deleteFailed": "ลบเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "deleteConfirmTitle": "ลบเอกสารหรือไม่?",
+                        "deleteConfirmInstruction": "พิมพ์ \"{name}\" เพื่อยืนยัน การดำเนินการนี้ย้อนกลับไม่ได้",
+                        "deleteConfirmInput": "ชื่อเอกสาร",
+                        "deleteCancel": "ยกเลิก",
+                        "deleteConfirm": "ลบ"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "ค้นหาเอกสารในฐานความรู้…",
+                        "empty": "พิมพ์เพื่อค้นหาเอกสารในฐานความรู้",
+                        "noResults": "ไม่มีเอกสารที่ตรงกับการค้นหาของคุณ",
+                        "failed": "ไม่สามารถเรียกใช้การค้นหาได้",
+                        "searching": "กำลังค้นหา…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "คลาส",
+                            "tags": "แท็ก",
+                            "status": "สถานะ",
+                            "locked": "เฉพาะที่ล็อก",
+                            "language": "ภาษา"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "ประวัติ Git ของเอกสาร",
+                        "placeholder": "ยังไม่มี commit สำหรับเอกสารนี้",
+                        "placeholderDescription": "งานเบื้องหลังที่มิเรอร์ไปยัง Git จะเติมรายการนี้หลังจากการแก้ไขครั้งถัดไปเข้ามา หากยังเป็นเช่นนี้อยู่ ปลายทางฝั่งเซิร์ฟเวอร์อาจยังอยู่ระหว่างการเปิดใช้ ติดตามความคืบหน้าได้ที่ EW-732",
+                        "restore": "กู้คืน",
+                        "restored": "กู้คืนแล้ว",
+                        "failed": "กู้คืนไม่สำเร็จ",
+                        "close": "ปิด"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "ค้นหาในหน่วยความจำ",
+                    "searchPlaceholder": "ค้นหาชื่อและเนื้อหา…",
+                    "clear": "ล้างตัวกรอง",
+                    "typeLabel": "ประเภท",
+                    "sourceLabel": "แหล่งที่มา",
+                    "noMatches": "ไม่มีเอกสารที่ตรงกับตัวกรองเหล่านี้",
+                    "activeCount": "ตรงกัน {count} รายการ",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "มนุษย์",
+                        "agent": "เอเจนต์",
+                        "synthesized": "สังเคราะห์",
+                        "connector": "ตัวเชื่อมต่อ"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "เขียนโดยบุคคล",
+                        "agent": "เขียนโดยการรันของเอเจนต์",
+                        "synthesized": "ผสานโดยการรวมหน่วยความจำ",
+                        "connector": "มาจากเครื่องมือที่เชื่อมต่อ: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "สุขภาพของหน่วยความจำ",
+                    "subtitle": "ฐานความรู้ตอบคำถามที่เอเจนต์ถามจริงได้ดีเพียงใด",
+                    "loading": "กำลังวัดสุขภาพของหน่วยความจำ…",
+                    "error": "ไม่สามารถโหลดสุขภาพของหน่วยความจำได้",
+                    "retry": "ลองอีกครั้ง",
+                    "window": "{days} วันล่าสุด",
+                    "notMeasurable": "ยังวัดไม่ได้",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "อัตราการใช้เอกสารที่ดึงมา",
+                        "explainer": "จากเอกสารที่เรานำไปให้เอเจนต์ เอเจนต์ใช้จริงกี่ฉบับ ค่าต่ำหมายความว่าเรากำลังใส่สิ่งที่ไม่เหมาะสมลงในบริบท",
+                        "detail": "เอกสารที่ใส่ในบริบทถูกอ้างอิง {cited} จาก {retrieved} ฉบับ",
+                        "noSignal": "ยังไม่มีสิ่งใดอ้างอิงเอกสาร จึงยังวัดค่านี้ไม่ได้ ค่า 0% ตรงนี้จะเป็นการเดา ไม่ใช่ข้อเท็จจริง"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "การตัดสินใจที่ล้าสมัย",
+                        "explainer": "การตัดสินใจที่ได้ข้อสรุปแล้วแต่ไม่มีใครแตะต้องมา {days} วัน ค่าสูงหมายความว่าบันทึกการตัดสินใจเริ่มห่างจากวิธีที่ทีมทำงานจริง",
+                        "detail": "การตัดสินใจที่ยอมรับแล้ว {stale} จาก {accepted} รายการล้าสมัย",
+                        "none": "ยังไม่มีการตัดสินใจที่ยอมรับแล้ว"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "รอการตรวจสอบ",
+                        "explainer": "บันทึกที่เอเจนต์เขียนจะไม่ถูกใช้ในบริบทของเอเจนต์จนกว่าจะมีคนยอมรับ งานค้างที่เพิ่มขึ้นหมายความว่าสิ่งที่เรียนรู้ถูกบันทึกไว้แล้วถูกทิ้งไป",
+                        "detail": "รายการที่เก่าที่สุดรอมา {oldest} วัน เฉลี่ย {average} วัน",
+                        "none": "ไม่มีรายการรอการตรวจสอบ"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "คำถามที่เราตอบไม่ได้",
+                        "explainer": "การค้นหาที่ไม่พบผลลัพธ์ใดเลย รายการเหล่านี้จะถูกส่งเข้ารอบการรวมข้อมูลครั้งถัดไปเพื่อเป็นตัวเลือกสำหรับการสังเคราะห์",
+                        "occurrences": "ถูกถาม {count} ครั้ง",
+                        "none": "ทุกคำถามในช่วงเวลานี้ได้รับผลลัพธ์"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "ใส่ในบริบทแล้วแต่ไม่เคยถูกใช้",
+                        "retrievals": "ใส่ในบริบท {count} ครั้ง",
+                        "none": "ทุกอย่างที่ใส่ในบริบทถูกใช้แล้ว"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "ถามว่าทำไม",
+                    "title": "เหตุใดเอกสารนี้จึงปรากฏ",
+                    "subtitle": "ร่องรอยการดึงข้อมูลที่บันทึกไว้: ไม่ใช้ AI ไม่มีการเดา",
+                    "loading": "กำลังโหลดร่องรอยการดึงข้อมูล…",
+                    "error": "ไม่สามารถโหลดร่องรอยการดึงข้อมูลได้",
+                    "empty": "เอกสารนี้ไม่ถูกดึงข้อมูลเลยในช่วง {days} วันล่าสุด",
+                    "alwaysInjected": "ใส่ในบริบทเสมอ (ไม่มีคำค้น)",
+                    "resultCount": "ได้เอกสาร {count} ฉบับ",
+                    "citations": "ถูกอ้างอิง {count} ครั้ง",
+                    "total": "ดึงข้อมูล {count} ครั้งในช่วง {days} วันล่าสุด",
+                    "close": "ปิด"
                 }
             },
             "runsSummary": {

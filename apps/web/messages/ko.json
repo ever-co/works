@@ -7233,12 +7233,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "지식 베이스",
+                "subtitle": "Work별 조직 고유의 컨텍스트: 생성과 대화의 근거가 되는 문서입니다.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "문서",
+                        "empty": "지식 베이스 문서를 업로드하거나 만들면 여기에 문서 트리가 표시됩니다.",
                         "inheritedSection": {
                             "title": "조직에서 상속됨",
                             "description": "조직이 소유한 읽기 전용 문서입니다. 보거나 로컬에서 재정의하려면 하나를 여세요.",
@@ -7246,26 +7246,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "편집기",
+                        "empty": "왼쪽에서 문서를 선택해 보거나 편집하세요. 파일을 아무 곳에나 끌어다 놓으면 업로드됩니다."
                     },
                     "ai": {
                         "title": "워크스페이스 에이전트",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "워크스페이스 에이전트와의 대화가 여기에 표시됩니다. 답변의 근거를 지정하려면 @kb:path를 사용하세요."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "브랜드",
+                    "legal": "법무",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "스타일",
+                    "glossary": "용어집",
+                    "competitors": "경쟁사",
+                    "personas": "페르소나",
+                    "research": "리서치",
+                    "output": "산출물",
+                    "freeform": "자유 형식",
+                    "decision": "결정 사항"
                 },
                 "inherited": {
                     "bannerLabel": "상속된 문서 알림",
@@ -7277,171 +7277,171 @@
                     "overrideErrorFallback": "상속된 문서를 포크할 수 없습니다. 다시 시도하거나 페이지를 새로 고치세요."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "초안",
+                    "active": "활성",
+                    "archived": "보관됨"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "잠김",
+                    "additions-only": "추가만 허용"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "이 문서에는 아직 본문이 없습니다.",
+                    "tagsLabel": "태그"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "저장",
+                    "saving": "저장 중…",
+                    "saved": "저장됨",
+                    "error": "저장 실패",
+                    "idle": "유휴",
+                    "dirty": "저장되지 않은 변경 사항…",
+                    "placeholder": "입력하여 내용을 추가하세요…",
+                    "additionsOnlyBanner": "추가 전용 잠금: 새 내용을 덧붙일 수는 있지만, 기존 줄을 편집하거나 삭제하면 서버에서 거부됩니다."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "잠금",
+                    "unlock": "잠금 해제",
+                    "modeLabel": "잠금 모드"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "지식 베이스에 업로드",
+                    "hint": "파일을 여기로 드래그 앤 드롭하거나 \"파일 찾아보기\"를 클릭하세요. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, PPTX는 자동으로 추출됩니다.",
+                    "browse": "파일 찾아보기",
+                    "dismiss": "닫기",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "대기 중",
+                        "uploading": "업로드 중",
+                        "succeeded": "업로드됨",
+                        "failed": "실패"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "업로드 분류",
+                    "subtitle": "문서 클래스, 선택적 설명, 태그를 고르세요. 파일별 제목은 아래에서 편집할 수 있습니다.",
+                    "classLabel": "문서 클래스",
+                    "descriptionLabel": "설명 (선택 사항)",
+                    "tagsLabel": "태그",
+                    "tagsPlaceholder": "검색하거나 태그 추가 입력, Enter로 확인",
+                    "tagsFetchFailed": "기존 태그를 불러올 수 없습니다({error}). 새 태그는 계속 입력할 수 있습니다.",
+                    "titleLabel": "제목",
+                    "removeTag": "{tag} 태그 제거",
+                    "cancel": "취소",
+                    "confirm": "{count, plural, other {파일 #개}} 업로드"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF 뷰어",
+                    "tooLargeTitle": "PDF가 너무 커서 인라인으로 미리 볼 수 없습니다",
+                    "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 로컬 PDF 리더에서 보세요.",
+                    "download": "PDF 다운로드"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX 뷰어",
+                    "loading": "Word 문서 렌더링 중…",
+                    "renderFailed": "이 DOCX를 인라인으로 렌더링할 수 없습니다({error}).",
+                    "tooLargeTitle": "DOCX가 너무 커서 인라인으로 미리 볼 수 없습니다",
+                    "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 Word에서 여세요.",
+                    "download": "DOCX 다운로드"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "스프레드시트 뷰어",
+                    "loading": "스프레드시트 렌더링 중…",
+                    "renderFailed": "이 XLSX를 인라인으로 렌더링할 수 없습니다({error}).",
+                    "tooLargeTitle": "스프레드시트가 너무 커서 인라인으로 미리 볼 수 없습니다",
+                    "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 Excel에서 여세요.",
+                    "download": "XLSX 다운로드",
+                    "sheetTabsLabel": "워크시트 탭",
+                    "truncated": "전체 {total}행 중 처음 {cap}행을 표시합니다. 나머지를 보려면 파일을 다운로드하세요.",
+                    "emptyWorkbook": "통합 문서에 워크시트가 없습니다"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "이미지 뷰어",
+                    "tooLargeTitle": "이미지가 너무 커서 인라인으로 미리 볼 수 없습니다",
+                    "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드하세요.",
+                    "download": "이미지 다운로드"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "동영상 뷰어",
+                    "tooLargeTitle": "동영상이 너무 커서 인라인으로 스트리밍할 수 없습니다",
+                    "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 로컬에서 재생하세요.",
+                    "download": "동영상 다운로드",
+                    "unsupported": "브라우저가 인라인 동영상 재생을 지원하지 않습니다."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "오디오 뷰어",
+                    "tooLargeTitle": "오디오가 너무 커서 인라인으로 스트리밍할 수 없습니다",
+                    "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 로컬에서 재생하세요.",
+                    "download": "오디오 다운로드",
+                    "unsupported": "브라우저가 인라인 오디오 재생을 지원하지 않습니다."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "지식 베이스 검색…",
+                    "dialogLabel": "지식 베이스 검색",
+                    "inputLabel": "검색어",
+                    "placeholder": "입력하여 문서 검색…",
+                    "hint": "검색하려면 {min}자 이상 입력하세요.",
+                    "loading": "검색 중…",
+                    "empty": "\"{query}\"에 일치하는 문서가 없습니다.",
+                    "error": "검색에 실패했습니다({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "입력하여 지식 베이스 문서 검색…",
+                    "empty": "\"{query}\"에 일치하는 문서가 없습니다.",
+                    "listLabel": "위키링크 제안"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "입력하여 지식 베이스 문서 또는 에이전트 검색…",
+                    "empty": "\"{query}\"에 일치하는 항목이 없습니다.",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "문서",
+                        "agents": "에이전트"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "인용 불러오는 중…",
+                    "missing": "이 지식 베이스에서 인용 \"{raw}\"을(를) 찾을 수 없습니다.",
+                    "error": "인용을 확인하지 못했습니다({error}).",
+                    "open": "문서 열기",
+                    "citedLabel": "인용:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "문서 기록",
+                    "dialogLabel": "지식 베이스 문서 기록",
+                    "close": "닫기",
+                    "loading": "기록 불러오는 중…",
+                    "error": "기록을 불러오지 못했습니다({error}).",
+                    "empty": "아직 이전 버전이 없습니다. 문서가 Git에 미러링되면 편집 내용이 여기에 표시됩니다.",
+                    "cancel": "취소",
+                    "restore": "{sha}(으)로 복원",
+                    "restoring": "복원 중…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "문서 세부 정보",
+                    "subtitle": "이 문서의 메타데이터, 잠금 상태, 기록입니다.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "클래스",
+                        "status": "상태",
+                        "lock": "잠금",
+                        "tags": "태그",
+                        "description": "설명",
+                        "language": "언어",
+                        "source": "출처",
+                        "counts": "길이",
+                        "history": "기록"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "잠금 해제됨",
+                    "emptyTags": "태그 없음",
+                    "emptyDescription": "설명 없음",
+                    "wordCount": "{count, plural, other {단어 #개}}",
+                    "tokenCount": "{count, plural, other {토큰 #개}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "사용자",
+                        "agent": "에이전트",
+                        "imported": "가져옴",
+                        "seeded": "기본 제공"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git 기록 보기",
+                    "historyComingSoon": "Git 기록 보기는 다음 지식 베이스 업데이트에서 제공됩니다."
                 },
                 "addDoc": {
                     "button": "+ 추가",
@@ -7472,262 +7472,268 @@
                     "errorPartial": "삭제 {ok}개, 실패 {failed}개."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "검토",
+                    "navAria": "검토 대기열: 검토를 기다리는 문서 {count}개",
+                    "metaTitle": "지식 베이스 검토 대기열",
+                    "title": "검토 대기열",
+                    "subtitle": "에이전트가 작성한 노트는 수락하기 전까지 에이전트 컨텍스트에서 제외됩니다.",
+                    "empty": "검토할 항목이 없습니다. 에이전트가 작성한 새 문서가 여기에 표시됩니다.",
+                    "loading": "검토 대기열 불러오는 중…",
+                    "retry": "다시 시도",
+                    "source": "출처: {source}",
+                    "accept": "수락",
+                    "editThenAccept": "편집 후 수락",
+                    "supersede": "대체",
+                    "supersedePrompt": "다음으로 대체",
+                    "supersedePlaceholder": "유지할 결정 사항 선택…",
+                    "supersedeConfirm": "대체",
+                    "archive": "보관",
+                    "cancel": "취소",
+                    "preview": "내용 미리 보기 전환",
+                    "previewLoading": "미리 보기 불러오는 중…",
+                    "previewEmpty": "이 문서에는 아직 본문이 없습니다.",
+                    "bannerMessage": "이 문서는 검토 대기 중이며 아직 에이전트 컨텍스트에 사용되지 않습니다. 필요하면 편집한 후 수락하세요."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "지식 베이스 워크벤치",
+                    "metaTitle": "지식 베이스 워크벤치",
+                    "empty": "트리에서 문서를 선택하거나, 파일을 트리로 끌어다 놓아 업로드하세요.",
                     "tab": {
                         "kb": "지식 베이스",
-                        "originals": "Originals",
+                        "originals": "원본",
                         "agentMemory": "에이전트 메모리"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "아직 원본 파일이 없습니다. 파일을 트리로 끌어다 놓아 업로드하세요.",
+                        "loading": "원본 불러오는 중…",
+                        "error": "원본을 불러올 수 없습니다.",
+                        "retry": "추출 다시 시도",
+                        "retrying": "다시 시도 중…",
+                        "openDocument": "추출된 문서 열기",
+                        "download": "원본 다운로드",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "대기 중",
+                            "running": "추출 중…",
+                            "succeeded": "추출됨",
+                            "skipped": "추출 불가",
+                            "failed": "추출 실패"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "미리 보기",
+                        "savedAt": "{seconds}초 전에 저장됨",
+                        "saving": "저장 중…",
+                        "placeholder": "작성을 시작하세요…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "문서 검색 중…",
+                        "noMatches": "일치하는 항목이 없습니다. 더 입력하세요.",
+                        "listLabel": "위키링크 제안"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "검색 중…",
+                        "noMatches": "일치하는 항목이 없습니다. 더 입력하세요.",
+                        "listLabel": "멘션 제안",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "문서",
+                            "agent": "에이전트"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "이 문서가 다른 곳에서 편집되었습니다. 최신 내용을 보려면 새로 고치세요.",
+                    "reload": "새로 고침",
                     "keepMine": "내 버전 유지",
-                    "locked": "This document is locked.",
+                    "locked": "이 문서는 잠겨 있습니다.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "업로드할 파일을 여기에 놓으세요",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "지식 베이스에 업로드",
+                            "targetClass": "대상 클래스",
+                            "tags": "태그",
+                            "tagsPlaceholder": "태그를 입력하고 Enter를 누르세요",
+                            "description": "설명",
+                            "descriptionPlaceholder": "업로드할 파일에 대한 짧은 요약",
+                            "autoClassify": "추출 후 에이전트가 다시 분류하도록 허용",
+                            "upload": "업로드",
+                            "cancel": "취소"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "업로드 중",
+                            "done": "완료",
+                            "failed": "실패"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "메타데이터",
+                        "class": "클래스",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "태그",
+                            "add": "태그 추가",
+                            "placeholder": "태그를 입력하고 Enter를 누르세요",
+                            "remove": "{tag} 태그 제거"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "설명",
+                        "descriptionPlaceholder": "이 문서에 대한 짧은 요약",
+                        "status": "상태",
+                        "statusActive": "활성",
+                        "statusArchived": "보관됨",
+                        "statusDraft": "초안",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "잠김",
+                            "mode": "잠금 모드",
+                            "modeFull": "전체 잠금",
+                            "modeAdditionsOnly": "추가만 허용"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "언어",
+                        "languagePlaceholder": "BCP-47 코드 (예: en, en-US)",
+                        "languageInvalid": "2~8자의 언어 코드를 사용하세요 (예: en, en-US).",
+                        "source": "출처",
+                        "history": "Git 기록 보기",
+                        "historyComingSoon": "슬라이스 E에서 제공 예정",
+                        "saveFailed": "저장 실패",
+                        "lockedBanner": "이 문서는 잠겨 있습니다."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "미리 볼 수 없음: 파일이 너무 큼",
+                            "description": "이 파일은 {size}이며 인라인 미리 보기 한도인 {cap}보다 큽니다. 다운로드하여 로컬에서 보세요.",
+                            "download": "원본 다운로드"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "이 형식은 미리 볼 수 없습니다",
+                            "description": "{mime}에 사용할 수 있는 인라인 뷰어가 없습니다. 파일을 다운로드하여 기본 애플리케이션에서 여세요.",
+                            "download": "원본 다운로드"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "이름 변경",
+                        "renameTitle": "문서 이름 변경",
+                        "renameDescription": "새 경로를 지정하세요. 이 Work의 다른 문서에 있는 이 문서로의 링크도 함께 업데이트됩니다.",
+                        "renamePathLabel": "경로",
+                        "renamePathHint": "클래스 폴더와 .md로 끝나는 파일 이름. 예: brand/voice.md",
+                        "renameInvalidPath": "클래스 폴더와 .md로 끝나는 파일 이름을 사용하고, 문자, 숫자, 대시, 밑줄, 점만 포함하세요 (예: brand/voice.md).",
+                        "renamePathTaken": "해당 경로에 이미 다른 문서가 있습니다.",
+                        "renameLinkedFromLocked": "잠긴 문서가 이 문서에 링크되어 있습니다. 링크를 업데이트할 수 있도록 먼저 해당 문서의 잠금을 해제하세요.",
+                        "renameOrgDocumentPath": "이 경로는 이 Work가 조직에서 상속한 문서의 경로입니다. 이 경로로, 또는 이 경로에서 이름을 변경할 수 없습니다.",
                         "renamePathNesting": "문서는 다른 문서의 경로 안에 저장할 수 없습니다(자신의 경로 아래에 다른 문서를 둘 수도 없습니다).",
                         "renameLinksSkipped": "이름을 변경했습니다. {count, plural, other {문서 #개}}가 아직 이전 경로에 링크되어 있습니다: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "이 문서의 이름을 변경할 수 없습니다. 문서가 잠겨 있거나 이 Work를 편집할 권한이 없습니다.",
+                        "renameNotFound": "이 문서는 더 이상 존재하지 않습니다. 페이지를 새로 고치세요.",
+                        "renameFailed": "문서 이름을 변경하지 못했습니다. 다시 시도하세요.",
+                        "duplicate": "복제",
+                        "lock": "잠금",
+                        "lockFull": "전체 잠금",
+                        "lockAdditionsOnly": "추가 전용 잠금",
+                        "unlock": "잠금 해제",
+                        "archive": "보관",
+                        "delete": "삭제",
+                        "copyPath": "경로 복사",
+                        "copyWikilink": "위키링크 복사",
+                        "lockedDisabledTooltip": "이 작업을 하려면 문서 잠금을 해제하세요.",
+                        "updateFailed": "변경 사항을 저장하지 못했습니다. 다시 시도하세요.",
+                        "lockFailed": "문서를 잠그지 못했습니다. 다시 시도하세요.",
+                        "unlockFailed": "문서 잠금을 해제하지 못했습니다. 다시 시도하세요.",
+                        "deleteFailed": "문서를 삭제하지 못했습니다. 다시 시도하세요.",
+                        "deleteConfirmTitle": "문서를 삭제하시겠습니까?",
+                        "deleteConfirmInstruction": "확인하려면 \"{name}\"을(를) 입력하세요. 되돌릴 수 없습니다.",
+                        "deleteConfirmInput": "문서 이름",
+                        "deleteCancel": "취소",
+                        "deleteConfirm": "삭제"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "지식 베이스 문서 검색…",
+                        "empty": "입력하여 지식 베이스 문서를 검색하세요.",
+                        "noResults": "검색과 일치하는 문서가 없습니다.",
+                        "failed": "검색을 실행할 수 없습니다.",
+                        "searching": "검색 중…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "클래스",
+                            "tags": "태그",
+                            "status": "상태",
+                            "locked": "잠긴 문서만",
+                            "language": "언어"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "문서 Git 기록",
+                        "placeholder": "이 문서에 대한 커밋이 아직 없습니다.",
+                        "placeholderDescription": "다음 편집이 반영되면 Git 미러 백그라운드 작업이 이 목록을 채웁니다. 이 상태가 계속되면 백엔드 엔드포인트가 아직 배포 중일 수 있습니다. 후속 조치는 EW-732에서 확인하세요.",
+                        "restore": "복원",
+                        "restored": "복원됨",
+                        "failed": "복원 실패",
+                        "close": "닫기"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "메모리 검색",
+                    "searchPlaceholder": "제목과 내용 검색…",
+                    "clear": "필터 지우기",
+                    "typeLabel": "유형",
+                    "sourceLabel": "출처",
+                    "noMatches": "이 필터와 일치하는 문서가 없습니다.",
+                    "activeCount": "{count}개 일치",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "사람",
+                        "agent": "에이전트",
+                        "synthesized": "통합 생성",
+                        "connector": "커넥터"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "사람이 작성함",
+                        "agent": "에이전트 실행으로 작성됨",
+                        "synthesized": "메모리 통합으로 병합됨",
+                        "connector": "연결된 도구에서 가져옴: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "메모리 상태",
+                    "subtitle": "에이전트가 실제로 묻는 질문에 지식 베이스가 얼마나 잘 답하고 있는지 보여줍니다.",
+                    "loading": "메모리 상태 측정 중…",
+                    "error": "메모리 상태를 불러올 수 없습니다.",
+                    "retry": "다시 시도",
+                    "window": "최근 {days}일",
+                    "notMeasurable": "아직 측정할 수 없음",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "리콜 적중률",
+                        "explainer": "에이전트에게 제공한 문서 중 실제로 사용된 문서가 얼마나 되는지 나타냅니다. 낮다면 엉뚱한 문서를 주입하고 있다는 뜻입니다.",
+                        "detail": "주입된 문서 {retrieved}개 중 {cited}개가 인용되었습니다.",
+                        "noSignal": "아직 문서를 인용한 곳이 없어 측정할 수 없습니다. 여기에 0%를 표시하면 사실이 아닌 추측이 됩니다."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "오래된 결정 사항",
+                        "explainer": "{days}일 동안 아무도 손대지 않은 확정된 결정 사항입니다. 높다면 결정 로그가 팀의 실제 업무 방식과 어긋나고 있다는 뜻입니다.",
+                        "detail": "수락된 결정 사항 {accepted}개 중 {stale}개가 오래되었습니다.",
+                        "none": "아직 수락된 결정 사항이 없습니다."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "검토 대기",
+                        "explainer": "에이전트가 작성한 노트는 사람이 수락하기 전까지 에이전트 컨텍스트에서 제외됩니다. 대기 항목이 늘어난다는 것은 학습한 내용이 기록된 뒤 버려지고 있다는 뜻입니다.",
+                        "detail": "가장 오래된 항목은 {oldest}일 동안 대기했으며, 평균은 {average}일입니다.",
+                        "none": "검토를 기다리는 항목이 없습니다."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "답하지 못한 질문",
+                        "explainer": "결과가 없었던 검색입니다. 다음 통합 단계에서 통합 생성 후보로 사용됩니다.",
+                        "occurrences": "{count}회 질문됨",
+                        "none": "이 기간의 모든 질문에 결과가 있었습니다."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "주입되었지만 사용되지 않음",
+                        "retrievals": "{count}회 주입됨",
+                        "none": "주입된 모든 항목이 사용되었습니다."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "이유 보기",
+                    "title": "이 문서가 표시된 이유",
+                    "subtitle": "기록된 검색 이력입니다. AI도, 추측도 사용하지 않습니다.",
+                    "loading": "검색 이력 불러오는 중…",
+                    "error": "검색 이력을 불러올 수 없습니다.",
+                    "empty": "최근 {days}일 동안 이 문서가 검색된 적이 없습니다.",
+                    "alwaysInjected": "항상 주입됨 (쿼리 없음)",
+                    "resultCount": "문서 {count}개 반환됨",
+                    "citations": "{count}회 인용됨",
+                    "total": "최근 {days}일 동안 {count}회 검색됨",
+                    "close": "닫기"
                 }
             },
             "runsSummary": {

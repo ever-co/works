@@ -7307,12 +7307,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "מאגר ידע",
+                "subtitle": "הקשר ארגוני לכל Work: מסמכים שעליהם מתבססות היצירה והשיחות.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "מסמכים",
+                        "empty": "עץ המסמכים יופיע כאן אחרי שתעלה או תיצור מסמך במאגר הידע.",
                         "inheritedSection": {
                             "title": "בירושה מהארגון",
                             "description": "מסמכים לקריאה בלבד בבעלות הארגון שלך. פתחו אחד כדי להציג או לעקוף אותו מקומית.",
@@ -7320,26 +7320,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "עורך",
+                        "empty": "בחר מסמך בעץ כדי להציג או לערוך אותו. גרור קובץ לכל מקום כדי להעלות אותו."
                     },
                     "ai": {
                         "title": "סוכן סביבת העבודה",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "השיחה עם סוכן סביבת העבודה תופיע כאן. השתמש ב-@kb:path כדי לבסס את התשובות על מסמך."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "מותג",
+                    "legal": "משפטי",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "סגנון",
+                    "glossary": "מילון מונחים",
+                    "competitors": "מתחרים",
+                    "personas": "פרסונות",
+                    "research": "מחקר",
+                    "output": "תוצרים",
+                    "freeform": "חופשי",
+                    "decision": "החלטה"
                 },
                 "inherited": {
                     "bannerLabel": "הודעת מסמך בירושה",
@@ -7351,171 +7351,171 @@
                     "overrideErrorFallback": "לא היה ניתן לפצל את המסמך הירוש. נסו שוב או רעננו את הדף."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "טיוטה",
+                    "active": "פעיל",
+                    "archived": "בארכיון"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "נעול",
+                    "additions-only": "הוספות בלבד"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "למסמך הזה אין עדיין תוכן.",
+                    "tagsLabel": "תגיות"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "שמור",
+                    "saving": "שומר…",
+                    "saved": "נשמר",
+                    "error": "השמירה נכשלה",
+                    "idle": "אין שינויים",
+                    "dirty": "שינויים שלא נשמרו…",
+                    "placeholder": "התחל להקליד כדי להוסיף תוכן…",
+                    "additionsOnlyBanner": "נעילת הוספות בלבד: אפשר להוסיף תוכן חדש בסוף, אבל השרת ידחה עריכה או מחיקה של שורות קיימות."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "נעל",
+                    "unlock": "בטל נעילה",
+                    "modeLabel": "מצב נעילה"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "העלאה למאגר הידע",
+                    "hint": "גרור ושחרר קבצים כאן, או לחץ על עיון בקבצים. הטקסט מקובצי Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV ו-PPTX מופק אוטומטית.",
+                    "browse": "עיון בקבצים",
+                    "dismiss": "סגור",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "בתור",
+                        "uploading": "מעלה",
+                        "succeeded": "הועלה",
+                        "failed": "נכשל"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "סיווג ההעלאה",
+                    "subtitle": "בחר את מחלקת המסמך, תיאור אופציונלי ותגיות. אפשר לערוך את הכותרת של כל קובץ למטה.",
+                    "classLabel": "מחלקת המסמך",
+                    "descriptionLabel": "תיאור (אופציונלי)",
+                    "tagsLabel": "תגיות",
+                    "tagsPlaceholder": "הקלד כדי לחפש או להוסיף תגית, Enter לאישור",
+                    "tagsFetchFailed": "לא ניתן לטעון את התגיות הקיימות ({error}). עדיין אפשר להקליד תגיות חדשות.",
+                    "titleLabel": "כותרת",
+                    "removeTag": "הסר את התגית {tag}",
+                    "cancel": "ביטול",
+                    "confirm": "העלה {count, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "מציג PDF",
+                    "tooLargeTitle": "קובץ ה-PDF גדול מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולהציג אותו בקורא ה-PDF שבמחשב שלך.",
+                    "download": "הורד PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "מציג DOCX",
+                    "loading": "מציג את מסמך ה-Word…",
+                    "renderFailed": "לא ניתן להציג את קובץ ה-DOCX הזה בדף ({error}).",
+                    "tooLargeTitle": "קובץ ה-DOCX גדול מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולפתוח אותו ב-Word.",
+                    "download": "הורד DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "מציג גיליונות אלקטרוניים",
+                    "loading": "מציג את הגיליון האלקטרוני…",
+                    "renderFailed": "לא ניתן להציג את קובץ ה-XLSX הזה בדף ({error}).",
+                    "tooLargeTitle": "הגיליון האלקטרוני גדול מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולפתוח אותו ב-Excel.",
+                    "download": "הורד XLSX",
+                    "sheetTabsLabel": "כרטיסיות הגיליונות",
+                    "truncated": "מוצגות {cap} השורות הראשונות מתוך {total}. הורד את הקובץ כדי לראות את השאר.",
+                    "emptyWorkbook": "בחוברת העבודה אין גיליונות"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "מציג תמונות",
+                    "tooLargeTitle": "התמונה גדולה מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו.",
+                    "download": "הורד תמונה"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "מציג וידאו",
+                    "tooLargeTitle": "הסרטון גדול מדי להזרמה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולהפעיל אותו במחשב שלך.",
+                    "download": "הורד וידאו",
+                    "unsupported": "הדפדפן שלך אינו תומך בהפעלת וידאו בדף."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "מציג שמע",
+                    "tooLargeTitle": "קובץ השמע גדול מדי להזרמה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולהפעיל אותו במחשב שלך.",
+                    "download": "הורד שמע",
+                    "unsupported": "הדפדפן שלך אינו תומך בהשמעת שמע בדף."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "חיפוש במאגר הידע…",
+                    "dialogLabel": "חיפוש במאגר הידע",
+                    "inputLabel": "שאילתת חיפוש",
+                    "placeholder": "הקלד כדי לחפש מסמכים…",
+                    "hint": "הקלד לפחות {min} תווים כדי לחפש.",
+                    "loading": "מחפש…",
+                    "empty": "אין מסמכים שתואמים את \"{query}\".",
+                    "error": "החיפוש נכשל ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "הקלד כדי לחפש מסמך במאגר הידע…",
+                    "empty": "אין מסמכים שתואמים את \"{query}\".",
+                    "listLabel": "הצעות לקישורי ויקי"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "הקלד כדי לחפש מסמך במאגר הידע או סוכן…",
+                    "empty": "אין שום דבר שתואם את \"{query}\".",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "מסמכים",
+                        "agents": "סוכנים"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "טוען ציטוט…",
+                    "missing": "הציטוט \"{raw}\" לא נמצא במאגר הידע הזה.",
+                    "error": "לא ניתן לאתר את מקור הציטוט ({error}).",
+                    "open": "פתח מסמך",
+                    "citedLabel": "מקורות שצוטטו:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "היסטוריית המסמך",
+                    "dialogLabel": "היסטוריית מסמך במאגר הידע",
+                    "close": "סגור",
+                    "loading": "טוען היסטוריה…",
+                    "error": "טעינת ההיסטוריה נכשלה ({error}).",
+                    "empty": "אין עדיין גרסאות קודמות. עריכות יופיעו כאן אחרי שהמסמך ישוכפל ל-Git.",
+                    "cancel": "ביטול",
+                    "restore": "שחזר ל-{sha}",
+                    "restoring": "משחזר…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "פרטי המסמך",
+                    "subtitle": "מטא-נתונים, מצב נעילה והיסטוריה של המסמך הזה.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "מחלקה",
+                        "status": "סטטוס",
+                        "lock": "נעילה",
+                        "tags": "תגיות",
+                        "description": "תיאור",
+                        "language": "שפה",
+                        "source": "מקור",
+                        "counts": "אורך",
+                        "history": "היסטוריה"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "לא נעול",
+                    "emptyTags": "אין תגיות",
+                    "emptyDescription": "אין תיאור",
+                    "wordCount": "{count, plural, one {מילה אחת} two {שתי מילים} other {# מילים}}",
+                    "tokenCount": "{count, plural, one {אסימון אחד} two {שני אסימונים} other {# אסימונים}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "משתמש",
+                        "agent": "סוכן",
+                        "imported": "מיובא",
+                        "seeded": "התחלתי"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "הצג היסטוריית Git",
+                    "historyComingSoon": "תצוגת היסטוריית Git תגיע בגרסה הבאה של מאגר הידע."
                 },
                 "addDoc": {
                     "button": "+ הוסף",
@@ -7546,262 +7546,268 @@
                     "errorPartial": "נמחקו {ok}, נכשלו {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "בדיקה",
+                    "navAria": "תור הבדיקה: {count} מסמכים ממתינים לבדיקה",
+                    "metaTitle": "תור הבדיקה של מאגר הידע",
+                    "title": "תור הבדיקה",
+                    "subtitle": "הערות שסוכנים כתבו נשארות מחוץ להקשר של הסוכנים עד שתאשר אותן.",
+                    "empty": "אין מה לבדוק. מסמכים חדשים שסוכנים כתבו יופיעו כאן.",
+                    "loading": "טוען את תור הבדיקה…",
+                    "retry": "נסה שוב",
+                    "source": "מ-{source}",
+                    "accept": "אישור",
+                    "editThenAccept": "ערוך ואשר",
+                    "supersede": "החלף",
+                    "supersedePrompt": "הוחלף על ידי",
+                    "supersedePlaceholder": "בחר את ההחלטה שנשארת בתוקף…",
+                    "supersedeConfirm": "החלף",
+                    "archive": "העבר לארכיון",
+                    "cancel": "ביטול",
+                    "preview": "הצג או הסתר תצוגה מקדימה של התוכן",
+                    "previewLoading": "טוען תצוגה מקדימה…",
+                    "previewEmpty": "למסמך הזה אין עדיין תוכן.",
+                    "bannerMessage": "המסמך הזה ממתין לבדיקה, והוא עדיין לא מוזן להקשר של הסוכנים. ערוך אותו אם צריך, ואז אשר."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "שולחן העבודה של מאגר הידע",
+                    "metaTitle": "שולחן העבודה של מאגר הידע",
+                    "empty": "בחר מסמך מהעץ, או גרור קובץ אל העץ כדי להעלות אותו.",
                     "tab": {
                         "kb": "מאגר ידע",
-                        "originals": "Originals",
+                        "originals": "קבצים מקוריים",
                         "agentMemory": "זיכרון הסוכנים"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "אין עדיין קבצים מקוריים. גרור קובץ אל העץ כדי להעלות אותו.",
+                        "loading": "טוען קבצים מקוריים…",
+                        "error": "לא ניתן לטעון את הקבצים המקוריים.",
+                        "retry": "נסה שוב את ההפקה",
+                        "retrying": "מנסה שוב…",
+                        "openDocument": "פתח את המסמך שהופק",
+                        "download": "הורד את הקובץ המקורי",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "ממתין",
+                            "running": "מפיק…",
+                            "succeeded": "הופק",
+                            "skipped": "לא ניתן להפקה",
+                            "failed": "ההפקה נכשלה"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "תצוגה מקדימה",
+                        "savedAt": "נשמר לפני {seconds} שנ׳",
+                        "saving": "שומר…",
+                        "placeholder": "התחל לכתוב…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "מחפש מסמכים…",
+                        "noMatches": "אין התאמות. הקלד עוד.",
+                        "listLabel": "הצעות לקישורי ויקי"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "מחפש…",
+                        "noMatches": "אין התאמות. הקלד עוד.",
+                        "listLabel": "הצעות לאזכורים",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "מסמך",
+                            "agent": "סוכן"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "המסמך הזה נערך במקום אחר. טען מחדש כדי לראות את הגרסה העדכנית.",
+                    "reload": "טען מחדש",
                     "keepMine": "לשמור את הגרסה שלי",
-                    "locked": "This document is locked.",
+                    "locked": "המסמך הזה נעול.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "שחרר קבצים כאן כדי להעלות אותם",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "העלאה למאגר הידע",
+                            "targetClass": "מחלקת יעד",
+                            "tags": "תגיות",
+                            "tagsPlaceholder": "הקלד תגית והקש Enter",
+                            "description": "תיאור",
+                            "descriptionPlaceholder": "סיכום קצר של הקבצים שאתה מעלה",
+                            "autoClassify": "אפשר לסוכן לסווג מחדש אחרי ההפקה",
+                            "upload": "העלה",
+                            "cancel": "ביטול"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "מעלה",
+                            "done": "הסתיים",
+                            "failed": "נכשל"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "מטא-נתונים",
+                        "class": "מחלקה",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "תגיות",
+                            "add": "הוסף תגית",
+                            "placeholder": "הקלד תגית והקש Enter",
+                            "remove": "הסר את התגית {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "תיאור",
+                        "descriptionPlaceholder": "סיכום קצר של המסמך הזה",
+                        "status": "סטטוס",
+                        "statusActive": "פעיל",
+                        "statusArchived": "בארכיון",
+                        "statusDraft": "טיוטה",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "נעול",
+                            "mode": "מצב נעילה",
+                            "modeFull": "נעילה מלאה",
+                            "modeAdditionsOnly": "הוספות בלבד"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "שפה",
+                        "languagePlaceholder": "קוד BCP-47 (למשל en, en-US)",
+                        "languageInvalid": "השתמש בקוד שפה של 2 עד 8 תווים (למשל en, en-US).",
+                        "source": "מקור",
+                        "history": "הצג היסטוריית Git",
+                        "historyComingSoon": "יגיע בשלב E",
+                        "saveFailed": "השמירה נכשלה",
+                        "lockedBanner": "המסמך הזה נעול."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "אין תצוגה מקדימה: הקובץ גדול מדי",
+                            "description": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה המקדימה בדף של {cap}. הורד אותו כדי להציג אותו במחשב שלך.",
+                            "download": "הורד את הקובץ המקורי"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "אין תצוגה מקדימה לפורמט הזה",
+                            "description": "אין מציג בדף עבור {mime}. הורד את הקובץ כדי לפתוח אותו ביישום מקומי.",
+                            "download": "הורד את הקובץ המקורי"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "שנה שם",
+                        "renameTitle": "שינוי שם המסמך",
+                        "renameDescription": "תן לו נתיב חדש. קישורים אליו במסמכים אחרים של ה-Work הזה יעודכנו בהתאם.",
+                        "renamePathLabel": "נתיב",
+                        "renamePathHint": "תיקיית מחלקה ושם קובץ שמסתיים ב-.md, למשל brand/voice.md",
+                        "renameInvalidPath": "השתמש בתיקיית מחלקה ובשם קובץ שמסתיים ב-.md, עם אותיות, ספרות, מקפים, קווים תחתונים ונקודות בלבד (למשל brand/voice.md).",
+                        "renamePathTaken": "כבר קיים מסמך אחר בנתיב הזה.",
+                        "renameLinkedFromLocked": "מסמכים נעולים מקשרים למסמך הזה. בטל קודם את הנעילה שלהם כדי שאפשר יהיה לעדכן את הקישורים שבהם.",
+                        "renameOrgDocumentPath": "הנתיב הזה שייך למסמך שה-Work הזה יורש מהארגון שלו. אין תמיכה בשינוי שם אליו או ממנו.",
                         "renamePathNesting": "לא ניתן לשמור מסמך בתוך הנתיב של מסמך אחר (או להכיל מסמכים אחרים תחת הנתיב שלו).",
                         "renameLinksSkipped": "השם שונה. {count, plural, one {מסמך אחד עדיין מקשר} other {# מסמכים עדיין מקשרים}} לנתיב הישן: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "אי אפשר לשנות את שם המסמך הזה: הוא נעול, או שאין לך הרשאה לערוך את ה-Work הזה.",
+                        "renameNotFound": "המסמך הזה כבר לא קיים. טען מחדש את הדף.",
+                        "renameFailed": "לא ניתן לשנות את שם המסמך. נסה שוב.",
+                        "duplicate": "שכפל",
+                        "lock": "נעל",
+                        "lockFull": "נעילה מלאה",
+                        "lockAdditionsOnly": "נעילת הוספות בלבד",
+                        "unlock": "בטל נעילה",
+                        "archive": "העבר לארכיון",
+                        "delete": "מחק",
+                        "copyPath": "העתק נתיב",
+                        "copyWikilink": "העתק קישור ויקי",
+                        "lockedDisabledTooltip": "בטל את נעילת המסמך כדי לבצע את הפעולה הזו.",
+                        "updateFailed": "לא ניתן לשמור את השינוי. נסה שוב.",
+                        "lockFailed": "לא ניתן לנעול את המסמך. נסה שוב.",
+                        "unlockFailed": "לא ניתן לבטל את נעילת המסמך. נסה שוב.",
+                        "deleteFailed": "לא ניתן למחוק את המסמך. נסה שוב.",
+                        "deleteConfirmTitle": "למחוק את המסמך?",
+                        "deleteConfirmInstruction": "הקלד \"{name}\" כדי לאשר. אי אפשר לבטל את הפעולה.",
+                        "deleteConfirmInput": "שם המסמך",
+                        "deleteCancel": "ביטול",
+                        "deleteConfirm": "מחק"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "חיפוש במסמכי מאגר הידע…",
+                        "empty": "הקלד כדי לחפש במסמכי מאגר הידע.",
+                        "noResults": "אין מסמכים שתואמים את החיפוש שלך.",
+                        "failed": "לא ניתן היה להריץ את החיפוש.",
+                        "searching": "מחפש…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "מחלקה",
+                            "tags": "תגיות",
+                            "status": "סטטוס",
+                            "locked": "נעולים בלבד",
+                            "language": "שפה"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "היסטוריית Git של המסמך",
+                        "placeholder": "אין עדיין commits למסמך הזה.",
+                        "placeholderDescription": "משימת הרקע של השכפול ל-Git תמלא את הרשימה הזו אחרי שהעריכה הבאה תיכנס. אם זה נמשך, ייתכן שנקודת הקצה בשרת עדיין בפריסה. אפשר לעקוב אחרי ההמשך ב-EW-732.",
+                        "restore": "שחזר",
+                        "restored": "שוחזר",
+                        "failed": "השחזור נכשל",
+                        "close": "סגור"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "חיפוש בזיכרון",
+                    "searchPlaceholder": "חפש בכותרות ובתוכן…",
+                    "clear": "נקה מסננים",
+                    "typeLabel": "סוג",
+                    "sourceLabel": "מקור",
+                    "noMatches": "אין מסמכים שתואמים את המסננים האלה.",
+                    "activeCount": "{count} תואמים",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "אנושי",
+                        "agent": "סוכן",
+                        "synthesized": "סוכם",
+                        "connector": "מחבר"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "נכתב על ידי אדם",
+                        "agent": "נכתב בריצת סוכן",
+                        "synthesized": "מוזג באיחוד הזיכרון",
+                        "connector": "הגיע מכלי מחובר: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "בריאות הזיכרון",
+                    "subtitle": "עד כמה מאגר הידע עונה על השאלות שהסוכנים באמת שואלים.",
+                    "loading": "מודד את בריאות הזיכרון…",
+                    "error": "לא ניתן לטעון את בריאות הזיכרון.",
+                    "retry": "נסה שוב",
+                    "window": "{days} הימים האחרונים",
+                    "notMeasurable": "עדיין לא ניתן למדידה",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "שיעור הפגיעה באחזור",
+                        "explainer": "מתוך המסמכים שהצגנו לסוכן, בכמה מהם הוא באמת השתמש. ערך נמוך אומר שאנחנו מזריקים את הדברים הלא נכונים.",
+                        "detail": "{cited} מתוך {retrieved} המסמכים שהוזרקו צוטטו.",
+                        "noSignal": "עדיין שום דבר לא ציטט מסמך, ולכן אי אפשר למדוד את זה. 0% כאן היה ניחוש, לא עובדה."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "החלטות מיושנות",
+                        "explainer": "החלטות סגורות שאף אחד לא נגע בהן {days} ימים. ערך גבוה אומר שיומן ההחלטות מתרחק מהאופן שבו הצוות באמת עובד.",
+                        "detail": "{stale} מתוך {accepted} ההחלטות שאושרו מיושנות.",
+                        "none": "אין עדיין החלטות שאושרו."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "ממתין לבדיקה",
+                        "explainer": "הערות שסוכנים כתבו נשארות מחוץ להקשר של הסוכנים עד שאדם מאשר אותן. תור שהולך וגדל אומר שהלמידה נקלטת ואז הולכת לאיבוד.",
+                        "detail": "הוותיק ביותר ממתין {oldest} ימים; הממוצע {average} ימים.",
+                        "none": "אין שום דבר שממתין לבדיקה."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "שאלות שלא הצלחנו לענות עליהן",
+                        "explainer": "חיפושים שלא החזירו דבר. הם מוזנים לסבב האיחוד הבא כמועמדים לסיכום.",
+                        "occurrences": "נשאל {count} פעמים",
+                        "none": "כל שאלה בפרק הזמן הזה החזירה משהו."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "הוזרקו אך מעולם לא שימשו",
+                        "retrievals": "הוזרק {count} פעמים",
+                        "none": "כל מה שהוזרק שימש."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "שאל למה",
+                    "title": "למה המסמך הזה הופיע",
+                    "subtitle": "מסלול האחזור המתועד: בלי AI, בלי ניחושים.",
+                    "loading": "טוען את מסלול האחזור…",
+                    "error": "לא ניתן לטעון את מסלול האחזור.",
+                    "empty": "המסמך הזה לא אוחזר ב-{days} הימים האחרונים.",
+                    "alwaysInjected": "מוזרק תמיד (ללא שאילתה)",
+                    "resultCount": "הוחזרו {count} מסמכים",
+                    "citations": "צוטט {count} פעמים",
+                    "total": "{count} אחזורים ב-{days} הימים האחרונים",
+                    "close": "סגור"
                 }
             },
             "runsSummary": {
