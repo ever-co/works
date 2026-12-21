@@ -33,6 +33,8 @@ export function ExecutionPolicyPanel({ bridge }: { bridge: DesktopNodeBridge }) 
 		}
 	};
 
+	const loading = !policy && !loadFailed;
+
 	return (
 		<div className="panel" data-testid="execution-policy">
 			<h2>Local execution policy</h2>
@@ -43,7 +45,7 @@ export function ExecutionPolicyPanel({ bridge }: { bridge: DesktopNodeBridge }) 
 			{loadFailed && (
 				<div className="error-note">The execution policy could not be read. Reopen this window.</div>
 			)}
-			{!policy && !loadFailed && <p className="muted">Loading the execution policy…</p>}
+			{loading && <p className="muted">Loading the execution policy…</p>}
 			{policy &&
 				EXECUTION_POLICY_CHOICES.map((choice) => (
 					<label className="field" key={choice.key}>

@@ -36,14 +36,24 @@ export function toExecutionPolicyView(config: Pick<NodeConfig, 'executionPolicy'
 	};
 }
 
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+	if (typeof value !== 'object' || value === null) {
+		return false;
+	}
+	return !Array.isArray(value);
+}
+
 /** The renderer is not a trust boundary: only a literal boolean for a switch the window offers is kept. */
 export function normalizeExecutionPolicyChange(value: unknown): Partial<DesktopExecutionPolicyView> {
-	if (typeof value !== 'object' || value === null || Array.isArray(value)) return {};
-	const record = value as Record<string, unknown>;
+	if (!isPlainRecord(value)) {
+		return {};
+	}
 	const change: Partial<DesktopExecutionPolicyView> = {};
 	for (const key of DESKTOP_EXECUTION_POLICY_SWITCHES) {
-		const requested = record[key];
-		if (typeof requested === 'boolean') change[key] = requested;
+		const requested = value[key];
+		if (typeof requested === 'boolean') {
+			change[key] = requested;
+		}
 	}
 	return change;
 }
@@ -67,7 +77,10 @@ function refused(config: NodeConfig | null, error: string): ExecutionPolicyChang
 }
 
 function errorMessage(error: unknown): string {
-	return error instanceof Error ? error.message : String(error);
+	if (error instanceof Error) {
+		return error.message;
+	}
+	return String(error);
 }
 
 /**
