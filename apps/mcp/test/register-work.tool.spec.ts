@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { RegisterWorkTool } from '../src/register-work.tool.js';
+import { McpConfigService } from '../src/config/mcp-config.service.js';
 
 const VALID_INPUT = {
 	repo: 'https://github.com/acme/widgets',
@@ -26,18 +27,25 @@ function mockFetch(responses: Array<{ status: number; bodyText: string } | Error
 	return fn;
 }
 
+// The tool reads its API address from McpConfigService, which reads the
+// environment when it is built: build the tool after setting the variables.
+function buildTool(): RegisterWorkTool {
+	return new RegisterWorkTool(new McpConfigService());
+}
+
 describe('RegisterWorkTool', () => {
 	let tool: RegisterWorkTool;
-	const ORIGINAL_API_URL = process.env.EVER_WORKS_API_URL;
+	const ORIGINAL_ENV = { ...process.env };
 
 	beforeEach(() => {
-		tool = new RegisterWorkTool();
+		process.env = { ...ORIGINAL_ENV, EVER_WORKS_API_KEY: 'ew_test_key' };
+		delete process.env.EVER_WORKS_API_URL;
+		tool = buildTool();
 	});
 
 	afterEach(() => {
 		vi.restoreAllMocks();
-		if (ORIGINAL_API_URL === undefined) delete process.env.EVER_WORKS_API_URL;
-		else process.env.EVER_WORKS_API_URL = ORIGINAL_API_URL;
+		process.env = ORIGINAL_ENV;
 	});
 
 	it('returns a single text-content envelope on 2xx with pretty-printed JSON', async () => {
@@ -52,24 +60,46 @@ describe('RegisterWorkTool', () => {
 		expect((result as { isError?: true }).isError).toBeUndefined();
 	});
 
-	it('uses the default api base when EVER_WORKS_API_URL is unset', async () => {
-		delete process.env.EVER_WORKS_API_URL;
+	it('uses the API address of the other tools when EVER_WORKS_API_URL is unset', async () => {
 		const fetchMock = mockFetch([{ status: 200, bodyText: '{}' }]);
 		vi.stubGlobal('fetch', fetchMock);
 
 		await tool.register(VALID_INPUT);
 
-		expect(fetchMock).toHaveBeenCalledWith('https://api.ever.works/api/register-work', expect.any(Object));
+		expect(fetchMock).toHaveBeenCalledWith('http://localhost:3100/api/register-work', expect.any(Object));
 	});
 
 	it('strips a trailing slash from EVER_WORKS_API_URL before composing the URL', async () => {
 		process.env.EVER_WORKS_API_URL = 'https://api.example.test/';
+		tool = buildTool();
 		const fetchMock = mockFetch([{ status: 200, bodyText: '{}' }]);
 		vi.stubGlobal('fetch', fetchMock);
 
 		await tool.register(VALID_INPUT);
 
 		expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/api/register-work', expect.any(Object));
+	});
+
+	it('does not repeat /api when EVER_WORKS_API_URL already ends with it', async () => {
+		process.env.EVER_WORKS_API_URL = 'https://api.example.test/api';
+		tool = buildTool();
+		const fetchMock = mockFetch([{ status: 200, bodyText: '{}' }]);
+		vi.stubGlobal('fetch', fetchMock);
+
+		await tool.register(VALID_INPUT);
+
+		expect(fetchMock).toHaveBeenCalledWith('https://api.example.test/api/register-work', expect.any(Object));
+	});
+
+	it('still reaches the hosted API when EVER_WORKS_API_URL names it', async () => {
+		process.env.EVER_WORKS_API_URL = 'https://api.ever.works';
+		tool = buildTool();
+		const fetchMock = mockFetch([{ status: 200, bodyText: '{}' }]);
+		vi.stubGlobal('fetch', fetchMock);
+
+		await tool.register(VALID_INPUT);
+
+		expect(fetchMock).toHaveBeenCalledWith('https://api.ever.works/api/register-work', expect.any(Object));
 	});
 
 	it('forwards githubToken via X-GitHub-Token header (never in body)', async () => {
