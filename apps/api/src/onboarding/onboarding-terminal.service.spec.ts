@@ -203,6 +203,19 @@ describe('OnboardingTerminalService', () => {
             expect(result.markerWritten).toBe(false);
         });
 
+        it('reports the marker unwritten, without throwing, when the credential lookup fails', async () => {
+            const stateMarker = { write: jest.fn().mockResolvedValue(undefined) };
+            const gitFacade = {
+                getAccessToken: jest.fn().mockRejectedValue(new Error('credential store down')),
+            };
+            const { svc } = create({ onboardingRow: registeredRow, stateMarker, gitFacade });
+
+            const result = await svc.notify(baseInput);
+
+            expect(stateMarker.write).not.toHaveBeenCalled();
+            expect(result.markerWritten).toBe(false);
+        });
+
         it('reports the marker unwritten, without throwing, when the write fails', async () => {
             const stateMarker = { write: jest.fn().mockRejectedValue(new Error('push rejected')) };
             const gitFacade = { getAccessToken: jest.fn().mockResolvedValue('gh-token') };

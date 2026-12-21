@@ -138,19 +138,20 @@ export class OnboardingTerminalService {
         row: OnboardingRequest,
         state: StateMarkerPayload,
     ): Promise<boolean> {
-        const token = await this.registrantGitToken(row);
-        if (!token) {
-            this.logger.warn(
-                `onboarding.terminal.marker_skipped id=${row.id} reason=no_credential`,
-            );
-            return false;
-        }
         try {
+            const token = await this.registrantGitToken(row);
+            if (!token) {
+                this.logger.warn(
+                    `onboarding.terminal.marker_skipped id=${row.id} reason=no_credential`,
+                );
+                return false;
+            }
             await stateMarker.write({ repoUrl: row.repoUrlCanonical, token, state });
             return true;
-        } catch {
-            // StateMarkerService already logged why the write failed.
-            this.logger.warn(`onboarding.terminal.marker_failed id=${row.id}`);
+        } catch (err) {
+            this.logger.warn(
+                `onboarding.terminal.marker_failed id=${row.id} reason=${getErrorMessage(err)}`,
+            );
             return false;
         }
     }
