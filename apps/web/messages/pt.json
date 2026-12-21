@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Criar um novo agente limitado a uma Idea",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Aguarde o fim do envio dos anexos antes de iniciar o chat.",
+                "uploadFailed": "Remova os anexos com falha antes de iniciar o chat.",
+                "startInChat": "Iniciar no chat",
+                "examples": {
+                    "aiCodingAssistants": "ex.: “Selecionar os melhores assistentes de programação com IA e atualizar a lista toda semana”",
+                    "climateTech": "ex.: “Manter um diretório de empresas de tecnologia climática que aceitam trabalho remoto”",
+                    "mcpServers": "ex.: “Acompanhar os novos servidores MCP lançados a cada semana e marcar os que se destacam”",
+                    "observability": "ex.: “Publicar todo mês uma comparação atualizada de ferramentas de observabilidade open source voltada a investidores”",
+                    "eslintRules": "ex.: “Manter uma awesome list de regras do ESLint para TypeScript em dia com as versões mais recentes”",
+                    "tailwindLibraries": "ex.: “Criar um diretório de nicho de bibliotecas de componentes Tailwind e manter os metadados atualizados”"
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1182,6 +1194,11 @@
                     "reportsToNone": "Sem gerente",
                     "save": "Salvar",
                     "saving": "Salvando…"
+                },
+                "idleBehavior": {
+                    "propose": "Propor trabalho",
+                    "noop": "Não fazer nada",
+                    "observe": "Apenas observar"
                 }
             },
             "guardrails": {
@@ -1248,7 +1265,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "ex.: “Assistente de pesquisa que reúne artigos sobre segurança de IA e os resume toda semana”",
+                    "contentEditor": "ex.: “Editor de conteúdo que reescreve as descrições do nosso diretório com um tom consistente”",
+                    "releaseNotes": "ex.: “Redator de notas de versão que acompanha um repositório e propõe rascunhos”",
+                    "prTriage": "ex.: “Agente de triagem de PRs que rotula os novos PRs da comunidade e sugere revisores”"
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2267,6 +2290,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Visão Geral",
+                "tasks": "Tarefas",
+                "agents": "Agentes"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2463,6 +2491,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Aguarde o fim do envio dos anexos antes de iniciar o chat.",
+                "uploadFailed": "Remova os anexos com falha antes de iniciar o chat.",
+                "startInChat": "Iniciar no chat",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2470,15 +2501,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "A tratar",
+                "all": "Todas",
+                "pending": "Pendentes",
+                "queued": "Na fila",
+                "building": "A construir",
+                "failed": "Com falha",
+                "accepted": "Aceitas",
+                "dismissed": "Descartadas",
+                "done": "Concluídas",
+                "doneTooltip": "Ideias que viraram Works. Clique em um cartão para abrir o Work dela."
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2492,7 +2524,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "Esta ideia já não está disponível."
+                "ideaGone": "Esta ideia já não está disponível.",
+                "ideaDismissError": "Não foi possível descartar a ideia."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2794,12 +2827,204 @@
                     "logout": "Sessão encerrada",
                     "delegatedAccess": "Acesso delegado",
                     "identityProviderConfigChanged": "Provedor de identidade configurado",
-                    "appChange": "App change",
+                    "appChange": "Alteração do App",
                     "agentCreated": "Agente Criado",
                     "agentArchived": "Agente Arquivado",
                     "agentDeleted": "Agente Excluído",
                     "taskBlockerRemoved": "Bloqueio de Tarefa Removido",
-                    "taskRecurrenceFired": "Próxima Ocorrência Criada"
+                    "taskRecurrenceFired": "Próxima Ocorrência Criada",
+                    "itemAdded": "Item Adicionado",
+                    "itemUpdated": "Item Atualizado",
+                    "itemRemoved": "Item Removido",
+                    "pluginInstalled": "Plugin Instalado",
+                    "pluginInstallFailed": "Falha na Instalação do Plugin",
+                    "pluginUninstalled": "Plugin Desinstalado",
+                    "templateAdded": "Modelo Adicionado",
+                    "templateUpdated": "Modelo Atualizado",
+                    "templateArchived": "Modelo Arquivado",
+                    "templateForked": "Fork do Modelo Criado",
+                    "templateDefaultSet": "Modelo Padrão Definido",
+                    "scheduleUpdated": "Agendamento Atualizado",
+                    "scheduleDeleted": "Agendamento Excluído",
+                    "schedulePaused": "Agendamento Pausado",
+                    "scheduleResumed": "Agendamento Retomado",
+                    "export": "Exportação",
+                    "settingsUpdated": "Configurações Atualizadas",
+                    "websiteSettingsUpdated": "Configurações do Site Atualizadas",
+                    "promptsUpdated": "Prompts Atualizados",
+                    "worksConfigSync": "Configuração de Trabalhos Sincronizada",
+                    "providerConnected": "Provedor Conectado",
+                    "relayTokenIssued": "Token de Relay Emitido",
+                    "chatConversation": "Conversa no Chat",
+                    "communityPrMerged": "Pull Request da Comunidade Mesclado",
+                    "websiteUserRegistered": "Usuário do Site Cadastrado",
+                    "websiteItemSubmitted": "Item Enviado pelo Site",
+                    "websiteReportFiled": "Denúncia Registrada no Site",
+                    "websiteReportResolved": "Denúncia do Site Resolvida",
+                    "dataSyncSuccess": "Sincronização de Dados Concluída",
+                    "dataSyncSkipped": "Sincronização de Dados Ignorada",
+                    "dataSyncFailed": "Falha na Sincronização de Dados",
+                    "kbUploadCreated": "Arquivo Enviado",
+                    "kbUploadDeduped": "Arquivo Duplicado Ignorado",
+                    "kbUploadExtracted": "Texto do Arquivo Extraído",
+                    "kbUploadExtractionFailed": "Falha ao Extrair Texto do Arquivo",
+                    "kbUploadExtractionSkipped": "Extração de Texto do Arquivo Ignorada",
+                    "kbUploadTombstoned": "Arquivo Marcado como Ausente",
+                    "kbUploadRevived": "Arquivo Restaurado",
+                    "kbUploadTranscribed": "Arquivo Transcrito",
+                    "kbUploadTranscriptionFailed": "Falha na Transcrição do Arquivo",
+                    "kbDocumentCreated": "Documento Criado",
+                    "kbDocumentUpdated": "Documento Atualizado",
+                    "kbDocumentDeleted": "Documento Excluído",
+                    "kbDocumentLocked": "Documento Bloqueado",
+                    "kbDocumentUnlocked": "Documento Desbloqueado",
+                    "kbDocumentRestored": "Documento Restaurado",
+                    "kbDocumentLockViolation": "Edição de Documento Bloqueado Impedida",
+                    "kbDocumentArchived": "Documento Arquivado",
+                    "kbDocumentUnarchived": "Documento Desarquivado",
+                    "kbDocumentFiled": "Documento Classificado",
+                    "kbDocumentExported": "Documento Exportado",
+                    "kbReconcileCompleted": "Base de Conhecimento Reconciliada",
+                    "kbContextTruncated": "Contexto de Conhecimento Truncado",
+                    "kbWikilinkRewritten": "Links do Documento Atualizados",
+                    "kbReembedStarted": "Atualização do Índice de Busca Iniciada",
+                    "kbReembedCompleted": "Índice de Busca Atualizado",
+                    "kbReembedFailed": "Falha ao Atualizar o Índice de Busca",
+                    "memoryFolderCreated": "Pasta de Memory Criada",
+                    "memoryFolderDeleted": "Pasta de Memory Excluída",
+                    "memoryFolderSynced": "Pasta de Memory Sincronizada",
+                    "memoryFolderRenamed": "Pasta de Memory Renomeada",
+                    "missionCreated": "Missão Criada",
+                    "missionPaused": "Missão Pausada",
+                    "missionResumed": "Missão Retomada",
+                    "missionCompleted": "Missão Concluída",
+                    "missionFailed": "Falha na Missão",
+                    "missionDeleted": "Missão Excluída",
+                    "missionTick": "Ciclo da Missão",
+                    "missionTickCapped": "Ciclo da Missão Retido no Limite",
+                    "missionNothingToFile": "Missão Não Encontrou Nada para Registrar",
+                    "goalLoopStarted": "Objetivo Iniciado",
+                    "goalLoopPaused": "Objetivo Pausado",
+                    "goalLoopResumed": "Objetivo Retomado",
+                    "goalLoopCancelled": "Objetivo Cancelado",
+                    "goalLoopCompleted": "Objetivo Alcançado",
+                    "goalIterationDispatched": "Iteração do Objetivo Iniciada",
+                    "goalIterationNudged": "Iteração do Objetivo Impulsionada",
+                    "goalLimitTripped": "Objetivo Parado no Limite",
+                    "goalDodUpdated": "Definição de Pronto Atualizada",
+                    "goalArchived": "Objetivo Arquivado",
+                    "goalUnarchived": "Objetivo Desarquivado",
+                    "ideaGenerated": "Ideias Geradas",
+                    "ideaDismissed": "Ideia Descartada",
+                    "ideaQueued": "Ideia na Fila",
+                    "ideaAccepted": "Ideia Aceita",
+                    "ideaFailed": "Falha ao Construir Ideia",
+                    "ideaRebuildStarted": "Reconstrução da Ideia Iniciada",
+                    "ideaDeleted": "Ideia Excluída",
+                    "agentPaused": "Agente Pausado",
+                    "agentResumed": "Agente Retomado",
+                    "agentUnarchived": "Agente Desarquivado",
+                    "agentHeartbeatStarted": "Execução de Heartbeat Iniciada",
+                    "agentHeartbeatCompleted": "Execução de Heartbeat Concluída",
+                    "agentHeartbeatFailed": "Falha na Execução de Heartbeat",
+                    "agentRunStarted": "Execução do Agente Iniciada",
+                    "agentRunCompleted": "Execução do Agente Concluída",
+                    "agentRunFailed": "Falha na Execução do Agente",
+                    "agentRunCancelled": "Execução do Agente Cancelada",
+                    "agentRunTriggered": "Execução do Agente Solicitada",
+                    "agentTaskAssigned": "Tarefa Atribuída ao Agente",
+                    "agentFileEdited": "Agente Editou um Arquivo",
+                    "agentFileReverted": "Edição de Arquivo do Agente Revertida",
+                    "agentFileEditFailed": "Falha ao Editar Arquivo do Agente",
+                    "agentBudgetExceeded": "Orçamento do Agente Atingido",
+                    "agentExported": "Agente Exportado",
+                    "agentImported": "Agente Importado",
+                    "agentBlockedOnCredential": "Agente Aguardando Credencial",
+                    "agentRunHeld": "Execução do Agente Retida",
+                    "agentRunsReleased": "Execuções do Agente Liberadas",
+                    "agentCollaboratorEnabled": "Colaborador Ativado",
+                    "agentCollaboratorDisabled": "Colaborador Desativado",
+                    "agentCollaboratorRemoved": "Colaborador Removido",
+                    "agentComputerControlled": "Agente Usou o Computador",
+                    "environmentCreated": "Ambiente Criado",
+                    "environmentUpdated": "Ambiente Atualizado",
+                    "environmentPublished": "Ambiente Publicado",
+                    "environmentDeleted": "Ambiente Excluído",
+                    "skillInstalled": "Habilidade Instalada",
+                    "skillAttachedToAgent": "Habilidade Atribuída ao Agente",
+                    "skillInvoked": "Habilidade Usada",
+                    "skillFileEdited": "Arquivo da Habilidade Editado",
+                    "skillEnabled": "Habilidade Ativada",
+                    "skillDisabled": "Habilidade Desativada",
+                    "repoConnectionCreated": "Repositório Conectado",
+                    "repoConnectionUpdated": "Conexão do Repositório Atualizada",
+                    "repoConnectionDeleted": "Repositório Desconectado",
+                    "repoConnectionImported": "Conexões de Repositório Importadas",
+                    "repoAttachedToAgent": "Repositório Atribuído ao Agente",
+                    "repoDetachedFromAgent": "Repositório Removido do Agente",
+                    "taskCreated": "Tarefa Criada",
+                    "taskUpdated": "Tarefa Atualizada",
+                    "taskDeleted": "Tarefa Excluída",
+                    "taskAssigned": "Tarefa Atribuída",
+                    "taskAssigneeAdded": "Responsável pela Tarefa Adicionado",
+                    "taskAssigneeRemoved": "Responsável pela Tarefa Removido",
+                    "taskBlockerAdded": "Bloqueio de Tarefa Adicionado",
+                    "taskTransitioned": "Tarefa Movida",
+                    "taskCommented": "Comentário na Tarefa",
+                    "taskCompleted": "Tarefa Concluída",
+                    "taskMerged": "Tarefa Mesclada",
+                    "taskMergeRefused": "Mesclagem da Tarefa Recusada",
+                    "externalEventIngested": "Evento Externo Recebido",
+                    "gitPushed": "Push no Git",
+                    "gitCommitted": "Commit no Git",
+                    "gitMerged": "Pull Request Mesclado",
+                    "mcpConnectionCreated": "Conexão MCP Criada",
+                    "mcpConnectionUpdated": "Conexão MCP Atualizada",
+                    "mcpConnectionDeleted": "Conexão MCP Excluída",
+                    "mcpConnectionTested": "Conexão MCP Testada",
+                    "mcpBindingUpdated": "Ferramentas MCP Atualizadas",
+                    "inboxItemCreated": "Decisão Solicitada",
+                    "inboxItemAnswered": "Decisão Respondida",
+                    "memoryFactCreated": "Fato de Memory Adicionado",
+                    "memoryFactUpdated": "Fato de Memory Atualizado",
+                    "memoryFactForgotten": "Fato de Memory Esquecido",
+                    "memoryFactRestored": "Fato de Memory Restaurado",
+                    "memoryFactAccepted": "Fato de Memory Aceito",
+                    "memoryFactDiscarded": "Fato de Memory Descartado",
+                    "memoryFactsCleared": "Fatos de Memory Apagados",
+                    "contextFileUpdated": "Arquivo de Contexto Atualizado",
+                    "contextFileRestored": "Arquivo de Contexto Restaurado",
+                    "contextFileModeChanged": "Modo do Arquivo de Contexto Alterado",
+                    "contextBudgetExceeded": "Orçamento de Contexto Atingido",
+                    "modelAccountAdded": "Conta de Modelo Adicionada",
+                    "modelAccountUpdated": "Conta de Modelo Atualizada",
+                    "modelAccountReordered": "Contas de Modelo Reordenadas",
+                    "modelAccountPaused": "Conta de Modelo Pausada",
+                    "modelAccountResumed": "Conta de Modelo Retomada",
+                    "modelAccountReconnected": "Conta de Modelo Reconectada",
+                    "modelAccountRemoved": "Conta de Modelo Removida",
+                    "modelPolicyUpdated": "Política de Modelos Atualizada",
+                    "sharedViewEnabled": "Visualização Compartilhada Ativada",
+                    "sharedViewDisabled": "Visualização Compartilhada Desativada",
+                    "sharedViewRegenerated": "Link da Visualização Compartilhada Regenerado",
+                    "sharedViewSectionsChanged": "Seções da Visualização Compartilhada Alteradas",
+                    "sharedViewIndexingChanged": "Indexação da Visualização Compartilhada Alterada",
+                    "workspaceBackupCreated": "Backup do Espaço de Trabalho Criado",
+                    "workspaceBackupDownloaded": "Backup do Espaço de Trabalho Baixado",
+                    "workspaceBackupDeleted": "Backup do Espaço de Trabalho Excluído",
+                    "appSpec": "Especificação do App",
+                    "appBuild": "Build do App",
+                    "appDeploy": "Implantação do App",
+                    "appJob": "Job do App",
+                    "appSmoke": "Teste Smoke do App",
+                    "appHealth": "Saúde do App",
+                    "appEnv": "Ambiente do App",
+                    "appDependency": "Dependência do App",
+                    "appUpstreamPr": "Pull Request para a Origem",
+                    "integrationWrite": "Gravação via Integração",
+                    "integrationKeyCreated": "Chave de Integração Criada",
+                    "integrationKeyRotated": "Chave de Integração Rotacionada",
+                    "integrationKeyRevoked": "Chave de Integração Revogada"
                 },
                 "statuses": {
                     "allStatuses": "Todos os Status",
@@ -2871,7 +3096,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> foi arquivado",
+                "agentDeleted": "<b>{actor}</b> foi excluído",
                 "missionNothingToFile": "<b>{actor}</b> não encontrou hoje nada de novo para registrar nos App Works ou Repository Works de uma Missão",
+                "taskBlockerAdded": "<b>{actor}</b> adicionou um bloqueio a uma tarefa",
+                "taskBlockerRemoved": "<b>{actor}</b> removeu um bloqueio de uma tarefa",
                 "appSpecNewerAccepted": "<b>{actor}</b> aceitou {hasVersion, select, yes {um arquivo App spec da versão {version}} other {um arquivo App spec mais recente}} como ele é lido{hasWork, select, yes { para “{work}”} other {}}"
             }
         },
@@ -4979,7 +5208,7 @@
                     "generator": "Gerar Work, uma vez ou em agenda",
                     "deploy": "Implantar Work",
                     "tasks": "Tarefas deste Work",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "Pull Requests abertos nos repositórios deste Work, com a revisão do agente",
                     "builds": "Imagens de contêiner geradas a partir do seu repositório"
                 },
                 "tasks": "Tarefas",
@@ -4987,7 +5216,7 @@
                 "pages": "Páginas",
                 "articles": "Artigos",
                 "products": "Produtos",
-                "pullRequests": "Pull requests",
+                "pullRequests": "Pull Requests",
                 "builds": "Builds"
             },
             "members": {
@@ -5976,7 +6205,14 @@
                     "categoriesTagsProcessing": "Processando categorias e tags",
                     "sourcesValidation": "Validando fontes",
                     "badgesProcessing": "Processando insígnias de qualidade",
+                    "imageCapture": "Capturando imagens",
                     "markdownGeneration": "Gerando conteúdo markdown",
+                    "prepareContext": "Preparando o contexto",
+                    "generateItems": "Gerando itens",
+                    "collectResults": "Coletando resultados",
+                    "captureScreenshots": "Tirando capturas de tela",
+                    "cleanup": "Limpando",
+                    "syncing": "Sincronizando com o repositório de origem",
                     "processing": "Processando..."
                 },
                 "progress": "Progresso",
@@ -10365,7 +10601,8 @@
                 "inheritedDescription": "Este trabalho seguirá seu modelo padrão atual até você fixar um específico.",
                 "pinnedTitle": "Modelo fixado",
                 "pinnedDescription": "Este trabalho continuará usando este modelo mesmo se seu padrão mudar posteriormente."
-            }
+            },
+            "noBlueprintsForKind": "Ainda não há blueprints para este tipo de Trabalho."
         },
         "workPlugins": {
             "title": "Plug-ins do Trabalho",
@@ -11478,6 +11715,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {Enviando # arquivo} other {Enviando # arquivos}}",
+                "failed": "{count, plural, one {# envio falhou} other {# envios falharam}}",
+                "attached": "{count, plural, one {# arquivo anexado} other {# arquivos anexados}}"
+            },
+            "uploadingPercent": "Enviando: {progress} por cento",
+            "uploadFailed": "Falha no envio",
+            "attachButton": "Adicionar anexo",
+            "attachTitle": "Adicionar imagens, arquivos ou pastas",
+            "attachTitleWithRepo": "Adicionar imagens, arquivos, pastas ou um repositório do GitHub",
+            "attachMenuLabel": "Opções de anexo",
+            "attachMenu": {
+                "image": {
+                    "label": "Adicionar fotos",
+                    "hint": "Ou cole uma captura de tela"
+                },
+                "file": {
+                    "label": "Enviar arquivos",
+                    "hint": "PDF, documentos, dados, código"
+                },
+                "folder": {
+                    "label": "Enviar uma pasta",
+                    "hint": "Tudo o que está dentro dela"
+                },
+                "github": {
+                    "label": "Importar repositório do GitHub",
+                    "hint": "URL de um repositório público"
+                }
+            },
+            "githubForm": {
+                "label": "URL do repositório do GitHub",
+                "invalidUrl": "Digite uma URL como https://github.com/owner/repo",
+                "cancel": "Cancelar",
+                "add": "Adicionar"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11628,21 +11902,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Endereços de e-mail",
+            "subtitle": "Endereços de entrada e saída gerenciados pelo tenant para os agentes.",
+            "addAddress": "Adicionar endereço",
+            "empty": "Ainda não há endereços de e-mail. Clique em <strong>Adicionar endereço</strong> para registrar uma caixa de entrada Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(desativado)",
+            "notConfirmed": "Não confirmado: os agentes ainda não podem enviar a partir dele",
+            "directions": {
+                "inbound": "Entrada",
+                "outbound": "Saída",
+                "both": "Ambos"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Endereço",
+                "direction": "Direção",
+                "provider": "Provedor",
+                "verified": "Verificado"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Editar",
+                "disable": "Desativar",
+                "remove": "Remover",
+                "verify": "Reenviar verificação",
+                "enable": "Ativar",
+                "sendConfirmation": "Enviar confirmação"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} já está confirmado",
+                "confirmationSent": "E-mail de confirmação enviado para {address}",
+                "removed": "{address} removido"
+            },
+            "removeDialog": {
+                "title": "Remover {address}?",
+                "description": "Os agentes atribuídos a ele param de enviar e receber por ele. O histórico de mensagens é removido junto. Para manter o histórico, desative o endereço em vez disso.",
+                "cancel": "Cancelar",
+                "confirm": "Remover"
             }
         },
         "channels": {
@@ -11856,6 +12150,11 @@
             "save": "Salvar minha conta",
             "confirm": "Sair mesmo assim",
             "cancel": "Cancelar"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "Este Work pertence a uma organização da qual você não faz parte, por isso não pode ser transferido para a sua conta. Peça à pessoa que convidou você para adicioná-lo ao Work como gerente."
         }
     }
 }
