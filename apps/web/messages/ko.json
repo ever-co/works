@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} 토큰 필요",
                     "description": "워크를 배포하려면 플러그인 설정에서 {provider} API 토큰을 구성해야 합니다.",
+                    "unknownProvider": "배포 제공자",
                     "configureButton": "플러그인 설정에서 구성",
                     "getTokenButton": "API 토큰 가져오기",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "워크 배포",
                         "description": "워크 저장소를 배포하세요.",
                         "deployButton": "{provider}로 배포",
+                        "unknownProvider": "제공자",
                         "deployingButton": "배포 중...",
                         "deployingStateButton": "배포 중 ({state})...",
                         "successMessage": "웹사이트가 성공적으로 배포되었습니다!",

@@ -9335,6 +9335,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token Required",
                     "description": "To deploy your Work, you need to configure your {provider} API token in Plugin Settings.",
+                    "unknownProvider": "Deployment Provider",
                     "configureButton": "Configure in Plugin Settings",
                     "getTokenButton": "Get API Token",
                     "howTo": {
@@ -9355,6 +9356,7 @@
                         "title": "Deploy Work",
                         "description": "Deploy your Work repository.",
                         "deployButton": "Deploy to {provider}",
+                        "unknownProvider": "Provider",
                         "deployingButton": "Deploying...",
                         "deployingStateButton": "Deploying ({state})...",
                         "successMessage": "Your website has been successfully deployed!",

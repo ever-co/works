@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} 令牌必需",
                     "description": "要部署您的作品，您需要在插件设置中配置 {provider} API 令牌。",
+                    "unknownProvider": "部署提供商",
                     "configureButton": "在插件设置中配置",
                     "getTokenButton": "获取 API 令牌",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "部署作品",
                         "description": "部署您的作品仓库。",
                         "deployButton": "部署到 {provider}",
+                        "unknownProvider": "提供商",
                         "deployingButton": "正在部署...",
                         "deployingStateButton": "正在部署 ({state})...",
                         "successMessage": "您的网站已成功部署！",

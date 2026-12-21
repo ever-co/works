@@ -6887,6 +6887,7 @@
                 "noTokenAlert": {
                     "title": "{provider} токен е задължителен",
                     "description": "За да разположите работата си, трябва да конфигурирате {provider} API токен в Настройки на плъгина.",
+                    "unknownProvider": "Доставчик за разполагане",
                     "configureButton": "Конфигурирай в Настройки на плъгина",
                     "getTokenButton": "Вземи API токен",
                     "howTo": {
@@ -6907,6 +6908,7 @@
                         "title": "Разположи работата",
                         "description": "Разположете репозитория на вашата работа.",
                         "deployButton": "Разположи в {provider}",
+                        "unknownProvider": "Доставчик",
                         "deployingButton": "Разполага се...",
                         "deployingStateButton": "Разполага се ({state})...",
                         "successMessage": "Уебсайтът ви беше успешно разположен!",

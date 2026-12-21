@@ -6887,6 +6887,7 @@
                 "noTokenAlert": {
                     "title": "مطلوب رمز {provider}",
                     "description": "لنشر عملك، تحتاج إلى تكوين رمز واجهة برمجة التطبيقات {provider} في إعدادات الإضافة.",
+                    "unknownProvider": "مزود النشر",
                     "configureButton": "تكوين في إعدادات الإضافة",
                     "getTokenButton": "احصل على رمز API",
                     "howTo": {
@@ -6907,6 +6908,7 @@
                         "title": "نشر العمل",
                         "description": "انشر مستودع عملك.",
                         "deployButton": "نشر إلى {provider}",
+                        "unknownProvider": "المزود",
                         "deployingButton": "جاري النشر...",
                         "deployingStateButton": "جاري النشر ({state})...",
                         "successMessage": "تم نشر موقعك بنجاح!",

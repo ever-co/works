@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token vereist",
                     "description": "Om uw werk uit te rollen, moet u uw {provider} API-token configureren in de plug-ininstellingen.",
+                    "unknownProvider": "Uitrolprovider",
                     "configureButton": "Configureren in plug-ininstellingen",
                     "getTokenButton": "API-token ophalen",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Work uitrollen",
                         "description": "Rol uw Work-repository uit.",
                         "deployButton": "Uitrollen naar {provider}",
+                        "unknownProvider": "Aanbieder",
                         "deployingButton": "Uitrollen...",
                         "deployingStateButton": "Uitrollen ({state})...",
                         "successMessage": "Uw website is succesvol uitgerold!",

@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} टोकन आवश्यक",
                     "description": "अपनी कार्य तैनात करने के लिए, आपको प्लगइन सेटिंग्स में अपना {provider} API टोकन कॉन्फ़िगर करना होगा।",
+                    "unknownProvider": "तैनाती प्रदाता",
                     "configureButton": "प्लगइन सेटिंग्स में कॉन्फ़िगर करें",
                     "getTokenButton": "API टोकन प्राप्त करें",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "कार्य तैनात करें",
                         "description": "अपनी कार्य रिपॉजिटरी तैनात करें।",
                         "deployButton": "{provider} पर तैनात करें",
+                        "unknownProvider": "प्रदाता",
                         "deployingButton": "तैनात कर रहे हैं...",
                         "deployingStateButton": "तैनात कर रहे हैं ({state})...",
                         "successMessage": "आपकी वेबसाइट सफलतापूर्वक तैनात हो गई है!",

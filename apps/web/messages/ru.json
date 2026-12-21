@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Токен обязателен",
                     "description": "Чтобы развернуть ваш работа, настройте токен API {provider} в настройках плагина.",
+                    "unknownProvider": "Провайдер развертывания",
                     "configureButton": "Настроить в настройках плагина",
                     "getTokenButton": "Получить токен API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Развернуть работу",
                         "description": "Разверните репозиторий вашей работы.",
                         "deployButton": "Развернуть на {provider}",
+                        "unknownProvider": "Провайдер",
                         "deployingButton": "Развертывание...",
                         "deployingStateButton": "Развертывание ({state})...",
                         "successMessage": "Ваш сайт успешно развернут!",

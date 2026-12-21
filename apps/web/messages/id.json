@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token Diperlukan",
                     "description": "Untuk menyebarkan karya Anda, Anda perlu mengonfigurasi token API {provider} Anda di Pengaturan Plugin.",
+                    "unknownProvider": "Penyedia Penyebaran",
                     "configureButton": "Konfigurasi di Pengaturan Plugin",
                     "getTokenButton": "Dapatkan Token API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Sebarkan Karya",
                         "description": "Sebarkan repositori Karya Anda.",
                         "deployButton": "Sebarkan ke {provider}",
+                        "unknownProvider": "Penyedia",
                         "deployingButton": "Menyusun...",
                         "deployingStateButton": "Menyusun ({state})...",
                         "successMessage": "Situs web Anda telah berhasil disebarkan!",

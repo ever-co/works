@@ -6887,6 +6887,7 @@
                 "noTokenAlert": {
                     "title": "Se requiere token de {provider}",
                     "description": "Para desplegar tu trabajo, necesitas configurar tu token de API de {provider} en Configuración de Plugins.",
+                    "unknownProvider": "proveedor de despliegue",
                     "configureButton": "Configurar en Configuración de Plugins",
                     "getTokenButton": "Obtener Token de API",
                     "howTo": {
@@ -6907,6 +6908,7 @@
                         "title": "Desplegar Trabajo",
                         "description": "Despliega el repositorio de tu trabajo.",
                         "deployButton": "Desplegar en {provider}",
+                        "unknownProvider": "el proveedor",
                         "deployingButton": "Desplegando...",
                         "deployingStateButton": "Desplegando ({state})...",
                         "successMessage": "¡Tu sitio web se ha desplegado exitosamente!",

@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "Token {provider} Richiesto",
                     "description": "Per distribuire la tua lavori, devi configurare il tuo token API {provider} in Impostazioni Plugin.",
+                    "unknownProvider": "fornitore di distribuzione",
                     "configureButton": "Configura in Impostazioni Plugin",
                     "getTokenButton": "Ottieni Token API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Distribuisci Lavori",
                         "description": "Distribuisci il tuo repository Lavori.",
                         "deployButton": "Distribuisci su {provider}",
+                        "unknownProvider": "fornitore",
                         "deployingButton": "Distribuzione in corso...",
                         "deployingStateButton": "Distribuzione ({state}) in corso...",
                         "successMessage": "Il tuo sito web è stato distribuito con successo!",

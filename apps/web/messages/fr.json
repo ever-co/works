@@ -6887,6 +6887,7 @@
                 "noTokenAlert": {
                     "title": "Jeton {provider} requis",
                     "description": "Pour déployer votre travail, vous devez configurer votre jeton API {provider} dans les Paramètres du plugin.",
+                    "unknownProvider": "fournisseur de déploiement",
                     "configureButton": "Configurer dans les Paramètres du plugin",
                     "getTokenButton": "Obtenir le jeton API",
                     "howTo": {
@@ -6907,6 +6908,7 @@
                         "title": "Déployer le travail",
                         "description": "Déployez le dépôt de votre travail.",
                         "deployButton": "Déployer sur {provider}",
+                        "unknownProvider": "le fournisseur",
                         "deployingButton": "Déploiement en cours...",
                         "deployingStateButton": "Déploiement ({state}) en cours...",
                         "successMessage": "Votre site web a été déployé avec succès !",

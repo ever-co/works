@@ -6887,6 +6887,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token erforderlich",
                     "description": "Um Ihr Werk bereitzustellen, müssen Sie Ihr {provider}-API-Token in den Plugin-Einstellungen konfigurieren.",
+                    "unknownProvider": "Bereitstellungsanbieter",
                     "configureButton": "In Plugin-Einstellungen konfigurieren",
                     "getTokenButton": "API-Token abrufen",
                     "howTo": {
@@ -6907,6 +6908,7 @@
                         "title": "Werk bereitstellen",
                         "description": "Stellen Sie Ihr Werk-Repository bereit.",
                         "deployButton": "Zu {provider} bereitstellen",
+                        "unknownProvider": "Anbieter",
                         "deployingButton": "Wird bereitgestellt…",
                         "deployingStateButton": "Wird bereitgestellt ({state})…",
                         "successMessage": "Ihre Website wurde erfolgreich bereitgestellt!",

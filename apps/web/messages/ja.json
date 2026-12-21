@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} トークンが必要です",
                     "description": "ワークをデプロイするには、プラグイン設定で {provider} API トークンを設定する必要があります。",
+                    "unknownProvider": "デプロイプロバイダー",
                     "configureButton": "プラグイン設定で設定",
                     "getTokenButton": "API トークンを取得",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "ワークをデプロイ",
                         "description": "ワークリポジトリをデプロイします。",
                         "deployButton": "{provider} にデプロイ",
+                        "unknownProvider": "プロバイダー",
                         "deployingButton": "デプロイ中...",
                         "deployingStateButton": "デプロイ中 ({state})...",
                         "successMessage": "ウェブサイトが正常にデプロイされました！",

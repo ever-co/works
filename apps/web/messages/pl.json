@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token wymagany",
                     "description": "Aby wdrożyć praca, musisz skonfigurować token API {provider} w Ustawieniach wtyczek.",
+                    "unknownProvider": "Dostawca wdrożenia",
                     "configureButton": "Konfiguruj w ustawieniach wtyczek",
                     "getTokenButton": "Pobierz token API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Wdróż Pracę",
                         "description": "Wdróż repozytorium swojej Pracy.",
                         "deployButton": "Wdróż do {provider}",
+                        "unknownProvider": "Dostawca",
                         "deployingButton": "Wdróż...",
                         "deployingStateButton": "Wdróż ({state})...",
                         "successMessage": "Twoja strona została pomyślnie wdrożona!",

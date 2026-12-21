@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token Gerekli",
                     "description": "İşini dağıtmak için {provider} API token'ınızı Eklenti Ayarlarında yapılandırmanız gerekir.",
+                    "unknownProvider": "Dağıtım sağlayıcısı",
                     "configureButton": "Eklenti Ayarlarında Yapılandır",
                     "getTokenButton": "API Token Al",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "İşi Dağıt",
                         "description": "İş deponuzu dağıtın.",
                         "deployButton": "{provider}'a Dağıt",
+                        "unknownProvider": "Sağlayıcı",
                         "deployingButton": "Dağıtılıyor...",
                         "deployingStateButton": "Dağıtılıyor ({state})...",
                         "successMessage": "Web siteniz başarıyla dağıtıldı!",

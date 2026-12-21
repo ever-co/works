@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Токен обов'язковий",
                     "description": "Щоб розгорнути ваш робота, вам потрібно налаштувати токен API {provider} у Налаштуваннях плагіна.",
+                    "unknownProvider": "Провайдер розгортання",
                     "configureButton": "Налаштувати в Налаштуваннях плагіна",
                     "getTokenButton": "Отримати токен API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Розгорнути Роботу",
                         "description": "Розгорніть репозиторій вашої Роботи.",
                         "deployButton": "Розгорнути на {provider}",
+                        "unknownProvider": "Провайдер",
                         "deployingButton": "Розгортається...",
                         "deployingStateButton": "Розгортається ({state})...",
                         "successMessage": "Ваш веб-сайт успішно розгорнуто!",

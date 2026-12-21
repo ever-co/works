@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "{provider} ต้องใช้โทเค็น",
                     "description": "เพื่อปรับใช้งานของคุณ คุณต้องกำหนดค่าโทเค็น API {provider} ใน การตั้งค่าปลั๊กอิน",
+                    "unknownProvider": "ผู้ให้บริการการปรับใช้",
                     "configureButton": "กำหนดค่าใน การตั้งค่าปลั๊กอิน",
                     "getTokenButton": "รับโทเค็น API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "ปรับใช้งาน",
                         "description": "ปรับใช้คลังงานของคุณ",
                         "deployButton": "ปรับใช้ไปยัง {provider}",
+                        "unknownProvider": "ผู้ให้บริการ",
                         "deployingButton": "กำลังปรับใช้...",
                         "deployingStateButton": "กำลังปรับใช้ ({state})...",
                         "successMessage": "เว็บไซต์ของคุณถูกปรับใช้เรียบร้อยแล้ว!",

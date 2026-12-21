@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "Token do {provider} Necessário",
                     "description": "Para implantar seu trabalho, você precisa configurar seu token de API do {provider} em Configurações do Plugin.",
+                    "unknownProvider": "provedor de implantação",
                     "configureButton": "Configurar em Configurações do Plugin",
                     "getTokenButton": "Obter Token de API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Implantar Trabalho",
                         "description": "Implantar o repositório do seu Trabalho.",
                         "deployButton": "Implantar no {provider}",
+                        "unknownProvider": "provedor",
                         "deployingButton": "Implantando...",
                         "deployingStateButton": "Implantando ({state})...",
                         "successMessage": "Seu site foi implantado com sucesso!",

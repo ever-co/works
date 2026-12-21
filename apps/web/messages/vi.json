@@ -6813,6 +6813,7 @@
                 "noTokenAlert": {
                     "title": "Cần Token {provider}",
                     "description": "Để triển khai công việc của bạn, bạn cần cấu hình token API {provider} trong Cài đặt Plugin.",
+                    "unknownProvider": "Nhà cung cấp triển khai",
                     "configureButton": "Cấu hình trong Cài đặt Plugin",
                     "getTokenButton": "Lấy Token API",
                     "howTo": {
@@ -6833,6 +6834,7 @@
                         "title": "Triển khai Công việc",
                         "description": "Triển khai kho lưu trữ Công việc của bạn.",
                         "deployButton": "Triển khai đến {provider}",
+                        "unknownProvider": "Nhà cung cấp",
                         "deployingButton": "Đang triển khai...",
                         "deployingStateButton": "Đang triển khai ({state})...",
                         "successMessage": "Trang web của bạn đã được triển khai thành công!",

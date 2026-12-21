@@ -13,6 +13,8 @@ const PATHS = [
     'dashboard.workDetail.members.invite.ownerClaim',
     'dashboard.workDetail.members.invite.errors.providerUsernameRequired',
     'dashboard.workDetail.members.pendingInvitations',
+    'dashboard.workDetail.deploy.noTokenAlert.unknownProvider',
+    'dashboard.workDetail.deploy.form.deployment.unknownProvider',
 ] as const;
 
 /** An identifier, the same in every language. */
