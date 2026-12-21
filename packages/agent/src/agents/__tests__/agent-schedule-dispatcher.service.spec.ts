@@ -330,6 +330,8 @@ describe('AgentScheduleDispatcherService', () => {
 
             expect(summary.skipped).toBe(1);
             expect(summary.entries[0].message).toBe('already claimed');
+            expect(agentRepo.skipDueHeartbeat).toHaveBeenCalledTimes(1);
+            expect(agentRepo.tryClaimForRun).not.toHaveBeenCalled();
             expect(trigger.enqueue).not.toHaveBeenCalled();
         });
 
