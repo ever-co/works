@@ -9,6 +9,8 @@ import type { ComposerAttachment, ComposerFileAttachment } from './attachments';
 afterEach(cleanup);
 
 const UPLOAD_ERROR = 'This file type is not accepted';
+const PHYSICAL_SIDE = /(?:^|\s)-?(?:left|right)-/;
+const INLINE_SIDE = /(?:^|\s)-?(?:start|end)-/;
 
 function fileAttachment(
     name: string,
@@ -53,6 +55,20 @@ function renderStrip() {
     );
 }
 
+function classOf(element: Element): string {
+    return element.getAttribute('class') ?? '';
+}
+
+function cornerBadges(): HTMLElement[] {
+    return [
+        screen.getByRole('button', { name: 'Retry upload of trail-notes.txt' }),
+        screen.getByRole('link', { name: 'Download route-map.pdf' }),
+        screen.getByRole('button', { name: 'Remove trail-notes.txt' }),
+        screen.getByRole('button', { name: 'Remove folder docs' }),
+        screen.getByRole('button', { name: 'Remove example/app' }),
+    ];
+}
+
 describe('AttachmentStrip tile badges', () => {
     it('keeps the retry badge on the tile, off the reason under it', () => {
         renderStrip();
@@ -67,5 +83,16 @@ describe('AttachmentStrip tile badges', () => {
         expect(within(anchor).getByTitle(`trail-notes.txt — ${UPLOAD_ERROR}`)).toBeInTheDocument();
         expect(within(anchor).queryByText(UPLOAD_ERROR)).toBeNull();
         expect(screen.getByText(UPLOAD_ERROR)).toBeInTheDocument();
+    });
+
+    it('places every corner badge from the inline start or end', () => {
+        renderStrip();
+
+        for (const badge of cornerBadges()) {
+            expect(classOf(badge)).not.toMatch(PHYSICAL_SIDE);
+            expect(classOf(badge)).toMatch(INLINE_SIDE);
+        }
+        const folderCount = screen.getByText('1');
+        expect(classOf(folderCount)).not.toMatch(PHYSICAL_SIDE);
     });
 });

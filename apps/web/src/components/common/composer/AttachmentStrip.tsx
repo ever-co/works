@@ -268,7 +268,7 @@ function FileTile({
                     <RetryButton
                         label={t('attachment.retryName', { name: displayName })}
                         onClick={onRetry}
-                        className={cn(BADGE, '-bottom-1 -left-1')}
+                        className={cn(BADGE, '-bottom-1 -start-1')}
                     />
                 ) : null}
 
@@ -278,7 +278,7 @@ function FileTile({
                         download={displayName}
                         aria-label={t('attachment.downloadName', { name: displayName })}
                         title={t('attachment.download')}
-                        className={cn(BADGE, '-bottom-1 -right-1', BADGE_REVEAL)}
+                        className={cn(BADGE, '-bottom-1 -end-1', BADGE_REVEAL)}
                     >
                         <Download className="size-3" aria-hidden="true" />
                     </a>
@@ -290,7 +290,7 @@ function FileTile({
             <RemoveButton
                 label={t('attachment.remove', { name: displayName })}
                 onClick={onRemove}
-                className={cn(BADGE, '-right-1.5 -top-1.5', BADGE_REVEAL)}
+                className={cn(BADGE, '-end-1.5 -top-1.5', BADGE_REVEAL)}
             />
         </li>
     );
@@ -353,7 +353,7 @@ function FolderTile({
                     className="size-6 text-text-secondary dark:text-text-secondary-dark"
                     aria-hidden="true"
                 />
-                <span className="absolute bottom-1 right-1 rounded px-1 text-[10px] font-medium tabular-nums text-text-muted dark:text-text-muted-dark">
+                <span className="absolute bottom-1 end-1 rounded px-1 text-[10px] font-medium tabular-nums text-text-muted dark:text-text-muted-dark">
                     {count}
                 </span>
 
@@ -374,7 +374,7 @@ function FolderTile({
             <RemoveButton
                 label={t('remove', { name })}
                 onClick={onRemoveFolder}
-                className={cn(BADGE, '-right-1.5 -top-1.5', BADGE_REVEAL)}
+                className={cn(BADGE, '-end-1.5 -top-1.5', BADGE_REVEAL)}
             />
         </li>
     );
@@ -401,7 +401,7 @@ function RepoTile({
             <RemoveButton
                 label={t('remove', { name: displayName })}
                 onClick={onRemove}
-                className={cn(BADGE, '-right-1.5 -top-1.5', BADGE_REVEAL)}
+                className={cn(BADGE, '-end-1.5 -top-1.5', BADGE_REVEAL)}
             />
         </li>
     );
@@ -460,7 +460,7 @@ function FolderFileList({
                                 <button
                                     type="button"
                                     onClick={() => onOpenFile(f.localId)}
-                                    className="min-w-0 flex-1 truncate text-left text-[11px] text-text underline-offset-2 hover:underline dark:text-text-dark"
+                                    className="min-w-0 flex-1 truncate text-start text-[11px] text-text underline-offset-2 hover:underline dark:text-text-dark"
                                     title={t('attachment.preview', { name: relative })}
                                 >
                                     {relative}
