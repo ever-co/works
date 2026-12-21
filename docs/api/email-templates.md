@@ -225,7 +225,7 @@ To customize email templates:
 2. Maintain all existing context variables (removing a used variable will show `undefined`)
 3. Keep the responsive layout (`max-width: 600px` container)
 4. Use inline CSS styles (many email clients strip `<style>` tags from the body)
-5. Test with tools like Litmus or Email on Acid for client compatibility
+5. Test in the mail clients your recipients use before you ship a change
 
 ### Adding a New Template
 

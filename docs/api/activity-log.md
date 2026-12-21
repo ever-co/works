@@ -260,7 +260,7 @@ The forwarded payload merges the row's `metadata` with the canonical fields:
 }
 ```
 
-To plug a different sink (Segment, Mixpanel, custom warehouse), implement
+To plug a different sink (another analytics service or your own warehouse), implement
 `ActivityLogAnalyticsDispatcher` and provide it under the same DI token as
 `JitsuService`.
 
