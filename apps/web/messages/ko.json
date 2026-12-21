@@ -2794,7 +2794,12 @@
                     "logout": "로그아웃",
                     "delegatedAccess": "위임된 액세스",
                     "identityProviderConfigChanged": "ID 공급자 설정됨",
-                    "appChange": "App change"
+                    "appChange": "App change",
+                    "agentCreated": "에이전트 생성됨",
+                    "agentArchived": "에이전트 보관됨",
+                    "agentDeleted": "에이전트 삭제됨",
+                    "taskBlockerRemoved": "작업 차단 요소 제거됨",
+                    "taskRecurrenceFired": "다음 반복 생성됨"
                 },
                 "statuses": {
                     "allStatuses": "모든 상태",
@@ -5014,16 +5019,41 @@
                     "success": "멤버 초대 성공.",
                     "modes": {
                         "direct": {
+                            "label": "직접 초대",
                             "description": "이메일을 사용하여 기존 사용자를 바로 멤버로 추가합니다. 할당된 역할을 즉시 받게 됩니다."
                         },
                         "link": {
-                            "description": "공유용 일회용 링크를 생성합니다. 수신자는 해당 링크를 사용하여 참여하거나, 소유자 청구 링크를 만든 경우 소유권을 주장할 수 있습니다."
+                            "label": "청구 링크",
+                            "description": "공유용 일회용 링크를 생성합니다. 수신자는 해당 링크를 사용하여 참여하거나, 소유자 청구 링크를 만든 경우 소유권을 주장할 수 있습니다.",
+                            "submit": "링크 만들기",
+                            "createdTitle": "초대가 생성되었습니다",
+                            "createdDescription": "일회용 링크는 한 번만 표시됩니다. 수신자와 공유하세요.",
+                            "copy": "URL 복사",
+                            "copied": "복사됨!",
+                            "done": "완료"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "소유자(청구)",
+                        "description": "수락 시 워크 소유권을 이전합니다.",
+                        "usernameLabel": "제공자 사용자 이름(예: GitHub 로그인)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "이메일 주소(선택 사항)",
+                        "emailPlaceholder": "직접 전달하려면 비워 두세요"
                     },
                     "errors": {
                         "emailRequired": "이메일 주소가 필요합니다.",
+                        "providerUsernameRequired": "소유권 청구 초대에는 제공자 사용자 이름이 필요합니다.",
                         "failed": "멤버 초대 실패. 다시 시도해 주세요."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "대기 중인 초대",
+                    "description": "수락을 기다리는 일회용 링크입니다.",
+                    "linkOnly": "(링크 전용)",
+                    "expires": "{date}에 만료",
+                    "revoke": "취소",
+                    "revoking": "취소하는 중…"
                 },
                 "confirmRemove": {
                     "title": "멤버 제거",
@@ -5804,6 +5834,7 @@
                 "unconfiguredProviders": "{providers}가 구성되지 않았습니다. 생성 전에 설정 → 플러그인으로 이동하여 설정하세요.",
                 "operationStartedSuccessfully": "작업이 성공적으로 시작되었습니다",
                 "failedToStartOperation": "작업 시작에 실패했습니다",
+                "templateSwitched": "템플릿이 변경되었습니다. 새 템플릿으로 계속하려면 생성을 다시 시작하세요.",
                 "loadingFormSchema": "양식 구성 로딩 중...",
                 "failedToLoadFormSchema": "양식 구성 로딩에 실패했습니다",
                 "selectOption": "옵션 선택",
@@ -5949,6 +5980,7 @@
                     "processing": "처리 중..."
                 },
                 "progress": "진행 상황",
+                "itemsGenerated": "{count, plural, other {항목 #개 생성됨}}",
                 "closeNote": "몇 분 정도 걸릴 수 있습니다. 이 페이지를 닫고 나중에 다시 방문할 수 있습니다.",
                 "showLogs": "단계 로그 표시",
                 "hideLogs": "단계 로그 숨기기",
@@ -6788,6 +6820,7 @@
                 "noTokenAlert": {
                     "title": "{provider} 토큰 필요",
                     "description": "워크를 배포하려면 플러그인 설정에서 {provider} API 토큰을 구성해야 합니다.",
+                    "unknownProvider": "배포 제공자",
                     "configureButton": "플러그인 설정에서 구성",
                     "getTokenButton": "API 토큰 가져오기",
                     "howTo": {
@@ -6808,6 +6841,7 @@
                         "title": "워크 배포",
                         "description": "워크 저장소를 배포하세요.",
                         "deployButton": "{provider}로 배포",
+                        "unknownProvider": "제공자",
                         "deployingButton": "배포 중...",
                         "deployingStateButton": "배포 중 ({state})...",
                         "successMessage": "웹사이트가 성공적으로 배포되었습니다!",
@@ -11744,6 +11778,84 @@
             "apiKey": "API 키를 만들려면 가입하세요.",
             "schedule": "예약 실행하려면 가입하세요.",
             "save": "내 계정 저장"
+        },
+        "strip": {
+            "message": "임시 계정을 사용 중입니다. 워크를 유지하려면 가입하세요.",
+            "deletedInDays": "{days, plural, other {#일}} {hours}시간 후 삭제됩니다",
+            "deletedInHours": "{hours}시간 후 삭제됩니다",
+            "deletedSoon": "1시간 이내에 삭제됩니다",
+            "action": "내 계정 저장"
+        },
+        "save": {
+            "metaTitle": "계정 저장",
+            "title": "계정 저장",
+            "intro": "이메일과 비밀번호를 추가하면 이 계정을 유지할 수 있습니다. 옮겨지는 것은 없습니다. 워크와 그 저장소, 설정은 모두 지금 있는 그대로 유지됩니다.",
+            "deadlineDays": "저장하지 않으면 이 계정과 워크가 {days, plural, other {#일}} {hours}시간 후 삭제됩니다.",
+            "deadlineHours": "저장하지 않으면 이 계정과 워크가 {hours}시간 후 삭제됩니다.",
+            "deadlineSoon": "저장하지 않으면 이 계정과 워크가 1시간 이내에 삭제됩니다.",
+            "deadlineUnknown": "저장하지 않으면 이 계정과 워크가 며칠 후 삭제됩니다.",
+            "worksHeading": "계정과 함께 유지되는 워크",
+            "worksMore": "외 {count}개",
+            "submit": "내 계정 저장",
+            "submitting": "저장 중…",
+            "otherAccount": "다른 계정으로 로그인해도 이 워크가 그 계정으로 옮겨지지 않습니다.",
+            "usernameLabel": "사용자 이름 (선택 사항)",
+            "usernamePlaceholder": "gildong-hong",
+            "usernameHint": "비워 두면 이메일을 바탕으로 이름이 만들어집니다. 나중에 변경할 수 있습니다.",
+            "usernameSavedAs": "{username} 이름으로 저장됩니다",
+            "startAgain": "처음부터 다시 시작",
+            "signIn": "로그인",
+            "orSaveWith": "또는 다음으로 저장",
+            "providerNeedsTerms": "먼저 위의 이용 약관 및 개인정보 처리방침에 동의하세요",
+            "errors": {
+                "emailTaken": "이 이메일에는 이미 계정이 있습니다. 이 워크를 이 계정에 유지하려면 다른 이메일을 사용하세요.",
+                "notTemporary": "이 계정은 이미 저장되었거나 여기에서 저장할 수 없습니다.",
+                "tooManyAttempts": "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
+                "rejected": "입력한 정보로 계정을 저장하지 못했습니다. 정보를 확인한 후 다시 시도하세요.",
+                "generic": "계정을 저장하지 못했습니다. 다시 시도하세요.",
+                "usernameTooShort": "영문자, 숫자 또는 하이픈을 {length}자 이상 사용하거나 사용자 이름을 비워 두세요",
+                "usernameTaken": "이미 사용 중인 사용자 이름입니다. 다른 이름을 고르거나 비워 두세요.",
+                "usernameTakenWithSuggestion": "이미 사용 중인 사용자 이름입니다. {suggestion} 이름을 사용해 보거나 비워 두세요.",
+                "sessionEnded": "임시 세션이 종료되었습니다. 방금 이 계정을 저장했다면 저장이 완료된 것입니다. 요청이 있으면 이메일을 확인한 후 로그인하세요. 그렇지 않다면 처음부터 다시 시작하세요.",
+                "providerFailed": "이 계정으로 저장을 시작하지 못했습니다. 다시 시도하세요.",
+                "oauth": {
+                    "identity_taken": "이 {provider} 계정은 이미 다른 계정에 속해 있어 아무것도 변경되지 않았습니다. 다른 {provider} 계정이나 이메일과 비밀번호로 이 계정을 저장하세요.",
+                    "email_taken": "이 {provider} 계정의 이메일에는 이미 계정이 있어 아무것도 변경되지 않았습니다. 다른 방법으로 이 계정을 저장하세요.",
+                    "other_identity": "이 계정은 이미 다른 {provider} 계정에 연결되어 있어 아무것도 변경되지 않았습니다. 그 {provider} 계정이나 이메일과 비밀번호로 저장하세요.",
+                    "not_temporary": "이 계정은 이미 저장되었거나 여기에서 저장할 수 없습니다.",
+                    "too_many_attempts": "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
+                    "rejected": "{provider}에서 로그인을 확인하지 않았습니다. 다시 시도하세요.",
+                    "failed": "{provider} 계정으로 저장하지 못했습니다. 다시 시도하세요."
+                }
+            }
+        },
+        "savedSignIn": {
+            "title": "계정이 저장되었습니다",
+            "body": "요청이 있으면 이메일을 확인한 후 이메일과 비밀번호로 로그인하세요. 워크가 그대로 기다리고 있습니다.",
+            "bodyWithProvider": "{provider} 계정으로 로그인하세요. 워크가 그대로 기다리고 있습니다."
+        },
+        "saved": {
+            "title": "계정 저장됨",
+            "description": "워크는 그대로 유지됩니다. 이제부터 이메일과 비밀번호로 로그인하세요.",
+            "descriptionWithProvider": "워크는 그대로 유지됩니다. 이제부터 {provider} 계정으로 로그인하세요."
+        },
+        "reminder": {
+            "ready": "워크가 준비되었습니다",
+            "kept": "이 워크는 임시 계정에 있습니다",
+            "description": "워크를 유지하려면 계정을 저장하세요. 임시 계정은 며칠 후 삭제됩니다.",
+            "action": "내 계정 저장"
+        },
+        "login": {
+            "title": "임시 계정으로 로그인되어 있습니다",
+            "body": "다른 계정으로 로그인하면 이 계정의 워크는 남겨진 채 계정과 함께 삭제됩니다. 워크를 유지하려면 먼저 이 계정을 저장하세요.",
+            "action": "먼저 이 계정 저장"
+        },
+        "signOut": {
+            "title": "임시 계정에서 로그아웃할까요?",
+            "body": "로그아웃하면 임시 계정으로 돌아올 수 없으며, 그 워크도 계정과 함께 삭제됩니다. 워크를 유지하려면 먼저 계정을 저장하세요.",
+            "save": "내 계정 저장",
+            "confirm": "그래도 로그아웃",
+            "cancel": "취소"
         }
     }
 }
