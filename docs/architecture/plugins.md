@@ -297,6 +297,32 @@ export const settingsSchema = {
 } as const;
 ```
 
+A string setting with a fixed list of values renders as a dropdown. By
+default each option shows its value as written. To show a label instead,
+build the field with `labeledChoices` from `@ever-works/plugin`: it writes
+`enum` with the stored values and `oneOf` branches that pair each value
+(`const`) with its label (`title`). The stored value stays the value; a
+value without a label keeps showing as written. Labels are plain text from
+the plugin, like `title` and `description`, so they show in the same
+language in every locale.
+
+```typescript
+import { labeledChoices } from '@ever-works/plugin';
+
+mode: {
+	type: 'string',
+	title: 'Storage mode',
+	...labeledChoices([
+		{ value: 'separate-repo', label: 'Separate repository' },
+		{ value: 'data-repo', label: 'Work data repository' }
+	]),
+	default: 'separate-repo'
+}
+```
+
+If a description names the choices, name them by their labels, since the
+labels are what the form shows.
+
 ### 5. Build & test
 
 `tsup` produces ESM under `./dist`; Vitest tests live alongside the
