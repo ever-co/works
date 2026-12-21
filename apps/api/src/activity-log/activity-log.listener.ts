@@ -2,7 +2,11 @@ import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { ActivityLogService } from '@ever-works/agent/activity-log';
 import { WorkGenerationHistoryRepository } from '@ever-works/agent/database';
-import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
+import {
+    ActivityActionType,
+    ActivityStatus,
+    type CreateActivityLogDto,
+} from '@ever-works/agent/entities';
 import {
     UserCreatedEvent,
     UserConfirmedEvent,
@@ -17,6 +21,8 @@ import {
     DeploymentCompletedEvent,
     DeploymentFailedEvent,
 } from '@ever-works/agent/events';
+
+const DEPLOYMENT_DISPATCHED_ACTION = 'deployment.dispatched';
 
 @Injectable()
 export class ActivityLogListener {
@@ -206,7 +212,7 @@ export class ActivityLogListener {
                 userId,
                 workId: work.id,
                 actionType: ActivityActionType.DEPLOYMENT,
-                action: 'deployment.dispatched',
+                action: DEPLOYMENT_DISPATCHED_ACTION,
                 status: ActivityStatus.IN_PROGRESS,
                 summary: `Dispatched deployment workflow for ${work.name} via ${providerName}`,
                 details: { providerId, providerName },
@@ -220,7 +226,7 @@ export class ActivityLogListener {
     async onDeploymentCompleted(event: DeploymentCompletedEvent) {
         try {
             const { work, userId, providerId, providerName, url } = event.payload;
-            await this.activityLogService.log({
+            await this.recordDeploymentOutcome({
                 userId,
                 workId: work.id,
                 actionType: ActivityActionType.DEPLOYMENT,
@@ -244,7 +250,7 @@ export class ActivityLogListener {
                 terminalState === 'CANCELED' ? 'deployment.cancelled' : 'deployment.failed';
             const status =
                 terminalState === 'CANCELED' ? ActivityStatus.CANCELLED : ActivityStatus.FAILED;
-            await this.activityLogService.log({
+            await this.recordDeploymentOutcome({
                 userId,
                 workId: work.id,
                 actionType: ActivityActionType.DEPLOYMENT,
@@ -256,5 +262,46 @@ export class ActivityLogListener {
         } catch (err) {
             this.logger.error('Failed to log deployment failed activity:', err);
         }
+    }
+
+    /**
+     * A deploy is one row: its terminal event moves the row written at dispatch to the
+     * final status. When no dispatched row is in progress (its write failed), the
+     * outcome is written as a new row so it is not lost.
+     */
+    private async recordDeploymentOutcome(
+        entry: CreateActivityLogDto & { workId: string },
+    ): Promise<void> {
+        const dispatchedEntry = await this.findDispatchedDeploymentEntry(
+            entry.userId,
+            entry.workId,
+        );
+        if (!dispatchedEntry) {
+            await this.activityLogService.log(entry);
+            return;
+        }
+        await this.activityLogService.updateStatus(
+            dispatchedEntry.id,
+            entry.status,
+            entry.details,
+            {
+                action: entry.action,
+                summary: entry.summary,
+            },
+        );
+    }
+
+    /**
+     * A rollback writes its own in-progress deployment row right after dispatching,
+     * so the newest in-progress deployment row is not always the dispatched one.
+     */
+    private async findDispatchedDeploymentEntry(userId: string, workId: string) {
+        const { activities } = await this.activityLogService.findAll({
+            userId,
+            workId,
+            actionType: ActivityActionType.DEPLOYMENT,
+            status: ActivityStatus.IN_PROGRESS,
+        });
+        return activities.find((activity) => activity.action === DEPLOYMENT_DISPATCHED_ACTION);
     }
 }

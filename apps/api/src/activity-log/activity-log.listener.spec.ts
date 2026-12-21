@@ -101,6 +101,7 @@ describe('ActivityLogListener', () => {
             log: jest.fn().mockResolvedValue(undefined),
             updateStatus: jest.fn().mockResolvedValue(undefined),
             findLatestByUserWorkActionStatus: jest.fn().mockResolvedValue(null),
+            findAll: jest.fn().mockResolvedValue({ activities: [], total: 0 }),
             resolveGenerationActivityStatus: jest.fn().mockReturnValue(ActivityStatus.COMPLETED),
             formatGenerationCompletionSummary: jest.fn().mockReturnValue('Generated 12 items'),
         };
@@ -465,6 +466,59 @@ describe('ActivityLogListener', () => {
             await expect(listener.onDeploymentCompleted(baseEvent)).resolves.toBeUndefined();
             expect(loggerErrorSpy).toHaveBeenCalled();
         });
+
+        it('moves the dispatched row to completed instead of writing a second row', async () => {
+            activityLogService.findAll.mockResolvedValue({
+                activities: [
+                    { id: 'rollback-row', action: 'deployment.rollback' },
+                    { id: 'dispatched-row', action: 'deployment.dispatched' },
+                ],
+                total: 2,
+            });
+
+            await listener.onDeploymentCompleted(baseEvent);
+
+            expect(activityLogService.findAll).toHaveBeenCalledWith({
+                userId: 'u1',
+                workId: 'w1',
+                actionType: ActivityActionType.DEPLOYMENT,
+                status: ActivityStatus.IN_PROGRESS,
+            });
+            expect(activityLogService.updateStatus).toHaveBeenCalledWith(
+                'dispatched-row',
+                ActivityStatus.COMPLETED,
+                {
+                    providerId: 'vercel',
+                    providerName: 'Vercel',
+                    url: 'https://my-work.vercel.app',
+                },
+                {
+                    action: 'deployment.succeeded',
+                    summary: 'Deployed My Work to https://my-work.vercel.app',
+                },
+            );
+            expect(activityLogService.log).not.toHaveBeenCalled();
+        });
+
+        it('writes a new row when no dispatched row is in progress', async () => {
+            activityLogService.findAll.mockResolvedValue({
+                activities: [{ id: 'rollback-row', action: 'deployment.rollback' }],
+                total: 1,
+            });
+
+            await listener.onDeploymentCompleted(baseEvent);
+
+            expect(activityLogService.updateStatus).not.toHaveBeenCalled();
+            expect(activityLogService.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    userId: 'u1',
+                    workId: 'w1',
+                    actionType: ActivityActionType.DEPLOYMENT,
+                    action: 'deployment.succeeded',
+                    status: ActivityStatus.COMPLETED,
+                }),
+            );
+        });
     });
 
     describe('onDeploymentFailed', () => {
@@ -506,6 +560,31 @@ describe('ActivityLogListener', () => {
             activityLogService.log.mockRejectedValue(new Error('x'));
             await expect(listener.onDeploymentFailed(buildEvent())).resolves.toBeUndefined();
             expect(loggerErrorSpy).toHaveBeenCalled();
+        });
+
+        it('moves the dispatched row to failed instead of writing a second row', async () => {
+            activityLogService.findAll.mockResolvedValue({
+                activities: [{ id: 'dispatched-row', action: 'deployment.dispatched' }],
+                total: 1,
+            });
+
+            await listener.onDeploymentFailed(buildEvent('FAILED'));
+
+            expect(activityLogService.updateStatus).toHaveBeenCalledWith(
+                'dispatched-row',
+                ActivityStatus.FAILED,
+                {
+                    providerId: 'vercel',
+                    providerName: 'Vercel',
+                    terminalState: 'FAILED',
+                    error: 'Build failed',
+                },
+                {
+                    action: 'deployment.failed',
+                    summary: 'Deployment failed for My Work via Vercel',
+                },
+            );
+            expect(activityLogService.log).not.toHaveBeenCalled();
         });
     });
 });
