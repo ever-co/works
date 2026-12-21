@@ -10,6 +10,7 @@ import { WORK_SI_MODEL } from '@ever-works/contracts';
 import { WorkSiTraining } from '../entities/work-si-training.entity';
 import type { User } from '../entities/user.entity';
 import { planWorkSi } from '../model-routing/model-route-planner.rules';
+import { signature } from './evidence';
 import { HostedModelGateway } from './gateway';
 import { WorkSiService } from './work-si.service';
 import { SiteRegistry, digest, type Binding } from './bindings';
@@ -526,11 +527,19 @@ describe('Signed publication dates', () => {
             sourceRefs: [sourceRef],
             expiresAt: seconds + 60,
         };
-        await store.training.append(work.id, key, 0, {
+        // A historical receipt predates the ownership generation required for new decisions.
+        const decision = {
             actor: work.userId,
             digest: view.digest,
             recordedAt: seconds - 100,
             approval,
+        };
+        const revision = 1;
+        const mac = signature(key, ['work-si-training-v1', work.id, revision, decision]);
+        await db.getRepository(WorkSiTraining).insert({
+            workId: work.id,
+            revision,
+            receipt: JSON.stringify({ decision, mac }),
         });
         expect((await service.trainingView(work.id, owner)).approval).toEqual(approval);
         const withdrawn = await service.trainingDecision(work.id, owner, {
