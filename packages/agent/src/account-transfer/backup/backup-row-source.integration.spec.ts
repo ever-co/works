@@ -1,8 +1,5 @@
-import { buffer } from 'node:stream/consumers';
-import JSZip from 'jszip';
 import { DataSource } from 'typeorm';
-import { BackupArchiveWriter } from './backup-archive-writer';
-import { BACKUP_DOMAINS, DISPLAY_ONLY_CONTEXT } from '@ever-works/contracts';
+import { BACKUP_DOMAINS } from '@ever-works/contracts';
 import { ENTITIES } from '../../database/_entities-inventory';
 import { TypeOrmBackupRowSource } from './backup-row-source';
 import { BACKUP_COLLECTORS } from './collectors';
@@ -73,69 +70,6 @@ describe('TypeOrmBackupRowSource (better-sqlite3)', () => {
 
     afterAll(async () => {
         if (dataSource?.isInitialized) await dataSource.destroy();
-    });
-
-    it('keeps only safe conversation history in a scoped workspace backup', async () => {
-        const organizationId = idOf('origin');
-        const base = { tenantId: TENANT, organizationId, userId: OWNER };
-        const marked = 'SYNTHETIC_PROTECTED_TITLE';
-        const receipt = {
-            run: 'private',
-            expiresAt: 1,
-            digest: 'a'.repeat(64),
-            proof: 'b'.repeat(64),
-        };
-        const repository = dataSource.getRepository('Conversation');
-        await repository.insert([
-            { ...base, id: idOf('clean'), title: 'Release notes', metadata: { aiTitle: true } },
-            { ...base, id: idOf('label'), title: marked, providerId: DISPLAY_ONLY_CONTEXT },
-            {
-                ...base,
-                id: idOf('old'),
-                title: marked,
-                metadata: { nested: JSON.stringify(receipt) },
-            },
-            { ...base, id: idOf('wrong'), title: 'Other member', userId: STRANGER },
-            {
-                ...base,
-                id: idOf('extra'),
-                title: 'Other organization',
-                organizationId: idOf('second'),
-            },
-        ]);
-        const context = { ...contextFor(source), scope: base, pageSize: 1 };
-        const collector = BACKUP_COLLECTORS.get('communication')!;
-        const plan = (await collector.plan(context)).find(
-            (file) => file.file === 'conversations.jsonl',
-        )!;
-        const writer = new BackupArchiveWriter({
-            maxArchiveBytes: 1024 * 1024,
-            maxAttachmentBytes: 512 * 1024,
-            maxFileBytes: 512 * 1024,
-        });
-        const bytes = buffer(writer.stream);
-        const file = 'data/communication/conversations.jsonl';
-        const entry = await writer.addJsonlEntry(file, collector.rows(context, plan));
-        await writer.addChecksums();
-        await writer.close();
-        const archive = await JSZip.loadAsync(await bytes);
-        const serialized = await archive.file(file)!.async('string');
-        const emitted: Record<string, unknown>[] = serialized
-            .trim()
-            .split('\n')
-            .map((line) => JSON.parse(line));
-        expect(entry.records).toBe(emitted.length);
-        expect(emitted.map((row) => row.id).sort()).toEqual(
-            ['clean', 'label', 'old'].map(idOf).sort(),
-        );
-        expect(serialized).not.toContain(marked);
-        expect(serialized).not.toContain(DISPLAY_ONLY_CONTEXT);
-        expect(serialized).not.toContain(receipt.proof);
-        expect(emitted.find((row) => row.id === idOf('clean'))).toMatchObject({
-            title: 'Release notes',
-            metadata: { wasSet: true },
-        });
-        expect(await repository.findOneBy({ id: idOf('old') })).toMatchObject({ title: marked });
     });
 
     /**

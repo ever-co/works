@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { DISPLAY_ONLY_CONTEXT } from '@ever-works/contracts';
+import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
 import { BACKUP_DOMAIN_SPECS } from './collectors/domain-specs';
 import {
     BACKUP_BENIGN_COLUMNS,
@@ -70,6 +70,8 @@ describe('workspace backup redaction', () => {
         const identity = { id: 'one', userId: 'member', organizationId: 'org', tenantId: 'tenant' };
         it.each([
             { metadata: { history: [receipt] } },
+            { metadata: { [DISPLAY_ONLY_CONTEXT]: privateTitle } },
+            { metadata: { nested: JSON.stringify(receipt) } },
             { metadata: JSON.stringify({ result: JSON.stringify(receipt) }) },
             { metadata: { [JSON.stringify(receipt)]: privateTitle } },
             { title: DISPLAY_ONLY_CONTEXT + privateTitle },
@@ -85,12 +87,23 @@ describe('workspace backup redaction', () => {
                 ...mark,
             };
             const exported = redactRow('Conversation', row);
-            expect(exported).toMatchObject(identity);
+            expect(exported).toStrictEqual(identity);
             expect(JSON.stringify(exported)).not.toContain(privateTitle);
             expect(JSON.stringify(exported)).not.toContain(DISPLAY_ONLY_CONTEXT);
             expect(JSON.stringify(exported)).not.toContain(receipt.proof);
             expect(exported).not.toHaveProperty('title');
             expect(row.title).toContain(privateTitle);
+        });
+
+        it('recognizes receipts inside arrays, escaped values and field names', () => {
+            const encoded = JSON.stringify(receipt);
+            expect(hasDisplayOnlyContext({ history: [receipt] })).toBe(true);
+            expect(hasDisplayOnlyContext([encoded])).toBe(true);
+            expect(hasDisplayOnlyContext({ nested: encoded })).toBe(true);
+            expect(hasDisplayOnlyContext({ [DISPLAY_ONLY_CONTEXT]: true })).toBe(true);
+            expect(hasDisplayOnlyContext({ history: [{ ...receipt, proof: 'incomplete' }] })).toBe(
+                false,
+            );
         });
 
         it('keeps ordinary labels and the usual metadata redaction', () => {

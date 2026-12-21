@@ -818,26 +818,39 @@ function redactValue(value: unknown) {
  */
 function protectedConversation(row: Record<string, unknown>): boolean {
     if (hasDisplayOnlyContext(row)) return true;
-    const raw = row.metadata;
-    if (raw == null) return false;
-    try {
-        const metadata = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    let metadata = row.metadata;
+    if (typeof metadata === 'string') {
+        try {
+            metadata = JSON.parse(metadata);
+        } catch {
+            // Unreadable historical metadata cannot establish that the generated title is safe.
+            return true;
+        }
         if (hasDisplayOnlyContext(metadata)) return true;
-        // The normal object-bag redaction preserves field names. They can carry a receipt too.
-        return (
-            !!metadata &&
-            typeof metadata === 'object' &&
-            hasDisplayOnlyContext(Object.keys(metadata))
-        );
-    } catch {
-        // Unreadable historical metadata cannot establish that the generated title is safe.
-        return true;
     }
+    // The usual bag redaction preserves field names. Check each one as a string too.
+    return (
+        metadata !== null &&
+        typeof metadata === 'object' &&
+        Object.keys(metadata).some(hasDisplayOnlyContext)
+    );
 }
 
+const HISTORY_FIELDS = [
+    'id',
+    'userId',
+    'tenantId',
+    'organizationId',
+    'createdAt',
+    'updatedAt',
+    'lastMessageAt',
+];
+
 function conversationHistory(row: Record<string, unknown>) {
-    const { id, userId, tenantId, organizationId, createdAt, updatedAt, lastMessageAt } = row;
-    const history = { id, userId, tenantId, organizationId, createdAt, updatedAt, lastMessageAt };
+    const history: Record<string, unknown> = {};
+    for (const field of HISTORY_FIELDS) {
+        if (Object.hasOwn(row, field) && row[field] !== undefined) history[field] = row[field];
+    }
     return hasDisplayOnlyContext(history) ? null : history;
 }
 
