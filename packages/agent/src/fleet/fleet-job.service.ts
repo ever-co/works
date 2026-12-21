@@ -30,6 +30,8 @@ import {
     FLEET_JOB_MAX_RESULT_BYTES,
     FLEET_JOB_QUEUE_EXPIRED_REASON,
     FLEET_JOB_STALE_LEASE_REASON,
+    FLEET_SHELL_COMMANDS_CAPABILITY,
+    FLEET_SHELL_COMMANDS_POLICY_HINT,
     fleetNodeMatchingCapabilities,
     isFleetJobKind,
     isFleetNodeVersionBelowFloor,
@@ -1600,6 +1602,11 @@ export function toJobHistoryView(job: FleetJob): FleetNodeJobHistoryEntry {
     };
 }
 
+/** Control 18: why a job with node-run commands can wait out the queue SLA, and the switch that ends the wait. */
+const SHELL_COMMANDS_EXPIRY_SENTENCE =
+    'This job runs setup or acceptance-check commands, so only a runner whose owner allows shell commands can take it. ' +
+    FLEET_SHELL_COMMANDS_POLICY_HINT;
+
 /**
  * The error a queue-SLA failure settles with: the stable machine token
  * first, then the human sentence, then the facts an owner needs to fix
@@ -1616,7 +1623,11 @@ function describeQueueExpiry(job: FleetJob, maxAgeSec: number): string {
     if (Array.isArray(job.requiredCapabilities) && job.requiredCapabilities.length > 0) {
         parts.push(`[requires ${job.requiredCapabilities.join(', ')}]`);
     }
-    return truncate(parts.join(' '), FLEET_JOB_MAX_ERROR_LENGTH) ?? FLEET_JOB_QUEUE_EXPIRED_REASON;
+    let message = parts.join(' ');
+    if (job.requiredCapabilities?.includes(FLEET_SHELL_COMMANDS_CAPABILITY)) {
+        message = `${message}. ${SHELL_COMMANDS_EXPIRY_SENTENCE}`;
+    }
+    return truncate(message, FLEET_JOB_MAX_ERROR_LENGTH) ?? FLEET_JOB_QUEUE_EXPIRED_REASON;
 }
 
 function formatDuration(seconds: number): string {

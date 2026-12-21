@@ -257,6 +257,19 @@ describe('FleetJobService — queue SLA + heartbeat promotion', () => {
             expect(job.error).toContain('requires workspace, codex');
         });
 
+        it('says how to allow shell commands when the job runs them (control 18)', async () => {
+            const commands = makeJob({ requiredCapabilities: ['git-push', 'shell-commands'] });
+            const plain = makeJob({ requiredCapabilities: ['git-push'] });
+            table.push(commands, plain);
+
+            await service.expireQueued();
+
+            expect(isQueueExpiredError(commands.error)).toBe(true);
+            expect(commands.error).toContain('requires git-push, shell-commands]. This job runs setup');
+            expect(commands.error).toContain('ever-works-node policy --allow-shell-commands on');
+            expect(plain.error).not.toContain('shell commands');
+        });
+
         it('uses per-kind cutoffs: 3h is fresh for an agent-task and stale for a check', async () => {
             const threeHoursAgo = new Date(Date.now() - 3 * HOUR);
             const agentTask = makeJob({ queuedAt: threeHoursAgo });
