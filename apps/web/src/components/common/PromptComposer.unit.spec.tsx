@@ -1,7 +1,7 @@
 // The upload client is mocked — this spec covers what the composer renders and
 // hands back, not the XHR in `lib/api/uploads`.
 
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
@@ -115,6 +115,77 @@ describe('PromptComposer upload announcements', () => {
             expect(uploadAnnouncement()).toBe('Uploading 1 file');
         });
         expect(screen.getByLabelText('Uploading 0 percent')).toBeInTheDocument();
+    });
+});
+
+function openAttachMenu(locale: string) {
+    render(<Harness locale={locale} />);
+    fireEvent.click(screen.getByTestId(`${TEST_ID}-attach`));
+    return screen.getByTestId(`${TEST_ID}-attach-menu`);
+}
+
+describe('PromptComposer attach menu in the page language', () => {
+    it('names the attach button and its menu rows', () => {
+        const menu = openAttachMenu('de');
+
+        const button = screen.getByTestId(`${TEST_ID}-attach`);
+        expect(button).toHaveAttribute('aria-label', 'Anhang hinzufügen');
+        expect(button).toHaveAttribute(
+            'title',
+            'Bilder, Dateien, Ordner oder ein GitHub-Repository hinzufügen',
+        );
+        expect(menu).toHaveAttribute('aria-label', 'Anhangsoptionen');
+        expect(within(menu).getByTestId(`${TEST_ID}-attach-image`)).toHaveTextContent(
+            'Fotos hinzufügenOder einen Screenshot einfügen',
+        );
+        expect(within(menu).getByTestId(`${TEST_ID}-attach-file`)).toHaveTextContent(
+            'Dateien hochladenPDF, Dokumente, Daten, Code',
+        );
+        expect(within(menu).getByTestId(`${TEST_ID}-attach-folder`)).toHaveTextContent(
+            'Ordner hochladenAlles, was darin liegt',
+        );
+        expect(within(menu).getByTestId(`${TEST_ID}-attach-github`)).toHaveTextContent(
+            'GitHub-Repository importierenURL eines öffentlichen Repositorys',
+        );
+    });
+
+    it('shows the GitHub form and its URL error in the page language', () => {
+        const menu = openAttachMenu('de');
+        fireEvent.click(within(menu).getByTestId(`${TEST_ID}-attach-github`));
+
+        expect(screen.getByLabelText('URL des GitHub-Repositorys')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Abbrechen' })).toBeInTheDocument();
+        fireEvent.change(screen.getByTestId(`${TEST_ID}-attach-github-input`), {
+            target: { value: 'not a repo' },
+        });
+        fireEvent.click(screen.getByTestId(`${TEST_ID}-attach-github-add`));
+
+        expect(screen.getByTestId(`${TEST_ID}-attach-github-add`)).toHaveTextContent('Hinzufügen');
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            'Geben Sie eine URL wie https://github.com/owner/repo ein',
+        );
+    });
+
+    it('says a failed upload with no message in the page language', async () => {
+        vi.mocked(uploadFile).mockImplementationOnce(() => Promise.reject(new Response()));
+        render(<Harness locale="de" />);
+        fireEvent.change(screen.getByTestId(`${TEST_ID}-file-input`), {
+            target: { files: [pdfFile()] },
+        });
+
+        expect(await screen.findByText('Upload fehlgeschlagen')).toBeInTheDocument();
+    });
+
+    it('keeps the English attach menu as it read before', () => {
+        const menu = openAttachMenu('en');
+
+        expect(screen.getByTestId(`${TEST_ID}-attach`)).toHaveAttribute(
+            'aria-label',
+            'Add attachment',
+        );
+        expect(within(menu).getByTestId(`${TEST_ID}-attach-file`)).toHaveTextContent(
+            'Upload filesPDF, docs, data, code',
+        );
     });
 });
 
