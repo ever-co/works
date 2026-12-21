@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "创建限定于 Idea 的新代理",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "请等待附件上传完成后再开始聊天。",
+                "uploadFailed": "请先移除上传失败的附件，再开始聊天。",
+                "startInChat": "在聊天中开始",
+                "examples": {
+                    "aiCodingAssistants": "例如“精选最好的 AI 编程助手，并每周更新列表”",
+                    "climateTech": "例如“维护一个支持远程办公的气候科技公司目录”",
+                    "mcpServers": "例如“追踪每周发布的新 MCP 服务器，并为其中的佼佼者打上标签”",
+                    "observability": "例如“每月发布一份面向投资者的开源可观测性工具最新对比”",
+                    "eslintRules": "例如“让 TypeScript ESLint 规则的 awesome 列表与最新版本保持同步”",
+                    "tailwindLibraries": "例如“搭建一个 Tailwind 组件库的垂直目录，并更新其元数据”"
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1191,6 +1203,11 @@
                     "reportsToNone": "无管理者",
                     "save": "保存",
                     "saving": "保存中…"
+                },
+                "idleBehavior": {
+                    "propose": "提议工作",
+                    "noop": "不执行任何操作",
+                    "observe": "仅观察"
                 }
             },
             "guardrails": {
@@ -1257,7 +1274,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "例如“收集 AI 安全论文并每周进行总结的研究助手”",
+                    "contentEditor": "例如“用统一语气改写我们目录描述的内容编辑”",
+                    "releaseNotes": "例如“关注代码仓库并起草发布说明的撰写助手”",
+                    "prTriage": "例如“为社区新 PR 添加标签并推荐审阅者的 PR 分诊代理”"
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2276,6 +2299,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "概览",
+                "tasks": "任务",
+                "agents": "代理"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2472,6 +2500,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "请等待附件上传完成后再开始聊天。",
+                "uploadFailed": "请先移除上传失败的附件，再开始聊天。",
+                "startInChat": "在聊天中开始",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2479,15 +2510,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "待处理",
+                "all": "全部",
+                "pending": "待定",
+                "queued": "排队中",
+                "building": "构建中",
+                "failed": "失败",
+                "accepted": "已接受",
+                "dismissed": "已忽略",
+                "done": "已完成",
+                "doneTooltip": "已成为 Works 的想法。点击卡片打开其 Work。"
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2501,7 +2533,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "该创意已不可用。"
+                "ideaGone": "该创意已不可用。",
+                "ideaDismissError": "无法忽略该创意。"
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2803,12 +2836,204 @@
                     "logout": "退出登录",
                     "delegatedAccess": "委托访问",
                     "identityProviderConfigChanged": "已配置身份提供方",
-                    "appChange": "App change",
+                    "appChange": "应用变更",
                     "agentCreated": "代理已创建",
                     "agentArchived": "代理已归档",
                     "agentDeleted": "代理已删除",
                     "taskBlockerRemoved": "任务阻塞已移除",
-                    "taskRecurrenceFired": "已创建下一次重复"
+                    "taskRecurrenceFired": "已创建下一次重复",
+                    "itemAdded": "项目已添加",
+                    "itemUpdated": "项目已更新",
+                    "itemRemoved": "项目已移除",
+                    "pluginInstalled": "插件已安装",
+                    "pluginInstallFailed": "插件安装失败",
+                    "pluginUninstalled": "插件已卸载",
+                    "templateAdded": "模板已添加",
+                    "templateUpdated": "模板已更新",
+                    "templateArchived": "模板已归档",
+                    "templateForked": "模板已复刻",
+                    "templateDefaultSet": "默认模板已设置",
+                    "scheduleUpdated": "计划已更新",
+                    "scheduleDeleted": "计划已删除",
+                    "schedulePaused": "计划已暂停",
+                    "scheduleResumed": "计划已恢复",
+                    "export": "导出",
+                    "settingsUpdated": "设置已更新",
+                    "websiteSettingsUpdated": "网站设置已更新",
+                    "promptsUpdated": "提示词已更新",
+                    "worksConfigSync": "作品配置已同步",
+                    "providerConnected": "提供商已连接",
+                    "relayTokenIssued": "中继令牌已签发",
+                    "chatConversation": "聊天对话",
+                    "communityPrMerged": "社区拉取请求已合并",
+                    "websiteUserRegistered": "网站用户已注册",
+                    "websiteItemSubmitted": "网站条目已提交",
+                    "websiteReportFiled": "网站举报已提交",
+                    "websiteReportResolved": "网站举报已处理",
+                    "dataSyncSuccess": "数据同步成功",
+                    "dataSyncSkipped": "数据同步已跳过",
+                    "dataSyncFailed": "数据同步失败",
+                    "kbUploadCreated": "文件已上传",
+                    "kbUploadDeduped": "重复上传已跳过",
+                    "kbUploadExtracted": "上传文件文本已提取",
+                    "kbUploadExtractionFailed": "上传文件文本提取失败",
+                    "kbUploadExtractionSkipped": "上传文件文本提取已跳过",
+                    "kbUploadTombstoned": "上传文件已标记为缺失",
+                    "kbUploadRevived": "上传文件已恢复",
+                    "kbUploadTranscribed": "上传文件已转录",
+                    "kbUploadTranscriptionFailed": "上传文件转录失败",
+                    "kbDocumentCreated": "文档已创建",
+                    "kbDocumentUpdated": "文档已更新",
+                    "kbDocumentDeleted": "文档已删除",
+                    "kbDocumentLocked": "文档已锁定",
+                    "kbDocumentUnlocked": "文档已解锁",
+                    "kbDocumentRestored": "文档已恢复",
+                    "kbDocumentLockViolation": "锁定文档的编辑已拦截",
+                    "kbDocumentArchived": "文档已归档",
+                    "kbDocumentUnarchived": "文档已取消归档",
+                    "kbDocumentFiled": "文档已归类",
+                    "kbDocumentExported": "文档已导出",
+                    "kbReconcileCompleted": "知识库已核对",
+                    "kbContextTruncated": "知识上下文已截断",
+                    "kbWikilinkRewritten": "文档链接已更新",
+                    "kbReembedStarted": "搜索索引刷新已开始",
+                    "kbReembedCompleted": "搜索索引已刷新",
+                    "kbReembedFailed": "搜索索引刷新失败",
+                    "memoryFolderCreated": "Memory 文件夹已创建",
+                    "memoryFolderDeleted": "Memory 文件夹已删除",
+                    "memoryFolderSynced": "Memory 文件夹已同步",
+                    "memoryFolderRenamed": "Memory 文件夹已重命名",
+                    "missionCreated": "Mission 已创建",
+                    "missionPaused": "Mission 已暂停",
+                    "missionResumed": "Mission 已恢复",
+                    "missionCompleted": "Mission 已完成",
+                    "missionFailed": "Mission 失败",
+                    "missionDeleted": "Mission 已删除",
+                    "missionTick": "Mission 轮次",
+                    "missionTickCapped": "Mission 轮次因上限暂缓",
+                    "missionNothingToFile": "Mission 无可录入内容",
+                    "goalLoopStarted": "目标已开始",
+                    "goalLoopPaused": "目标已暂停",
+                    "goalLoopResumed": "目标已恢复",
+                    "goalLoopCancelled": "目标已取消",
+                    "goalLoopCompleted": "目标已达成",
+                    "goalIterationDispatched": "目标迭代已开始",
+                    "goalIterationNudged": "目标迭代已提醒",
+                    "goalLimitTripped": "目标因上限停止",
+                    "goalDodUpdated": "完成定义已更新",
+                    "goalArchived": "目标已归档",
+                    "goalUnarchived": "目标已取消归档",
+                    "ideaGenerated": "想法已生成",
+                    "ideaDismissed": "想法已忽略",
+                    "ideaQueued": "想法已排队",
+                    "ideaAccepted": "想法已接受",
+                    "ideaFailed": "想法构建失败",
+                    "ideaRebuildStarted": "想法重新构建已开始",
+                    "ideaDeleted": "想法已删除",
+                    "agentPaused": "代理已暂停",
+                    "agentResumed": "代理已恢复",
+                    "agentUnarchived": "代理已取消归档",
+                    "agentHeartbeatStarted": "心跳运行已开始",
+                    "agentHeartbeatCompleted": "心跳运行已完成",
+                    "agentHeartbeatFailed": "心跳运行失败",
+                    "agentRunStarted": "代理运行已开始",
+                    "agentRunCompleted": "代理运行已完成",
+                    "agentRunFailed": "代理运行失败",
+                    "agentRunCancelled": "代理运行已取消",
+                    "agentRunTriggered": "代理运行已请求",
+                    "agentTaskAssigned": "任务已分配给代理",
+                    "agentFileEdited": "代理已编辑文件",
+                    "agentFileReverted": "代理的文件编辑已还原",
+                    "agentFileEditFailed": "代理文件编辑失败",
+                    "agentBudgetExceeded": "代理预算已用尽",
+                    "agentExported": "代理已导出",
+                    "agentImported": "代理已导入",
+                    "agentBlockedOnCredential": "代理正在等待凭据",
+                    "agentRunHeld": "代理运行已暂缓",
+                    "agentRunsReleased": "代理运行已放行",
+                    "agentCollaboratorEnabled": "协作者已启用",
+                    "agentCollaboratorDisabled": "协作者已禁用",
+                    "agentCollaboratorRemoved": "协作者已移除",
+                    "agentComputerControlled": "代理已使用计算机",
+                    "environmentCreated": "环境已创建",
+                    "environmentUpdated": "环境已更新",
+                    "environmentPublished": "环境已发布",
+                    "environmentDeleted": "环境已删除",
+                    "skillInstalled": "技能已安装",
+                    "skillAttachedToAgent": "技能已授予代理",
+                    "skillInvoked": "技能已使用",
+                    "skillFileEdited": "技能文件已编辑",
+                    "skillEnabled": "技能已启用",
+                    "skillDisabled": "技能已禁用",
+                    "repoConnectionCreated": "仓库已连接",
+                    "repoConnectionUpdated": "仓库连接已更新",
+                    "repoConnectionDeleted": "仓库已断开连接",
+                    "repoConnectionImported": "仓库连接已导入",
+                    "repoAttachedToAgent": "仓库已授予代理",
+                    "repoDetachedFromAgent": "仓库已从代理移除",
+                    "taskCreated": "任务已创建",
+                    "taskUpdated": "任务已更新",
+                    "taskDeleted": "任务已删除",
+                    "taskAssigned": "任务已分配",
+                    "taskAssigneeAdded": "任务负责人已添加",
+                    "taskAssigneeRemoved": "任务负责人已移除",
+                    "taskBlockerAdded": "任务阻塞已添加",
+                    "taskTransitioned": "任务已移动",
+                    "taskCommented": "任务已评论",
+                    "taskCompleted": "任务已完成",
+                    "taskMerged": "任务已合并",
+                    "taskMergeRefused": "任务合并被拒绝",
+                    "externalEventIngested": "外部事件已接收",
+                    "gitPushed": "Git 推送",
+                    "gitCommitted": "Git 提交",
+                    "gitMerged": "拉取请求已合并",
+                    "mcpConnectionCreated": "MCP 连接已创建",
+                    "mcpConnectionUpdated": "MCP 连接已更新",
+                    "mcpConnectionDeleted": "MCP 连接已删除",
+                    "mcpConnectionTested": "MCP 连接已测试",
+                    "mcpBindingUpdated": "MCP 工具已更新",
+                    "inboxItemCreated": "已请求决策",
+                    "inboxItemAnswered": "决策已答复",
+                    "memoryFactCreated": "Memory 事实已添加",
+                    "memoryFactUpdated": "Memory 事实已更新",
+                    "memoryFactForgotten": "Memory 事实已遗忘",
+                    "memoryFactRestored": "Memory 事实已恢复",
+                    "memoryFactAccepted": "Memory 事实已接受",
+                    "memoryFactDiscarded": "Memory 事实已丢弃",
+                    "memoryFactsCleared": "Memory 事实已清空",
+                    "contextFileUpdated": "上下文文件已更新",
+                    "contextFileRestored": "上下文文件已恢复",
+                    "contextFileModeChanged": "上下文文件模式已更改",
+                    "contextBudgetExceeded": "上下文预算已用尽",
+                    "modelAccountAdded": "模型账户已添加",
+                    "modelAccountUpdated": "模型账户已更新",
+                    "modelAccountReordered": "模型账户已重新排序",
+                    "modelAccountPaused": "模型账户已暂停",
+                    "modelAccountResumed": "模型账户已恢复",
+                    "modelAccountReconnected": "模型账户已重新连接",
+                    "modelAccountRemoved": "模型账户已移除",
+                    "modelPolicyUpdated": "模型策略已更新",
+                    "sharedViewEnabled": "共享视图已启用",
+                    "sharedViewDisabled": "共享视图已禁用",
+                    "sharedViewRegenerated": "共享视图链接已重新生成",
+                    "sharedViewSectionsChanged": "共享视图板块已更改",
+                    "sharedViewIndexingChanged": "共享视图索引设置已更改",
+                    "workspaceBackupCreated": "工作区备份已创建",
+                    "workspaceBackupDownloaded": "工作区备份已下载",
+                    "workspaceBackupDeleted": "工作区备份已删除",
+                    "appSpec": "应用规范",
+                    "appBuild": "应用构建",
+                    "appDeploy": "应用部署",
+                    "appJob": "应用作业",
+                    "appSmoke": "应用冒烟测试",
+                    "appHealth": "应用运行状况",
+                    "appEnv": "应用环境",
+                    "appDependency": "应用依赖",
+                    "appUpstreamPr": "上游拉取请求",
+                    "integrationWrite": "集成写入",
+                    "integrationKeyCreated": "集成密钥已创建",
+                    "integrationKeyRotated": "集成密钥已轮换",
+                    "integrationKeyRevoked": "集成密钥已撤销"
                 },
                 "statuses": {
                     "allStatuses": "所有状态",
@@ -2880,7 +3105,11 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> 已归档",
+                "agentDeleted": "<b>{actor}</b> 已删除",
                 "missionNothingToFile": "<b>{actor}</b> 今天在某个任务的 App Works 或 Repository Works 上没有发现可录入的新内容",
+                "taskBlockerAdded": "<b>{actor}</b> 为任务添加了阻塞",
+                "taskBlockerRemoved": "<b>{actor}</b> 移除了任务的阻塞",
                 "appSpecNewerAccepted": "<b>{actor}</b> 已按读取的内容接受{hasVersion, select, yes {版本 {version} 的 App spec 文件} other {较新的 App spec 文件}}{hasWork, select, yes {（“{work}”）} other {}}"
             }
         },
@@ -4988,7 +5217,7 @@
                     "generator": "生成 Work，一次性或按计划",
                     "deploy": "部署 Work",
                     "tasks": "此 Work 的任务",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "此 Work 各仓库中打开的拉取请求，附带代理的审查",
                     "builds": "从您的仓库构建的容器镜像"
                 },
                 "tasks": "任务",
@@ -4996,7 +5225,7 @@
                 "pages": "页面",
                 "articles": "文章",
                 "products": "商品",
-                "pullRequests": "Pull requests",
+                "pullRequests": "拉取请求",
                 "builds": "构建"
             },
             "members": {
@@ -5985,7 +6214,14 @@
                     "categoriesTagsProcessing": "处理类别和标签",
                     "sourcesValidation": "验证来源",
                     "badgesProcessing": "处理质量徽章",
+                    "imageCapture": "捕获图片",
                     "markdownGeneration": "生成 Markdown 内容",
+                    "prepareContext": "准备上下文",
+                    "generateItems": "生成项目",
+                    "collectResults": "收集结果",
+                    "captureScreenshots": "截取屏幕截图",
+                    "cleanup": "清理",
+                    "syncing": "与源仓库同步",
                     "processing": "处理中..."
                 },
                 "progress": "进度",
@@ -10374,7 +10610,8 @@
                 "inheritedDescription": "此工作将遵循您当前的默认模板，直到您固定一个特定模板。",
                 "pinnedTitle": "固定模板",
                 "pinnedDescription": "即使您以后更改默认模板，此工作仍将继续使用此模板。"
-            }
+            },
+            "noBlueprintsForKind": "此类作品暂无蓝图。"
         },
         "workPlugins": {
             "title": "作品插件",
@@ -11487,6 +11724,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, other {正在上传 # 个文件}}",
+                "failed": "{count, plural, other {# 个文件上传失败}}",
+                "attached": "{count, plural, other {已附加 # 个文件}}"
+            },
+            "uploadingPercent": "正在上传：{progress}%",
+            "uploadFailed": "上传失败",
+            "attachButton": "添加附件",
+            "attachTitle": "添加图片、文件或文件夹",
+            "attachTitleWithRepo": "添加图片、文件、文件夹或 GitHub 仓库",
+            "attachMenuLabel": "附件选项",
+            "attachMenu": {
+                "image": {
+                    "label": "添加照片",
+                    "hint": "或粘贴截图"
+                },
+                "file": {
+                    "label": "上传文件",
+                    "hint": "PDF、文档、数据、代码"
+                },
+                "folder": {
+                    "label": "上传文件夹",
+                    "hint": "其中的所有内容"
+                },
+                "github": {
+                    "label": "导入 GitHub 仓库",
+                    "hint": "公开仓库的 URL"
+                }
+            },
+            "githubForm": {
+                "label": "GitHub 仓库 URL",
+                "invalidUrl": "请输入类似 https://github.com/owner/repo 的 URL",
+                "cancel": "取消",
+                "add": "添加"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11637,21 +11911,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "电子邮件地址",
+            "subtitle": "由租户管理、供代理使用的收件和发件地址。",
+            "addAddress": "添加地址",
+            "empty": "还没有电子邮件地址。点击<strong>添加地址</strong>以注册 Postmark / Resend / Mailgun / Sendgrid / Mailchimp 收件箱。",
+            "disabledMarker": "（已停用）",
+            "notConfirmed": "未确认：代理暂时无法从此地址发送",
+            "directions": {
+                "inbound": "收件",
+                "outbound": "发件",
+                "both": "两者"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "地址",
+                "direction": "方向",
+                "provider": "提供商",
+                "verified": "已验证"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "编辑",
+                "disable": "停用",
+                "remove": "移除",
+                "verify": "重新发送验证",
+                "enable": "启用",
+                "sendConfirmation": "发送确认"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} 已确认",
+                "confirmationSent": "确认邮件已发送至 {address}",
+                "removed": "已移除 {address}"
+            },
+            "removeDialog": {
+                "title": "移除 {address}？",
+                "description": "分配给它的代理将停止通过它收发邮件。其消息历史会一并移除。如需保留历史，请改为停用该地址。",
+                "cancel": "取消",
+                "confirm": "移除"
             }
         },
         "channels": {
@@ -11865,6 +12159,11 @@
             "save": "保存我的账户",
             "confirm": "仍然退出",
             "cancel": "取消"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "此 Work 属于您未加入的组织，因此无法转移到您的账户。请改为让邀请您的人将您以管理员身份添加到该 Work。"
         }
     }
 }

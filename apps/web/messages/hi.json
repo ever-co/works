@@ -351,7 +351,7 @@
             },
             "publish": {
                 "title": "लाइव जाएं",
-                "description": "Vercel या GitHub को कनेक्ट करके अपनी कार्य को सार्वजनिक वेबसाइट के रूप में तैनात करें — कोई होस्टिंग कॉन्फ़िगरेशन की आवश्यकता नहीं।",
+                "description": "Vercel या GitHub को कनेक्ट करके अपने कार्य को सार्वजनिक वेबसाइट के रूप में तैनात करें — कोई होस्टिंग कॉन्फ़िगरेशन की आवश्यकता नहीं।",
                 "action": "प्रकाशन सेटअप करें"
             }
         },
@@ -812,6 +812,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Idea तक सीमित नया एजेंट बनाएँ",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -921,6 +922,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "चैट शुरू करने से पहले अटैचमेंट का अपलोड पूरा होने तक प्रतीक्षा करें।",
+                "uploadFailed": "चैट शुरू करने से पहले विफल अटैचमेंट हटाएँ।",
+                "startInChat": "चैट में शुरू करें",
+                "examples": {
+                    "aiCodingAssistants": "उदा. \"सबसे अच्छे AI कोडिंग असिस्टेंट चुनें और हर हफ़्ते सूची अपडेट करें\"",
+                    "climateTech": "उदा. \"रिमोट काम की सुविधा देने वाली क्लाइमेट-टेक कंपनियों की एक डायरेक्टरी बनाए रखें\"",
+                    "mcpServers": "उदा. \"हर हफ़्ते आने वाले नए MCP सर्वर पर नज़र रखें और सबसे ख़ास को टैग करें\"",
+                    "observability": "उदा. \"हर महीने निवेशकों के लिए ओपन-सोर्स ऑब्ज़र्वेबिलिटी टूल्स की एक नई तुलना प्रकाशित करें\"",
+                    "eslintRules": "उदा. \"TypeScript ESLint नियमों की एक awesome-list को नवीनतम रिलीज़ के साथ अपडेट रखें\"",
+                    "tailwindLibraries": "उदा. \"Tailwind कंपोनेंट लाइब्रेरी की एक खास डायरेक्टरी शुरू करें और उनका मेटाडेटा अपडेट करें\""
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -1191,6 +1203,11 @@
                     "reportsToNone": "कोई प्रबंधक नहीं",
                     "save": "सहेजें",
                     "saving": "सहेजा जा रहा है…"
+                },
+                "idleBehavior": {
+                    "propose": "काम प्रस्तावित करें",
+                    "noop": "कुछ न करें",
+                    "observe": "केवल निगरानी करें"
                 }
             },
             "guardrails": {
@@ -1257,7 +1274,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "उदा. \"रिसर्च असिस्टेंट जो AI सुरक्षा पर पेपर इकट्ठा करे और हर हफ़्ते उनका सारांश दे\"",
+                    "contentEditor": "उदा. \"कंटेंट एडिटर जो हमारी डायरेक्टरी के विवरण एक जैसी शैली में दोबारा लिखे\"",
+                    "releaseNotes": "उदा. \"रिलीज़ नोट्स लेखक जो किसी रिपॉज़िटरी पर नज़र रखे और ड्राफ़्ट सुझाए\"",
+                    "prTriage": "उदा. \"PR ट्राइएज एजेंट जो कम्युनिटी के नए PR पर लेबल लगाए और रिव्यूअर सुझाए\""
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -1483,7 +1506,7 @@
             }
         },
         "tasksPage": {
-            "title": "कार्य",
+            "title": "टास्क",
             "subtitle": "लोगों या एजेंट्स को असाइन किए गए ट्रैक करने योग्य कार्य आइटम।",
             "empty": {
                 "title": "अभी तक कोई कार्य नहीं।",
@@ -2226,7 +2249,7 @@
             "entity": {
                 "agent": "एजेंट",
                 "skill": "कौशल",
-                "task": "कार्य"
+                "task": "टास्क"
             }
         },
         "budgetSummary": {
@@ -2276,6 +2299,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "अवलोकन",
+                "tasks": "टास्क",
+                "agents": "एजेंट"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -2472,6 +2500,9 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "चैट शुरू करने से पहले अटैचमेंट का अपलोड पूरा होने तक प्रतीक्षा करें।",
+                "uploadFailed": "चैट शुरू करने से पहले विफल अटैचमेंट हटाएँ।",
+                "startInChat": "चैट में शुरू करें",
                 "submitTitle": "Add Idea"
             },
             "toggles": {
@@ -2479,15 +2510,16 @@
                 "showDismissed": "Show dismissed"
             },
             "filters": {
-                "all": "All",
-                "pending": "Pending",
-                "queued": "Queued",
-                "building": "Building",
-                "failed": "Failed",
-                "accepted": "Accepted",
-                "dismissed": "Dismissed",
-                "done": "Done",
-                "doneTooltip": "Ideas that became Works. Click a card to open its Work."
+                "actionable": "कार्रवाई योग्य",
+                "all": "सभी",
+                "pending": "लंबित",
+                "queued": "कतार में",
+                "building": "बन रहा है",
+                "failed": "विफल",
+                "accepted": "स्वीकृत",
+                "dismissed": "खारिज",
+                "done": "पूर्ण",
+                "doneTooltip": "ऐसे विचार जो Works बन गए। किसी कार्ड पर क्लिक करके उसका Work खोलें।"
             },
             "gears": {
                 "menuLabel": "Settings",
@@ -2501,7 +2533,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "यह आइडिया अब उपलब्ध नहीं है।"
+                "ideaGone": "यह आइडिया अब उपलब्ध नहीं है।",
+                "ideaDismissError": "आइडिया को खारिज नहीं किया जा सका।"
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -2705,15 +2738,15 @@
                 },
                 "quickTips": {
                     "title": "त्वरित सुझाव",
-                    "tip1": "डैशबोर्ड पर 'कार्य बनाएं' बटन पर क्लिक करके अपनी पहली कार्य बनाएं।",
-                    "tip2": "प्रासंगिक आइटमों से अपनी कार्य को स्वचालित रूप से भरने के लिए AI जनरेटर का उपयोग करें।",
-                    "tip3": "अपनी कार्य को रिपॉजिटरी के रूप में सिंक और तैनात करने के लिए अपना GitHub खाता जोड़ें।",
+                    "tip1": "डैशबोर्ड पर 'कार्य बनाएं' बटन पर क्लिक करके अपना पहला कार्य बनाएं।",
+                    "tip2": "प्रासंगिक आइटमों से अपने कार्य को स्वचालित रूप से भरने के लिए AI जनरेटर का उपयोग करें।",
+                    "tip3": "अपने कार्यों को रिपॉजिटरी के रूप में सिंक और तैनात करने के लिए अपना GitHub खाता जोड़ें।",
                     "tip4": "इस सहायता और संसाधन पैनल को फिर से खोलने के लिए कभी भी ? दबाएँ।"
                 },
                 "shortcuts": {
                     "title": "कीबोर्ड शॉर्टकट",
                     "search": "कार्य खोजें",
-                    "newWork": "नई कार्य बनाएं",
+                    "newWork": "नया कार्य बनाएं",
                     "help": "सहायता खोलें",
                     "hint": "Mac पर Cmd या Windows/Linux पर Ctrl का उपयोग करें"
                 },
@@ -2759,7 +2792,7 @@
         },
         "activity": {
             "title": "गतिविधि लॉग",
-            "subtitle": "अपनी कार्य में सभी ऑपरेशनों को ट्रैक करें",
+            "subtitle": "अपने कार्यों में सभी ऑपरेशनों को ट्रैक करें",
             "loading": "लोड हो रहा है...",
             "fetchFailed": "गतिविधियां लोड करने में विफल",
             "exportFailed": "गतिविधि लॉग निर्यात करने में विफल",
@@ -2782,9 +2815,9 @@
                     "appFork": "फ़ोर्क",
                     "appActions": "विरासत में मिले वर्कफ़्लो",
                     "appUpstream": "स्रोत रिपॉज़िटरी",
-                    "workCreated": "कार्य बनाई गई",
-                    "workUpdated": "कार्य अपडेट की गई",
-                    "workDeleted": "कार्य हटाई गई",
+                    "workCreated": "कार्य बनाया गया",
+                    "workUpdated": "कार्य अपडेट किया गया",
+                    "workDeleted": "कार्य हटाया गया",
                     "pluginEnabled": "प्लगइन सक्षम किया गया",
                     "pluginDisabled": "प्लगइन अक्षम किया गया",
                     "pluginConfigured": "प्लगइन कॉन्फ़िगर किया गया",
@@ -2803,12 +2836,204 @@
                     "logout": "साइन आउट",
                     "delegatedAccess": "सौंपी गई पहुंच",
                     "identityProviderConfigChanged": "पहचान प्रदाता कॉन्फ़िगर किया गया",
-                    "appChange": "App change",
+                    "appChange": "ऐप परिवर्तन",
                     "agentCreated": "एजेंट बनाया गया",
                     "agentArchived": "एजेंट संग्रहीत किया गया",
                     "agentDeleted": "एजेंट हटाया गया",
                     "taskBlockerRemoved": "कार्य अवरोध हटाया गया",
-                    "taskRecurrenceFired": "अगली पुनरावृत्ति बनाई गई"
+                    "taskRecurrenceFired": "अगली पुनरावृत्ति बनाई गई",
+                    "itemAdded": "आइटम जोड़ा गया",
+                    "itemUpdated": "आइटम अपडेट किया गया",
+                    "itemRemoved": "आइटम हटाया गया",
+                    "pluginInstalled": "प्लगइन इंस्टॉल किया गया",
+                    "pluginInstallFailed": "प्लगइन इंस्टॉल विफल",
+                    "pluginUninstalled": "प्लगइन अनइंस्टॉल किया गया",
+                    "templateAdded": "टेम्प्लेट जोड़ा गया",
+                    "templateUpdated": "टेम्प्लेट अपडेट किया गया",
+                    "templateArchived": "टेम्प्लेट संग्रहीत किया गया",
+                    "templateForked": "टेम्प्लेट फ़ोर्क किया गया",
+                    "templateDefaultSet": "डिफ़ॉल्ट टेम्प्लेट सेट किया गया",
+                    "scheduleUpdated": "शेड्यूल अपडेट किया गया",
+                    "scheduleDeleted": "शेड्यूल हटाया गया",
+                    "schedulePaused": "शेड्यूल रोका गया",
+                    "scheduleResumed": "शेड्यूल फिर शुरू किया गया",
+                    "export": "निर्यात",
+                    "settingsUpdated": "सेटिंग्स अपडेट की गईं",
+                    "websiteSettingsUpdated": "वेबसाइट सेटिंग्स अपडेट की गईं",
+                    "promptsUpdated": "प्रॉम्प्ट अपडेट किए गए",
+                    "worksConfigSync": "कार्य कॉन्फ़िगरेशन सिंक किया गया",
+                    "providerConnected": "प्रदाता कनेक्ट किया गया",
+                    "relayTokenIssued": "रिले टोकन जारी किया गया",
+                    "chatConversation": "चैट बातचीत",
+                    "communityPrMerged": "समुदाय पुल रिक्वेस्ट मर्ज की गई",
+                    "websiteUserRegistered": "वेबसाइट उपयोगकर्ता पंजीकृत हुआ",
+                    "websiteItemSubmitted": "वेबसाइट आइटम सबमिट किया गया",
+                    "websiteReportFiled": "वेबसाइट रिपोर्ट दर्ज की गई",
+                    "websiteReportResolved": "वेबसाइट रिपोर्ट हल की गई",
+                    "dataSyncSuccess": "डेटा सिंक सफल",
+                    "dataSyncSkipped": "डेटा सिंक छोड़ा गया",
+                    "dataSyncFailed": "डेटा सिंक विफल",
+                    "kbUploadCreated": "फ़ाइल अपलोड की गई",
+                    "kbUploadDeduped": "डुप्लिकेट अपलोड छोड़ा गया",
+                    "kbUploadExtracted": "अपलोड से टेक्स्ट निकाला गया",
+                    "kbUploadExtractionFailed": "अपलोड से टेक्स्ट निकालना विफल",
+                    "kbUploadExtractionSkipped": "अपलोड से टेक्स्ट निकालना छोड़ा गया",
+                    "kbUploadTombstoned": "अपलोड गायब चिह्नित किया गया",
+                    "kbUploadRevived": "अपलोड पुनर्स्थापित किया गया",
+                    "kbUploadTranscribed": "अपलोड ट्रांसक्राइब किया गया",
+                    "kbUploadTranscriptionFailed": "अपलोड ट्रांसक्रिप्शन विफल",
+                    "kbDocumentCreated": "दस्तावेज़ बनाया गया",
+                    "kbDocumentUpdated": "दस्तावेज़ अपडेट किया गया",
+                    "kbDocumentDeleted": "दस्तावेज़ हटाया गया",
+                    "kbDocumentLocked": "दस्तावेज़ लॉक किया गया",
+                    "kbDocumentUnlocked": "दस्तावेज़ अनलॉक किया गया",
+                    "kbDocumentRestored": "दस्तावेज़ पुनर्स्थापित किया गया",
+                    "kbDocumentLockViolation": "लॉक दस्तावेज़ का संपादन रोका गया",
+                    "kbDocumentArchived": "दस्तावेज़ संग्रहीत किया गया",
+                    "kbDocumentUnarchived": "दस्तावेज़ संग्रह से निकाला गया",
+                    "kbDocumentFiled": "दस्तावेज़ दर्ज किया गया",
+                    "kbDocumentExported": "दस्तावेज़ निर्यात किया गया",
+                    "kbReconcileCompleted": "ज्ञान आधार का मिलान पूरा हुआ",
+                    "kbContextTruncated": "ज्ञान संदर्भ छोटा किया गया",
+                    "kbWikilinkRewritten": "दस्तावेज़ लिंक अपडेट किए गए",
+                    "kbReembedStarted": "खोज इंडेक्स रीफ़्रेश शुरू हुआ",
+                    "kbReembedCompleted": "खोज इंडेक्स रीफ़्रेश हुआ",
+                    "kbReembedFailed": "खोज इंडेक्स रीफ़्रेश विफल",
+                    "memoryFolderCreated": "Memory फ़ोल्डर बनाया गया",
+                    "memoryFolderDeleted": "Memory फ़ोल्डर हटाया गया",
+                    "memoryFolderSynced": "Memory फ़ोल्डर सिंक किया गया",
+                    "memoryFolderRenamed": "Memory फ़ोल्डर का नाम बदला गया",
+                    "missionCreated": "मिशन बनाया गया",
+                    "missionPaused": "मिशन रोका गया",
+                    "missionResumed": "मिशन फिर शुरू किया गया",
+                    "missionCompleted": "मिशन पूरा हुआ",
+                    "missionFailed": "मिशन विफल",
+                    "missionDeleted": "मिशन हटाया गया",
+                    "missionTick": "मिशन टिक",
+                    "missionTickCapped": "मिशन टिक सीमा पर रोका गया",
+                    "missionNothingToFile": "मिशन को दर्ज करने के लिए कुछ नहीं मिला",
+                    "goalLoopStarted": "लक्ष्य शुरू किया गया",
+                    "goalLoopPaused": "लक्ष्य रोका गया",
+                    "goalLoopResumed": "लक्ष्य फिर शुरू किया गया",
+                    "goalLoopCancelled": "लक्ष्य रद्द किया गया",
+                    "goalLoopCompleted": "लक्ष्य प्राप्त हुआ",
+                    "goalIterationDispatched": "लक्ष्य इटरेशन शुरू हुआ",
+                    "goalIterationNudged": "लक्ष्य इटरेशन को याद दिलाया गया",
+                    "goalLimitTripped": "लक्ष्य सीमा पर रोका गया",
+                    "goalDodUpdated": "पूर्णता की परिभाषा अपडेट की गई",
+                    "goalArchived": "लक्ष्य संग्रहीत किया गया",
+                    "goalUnarchived": "लक्ष्य संग्रह से निकाला गया",
+                    "ideaGenerated": "आइडिया जनरेट किए गए",
+                    "ideaDismissed": "आइडिया खारिज किया गया",
+                    "ideaQueued": "आइडिया कतार में जोड़ा गया",
+                    "ideaAccepted": "आइडिया स्वीकार किया गया",
+                    "ideaFailed": "आइडिया बिल्ड विफल",
+                    "ideaRebuildStarted": "आइडिया का पुनर्निर्माण शुरू हुआ",
+                    "ideaDeleted": "आइडिया हटाया गया",
+                    "agentPaused": "एजेंट रोका गया",
+                    "agentResumed": "एजेंट फिर शुरू किया गया",
+                    "agentUnarchived": "एजेंट संग्रह से निकाला गया",
+                    "agentHeartbeatStarted": "हार्टबीट रन शुरू हुआ",
+                    "agentHeartbeatCompleted": "हार्टबीट रन पूरा हुआ",
+                    "agentHeartbeatFailed": "हार्टबीट रन विफल",
+                    "agentRunStarted": "एजेंट रन शुरू हुआ",
+                    "agentRunCompleted": "एजेंट रन पूरा हुआ",
+                    "agentRunFailed": "एजेंट रन विफल",
+                    "agentRunCancelled": "एजेंट रन रद्द किया गया",
+                    "agentRunTriggered": "एजेंट रन का अनुरोध किया गया",
+                    "agentTaskAssigned": "एजेंट को कार्य असाइन किया गया",
+                    "agentFileEdited": "एजेंट ने फ़ाइल संपादित की",
+                    "agentFileReverted": "एजेंट का फ़ाइल संपादन वापस लिया गया",
+                    "agentFileEditFailed": "एजेंट का फ़ाइल संपादन विफल",
+                    "agentBudgetExceeded": "एजेंट बजट सीमा पर पहुँचा",
+                    "agentExported": "एजेंट निर्यात किया गया",
+                    "agentImported": "एजेंट आयात किया गया",
+                    "agentBlockedOnCredential": "एजेंट क्रेडेंशियल की प्रतीक्षा में",
+                    "agentRunHeld": "एजेंट रन रोककर रखा गया",
+                    "agentRunsReleased": "एजेंट रन जारी किए गए",
+                    "agentCollaboratorEnabled": "सहयोगी सक्षम किया गया",
+                    "agentCollaboratorDisabled": "सहयोगी अक्षम किया गया",
+                    "agentCollaboratorRemoved": "सहयोगी हटाया गया",
+                    "agentComputerControlled": "एजेंट ने कंप्यूटर का उपयोग किया",
+                    "environmentCreated": "एनवायरनमेंट बनाया गया",
+                    "environmentUpdated": "एनवायरनमेंट अपडेट किया गया",
+                    "environmentPublished": "एनवायरनमेंट प्रकाशित किया गया",
+                    "environmentDeleted": "एनवायरनमेंट हटाया गया",
+                    "skillInstalled": "कौशल इंस्टॉल किया गया",
+                    "skillAttachedToAgent": "एजेंट को कौशल दिया गया",
+                    "skillInvoked": "कौशल का उपयोग किया गया",
+                    "skillFileEdited": "कौशल फ़ाइल संपादित की गई",
+                    "skillEnabled": "कौशल सक्षम किया गया",
+                    "skillDisabled": "कौशल अक्षम किया गया",
+                    "repoConnectionCreated": "रिपॉज़िटरी कनेक्ट की गई",
+                    "repoConnectionUpdated": "रिपॉज़िटरी कनेक्शन अपडेट किया गया",
+                    "repoConnectionDeleted": "रिपॉज़िटरी डिस्कनेक्ट की गई",
+                    "repoConnectionImported": "रिपॉज़िटरी कनेक्शन आयात किए गए",
+                    "repoAttachedToAgent": "एजेंट को रिपॉज़िटरी दी गई",
+                    "repoDetachedFromAgent": "एजेंट से रिपॉज़िटरी हटाई गई",
+                    "taskCreated": "कार्य बनाया गया",
+                    "taskUpdated": "कार्य अपडेट किया गया",
+                    "taskDeleted": "कार्य हटाया गया",
+                    "taskAssigned": "कार्य असाइन किया गया",
+                    "taskAssigneeAdded": "कार्य असाइनी जोड़ा गया",
+                    "taskAssigneeRemoved": "कार्य असाइनी हटाया गया",
+                    "taskBlockerAdded": "कार्य अवरोध जोड़ा गया",
+                    "taskTransitioned": "कार्य स्थानांतरित किया गया",
+                    "taskCommented": "कार्य पर टिप्पणी की गई",
+                    "taskCompleted": "कार्य पूरा हुआ",
+                    "taskMerged": "कार्य मर्ज किया गया",
+                    "taskMergeRefused": "कार्य मर्ज अस्वीकृत",
+                    "externalEventIngested": "बाहरी इवेंट प्राप्त हुआ",
+                    "gitPushed": "Git पुश",
+                    "gitCommitted": "Git कमिट",
+                    "gitMerged": "पुल रिक्वेस्ट मर्ज की गई",
+                    "mcpConnectionCreated": "MCP कनेक्शन बनाया गया",
+                    "mcpConnectionUpdated": "MCP कनेक्शन अपडेट किया गया",
+                    "mcpConnectionDeleted": "MCP कनेक्शन हटाया गया",
+                    "mcpConnectionTested": "MCP कनेक्शन का परीक्षण किया गया",
+                    "mcpBindingUpdated": "MCP टूल अपडेट किए गए",
+                    "inboxItemCreated": "निर्णय का अनुरोध किया गया",
+                    "inboxItemAnswered": "निर्णय का उत्तर दिया गया",
+                    "memoryFactCreated": "Memory तथ्य जोड़ा गया",
+                    "memoryFactUpdated": "Memory तथ्य अपडेट किया गया",
+                    "memoryFactForgotten": "Memory तथ्य भुलाया गया",
+                    "memoryFactRestored": "Memory तथ्य पुनर्स्थापित किया गया",
+                    "memoryFactAccepted": "Memory तथ्य स्वीकार किया गया",
+                    "memoryFactDiscarded": "Memory तथ्य खारिज किया गया",
+                    "memoryFactsCleared": "Memory तथ्य साफ़ किए गए",
+                    "contextFileUpdated": "संदर्भ फ़ाइल अपडेट की गई",
+                    "contextFileRestored": "संदर्भ फ़ाइल पुनर्स्थापित की गई",
+                    "contextFileModeChanged": "संदर्भ फ़ाइल मोड बदला गया",
+                    "contextBudgetExceeded": "संदर्भ बजट सीमा पर पहुँचा",
+                    "modelAccountAdded": "मॉडल खाता जोड़ा गया",
+                    "modelAccountUpdated": "मॉडल खाता अपडेट किया गया",
+                    "modelAccountReordered": "मॉडल खातों का क्रम बदला गया",
+                    "modelAccountPaused": "मॉडल खाता रोका गया",
+                    "modelAccountResumed": "मॉडल खाता फिर शुरू किया गया",
+                    "modelAccountReconnected": "मॉडल खाता फिर से कनेक्ट किया गया",
+                    "modelAccountRemoved": "मॉडल खाता हटाया गया",
+                    "modelPolicyUpdated": "मॉडल नीति अपडेट की गई",
+                    "sharedViewEnabled": "साझा व्यू सक्षम किया गया",
+                    "sharedViewDisabled": "साझा व्यू अक्षम किया गया",
+                    "sharedViewRegenerated": "साझा व्यू लिंक फिर से बनाया गया",
+                    "sharedViewSectionsChanged": "साझा व्यू सेक्शन बदले गए",
+                    "sharedViewIndexingChanged": "साझा व्यू इंडेक्सिंग बदली गई",
+                    "workspaceBackupCreated": "वर्कस्पेस बैकअप बनाया गया",
+                    "workspaceBackupDownloaded": "वर्कस्पेस बैकअप डाउनलोड किया गया",
+                    "workspaceBackupDeleted": "वर्कस्पेस बैकअप हटाया गया",
+                    "appSpec": "ऐप स्पेक",
+                    "appBuild": "ऐप बिल्ड",
+                    "appDeploy": "ऐप तैनाती",
+                    "appJob": "ऐप जॉब",
+                    "appSmoke": "ऐप स्मोक टेस्ट",
+                    "appHealth": "ऐप स्वास्थ्य",
+                    "appEnv": "ऐप एनवायरनमेंट",
+                    "appDependency": "ऐप डिपेंडेंसी",
+                    "appUpstreamPr": "स्रोत रिपॉज़िटरी को पुल रिक्वेस्ट",
+                    "integrationWrite": "इंटीग्रेशन द्वारा लेखन",
+                    "integrationKeyCreated": "इंटीग्रेशन कुंजी बनाई गई",
+                    "integrationKeyRotated": "इंटीग्रेशन कुंजी रोटेट की गई",
+                    "integrationKeyRevoked": "इंटीग्रेशन कुंजी रद्द की गई"
                 },
                 "statuses": {
                     "allStatuses": "सभी स्थितियां",
@@ -2880,36 +3105,40 @@
         },
         "feed": {
             "narration": {
+                "agentArchived": "<b>{actor}</b> संग्रहीत किया गया",
+                "agentDeleted": "<b>{actor}</b> हटाया गया",
                 "missionNothingToFile": "<b>{actor}</b> को आज किसी Mission के App या Repository Works पर दर्ज करने के लिए कुछ नया नहीं मिला",
+                "taskBlockerAdded": "<b>{actor}</b> ने एक कार्य में अवरोध जोड़ा",
+                "taskBlockerRemoved": "<b>{actor}</b> ने एक कार्य से अवरोध हटाया",
                 "appSpecNewerAccepted": "<b>{actor}</b> ने {hasVersion, select, yes {संस्करण {version} की App spec फ़ाइल} other {एक नई App spec फ़ाइल}} को जैसी पढ़ी जाती है वैसी ही स्वीकार किया{hasWork, select, yes { (“{work}” के लिए)} other {}}"
             }
         },
         "works": {
-            "title": "कार्यज़",
-            "subtitle": "अपनी AI-संचालित कार्य प्रबंधित और व्यवस्थित करें",
+            "title": "कार्य",
+            "subtitle": "अपने AI-संचालित कार्य प्रबंधित और व्यवस्थित करें",
             "summary": {
-                "totalWorks": "कुल कार्यज़",
+                "totalWorks": "कुल कार्य",
                 "generating": "जनरेट हो रही",
                 "totalItems": "कुल आइटम"
             },
             "recent": "Works",
             "viewAll": "सभी देखें ({count})",
-            "search": "कार्यज़ खोजें...",
+            "search": "कार्य खोजें...",
             "create": "कार्य बनाएं",
-            "showing": "{total} कार्यज़ में से {current} दिखा रहे हैं",
-            "searchFailed": "कार्यज़ खोजने में विफल। कृपया पुनः प्रयास करें।",
+            "showing": "{total} कार्यों में से {current} दिखा रहे हैं",
+            "searchFailed": "कार्य खोजने में विफल। कृपया पुनः प्रयास करें।",
             "pagination": {
                 "previous": "पिछला",
                 "next": "अगला"
             },
             "empty": {
                 "title": "अभी कोई कार्य नहीं",
-                "description": "अपने कंटेंट को व्यवस्थित और प्रदर्शित करने के लिए अपनी पहली AI-संचालित कार्य बनाएं।",
-                "action": "अपनी पहली कार्य बनाएं",
+                "description": "अपने कंटेंट को व्यवस्थित और प्रदर्शित करने के लिए अपना पहला AI-संचालित कार्य बनाएं।",
+                "action": "अपना पहला कार्य बनाएं",
                 "notFound": {
-                    "title": "कोई कार्य नहीं मिली",
+                    "title": "कोई कार्य नहीं मिला",
                     "withSearch": "अपने खोज शब्दों को समायोजित करने का प्रयास करें",
-                    "withoutSearch": "शुरू करने के लिए अपनी पहली AI-संचालित कार्य बनाएं"
+                    "withoutSearch": "शुरू करने के लिए अपना पहला AI-संचालित कार्य बनाएं"
                 }
             },
             "viewMode": {
@@ -3122,7 +3351,7 @@
             },
             "data": {
                 "exportTitle": "डेटा निर्यात करें",
-                "exportDescription": "अपने खाते का डेटा डाउनलोड करें जिसमें कार्यएँ, प्लगइन सेटिंग्स और प्रोफ़ाइल जानकारी JSON फ़ाइल के रूप में शामिल है।",
+                "exportDescription": "अपने खाते का डेटा डाउनलोड करें जिसमें कार्य, प्लगइन सेटिंग्स और प्रोफ़ाइल जानकारी JSON फ़ाइल के रूप में शामिल है।",
                 "includeSecrets": "गुप्त सेटिंग्स शामिल करें (API कुंजियाँ, टोकन) — मास्क किए गए मानों के रूप में निर्यात किया गया",
                 "secretsWarning": "गुप्त सेटिंग्स मास्क किए गए मानों के रूप में निर्यात की जाएंगी। आयात करने से पहले आपको उन्हें वास्तविक क्रेडेंशियल्स से मैन्युअल रूप से बदलना होगा।",
                 "exportButton": "डेटा निर्यात करें",
@@ -3130,7 +3359,7 @@
                 "exportSuccess": "डेटा सफलतापूर्वक निर्यात हो गया",
                 "exportError": "डेटा निर्यात करने में विफल",
                 "importTitle": "डेटा आयात करें",
-                "importDescription": "पहले निर्यात की गई JSON फ़ाइल से डेटा आयात करें। समान स्लग वाली कार्यओं के लिए संघर्षों को हल कर सकते हैं।",
+                "importDescription": "पहले निर्यात की गई JSON फ़ाइल से डेटा आयात करें। समान स्लग वाले कार्यों के लिए संघर्षों को हल कर सकते हैं।",
                 "importButton": "डेटा आयात करें",
                 "syncTitle": "GitHub सिंक",
                 "syncDescription": "अपने खाते की कॉन्फ़िगरेशन को बैकअप और उदाहरणों के बीच प्रवास के लिए निजी GitHub रिपॉजिटरी में सिंक करें।",
@@ -3142,7 +3371,7 @@
                     "invalidJson": "अमान्य JSON फ़ाइल",
                     "previewError": "आयात फ़ाइल का विश्लेषण करने में विफल",
                     "summary": "आयात सारांश",
-                    "works": "कार्यएँ",
+                    "works": "कार्य",
                     "items": "आइटम",
                     "userPlugins": "उपयोगकर्ता प्लगइन",
                     "version": "फ़ॉर्मेट संस्करण",
@@ -3165,9 +3394,9 @@
                     "validationErrors": "सत्यापन त्रुटियाँ",
                     "resultSuccess": "आयात सफलतापूर्वक पूरा हुआ",
                     "resultFailed": "आयात विफल",
-                    "worksCreated": "कार्यएँ बनाई गईं",
-                    "worksUpdated": "कार्यएँ अपडेट की गईं",
-                    "worksSkipped": "कार्यएँ छोड़ दी गईं",
+                    "worksCreated": "कार्य बनाए गए",
+                    "worksUpdated": "कार्य अपडेट किए गए",
+                    "worksSkipped": "कार्य छोड़ दिए गए",
                     "pluginsImported": "प्लगइन आयात किए गए",
                     "warnings": "चेतावनियाँ",
                     "errors": "त्रुटियाँ"
@@ -3347,8 +3576,8 @@
                 "subtitle": "उन्नत कार्यक्षमता के लिए अपने बाहरी खाते कनेक्ट करें",
                 "github": {
                     "name": "GitHub",
-                    "connected": "GitHub रिपॉजिटरी के साथ कार्यएँ बनाएँ और प्रबंधित करें",
-                    "disconnected": "रिपॉजिटरी से कार्यएँ बनाने के लिए कनेक्ट करें",
+                    "connected": "GitHub रिपॉजिटरी के साथ कार्य बनाएँ और प्रबंधित करें",
+                    "disconnected": "रिपॉजिटरी से कार्य बनाने के लिए कनेक्ट करें",
                     "scopes": "स्कोप्स",
                     "organizations": "कनेक्टेड संगठन",
                     "organizationsHint": "अतिरिक्त संगठनों तक पहुँच प्रदान करने के लिए पुनः कनेक्ट का उपयोग करें",
@@ -4787,7 +5016,7 @@
         "stats": {
             "totalMissions": "Total Missions",
             "totalIdeas": "Total Ideas",
-            "totalWorks": "कुल कार्यएँ",
+            "totalWorks": "कुल कार्य",
             "totalItems": "कुल आइटम",
             "activeWebsites": "सक्रिय वेबसाइटें",
             "monthSpend": "Month Spend",
@@ -4897,7 +5126,7 @@
             }
         },
         "workList": {
-            "title": "आपकी कार्यएँ",
+            "title": "आपके कार्य",
             "createButton": "कार्य बनाएँ"
         },
         "workDetail": {
@@ -4988,15 +5217,15 @@
                     "generator": "Work उत्पन्न करें, एक बार या निर्धारित समय पर",
                     "deploy": "Work परिनियोजित करें",
                     "tasks": "इस Work के कार्य",
-                    "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
+                    "pullRequests": "इस Work के रिपॉज़िटरी में खुले पुल रिक्वेस्ट, एजेंट की समीक्षा के साथ",
                     "builds": "आपकी रिपॉज़िटरी से बनी कंटेनर इमेज"
                 },
-                "tasks": "कार्य",
+                "tasks": "टास्क",
                 "posts": "पोस्ट",
                 "pages": "पृष्ठ",
                 "articles": "लेख",
                 "products": "उत्पाद",
-                "pullRequests": "Pull requests",
+                "pullRequests": "पुल रिक्वेस्ट",
                 "builds": "बिल्ड"
             },
             "members": {
@@ -5200,7 +5429,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "उत्पत्ति आरंभ नहीं हुई",
-                    "description": "अपनी कार्य को सामग्री से भरने के लिए आइटम उत्पन्न करना आरंभ करें।",
+                    "description": "अपने कार्य को सामग्री से भरने के लिए आइटम उत्पन्न करना आरंभ करें।",
                     "action": "Work आरंभ करें"
                 },
                 "generating": {
@@ -5214,7 +5443,7 @@
                 },
                 "generated": {
                     "title": "उत्पत्ति पूर्ण",
-                    "description": "आपकी कार्य को सफलतापूर्वक आइटम से भर दिया गया है।",
+                    "description": "आपके कार्य को सफलतापूर्वक आइटम से भर दिया गया है।",
                     "withWarnings": "चेतावनियों के साथ पूर्ण:",
                     "viewItems": "आइटम देखें",
                     "regenerate": "पुनः उत्पन्न करें"
@@ -5481,8 +5710,8 @@
                 "title": "Activity Feed",
                 "subtitle": "इस कार्य में जो कुछ भी हो रहा है",
                 "noActivity": "अभी तक कोई गतिविधि नहीं",
-                "created": "कार्य बनाई गई",
-                "workCreated": "कार्य सफलतापूर्वक बनाई गई",
+                "created": "कार्य बनाया गया",
+                "workCreated": "कार्य सफलतापूर्वक बनाया गया",
                 "justNow": "अभी",
                 "empty": {
                     "title": "No activity yet",
@@ -5536,9 +5765,9 @@
             },
             "items": {
                 "title": "कार्य आइटम",
-                "subtitle": "अपनी कार्य में आइटम प्रबंधित और व्यवस्थित करें",
+                "subtitle": "अपने कार्य में आइटम प्रबंधित और व्यवस्थित करें",
                 "noItemsTitle": "अभी कोई आइटम नहीं",
-                "noItemsDescription": "आपकी कार्य में अभी कोई आइटम नहीं हैं। अपनी कार्य को सामग्री से भरने के लिए आइटम उत्पन्न करें।",
+                "noItemsDescription": "आपके कार्य में अभी कोई आइटम नहीं हैं। अपने कार्य को सामग्री से भरने के लिए आइटम उत्पन्न करें।",
                 "generateItems": "आइटम उत्पन्न करें",
                 "searchPlaceholder": "आइटम खोजें...",
                 "allCategories": "सभी श्रेणियाँ",
@@ -5611,7 +5840,7 @@
                     "adding": "जोड़ रहे हैं...",
                     "addItem": "आइटम जोड़ें",
                     "success": "आइटम सफलतापूर्वक जोड़ा गया",
-                    "successDescription": "आइटम आपकी कार्य में जोड़ दिया गया है",
+                    "successDescription": "आइटम आपके कार्य में जोड़ दिया गया है",
                     "failed": "आइटम जोड़ने में विफल",
                     "error": "आइटम जोड़ते समय त्रुटि हुई",
                     "errors": {
@@ -5985,7 +6214,14 @@
                     "categoriesTagsProcessing": "श्रेणियाँ और टैग प्रसंस्करण कर रहे हैं",
                     "sourcesValidation": "स्रोतों का सत्यापन कर रहे हैं",
                     "badgesProcessing": "गुणवत्ता बैज प्रसंस्करण कर रहे हैं",
+                    "imageCapture": "इमेज कैप्चर कर रहे हैं",
                     "markdownGeneration": "मार्कडाउन कंटेंट उत्पन्न कर रहे हैं",
+                    "prepareContext": "संदर्भ तैयार कर रहे हैं",
+                    "generateItems": "आइटम जनरेट कर रहे हैं",
+                    "collectResults": "परिणाम एकत्र कर रहे हैं",
+                    "captureScreenshots": "स्क्रीनशॉट ले रहे हैं",
+                    "cleanup": "सफ़ाई कर रहे हैं",
+                    "syncing": "स्रोत रिपॉज़िटरी के साथ सिंक कर रहे हैं",
                     "processing": "प्रसंस्करण..."
                 },
                 "progress": "प्रगति",
@@ -6476,7 +6712,7 @@
                 "deleteNameMismatch": "कार्य का नाम मेल नहीं खाता",
                 "deleteButton": "कार्य हटाएं",
                 "deleteConfirmButton": "हाँ, हटाएं",
-                "deleteSuccess": "कार्य सफलतापूर्वक हटा दी गई",
+                "deleteSuccess": "कार्य सफलतापूर्वक हटा दिया गया",
                 "deleteFailed": "कार्य हटाने में विफल",
                 "yesDelete": "हाँ, हटाएं",
                 "cancel": "रद्द करें",
@@ -6523,7 +6759,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "प्रासंगिकता मूल्यांकन",
-                            "description": "आपकी कार्य विषय से संबंधित वेब पेजों को फ़िल्टर करने के लिए अतिरिक्त निर्देश।",
+                            "description": "आपके कार्य विषय से संबंधित वेब पेजों को फ़िल्टर करने के लिए अतिरिक्त निर्देश।",
                             "placeholder": "उदाहरण के लिए, केवल ओपन-सोर्स प्रोजेक्ट्स पर केंद्रित पेज शामिल करें..."
                         },
                         "itemGeneration": {
@@ -6589,7 +6825,7 @@
                         "siteName": {
                             "title": "साइट पहचान",
                             "label": "साइट का नाम",
-                            "placeholder": "मेरी कार्य",
+                            "placeholder": "मेरा कार्य",
                             "helper": "आपकी वेबसाइट हेडर और ब्राउज़र टैब पर प्रदर्शित नाम"
                         },
                         "siteUrl": {
@@ -6828,7 +7064,7 @@
                 },
                 "noTokenAlert": {
                     "title": "{provider} टोकन आवश्यक",
-                    "description": "अपनी कार्य तैनात करने के लिए, आपको प्लगइन सेटिंग्स में अपना {provider} API टोकन कॉन्फ़िगर करना होगा।",
+                    "description": "अपना कार्य तैनात करने के लिए, आपको प्लगइन सेटिंग्स में अपना {provider} API टोकन कॉन्फ़िगर करना होगा।",
                     "unknownProvider": "तैनाती प्रदाता",
                     "configureButton": "प्लगइन सेटिंग्स में कॉन्फ़िगर करें",
                     "getTokenButton": "API टोकन प्राप्त करें",
@@ -6837,7 +7073,7 @@
                         "step1": "'API टोकन प्राप्त करें' पर क्लिक करें ताकि आपका प्रदाता डैशबोर्ड खुल जाए",
                         "step2": "तैनाती अनुमतियों के साथ एक नया टोकन बनाएं",
                         "step3": "प्लगइन सेटिंग्स > {provider} में अपना {provider} API टोकन कॉन्फ़िगर करें",
-                        "step4": "यहाँ लौटें अपनी कार्य तैनात करने के लिए"
+                        "step4": "यहाँ लौटें अपना कार्य तैनात करने के लिए"
                     }
                 },
                 "sharedNoTokenAlert": {
@@ -6921,7 +7157,7 @@
                         "title": "तैनात करने से पहले कॉन्फ़िगर करें",
                         "description": "तैनाती से पहले अपनी वेबसाइट सेटिंग्स की समीक्षा और अनुकूलित करें",
                         "siteName": "साइट नाम",
-                        "siteNamePlaceholder": "मेरी कार्य",
+                        "siteNamePlaceholder": "मेरा कार्य",
                         "siteNameHelper": "आपकी वेबसाइट पर प्रदर्शित नाम (पूर्वनिर्धारित: Acme)",
                         "tabGeneral": "सामान्य",
                         "tabHeader": "हेडर",
@@ -8656,8 +8892,8 @@
             "submitTitle": "Create"
         },
         "workCreation": {
-            "title": "नई कार्य बनाएँ",
-            "subtitle": "अपनी कार्य बनाने का तरीका चुनें",
+            "title": "नया कार्य बनाएँ",
+            "subtitle": "अपना कार्य बनाने का तरीका चुनें",
             "backToOptions": "विकल्पों पर वापस",
             "sidebar": {
                 "selectedProvider": "Git प्रदाता",
@@ -8691,19 +8927,19 @@
                 "workNameLabel": "कार्य का नाम",
                 "workNamePlaceholder": "उदाहरण: अद्भुत एआई उपकरण",
                 "workNameHelp": "यदि आप इसे खाली छोड़ देते हैं तो एआई एक नाम सुझाएगा",
-                "promptLabel": "अपनी कार्य का वर्णन करें",
+                "promptLabel": "अपने कार्य का वर्णन करें",
                 "slugChecking": "उपलब्धता जाँच रहे हैं…",
                 "slugAvailable": "{slug} उपलब्ध है",
                 "slugTakenName": "{slug} पहले से ही आपके कार्यों में मौजूद है",
                 "slugUseSuggestion": "{suggestion} का उपयोग करें",
                 "slugCheckError": "उपलब्धता जाँच नहीं सके — आप फिर भी जारी रख सकते हैं",
                 "githubRequired": "कृपया पहले अपना GitHub खाता जोड़ें।",
-                "promptPlaceholder": "वर्णन करें कि आप किस प्रकार की कार्य बनाना चाहते हैं, इसमें क्या आइटम होने चाहिए, और कोई विशिष्ट आवश्यकताएँ...",
+                "promptPlaceholder": "वर्णन करें कि आप किस प्रकार का कार्य बनाना चाहते हैं, इसमें क्या आइटम होने चाहिए, और कोई विशिष्ट आवश्यकताएँ...",
                 "inspirationText": "प्रेरणा चाहिए? इनमें से एक आज़माएँ:",
                 "examplePrompts": {
                     "0": {
                         "name": "एआई डेवलपर उपकरण",
-                        "prompt": "डेवलपर्स के लिए सर्वश्रेष्ठ एआई उपकरणों की कार्य बनाएँ"
+                        "prompt": "डेवलपर्स के लिए सर्वश्रेष्ठ एआई उपकरणों का कार्य बनाएँ"
                     },
                     "1": {
                         "name": "रिएक्ट घटक हब",
@@ -8711,7 +8947,7 @@
                     },
                     "2": {
                         "name": "रिमोट टीम उपकरण",
-                        "prompt": "रिमोट टीमों के लिए उत्पादकता ऐप्स की कार्य उत्पन्न करें"
+                        "prompt": "रिमोट टीमों के लिए उत्पादकता ऐप्स का कार्य उत्पन्न करें"
                     },
                     "3": {
                         "name": "टिकाऊ फैशन",
@@ -8727,7 +8963,7 @@
                     },
                     "6": {
                         "name": "इंडी मेकर उपकरण",
-                        "prompt": "इंडी मेकर्स और सोलो फाउंडर्स के लिए उपकरणों और सेवाओं की सूची बनाने वाली कार्य बनाएँ"
+                        "prompt": "इंडी मेकर्स और सोलो फाउंडर्स के लिए उपकरणों और सेवाओं की सूची बनाने वाला कार्य बनाएँ"
                     },
                     "7": {
                         "name": "डिज़ाइन प्रेरणा",
@@ -8742,12 +8978,12 @@
                     "3": "उचित दस्तावेज़ीकरण के साथ GitHub रिपॉजिटरी सेट करें"
                 },
                 "generateButton": "एआई के साथ उत्पन्न करें",
-                "generatingButton": "कार्य उत्पन्न हो रही है...",
+                "generatingButton": "कार्य उत्पन्न हो रहा है...",
                 "cancelButton": "रद्द करें",
                 "noteTitle": "नोट:",
-                "noteText": "एआई उत्पन्न करने में आमतौर पर आपके अनुरोध की जटिलता के आधार पर 2-5 मिनट लगते हैं। जब आपकी कार्य तैयार हो जाएगी तो आपको सूचित किया जाएगा।",
+                "noteText": "एआई उत्पन्न करने में आमतौर पर आपके अनुरोध की जटिलता के आधार पर 2-5 मिनट लगते हैं। जब आपका कार्य तैयार हो जाएगा तो आपको सूचित किया जाएगा।",
                 "errors": {
-                    "promptRequired": "कृपया वर्णन करें कि आप किस प्रकार की कार्य बनाना चाहते हैं",
+                    "promptRequired": "कृपया वर्णन करें कि आप किस प्रकार का कार्य बनाना चाहते हैं",
                     "unconfiguredProviders": "{providers} कॉन्फ़िगर नहीं किए गए। उत्पन्न करने से पहले सेटिंग्स → प्लगइन्स पर जाएँ।",
                     "nameRequired": "कार्य का नाम आवश्यक है",
                     "slugRequired": "कार्य स्लग आवश्यक है",
@@ -8760,7 +8996,7 @@
                 "success": {
                     "started": "कार्य निर्माण शुरू हो गया!",
                     "generating": "एआई सामग्री उत्पन्न कर रहा है। इसमें कुछ मिनट लग सकते हैं...",
-                    "created": "कार्य सफलतापूर्वक बनाई गई!"
+                    "created": "कार्य सफलतापूर्वक बनाया गया!"
                 },
                 "advancedSettings": "उन्नत सेटिंग्स",
                 "advancedSubtitle": "संगठन और रिपॉजिटरी सेटिंग्स कॉन्फ़िगर करें",
@@ -8795,10 +9031,10 @@
             },
             "manual": {
                 "title": "मैन्युअल रूप से बनाएँ",
-                "subtitle": "हर सेटिंग और विकल्प पर पूर्ण नियंत्रण के साथ अपनी कार्य कॉन्फ़िगर करें",
+                "subtitle": "हर सेटिंग और विकल्प पर पूर्ण नियंत्रण के साथ अपना कार्य कॉन्फ़िगर करें",
                 "configureNow": "अभी कॉन्फ़िगर करें",
                 "formTitle": "मैन्युअल रूप से कार्य बनाएँ",
-                "formSubtitle": "हर सेटिंग पर पूर्ण नियंत्रण के साथ अपनी कार्य कॉन्फ़िगर करें",
+                "formSubtitle": "हर सेटिंग पर पूर्ण नियंत्रण के साथ अपना कार्य कॉन्फ़िगर करें",
                 "proposalBanner": {
                     "title": "Pre-filled from an AI suggestion.",
                     "subtitle": "Tweak anything before creating."
@@ -8826,14 +9062,14 @@
                 "footerPlaceholder": "अपने README फ़ाइल के नीचे कस्टम सामग्री जोड़ें",
                 "footerOverwrite": "पूर्वनिर्धारित फ़ूटर को पूरी तरह बदलें",
                 "createButton": "कार्य बनाएँ",
-                "creatingButton": "कार्य बनाई जा रही है...",
+                "creatingButton": "कार्य बनाया जा रहा है...",
                 "cancelButton": "रद्द करें",
                 "nameRequired": "कार्य का नाम आवश्यक है",
                 "slugRequired": "कार्य स्लग आवश्यक है",
                 "descriptionRequired": "कार्य विवरण आवश्यक है",
                 "createFailed": "कार्य बनाने में विफल",
                 "success": {
-                    "created": "कार्य सफलतापूर्वक बनाई गई!"
+                    "created": "कार्य सफलतापूर्वक बनाया गया!"
                 }
             },
             "import": {
@@ -8843,7 +9079,7 @@
                 "aiProviderSettings": "एआई प्रदाता",
                 "aiProviderSettingsDescription": "README पार्स करने के लिए कौन सा एआई प्रदाता उपयोग करें",
                 "formTitle": "GitHub से कार्य आयात करें",
-                "formSubtitle": "मौजूदा GitHub रिपॉजिटरी से आइटम आयात करके अपनी कार्य बनाएँ",
+                "formSubtitle": "मौजूदा GitHub रिपॉजिटरी से आइटम आयात करके अपना कार्य बनाएँ",
                 "sync": {
                     "title": "समन्वित रखें",
                     "description": "स्रोत रिपॉजिटरी से अपडेट स्वचालित रूप से लें।"
@@ -8897,12 +9133,12 @@
                     "providers": "प्रदाता: {providers}"
                 },
                 "nameLabel": "कार्य का नाम",
-                "namePlaceholder": "उदाहरण: मेरी अद्भुत कार्य",
+                "namePlaceholder": "उदाहरण: मेरा अद्भुत कार्य",
                 "advancedSettings": "उन्नत सेटिंग्स",
                 "advancedSubtitle": "संगठन और रिपॉजिटरी सेटिंग्स कॉन्फ़िगर करें",
                 "attribution": {
                     "title": "स्रोत क्रेडिट:",
-                    "text": "यह कार्य {url} को अपने स्रोत के रूप में संदर्भित करेगी"
+                    "text": "यह कार्य {url} को अपने स्रोत के रूप में संदर्भित करेगा"
                 },
                 "research": {
                     "title": "आयात और अनुसंधान मोड",
@@ -8942,8 +9178,8 @@
                 "backButton": "वापस",
                 "cancelButton": "रद्द करें",
                 "importing": {
-                    "title": "कार्य आयात हो रही है",
-                    "subtitle": "स्रोत रिपॉजिटरी से आपकी कार्य सेटअप हो रही है..."
+                    "title": "कार्य आयात हो रहा है",
+                    "subtitle": "स्रोत रिपॉजिटरी से आपका कार्य सेटअप हो रहा है..."
                 },
                 "repositorySelector": {
                     "title": "रिपॉजिटरी चुनें",
@@ -9019,8 +9255,8 @@
                     "providerNotConfigured": "{provider} कॉन्फ़िगर नहीं किया गया। आयात करने से पहले सेटिंग्स → प्लगइन्स पर जाएँ।"
                 },
                 "success": {
-                    "started": "आयात शुरू हो गया! आपकी कार्य पर रीडायरेक्ट हो रहा है...",
-                    "linked": "कार्य सफलतापूर्वक लिंक हो गई"
+                    "started": "आयात शुरू हो गया! आपके कार्य पर रीडायरेक्ट हो रहा है...",
+                    "linked": "कार्य सफलतापूर्वक लिंक हो गया"
                 },
                 "slugConflict": {
                     "title": "रिपॉजिटरी नाम संघर्ष",
@@ -9334,11 +9570,11 @@
                 "title": "ईमेल सूचनाएँ",
                 "workUpdates": {
                     "label": "कार्य अपडेट",
-                    "description": "अपनी कार्य के महत्वपूर्ण अपडेट के बारे में सूचित प्राप्त करें"
+                    "description": "अपने कार्यों के महत्वपूर्ण अपडेट के बारे में सूचित प्राप्त करें"
                 },
                 "newItems": {
                     "label": "नए आइटम",
-                    "description": "जब आपकी कार्य में नए आइटम जोड़े जाते हैं तो सूचित प्राप्त करें"
+                    "description": "जब आपके कार्यों में नए आइटम जोड़े जाते हैं तो सूचित प्राप्त करें"
                 },
                 "weeklyDigest": {
                     "label": "साप्ताहिक सारांश",
@@ -9353,11 +9589,11 @@
                 "title": "ऐप में सूचनाएँ",
                 "newItems": {
                     "label": "नए आइटम",
-                    "description": "नई कार्य आइटम के लिए सूचनाएँ दिखाएँ"
+                    "description": "नए कार्य आइटम के लिए सूचनाएँ दिखाएँ"
                 },
                 "comments": {
                     "label": "टिप्पणियाँ",
-                    "description": "अपनी कार्य पर टिप्पणियों के बारे में सूचित प्राप्त करें"
+                    "description": "अपने कार्यों पर टिप्पणियों के बारे में सूचित प्राप्त करें"
                 },
                 "mentions": {
                     "label": "उल्लेख",
@@ -9780,11 +10016,11 @@
         "sidebar": {
             "menu": "मेनू",
             "aiChat": "Ever SI",
-            "newWork": "नई कार्य",
+            "newWork": "नया कार्य",
             "new": "नया",
             "create": "बनाएँ",
             "createMore": "और…",
-            "activityIndicator": "कार्य जेनरेट हो रही है",
+            "activityIndicator": "कार्य जेनरेट हो रहा है",
             "inboxUnread": "{count} unread messages",
             "navigation": {
                 "dashboard": "डैशबोर्ड",
@@ -9793,8 +10029,8 @@
                 "missions": "Missions",
                 "goals": "Goals",
                 "ideas": "Ideas",
-                "works": "कार्यज़",
-                "tasks": "कार्य",
+                "works": "कार्य",
+                "tasks": "टास्क",
                 "agents": "एजेंट",
                 "memory": "Memory",
                 "plugins": "प्लगइन्स",
@@ -9826,7 +10062,7 @@
             "subtitle": "अलगाव योग्य और विनाशकारी कार्य",
             "export": {
                 "title": "अपना डेटा निर्यात करें",
-                "subtitle": "अपनी सभी कार्य, आइटम और सेटिंग्स डाउनलोड करें",
+                "subtitle": "अपने सभी कार्य, आइटम और सेटिंग्स डाउनलोड करें",
                 "action": "डेटा निर्यात करें (जल्द आ रहा है)"
             },
             "delete": {
@@ -9836,7 +10072,7 @@
                 "confirmTitle": "⚠️ यह स्थायी रूप से हटा देगा:",
                 "confirmItems": [
                     "आपका खाता और प्रोफ़ाइल",
-                    "आपकी सभी कार्य",
+                    "आपके सभी कार्य",
                     "सभी कार्य आइटम और डेटा",
                     "API कुंजियाँ और एकीकरण",
                     "सभी संबंधित वेबसाइटें"
@@ -9914,8 +10150,8 @@
             "historyYesterday": "कल",
             "historyDaysAgo": "{days}दिन पहले",
             "suggestions": {
-                "s1": "मेरी कार्य दिखाएँ",
-                "s2": "AI टूल्स की कार्य बनाएँ",
+                "s1": "मेरे कार्य दिखाएँ",
+                "s2": "AI टूल्स का कार्य बनाएँ",
                 "s3": "मेरा गिट कनेक्शन जाँचें",
                 "s4": "मेरे आँकड़े दिखाएँ"
             },
@@ -9987,7 +10223,7 @@
             "enabled": "सक्षम",
             "disabled": "अक्षम",
             "enable": "सक्षम करें",
-            "enableDescription": "कॉन्फ़िगर करें कि यह प्लगइन आपके कार्यज़ में कैसे सक्षम किया जाए।",
+            "enableDescription": "कॉन्फ़िगर करें कि यह प्लगइन आपके कार्यों में कैसे सक्षम किया जाए।",
             "disable": "अक्षम करें",
             "settings": "सेटिंग्स",
             "saveSettings": "सेटिंग्स सहेजें",
@@ -10024,11 +10260,11 @@
                 "pipeline": "पाइपलाइन"
             },
             "alwaysEnabled": "हमेशा सक्षम",
-            "disableWarning": "इस प्लगइन को अक्षम करने से यह सभी आपकी कार्यज़ में भी अक्षम हो जाएगा",
+            "disableWarning": "इस प्लगइन को अक्षम करने से यह सभी आपके कार्यों में भी अक्षम हो जाएगा",
             "cannotDisableSystem": "सिस्टम प्लगइन्स को अक्षम नहीं किया जा सकता",
             "disableFailed": "प्लगइन अक्षम करने में विफल",
-            "autoEnableForWorks": "सभी कार्यज़ के लिए भी सक्षम करें",
-            "autoEnableForWorksDescription": "यह प्लगइन सभी आपकी कार्यज़ में स्वचालित रूप से सक्रिय रहेगा। आप इसे प्रति कार्य अक्षम कर सकते हैं।",
+            "autoEnableForWorks": "सभी कार्यों के लिए भी सक्षम करें",
+            "autoEnableForWorksDescription": "यह प्लगइन सभी आपके कार्यों में स्वचालित रूप से सक्रिय रहेगा। आप इसे प्रति कार्य अक्षम कर सकते हैं।",
             "confirmDisable": "अक्षम करने की पुष्टि करें",
             "cancel": "रद्द करें",
             "missingRequiredFields": "अनुपस्थित आवश्यक फ़ील्ड्स: {fields}",
@@ -10374,7 +10610,8 @@
                 "inheritedDescription": "यह कार्य आपके वर्तमान डिफ़ॉल्ट टेम्प्लेट का पालन करेगा जब तक आप किसी विशिष्ट टेम्प्लेट को पिन नहीं करते।",
                 "pinnedTitle": "पinned टेम्प्लेट",
                 "pinnedDescription": "यह कार्य इस टेम्प्लेट का उपयोग जारी रखेगा भले ही बाद में आपका डिफ़ॉल्ट बदल जाए।"
-            }
+            },
+            "noBlueprintsForKind": "इस प्रकार के कार्य के लिए अभी कोई ब्लूप्रिंट नहीं है।"
         },
         "workPlugins": {
             "title": "कार्य प्लगइन्स",
@@ -11122,7 +11359,7 @@
             "manageLink": "ऐप्स प्रबंधित करें",
             "emptyWorks": "आपके द्वारा तैनात किए गए ऐप्स यहाँ दिखाई देंगे।",
             "emptyWorksCreateApp": "ऐप कार्य बनाएं",
-            "emptyWorksGoToWorks": "कार्यज़ पर जाएं",
+            "emptyWorksGoToWorks": "कार्यों पर जाएं",
             "allHidden": "आपने अपने सभी ऐप्स छिपा दिए हैं।",
             "catalogError": "Ever apps लोड नहीं हो सके।",
             "worksError": "आपके ऐप्स लोड नहीं हो सके।",
@@ -11237,8 +11474,8 @@
             "authError": "प्रमाणीकरण त्रुटि",
             "dashboard": "डैशबोर्ड",
             "activity": "गतिविधि लॉग",
-            "works": "कार्यज़",
-            "newWork": "नई कार्य",
+            "works": "कार्य",
+            "newWork": "नया कार्य",
             "work": "कार्य",
             "overview": "अवलोकन",
             "items": "आइटम्स",
@@ -11302,16 +11539,16 @@
             },
             "oauthRequired": "OAuth कनेक्शन आवश्यक। कृपया पहले अपना {provider} खाता कनेक्ट करें।",
             "githubRequired": "GitHub कनेक्शन आवश्यक। कृपया पहले अपना GitHub खाता कनेक्ट करें।",
-            "createSuccess": "कार्य सफलतापूर्वक बनाई गई!",
+            "createSuccess": "कार्य सफलतापूर्वक बनाया गया!",
             "createFailed": "कार्य बनाने में विफल",
-            "updateSuccess": "कार्य सफलतापूर्वक अपडेट की गई!",
+            "updateSuccess": "कार्य सफलतापूर्वक अपडेट किया गया!",
             "updateFailed": "कार्य अपडेट करने में विफल",
             "invalidGeneratedData": "वैध कार्य डेटा उत्पन्न करने में विफल",
             "aiGenerationStarted": "कार्य निर्माण शुरू! AI सामग्री उत्पन्न कर रहा है...",
             "invalidId": "अवैध कार्य आईडी",
-            "deleteSuccess": "कार्य सफलतापूर्वक हटाई गई",
+            "deleteSuccess": "कार्य सफलतापूर्वक हटाया गया",
             "deleteFailed": "कार्य हटाने में विफल",
-            "fetchFailed": "कार्यज़ लाने में विफल",
+            "fetchFailed": "कार्य लाने में विफल",
             "organization": {
                 "requiredWhenOwnerProvided": "जब मालिक प्रदान किया जाता है तो संगठन सक्षम होना चाहिए"
             },
@@ -11487,6 +11724,43 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "{count, plural, one {# फ़ाइल अपलोड हो रही है} other {# फ़ाइलें अपलोड हो रही हैं}}",
+                "failed": "{count, plural, one {# अपलोड विफल रहा} other {# अपलोड विफल रहे}}",
+                "attached": "{count, plural, one {# फ़ाइल संलग्न है} other {# फ़ाइलें संलग्न हैं}}"
+            },
+            "uploadingPercent": "अपलोड हो रहा है: {progress} प्रतिशत",
+            "uploadFailed": "अपलोड विफल रहा",
+            "attachButton": "अटैचमेंट जोड़ें",
+            "attachTitle": "इमेज, फ़ाइलें या फ़ोल्डर जोड़ें",
+            "attachTitleWithRepo": "इमेज, फ़ाइलें, फ़ोल्डर या कोई GitHub रिपॉज़िटरी जोड़ें",
+            "attachMenuLabel": "अटैचमेंट विकल्प",
+            "attachMenu": {
+                "image": {
+                    "label": "फ़ोटो जोड़ें",
+                    "hint": "या कोई स्क्रीनशॉट पेस्ट करें"
+                },
+                "file": {
+                    "label": "फ़ाइलें अपलोड करें",
+                    "hint": "PDF, दस्तावेज़, डेटा, कोड"
+                },
+                "folder": {
+                    "label": "फ़ोल्डर अपलोड करें",
+                    "hint": "उसके अंदर का सब कुछ"
+                },
+                "github": {
+                    "label": "GitHub रिपॉज़िटरी इम्पोर्ट करें",
+                    "hint": "सार्वजनिक रिपॉज़िटरी का URL"
+                }
+            },
+            "githubForm": {
+                "label": "GitHub रिपॉज़िटरी का URL",
+                "invalidUrl": "https://github.com/owner/repo जैसा URL डालें",
+                "cancel": "रद्द करें",
+                "add": "जोड़ें"
+            }
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -11637,21 +11911,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "ईमेल पते",
+            "subtitle": "एजेंटों के लिए टेनेंट द्वारा प्रबंधित इनबाउंड और आउटबाउंड पते।",
+            "addAddress": "पता जोड़ें",
+            "empty": "अभी तक कोई ईमेल पता नहीं है। Postmark / Resend / Mailgun / Sendgrid / Mailchimp इनबॉक्स रजिस्टर करने के लिए <strong>पता जोड़ें</strong> पर क्लिक करें।",
+            "disabledMarker": "(अक्षम)",
+            "notConfirmed": "पुष्टि नहीं हुई: एजेंट अभी इससे नहीं भेज सकते",
+            "directions": {
+                "inbound": "इनबाउंड",
+                "outbound": "आउटबाउंड",
+                "both": "दोनों"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "पता",
+                "direction": "दिशा",
+                "provider": "प्रदाता",
+                "verified": "सत्यापित"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "संपादित करें",
+                "disable": "अक्षम करें",
+                "remove": "हटाएँ",
+                "verify": "सत्यापन फिर से भेजें",
+                "enable": "सक्षम करें",
+                "sendConfirmation": "पुष्टि भेजें"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} की पुष्टि पहले ही हो चुकी है",
+                "confirmationSent": "पुष्टि ईमेल {address} पर भेजा गया",
+                "removed": "{address} हटाया गया"
+            },
+            "removeDialog": {
+                "title": "{address} हटाएँ?",
+                "description": "इससे जुड़े एजेंट इसके ज़रिए भेजना और पाना बंद कर देंगे। इसका संदेश इतिहास भी इसके साथ हट जाएगा। इतिहास रखने के लिए, इसके बजाय पता अक्षम करें।",
+                "cancel": "रद्द करें",
+                "confirm": "हटाएँ"
             }
         },
         "channels": {
@@ -11865,6 +12159,11 @@
             "save": "मेरा खाता सहेजें",
             "confirm": "फिर भी साइन आउट करें",
             "cancel": "रद्द करें"
+        }
+    },
+    "claim": {
+        "errors": {
+            "outsideOrganization": "यह Work एक ऐसे संगठन का है जिसके आप सदस्य नहीं हैं, इसलिए इसे आपके खाते में नहीं ले जाया जा सकता। इसके बजाय, जिस व्यक्ति ने आपको आमंत्रित किया है उससे कहें कि वह आपको Work में प्रबंधक के रूप में जोड़ दे।"
         }
     }
 }
