@@ -63,7 +63,7 @@ describe('AgentBudgetCapForm', () => {
     it('starts empty with a monthly label and no remove button when there is no cap', () => {
         renderForm(snapshot());
 
-        expect((screen.getByTestId('agent-budget-cap-input') as HTMLInputElement).value).toBe('');
+        expect(screen.getByTestId('agent-budget-cap-input')).toHaveDisplayValue('');
         expect(
             screen.getByText('capLabel:{"interval":"month","currency":"USD"}'),
         ).toBeInTheDocument();
@@ -73,9 +73,7 @@ describe('AgentBudgetCapForm', () => {
     it('shows a stored cap in dollars and labels it with its own interval', () => {
         renderForm(snapshot({ capCents: 5000, intervalUnit: 'week' }));
 
-        expect((screen.getByTestId('agent-budget-cap-input') as HTMLInputElement).value).toBe(
-            '50.00',
-        );
+        expect(screen.getByTestId('agent-budget-cap-input')).toHaveDisplayValue('50.00');
         expect(
             screen.getByText('capLabel:{"interval":"week","currency":"USD"}'),
         ).toBeInTheDocument();
@@ -128,8 +126,12 @@ describe('AgentBudgetCapForm', () => {
     });
 
     it('disables the controls while the save is in flight', async () => {
-        let resolve: (value: unknown) => void = () => undefined;
-        setCapMock.mockReturnValueOnce(new Promise((done) => (resolve = done)));
+        let answerSaved = () => undefined as void;
+        setCapMock.mockReturnValueOnce(
+            new Promise((done) => {
+                answerSaved = () => done({ ok: true, budget: capped(8000) });
+            }),
+        );
         renderForm(capped(5000));
 
         typeCap('80');
@@ -138,7 +140,7 @@ describe('AgentBudgetCapForm', () => {
         await waitFor(() => expect(screen.getByTestId('agent-budget-cap-input')).toBeDisabled());
         expect(screen.getByTestId('agent-budget-cap-save')).toBeDisabled();
         expect(screen.getByTestId('agent-budget-cap-remove')).toBeDisabled();
-        resolve({ ok: true, budget: capped(8000) });
+        answerSaved();
         await waitFor(() =>
             expect(screen.getByTestId('agent-budget-cap-input')).not.toBeDisabled(),
         );
@@ -153,7 +155,7 @@ describe('AgentBudgetCapForm', () => {
 
         await waitFor(() => expect(toastError).toHaveBeenCalledWith('Agent not found.'));
         expect(onSaved).not.toHaveBeenCalled();
-        expect((screen.getByTestId('agent-budget-cap-input') as HTMLInputElement).value).toBe('50');
+        expect(screen.getByTestId('agent-budget-cap-input')).toHaveDisplayValue('50');
     });
 
     it('falls back to a generic message when the action itself fails', async () => {
