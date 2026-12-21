@@ -112,6 +112,25 @@ describe('OnboardingTerminalService', () => {
         expect(webhookSubs.markSuccess.mock.calls.map((c) => c[0])).toEqual(['sub-1', 'sub-2']);
     });
 
+    it('skips the subscriptions when asked to, and still delivers the per-request hook', async () => {
+        const { svc, webhookSubs, delivery } = create({
+            onboardingRow: {
+                id: 'ob-1',
+                webhookUrl: 'https://hooks.example.com/p',
+                accountId: 'acc-1',
+            },
+            subscriptions: [
+                { id: 'sub-1', url: 'https://hooks.example.com/x', secretEncrypted: 's1' },
+            ],
+        });
+
+        await svc.notify(baseInput, { includeSubscriptions: false });
+
+        expect(webhookSubs.listActiveForWork).not.toHaveBeenCalled();
+        expect(delivery.deliver).toHaveBeenCalledTimes(1);
+        expect(delivery.deliver.mock.calls[0][0].url).toBe('https://hooks.example.com/p');
+    });
+
     it('increments failure counter and marks failed at 6 consecutive failures', async () => {
         const { svc, webhookSubs } = create({
             onboardingRow: { id: 'ob-1', webhookUrl: null, accountId: 'acc-1' },

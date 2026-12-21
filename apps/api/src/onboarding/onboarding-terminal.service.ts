@@ -21,6 +21,11 @@ export interface TerminalNotification {
     readonly failureMessage?: string;
 }
 
+export interface TerminalNotifyOptions {
+    /** Also post to the active webhook subscriptions of the Work (on unless set to false). */
+    readonly includeSubscriptions?: boolean;
+}
+
 export interface TerminalFanoutResult {
     readonly webhook?: DeliveryResult;
     readonly markerWritten: boolean;
@@ -62,7 +67,10 @@ export class OnboardingTerminalService {
         private readonly gitFacade: GitFacadeService | null = null,
     ) {}
 
-    async notify(input: TerminalNotification): Promise<TerminalFanoutResult> {
+    async notify(
+        input: TerminalNotification,
+        options: TerminalNotifyOptions = {},
+    ): Promise<TerminalFanoutResult> {
         const row = await this.onboardingRepo.findById(input.onboardingId);
         if (!row) {
             this.logger.warn(`onboarding.terminal.unknown id=${input.onboardingId}`);
@@ -85,7 +93,8 @@ export class OnboardingTerminalService {
             webhookResult = await this.deliverRegistrationWebhook(row.id, row.webhookUrl, payload);
         }
 
-        if (row.accountId) {
+        const includeSubscriptions = options.includeSubscriptions !== false;
+        if (row.accountId && includeSubscriptions) {
             const subs = await this.webhookSubs.listActiveForWork(input.workId).catch(() => []);
             for (const sub of subs) {
                 const result = await this.deliveryFor(sub.url, payload, sub.secretEncrypted);
