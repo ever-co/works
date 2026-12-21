@@ -33,6 +33,64 @@ export class NodeExecutionPolicyError extends Error {
 	}
 }
 
+/** One line: every local execution-policy switch, in words. */
+export function describeExecutionPolicy(policy: NodeExecutionPolicy): string {
+	return (
+		`skip-permissions ${policy.allowSkipPermissions ? 'ALLOWED' : 'refused'}, ` +
+		`node-run shell commands ${policy.allowShellCommands ? 'ALLOWED' : 'refused'}, ` +
+		`Claude Code restricted mode ${policy.restrictedMode ? 'on' : 'OFF'}, ` +
+		`platform MCP bridge ${policy.allowMcpBridge ? 'allowed' : 'REFUSED'}`
+	);
+}
+
+/** `current` with every switch `change` names replaced; a switch it leaves out keeps its value. */
+export function applyExecutionPolicyChange(
+	current: NodeExecutionPolicy,
+	change: Partial<NodeExecutionPolicy>
+): NodeExecutionPolicy {
+	return {
+		allowSkipPermissions: change.allowSkipPermissions ?? current.allowSkipPermissions,
+		allowShellCommands: change.allowShellCommands ?? current.allowShellCommands,
+		restrictedMode: change.restrictedMode ?? current.restrictedMode,
+		allowMcpBridge: change.allowMcpBridge ?? current.allowMcpBridge
+	};
+}
+
+/**
+ * What the owner is told after saving `policy`: one warning per escalation it
+ * allows and one note per protection it turns off, in that order. Shown by
+ * every shell that changes the policy, so the words never drift apart.
+ */
+export function executionPolicyChangeNotices(policy: NodeExecutionPolicy): string[] {
+	const notices: string[] = [];
+	if (policy.allowSkipPermissions) {
+		notices.push(
+			'WARNING: jobs may now run the model CLI with its permission checks OFF. A prompt injection in a Task, ' +
+				'a repository or a review comment then has an unrestricted shell as this account, with no filesystem ' +
+				'or network boundary.'
+		);
+	}
+	if (policy.allowShellCommands) {
+		notices.push(
+			'WARNING: jobs may now make this node run shell commands (setup, acceptance checks). They execute ' +
+				'repository code as this account — after a model step, code the model may have written.'
+		);
+	}
+	if (!policy.restrictedMode) {
+		notices.push(
+			'Note: Claude Code restricted mode is OFF — runs keep the baseline isolation (no repository settings, no ' +
+				'hooks) but get the command-running built-ins back and read your ~/.claude/settings.json.'
+		);
+	}
+	if (!policy.allowMcpBridge) {
+		notices.push(
+			'Note: the platform MCP bridge is OFF — jobs whose Agent has external tools enabled are refused on this ' +
+				'machine instead of running with platform tools.'
+		);
+	}
+	return notices;
+}
+
 /** How to change the policy, quoted in every refusal so the owner is never left guessing. */
 export const NODE_POLICY_COMMAND_HINT =
 	'The machine owner can allow it on this PC with `ever-works-node policy <flag> on` (then restart the node; for the ' +
