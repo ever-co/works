@@ -156,7 +156,7 @@ A **dry-run** mode (`POST /agents/:id/dry-run`) builds the prompt and estimates 
 :::caution Dry-run is not available in the current API
 There is **no `dry-run` route** on the shipped API. `/api/agents` exposes CRUD, `templates` and `from-template/:slug`, `targets`, `guardrails`, `pause`, `resume`, `unarchive`, `files/:name`, `export` / `import`, `run-now`, `runs` (including `runs/:runId` and `runs/:runId/detail`, plus `cancel`, `steer`, `interrupt`, `resume` on a run), `events`, `skills`, `budget`, `assign-task` and `attachments` — dry-run is planned, not shipped.
 
-To rehearse an Agent safely today: leave its [guardrails](./approvals-and-escalations.md) on `require_approval` so every side-effectful action queues for you, cap it with a small [budget](./budgets-and-usage.md), then hit **Run heartbeat now** and read what happened in the **Activity** tab.
+To rehearse an Agent safely today: leave its [guardrails](./approvals-and-escalations.md) on `require_approval` so every side-effectful action queues for you, cap it with a small [budget](./budgets-and-usage.md), then press **Run now** on its **Settings** tab and read what happened in the **Activity** tab.
 :::
 
 You can also **export and import** an Agent as a JSON envelope to back it up, share it, or move it between scopes.
