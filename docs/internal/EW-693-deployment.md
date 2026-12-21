@@ -53,7 +53,7 @@ The strip step is **idempotent**. Re-running it is safe.
 | `PLUGIN_REGISTRY_TOKEN`      | (unset)                      | Bearer token. SECRET. Pulled from a Kubernetes secret in prod.                                                    |
 | `PLUGIN_INSTALL_DIR`         | `/app/plugins`               | Writable dir Node `import()`s installed plugins from. Must be writable in `dynamic` mode.                         |
 | `PLUGIN_WARMUP_TIMEOUT_MS`   | `60000`                      | Dynamic mode: the longest the boot warmup waits for one plugin's fetch (run in parallel). `0` = no limit.         |
-| `FEATURE_DYNAMIC_PLUGINS`    | `false`                      | Independent master switch for the dynamic-distribution feature surface (catalog endpoint, install/uninstall API). |
+| `FEATURE_DYNAMIC_PLUGINS`    | unset (on)                   | Exactly `false` (any case) turns off the catalog, install-status and install/uninstall routes. Allowlist kept on. |
 
 `config.plugins.validate()` runs at boot from
 `AgentPluginsModule.forRootAsync` and **throws** when `dynamic` is
