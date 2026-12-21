@@ -1210,6 +1210,16 @@
                 "saveError": "Kon vangrails niet opslaan",
                 "resetSuccess": "Vangrails teruggezet naar standaard"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Limiet per uur} day {Daglimiet} week {Weeklimiet} other {Maandlimiet}} ({currency})",
+                "capHint": "Runs die starten nadat de uitgaven van deze agent de limiet hebben bereikt, worden gestopt tot de volgende periode begint.",
+                "saveCap": "Limiet opslaan",
+                "removeCap": "Limiet verwijderen",
+                "capInvalid": "Voer een bedrag van 0 of meer in, bijvoorbeeld 50.00.",
+                "capSaved": "Uitgavenlimiet opgeslagen",
+                "capRemoved": "Uitgavenlimiet verwijderd",
+                "capSaveFailed": "Kon de uitgavenlimiet niet opslaan. Probeer het opnieuw."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

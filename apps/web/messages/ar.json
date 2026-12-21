@@ -1259,6 +1259,16 @@
                 "saveError": "تعذر حفظ الضوابط",
                 "resetSuccess": "تمت إعادة الضوابط إلى الوضع الافتراضي"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {الحد بالساعة} day {الحد اليومي} week {الحد الأسبوعي} other {الحد الشهري}} ({currency})",
+                "capHint": "تتوقف عمليات التشغيل التي تبدأ بعد أن يبلغ إنفاق هذا الوكيل الحد، حتى تبدأ الفترة التالية.",
+                "saveCap": "حفظ الحد",
+                "removeCap": "إزالة الحد",
+                "capInvalid": "أدخل مبلغًا يساوي 0 أو أكثر، مثل 50.00.",
+                "capSaved": "تم حفظ حد الإنفاق",
+                "capRemoved": "تمت إزالة حد الإنفاق",
+                "capSaveFailed": "تعذر حفظ حد الإنفاق. حاول مرة أخرى."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

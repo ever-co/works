@@ -1210,6 +1210,16 @@
                 "saveError": "无法保存护栏",
                 "resetSuccess": "护栏已重置为默认"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {每小时上限} day {每日上限} week {每周上限} other {每月上限}} ({currency})",
+                "capHint": "此代理的支出达到上限后开始的运行将被停止，直到下一个周期开始。",
+                "saveCap": "保存上限",
+                "removeCap": "移除上限",
+                "capInvalid": "请输入 0 或以上的金额，例如 50.00。",
+                "capSaved": "支出上限已保存",
+                "capRemoved": "支出上限已移除",
+                "capSaveFailed": "无法保存支出上限，请重试。"
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

@@ -1210,6 +1210,16 @@
                 "saveError": "Tidak dapat menyimpan pagar pengaman",
                 "resetSuccess": "Pagar pengaman diatur ulang ke bawaan"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Batas per jam} day {Batas harian} week {Batas mingguan} other {Batas bulanan}} ({currency})",
+                "capHint": "Proses yang dimulai setelah pengeluaran agen ini mencapai batas akan dihentikan sampai periode berikutnya dimulai.",
+                "saveCap": "Simpan batas",
+                "removeCap": "Hapus batas",
+                "capInvalid": "Masukkan jumlah 0 atau lebih, misalnya 50.00.",
+                "capSaved": "Batas pengeluaran disimpan",
+                "capRemoved": "Batas pengeluaran dihapus",
+                "capSaveFailed": "Tidak dapat menyimpan batas pengeluaran. Coba lagi."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

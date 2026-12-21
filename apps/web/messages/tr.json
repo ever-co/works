@@ -1210,6 +1210,16 @@
                 "saveError": "Korkuluklar kaydedilemedi",
                 "resetSuccess": "Korkuluklar varsayılana sıfırlandı"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Saatlik limit} day {Günlük limit} week {Haftalık limit} other {Aylık limit}} ({currency})",
+                "capHint": "Bu ajanın harcaması limite ulaştıktan sonra başlayan çalıştırmalar bir sonraki dönem başlayana kadar durdurulur.",
+                "saveCap": "Limiti kaydet",
+                "removeCap": "Limiti kaldır",
+                "capInvalid": "0 veya daha büyük bir tutar girin, örneğin 50.00.",
+                "capSaved": "Harcama limiti kaydedildi",
+                "capRemoved": "Harcama limiti kaldırıldı",
+                "capSaveFailed": "Harcama limiti kaydedilemedi. Tekrar deneyin."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

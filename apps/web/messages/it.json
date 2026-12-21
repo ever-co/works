@@ -1210,6 +1210,16 @@
                 "saveError": "Impossibile salvare i guardrail",
                 "resetSuccess": "Guardrail ripristinati ai valori predefiniti"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Limite orario} day {Limite giornaliero} week {Limite settimanale} other {Limite mensile}} ({currency})",
+                "capHint": "Le esecuzioni avviate dopo che la spesa di questo agente ha raggiunto il limite vengono fermate fino all'inizio del periodo successivo.",
+                "saveCap": "Salva limite",
+                "removeCap": "Rimuovi limite",
+                "capInvalid": "Inserisci un importo pari o superiore a 0, ad esempio 50.00.",
+                "capSaved": "Limite di spesa salvato",
+                "capRemoved": "Limite di spesa rimosso",
+                "capSaveFailed": "Impossibile salvare il limite di spesa. Riprova."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

@@ -1210,6 +1210,16 @@
                 "saveError": "Не вдалося зберегти обмежувачі",
                 "resetSuccess": "Обмежувачі скинуто до типових"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Ліміт на годину} day {Денний ліміт} week {Тижневий ліміт} other {Місячний ліміт}} ({currency})",
+                "capHint": "Запуски, що починаються після того, як витрати цього агента досягли ліміту, зупиняються до початку наступного періоду.",
+                "saveCap": "Зберегти ліміт",
+                "removeCap": "Видалити ліміт",
+                "capInvalid": "Введіть суму від 0, наприклад 50.00.",
+                "capSaved": "Ліміт витрат збережено",
+                "capRemoved": "Ліміт витрат видалено",
+                "capSaveFailed": "Не вдалося зберегти ліміт витрат. Спробуйте ще раз."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

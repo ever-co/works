@@ -1210,6 +1210,16 @@
                 "saveError": "Не удалось сохранить ограничители",
                 "resetSuccess": "Ограничители сброшены к настройкам по умолчанию"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Лимит в час} day {Дневной лимит} week {Недельный лимит} other {Месячный лимит}} ({currency})",
+                "capHint": "Запуски, начатые после того, как расходы этого агента достигли лимита, останавливаются до начала следующего периода.",
+                "saveCap": "Сохранить лимит",
+                "removeCap": "Удалить лимит",
+                "capInvalid": "Введите сумму от 0, например 50.00.",
+                "capSaved": "Лимит расходов сохранён",
+                "capRemoved": "Лимит расходов удалён",
+                "capSaveFailed": "Не удалось сохранить лимит расходов. Попробуйте ещё раз."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

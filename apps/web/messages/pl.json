@@ -1210,6 +1210,16 @@
                 "saveError": "Nie udało się zapisać barier",
                 "resetSuccess": "Przywrócono domyślne bariery"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Limit godzinowy} day {Limit dzienny} week {Limit tygodniowy} other {Limit miesięczny}} ({currency})",
+                "capHint": "Uruchomienia rozpoczęte po tym, jak wydatki tego agenta osiągną limit, są zatrzymywane do początku następnego okresu.",
+                "saveCap": "Zapisz limit",
+                "removeCap": "Usuń limit",
+                "capInvalid": "Wpisz kwotę 0 lub większą, na przykład 50.00.",
+                "capSaved": "Limit wydatków zapisany",
+                "capRemoved": "Limit wydatków usunięty",
+                "capSaveFailed": "Nie udało się zapisać limitu wydatków. Spróbuj ponownie."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

@@ -1259,6 +1259,16 @@
                 "saveError": "Impossible d'enregistrer les garde-fous",
                 "resetSuccess": "Garde-fous réinitialisés par défaut"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Plafond horaire} day {Plafond quotidien} week {Plafond hebdomadaire} other {Plafond mensuel}} ({currency})",
+                "capHint": "Les exécutions qui démarrent une fois que les dépenses de cet agent ont atteint le plafond sont arrêtées jusqu'au début de la période suivante.",
+                "saveCap": "Enregistrer le plafond",
+                "removeCap": "Supprimer le plafond",
+                "capInvalid": "Saisissez un montant de 0 ou plus, par exemple 50.00.",
+                "capSaved": "Plafond de dépenses enregistré",
+                "capRemoved": "Plafond de dépenses supprimé",
+                "capSaveFailed": "Impossible d'enregistrer le plafond de dépenses. Réessayez."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

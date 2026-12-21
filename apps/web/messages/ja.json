@@ -1210,6 +1210,16 @@
                 "saveError": "ガードレールを保存できませんでした",
                 "resetSuccess": "ガードレールをデフォルトに戻しました"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {1時間あたりの上限} day {1日あたりの上限} week {週あたりの上限} other {月あたりの上限}} ({currency})",
+                "capHint": "このエージェントの支出が上限に達した後に開始された実行は、次の期間が始まるまで停止されます。",
+                "saveCap": "上限を保存",
+                "removeCap": "上限を削除",
+                "capInvalid": "0以上の金額を入力してください（例: 50.00）。",
+                "capSaved": "支出上限を保存しました",
+                "capRemoved": "支出上限を削除しました",
+                "capSaveFailed": "支出上限を保存できませんでした。もう一度お試しください。"
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

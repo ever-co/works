@@ -1210,6 +1210,16 @@
                 "saveError": "Não foi possível salvar as salvaguardas",
                 "resetSuccess": "Salvaguardas redefinidas para o padrão"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Limite por hora} day {Limite diário} week {Limite semanal} other {Limite mensal}} ({currency})",
+                "capHint": "As execuções que começarem depois de o gasto deste agente atingir o limite são interrompidas até o início do próximo período.",
+                "saveCap": "Salvar limite",
+                "removeCap": "Remover limite",
+                "capInvalid": "Insira um valor de 0 ou mais, por exemplo 50.00.",
+                "capSaved": "Limite de gastos salvo",
+                "capRemoved": "Limite de gastos removido",
+                "capSaveFailed": "Não foi possível salvar o limite de gastos. Tente novamente."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

@@ -2077,6 +2077,16 @@
                 "saveError": "Could not save guardrails",
                 "resetSuccess": "Guardrails reset to default"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Hourly cap} day {Daily cap} week {Weekly cap} other {Monthly cap}} ({currency})",
+                "capHint": "Runs that start after this Agent's spend reaches the cap are stopped until the next period begins.",
+                "saveCap": "Save cap",
+                "removeCap": "Remove cap",
+                "capInvalid": "Enter an amount of 0 or more, for example 50.00.",
+                "capSaved": "Spending cap saved",
+                "capRemoved": "Spending cap removed",
+                "capSaveFailed": "Couldn't save the spending cap. Try again."
+            },
             "pageTabs": {
                 "teams": "Teams",
                 "agents": "Agents",

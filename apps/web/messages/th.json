@@ -1210,6 +1210,16 @@
                 "saveError": "ไม่สามารถบันทึกการ์ดเรลได้",
                 "resetSuccess": "รีเซ็ตการ์ดเรลเป็นค่าเริ่มต้นแล้ว"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {วงเงินรายชั่วโมง} day {วงเงินรายวัน} week {วงเงินรายสัปดาห์} other {วงเงินรายเดือน}} ({currency})",
+                "capHint": "การรันที่เริ่มหลังจากค่าใช้จ่ายของเอเจนต์นี้ถึงวงเงินแล้วจะถูกหยุดจนกว่าจะเริ่มรอบถัดไป",
+                "saveCap": "บันทึกวงเงิน",
+                "removeCap": "ลบวงเงิน",
+                "capInvalid": "ป้อนจำนวนตั้งแต่ 0 ขึ้นไป เช่น 50.00",
+                "capSaved": "บันทึกวงเงินค่าใช้จ่ายแล้ว",
+                "capRemoved": "ลบวงเงินค่าใช้จ่ายแล้ว",
+                "capSaveFailed": "ไม่สามารถบันทึกวงเงินค่าใช้จ่ายได้ ลองอีกครั้ง"
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

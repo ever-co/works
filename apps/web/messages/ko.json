@@ -1210,6 +1210,16 @@
                 "saveError": "가드레일을 저장할 수 없습니다",
                 "resetSuccess": "가드레일이 기본값으로 재설정되었습니다"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {시간당 한도} day {일일 한도} week {주간 한도} other {월간 한도}} ({currency})",
+                "capHint": "이 에이전트의 지출이 한도에 도달한 후 시작되는 실행은 다음 기간이 시작될 때까지 중지됩니다.",
+                "saveCap": "한도 저장",
+                "removeCap": "한도 삭제",
+                "capInvalid": "0 이상의 금액을 입력하세요(예: 50.00).",
+                "capSaved": "지출 한도를 저장했습니다",
+                "capRemoved": "지출 한도를 삭제했습니다",
+                "capSaveFailed": "지출 한도를 저장할 수 없습니다. 다시 시도하세요."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",

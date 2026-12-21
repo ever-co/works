@@ -1210,6 +1210,16 @@
                 "saveError": "Không thể lưu rào chắn",
                 "resetSuccess": "Đã đặt lại rào chắn về mặc định"
             },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Hạn mức theo giờ} day {Hạn mức theo ngày} week {Hạn mức theo tuần} other {Hạn mức theo tháng}} ({currency})",
+                "capHint": "Các lần chạy bắt đầu sau khi chi tiêu của agent này đạt hạn mức sẽ bị dừng cho đến khi kỳ tiếp theo bắt đầu.",
+                "saveCap": "Lưu hạn mức",
+                "removeCap": "Xóa hạn mức",
+                "capInvalid": "Nhập số tiền từ 0 trở lên, ví dụ 50.00.",
+                "capSaved": "Đã lưu hạn mức chi tiêu",
+                "capRemoved": "Đã xóa hạn mức chi tiêu",
+                "capSaveFailed": "Không thể lưu hạn mức chi tiêu. Hãy thử lại."
+            },
             "scorecard": {
                 "title": "Scorecard",
                 "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
