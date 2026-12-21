@@ -15,6 +15,10 @@ const APP_WORKS_GROUPS = ['appSpec', 'appLauncher', 'qualityGates.appChecks'];
 const APP_WORKS_LEAF_PREFIX = 'deleteApp';
 const ENGLISH_LEAF_COUNT = 503;
 
+/** The Mission page sends people to this setting by its heading. */
+const TASK_ISOLATION_HEADING = `${ROOT}.taskIsolation.title`;
+const MISSION_ISOLATION_NOTE = 'dashboard.missionDetail.output.repoIsolationOff';
+
 /** Example values, brand and feature names, and file names: the same text everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set([
     'externalRefs.kinds.chat-channel.placeholder',
@@ -181,4 +185,16 @@ describe('Work settings strings', () => {
 
         expect(errors).toEqual([]);
     });
+
+    it.each(translatedLocales)(
+        'names the Task isolation heading in the Mission output note in %s',
+        (locale) => {
+            const bundle = readLocaleBundle(locale) as Tree;
+            const heading = at(bundle, TASK_ISOLATION_HEADING) as string;
+            const note = at(bundle, MISSION_ISOLATION_NOTE) as string;
+
+            expect(note).toContain(heading);
+            expect(note).not.toContain(at(en, TASK_ISOLATION_HEADING));
+        },
+    );
 });
