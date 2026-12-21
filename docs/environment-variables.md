@@ -291,6 +291,15 @@ Used when `MAILER_PROVIDER=resend`:
 | `SCHEDULED_UPDATES_MAX_FAILURE_BEFORE_PAUSE`  | Failures before pausing updates for a work | `number`  | `3`     | No       |
 | `PAY_PER_USE_PRICE_USD`                       | Price per on-demand work update            | `number`  | `5`     | No       |
 
+## Community PR Processing
+
+Read by the [Community PR Processing](./features/community-pr-processing.md) job.
+
+| Variable                     | Description                                                                                                     | Type      | Default | Required |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | --------- | ------- | -------- |
+| `COMMUNITY_PR_AUTO_APPLY`    | `true` lets the job apply PRs on Works that turned the feature on; any other value leaves them for a maintainer | `boolean` | `false` | No       |
+| `COMMUNITY_PR_VERIFIED_ORGS` | GitHub organization logins, separated by commas, whose members' PRs are applied. Unset: any author              | `string`  | --      | No       |
+
 ## Website Template
 
 | Variable                               | Description                                                                                                                                         | Type      | Default | Required |
