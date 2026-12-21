@@ -6,7 +6,7 @@ afterEach(cleanup);
 
 function shiningBoxes(text: string): string[] {
     const { container } = render(<ShinyText text={text} />);
-    return [...container.querySelectorAll('.shiny-letter')].map((box) => box.textContent ?? '');
+    return [...container.querySelectorAll('.shiny-letter')].map((box) => box.textContent);
 }
 
 describe('ShinyText', () => {
