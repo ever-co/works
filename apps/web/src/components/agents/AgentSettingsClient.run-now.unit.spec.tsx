@@ -96,11 +96,39 @@ describe('AgentSettingsClient — Run now', () => {
         expect(row.getByTestId('agent-settings-archive')).toBeInTheDocument();
     });
 
-    it('disables Run now for a paused Agent, next to the Resume that fixes it', () => {
-        render(<AgentSettingsClient agent={agent('paused')} />);
+    it('offers Run now beside Resume for an Agent in error', () => {
+        render(<AgentSettingsClient agent={agent('error')} />);
+
+        expect(screen.getByTestId('agent-run-now')).toBeEnabled();
+        expect(within(actionsRow()).getByText('resume')).toBeInTheDocument();
+    });
+
+    it.each([
+        ['paused', 'runReasonPaused', 'resume'],
+        ['draft', 'runReasonDraft', 'activate'],
+    ] as const)(
+        'disables Run now for a %s Agent, next to the action that lifts it',
+        (status, reason, fix) => {
+            render(<AgentSettingsClient agent={agent(status)} />);
+
+            expect(screen.getByTestId('agent-run-now')).toBeDisabled();
+            expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent(reason);
+            expect(within(actionsRow()).getByText(fix)).toBeInTheDocument();
+        },
+    );
+
+    it('disables Run now while the Agent is running', () => {
+        render(<AgentSettingsClient agent={agent('running')} />);
 
         expect(screen.getByTestId('agent-run-now')).toBeDisabled();
-        expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonPaused');
-        expect(within(actionsRow()).getByText('resume')).toBeInTheDocument();
+        expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonRunning');
+    });
+
+    it('disables Run now for an archived Agent, next to Restore', () => {
+        render(<AgentSettingsClient agent={agent('archived')} />);
+
+        expect(screen.getByTestId('agent-run-now')).toBeDisabled();
+        expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonArchived');
+        expect(within(actionsRow()).getByTestId('agent-settings-restore')).toBeInTheDocument();
     });
 });

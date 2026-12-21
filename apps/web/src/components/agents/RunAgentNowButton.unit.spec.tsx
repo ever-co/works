@@ -79,7 +79,8 @@ describe('RunAgentNowButton', () => {
 
         await waitFor(() => expect(runButton()).toBeDisabled());
         resolve({ ok: true, outcome: 'skipped', reason: 'already-claimed' });
-        await waitFor(() => expect(toastInfo).toHaveBeenCalled());
+        await waitFor(() => expect(toastInfo).toHaveBeenCalledWith('runAlreadyStarting'));
+        expect(runButton()).toBeEnabled();
     });
 
     it.each([
