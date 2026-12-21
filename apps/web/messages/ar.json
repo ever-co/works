@@ -11699,7 +11699,14 @@
             "title": "عناوين البريد الإلكتروني",
             "subtitle": "عناوين واردة + صادرة تديرها مساحة العمل للوكلاء.",
             "addAddress": "إضافة عنوان",
-            "empty": "لا توجد عناوين بريد إلكتروني بعد. انقر على إضافة عنوان لتسجيل صندوق بريد Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "empty": "لا توجد عناوين بريد إلكتروني بعد. انقر على <strong>إضافة عنوان</strong> لتسجيل صندوق بريد Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(معطّل)",
+            "notConfirmed": "غير مؤكد: لا يمكن للوكلاء الإرسال منه بعد",
+            "directions": {
+                "inbound": "وارد",
+                "outbound": "صادر",
+                "both": "كلاهما"
+            },
             "columns": {
                 "address": "العنوان",
                 "direction": "الاتجاه",
@@ -11710,7 +11717,20 @@
                 "edit": "تعديل",
                 "disable": "تعطيل",
                 "remove": "إزالة",
-                "verify": "إعادة إرسال التحقق"
+                "verify": "إعادة إرسال التحقق",
+                "enable": "تفعيل",
+                "sendConfirmation": "إرسال التأكيد"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} مؤكد بالفعل",
+                "confirmationSent": "تم إرسال رسالة التأكيد إلى {address}",
+                "removed": "تمت إزالة {address}"
+            },
+            "removeDialog": {
+                "title": "إزالة {address}؟",
+                "description": "يتوقف الوكلاء المعيّنون له عن الإرسال والاستقبال من خلاله. ويُحذف سجل رسائله معه. للاحتفاظ بالسجل، عطّل العنوان بدلاً من ذلك.",
+                "cancel": "إلغاء",
+                "confirm": "إزالة"
             }
         },
         "channels": {

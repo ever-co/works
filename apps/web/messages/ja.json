@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "メールアドレス",
+            "subtitle": "エージェント用にテナントが管理する受信・送信アドレス。",
+            "addAddress": "アドレスを追加",
+            "empty": "メールアドレスはまだありません。<strong>アドレスを追加</strong>をクリックして、Postmark / Resend / Mailgun / Sendgrid / Mailchimp の受信箱を登録してください。",
+            "disabledMarker": "(無効)",
+            "notConfirmed": "未確認：エージェントはまだこのアドレスから送信できません",
+            "directions": {
+                "inbound": "受信",
+                "outbound": "送信",
+                "both": "両方"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "アドレス",
+                "direction": "方向",
+                "provider": "プロバイダー",
+                "verified": "確認済み"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "編集",
+                "disable": "無効にする",
+                "remove": "削除",
+                "verify": "確認メールを再送信",
+                "enable": "有効にする",
+                "sendConfirmation": "確認メールを送信"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} はすでに確認済みです",
+                "confirmationSent": "確認メールを {address} に送信しました",
+                "removed": "{address} を削除しました"
+            },
+            "removeDialog": {
+                "title": "{address} を削除しますか？",
+                "description": "割り当てられたエージェントは、このアドレスでの送受信を停止します。メッセージ履歴も一緒に削除されます。履歴を残すには、代わりにアドレスを無効にしてください。",
+                "cancel": "キャンセル",
+                "confirm": "削除"
             }
         },
         "channels": {

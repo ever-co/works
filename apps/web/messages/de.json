@@ -11642,7 +11642,14 @@
             "title": "E-Mail-Adressen",
             "subtitle": "Vom Mandanten verwaltete eingehende und ausgehende Adressen für Agenten.",
             "addAddress": "Adresse hinzufügen",
-            "empty": "Noch keine E-Mail-Adressen. Klicken Sie auf Adresse hinzufügen, um einen Postmark / Resend / Mailgun / Sendgrid / Mailchimp-Postfach zu registrieren.",
+            "empty": "Noch keine E-Mail-Adressen. Klicken Sie auf <strong>Adresse hinzufügen</strong>, um ein Postmark / Resend / Mailgun / Sendgrid / Mailchimp-Postfach zu registrieren.",
+            "disabledMarker": "(deaktiviert)",
+            "notConfirmed": "Nicht bestätigt: Agenten können noch nicht davon senden",
+            "directions": {
+                "inbound": "Eingehend",
+                "outbound": "Ausgehend",
+                "both": "Beides"
+            },
             "columns": {
                 "address": "Adresse",
                 "direction": "Richtung",
@@ -11653,7 +11660,20 @@
                 "edit": "Bearbeiten",
                 "disable": "Deaktivieren",
                 "remove": "Entfernen",
-                "verify": "Verifizierung erneut senden"
+                "verify": "Verifizierung erneut senden",
+                "enable": "Aktivieren",
+                "sendConfirmation": "Bestätigung senden"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} ist bereits bestätigt",
+                "confirmationSent": "Bestätigungs-E-Mail an {address} gesendet",
+                "removed": "{address} entfernt"
+            },
+            "removeDialog": {
+                "title": "{address} entfernen?",
+                "description": "Zugewiesene Agenten senden und empfangen nicht mehr darüber. Der Nachrichtenverlauf wird mit entfernt. Um den Verlauf zu behalten, deaktivieren Sie die Adresse stattdessen.",
+                "cancel": "Abbrechen",
+                "confirm": "Entfernen"
             }
         },
         "channels": {

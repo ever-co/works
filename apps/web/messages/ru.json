@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Адреса электронной почты",
+            "subtitle": "Входящие и исходящие адреса для агентов, которыми управляет арендатор.",
+            "addAddress": "Добавить адрес",
+            "empty": "Адресов электронной почты пока нет. Нажмите <strong>Добавить адрес</strong>, чтобы зарегистрировать ящик Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(отключён)",
+            "notConfirmed": "Не подтверждён: агенты пока не могут отправлять с него",
+            "directions": {
+                "inbound": "Входящий",
+                "outbound": "Исходящий",
+                "both": "Оба"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Адрес",
+                "direction": "Направление",
+                "provider": "Провайдер",
+                "verified": "Подтверждён"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Изменить",
+                "disable": "Отключить",
+                "remove": "Удалить",
+                "verify": "Отправить подтверждение повторно",
+                "enable": "Включить",
+                "sendConfirmation": "Отправить подтверждение"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} уже подтверждён",
+                "confirmationSent": "Письмо с подтверждением отправлено на {address}",
+                "removed": "{address} удалён"
+            },
+            "removeDialog": {
+                "title": "Удалить {address}?",
+                "description": "Назначенные агенты перестанут отправлять и получать через него. История сообщений удаляется вместе с ним. Чтобы сохранить историю, лучше отключите адрес.",
+                "cancel": "Отмена",
+                "confirm": "Удалить"
             }
         },
         "channels": {

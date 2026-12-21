@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Địa chỉ email",
+            "subtitle": "Các địa chỉ gửi đến và gửi đi do tenant quản lý cho tác nhân.",
+            "addAddress": "Thêm địa chỉ",
+            "empty": "Chưa có địa chỉ email nào. Nhấp <strong>Thêm địa chỉ</strong> để đăng ký hộp thư Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(đã tắt)",
+            "notConfirmed": "Chưa xác nhận: tác nhân chưa thể gửi từ địa chỉ này",
+            "directions": {
+                "inbound": "Đến",
+                "outbound": "Đi",
+                "both": "Cả hai"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Địa chỉ",
+                "direction": "Chiều",
+                "provider": "Nhà cung cấp",
+                "verified": "Đã xác minh"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Sửa",
+                "disable": "Tắt",
+                "remove": "Xóa",
+                "verify": "Gửi lại xác minh",
+                "enable": "Bật",
+                "sendConfirmation": "Gửi xác nhận"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} đã được xác nhận",
+                "confirmationSent": "Đã gửi email xác nhận đến {address}",
+                "removed": "Đã xóa {address}"
+            },
+            "removeDialog": {
+                "title": "Xóa {address}?",
+                "description": "Các tác nhân được gán sẽ ngừng gửi và nhận qua địa chỉ này. Lịch sử tin nhắn cũng bị xóa theo. Để giữ lịch sử, hãy tắt địa chỉ thay vì xóa.",
+                "cancel": "Hủy",
+                "confirm": "Xóa"
             }
         },
         "channels": {

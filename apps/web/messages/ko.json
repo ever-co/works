@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "이메일 주소",
+            "subtitle": "에이전트용으로 테넌트가 관리하는 수신 및 발신 주소입니다.",
+            "addAddress": "주소 추가",
+            "empty": "아직 이메일 주소가 없습니다. <strong>주소 추가</strong>를 클릭해 Postmark / Resend / Mailgun / Sendgrid / Mailchimp 받은편지함을 등록하세요.",
+            "disabledMarker": "(비활성화됨)",
+            "notConfirmed": "확인되지 않음: 에이전트가 아직 이 주소로 보낼 수 없습니다",
+            "directions": {
+                "inbound": "수신",
+                "outbound": "발신",
+                "both": "둘 다"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "주소",
+                "direction": "방향",
+                "provider": "제공자",
+                "verified": "확인됨"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "편집",
+                "disable": "비활성화",
+                "remove": "제거",
+                "verify": "확인 메일 다시 보내기",
+                "enable": "활성화",
+                "sendConfirmation": "확인 메일 보내기"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address}은(는) 이미 확인되었습니다",
+                "confirmationSent": "{address}(으)로 확인 메일을 보냈습니다",
+                "removed": "{address}을(를) 제거했습니다"
+            },
+            "removeDialog": {
+                "title": "{address}을(를) 제거할까요?",
+                "description": "이 주소에 배정된 에이전트는 이 주소로 보내고 받는 것을 멈춥니다. 메시지 기록도 함께 제거됩니다. 기록을 유지하려면 대신 주소를 비활성화하세요.",
+                "cancel": "취소",
+                "confirm": "제거"
             }
         },
         "channels": {

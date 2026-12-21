@@ -22,6 +22,7 @@ const PATHS = [
     'dashboard.workDetail.tabs.pullRequests',
     'dashboard.workDetail.tabs.tooltips.pullRequests',
     'dashboard.missionDetail.tabs',
+    'notifications-v2.emails',
 ] as const;
 
 /** An identifier, the same in every language. */
@@ -33,12 +34,19 @@ const SAME_IN_EVERY_LOCALE = new Set([
 const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
     'dashboard.workDetail.tabs.pullRequests': ['nl'],
     'dashboard.missionDetail.tabs.agents': ['fr'],
+    'notifications-v2.emails.columns.direction': ['fr'],
 };
 
-const SAMPLE_VALUES = { count: 3, date: '2026-12-21 10:00', provider: 'Example' };
+const SAMPLE_VALUES = {
+    count: 3,
+    date: '2026-12-21 10:00',
+    provider: 'Example',
+    address: 'team@example.com',
+    strong: (chunks: string) => `<strong>${chunks}</strong>`,
+};
 
 type Tree = { [key: string]: string | Tree };
-type Format = (key: string, values: typeof SAMPLE_VALUES) => string;
+type Format = { markup: (key: string, values: typeof SAMPLE_VALUES) => string };
 
 function at(root: Tree, path: string): string | Tree | undefined {
     let node: string | Tree | undefined = root;
@@ -65,6 +73,10 @@ function leaves(root: Tree, path: string): string[] {
 function placeholders(message: string): string[] {
     const names = [...message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*[,}]/g)].map((match) => match[1]);
     return [...new Set(names)].sort();
+}
+
+function tags(message: string): string[] {
+    return [...message.matchAll(/<\/?([A-Za-z0-9_]+)>/g)].map((match) => match[0]);
 }
 
 const en = readLocaleBundle('en') as Tree;
@@ -96,13 +108,14 @@ describe('dashboard copy moved out of the components', () => {
             expect(placeholders(message as string), `${locale}: ${path}`).toEqual(
                 placeholders(english),
             );
+            expect(tags(message as string), `${locale}: ${path}`).toEqual(tags(english));
             const sameInThisLocale = SAME_AS_ENGLISH_IN[path]?.includes(locale) ?? false;
             const mustDifferFromEnglish =
                 !isEnglish && !SAME_IN_EVERY_LOCALE.has(path) && !sameInThisLocale;
             if (mustDifferFromEnglish) {
                 expect(message, `${locale}: ${path} is the English text`).not.toBe(english);
             }
-            format(path, SAMPLE_VALUES);
+            format.markup(path, SAMPLE_VALUES);
         }
 
         expect(errors).toEqual([]);

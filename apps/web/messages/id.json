@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Alamat Email",
+            "subtitle": "Alamat masuk dan keluar yang dikelola tenant untuk agen.",
+            "addAddress": "Tambah alamat",
+            "empty": "Belum ada alamat email. Klik <strong>Tambah alamat</strong> untuk mendaftarkan kotak masuk Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(nonaktif)",
+            "notConfirmed": "Belum dikonfirmasi: agen belum dapat mengirim dari alamat ini",
+            "directions": {
+                "inbound": "Masuk",
+                "outbound": "Keluar",
+                "both": "Keduanya"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Alamat",
+                "direction": "Arah",
+                "provider": "Penyedia",
+                "verified": "Terverifikasi"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Ubah",
+                "disable": "Nonaktifkan",
+                "remove": "Hapus",
+                "verify": "Kirim ulang verifikasi",
+                "enable": "Aktifkan",
+                "sendConfirmation": "Kirim konfirmasi"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} sudah dikonfirmasi",
+                "confirmationSent": "Email konfirmasi dikirim ke {address}",
+                "removed": "{address} dihapus"
+            },
+            "removeDialog": {
+                "title": "Hapus {address}?",
+                "description": "Agen yang ditugaskan ke alamat ini berhenti mengirim dan menerima melaluinya. Riwayat pesannya ikut dihapus. Untuk menyimpan riwayat, nonaktifkan alamat ini saja.",
+                "cancel": "Batal",
+                "confirm": "Hapus"
             }
         },
         "channels": {

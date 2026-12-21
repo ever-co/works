@@ -11699,7 +11699,14 @@
             "title": "כתובות דואר אלקטרוני",
             "subtitle": "כתובות נכנסות + יוצאות מנוהלות על ידי הדייר לסוכנים.",
             "addAddress": "הוסף כתובת",
-            "empty": "אין עדיין כתובות דואר אלקטרוני. לחץ הוסף כתובת כדי לרשום תיבת דואר Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "empty": "אין עדיין כתובות דואר אלקטרוני. לחץ <strong>הוסף כתובת</strong> כדי לרשום תיבת דואר Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(מושבתת)",
+            "notConfirmed": "לא מאושרת: סוכנים עדיין לא יכולים לשלוח ממנה",
+            "directions": {
+                "inbound": "נכנס",
+                "outbound": "יוצא",
+                "both": "שניהם"
+            },
             "columns": {
                 "address": "כתובת",
                 "direction": "כיוון",
@@ -11710,7 +11717,20 @@
                 "edit": "ערוך",
                 "disable": "השבת",
                 "remove": "הסר",
-                "verify": "שלח אימות מחדש"
+                "verify": "שלח אימות מחדש",
+                "enable": "הפעל",
+                "sendConfirmation": "שלח אישור"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} כבר מאושרת",
+                "confirmationSent": "הודעת אישור נשלחה אל {address}",
+                "removed": "{address} הוסרה"
+            },
+            "removeDialog": {
+                "title": "להסיר את {address}?",
+                "description": "סוכנים המשויכים אליה יפסיקו לשלוח ולקבל דרכה. היסטוריית ההודעות שלה תוסר יחד איתה. כדי לשמור את ההיסטוריה, השבת את הכתובת במקום זאת.",
+                "cancel": "ביטול",
+                "confirm": "הסר"
             }
         },
         "channels": {

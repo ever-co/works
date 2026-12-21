@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Адреси електронної пошти",
+            "subtitle": "Вхідні та вихідні адреси для агентів, якими керує орендар.",
+            "addAddress": "Додати адресу",
+            "empty": "Адрес електронної пошти ще немає. Натисніть <strong>Додати адресу</strong>, щоб зареєструвати скриньку Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(вимкнено)",
+            "notConfirmed": "Не підтверджено: агенти ще не можуть надсилати з неї",
+            "directions": {
+                "inbound": "Вхідна",
+                "outbound": "Вихідна",
+                "both": "Обидва"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Адреса",
+                "direction": "Напрямок",
+                "provider": "Провайдер",
+                "verified": "Підтверджено"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Редагувати",
+                "disable": "Вимкнути",
+                "remove": "Видалити",
+                "verify": "Надіслати підтвердження ще раз",
+                "enable": "Увімкнути",
+                "sendConfirmation": "Надіслати підтвердження"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} уже підтверджено",
+                "confirmationSent": "Лист із підтвердженням надіслано на {address}",
+                "removed": "{address} видалено"
+            },
+            "removeDialog": {
+                "title": "Видалити {address}?",
+                "description": "Призначені агенти перестануть надсилати й отримувати через неї. Історія повідомлень видаляється разом із нею. Щоб зберегти історію, краще вимкніть адресу.",
+                "cancel": "Скасувати",
+                "confirm": "Видалити"
             }
         },
         "channels": {

@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "ईमेल पते",
+            "subtitle": "एजेंटों के लिए टेनेंट द्वारा प्रबंधित इनबाउंड और आउटबाउंड पते।",
+            "addAddress": "पता जोड़ें",
+            "empty": "अभी तक कोई ईमेल पता नहीं है। Postmark / Resend / Mailgun / Sendgrid / Mailchimp इनबॉक्स रजिस्टर करने के लिए <strong>पता जोड़ें</strong> पर क्लिक करें।",
+            "disabledMarker": "(अक्षम)",
+            "notConfirmed": "पुष्टि नहीं हुई: एजेंट अभी इससे नहीं भेज सकते",
+            "directions": {
+                "inbound": "इनबाउंड",
+                "outbound": "आउटबाउंड",
+                "both": "दोनों"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "पता",
+                "direction": "दिशा",
+                "provider": "प्रदाता",
+                "verified": "सत्यापित"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "संपादित करें",
+                "disable": "अक्षम करें",
+                "remove": "हटाएँ",
+                "verify": "सत्यापन फिर से भेजें",
+                "enable": "सक्षम करें",
+                "sendConfirmation": "पुष्टि भेजें"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} की पुष्टि पहले ही हो चुकी है",
+                "confirmationSent": "पुष्टि ईमेल {address} पर भेजा गया",
+                "removed": "{address} हटाया गया"
+            },
+            "removeDialog": {
+                "title": "{address} हटाएँ?",
+                "description": "इससे जुड़े एजेंट इसके ज़रिए भेजना और पाना बंद कर देंगे। इसका संदेश इतिहास भी इसके साथ हट जाएगा। इतिहास रखने के लिए, इसके बजाय पता अक्षम करें।",
+                "cancel": "रद्द करें",
+                "confirm": "हटाएँ"
             }
         },
         "channels": {

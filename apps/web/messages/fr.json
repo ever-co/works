@@ -11642,7 +11642,14 @@
             "title": "Adresses e-mail",
             "subtitle": "Adresses entrantes et sortantes gérées par le client pour les agents.",
             "addAddress": "Ajouter une adresse",
-            "empty": "Aucune adresse e-mail pour le moment. Cliquez sur Ajouter une adresse pour enregistrer une boîte aux lettres Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "empty": "Aucune adresse e-mail pour le moment. Cliquez sur <strong>Ajouter une adresse</strong> pour enregistrer une boîte aux lettres Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(désactivée)",
+            "notConfirmed": "Non confirmée : les agents ne peuvent pas encore envoyer depuis cette adresse",
+            "directions": {
+                "inbound": "Entrante",
+                "outbound": "Sortante",
+                "both": "Les deux"
+            },
             "columns": {
                 "address": "Adresse",
                 "direction": "Direction",
@@ -11653,7 +11660,20 @@
                 "edit": "Modifier",
                 "disable": "Désactiver",
                 "remove": "Supprimer",
-                "verify": "Renvoyer la vérification"
+                "verify": "Renvoyer la vérification",
+                "enable": "Activer",
+                "sendConfirmation": "Envoyer la confirmation"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} est déjà confirmée",
+                "confirmationSent": "E-mail de confirmation envoyé à {address}",
+                "removed": "{address} supprimée"
+            },
+            "removeDialog": {
+                "title": "Supprimer {address} ?",
+                "description": "Les agents qui lui sont affectés cessent d'envoyer et de recevoir par cette adresse. Son historique de messages est supprimé avec elle. Pour conserver l'historique, désactivez plutôt l'adresse.",
+                "cancel": "Annuler",
+                "confirm": "Supprimer"
             }
         },
         "channels": {

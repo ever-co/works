@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "ที่อยู่อีเมล",
+            "subtitle": "ที่อยู่ขาเข้าและขาออกสำหรับเอเจนต์ที่ผู้เช่าจัดการเอง",
+            "addAddress": "เพิ่มที่อยู่",
+            "empty": "ยังไม่มีที่อยู่อีเมล คลิก <strong>เพิ่มที่อยู่</strong> เพื่อลงทะเบียนกล่องจดหมาย Postmark / Resend / Mailgun / Sendgrid / Mailchimp",
+            "disabledMarker": "(ปิดใช้งาน)",
+            "notConfirmed": "ยังไม่ยืนยัน: เอเจนต์ยังส่งจากที่อยู่นี้ไม่ได้",
+            "directions": {
+                "inbound": "ขาเข้า",
+                "outbound": "ขาออก",
+                "both": "ทั้งสองทาง"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "ที่อยู่",
+                "direction": "ทิศทาง",
+                "provider": "ผู้ให้บริการ",
+                "verified": "ยืนยันแล้ว"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "แก้ไข",
+                "disable": "ปิดใช้งาน",
+                "remove": "ลบ",
+                "verify": "ส่งการยืนยันอีกครั้ง",
+                "enable": "เปิดใช้งาน",
+                "sendConfirmation": "ส่งการยืนยัน"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} ได้รับการยืนยันแล้ว",
+                "confirmationSent": "ส่งอีเมลยืนยันไปที่ {address} แล้ว",
+                "removed": "ลบ {address} แล้ว"
+            },
+            "removeDialog": {
+                "title": "ลบ {address} ใช่ไหม",
+                "description": "เอเจนต์ที่ได้รับมอบหมายจะหยุดส่งและรับผ่านที่อยู่นี้ ประวัติข้อความจะถูกลบไปด้วย หากต้องการเก็บประวัติไว้ ให้ปิดใช้งานที่อยู่แทน",
+                "cancel": "ยกเลิก",
+                "confirm": "ลบ"
             }
         },
         "channels": {

@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Endereços de e-mail",
+            "subtitle": "Endereços de entrada e saída gerenciados pelo tenant para os agentes.",
+            "addAddress": "Adicionar endereço",
+            "empty": "Ainda não há endereços de e-mail. Clique em <strong>Adicionar endereço</strong> para registrar uma caixa de entrada Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(desativado)",
+            "notConfirmed": "Não confirmado: os agentes ainda não podem enviar a partir dele",
+            "directions": {
+                "inbound": "Entrada",
+                "outbound": "Saída",
+                "both": "Ambos"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Endereço",
+                "direction": "Direção",
+                "provider": "Provedor",
+                "verified": "Verificado"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Editar",
+                "disable": "Desativar",
+                "remove": "Remover",
+                "verify": "Reenviar verificação",
+                "enable": "Ativar",
+                "sendConfirmation": "Enviar confirmação"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} já está confirmado",
+                "confirmationSent": "E-mail de confirmação enviado para {address}",
+                "removed": "{address} removido"
+            },
+            "removeDialog": {
+                "title": "Remover {address}?",
+                "description": "Os agentes atribuídos a ele param de enviar e receber por ele. O histórico de mensagens é removido junto. Para manter o histórico, desative o endereço em vez disso.",
+                "cancel": "Cancelar",
+                "confirm": "Remover"
             }
         },
         "channels": {

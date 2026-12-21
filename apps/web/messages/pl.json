@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "Adresy e-mail",
+            "subtitle": "Zarządzane przez dzierżawcę adresy przychodzące i wychodzące dla agentów.",
+            "addAddress": "Dodaj adres",
+            "empty": "Brak adresów e-mail. Kliknij <strong>Dodaj adres</strong>, aby zarejestrować skrzynkę Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(wyłączony)",
+            "notConfirmed": "Niepotwierdzony: agenci nie mogą jeszcze z niego wysyłać",
+            "directions": {
+                "inbound": "Przychodzący",
+                "outbound": "Wychodzący",
+                "both": "Oba"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "Adres",
+                "direction": "Kierunek",
+                "provider": "Dostawca",
+                "verified": "Zweryfikowany"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "Edytuj",
+                "disable": "Wyłącz",
+                "remove": "Usuń",
+                "verify": "Wyślij ponownie weryfikację",
+                "enable": "Włącz",
+                "sendConfirmation": "Wyślij potwierdzenie"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} jest już potwierdzony",
+                "confirmationSent": "Wysłano e-mail z potwierdzeniem na {address}",
+                "removed": "Usunięto {address}"
+            },
+            "removeDialog": {
+                "title": "Usunąć {address}?",
+                "description": "Przypisani agenci przestaną przez niego wysyłać i odbierać wiadomości. Jego historia wiadomości zostanie usunięta razem z nim. Aby zachować historię, wyłącz zamiast tego adres.",
+                "cancel": "Anuluj",
+                "confirm": "Usuń"
             }
         },
         "channels": {

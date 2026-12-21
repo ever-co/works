@@ -14612,7 +14612,14 @@
             "title": "Email Addresses",
             "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
             "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "empty": "No email addresses yet. Click <strong>Add address</strong> to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "disabledMarker": "(disabled)",
+            "notConfirmed": "Not confirmed: agents cannot send from it yet",
+            "directions": {
+                "inbound": "Inbound",
+                "outbound": "Outbound",
+                "both": "Both"
+            },
             "columns": {
                 "address": "Address",
                 "direction": "Direction",
@@ -14623,7 +14630,20 @@
                 "edit": "Edit",
                 "disable": "Disable",
                 "remove": "Remove",
-                "verify": "Resend verification"
+                "verify": "Resend verification",
+                "enable": "Enable",
+                "sendConfirmation": "Send confirmation"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} is already confirmed",
+                "confirmationSent": "Confirmation email sent to {address}",
+                "removed": "{address} removed"
+            },
+            "removeDialog": {
+                "title": "Remove {address}?",
+                "description": "Agents assigned to it stop sending and receiving through it. Its message history is removed with it. To keep the history, disable the address instead.",
+                "cancel": "Cancel",
+                "confirm": "Remove"
             }
         },
         "channels": {

@@ -11640,21 +11640,41 @@
     },
     "notifications-v2": {
         "emails": {
-            "title": "Email Addresses",
-            "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
-            "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "title": "电子邮件地址",
+            "subtitle": "由租户管理、供代理使用的收件和发件地址。",
+            "addAddress": "添加地址",
+            "empty": "还没有电子邮件地址。点击<strong>添加地址</strong>以注册 Postmark / Resend / Mailgun / Sendgrid / Mailchimp 收件箱。",
+            "disabledMarker": "（已停用）",
+            "notConfirmed": "未确认：代理暂时无法从此地址发送",
+            "directions": {
+                "inbound": "收件",
+                "outbound": "发件",
+                "both": "两者"
+            },
             "columns": {
-                "address": "Address",
-                "direction": "Direction",
-                "provider": "Provider",
-                "verified": "Verified"
+                "address": "地址",
+                "direction": "方向",
+                "provider": "提供商",
+                "verified": "已验证"
             },
             "actions": {
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove",
-                "verify": "Resend verification"
+                "edit": "编辑",
+                "disable": "停用",
+                "remove": "移除",
+                "verify": "重新发送验证",
+                "enable": "启用",
+                "sendConfirmation": "发送确认"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} 已确认",
+                "confirmationSent": "确认邮件已发送至 {address}",
+                "removed": "已移除 {address}"
+            },
+            "removeDialog": {
+                "title": "移除 {address}？",
+                "description": "分配给它的代理将停止通过它收发邮件。其消息历史会一并移除。如需保留历史，请改为停用该地址。",
+                "cancel": "取消",
+                "confirm": "移除"
             }
         },
         "channels": {

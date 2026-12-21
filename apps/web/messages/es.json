@@ -11699,10 +11699,17 @@
             "title": "Direcciones de correo electrónico",
             "subtitle": "Direcciones de entrada y salida gestionadas por el inquilino para los agentes.",
             "addAddress": "Agregar dirección",
-            "empty": "Aún no hay direcciones de correo electrónico. Haz clic en Agregar dirección para registrar un buzón Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "empty": "Aún no hay direcciones de correo electrónico. Haz clic en <strong>Agregar dirección</strong> para registrar un buzón Postmark / Resend / Mailgun / Sendgrid / Mailchimp.",
+            "disabledMarker": "(deshabilitada)",
+            "notConfirmed": "Sin confirmar: los agentes aún no pueden enviar desde ella",
+            "directions": {
+                "inbound": "Entrada",
+                "outbound": "Salida",
+                "both": "Ambos"
+            },
             "columns": {
                 "address": "Dirección",
-                "direction": "Dirección",
+                "direction": "Sentido",
                 "provider": "Proveedor",
                 "verified": "Verificado"
             },
@@ -11710,7 +11717,20 @@
                 "edit": "Editar",
                 "disable": "Deshabilitar",
                 "remove": "Eliminar",
-                "verify": "Reenviar verificación"
+                "verify": "Reenviar verificación",
+                "enable": "Habilitar",
+                "sendConfirmation": "Enviar confirmación"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} ya está confirmada",
+                "confirmationSent": "Correo de confirmación enviado a {address}",
+                "removed": "{address} eliminada"
+            },
+            "removeDialog": {
+                "title": "¿Eliminar {address}?",
+                "description": "Los agentes asignados dejan de enviar y recibir a través de ella. Su historial de mensajes se elimina con ella. Para conservar el historial, deshabilita la dirección en su lugar.",
+                "cancel": "Cancelar",
+                "confirm": "Eliminar"
             }
         },
         "channels": {
