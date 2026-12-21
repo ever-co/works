@@ -9763,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "展开侧边栏",
-                "collapseSidebar": "折叠侧边栏"
+                "collapseSidebar": "折叠侧边栏",
+                "closeSidebar": "关闭侧边栏"
             },
             "profileMenu": {
                 "accountSettings": "帐户设置",
@@ -11732,6 +11733,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "注册后即可发布。",
+            "share": "注册后即可邀请他人或分享。",
+            "payment": "注册后即可购买套餐或积分。",
+            "domain": "注册后即可添加自己的域名。",
+            "apiKey": "注册后即可创建 API 密钥。",
+            "schedule": "注册后即可按计划运行。",
+            "save": "保存我的账户"
         }
     }
 }

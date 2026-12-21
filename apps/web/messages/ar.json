@@ -9836,7 +9836,8 @@
             },
             "tooltips": {
                 "expandSidebar": "توسيع الشريط الجانبي",
-                "collapseSidebar": "طي الشريط الجانبي"
+                "collapseSidebar": "طي الشريط الجانبي",
+                "closeSidebar": "إغلاق الشريط الجانبي"
             },
             "profileMenu": {
                 "accountSettings": "إعدادات الحساب",
@@ -11788,6 +11789,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "سجّل للنشر.",
+            "share": "سجّل لدعوة أشخاص أو للمشاركة.",
+            "payment": "سجّل لشراء خطة أو أرصدة.",
+            "domain": "سجّل لإضافة نطاقك الخاص.",
+            "apiKey": "سجّل لإنشاء مفاتيح API.",
+            "schedule": "سجّل لتشغيل هذا وفق جدول زمني.",
+            "save": "حفظ حسابي"
         }
     }
 }

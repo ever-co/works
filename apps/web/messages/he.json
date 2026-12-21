@@ -9836,7 +9836,8 @@
             },
             "tooltips": {
                 "expandSidebar": "הרחב צד",
-                "collapseSidebar": "צמצם צד"
+                "collapseSidebar": "צמצם צד",
+                "closeSidebar": "סגור צד"
             },
             "profileMenu": {
                 "accountSettings": "הגדרות חשבון",
@@ -11788,6 +11789,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "הירשמו כדי לפרסם את זה.",
+            "share": "הירשמו כדי להזמין אנשים או לשתף את זה.",
+            "payment": "הירשמו כדי לרכוש תוכנית או קרדיטים.",
+            "domain": "הירשמו כדי להוסיף דומיין משלכם.",
+            "apiKey": "הירשמו כדי ליצור מפתחות API.",
+            "schedule": "הירשמו כדי להריץ את זה לפי לוח זמנים.",
+            "save": "שמירת החשבון שלי"
         }
     }
 }

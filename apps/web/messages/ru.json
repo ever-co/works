@@ -9763,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Развернуть боковую панель",
-                "collapseSidebar": "Свернуть боковую панель"
+                "collapseSidebar": "Свернуть боковую панель",
+                "closeSidebar": "Закрыть боковую панель"
             },
             "profileMenu": {
                 "accountSettings": "Настройки аккаунта",
@@ -11732,6 +11733,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "Зарегистрируйтесь, чтобы опубликовать это.",
+            "share": "Зарегистрируйтесь, чтобы приглашать людей или поделиться этим.",
+            "payment": "Зарегистрируйтесь, чтобы купить план или кредиты.",
+            "domain": "Зарегистрируйтесь, чтобы добавить свой домен.",
+            "apiKey": "Зарегистрируйтесь, чтобы создавать ключи API.",
+            "schedule": "Зарегистрируйтесь, чтобы запускать это по расписанию.",
+            "save": "Сохранить мой аккаунт"
         }
     }
 }

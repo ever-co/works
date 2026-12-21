@@ -9763,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "ขยายแถบด้านข้าง",
-                "collapseSidebar": "ยุบแถบด้านข้าง"
+                "collapseSidebar": "ยุบแถบด้านข้าง",
+                "closeSidebar": "ปิดแถบด้านข้าง"
             },
             "profileMenu": {
                 "accountSettings": "การตั้งค่าบัญชี",
@@ -11732,6 +11733,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "สมัครใช้งานเพื่อเผยแพร่สิ่งนี้",
+            "share": "สมัครใช้งานเพื่อเชิญผู้อื่นหรือแชร์สิ่งนี้",
+            "payment": "สมัครใช้งานเพื่อซื้อแพ็กเกจหรือเครดิต",
+            "domain": "สมัครใช้งานเพื่อเพิ่มโดเมนของคุณเอง",
+            "apiKey": "สมัครใช้งานเพื่อสร้างคีย์ API",
+            "schedule": "สมัครใช้งานเพื่อรันสิ่งนี้ตามกำหนดเวลา",
+            "save": "บันทึกบัญชีของฉัน"
         }
     }
 }

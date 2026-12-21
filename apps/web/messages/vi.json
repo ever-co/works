@@ -9763,7 +9763,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Mở rộng thanh bên",
-                "collapseSidebar": "Thu gọn thanh bên"
+                "collapseSidebar": "Thu gọn thanh bên",
+                "closeSidebar": "Đóng thanh bên"
             },
             "profileMenu": {
                 "accountSettings": "Cài đặt Tài khoản",
@@ -11732,6 +11733,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "Đăng ký để xuất bản nội dung này.",
+            "share": "Đăng ký để mời mọi người hoặc chia sẻ nội dung này.",
+            "payment": "Đăng ký để mua gói hoặc tín dụng.",
+            "domain": "Đăng ký để thêm tên miền riêng của bạn.",
+            "apiKey": "Đăng ký để tạo khóa API.",
+            "schedule": "Đăng ký để chạy tác vụ này theo lịch.",
+            "save": "Lưu tài khoản của tôi"
         }
     }
 }

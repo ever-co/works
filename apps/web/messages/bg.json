@@ -9836,7 +9836,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Разшири страничното меню",
-                "collapseSidebar": "Събери страничното меню"
+                "collapseSidebar": "Събери страничното меню",
+                "closeSidebar": "Затвори страничното меню"
             },
             "profileMenu": {
                 "accountSettings": "Настройки на акаунт",
@@ -11731,6 +11732,17 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "anonymousAccount": {
+        "required": {
+            "publish": "Регистрирайте се, за да публикувате това.",
+            "share": "Регистрирайте се, за да каните хора или да споделите това.",
+            "payment": "Регистрирайте се, за да купите план или кредити.",
+            "domain": "Регистрирайте се, за да добавите собствен домейн.",
+            "apiKey": "Регистрирайте се, за да създавате API ключове.",
+            "schedule": "Регистрирайте се, за да изпълнявате това по график.",
+            "save": "Запазване на акаунта ми"
         }
     }
 }
