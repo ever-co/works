@@ -63,7 +63,12 @@ describe('comparison generation from the chat', () => {
             expect(out.__confirmationRequired).toBeUndefined();
             expect(callApi).toHaveBeenCalledTimes(1);
             expect(callApi).toHaveBeenCalledWith(
-                expect.objectContaining({ method: 'POST', path, pathParams: { id: WORK_ID } }),
+                expect.objectContaining({
+                    method: 'POST',
+                    path,
+                    pathParams: { id: WORK_ID },
+                    body: args.body,
+                }),
             );
         },
     );
