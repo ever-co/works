@@ -131,7 +131,7 @@ Agents live under **Sidebar → Teams**, which is the hub for your people _and_ 
 
 - **Sidebar → Teams → Agents tab** lists every Agent you own, with Cards/Table views and filters for status (`All / Active / Paused / Error`) and scope (`Tenant / Mission / Idea / Work`).
 - Each **Agent detail page** has **ten** tabs — **Dashboard**, **Activity**, **Terminal**, **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Settings** — listed in full below.
-- Header actions: **Run heartbeat now**, **Assign Task**, **Pause / Resume**, **Archive**, **Delete**.
+- The Agent's actions sit in the header of its **Settings** tab: **Run now**, **Pause / Resume** (**Activate** for a draft), **Archive / Restore**, **Delete**. **Run now** starts one run whatever the heartbeat cadence, so it is how a manual Agent runs; it is unavailable while the Agent is paused, a draft, archived or already running, and says which.
 - Work, Mission, and Idea detail pages each gain an **Agents** tab listing the Agents that can act on them.
 
 ### The ten tabs
