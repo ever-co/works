@@ -2088,15 +2088,17 @@ describe('KnowledgeBaseService', () => {
             // answer 409 "already produced a KB document" every time.
             const STUB_ID = '00000000-0000-0000-0000-000000000080';
             const EXTRACTED = '# Q3 report\n\nRevenue grew in every region.';
+            // `buildUpload` ignores its overrides: spread it, as the retry stub test above does.
             const failedPdf = () =>
-                buildUpload({
+                ({
+                    ...buildUpload(),
                     mimeType: 'application/pdf',
                     originalFilename: 'q3-report.pdf',
                     storagePath: 'kb-originals/freeform/abc.pdf',
                     extractionStatus: 'failed' as KbUploadExtractionStatus,
                     extractionError: 'KB PDF extraction failed: OCR service unavailable',
                     extractedDocumentId: STUB_ID,
-                });
+                }) as WorkKnowledgeUpload;
             const linkedDocument = (body: string) =>
                 buildDocument({
                     id: STUB_ID,
