@@ -106,11 +106,11 @@ These values ship with the CLI-agents models refresh, [PR #3087](https://github.
 
 At least one of `oauthToken` or `apiKey` must be configured. The settings schema enforces this through the `x-requiredGroups` extension. **Billing Mode** (`authMode`) decides which one a run uses:
 
-| Billing Mode   | Credential the run uses                                          | When that credential is missing                                     |
-| -------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `subscription` | `oauthToken` only, billed to its Claude plan                     | The run fails. It never falls back to the API key                   |
-| `api-key`      | `apiKey`, billed per token to the Anthropic Console organization | The run uses the OAuth token instead, which costs that plan's quota |
-| unset          | `oauthToken` when both are set, otherwise `apiKey`               | Whichever of the two is set                                         |
+| Billing Mode   | Credential the run uses                                          | When that credential is missing                                                               |
+| -------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `subscription` | `oauthToken` only, billed to its Claude plan                     | The run fails. It never falls back to the API key                                             |
+| `api-key`      | `apiKey`, billed per token to the Anthropic Console organization | The run uses the OAuth token instead, which costs the quota of the plan that token belongs to |
+| unset          | `oauthToken` when both are set, otherwise `apiKey`               | The other one; with neither set, the run has no credential and fails                          |
 
 The OAuth token is not always the member's own: it can be set on the Work, by the member, or for the whole installation, in its admin settings or in `PLUGIN_CLAUDE_CODE_OAUTH_TOKEN`. So with Billing Mode `api-key` and no API key of their own, a member's runs fall back to the subscription token set for the installation when there is one, and that subscription's plan pays.
 
