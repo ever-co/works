@@ -137,10 +137,7 @@ function usePluginSettings(options: {
 	schema: PluginSettingsSchema | undefined;
 	initialSettings: Record<string, unknown>;
 	scopes: SettingScopeApi[];
-	onSave: (data: {
-		settings?: Record<string, unknown>;
-		secretSettings?: Record<string, unknown>;
-	}) => Promise<void | {
+	onSave: (data: { settings?: Record<string, unknown>; secretSettings?: Record<string, unknown> }) => Promise<void | {
 		validationError?: string;
 		validationSuccess?: string;
 		validationDetails?: Record<string, unknown>;
