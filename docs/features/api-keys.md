@@ -172,7 +172,7 @@ The workspace owner can create integration keys for any Organization of the work
 
 | Method | Endpoint                         | Description                                                                                                    |
 | ------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `POST` | `/api/auth/api-keys/integration` | Create an integration key. The full key is in the response once                                                |
+| `POST` | `/api/auth/api-keys/integration` | Create an integration key. The full key is returned only once, in this response.                               |
 | `GET`  | `/api/auth/api-keys/integration` | Active integration keys: every key of the workspace for its owner, your own for an admin, none for anyone else |
 
 Rotate and revoke an integration key with the same `/api/auth/api-keys/:id/rotate` and `DELETE /api/auth/api-keys/:id` routes as a personal key. The workspace owner can also rotate or revoke a key an admin created.
