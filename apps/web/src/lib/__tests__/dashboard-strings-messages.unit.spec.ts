@@ -33,6 +33,7 @@ const PATHS = [
     'dashboard.workDetail.items.addModal.errors.requiredFields',
     'dashboard.settings.data.sections',
     'dashboard.settings.apiKeys.integration.ownerOnly',
+    'dashboard.agentsPage.settings.identity.runRefused',
 ] as const;
 
 /** An identifier, the same in every language. */
