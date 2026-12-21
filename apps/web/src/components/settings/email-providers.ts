@@ -75,5 +75,5 @@ function mailAbility(direction: EmailAddressDirection): string {
 /** The wizard's note for an address that receives mail: it names exactly the providers it offers. */
 export function receivingProvidersNote(direction: EmailAddressDirection): string {
     const names = PROVIDER_NAMES.format(providersFor(direction).map((p) => p.name));
-    return `Only ${names} can ${mailAbility(direction)} mail. The provider's plugin must be enabled and configured under Settings → Plugins.`;
+    return `Only ${names} can ${mailAbility(direction)} mail. The chosen provider's plugin must be enabled and configured under Settings → Plugins.`;
 }
