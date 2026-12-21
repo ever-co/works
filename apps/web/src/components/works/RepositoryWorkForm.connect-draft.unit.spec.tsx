@@ -51,7 +51,9 @@ describe('RepositoryWorkForm — fields kept across a Connect sign-in', () => {
             <RepositoryWorkForm initialRepositoryUrl="https://github.com/a/b" draft={TYPED} />,
         );
 
-        expect(field(container, 'repositoryUrl')).toHaveValue(TYPED.repositoryUrl);
+        expect(field(container, 'repositoryUrl')).toHaveValue(
+            'https://github.com/ever-works/ever-works',
+        );
         expect(field(container, 'name')).toHaveValue('Platform');
         expect(field(container, 'slug')).toHaveValue('platform-repo');
         expect(field(container, 'description')).toHaveValue('The platform monorepo');
