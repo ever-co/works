@@ -403,7 +403,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             },
         });
 
-        const result = await service.deploy('work-1', 'user-1', {});
+        await service.deploy('work-1', 'user-1', {});
 
         const { dispatches } = captureCalls(githubPlugin);
         const workflows = dispatches.map((d: any) => d.workflow);
@@ -607,7 +607,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             plugin: { id: 'legacy' },
         });
 
-        const result = await service.deploy('work-1', 'user-1', {});
+        await service.deploy('work-1', 'user-1', {});
 
         const { dispatches } = captureCalls(githubPlugin);
         expect(dispatches.map((d: any) => d.workflow)).toEqual(['deploy_prod.yaml']);
@@ -3011,6 +3011,26 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             await service.deploy('work-1', 'user-1', {});
 
             expect(githubPlugin.dispatchWorkflow).toHaveBeenCalled();
+        });
+    });
+
+    describe('batch deploy of a shared Work', () => {
+        it("deploys with the owner's credentials when a team member asks, as the single route does", async () => {
+            const { service, work, deployFacade } = buildService({
+                plugin: {
+                    id: 'vercel',
+                    getWorkflowFilenames: () => ['deploy_vercel.yaml'],
+                    getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                },
+            });
+            Object.assign(work, { userId: 'user-1' });
+
+            await service.deployBatch([{ workId: 'work-1' }] as never, 'member-2');
+
+            expect(deployFacade.getPluginAndTokenAndSettings).toHaveBeenCalledWith({
+                userId: 'user-1',
+                workId: 'work-1',
+            });
         });
     });
 
