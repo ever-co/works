@@ -648,7 +648,8 @@ describe('fleet agent-task dispatch — delegated runs with a narrowed scope (G9
             expect(store.enqueue).toHaveBeenCalledTimes(1);
             const request = store.enqueue.mock.calls[0][0];
             expect(request.kind).toBe('agent-task');
-            expect(request.requiredCapabilities).toEqual(['workspace', 'git-push']);
+            // Control 18: the operator's command step runs in a shell on the node.
+            expect(request.requiredCapabilities).toEqual(['workspace', 'git-push', 'shell-commands']);
             expect(request.payload).toMatchObject({
                 taskId: 'task-1',
                 agentId: 'agent-1',

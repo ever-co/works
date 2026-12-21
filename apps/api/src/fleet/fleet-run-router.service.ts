@@ -28,7 +28,10 @@ import type {
     NodeDispatcherFactory,
     NodeJobRuntimePlugin,
 } from '@ever-works/job-runtime-node-plugin';
-import { agentTaskRequiredCapabilities } from './fleet-agent-task-capabilities';
+import {
+    agentTaskRequiredCapabilities,
+    legacyAgentTaskRunsShellCommands,
+} from './fleet-agent-task-capabilities';
 import { FleetDelegationScopeRefusedError } from './fleet-agent-task-plan.error';
 import type { FleetAgentTaskPlan } from './fleet-agent-task.dispatcher';
 import {
@@ -306,7 +309,9 @@ export class FleetRunRouterService {
             const targetNodeId = await this.resolveAffinity(payload);
             const requiredCapabilities = hints.requiredCapabilities
                 ? [...hints.requiredCapabilities]
-                : agentTaskRequiredCapabilities(null);
+                : agentTaskRequiredCapabilities(null, {
+                      shellCommands: legacyAgentTaskRunsShellCommands(),
+                  });
             const availability = await this.runners.availability(payload.userId, {
                 targetNodeId,
                 requiredCapabilities,
@@ -511,6 +516,7 @@ export class FleetRunRouterService {
         // demand a tag the router did not count against.
         const requiredCapabilities = agentTaskRequiredCapabilities(
             plan ? plan.execution.provider : null,
+            { shellCommands: steps.length > 0 },
         );
 
         const leaseTtlSec = config.fleetNode.getLeaseTtlSeconds();

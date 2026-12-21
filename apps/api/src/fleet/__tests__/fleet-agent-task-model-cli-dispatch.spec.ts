@@ -228,8 +228,10 @@ describe('fleet agent-task dispatch — model-cli plan wiring', () => {
         await buildDispatcher(planner).enqueue(payload());
         const request = store.enqueue.mock.calls[0][0];
         // Even the legacy (planner-returned-null) job carries `git-push`:
-        // it is a fact about the NODE, not about the plan.
-        expect(request.requiredCapabilities).toEqual(['workspace', 'git-push']);
+        // it is a fact about the NODE, not about the plan. Control 18 adds
+        // `shell-commands`: the operator's command step runs in a shell on
+        // the node, which a node whose owner has not allowed them refuses.
+        expect(request.requiredCapabilities).toEqual(['workspace', 'git-push', 'shell-commands']);
         expect(request.payload.execution).toBeUndefined();
         expect(request.payload.workspace).toBeUndefined();
         expect(request.payload.steps).toEqual([
