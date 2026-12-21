@@ -103,6 +103,7 @@ describe('Hosted Work SI', () => {
             store,
             new HostedModelGateway(registry, post),
             async () => work,
+            async () => work,
         );
         const preview = candidate(runtime.binding(work).scope, seed);
         expect(preview.sources.map((s) => s.slug)).toEqual(['clock', 'second']);
@@ -152,6 +153,7 @@ describe('Hosted Work SI', () => {
             store,
             new HostedModelGateway(hybrid, post),
             async () => work,
+            async () => work,
         );
         expect((await client.status(work)).release).toBeUndefined();
         await expect(runtime.visitor(origin, { ...query, retrieval: 'hybrid' })).rejects.toThrow();
@@ -197,6 +199,7 @@ describe('Hosted Work SI', () => {
             discoverable,
             store,
             new HostedModelGateway(discoverable, post),
+            async () => work,
             async () => work,
         );
         await expect(client.manifest(origin)).rejects.toThrow();
@@ -259,6 +262,7 @@ describe('Hosted Work SI', () => {
             limited,
             store,
             new HostedModelGateway(limited, post),
+            async () => work,
             async () => work,
         );
         const binding = client.binding(work);
@@ -364,7 +368,7 @@ describe('Hosted Work SI', () => {
         await expect(
             runtime.consult(runtime.binding(work), { question: 'Clock' }),
         ).rejects.toThrow();
-        await runtime.revoke(work, { revision: 1 });
+        await runtime.revoke(work, 'manager', { revision: 1 });
         await expect(runtime.publicEvidence(auth, request)).rejects.toThrow();
     });
 
@@ -478,7 +482,7 @@ describe('Hosted Work SI', () => {
         );
         await expect(runtime.visitor(origin, query)).rejects.toThrow('evidence');
         post.mockImplementationOnce(async () => {
-            await runtime.revoke(work, { revision: 1 });
+            await runtime.revoke(work, 'manager', { revision: 1 });
             return Response.json(ai());
         });
         await expect(runtime.visitor(origin, query)).rejects.toThrow('unavailable');

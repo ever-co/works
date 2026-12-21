@@ -38,6 +38,7 @@ export class WorkSiService {
             store,
             new HostedModelGateway(this.registry),
             async (id) => this.directory(await this.works.findByIdForAccess(id)),
+            (id, actor) => this.manager(id, actor),
             routing,
         );
     }
@@ -57,13 +58,15 @@ export class WorkSiService {
         return this.runtime.availableEndpoint(work);
     }
 
-    private async manager(workId: string, user: User) {
-        return this.directory((await this.access.ensureCanManageMembers(workId, user.id)).work);
+    private async manager(workId: string, actor: string) {
+        return this.directory((await this.access.ensureCanManageMembers(workId, actor)).work);
     }
 
     async status(workId: string, user: User) {
-        const work = await this.manager(workId, user);
+        const work = await this.manager(workId, user.id);
+        const binding = this.runtime.binding(work);
         const status = await this.runtime.status(work);
+        await this.runtime.checkManager(binding, user.id);
         if (
             status.release &&
             user.id === work.userId &&
@@ -104,30 +107,31 @@ export class WorkSiService {
     }
 
     async preview(workId: string, user: User) {
-        const work = await this.manager(workId, user);
+        const work = await this.manager(workId, user.id);
         const binding = this.runtime.binding(work);
         const items = await this.data.getItems(work, user);
         const { sources, digest } = await this.runtime.preview(binding, items);
         const head = await this.store.read(binding, this.registry.signingKey!);
         const comparison = compareSources(head, sources);
-        const current = this.runtime.binding(await this.manager(workId, user));
-        if (current.scope !== binding.scope)
-            throw new NotFoundException('Work SI release changed.');
+        await this.runtime.checkManager(binding, user.id);
         return { sources, digest, comparison };
     }
 
     async activate(workId: string, user: User, input: unknown) {
-        const work = await this.manager(workId, user);
+        const work = await this.manager(workId, user.id);
+        const binding = this.runtime.binding(work);
         return this.runtime.activate(work, user.id, input, async () => {
-            await this.manager(workId, user);
-            const items = await this.data.getItems(work, user);
-            await this.manager(workId, user);
+            const current = await this.manager(workId, user.id);
+            if (this.runtime.binding(current).scope !== binding.scope)
+                throw new NotFoundException();
+            const items = await this.data.getItems(current, user);
+            await this.runtime.checkManager(binding, user.id);
             return items;
         });
     }
 
     async revoke(workId: string, user: User, input: unknown) {
-        return this.runtime.revoke(await this.manager(workId, user), input);
+        return this.runtime.revoke(await this.manager(workId, user.id), user.id, input);
     }
 
     private async memberRelease(workId: string, user: User) {
@@ -200,6 +204,10 @@ export class WorkSiService {
         if (process.env.WORK_SI_FEEDBACK_ENABLED !== 'true') throw new NotFoundException();
         if (ownerOnly) await this.owner(workId, user);
         const { binding, view } = await this.memberRelease(workId, user);
+        const current = ownerOnly
+            ? await this.owner(workId, user)
+            : this.directory((await this.access.ensureCanView(workId, user.id)).work);
+        if (this.runtime.binding(current).scope !== binding.scope) throw new NotFoundException();
         return { key: this.registry.signingKey!, binding: binding.scope, release: view.releaseId };
     }
 
