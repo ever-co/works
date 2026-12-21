@@ -151,9 +151,11 @@ const OWN_CREATE_ROUTE_BY_KIND: ReadonlyMap<string, string> = new Map([
 
 /** The 400 message of the create DTOs' `kind` check. */
 export function requestedWorkKindRefusal(kind: unknown): string {
-    const route = typeof kind === 'string' ? OWN_CREATE_ROUTE_BY_KIND.get(kind) : undefined;
-    if (route) {
-        return `kind "${kind}" is not created by this endpoint: use ${route}`;
+    if (typeof kind === 'string') {
+        const route = OWN_CREATE_ROUTE_BY_KIND.get(kind);
+        if (route) {
+            return `kind "${kind}" is not created by this endpoint: use ${route}`;
+        }
     }
     return `kind must be one of the following values: ${[...REQUESTABLE_WORK_KINDS].join(', ')}`;
 }
