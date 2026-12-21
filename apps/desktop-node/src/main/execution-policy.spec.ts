@@ -178,10 +178,25 @@ describe('desktop execution policy', () => {
 		expect(result.outcome).toMatchObject({
 			ok: false,
 			policy: { allowShellCommands: false },
-			error: expect.stringContaining('could not be saved')
+			error: expect.stringMatching(/could not be saved, so nothing changed\. The log below says why; try again\./)
 		});
 		expect(stored().executionPolicy).toBeUndefined();
 		expect(store.logger.warn).toHaveBeenCalledWith('Could not save the execution policy: EACCES: permission denied');
+	});
+
+	it('writes nothing and says what to do when the config cannot be read', async () => {
+		const { store } = configStore(enrolledConfig());
+		store.load = async () => {
+			throw new Error('EBUSY: resource busy');
+		};
+		const save = vi.spyOn(store, 'save');
+
+		const result = await changeExecutionPolicy(store, { allowShellCommands: true });
+
+		expect(result.saved).toBeNull();
+		expect(result.outcome.error).toMatch(/could not be read, so nothing changed\. The log below says why; try again\./);
+		expect(save).not.toHaveBeenCalled();
+		expect(store.logger.warn).toHaveBeenCalledWith('Could not read the execution policy: EBUSY: resource busy');
 	});
 });
 
