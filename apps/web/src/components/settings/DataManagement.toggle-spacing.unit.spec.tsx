@@ -1,0 +1,84 @@
+// The extra export and sync toggles wrap on a narrow screen and mirror in right-to-left pages.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ReactNode } from 'react';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { DataManagement } from './DataManagement';
+
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children, href }: { children: ReactNode; href: string }) => (
+        <a href={href}>{children}</a>
+    ),
+}));
+vi.mock('@/lib/account/account-import.client', () => ({
+    applyAccountImport: vi.fn(),
+    previewAccountImport: vi.fn(),
+}));
+vi.mock('@/app/actions/account-transfer', () => ({
+    exportAccountData: vi.fn(),
+    getSyncStatus: vi.fn(() =>
+        Promise.resolve({
+            success: true,
+            data: { configured: true, hasOAuth: true, repoOwner: 'example', repoName: 'backup' },
+        }),
+    ),
+    configureSyncRepo: vi.fn(),
+    pushToGitHub: vi.fn(),
+    pullFromGitHub: vi.fn(),
+    removeSyncConfig: vi.fn(),
+    applyPull: vi.fn(),
+}));
+
+afterEach(cleanup);
+
+const PHYSICAL_SPACING = /(?:^|\s)-?(?:ml|mr|pl|pr)-/;
+const START_MARGIN = /(?:^|\s)-?(?:ms|ml)-/;
+
+function classOf(element: Element): string {
+    return element.getAttribute('class') ?? '';
+}
+
+function physicalSpacingIn(group: HTMLElement): string[] {
+    const classes = [...group.querySelectorAll('*')].map(classOf);
+    return classes.filter((value) => PHYSICAL_SPACING.test(value));
+}
+
+function toggleRow(group: HTMLElement, label: string): HTMLLabelElement {
+    const row = within(group).getByLabelText(label).closest('label');
+    if (!row) {
+        throw new Error(`no label around ${label}`);
+    }
+    return row;
+}
+
+async function findGroup(name: string): Promise<HTMLElement> {
+    render(
+        <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
+            <DataManagement />
+        </NextIntlClientProvider>,
+    );
+    return screen.findByRole('group', { name });
+}
+
+describe.each(['Also export', 'Also sync'])('%s toggles', (name) => {
+    it('use only inline-start and inline-end spacing, the task chat note included', async () => {
+        const group = await findGroup(name);
+        fireEvent.click(within(group).getByLabelText('Tasks'));
+        fireEvent.click(within(group).getByLabelText('Task chat threads'));
+
+        expect(physicalSpacingIn(group)).toEqual([]);
+    });
+
+    it('wrap without indenting the top-level toggles, and indent only the task chat', async () => {
+        const group = await findGroup(name);
+
+        const agents = toggleRow(group, 'Agents');
+        expect(agents.parentElement).toHaveClass('flex', 'flex-wrap');
+        for (const label of ['Agents', 'Skills and their bindings', 'Tasks']) {
+            expect(classOf(toggleRow(group, label))).not.toMatch(START_MARGIN);
+        }
+        expect(classOf(toggleRow(group, 'Task chat threads'))).toMatch(START_MARGIN);
+    });
+});
