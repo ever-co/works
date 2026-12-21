@@ -170,44 +170,53 @@ function humanizeToolName(name: string): string {
 
 const executedToolActions = new Set<string>();
 
-const LABELS: Record<string, string> = {
-    listWorks: 'Fetching works',
-    getWorkDetails: 'Loading work',
-    getStats: 'Loading stats',
-    getWorkItemsSummary: 'Loading items summary',
-    getWorkConfig: 'Loading config',
-    getGenerationHistory: 'Loading history',
-    getScheduleStatus: 'Checking schedule',
-    syncWork: 'Syncing work',
-    checkGitConnection: 'Checking git',
-    checkDeployConnection: 'Checking deploy',
-    listGitProviders: 'Checking providers',
-    listAvailablePipelines: 'Loading pipelines',
-    createWorkManual: 'Creating work',
-    createWorkWithAI: 'Creating work with AI',
-    importWork: 'Importing work',
-    analyzeImportSource: 'Analyzing repository',
-    inspectAppSource: 'Checking repository',
-    updateWork: 'Updating work',
-    deleteWork: 'Deleting work',
-    addItem: 'Adding item',
-    removeItem: 'Removing item',
-    updateItem: 'Updating item',
-    generateItems: 'Starting generation',
-    checkItemHealth: 'Checking item health',
-    regenerateMarkdown: 'Regenerating markdown',
-    deployWork: 'Deploying',
-    checkDeploymentStatus: 'Checking deployment',
-    listDomains: 'Loading domains',
-    setSchedule: 'Updating schedule',
-    runScheduleNow: 'Running schedule',
-    cancelSchedule: 'Cancelling schedule',
-    webSearch: 'Searching the web',
-    getUserInfo: 'Loading user profile',
-    suggestWorks: 'Researching ideas for new works',
-    navigate: 'Navigating',
-    reloadPage: 'Refreshing',
-};
+/** Tools with a label of their own under `dashboard.aiChat.toolLabels`. */
+const LABELLED_TOOLS = [
+    'listWorks',
+    'getWorkDetails',
+    'getStats',
+    'getWorkItemsSummary',
+    'getWorkConfig',
+    'getGenerationHistory',
+    'getScheduleStatus',
+    'syncWork',
+    'checkGitConnection',
+    'checkDeployConnection',
+    'listGitProviders',
+    'listAvailablePipelines',
+    'createWorkManual',
+    'createWorkWithAI',
+    'importWork',
+    'analyzeImportSource',
+    'inspectAppSource',
+    'updateWork',
+    'deleteWork',
+    'addItem',
+    'removeItem',
+    'updateItem',
+    'generateItems',
+    'checkItemHealth',
+    'regenerateMarkdown',
+    'deployWork',
+    'checkDeploymentStatus',
+    'listDomains',
+    'setSchedule',
+    'runScheduleNow',
+    'cancelSchedule',
+    'webSearch',
+    'getUserInfo',
+    'suggestWorks',
+    'navigate',
+    'reloadPage',
+] as const;
+
+type LabelledTool = (typeof LABELLED_TOOLS)[number];
+
+const LABELLED_TOOL_NAMES: ReadonlySet<string> = new Set(LABELLED_TOOLS);
+
+function isLabelledTool(name: string): name is LabelledTool {
+    return LABELLED_TOOL_NAMES.has(name);
+}
 
 export function ChatToolResult({
     toolCallId,
@@ -218,8 +227,16 @@ export function ChatToolResult({
     input,
 }: ChatToolResultProps) {
     const t = useTranslations('dashboard.aiChat');
+    const tTools = useTranslations('dashboard.aiChat.toolLabels');
     const locale = useLocale();
     const router = useRouter();
+
+    const labelOf = (name: string): string | undefined => {
+        if (!isLabelledTool(name)) {
+            return undefined;
+        }
+        return tTools(name);
+    };
 
     const isRunning = state === 'input-streaming' || state === 'input-available';
     const isDone = state === 'output-available';
@@ -260,17 +277,21 @@ export function ChatToolResult({
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-text-muted dark:text-text-muted-dark">
                 <Loader2 className="w-2.5 h-2.5 animate-spin" />
-                {LABELS[toolName] ?? humanizeToolName(toolName)}
+                {labelOf(toolName) ?? humanizeToolName(toolName)}
             </span>
         );
     }
 
     if (isError) {
-        const label = LABELS[toolName] ?? toolName;
+        const label = labelOf(toolName) ?? toolName;
+        let failure = t('toolFailed', { label });
+        if (errorText) {
+            failure = t('toolFailedWithError', { label, error: errorText });
+        }
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-danger">
                 <AlertCircle className="w-2.5 h-2.5" />
-                {label} failed{errorText ? `: ${errorText}` : ''}
+                {failure}
             </span>
         );
     }
@@ -325,7 +346,7 @@ export function ChatToolResult({
     if (secretOnce) {
         return (
             <SecretOnceBox
-                label={LABELS[toolName] ?? humanizeToolName(toolName)}
+                label={labelOf(toolName) ?? humanizeToolName(toolName)}
                 entries={secretOnce}
             />
         );
@@ -365,7 +386,7 @@ export function ChatToolResult({
         default: {
             // Generic completed indicator. Known tools use their LABEL; generated
             // tools fall back to a humanized name so every call shows a result.
-            const label = LABELS[toolName] ?? humanizeToolName(toolName);
+            const label = labelOf(toolName) ?? humanizeToolName(toolName);
             const data = output as GenericToolOutput | null;
             if (data?.error) {
                 return (
