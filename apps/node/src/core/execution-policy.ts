@@ -93,6 +93,12 @@ export function executionPolicyChangeNotices(policy: NodeExecutionPolicy): strin
 
 /** How to change the policy, quoted in every refusal so the owner is never left guessing. */
 export const NODE_POLICY_COMMAND_HINT =
+	'The machine owner can allow it on this PC with `ever-works-node policy <flag> on` (then restart the node; for the ' +
+	'desktop app, run the command with EVER_WORKS_NODE_CONFIG set to the app’s node-config.json); the platform cannot ' +
+	'change this setting';
+
+/** The same, for the switches the desktop app's status window also offers. */
+export const NODE_POLICY_SWITCH_HINT =
 	'The machine owner can allow it on this PC with `ever-works-node policy <flag> on` (then restart the node; in the ' +
 	'desktop app, use Local execution policy in the status window, or run the command with EVER_WORKS_NODE_CONFIG set ' +
 	'to the app’s node-config.json); the platform cannot change this setting';
@@ -140,7 +146,7 @@ export function enforceAgentTaskExecutionPolicy(
 		throw new NodeExecutionPolicyError(
 			`Refused by this node's local execution policy: the job asks to run ${String(input.execution.provider)} ` +
 				'with its permission checks switched off (skip-permissions), which gives an untrusted prompt an ' +
-				`unrestricted shell as the machine owner. ${NODE_POLICY_COMMAND_HINT} (flag: --allow-skip-permissions).`
+				`unrestricted shell as the machine owner. ${NODE_POLICY_SWITCH_HINT} (flag: --allow-skip-permissions).`
 		);
 	}
 	if (policy.allowShellCommands) return;
@@ -154,7 +160,7 @@ export function enforceAgentTaskExecutionPolicy(
 		`Refused by this node's local execution policy: the job carries ${phases.join(', ')}. Those are shell ` +
 			'commands the node itself would run with the machine owner’s privileges, executing repository code' +
 			(input.execution ? ' — after the model step, code the model may have just written' : '') +
-			`. ${NODE_POLICY_COMMAND_HINT} (flag: --allow-shell-commands), or run this Work with checks off.`
+			`. ${NODE_POLICY_SWITCH_HINT} (flag: --allow-shell-commands), or run this Work with checks off.`
 	);
 }
 
@@ -167,6 +173,6 @@ export function enforceAcceptanceChecksExecutionPolicy(
 	throw new NodeExecutionPolicyError(
 		`Refused by this node's local execution policy: the job carries ${describePhase('acceptance check', checkCount)}, ` +
 			'shell commands the node would run with the machine owner’s privileges. ' +
-			`${NODE_POLICY_COMMAND_HINT} (flag: --allow-shell-commands).`
+			`${NODE_POLICY_SWITCH_HINT} (flag: --allow-shell-commands).`
 	);
 }
