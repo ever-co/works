@@ -66,7 +66,7 @@ This is the OAuth 2.0 device authorization grant, run against Ever ID with the C
 4. Exchanges the Ever ID access token for an Ever Works session at `POST <api>/api/auth/ever-id/session`.
 5. Saves the session in the same file, with the same shape and permissions, as the browser flow, and prints `Signed in as <email>.`
 
-The terminal shows only the verification address and the code: the device code, the Ever ID access token and the session are never printed. Every failure prints one line and exits with code `1`, for example `The code expired. Run the command again.`, `Sign-in was declined at Ever ID. Run the command again to retry.`, or `Connect Ever ID to your Ever Works account in Settings → Security first.` An `--api-url` that uses `http:` for a host that is not local is refused. See [Ever ID](../features/ever-id.md).
+The terminal shows only the verification address and the code: the device code, the Ever ID access token and the session are never printed. Every failure prints one line and exits with code `1`, for example `The code expired. Run the command again.`, `Sign-in was declined at Ever ID. Run the command again to retry.`, or `Connect Ever ID to your Ever Works account in Settings → Security first.` An `--api-url` that uses `http:` is refused unless its host is `localhost`, `127.x.x.x` or `[::1]`, and the same rule applies to the Ever ID addresses the API returns (issuer, device and token endpoints, verification page). See [Ever ID](../features/ever-id.md).
 
 ### `ever-works auth logout`
 
