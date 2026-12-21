@@ -120,13 +120,13 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
             ) : (
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm">
-                        <thead className="border-b text-start text-muted-foreground">
+                        <thead className="border-b text-muted-foreground">
                             <tr>
-                                <th className="py-2 pr-4">{t('columns.address')}</th>
-                                <th className="py-2 pr-4">{t('columns.direction')}</th>
-                                <th className="py-2 pr-4">{t('columns.provider')}</th>
-                                <th className="py-2 pr-4">{t('columns.verified')}</th>
-                                <th className="py-2"></th>
+                                <th className="py-2 pe-4 text-start">{t('columns.address')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.direction')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.provider')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.verified')}</th>
+                                <th className="py-2 text-start"></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -135,19 +135,19 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
                                 const sends = a.direction !== 'inbound';
                                 return (
                                     <tr key={a.id} className="border-b">
-                                        <td className="py-2 pr-4 font-medium">
+                                        <td className="py-2 pe-4 font-medium">
                                             {a.address}
                                             {a.disabledAt && (
-                                                <span className="ml-2 text-xs text-muted-foreground">
+                                                <span className="ms-2 text-xs text-muted-foreground">
                                                     {t('disabledMarker')}
                                                 </span>
                                             )}
                                         </td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">
                                             {t(`directions.${a.direction}`)}
                                         </td>
-                                        <td className="py-2 pr-4">{a.pluginId}</td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">{a.pluginId}</td>
+                                        <td className="py-2 pe-4">
                                             {a.verified ? (
                                                 '✓'
                                             ) : sends ? (

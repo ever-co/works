@@ -119,16 +119,19 @@ describe('EmailAddressesSettings', () => {
             ...screen.getAllByRole('cell').slice(0, 4),
         ];
         for (const column of textColumns) {
-            expect(column).toHaveClass('pr-4');
+            expect(column).toHaveClass('pe-4');
         }
     });
 
     it('lines headers and actions up with the reading direction', () => {
-        renderPage('ar', [address()]);
+        renderPage('ar', [address({ disabledAt: '2026-12-20T10:00:00.000Z' })]);
 
-        const headerRow = screen.getAllByRole('columnheader')[0].closest('thead');
-        expect(headerRow).toHaveClass('text-start');
-        expect(headerRow).not.toHaveClass('text-left');
+        // A header cell centers itself unless its own alignment is set: `start` inherited
+        // from the row counts as unset.
+        for (const header of screen.getAllByRole('columnheader')) {
+            expect(header).toHaveClass('text-start');
+        }
+        expect(screen.getByText('(معطّل)')).toHaveClass('ms-2');
         const actions = screen.getAllByRole('cell').at(-1);
         expect(actions).toHaveClass('text-end');
         expect(actions).not.toHaveClass('text-right');
