@@ -21,6 +21,9 @@
     --color-surface-hover: var(--color-surface-secondary);
 
     --color-card: #ffffff;
+    /* Light halves of card-primary-dark and card-secondary-dark, as most components pair them. */
+    --color-card-primary: var(--color-card);
+    --color-card-secondary: var(--color-surface-secondary);
     --color-card-hover: #f8fafc;
     --color-card-border: #e2e8f0;
 
