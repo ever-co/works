@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Hộp thư đến",
+            "subtitle": "Câu hỏi, yêu cầu phê duyệt và thông báo mà các agent và Work gửi cho bạn.",
+            "unreadCount": "{count} chưa đọc",
             "unreadDot": "Chưa đọc",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Hiện hành",
+                "archived": "Đã lưu trữ",
+                "decisions": "Quyết định của tôi"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Hiển thị",
+                "all": "Tất cả tin nhắn",
+                "fleet": "Từ Fleet của bạn",
+                "empty": "Không có tin nhắn nào từ Fleet của bạn ở đây."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Câu hỏi",
+                "approval": "Phê duyệt",
+                "escalation": "Chuyển cấp",
+                "notice": "Thông báo",
+                "mention": "Nhắc đến",
+                "assignment": "Phân công",
+                "email": "Email",
+                "other": "Tin nhắn"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Không có gì đang chờ bạn.",
+                "archived": "Không có tin nhắn đã lưu trữ."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Tích hợp",
+                "open": "Mở trong {source}",
+                "occurredAt": "Thời điểm xảy ra",
+                "email": {
+                    "from": "Từ",
+                    "to": "Đến",
+                    "subject": "Tiêu đề",
+                    "received": "Thời điểm nhận"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Thao tác với tin nhắn",
+                "markRead": "Đánh dấu đã đọc",
+                "markUnread": "Đánh dấu chưa đọc",
+                "archive": "Lưu trữ",
+                "unarchive": "Chuyển về Hiện hành",
+                "delete": "Xóa"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
+                "badge": "Từ Fleet của bạn",
+                "node": "Nút",
                 "task": "Task",
-                "branch": "Branch",
+                "branch": "Nhánh",
                 "pullRequest": "Pull request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Chọn một tin nhắn để đọc.",
+                "waitingBanner": "Agent đang chờ bạn trả lời. Lượt chạy của nó tạm dừng cho đến khi bạn trả lời.",
+                "yourReply": "Câu trả lời của bạn",
+                "noReplyText": "Không có nội dung trả lời nào được ghi lại.",
+                "openInDecisions": "Mở trong Quyết định của tôi"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Chọn một câu trả lời",
+                "other": "Khác (tự viết)",
+                "recommended": "Được khuyến nghị",
+                "placeholder": "Viết câu trả lời của bạn…",
+                "send": "Gửi trả lời",
+                "hint": "Câu trả lời của bạn được gửi thẳng về agent.",
+                "hintIntegration": "Câu trả lời của bạn được gửi lại cho {source}.",
+                "needsAnswer": "Hãy chọn một phương án hoặc viết câu trả lời trước.",
+                "reasonRequired": "Vì sao? (bắt buộc)",
+                "reasonOptional": "Vì sao? (không bắt buộc)",
+                "reasonHelper": "Một câu là đủ. Agent sẽ học từ điều này.",
+                "reasonMissing": "Thêm một câu giải thích lý do."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Đã gửi câu trả lời: agent đang chạy đã nhận được.",
+                "resumed": "Đã gửi câu trả lời: một lượt chạy mới đang xử lý nó.",
+                "approved": "Đã phê duyệt.",
+                "rejected": "Đã từ chối.",
+                "escalationResolved": "Đã giải quyết yêu cầu chuyển cấp.",
+                "alreadyDecided": "Việc này đã được quyết định ở nơi khác.",
+                "recorded": "Đã ghi lại câu trả lời.",
+                "sessionAnswered": "Đã gửi câu trả lời đến phiên."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Đã lưu trữ tin nhắn.",
+                "unarchived": "Đã chuyển tin nhắn về Hiện hành.",
+                "deleted": "Đã xóa tin nhắn.",
+                "error": "Đã xảy ra lỗi. Vui lòng thử lại."
+            },
+            "decisions": {
+                "title": "Quyết định của tôi",
+                "subtitle": "Mọi thứ đang chờ bạn, và không gì khác.",
+                "counts": {
+                    "open": "{count} đang mở",
+                    "blocking": "{count} đang chặn"
+                },
+                "tabs": {
+                    "open": "Đang mở",
+                    "answered": "Đã trả lời",
+                    "archived": "Đã lưu trữ"
+                },
+                "filters": {
+                    "label": "Lọc quyết định",
+                    "kind": "Loại",
+                    "allKinds": "Tất cả loại",
+                    "search": "Tìm quyết định",
+                    "clear": "Xóa bộ lọc",
+                    "remove": "gỡ bộ lọc",
+                    "agentId": "Agent",
+                    "taskId": "Task",
+                    "missionId": "Sứ mệnh"
+                },
+                "card": {
+                    "blocking": "Đang chặn",
+                    "blockingRunParked": "Lượt chạy đã tạm dừng",
+                    "blockingTaskBlocked": "Task bị chặn",
+                    "dormant": "Mở hơn 30 ngày",
+                    "confidence": "Chắc chắn {percent}%",
+                    "notScored": "chưa chấm điểm"
+                },
+                "detail": {
+                    "none": "Chọn một quyết định để trả lời.",
+                    "whatHappened": "Điều gì đã xảy ra",
+                    "whatItTried": "Những gì nó đã thử",
+                    "risks": "Rủi ro",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Quyết định tiếp theo",
+                    "previousDecision": "Quyết định trước",
+                    "openTask": "Mở Task",
+                    "openMission": "Mở Sứ mệnh",
+                    "openAgent": "Mở Agent",
+                    "pendingOne": "Trả lời câu này và {agent} sẽ tiếp tục từ chỗ đã dừng.",
+                    "pendingOneUnnamed": "Trả lời câu này và agent sẽ tiếp tục từ chỗ đã dừng.",
+                    "archivedNote": "Quyết định này đã được lưu trữ. Chuyển nó về Hiện hành từ tab Đã lưu trữ để trả lời.",
+                    "keyboardHint": "Nhấn j hoặc k để di chuyển giữa các quyết định."
+                },
+                "resolution": {
+                    "resumed": "{agent} đang tiếp tục công việc.",
+                    "resumedUnnamed": "Agent đang tiếp tục công việc.",
+                    "injected": "Đã gửi đến lượt chạy đang diễn ra.",
+                    "none": "Đã trả lời. Không còn công việc tạm dừng nào để khởi động lại.",
+                    "queued": "Đã xếp hàng: đang chờ một vị trí trống.",
+                    "failed": "Đã trả lời, nhưng không thể tự động khởi động lại agent.",
+                    "alreadyDecided": "Việc này đã được quyết định ở nơi khác.",
+                    "runNow": "Mở Task để chạy ngay"
+                },
+                "empty": {
+                    "quietTitle": "Hiện không có gì cần bạn.",
+                    "quietBody": "Đó hoặc là tin rất tốt, hoặc các agent của bạn đang tự quyết định những việc lẽ ra phải hỏi bạn.",
+                    "quietFootnote": "Đã {days} ngày không có gì cần bạn.",
+                    "firstRunTitle": "Chưa có quyết định nào.",
+                    "firstRunBody": "Khi agent gặp việc không nên tự quyết định một mình, như tiêu tiền, liên hệ khách hàng hay chọn giữa hai hướng đi thực sự khác nhau, nó sẽ dừng lại và hỏi bạn tại đây.",
+                    "firstRunHint": "Hãy cho agent biết khi nào cần hỏi bằng cách viết điều đó vào hướng dẫn của nó.",
+                    "openAgents": "Mở danh sách Agent",
+                    "reviewActivity": "Xem hoạt động gần đây",
+                    "filteredTitle": "Không có quyết định nào khớp với các bộ lọc này.",
+                    "answeredTitle": "Chưa trả lời gì.",
+                    "archivedTitle": "Chưa lưu trữ gì."
+                },
+                "error": {
+                    "title": "Không thể tải các quyết định của bạn.",
+                    "body": "Chúng tôi không hiển thị hàng đợi trống, vì không thể biết nó có thực sự trống hay không.",
+                    "retry": "Thử lại",
+                    "lastKnown": "Lần gần nhất: {count} đang mở."
+                },
+                "loadMore": "Tải thêm {count}",
+                "loadMoreError": "Không thể tải thêm quyết định."
+            },
+            "sessionSource": {
+                "badge": "Từ một phiên",
+                "open": "Mở phiên"
             }
         },
         "title": "Bảng điều khiển",

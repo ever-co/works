@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "받은편지함",
+            "subtitle": "에이전트와 Work가 보낸 질문, 승인 요청, 알림입니다.",
+            "unreadCount": "읽지 않음 {count}개",
             "unreadDot": "읽지 않음",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "활성",
+                "archived": "보관됨",
+                "decisions": "내 결정"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "표시",
+                "all": "모든 메시지",
+                "fleet": "내 Fleet에서",
+                "empty": "이곳에는 Fleet에서 온 메시지가 없습니다."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "질문",
+                "approval": "승인",
+                "escalation": "에스컬레이션",
+                "notice": "알림",
+                "mention": "멘션",
+                "assignment": "할당",
+                "email": "이메일",
+                "other": "메시지"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "기다리고 있는 항목이 없습니다.",
+                "archived": "보관된 메시지가 없습니다."
+            },
+            "integrationSource": {
+                "fallbackLabel": "연동",
+                "open": "{source}에서 열기",
+                "occurredAt": "발생 시각",
+                "email": {
+                    "from": "보낸 사람",
+                    "to": "받는 사람",
+                    "subject": "제목",
+                    "received": "받은 시각"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "메시지 옵션",
+                "markRead": "읽음으로 표시",
+                "markUnread": "읽지 않음으로 표시",
+                "archive": "보관",
+                "unarchive": "활성으로 이동",
+                "delete": "삭제"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "내 Fleet에서",
+                "node": "노드",
+                "task": "작업",
+                "branch": "브랜치",
+                "pullRequest": "풀 리퀘스트"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "읽을 메시지를 선택하세요.",
+                "waitingBanner": "에이전트가 회신을 기다리고 있습니다. 답할 때까지 실행이 일시 중지됩니다.",
+                "yourReply": "내 회신",
+                "noReplyText": "기록된 회신 내용이 없습니다.",
+                "openInDecisions": "내 결정에서 열기"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "답변 선택",
+                "other": "기타(직접 입력)",
+                "recommended": "권장",
+                "placeholder": "회신을 입력하세요…",
+                "send": "회신 보내기",
+                "hint": "회신은 에이전트에게 바로 전달됩니다.",
+                "hintIntegration": "회신은 {source}(으)로 다시 전송됩니다.",
+                "needsAnswer": "먼저 옵션을 선택하거나 회신을 입력하세요.",
+                "reasonRequired": "이유(필수)",
+                "reasonOptional": "이유(선택)",
+                "reasonHelper": "한 문장이면 충분합니다. 에이전트는 이것으로 학습합니다.",
+                "reasonMissing": "이유를 한 문장으로 추가하세요."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "회신이 전달되었습니다. 실행 중인 에이전트가 받았습니다.",
+                "resumed": "회신이 전달되었습니다. 새 실행이 이에 답하고 있습니다.",
+                "approved": "승인되었습니다.",
+                "rejected": "거부되었습니다.",
+                "escalationResolved": "에스컬레이션이 해결되었습니다.",
+                "alreadyDecided": "이미 다른 곳에서 결정되었습니다.",
+                "recorded": "회신이 기록되었습니다.",
+                "sessionAnswered": "세션에 답변을 보냈습니다."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "메시지를 보관했습니다.",
+                "unarchived": "메시지를 활성으로 다시 옮겼습니다.",
+                "deleted": "메시지를 삭제했습니다.",
+                "error": "문제가 발생했습니다. 다시 시도하세요."
+            },
+            "decisions": {
+                "title": "내 결정",
+                "subtitle": "나를 기다리는 모든 것, 그리고 그것만 표시합니다.",
+                "counts": {
+                    "open": "미해결 {count}건",
+                    "blocking": "차단 중 {count}건"
+                },
+                "tabs": {
+                    "open": "미해결",
+                    "answered": "답변함",
+                    "archived": "보관됨"
+                },
+                "filters": {
+                    "label": "결정 필터",
+                    "kind": "종류",
+                    "allKinds": "모든 종류",
+                    "search": "결정 검색",
+                    "clear": "필터 지우기",
+                    "remove": "필터 제거",
+                    "agentId": "에이전트",
+                    "taskId": "작업",
+                    "missionId": "미션"
+                },
+                "card": {
+                    "blocking": "차단 중",
+                    "blockingRunParked": "실행 일시 중지됨",
+                    "blockingTaskBlocked": "작업 차단됨",
+                    "dormant": "30일 이상 미해결",
+                    "confidence": "확신도 {percent}%",
+                    "notScored": "점수 없음"
+                },
+                "detail": {
+                    "none": "답할 결정을 선택하세요.",
+                    "whatHappened": "무슨 일이 있었나요",
+                    "whatItTried": "시도한 내용",
+                    "risks": "위험 요소",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "다음 결정",
+                    "previousDecision": "이전 결정",
+                    "openTask": "작업 열기",
+                    "openMission": "미션 열기",
+                    "openAgent": "에이전트 열기",
+                    "pendingOne": "답하면 {agent}이(가) 멈춘 곳에서 이어서 진행합니다.",
+                    "pendingOneUnnamed": "답하면 에이전트가 멈춘 곳에서 이어서 진행합니다.",
+                    "archivedNote": "이 결정은 보관되었습니다. 답하려면 보관됨 탭에서 활성으로 다시 옮기세요.",
+                    "keyboardHint": "j 또는 k를 눌러 결정 사이를 이동하세요."
+                },
+                "resolution": {
+                    "resumed": "{agent}이(가) 다시 일을 이어 가고 있습니다.",
+                    "resumedUnnamed": "에이전트가 다시 일을 이어 가고 있습니다.",
+                    "injected": "이미 진행 중인 실행으로 보냈습니다.",
+                    "none": "답변했습니다. 다시 시작할 일시 중지된 일이 없었습니다.",
+                    "queued": "대기열에 추가됨: 빈 슬롯을 기다리는 중입니다.",
+                    "failed": "답변했지만 에이전트를 자동으로 다시 시작하지 못했습니다.",
+                    "alreadyDecided": "이미 다른 곳에서 결정되었습니다.",
+                    "runNow": "작업을 열어 지금 실행"
+                },
+                "empty": {
+                    "quietTitle": "지금은 처리할 것이 없습니다.",
+                    "quietBody": "아주 좋은 소식이거나, 에이전트가 물어봐야 할 일을 스스로 결정하고 있는 것입니다.",
+                    "quietFootnote": "{days}일 동안 처리할 일이 없었습니다.",
+                    "firstRunTitle": "아직 결정이 없습니다.",
+                    "firstRunBody": "에이전트는 돈을 쓰거나, 고객에게 연락하거나, 실제로 다른 두 방향 중 하나를 고르는 것처럼 혼자 결정하면 안 되는 일을 만나면 멈추고 여기에서 물어봅니다.",
+                    "firstRunHint": "언제 물어봐야 하는지 에이전트의 지침에 적어 알려 주세요.",
+                    "openAgents": "에이전트 목록 열기",
+                    "reviewActivity": "최근 활동 검토",
+                    "filteredTitle": "이 필터와 일치하는 결정이 없습니다.",
+                    "answeredTitle": "아직 답변한 것이 없습니다.",
+                    "archivedTitle": "보관된 것이 없습니다."
+                },
+                "error": {
+                    "title": "결정을 불러오지 못했습니다.",
+                    "body": "대기열이 비어 있는지 알 수 없어서 빈 대기열을 표시하지 않았습니다.",
+                    "retry": "다시 시도",
+                    "lastKnown": "마지막으로 확인한 미해결 항목: {count}건."
+                },
+                "loadMore": "{count}개 더 불러오기",
+                "loadMoreError": "결정을 더 불러오지 못했습니다."
+            },
+            "sessionSource": {
+                "badge": "세션에서",
+                "open": "세션 열기"
             }
         },
         "title": "대시보드",

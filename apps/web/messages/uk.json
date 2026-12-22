@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Вхідні",
+            "subtitle": "Питання, запити на схвалення та сповіщення, які надіслали вам ваші агенти та Works.",
+            "unreadCount": "Непрочитані: {count}",
             "unreadDot": "Не прочитано",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Активні",
+                "archived": "Архівовані",
+                "decisions": "Мої рішення"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Показати",
+                "all": "Усі повідомлення",
+                "fleet": "З вашого Fleet",
+                "empty": "Тут немає повідомлень з вашого Fleet."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Питання",
+                "approval": "Схвалення",
+                "escalation": "Ескалація",
+                "notice": "Сповіщення",
+                "mention": "Згадка",
+                "assignment": "Призначення",
+                "email": "Електронний лист",
+                "other": "Повідомлення"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Ніщо не чекає на вас.",
+                "archived": "Немає архівованих повідомлень."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Інтеграція",
+                "open": "Відкрити в {source}",
+                "occurredAt": "Сталося",
+                "email": {
+                    "from": "Від",
+                    "to": "Кому",
+                    "subject": "Тема",
+                    "received": "Отримано"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Дії з повідомленням",
+                "markRead": "Позначити як прочитане",
+                "markUnread": "Позначити як непрочитане",
+                "archive": "Архівувати",
+                "unarchive": "Перемістити до активних",
+                "delete": "Видалити"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "З вашого Fleet",
+                "node": "Вузол",
+                "task": "Завдання",
+                "branch": "Гілка",
+                "pullRequest": "Пул-реквест"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Виберіть повідомлення, щоб прочитати його.",
+                "waitingBanner": "Агент чекає на вашу відповідь. Його запуск призупинено, доки ви не відповісте.",
+                "yourReply": "Ваша відповідь",
+                "noReplyText": "Текст відповіді не збережено.",
+                "openInDecisions": "Відкрити в розділі «Мої рішення»"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Виберіть відповідь",
+                "other": "Інше (напишіть свою відповідь)",
+                "recommended": "Рекомендовано",
+                "placeholder": "Напишіть відповідь…",
+                "send": "Надіслати відповідь",
+                "hint": "Ваша відповідь надходить безпосередньо агенту.",
+                "hintIntegration": "Вашу відповідь буде надіслано назад до {source}.",
+                "needsAnswer": "Спершу виберіть варіант або напишіть відповідь.",
+                "reasonRequired": "Чому? (обов'язково)",
+                "reasonOptional": "Чому? (необов'язково)",
+                "reasonHelper": "Достатньо одного речення. Саме з цього агент навчається.",
+                "reasonMissing": "Додайте одне речення з поясненням чому."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Відповідь доставлено: агент, що працює, її отримав.",
+                "resumed": "Відповідь доставлено: новий запуск її опрацьовує.",
+                "approved": "Схвалено.",
+                "rejected": "Відхилено.",
+                "escalationResolved": "Ескалацію вирішено.",
+                "alreadyDecided": "Це вже вирішено в іншому місці.",
+                "recorded": "Відповідь збережено.",
+                "sessionAnswered": "Відповідь надіслано в сесію."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Повідомлення архівовано.",
+                "unarchived": "Повідомлення повернуто до активних.",
+                "deleted": "Повідомлення видалено.",
+                "error": "Щось пішло не так. Спробуйте ще раз."
+            },
+            "decisions": {
+                "title": "Мої рішення",
+                "subtitle": "Усе, що чекає на вас, і нічого зайвого.",
+                "counts": {
+                    "open": "Відкриті: {count}",
+                    "blocking": "Блокують: {count}"
+                },
+                "tabs": {
+                    "open": "Відкриті",
+                    "answered": "З відповіддю",
+                    "archived": "Архівовані"
+                },
+                "filters": {
+                    "label": "Фільтр рішень",
+                    "kind": "Тип",
+                    "allKinds": "Усі типи",
+                    "search": "Пошук рішень",
+                    "clear": "Очистити фільтри",
+                    "remove": "прибрати фільтр",
+                    "agentId": "Агент",
+                    "taskId": "Завдання",
+                    "missionId": "Місія"
+                },
+                "card": {
+                    "blocking": "Блокує",
+                    "blockingRunParked": "Запуск призупинено",
+                    "blockingTaskBlocked": "Завдання заблоковано",
+                    "dormant": "Відкрите 30+ днів",
+                    "confidence": "Упевненість {percent}%",
+                    "notScored": "без оцінки"
+                },
+                "detail": {
+                    "none": "Виберіть рішення, щоб відповісти на нього.",
+                    "whatHappened": "Що сталося",
+                    "whatItTried": "Що вже спробувано",
+                    "risks": "Ризики",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Наступне рішення",
+                    "previousDecision": "Попереднє рішення",
+                    "openTask": "Відкрити Завдання",
+                    "openMission": "Відкрити місію",
+                    "openAgent": "Відкрити агента",
+                    "pendingOne": "Дайте відповідь, і {agent} продовжить з того місця, де зупинився.",
+                    "pendingOneUnnamed": "Дайте відповідь, і агент продовжить з того місця, де зупинився.",
+                    "archivedNote": "Це рішення архівовано. Щоб відповісти на нього, поверніть його до активних на вкладці «Архівовані».",
+                    "keyboardHint": "Натискайте j або k, щоб переходити між рішеннями."
+                },
+                "resolution": {
+                    "resumed": "{agent} відновлює роботу.",
+                    "resumedUnnamed": "Агент відновлює роботу.",
+                    "injected": "Надіслано в запуск, що вже триває.",
+                    "none": "Відповідь надано. Не залишилося призупиненої роботи, яку треба перезапустити.",
+                    "queued": "У черзі: очікує вільного місця.",
+                    "failed": "Відповідь надано, але агента не вдалося перезапустити автоматично.",
+                    "alreadyDecided": "Це вже вирішено в іншому місці.",
+                    "runNow": "Відкрийте Завдання, щоб запустити його зараз"
+                },
+                "empty": {
+                    "quietTitle": "Зараз ніщо не потребує вашої участі.",
+                    "quietBody": "Це або дуже добра новина, або ваші агенти ухвалюють рішення, про які мали б питати вас.",
+                    "quietFootnote": "Уже {days} дн. ніщо не потребувало вашої участі.",
+                    "firstRunTitle": "Рішень поки немає.",
+                    "firstRunBody": "Коли агент натрапляє на те, що не повинен вирішувати сам, як-от витрата грошей, звернення до клієнта чи вибір між двома реальними напрямами, він зупиняється й питає вас тут.",
+                    "firstRunHint": "Укажіть агенту, коли питати, записавши це в його інструкції.",
+                    "openAgents": "Відкрити агентів",
+                    "reviewActivity": "Переглянути останню активність",
+                    "filteredTitle": "Жодне рішення не відповідає цим фільтрам.",
+                    "answeredTitle": "Поки що немає відповідей.",
+                    "archivedTitle": "Нічого не архівовано."
+                },
+                "error": {
+                    "title": "Не вдалося завантажити ваші рішення.",
+                    "body": "Ми не показали порожню чергу, бо не можемо визначити, чи вона справді порожня.",
+                    "retry": "Спробувати ще раз",
+                    "lastKnown": "Остання відома кількість відкритих: {count}."
+                },
+                "loadMore": "Завантажити ще {count}",
+                "loadMoreError": "Не вдалося завантажити більше рішень."
+            },
+            "sessionSource": {
+                "badge": "Із сесії",
+                "open": "Відкрити сесію"
             }
         },
         "title": "Панель керування",

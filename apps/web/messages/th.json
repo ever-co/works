@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "กล่องจดหมายเข้า",
+            "subtitle": "คำถาม การอนุมัติ และการแจ้งเตือนที่เอเจนต์และ Work ของคุณส่งถึงคุณ",
+            "unreadCount": "ยังไม่ได้อ่าน {count}",
             "unreadDot": "ยังไม่ได้อ่าน",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "ใช้งานอยู่",
+                "archived": "เก็บถาวรแล้ว",
+                "decisions": "การตัดสินใจของฉัน"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "แสดง",
+                "all": "ข้อความทั้งหมด",
+                "fleet": "จาก Fleet ของคุณ",
+                "empty": "ไม่มีข้อความจาก Fleet ของคุณที่นี่"
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "คำถาม",
+                "approval": "การอนุมัติ",
+                "escalation": "การยกระดับ",
+                "notice": "ประกาศ",
+                "mention": "การกล่าวถึง",
+                "assignment": "การมอบหมาย",
+                "email": "อีเมล",
+                "other": "ข้อความ"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "ไม่มีอะไรรอคุณอยู่",
+                "archived": "ไม่มีข้อความที่เก็บถาวร"
+            },
+            "integrationSource": {
+                "fallbackLabel": "การเชื่อมต่อ",
+                "open": "เปิดใน {source}",
+                "occurredAt": "เกิดขึ้นเมื่อ",
+                "email": {
+                    "from": "จาก",
+                    "to": "ถึง",
+                    "subject": "หัวเรื่อง",
+                    "received": "ได้รับเมื่อ"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "การดำเนินการกับข้อความ",
+                "markRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+                "markUnread": "ทำเครื่องหมายว่ายังไม่ได้อ่าน",
+                "archive": "เก็บถาวร",
+                "unarchive": "ย้ายไปที่ใช้งานอยู่",
+                "delete": "ลบ"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "จาก Fleet ของคุณ",
+                "node": "โหนด",
+                "task": "งาน",
+                "branch": "แบรนช์",
+                "pullRequest": "พูลรีเควสต์"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "เลือกข้อความเพื่ออ่าน",
+                "waitingBanner": "เอเจนต์กำลังรอคำตอบจากคุณ การรันของเอเจนต์จะหยุดชั่วคราวจนกว่าคุณจะตอบ",
+                "yourReply": "คำตอบของคุณ",
+                "noReplyText": "ไม่มีการบันทึกข้อความตอบกลับ",
+                "openInDecisions": "เปิดในการตัดสินใจของฉัน"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "เลือกคำตอบ",
+                "other": "อื่นๆ (เขียนเอง)",
+                "recommended": "แนะนำ",
+                "placeholder": "เขียนคำตอบของคุณ…",
+                "send": "ส่งคำตอบ",
+                "hint": "คำตอบของคุณจะส่งกลับไปยังเอเจนต์โดยตรง",
+                "hintIntegration": "คำตอบของคุณจะถูกส่งกลับไปยัง {source}",
+                "needsAnswer": "เลือกตัวเลือกหรือเขียนคำตอบก่อน",
+                "reasonRequired": "เพราะอะไร (จำเป็น)",
+                "reasonOptional": "เพราะอะไร (ไม่บังคับ)",
+                "reasonHelper": "หนึ่งประโยคก็พอ เอเจนต์จะเรียนรู้จากสิ่งนี้",
+                "reasonMissing": "เพิ่มหนึ่งประโยคเพื่ออธิบายเหตุผล"
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "ส่งคำตอบแล้ว: เอเจนต์ที่กำลังรันอยู่รับไปแล้ว",
+                "resumed": "ส่งคำตอบแล้ว: การรันใหม่กำลังดำเนินการตามคำตอบนี้",
+                "approved": "อนุมัติแล้ว",
+                "rejected": "ปฏิเสธแล้ว",
+                "escalationResolved": "จัดการการยกระดับแล้ว",
+                "alreadyDecided": "มีการตัดสินใจเรื่องนี้ที่อื่นไปแล้ว",
+                "recorded": "บันทึกคำตอบแล้ว",
+                "sessionAnswered": "ส่งคำตอบไปยังเซสชันแล้ว"
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "เก็บข้อความถาวรแล้ว",
+                "unarchived": "ย้ายข้อความกลับไปที่ใช้งานอยู่แล้ว",
+                "deleted": "ลบข้อความแล้ว",
+                "error": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+            },
+            "decisions": {
+                "title": "การตัดสินใจของฉัน",
+                "subtitle": "ทุกอย่างที่รอคุณอยู่ และไม่มีอะไรอื่น",
+                "counts": {
+                    "open": "เปิดอยู่ {count}",
+                    "blocking": "กำลังบล็อก {count}"
+                },
+                "tabs": {
+                    "open": "เปิดอยู่",
+                    "answered": "ตอบแล้ว",
+                    "archived": "เก็บถาวรแล้ว"
+                },
+                "filters": {
+                    "label": "กรองการตัดสินใจ",
+                    "kind": "ประเภท",
+                    "allKinds": "ทุกประเภท",
+                    "search": "ค้นหาการตัดสินใจ",
+                    "clear": "ล้างตัวกรอง",
+                    "remove": "นำตัวกรองออก",
+                    "agentId": "เอเจนต์",
+                    "taskId": "งาน",
+                    "missionId": "ภารกิจ"
+                },
+                "card": {
+                    "blocking": "กำลังบล็อก",
+                    "blockingRunParked": "การรันหยุดชั่วคราว",
+                    "blockingTaskBlocked": "งานถูกบล็อก",
+                    "dormant": "เปิดอยู่ 30+ วัน",
+                    "confidence": "มั่นใจ {percent}%",
+                    "notScored": "ไม่ได้ให้คะแนน"
+                },
+                "detail": {
+                    "none": "เลือกการตัดสินใจเพื่อตอบ",
+                    "whatHappened": "เกิดอะไรขึ้น",
+                    "whatItTried": "สิ่งที่ลองแล้ว",
+                    "risks": "ความเสี่ยง",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "การตัดสินใจถัดไป",
+                    "previousDecision": "การตัดสินใจก่อนหน้า",
+                    "openTask": "เปิดงาน",
+                    "openMission": "เปิดภารกิจ",
+                    "openAgent": "เปิดเอเจนต์",
+                    "pendingOne": "ตอบเรื่องนี้แล้ว {agent} จะทำต่อจากจุดที่หยุดไว้",
+                    "pendingOneUnnamed": "ตอบเรื่องนี้แล้วเอเจนต์จะทำต่อจากจุดที่หยุดไว้",
+                    "archivedNote": "การตัดสินใจนี้ถูกเก็บถาวรแล้ว หากต้องการตอบ ให้ย้ายกลับไปที่ใช้งานอยู่จากแท็บเก็บถาวรแล้ว",
+                    "keyboardHint": "กด j หรือ k เพื่อเลื่อนระหว่างการตัดสินใจ"
+                },
+                "resolution": {
+                    "resumed": "{agent} กำลังกลับมาทำงานต่อ",
+                    "resumedUnnamed": "เอเจนต์กำลังกลับมาทำงานต่อ",
+                    "injected": "ส่งไปยังการรันที่กำลังดำเนินอยู่แล้ว",
+                    "none": "ตอบแล้ว ไม่มีการทำงานที่หยุดชั่วคราวเหลือให้เริ่มใหม่",
+                    "queued": "อยู่ในคิว: รอช่องที่ว่าง",
+                    "failed": "ตอบแล้ว แต่ไม่สามารถเริ่มเอเจนต์ใหม่โดยอัตโนมัติได้",
+                    "alreadyDecided": "มีการตัดสินใจเรื่องนี้ที่อื่นไปแล้ว",
+                    "runNow": "เปิดงานเพื่อรันทันที"
+                },
+                "empty": {
+                    "quietTitle": "ตอนนี้ไม่มีอะไรต้องให้คุณจัดการ",
+                    "quietBody": "นี่อาจเป็นข่าวดีมาก หรือเอเจนต์ของคุณกำลังตัดสินใจเรื่องที่ควรถามคุณก่อน",
+                    "quietFootnote": "ไม่มีอะไรต้องให้คุณจัดการมา {days} วันแล้ว",
+                    "firstRunTitle": "ยังไม่มีการตัดสินใจ",
+                    "firstRunBody": "เมื่อเอเจนต์เจอเรื่องที่ไม่ควรตัดสินใจเองตามลำพัง (การใช้เงิน การติดต่อลูกค้า การเลือกระหว่างสองแนวทางที่ต่างกันจริง) เอเจนต์จะหยุดและถามคุณที่นี่",
+                    "firstRunHint": "บอกเอเจนต์ว่าควรถามเมื่อใดโดยเขียนไว้ในคำแนะนำของเอเจนต์",
+                    "openAgents": "เปิดเอเจนต์",
+                    "reviewActivity": "ตรวจสอบกิจกรรมล่าสุด",
+                    "filteredTitle": "ไม่มีการตัดสินใจที่ตรงกับตัวกรองเหล่านี้",
+                    "answeredTitle": "ยังไม่มีรายการที่ตอบแล้ว",
+                    "archivedTitle": "ไม่มีรายการที่เก็บถาวร"
+                },
+                "error": {
+                    "title": "ไม่สามารถโหลดการตัดสินใจของคุณได้",
+                    "body": "เราไม่ได้แสดงคิวว่าง เพราะเราไม่สามารถบอกได้ว่าคิวว่างจริงหรือไม่",
+                    "retry": "ลองอีกครั้ง",
+                    "lastKnown": "ข้อมูลล่าสุด: เปิดอยู่ {count}"
+                },
+                "loadMore": "โหลดเพิ่มอีก {count}",
+                "loadMoreError": "ไม่สามารถโหลดการตัดสินใจเพิ่มเติมได้"
+            },
+            "sessionSource": {
+                "badge": "จากเซสชัน",
+                "open": "เปิดเซสชัน"
             }
         },
         "title": "แดชบอร์ด",

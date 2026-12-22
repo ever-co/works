@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "इनबॉक्स",
+            "subtitle": "आपके एजेंटों और Works द्वारा आपको भेजे गए प्रश्न, स्वीकृतियाँ और सूचनाएँ।",
+            "unreadCount": "{count} अपठित",
             "unreadDot": "अपठित",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "सक्रिय",
+                "archived": "संग्रहीत",
+                "decisions": "मेरे निर्णय"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "दिखाएँ",
+                "all": "सभी संदेश",
+                "fleet": "आपके Fleet से",
+                "empty": "यहाँ आपके Fleet से कोई संदेश नहीं है।"
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "प्रश्न",
+                "approval": "स्वीकृति",
+                "escalation": "एस्केलेशन",
+                "notice": "सूचना",
+                "mention": "उल्लेख",
+                "assignment": "असाइनमेंट",
+                "email": "ईमेल",
+                "other": "संदेश"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "आपके लिए कुछ भी प्रतीक्षा में नहीं है।",
+                "archived": "कोई संग्रहीत संदेश नहीं।"
+            },
+            "integrationSource": {
+                "fallbackLabel": "इंटीग्रेशन",
+                "open": "{source} में खोलें",
+                "occurredAt": "कब हुआ",
+                "email": {
+                    "from": "प्रेषक",
+                    "to": "प्राप्तकर्ता",
+                    "subject": "विषय",
+                    "received": "प्राप्त हुआ"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "संदेश क्रियाएँ",
+                "markRead": "पढ़ा हुआ चिह्नित करें",
+                "markUnread": "अपठित चिह्नित करें",
+                "archive": "संग्रहीत करें",
+                "unarchive": "सक्रिय में ले जाएँ",
+                "delete": "हटाएँ"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "आपके Fleet से",
+                "node": "नोड",
+                "task": "कार्य",
+                "branch": "ब्रांच",
+                "pullRequest": "पुल रिक्वेस्ट"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "पढ़ने के लिए कोई संदेश चुनें।",
+                "waitingBanner": "एजेंट आपके जवाब की प्रतीक्षा कर रहा है। आपके जवाब देने तक उसका रन रुका हुआ है।",
+                "yourReply": "आपका जवाब",
+                "noReplyText": "जवाब का कोई टेक्स्ट दर्ज नहीं हुआ।",
+                "openInDecisions": "मेरे निर्णय में खोलें"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "एक उत्तर चुनें",
+                "other": "अन्य (अपना उत्तर लिखें)",
+                "recommended": "अनुशंसित",
+                "placeholder": "अपना जवाब लिखें…",
+                "send": "जवाब भेजें",
+                "hint": "आपका जवाब सीधे एजेंट के पास वापस जाता है।",
+                "hintIntegration": "आपका जवाब {source} को वापस भेजा जाता है।",
+                "needsAnswer": "पहले कोई विकल्प चुनें या जवाब लिखें।",
+                "reasonRequired": "क्यों? (आवश्यक)",
+                "reasonOptional": "क्यों? (वैकल्पिक)",
+                "reasonHelper": "एक वाक्य काफ़ी है। एजेंट इसी से सीखता है।",
+                "reasonMissing": "कारण बताते हुए एक वाक्य जोड़ें।"
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "जवाब पहुँचा दिया गया: चल रहे एजेंट ने इसे ले लिया।",
+                "resumed": "जवाब पहुँचा दिया गया: एक नया रन इसका जवाब दे रहा है।",
+                "approved": "स्वीकृत किया गया।",
+                "rejected": "अस्वीकार किया गया।",
+                "escalationResolved": "एस्केलेशन हल हो गया।",
+                "alreadyDecided": "इस पर पहले ही कहीं और निर्णय हो चुका है।",
+                "recorded": "जवाब दर्ज किया गया।",
+                "sessionAnswered": "उत्तर सेशन को भेजा गया।"
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "संदेश संग्रहीत किया गया।",
+                "unarchived": "संदेश वापस सक्रिय में ले जाया गया।",
+                "deleted": "संदेश हटाया गया।",
+                "error": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+            },
+            "decisions": {
+                "title": "मेरे निर्णय",
+                "subtitle": "वह सब जो आपकी प्रतीक्षा में है, और कुछ नहीं।",
+                "counts": {
+                    "open": "{count} खुले",
+                    "blocking": "{count} रोक रहे हैं"
+                },
+                "tabs": {
+                    "open": "खुले",
+                    "answered": "उत्तर दिए गए",
+                    "archived": "संग्रहीत"
+                },
+                "filters": {
+                    "label": "निर्णय फ़िल्टर करें",
+                    "kind": "प्रकार",
+                    "allKinds": "सभी प्रकार",
+                    "search": "निर्णय खोजें",
+                    "clear": "फ़िल्टर साफ़ करें",
+                    "remove": "फ़िल्टर हटाएँ",
+                    "agentId": "एजेंट",
+                    "taskId": "कार्य",
+                    "missionId": "मिशन"
+                },
+                "card": {
+                    "blocking": "रोक रहा है",
+                    "blockingRunParked": "रन रुका हुआ",
+                    "blockingTaskBlocked": "कार्य अवरुद्ध",
+                    "dormant": "30+ दिनों से खुला",
+                    "confidence": "{percent}% निश्चित",
+                    "notScored": "स्कोर नहीं किया गया"
+                },
+                "detail": {
+                    "none": "जवाब देने के लिए कोई निर्णय चुनें।",
+                    "whatHappened": "क्या हुआ",
+                    "whatItTried": "इसने क्या आज़माया",
+                    "risks": "जोखिम",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "अगला निर्णय",
+                    "previousDecision": "पिछला निर्णय",
+                    "openTask": "कार्य खोलें",
+                    "openMission": "मिशन खोलें",
+                    "openAgent": "एजेंट खोलें",
+                    "pendingOne": "इसका जवाब दें और {agent} वहीं से आगे बढ़ेगा जहाँ रुका था।",
+                    "pendingOneUnnamed": "इसका जवाब दें और एजेंट वहीं से आगे बढ़ेगा जहाँ रुका था।",
+                    "archivedNote": "यह निर्णय संग्रहीत किया गया था। इसका जवाब देने के लिए, संग्रहीत टैब से इसे वापस सक्रिय में ले जाएँ।",
+                    "keyboardHint": "निर्णयों के बीच जाने के लिए j या k दबाएँ।"
+                },
+                "resolution": {
+                    "resumed": "{agent} काम फिर से शुरू कर रहा है।",
+                    "resumedUnnamed": "एजेंट काम फिर से शुरू कर रहा है।",
+                    "injected": "पहले से चल रहे रन को भेजा गया।",
+                    "none": "जवाब दे दिया गया। फिर से शुरू करने के लिए कोई रुका हुआ काम नहीं बचा था।",
+                    "queued": "कतार में: खाली स्लॉट की प्रतीक्षा में।",
+                    "failed": "जवाब दे दिया गया, लेकिन एजेंट को अपने आप फिर से शुरू नहीं किया जा सका।",
+                    "alreadyDecided": "इस पर पहले ही कहीं और निर्णय हो चुका है।",
+                    "runNow": "इसे अभी चलाने के लिए कार्य खोलें"
+                },
+                "empty": {
+                    "quietTitle": "अभी किसी चीज़ को आपकी ज़रूरत नहीं है।",
+                    "quietBody": "यह या तो बहुत अच्छी खबर है, या आपके एजेंट ऐसी बातें खुद तय कर रहे हैं जिनके बारे में उन्हें आपसे पूछना चाहिए।",
+                    "quietFootnote": "{days} दिनों से किसी चीज़ को आपकी ज़रूरत नहीं पड़ी।",
+                    "firstRunTitle": "अभी तक कोई निर्णय नहीं।",
+                    "firstRunBody": "जब किसी एजेंट के सामने ऐसा कुछ आता है जो उसे अकेले तय नहीं करना चाहिए (पैसे खर्च करना, किसी ग्राहक से संपर्क करना, दो वास्तविक दिशाओं में से एक चुनना), तो वह रुककर यहाँ आपसे पूछता है।",
+                    "firstRunHint": "एजेंट के निर्देशों में लिखकर उसे बताएँ कि कब पूछना है।",
+                    "openAgents": "एजेंट खोलें",
+                    "reviewActivity": "हाल की गतिविधि देखें",
+                    "filteredTitle": "इन फ़िल्टर से कोई निर्णय मेल नहीं खाता।",
+                    "answeredTitle": "अभी तक किसी का जवाब नहीं दिया गया।",
+                    "archivedTitle": "कुछ भी संग्रहीत नहीं।"
+                },
+                "error": {
+                    "title": "आपके निर्णय लोड नहीं हो सके।",
+                    "body": "हमने खाली कतार नहीं दिखाई, क्योंकि हम नहीं बता सकते कि वह खाली है या नहीं।",
+                    "retry": "फिर से कोशिश करें",
+                    "lastKnown": "अंतिम ज्ञात: {count} खुले।"
+                },
+                "loadMore": "{count} और लोड करें",
+                "loadMoreError": "और निर्णय लोड नहीं हो सके।"
+            },
+            "sessionSource": {
+                "badge": "एक सेशन से",
+                "open": "सेशन खोलें"
             }
         },
         "title": "डैशबोर्ड",

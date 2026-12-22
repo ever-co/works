@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "תיבת דואר נכנס",
+            "subtitle": "שאלות, אישורים והודעות שהסוכנים וה-Works שלך שלחו לך.",
+            "unreadCount": "{count} שלא נקראו",
             "unreadDot": "לא נקרא",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "פעיל",
+                "archived": "בארכיון",
+                "decisions": "ההחלטות שלי"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "הצג",
+                "all": "כל ההודעות",
+                "fleet": "מה-Fleet שלך",
+                "empty": "אין כאן הודעות מה-Fleet שלך."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "שאלה",
+                "approval": "אישור",
+                "escalation": "הסלמה",
+                "notice": "התראה",
+                "mention": "אזכור",
+                "assignment": "הקצאה",
+                "email": "אימייל",
+                "other": "הודעה"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "שום דבר לא מחכה לך.",
+                "archived": "אין הודעות בארכיון."
+            },
+            "integrationSource": {
+                "fallbackLabel": "שילוב",
+                "open": "פתח ב-{source}",
+                "occurredAt": "התרחש",
+                "email": {
+                    "from": "מאת",
+                    "to": "אל",
+                    "subject": "נושא",
+                    "received": "התקבל"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "פעולות להודעה",
+                "markRead": "סמן כנקראה",
+                "markUnread": "סמן כלא נקראה",
+                "archive": "העבר לארכיון",
+                "unarchive": "העבר לפעיל",
+                "delete": "מחק"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "מה-Fleet שלך",
+                "node": "צומת",
+                "task": "משימה",
+                "branch": "ענף",
+                "pullRequest": "בקשת משיכה"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "בחר הודעה כדי לקרוא אותה.",
+                "waitingBanner": "הסוכן ממתין לתגובה שלך. ההרצה שלו מושהית עד שתענה.",
+                "yourReply": "התגובה שלך",
+                "noReplyText": "לא נשמר טקסט לתגובה.",
+                "openInDecisions": "פתח בהחלטות שלי"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "בחר תשובה",
+                "other": "אחר (כתוב בעצמך)",
+                "recommended": "מומלץ",
+                "placeholder": "כתוב את התגובה שלך…",
+                "send": "שלח תגובה",
+                "hint": "התגובה שלך חוזרת ישירות לסוכן.",
+                "hintIntegration": "התגובה שלך נשלחת חזרה אל {source}.",
+                "needsAnswer": "קודם בחר אפשרות או כתוב תגובה.",
+                "reasonRequired": "למה? (חובה)",
+                "reasonOptional": "למה? (רשות)",
+                "reasonHelper": "משפט אחד מספיק. מזה הסוכן לומד.",
+                "reasonMissing": "הוסף משפט אחד שמסביר למה."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "התגובה נמסרה: הסוכן שרץ קיבל אותה.",
+                "resumed": "התגובה נמסרה: הרצה חדשה עונה עליה.",
+                "approved": "אושר.",
+                "rejected": "נדחה.",
+                "escalationResolved": "ההסלמה טופלה.",
+                "alreadyDecided": "ההחלטה כבר התקבלה במקום אחר.",
+                "recorded": "התגובה נשמרה.",
+                "sessionAnswered": "התשובה נשלחה לסשן."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "ההודעה הועברה לארכיון.",
+                "unarchived": "ההודעה הוחזרה לפעיל.",
+                "deleted": "ההודעה נמחקה.",
+                "error": "משהו השתבש. נסה שוב."
+            },
+            "decisions": {
+                "title": "ההחלטות שלי",
+                "subtitle": "כל מה שמחכה לך, ותו לא.",
+                "counts": {
+                    "open": "{count} פתוחות",
+                    "blocking": "{count} חוסמות"
+                },
+                "tabs": {
+                    "open": "פתוחות",
+                    "answered": "נענו",
+                    "archived": "בארכיון"
+                },
+                "filters": {
+                    "label": "סינון החלטות",
+                    "kind": "סוג",
+                    "allKinds": "כל הסוגים",
+                    "search": "חיפוש החלטות",
+                    "clear": "נקה מסננים",
+                    "remove": "הסר מסנן",
+                    "agentId": "סוכן",
+                    "taskId": "משימה",
+                    "missionId": "יוזמה"
+                },
+                "card": {
+                    "blocking": "חוסמת",
+                    "blockingRunParked": "ההרצה מושהית",
+                    "blockingTaskBlocked": "המשימה חסומה",
+                    "dormant": "פתוחה 30 ימים ומעלה",
+                    "confidence": "ודאות {percent}%",
+                    "notScored": "ללא ציון"
+                },
+                "detail": {
+                    "none": "בחר החלטה כדי לענות עליה.",
+                    "whatHappened": "מה קרה",
+                    "whatItTried": "מה הוא ניסה",
+                    "risks": "סיכונים",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "ההחלטה הבאה",
+                    "previousDecision": "ההחלטה הקודמת",
+                    "openTask": "פתח משימה",
+                    "openMission": "פתח את היוזמה",
+                    "openAgent": "פתח סוכן",
+                    "pendingOne": "ענה על זה, ו-{agent} ימשיך מהמקום שבו עצר.",
+                    "pendingOneUnnamed": "ענה על זה, והסוכן ימשיך מהמקום שבו עצר.",
+                    "archivedNote": "ההחלטה הזו הועברה לארכיון. כדי לענות עליה, החזר אותה לפעיל מלשונית הארכיון.",
+                    "keyboardHint": "הקש j או k כדי לעבור בין החלטות."
+                },
+                "resolution": {
+                    "resumed": "{agent} חוזר לעבודה.",
+                    "resumedUnnamed": "הסוכן חוזר לעבודה.",
+                    "injected": "נשלח להרצה שכבר פועלת.",
+                    "none": "נענה. לא נותרה עבודה מושהית להפעלה מחדש.",
+                    "queued": "בתור: ממתין למקום פנוי.",
+                    "failed": "נענה, אבל לא ניתן היה להפעיל את הסוכן מחדש באופן אוטומטי.",
+                    "alreadyDecided": "ההחלטה כבר התקבלה במקום אחר.",
+                    "runNow": "פתח את המשימה כדי להריץ אותה עכשיו"
+                },
+                "empty": {
+                    "quietTitle": "שום דבר לא דורש אותך כרגע.",
+                    "quietBody": "זו או בשורה טובה מאוד, או שהסוכנים שלך מחליטים על דברים שהם היו צריכים לשאול אותך עליהם.",
+                    "quietFootnote": "שום דבר לא דרש אותך כבר {days} ימים.",
+                    "firstRunTitle": "אין עדיין החלטות.",
+                    "firstRunBody": "כשסוכן נתקל במשהו שהוא לא אמור להחליט עליו לבד, כמו הוצאת כסף, פנייה ללקוח או בחירה בין שני כיוונים אמיתיים, הוא עוצר ושואל אותך כאן.",
+                    "firstRunHint": "כדי לקבוע לסוכן מתי לשאול, כתוב זאת בהוראות שלו.",
+                    "openAgents": "פתח את הסוכנים",
+                    "reviewActivity": "סקור את הפעילות האחרונה",
+                    "filteredTitle": "אין החלטות שתואמות את המסננים האלה.",
+                    "answeredTitle": "עדיין לא נענה דבר.",
+                    "archivedTitle": "אין שום דבר בארכיון."
+                },
+                "error": {
+                    "title": "לא ניתן היה לטעון את ההחלטות שלך.",
+                    "body": "לא הצגנו תור ריק, כי אין לנו דרך לדעת אם הוא ריק.",
+                    "retry": "נסה שוב",
+                    "lastKnown": "ידוע לאחרונה: {count} פתוחות."
+                },
+                "loadMore": "טען עוד {count}",
+                "loadMoreError": "לא ניתן היה לטעון החלטות נוספות."
+            },
+            "sessionSource": {
+                "badge": "מתוך סשן",
+                "open": "פתח סשן"
             }
         },
         "title": "לוח מחוונים",

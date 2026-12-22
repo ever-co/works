@@ -697,73 +697,179 @@
         },
         "inbox": {
             "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "subtitle": "Vragen, goedkeuringen en meldingen die je agents en Works je hebben gestuurd.",
+            "unreadCount": "{count} ongelezen",
             "unreadDot": "Ongelezen",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Actief",
+                "archived": "Gearchiveerd",
+                "decisions": "Mijn beslissingen"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Tonen",
+                "all": "Alle berichten",
+                "fleet": "Uit je Fleet",
+                "empty": "Hier zijn geen berichten uit je Fleet."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Vraag",
+                "approval": "Goedkeuring",
+                "escalation": "Escalatie",
+                "notice": "Melding",
+                "mention": "Vermelding",
+                "assignment": "Toewijzing",
+                "email": "E-mail",
+                "other": "Bericht"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Er wacht niets op je.",
+                "archived": "Geen gearchiveerde berichten."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Integratie",
+                "open": "Openen in {source}",
+                "occurredAt": "Gebeurd",
+                "email": {
+                    "from": "Van",
+                    "to": "Aan",
+                    "subject": "Onderwerp",
+                    "received": "Ontvangen"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Berichtacties",
+                "markRead": "Markeren als gelezen",
+                "markUnread": "Markeren als ongelezen",
+                "archive": "Archiveren",
+                "unarchive": "Naar Actief verplaatsen",
+                "delete": "Verwijderen"
             },
             "fleet": {
-                "badge": "From your fleet",
+                "badge": "Uit je Fleet",
                 "node": "Node",
-                "task": "Task",
+                "task": "Taak",
                 "branch": "Branch",
                 "pullRequest": "Pull request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Selecteer een bericht om het te lezen.",
+                "waitingBanner": "De agent wacht op je antwoord. Zijn run is gepauzeerd tot je antwoordt.",
+                "yourReply": "Je antwoord",
+                "noReplyText": "Er is geen antwoordtekst vastgelegd.",
+                "openInDecisions": "Openen in Mijn beslissingen"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Kies een antwoord",
+                "other": "Anders (schrijf je eigen antwoord)",
+                "recommended": "Aanbevolen",
+                "placeholder": "Schrijf je antwoord…",
+                "send": "Antwoord verzenden",
+                "hint": "Je antwoord gaat rechtstreeks terug naar de agent.",
+                "hintIntegration": "Je antwoord wordt teruggestuurd naar {source}.",
+                "needsAnswer": "Kies eerst een optie of schrijf een antwoord.",
+                "reasonRequired": "Waarom? (verplicht)",
+                "reasonOptional": "Waarom? (optioneel)",
+                "reasonHelper": "Eén zin is genoeg. Hiervan leert de agent.",
+                "reasonMissing": "Voeg één zin toe die uitlegt waarom."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Antwoord afgeleverd: de actieve agent heeft het opgepakt.",
+                "resumed": "Antwoord afgeleverd: een nieuwe run beantwoordt het.",
+                "approved": "Goedgekeurd.",
+                "rejected": "Afgewezen.",
+                "escalationResolved": "Escalatie opgelost.",
+                "alreadyDecided": "Hierover is elders al beslist.",
+                "recorded": "Antwoord vastgelegd.",
+                "sessionAnswered": "Antwoord naar de sessie gestuurd."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Bericht gearchiveerd.",
+                "unarchived": "Bericht teruggezet naar Actief.",
+                "deleted": "Bericht verwijderd.",
+                "error": "Er is iets misgegaan. Probeer het opnieuw."
+            },
+            "decisions": {
+                "title": "Mijn beslissingen",
+                "subtitle": "Alles wat op je wacht, en verder niets.",
+                "counts": {
+                    "open": "{count} openstaand",
+                    "blocking": "{count} blokkerend"
+                },
+                "tabs": {
+                    "open": "Openstaand",
+                    "answered": "Beantwoord",
+                    "archived": "Gearchiveerd"
+                },
+                "filters": {
+                    "label": "Beslissingen filteren",
+                    "kind": "Soort",
+                    "allKinds": "Alle soorten",
+                    "search": "Beslissingen zoeken",
+                    "clear": "Filters wissen",
+                    "remove": "filter verwijderen",
+                    "agentId": "Agent",
+                    "taskId": "Taak",
+                    "missionId": "Missie"
+                },
+                "card": {
+                    "blocking": "Blokkerend",
+                    "blockingRunParked": "Run gepauzeerd",
+                    "blockingTaskBlocked": "Taak geblokkeerd",
+                    "dormant": "30+ dagen open",
+                    "confidence": "{percent}% zeker",
+                    "notScored": "niet beoordeeld"
+                },
+                "detail": {
+                    "none": "Selecteer een beslissing om die te beantwoorden.",
+                    "whatHappened": "Wat er gebeurde",
+                    "whatItTried": "Wat er is geprobeerd",
+                    "risks": "Risico’s",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Volgende beslissing",
+                    "previousDecision": "Vorige beslissing",
+                    "openTask": "Taak openen",
+                    "openMission": "Missie openen",
+                    "openAgent": "Agent openen",
+                    "pendingOne": "Beantwoord dit, dan gaat {agent} verder waar het werk stopte.",
+                    "pendingOneUnnamed": "Beantwoord dit, dan gaat de agent verder waar het werk stopte.",
+                    "archivedNote": "Deze beslissing is gearchiveerd. Zet haar via het tabblad Gearchiveerd terug naar Actief om haar te beantwoorden.",
+                    "keyboardHint": "Druk op j of k om tussen beslissingen te wisselen."
+                },
+                "resolution": {
+                    "resumed": "{agent} pakt het werk weer op.",
+                    "resumedUnnamed": "De agent pakt het werk weer op.",
+                    "injected": "Verzonden naar de run die al bezig is.",
+                    "none": "Beantwoord. Er was geen gepauzeerd werk meer om opnieuw te starten.",
+                    "queued": "In wachtrij: wacht op een vrije plek.",
+                    "failed": "Beantwoord, maar de agent kon niet automatisch opnieuw worden gestart.",
+                    "alreadyDecided": "Hierover is elders al beslist.",
+                    "runNow": "Open de Taak om haar nu uit te voeren"
+                },
+                "empty": {
+                    "quietTitle": "Op dit moment heeft niets je nodig.",
+                    "quietBody": "Dat is ofwel heel goed nieuws, ofwel nemen je agents beslissingen waarover ze jou zouden moeten raadplegen.",
+                    "quietFootnote": "Al {days} dagen heeft niets je nodig gehad.",
+                    "firstRunTitle": "Nog geen beslissingen.",
+                    "firstRunBody": "Als een agent op iets stuit dat hij niet alleen mag beslissen, zoals geld uitgeven, een klant benaderen of kiezen tussen twee echte richtingen, stopt hij en vraagt hij het je hier.",
+                    "firstRunHint": "Vertel een agent wanneer hij moet vragen door het in zijn instructies te zetten.",
+                    "openAgents": "Agenten openen",
+                    "reviewActivity": "Recente activiteit bekijken",
+                    "filteredTitle": "Geen beslissingen komen overeen met deze filters.",
+                    "answeredTitle": "Nog niets beantwoord.",
+                    "archivedTitle": "Niets gearchiveerd."
+                },
+                "error": {
+                    "title": "Je beslissingen konden niet worden geladen.",
+                    "body": "We tonen geen lege wachtrij, omdat we niet kunnen zien of die leeg is.",
+                    "retry": "Opnieuw proberen",
+                    "lastKnown": "Laatst bekend: {count} openstaand."
+                },
+                "loadMore": "Nog {count} laden",
+                "loadMoreError": "Kon geen extra beslissingen laden."
+            },
+            "sessionSource": {
+                "badge": "Uit een sessie",
+                "open": "Sessie openen"
             }
         },
         "title": "Dashboard",

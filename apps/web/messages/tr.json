@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Gelen kutusu",
+            "subtitle": "Ajanlarınızın ve Work’lerinizin size gönderdiği sorular, onaylar ve bildirimler.",
+            "unreadCount": "{count} okunmamış",
             "unreadDot": "Okunmadı",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Etkin",
+                "archived": "Arşivlenen",
+                "decisions": "Kararlarım"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Göster",
+                "all": "Tüm mesajlar",
+                "fleet": "Fleet’inizden",
+                "empty": "Burada Fleet’inizden gelen mesaj yok."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Soru",
+                "approval": "Onay",
+                "escalation": "Eskalasyon",
+                "notice": "Bildirim",
+                "mention": "Bahsetme",
+                "assignment": "Atama",
+                "email": "E-posta",
+                "other": "Mesaj"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Sizi bekleyen bir şey yok.",
+                "archived": "Arşivlenmiş mesaj yok."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Entegrasyon",
+                "open": "{source} içinde aç",
+                "occurredAt": "Gerçekleşme",
+                "email": {
+                    "from": "Kimden",
+                    "to": "Kime",
+                    "subject": "Konu",
+                    "received": "Alınma"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Mesaj işlemleri",
+                "markRead": "Okundu olarak işaretle",
+                "markUnread": "Okunmadı olarak işaretle",
+                "archive": "Arşivle",
+                "unarchive": "Etkin sekmesine taşı",
+                "delete": "Sil"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
+                "badge": "Fleet’inizden",
+                "node": "Düğüm",
+                "task": "Görev",
+                "branch": "Dal",
                 "pullRequest": "Pull request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Okumak için bir mesaj seçin.",
+                "waitingBanner": "Ajan yanıtınızı bekliyor. Siz yanıtlayana kadar çalıştırması duraklatıldı.",
+                "yourReply": "Yanıtınız",
+                "noReplyText": "Yanıt metni kaydedilmedi.",
+                "openInDecisions": "Kararlarım’da aç"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Bir yanıt seçin",
+                "other": "Diğer (kendiniz yazın)",
+                "recommended": "Önerilen",
+                "placeholder": "Yanıtınızı yazın…",
+                "send": "Yanıtı gönder",
+                "hint": "Yanıtınız doğrudan ajana gider.",
+                "hintIntegration": "Yanıtınız şuraya geri gönderilir: {source}.",
+                "needsAnswer": "Önce bir seçenek belirleyin veya bir yanıt yazın.",
+                "reasonRequired": "Neden? (zorunlu)",
+                "reasonOptional": "Neden? (isteğe bağlı)",
+                "reasonHelper": "Tek bir cümle yeterli. Ajan bundan öğrenir.",
+                "reasonMissing": "Nedenini açıklayan bir cümle ekleyin."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Yanıt iletildi: çalışan ajan onu aldı.",
+                "resumed": "Yanıt iletildi: yeni bir çalıştırma onu yanıtlıyor.",
+                "approved": "Onaylandı.",
+                "rejected": "Reddedildi.",
+                "escalationResolved": "Eskalasyon çözüldü.",
+                "alreadyDecided": "Bu zaten başka bir yerde karara bağlandı.",
+                "recorded": "Yanıt kaydedildi.",
+                "sessionAnswered": "Yanıt oturuma gönderildi."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Mesaj arşivlendi.",
+                "unarchived": "Mesaj Etkin sekmesine geri taşındı.",
+                "deleted": "Mesaj silindi.",
+                "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+            },
+            "decisions": {
+                "title": "Kararlarım",
+                "subtitle": "Sizi bekleyen her şey, fazlası değil.",
+                "counts": {
+                    "open": "{count} açık",
+                    "blocking": "{count} engelleyen"
+                },
+                "tabs": {
+                    "open": "Açık",
+                    "answered": "Yanıtlanan",
+                    "archived": "Arşivlenen"
+                },
+                "filters": {
+                    "label": "Kararları filtrele",
+                    "kind": "Tür",
+                    "allKinds": "Tüm türler",
+                    "search": "Kararlarda ara",
+                    "clear": "Filtreleri temizle",
+                    "remove": "filtreyi kaldır",
+                    "agentId": "Ajan",
+                    "taskId": "Görev",
+                    "missionId": "Misyon"
+                },
+                "card": {
+                    "blocking": "Engelliyor",
+                    "blockingRunParked": "Çalıştırma duraklatıldı",
+                    "blockingTaskBlocked": "Görev engellendi",
+                    "dormant": "30+ gündür açık",
+                    "confidence": "%{percent} emin",
+                    "notScored": "puanlanmadı"
+                },
+                "detail": {
+                    "none": "Yanıtlamak için bir karar seçin.",
+                    "whatHappened": "Ne oldu",
+                    "whatItTried": "Neler denendi",
+                    "risks": "Riskler",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Sonraki karar",
+                    "previousDecision": "Önceki karar",
+                    "openTask": "Görevi aç",
+                    "openMission": "Misyonu aç",
+                    "openAgent": "Ajanı aç",
+                    "pendingOne": "Bunu yanıtladığınızda {agent} kaldığı yerden devam eder.",
+                    "pendingOneUnnamed": "Bunu yanıtladığınızda ajan kaldığı yerden devam eder.",
+                    "archivedNote": "Bu karar arşivlendi. Yanıtlamak için Arşivlenen sekmesinden Etkin’e geri taşıyın.",
+                    "keyboardHint": "Kararlar arasında geçiş yapmak için j veya k tuşuna basın."
+                },
+                "resolution": {
+                    "resumed": "{agent} işe kaldığı yerden devam ediyor.",
+                    "resumedUnnamed": "Ajan işe kaldığı yerden devam ediyor.",
+                    "injected": "Zaten süren çalıştırmaya gönderildi.",
+                    "none": "Yanıtlandı. Yeniden başlatılacak duraklatılmış bir iş kalmamıştı.",
+                    "queued": "Sırada: boş bir yer bekleniyor.",
+                    "failed": "Yanıtlandı, ancak ajan otomatik olarak yeniden başlatılamadı.",
+                    "alreadyDecided": "Bu zaten başka bir yerde karara bağlandı.",
+                    "runNow": "Şimdi çalıştırmak için Görevi açın"
+                },
+                "empty": {
+                    "quietTitle": "Şu anda size ihtiyaç duyan bir şey yok.",
+                    "quietBody": "Bu ya çok iyi bir haber ya da ajanlarınız size sormaları gereken konularda kendileri karar veriyor.",
+                    "quietFootnote": "{days} gündür hiçbir şey size ihtiyaç duymadı.",
+                    "firstRunTitle": "Henüz karar yok.",
+                    "firstRunBody": "Bir ajan tek başına karar vermemesi gereken bir şeyle, örneğin para harcamak, bir müşteriye ulaşmak ya da iki gerçek yön arasında seçim yapmakla karşılaştığında durur ve size burada sorar.",
+                    "firstRunHint": "Bir ajana ne zaman sorması gerektiğini talimatlarına yazarak söyleyin.",
+                    "openAgents": "Ajanları aç",
+                    "reviewActivity": "Son etkinliği incele",
+                    "filteredTitle": "Bu filtrelerle eşleşen karar yok.",
+                    "answeredTitle": "Henüz yanıtlanan bir şey yok.",
+                    "archivedTitle": "Arşivlenen bir şey yok."
+                },
+                "error": {
+                    "title": "Kararlarınız yüklenemedi.",
+                    "body": "Boş olup olmadığını bilemediğimiz için boş bir kuyruk göstermedik.",
+                    "retry": "Tekrar dene",
+                    "lastKnown": "Bilinen son durum: {count} açık."
+                },
+                "loadMore": "{count} tane daha yükle",
+                "loadMoreError": "Daha fazla karar yüklenemedi."
+            },
+            "sessionSource": {
+                "badge": "Bir oturumdan",
+                "open": "Oturumu aç"
             }
         },
         "title": "Pano",

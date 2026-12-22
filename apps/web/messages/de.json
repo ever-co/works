@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Posteingang",
+            "subtitle": "Fragen, Freigaben und Hinweise, die Ihnen Ihre Agenten und Works gesendet haben.",
+            "unreadCount": "{count} ungelesen",
             "unreadDot": "Ungelesen",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Aktiv",
+                "archived": "Archiviert",
+                "decisions": "Meine Entscheidungen"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Anzeigen",
+                "all": "Alle Nachrichten",
+                "fleet": "Aus Ihrer Fleet",
+                "empty": "Hier gibt es keine Nachrichten aus Ihrer Fleet."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Frage",
+                "approval": "Freigabe",
+                "escalation": "Eskalation",
+                "notice": "Hinweis",
+                "mention": "Erwähnung",
+                "assignment": "Zuweisung",
+                "email": "E-Mail",
+                "other": "Nachricht"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Nichts wartet auf Sie.",
+                "archived": "Keine archivierten Nachrichten."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Integration",
+                "open": "In {source} öffnen",
+                "occurredAt": "Geschehen",
+                "email": {
+                    "from": "Von",
+                    "to": "An",
+                    "subject": "Betreff",
+                    "received": "Empfangen"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Nachrichtenaktionen",
+                "markRead": "Als gelesen markieren",
+                "markUnread": "Als ungelesen markieren",
+                "archive": "Archivieren",
+                "unarchive": "Nach Aktiv verschieben",
+                "delete": "Löschen"
             },
             "fleet": {
-                "badge": "From your fleet",
+                "badge": "Aus Ihrer Fleet",
                 "node": "Node",
-                "task": "Task",
+                "task": "Aufgabe",
                 "branch": "Branch",
-                "pullRequest": "Pull request"
+                "pullRequest": "Pull Request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Wählen Sie eine Nachricht aus, um sie zu lesen.",
+                "waitingBanner": "Der Agent wartet auf Ihre Antwort. Sein Lauf ist pausiert, bis Sie antworten.",
+                "yourReply": "Ihre Antwort",
+                "noReplyText": "Es wurde kein Antworttext gespeichert.",
+                "openInDecisions": "In Meine Entscheidungen öffnen"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Wählen Sie eine Antwort",
+                "other": "Andere (eigene Antwort schreiben)",
+                "recommended": "Empfohlen",
+                "placeholder": "Schreiben Sie Ihre Antwort…",
+                "send": "Antwort senden",
+                "hint": "Ihre Antwort geht direkt an den Agenten zurück.",
+                "hintIntegration": "Ihre Antwort wird an {source} zurückgesendet.",
+                "needsAnswer": "Wählen Sie zuerst eine Option oder schreiben Sie eine Antwort.",
+                "reasonRequired": "Warum? (erforderlich)",
+                "reasonOptional": "Warum? (optional)",
+                "reasonHelper": "Ein Satz genügt. Daraus lernt der Agent.",
+                "reasonMissing": "Fügen Sie einen Satz hinzu, der den Grund erklärt."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Antwort zugestellt: Der laufende Agent hat sie übernommen.",
+                "resumed": "Antwort zugestellt: Ein neuer Lauf beantwortet sie.",
+                "approved": "Genehmigt.",
+                "rejected": "Abgelehnt.",
+                "escalationResolved": "Eskalation gelöst.",
+                "alreadyDecided": "Darüber wurde bereits an anderer Stelle entschieden.",
+                "recorded": "Antwort gespeichert.",
+                "sessionAnswered": "Antwort an die Sitzung gesendet."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Nachricht archiviert.",
+                "unarchived": "Nachricht zurück nach Aktiv verschoben.",
+                "deleted": "Nachricht gelöscht.",
+                "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+            },
+            "decisions": {
+                "title": "Meine Entscheidungen",
+                "subtitle": "Alles, was auf Sie wartet, und sonst nichts.",
+                "counts": {
+                    "open": "{count} offen",
+                    "blocking": "{count} blockierend"
+                },
+                "tabs": {
+                    "open": "Offen",
+                    "answered": "Beantwortet",
+                    "archived": "Archiviert"
+                },
+                "filters": {
+                    "label": "Entscheidungen filtern",
+                    "kind": "Art",
+                    "allKinds": "Alle Arten",
+                    "search": "Entscheidungen durchsuchen",
+                    "clear": "Filter zurücksetzen",
+                    "remove": "Filter entfernen",
+                    "agentId": "Agent",
+                    "taskId": "Aufgabe",
+                    "missionId": "Mission"
+                },
+                "card": {
+                    "blocking": "Blockierend",
+                    "blockingRunParked": "Lauf pausiert",
+                    "blockingTaskBlocked": "Aufgabe blockiert",
+                    "dormant": "Seit über 30 Tagen offen",
+                    "confidence": "{percent} % sicher",
+                    "notScored": "nicht bewertet"
+                },
+                "detail": {
+                    "none": "Wählen Sie eine Entscheidung aus, um sie zu beantworten.",
+                    "whatHappened": "Was passiert ist",
+                    "whatItTried": "Was er versucht hat",
+                    "risks": "Risiken",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Nächste Entscheidung",
+                    "previousDecision": "Vorherige Entscheidung",
+                    "openTask": "Aufgabe öffnen",
+                    "openMission": "Mission öffnen",
+                    "openAgent": "Agent öffnen",
+                    "pendingOne": "Beantworten Sie dies, und {agent} macht dort weiter, wo er aufgehört hat.",
+                    "pendingOneUnnamed": "Beantworten Sie dies, und der Agent macht dort weiter, wo er aufgehört hat.",
+                    "archivedNote": "Diese Entscheidung wurde archiviert. Verschieben Sie sie über den Tab Archiviert zurück nach Aktiv, um sie zu beantworten.",
+                    "keyboardHint": "Drücken Sie j oder k, um zwischen Entscheidungen zu wechseln."
+                },
+                "resolution": {
+                    "resumed": "{agent} nimmt die Arbeit wieder auf.",
+                    "resumedUnnamed": "Der Agent nimmt die Arbeit wieder auf.",
+                    "injected": "An den bereits laufenden Lauf gesendet.",
+                    "none": "Beantwortet. Es gab keine pausierte Arbeit mehr, die neu gestartet werden musste.",
+                    "queued": "In der Warteschlange: wartet auf einen freien Platz.",
+                    "failed": "Beantwortet, aber der Agent konnte nicht automatisch neu gestartet werden.",
+                    "alreadyDecided": "Darüber wurde bereits an anderer Stelle entschieden.",
+                    "runNow": "Aufgabe öffnen, um sie jetzt auszuführen"
+                },
+                "empty": {
+                    "quietTitle": "Gerade braucht Sie nichts.",
+                    "quietBody": "Das sind entweder sehr gute Nachrichten, oder Ihre Agenten entscheiden Dinge, nach denen sie Sie fragen sollten.",
+                    "quietFootnote": "Seit {days} Tagen hat nichts Sie gebraucht.",
+                    "firstRunTitle": "Noch keine Entscheidungen.",
+                    "firstRunBody": "Wenn ein Agent auf etwas stößt, das er nicht allein entscheiden sollte (Geld ausgeben, einen Kunden kontaktieren, zwischen zwei echten Richtungen wählen), hält er an und fragt Sie hier.",
+                    "firstRunHint": "Legen Sie in den Anweisungen eines Agenten fest, wann er fragen soll.",
+                    "openAgents": "Agenten öffnen",
+                    "reviewActivity": "Letzte Aktivität ansehen",
+                    "filteredTitle": "Keine Entscheidungen entsprechen diesen Filtern.",
+                    "answeredTitle": "Noch nichts beantwortet.",
+                    "archivedTitle": "Nichts archiviert."
+                },
+                "error": {
+                    "title": "Ihre Entscheidungen konnten nicht geladen werden.",
+                    "body": "Wir zeigen keine leere Warteschlange an, weil wir nicht erkennen können, ob sie leer ist.",
+                    "retry": "Erneut versuchen",
+                    "lastKnown": "Zuletzt bekannt: {count} offen."
+                },
+                "loadMore": "{count} weitere laden",
+                "loadMoreError": "Weitere Entscheidungen konnten nicht geladen werden."
+            },
+            "sessionSource": {
+                "badge": "Aus einer Sitzung",
+                "open": "Sitzung öffnen"
             }
         },
         "title": "Übersicht",

@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "收件箱",
+            "subtitle": "你的代理和 Work 发给你的问题、审批和通知。",
+            "unreadCount": "{count} 条未读",
             "unreadDot": "未读",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "活跃",
+                "archived": "已归档",
+                "decisions": "我的决策"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "显示",
+                "all": "所有消息",
+                "fleet": "来自你的 Fleet",
+                "empty": "这里没有来自你的 Fleet 的消息。"
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "问题",
+                "approval": "审批",
+                "escalation": "上报",
+                "notice": "通知",
+                "mention": "提及",
+                "assignment": "分配",
+                "email": "电子邮件",
+                "other": "消息"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "没有等待你处理的事项。",
+                "archived": "没有已归档的消息。"
+            },
+            "integrationSource": {
+                "fallbackLabel": "集成",
+                "open": "在 {source} 中打开",
+                "occurredAt": "发生时间",
+                "email": {
+                    "from": "发件人",
+                    "to": "收件人",
+                    "subject": "主题",
+                    "received": "接收时间"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "消息操作",
+                "markRead": "标为已读",
+                "markUnread": "标为未读",
+                "archive": "归档",
+                "unarchive": "移至活跃",
+                "delete": "删除"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "来自你的 Fleet",
+                "node": "节点",
+                "task": "任务",
+                "branch": "分支",
+                "pullRequest": "拉取请求"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "选择一条消息以阅读。",
+                "waitingBanner": "代理正在等待你的回复。在你回答之前，其运行会暂停。",
+                "yourReply": "你的回复",
+                "noReplyText": "未记录回复内容。",
+                "openInDecisions": "在“我的决策”中打开"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "选择一个答案",
+                "other": "其他（自行填写）",
+                "recommended": "推荐",
+                "placeholder": "输入你的回复…",
+                "send": "发送回复",
+                "hint": "你的回复会直接发回给代理。",
+                "hintIntegration": "你的回复会发回到 {source}。",
+                "needsAnswer": "请先选择一个选项或输入回复。",
+                "reasonRequired": "原因（必填）",
+                "reasonOptional": "原因（选填）",
+                "reasonHelper": "一句话就够了。代理会从中学习。",
+                "reasonMissing": "请添加一句话说明原因。"
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "回复已送达：正在运行的代理已收到。",
+                "resumed": "回复已送达：一次新的运行正在回答它。",
+                "approved": "已批准。",
+                "rejected": "已拒绝。",
+                "escalationResolved": "上报已处理。",
+                "alreadyDecided": "此事已在其他地方作出决定。",
+                "recorded": "回复已记录。",
+                "sessionAnswered": "答案已发送到会话。"
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "消息已归档。",
+                "unarchived": "消息已移回活跃。",
+                "deleted": "消息已删除。",
+                "error": "出现问题，请重试。"
+            },
+            "decisions": {
+                "title": "我的决策",
+                "subtitle": "所有等待你处理的事项，仅此而已。",
+                "counts": {
+                    "open": "{count} 个待处理",
+                    "blocking": "{count} 个阻塞中"
+                },
+                "tabs": {
+                    "open": "待处理",
+                    "answered": "已答复",
+                    "archived": "已归档"
+                },
+                "filters": {
+                    "label": "筛选决策",
+                    "kind": "类型",
+                    "allKinds": "所有类型",
+                    "search": "搜索决策",
+                    "clear": "清除筛选条件",
+                    "remove": "移除筛选条件",
+                    "agentId": "代理",
+                    "taskId": "任务",
+                    "missionId": "使命"
+                },
+                "card": {
+                    "blocking": "阻塞中",
+                    "blockingRunParked": "运行已暂停",
+                    "blockingTaskBlocked": "任务受阻",
+                    "dormant": "待处理超过 30 天",
+                    "confidence": "置信度 {percent}%",
+                    "notScored": "未评分"
+                },
+                "detail": {
+                    "none": "选择一个决策来回答。",
+                    "whatHappened": "发生了什么",
+                    "whatItTried": "尝试过的做法",
+                    "risks": "风险",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "下一个决策",
+                    "previousDecision": "上一个决策",
+                    "openTask": "打开任务",
+                    "openMission": "打开使命",
+                    "openAgent": "打开代理",
+                    "pendingOne": "回答后，{agent} 会从中断处继续。",
+                    "pendingOneUnnamed": "回答后，代理会从中断处继续。",
+                    "archivedNote": "此决策已归档。要回答它，请在“已归档”标签页中将其移回“活跃”。",
+                    "keyboardHint": "按 j 或 k 在决策之间切换。"
+                },
+                "resolution": {
+                    "resumed": "{agent} 正在继续这项工作。",
+                    "resumedUnnamed": "代理正在继续这项工作。",
+                    "injected": "已发送到正在进行的运行。",
+                    "none": "已回答。没有需要重新启动的暂停工作。",
+                    "queued": "已排队：正在等待空闲名额。",
+                    "failed": "已回答，但无法自动重新启动代理。",
+                    "alreadyDecided": "此事已在其他地方作出决定。",
+                    "runNow": "打开任务以立即运行"
+                },
+                "empty": {
+                    "quietTitle": "目前没有需要你处理的事项。",
+                    "quietBody": "这要么是非常好的消息，要么是你的代理正在自行决定本该问你的事情。",
+                    "quietFootnote": "已有 {days} 天没有需要你处理的事项。",
+                    "firstRunTitle": "还没有决策。",
+                    "firstRunBody": "当代理遇到不该独自决定的事情时，比如花钱、联系客户、在两个切实不同的方向之间做选择，它会停下来在这里询问你。",
+                    "firstRunHint": "在代理的指令中写明何时应该询问，即可告诉它。",
+                    "openAgents": "打开代理列表",
+                    "reviewActivity": "查看最近活动",
+                    "filteredTitle": "没有符合这些筛选条件的决策。",
+                    "answeredTitle": "还没有已答复的事项。",
+                    "archivedTitle": "没有已归档的事项。"
+                },
+                "error": {
+                    "title": "无法加载你的决策。",
+                    "body": "我们没有显示空队列，因为无法确定它是否为空。",
+                    "retry": "重试",
+                    "lastKnown": "上次已知：{count} 个待处理。"
+                },
+                "loadMore": "再加载 {count} 个",
+                "loadMoreError": "无法加载更多决策。"
+            },
+            "sessionSource": {
+                "badge": "来自会话",
+                "open": "打开会话"
             }
         },
         "title": "仪表板",

@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Kotak masuk",
+            "subtitle": "Pertanyaan, persetujuan, dan pemberitahuan yang dikirim agen dan Work Anda.",
+            "unreadCount": "{count} belum dibaca",
             "unreadDot": "Belum dibaca",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Aktif",
+                "archived": "Diarsipkan",
+                "decisions": "Keputusan Saya"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Tampilkan",
+                "all": "Semua pesan",
+                "fleet": "Dari Fleet Anda",
+                "empty": "Tidak ada pesan dari Fleet Anda di sini."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Pertanyaan",
+                "approval": "Persetujuan",
+                "escalation": "Eskalasi",
+                "notice": "Pemberitahuan",
+                "mention": "Sebutan",
+                "assignment": "Penugasan",
+                "email": "Email",
+                "other": "Pesan"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Tidak ada yang menunggu Anda.",
+                "archived": "Tidak ada pesan yang diarsipkan."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Integrasi",
+                "open": "Buka di {source}",
+                "occurredAt": "Terjadi",
+                "email": {
+                    "from": "Dari",
+                    "to": "Kepada",
+                    "subject": "Subjek",
+                    "received": "Diterima"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Tindakan pesan",
+                "markRead": "Tandai sudah dibaca",
+                "markUnread": "Tandai belum dibaca",
+                "archive": "Arsipkan",
+                "unarchive": "Pindahkan ke Aktif",
+                "delete": "Hapus"
             },
             "fleet": {
-                "badge": "From your fleet",
+                "badge": "Dari Fleet Anda",
                 "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
+                "task": "Tugas",
+                "branch": "Cabang",
                 "pullRequest": "Pull request"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Pilih pesan untuk membacanya.",
+                "waitingBanner": "Agen menunggu balasan Anda. Eksekusinya dijeda sampai Anda menjawab.",
+                "yourReply": "Balasan Anda",
+                "noReplyText": "Tidak ada teks balasan yang tercatat.",
+                "openInDecisions": "Buka di Keputusan Saya"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Pilih jawaban",
+                "other": "Lainnya (tulis sendiri)",
+                "recommended": "Direkomendasikan",
+                "placeholder": "Tulis balasan Anda…",
+                "send": "Kirim balasan",
+                "hint": "Balasan Anda langsung dikirim kembali ke agen.",
+                "hintIntegration": "Balasan Anda dikirim kembali ke {source}.",
+                "needsAnswer": "Pilih opsi atau tulis balasan terlebih dahulu.",
+                "reasonRequired": "Mengapa? (wajib)",
+                "reasonOptional": "Mengapa? (opsional)",
+                "reasonHelper": "Satu kalimat sudah cukup. Dari sinilah agen belajar.",
+                "reasonMissing": "Tambahkan satu kalimat yang menjelaskan alasannya."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Balasan terkirim: agen yang sedang berjalan menerimanya.",
+                "resumed": "Balasan terkirim: eksekusi baru sedang menanggapinya.",
+                "approved": "Disetujui.",
+                "rejected": "Ditolak.",
+                "escalationResolved": "Eskalasi diselesaikan.",
+                "alreadyDecided": "Ini sudah diputuskan di tempat lain.",
+                "recorded": "Balasan dicatat.",
+                "sessionAnswered": "Jawaban dikirim ke sesi."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Pesan diarsipkan.",
+                "unarchived": "Pesan dipindahkan kembali ke Aktif.",
+                "deleted": "Pesan dihapus.",
+                "error": "Terjadi kesalahan. Silakan coba lagi."
+            },
+            "decisions": {
+                "title": "Keputusan Saya",
+                "subtitle": "Semua yang menunggu Anda, dan tidak ada yang lain.",
+                "counts": {
+                    "open": "{count} terbuka",
+                    "blocking": "{count} memblokir"
+                },
+                "tabs": {
+                    "open": "Terbuka",
+                    "answered": "Terjawab",
+                    "archived": "Diarsipkan"
+                },
+                "filters": {
+                    "label": "Filter keputusan",
+                    "kind": "Tipe",
+                    "allKinds": "Semua tipe",
+                    "search": "Cari keputusan",
+                    "clear": "Hapus filter",
+                    "remove": "hapus filter",
+                    "agentId": "Agen",
+                    "taskId": "Tugas",
+                    "missionId": "Misi"
+                },
+                "card": {
+                    "blocking": "Memblokir",
+                    "blockingRunParked": "Eksekusi dijeda",
+                    "blockingTaskBlocked": "Tugas diblokir",
+                    "dormant": "Terbuka 30+ hari",
+                    "confidence": "{percent}% yakin",
+                    "notScored": "belum dinilai"
+                },
+                "detail": {
+                    "none": "Pilih keputusan untuk menjawabnya.",
+                    "whatHappened": "Apa yang terjadi",
+                    "whatItTried": "Apa yang sudah dicoba",
+                    "risks": "Risiko",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Keputusan berikutnya",
+                    "previousDecision": "Keputusan sebelumnya",
+                    "openTask": "Buka Tugas",
+                    "openMission": "Buka Misi",
+                    "openAgent": "Buka Agen",
+                    "pendingOne": "Jawab ini dan {agent} akan melanjutkan dari titik berhentinya.",
+                    "pendingOneUnnamed": "Jawab ini dan agen akan melanjutkan dari titik berhentinya.",
+                    "archivedNote": "Keputusan ini telah diarsipkan. Pindahkan kembali ke Aktif dari tab Diarsipkan untuk menjawabnya.",
+                    "keyboardHint": "Tekan j atau k untuk berpindah antar keputusan."
+                },
+                "resolution": {
+                    "resumed": "{agent} melanjutkan pekerjaannya kembali.",
+                    "resumedUnnamed": "Agen melanjutkan pekerjaannya kembali.",
+                    "injected": "Dikirim ke eksekusi yang sedang berjalan.",
+                    "none": "Terjawab. Tidak ada pekerjaan yang dijeda untuk dimulai ulang.",
+                    "queued": "Dalam antrean: menunggu slot kosong.",
+                    "failed": "Terjawab, tetapi agen tidak dapat dimulai ulang secara otomatis.",
+                    "alreadyDecided": "Ini sudah diputuskan di tempat lain.",
+                    "runNow": "Buka Tugas untuk menjalankannya sekarang"
+                },
+                "empty": {
+                    "quietTitle": "Saat ini tidak ada yang membutuhkan Anda.",
+                    "quietBody": "Ini bisa jadi kabar yang sangat baik, atau agen Anda memutuskan hal-hal yang seharusnya mereka tanyakan kepada Anda.",
+                    "quietFootnote": "Tidak ada yang membutuhkan Anda selama {days} hari.",
+                    "firstRunTitle": "Belum ada keputusan.",
+                    "firstRunBody": "Saat agen menghadapi sesuatu yang tidak boleh diputuskannya sendiri, seperti membelanjakan uang, menghubungi pelanggan, atau memilih di antara dua arah yang nyata, agen akan berhenti dan bertanya kepada Anda di sini.",
+                    "firstRunHint": "Beri tahu agen kapan harus bertanya dengan menuliskannya di instruksinya.",
+                    "openAgents": "Buka Agen",
+                    "reviewActivity": "Tinjau aktivitas terbaru",
+                    "filteredTitle": "Tidak ada keputusan yang cocok dengan filter ini.",
+                    "answeredTitle": "Belum ada yang dijawab.",
+                    "archivedTitle": "Tidak ada yang diarsipkan."
+                },
+                "error": {
+                    "title": "Tidak dapat memuat keputusan Anda.",
+                    "body": "Kami tidak menampilkan antrean kosong karena kami tidak dapat memastikan apakah antrean itu memang kosong.",
+                    "retry": "Coba lagi",
+                    "lastKnown": "Terakhir diketahui: {count} terbuka."
+                },
+                "loadMore": "Muat {count} lagi",
+                "loadMoreError": "Tidak dapat memuat keputusan lainnya."
+            },
+            "sessionSource": {
+                "badge": "Dari sesi",
+                "open": "Buka sesi"
             }
         },
         "title": "Dasbor",

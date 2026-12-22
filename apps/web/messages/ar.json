@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "صندوق الوارد",
+            "subtitle": "أسئلة وموافقات وإشعارات أرسلها إليك وكلاؤك والـ Works الخاصة بك.",
+            "unreadCount": "{count} غير مقروءة",
             "unreadDot": "غير مقروء",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "النشطة",
+                "archived": "المؤرشفة",
+                "decisions": "قراراتي"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "عرض",
+                "all": "كل الرسائل",
+                "fleet": "من Fleet الخاص بك",
+                "empty": "لا توجد هنا رسائل من Fleet الخاص بك."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "سؤال",
+                "approval": "موافقة",
+                "escalation": "تصعيد",
+                "notice": "إشعار",
+                "mention": "إشارة",
+                "assignment": "إسناد",
+                "email": "بريد إلكتروني",
+                "other": "رسالة"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "لا شيء بانتظارك.",
+                "archived": "لا توجد رسائل مؤرشفة."
+            },
+            "integrationSource": {
+                "fallbackLabel": "تكامل",
+                "open": "فتح في {source}",
+                "occurredAt": "وقت الحدوث",
+                "email": {
+                    "from": "من",
+                    "to": "إلى",
+                    "subject": "الموضوع",
+                    "received": "تاريخ الاستلام"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "إجراءات الرسالة",
+                "markRead": "تعليم كمقروءة",
+                "markUnread": "تعليم كغير مقروءة",
+                "archive": "أرشفة",
+                "unarchive": "نقل إلى النشطة",
+                "delete": "حذف"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "من Fleet الخاص بك",
+                "node": "العقدة",
+                "task": "المهمة",
+                "branch": "الفرع",
+                "pullRequest": "طلب السحب"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "اختر رسالة لقراءتها.",
+                "waitingBanner": "الوكيل بانتظار ردك. تشغيله متوقف مؤقتًا حتى تجيب.",
+                "yourReply": "ردك",
+                "noReplyText": "لم يُسجَّل نص للرد.",
+                "openInDecisions": "فتح في قراراتي"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "اختر إجابة",
+                "other": "غير ذلك (اكتب إجابتك)",
+                "recommended": "مُوصى به",
+                "placeholder": "اكتب ردك…",
+                "send": "إرسال الرد",
+                "hint": "يصل ردك مباشرةً إلى الوكيل.",
+                "hintIntegration": "يُرسَل ردك إلى {source}.",
+                "needsAnswer": "اختر خيارًا أو اكتب ردًا أولًا.",
+                "reasonRequired": "لماذا؟ (مطلوب)",
+                "reasonOptional": "لماذا؟ (اختياري)",
+                "reasonHelper": "تكفي جملة واحدة. منها يتعلّم الوكيل.",
+                "reasonMissing": "أضف جملة واحدة توضّح السبب."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "تم تسليم الرد: تلقّاه الوكيل الجاري تشغيله.",
+                "resumed": "تم تسليم الرد: تشغيل جديد يتولّى الإجابة عنه.",
+                "approved": "تمت الموافقة.",
+                "rejected": "تم الرفض.",
+                "escalationResolved": "تمت معالجة التصعيد.",
+                "alreadyDecided": "سبق اتخاذ القرار في مكان آخر.",
+                "recorded": "تم تسجيل الرد.",
+                "sessionAnswered": "أُرسلت الإجابة إلى الجلسة."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "تمت أرشفة الرسالة.",
+                "unarchived": "أُعيدت الرسالة إلى النشطة.",
+                "deleted": "تم حذف الرسالة.",
+                "error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+            },
+            "decisions": {
+                "title": "قراراتي",
+                "subtitle": "كل ما ينتظرك، ولا شيء غيره.",
+                "counts": {
+                    "open": "{count} مفتوحة",
+                    "blocking": "{count} معيقة"
+                },
+                "tabs": {
+                    "open": "المفتوحة",
+                    "answered": "المُجابة",
+                    "archived": "المؤرشفة"
+                },
+                "filters": {
+                    "label": "تصفية القرارات",
+                    "kind": "النوع",
+                    "allKinds": "كل الأنواع",
+                    "search": "البحث في القرارات",
+                    "clear": "مسح الفلاتر",
+                    "remove": "إزالة الفلتر",
+                    "agentId": "الوكيل",
+                    "taskId": "المهمة",
+                    "missionId": "المبادرة"
+                },
+                "card": {
+                    "blocking": "مُعيق",
+                    "blockingRunParked": "التشغيل متوقف مؤقتًا",
+                    "blockingTaskBlocked": "المهمة معطّلة",
+                    "dormant": "مفتوح منذ 30 يومًا أو أكثر",
+                    "confidence": "متأكد بنسبة {percent}%",
+                    "notScored": "غير مُقيَّم"
+                },
+                "detail": {
+                    "none": "اختر قرارًا للإجابة عنه.",
+                    "whatHappened": "ما الذي حدث",
+                    "whatItTried": "ما الذي جرّبه",
+                    "risks": "المخاطر",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "القرار التالي",
+                    "previousDecision": "القرار السابق",
+                    "openTask": "فتح المهمة",
+                    "openMission": "فتح المبادرة",
+                    "openAgent": "فتح الوكيل",
+                    "pendingOne": "أجب عن هذا وسيستأنف {agent} من حيث توقف.",
+                    "pendingOneUnnamed": "أجب عن هذا وسيستأنف الوكيل من حيث توقف.",
+                    "archivedNote": "تمت أرشفة هذا القرار. للإجابة عنه، أعده إلى النشطة من علامة التبويب المؤرشفة.",
+                    "keyboardHint": "اضغط j أو k للتنقل بين القرارات."
+                },
+                "resolution": {
+                    "resumed": "يستأنف {agent} العمل.",
+                    "resumedUnnamed": "يستأنف الوكيل العمل.",
+                    "injected": "أُرسل إلى التشغيل الجاري بالفعل.",
+                    "none": "تمت الإجابة. لم يتبقَّ عمل متوقف مؤقتًا لإعادة تشغيله.",
+                    "queued": "في قائمة الانتظار: بانتظار مكان شاغر.",
+                    "failed": "تمت الإجابة، لكن تعذّرت إعادة تشغيل الوكيل تلقائيًا.",
+                    "alreadyDecided": "سبق اتخاذ القرار في مكان آخر.",
+                    "runNow": "افتح المهمة لتشغيلها الآن"
+                },
+                "empty": {
+                    "quietTitle": "لا شيء يحتاج إليك الآن.",
+                    "quietBody": "إما أن هذا خبر جيد جدًا، أو أن وكلاءك يتخذون قرارات كان ينبغي أن يسألوك عنها.",
+                    "quietFootnote": "لم يحتج إليك شيء منذ {days} يومًا.",
+                    "firstRunTitle": "لا توجد قرارات بعد.",
+                    "firstRunBody": "عندما يصادف الوكيل أمرًا لا ينبغي أن يقرره وحده، مثل إنفاق المال أو التواصل مع عميل أو الاختيار بين اتجاهين حقيقيين، يتوقف ويسألك هنا.",
+                    "firstRunHint": "حدّد للوكيل متى يسأل بكتابة ذلك في تعليماته.",
+                    "openAgents": "فتح الوكلاء",
+                    "reviewActivity": "مراجعة النشاط الأخير",
+                    "filteredTitle": "لا توجد قرارات تطابق هذه الفلاتر.",
+                    "answeredTitle": "لم تتم الإجابة عن أي شيء بعد.",
+                    "archivedTitle": "لا شيء مؤرشف."
+                },
+                "error": {
+                    "title": "تعذّر تحميل قراراتك.",
+                    "body": "لم نعرض قائمة انتظار فارغة، لأننا لا نستطيع معرفة ما إذا كانت فارغة.",
+                    "retry": "إعادة المحاولة",
+                    "lastKnown": "آخر عدد معروف: {count} مفتوحة."
+                },
+                "loadMore": "تحميل {count} أخرى",
+                "loadMoreError": "تعذّر تحميل المزيد من القرارات."
+            },
+            "sessionSource": {
+                "badge": "من جلسة",
+                "open": "فتح الجلسة"
             }
         },
         "title": "لوحة التحكم",

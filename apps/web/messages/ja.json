@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "受信トレイ",
+            "subtitle": "エージェントや Work から届いた質問、承認依頼、お知らせです。",
+            "unreadCount": "未読 {count} 件",
             "unreadDot": "未読",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "アクティブ",
+                "archived": "アーカイブ済み",
+                "decisions": "あなたの判断"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "表示",
+                "all": "すべてのメッセージ",
+                "fleet": "Fleet から",
+                "empty": "ここには Fleet からのメッセージはありません。"
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "質問",
+                "approval": "承認",
+                "escalation": "エスカレーション",
+                "notice": "お知らせ",
+                "mention": "メンション",
+                "assignment": "割り当て",
+                "email": "メール",
+                "other": "メッセージ"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "あなたの対応を待っているものはありません。",
+                "archived": "アーカイブ済みのメッセージはありません。"
+            },
+            "integrationSource": {
+                "fallbackLabel": "連携",
+                "open": "{source} で開く",
+                "occurredAt": "発生日時",
+                "email": {
+                    "from": "差出人",
+                    "to": "宛先",
+                    "subject": "件名",
+                    "received": "受信日時"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "メッセージの操作",
+                "markRead": "既読にする",
+                "markUnread": "未読にする",
+                "archive": "アーカイブ",
+                "unarchive": "アクティブに戻す",
+                "delete": "削除"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "Fleet から",
+                "node": "ノード",
+                "task": "タスク",
+                "branch": "ブランチ",
+                "pullRequest": "プルリクエスト"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "メッセージを選択すると内容が表示されます。",
+                "waitingBanner": "エージェントがあなたの返信を待っています。回答するまで実行は一時停止されます。",
+                "yourReply": "あなたの返信",
+                "noReplyText": "返信のテキストは記録されていません。",
+                "openInDecisions": "「あなたの判断」で開く"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "回答を選択",
+                "other": "その他（自分で入力）",
+                "recommended": "おすすめ",
+                "placeholder": "返信を入力…",
+                "send": "返信を送信",
+                "hint": "返信はそのままエージェントに届きます。",
+                "hintIntegration": "返信は {source} に送り返されます。",
+                "needsAnswer": "先に選択肢を選ぶか、返信を入力してください。",
+                "reasonRequired": "理由（必須）",
+                "reasonOptional": "理由（任意）",
+                "reasonHelper": "1 文で十分です。エージェントはこれをもとに学習します。",
+                "reasonMissing": "理由を 1 文で追加してください。"
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "返信を届けました。実行中のエージェントが受け取りました。",
+                "resumed": "返信を届けました。新しい実行が回答に対応しています。",
+                "approved": "承認しました。",
+                "rejected": "却下しました。",
+                "escalationResolved": "エスカレーションを解決しました。",
+                "alreadyDecided": "これはすでに別の場所で決定されています。",
+                "recorded": "返信を記録しました。",
+                "sessionAnswered": "セッションに回答を送信しました。"
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "メッセージをアーカイブしました。",
+                "unarchived": "メッセージをアクティブに戻しました。",
+                "deleted": "メッセージを削除しました。",
+                "error": "問題が発生しました。もう一度お試しください。"
+            },
+            "decisions": {
+                "title": "あなたの判断",
+                "subtitle": "あなたの対応を待っているものだけを、すべて表示します。",
+                "counts": {
+                    "open": "未対応 {count} 件",
+                    "blocking": "ブロック中 {count} 件"
+                },
+                "tabs": {
+                    "open": "未対応",
+                    "answered": "回答済み",
+                    "archived": "アーカイブ済み"
+                },
+                "filters": {
+                    "label": "判断を絞り込む",
+                    "kind": "種類",
+                    "allKinds": "すべての種類",
+                    "search": "判断を検索",
+                    "clear": "フィルターをクリア",
+                    "remove": "フィルターを削除",
+                    "agentId": "エージェント",
+                    "taskId": "タスク",
+                    "missionId": "ミッション"
+                },
+                "card": {
+                    "blocking": "ブロック中",
+                    "blockingRunParked": "実行を一時停止中",
+                    "blockingTaskBlocked": "タスクがブロック中",
+                    "dormant": "30 日以上未対応",
+                    "confidence": "確信度 {percent}%",
+                    "notScored": "未評価"
+                },
+                "detail": {
+                    "none": "判断を選択すると回答できます。",
+                    "whatHappened": "起きたこと",
+                    "whatItTried": "試したこと",
+                    "risks": "リスク",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "次の判断",
+                    "previousDecision": "前の判断",
+                    "openTask": "タスクを開く",
+                    "openMission": "ミッションを開く",
+                    "openAgent": "エージェントを開く",
+                    "pendingOne": "回答すると、{agent} が止まったところから再開します。",
+                    "pendingOneUnnamed": "回答すると、エージェントが止まったところから再開します。",
+                    "archivedNote": "この判断はアーカイブされています。回答するには、「アーカイブ済み」タブからアクティブに戻してください。",
+                    "keyboardHint": "j または k キーで判断を切り替えられます。"
+                },
+                "resolution": {
+                    "resumed": "{agent} が作業を再開しています。",
+                    "resumedUnnamed": "エージェントが作業を再開しています。",
+                    "injected": "すでに進行中の実行に送信しました。",
+                    "none": "回答しました。再開する一時停止中の作業はありませんでした。",
+                    "queued": "キューに追加しました。空きスロットを待っています。",
+                    "failed": "回答しましたが、エージェントを自動で再開できませんでした。",
+                    "alreadyDecided": "これはすでに別の場所で決定されています。",
+                    "runNow": "タスクを開いて今すぐ実行"
+                },
+                "empty": {
+                    "quietTitle": "今あなたが対応すべきものはありません。",
+                    "quietBody": "とても良い知らせか、エージェントがあなたに尋ねるべきことを自分で決めているかのどちらかです。",
+                    "quietFootnote": "{days} 日間、あなたの対応が必要なものはありませんでした。",
+                    "firstRunTitle": "まだ判断はありません。",
+                    "firstRunBody": "お金を使う、顧客に連絡する、現実的な 2 つの方向から選ぶなど、単独で決めるべきでないことに直面すると、エージェントは止まってここであなたに尋ねます。",
+                    "firstRunHint": "いつ尋ねるべきかは、エージェントの指示に書いて伝えてください。",
+                    "openAgents": "エージェント一覧を開く",
+                    "reviewActivity": "最近のアクティビティを確認",
+                    "filteredTitle": "このフィルターに一致する判断はありません。",
+                    "answeredTitle": "まだ回答したものはありません。",
+                    "archivedTitle": "アーカイブしたものはありません。"
+                },
+                "error": {
+                    "title": "判断を読み込めませんでした。",
+                    "body": "キューが空かどうか判断できないため、空のキューは表示していません。",
+                    "retry": "もう一度試す",
+                    "lastKnown": "最後に確認した時点: 未対応 {count} 件。"
+                },
+                "loadMore": "さらに {count} 件読み込む",
+                "loadMoreError": "続きの判断を読み込めませんでした。"
+            },
+            "sessionSource": {
+                "badge": "セッションから",
+                "open": "セッションを開く"
             }
         },
         "title": "ダッシュボード",

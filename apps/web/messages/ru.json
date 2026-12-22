@@ -696,74 +696,180 @@
             }
         },
         "inbox": {
-            "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
-            "unreadCount": "{count} unread",
+            "title": "Входящие",
+            "subtitle": "Вопросы, запросы на одобрение и уведомления от ваших агентов и Works.",
+            "unreadCount": "Непрочитанные: {count}",
             "unreadDot": "Не прочитано",
             "tabs": {
-                "active": "Active",
-                "archived": "Archived"
+                "active": "Активные",
+                "archived": "Архив",
+                "decisions": "Мои решения"
             },
             "sourceFilter": {
-                "label": "Show",
-                "all": "All messages",
-                "fleet": "From your fleet",
-                "empty": "No messages from your fleet here."
+                "label": "Показать",
+                "all": "Все сообщения",
+                "fleet": "Из вашего Fleet",
+                "empty": "Здесь нет сообщений из вашего Fleet."
             },
             "kind": {
-                "question": "Question",
-                "approval": "Approval",
-                "escalation": "Escalation",
-                "notice": "Notice"
+                "question": "Вопрос",
+                "approval": "Одобрение",
+                "escalation": "Эскалация",
+                "notice": "Уведомление",
+                "mention": "Упоминание",
+                "assignment": "Назначение",
+                "email": "Письмо",
+                "other": "Сообщение"
             },
             "empty": {
-                "active": "Nothing is waiting on you.",
-                "archived": "No archived messages."
+                "active": "Вас ничего не ждёт.",
+                "archived": "Нет архивных сообщений."
+            },
+            "integrationSource": {
+                "fallbackLabel": "Интеграция",
+                "open": "Открыть в {source}",
+                "occurredAt": "Произошло",
+                "email": {
+                    "from": "От",
+                    "to": "Кому",
+                    "subject": "Тема",
+                    "received": "Получено"
+                }
             },
             "rowMenu": {
-                "label": "Message actions",
-                "markRead": "Mark as read",
-                "markUnread": "Mark as unread",
-                "archive": "Archive",
-                "unarchive": "Move to Active",
-                "delete": "Delete"
+                "label": "Действия с сообщением",
+                "markRead": "Отметить как прочитанное",
+                "markUnread": "Отметить как непрочитанное",
+                "archive": "Архивировать",
+                "unarchive": "Переместить в активные",
+                "delete": "Удалить"
             },
             "fleet": {
-                "badge": "From your fleet",
-                "node": "Node",
-                "task": "Task",
-                "branch": "Branch",
-                "pullRequest": "Pull request"
+                "badge": "Из вашего Fleet",
+                "node": "Узел",
+                "task": "Задача",
+                "branch": "Ветка",
+                "pullRequest": "Пул-реквест"
             },
             "detail": {
-                "none": "Select a message to read it.",
-                "waitingBanner": "The agent is waiting for your reply. Its run is paused until you answer.",
-                "yourReply": "Your reply",
-                "noReplyText": "No reply text was recorded."
+                "none": "Выберите сообщение, чтобы прочитать его.",
+                "waitingBanner": "Агент ждёт вашего ответа. Его запуск приостановлен, пока вы не ответите.",
+                "yourReply": "Ваш ответ",
+                "noReplyText": "Текст ответа не сохранён.",
+                "openInDecisions": "Открыть в разделе «Мои решения»"
             },
             "reply": {
-                "chooseOption": "Choose an answer",
-                "other": "Other (write your own)",
-                "recommended": "Recommended",
-                "placeholder": "Write your reply…",
-                "send": "Send Reply",
-                "hint": "Your reply goes straight back to the agent.",
-                "needsAnswer": "Pick an option or write a reply first."
+                "chooseOption": "Выберите ответ",
+                "other": "Другое (напишите свой ответ)",
+                "recommended": "Рекомендуется",
+                "placeholder": "Напишите ответ…",
+                "send": "Отправить ответ",
+                "hint": "Ваш ответ сразу вернётся агенту.",
+                "hintIntegration": "Ваш ответ будет отправлен обратно в {source}.",
+                "needsAnswer": "Сначала выберите вариант или напишите ответ.",
+                "reasonRequired": "Почему? (обязательно)",
+                "reasonOptional": "Почему? (необязательно)",
+                "reasonHelper": "Достаточно одного предложения. Именно на этом учится агент.",
+                "reasonMissing": "Добавьте одно предложение с объяснением."
             },
             "routed": {
-                "steered": "Reply delivered — the running agent picked it up.",
-                "resumed": "Reply delivered — a new run is answering it.",
-                "approved": "Approved.",
-                "rejected": "Rejected.",
-                "escalationResolved": "Escalation resolved.",
-                "alreadyDecided": "This was already decided elsewhere.",
-                "recorded": "Reply recorded."
+                "steered": "Ответ доставлен: работающий агент его получил.",
+                "resumed": "Ответ доставлен: на него отвечает новый запуск.",
+                "approved": "Одобрено.",
+                "rejected": "Отклонено.",
+                "escalationResolved": "Эскалация закрыта.",
+                "alreadyDecided": "Это уже решено в другом месте.",
+                "recorded": "Ответ сохранён.",
+                "sessionAnswered": "Ответ отправлен в сессию."
             },
             "toast": {
-                "archived": "Message archived.",
-                "unarchived": "Message moved back to Active.",
-                "deleted": "Message deleted.",
-                "error": "Something went wrong. Please try again."
+                "archived": "Сообщение перемещено в архив.",
+                "unarchived": "Сообщение возвращено в активные.",
+                "deleted": "Сообщение удалено.",
+                "error": "Что-то пошло не так. Попробуйте ещё раз."
+            },
+            "decisions": {
+                "title": "Мои решения",
+                "subtitle": "Всё, что ждёт вас, и ничего лишнего.",
+                "counts": {
+                    "open": "Открытые: {count}",
+                    "blocking": "Блокирующие: {count}"
+                },
+                "tabs": {
+                    "open": "Открытые",
+                    "answered": "Отвеченные",
+                    "archived": "Архив"
+                },
+                "filters": {
+                    "label": "Фильтр решений",
+                    "kind": "Тип",
+                    "allKinds": "Все типы",
+                    "search": "Поиск решений",
+                    "clear": "Сбросить фильтры",
+                    "remove": "удалить фильтр",
+                    "agentId": "Агент",
+                    "taskId": "Задача",
+                    "missionId": "Миссия"
+                },
+                "card": {
+                    "blocking": "Блокирует",
+                    "blockingRunParked": "Запуск приостановлен",
+                    "blockingTaskBlocked": "Задача заблокирована",
+                    "dormant": "Открыто 30+ дней",
+                    "confidence": "Уверенность: {percent}%",
+                    "notScored": "без оценки"
+                },
+                "detail": {
+                    "none": "Выберите решение, чтобы ответить на него.",
+                    "whatHappened": "Что произошло",
+                    "whatItTried": "Что было испробовано",
+                    "risks": "Риски",
+                    "positionWalker": "{index} / {total}",
+                    "nextDecision": "Следующее решение",
+                    "previousDecision": "Предыдущее решение",
+                    "openTask": "Открыть задачу",
+                    "openMission": "Открыть миссию",
+                    "openAgent": "Открыть агента",
+                    "pendingOne": "Ответьте, и {agent} продолжит работу с того места, где она остановилась.",
+                    "pendingOneUnnamed": "Ответьте, и агент продолжит работу с того места, где она остановилась.",
+                    "archivedNote": "Это решение перемещено в архив. Чтобы ответить на него, верните его в активные на вкладке «Архив».",
+                    "keyboardHint": "Нажмите j или k, чтобы переходить между решениями."
+                },
+                "resolution": {
+                    "resumed": "{agent} возобновляет работу.",
+                    "resumedUnnamed": "Агент возобновляет работу.",
+                    "injected": "Отправлено в уже идущий запуск.",
+                    "none": "Ответ дан. Приостановленной работы для перезапуска не осталось.",
+                    "queued": "В очереди: ожидает свободного слота.",
+                    "failed": "Ответ дан, но агента не удалось перезапустить автоматически.",
+                    "alreadyDecided": "Это уже решено в другом месте.",
+                    "runNow": "Откройте задачу, чтобы запустить её сейчас"
+                },
+                "empty": {
+                    "quietTitle": "Сейчас ничего не требует вашего участия.",
+                    "quietBody": "Это либо очень хорошая новость, либо ваши агенты сами решают то, о чём должны спрашивать вас.",
+                    "quietFootnote": "Уже {days} дн. ничего не требовало вашего участия.",
+                    "firstRunTitle": "Решений пока нет.",
+                    "firstRunBody": "Когда агент сталкивается с тем, что не должен решать в одиночку (потратить деньги, связаться с клиентом, выбрать между двумя реальными направлениями), он останавливается и спрашивает вас здесь.",
+                    "firstRunHint": "Укажите агенту, когда спрашивать, прописав это в его инструкциях.",
+                    "openAgents": "Открыть раздел «Агенты»",
+                    "reviewActivity": "Просмотреть недавнюю активность",
+                    "filteredTitle": "Нет решений, соответствующих этим фильтрам.",
+                    "answeredTitle": "Отвеченных решений пока нет.",
+                    "archivedTitle": "В архиве пусто."
+                },
+                "error": {
+                    "title": "Не удалось загрузить ваши решения.",
+                    "body": "Мы не показываем пустую очередь, потому что не можем определить, пуста ли она.",
+                    "retry": "Повторить",
+                    "lastKnown": "Последнее известное число открытых: {count}."
+                },
+                "loadMore": "Загрузить ещё {count}",
+                "loadMoreError": "Не удалось загрузить больше решений."
+            },
+            "sessionSource": {
+                "badge": "Из сессии",
+                "open": "Открыть сессию"
             }
         },
         "title": "Панель управления",
