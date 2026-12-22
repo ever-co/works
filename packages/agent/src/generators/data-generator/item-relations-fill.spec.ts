@@ -195,11 +195,13 @@ describe('item relations fill', () => {
             expect(parsed.relations).toHaveLength(1);
         });
 
-        it('keeps the other relations of an answer when one entry has no name', () => {
+        it('keeps the other relations of an answer when an entry has no name or no type', () => {
             const parsed = foundRelationsSchema.parse({
                 relations: [
                     { type: 'alternative_to', name: null },
                     { type: 'built_on' },
+                    { type: null, name: 'Relaybox' },
+                    { name: 'Tablefox' },
                     { type: 'integrates_with', name: 'Gridnote', url: 'https://gridnote.example' },
                 ],
             });

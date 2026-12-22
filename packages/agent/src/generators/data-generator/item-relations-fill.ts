@@ -59,9 +59,9 @@ Rules:
 export const foundRelationsSchema = z.object({
     relations: z.array(
         z.object({
-            type: z.string(),
-            // An entry without a name is dropped by `mergeItemRelations`; it must not fail the
-            // whole answer, and with it the other relations of the item.
+            // An entry without a type or a name is dropped by `mergeItemRelations`; it must not
+            // fail the whole answer, and with it the other relations of the item.
+            type: z.string().nullable().optional(),
             name: z.string().nullable().optional(),
             url: z.string().nullable().optional(),
         }),
