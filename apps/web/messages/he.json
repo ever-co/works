@@ -12608,6 +12608,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "לא בעותק עבודה",
+                "worktreeOf": "worktree של {folder}",
+                "folderGone": "התיקייה כבר לא קיימת",
+                "worktreeRemoved": "ה-worktree הוסר · הענף {branch} נשמר"
+            },
+            "instructions": {
+                "title": "פעולות Fleet",
+                "intro": "כך {agent} מבצע קומיטים, פותח בקשות משיכה וכותב סיכומים בהפעלות במחשבים שלכם. שדות ריקים משתמשים בברירת המחדל של Ever Works.",
+                "blockError": "לא ניתן היה לקרוא את המקטע fleet ב-agent.yml ({error}). ברירות המחדל חלות עד שהוא יתוקן.",
+                "prefix": "קידומת הענף",
+                "prefixDefault": "ברירת המחדל: {prefix}. worktrees חדשים מקבלים ענפים כמו {prefix}/fix-login",
+                "usesDefault": "משתמש בברירת המחדל",
+                "default": "ברירת מחדל",
+                "unknownPlaceholders": "לא יוזן ערך במקום {names}, והטקסט יוקלד כמו שהוא",
+                "placeholders": "הערכים של {branch}, {base}, {pull} ו-{task} מוזנים כשהפעולה נשלחת.",
+                "save": "שמירת פעולות Fleet",
+                "saving": "שומר…",
+                "saved": "נשמר ב-agent.yml",
+                "failed": "לא ניתן היה לשמור"
+            },
+            "cleanUp": {
+                "button": "ניקוי",
+                "title": "הסרת ה-worktree הזה אחרי שבקשת המשיכה שלו הסתיימה. הענף {branch} נשמר",
+                "confirm": "להסיר את ה-worktree של {branch} ב-{node}? הענף נשמר.",
+                "typeName": "הקלידו {name} לאישור",
+                "remove": "הסרת ה-worktree",
+                "cancel": "ביטול",
+                "done": "ה-worktree הוסר · הענף {branch} נשמר"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "פתוחה",
+                    "draft": "טיוטה",
+                    "merged": "מוזגה",
+                    "closed": "סגורה"
+                },
+                "checks": {
+                    "passing": "הבדיקות עוברות",
+                    "failing": "הבדיקות נכשלות",
+                    "pending": "הבדיקות רצות",
+                    "none": "לא דווחו בדיקות"
+                },
+                "unknown": "PR: לא ידוע (אין גישה ל-GitHub כבר {minutes} דק׳)",
+                "stale": "אין גישה ל-GitHub כבר {minutes} דק׳"
+            },
+            "detail": {
+                "changes": "שינויים",
+                "refreshTitle": "קריאה מחדש של מצב ה-git במחשב עכשיו",
+                "offline": "{node} מנותק (נראה לאחרונה {age})"
+            },
+            "changes": {
+                "title": "שינויים",
+                "refresh": "רענון",
+                "close": "סגירה",
+                "loading": "קורא את השינויים במחשב…",
+                "clean": "אין שינויים ללא קומיט.",
+                "summary": "{files, plural, one {קובץ אחד עם שינויים} two {שני קבצים עם שינויים} other {# קבצים עם שינויים}}, עדיין ללא קומיט",
+                "binary": "בינארי",
+                "noPatch": "לא מוצגים הבדלים לקובץ הזה.",
+                "fileCut": "… נחתך ב-64 KiB",
+                "refreshesWhile": "מתרענן כל 10 שנ׳ בזמן העבודה של {who}",
+                "refreshesWhileSession": "מתרענן כל 10 שנ׳ בזמן שההפעלה עובדת",
+                "refreshOnDemand": "לרענון לחצו על ↻",
+                "omitted": "{files, plural, one {קובץ אחד הושמט} two {שני קבצים הושמטו} other {# קבצים הושמטו}} ({size})",
+                "seePullRequest": "ראו את בקשת המשיכה",
+                "status": {
+                    "modified": "שונה",
+                    "added": "נוסף",
+                    "deleted": "נמחק",
+                    "renamed": "השם שונה",
+                    "copied": "הועתק",
+                    "untracked": "חדש",
+                    "conflicted": "קונפליקט",
+                    "typeChanged": "הסוג שונה"
+                }
+            },
+            "where": {
+                "checkoutLabel": "עותק עבודה ב-{node}",
+                "noCheckout": "ללא: שימוש בתיקייה שלמטה",
+                "modeLabel": "היכן ההפעלה עובדת",
+                "existing": "עותק עבודה קיים",
+                "worktree": "worktree חדש",
+                "clone": "שכפול חדש",
+                "existingNote": "ההפעלה עובדת בעותק העבודה הזה כמו שהוא.",
+                "existingAgentNote": "הסוכן עובד בעותק העבודה הזה כמו שהוא: סוכן אחר שיעבוד שם ידרוס את השינויים שלו.",
+                "worktreeNote": "worktree חדש של עותק העבודה הזה, בענף משלו: מוכן תוך שניות, עם היסטוריה משותפת.",
+                "cloneNote": "שכפול חדש של אותו מאגר, בענף משלו ובתיקייה משלו."
+            },
+            "branch": {
+                "label": "ענף",
+                "checking": "בודק את הענף…",
+                "neverUsed": "עוד לא היה בשימוש ב-{repository}",
+                "suffixed": "{base} כבר קיים, ייעשה שימוש ב-{branch}",
+                "taskBranch": "הענף של המשימה עצמה",
+                "edited": "הענף שלכם: הוא נבדק שוב כשה-worktree נוצר",
+                "invalid": "git לא מקבל את שם הענף הזה",
+                "remoteUnchecked": "לא ניתן היה לבדוק מול המאגר המרוחק",
+                "failed": "לא ניתן היה להציע ענף"
+            },
+            "errorTitles": {
+                "notFound": "לא נמצא",
+                "invalid": "לא אפשרי",
+                "unreachable": "אין חיבור",
+                "consentMissing": "לא מותר במחשב הזה",
+                "permissionDenied": "לא מותר",
+                "killSwitch": "כל המחשבים נעצרו",
+                "limitExceeded": "יותר מדי בבת אחת",
+                "busy": "עסוק",
+                "operationFailed": "הפעולה לא הושלמה",
+                "internal": "משהו השתבש"
+            },
+            "actions": {
+                "button": "פעולות",
+                "loading": "בודק מה אפשר לעשות בהפעלה הזו…",
+                "theAgent": "הסוכן",
+                "shellNote": "בהפעלת shell אין סוכן שאפשר לתת לו הנחיה: השתמשו ב\"שינויים\" וב\"ניקוי\".",
+                "notInCheckout": "ההפעלה הזו לא בעותק עבודה",
+                "none": "אין כרגע פעולות להציע.",
+                "unresolved": "{count, plural, one {הערה אחת שלא נפתרה} two {שתי הערות שלא נפתרו} other {# הערות שלא נפתרו}}",
+                "protectedShort": "דוחף לענף מוגן",
+                "hidden": "\"{action}\" לא זמין: {reason}",
+                "labels": {
+                    "commit": "ביצוע קומיט",
+                    "commitPush": "קומיט ודחיפה",
+                    "pullRequest": "פתיחת בקשת משיכה",
+                    "update": "עדכון בקשת המשיכה #{number}",
+                    "review": "סקירת השינויים",
+                    "fixComments": "טיפול בהערות הסקירה",
+                    "resolveConflicts": "פתרון קונפליקטים",
+                    "recap": "כתיבת סיכום"
+                },
+                "reasons": {
+                    "shellSession": "בהפעלת shell אין סוכן שאפשר לתת לו הנחיה",
+                    "ended": "ההפעלה הסתיימה, התחילו אותה מחדש",
+                    "notInCheckout": "ההפעלה הזו לא בעותק עבודה",
+                    "noBranch": "עותק העבודה לא נמצא על ענף",
+                    "defaultBranch": "לא על {branch}",
+                    "protectedBranch": "הענף {branch} מוגן",
+                    "noOpenPullRequest": "אין בקשת משיכה פתוחה",
+                    "noUnresolvedComments": "אין הערות סקירה שלא נפתרו",
+                    "mergeable": "אפשר למזג את בקשת המשיכה ללא קונפליקטים"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} ב-{node}",
+                "yourSession": "ההפעלה שלכם",
+                "theAgent": "הסוכן",
+                "promptLabel": "ההנחיה שתוקלד בהפעלה",
+                "ownTemplate": "התבנית של {who}",
+                "defaultTemplate": "התבנית של Ever Works",
+                "stillAsks": "{who} עדיין ישאל אתכם לפני הרצה של כל דבר שלא אישרתם.",
+                "stillAsksOwner": "ה-CLI עדיין ישאל אתכם לפני הרצה של כל דבר שלא אישרתם.",
+                "costAgent": "משתמש במודל של {who}, ומוצג ב\"פעולות עד כה\" עם העלות.",
+                "costOwner": "רץ עם ההתחברות שלכם. העלות הכוללת של ההפעלה מוצגת ב\"פעולות עד כה\".",
+                "pushesProtected": "הפעולה דוחפת ישירות אל {branch}.",
+                "readAsAnswer": "{who} בהמתנה לתשובה: הפעולה שלכם תיקרא כתשובה.",
+                "cancel": "ביטול",
+                "send": "שליחה",
+                "sending": "שולח…",
+                "sent": "נשלח: {action}",
+                "notDelivered": "לא נמסר: לא התקבל אישור מ-{node}. שלחו שוב מתוך \"פעולות עד כה\"."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "פתיחת בקשת משיכה",
+                "titleUpdate": "עדכון בקשת המשיכה #{number}",
+                "branchLine": "מ-{branch} אל {base}",
+                "notPushed": "הענף עוד לא נדחף: דחפו אותו קודם, אחרת לא ניתן יהיה לפתוח את בקשת המשיכה.",
+                "titleLabel": "כותרת",
+                "bodyLabel": "תיאור",
+                "draft": "טיוטה",
+                "byPlatform": "נפתחת על ידי Ever Works בשמכם דרך ה-GitHub App.",
+                "cancel": "ביטול",
+                "submitOpen": "פתיחת בקשת המשיכה",
+                "submitUpdate": "עדכון",
+                "working": "בביצוע…",
+                "opened": "בקשת המשיכה #{number} נפתחה",
+                "updated": "בקשת המשיכה #{number} עודכנה"
+            },
+            "ledger": {
+                "title": "פעולות עד כה",
+                "costUnknown": "העלות לא ידועה",
+                "sessionTotalOnly": "סך ההפעלה בלבד",
+                "cost": "≈ {tokens} אסימונים · {cost}",
+                "notDelivered": "לא נמסר",
+                "pending": "שולח…",
+                "resend": "שליחה מחדש",
+                "stillNotDelivered": "עדיין לא נמסר: לא התקבל אישור מהמחשב."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

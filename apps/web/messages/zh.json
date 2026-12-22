@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "不在工作副本中",
+                "worktreeOf": "{folder} 的工作树",
+                "folderGone": "文件夹已不存在",
+                "worktreeRemoved": "工作树已移除 · 分支 {branch} 已保留"
+            },
+            "instructions": {
+                "title": "Fleet 操作",
+                "intro": "设置 {agent} 在您计算机上的会话中如何提交、创建拉取请求和撰写摘要。留空的字段使用 Ever Works 默认值。",
+                "blockError": "无法读取 agent.yml 中的 fleet 块（{error}）；修复之前将使用默认值。",
+                "prefix": "分支前缀",
+                "prefixDefault": "默认：{prefix}。新工作树的分支形如 {prefix}/fix-login",
+                "usesDefault": "使用默认值",
+                "default": "默认",
+                "unknownPlaceholders": "{names} 不会被替换，将按原样输入",
+                "placeholders": "发送操作时会填入 {branch}、{base}、{pull} 和 {task} 的实际值。",
+                "save": "保存 Fleet 操作",
+                "saving": "正在保存…",
+                "saved": "已保存到 agent.yml",
+                "failed": "无法保存"
+            },
+            "cleanUp": {
+                "button": "清理",
+                "title": "拉取请求已完成，可移除此工作树；分支 {branch} 会保留",
+                "confirm": "要移除 {node} 上 {branch} 的工作树吗？分支会保留。",
+                "typeName": "输入 {name} 以确认",
+                "remove": "移除工作树",
+                "cancel": "取消",
+                "done": "工作树已移除 · 分支 {branch} 已保留"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "开放",
+                    "draft": "草稿",
+                    "merged": "已合并",
+                    "closed": "已关闭"
+                },
+                "checks": {
+                    "passing": "检查通过",
+                    "failing": "检查失败",
+                    "pending": "检查运行中",
+                    "none": "未报告检查"
+                },
+                "unknown": "PR：未知（无法连接 GitHub 已 {minutes} 分钟）",
+                "stale": "无法连接 GitHub 已 {minutes} 分钟"
+            },
+            "detail": {
+                "changes": "变更",
+                "refreshTitle": "立即在计算机上重新读取 git 状态",
+                "offline": "{node} 已离线（最后在线 {age}）"
+            },
+            "changes": {
+                "title": "变更",
+                "refresh": "刷新",
+                "close": "关闭",
+                "loading": "正在读取计算机上的变更…",
+                "clean": "没有未提交的变更。",
+                "summary": "{files, plural, other {# 个文件有变更}}，尚未提交",
+                "binary": "二进制",
+                "noPatch": "此文件不显示差异。",
+                "fileCut": "… 已在 64 KiB 处截断",
+                "refreshesWhile": "{who} 工作时每 10 秒刷新一次",
+                "refreshesWhileSession": "会话工作时每 10 秒刷新一次",
+                "refreshOnDemand": "点击 ↻ 刷新",
+                "omitted": "已省略 {files, plural, other {# 个文件}}（{size}）",
+                "seePullRequest": "查看拉取请求",
+                "status": {
+                    "modified": "已修改",
+                    "added": "已添加",
+                    "deleted": "已删除",
+                    "renamed": "已重命名",
+                    "copied": "已复制",
+                    "untracked": "新文件",
+                    "conflicted": "冲突",
+                    "typeChanged": "类型已更改"
+                }
+            },
+            "where": {
+                "checkoutLabel": "{node} 上的工作副本",
+                "noCheckout": "无：使用下方的文件夹",
+                "modeLabel": "会话的工作位置",
+                "existing": "现有工作副本",
+                "worktree": "新工作树",
+                "clone": "全新克隆",
+                "existingNote": "会话直接在此工作副本的当前状态上工作。",
+                "existingAgentNote": "代理直接在此工作副本的当前状态上工作。如果另一个代理也在这里工作，会覆盖它的变更。",
+                "worktreeNote": "为此工作副本新建工作树，使用自己的分支：数秒即可就绪，并与其共享历史记录。",
+                "cloneNote": "同一仓库的全新克隆，使用自己的分支和自己的文件夹。"
+            },
+            "branch": {
+                "label": "分支",
+                "checking": "正在检查分支…",
+                "neverUsed": "从未在 {repository} 上使用过",
+                "suffixed": "{base} 已存在，将使用 {branch}",
+                "taskBranch": "任务自己的分支",
+                "edited": "您指定的分支，创建工作树时会再次检查",
+                "invalid": "git 不接受此分支名称",
+                "remoteUnchecked": "无法向远程仓库确认",
+                "failed": "无法建议分支"
+            },
+            "errorTitles": {
+                "notFound": "未找到",
+                "invalid": "无法执行",
+                "unreachable": "未连接",
+                "consentMissing": "此计算机上不允许",
+                "permissionDenied": "不允许",
+                "killSwitch": "所有计算机均已停止",
+                "limitExceeded": "同时进行的过多",
+                "busy": "忙碌",
+                "operationFailed": "未能完成",
+                "internal": "出了点问题"
+            },
+            "actions": {
+                "button": "操作",
+                "loading": "正在读取此会话可执行的操作…",
+                "theAgent": "代理",
+                "shellNote": "Shell 会话没有可接收提示的代理，请使用“变更”和“清理”。",
+                "notInCheckout": "此会话不在工作副本中",
+                "none": "当前没有可用的操作。",
+                "unresolved": "{count, plural, other {# 条未解决}}",
+                "protectedShort": "会推送到受保护的分支",
+                "hidden": "“{action}”不可用：{reason}",
+                "labels": {
+                    "commit": "提交",
+                    "commitPush": "提交并推送",
+                    "pullRequest": "创建拉取请求",
+                    "update": "更新拉取请求 #{number}",
+                    "review": "审查变更",
+                    "fixComments": "处理审查评论",
+                    "resolveConflicts": "解决冲突",
+                    "recap": "撰写摘要"
+                },
+                "reasons": {
+                    "shellSession": "Shell 会话没有可接收提示的代理",
+                    "ended": "会话已结束，请重新启动",
+                    "notInCheckout": "此会话不在工作副本中",
+                    "noBranch": "工作副本不在任何分支上",
+                    "defaultBranch": "不能在 {branch} 上执行",
+                    "protectedBranch": "{branch} 受保护",
+                    "noOpenPullRequest": "没有开放的拉取请求",
+                    "noUnresolvedComments": "没有未解决的审查评论",
+                    "mergeable": "拉取请求可以无冲突合并"
+                }
+            },
+            "sheet": {
+                "title": "{action}：{node} 上的 {who}",
+                "yourSession": "您的会话",
+                "theAgent": "代理",
+                "promptLabel": "输入到会话中的提示",
+                "ownTemplate": "{who} 自己的模板",
+                "defaultTemplate": "Ever Works 模板",
+                "stillAsks": "在运行您尚未允许的任何内容之前，{who} 仍会先询问。",
+                "stillAsksOwner": "在运行您尚未允许的任何内容之前，CLI 仍会先询问。",
+                "costAgent": "使用 {who} 的模型；会连同费用显示在“迄今的操作”中。",
+                "costOwner": "使用您自己的登录运行；会话的总费用显示在“迄今的操作”中。",
+                "pushesProtected": "这会直接推送到 {branch}。",
+                "readAsAnswer": "{who} 正在等待回答，您的操作会被当作回答。",
+                "cancel": "取消",
+                "send": "发送",
+                "sending": "正在发送…",
+                "sent": "已发送：{action}",
+                "notDelivered": "未送达：{node} 未确认。请在“迄今的操作”中重新发送。"
+            },
+            "pullRequestDialog": {
+                "titleOpen": "创建拉取请求",
+                "titleUpdate": "更新拉取请求 #{number}",
+                "branchLine": "{branch} 合并到 {base}",
+                "notPushed": "分支尚未推送。请先推送，否则无法创建拉取请求。",
+                "titleLabel": "标题",
+                "bodyLabel": "描述",
+                "draft": "草稿",
+                "byPlatform": "由 Ever Works 通过 GitHub App 以您的身份创建。",
+                "cancel": "取消",
+                "submitOpen": "创建拉取请求",
+                "submitUpdate": "更新",
+                "working": "正在处理…",
+                "opened": "拉取请求 #{number} 已创建",
+                "updated": "拉取请求 #{number} 已更新"
+            },
+            "ledger": {
+                "title": "迄今的操作",
+                "costUnknown": "费用未知",
+                "sessionTotalOnly": "仅会话总计",
+                "cost": "约 {tokens} token · {cost}",
+                "notDelivered": "未送达",
+                "pending": "正在发送…",
+                "resend": "重新发送",
+                "stillNotDelivered": "仍未送达：计算机未确认。"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

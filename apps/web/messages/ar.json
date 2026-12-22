@@ -12608,6 +12608,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "ليست في نسخة عمل",
+                "worktreeOf": "worktree تابع لـ {folder}",
+                "folderGone": "المجلد لم يعد موجودًا",
+                "worktreeRemoved": "أُزيل الـ worktree · بقي الفرع {branch}"
+            },
+            "instructions": {
+                "title": "إجراءات Fleet",
+                "intro": "كيف يودع {agent} التغييرات ويفتح طلبات السحب ويكتب الملخصات في الجلسات على حواسيبك. الحقول الفارغة تستخدم القيمة الافتراضية من Ever Works.",
+                "blockError": "تعذّرت قراءة قسم fleet في agent.yml ({error})، وتُطبَّق القيم الافتراضية إلى أن يُصلَح.",
+                "prefix": "بادئة الفرع",
+                "prefixDefault": "الافتراضي: {prefix}. تحصل الـ worktrees الجديدة على فروع مثل {prefix}/fix-login",
+                "usesDefault": "يستخدم القيمة الافتراضية",
+                "default": "الافتراضي",
+                "unknownPlaceholders": "لا تُملأ قيمة {names}، وستُكتب كما هي",
+                "placeholders": "تُملأ قيم {branch} و{base} و{pull} و{task} عند إرسال الإجراء.",
+                "save": "حفظ إجراءات Fleet",
+                "saving": "جارٍ الحفظ…",
+                "saved": "تم الحفظ في agent.yml",
+                "failed": "تعذّر الحفظ"
+            },
+            "cleanUp": {
+                "button": "تنظيف",
+                "title": "إزالة هذا الـ worktree بعد انتهاء طلب السحب الخاص به، مع إبقاء الفرع {branch}",
+                "confirm": "هل تريد إزالة الـ worktree الخاص بالفرع {branch} على {node}؟ سيبقى الفرع.",
+                "typeName": "اكتب {name} للتأكيد",
+                "remove": "إزالة الـ worktree",
+                "cancel": "إلغاء",
+                "done": "أُزيل الـ worktree · بقي الفرع {branch}"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "مفتوح",
+                    "draft": "مسودة",
+                    "merged": "مدموج",
+                    "closed": "مغلق"
+                },
+                "checks": {
+                    "passing": "الفحوصات ناجحة",
+                    "failing": "الفحوصات فاشلة",
+                    "pending": "الفحوصات جارية",
+                    "none": "لم يُبلَّغ عن أي فحوصات"
+                },
+                "unknown": "PR: غير معروف (يتعذّر الوصول إلى GitHub منذ {minutes} د)",
+                "stale": "يتعذّر الوصول إلى GitHub منذ {minutes} د"
+            },
+            "detail": {
+                "changes": "التغييرات",
+                "refreshTitle": "إعادة قراءة حالة git على الحاسوب الآن",
+                "offline": "{node} غير متصل (آخر ظهور {age})"
+            },
+            "changes": {
+                "title": "التغييرات",
+                "refresh": "تحديث",
+                "close": "إغلاق",
+                "loading": "جارٍ قراءة التغييرات على الحاسوب…",
+                "clean": "لا توجد تغييرات غير مودعة.",
+                "summary": "{files, plural, zero {لا ملفات متغيرة} one {ملف واحد متغير} two {ملفان متغيران} few {# ملفات متغيرة} many {# ملفًا متغيرًا} other {# ملف متغير}}، دون إيداع حتى الآن",
+                "binary": "ثنائي",
+                "noPatch": "لا تُعرض فروق لهذا الملف.",
+                "fileCut": "… اقتُطع عند 64 KiB",
+                "refreshesWhile": "تحديث كل 10 ثوانٍ أثناء عمل {who}",
+                "refreshesWhileSession": "تحديث كل 10 ثوانٍ أثناء عمل الجلسة",
+                "refreshOnDemand": "للتحديث اضغط ↻",
+                "omitted": "أُغفل {files, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} ({size})",
+                "seePullRequest": "راجع طلب السحب",
+                "status": {
+                    "modified": "معدّل",
+                    "added": "مضاف",
+                    "deleted": "محذوف",
+                    "renamed": "أُعيدت تسميته",
+                    "copied": "منسوخ",
+                    "untracked": "جديد",
+                    "conflicted": "تعارض",
+                    "typeChanged": "تغيّر نوعه"
+                }
+            },
+            "where": {
+                "checkoutLabel": "نسخة العمل على {node}",
+                "noCheckout": "بدون: يُستخدم المجلد أدناه",
+                "modeLabel": "أين تعمل الجلسة",
+                "existing": "نسخة عمل موجودة",
+                "worktree": "worktree جديد",
+                "clone": "نسخة مستنسخة جديدة",
+                "existingNote": "تعمل الجلسة في نسخة العمل هذه كما هي.",
+                "existingAgentNote": "يعمل الوكيل في نسخة العمل هذه كما هي: أي وكيل آخر فيها سيكتب فوق تغييراته.",
+                "worktreeNote": "worktree جديد من نسخة العمل هذه، على فرع خاص به: جاهز خلال ثوانٍ ويشاركها السجل نفسه.",
+                "cloneNote": "نسخة مستنسخة جديدة من المستودع نفسه، على فرع خاص بها وفي مجلد خاص بها."
+            },
+            "branch": {
+                "label": "الفرع",
+                "checking": "جارٍ التحقق من الفرع…",
+                "neverUsed": "لم يُستخدم من قبل في {repository}",
+                "suffixed": "{base} موجود، سيُستخدم {branch}",
+                "taskBranch": "الفرع الخاص بالمهمة",
+                "edited": "فرعك: يُتحقق منه مرة أخرى عند إنشاء الـ worktree",
+                "invalid": "لا يقبل git اسم الفرع هذا",
+                "remoteUnchecked": "تعذّر التحقق من المستودع البعيد",
+                "failed": "تعذّر اقتراح فرع"
+            },
+            "errorTitles": {
+                "notFound": "غير موجود",
+                "invalid": "غير ممكن",
+                "unreachable": "لا يوجد اتصال",
+                "consentMissing": "غير مسموح على هذا الحاسوب",
+                "permissionDenied": "غير مسموح",
+                "killSwitch": "كل الحواسيب متوقفة",
+                "limitExceeded": "عدد كبير جدًا في وقت واحد",
+                "busy": "مشغول",
+                "operationFailed": "لم تكتمل العملية",
+                "internal": "حدث خطأ ما"
+            },
+            "actions": {
+                "button": "الإجراءات",
+                "loading": "جارٍ معرفة ما يمكن لهذه الجلسة فعله…",
+                "theAgent": "الوكيل",
+                "shellNote": "لا يوجد وكيل في جلسة shell لتلقّي الموجّه: استخدم «التغييرات» و«تنظيف».",
+                "notInCheckout": "هذه الجلسة ليست في نسخة عمل",
+                "none": "لا إجراءات متاحة الآن.",
+                "unresolved": "{count, plural, zero {لا تعليقات غير محلولة} one {تعليق واحد غير محلول} two {تعليقان غير محلولين} few {# تعليقات غير محلولة} many {# تعليقًا غير محلول} other {# تعليق غير محلول}}",
+                "protectedShort": "يدفع إلى فرع محمي",
+                "hidden": "«{action}» غير متاح: {reason}",
+                "labels": {
+                    "commit": "إيداع",
+                    "commitPush": "إيداع ودفع",
+                    "pullRequest": "فتح طلب سحب",
+                    "update": "تحديث طلب السحب #{number}",
+                    "review": "مراجعة التغييرات",
+                    "fixComments": "معالجة تعليقات المراجعة",
+                    "resolveConflicts": "حل التعارضات",
+                    "recap": "كتابة ملخص"
+                },
+                "reasons": {
+                    "shellSession": "لا يوجد وكيل في جلسة shell لتلقّي الموجّه",
+                    "ended": "انتهت الجلسة، أعد بدءها",
+                    "notInCheckout": "هذه الجلسة ليست في نسخة عمل",
+                    "noBranch": "نسخة العمل ليست على فرع",
+                    "defaultBranch": "ليس على {branch}",
+                    "protectedBranch": "الفرع {branch} محمي",
+                    "noOpenPullRequest": "لا يوجد طلب سحب مفتوح",
+                    "noUnresolvedComments": "لا توجد تعليقات مراجعة غير محلولة",
+                    "mergeable": "يمكن دمج طلب السحب دون تعارضات"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} على {node}",
+                "yourSession": "جلستك",
+                "theAgent": "الوكيل",
+                "promptLabel": "الموجّه الذي يُكتب في الجلسة",
+                "ownTemplate": "القالب الخاص بـ {who}",
+                "defaultTemplate": "قالب Ever Works",
+                "stillAsks": "يظل {who} يسألك قبل تشغيل أي شيء لم تسمح به.",
+                "stillAsksOwner": "تظل أداة CLI تسألك قبل تشغيل أي شيء لم تسمح به.",
+                "costAgent": "يستخدم نموذج {who}، ويظهر مع تكلفته في «الإجراءات السابقة».",
+                "costOwner": "يعمل ضمن تسجيل دخولك الخاص، وتظهر التكلفة الإجمالية لجلستك في «الإجراءات السابقة».",
+                "pushesProtected": "هذا يدفع مباشرة إلى {branch}.",
+                "readAsAnswer": "{who} بانتظار إجابة: سيُقرأ إجراؤك على أنه الإجابة.",
+                "cancel": "إلغاء",
+                "send": "إرسال",
+                "sending": "جارٍ الإرسال…",
+                "sent": "تم الإرسال: {action}",
+                "notDelivered": "لم يصل: لم يؤكد {node} استلامه. أعد إرساله من «الإجراءات السابقة»."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "فتح طلب سحب",
+                "titleUpdate": "تحديث طلب السحب #{number}",
+                "branchLine": "من {branch} إلى {base}",
+                "notPushed": "لم يُدفع الفرع بعد: ادفعه أولًا وإلا فلن يمكن فتح طلب السحب.",
+                "titleLabel": "العنوان",
+                "bodyLabel": "الوصف",
+                "draft": "مسودة",
+                "byPlatform": "تفتحه Ever Works باسمك عبر تطبيق GitHub.",
+                "cancel": "إلغاء",
+                "submitOpen": "فتح طلب السحب",
+                "submitUpdate": "تحديثه",
+                "working": "جارٍ التنفيذ…",
+                "opened": "تم فتح طلب السحب #{number}",
+                "updated": "تم تحديث طلب السحب #{number}"
+            },
+            "ledger": {
+                "title": "الإجراءات السابقة",
+                "costUnknown": "التكلفة غير معروفة",
+                "sessionTotalOnly": "إجمالي الجلسة فقط",
+                "cost": "≈ {tokens} رمز · {cost}",
+                "notDelivered": "لم يصل",
+                "pending": "جارٍ الإرسال…",
+                "resend": "إعادة الإرسال",
+                "stillNotDelivered": "لم يصل بعد: لم يؤكد الحاسوب استلامه."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Tidak berada dalam checkout",
+                "worktreeOf": "Worktree dari {folder}",
+                "folderGone": "folder sudah tidak ada",
+                "worktreeRemoved": "Worktree dihapus · cabang {branch} dipertahankan"
+            },
+            "instructions": {
+                "title": "Tindakan Fleet",
+                "intro": "Cara {agent} melakukan commit, membuka pull request, dan menulis ringkasan dalam sesi di komputer Anda. Kolom kosong memakai default Ever Works.",
+                "blockError": "Blok fleet di agent.yml tidak dapat dibaca ({error}); default berlaku sampai blok ini diperbaiki.",
+                "prefix": "Awalan cabang",
+                "prefixDefault": "Default: {prefix}. Worktree baru mendapat cabang seperti {prefix}/fix-login",
+                "usesDefault": "Memakai default",
+                "default": "Default",
+                "unknownPlaceholders": "{names} tidak diisi dan akan diketik apa adanya",
+                "placeholders": "{branch}, {base}, {pull}, dan {task} diisi saat tindakan dikirim.",
+                "save": "Simpan tindakan Fleet",
+                "saving": "Menyimpan…",
+                "saved": "Disimpan ke agent.yml",
+                "failed": "Tidak dapat menyimpan"
+            },
+            "cleanUp": {
+                "button": "Bersihkan",
+                "title": "Hapus worktree ini karena pull request-nya sudah selesai; cabang {branch} dipertahankan",
+                "confirm": "Hapus worktree {branch} di {node}? Cabangnya dipertahankan.",
+                "typeName": "Ketik {name} untuk mengonfirmasi",
+                "remove": "Hapus worktree",
+                "cancel": "Batal",
+                "done": "Worktree dihapus · cabang {branch} dipertahankan"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "terbuka",
+                    "draft": "draf",
+                    "merged": "digabungkan",
+                    "closed": "ditutup"
+                },
+                "checks": {
+                    "passing": "pemeriksaan lolos",
+                    "failing": "pemeriksaan gagal",
+                    "pending": "pemeriksaan berjalan",
+                    "none": "tidak ada pemeriksaan yang dilaporkan"
+                },
+                "unknown": "PR: tidak diketahui (GitHub tidak dapat dijangkau {minutes} menit)",
+                "stale": "GitHub tidak dapat dijangkau {minutes} menit"
+            },
+            "detail": {
+                "changes": "Perubahan",
+                "refreshTitle": "Baca ulang status git di komputer sekarang",
+                "offline": "{node} terputus (terakhir terlihat {age})"
+            },
+            "changes": {
+                "title": "Perubahan",
+                "refresh": "Segarkan",
+                "close": "Tutup",
+                "loading": "Membaca perubahan di komputer…",
+                "clean": "Tidak ada yang belum di-commit.",
+                "summary": "{files, plural, other {# file berubah}}, belum di-commit",
+                "binary": "biner",
+                "noPatch": "Isi perubahan file ini tidak ditampilkan.",
+                "fileCut": "… dipotong pada 64 KiB",
+                "refreshesWhile": "Disegarkan setiap 10 detik selama {who} bekerja",
+                "refreshesWhileSession": "Disegarkan setiap 10 detik selama sesi bekerja",
+                "refreshOnDemand": "Segarkan dengan ↻",
+                "omitted": "{files, plural, other {# file}} tidak ditampilkan ({size})",
+                "seePullRequest": "lihat pull request",
+                "status": {
+                    "modified": "diubah",
+                    "added": "ditambahkan",
+                    "deleted": "dihapus",
+                    "renamed": "diganti nama",
+                    "copied": "disalin",
+                    "untracked": "baru",
+                    "conflicted": "konflik",
+                    "typeChanged": "jenis diubah"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout di {node}",
+                "noCheckout": "Tidak ada: gunakan folder di bawah",
+                "modeLabel": "Tempat sesi bekerja",
+                "existing": "Checkout yang ada",
+                "worktree": "Worktree baru",
+                "clone": "Klon baru",
+                "existingNote": "Sesi bekerja di checkout ini apa adanya.",
+                "existingAgentNote": "Agen bekerja di checkout ini apa adanya. Agen lain yang bekerja di sana akan menimpa perubahannya.",
+                "worktreeNote": "Worktree baru dari checkout ini, di cabangnya sendiri: siap dalam hitungan detik dan berbagi riwayat dengannya.",
+                "cloneNote": "Klon baru dari repositori yang sama, di cabang dan foldernya sendiri."
+            },
+            "branch": {
+                "label": "Cabang",
+                "checking": "Memeriksa cabang…",
+                "neverUsed": "belum pernah dipakai di {repository}",
+                "suffixed": "{base} sudah ada, memakai {branch}",
+                "taskBranch": "cabang milik tugas ini",
+                "edited": "cabang pilihan Anda, diperiksa lagi saat worktree dibuat",
+                "invalid": "git tidak menerima nama cabang ini",
+                "remoteUnchecked": "remote tidak dapat diperiksa",
+                "failed": "Cabang tidak dapat diusulkan"
+            },
+            "errorTitles": {
+                "notFound": "Tidak ditemukan",
+                "invalid": "Tidak dapat dilakukan",
+                "unreachable": "Tidak terhubung",
+                "consentMissing": "Tidak diizinkan di komputer ini",
+                "permissionDenied": "Tidak diizinkan",
+                "killSwitch": "Semua komputer dihentikan",
+                "limitExceeded": "Terlalu banyak sekaligus",
+                "busy": "Sibuk",
+                "operationFailed": "Tidak selesai",
+                "internal": "Terjadi kesalahan"
+            },
+            "actions": {
+                "button": "Tindakan",
+                "loading": "Membaca apa yang dapat dilakukan sesi ini…",
+                "theAgent": "agen",
+                "shellNote": "Sesi shell tidak memiliki agen untuk diberi perintah. Gunakan Perubahan dan Bersihkan.",
+                "notInCheckout": "Sesi ini tidak berada dalam checkout",
+                "none": "Tidak ada tindakan yang tersedia saat ini.",
+                "unresolved": "{count, plural, other {# belum diselesaikan}}",
+                "protectedShort": "push ke cabang yang dilindungi",
+                "hidden": "“{action}” tidak tersedia: {reason}",
+                "labels": {
+                    "commit": "Commit",
+                    "commitPush": "Commit dan push",
+                    "pullRequest": "Buka pull request baru",
+                    "update": "Perbarui pull request #{number}",
+                    "review": "Tinjau perubahan",
+                    "fixComments": "Perbaiki sesuai komentar tinjauan",
+                    "resolveConflicts": "Selesaikan konflik",
+                    "recap": "Tulis ringkasan"
+                },
+                "reasons": {
+                    "shellSession": "sesi shell tidak memiliki agen untuk diberi perintah",
+                    "ended": "sesi sudah berakhir, mulai ulang sesi ini",
+                    "notInCheckout": "sesi ini tidak berada dalam checkout",
+                    "noBranch": "checkout tidak berada di cabang mana pun",
+                    "defaultBranch": "tidak bisa di {branch}",
+                    "protectedBranch": "{branch} dilindungi",
+                    "noOpenPullRequest": "tidak ada pull request yang terbuka",
+                    "noUnresolvedComments": "tidak ada komentar tinjauan yang belum diselesaikan",
+                    "mergeable": "pull request dapat digabungkan tanpa konflik"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} di {node}",
+                "yourSession": "sesi Anda",
+                "theAgent": "agen",
+                "promptLabel": "Prompt yang diketikkan ke sesi",
+                "ownTemplate": "Template milik {who}",
+                "defaultTemplate": "Template Ever Works",
+                "stillAsks": "Sebelum menjalankan apa pun yang belum Anda izinkan, {who} tetap bertanya.",
+                "stillAsksOwner": "Sebelum menjalankan apa pun yang belum Anda izinkan, CLI tetap bertanya.",
+                "costAgent": "Memakai model {who}; ditampilkan di Tindakan sejauh ini beserta biayanya.",
+                "costOwner": "Berjalan dengan login Anda sendiri; total biaya sesi Anda ditampilkan di Tindakan sejauh ini.",
+                "pushesProtected": "Ini melakukan push langsung ke {branch}.",
+                "readAsAnswer": "Jawaban sedang ditunggu oleh {who}: tindakan Anda akan dibaca sebagai jawabannya.",
+                "cancel": "Batal",
+                "send": "Kirim",
+                "sending": "Mengirim…",
+                "sent": "Terkirim: {action}",
+                "notDelivered": "Tidak sampai: {node} tidak mengonfirmasinya. Kirim lagi dari Tindakan sejauh ini."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Buka pull request baru",
+                "titleUpdate": "Perbarui pull request #{number}",
+                "branchLine": "{branch} ke {base}",
+                "notPushed": "Cabang belum di-push. Lakukan push dahulu, jika tidak pull request tidak dapat dibuka.",
+                "titleLabel": "Judul",
+                "bodyLabel": "Deskripsi",
+                "draft": "Draf",
+                "byPlatform": "Dibuka oleh Ever Works melalui GitHub App atas nama Anda.",
+                "cancel": "Batal",
+                "submitOpen": "Buka pull request",
+                "submitUpdate": "Perbarui",
+                "working": "Memproses…",
+                "opened": "Pull request #{number} dibuka",
+                "updated": "Pull request #{number} diperbarui"
+            },
+            "ledger": {
+                "title": "Tindakan sejauh ini",
+                "costUnknown": "biaya tidak diketahui",
+                "sessionTotalOnly": "hanya total sesi",
+                "cost": "≈ {tokens} token · {cost}",
+                "notDelivered": "tidak sampai",
+                "pending": "mengirim…",
+                "resend": "Kirim lagi",
+                "stillNotDelivered": "Masih tidak sampai: komputer tidak mengonfirmasinya."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

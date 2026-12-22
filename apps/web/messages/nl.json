@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Niet in een checkout",
+                "worktreeOf": "Worktree van {folder}",
+                "folderGone": "de map is er niet meer",
+                "worktreeRemoved": "Worktree verwijderd · branch {branch} behouden"
+            },
+            "instructions": {
+                "title": "Fleet-acties",
+                "intro": "Hoe {agent} commit, pull requests opent en samenvattingen schrijft in sessies op je computers. Lege velden gebruiken de standaard van Ever Works.",
+                "blockError": "Het fleet-blok in agent.yml kon niet worden gelezen ({error}). De standaardwaarden gelden tot het is hersteld.",
+                "prefix": "Branchvoorvoegsel",
+                "prefixDefault": "Standaard: {prefix}. Nieuwe worktrees krijgen branches zoals {prefix}/fix-login",
+                "usesDefault": "Gebruikt de standaard",
+                "default": "Standaard",
+                "unknownPlaceholders": "{names} wordt niet ingevuld en wordt letterlijk getypt",
+                "placeholders": "{branch}, {base}, {pull} en {task} worden ingevuld wanneer de actie wordt verzonden.",
+                "save": "Fleet-acties opslaan",
+                "saving": "Opslaan…",
+                "saved": "Opgeslagen in agent.yml",
+                "failed": "Opslaan mislukt"
+            },
+            "cleanUp": {
+                "button": "Opruimen",
+                "title": "Verwijder deze worktree nu de pull request is afgehandeld. De branch {branch} blijft behouden",
+                "confirm": "De worktree van {branch} op {node} verwijderen? De branch blijft behouden.",
+                "typeName": "Typ {name} om te bevestigen",
+                "remove": "Worktree verwijderen",
+                "cancel": "Annuleren",
+                "done": "Worktree verwijderd · branch {branch} behouden"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "open",
+                    "draft": "concept",
+                    "merged": "samengevoegd",
+                    "closed": "gesloten"
+                },
+                "checks": {
+                    "passing": "checks geslaagd",
+                    "failing": "checks mislukt",
+                    "pending": "checks bezig",
+                    "none": "geen checks gemeld"
+                },
+                "unknown": "PR: onbekend (GitHub al {minutes} min onbereikbaar)",
+                "stale": "GitHub al {minutes} min onbereikbaar"
+            },
+            "detail": {
+                "changes": "Wijzigingen",
+                "refreshTitle": "De git-status nu opnieuw bepalen op de computer",
+                "offline": "{node} is offline (laatst gezien {age})"
+            },
+            "changes": {
+                "title": "Wijzigingen",
+                "refresh": "Vernieuwen",
+                "close": "Sluiten",
+                "loading": "Wijzigingen worden gelezen op de computer…",
+                "clean": "Alles is gecommit.",
+                "summary": "{files, plural, one {# gewijzigd bestand} other {# gewijzigde bestanden}}, nog niet gecommit",
+                "binary": "binair",
+                "noPatch": "Voor dit bestand wordt geen patch getoond.",
+                "fileCut": "… afgekapt op 64 KiB",
+                "refreshesWhile": "Wordt elke 10 s vernieuwd zolang {who} werkt",
+                "refreshesWhileSession": "Wordt elke 10 s vernieuwd zolang de sessie werkt",
+                "refreshOnDemand": "Vernieuw met ↻",
+                "omitted": "{files, plural, one {# bestand} other {# bestanden}} weggelaten ({size})",
+                "seePullRequest": "zie de pull request",
+                "status": {
+                    "modified": "gewijzigd",
+                    "added": "toegevoegd",
+                    "deleted": "verwijderd",
+                    "renamed": "hernoemd",
+                    "copied": "gekopieerd",
+                    "untracked": "nieuw",
+                    "conflicted": "conflict",
+                    "typeChanged": "type gewijzigd"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout op {node}",
+                "noCheckout": "Geen: gebruik de map hieronder",
+                "modeLabel": "Waar de sessie werkt",
+                "existing": "Bestaande checkout",
+                "worktree": "Nieuwe worktree",
+                "clone": "Nieuwe kloon",
+                "existingNote": "De sessie werkt in deze checkout zoals die is.",
+                "existingAgentNote": "De agent werkt in deze checkout zoals die is. Een andere agent daar zou de wijzigingen overschrijven.",
+                "worktreeNote": "Een nieuwe worktree van deze checkout, op een eigen branch: binnen enkele seconden klaar, met gedeelde geschiedenis.",
+                "cloneNote": "Een nieuwe kloon van dezelfde repository, op een eigen branch en in een eigen map."
+            },
+            "branch": {
+                "label": "Branch",
+                "checking": "Branch controleren…",
+                "neverUsed": "nog nooit gebruikt in {repository}",
+                "suffixed": "{base} bestaat al, {branch} wordt gebruikt",
+                "taskBranch": "de eigen branch van de taak",
+                "edited": "jouw branch: wordt opnieuw gecontroleerd bij het maken van de worktree",
+                "invalid": "git accepteert deze branchnaam niet",
+                "remoteUnchecked": "de remote kon niet worden bevraagd",
+                "failed": "Er kon geen branch worden voorgesteld"
+            },
+            "errorTitles": {
+                "notFound": "Niet gevonden",
+                "invalid": "Niet mogelijk",
+                "unreachable": "Niet verbonden",
+                "consentMissing": "Niet toegestaan op deze computer",
+                "permissionDenied": "Niet toegestaan",
+                "killSwitch": "Alle computers zijn gestopt",
+                "limitExceeded": "Te veel tegelijk",
+                "busy": "Bezet",
+                "operationFailed": "Niet voltooid",
+                "internal": "Er is iets misgegaan"
+            },
+            "actions": {
+                "button": "Acties",
+                "loading": "Lezen wat deze sessie kan doen…",
+                "theAgent": "de agent",
+                "shellNote": "Een shellsessie heeft geen agent die opdrachten aanneemt. Gebruik Wijzigingen en Opruimen.",
+                "notInCheckout": "Deze sessie zit niet in een checkout",
+                "none": "Er zijn nu geen acties mogelijk.",
+                "unresolved": "{count, plural, one {# onopgelost} other {# onopgelost}}",
+                "protectedShort": "pusht naar een beschermde branch",
+                "hidden": "{action}: niet beschikbaar ({reason})",
+                "labels": {
+                    "commit": "Committen",
+                    "commitPush": "Committen en pushen",
+                    "pullRequest": "Pull request openen",
+                    "update": "Pull request #{number} bijwerken",
+                    "review": "Wijzigingen beoordelen",
+                    "fixComments": "Reviewopmerkingen verwerken",
+                    "resolveConflicts": "Conflicten oplossen",
+                    "recap": "Samenvatting schrijven"
+                },
+                "reasons": {
+                    "shellSession": "een shellsessie heeft geen agent die opdrachten aanneemt",
+                    "ended": "de sessie is beëindigd, start die opnieuw",
+                    "notInCheckout": "deze sessie zit niet in een checkout",
+                    "noBranch": "de checkout staat niet op een branch",
+                    "defaultBranch": "niet op {branch}",
+                    "protectedBranch": "{branch} is beschermd",
+                    "noOpenPullRequest": "er is geen open pull request",
+                    "noUnresolvedComments": "er zijn geen onopgeloste reviewopmerkingen",
+                    "mergeable": "de pull request kan zonder conflicten worden samengevoegd"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} op {node}",
+                "yourSession": "jouw sessie",
+                "theAgent": "de agent",
+                "promptLabel": "De prompt die in de sessie wordt getypt",
+                "ownTemplate": "Eigen sjabloon van {who}",
+                "defaultTemplate": "De sjabloon van Ever Works",
+                "stillAsks": "{who} vraagt nog steeds toestemming voordat iets wordt uitgevoerd wat je niet hebt toegestaan.",
+                "stillAsksOwner": "De CLI vraagt nog steeds toestemming voordat iets wordt uitgevoerd wat je niet hebt toegestaan.",
+                "costAgent": "Gebruikt het model van {who}. De actie verschijnt met de kosten onder Acties tot nu toe.",
+                "costOwner": "Draait met je eigen aanmelding. De totale kosten van je sessie staan onder Acties tot nu toe.",
+                "pushesProtected": "Dit pusht rechtstreeks naar {branch}.",
+                "readAsAnswer": "{who} wacht op een antwoord: je actie wordt als het antwoord gelezen.",
+                "cancel": "Annuleren",
+                "send": "Verzenden",
+                "sending": "Verzenden…",
+                "sent": "Verzonden: {action}",
+                "notDelivered": "Niet afgeleverd: {node} heeft de ontvangst niet bevestigd. Verzend de actie opnieuw vanuit Acties tot nu toe."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Pull request openen",
+                "titleUpdate": "Pull request #{number} bijwerken",
+                "branchLine": "{branch} naar {base}",
+                "notPushed": "De branch is nog niet gepusht. Push die eerst, anders kan de pull request niet worden geopend.",
+                "titleLabel": "Titel",
+                "bodyLabel": "Beschrijving",
+                "draft": "Concept",
+                "byPlatform": "Wordt door Ever Works via de GitHub App namens jou geopend.",
+                "cancel": "Annuleren",
+                "submitOpen": "Pull request openen",
+                "submitUpdate": "Bijwerken",
+                "working": "Bezig…",
+                "opened": "Pull request #{number} geopend",
+                "updated": "Pull request #{number} bijgewerkt"
+            },
+            "ledger": {
+                "title": "Acties tot nu toe",
+                "costUnknown": "kosten onbekend",
+                "sessionTotalOnly": "alleen het sessietotaal",
+                "cost": "≈ {tokens} tokens · {cost}",
+                "notDelivered": "niet afgeleverd",
+                "pending": "wordt verzonden…",
+                "resend": "Opnieuw verzenden",
+                "stillNotDelivered": "Nog steeds niet afgeleverd: de computer heeft de ontvangst niet bevestigd."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

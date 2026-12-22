@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "ไม่ได้อยู่ในเช็กเอาต์",
+                "worktreeOf": "worktree ของ {folder}",
+                "folderGone": "ไม่มีโฟลเดอร์นี้แล้ว",
+                "worktreeRemoved": "นำ worktree ออกแล้ว · เก็บ branch {branch} ไว้"
+            },
+            "instructions": {
+                "title": "การดำเนินการ Fleet",
+                "intro": "วิธีที่ {agent} คอมมิต เปิดพูลรีเควสต์ และเขียนสรุปในเซสชันบนคอมพิวเตอร์ของคุณ ช่องที่เว้นว่างจะใช้ค่าเริ่มต้นของ Ever Works",
+                "blockError": "อ่านบล็อก fleet ใน agent.yml ไม่สำเร็จ ({error}) จะใช้ค่าเริ่มต้นจนกว่าจะแก้ไข",
+                "prefix": "คำนำหน้า branch",
+                "prefixDefault": "ค่าเริ่มต้น: {prefix} worktree ใหม่จะได้ branch เช่น {prefix}/fix-login",
+                "usesDefault": "ใช้ค่าเริ่มต้น",
+                "default": "ค่าเริ่มต้น",
+                "unknownPlaceholders": "จะไม่มีการเติมค่าให้ {names} ระบบจะพิมพ์ตามที่เขียนไว้",
+                "placeholders": "ระบบจะเติมค่า {branch}, {base}, {pull} และ {task} เมื่อส่งการดำเนินการ",
+                "save": "บันทึกการดำเนินการ Fleet",
+                "saving": "กำลังบันทึก…",
+                "saved": "บันทึกลงใน agent.yml แล้ว",
+                "failed": "บันทึกไม่สำเร็จ"
+            },
+            "cleanUp": {
+                "button": "เก็บกวาด",
+                "title": "นำ worktree นี้ออก เพราะพูลรีเควสต์เสร็จสิ้นแล้ว โดยเก็บ branch {branch} ไว้",
+                "confirm": "นำ worktree ของ {branch} บน {node} ออกหรือไม่ branch จะยังอยู่",
+                "typeName": "พิมพ์ {name} เพื่อยืนยัน",
+                "remove": "นำ worktree ออก",
+                "cancel": "ยกเลิก",
+                "done": "นำ worktree ออกแล้ว · เก็บ branch {branch} ไว้"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "เปิดอยู่",
+                    "draft": "ร่าง",
+                    "merged": "ผสานแล้ว",
+                    "closed": "ปิดแล้ว"
+                },
+                "checks": {
+                    "passing": "การตรวจสอบผ่าน",
+                    "failing": "การตรวจสอบไม่ผ่าน",
+                    "pending": "กำลังตรวจสอบ",
+                    "none": "ไม่มีรายงานการตรวจสอบ"
+                },
+                "unknown": "PR: ไม่ทราบสถานะ (ติดต่อ GitHub ไม่ได้มา {minutes} นาที)",
+                "stale": "ติดต่อ GitHub ไม่ได้มา {minutes} นาที"
+            },
+            "detail": {
+                "changes": "การเปลี่ยนแปลง",
+                "refreshTitle": "อ่านสถานะ git บนคอมพิวเตอร์ใหม่ตอนนี้",
+                "offline": "{node} ออฟไลน์ (พบล่าสุด {age})"
+            },
+            "changes": {
+                "title": "การเปลี่ยนแปลง",
+                "refresh": "รีเฟรช",
+                "close": "ปิด",
+                "loading": "กำลังอ่านการเปลี่ยนแปลงบนคอมพิวเตอร์…",
+                "clean": "ไม่มีการเปลี่ยนแปลงที่ยังไม่ได้คอมมิต",
+                "summary": "{files, plural, other {มี # ไฟล์ที่เปลี่ยนแปลง}} ยังไม่ได้คอมมิต",
+                "binary": "ไบนารี",
+                "noPatch": "ไม่แสดงส่วนต่างของไฟล์นี้",
+                "fileCut": "… ตัดที่ 64 KiB",
+                "refreshesWhile": "รีเฟรชทุก 10 วินาทีขณะที่ {who} ทำงาน",
+                "refreshesWhileSession": "รีเฟรชทุก 10 วินาทีขณะที่เซสชันทำงาน",
+                "refreshOnDemand": "กด ↻ เพื่อรีเฟรช",
+                "omitted": "{files, plural, other {ไม่ได้แสดง # ไฟล์}} ({size})",
+                "seePullRequest": "ดูพูลรีเควสต์",
+                "status": {
+                    "modified": "แก้ไข",
+                    "added": "เพิ่ม",
+                    "deleted": "ลบ",
+                    "renamed": "เปลี่ยนชื่อ",
+                    "copied": "คัดลอก",
+                    "untracked": "ใหม่",
+                    "conflicted": "ข้อขัดแย้ง",
+                    "typeChanged": "เปลี่ยนประเภท"
+                }
+            },
+            "where": {
+                "checkoutLabel": "เช็กเอาต์บน {node}",
+                "noCheckout": "ไม่ใช้: ใช้โฟลเดอร์ด้านล่าง",
+                "modeLabel": "ตำแหน่งที่เซสชันทำงาน",
+                "existing": "เช็กเอาต์ที่มีอยู่",
+                "worktree": "worktree ใหม่",
+                "clone": "โคลนใหม่",
+                "existingNote": "เซสชันจะทำงานในเช็กเอาต์นี้ตามสภาพที่เป็นอยู่",
+                "existingAgentNote": "เอเจนต์จะทำงานในเช็กเอาต์นี้ตามสภาพที่เป็นอยู่ หากมีเอเจนต์อื่นทำงานที่นั่นด้วย การเปลี่ยนแปลงจะถูกเขียนทับ",
+                "worktreeNote": "worktree ใหม่ของเช็กเอาต์นี้ บน branch ของตัวเอง: พร้อมในไม่กี่วินาที และใช้ประวัติร่วมกัน",
+                "cloneNote": "โคลนใหม่ของรีโพซิทอรีเดียวกัน บน branch ของตัวเอง ในโฟลเดอร์ของตัวเอง"
+            },
+            "branch": {
+                "label": "Branch",
+                "checking": "กำลังตรวจสอบ branch…",
+                "neverUsed": "ไม่เคยใช้มาก่อนใน {repository}",
+                "suffixed": "มี {base} อยู่แล้ว จึงใช้ {branch}",
+                "taskBranch": "branch ของงานนี้เอง",
+                "edited": "branch ของคุณ: จะตรวจสอบอีกครั้งเมื่อสร้าง worktree",
+                "invalid": "git ไม่ยอมรับชื่อ branch นี้",
+                "remoteUnchecked": "ตรวจสอบกับรีโมตไม่ได้",
+                "failed": "เสนอชื่อ branch ไม่สำเร็จ"
+            },
+            "errorTitles": {
+                "notFound": "ไม่พบ",
+                "invalid": "ทำไม่ได้",
+                "unreachable": "ไม่ได้เชื่อมต่อ",
+                "consentMissing": "ไม่ได้รับอนุญาตบนคอมพิวเตอร์นี้",
+                "permissionDenied": "ไม่ได้รับอนุญาต",
+                "killSwitch": "คอมพิวเตอร์ทุกเครื่องถูกหยุดไว้",
+                "limitExceeded": "มากเกินไปในคราวเดียว",
+                "busy": "ไม่ว่าง",
+                "operationFailed": "ดำเนินการไม่เสร็จสิ้น",
+                "internal": "เกิดข้อผิดพลาด"
+            },
+            "actions": {
+                "button": "การดำเนินการ",
+                "loading": "กำลังตรวจสอบว่าเซสชันนี้ทำอะไรได้บ้าง…",
+                "theAgent": "เอเจนต์",
+                "shellNote": "เซสชันเชลล์ไม่มีเอเจนต์ให้ป้อนพรอมต์ ใช้ \"การเปลี่ยนแปลง\" และ \"เก็บกวาด\" แทน",
+                "notInCheckout": "เซสชันนี้ไม่ได้อยู่ในเช็กเอาต์",
+                "none": "ตอนนี้ไม่มีการดำเนินการที่ใช้ได้",
+                "unresolved": "{count, plural, other {ยังไม่แก้ # รายการ}}",
+                "protectedShort": "พุชไปยัง branch ที่ได้รับการป้องกัน",
+                "hidden": "\"{action}\" ใช้ไม่ได้: {reason}",
+                "labels": {
+                    "commit": "คอมมิต",
+                    "commitPush": "คอมมิตและพุช",
+                    "pullRequest": "เปิดพูลรีเควสต์",
+                    "update": "อัปเดตพูลรีเควสต์ #{number}",
+                    "review": "รีวิวการเปลี่ยนแปลง",
+                    "fixComments": "แก้ไขตามความคิดเห็นรีวิว",
+                    "resolveConflicts": "แก้ข้อขัดแย้ง",
+                    "recap": "เขียนสรุป"
+                },
+                "reasons": {
+                    "shellSession": "เซสชันเชลล์ไม่มีเอเจนต์ให้ป้อนพรอมต์",
+                    "ended": "เซสชันสิ้นสุดแล้ว ให้เริ่มใหม่",
+                    "notInCheckout": "เซสชันนี้ไม่ได้อยู่ในเช็กเอาต์",
+                    "noBranch": "เช็กเอาต์ไม่ได้อยู่บน branch ใด",
+                    "defaultBranch": "ใช้บน {branch} ไม่ได้",
+                    "protectedBranch": "{branch} ได้รับการป้องกัน",
+                    "noOpenPullRequest": "ไม่มีพูลรีเควสต์ที่เปิดอยู่",
+                    "noUnresolvedComments": "ไม่มีความคิดเห็นรีวิวที่ยังไม่แก้",
+                    "mergeable": "พูลรีเควสต์ผสานได้โดยไม่มีข้อขัดแย้ง"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} บน {node}",
+                "yourSession": "เซสชันของคุณ",
+                "theAgent": "เอเจนต์",
+                "promptLabel": "พรอมต์ที่จะพิมพ์ลงในเซสชัน",
+                "ownTemplate": "เทมเพลตของ {who} เอง",
+                "defaultTemplate": "เทมเพลตของ Ever Works",
+                "stillAsks": "{who} จะยังถามก่อนรันสิ่งที่คุณไม่ได้อนุญาตไว้",
+                "stillAsksOwner": "CLI จะยังถามก่อนรันสิ่งที่คุณไม่ได้อนุญาตไว้",
+                "costAgent": "ใช้โมเดลของ {who} และแสดงใน \"การดำเนินการที่ผ่านมา\" พร้อมค่าใช้จ่าย",
+                "costOwner": "ทำงานด้วยการลงชื่อเข้าใช้ของคุณเอง ค่าใช้จ่ายรวมของเซสชันแสดงใน \"การดำเนินการที่ผ่านมา\"",
+                "pushesProtected": "การดำเนินการนี้จะพุชไปยัง {branch} โดยตรง",
+                "readAsAnswer": "{who} กำลังรอคำตอบ การดำเนินการของคุณจะถูกอ่านเป็นคำตอบ",
+                "cancel": "ยกเลิก",
+                "send": "ส่ง",
+                "sending": "กำลังส่ง…",
+                "sent": "ส่งแล้ว: {action}",
+                "notDelivered": "ส่งไม่ถึง: {node} ไม่ได้ยืนยันการรับ ส่งอีกครั้งจาก \"การดำเนินการที่ผ่านมา\""
+            },
+            "pullRequestDialog": {
+                "titleOpen": "เปิดพูลรีเควสต์",
+                "titleUpdate": "อัปเดตพูลรีเควสต์ #{number}",
+                "branchLine": "จาก {branch} เข้า {base}",
+                "notPushed": "ยังไม่ได้พุช branch นี้ ให้พุชก่อน มิฉะนั้นจะเปิดพูลรีเควสต์ไม่ได้",
+                "titleLabel": "ชื่อ",
+                "bodyLabel": "คำอธิบาย",
+                "draft": "ร่าง",
+                "byPlatform": "Ever Works เปิดในชื่อของคุณผ่าน GitHub App",
+                "cancel": "ยกเลิก",
+                "submitOpen": "เปิดพูลรีเควสต์",
+                "submitUpdate": "อัปเดต",
+                "working": "กำลังดำเนินการ…",
+                "opened": "เปิดพูลรีเควสต์ #{number} แล้ว",
+                "updated": "อัปเดตพูลรีเควสต์ #{number} แล้ว"
+            },
+            "ledger": {
+                "title": "การดำเนินการที่ผ่านมา",
+                "costUnknown": "ไม่ทราบค่าใช้จ่าย",
+                "sessionTotalOnly": "มีเฉพาะยอดรวมของเซสชัน",
+                "cost": "≈ {tokens} โทเค็น · {cost}",
+                "notDelivered": "ส่งไม่ถึง",
+                "pending": "กำลังส่ง…",
+                "resend": "ส่งอีกครั้ง",
+                "stillNotDelivered": "ยังส่งไม่ถึง: คอมพิวเตอร์ไม่ได้ยืนยันการรับ"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "เชลล์",

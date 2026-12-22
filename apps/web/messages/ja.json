@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "チェックアウト外",
+                "worktreeOf": "{folder} のワークツリー",
+                "folderGone": "フォルダーがなくなっています",
+                "worktreeRemoved": "ワークツリーを削除済み · ブランチ {branch} は保持"
+            },
+            "instructions": {
+                "title": "Fleet のアクション",
+                "intro": "お使いのコンピューター上のセッションで、{agent} がコミット、プルリクエストの作成、要約の作成をどのように行うかを設定します。空欄の項目には Ever Works のデフォルトが使われます。",
+                "blockError": "agent.yml の fleet ブロックを読み取れませんでした（{error}）。修正されるまでデフォルトが適用されます。",
+                "prefix": "ブランチのプレフィックス",
+                "prefixDefault": "デフォルト: {prefix}。新しいワークツリーのブランチは {prefix}/fix-login のようになります",
+                "usesDefault": "デフォルトを使用",
+                "default": "デフォルト",
+                "unknownPlaceholders": "{names} は置き換えられず、そのまま入力されます",
+                "placeholders": "{branch}、{base}、{pull}、{task} は、アクションの送信時に実際の値に置き換えられます。",
+                "save": "Fleet のアクションを保存",
+                "saving": "保存中…",
+                "saved": "agent.yml に保存しました",
+                "failed": "保存できませんでした"
+            },
+            "cleanUp": {
+                "button": "クリーンアップ",
+                "title": "プルリクエストが完了したため、このワークツリーを削除します。ブランチ {branch} は保持されます",
+                "confirm": "{node} にある {branch} のワークツリーを削除しますか？ブランチは保持されます。",
+                "typeName": "確認のため {name} と入力してください",
+                "remove": "ワークツリーを削除",
+                "cancel": "キャンセル",
+                "done": "ワークツリーを削除しました · ブランチ {branch} は保持"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "オープン",
+                    "draft": "ドラフト",
+                    "merged": "マージ済み",
+                    "closed": "クローズ済み"
+                },
+                "checks": {
+                    "passing": "チェック成功",
+                    "failing": "チェック失敗",
+                    "pending": "チェック実行中",
+                    "none": "チェックの報告なし"
+                },
+                "unknown": "PR: 不明（GitHub に {minutes} 分間接続できません）",
+                "stale": "GitHub に {minutes} 分間接続できません"
+            },
+            "detail": {
+                "changes": "変更内容",
+                "refreshTitle": "コンピューター上の git の状態を今すぐ再取得",
+                "offline": "{node} はオフラインです（最終確認 {age}）"
+            },
+            "changes": {
+                "title": "変更内容",
+                "refresh": "更新",
+                "close": "閉じる",
+                "loading": "コンピューター上の変更内容を読み取り中…",
+                "clean": "未コミットの変更はありません。",
+                "summary": "{files, plural, other {# 件のファイルを変更}}、未コミット",
+                "binary": "バイナリ",
+                "noPatch": "このファイルの差分は表示されません。",
+                "fileCut": "… 64 KiB で打ち切り",
+                "refreshesWhile": "{who} の作業中は 10 秒ごとに更新",
+                "refreshesWhileSession": "セッションの作業中は 10 秒ごとに更新",
+                "refreshOnDemand": "↻ で更新できます",
+                "omitted": "{files, plural, other {# 件のファイル}}を省略（{size}）",
+                "seePullRequest": "プルリクエストを参照",
+                "status": {
+                    "modified": "変更",
+                    "added": "追加",
+                    "deleted": "削除",
+                    "renamed": "名前変更",
+                    "copied": "コピー",
+                    "untracked": "新規",
+                    "conflicted": "競合",
+                    "typeChanged": "種類の変更"
+                }
+            },
+            "where": {
+                "checkoutLabel": "{node} のチェックアウト",
+                "noCheckout": "なし: 下のフォルダーを使用",
+                "modeLabel": "セッションの作業場所",
+                "existing": "既存のチェックアウト",
+                "worktree": "新しいワークツリー",
+                "clone": "新規クローン",
+                "existingNote": "セッションはこのチェックアウトをそのまま使って作業します。",
+                "existingAgentNote": "エージェントはこのチェックアウトをそのまま使って作業します。別のエージェントがここで作業すると、変更が上書きされます。",
+                "worktreeNote": "このチェックアウトの新しいワークツリーを、専用のブランチで作成します。数秒で準備でき、履歴を共有します。",
+                "cloneNote": "同じリポジトリの新規クローンを、専用のブランチとフォルダーで作成します。"
+            },
+            "branch": {
+                "label": "ブランチ",
+                "checking": "ブランチを確認中…",
+                "neverUsed": "{repository} では未使用の名前です",
+                "suffixed": "{base} はすでに存在するため、{branch} を使用します",
+                "taskBranch": "タスク専用のブランチ",
+                "edited": "指定したブランチです。ワークツリーの作成時にもう一度確認されます",
+                "invalid": "git で使用できないブランチ名です",
+                "remoteUnchecked": "リモートに確認できませんでした",
+                "failed": "ブランチ名を提案できませんでした"
+            },
+            "errorTitles": {
+                "notFound": "見つかりません",
+                "invalid": "実行できません",
+                "unreachable": "接続されていません",
+                "consentMissing": "このコンピューターでは許可されていません",
+                "permissionDenied": "許可されていません",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "limitExceeded": "同時に実行できる数を超えています",
+                "busy": "ビジー",
+                "operationFailed": "完了しませんでした",
+                "internal": "予期せぬエラーが発生しました"
+            },
+            "actions": {
+                "button": "アクション",
+                "loading": "このセッションで実行できることを確認中…",
+                "theAgent": "エージェント",
+                "shellNote": "シェルセッションには指示を送れるエージェントがいません。「変更内容」と「クリーンアップ」を使用してください。",
+                "notInCheckout": "このセッションはチェックアウト内にありません",
+                "none": "現在実行できるアクションはありません。",
+                "unresolved": "{count, plural, other {未解決 # 件}}",
+                "protectedShort": "保護されたブランチにプッシュします",
+                "hidden": "「{action}」は利用できません: {reason}",
+                "labels": {
+                    "commit": "コミット",
+                    "commitPush": "コミットしてプッシュ",
+                    "pullRequest": "プルリクエストを作成",
+                    "update": "プルリクエスト #{number} を更新",
+                    "review": "変更内容をレビュー",
+                    "fixComments": "レビューコメントに対応",
+                    "resolveConflicts": "競合を解決",
+                    "recap": "要約を作成"
+                },
+                "reasons": {
+                    "shellSession": "シェルセッションには指示を送れるエージェントがいません",
+                    "ended": "セッションは終了しています。再起動してください",
+                    "notInCheckout": "このセッションはチェックアウト内にありません",
+                    "noBranch": "チェックアウトがブランチ上にありません",
+                    "defaultBranch": "{branch} では実行できません",
+                    "protectedBranch": "{branch} は保護されています",
+                    "noOpenPullRequest": "オープンなプルリクエストがありません",
+                    "noUnresolvedComments": "未解決のレビューコメントはありません",
+                    "mergeable": "プルリクエストは競合なくマージできます"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {node} の {who}",
+                "yourSession": "あなたのセッション",
+                "theAgent": "エージェント",
+                "promptLabel": "セッションに入力されるプロンプト",
+                "ownTemplate": "{who} 専用のテンプレート",
+                "defaultTemplate": "Ever Works のテンプレート",
+                "stillAsks": "許可していない操作を実行する前に、{who} は引き続き確認を求めます。",
+                "stillAsksOwner": "許可していない操作を実行する前に、CLI は引き続き確認を求めます。",
+                "costAgent": "{who} のモデルを使用します。コストとともに「これまでのアクション」に表示されます。",
+                "costOwner": "ご自身のログインで実行されます。セッションの合計コストは「これまでのアクション」に表示されます。",
+                "pushesProtected": "{branch} に直接プッシュします。",
+                "readAsAnswer": "{who} は回答を待っています。このアクションは回答として読み取られます。",
+                "cancel": "キャンセル",
+                "send": "送信",
+                "sending": "送信中…",
+                "sent": "送信しました: {action}",
+                "notDelivered": "届きませんでした。{node} からの確認がありません。「これまでのアクション」からもう一度送信してください。"
+            },
+            "pullRequestDialog": {
+                "titleOpen": "プルリクエストを作成",
+                "titleUpdate": "プルリクエスト #{number} を更新",
+                "branchLine": "{branch} を {base} へ",
+                "notPushed": "ブランチがまだプッシュされていません。プルリクエストを作成するには、先にプッシュしてください。",
+                "titleLabel": "タイトル",
+                "bodyLabel": "説明",
+                "draft": "ドラフト",
+                "byPlatform": "Ever Works が GitHub App を通じて、あなたの名義で作成します。",
+                "cancel": "キャンセル",
+                "submitOpen": "プルリクエストを作成",
+                "submitUpdate": "更新する",
+                "working": "処理中…",
+                "opened": "プルリクエスト #{number} を作成しました",
+                "updated": "プルリクエスト #{number} を更新しました"
+            },
+            "ledger": {
+                "title": "これまでのアクション",
+                "costUnknown": "コスト不明",
+                "sessionTotalOnly": "セッションの合計のみ",
+                "cost": "約 {tokens} トークン · {cost}",
+                "notDelivered": "未達",
+                "pending": "送信中…",
+                "resend": "もう一度送信",
+                "stillNotDelivered": "まだ届いていません。コンピューターからの確認がありません。"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "シェル",

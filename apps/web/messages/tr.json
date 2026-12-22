@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Çalışma kopyasında değil",
+                "worktreeOf": "{folder} klasörünün worktree’si",
+                "folderGone": "klasör artık yok",
+                "worktreeRemoved": "Worktree kaldırıldı · {branch} dalı korundu"
+            },
+            "instructions": {
+                "title": "Fleet işlemleri",
+                "intro": "{agent}, bilgisayarlarınızdaki oturumlarda commit ederken, Pull Request açarken ve özet yazarken bu metinleri kullanır. Boş alanlarda Ever Works varsayılanı kullanılır.",
+                "blockError": "agent.yml içindeki fleet bloğu okunamadı ({error}). Düzeltilene kadar varsayılanlar geçerlidir.",
+                "prefix": "Dal öneki",
+                "prefixDefault": "Varsayılan: {prefix}. Yeni worktree’ler {prefix}/fix-login gibi dallar alır",
+                "usesDefault": "Varsayılanı kullanır",
+                "default": "Varsayılan",
+                "unknownPlaceholders": "{names} için değer doldurulmaz; olduğu gibi yazılır",
+                "placeholders": "{branch}, {base}, {pull} ve {task} değerleri işlem gönderilirken doldurulur.",
+                "save": "Fleet işlemlerini kaydet",
+                "saving": "Kaydediliyor…",
+                "saved": "agent.yml dosyasına kaydedildi",
+                "failed": "Kaydedilemedi"
+            },
+            "cleanUp": {
+                "button": "Temizle",
+                "title": "Pull Request’i tamamlandığı için bu worktree’yi kaldır; {branch} dalı korunur",
+                "confirm": "{node} üzerindeki {branch} worktree’si kaldırılsın mı? Dal korunur.",
+                "typeName": "Onaylamak için {name} yazın",
+                "remove": "Worktree’yi kaldır",
+                "cancel": "İptal",
+                "done": "Worktree kaldırıldı · {branch} dalı korundu"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "açık",
+                    "draft": "taslak",
+                    "merged": "birleştirildi",
+                    "closed": "kapalı"
+                },
+                "checks": {
+                    "passing": "kontroller başarılı",
+                    "failing": "kontroller başarısız",
+                    "pending": "kontroller çalışıyor",
+                    "none": "bildirilen kontrol yok"
+                },
+                "unknown": "PR: bilinmiyor ({minutes} dk’dır GitHub’a ulaşılamıyor)",
+                "stale": "{minutes} dk’dır GitHub’a ulaşılamıyor"
+            },
+            "detail": {
+                "changes": "Değişiklikler",
+                "refreshTitle": "Bilgisayardaki git durumunu şimdi yeniden oku",
+                "offline": "{node} çevrimdışı (son görülme {age})"
+            },
+            "changes": {
+                "title": "Değişiklikler",
+                "refresh": "Yenile",
+                "close": "Kapat",
+                "loading": "Bilgisayardaki değişiklikler okunuyor…",
+                "clean": "Commit edilmemiş değişiklik yok.",
+                "summary": "{files, plural, one {# değişen dosya} other {# değişen dosya}}, henüz commit edilmedi",
+                "binary": "ikili dosya",
+                "noPatch": "Bu dosya için fark gösterilmiyor.",
+                "fileCut": "… 64 KiB sınırında kesildi",
+                "refreshesWhile": "{who} çalışırken 10 saniyede bir yenilenir",
+                "refreshesWhileSession": "Oturum çalışırken 10 saniyede bir yenilenir",
+                "refreshOnDemand": "↻ ile yenileyin",
+                "omitted": "{files, plural, one {# dosya atlandı} other {# dosya atlandı}} ({size})",
+                "seePullRequest": "Pull Request’e bakın",
+                "status": {
+                    "modified": "değiştirildi",
+                    "added": "eklendi",
+                    "deleted": "silindi",
+                    "renamed": "yeniden adlandırıldı",
+                    "copied": "kopyalandı",
+                    "untracked": "yeni",
+                    "conflicted": "çakışma",
+                    "typeChanged": "türü değişti"
+                }
+            },
+            "where": {
+                "checkoutLabel": "{node} üzerindeki çalışma kopyası",
+                "noCheckout": "Yok: aşağıdaki klasörü kullan",
+                "modeLabel": "Oturumun çalışacağı yer",
+                "existing": "Mevcut çalışma kopyası",
+                "worktree": "Yeni worktree",
+                "clone": "Yeni klon",
+                "existingNote": "Oturum bu çalışma kopyasında olduğu gibi çalışır.",
+                "existingAgentNote": "Ajan bu çalışma kopyasında olduğu gibi çalışır: orada çalışan başka bir ajan onun değişikliklerinin üzerine yazar.",
+                "worktreeNote": "Bu çalışma kopyasının kendi dalında yeni bir worktree’si: saniyeler içinde hazır olur, geçmişi ortaktır.",
+                "cloneNote": "Aynı deponun kendi dalında ve kendi klasöründe yeni bir klonu."
+            },
+            "branch": {
+                "label": "Dal",
+                "checking": "Dal kontrol ediliyor…",
+                "neverUsed": "{repository} deposunda daha önce hiç kullanılmadı",
+                "suffixed": "{base} zaten var, {branch} kullanılacak",
+                "taskBranch": "görevin kendi dalı",
+                "edited": "sizin dalınız: worktree oluşturulurken yeniden kontrol edilir",
+                "invalid": "git bu dal adını kabul etmiyor",
+                "remoteUnchecked": "uzak depoya sorulamadı",
+                "failed": "Dal önerilemedi"
+            },
+            "errorTitles": {
+                "notFound": "Bulunamadı",
+                "invalid": "Mümkün değil",
+                "unreachable": "Bağlı değil",
+                "consentMissing": "Bu bilgisayarda izin verilmiyor",
+                "permissionDenied": "İzin verilmiyor",
+                "killSwitch": "Tüm bilgisayarlar durduruldu",
+                "limitExceeded": "Aynı anda çok fazla",
+                "busy": "Meşgul",
+                "operationFailed": "İşlem tamamlanmadı",
+                "internal": "Bir şeyler ters gitti"
+            },
+            "actions": {
+                "button": "İşlemler",
+                "loading": "Bu oturumda neler yapılabileceğine bakılıyor…",
+                "theAgent": "ajan",
+                "shellNote": "Kabuk oturumunda istem gönderilecek bir ajan yoktur: \"Değişiklikler\" ve \"Temizle\" seçeneklerini kullanın.",
+                "notInCheckout": "Bu oturum bir çalışma kopyasında değil",
+                "none": "Şu anda sunulacak bir işlem yok.",
+                "unresolved": "{count, plural, one {# çözülmemiş yorum} other {# çözülmemiş yorum}}",
+                "protectedShort": "korumalı bir dala push eder",
+                "hidden": "\"{action}\" kullanılamıyor: {reason}",
+                "labels": {
+                    "commit": "Commit et",
+                    "commitPush": "Commit ve push et",
+                    "pullRequest": "Pull Request aç",
+                    "update": "#{number} numaralı Pull Request’i güncelle",
+                    "review": "Değişiklikleri incele",
+                    "fixComments": "İnceleme yorumlarını düzelt",
+                    "resolveConflicts": "Çakışmaları çöz",
+                    "recap": "Özet yaz"
+                },
+                "reasons": {
+                    "shellSession": "kabuk oturumunda istem gönderilecek bir ajan yok",
+                    "ended": "oturum sona erdi, yeniden başlatın",
+                    "notInCheckout": "bu oturum bir çalışma kopyasında değil",
+                    "noBranch": "çalışma kopyası bir dalda değil",
+                    "defaultBranch": "{branch} üzerinde olmaz",
+                    "protectedBranch": "{branch} korumalı",
+                    "noOpenPullRequest": "açık Pull Request yok",
+                    "noUnresolvedComments": "çözülmemiş inceleme yorumu yok",
+                    "mergeable": "Pull Request çakışma olmadan birleştirilebilir"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who}, {node} üzerinde",
+                "yourSession": "oturumunuz",
+                "theAgent": "ajan",
+                "promptLabel": "Oturuma yazılacak istem",
+                "ownTemplate": "Özel şablon: {who}",
+                "defaultTemplate": "Ever Works şablonu",
+                "stillAsks": "{who}, izin vermediğiniz bir şeyi çalıştırmadan önce yine de sorar.",
+                "stillAsksOwner": "CLI, izin vermediğiniz bir şeyi çalıştırmadan önce yine de sorar.",
+                "costAgent": "{who} kendi modelini kullanır; maliyetiyle birlikte \"Şimdiye kadarki işlemler\" bölümünde gösterilir.",
+                "costOwner": "Kendi hesabınızla çalışır; oturumunuzun toplam maliyeti \"Şimdiye kadarki işlemler\" bölümünde gösterilir.",
+                "pushesProtected": "Bu işlem doğrudan {branch} dalına push eder.",
+                "readAsAnswer": "{who} yanıt bekliyor: işleminiz yanıt olarak okunur.",
+                "cancel": "İptal",
+                "send": "Gönder",
+                "sending": "Gönderiliyor…",
+                "sent": "Gönderildi: {action}",
+                "notDelivered": "Teslim edilmedi: {node} onaylamadı. \"Şimdiye kadarki işlemler\" bölümünden yeniden gönderin."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Pull Request aç",
+                "titleUpdate": "#{number} numaralı Pull Request’i güncelle",
+                "branchLine": "{branch} dalından {base} dalına",
+                "notPushed": "Dal henüz push edilmedi: önce push edin, yoksa Pull Request açılamaz.",
+                "titleLabel": "Başlık",
+                "bodyLabel": "Açıklama",
+                "draft": "Taslak",
+                "byPlatform": "Ever Works tarafından GitHub Uygulaması üzerinden sizin adınıza açılır.",
+                "cancel": "İptal",
+                "submitOpen": "Pull Request’i aç",
+                "submitUpdate": "Güncelle",
+                "working": "İşleniyor…",
+                "opened": "Pull Request #{number} açıldı",
+                "updated": "Pull Request #{number} güncellendi"
+            },
+            "ledger": {
+                "title": "Şimdiye kadarki işlemler",
+                "costUnknown": "maliyet bilinmiyor",
+                "sessionTotalOnly": "yalnızca oturum toplamı",
+                "cost": "≈ {tokens} jeton · {cost}",
+                "notDelivered": "teslim edilmedi",
+                "pending": "gönderiliyor…",
+                "resend": "Yeniden gönder",
+                "stillNotDelivered": "Hâlâ teslim edilmedi: bilgisayar onaylamadı."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Kabuk",

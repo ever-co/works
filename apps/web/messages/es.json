@@ -12608,6 +12608,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Fuera de un checkout",
+                "worktreeOf": "Worktree de {folder}",
+                "folderGone": "la carpeta ya no existe",
+                "worktreeRemoved": "Worktree eliminado · rama {branch} conservada"
+            },
+            "instructions": {
+                "title": "Acciones de Fleet",
+                "intro": "Cómo {agent} hace commits, abre solicitudes de cambio y escribe resúmenes en las sesiones de tus computadoras. Los campos vacíos usan el valor predeterminado de Ever Works.",
+                "blockError": "No se pudo leer el bloque fleet de agent.yml ({error}). Se aplican los valores predeterminados hasta que se corrija.",
+                "prefix": "Prefijo de rama",
+                "prefixDefault": "Predeterminado: {prefix}. Los worktrees nuevos reciben ramas como {prefix}/fix-login",
+                "usesDefault": "Usa el valor predeterminado",
+                "default": "Predeterminado",
+                "unknownPlaceholders": "{names} no se completa: se escribiría tal cual",
+                "placeholders": "{branch}, {base}, {pull} y {task} se completan al enviar la acción.",
+                "save": "Guardar acciones de Fleet",
+                "saving": "Guardando…",
+                "saved": "Guardado en agent.yml",
+                "failed": "No se pudo guardar"
+            },
+            "cleanUp": {
+                "button": "Limpiar",
+                "title": "Eliminar este worktree ahora que su solicitud de cambio está terminada; la rama {branch} se conserva",
+                "confirm": "¿Eliminar el worktree de {branch} en {node}? La rama se conserva.",
+                "typeName": "Escribe {name} para confirmar",
+                "remove": "Eliminar el worktree",
+                "cancel": "Cancelar",
+                "done": "Worktree eliminado · rama {branch} conservada"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "abierta",
+                    "draft": "borrador",
+                    "merged": "fusionada",
+                    "closed": "cerrada"
+                },
+                "checks": {
+                    "passing": "verificaciones correctas",
+                    "failing": "verificaciones con errores",
+                    "pending": "verificaciones en curso",
+                    "none": "sin verificaciones notificadas"
+                },
+                "unknown": "PR: estado desconocido (GitHub inaccesible desde hace {minutes} min)",
+                "stale": "GitHub inaccesible desde hace {minutes} min"
+            },
+            "detail": {
+                "changes": "Cambios",
+                "refreshTitle": "Volver a calcular ahora el estado de git en la computadora",
+                "offline": "{node} está sin conexión (última actividad {age})"
+            },
+            "changes": {
+                "title": "Cambios",
+                "refresh": "Actualizar",
+                "close": "Cerrar",
+                "loading": "Leyendo los cambios en la computadora…",
+                "clean": "No hay nada sin commit.",
+                "summary": "{files, plural, one {# archivo modificado} other {# archivos modificados}}, aún sin commit",
+                "binary": "binario",
+                "noPatch": "No se muestra ningún parche para este archivo.",
+                "fileCut": "… cortado en 64 KiB",
+                "refreshesWhile": "Se actualiza cada 10 s mientras {who} trabaja",
+                "refreshesWhileSession": "Se actualiza cada 10 s mientras la sesión trabaja",
+                "refreshOnDemand": "Actualiza con ↻",
+                "omitted": "{files, plural, one {# archivo omitido} other {# archivos omitidos}} ({size})",
+                "seePullRequest": "ver la solicitud de cambio",
+                "status": {
+                    "modified": "modificado",
+                    "added": "agregado",
+                    "deleted": "eliminado",
+                    "renamed": "renombrado",
+                    "copied": "copiado",
+                    "untracked": "nuevo",
+                    "conflicted": "conflicto",
+                    "typeChanged": "tipo cambiado"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout en {node}",
+                "noCheckout": "Ninguno: usar la carpeta de abajo",
+                "modeLabel": "Dónde trabaja la sesión",
+                "existing": "Checkout existente",
+                "worktree": "Worktree nuevo",
+                "clone": "Clon nuevo",
+                "existingNote": "La sesión trabaja en este checkout tal como está.",
+                "existingAgentNote": "El Agente trabaja en este checkout tal como está: otro agente ahí sobrescribiría sus cambios.",
+                "worktreeNote": "Un worktree nuevo de este checkout, en su propia rama: listo en segundos y con el historial compartido.",
+                "cloneNote": "Un clon nuevo del mismo repositorio, en su propia rama y en su propia carpeta."
+            },
+            "branch": {
+                "label": "Rama",
+                "checking": "Comprobando la rama…",
+                "neverUsed": "nunca se ha usado en {repository}",
+                "suffixed": "{base} ya existe, se usa {branch}",
+                "taskBranch": "la rama propia de la tarea",
+                "edited": "tu rama: se vuelve a comprobar al crear el worktree",
+                "invalid": "git no acepta este nombre de rama",
+                "remoteUnchecked": "no se pudo consultar el remoto",
+                "failed": "No se pudo proponer una rama"
+            },
+            "errorTitles": {
+                "notFound": "No encontrado",
+                "invalid": "No es posible",
+                "unreachable": "No conectado",
+                "consentMissing": "No permitido en esta computadora",
+                "permissionDenied": "No permitido",
+                "killSwitch": "Todas las computadoras están detenidas",
+                "limitExceeded": "Demasiados a la vez",
+                "busy": "Ocupado",
+                "operationFailed": "No se completó",
+                "internal": "Algo salió mal"
+            },
+            "actions": {
+                "button": "Acciones",
+                "loading": "Leyendo lo que puede hacer esta sesión…",
+                "theAgent": "el agente",
+                "shellNote": "Una sesión de shell no tiene un agente al que dar instrucciones: usa Cambios y Limpiar.",
+                "notInCheckout": "Esta sesión no está en un checkout",
+                "none": "No hay acciones disponibles en este momento.",
+                "unresolved": "{count, plural, one {# sin resolver} other {# sin resolver}}",
+                "protectedShort": "hace push a una rama protegida",
+                "hidden": "{action}: no disponible ({reason})",
+                "labels": {
+                    "commit": "Hacer commit",
+                    "commitPush": "Hacer commit y push",
+                    "pullRequest": "Abrir una solicitud de cambio",
+                    "update": "Actualizar la solicitud de cambio #{number}",
+                    "review": "Revisar los cambios",
+                    "fixComments": "Corregir los comentarios de revisión",
+                    "resolveConflicts": "Resolver conflictos",
+                    "recap": "Escribir un resumen"
+                },
+                "reasons": {
+                    "shellSession": "una sesión de shell no tiene un agente al que dar instrucciones",
+                    "ended": "la sesión ha finalizado, reiníciala",
+                    "notInCheckout": "esta sesión no está en un checkout",
+                    "noBranch": "el checkout no está en ninguna rama",
+                    "defaultBranch": "no en {branch}",
+                    "protectedBranch": "{branch} está protegida",
+                    "noOpenPullRequest": "no hay ninguna solicitud de cambio abierta",
+                    "noUnresolvedComments": "no hay comentarios de revisión sin resolver",
+                    "mergeable": "la solicitud de cambio se fusiona sin conflictos"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} en {node}",
+                "yourSession": "tu sesión",
+                "theAgent": "el agente",
+                "promptLabel": "El prompt que se escribe en la sesión",
+                "ownTemplate": "Plantilla propia de {who}",
+                "defaultTemplate": "La plantilla de Ever Works",
+                "stillAsks": "{who} sigue preguntando antes de ejecutar algo que no hayas permitido.",
+                "stillAsksOwner": "El CLI sigue preguntando antes de ejecutar algo que no hayas permitido.",
+                "costAgent": "Usa el modelo de {who}; aparece con su costo en Acciones hasta ahora.",
+                "costOwner": "Se ejecuta con tu propia cuenta; el costo total de tu sesión aparece en Acciones hasta ahora.",
+                "pushesProtected": "Esto hace push directamente a {branch}.",
+                "readAsAnswer": "{who} espera una respuesta: tu acción se leerá como la respuesta.",
+                "cancel": "Cancelar",
+                "send": "Enviar",
+                "sending": "Enviando…",
+                "sent": "Acción enviada: {action}",
+                "notDelivered": "No entregado: {node} no lo confirmó. Vuelve a enviarlo desde Acciones hasta ahora."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Abrir una solicitud de cambio",
+                "titleUpdate": "Actualizar la solicitud de cambio #{number}",
+                "branchLine": "{branch} hacia {base}",
+                "notPushed": "Aún no se ha hecho push de la rama: hazlo primero o no se podrá abrir la solicitud de cambio.",
+                "titleLabel": "Título",
+                "bodyLabel": "Descripción",
+                "draft": "Borrador",
+                "byPlatform": "La abre Ever Works en tu nombre a través de la GitHub App.",
+                "cancel": "Cancelar",
+                "submitOpen": "Abrir la solicitud de cambio",
+                "submitUpdate": "Actualizar",
+                "working": "En curso…",
+                "opened": "Solicitud de cambio #{number} abierta",
+                "updated": "Solicitud de cambio #{number} actualizada"
+            },
+            "ledger": {
+                "title": "Acciones hasta ahora",
+                "costUnknown": "costo desconocido",
+                "sessionTotalOnly": "solo el total de la sesión",
+                "cost": "≈ {tokens} tokens · {cost}",
+                "notDelivered": "no entregado",
+                "pending": "enviando…",
+                "resend": "Volver a enviar",
+                "stillNotDelivered": "Sigue sin entregarse: la computadora no lo confirmó."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

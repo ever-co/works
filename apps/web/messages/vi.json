@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Không nằm trong checkout",
+                "worktreeOf": "Worktree của {folder}",
+                "folderGone": "thư mục không còn nữa",
+                "worktreeRemoved": "Đã gỡ worktree · giữ lại nhánh {branch}"
+            },
+            "instructions": {
+                "title": "Thao tác Fleet",
+                "intro": "Cách {agent} commit, mở pull request và viết bản tóm tắt trong các phiên trên máy tính của bạn. Trường để trống sẽ dùng mặc định của Ever Works.",
+                "blockError": "Không đọc được khối fleet trong agent.yml ({error}); mặc định được áp dụng cho đến khi khối này được sửa.",
+                "prefix": "Tiền tố nhánh",
+                "prefixDefault": "Mặc định: {prefix}. Worktree mới có nhánh dạng {prefix}/fix-login",
+                "usesDefault": "Dùng mặc định",
+                "default": "Mặc định",
+                "unknownPlaceholders": "{names} không được thay thế và sẽ được nhập nguyên văn",
+                "placeholders": "{branch}, {base}, {pull} và {task} được điền khi gửi thao tác.",
+                "save": "Lưu thao tác Fleet",
+                "saving": "Đang lưu…",
+                "saved": "Đã lưu vào agent.yml",
+                "failed": "Không thể lưu"
+            },
+            "cleanUp": {
+                "button": "Dọn dẹp",
+                "title": "Gỡ worktree này vì pull request đã xong; nhánh {branch} được giữ lại",
+                "confirm": "Gỡ worktree của {branch} trên {node}? Nhánh được giữ lại.",
+                "typeName": "Nhập {name} để xác nhận",
+                "remove": "Gỡ worktree",
+                "cancel": "Hủy",
+                "done": "Đã gỡ worktree · giữ lại nhánh {branch}"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "đang mở",
+                    "draft": "bản nháp",
+                    "merged": "đã hợp nhất",
+                    "closed": "đã đóng"
+                },
+                "checks": {
+                    "passing": "kiểm tra đạt",
+                    "failing": "kiểm tra thất bại",
+                    "pending": "đang chạy kiểm tra",
+                    "none": "không có kiểm tra nào được báo cáo"
+                },
+                "unknown": "PR: không rõ (không kết nối được GitHub {minutes} phút)",
+                "stale": "không kết nối được GitHub {minutes} phút"
+            },
+            "detail": {
+                "changes": "Thay đổi",
+                "refreshTitle": "Đọc lại trạng thái git trên máy tính ngay bây giờ",
+                "offline": "{node} đang ngoại tuyến (hoạt động lần cuối {age})"
+            },
+            "changes": {
+                "title": "Thay đổi",
+                "refresh": "Làm mới",
+                "close": "Đóng",
+                "loading": "Đang đọc các thay đổi trên máy tính…",
+                "clean": "Không có gì chưa commit.",
+                "summary": "{files, plural, other {# tệp đã thay đổi}}, chưa commit",
+                "binary": "nhị phân",
+                "noPatch": "Không hiển thị nội dung thay đổi của tệp này.",
+                "fileCut": "… cắt ở 64 KiB",
+                "refreshesWhile": "Làm mới mỗi 10 giây khi {who} đang làm việc",
+                "refreshesWhileSession": "Làm mới mỗi 10 giây khi phiên đang làm việc",
+                "refreshOnDemand": "Làm mới bằng ↻",
+                "omitted": "Bỏ qua {files, plural, other {# tệp}} ({size})",
+                "seePullRequest": "xem pull request",
+                "status": {
+                    "modified": "đã sửa",
+                    "added": "đã thêm",
+                    "deleted": "đã xóa",
+                    "renamed": "đã đổi tên",
+                    "copied": "đã sao chép",
+                    "untracked": "mới",
+                    "conflicted": "xung đột",
+                    "typeChanged": "đã đổi loại"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout trên {node}",
+                "noCheckout": "Không có: dùng thư mục bên dưới",
+                "modeLabel": "Nơi phiên làm việc",
+                "existing": "Checkout hiện có",
+                "worktree": "Worktree mới",
+                "clone": "Bản clone mới",
+                "existingNote": "Phiên làm việc trong checkout này theo đúng hiện trạng.",
+                "existingAgentNote": "Agent làm việc trong checkout này theo đúng hiện trạng. Nếu có agent khác cùng làm ở đây, các thay đổi sẽ bị ghi đè.",
+                "worktreeNote": "Một worktree mới của checkout này, trên nhánh riêng: sẵn sàng sau vài giây và dùng chung lịch sử.",
+                "cloneNote": "Một bản clone mới của cùng kho mã, trên nhánh riêng và trong thư mục riêng."
+            },
+            "branch": {
+                "label": "Nhánh",
+                "checking": "Đang kiểm tra nhánh…",
+                "neverUsed": "chưa từng dùng trên {repository}",
+                "suffixed": "{base} đã tồn tại, sẽ dùng {branch}",
+                "taskBranch": "nhánh riêng của nhiệm vụ",
+                "edited": "nhánh do bạn nhập, sẽ được kiểm tra lại khi tạo worktree",
+                "invalid": "git không chấp nhận tên nhánh này",
+                "remoteUnchecked": "không thể kiểm tra với remote",
+                "failed": "Không thể đề xuất nhánh"
+            },
+            "errorTitles": {
+                "notFound": "Không tìm thấy",
+                "invalid": "Không thể thực hiện",
+                "unreachable": "Chưa kết nối",
+                "consentMissing": "Không được phép trên máy tính này",
+                "permissionDenied": "Không được phép",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "limitExceeded": "Quá nhiều cùng một lúc",
+                "busy": "Bận",
+                "operationFailed": "Chưa hoàn tất được",
+                "internal": "Có gì đó không ổn"
+            },
+            "actions": {
+                "button": "Thao tác",
+                "loading": "Đang xem phiên này có thể làm gì…",
+                "theAgent": "Agent",
+                "shellNote": "Phiên shell không có Agent để ra yêu cầu. Hãy dùng Thay đổi và Dọn dẹp.",
+                "notInCheckout": "Phiên này không nằm trong checkout",
+                "none": "Hiện không có thao tác nào.",
+                "unresolved": "{count, plural, other {# chưa giải quyết}}",
+                "protectedShort": "push lên nhánh được bảo vệ",
+                "hidden": "Không thể dùng “{action}”: {reason}",
+                "labels": {
+                    "commit": "Commit",
+                    "commitPush": "Commit và push",
+                    "pullRequest": "Mở pull request mới",
+                    "update": "Cập nhật pull request #{number}",
+                    "review": "Xem xét các thay đổi",
+                    "fixComments": "Sửa theo nhận xét review",
+                    "resolveConflicts": "Giải quyết xung đột",
+                    "recap": "Viết bản tóm tắt"
+                },
+                "reasons": {
+                    "shellSession": "phiên shell không có Agent để ra yêu cầu",
+                    "ended": "phiên đã kết thúc, hãy khởi động lại",
+                    "notInCheckout": "phiên này không nằm trong checkout",
+                    "noBranch": "checkout không ở trên nhánh nào",
+                    "defaultBranch": "không dùng được trên {branch}",
+                    "protectedBranch": "{branch} được bảo vệ",
+                    "noOpenPullRequest": "không có pull request nào đang mở",
+                    "noUnresolvedComments": "không có nhận xét review nào chưa giải quyết",
+                    "mergeable": "pull request hợp nhất được mà không có xung đột"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} trên {node}",
+                "yourSession": "phiên của bạn",
+                "theAgent": "Agent",
+                "promptLabel": "Prompt được nhập vào phiên",
+                "ownTemplate": "Mẫu riêng của {who}",
+                "defaultTemplate": "Mẫu của Ever Works",
+                "stillAsks": "{who} vẫn hỏi trước khi chạy bất cứ thứ gì bạn chưa cho phép.",
+                "stillAsksOwner": "CLI vẫn hỏi trước khi chạy bất cứ thứ gì bạn chưa cho phép.",
+                "costAgent": "Dùng mô hình của {who}; hiển thị kèm chi phí trong Thao tác đến nay.",
+                "costOwner": "Chạy bằng tài khoản đăng nhập của chính bạn; tổng chi phí của phiên hiển thị trong Thao tác đến nay.",
+                "pushesProtected": "Thao tác này push thẳng lên {branch}.",
+                "readAsAnswer": "{who} đang chờ câu trả lời, thao tác của bạn sẽ được hiểu là câu trả lời.",
+                "cancel": "Hủy",
+                "send": "Gửi",
+                "sending": "Đang gửi…",
+                "sent": "Đã gửi: {action}",
+                "notDelivered": "Chưa gửi tới nơi: {node} không xác nhận. Hãy gửi lại từ Thao tác đến nay."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Mở pull request mới",
+                "titleUpdate": "Cập nhật pull request #{number}",
+                "branchLine": "{branch} vào {base}",
+                "notPushed": "Nhánh chưa được push. Hãy push trước, nếu không sẽ không thể mở pull request.",
+                "titleLabel": "Tiêu đề",
+                "bodyLabel": "Mô tả",
+                "draft": "Bản nháp",
+                "byPlatform": "Do Ever Works mở qua GitHub App với tư cách của bạn.",
+                "cancel": "Hủy",
+                "submitOpen": "Mở pull request",
+                "submitUpdate": "Cập nhật",
+                "working": "Đang xử lý…",
+                "opened": "Đã mở pull request #{number}",
+                "updated": "Đã cập nhật pull request #{number}"
+            },
+            "ledger": {
+                "title": "Thao tác đến nay",
+                "costUnknown": "không rõ chi phí",
+                "sessionTotalOnly": "chỉ có tổng của phiên",
+                "cost": "≈ {tokens} token · {cost}",
+                "notDelivered": "chưa gửi tới nơi",
+                "pending": "đang gửi…",
+                "resend": "Gửi lại",
+                "stillNotDelivered": "Vẫn chưa gửi tới nơi: máy tính không xác nhận."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

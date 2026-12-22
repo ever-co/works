@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Fora de um checkout",
+                "worktreeOf": "Worktree de {folder}",
+                "folderGone": "a pasta não existe mais",
+                "worktreeRemoved": "Worktree removido · branch {branch} mantido"
+            },
+            "instructions": {
+                "title": "Ações do Fleet",
+                "intro": "Como {agent} faz commits, abre Pull Requests e escreve resumos nas sessões dos seus computadores. Campos vazios usam o padrão do Ever Works.",
+                "blockError": "Não foi possível ler o bloco fleet em agent.yml ({error}); os padrões valem até que ele seja corrigido.",
+                "prefix": "Prefixo do branch",
+                "prefixDefault": "Padrão: {prefix}. Novos worktrees recebem branches como {prefix}/fix-login",
+                "usesDefault": "Usa o padrão",
+                "default": "Padrão",
+                "unknownPlaceholders": "{names} não é preenchido; seria digitado como está",
+                "placeholders": "{branch}, {base}, {pull} e {task} são preenchidos quando a ação é enviada.",
+                "save": "Salvar ações do Fleet",
+                "saving": "Salvando…",
+                "saved": "Salvo em agent.yml",
+                "failed": "Não foi possível salvar"
+            },
+            "cleanUp": {
+                "button": "Limpar",
+                "title": "Remover este worktree, já que o Pull Request dele foi concluído; o branch {branch} é mantido",
+                "confirm": "Remover o worktree de {branch} em {node}? O branch é mantido.",
+                "typeName": "Digite {name} para confirmar",
+                "remove": "Remover o worktree",
+                "cancel": "Cancelar",
+                "done": "Worktree removido · branch {branch} mantido"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "aberto",
+                    "draft": "rascunho",
+                    "merged": "mesclado",
+                    "closed": "fechado"
+                },
+                "checks": {
+                    "passing": "verificações aprovadas",
+                    "failing": "verificações com falha",
+                    "pending": "verificações em andamento",
+                    "none": "nenhuma verificação informada"
+                },
+                "unknown": "PR: desconhecido (GitHub inacessível há {minutes} min)",
+                "stale": "GitHub inacessível há {minutes} min"
+            },
+            "detail": {
+                "changes": "Alterações",
+                "refreshTitle": "Atualizar agora os dados do git no computador",
+                "offline": "{node} está desconectado (visto por último {age})"
+            },
+            "changes": {
+                "title": "Alterações",
+                "refresh": "Atualizar",
+                "close": "Fechar",
+                "loading": "Lendo as alterações no computador…",
+                "clean": "Nenhuma alteração sem commit.",
+                "summary": "{files, plural, one {# arquivo alterado} other {# arquivos alterados}}, ainda sem commit",
+                "binary": "binário",
+                "noPatch": "Nenhum patch exibido para este arquivo.",
+                "fileCut": "… cortado em 64 KiB",
+                "refreshesWhile": "Atualiza a cada 10 s enquanto {who} trabalha",
+                "refreshesWhileSession": "Atualiza a cada 10 s enquanto a sessão trabalha",
+                "refreshOnDemand": "Atualize com ↻",
+                "omitted": "{files, plural, one {# arquivo omitido} other {# arquivos omitidos}} ({size})",
+                "seePullRequest": "veja o Pull Request",
+                "status": {
+                    "modified": "modificado",
+                    "added": "adicionado",
+                    "deleted": "excluído",
+                    "renamed": "renomeado",
+                    "copied": "copiado",
+                    "untracked": "novo",
+                    "conflicted": "conflito",
+                    "typeChanged": "tipo alterado"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout em {node}",
+                "noCheckout": "Nenhum: usar a pasta abaixo",
+                "modeLabel": "Onde a sessão trabalha",
+                "existing": "Checkout existente",
+                "worktree": "Novo worktree",
+                "clone": "Novo clone",
+                "existingNote": "A sessão trabalha neste checkout como ele está.",
+                "existingAgentNote": "O agente trabalha neste checkout como ele está: outro agente ali sobrescreveria as alterações dele.",
+                "worktreeNote": "Um novo worktree deste checkout, no próprio branch: fica pronto em segundos e compartilha o histórico com ele.",
+                "cloneNote": "Um novo clone do mesmo repositório, no próprio branch e na própria pasta."
+            },
+            "branch": {
+                "label": "Nome do branch",
+                "checking": "Verificando o branch…",
+                "neverUsed": "nunca usado antes em {repository}",
+                "suffixed": "{base} já existe: usando {branch}",
+                "taskBranch": "o branch da própria tarefa",
+                "edited": "seu branch: ele é verificado de novo quando o worktree é criado",
+                "invalid": "o git não aceita este nome de branch",
+                "remoteUnchecked": "não foi possível consultar o repositório remoto",
+                "failed": "Não foi possível propor o branch"
+            },
+            "errorTitles": {
+                "notFound": "Não encontrado",
+                "invalid": "Não é possível",
+                "unreachable": "Sem conexão",
+                "consentMissing": "Não permitido neste computador",
+                "permissionDenied": "Não permitido",
+                "killSwitch": "Todos os computadores estão parados",
+                "limitExceeded": "Demais ao mesmo tempo",
+                "busy": "Ocupado",
+                "operationFailed": "A operação não terminou",
+                "internal": "Algo deu errado"
+            },
+            "actions": {
+                "button": "Ações",
+                "loading": "Verificando o que esta sessão pode fazer…",
+                "theAgent": "o agente",
+                "shellNote": "Uma sessão de shell não tem um agente para receber prompts: use Alterações e Limpar.",
+                "notInCheckout": "Esta sessão não está em um checkout",
+                "none": "Nada a oferecer no momento.",
+                "unresolved": "{count, plural, one {# não resolvido} other {# não resolvidos}}",
+                "protectedShort": "faz push em um branch protegido",
+                "hidden": "{action} não está disponível: {reason}",
+                "labels": {
+                    "commit": "Fazer commit",
+                    "commitPush": "Fazer commit e push",
+                    "pullRequest": "Abrir um Pull Request",
+                    "update": "Atualizar o Pull Request #{number}",
+                    "review": "Revisar as alterações",
+                    "fixComments": "Corrigir os comentários da revisão",
+                    "resolveConflicts": "Resolver conflitos",
+                    "recap": "Escrever um resumo"
+                },
+                "reasons": {
+                    "shellSession": "uma sessão de shell não tem um agente para receber prompts",
+                    "ended": "a sessão foi encerrada, reinicie-a",
+                    "notInCheckout": "esta sessão não está em um checkout",
+                    "noBranch": "o checkout não está em um branch",
+                    "defaultBranch": "não é possível em {branch}",
+                    "protectedBranch": "{branch} é protegido",
+                    "noOpenPullRequest": "não há um Pull Request aberto",
+                    "noUnresolvedComments": "não há comentários de revisão pendentes",
+                    "mergeable": "o Pull Request pode ser mesclado sem conflitos"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} em {node}",
+                "yourSession": "sua sessão",
+                "theAgent": "o agente",
+                "promptLabel": "O prompt digitado na sessão",
+                "ownTemplate": "Modelo próprio: {who}",
+                "defaultTemplate": "O modelo do Ever Works",
+                "stillAsks": "Antes de executar algo que você não permitiu, {who} ainda pergunta.",
+                "stillAsksOwner": "Antes de executar algo que você não permitiu, a CLI ainda pergunta.",
+                "costAgent": "{who} usa o próprio modelo de IA; a ação aparece em “Ações até agora” com o custo.",
+                "costOwner": "Roda no seu próprio login; o custo total da sessão aparece em “Ações até agora”.",
+                "pushesProtected": "Isto faz push direto em {branch}.",
+                "readAsAnswer": "{who} está aguardando uma resposta: sua ação será lida como a resposta.",
+                "cancel": "Cancelar",
+                "send": "Enviar",
+                "sending": "Enviando…",
+                "sent": "Enviado: {action}",
+                "notDelivered": "Não entregue: {node} não confirmou. Envie novamente em “Ações até agora”."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Abrir um Pull Request",
+                "titleUpdate": "Atualizar o Pull Request #{number}",
+                "branchLine": "de {branch} para {base}",
+                "notPushed": "O branch ainda não foi enviado: faça push primeiro, ou não será possível abrir o Pull Request.",
+                "titleLabel": "Título",
+                "bodyLabel": "Descrição",
+                "draft": "Rascunho",
+                "byPlatform": "Aberto pelo Ever Works através do GitHub App, em seu nome.",
+                "cancel": "Cancelar",
+                "submitOpen": "Abrir o Pull Request",
+                "submitUpdate": "Atualizar",
+                "working": "Processando…",
+                "opened": "Pull Request #{number} aberto",
+                "updated": "Pull Request #{number} atualizado"
+            },
+            "ledger": {
+                "title": "Ações até agora",
+                "costUnknown": "custo desconhecido",
+                "sessionTotalOnly": "só o total da sessão",
+                "cost": "≈ {tokens} tokens · {cost}",
+                "notDelivered": "não entregue",
+                "pending": "enviando…",
+                "resend": "Enviar novamente",
+                "stillNotDelivered": "Ainda não entregue: o computador não confirmou."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

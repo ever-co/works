@@ -11,6 +11,7 @@ const ROOT = 'fleet';
 
 /** Leaves of each checked group in `en.json`. */
 const ENGLISH_LEAF_COUNTS = {
+    sessionGit: 154,
     sessions: 282,
 };
 
@@ -34,6 +35,7 @@ const NOT_READ = new Set<string>([
 
 /** Product names, code and bare placeholders read the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set<string>([
+    'sessionGit.prPill.label',
     'sessions.providers.claudeCode',
     'sessions.providers.codex',
     'sessions.states.withQualifier',
@@ -45,6 +47,14 @@ const SAME_IN_EVERY_LOCALE = new Set<string>([
 
 /** Locales whose own word is spelled like the English one. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'sessionGit.instructions.default': ['id'],
+    'sessionGit.prPill.states.open': ['nl'],
+    'sessionGit.changes.status.conflicted': ['nl'],
+    'sessionGit.branch.label': ['de', 'it', 'nl', 'th'],
+    'sessionGit.actions.button': ['fr'],
+    'sessionGit.actions.labels.commit': ['id', 'vi'],
+    'sessionGit.pullRequestDialog.bodyLabel': ['fr'],
+    'sessionGit.ledger.cost': ['es', 'nl', 'pt'],
     'sessions.providers.shell': [
         'ar',
         'bg',

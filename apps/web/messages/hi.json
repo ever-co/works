@@ -12552,6 +12552,198 @@
         }
     },
     "fleet": {
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "किसी चेकआउट में नहीं",
+                "worktreeOf": "{folder} का worktree",
+                "folderGone": "फ़ोल्डर अब मौजूद नहीं है",
+                "worktreeRemoved": "worktree हटाया गया · ब्रांच {branch} रखी गई"
+            },
+            "instructions": {
+                "title": "Fleet कार्रवाइयाँ",
+                "intro": "आपके कंप्यूटरों के सत्रों में {agent} कैसे कमिट करता है, पुल रिक्वेस्ट खोलता है और सारांश लिखता है। खाली फ़ील्ड में Ever Works का डिफ़ॉल्ट इस्तेमाल होता है।",
+                "blockError": "agent.yml का fleet ब्लॉक पढ़ा नहीं जा सका ({error})। ठीक होने तक डिफ़ॉल्ट लागू रहेंगे।",
+                "prefix": "ब्रांच उपसर्ग",
+                "prefixDefault": "डिफ़ॉल्ट: {prefix}। नए worktree को {prefix}/fix-login जैसी ब्रांच मिलती हैं",
+                "usesDefault": "डिफ़ॉल्ट इस्तेमाल होता है",
+                "default": "डिफ़ॉल्ट",
+                "unknownPlaceholders": "{names} की जगह कोई मान नहीं भरा जाता; यह जैसा है वैसा ही टाइप होगा",
+                "placeholders": "कार्रवाई भेजते समय {branch}, {base}, {pull} और {task} के मान भरे जाते हैं।",
+                "save": "Fleet कार्रवाइयाँ सहेजें",
+                "saving": "सहेजा जा रहा है…",
+                "saved": "agent.yml में सहेजा गया",
+                "failed": "सहेजा नहीं जा सका"
+            },
+            "cleanUp": {
+                "button": "साफ़ करें",
+                "title": "इस worktree को हटाएँ, क्योंकि इसकी पुल रिक्वेस्ट पूरी हो चुकी है। ब्रांच {branch} रखी जाएगी",
+                "confirm": "{node} पर {branch} का worktree हटाएँ? ब्रांच रखी जाएगी।",
+                "typeName": "पुष्टि के लिए {name} टाइप करें",
+                "remove": "worktree हटाएँ",
+                "cancel": "रद्द करें",
+                "done": "worktree हटाया गया · ब्रांच {branch} रखी गई"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "खुली",
+                    "draft": "ड्राफ्ट",
+                    "merged": "मर्ज की गई",
+                    "closed": "बंद"
+                },
+                "checks": {
+                    "passing": "जाँचें सफल",
+                    "failing": "जाँचें विफल",
+                    "pending": "जाँचें चल रही हैं",
+                    "none": "कोई जाँच रिपोर्ट नहीं हुई"
+                },
+                "unknown": "PR: अज्ञात (GitHub {minutes} मिनट से पहुँच से बाहर)",
+                "stale": "GitHub {minutes} मिनट से पहुँच से बाहर"
+            },
+            "detail": {
+                "changes": "बदलाव",
+                "refreshTitle": "कंप्यूटर पर git की स्थिति अभी फिर से पढ़ें",
+                "offline": "{node} ऑफ़लाइन है (अंतिम बार देखा गया {age})"
+            },
+            "changes": {
+                "title": "बदलाव",
+                "refresh": "रीफ़्रेश करें",
+                "close": "बंद करें",
+                "loading": "कंप्यूटर पर बदलाव पढ़े जा रहे हैं…",
+                "clean": "कमिट के लिए कुछ बाकी नहीं है।",
+                "summary": "{files, plural, one {# बदली हुई फ़ाइल} other {# बदली हुई फ़ाइलें}}, अभी कमिट नहीं",
+                "binary": "बाइनरी",
+                "noPatch": "इस फ़ाइल का अंतर नहीं दिखाया जाता।",
+                "fileCut": "… 64 KiB पर काटा गया",
+                "refreshesWhile": "{who} के काम करते समय हर 10 सेकंड में रीफ़्रेश होता है",
+                "refreshesWhileSession": "सत्र के काम करते समय हर 10 सेकंड में रीफ़्रेश होता है",
+                "refreshOnDemand": "↻ से रीफ़्रेश करें",
+                "omitted": "{files, plural, one {# फ़ाइल छोड़ी गई} other {# फ़ाइलें छोड़ी गईं}} ({size})",
+                "seePullRequest": "पुल रिक्वेस्ट देखें",
+                "status": {
+                    "modified": "बदली गई",
+                    "added": "जोड़ी गई",
+                    "deleted": "हटाई गई",
+                    "renamed": "नाम बदला गया",
+                    "copied": "कॉपी की गई",
+                    "untracked": "नई",
+                    "conflicted": "कॉन्फ़्लिक्ट",
+                    "typeChanged": "प्रकार बदला गया"
+                }
+            },
+            "where": {
+                "checkoutLabel": "{node} पर चेकआउट",
+                "noCheckout": "कोई नहीं: नीचे दिया गया फ़ोल्डर इस्तेमाल करें",
+                "modeLabel": "सत्र कहाँ काम करेगा",
+                "existing": "मौजूदा चेकआउट",
+                "worktree": "नया worktree",
+                "clone": "नया क्लोन",
+                "existingNote": "सत्र इस चेकआउट में, जैसा यह है वैसे ही, काम करता है।",
+                "existingAgentNote": "एजेंट इस चेकआउट में, जैसा यह है वैसे ही, काम करता है: वहाँ कोई दूसरा एजेंट हुआ तो वह इसके बदलावों को ओवरराइट कर देगा।",
+                "worktreeNote": "इस चेकआउट का नया worktree, अपनी अलग ब्रांच पर: कुछ सेकंड में तैयार, इतिहास साझा रहता है।",
+                "cloneNote": "उसी रिपॉज़िटरी का नया क्लोन, अपनी अलग ब्रांच पर, अपने अलग फ़ोल्डर में।"
+            },
+            "branch": {
+                "label": "ब्रांच",
+                "checking": "ब्रांच की जाँच हो रही है…",
+                "neverUsed": "{repository} पर पहले कभी इस्तेमाल नहीं हुई",
+                "suffixed": "{base} पहले से मौजूद है, {branch} इस्तेमाल होगी",
+                "taskBranch": "टास्क की अपनी ब्रांच",
+                "edited": "आपकी ब्रांच: worktree बनते समय इसकी फिर से जाँच होगी",
+                "invalid": "git यह ब्रांच नाम स्वीकार नहीं करता",
+                "remoteUnchecked": "रिमोट से पूछा नहीं जा सका",
+                "failed": "ब्रांच सुझाई नहीं जा सकी"
+            },
+            "errorTitles": {
+                "notFound": "नहीं मिला",
+                "invalid": "संभव नहीं",
+                "unreachable": "कनेक्ट नहीं है",
+                "consentMissing": "इस कंप्यूटर पर अनुमति नहीं है",
+                "permissionDenied": "अनुमति नहीं है",
+                "killSwitch": "सभी कंप्यूटर रोक दिए गए हैं",
+                "limitExceeded": "एक साथ बहुत ज़्यादा",
+                "busy": "व्यस्त",
+                "operationFailed": "यह पूरा नहीं हुआ",
+                "internal": "कुछ गलत हो गया"
+            },
+            "actions": {
+                "button": "कार्रवाइयाँ",
+                "loading": "देखा जा रहा है कि यह सत्र क्या कर सकता है…",
+                "theAgent": "एजेंट",
+                "shellNote": "शेल सत्र में प्रॉम्प्ट देने के लिए कोई एजेंट नहीं होता: \"बदलाव\" और \"साफ़ करें\" का उपयोग करें।",
+                "notInCheckout": "यह सत्र किसी चेकआउट में नहीं है",
+                "none": "अभी कोई कार्रवाई उपलब्ध नहीं है।",
+                "unresolved": "{count, plural, one {# अनसुलझी टिप्पणी} other {# अनसुलझी टिप्पणियाँ}}",
+                "protectedShort": "सुरक्षित ब्रांच पर पुश करता है",
+                "hidden": "\"{action}\" उपलब्ध नहीं है: {reason}",
+                "labels": {
+                    "commit": "कमिट करें",
+                    "commitPush": "कमिट और पुश करें",
+                    "pullRequest": "पुल रिक्वेस्ट खोलें",
+                    "update": "पुल रिक्वेस्ट #{number} अपडेट करें",
+                    "review": "बदलावों की समीक्षा करें",
+                    "fixComments": "समीक्षा टिप्पणियाँ ठीक करें",
+                    "resolveConflicts": "कॉन्फ़्लिक्ट सुलझाएँ",
+                    "recap": "सारांश लिखें"
+                },
+                "reasons": {
+                    "shellSession": "शेल सत्र में प्रॉम्प्ट देने के लिए कोई एजेंट नहीं होता",
+                    "ended": "सत्र समाप्त हो गया है, इसे फिर से शुरू करें",
+                    "notInCheckout": "यह सत्र किसी चेकआउट में नहीं है",
+                    "noBranch": "चेकआउट किसी ब्रांच पर नहीं है",
+                    "defaultBranch": "{branch} पर नहीं",
+                    "protectedBranch": "{branch} सुरक्षित है",
+                    "noOpenPullRequest": "कोई खुली पुल रिक्वेस्ट नहीं है",
+                    "noUnresolvedComments": "कोई अनसुलझी समीक्षा टिप्पणी नहीं है",
+                    "mergeable": "पुल रिक्वेस्ट बिना कॉन्फ़्लिक्ट के मर्ज हो सकती है"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who}, {node} पर",
+                "yourSession": "आपका सत्र",
+                "theAgent": "एजेंट",
+                "promptLabel": "सत्र में टाइप किया जाने वाला प्रॉम्प्ट",
+                "ownTemplate": "{who} का अपना टेम्पलेट",
+                "defaultTemplate": "Ever Works का टेम्पलेट",
+                "stillAsks": "जिस चीज़ की आपने अनुमति नहीं दी है, उसे चलाने से पहले {who} अब भी आपसे पूछेगा।",
+                "stillAsksOwner": "जिस चीज़ की आपने अनुमति नहीं दी है, उसे चलाने से पहले CLI अब भी आपसे पूछेगा।",
+                "costAgent": "{who} के मॉडल का उपयोग होता है; यह लागत के साथ \"अब तक की कार्रवाइयाँ\" में दिखता है।",
+                "costOwner": "आपके अपने लॉगिन पर चलता है; आपके सत्र की कुल लागत \"अब तक की कार्रवाइयाँ\" में दिखती है।",
+                "pushesProtected": "यह सीधे {branch} पर पुश करता है।",
+                "readAsAnswer": "{who} को उत्तर की प्रतीक्षा है: आपकी कार्रवाई को ही उत्तर माना जाएगा।",
+                "cancel": "रद्द करें",
+                "send": "भेजें",
+                "sending": "भेजा जा रहा है…",
+                "sent": "भेजा गया: {action}",
+                "notDelivered": "नहीं पहुँचा: {node} ने इसकी पुष्टि नहीं की। \"अब तक की कार्रवाइयाँ\" से फिर भेजें।"
+            },
+            "pullRequestDialog": {
+                "titleOpen": "पुल रिक्वेस्ट खोलें",
+                "titleUpdate": "पुल रिक्वेस्ट #{number} अपडेट करें",
+                "branchLine": "{branch} से {base} में",
+                "notPushed": "ब्रांच अभी पुश नहीं हुई है: पहले इसे पुश करें, वरना पुल रिक्वेस्ट नहीं खुल सकेगी।",
+                "titleLabel": "शीर्षक",
+                "bodyLabel": "विवरण",
+                "draft": "ड्राफ्ट",
+                "byPlatform": "Ever Works इसे GitHub ऐप के ज़रिए आपके नाम से खोलता है।",
+                "cancel": "रद्द करें",
+                "submitOpen": "पुल रिक्वेस्ट खोलें",
+                "submitUpdate": "इसे अपडेट करें",
+                "working": "काम जारी है…",
+                "opened": "पुल रिक्वेस्ट #{number} खोली गई",
+                "updated": "पुल रिक्वेस्ट #{number} अपडेट की गई"
+            },
+            "ledger": {
+                "title": "अब तक की कार्रवाइयाँ",
+                "costUnknown": "लागत अज्ञात",
+                "sessionTotalOnly": "केवल सत्र का कुल योग",
+                "cost": "≈ {tokens} टोकन · {cost}",
+                "notDelivered": "नहीं पहुँचा",
+                "pending": "भेजा जा रहा है…",
+                "resend": "फिर से भेजें",
+                "stillNotDelivered": "अब भी नहीं पहुँचा: कंप्यूटर ने इसकी पुष्टि नहीं की।"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "शेल",
