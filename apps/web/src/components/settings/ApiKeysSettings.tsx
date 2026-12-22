@@ -18,6 +18,7 @@ import { useTranslations } from 'next-intl';
 import { Key, Copy, Trash2, AlertTriangle } from 'lucide-react';
 import type { ApiKeyListItem } from '@/lib/api/api-keys';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 
 interface ApiKeysSettingsProps {
     initialKeys: ApiKeyListItem[];
@@ -41,6 +42,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
     const [createdKey, setCreatedKey] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
     const t = useTranslations('dashboard.settings.apiKeys');
+    const dateTimeText = useDateTimeText();
 
     const handleCreate = () => {
         if (!newKeyName.trim()) {
@@ -114,15 +116,6 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
         setCopied(false);
     };
 
-    const formatDate = (dateStr: string | null) => {
-        if (!dateStr) return '-';
-        return new Date(dateStr).toLocaleDateString(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-        });
-    };
-
     return (
         <div className="space-y-8">
             <div className="flex justify-between items-start">
@@ -190,14 +183,14 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                         </code>
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
-                                        {formatDate(key.createdAt)}
+                                        {dateTimeText(key.createdAt, SHORT_DATE)}
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
-                                        {formatDate(key.lastUsedAt)}
+                                        {dateTimeText(key.lastUsedAt, SHORT_DATE)}
                                     </td>
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark hidden @lg/main:table-cell">
                                         {key.expiresAt
-                                            ? formatDate(key.expiresAt)
+                                            ? dateTimeText(key.expiresAt, SHORT_DATE)
                                             : t('neverExpires')}
                                     </td>
                                     <td className="px-4 py-3 text-right">

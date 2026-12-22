@@ -1567,16 +1567,16 @@
         },
         "agentsPage": {
             "title": "에이전트",
-            "subtitle": "당신의 AI 팀원들입니다. 각 에이전트는 자신의 정체성(누구인지), 지시사항, 그리고 예산을 가지며 - 임무, 작업, 또는 전체 테넌트에서 활동합니다.",
+            "subtitle": "함께 일하는 AI 팀원입니다. 각 에이전트는 정체성(누구인지), 지시사항, 예산을 가지고 있으며 미션, Work 또는 워크스페이스 전체를 대상으로 활동합니다.",
             "newAgent": "+ 새 에이전트",
             "empty": {
                 "title": "아직 에이전트가 없습니다.",
-                "subtitle": "반복되는 작업을 위임하기 위해 첫 번째 에이전트를 생성하세요. 테넌트 범위 에이전트는 전체 계정에서 작동하며, 임무 또는 작업 범위 에이전트는 단일 목표에 집중합니다."
+                "subtitle": "첫 번째 에이전트를 만들어 반복되는 업무를 맡겨 보세요. 워크스페이스 범위 에이전트는 계정 전체에서 활동하고, 미션 또는 Work 범위 에이전트는 하나의 대상에 집중합니다."
             },
             "card": {
-                "scopeTenant": "테넌트",
-                "scopeMission": "임무",
-                "scopeWork": "작업",
+                "scopeTenant": "워크스페이스",
+                "scopeMission": "미션",
+                "scopeWork": "Work",
                 "scopeIdea": "아이디어",
                 "statusDraft": "초안",
                 "statusActive": "활성",
@@ -1587,16 +1587,16 @@
                 "noTitle": "(제목 없음)",
                 "noCadence": "심박 없음",
                 "cadencePrefix": "심박:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "일정에 따라 실행",
+                "runsOnScheduleNext": "일정에 따라 실행 · 다음 {time}",
+                "runsWhenAssigned": "할당되면 실행",
+                "lastRun": "마지막 실행 {time} · {status}",
+                "lastRunCompleted": "완료",
+                "lastRunFailed": "실패",
+                "lastRunCancelled": "취소됨",
+                "lastRunDispatchFailed": "시작하지 못함",
+                "lastRunRecoveredStuck": "멈춘 후 복구됨",
+                "lastRunUnknown": "알 수 없음"
             },
             "tabs": {
                 "dashboard": "대시보드",
@@ -1612,16 +1612,113 @@
                 "computer": "컴퓨터",
                 "inbox": "받은편지함"
             },
+            "email": {
+                "policy": {
+                    "title": "발송 정책",
+                    "description": "이 에이전트의 이메일이 승인을 기다릴지, 그리고 얼마나 보낼 수 있는지를 정합니다. 한도는 메시지를 보낼 때 확인되며, 에이전트가 무엇을 작성하더라도 한도를 높일 수 없습니다.",
+                    "modeLabel": "승인",
+                    "modeDraftReview": "검토용 초안: 승인할 때까지 아무것도 발송되지 않습니다",
+                    "modeAutoSend": "자동 발송: 아래 한도 내에서 에이전트가 직접 발송합니다",
+                    "modeSource": {
+                        "platform": "현재 플랫폼 기본값입니다",
+                        "organization": "현재 조직의 기본값입니다",
+                        "inbox": "이 에이전트에 설정됨"
+                    },
+                    "autoSendConfirm": "승인 게이트를 끌까요? 이 에이전트가 먼저 보여 주지 않고 이메일을 보내게 됩니다. 발송 한도는 계속 적용됩니다.",
+                    "keepGate": "게이트 유지",
+                    "turnItOff": "끄기",
+                    "limitsTitle": "발송 한도",
+                    "limitsHint": "필드를 비워 두면 값을 상속합니다. 이 에이전트에 자체 설정이 있으면, 다른 어디에서도 설정되지 않은 한도에는 권장값이 사용됩니다. 0은 이 에이전트에 한도가 없음을 뜻합니다.",
+                    "enforcedOff": "이 배포에서는 발송 한도가 꺼져 있습니다.",
+                    "pausedUntil": "일시중지됨: 일일 한도에 도달했습니다. {time}에 발송이 자동으로 재개됩니다.",
+                    "usage": "{used} / {cap}",
+                    "usageUnlimited": "{used} · 한도 없음",
+                    "sourceLabel": "설정 위치: {source}",
+                    "source": {
+                        "platform": "플랫폼",
+                        "organization": "내 조직",
+                        "inbox": "이 에이전트",
+                        "recommended": "권장 한도",
+                        "unconfigured": "구성되지 않음"
+                    },
+                    "noLimitsTitle": "이 에이전트에 구성된 발송 한도가 없습니다",
+                    "noLimitsConfigured": "에이전트 자체 설정, 조직, 이 배포 중 어디에서도 이 에이전트의 한도를 설정하지 않았습니다. 따라서 자체 한도 없이 이전과 똑같이 계속 발송합니다. 에이전트를 보호하려면 권장 한도를 적용하세요. 발송은 24시간당 {daily}건, 분당 {perMinute}건, 수신자는 5분당 {recipients}명, 메시지당 {perMessage}명입니다.",
+                    "applyRecommended": "권장 한도 적용",
+                    "recommendedApplied": "권장 한도가 적용되었습니다",
+                    "notConfigured": "한도 없음: 구성되지 않음",
+                    "usageNotConfigured": "{used} · 한도 없음: 구성되지 않음",
+                    "windows": {
+                        "recipientsPerMessage": "메시지당 수신자 수",
+                        "inboxBurst": "지난 1분간 발송 수",
+                        "inboxRecipients": "지난 5분간 수신자 수",
+                        "inboxDaily": "지난 24시간 발송 수",
+                        "workspaceDaily": "지난 24시간 계정 전체 발송 수",
+                        "workspaceMonthly": "지난 30일 계정 전체 발송 수"
+                    },
+                    "fields": {
+                        "dailySendCap": "24시간당 발송 수",
+                        "burstSendCap": "분당 발송 수",
+                        "recipientBurstCap": "5분당 수신자 수",
+                        "recipientsPerMessageCap": "메시지당 수신자 수"
+                    },
+                    "inheritPlaceholder": "상속",
+                    "invalidNumber": "0 이상의 정수를 입력하거나 비워 두세요.",
+                    "save": "저장",
+                    "saving": "저장 중…",
+                    "saved": "발송 정책이 저장되었습니다",
+                    "saveFailed": "발송 정책을 저장할 수 없습니다."
+                },
+                "addresses": {
+                    "title": "주소",
+                    "description": "내 이메일 주소 중 이 에이전트가 보내고 받을 때 사용하는 주소입니다.",
+                    "empty": "아직 이 에이전트에 할당된 주소가 없습니다.",
+                    "noAddresses": "아직 이메일 주소가 없습니다.",
+                    "manage": "이메일 주소 관리",
+                    "usedFor": "용도",
+                    "sending": "발신",
+                    "receiving": "수신",
+                    "choose": "주소 선택",
+                    "add": "할당",
+                    "remove": "제거",
+                    "duplicate": "이 주소는 해당 용도로 이미 할당되어 있습니다.",
+                    "failed": "이 에이전트의 주소를 업데이트할 수 없습니다."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "수신됨",
+                        "draft": "초안",
+                        "revising": "수정 중",
+                        "scheduled": "예약됨",
+                        "sending": "보내는 중",
+                        "sent": "보냄",
+                        "failed": "실패",
+                        "escalated": "에스컬레이션됨",
+                        "discarded": "버림",
+                        "blocked": "차단됨"
+                    },
+                    "waiting": "{count, plural, other {초안 #개가 승인을 기다리고 있습니다.}}",
+                    "approve": "승인 및 보내기",
+                    "discard": "버리기",
+                    "approved": "승인되었습니다. 메시지가 전송되었습니다.",
+                    "discarded": "초안을 버렸습니다. 아무것도 전송되지 않았습니다.",
+                    "alreadyDecided": "이 초안은 이미 결정되었습니다.",
+                    "sendLimit": "전송되지 않음: {used} / {cap}({limit}). 약 {minutes}분 후 다시 보낼 수 있습니다.",
+                    "sendLimitRecipients": "전송되지 않음: 이 메시지의 수신자는 {used}명이며 한도는 {cap}명입니다.",
+                    "approvalRequired": "이 메시지를 보내려면 먼저 사람이 승인해야 합니다.",
+                    "kept": "초안은 유지됩니다.",
+                    "failed": "이 초안을 보낼 수 없습니다."
+                }
+            },
             "newDialog": {
                 "title": "새 에이전트",
                 "step1Title": "범위 선택",
                 "step2Title": "에이전트 이름 지정",
                 "nameLabel": "이름",
                 "namePlaceholder": "예: CEO, 리뷰어, 콘텐츠 드래프터",
-                "scopeTenantDesc": "전체 테넌트에서 작동합니다",
-                "scopeMissionDesc": "단일 임무에 잠깁니다",
-                "scopeWorkDesc": "단일 작업에 잠깁니다",
-                "scopeIdeaDesc": "단일 아이디어에 잠깁니다",
+                "scopeTenantDesc": "워크스페이스 전체에서 활동",
+                "scopeMissionDesc": "하나의 미션으로 한정",
+                "scopeWorkDesc": "하나의 Work로 한정",
+                "scopeIdeaDesc": "하나의 아이디어로 한정",
                 "cancel": "취소",
                 "back": "뒤로",
                 "next": "다음",
@@ -1630,16 +1727,16 @@
                 "teamNone": "팀 없음",
                 "reportsToLabel": "보고 대상",
                 "reportsToNone": "관리자 없음",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "선택: {scope}",
+                "parentPlaceholder": "선택…",
+                "parentRequired": "계속하려면 소속 대상을 선택하세요.",
+                "noMissions": "아직 미션이 없습니다. 미션을 만들면 여기에서 에이전트의 범위로 지정할 수 있습니다.",
+                "noWorks": "아직 Work가 없습니다. Work를 만들면 여기에서 에이전트의 범위로 지정할 수 있습니다.",
+                "noIdeas": "아직 아이디어가 없습니다. 아이디어를 추가하면 여기에서 에이전트의 범위로 지정할 수 있습니다.",
+                "templateStepTitle": "템플릿으로 시작하기 (선택 사항)",
+                "startFromScratch": "처음부터 시작하기",
+                "pickParentHint": "계속하려면 위에서 {scope} 항목을 선택하거나 테넌트 범위를 선택하세요.",
+                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 테넌트 범위를 선택하세요."
             },
             "settings": {
                 "identity": {
@@ -1723,44 +1820,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "스코어카드",
+                "empty": "아직 지표가 없습니다. 수치 목표를 추가하면 이 에이전트의 성과를 측정할 수 있습니다.",
+                "addMetric": "지표 추가",
+                "edit": "편집",
+                "cancel": "취소",
+                "save": "스코어카드 저장",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "초과 달성",
+                    "onTrack": "순조로움",
+                    "behind": "목표 미달",
+                    "critical": "심각"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "지표",
+                    "target": "목표",
+                    "current": "현재",
+                    "floor": "하한",
+                    "stretch": "도전 목표",
+                    "period": "기간"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "주간",
+                    "monthly": "월간",
+                    "quarterly": "분기"
                 },
-                "saved": "Scorecard saved",
+                "saved": "스코어카드가 저장되었습니다",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "모든 지표에 이름이 필요합니다",
+                    "numbersRequired": "목표와 값은 숫자여야 합니다",
+                    "saveFailed": "스코어카드를 저장할 수 없습니다"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "또는",
+            "createManually": "에이전트 직접 만들기",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "원하는 에이전트를 설명하세요",
+                "minLength": "에이전트를 조금 더 자세히 설명해 주세요.",
+                "submitTitle": "이 에이전트 만들기",
                 "examples": {
                     "researchAssistant": "예: \"AI 안전 논문을 모아 매주 요약하는 리서치 어시스턴트\"",
                     "contentEditor": "예: \"디렉터리 설명을 일관된 어조로 다시 쓰는 콘텐츠 편집자\"",
@@ -1769,77 +1866,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "모두 보기",
+                "ariaLabel": "에이전트 템플릿 선택"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "모든 템플릿",
+                "yourTemplates": "내 템플릿",
+                "yourTemplatesEmpty": "만든 에이전트가 재사용할 수 있는 템플릿으로 여기에 표시됩니다.",
+                "openInWizard": "마법사에서 열기",
+                "browsePage": "전체 템플릿 찾아보기 페이지 열기"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "에이전트",
+                "sessions": "세션",
                 "archived": "보관됨",
-                "teams": "Teams"
+                "teams": "팀"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "세션",
+                "subtitle": "내 에이전트와 Work의 모든 에이전트 실행을 실시간 활동, 토큰, 비용, 품질 게이트와 함께 한곳에서 확인할 수 있습니다.",
+                "openInRuns": "실행 기록에서 열기",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "대기 중",
+                    "running": "실행 중",
+                    "completed": "완료",
+                    "failed": "실패",
+                    "cancelled": "취소됨"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "입력 필요",
+                "queuedConcurrency": "동시 실행 슬롯을 기다리는 중",
+                "tokens": "토큰 {count}개",
+                "attach": "터미널 참여",
+                "notStarted": "시작 안 됨",
+                "filterStatusAll": "모든 상태",
+                "filterWorkAll": "모든 Work",
+                "groupByWork": "Work별로 그룹화",
+                "noWork": "Work 없음",
+                "emptyTitle": "아직 세션이 없습니다",
+                "emptyBody": "에이전트가 작업을 시작하는 즉시 여기에 실행이 표시됩니다. 대기 중인 세션은 빈 동시 실행 슬롯을 기다리고, 실행 중인 세션은 작업을 진행하고 있으며, 입력이 필요한 세션은 답변을 받아야 계속됩니다.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "세션 세부 정보",
+                    "backToSessions": "세션으로 돌아가기",
+                    "refresh": "새로 고침",
+                    "openTerminal": "터미널 열기",
+                    "viewTask": "작업 보기",
+                    "viewTaskNamed": "작업: {title}",
+                    "messagesChip": "메시지 {count}개",
+                    "toolCallsChip": "도구 호출 {count}회",
+                    "filesChip": "파일 {count}개",
+                    "filesTouched": "다룬 파일",
+                    "filesCountOnly": "파일 {count}개 변경됨(이 실행에서는 경로가 기록되지 않음)",
+                    "timeline": "타임라인",
+                    "emptyTimeline": "아직 이 실행의 타임라인 항목이 기록되지 않았습니다.",
+                    "loadMore": "항목 더 불러오기",
+                    "captureTruncated": "이전 항목은 생략되었습니다. 이 실행의 기록 한도에 도달했습니다.",
+                    "roleUser": "나",
+                    "roleAgent": "에이전트",
+                    "unknownTool": "도구",
+                    "toolError": "오류",
+                    "toolArgs": "인수",
+                    "toolResult": "결과",
+                    "noPreview": "이 호출의 미리보기가 기록되지 않았습니다.",
+                    "previewTruncated": "미리보기가 잘렸습니다",
+                    "callId": "호출 ID",
+                    "chatMessage": "채팅 메시지",
+                    "memorySession": "메모리 세션",
+                    "steerPlaceholder": "이 실행에 메시지 보내기…",
+                    "steerSend": "보내기",
+                    "steerQueued": "메시지가 대기열에 추가되었습니다. 진행 중인 실행에 전달됩니다.",
+                    "steerNewRun": "이 실행은 이미 끝났습니다. 계속하려면 새 실행을 시작하세요.",
+                    "interrupt": "중단",
+                    "cancel": "취소",
+                    "runBy": "실행한 에이전트: {agent}",
+                    "receiptHeading": "영수증"
+                },
+                "viewToggle": {
+                    "sessions": "세션",
+                    "ledger": "실행 내역"
                 }
             },
             "archived": {
@@ -1875,24 +1978,24 @@
                 "error": "에이전트를 삭제할 수 없습니다"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "협업 에이전트",
+                "description": "이 에이전트가 하위 작업의 협업자로 생성할 수 있는 에이전트를 선택하세요. 여기에서 활성화되지 않은 에이전트에 대한 위임은 거부됩니다.",
+                "empty": "아직 다른 에이전트가 없습니다. 다른 에이전트를 만들면 협업자로 활성화할 수 있습니다.",
+                "enabledCount": "{count}개 활성화됨",
+                "noTitle": "설정된 역할 없음",
+                "toggleFailed": "협업자를 업데이트할 수 없습니다",
+                "reset": "규칙 지우기",
+                "legacyNote": "활성화된 협업자가 없으면 이 에이전트는 하위 작업을 자기 자신에게만 위임할 수 있습니다."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP 서버",
+                "subtitle": "이 에이전트가 사용할 수 있는 MCP 연결을 선택하세요. 테넌트 전체 연결은 여기에서 재정의하지 않는 한 상속됩니다.",
+                "activeCount": "{count}개 활성",
+                "empty": "구성된 MCP 연결이 없습니다. 설정 → 연결에서 추가하세요.",
+                "inherited": "상속됨",
+                "overridden": "재정의됨",
+                "connectionDisabled": "연결 비활성화됨",
+                "revert": "되돌리기"
             },
             "capabilities": {
                 "title": "기능",
@@ -1924,32 +2027,32 @@
                     "empty": "아직 연결된 기술이 없습니다."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP 연결",
+                    "description": "이 에이전트가 사용할 수 있는 MCP 연결입니다. 테넌트 전체 연결은 이 에이전트에서 재정의하지 않는 한 상속됩니다.",
+                    "inherited": "테넌트에서 상속됨",
+                    "overridden": "재정의됨",
+                    "connectionDisabled": "연결 비활성화됨",
+                    "revert": "상속값으로 초기화",
+                    "manage": "MCP 서버 관리",
+                    "empty": "구성된 MCP 연결이 없습니다. 설정 → 연결에서 추가하세요."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "리포지토리",
+                    "description": "등록된 리포지토리 중 이 에이전트가 작업할 수 있는 리포지토리입니다. Work에서 가져온 리포지토리는 해당 Work에서 관리되며 여기서는 읽기 전용으로 표시됩니다.",
+                    "source": "출처: {source}",
+                    "attached": "연결됨",
+                    "notAttached": "연결 안 됨",
+                    "manage": "리포지토리 관리",
+                    "empty": "아직 등록된 리포지토리가 없습니다.",
+                    "toggleError": "리포지토리 연결 상태를 업데이트하지 못했습니다"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "환경",
+                    "description": "이 에이전트가 실행되는 런타임 레시피입니다. 게시된 환경만 할당할 수 있습니다.",
+                    "none": "없음(기본값)",
+                    "manage": "환경 관리",
+                    "empty": "아직 게시된 환경이 없습니다. 설정 → 환경에서 만드세요.",
+                    "saved": "환경이 업데이트되었습니다"
                 },
                 "initScript": {
                     "title": "초기화 스크립트",
@@ -1961,34 +2064,64 @@
                     "tooLong": "초기화 스크립트가 16KB를 초과합니다."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "실행 위치",
+                    "description": "Fleet에 머신이 등록되어 있을 때 이 에이전트의 작업이 실행되는 위치입니다. 에이전트를 노드 중 하나에 고정하고, 계정에 적용 중인 라우팅 규칙을 확인할 수 있습니다.",
+                    "manage": "Fleet 관리",
+                    "nodeLabel": "우선 노드",
+                    "nodeHelper": "노드를 선택하면 이 에이전트의 작업은 해당 머신에만 할당됩니다. 작업에 필요한 체크아웃, 자격 증명 또는 하드웨어가 있는 머신을 선택하세요. ‘모든 노드’를 선택하면 비어 있는 머신이 작업을 맡습니다.",
+                    "anyNode": "모든 노드",
+                    "missingNode": "더 이상 등록되어 있지 않은 노드",
+                    "hintOffline": "{name}이(가) 오프라인입니다. 이 에이전트의 작업은 노드가 다시 응답할 때까지 대기합니다.",
+                    "hintDraining": "{name}이(가) 드레인되었습니다(일시중지 또는 비활성화). 이 에이전트의 작업은 노드가 다시 운영될 때까지 대기합니다.",
+                    "hintMissing": "우선 노드가 Fleet에서 제거되었습니다. 이대로 두면 이 에이전트의 작업은 더 이상 존재하지 않는 머신을 기다리게 됩니다. 다른 노드나 ‘모든 노드’를 선택하세요.",
+                    "noNodes": "아직 Fleet에 등록된 머신이 없어 이 에이전트를 고정할 곳이 없습니다.",
+                    "noNodesLink": "설정 → Fleet에서 머신 등록",
+                    "affinityPersonalScope": "우선 노드는 조직 에이전트에만 설정할 수 있습니다. 이 에이전트를 머신에 고정하려면 조직 워크스페이스로 전환하세요.",
+                    "affinityUnavailable": "지금은 우선 노드를 불러올 수 없습니다. 페이지를 새로 고쳐 다시 시도하세요.",
+                    "saved": "우선 노드가 저장되었습니다",
+                    "cleared": "우선 노드가 해제되었습니다. 이제 모든 노드가 이 에이전트의 작업을 맡을 수 있습니다",
+                    "routingLabel": "실행 라우팅",
+                    "routingAccountDefault": "내 계정의 기본값입니다.",
+                    "routingPlatformDefault": "플랫폼 기본값입니다. 아직 내 계정에 구성된 것이 없습니다.",
+                    "routingOverrides": "{count, plural, other {Work 또는 목표 재정의 #개가 각자의 범위에 속한 실행에서 우선 적용됩니다.}}",
+                    "routingUnavailable": "지금은 실행 라우팅을 불러올 수 없습니다.",
+                    "routingChange": "설정 → Fleet에서 변경"
+                },
+                "accessLevels": {
+                    "title": "액세스 수준",
+                    "description": "액세스 수준을 제공하는 제공자별로 이 에이전트가 할 수 있는 일을 선택하세요. 좁은 범위로 시작하면 나중에 다시 연결하지 않고도 넓힐 수 있습니다.",
+                    "pickerLabel": "{provider} 액세스 수준",
+                    "levels": {
+                        "read": "읽기 전용",
+                        "write": "읽기 및 쓰기"
+                    },
+                    "levelHints": {
+                        "read": "정보를 조회합니다. 아무것도 변경하지 않습니다.",
+                        "write": "정보를 조회하고 변경도 합니다."
+                    },
+                    "narrowed": "실제 적용: {level}(제한한 설정: {scope})",
+                    "none": "액세스 없음",
+                    "scopes": {
+                        "default": "플랫폼",
+                        "tenant": "테넌트",
+                        "organization": "조직",
+                        "work": "Work",
+                        "agent": "에이전트"
+                    },
+                    "unavailable": "현재 액세스 수준을 불러올 수 없습니다.",
+                    "reapproval": "에이전트가 {provider}에서 변경 작업을 하려면 승인이 한 번 더 필요합니다.",
+                    "reapprovalLink": "플러그인에서 다시 연결",
+                    "saved": "{provider} 액세스 수준이 저장되었습니다",
+                    "appliesNext": "변경 사항은 이 에이전트의 다음 도구 호출부터 적용됩니다. 다시 시작되는 것은 없습니다.",
+                    "blockedByExistingRule": "기존 규칙에 의해 차단됨: {rules}. 액세스 수준은 이 에이전트에 추가된 규칙을 제거하지 않습니다. 이 수준을 사용하려면 도구를 다시 켜세요."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "{agent}에게 메시지 보내기",
+            "subTabsLabel": "에이전트 섹션",
+            "agentsChartCta": "에이전트 조직도",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "기술",
+                "subtitle": "에이전트가 사용할 수 있는 기술입니다. 설치된 기술, 카탈로그에 있는 기술, 직접 작성한 사용자 지정 기술이 포함됩니다."
             }
         },
         "runsPage": {
@@ -2409,6 +2542,48 @@
                 "p3": "일반",
                 "p4": "낮음"
             },
+            "board": {
+                "viewCards": "카드",
+                "viewTable": "테이블",
+                "columnLabel": "{column}, {count, plural, other {작업 #개}}",
+                "sortTooltip": "{sort, select, updated {최근에 업데이트된 순서입니다.} other {긴급한 작업이 먼저, 그다음은 오래된 순서입니다.}}",
+                "sortLabel": "정렬",
+                "sortPriority": "우선순위",
+                "sortUpdated": "최근 업데이트순",
+                "terminalWindow": "최근 {days, plural, other {#일}}",
+                "terminalWindowAll": "전체 기간",
+                "doneWindowLabel": "완료",
+                "doneWindowDays": "{days, plural, other {#일}}",
+                "moveTo": "이동 →",
+                "runAll": "모두 실행",
+                "runAllTitle": "{column} 열의 {count, plural, other {작업 #개}} 실행",
+                "runAllSummary": "{total}개 중 {started}개 시작됨",
+                "showMore": "{count}개 더 보기",
+                "showingOf": "{total}개 중 {shown}개 표시",
+                "loadMoreFailed": "더 불러오지 못했습니다. 다시 시도하세요.",
+                "diffTooltip": "이 작업의 브랜치에 있는 변경 사항 미리 보기",
+                "diffFiles": "± {count, plural, other {파일 #개}}",
+                "diffUnknown": "± 변경 내용",
+                "priorityTooltip": "우선순위: {label}",
+                "emptyBoardTitle": "아직 작업이 없습니다.",
+                "emptyBoardBody": "작업은 에이전트에게 맡기거나 직접 처리하는 일입니다. 작업을 등록하면 대기열에 들어가며 바로 실행할 수 있습니다.",
+                "emptyBacklog": "대기열이 비어 있습니다.",
+                "emptyTodo": "차례를 기다리는 작업이 없습니다.",
+                "emptyInProgress": "실행 중인 작업이 없습니다.",
+                "emptyInReview": "검토할 작업이 없습니다.",
+                "emptyBlocked": "차단된 작업이 없습니다.",
+                "emptyDone": "최근 {days, plural, other {#일}} 동안 완료된 작업이 없습니다.",
+                "emptyCancelled": "최근 {days, plural, other {#일}} 동안 취소된 작업이 없습니다.",
+                "emptyDoneAll": "완료된 작업이 없습니다.",
+                "emptyCancelledAll": "취소된 작업이 없습니다.",
+                "errorTitle": "보드를 불러오지 못했습니다.",
+                "errorBody": "작업은 안전합니다. 화면 표시 문제일 뿐입니다.",
+                "errorRetry": "다시 시도",
+                "errorOpenTable": "대신 테이블 보기 열기",
+                "columnErrorTitle": "이 열을 불러오지 못했습니다.",
+                "transitionFailed": "이 작업을 이동하지 못했습니다.",
+                "dropRefusedCancelled": "취소된 작업은 대기열 또는 할 일로만 다시 열 수 있습니다."
+            },
             "runChip": {
                 "queued": "Queued",
                 "running": "Running",
@@ -2508,6 +2683,20 @@
                     "typecheck": "Type check",
                     "custom": "Custom"
                 }
+            },
+            "planning": {
+                "section": "계획",
+                "hint": "작업의 기한과 예상 소요 시간입니다. 계획용일 뿐이며, 이 시각에 실행되는 것은 없습니다.",
+                "dueAt": "기한",
+                "startAt": "시작",
+                "estimateMinutes": "예상 시간(분)",
+                "save": "저장",
+                "saved": "계획을 저장했습니다",
+                "saveError": "계획을 저장하지 못했습니다",
+                "errorStartAfterDue": "시작일은 기한보다 늦을 수 없습니다.",
+                "errorEstimate": "예상 시간은 0에서 525600 사이의 정수(분)여야 합니다.",
+                "due": "기한: {date}",
+                "overdue": "기한 초과 · {date}"
             },
             "schedule": {
                 "section": "Schedule",
@@ -2686,6 +2875,26 @@
                 "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
                 "allowOnThisMachine": "Allow on this machine"
             },
+            "runMenu": {
+                "run": "실행",
+                "runLabel": "이 작업 실행",
+                "runTitle": "이 작업 실행(r)",
+                "pickerLabel": "이 작업을 실행할 에이전트 선택",
+                "runWith": "실행할 에이전트",
+                "loading": "불러오는 중…",
+                "noAgentAvailable": "사용할 수 있는 에이전트가 없습니다. 먼저 이 작업이나 해당 Work에 에이전트를 할당하세요.",
+                "sourceAssignee": "할당됨",
+                "sourceTask": "작업 에이전트",
+                "sourceWorkDefault": "Work 기본값",
+                "runStarted": "실행을 시작했습니다.",
+                "queued": "대기 중입니다. 여유 용량이 생기기를 기다리고 있습니다({reason}).",
+                "queuedDefaultReason": "대기 중",
+                "noAgentAssigned": "이 작업에 할당된 에이전트가 없고, 해당 Work에도 기본 에이전트가 없습니다.",
+                "pickAgent": "이 작업을 실행할 에이전트를 선택하세요.",
+                "alreadyInFlight": "이 에이전트의 실행이 이미 진행 중입니다.",
+                "runFailed": "실행에 실패했습니다.",
+                "refusedFallback": "실행이 시작되지 않았습니다."
+            },
             "deliveryPosts": {
                 "runStarted": "Run started.",
                 "prOpened": "Opened pull request #{number}.",
@@ -2720,7 +2929,7 @@
             "subtitle": "재사용 가능하고 버전 관리된 지시사항입니다. 관련 시점에 에이전트가 실행 중에 가져올 수 있습니다.",
             "empty": {
                 "title": "아직 기술이 없습니다.",
-                "subtitle": "기술은 에이전트/기술/작업 롤아웃의 후반 단계에서 제공됩니다. 페이지는 사이드바 네비게이션 경로가 해결되도록 예약되어 있습니다."
+                "subtitle": "카탈로그에서 설치하거나 워크스페이스용 사용자 지정 기술을 만드세요."
             },
             "list": {
                 "newSkill": "새 기술",
@@ -2728,102 +2937,102 @@
                     "scope": "범위",
                     "all": "전체"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "템플릿 찾아보기"
             },
             "detail": {
                 "instructions": "지시사항",
                 "bindings": "바인딩",
-                "bindingHelper": "이 기술을 에이전트, 임무, 아이디어 또는 작업에 바인딩하세요. 우선순위 1 = 가장 높은 우선순위입니다.",
+                "bindingHelper": "이 기술을 에이전트, 미션, 아이디어 또는 Work에 바인딩하세요. 우선순위 1 = 가장 높은 우선순위.",
                 "addBinding": "+ 바인딩 추가",
                 "removeBinding": "제거",
                 "targetType": "바인딩 대상",
                 "priority": "우선순위",
                 "agent": "에이전트",
-                "mission": "임무",
+                "mission": "미션",
                 "idea": "아이디어",
-                "work": "작업",
-                "tenant": "테넌트",
-                "backToSkills": "Back to Skills",
+                "work": "Work",
+                "tenant": "워크스페이스",
+                "backToSkills": "기술로 돌아가기",
                 "body": {
-                    "write": "Write",
-                    "preview": "Preview",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "saveFailed": "Save failed",
-                    "placeholder": "# What this Skill does\n\nDescribe the steps, conventions, and examples the Agent should follow when this Skill is pulled into a run.",
-                    "emptyPreview": "Nothing to preview yet — click here to start writing.",
-                    "clickToEdit": "Click to edit",
-                    "markdownHint": "Markdown supported, including tables and task lists (GFM).",
-                    "words": "{count, plural, =1 {1 word} other {# words}}",
-                    "characters": "{count, plural, =1 {1 character} other {# characters}}"
+                    "write": "작성",
+                    "preview": "미리 보기",
+                    "saving": "저장 중…",
+                    "saved": "저장됨",
+                    "saveFailed": "저장 실패",
+                    "placeholder": "# 이 기술이 하는 일\n\n이 기술을 실행에 가져왔을 때 에이전트가 따라야 할 단계, 규칙, 예시를 설명하세요.",
+                    "emptyPreview": "아직 미리 볼 내용이 없습니다. 여기를 클릭하여 작성을 시작하세요.",
+                    "clickToEdit": "클릭하여 편집",
+                    "markdownHint": "표와 작업 목록을 포함한 Markdown(GFM)을 지원합니다.",
+                    "words": "{count, plural, other {단어 #개}}",
+                    "characters": "{count, plural, other {문자 #개}}"
                 },
-                "addBindingTitle": "Add binding",
-                "noBindings": "No bindings yet — attach this Skill to a target below.",
-                "target": "Target",
+                "addBindingTitle": "바인딩 추가",
+                "noBindings": "아직 바인딩이 없습니다. 아래에서 이 기술을 대상에 연결하세요.",
+                "target": "대상",
                 "picker": {
-                    "searchPlaceholder": "Search by name…",
-                    "workspaceWide": "Applies to the entire workspace",
-                    "pasteUuid": "Options unavailable — paste a UUID",
-                    "noOptionsPasteUuid": "Nothing to pick yet — paste a UUID",
-                    "loading": "Loading…",
-                    "noMatches": "No matches"
+                    "searchPlaceholder": "이름으로 검색…",
+                    "workspaceWide": "워크스페이스 전체에 적용됩니다",
+                    "pasteUuid": "옵션을 사용할 수 없습니다. UUID를 붙여넣으세요",
+                    "noOptionsPasteUuid": "아직 선택할 항목이 없습니다. UUID를 붙여넣으세요",
+                    "loading": "불러오는 중…",
+                    "noMatches": "일치하는 항목 없음"
                 },
-                "agentOff": "Agent: off",
-                "generatorOn": "Generator: on",
-                "add": "Add",
-                "adding": "Adding…",
+                "agentOff": "에이전트: 꺼짐",
+                "generatorOn": "생성기: 켜짐",
+                "add": "추가",
+                "adding": "추가 중…",
                 "invocation": {
-                    "title": "Invocation Slug",
-                    "helper": "Give this skill a slash command. Typing it at the start of a chat message injects the skill's full instructions into that turn.",
+                    "title": "호출 슬러그",
+                    "helper": "이 기술에 슬래시 명령을 지정하세요. 채팅 메시지 맨 앞에 입력하면 기술의 전체 지시사항이 해당 턴에 삽입됩니다.",
                     "placeholder": "plan",
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "savedNote": "Saved",
-                    "saveFailed": "Save failed"
+                    "save": "저장",
+                    "saving": "저장 중…",
+                    "savedNote": "저장됨",
+                    "saveFailed": "저장 실패"
                 },
                 "files": {
-                    "title": "Files",
-                    "helper": "Companion files the model can read on demand — scripts, reference docs, and configs. Scripts are read-only: they are never executed.",
-                    "empty": "No files yet — upload scripts, references, or configs below.",
-                    "upload": "Upload file",
-                    "uploading": "Uploading…",
-                    "uploadFailed": "Upload failed",
-                    "deleteFailed": "Remove failed",
-                    "remove": "Remove file",
-                    "kindLabel": "Kind",
-                    "kindAuto": "Auto (by extension)",
-                    "limits": "Max 2 MB per file, 20 files per skill",
+                    "title": "파일",
+                    "helper": "모델이 필요할 때 읽을 수 있는 보조 파일입니다: 스크립트, 참조 문서, 구성 파일. 스크립트는 읽기 전용이며 절대 실행되지 않습니다.",
+                    "empty": "아직 파일이 없습니다. 아래에서 스크립트, 참조 문서 또는 구성 파일을 업로드하세요.",
+                    "upload": "파일 업로드",
+                    "uploading": "업로드 중…",
+                    "uploadFailed": "업로드 실패",
+                    "deleteFailed": "제거 실패",
+                    "remove": "파일 제거",
+                    "kindLabel": "종류",
+                    "kindAuto": "자동 (확장자 기준)",
+                    "limits": "파일당 최대 2 MB, 기술당 최대 20개 파일",
                     "kind": {
-                        "script": "Script",
-                        "reference": "Reference",
-                        "config": "Config",
-                        "asset": "Asset"
+                        "script": "스크립트",
+                        "reference": "참조 문서",
+                        "config": "구성 파일",
+                        "asset": "에셋"
                     }
                 }
             },
             "tabs": {
-                "label": "Skill sections",
-                "installed": "Installed",
-                "available": "Available",
-                "custom": "Custom"
+                "label": "기술 섹션",
+                "installed": "설치됨",
+                "available": "사용 가능",
+                "custom": "사용자 지정"
             },
             "search": {
-                "label": "Search skills",
-                "placeholder": "Search skills by title, slug, or description",
-                "submit": "Search",
-                "clear": "Clear"
+                "label": "기술 검색",
+                "placeholder": "제목, 슬러그 또는 설명으로 기술 검색",
+                "submit": "검색",
+                "clear": "지우기"
             },
             "errors": {
-                "installed": "Installed skills could not be loaded. Try refreshing the page.",
-                "catalog": "The skills catalog could not be loaded. Installed and custom skills are still available."
+                "installed": "설치된 기술을 불러오지 못했습니다. 페이지를 새로 고쳐 보세요.",
+                "catalog": "기술 카탈로그를 불러오지 못했습니다. 설치된 기술과 사용자 지정 기술은 계속 사용할 수 있습니다."
             },
             "catalog": {
-                "emptyTitle": "No catalog Skills available.",
-                "emptySubtitle": "Enable a skills-provider plugin or adjust the search.",
-                "install": "Install",
-                "installing": "Installing...",
-                "installed": "Installed",
-                "installFailed": "Install failed"
+                "emptyTitle": "카탈로그에 사용 가능한 기술이 없습니다.",
+                "emptySubtitle": "기술 제공 플러그인을 활성화하거나 검색 조건을 조정하세요.",
+                "install": "설치",
+                "installing": "설치 중...",
+                "installed": "설치됨",
+                "installFailed": "설치 실패"
             },
             "custom": {
                 "summary": "{count, plural, =0 {직접 작성한 기술이 아직 없습니다.} =1 {직접 작성한 기술이 1개 있습니다.} other {직접 작성한 기술이 #개 있습니다.}}",
@@ -2840,53 +3049,155 @@
                 "createFailed": "Failed to create Skill"
             },
             "card": {
-                "fromCatalog": "from catalog"
+                "fromCatalog": "카탈로그에서 설치"
             },
             "pagination": {
-                "showing": "Showing {start}-{end} of {total}",
-                "emptyPage": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{total}개 중 {start}-{end} 표시",
+                "emptyPage": "이 페이지에 결과가 없습니다",
+                "previous": "이전",
+                "next": "다음"
             },
             "newPage": {
-                "title": "New Skill",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "scopeStepTitle": "Where should this Skill live?",
-                "scopeTenantLabel": "Workspace",
-                "scopeTenantDesc": "Available across your whole workspace.",
-                "scopeMissionDesc": "Scoped to a single Mission.",
-                "scopeWorkDesc": "Scoped to a single Work.",
-                "scopeIdeaDesc": "Scoped to a single Idea.",
-                "scopeAgentDesc": "Owned by a single Agent.",
-                "noMissions": "No Missions yet — create one first, or pick another scope.",
-                "noWorks": "No Works yet — create one first, or pick another scope.",
-                "noIdeas": "No Ideas yet — create one first, or pick another scope.",
-                "noAgents": "No Agents yet — create one first, or pick another scope.",
-                "parentLabel": "Which {scope}?",
-                "parentPlaceholder": "Select…",
-                "pickParentHint": "Pick a {scope} to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Select a parent to continue",
-                "scopeSuffix": "scope —",
-                "detailsStepTitle": "Describe the Skill",
-                "titleLabel": "Title",
-                "titlePlaceholder": "e.g. Code review checklist",
-                "descriptionLabel": "Description (optional)",
-                "descriptionPlaceholder": "One-line summary Agents see when deciding to load this Skill.",
-                "instructionsLabel": "Instructions (Markdown, optional)",
-                "instructionsPlaceholder": "# My Skill\n\nWhat should the Agent know or do?",
-                "instructionsHint": "You can refine the body later on the Skill detail page.",
-                "back": "Back",
-                "next": "Next",
-                "cancel": "Cancel",
-                "create": "Create Skill",
-                "creating": "Creating...",
-                "titleRequired": "Title is required.",
-                "parentRequired": "Pick a parent for this scope.",
-                "createFailed": "Failed to create Skill",
-                "invocationLabel": "Invocation Slug (optional)",
+                "title": "새 기술",
+                "templateStepTitle": "템플릿으로 시작하기 (선택 사항)",
+                "startFromScratch": "처음부터 시작하기",
+                "scopeStepTitle": "이 기술을 어디에 둘까요?",
+                "scopeTenantLabel": "워크스페이스",
+                "scopeTenantDesc": "워크스페이스 전체에서 사용할 수 있습니다.",
+                "scopeMissionDesc": "범위가 하나의 미션으로 한정됩니다.",
+                "scopeWorkDesc": "범위가 하나의 Work로 한정됩니다.",
+                "scopeIdeaDesc": "범위가 하나의 아이디어로 한정됩니다.",
+                "scopeAgentDesc": "하나의 에이전트가 소유합니다.",
+                "noMissions": "아직 미션이 없습니다. 먼저 만들거나 다른 범위를 선택하세요.",
+                "noWorks": "아직 Work가 없습니다. 먼저 만들거나 다른 범위를 선택하세요.",
+                "noIdeas": "아직 아이디어가 없습니다. 먼저 만들거나 다른 범위를 선택하세요.",
+                "noAgents": "아직 에이전트가 없습니다. 먼저 만들거나 다른 범위를 선택하세요.",
+                "parentLabel": "선택: {scope}",
+                "parentPlaceholder": "선택…",
+                "pickParentHint": "계속하려면 {scope} 항목을 선택하거나 워크스페이스 범위를 선택하세요.",
+                "nextDisabledReason": "계속하려면 상위 항목을 선택하세요",
+                "scopeSuffix": "범위:",
+                "detailsStepTitle": "기술 설명",
+                "titleLabel": "제목",
+                "titlePlaceholder": "예: 코드 리뷰 체크리스트",
+                "descriptionLabel": "설명 (선택 사항)",
+                "descriptionPlaceholder": "에이전트가 이 기술을 불러올지 결정할 때 보는 한 줄 요약입니다.",
+                "instructionsLabel": "지시사항 (Markdown, 선택 사항)",
+                "instructionsPlaceholder": "# 내 기술\n\n에이전트가 무엇을 알거나 해야 하나요?",
+                "instructionsHint": "본문은 나중에 기술 상세 페이지에서 다듬을 수 있습니다.",
+                "back": "뒤로",
+                "next": "다음",
+                "cancel": "취소",
+                "create": "기술 만들기",
+                "creating": "만드는 중...",
+                "titleRequired": "제목을 입력해야 합니다.",
+                "parentRequired": "이 범위의 상위 항목을 선택하세요.",
+                "createFailed": "기술을 만들지 못했습니다",
+                "invocationLabel": "호출 슬러그 (선택 사항)",
                 "invocationPlaceholder": "plan",
-                "invocationHint": "A slash command like /plan that injects this skill into a chat message."
+                "invocationHint": "이 기술을 채팅 메시지에 삽입하는 /plan 같은 슬래시 명령입니다."
+            },
+            "shelf": {
+                "filtersLabel": "기술 필터링",
+                "sortLabel": "정렬",
+                "sortUpdated": "최근 업데이트순",
+                "sortName": "이름 (A–Z)",
+                "sortAttention": "주의 필요 항목 먼저",
+                "readinessLabel": "상태",
+                "readinessAny": "모든 상태",
+                "tagsLabel": "태그:",
+                "tagsMore": "+{count}개 더",
+                "tagsSearchPlaceholder": "태그 찾기",
+                "tagsSearchLabel": "태그 찾기",
+                "tagsNoMatch": "일치하는 태그가 없습니다.",
+                "tagsLimitTooltip": "필터 하나에 태그는 최대 6개까지 사용할 수 있습니다.",
+                "tagsClear": "지우기",
+                "tagCount": "{tag}, {count, plural, other {기술 #개}}",
+                "attentionSummary": "기술 {total}개 중 {count}개에 조치가 필요합니다.",
+                "attentionAllReady": "기술 {total}개가 모두 준비되었습니다.",
+                "attentionNoneNotChecked": "조치가 필요한 항목이 없습니다. {count, plural, other {기술 {total}개 중 #개는 아직 확인되지 않았습니다.}}",
+                "attentionNoneSwitchedOff": "조치가 필요한 항목이 없습니다. {count, plural, other {기술 {total}개 중 #개가 꺼져 있습니다.}}",
+                "attentionFilterOn": "이 항목만 표시",
+                "attentionFilterOff": "모두 표시",
+                "reach": "{count, plural, =0 {연결된 곳 없음} other {#곳에 연결됨}}",
+                "toggleLabel": "“{title}” 사용",
+                "toggleHint": "다음 실행부터 적용됩니다.",
+                "toggleFailed": "저장하지 못했습니다. 다시 시도하세요.",
+                "emptyTitle": "아직 기술이 없습니다.",
+                "emptyBody": "기술은 한 번의 좋은 실행을 에이전트가 반복할 수 있는 것으로 만들어 줍니다. 카탈로그에서 설치하거나, 직접 작성하거나, 실행을 완료하고 저장하세요.",
+                "emptyBrowse": "카탈로그 둘러보기",
+                "emptyNew": "새 기술",
+                "emptyFromRun": "실행에서 저장",
+                "emptyFromRunTooltip": "실행이 완료되면 사용할 수 있습니다.",
+                "noResultsTagged": "“{tags}”에서 “{query}”에 일치하는 기술이 없습니다.",
+                "noResultsTagsOnly": "“{tags}”의 태그가 모두 지정된 기술이 없습니다.",
+                "noResultsPlain": "“{query}”에 일치하는 기술이 없습니다.",
+                "noResultsFilters": "이 필터에 일치하는 기술이 없습니다.",
+                "clearFilters": "필터 지우기",
+                "activeFiltersLabel": "추가로 적용된 필터:",
+                "filterProvenance": "출처: {source}",
+                "filterEnabledOn": "켜짐",
+                "filterEnabledOff": "꺼짐",
+                "removeFilter": "필터 제거: {filter}",
+                "pastEnd": "이 페이지에 결과가 없습니다.",
+                "backToFirstPage": "첫 페이지로 돌아가기"
+            },
+            "readiness": {
+                "checkedAgo": "{ago} 확인함",
+                "neverChecked": "아직 확인되지 않음",
+                "recheck": "다시 확인",
+                "rechecking": "확인 중…",
+                "recheckFailed": "다시 확인하지 못했습니다. 다시 시도하세요.",
+                "staleNote": "확인에 시간이 너무 오래 걸려 마지막 결과를 표시합니다.",
+                "panelTitle": "준비 상태",
+                "requirementsTitle": "요구 사항",
+                "requirementsEmpty": "이 기술은 도구나 자격 증명을 선언하지 않습니다.",
+                "provenanceTitle": "출처",
+                "readyTitle": "준비됨",
+                "readyBody": "다음에 조건이 일치하는 실행에서 사용됩니다.",
+                "needsSetupTitle": "어떤 에이전트에도 전달되지 않음",
+                "needsSetupBody": "바인딩된 항목이 없으므로 어떤 실행에서도 사용되지 않습니다.",
+                "needsSetupMuted": "모든 바인딩이 에이전트 실행에서 꺼져 있습니다.",
+                "missingTitle": "{count, plural, other {요구 사항 #개 누락}}",
+                "missingBody": "연결되기 전까지 이 기술은 맡은 일을 끝낼 수 없습니다.",
+                "blockedTitle": "액세스 규칙에 의해 차단됨",
+                "blockedBody": "이 기술이 사용하는 모든 도구가, 이 기술이 전달되는 에이전트에게 거부됩니다.",
+                "reviewTitle": "검토 필요",
+                "reviewBody": "실행에서 작성된 초안입니다. 수락하기 전까지 사용되지 않습니다.",
+                "disabledTitle": "꺼짐",
+                "disabledBody": "꺼져 있습니다. 그 외에는 변경된 것이 없으며, 언제든지 다시 켤 수 있습니다.",
+                "unknownTitle": "확인하지 못함",
+                "unknownBody": "준비되었는지 판단하지 못했습니다.",
+                "notCheckedTitle": "아직 확인되지 않음",
+                "notCheckedBody": "이 기술은 아직 확인되지 않았습니다. 곧 자동으로 확인되며, 지금 다시 확인할 수도 있습니다.",
+                "kindTool": "도구",
+                "kindCredential": "자격 증명",
+                "kindConnection": "연결",
+                "kindPluginSetting": "플러그인 설정",
+                "columnKind": "종류",
+                "columnName": "이름",
+                "columnStatus": "상태",
+                "statusMet": "사용 가능",
+                "statusMissing": "누락됨",
+                "statusNotSet": "설정되지 않음",
+                "statusNotConnected": "연결 안 됨",
+                "statusDisabled": "꺼짐",
+                "statusRefused": "액세스 규칙에 의해 거부됨",
+                "statusUnknown": "확인하지 못함",
+                "truncated": "…외 {count}개",
+                "fixAttach": "대상에 연결",
+                "fixSwitchOn": "다시 켜기",
+                "fixConnect": "연결",
+                "fixReviewAccess": "액세스 검토",
+                "fixCredentialHint": "이 자격 증명은 운영자가 워크스페이스에 설정합니다.",
+                "provenanceFirstParty": "공식",
+                "provenancePlugin": "플러그인에서 제공",
+                "provenancePackage": "패키지에서 제공",
+                "provenanceAuthored": "직접 작성",
+                "provenanceAuthoredLong": "이 워크스페이스에서 작성되었습니다.",
+                "provenanceCatalogLong": "카탈로그에서 “{slug}”(버전 {version})로 설치되었습니다.",
+                "provenanceCapturedLong": "실행에서 작성된 초안입니다.",
+                "openRun": "해당 실행 열기"
             }
         },
         "templatesPage": {
@@ -3596,13 +3907,13 @@
                 "shortcuts": {
                     "title": "키보드 단축키",
                     "search": "워크 검색",
+                    "newWork": "새 워크 생성",
+                    "help": "도움말 열기",
+                    "hint": "Mac에서는 Cmd, Windows/Linux에서는 Ctrl 사용",
                     "palette": "검색 및 명령 열기",
                     "paletteSlash": "검색 및 명령 열기(텍스트 입력란 밖에서)",
                     "paletteNavigate": "검색 결과 사이 이동",
-                    "paletteFilter": "검색 결과를 한 그룹으로 좁히기",
-                    "newWork": "새 워크 생성",
-                    "help": "도움말 열기",
-                    "hint": "Mac에서는 Cmd, Windows/Linux에서는 Ctrl 사용"
+                    "paletteFilter": "검색 결과를 한 그룹으로 좁히기"
                 },
                 "links": {
                     "title": "자료",
@@ -3647,6 +3958,13 @@
         "activity": {
             "title": "활동 로그",
             "subtitle": "워크 전반의 모든 작업 추적",
+            "viewToggle": {
+                "log": "로그",
+                "schedules": "일정",
+                "feed": "실시간 피드",
+                "runs": "실행 기록",
+                "sessions": "세션"
+            },
             "loading": "로딩 중...",
             "fetchFailed": "활동 로드 실패",
             "exportFailed": "활동 로그 내보내기 실패",
@@ -3952,19 +4270,149 @@
                     "cancelled": "취소됨"
                 }
             },
-            "viewToggle": {
-                "log": "로그",
-                "schedules": "일정"
+            "shortcuts": {
+                "switchView": "보기 전환"
+            },
+            "logHeading": {
+                "title": "활동 로그",
+                "subtitle": "플랫폼이 기록한 모든 내용을 최신순으로 표시합니다."
             }
         },
         "feed": {
+            "title": "실시간 피드",
+            "subtitle": "에이전트가 하고 있는 모든 일을 실시간으로 보여 줍니다.",
+            "refreshNote": "10초마다 새로 고침",
+            "listLabel": "실시간 피드 항목",
+            "loadOlder": "이전 항목 불러오기",
+            "loadingOlder": "이전 활동을 불러오는 중…",
+            "loadOlderFailed": "이전 활동을 불러오지 못했습니다.",
+            "retryOlder": "다시 시도",
+            "filters": {
+                "agentsLabel": "에이전트:",
+                "kindsLabel": "종류:",
+                "allAgents": "전체",
+                "moreAgents": "+{count}개 더",
+                "onlyFailed": "실패만",
+                "failedInView": "{count, plural, other {실패 #건}} 불러옴",
+                "clearFilters": "필터 지우기",
+                "agentLimit": "한 번에 최대 20개의 에이전트를 지켜볼 수 있습니다. 다른 에이전트를 추가하려면 하나를 선택 해제하세요.",
+                "agentsGroup": "에이전트별 필터",
+                "kindsGroup": "종류별 필터"
+            },
+            "agentPicker": {
+                "title": "에이전트 지켜보기",
+                "search": "에이전트 검색",
+                "selectedCount": "20개 중 {selected}개 선택됨",
+                "clearAll": "모두 선택 해제",
+                "done": "완료",
+                "noMatches": "검색과 일치하는 에이전트가 없습니다.",
+                "entryCount": "{count, plural, other {항목 #개}}"
+            },
+            "kinds": {
+                "work": "업무",
+                "decision": "결정",
+                "delivery": "결과물",
+                "problem": "문제",
+                "system": "시스템"
+            },
+            "actors": {
+                "you": "나",
+                "unknownAgent": "삭제된 에이전트",
+                "external": "외부 소스",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "아직 아무 일도 없었습니다",
+                "body": "에이전트가 일을 맡거나, 실행을 완료하거나, 문서를 게시하거나, 내 결정이 필요할 때 여기에 실시간으로 표시됩니다.",
+                "createAgent": "에이전트 만들기",
+                "startMission": "미션 시작"
+            },
+            "emptyFiltered": {
+                "title": "선택한 에이전트의 활동이 없습니다",
+                "titleGeneric": "이 필터와 일치하는 항목이 없습니다",
+                "body": "최근 90일 동안 일치하는 항목이 없었습니다. 새 활동은 발생하는 대로 계속 여기에 표시됩니다."
+            },
+            "error": {
+                "title": "피드를 불러오지 못했습니다",
+                "body": "사라진 것은 없습니다. 모든 항목은 활동 로그에 그대로 있습니다.",
+                "retry": "다시 시도",
+                "openActivityLog": "활동 로그 열기"
+            },
+            "end": {
+                "title": "최근 90일의 내용은 여기까지입니다",
+                "pageCapTitle": "이번 방문에서는 여기까지만 거슬러 올라갈 수 있습니다",
+                "body": "더 오래된 기록은 활동 로그에 있습니다.",
+                "openActivityLog": "활동 로그 열기"
+            },
+            "time": {
+                "justNow": "방금",
+                "minutesAgo": "{count}분 전",
+                "hoursAgo": "{count}시간 전",
+                "yesterdayAt": "어제 {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> 보관됨",
-                "agentDeleted": "<b>{actor}</b> 삭제됨",
-                "missionNothingToFile": "<b>{actor}</b>이(가) 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못했습니다",
-                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가됨",
-                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거됨",
-                "appSpecNewerAccepted": "<b>{actor}</b>이(가) {hasVersion, select, yes {버전 {version} App spec 파일} other {더 새로운 App spec 파일}}을 읽힌 그대로 승인했습니다{hasWork, select, yes { (“{work}”)} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> · 실행 시작함",
+                "agentRunCompleted": "<b>{actor}</b> · 실행 완료함",
+                "agentRunFailed": "<b>{actor}</b> · 실행 실패",
+                "agentRunCancelled": "<b>{actor}</b> · 실행 취소됨",
+                "agentRunTriggered": "<b>{actor}</b> · 지금 실행하라는 요청을 받음",
+                "agentHeartbeatStarted": "<b>{actor}</b> · 하트비트 실행 시작함",
+                "agentHeartbeatCompleted": "<b>{actor}</b> · 하트비트 실행 완료함",
+                "agentHeartbeatFailed": "<b>{actor}</b> · 하트비트 실행 실패",
+                "agentCreated": "<b>{actor}</b> · 생성됨",
+                "agentArchived": "<b>{actor}</b> · 보관됨",
+                "agentDeleted": "<b>{actor}</b> · 삭제됨",
+                "agentPaused": "<b>{actor}</b> · 일시중지됨",
+                "agentResumed": "<b>{actor}</b> · 재개됨",
+                "agentBudgetExceeded": "<b>{actor}</b> · 예산 한도에 도달함",
+                "agentFileEdited": "<b>{actor}</b> · {hasSubject, select, yes {에이전트 파일 “{subject}”} other {에이전트 파일}} 편집함",
+                "agentFileEditRejected": "<b>{actor}</b> · 다른 곳에서 변경되어 {hasSubject, select, yes {에이전트 파일 “{subject}”} other {에이전트 파일}} 저장하지 못함",
+                "agentTaskAssigned": "<b>{actor}</b> · 작업 할당받음",
+                "missionCreated": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 생성함",
+                "missionCompleted": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 완료함",
+                "missionFailed": "<b>{actor}</b> · 미션 실행하지 못함",
+                "missionPaused": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 일시중지함",
+                "missionResumed": "<b>{actor}</b> · {hasSubject, select, yes {미션 “{subject}”} other {미션}} 재개함",
+                "missionTick": "<b>{actor}</b> · 미션 틱 실행함{hasCount, select, yes {, {count, plural, =0 {생성한 아이디어 없음} other {아이디어 #개 생성함}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> · 한도에 도달하여 미션 틱 보류함",
+                "missionNothingToFile": "<b>{actor}</b> · 오늘 미션의 App Works 또는 Repository Works에 등록할 새 항목을 찾지 못함",
+                "taskCreated": "<b>{actor}</b> · {hasSubject, select, yes {작업 “{subject}”} other {작업}} 생성함",
+                "taskAssigned": "<b>{actor}</b> · 작업 할당함",
+                "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가함",
+                "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거함",
+                "taskTransitioned": "<b>{actor}</b> · 작업을 {to, select, backlog {대기열} todo {할 일} in_progress {진행 중} in_review {검토 중} blocked {차단됨} done {완료됨} cancelled {취소됨} other {새로운}} 상태로 이동함",
+                "taskCommented": "<b>{actor}</b> · 작업에 댓글 작성함",
+                "taskCompleted": "<b>{actor}</b> · 작업 완료함",
+                "taskMerged": "<b>{actor}</b> · 작업의 {hasPrNumber, select, yes {풀 리퀘스트 #{prNumber}} other {풀 리퀘스트}} 병합함",
+                "taskMergeRefused": "<b>{actor}</b> · {hasPrNumber, select, yes {풀 리퀘스트 #{prNumber}} other {풀 리퀘스트}} 병합이 허용되지 않음",
+                "taskRecurrenceFired": "<b>{actor}</b> · 반복 작업의 다음 회차 생성함",
+                "goalLoopStarted": "<b>{actor}</b> · 목표를 향해 일하기 시작함",
+                "goalLoopCompleted": "<b>{actor}</b> · 목표 달성함",
+                "goalIterationDispatched": "<b>{actor}</b> · 목표의 {hasIteration, select, yes {{iteration}번째 반복} other {다음 반복}} 시작함",
+                "goalLimitTripped": "<b>{actor}</b> · 한도에 도달하여 목표 중지함",
+                "ideaGenerated": "<b>{actor}</b> · {hasCount, select, yes {{count, plural, =0 {생성한 아이디어 없음} other {아이디어 #개 생성함}}} other {새 아이디어 생성함}}",
+                "ideaAccepted": "<b>{actor}</b> · 아이디어 수락함",
+                "ideaFailed": "<b>{actor}</b> · 아이디어 빌드하지 못함",
+                "skillInvoked": "<b>{actor}</b> · {hasSubject, select, yes {기술 “{subject}”} other {기술}} 사용함",
+                "skillInstalled": "<b>{actor}</b> · 기술 설치함",
+                "skillAttachedToAgent": "<b>{actor}</b> · 에이전트에 기술 부여함",
+                "inboxItemCreated": "<b>{actor}</b> · 내 결정이 필요함",
+                "inboxItemAnswered": "<b>{actor}</b> · 결정 요청에 응답함",
+                "kbDocumentCreated": "<b>{actor}</b> · 지식 베이스에 {hasSubject, select, yes {“{subject}”} other {문서}} 추가함",
+                "kbDocumentUpdated": "<b>{actor}</b> · 지식 베이스의 {hasSubject, select, yes {“{subject}”} other {문서}} 업데이트함",
+                "kbReembedCompleted": "<b>{actor}</b> · 지식 베이스 검색 인덱스 새로 고침함",
+                "gitPushed": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}에 푸시함",
+                "gitCommitted": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}에 커밋함",
+                "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}의 풀 리퀘스트 병합함",
+                "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” 이벤트} other {이벤트}} 보냄",
+                "scheduleExecuted": "<b>{actor}</b> · 예약된 업데이트 실행함{hasWork, select, yes { (“{work}”)} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {배포를 대기열에 추가함} in_progress {배포 시작함} failed {배포하지 못함} cancelled {배포 중지함} other {배포함}}",
+                "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {생성을 대기열에 추가함} in_progress {생성 시작함} failed {생성하지 못함} cancelled {생성 중지함} other {생성 완료함}}",
+                "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory 폴더 “{subject}”} other {Memory 폴더}} 동기화함",
+                "appSpecNewerAccepted": "<b>{actor}</b> · {hasVersion, select, yes {버전 {version} 앱 스펙 파일} other {더 새로운 앱 스펙 파일}}을 읽힌 그대로 수락함{hasWork, select, yes { (“{work}”)} other {}}"
             }
         },
         "works": {
@@ -4030,27 +4478,28 @@
             "tabs": {
                 "profile": "프로필",
                 "preferences": "환경설정",
-                "organization": "Organization",
+                "organization": "조직",
                 "security": "보안",
                 "apiKeys": "API 키",
                 "data": "데이터",
                 "githubApp": "GitHub 앱",
-                "workAgent": "Work Agent",
+                "workAgent": "Work 에이전트",
                 "gitProviders": "Git 공급자",
                 "dangerZone": "위험 영역",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits",
+                "billing": "결제",
+                "usageCredits": "사용량 및 크레딧",
                 "fleet": "Fleet",
-                "jobRuntime": "Job Runtime",
-                "digest": "Digest",
-                "notifications": "Notifications",
+                "jobRuntime": "작업 런타임",
+                "digest": "다이제스트",
+                "notifications": "알림",
                 "appLauncher": "앱 런처",
-                "channels": "Channels",
-                "emails": "Email Addresses",
+                "channels": "채널",
+                "emails": "이메일 주소",
                 "webhooks": "웹훅",
-                "environments": "Environments",
-                "connections": "Connections",
-                "repositories": "Repositories",
+                "everGauzy": "Ever Gauzy",
+                "environments": "환경",
+                "connections": "연결",
+                "repositories": "저장소",
                 "agentPlugins": "에이전트 플러그인",
                 "everPlatform": "Ever Platform"
             },
@@ -4111,96 +4560,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Work 에이전트 계획",
+                        "description": "대략적인 빌드 요청으로 승인할 준비가 된 Work 계획을 만듭니다. 실행기가 연결될 때까지 실제 실행은 차단된 상태로 유지됩니다."
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "가드레일",
+                        "description": "앞으로 실제 실행이 Works를 만들거나 항목을 추가하거나 예산을 쓰기 전에 반드시 지켜야 하는 엄격한 한도를 설정합니다."
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "빌드 요청 대기열에 추가",
+                        "description": "에이전트에게 큰 방향의 지시를 내리세요. 가드레일 안에서 승인할 준비가 된 계획을 만듭니다."
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "현재 실행",
+                        "description": "현재 상태와 최근 에이전트 활동입니다."
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "최근 빌드 요청",
+                        "description": "대기 중, 실행 중, 완료된 Work 에이전트 지시입니다."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "아이디어 자동 생성",
+                        "description": "플랫폼이 계정 전체에서 새 아이디어를 제안하는 빈도와 주기당 제안하는 개수입니다. 단독 아이디어와 미션에서 생성된 아이디어 모두에 적용됩니다."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Works 자동 빌드",
+                        "description": "플랫폼이 묻지 않고 아이디어로 Works를 빌드하는 적극성입니다. 일일 제한은 자동 빌더가 24시간 동안 만들 수 있는 Works 수를 제한하고, 미션 한도는 각 미션이 한 번에 대기열에 넣을 수 있는 미처리 아이디어 수를 제한합니다."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "자동 재시도 정책",
+                        "description": "아이디어 빌드가 일시적인 오류(네트워크 끊김, 요청 한도, 업스트림 5xx)로 실패하면 플랫폼이 지수 백오프로 한도까지 자동으로 재시도합니다. 영구적인 실패(잘못된 입력, 알 수 없는 오류)는 재시도하지 않습니다."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "계정 전체 예산",
+                        "description": "매월(달력 기준) 계정의 모든 Work, 아이디어, 미션에 걸친 총지출에 대한 선택적 한도입니다. 사용하도록 설정하고 한도에 도달하면 플랫폼은 다음 주기까지 아이디어 생성과 자동 빌드를 일시 중지합니다(허용한 경우에는 초과 사용으로 계속합니다)."
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Work 에이전트 사용",
+                    "autoApproveLowImpact": "영향이 적은 변경 자동 승인",
+                    "dailySuggestions": "일일 제안",
+                    "dryRunByDefault": "기본적으로 모의 실행",
+                    "maxWorksPerRun": "실행당 최대 Works 수",
+                    "maxItemsPerWork": "Work당 최대 항목 수",
+                    "maxBudgetPerRun": "실행당 최대 예산",
+                    "approvalThreshold": "승인 임계값",
+                    "confirmBeforeCreate": "Works를 만들기 전에 확인",
+                    "confirmBeforeDelete": "항목을 삭제하기 전에 확인",
+                    "dryRunThisGoal": "이 빌드 요청을 모의 실행",
+                    "autoGenerateCadenceMinutes": "N분마다 실행",
+                    "autoGenerateBatchSize": "주기당 아이디어 수",
+                    "autoBuildThrottlePerDay": "일일 자동 빌드 한도",
+                    "missionDefaultOutstandingCap": "미션별 기본 미처리 아이디어 한도(-1 = 무제한)",
+                    "maxAutoRetries": "최대 재시도 횟수(0–5)",
+                    "backoffSeconds": "초기 백오프(초, 10–3600)",
+                    "exponentialBackoffFactor": "백오프 계수(1.0–4.0)",
+                    "accountWideCapEnabled": "월간 한도 설정",
+                    "accountWideMonthlyCap": "월간 지출 한도(USD)",
+                    "accountWideAllowOverage": "한도 초과 사용 허용(경고 표시)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "설정 저장",
+                    "saveSection": "저장",
+                    "useDefault": "기본값 사용",
+                    "queueGoal": "빌드 요청 대기열에 추가",
+                    "preparePlan": "계획 준비",
+                    "stop": "중지"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "헬스케어 분야 상위 50개 AI 스타트업의 Work 만들기"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "항목"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "모의 실행",
+                    "liveRun": "실제 실행"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "진행 중인 Work 에이전트 실행이 없습니다.",
+                    "noGoals": "아직 Work 에이전트 빌드 요청이 없습니다.",
+                    "waitingForUpdate": "첫 실행 업데이트를 기다리는 중입니다."
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Work 에이전트 설정이 저장되었습니다",
+                    "settingsError": "설정을 저장하지 못했습니다",
+                    "goalQueued": "Work 에이전트 계획이 준비되었습니다",
+                    "goalError": "빌드 요청을 대기열에 추가하지 못했습니다",
+                    "goalCanceled": "Work 에이전트 빌드 요청이 취소되었습니다",
+                    "cancelError": "빌드 요청을 취소하지 못했습니다"
                 }
             },
             "data": {
@@ -4329,9 +4778,9 @@
                 "title": "프로필 설정",
                 "subtitle": "프로필 정보 및 아바타 업데이트",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "예산 알림 이메일",
                     "description": "워크의 월간 지출이 75%, 90%, 100%를 넘거나 초과 사용에 들어가면 이메일을 받습니다. 앱 내 알림은 이 설정과 관계없이 항상 전송됩니다.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "예산 알림을 이메일로 받기"
                 },
                 "fields": {
                     "name": "이름",
@@ -4364,6 +4813,15 @@
                     "description": "git 커밋에 사용되는 이름과 이메일을 재정의하세요. 계정 이름({defaultName})과 이메일({defaultEmail}) 사용을 위해 비워 두세요.",
                     "nameLabel": "커미터 이름",
                     "emailLabel": "커미터 이메일"
+                },
+                "timeZone": {
+                    "title": "시간대",
+                    "description": "시간을 표시할 시간대입니다. 대시보드, 실행 기록, 방해 금지 시간을 해석하는 기준이 됩니다. 현지 시간을 선택하거나, 바뀌지 않는 시계를 원하면 UTC를 선택하세요.",
+                    "local": "내 현지 시간",
+                    "utc": "UTC",
+                    "current": "{zone} 기준으로 시간을 표시합니다.",
+                    "unset": "아직 시간대를 선택하지 않아 시간이 UTC로 표시됩니다.",
+                    "saveFailed": "시간대를 저장하지 못했습니다."
                 }
             },
             "security": {
@@ -4578,6 +5036,43 @@
                         "revokeError": "통합 키 폐기에 실패했습니다",
                         "copyError": "클립보드에 복사하는 데 실패했습니다"
                     }
+                }
+            },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "이 워크스페이스를 Ever Gauzy에 연결하면 작업, 팀, 목표 등이 양방향으로 동기화됩니다.",
+                "howTitle": "연결 방법",
+                "steps": {
+                    "one": "Ever Gauzy 프리셋으로 통합 키를 만들고 동기화할 조직에 고정하세요.",
+                    "two": "키를 복사하세요. 키는 ew_int_로 시작하며 한 번만 표시됩니다.",
+                    "three": "Ever Gauzy에서 Integrations → Ever Works → Connect를 열고 이 API URL과 함께 키를 붙여넣으세요."
+                },
+                "apiUrlLabel": "Ever Works API 주소",
+                "apiUrlMissing": "이 설치에서 공개하지 않았습니다. 운영자에게 NEXT_PUBLIC_API_URL을 API의 공개 주소로 설정해 달라고 요청하세요.",
+                "createKey": "Ever Gauzy 키 만들기",
+                "keysTitle": "활성 Ever Gauzy 키",
+                "noKeys": "아직 Ever Gauzy 키가 없습니다. Ever Gauzy가 연결되어 있지 않습니다.",
+                "manageKeys": "키 관리",
+                "revoke": "폐기",
+                "revokeHint": "키를 폐기하면 Ever Gauzy 연결이 즉시 끊어집니다.",
+                "lastUsed": "마지막 사용 {date}",
+                "neverUsed": "사용한 적 없음",
+                "revokeSuccess": "Ever Gauzy 키가 폐기되었습니다",
+                "revokeError": "키를 폐기하지 못했습니다",
+                "revokeHintWithWebhooks": "키를 폐기하면 Ever Gauzy 연결이 즉시 끊어지고, 이 키가 소유한 웹훅 구독 {count, plural, other {#개}}도 비활성화됩니다.",
+                "revokeSuccessWithWebhooks": "Ever Gauzy 키가 폐기되었습니다. 이 키의 웹훅 구독 {count, plural, other {#개}}도 비활성화되었습니다",
+                "webhooksTitle": "{count, plural, other {웹훅 구독 #개}}",
+                "manageWebhooks": "웹훅 관리",
+                "noWebhooks": "아직 웹훅 구독이 없습니다. Ever Gauzy가 연결되면 직접 구독을 만듭니다.",
+                "webhooksUnavailable": "웹훅 구독을 불러올 수 없습니다.",
+                "webhookEvents": "{count, plural, other {이벤트 필터 #개}}",
+                "webhookLastDelivery": "마지막 전송 {date}",
+                "webhookNoDelivery": "아직 전송 없음",
+                "webhookStatus": {
+                    "active": "활성",
+                    "paused": "일시중지됨",
+                    "failed": "실패 중",
+                    "disabled": "비활성화됨"
                 }
             },
             "billing": {
@@ -4796,47 +5291,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "사용량 및 크레딧",
+                "subtitle": "크레딧과 지출이 어디에 쓰였는지 일별, 모델별, 에이전트별, Work별로 보여 줍니다.",
+                "loadError": "일부 사용량 데이터를 불러오지 못했습니다. 페이지를 새로고침하고 다시 시도하세요.",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "크레딧 잔액",
+                    "consumed": "사용한 크레딧",
+                    "added": "추가된 크레딧",
+                    "spend": "월 지출",
+                    "tasksCompleted": "완료된 작업",
+                    "worksActive": "활성 Work",
+                    "agentRuns": "에이전트 실행",
+                    "periodNote": "표시 기간: {period}",
+                    "expired": "만료된 크레딧",
+                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1.",
+                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "일별 사용량",
+                    "byModel": "모델별 사용량",
+                    "byAgent": "에이전트별 사용량",
+                    "byWork": "Work별 사용량",
+                    "range7d": "7일",
+                    "range30d": "30일",
+                    "empty": "이 기간에는 사용량이 없습니다.",
+                    "loading": "불러오는 중…",
+                    "error": "차트 데이터를 불러오지 못했습니다.",
+                    "unattributed": "미배정"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "보고 기간",
+                    "monthLabel": "달력 월",
+                    "monthPlaceholder": "월 선택"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "CSV 내보내기",
+                    "csvHint": "{period}의 모든 사용량 이벤트를 CSV 파일로 다운로드"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "사용량 보기",
+                    "overview": "개요",
+                    "costs": "비용"
                 }
             },
             "fleet": {
@@ -5196,352 +5691,377 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "작업 런타임",
+                "subtitle": "플랫폼 기본 작업 런타임 제공자를 자체 자격 증명으로 재정의합니다. 상속 모드는 플랫폼 기본값을 사용하고, BYO 모드는 같은 제공자를 유지하면서 테넌트 자격 증명을 사용하며, 재정의 모드는 제공자와 자격 증명을 모두 바꿉니다.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "상속(플랫폼 기본값)",
+                    "byo": "자체 자격 증명 사용",
+                    "override": "제공자 및 자격 증명 재정의"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "현재 모드",
+                    "provider": "현재 제공자",
+                    "providerNone": "플랫폼 기본값",
+                    "credentialVersion": "자격 증명 버전",
+                    "credentialsRef": "자격 증명 포인터",
+                    "noCredentials": "없음",
+                    "noOverlay": "오버레이 행 없음",
+                    "updatedAt": "마지막 업데이트",
+                    "enabled": "활성화",
+                    "yes": "예",
+                    "no": "아니오"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "제공자",
+                    "providerHelper": "이 테넌트의 백그라운드 작업을 디스패치하는 데 사용할 워커 런타임을 선택합니다.",
+                    "modeLabel": "모드",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "플랫폼 기본 자격 증명을 사용합니다. 디스패처는 이 테넌트를 다른 모든 테넌트와 같은 런타임으로 연결합니다.",
+                        "byo": "플랫폼 기본값과 같은 제공자를 유지하되 자체 자격 증명을 사용합니다.",
+                        "override": "다른 제공자로 전환하고 자체 자격 증명을 입력합니다."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "활성화",
+                    "enabledHelper": "자격 증명 포인터를 삭제하지 않고 일시적으로 비활성화합니다. 꺼져 있으면 디스패처가 이 테넌트를 상속 모드로 처리하므로 운영자가 빠르게 되돌릴 수 있습니다."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "자격 증명",
+                    "subtitle": "암호화된 시크릿 저장소를 가리키는 불투명 포인터를 입력하세요. 평문 자격 증명은 이 화면을 통해 오가지 않습니다. 프로비저닝한 내용을 기록하려면 JSON 블롭을 붙여넣으세요. 디스패처가 확인하는 것은 시크릿 포인터입니다.",
+                    "secretRefLabel": "시크릿 포인터",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "자격 증명 JSON(참고용)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "제공자별 스키마 기반 양식은 후속 하위 스토리에서 추가됩니다. 지금은 providers.md의 JSON 형식을 자유 형식 참고 자료로 붙여넣으세요."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "플랫폼의 공유 Trigger.dev 프로젝트를 사용합니다. 테넌트 자격 증명은 필요하지 않으며, 작업은 운영자 기본 프로젝트를 통해 디스패치됩니다.",
+                        "byo": "자체 Trigger.dev 계정과 프로젝트를 사용합니다. Trigger.dev 대시보드에서 PAT, 프로젝트 시크릿 키, 프로젝트 참조를 붙여넣으세요.",
+                        "override": "플랫폼 기본값을 자체 Trigger.dev 프로젝트로 재정의합니다. 자격 증명 형식은 BYO와 같습니다. 플랫폼 기본값을 보완하지 않고 명시적으로 사용하지 않으려는 경우에 선택하세요."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "개인 액세스 토큰(PAT)",
+                        "accessTokenHelper": "Trigger.dev 계정에서 발급한 관리용 PAT(tr_pat_…)입니다. BYO / 재정의 모드에서는 필수이며 상속 모드에서는 사용하지 않습니다.",
+                        "secretKeyLabel": "프로젝트 시크릿 키",
+                        "secretKeyHelper": "SDK가 tasks.trigger 호출을 인증할 때 사용하는 프로젝트 범위 서버 시크릿(tr_dev_… 또는 tr_prod_…)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "projectRefLabel": "프로젝트 참조",
+                        "projectRefHelper": "Trigger.dev 프로젝트 참조(예: proj_abc123)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "apiUrlLabel": "API URL(셀프 호스팅 전용)",
+                        "apiUrlHelper": "셀프 호스팅 인스턴스용 Trigger.dev API 엔드포인트를 재정의합니다. https://api.trigger.dev를 사용하려면 비워 두세요."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "저장",
+                    "rotate": "자격 증명 교체",
+                    "forceInvalidate": "강제 무효화",
+                    "revert": "상속으로 되돌리기"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "자격 증명 강제 무효화",
+                    "description": "자격 증명 버전을 올리고 감사 기록을 남깁니다. 1분에 한 번만 실행할 수 있습니다. 진행 중인 실행은 가져온 버전을 유지한 채 정상적으로 마무리되고, 새로 대기열에 들어가는 작업은 올라간 버전을 사용합니다.",
+                    "cancel": "취소",
+                    "confirm": "강제 무효화"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "상속으로 되돌리기",
+                    "description": "자격 증명 포인터를 지우고 자격 증명 버전을 올린 뒤, 이후 작업을 플랫폼 기본값으로 라우팅합니다. 여러 번 실행해도 결과가 같으며, 이미 상속 모드인 테넌트는 변경되지 않습니다.",
+                    "cancel": "취소",
+                    "confirm": "상속으로 되돌리기"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "작업 런타임 구성이 저장되었습니다",
+                    "saveError": "작업 런타임 구성을 저장하지 못했습니다",
+                    "rotateSuccess": "자격 증명이 교체되었습니다(현재 v{version})",
+                    "rotateError": "자격 증명을 교체하지 못했습니다",
+                    "invalidateSuccess": "자격 증명이 무효화되었습니다(현재 v{version})",
+                    "invalidateError": "자격 증명을 강제 무효화하지 못했습니다",
+                    "revertSuccess": "상속으로 되돌렸습니다",
+                    "revertError": "상속으로 되돌리지 못했습니다",
+                    "invalidJson": "자격 증명 JSON이 유효한 JSON이 아닙니다",
+                    "secretRefRequired": "모드가 상속이 아니면 시크릿 포인터가 필요합니다",
+                    "requiredFieldsMissing": "필수 자격 증명 필드가 비어 있습니다: {fields}",
+                    "providerNoLongerAllowed": "운영자가 더 이상 {provider} 제공자를 허용하지 않습니다. 저장하기 전에 상속으로 되돌리거나 허용된 제공자를 선택하세요.",
+                    "noProvidersAvailable": "운영자가 테넌트 오버레이용 작업 런타임 제공자를 하나도 활성화하지 않았습니다. 상속 모드로 전환하거나 운영자에게 문의하세요."
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "다이제스트",
+                "subtitle": "선택한 주기로 전달되는 정기 활동 브리핑입니다. 에이전트 실행, 작업 변동, 풀 리퀘스트, 연결된 소스의 이벤트, 목표 진행 상황을 담습니다. 개인 다이제스트와 조직 다이제스트는 별도의 설정이므로 하나를 켜도 다른 하나는 바뀌지 않습니다.",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "개인",
+                    "organization": "조직"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "매일",
+                    "weekly": "매주"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "범위",
+                    "scopeHelper": "개인은 본인의 활동만 포함합니다. 조직은 조직 전체에서 일어나는 모든 일을 포함합니다. 둘 다 동시에 켤 수 있습니다.",
+                    "orgContext": "{name}의 다이제스트를 편집하고 있습니다.",
+                    "enabledLabel": "개인 다이제스트 받기",
+                    "enabledHelper": "앱 내 알림과 연결한 모든 알림 채널로 전달됩니다. 활동이 없는 기간에는 빈 브리핑을 보내지 않고 건너뜁니다.",
+                    "orgEnabledLabel": "조직 다이제스트 보내기",
+                    "orgEnabledHelper": "조직 전체를 다루는 공유 브리핑 하나를 조직 소유자에게 전달합니다. 멤버는 계속 각자의 개인 다이제스트를 받습니다.",
+                    "cadenceLabel": "주기",
+                    "cadenceHelper": "매일은 최근 24시간, 매주는 최근 7일을 다룹니다.",
+                    "narrativeLabel": "AI 요약 포함",
+                    "narrativeHelper": "집계 수치 위에 짧은 요약문을 추가합니다. 수치는 항상 정확하게 계산되며, 사용할 수 있는 AI 제공자가 없으면 요약을 건너뛰고 다이제스트에 그 사실을 표시합니다.",
+                    "lastRunAt": "마지막 발송: {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "저장",
+                    "saving": "저장 중..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "다이제스트 설정이 저장되었습니다",
+                    "saveError": "다이제스트 설정을 저장하지 못했습니다",
+                    "noOrg": "이 세션에 활성 조직이 없어 설정할 조직 다이제스트가 없습니다. 먼저 조직을 만들거나 조직으로 전환하세요.",
+                    "noAiProvider": "AI 제공자가 구성되지 않아 다이제스트가 요약문 없이 전달됩니다. 모든 수치는 그대로 계산되어 전달됩니다."
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "환경",
+                "subtitle": "에이전트에 할당할 수 있는, 이름이 지정된 재사용 가능한 런타임 환경입니다. 패키지와 네트워크를 정의합니다.",
+                "empty": "아직 환경이 없습니다. 환경을 만들어 에이전트가 실행될 때 사용할 패키지와 네트워크를 정의하세요.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "새 환경",
+                    "editTitle": "환경 편집"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "이름",
+                    "networking": "네트워크",
+                    "status": "상태",
+                    "updated": "수정일"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "초안",
+                    "published": "게시됨"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "제한 없음",
+                    "limited": "제한됨(호스트 {count}개)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "제한 없음: 런타임이 모든 호스트에 연결할 수 있습니다",
+                    "limited": "제한됨: 아래에서 허용한 호스트에만 연결할 수 있습니다"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "이름",
+                    "description": "설명",
+                    "availableInAllProjects": "모든 프로젝트에서 사용 가능",
+                    "availableInAllProjectsHelper": "에이전트에 환경을 할당하는 모든 곳에서 이 환경을 선택할 수 있게 합니다.",
+                    "pipPackages": "Python 패키지(pip)",
+                    "pipPackagesHelper": "한 줄에 pip 요구 사항 지정자를 하나씩 입력하세요. 예: pandas>=2.0,<3.0(지정자 자체에 쉼표가 포함될 수 있습니다).",
+                    "npmPackages": "Node 패키지(npm)",
+                    "npmPackagesHelper": "한 줄에 npm 패키지 지정을 하나씩 입력하세요. 예: @scope/pkg@^1.2.0",
+                    "networking": "네트워크",
+                    "allowedHosts": "허용된 호스트",
+                    "allowedHostsHelper": "한 줄에 호스트를 하나씩 입력하세요(쉼표로 구분해도 됩니다). 맨 앞에 *. 와일드카드 하나를 쓸 수 있습니다. 예: *.example.com",
+                    "allowPackageManagers": "패키지 관리자 허용",
+                    "allowPackageManagersHelper": "네트워크가 제한된 경우에도 패키지 관리자 레지스트리에는 연결할 수 있게 합니다."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "새 환경",
+                    "edit": "편집",
+                    "delete": "삭제",
+                    "save": "초안 저장",
+                    "publish": "게시",
+                    "savePublish": "저장 및 게시",
+                    "cancel": "취소"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "먼저 환경 이름을 입력하세요.",
+                    "saveSuccess": "환경이 저장되었습니다",
+                    "publishSuccess": "환경이 게시되었습니다",
+                    "deleteSuccess": "환경이 삭제되었습니다",
+                    "error": "문제가 발생했습니다. 다시 시도해 주세요."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "환경 삭제",
+                    "description": "\"{name}\"을(를) 삭제하시겠습니까? 먼저 에이전트에서 이 환경의 할당을 해제해야 합니다. 이 환경을 사용하는 에이전트가 있으면 삭제할 수 없습니다.",
+                    "cancel": "취소",
+                    "confirm": "삭제"
                 }
             },
             "connections": {
-                "title": "Connections",
-                "subtitle": "External MCP servers your agents can use as tools. Auth header values are encrypted and never shown again.",
-                "addConnection": "Add Connection",
-                "empty": "No connections yet. Add an MCP server URL to give your agents external tools.",
-                "authHeaders": "Auth headers",
-                "lastConnected": "Connected {date}",
-                "test": "Test",
-                "testOk": "OK — {count} tools ({tools})",
-                "testFailed": "Connection test failed.",
-                "delete": "Delete",
+                "title": "연결",
+                "subtitle": "에이전트가 도구로 사용할 수 있는 외부 MCP 서버입니다. 인증 헤더 값은 암호화되며 다시 표시되지 않습니다.",
+                "addConnection": "연결 추가",
+                "empty": "아직 연결이 없습니다. MCP 서버 URL을 추가하면 에이전트가 외부 도구를 사용할 수 있습니다.",
+                "authHeaders": "인증 헤더",
+                "lastConnected": "{date}에 연결됨",
+                "test": "테스트",
+                "testOk": "OK: 도구 {count}개({tools})",
+                "testFailed": "연결 테스트에 실패했습니다.",
+                "delete": "삭제",
                 "form": {
-                    "name": "Name",
-                    "nameHelp": "Lowercase letters, digits, hyphens. Becomes the mcp__<name>__<tool> prefix.",
-                    "transport": "Transport",
+                    "provider": "연결 유형",
+                    "accessToken": "액세스 토큰",
+                    "customServer": "사용자 지정 MCP 서버",
+                    "ever-pinler": "Ever Pinler",
+                    "external-seo": "External SEO Research",
+                    "providerHelp": "Work에서 해당 플러그인을 활성화한 다음, 서버의 MCP 엔드포인트와 Bearer 자격 증명을 입력하세요.",
+                    "name": "이름",
+                    "nameHelp": "영문 소문자, 숫자, 하이픈을 사용할 수 있습니다. mcp__'<'name>__'<'tool> 접두사가 됩니다.",
+                    "transport": "전송 방식",
                     "streamableHttp": "Streamable HTTP",
-                    "sse": "SSE (legacy)",
-                    "url": "Server URL",
-                    "headerName": "Auth header name",
-                    "headerValue": "Auth header value",
-                    "headerValueHelp": "Stored encrypted. Never shown again.",
-                    "cancel": "Cancel",
-                    "save": "Save"
+                    "sse": "SSE(레거시)",
+                    "url": "서버 URL",
+                    "headerName": "인증 헤더 이름",
+                    "headerValue": "인증 헤더 값",
+                    "headerValueHelp": "암호화되어 저장됩니다. 다시 표시되지 않습니다.",
+                    "cancel": "취소",
+                    "save": "저장",
+                    "urlHelp": "인증 헤더가 암호화되도록 https:// 주소를 사용하세요. 자격 증명 참조는 https://에서만 작동합니다."
+                },
+                "banner": {
+                    "needsAttention": "{count, plural, other {연결 #개에 조치가 필요합니다.}}",
+                    "insecureTransport": "{count, plural, other {연결 #개가 자격 증명을 암호화하지 않고 전송합니다.}}"
+                },
+                "health": {
+                    "unknown": "아직 확인 안 됨",
+                    "healthy": "정상",
+                    "degraded": "문제 있음",
+                    "expired": "만료됨",
+                    "unreachable": "연결 불가",
+                    "credentialMissingHint": "이 연결은 사용할 수 없는 자격 증명을 참조합니다. 자격 증명을 사용할 수 있게 하거나 인증 헤더를 교체한 다음 다시 테스트하세요.",
+                    "insecureTransportHint": "암호화하려면 서버 URL을 https://로 변경하세요.",
+                    "credentialRejectedHint": "서버가 이 자격 증명을 거부했습니다. 인증 헤더를 교체한 다음 다시 테스트하세요.",
+                    "insecureTransport": "암호화되지 않음",
+                    "insecureTransportWarning": "자격 증명이 http://를 통해 암호화되지 않은 상태로 전송됩니다.",
+                    "httpsRequiredHint": "이 자격 증명은 https:// 주소로만 전송됩니다(자격 증명 참조는 항상, 조직에서 https를 요구하는 경우에는 모든 자격 증명). 서버 URL을 https://로 변경하세요."
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "저장소",
+                "subtitle": "에이전트에 접근 권한을 부여할 수 있는 저장소의 전역 레지스트리로, Works와는 별개입니다.",
+                "addRepo": "저장소 추가",
+                "editRepo": "{name} 편집",
+                "emptyTitle": "아직 저장소가 없습니다",
+                "emptyDescription": "저장소를 직접 추가하거나 GitHub 앱 설치에서 가져오면 에이전트에 연결할 수 있습니다.",
                 "columns": {
-                    "name": "Name",
+                    "name": "이름",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "자격 증명",
+                    "source": "소스",
+                    "updated": "수정일"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "수동",
                     "work": "Work",
-                    "github-app": "GitHub App"
+                    "github-app": "GitHub 앱"
                 },
                 "credential": {
-                    "inherit": "Inherited",
-                    "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "inherit": "상속됨",
+                    "github-app": "GitHub 앱",
+                    "secret-ref": "시크릿 참조"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "일반",
+                    "environment": "환경"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "저장소 URL",
+                    "name": "이름",
+                    "mountPath": "마운트 경로",
+                    "mountPathHint": "/workspace/{path}에 마운트됨",
+                    "defaultBranch": "기본 브랜치",
+                    "credentialKey": "자격 증명 키",
+                    "credentialInstallation": "설치 선택",
+                    "description": "설명",
+                    "availableInAllProjects": "모든 프로젝트에서 사용 가능",
+                    "availableInAllProjectsHint": "따로 연결하지 않아도 이 저장소를 어디서나 사용할 수 있게 합니다."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "저장",
+                "cancel": "취소",
+                "edit": "편집",
+                "delete": "삭제",
+                "created": "저장소가 추가되었습니다",
+                "updated": "저장소가 업데이트되었습니다",
+                "deleted": "저장소가 삭제되었습니다",
+                "saveError": "저장소를 저장하지 못했습니다",
+                "deleteError": "저장소를 삭제하지 못했습니다",
+                "importTitle": "GitHub 앱에서 가져오기",
+                "importSubtitle": "GitHub 앱 설치를 통해 사용할 수 있는 저장소는 클릭 한 번으로 가져올 수 있습니다.",
+                "import": "가져오기",
+                "imported": "저장소를 가져왔습니다",
+                "importError": "저장소를 가져오지 못했습니다",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "env 파일 {count}개가 저장되어 있습니다. 표시하기 전까지 내용은 숨겨집니다.",
+                    "reveal": "표시",
+                    "revealError": "env 파일을 불러오지 못했습니다",
+                    "add": ".env 파일 추가",
+                    "remove": "파일 제거",
+                    "saveAll": "모두 저장",
+                    "saved": "env 파일이 저장되었습니다",
+                    "saveError": "env 파일을 저장하지 못했습니다",
+                    "savedWithRepo": "env 파일은 저장소와 함께 저장됩니다."
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "저장소",
+                    "subtitle": "레지스트리에 있는 저장소에 대한 접근 권한을 이 에이전트에 부여합니다.",
+                    "fleetHint": "연결된 저장소는 Fleet에서 실행할 때 작업의 저장소 옆에 마운트되며, 변경되면 저장소마다 별도의 풀 리퀘스트가 생성됩니다.",
+                    "empty": "레지스트리에 아직 저장소가 없습니다.",
+                    "manageLink": "저장소 관리",
+                    "toggleError": "저장소 연결을 업데이트하지 못했습니다"
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "비용",
+                "subtitle": "선택한 기간의 총 AI 지출과 그 내역(일별, 에이전트별, 모델별, 실행별)입니다.",
+                "loadError": "일부 비용 데이터를 불러오지 못했습니다. 페이지를 새로고침하고 다시 시도하세요.",
+                "loading": "불러오는 중…",
+                "empty": "이 기간에는 지출이 없습니다.",
+                "cacheHitNote": "캐시 적중률은 표시되지 않습니다. 계측 경로에서 아직 캐시 읽기 토큰을 기록하지 않기 때문입니다.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "보고 기간",
+                    "days": "{days}일"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "총 지출",
+                    "runs": "에이전트 실행",
+                    "avgPerRun": "실행당 평균"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "에이전트별 일일 지출",
+                    "byAgent": "에이전트별",
+                    "byModel": "모델별",
+                    "topRuns": "비용이 가장 많이 든 실행"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "기타 에이전트",
+                    "unattributed": "미배정",
+                    "unknownAgent": "삭제된 에이전트",
+                    "noModel": "모델 없음"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "에이전트",
+                    "colCost": "비용",
+                    "colRuns": "실행",
+                    "colAvg": "평균 / 실행"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "비용",
+                    "colAgent": "에이전트",
+                    "colTask": "작업",
+                    "colModel": "모델",
+                    "colStarted": "시작",
+                    "colStatus": "상태",
+                    "noTask": "{trigger} 실행",
+                    "runHint": "실행 {runId}",
+                    "openReceipt": "이 실행의 영수증 열기",
+                    "empty": "이 기간에 비용이 확정된 실행이 없습니다.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "대기 중",
+                        "running": "실행 중",
+                        "completed": "완료",
+                        "failed": "실패",
+                        "cancelled": "취소됨"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} 단위",
+                    "total": "이 기간 전체 모델 합계 {total}"
                 }
             },
             "agentPlugins": {
@@ -5995,6 +6515,81 @@
                     "linked": "조직이 연동되었습니다.",
                     "whatIsSent": "연동하면 코드, 이 계정의 ID, 조직의 짧은 이름(슬러그)이 전송됩니다. 그 밖의 이름, 이메일 주소, 콘텐츠는 전송되지 않습니다."
                 }
+            },
+            "webhooksPage": {
+                "title": "웹훅",
+                "intro": "서명된 HTTPS 콜백입니다. 도메인 이벤트 웹훅(v2)은 이벤트 엔벨로프를 전달하며 X-Ever-Works-Signature 헤더(t=…,v1=…)로 서명됩니다.",
+                "newWebhook": "새 웹훅",
+                "secretTitle": "서명 시크릿: 한 번만 표시됩니다",
+                "secretHint": "지금 보관하세요. 다시 읽을 수 없습니다. 새 시크릿이 필요하면 교체하세요.",
+                "copy": "복사",
+                "done": "완료",
+                "loadFailed": "웹훅을 불러오지 못했습니다. 페이지를 새로고침하고 다시 시도하세요.",
+                "empty": "아직 웹훅이 없습니다.",
+                "colEndpoint": "엔드포인트",
+                "colEvents": "이벤트",
+                "colStatus": "상태",
+                "colActions": "관리",
+                "legacyEvents": "Work 및 배포(v1)",
+                "failedInARow": "{count}회 연속 실패",
+                "lastDelivery": "마지막 전송: {when}",
+                "neverDelivered": "전송된 적 없음",
+                "status": {
+                    "active": "활성",
+                    "paused": "일시중지됨",
+                    "failed": "실패",
+                    "disabled": "비활성화됨"
+                },
+                "pause": "일시중지",
+                "resume": "재개",
+                "test": "테스트",
+                "rotate": "시크릿 교체",
+                "deliveries": "전송 내역",
+                "hideDeliveries": "전송 내역 숨기기",
+                "delete": "삭제",
+                "resumed": "재개되었습니다",
+                "pausedNotice": "일시중지되었습니다",
+                "updateFailed": "업데이트하지 못했습니다",
+                "testDelivered": "전송됨: {outcome}",
+                "testFailedOutcome": "실패: {outcome}",
+                "httpStatus": "(HTTP {status})",
+                "testFailed": "테스트에 실패했습니다",
+                "rotatedV2": "시크릿이 교체되었습니다. 교체 유예 기간 동안에는 이전 시크릿으로도 계속 서명됩니다",
+                "rotated": "시크릿이 교체되었습니다",
+                "rotateFailed": "교체하지 못했습니다",
+                "deleteFailed": "삭제하지 못했습니다",
+                "deliveriesLoadFailed": "전송 내역을 불러오지 못했습니다",
+                "loading": "불러오는 중…",
+                "noDeliveries": "아직 전송 내역이 없습니다.",
+                "dEvent": "이벤트",
+                "dStatus": "상태",
+                "dAttempts": "시도 횟수",
+                "dResponse": "응답",
+                "dCreated": "생성일",
+                "redeliver": "다시 전송",
+                "redelivering": "보내는 중…",
+                "resent": "다시 전송됨",
+                "redeliverFailed": "다시 전송하지 못했습니다: {error}",
+                "dialogTitle": "새 웹훅",
+                "endpointUrl": "엔드포인트 URL",
+                "description": "설명",
+                "organizations": "조직",
+                "noOrganizations": "아직 조직이 없습니다.",
+                "events": "이벤트",
+                "runtimeHint": "(PR / CI / 실행 상태: 알림이 잦음)",
+                "skipOrigins": "다음 출처의 이벤트 건너뛰기(쉼표로 구분, 선택 사항)",
+                "errUrl": "엔드포인트의 https:// URL을 입력하세요.",
+                "errOrg": "조직을 하나 이상 선택하세요.",
+                "errEvents": "이벤트 그룹을 하나 이상 선택하세요.",
+                "createFailed": "웹훅을 만들지 못했습니다",
+                "creating": "만드는 중…",
+                "create": "만들기",
+                "cancel": "취소",
+                "confirmRotate": "{url}의 서명 시크릿을 교체하시겠습니까?",
+                "confirmRotateV1": "v1 구독입니다. 이전 시크릿은 즉시 작동을 멈추므로 수신 측을 바로 업데이트하세요.",
+                "confirmDelete": "{url}(으)로 보내는 웹훅을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+                "confirmIntegrationOwned": "연동(예: Ever Gauzy)이 이 구독을 만들었습니다. 해당 연동은 더 이상 이 이벤트를 받지 못합니다.",
+                "secretFor": "대상: {url}"
             },
             "preferences": {
                 "themeTitle": "테마",
@@ -6861,7 +7456,7 @@
                 "editDisplay": "표시 편집",
                 "editDisplayDescription": "추천 상태를 토글하고 표시 순서를 설정하세요.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "이 항목의 긴 본문을 Markdown으로 편집합니다. 데이터 리포지토리의 '<slug>'.md에 기록됩니다.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",
@@ -11229,11 +11824,11 @@
                 "accountSettings": "계정 설정",
                 "preferences": "환경설정",
                 "helpDocs": "도움말 및 문서",
-                "docsSite": "문서 사이트",
                 "support": "지원",
                 "keyboardShortcuts": "키보드 단축키",
                 "billing": "결제",
                 "usageCredits": "사용량 및 크레딧",
+                "docsSite": "문서 사이트",
                 "about": "Ever Works 정보"
             },
             "signOut": "로그아웃",
@@ -12138,6 +12733,20 @@
                 "nodeSchedule": "컴퓨터",
                 "appUpstreamSync": "업스트림 동기화"
             },
+            "cadence": {
+                "manual": "수동",
+                "onEvent": "이벤트 발생 시",
+                "minutes": "{count, plural, =1 {매분} other {#분마다}}",
+                "hours": "{count, plural, =1 {매시간} other {#시간마다}}",
+                "days": "{count, plural, =1 {매일} other {#일마다}}",
+                "weeks": "{count, plural, =1 {매주} other {#주마다}}",
+                "months": "{count, plural, =1 {매월} other {#개월마다}}",
+                "weekdays": "월요일부터 금요일까지",
+                "weekday": "{day, select, sun {매주 일요일} mon {매주 월요일} tue {매주 화요일} wed {매주 수요일} thu {매주 목요일} fri {매주 금요일} other {매주 토요일}}",
+                "weeksOn": "{weeks}({days})",
+                "monthDay": "매월 {day}일",
+                "whenAt": "{when} {time}"
+            },
             "statuses": {
                 "active": "활성",
                 "paused": "일시중지",
@@ -12342,155 +12951,155 @@
             "confirmDelete": "이 트리거를 삭제하시겠습니까? 웹훅 URL이 즉시 작동을 멈추며 되돌릴 수 없습니다."
         },
         "taskTriggers": {
-            "title": "Task Triggers",
-            "subtitle": "Rules that fire on webhooks or platform events and create Tasks.",
-            "lead": "Triggers create Tasks automatically when a signed webhook arrives or an ingested platform event matches.",
-            "new": "New Trigger",
-            "empty": "No triggers yet. Create one to spawn Tasks from webhooks or platform events.",
-            "neverFired": "Never",
-            "confirmDelete": "Delete this trigger? Its webhook URL stops working immediately and this can't be undone.",
-            "createTitle": "New Trigger",
-            "createDescription": "Choose what fires the trigger and what Task it creates.",
-            "editTitle": "Edit Trigger",
-            "editDescription": "Update the trigger's rule and the Task it creates.",
+            "title": "작업 트리거",
+            "subtitle": "웹훅이나 플랫폼 이벤트로 실행되어 작업을 생성하는 규칙입니다.",
+            "lead": "서명된 웹훅이 도착하거나 수집된 플랫폼 이벤트가 조건과 일치하면 트리거가 작업을 자동으로 생성합니다.",
+            "new": "새 트리거",
+            "empty": "아직 트리거가 없습니다. 웹훅이나 플랫폼 이벤트로 작업을 생성하려면 하나 만드세요.",
+            "neverFired": "없음",
+            "confirmDelete": "이 트리거를 삭제하시겠습니까? 웹훅 URL이 즉시 작동을 멈추며 되돌릴 수 없습니다.",
+            "createTitle": "새 트리거",
+            "createDescription": "트리거를 실행하는 조건과 생성할 작업을 선택하세요.",
+            "editTitle": "트리거 편집",
+            "editDescription": "트리거의 규칙과 생성할 작업을 업데이트합니다.",
             "tabs": {
-                "tasks": "Tasks",
-                "triggers": "Triggers"
+                "tasks": "작업",
+                "triggers": "트리거"
             },
             "columns": {
-                "name": "Name",
-                "mode": "Mode",
-                "target": "Target",
-                "status": "Enabled",
-                "lastFired": "Last Fired",
-                "fires": "Fires"
+                "name": "이름",
+                "mode": "모드",
+                "target": "대상",
+                "status": "활성화",
+                "lastFired": "마지막 실행",
+                "fires": "실행 횟수"
             },
             "mode": {
-                "template": "Template",
-                "task": "Task"
+                "template": "템플릿",
+                "task": "작업"
             },
             "target": {
-                "default": "Default task title"
+                "default": "기본 작업 제목"
             },
             "source": {
-                "webhook": "Webhook (signed URL)",
-                "event": "Platform event"
+                "webhook": "웹훅(서명된 URL)",
+                "event": "플랫폼 이벤트"
             },
             "form": {
-                "name": "Name",
-                "namePlaceholder": "Deploy notifications",
-                "description": "Description",
-                "descriptionPlaceholder": "What fires this trigger?",
-                "source": "Source",
-                "sourceImmutable": "The source can't be changed after creation.",
-                "webhookHint": "You'll get a signed webhook URL and secret after creating.",
-                "matcherTitle": "Event matcher (at least one field)",
-                "matcherSourcePlaceholder": "Source, e.g. slack-connector or github*",
-                "matcherKindPlaceholder": "Kind, e.g. github.push or github.*",
-                "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
-                "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
-                "taskTitle": "Task title template",
-                "taskTitlePlaceholder": "Trigger: {name}",
-                "templateHint": "Placeholders: {{trigger.name}}, {{event.kind}}, {{event.title}}, {{event.payload.<key>}} …",
-                "taskDescription": "Task description template",
-                "taskDescriptionPlaceholder": "Optional. Same placeholders as the title; empty keeps the payload dump.",
-                "templateSlug": "Task template slug",
-                "templateSlugPlaceholder": "e.g. bug-triage (optional)",
-                "templateSlugHint": "Links a task template by slug once templates are available; resolved when the trigger fires.",
-                "agent": "Assign agent",
-                "agentNone": "No agent",
-                "agentUnknown": "This agent is not in your current list — it may have been removed.",
-                "enabled": "Enabled",
-                "enabledHint": "Disabled triggers ignore events and reject webhook calls.",
-                "mode": "Mode",
-                "modeImmutable": "The mode can't be changed after creation.",
-                "agentPrompt": "Agent instructions",
-                "agentPromptPlaceholder": "What should the agent do with each delivery?",
-                "agentPromptHint": "Instructions for the agent. The webhook body is appended in <webhook_body> tags.",
-                "variables": "Expected variables",
-                "variablesPlaceholder": "repo*\nbranch | Branch name",
-                "variablesHint": "One per line: key, or key* when required. A delivery missing a required key is refused. Add a label after |.",
-                "variablesInvalidKey": "A key may use only letters, digits, _ and - (up to 64 characters, no dots or spaces). Fix: {keys}",
-                "variablesDuplicateKey": "Each key may appear only once. Remove the repeated: {keys}",
-                "variablesLabelTooLong": "A label can be at most {max} characters. Shorten the label of: {keys}",
-                "variablesTooMany": "A trigger can declare at most {max} variables.",
-                "autoStart": "First task",
-                "replayWindow": "Replay window (seconds)",
-                "replayWindowHint": "Repeat deliveries inside this window are ignored.",
-                "replayWindowInvalid": "Enter a whole number of seconds from {min} to {max}.",
-                "showOnBoard": "Show on task board",
-                "showOnBoardHint": "The first task of each fire appears on the Kanban board."
+                "name": "이름",
+                "namePlaceholder": "배포 알림",
+                "description": "설명",
+                "descriptionPlaceholder": "이 트리거를 무엇이 실행하나요?",
+                "source": "출처",
+                "sourceImmutable": "출처는 만든 후에 변경할 수 없습니다.",
+                "webhookHint": "만들고 나면 서명된 웹훅 URL과 시크릿을 받게 됩니다.",
+                "matcherTitle": "이벤트 일치 조건(필드 하나 이상)",
+                "matcherSourcePlaceholder": "출처(예: slack-connector 또는 github*)",
+                "matcherKindPlaceholder": "종류(예: github.push 또는 github.*)",
+                "matcherWorkIdPlaceholder": "Work ID(선택 사항, 정확히 일치)",
+                "matcherHint": "출처와 종류에는 끝에 * 와일드카드를 쓸 수 있습니다. 입력한 필드가 모두 일치해야 합니다.",
+                "taskTitle": "작업 제목 템플릿",
+                "taskTitlePlaceholder": "트리거: '{name}'",
+                "templateHint": "자리 표시자: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
+                "taskDescription": "작업 설명 템플릿",
+                "taskDescriptionPlaceholder": "선택 사항입니다. 제목과 같은 자리 표시자를 쓸 수 있으며, 비워 두면 페이로드 전체 내용이 그대로 들어갑니다.",
+                "templateSlug": "작업 템플릿 슬러그",
+                "templateSlugPlaceholder": "예: bug-triage(선택 사항)",
+                "templateSlugHint": "템플릿을 사용할 수 있게 되면 슬러그로 작업 템플릿을 연결합니다. 슬러그는 트리거가 실행될 때 확인됩니다.",
+                "agent": "에이전트 할당",
+                "agentNone": "에이전트 없음",
+                "agentUnknown": "이 에이전트는 현재 목록에 없습니다. 제거되었을 수 있습니다.",
+                "enabled": "활성화",
+                "enabledHint": "비활성화된 트리거는 이벤트를 무시하고 웹훅 호출을 거부합니다.",
+                "mode": "모드",
+                "modeImmutable": "모드는 만든 후에 변경할 수 없습니다.",
+                "agentPrompt": "에이전트 지침",
+                "agentPromptPlaceholder": "전송을 받을 때마다 에이전트가 무엇을 해야 하나요?",
+                "agentPromptHint": "에이전트를 위한 지침입니다. 웹훅 본문은 '<webhook_body>' 태그 안에 담겨 끝에 추가됩니다.",
+                "variables": "예상 변수",
+                "variablesPlaceholder": "repo*\nbranch | 브랜치 이름",
+                "variablesHint": "한 줄에 하나씩 키를 입력하고, 필수 키는 끝에 *를 붙이세요. 필수 키가 없는 전송은 거부됩니다. 레이블은 | 뒤에 추가하세요.",
+                "variablesInvalidKey": "키에는 영문자, 숫자, _ 및 -만 사용할 수 있습니다(최대 64자, 마침표와 공백 불가). 수정할 키: {keys}",
+                "variablesDuplicateKey": "각 키는 한 번만 사용할 수 있습니다. 중복된 키를 제거하세요: {keys}",
+                "variablesLabelTooLong": "레이블은 최대 {max}자까지 가능합니다. 다음 키의 레이블을 줄이세요: {keys}",
+                "variablesTooMany": "트리거 하나에 변수를 최대 {max}개까지 선언할 수 있습니다.",
+                "autoStart": "첫 번째 작업",
+                "replayWindow": "중복 전송 무시 시간(초)",
+                "replayWindowHint": "이 시간 안에 반복된 전송은 무시됩니다.",
+                "replayWindowInvalid": "{min}에서 {max} 사이의 정수(초)를 입력하세요.",
+                "showOnBoard": "작업 보드에 표시",
+                "showOnBoardHint": "트리거가 실행될 때마다 첫 번째 작업이 칸반 보드에 표시됩니다."
             },
             "actions": {
-                "menu": "Trigger actions",
-                "testFire": "Test fire",
-                "edit": "Edit",
-                "rotate": "Rotate secret",
-                "delete": "Delete",
-                "cancel": "Cancel",
-                "create": "Create",
-                "save": "Save",
-                "fireNow": "Fire now"
+                "menu": "트리거 관리 메뉴",
+                "testFire": "테스트 실행",
+                "edit": "편집",
+                "rotate": "시크릿 교체",
+                "delete": "삭제",
+                "cancel": "취소",
+                "create": "생성",
+                "save": "저장",
+                "fireNow": "지금 실행"
             },
             "reveal": {
-                "title": "Trigger secret",
-                "warning": "Copy the secret now — you won't be able to see it again.",
-                "url": "Webhook URL",
-                "secret": "Signing secret",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "done": "Done"
+                "title": "트리거 시크릿",
+                "warning": "지금 시크릿을 복사하세요. 다시 볼 수 없습니다.",
+                "url": "웹훅 URL",
+                "secret": "서명 시크릿",
+                "copy": "복사",
+                "copyFailed": "클립보드에 복사할 수 없습니다",
+                "done": "완료"
             },
             "toast": {
-                "created": "Trigger created",
-                "createFailed": "Could not create the trigger",
-                "updated": "Trigger updated",
-                "updateFailed": "Could not update the trigger",
-                "toggleFailed": "Could not update the trigger",
-                "deleted": "Trigger deleted",
-                "deleteFailed": "Could not delete the trigger",
-                "rotated": "Secret rotated",
-                "rotateFailed": "Could not rotate the secret",
-                "testFired": "Test task created: {title}",
-                "testFireFailed": "Could not test-fire the trigger",
-                "fired": "Trigger fired: {title}",
-                "fireFailed": "Could not fire the trigger"
+                "created": "트리거가 생성되었습니다",
+                "createFailed": "트리거를 생성할 수 없습니다",
+                "updated": "트리거가 업데이트되었습니다",
+                "updateFailed": "트리거를 업데이트할 수 없습니다",
+                "toggleFailed": "트리거를 업데이트할 수 없습니다",
+                "deleted": "트리거가 삭제되었습니다",
+                "deleteFailed": "트리거를 삭제할 수 없습니다",
+                "rotated": "시크릿이 교체되었습니다",
+                "rotateFailed": "시크릿을 교체할 수 없습니다",
+                "testFired": "테스트 작업이 생성되었습니다: {title}",
+                "testFireFailed": "트리거를 테스트 실행할 수 없습니다",
+                "fired": "트리거가 실행되었습니다: {title}",
+                "fireFailed": "트리거를 실행할 수 없습니다"
             },
             "autoStart": {
-                "always": "Start automatically",
-                "manual": "Leave in backlog"
+                "always": "자동으로 시작",
+                "manual": "대기열에 남겨두기"
             },
             "detail": {
-                "title": "Trigger",
-                "fireNow": "Fire now",
-                "pause": "Pause",
-                "resume": "Resume",
-                "fireSummary": "{count} fires · {mode} mode",
-                "webhookTitle": "Webhook",
-                "webhookUrl": "Webhook URL",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "curlTitle": "Signed curl example",
-                "copyCurl": "Copy example",
-                "curlHint": "The signed timestamp must be within {window} seconds.",
-                "rotate": "Rotate secret",
-                "rotateHint": "The current secret stops working after a 24-hour grace period.",
-                "rotateConfirm": "Rotate the signing secret? The old one keeps working for 24 hours, then stops.",
-                "secretWarning": "Copy the new secret now — you won't be able to see it again.",
-                "recentFires": "Recent fires",
-                "noFires": "This trigger hasn't fired yet.",
+                "title": "트리거",
+                "fireNow": "지금 실행",
+                "pause": "일시중지",
+                "resume": "재개",
+                "fireSummary": "{count}회 실행 · 모드: {mode}",
+                "webhookTitle": "웹훅",
+                "webhookUrl": "웹훅 URL",
+                "copy": "복사",
+                "copyFailed": "클립보드에 복사할 수 없습니다",
+                "curlTitle": "서명된 curl 예시",
+                "copyCurl": "예시 복사",
+                "curlHint": "서명된 타임스탬프는 {window}초 이내여야 합니다.",
+                "rotate": "시크릿 교체",
+                "rotateHint": "현재 시크릿은 24시간의 유예 기간이 지나면 작동을 멈춥니다.",
+                "rotateConfirm": "서명 시크릿을 교체하시겠습니까? 이전 시크릿은 24시간 동안 계속 작동한 후 작동을 멈춥니다.",
+                "secretWarning": "지금 새 시크릿을 복사하세요. 다시 볼 수 없습니다.",
+                "recentFires": "최근 실행",
+                "noFires": "이 트리거는 아직 실행된 적이 없습니다.",
                 "viewTask": "작업 보기",
                 "fireStatus": {
-                    "running": "Running",
-                    "done": "Done",
-                    "failed": "Failed",
-                    "refused": "Refused"
+                    "running": "실행 중",
+                    "done": "완료",
+                    "failed": "실패",
+                    "refused": "거부됨"
                 },
                 "fireOrigin": {
-                    "webhook": "Webhook",
-                    "event": "Platform event",
-                    "manual": "Manual",
-                    "test": "Test"
+                    "webhook": "웹훅",
+                    "event": "플랫폼 이벤트",
+                    "manual": "수동",
+                    "test": "테스트"
                 }
             }
         },
@@ -12511,93 +13120,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "회의",
+            "subtitle": "플랫폼이 기록한 모든 회의를 최신순으로 표시합니다. 대화록을 첨부하면 요약하고 기억하며 활동 피드에 게시합니다.",
+            "newMeeting": "새 회의",
+            "connectHint": "커넥터를 활성화하면 Zoom 녹화와 Google Meet 대화록이 자동으로 동기화됩니다.",
+            "connectHintLink": "커넥터 관리",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "수동",
+                "import": "가져오기",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "대화록",
+                "noTranscript": "대화록 없음"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "출처",
+                "anySource": "모든 출처",
+                "work": "워크",
+                "anyWork": "모든 워크",
+                "apply": "적용",
+                "reset": "초기화"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "회의를 불러오지 못했습니다."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "아직 회의가 없습니다.",
+                "subtitle": "회의를 직접 기록하고 대화록을 붙여넣거나, 회의 커넥터를 활성화해 녹화가 자동으로 동기화되도록 하세요."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} 표시",
+                "noResults": "이 페이지에 결과가 없습니다",
+                "previous": "이전",
+                "next": "다음"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {참석자 없음} other {참석자 #명}}",
+                "durationPrefix": "소요 시간:",
+                "durationUnknown": "아직 진행 중"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "새 회의",
+            "subtitle": "플랫폼이 자동으로 동기화하지 않은 회의를 기록합니다. 지금 대화록을 붙여넣으면 요약, Memory 저장, 활동 피드 게시가 한 번에 처리됩니다.",
+            "backToMeetings": "회의 목록으로 돌아가기",
+            "created": "회의를 기록했습니다",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "회의를 가져온 곳",
+                "participants": "참석자",
+                "transcript": "대화록"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "수동",
+                "import": "가져오기",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "제목",
+                "titlePlaceholder": "예: 주간 로드맵 검토",
+                "startedAt": "시작 시각",
+                "startedAtHint": "비워 두면 현재 시각이 사용됩니다.",
+                "endedAt": "종료 시각(선택)",
+                "source": "출처",
+                "work": "워크",
+                "workNone": "조직 전체(워크 없음)",
+                "workHint": "회의를 워크 하나에 연결하거나 조직 전체로 두세요.",
+                "sourceUrl": "녹화 링크(선택)",
+                "externalId": "제공자 회의 ID(선택)",
+                "externalIdHint": "나중에 커넥터가 같은 회의를 동기화할 때 중복을 방지하는 데 사용됩니다.",
+                "participants": "참석자",
+                "transcript": "대화록(선택)",
+                "transcriptPlaceholder": "Ada: 게이트를 배포하고 있습니다.\nGrace: 브랜치를 검토하고 있습니다.",
+                "transcriptHint": "대화록을 추가하면 요약, Memory 저장, 활동 피드 게시가 실행됩니다. 나중에 회의 페이지에서 첨부할 수도 있습니다."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "제목을 입력해야 합니다.",
+                "startedAtInvalid": "시작 시각이 올바른 날짜가 아닙니다.",
+                "endedAtInvalid": "종료 시각이 올바른 날짜가 아닙니다.",
+                "endedBeforeStarted": "종료 시각은 시작 시각보다 앞설 수 없습니다.",
                 "participantEmailInvalid": "유효한 이메일 주소를 입력하거나 비워 두세요.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "회의를 기록하지 못했습니다. 다시 시도해 주세요."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "회의 기록",
+                "cancel": "취소"
             }
         },
         "meetingDetail": {
@@ -12759,21 +13368,11 @@
             "startingSession": "시작 중…",
             "startFailed": "이 실행의 터미널 세션을 시작할 수 없습니다."
         },
-        "licenceNotice": {
-            "overLicence": "멤버가 {used, number}명입니다. 라이선스는 {covered, number}명까지 적용됩니다.",
-            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 ${price, number}입니다.",
-            "noLicence": "멤버가 {used, number}명입니다. AGPL에 따라 무료입니다.",
-            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
-            "addMembers": "멤버 추가",
-            "seeLicences": "라이선스 보기",
-            "opensInNewTab": "(새 탭에서 열림)",
-            "dismiss": "닫기"
-        },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "백그라운드 작업 런타임이 구성되지 않았습니다.",
+            "message": "작업 런타임(예: Trigger.dev 자격 증명)을 설정할 때까지 이 설치 환경에서는 에이전트를 실행할 수 없습니다.",
+            "docsLink": "설정 가이드",
+            "dismiss": "닫기"
         },
         "runner": {
             "label": "Runner",
@@ -13047,16 +13646,110 @@
             }
         },
         "home": {
+            "composer": {
+                "label": "에이전트에게 일 맡기기",
+                "send": "보내기"
+            },
+            "needsYou": {
+                "title": "조치 필요",
+                "overdue": "3일 넘게 대기 중: {count}건",
+                "openAll": "모두 열기({count})",
+                "moreWaiting": "{count}건 더 대기 중",
+                "kinds": {
+                    "approval": "승인",
+                    "question": "질문",
+                    "escalation": "에스컬레이션"
+                },
+                "waitingMinutes": "{count}분 대기",
+                "waitingHours": "{count}시간 대기",
+                "waitingDays": "{count}일 대기",
+                "blocking": "일이 막혀 있음",
+                "open": "열기",
+                "emptyTitle": "지금 조치가 필요한 항목이 없습니다.",
+                "emptyBody": "에이전트가 스스로 결정할 수 없는 일이 있으면 알려 드립니다."
+            },
             "glance": {
+                "needsYou": "조치 필요",
+                "workingNow": "지금 작업 중",
+                "doneToday": "오늘 완료",
+                "failedToday": "오늘 실패",
                 "title": "오늘 한눈에 보기"
+            },
+            "thisWeek": {
+                "title": "이번 주",
+                "window": "최근 7일({scope})",
+                "personalScope": "개인",
+                "organizationScope": "이 조직",
+                "runs": "{count, plural, other {실행 #회}} · 실행당 평균 {avg}",
+                "noAverage": "—",
+                "capBar": "이번 청구 기간: 계정 전체 한도의 {percent}%",
+                "capScopeNote": "한도는 모든 조직에 걸쳐 적용됩니다.",
+                "manageDescription": "계정 전체 지출을 엽니다",
+                "blocked": "새 실행이 차단되었습니다.",
+                "overage": "초과 사용이 허용됩니다.",
+                "noCap": "지출 한도가 설정되지 않았습니다.",
+                "setCap": "한도 설정",
+                "manage": "지출 관리"
+            },
+            "workingNow": {
+                "title": "지금 작업 중({count})",
+                "heading": "지금 작업 중",
+                "fallback": "작업 중…",
+                "elapsedMinutes": "{minutes}분",
+                "elapsedHours": "{hours}시간 {minutes}분",
+                "longRun": "긴 실행",
+                "stillGoing": "아직 진행 중",
+                "seeAll": "모든 실행 보기",
+                "seeAllCount": "모든 실행 보기({count})",
+                "empty": "지금 작업 중인 에이전트가 없습니다.",
+                "emptyAction": "일 맡기기",
+                "unknownAgent": "에이전트"
+            },
+            "recentActivity": {
+                "title": "최근 활동",
+                "openFeed": "피드 열기",
+                "empty": "아직 아무 일도 없었습니다."
+            },
+            "block": {
+                "errorTitle": "{block}을 불러오지 못했습니다.",
+                "retry": "다시 시도",
+                "loading": "불러오는 중",
+                "names": {
+                    "needsYou": "조치가 필요한 항목",
+                    "glance": "오늘의 요약",
+                    "today": "오늘 일정",
+                    "thisWeek": "이번 주 지출",
+                    "workingNow": "지금 작업 중인 에이전트 목록",
+                    "recentActivity": "최근 활동"
+                }
+            },
+            "summaryError": {
+                "title": "아침 보고서를 불러오지 못했습니다.",
+                "body": "모든 것이 계속 실행 중입니다. 지금 이 화면에서 볼 수 없을 뿐입니다.",
+                "action": "다시 시도"
+            },
+            "firstRun": {
+                "title": "아직 아무것도 없습니다.",
+                "body": "에이전트가 일을 시작하면 아침 보고서가 여기에 도착합니다: 조치가 필요한 일, 실행된 일, 들어간 비용.",
+                "action": "첫 에이전트 설정"
+            },
+            "workspace": {
+                "title": "내 워크스페이스",
+                "today": "오늘",
+                "all": "전체"
+            },
+            "more": {
+                "title": "기타",
+                "show": "더 보기",
+                "hide": "간단히 보기"
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "에이전트 조직도",
+            "subtitle": "에이전트가 어떻게 구성되어 있는지 팀과 보고 체계로 보여 줍니다. 사람 구성원은 포함되지 않습니다.",
+            "backToAgents": "에이전트로 돌아가기",
+            "empty": "아직 에이전트가 없습니다. 에이전트를 만들면 여기에 표시됩니다.",
+            "noOrg": "먼저 조직을 만드세요. 에이전트 조직도는 조직별로 그려집니다."
         },
         "appLauncher": {
             "controlLabel": "앱 런처",
@@ -13110,17 +13803,122 @@
             "confirm": "로그아웃"
         },
         "commandPalette": {
+            "trigger": "검색…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "검색 및 명령",
+            "placeholder": "검색하거나 명령을 입력하세요…",
+            "clearQuery": "검색 지우기",
+            "removeFilter": "“{group}” 필터 제거",
+            "groups": {
+                "recent": "최근",
+                "suggested": "추천",
+                "commands": "명령",
+                "screens": "화면",
+                "missions": "미션",
+                "tasks": "작업",
+                "agents": "에이전트",
+                "works": "워크",
+                "ideas": "아이디어",
+                "skills": "기술",
+                "teams": "팀",
+                "knowledge": "지식",
+                "runs": "실행 기록",
+                "decisions": "내 결정",
+                "memory": "Memory",
+                "goals": "목표",
+                "meetings": "회의",
+                "computers": "컴퓨터",
+                "connections": "연결"
+            },
+            "showAll": "{count}개 모두 표시",
+            "filteredHeader": "{group} · {total}개 중 {shown}개 표시",
+            "openFullList": "“{group}” 화면을 열어 전체 목록 보기",
+            "loading": "검색 중…",
+            "tooShort": "계속 입력하세요. 최소 2자가 필요합니다.",
+            "announceResults": "{count, plural, other {결과 #개}}",
             "commands": {
+                "newMission": "새 미션",
+                "newIdea": "새 아이디어",
+                "newWork": "새 워크",
+                "newTask": "새 작업",
+                "newAgent": "새 에이전트",
+                "newTeam": "새 팀",
+                "newSkill": "새 기술",
+                "newGoal": "새 목표",
+                "newMeeting": "새 회의",
+                "openHelp": "도움말 열기",
+                "keyboardShortcuts": "키보드 단축키",
+                "toggleTheme": "다크 모드 전환",
+                "collapseSidebar": "사이드바 축소",
+                "expandSidebar": "사이드바 확장",
                 "openChat": "Ever SI 열기",
-                "closeChat": "Ever SI 닫기"
+                "closeChat": "Ever SI 닫기",
+                "copyPageLink": "이 페이지의 링크 복사",
+                "switchWorkspace": "워크스페이스 전환 → {name}",
+                "switchWork": "Work 전환 → {name}",
+                "signOut": "로그아웃",
+                "openAppLauncher": "앱 런처"
             },
             "commandAliases": {
+                "newMission": "미션 만들기, 미션 생성, 미션 시작, 미션 추가",
+                "newIdea": "아이디어 만들기, 아이디어 추가, 아이디어 제안",
+                "newWork": "work 만들기, work 추가, work 구축, 새 워크, 워크 만들기",
+                "newTask": "작업 만들기, 작업 추가, 작업 할당, 태스크",
+                "newAgent": "에이전트 만들기, 에이전트 추가, 에이전트 고용",
+                "newTeam": "팀 만들기, 팀 추가, 팀 생성",
+                "newSkill": "기술 만들기, 기술 추가, 스킬 만들기, 스킬 추가",
+                "newGoal": "목표 만들기, 목표 추가, 목표 설정",
+                "newMeeting": "회의 만들기, 회의 추가, 회의 예약, 미팅",
+                "searchWorks": "works 찾기, works 목록, works 필터, 워크 찾기, 워크 목록",
+                "openHelp": "문서, 사용법, 설명서, 고객 지원, help",
+                "keyboardShortcuts": "바로 가기 키, 핫키, 키보드 도움말, 쇼트컷",
+                "toggleTheme": "라이트 모드, 테마, 야간 모드, 어두운 모드, dark mode",
+                "collapseSidebar": "사이드바 숨기기, 사이드바 접기, 사이드바 최소화, 메뉴 숨기기",
+                "expandSidebar": "사이드바 표시, 사이드바 열기, 사이드바 펼치기, 메뉴 표시",
                 "openChat": "ever si, si, 채팅, 어시스턴트, chat, assistant, ask ai",
-                "closeChat": "ever si, si, 채팅 숨기기, hide chat, chat, assistant"
+                "closeChat": "ever si, si, 채팅 숨기기, hide chat, chat, assistant",
+                "copyPageLink": "url 복사, 링크 공유, 주소 복사, 페이지 공유",
+                "switchWorkspace": "워크스페이스 변경, 조직 전환, 조직 변경",
+                "switchWork": "work 변경, work 이동, work 열기, 워크 전환, 워크 열기",
+                "signOut": "로그오프, 사인아웃, logout, log out",
+                "openAppLauncher": "런처, 앱 목록, 앱 전환, app launcher"
             },
             "noResults": {
-                "askChat": "“{query}”에 대해 Ever SI에게 질문"
+                "title": "“{query}”에 대한 일치 항목이 없습니다",
+                "hint": "더 짧은 단어로 검색하거나 다음 중 하나를 선택하세요:",
+                "askChat": "“{query}”에 대해 Ever SI에게 질문",
+                "createTask": "“{query}” 내용으로 작업 만들기",
+                "openHelp": "도움말 열기"
+            },
+            "banner": {
+                "partial": "일부 결과를 불러올 수 없습니다. 불러온 결과를 표시합니다.",
+                "timeout": "검색 시간이 너무 오래 걸렸습니다. Enter를 눌러 다시 시도하세요.",
+                "error": "지금은 검색을 사용할 수 없습니다. Enter를 눌러 다시 시도하세요.",
+                "offline": "오프라인 상태입니다. 최근 항목만 표시합니다.",
+                "throttled": "검색 횟수가 너무 많습니다. 잠시 후 다시 시도하세요."
+            },
+            "linkCopied": "링크가 복사됨",
+            "linkCopyFailed": "링크를 복사할 수 없습니다",
+            "switchWorkspaceFailed": "워크스페이스를 전환할 수 없습니다. 다시 시도하세요.",
+            "footer": {
+                "navigate": "이동",
+                "open": "열기",
+                "newTab": "새 탭",
+                "filterGroup": "그룹 필터",
+                "removeFilter": "필터 제거",
+                "close": "닫기"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "멤버가 {used, number}명입니다. 라이선스는 {covered, number}명까지 적용됩니다.",
+            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 ${price, number}입니다.",
+            "noLicence": "멤버가 {used, number}명입니다. AGPL에 따라 무료입니다.",
+            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
+            "addMembers": "멤버 추가",
+            "seeLicences": "라이선스 보기",
+            "opensInNewTab": "(새 탭에서 열림)",
+            "dismiss": "닫기"
         }
     },
     "layout": {
@@ -17300,41 +18098,41 @@
     },
     "everConnect": {
         "provision": {
-            "title": "Create your company in Ever Works",
-            "confirmPageTitle": "Confirm your company",
-            "checking": "One moment, checking your request…",
+            "title": "Ever Works에 회사 만들기",
+            "confirmPageTitle": "회사 확인",
+            "checking": "잠시만 기다려 주세요. 요청을 확인하는 중…",
             "forHandle": "{name} · ever.co/{handle}",
-            "body": "Sign in with Ever ID to confirm. Nothing is created until you confirm.",
-            "continueEverId": "Continue with Ever ID",
-            "continue": "Continue",
-            "createHere": "Create a company in Ever Works",
-            "confirmTitle": "Create company {name}?",
-            "confirmSubtitle": "For ever.co/{handle}, in Ever Works.",
-            "existsTitle": "Your company is ready",
-            "name": "Company name",
-            "legalName": "Legal name",
-            "staffing": "Starter staff",
-            "staffingNone": "None",
-            "staffingHelp": "Agents arrive paused; you turn them on.",
-            "missionTitle": "First Mission",
-            "missionGoal": "Goal",
-            "create": "Create company",
-            "decline": "Not now",
-            "connectEverId": "Connect Ever ID in Settings",
+            "body": "확인하려면 Ever ID로 로그인하세요. 확인하기 전에는 아무것도 만들어지지 않습니다.",
+            "continueEverId": "Ever ID로 계속",
+            "continue": "계속",
+            "createHere": "Ever Works에서 회사 만들기",
+            "confirmTitle": "회사 {name}을(를) 만드시겠습니까?",
+            "confirmSubtitle": "Ever Works에서 ever.co/{handle}용으로 만듭니다.",
+            "existsTitle": "회사가 준비되었습니다",
+            "name": "회사 이름",
+            "legalName": "법인명",
+            "staffing": "초기 직원",
+            "staffingNone": "없음",
+            "staffingHelp": "에이전트는 일시 중지된 상태로 추가되며, 직접 켜야 합니다.",
+            "missionTitle": "첫 번째 미션",
+            "missionGoal": "목표",
+            "create": "회사 만들기",
+            "decline": "나중에",
+            "connectEverId": "설정에서 Ever ID 연결",
             "failure": {
-                "incomplete": "This link is not complete. Start again from Ever.",
-                "invalid": "This link is not valid any more. Start again from Ever.",
-                "expired": "This request has expired. Start again from Ever.",
-                "used": "This link was already used. Start again from Ever.",
-                "unavailable": "Creating a company from Ever is not available on this installation.",
-                "rateLimited": "Too many attempts. Wait a minute, then try again.",
-                "mismatch": "Sign in with the same Ever ID you used on app.ever.co.",
-                "tenantLinked": "Your account already has a company linked to Ever.",
-                "organizationLinked": "This Ever organization already has a company here.",
-                "inProgress": "This company is being created. Try again in a moment.",
-                "invalidValue": "One of these values cannot be used. Check them and try again.",
-                "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
-                "failed": "The company could not be created. Try again."
+                "incomplete": "이 링크는 완전하지 않습니다. Ever에서 다시 시작하세요.",
+                "invalid": "이 링크는 더 이상 유효하지 않습니다. Ever에서 다시 시작하세요.",
+                "expired": "이 요청은 만료되었습니다. Ever에서 다시 시작하세요.",
+                "used": "이 링크는 이미 사용되었습니다. Ever에서 다시 시작하세요.",
+                "unavailable": "이 설치에서는 Ever에서 회사를 만드는 기능을 사용할 수 없습니다.",
+                "rateLimited": "시도 횟수가 너무 많습니다. 1분 정도 기다린 후 다시 시도하세요.",
+                "mismatch": "app.ever.co에서 사용한 것과 동일한 Ever ID로 로그인하세요.",
+                "tenantLinked": "계정에 Ever와 연결된 회사가 이미 있습니다.",
+                "organizationLinked": "이 Ever 조직의 회사가 이미 여기에 있습니다.",
+                "inProgress": "이 회사를 만드는 중입니다. 잠시 후 다시 시도하세요.",
+                "invalidValue": "사용할 수 없는 값이 있습니다. 값을 확인하고 다시 시도하세요.",
+                "unreachable": "지금은 Ever Platform에 연결할 수 없습니다. 1분 후에 다시 시도하세요.",
+                "failed": "회사를 만들지 못했습니다. 다시 시도하세요."
             }
         }
     },

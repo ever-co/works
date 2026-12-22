@@ -11,6 +11,8 @@ vi.mock('next-intl', () => ({
             .join(' ');
         return `${key} ${interpolated}`;
     },
+    useLocale: () => 'en',
+    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
 }));
 
 const { routerRefreshMock } = vi.hoisted(() => ({ routerRefreshMock: vi.fn() }));

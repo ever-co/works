@@ -11,6 +11,7 @@ import {
     type TaskBoardSort,
     type TaskBoardTerminalWindow,
 } from '@ever-works/contracts';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -225,6 +226,7 @@ function TaskKanbanCard({
     onPickerOpenChange: (open: boolean) => void;
 }) {
     const t = useTranslations('dashboard.tasksPage');
+    const dateTimeText = useDateTimeText();
     const [menuOpen, setMenuOpen] = useState(false);
     const [pending, startTransition] = useTransition();
     const [dragging, setDragging] = useState(false);
@@ -419,10 +421,7 @@ function TaskKanbanCard({
                         <FixOnComputerButton taskId={task.id} taskSlug={task.slug} compact />
                     )}
                     <span className="text-[10px] text-text-muted dark:text-text-muted-dark">
-                        {new Date(task.updatedAt).toLocaleDateString(undefined, {
-                            month: 'short',
-                            day: 'numeric',
-                        })}
+                        {dateTimeText(task.updatedAt, { month: 'short', day: 'numeric' })}
                     </span>
                 </div>
             </div>

@@ -1567,16 +1567,16 @@
         },
         "agentsPage": {
             "title": "代理",
-            "subtitle": "您的AI队友。每个代理都有一个灵魂（他们的身份）、指令和预算——可以在任务、工作或整个租户上执行。",
+            "subtitle": "您的 AI 队友。每个代理都有自己的灵魂（它是谁）、指令和预算，并在使命、Work 或您的整个工作区中执行操作。",
             "newAgent": "+ 新代理",
             "empty": {
                 "title": "还没有代理。",
-                "subtitle": "创建您的第一个代理来委托重复性工作。租户范围的代理在整个账户上运行；任务或工作范围的代理则专注于单个目标。"
+                "subtitle": "创建您的第一个代理，把重复性工作交给它。工作区范围的代理在您的整个账户中运行；使命或 Work 范围的代理则专注于单个目标。"
             },
             "card": {
-                "scopeTenant": "租户",
-                "scopeMission": "任务",
-                "scopeWork": "工作",
+                "scopeTenant": "工作区",
+                "scopeMission": "使命",
+                "scopeWork": "Work",
                 "scopeIdea": "想法",
                 "statusDraft": "草稿",
                 "statusActive": "活跃",
@@ -1587,16 +1587,16 @@
                 "noTitle": "(无标题)",
                 "noCadence": "无心跳",
                 "cadencePrefix": "心跳：",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "按计划运行",
+                "runsOnScheduleNext": "按计划运行 · 下次 {time}",
+                "runsWhenAssigned": "被分配时运行",
+                "lastRun": "上次运行 {time} · {status}",
+                "lastRunCompleted": "已完成",
+                "lastRunFailed": "失败",
+                "lastRunCancelled": "已取消",
+                "lastRunDispatchFailed": "无法启动",
+                "lastRunRecoveredStuck": "卡住后已恢复",
+                "lastRunUnknown": "未知"
             },
             "tabs": {
                 "dashboard": "仪表盘",
@@ -1612,16 +1612,113 @@
                 "computer": "计算机",
                 "inbox": "收件箱"
             },
+            "email": {
+                "policy": {
+                    "title": "发送策略",
+                    "description": "此代理的电子邮件是否需要等待您批准，以及它可以发送多少。限额在发送邮件时检查，代理写什么都无法提高限额。",
+                    "modeLabel": "审批",
+                    "modeDraftReview": "先存为草稿供审核：在您批准之前不会发送任何内容",
+                    "modeAutoSend": "自动发送：代理在以下限额内自行发送",
+                    "modeSource": {
+                        "platform": "当前为平台默认设置",
+                        "organization": "当前为您组织的默认设置",
+                        "inbox": "已为此代理单独设置"
+                    },
+                    "autoSendConfirm": "关闭审批关卡？此代理发送电子邮件前将不再先给您查看。发送限额仍然适用。",
+                    "keepGate": "保留关卡",
+                    "turnItOff": "关闭关卡",
+                    "limitsTitle": "发送限额",
+                    "limitsHint": "字段留空即表示继承。此代理一旦有了自己的设置，未在其他任何地方设置的限额将使用推荐值。0 表示此代理没有限额。",
+                    "enforcedOff": "此部署已关闭发送限额。",
+                    "pausedUntil": "已暂停：已达到每日限额。发送将于 {time} 自动恢复。",
+                    "usage": "{used} / {cap}",
+                    "usageUnlimited": "{used} · 无限额",
+                    "sourceLabel": "来源：{source}",
+                    "source": {
+                        "platform": "平台",
+                        "organization": "您的组织",
+                        "inbox": "此代理",
+                        "recommended": "推荐限额",
+                        "unconfigured": "未配置"
+                    },
+                    "noLimitsTitle": "此代理未配置任何发送限额",
+                    "noLimitsConfigured": "没有任何地方为此代理设置限额：它自己的设置、所属组织和此部署都没有。因此它会像以前一样继续发送，没有自己的限额。请应用推荐限额来保护它：每 24 小时发送 {daily} 封，每分钟发送 {perMinute} 封，每 5 分钟 {recipients} 个收件人，每封邮件 {perMessage} 个收件人。",
+                    "applyRecommended": "应用推荐限额",
+                    "recommendedApplied": "已应用推荐限额",
+                    "notConfigured": "无限额：未配置",
+                    "usageNotConfigured": "{used} · 无限额：未配置",
+                    "windows": {
+                        "recipientsPerMessage": "每封邮件的收件人数",
+                        "inboxBurst": "过去 1 分钟的发送数",
+                        "inboxRecipients": "过去 5 分钟的收件人数",
+                        "inboxDaily": "过去 24 小时的发送数",
+                        "workspaceDaily": "过去 24 小时的账户发送数",
+                        "workspaceMonthly": "过去 30 天的账户发送数"
+                    },
+                    "fields": {
+                        "dailySendCap": "每 24 小时的发送数",
+                        "burstSendCap": "每分钟的发送数",
+                        "recipientBurstCap": "每 5 分钟的收件人数",
+                        "recipientsPerMessageCap": "每封邮件的收件人数"
+                    },
+                    "inheritPlaceholder": "继承",
+                    "invalidNumber": "请输入 0 或更大的整数，或留空。",
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "发送策略已保存",
+                    "saveFailed": "无法保存发送策略。"
+                },
+                "addresses": {
+                    "title": "地址",
+                    "description": "此代理使用您的哪些电子邮件地址来发送和接收邮件。",
+                    "empty": "尚未为此代理分配地址。",
+                    "noAddresses": "您还没有电子邮件地址。",
+                    "manage": "管理电子邮件地址",
+                    "usedFor": "用途",
+                    "sending": "发送",
+                    "receiving": "接收",
+                    "choose": "选择地址",
+                    "add": "分配",
+                    "remove": "移除",
+                    "duplicate": "该地址已分配用于此用途。",
+                    "failed": "无法更新此代理的地址。"
+                },
+                "drafts": {
+                    "status": {
+                        "received": "已接收",
+                        "draft": "草稿",
+                        "revising": "修改中",
+                        "scheduled": "已计划",
+                        "sending": "正在发送",
+                        "sent": "已发送",
+                        "failed": "失败",
+                        "escalated": "已上报",
+                        "discarded": "已舍弃",
+                        "blocked": "已阻止"
+                    },
+                    "waiting": "{count, plural, other {有 # 封草稿正在等待您批准。}}",
+                    "approve": "批准并发送",
+                    "discard": "舍弃",
+                    "approved": "已批准，邮件已发送。",
+                    "discarded": "草稿已舍弃，未发送任何内容。",
+                    "alreadyDecided": "此草稿已有处理决定。",
+                    "sendLimit": "未发送：{used} / {cap}（{limit}）。约 {minutes} 分钟后可再次发送。",
+                    "sendLimitRecipients": "未发送：此邮件有 {used} 个收件人，而限额为 {cap} 个。",
+                    "approvalRequired": "此邮件必须先由人工批准才能发送。",
+                    "kept": "草稿已保留。",
+                    "failed": "无法发送此草稿。"
+                }
+            },
             "newDialog": {
                 "title": "新代理",
                 "step1Title": "选择范围",
                 "step2Title": "为您的代理命名",
                 "nameLabel": "名称",
                 "namePlaceholder": "例如：CEO，审核者，内容起草者",
-                "scopeTenantDesc": "在整个租户上执行",
-                "scopeMissionDesc": "锁定到一个任务",
-                "scopeWorkDesc": "锁定到一个工作",
-                "scopeIdeaDesc": "锁定到一个想法",
+                "scopeTenantDesc": "在您的整个工作区中运行",
+                "scopeMissionDesc": "限定于一个使命",
+                "scopeWorkDesc": "限定于一个 Work",
+                "scopeIdeaDesc": "限定于一个想法",
                 "cancel": "取消",
                 "back": "返回",
                 "next": "下一步",
@@ -1630,16 +1727,16 @@
                 "teamNone": "无团队",
                 "reportsToLabel": "汇报对象",
                 "reportsToNone": "无管理者",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "选择：{scope}",
+                "parentPlaceholder": "选择…",
+                "parentRequired": "要继续，请选择代理所属的对象。",
+                "noMissions": "您还没有使命。创建一个后，即可在此处将代理的范围限定于它。",
+                "noWorks": "您还没有 Work。创建一个后，即可在此处将代理的范围限定于它。",
+                "noIdeas": "您还没有想法。添加一个后，即可在此处将代理的范围限定于它。",
+                "templateStepTitle": "从模板开始（可选）",
+                "startFromScratch": "从头开始",
+                "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“租户”范围。",
+                "nextDisabledReason": "要继续，请选择代理所属的对象，或选择“租户”范围。"
             },
             "settings": {
                 "identity": {
@@ -1723,44 +1820,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "记分卡",
+                "empty": "还没有指标。添加量化目标，即可衡量此代理的产出。",
+                "addMetric": "添加指标",
+                "edit": "编辑",
+                "cancel": "取消",
+                "save": "保存记分卡",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "超额完成",
+                    "onTrack": "进展顺利",
+                    "behind": "落后于目标",
+                    "critical": "严重"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "指标",
+                    "target": "目标",
+                    "current": "当前",
+                    "floor": "下限",
+                    "stretch": "挑战目标",
+                    "period": "周期"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "每周",
+                    "monthly": "每月",
+                    "quarterly": "每季度"
                 },
-                "saved": "Scorecard saved",
+                "saved": "记分卡已保存",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "每个指标都需要名称",
+                    "numbersRequired": "目标和数值必须是数字",
+                    "saveFailed": "无法保存记分卡"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "或",
+            "createManually": "手动创建代理",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "描述您想要的代理",
+                "minLength": "请再多写几个字来描述您的代理。",
+                "submitTitle": "构建此代理",
                 "examples": {
                     "researchAssistant": "例如“收集 AI 安全论文并每周进行总结的研究助手”",
                     "contentEditor": "例如“用统一语气改写我们目录描述的内容编辑”",
@@ -1769,77 +1866,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "查看全部",
+                "ariaLabel": "选择代理模板"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "所有模板",
+                "yourTemplates": "您的模板",
+                "yourTemplatesEmpty": "您创建的代理会作为可重复使用的模板显示在这里。",
+                "openInWizard": "在向导中打开",
+                "browsePage": "打开完整的模板浏览页面"
             },
             "pageTabs": {
-                "agents": "Agents",
+                "agents": "代理",
                 "sessions": "会话",
                 "archived": "已归档",
-                "teams": "Teams"
+                "teams": "团队"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "会话",
+                "subtitle": "您的代理和 Work 中的每次代理运行：实时活动、令牌、费用和质量门禁，尽在一处。",
+                "openInRuns": "在运行记录中打开",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "排队中",
+                    "running": "运行中",
+                    "completed": "已完成",
+                    "failed": "失败",
+                    "cancelled": "已取消"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "等待输入",
+                "queuedConcurrency": "正在等待并发槽位",
+                "tokens": "{count} 个令牌",
+                "attach": "接入终端",
+                "notStarted": "未开始",
+                "filterStatusAll": "所有状态",
+                "filterWorkAll": "所有 Work",
+                "groupByWork": "按 Work 分组",
+                "noWork": "无 Work",
+                "emptyTitle": "还没有会话",
+                "emptyBody": "代理一开始工作，运行就会显示在这里。排队中的会话正在等待空闲的并发槽位，运行中的会话正在工作，等待输入的会话需要得到回复后才会继续。",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "会话详情",
+                    "backToSessions": "返回会话",
+                    "refresh": "刷新",
+                    "openTerminal": "打开终端",
+                    "viewTask": "查看任务",
+                    "viewTaskNamed": "任务：{title}",
+                    "messagesChip": "{count} 条消息",
+                    "toolCallsChip": "{count} 次工具调用",
+                    "filesChip": "{count} 个文件",
+                    "filesTouched": "涉及的文件",
+                    "filesCountOnly": "更改了 {count} 个文件（此次运行未记录路径）",
+                    "timeline": "时间线",
+                    "emptyTimeline": "尚未记录此次运行的时间线条目。",
+                    "loadMore": "加载更多条目",
+                    "captureTruncated": "较早的条目已省略：已达到此次运行的记录上限。",
+                    "roleUser": "您",
+                    "roleAgent": "代理",
+                    "unknownTool": "工具",
+                    "toolError": "错误",
+                    "toolArgs": "参数",
+                    "toolResult": "结果",
+                    "noPreview": "未记录此次调用的预览。",
+                    "previewTruncated": "预览已截断",
+                    "callId": "调用 ID",
+                    "chatMessage": "聊天消息",
+                    "memorySession": "记忆会话",
+                    "steerPlaceholder": "向此次运行发送消息…",
+                    "steerSend": "发送",
+                    "steerQueued": "消息已排队，将传入正在进行的运行。",
+                    "steerNewRun": "此次运行已结束。请开始新的运行以继续。",
+                    "interrupt": "中断",
+                    "cancel": "取消",
+                    "runBy": "由 {agent} 运行",
+                    "receiptHeading": "运行明细"
+                },
+                "viewToggle": {
+                    "sessions": "会话",
+                    "ledger": "台账"
                 }
             },
             "archived": {
@@ -1875,24 +1978,24 @@
                 "error": "无法删除该代理"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "协作代理",
+                "description": "选择此代理可以生成哪些代理作为子任务的协作者。向未在此处启用的代理进行的委派会被拒绝。",
+                "empty": "还没有其他代理。请再创建一个代理，以便将其启用为协作者。",
+                "enabledCount": "已启用 {count} 个",
+                "noTitle": "未设置角色",
+                "toggleFailed": "无法更新协作者",
+                "reset": "清除规则",
+                "legacyNote": "未启用任何协作者时，此代理只能将子任务委派给自己。"
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP 服务器",
+                "subtitle": "选择此代理可以使用哪些 MCP 连接。除非在此处覆盖，否则会继承整个租户的连接。",
+                "activeCount": "{count} 个有效",
+                "empty": "尚未配置 MCP 连接。请在 设置 → 连接 中添加。",
+                "inherited": "继承",
+                "overridden": "已覆盖",
+                "connectionDisabled": "连接已禁用",
+                "revert": "还原"
             },
             "capabilities": {
                 "title": "能力",
@@ -1924,32 +2027,32 @@
                     "empty": "尚未绑定任何技能。"
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP 连接",
+                    "description": "此代理可以使用哪些 MCP 连接。除非此代理进行覆盖，否则会继承整个租户的连接。",
+                    "inherited": "继承自租户",
+                    "overridden": "已覆盖",
+                    "connectionDisabled": "连接已禁用",
+                    "revert": "重置为继承",
+                    "manage": "管理 MCP 服务器",
+                    "empty": "尚未配置 MCP 连接。请在 设置 → 连接 中添加。"
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "仓库",
+                    "description": "您已登记的仓库中，此代理可以在其中工作的仓库。来自某个 Work 的仓库随该 Work 一起管理，在此处仅以只读方式显示。",
+                    "source": "来源：{source}",
+                    "attached": "已附加",
+                    "notAttached": "未附加",
+                    "manage": "管理仓库",
+                    "empty": "您还没有已登记的仓库。",
+                    "toggleError": "更新仓库附加状态失败"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "环境",
+                    "description": "此代理运行时所用的运行时配方。只能分配已发布的环境。",
+                    "none": "无（默认）",
+                    "manage": "管理环境",
+                    "empty": "还没有已发布的环境。请在 设置 → 环境 中创建。",
+                    "saved": "环境已更新"
                 },
                 "initScript": {
                     "title": "初始化脚本",
@@ -1961,34 +2064,64 @@
                     "tooLong": "初始化脚本超过 16 KB。"
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "执行位置",
+                    "description": "当您的 Fleet 中有已注册的机器时，此代理的工作在哪里运行：将代理固定到您的某个节点，并查看对您的账户生效的路由规则。",
+                    "manage": "管理 Fleet",
+                    "nodeLabel": "首选节点",
+                    "nodeHelper": "选择节点后，此代理的作业只会分配给该机器。请选择拥有这项工作所需的工作副本、凭据或硬件的机器。选择“任意节点”时，您的任何一台空闲机器都可以接手作业。",
+                    "anyNode": "任意节点",
+                    "missingNode": "已不再注册的节点",
+                    "hintOffline": "{name} 处于离线状态。此代理的作业将一直等待，直到它重新签到。",
+                    "hintDraining": "{name} 已排空（已暂停或已禁用）。此代理的作业将一直等待，直到它恢复服务。",
+                    "hintMissing": "首选节点已从您的 Fleet 中移除。此代理的作业会等待一台已不存在的机器。请选择其他节点或“任意节点”。",
+                    "noNodes": "您的 Fleet 中尚未注册任何机器，因此没有可供固定此代理的机器。",
+                    "noNodesLink": "在 设置 → Fleet 中注册机器",
+                    "affinityPersonalScope": "只能为组织的代理设置首选节点。要将此代理固定到某台机器，请切换到组织工作区。",
+                    "affinityUnavailable": "目前无法加载首选节点。请重新加载页面后重试。",
+                    "saved": "首选节点已保存",
+                    "cleared": "首选节点已清除，您的任何节点都可以接手此代理的工作",
+                    "routingLabel": "执行路由",
+                    "routingAccountDefault": "您账户的默认设置。",
+                    "routingPlatformDefault": "平台默认设置，您的账户尚未配置任何内容。",
+                    "routingOverrides": "{count, plural, other {有 # 项 Work 或目标覆盖设置，在各自范围内的运行中优先生效。}}",
+                    "routingUnavailable": "目前无法加载执行路由。",
+                    "routingChange": "在 设置 → Fleet 中更改"
+                },
+                "accessLevels": {
+                    "title": "访问级别",
+                    "description": "对于每个提供访问级别的提供商，选择此代理可以通过它做什么。建议从较小的范围开始，之后无需重新连接即可放宽。",
+                    "pickerLabel": "{provider} 的访问级别",
+                    "levels": {
+                        "read": "只读",
+                        "write": "读取和写入"
+                    },
+                    "levelHints": {
+                        "read": "查询信息，从不更改任何内容。",
+                        "write": "查询信息并进行更改。"
+                    },
+                    "narrowed": "实际生效：{level}（被以下级别的设置收窄：{scope}）",
+                    "none": "无访问权限",
+                    "scopes": {
+                        "default": "平台",
+                        "tenant": "租户",
+                        "organization": "组织",
+                        "work": "Work",
+                        "agent": "代理"
+                    },
+                    "unavailable": "无法加载当前的访问级别。",
+                    "reapproval": "代理要通过 {provider} 进行更改，还需要再批准一次。",
+                    "reapprovalLink": "在“插件”中重新连接",
+                    "saved": "{provider} 的访问级别已保存",
+                    "appliesNext": "更改将在此代理下次调用工具时生效，不会重启任何内容。",
+                    "blockedByExistingRule": "被现有规则阻止：{rules}。访问级别绝不会移除在此代理上添加的规则。要使用此级别，请重新开启该工具。"
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "给 {agent} 发消息",
+            "subTabsLabel": "代理分区",
+            "agentsChartCta": "代理组织架构图",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "技能",
+                "subtitle": "您的代理可以使用的技能：已安装的、目录中提供的，以及您自己编写的自定义技能。"
             }
         },
         "runsPage": {
@@ -2409,6 +2542,48 @@
                 "p3": "普通",
                 "p4": "低"
             },
+            "board": {
+                "viewCards": "卡片",
+                "viewTable": "表格",
+                "columnLabel": "{column}，{count, plural, other {# 个任务}}",
+                "sortTooltip": "{sort, select, updated {最近更新的排在最前。} other {紧急的排在最前，其次按从旧到新排列。}}",
+                "sortLabel": "排序",
+                "sortPriority": "优先级",
+                "sortUpdated": "最近更新",
+                "terminalWindow": "最近 {days, plural, other {# 天}}",
+                "terminalWindowAll": "全部时间",
+                "doneWindowLabel": "已完成",
+                "doneWindowDays": "{days, plural, other {# 天}}",
+                "moveTo": "移动 →",
+                "runAll": "全部运行",
+                "runAllTitle": "运行 {column} 列中的 {count, plural, other {# 个任务}}",
+                "runAllSummary": "已启动 {started}/{total} 个",
+                "showMore": "再显示 {count} 个",
+                "showingOf": "显示 {shown} 个，共 {total} 个",
+                "loadMoreFailed": "无法加载更多。请重试。",
+                "diffTooltip": "预览此任务分支上的更改",
+                "diffFiles": "± {count, plural, other {# 个文件}}",
+                "diffUnknown": "± 差异",
+                "priorityTooltip": "优先级：{label}",
+                "emptyBoardTitle": "还没有任务。",
+                "emptyBoardBody": "任务是您交给代理或自己承担的一项工作。创建任务后，它会进入“待办”，随时可以运行。",
+                "emptyBacklog": "待办列表中没有任务。",
+                "emptyTodo": "没有排队的任务。",
+                "emptyInProgress": "没有正在运行的任务。",
+                "emptyInReview": "没有需要审核的任务。",
+                "emptyBlocked": "没有受阻的任务。",
+                "emptyDone": "最近 {days, plural, other {# 天}}内没有完成的任务。",
+                "emptyCancelled": "最近 {days, plural, other {# 天}}内没有取消的任务。",
+                "emptyDoneAll": "没有已完成的任务。",
+                "emptyCancelledAll": "没有已取消的任务。",
+                "errorTitle": "无法加载看板。",
+                "errorBody": "您的任务都安然无恙，这只是显示问题。",
+                "errorRetry": "重试",
+                "errorOpenTable": "改为打开表格视图",
+                "columnErrorTitle": "无法加载此列。",
+                "transitionFailed": "无法移动此任务。",
+                "dropRefusedCancelled": "已取消的任务只能重新打开到“待办”列（Backlog 或 Todo）。"
+            },
             "runChip": {
                 "queued": "Queued",
                 "running": "Running",
@@ -2508,6 +2683,20 @@
                     "typecheck": "Type check",
                     "custom": "Custom"
                 }
+            },
+            "planning": {
+                "section": "规划",
+                "hint": "任务的截止时间和预计耗时。仅供规划：到了这些时间并不会运行任何内容。",
+                "dueAt": "截止时间",
+                "startAt": "开始",
+                "estimateMinutes": "预计耗时（分钟）",
+                "save": "保存",
+                "saved": "规划已保存",
+                "saveError": "无法保存规划",
+                "errorStartAfterDue": "开始日期不得晚于截止日期。",
+                "errorEstimate": "预计耗时必须是 0 到 525600 之间的整数分钟。",
+                "due": "截止时间：{date}",
+                "overdue": "已逾期 · {date}"
             },
             "schedule": {
                 "section": "Schedule",
@@ -2686,6 +2875,26 @@
                 "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
                 "allowOnThisMachine": "Allow on this machine"
             },
+            "runMenu": {
+                "run": "运行",
+                "runLabel": "运行此任务",
+                "runTitle": "运行此任务 (r)",
+                "pickerLabel": "选择运行此任务的代理",
+                "runWith": "使用以下代理运行",
+                "loading": "加载中…",
+                "noAgentAvailable": "没有可用的代理。请先为此任务（或其 Work）分配一个代理。",
+                "sourceAssignee": "已分配",
+                "sourceTask": "任务代理",
+                "sourceWorkDefault": "Work 默认",
+                "runStarted": "运行已启动。",
+                "queued": "已排队，正在等待可用容量（{reason}）。",
+                "queuedDefaultReason": "排队中",
+                "noAgentAssigned": "此任务未分配代理，其 Work 也没有默认代理。",
+                "pickAgent": "请选择由哪个代理运行此任务。",
+                "alreadyInFlight": "此代理已有一次运行正在进行。",
+                "runFailed": "运行失败。",
+                "refusedFallback": "运行未启动。"
+            },
             "deliveryPosts": {
                 "runStarted": "Run started.",
                 "prOpened": "Opened pull request #{number}.",
@@ -2720,7 +2929,7 @@
             "subtitle": "可重用的、版本化的指令，代理可以在相关时运行。",
             "empty": {
                 "title": "还没有技能。",
-                "subtitle": "技能将在代理/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。"
+                "subtitle": "从目录中安装一项，或为您的工作区创建自定义技能。"
             },
             "list": {
                 "newSkill": "新技能",
@@ -2728,102 +2937,102 @@
                     "scope": "范围",
                     "all": "全部"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "浏览模板"
             },
             "detail": {
                 "instructions": "指令",
                 "bindings": "绑定",
-                "bindingHelper": "将此技能绑定到代理、任务、想法或工作。优先级1 = 最高优先级。",
+                "bindingHelper": "将此技能绑定到代理、使命、想法或 Work。优先级 1 = 最高优先级。",
                 "addBinding": "+ 添加绑定",
                 "removeBinding": "移除",
                 "targetType": "绑定到",
                 "priority": "优先级",
                 "agent": "代理",
-                "mission": "任务",
+                "mission": "使命",
                 "idea": "想法",
-                "work": "工作",
-                "tenant": "租户",
-                "backToSkills": "Back to Skills",
+                "work": "Work",
+                "tenant": "工作区",
+                "backToSkills": "返回技能",
                 "body": {
-                    "write": "Write",
-                    "preview": "Preview",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "saveFailed": "Save failed",
-                    "placeholder": "# What this Skill does\n\nDescribe the steps, conventions, and examples the Agent should follow when this Skill is pulled into a run.",
-                    "emptyPreview": "Nothing to preview yet — click here to start writing.",
-                    "clickToEdit": "Click to edit",
-                    "markdownHint": "Markdown supported, including tables and task lists (GFM).",
-                    "words": "{count, plural, =1 {1 word} other {# words}}",
-                    "characters": "{count, plural, =1 {1 character} other {# characters}}"
+                    "write": "编写",
+                    "preview": "预览",
+                    "saving": "保存中…",
+                    "saved": "已保存",
+                    "saveFailed": "保存失败",
+                    "placeholder": "# 此技能的用途\n\n描述当此技能被引入运行时，代理应遵循的步骤、约定和示例。",
+                    "emptyPreview": "还没有可预览的内容。点击此处开始编写。",
+                    "clickToEdit": "点击编辑",
+                    "markdownHint": "支持 Markdown，包括表格和任务列表 (GFM)。",
+                    "words": "{count, plural, other {# 个词}}",
+                    "characters": "{count, plural, other {# 个字符}}"
                 },
-                "addBindingTitle": "Add binding",
-                "noBindings": "No bindings yet — attach this Skill to a target below.",
-                "target": "Target",
+                "addBindingTitle": "添加绑定",
+                "noBindings": "暂无绑定。请在下方将此技能附加到一个目标对象。",
+                "target": "目标对象",
                 "picker": {
-                    "searchPlaceholder": "Search by name…",
-                    "workspaceWide": "Applies to the entire workspace",
-                    "pasteUuid": "Options unavailable — paste a UUID",
-                    "noOptionsPasteUuid": "Nothing to pick yet — paste a UUID",
-                    "loading": "Loading…",
-                    "noMatches": "No matches"
+                    "searchPlaceholder": "按名称搜索…",
+                    "workspaceWide": "适用于整个工作区",
+                    "pasteUuid": "选项不可用，请粘贴 UUID",
+                    "noOptionsPasteUuid": "暂无可选项，请粘贴 UUID",
+                    "loading": "加载中…",
+                    "noMatches": "没有匹配项"
                 },
-                "agentOff": "Agent: off",
-                "generatorOn": "Generator: on",
-                "add": "Add",
-                "adding": "Adding…",
+                "agentOff": "代理：关闭",
+                "generatorOn": "生成器：开启",
+                "add": "添加",
+                "adding": "添加中…",
                 "invocation": {
-                    "title": "Invocation Slug",
-                    "helper": "Give this skill a slash command. Typing it at the start of a chat message injects the skill's full instructions into that turn.",
+                    "title": "调用标识符",
+                    "helper": "为此技能设置一个斜杠命令。在聊天消息开头输入该命令，会将此技能的完整指令注入该轮对话。",
                     "placeholder": "plan",
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "savedNote": "Saved",
-                    "saveFailed": "Save failed"
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "savedNote": "已保存",
+                    "saveFailed": "保存失败"
                 },
                 "files": {
-                    "title": "Files",
-                    "helper": "Companion files the model can read on demand — scripts, reference docs, and configs. Scripts are read-only: they are never executed.",
-                    "empty": "No files yet — upload scripts, references, or configs below.",
-                    "upload": "Upload file",
-                    "uploading": "Uploading…",
-                    "uploadFailed": "Upload failed",
-                    "deleteFailed": "Remove failed",
-                    "remove": "Remove file",
-                    "kindLabel": "Kind",
-                    "kindAuto": "Auto (by extension)",
-                    "limits": "Max 2 MB per file, 20 files per skill",
+                    "title": "文件",
+                    "helper": "模型可按需读取的配套文件：脚本、参考文档和配置文件。脚本为只读，绝不会被执行。",
+                    "empty": "暂无文件。请在下方上传脚本、参考文档或配置文件。",
+                    "upload": "上传文件",
+                    "uploading": "上传中…",
+                    "uploadFailed": "上传失败",
+                    "deleteFailed": "移除失败",
+                    "remove": "移除文件",
+                    "kindLabel": "类型",
+                    "kindAuto": "自动（按扩展名）",
+                    "limits": "每个文件最大 2 MB，每项技能最多 20 个文件",
                     "kind": {
-                        "script": "Script",
-                        "reference": "Reference",
-                        "config": "Config",
-                        "asset": "Asset"
+                        "script": "脚本",
+                        "reference": "参考文档",
+                        "config": "配置文件",
+                        "asset": "素材"
                     }
                 }
             },
             "tabs": {
-                "label": "Skill sections",
-                "installed": "Installed",
-                "available": "Available",
-                "custom": "Custom"
+                "label": "技能分区",
+                "installed": "已安装",
+                "available": "可用",
+                "custom": "自定义"
             },
             "search": {
-                "label": "Search skills",
-                "placeholder": "Search skills by title, slug, or description",
-                "submit": "Search",
-                "clear": "Clear"
+                "label": "搜索技能",
+                "placeholder": "按标题、标识符或描述搜索技能",
+                "submit": "搜索",
+                "clear": "清除"
             },
             "errors": {
-                "installed": "Installed skills could not be loaded. Try refreshing the page.",
-                "catalog": "The skills catalog could not be loaded. Installed and custom skills are still available."
+                "installed": "无法加载已安装的技能。请尝试刷新页面。",
+                "catalog": "无法加载技能目录。已安装的技能和自定义技能仍然可用。"
             },
             "catalog": {
-                "emptyTitle": "No catalog Skills available.",
-                "emptySubtitle": "Enable a skills-provider plugin or adjust the search.",
-                "install": "Install",
-                "installing": "Installing...",
-                "installed": "Installed",
-                "installFailed": "Install failed"
+                "emptyTitle": "目录中没有可用的技能。",
+                "emptySubtitle": "请启用提供技能的插件，或调整搜索条件。",
+                "install": "安装",
+                "installing": "正在安装...",
+                "installed": "已安装",
+                "installFailed": "安装失败"
             },
             "custom": {
                 "summary": "{count, plural, =0 {还没有手动编写的技能。} =1 {1 个手动编写的技能。} other {# 个手动编写的技能。}}",
@@ -2840,53 +3049,155 @@
                 "createFailed": "Failed to create Skill"
             },
             "card": {
-                "fromCatalog": "from catalog"
+                "fromCatalog": "来自目录"
             },
             "pagination": {
-                "showing": "Showing {start}-{end} of {total}",
-                "emptyPage": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "显示第 {start}-{end} 项，共 {total} 项",
+                "emptyPage": "此页面没有结果",
+                "previous": "上一页",
+                "next": "下一页"
             },
             "newPage": {
-                "title": "New Skill",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "scopeStepTitle": "Where should this Skill live?",
-                "scopeTenantLabel": "Workspace",
-                "scopeTenantDesc": "Available across your whole workspace.",
-                "scopeMissionDesc": "Scoped to a single Mission.",
-                "scopeWorkDesc": "Scoped to a single Work.",
-                "scopeIdeaDesc": "Scoped to a single Idea.",
-                "scopeAgentDesc": "Owned by a single Agent.",
-                "noMissions": "No Missions yet — create one first, or pick another scope.",
-                "noWorks": "No Works yet — create one first, or pick another scope.",
-                "noIdeas": "No Ideas yet — create one first, or pick another scope.",
-                "noAgents": "No Agents yet — create one first, or pick another scope.",
-                "parentLabel": "Which {scope}?",
-                "parentPlaceholder": "Select…",
-                "pickParentHint": "Pick a {scope} to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Select a parent to continue",
-                "scopeSuffix": "scope —",
-                "detailsStepTitle": "Describe the Skill",
-                "titleLabel": "Title",
-                "titlePlaceholder": "e.g. Code review checklist",
-                "descriptionLabel": "Description (optional)",
-                "descriptionPlaceholder": "One-line summary Agents see when deciding to load this Skill.",
-                "instructionsLabel": "Instructions (Markdown, optional)",
-                "instructionsPlaceholder": "# My Skill\n\nWhat should the Agent know or do?",
-                "instructionsHint": "You can refine the body later on the Skill detail page.",
-                "back": "Back",
-                "next": "Next",
-                "cancel": "Cancel",
-                "create": "Create Skill",
-                "creating": "Creating...",
-                "titleRequired": "Title is required.",
-                "parentRequired": "Pick a parent for this scope.",
-                "createFailed": "Failed to create Skill",
-                "invocationLabel": "Invocation Slug (optional)",
+                "title": "新技能",
+                "templateStepTitle": "从模板开始（可选）",
+                "startFromScratch": "从头开始",
+                "scopeStepTitle": "此技能应放在哪里？",
+                "scopeTenantLabel": "工作区",
+                "scopeTenantDesc": "在您的整个工作区中可用。",
+                "scopeMissionDesc": "范围仅限于一个使命。",
+                "scopeWorkDesc": "范围仅限于一个 Work。",
+                "scopeIdeaDesc": "范围仅限于一个想法。",
+                "scopeAgentDesc": "由一个代理拥有。",
+                "noMissions": "还没有使命。请先创建一个，或选择其他范围。",
+                "noWorks": "还没有 Work。请先创建一个，或选择其他范围。",
+                "noIdeas": "还没有想法。请先创建一个，或选择其他范围。",
+                "noAgents": "还没有代理。请先创建一个，或选择其他范围。",
+                "parentLabel": "选择：{scope}",
+                "parentPlaceholder": "选择…",
+                "pickParentHint": "要继续，请选择一个 {scope}，或选择“工作区”范围。",
+                "nextDisabledReason": "请选择上级对象以继续",
+                "scopeSuffix": "范围：",
+                "detailsStepTitle": "描述该技能",
+                "titleLabel": "标题",
+                "titlePlaceholder": "例如：代码审查清单",
+                "descriptionLabel": "描述（可选）",
+                "descriptionPlaceholder": "代理在决定是否加载此技能时看到的一行摘要。",
+                "instructionsLabel": "指令（Markdown，可选）",
+                "instructionsPlaceholder": "# 我的技能\n\n代理应该知道什么或做什么？",
+                "instructionsHint": "您可以稍后在技能详情页面完善正文。",
+                "back": "返回",
+                "next": "下一步",
+                "cancel": "取消",
+                "create": "创建技能",
+                "creating": "正在创建...",
+                "titleRequired": "标题为必填项。",
+                "parentRequired": "请为此范围选择一个上级对象。",
+                "createFailed": "创建技能失败",
+                "invocationLabel": "调用标识符（可选）",
                 "invocationPlaceholder": "plan",
-                "invocationHint": "A slash command like /plan that injects this skill into a chat message."
+                "invocationHint": "类似 /plan 的斜杠命令，用于将此技能注入聊天消息。"
+            },
+            "shelf": {
+                "filtersLabel": "筛选技能",
+                "sortLabel": "排序",
+                "sortUpdated": "最近更新",
+                "sortName": "名称 (A–Z)",
+                "sortAttention": "需要关注的优先",
+                "readinessLabel": "状态",
+                "readinessAny": "所有状态",
+                "tagsLabel": "标签：",
+                "tagsMore": "还有 {count} 个",
+                "tagsSearchPlaceholder": "查找标签",
+                "tagsSearchLabel": "查找标签",
+                "tagsNoMatch": "没有匹配的标签。",
+                "tagsLimitTooltip": "一次筛选最多可使用六个标签。",
+                "tagsClear": "清除",
+                "tagCount": "{tag}，{count, plural, other {# 项技能}}",
+                "attentionSummary": "{total} 项技能中有 {count} 项需要您处理。",
+                "attentionAllReady": "全部 {total} 项技能均已就绪。",
+                "attentionNoneNotChecked": "没有需要您处理的事项。{count, plural, other {{total} 项技能中有 # 项尚未检查。}}",
+                "attentionNoneSwitchedOff": "没有需要您处理的事项。{count, plural, other {{total} 项技能中有 # 项已关闭。}}",
+                "attentionFilterOn": "仅显示这些",
+                "attentionFilterOff": "显示全部",
+                "reach": "{count, plural, =0 {未附加到任何位置} other {已附加到 # 处}}",
+                "toggleLabel": "使用“{title}”",
+                "toggleHint": "下次运行时生效。",
+                "toggleFailed": "未能保存。请重试。",
+                "emptyTitle": "还没有技能。",
+                "emptyBody": "有了技能，一次出色的运行就能成为代理可以重复执行的内容。您可以从目录中安装一项，自己编写一项，或者完成一次运行并将其保存。",
+                "emptyBrowse": "浏览目录",
+                "emptyNew": "新技能",
+                "emptyFromRun": "从运行中保存",
+                "emptyFromRunTooltip": "运行完成后可用。",
+                "noResultsTagged": "“{tags}”中没有与“{query}”匹配的技能。",
+                "noResultsTagsOnly": "没有同时带有“{tags}”中所有标签的技能。",
+                "noResultsPlain": "没有与“{query}”匹配的技能。",
+                "noResultsFilters": "没有符合这些筛选条件的技能。",
+                "clearFilters": "清除筛选",
+                "activeFiltersLabel": "同时按以下条件筛选：",
+                "filterProvenance": "来源：{source}",
+                "filterEnabledOn": "已开启",
+                "filterEnabledOff": "已关闭",
+                "removeFilter": "移除筛选：{filter}",
+                "pastEnd": "此页面没有结果。",
+                "backToFirstPage": "返回第一页"
+            },
+            "readiness": {
+                "checkedAgo": "检查于 {ago}",
+                "neverChecked": "尚未检查",
+                "recheck": "重新检查",
+                "rechecking": "正在检查…",
+                "recheckFailed": "重新检查未成功。请重试。",
+                "staleNote": "该检查耗时过长，正在显示上次的结果。",
+                "panelTitle": "就绪状态",
+                "requirementsTitle": "要求",
+                "requirementsEmpty": "此技能未声明任何工具或凭据。",
+                "provenanceTitle": "来源",
+                "readyTitle": "就绪",
+                "readyBody": "它将在下一次匹配的运行中被使用。",
+                "needsSetupTitle": "未提供给任何代理",
+                "needsSetupBody": "没有任何对象与它绑定，因此不会有运行使用它。",
+                "needsSetupMuted": "它的所有绑定都已对代理运行关闭。",
+                "missingTitle": "{count, plural, other {缺少 # 项要求}}",
+                "missingBody": "在完成连接之前，此技能无法完成工作。",
+                "blockedTitle": "被您的访问规则阻止",
+                "blockedBody": "对于可获得此技能的代理，此技能使用的所有工具均被拒绝。",
+                "reviewTitle": "需要您审核",
+                "reviewBody": "根据一次运行起草。在您接受之前不会被使用。",
+                "disabledTitle": "已关闭",
+                "disabledBody": "已关闭。其他内容均未更改，您可以随时重新开启。",
+                "unknownTitle": "无法检查",
+                "unknownBody": "我们无法判断它是否已就绪。",
+                "notCheckedTitle": "尚未检查",
+                "notCheckedBody": "此技能尚未经过检查。检查很快会自动进行，您也可以现在重新检查。",
+                "kindTool": "工具",
+                "kindCredential": "凭据",
+                "kindConnection": "连接",
+                "kindPluginSetting": "插件设置",
+                "columnKind": "类型",
+                "columnName": "名称",
+                "columnStatus": "状态",
+                "statusMet": "可用",
+                "statusMissing": "缺失",
+                "statusNotSet": "未设置",
+                "statusNotConnected": "未连接",
+                "statusDisabled": "已关闭",
+                "statusRefused": "被您的访问规则拒绝",
+                "statusUnknown": "无法检查",
+                "truncated": "…还有 {count} 项",
+                "fixAttach": "附加",
+                "fixSwitchOn": "重新开启",
+                "fixConnect": "连接",
+                "fixReviewAccess": "检查访问权限",
+                "fixCredentialHint": "此凭据由运营者为工作区设置。",
+                "provenanceFirstParty": "官方",
+                "provenancePlugin": "来自插件",
+                "provenancePackage": "来自软件包",
+                "provenanceAuthored": "您编写的",
+                "provenanceAuthoredLong": "在此工作区中编写。",
+                "provenanceCatalogLong": "以“{slug}”从目录安装，版本 {version}。",
+                "provenanceCapturedLong": "根据一次运行起草。",
+                "openRun": "打开该运行"
             }
         },
         "templatesPage": {
@@ -3596,13 +3907,13 @@
                 "shortcuts": {
                     "title": "键盘快捷键",
                     "search": "搜索作品",
+                    "newWork": "创建新作品",
+                    "help": "打开帮助",
+                    "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl",
                     "palette": "打开搜索和命令",
                     "paletteSlash": "打开搜索和命令（在文本框之外）",
                     "paletteNavigate": "在搜索结果中移动",
-                    "paletteFilter": "将搜索结果缩小到一个分组",
-                    "newWork": "创建新作品",
-                    "help": "打开帮助",
-                    "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl"
+                    "paletteFilter": "将搜索结果缩小到一个分组"
                 },
                 "links": {
                     "title": "资源",
@@ -3647,6 +3958,13 @@
         "activity": {
             "title": "活动日志",
             "subtitle": "跟踪您的作品中的所有操作",
+            "viewToggle": {
+                "log": "日志",
+                "schedules": "计划任务",
+                "feed": "实时动态",
+                "runs": "运行记录",
+                "sessions": "会话"
+            },
             "loading": "加载中...",
             "fetchFailed": "加载活动失败",
             "exportFailed": "导出活动日志失败",
@@ -3952,19 +4270,149 @@
                     "cancelled": "已取消"
                 }
             },
-            "viewToggle": {
-                "log": "日志",
-                "schedules": "计划任务"
+            "shortcuts": {
+                "switchView": "切换视图"
+            },
+            "logHeading": {
+                "title": "活动日志",
+                "subtitle": "平台记录的所有内容，最新的在前。"
             }
         },
         "feed": {
+            "title": "实时动态",
+            "subtitle": "实时显示您的代理正在做的一切。",
+            "refreshNote": "每 10 秒刷新一次",
+            "listLabel": "实时动态条目",
+            "loadOlder": "加载更早的条目",
+            "loadingOlder": "正在加载更早的活动…",
+            "loadOlderFailed": "无法加载更早的活动。",
+            "retryOlder": "重试",
+            "filters": {
+                "agentsLabel": "代理：",
+                "kindsLabel": "类型：",
+                "allAgents": "全部",
+                "moreAgents": "还有 +{count} 个",
+                "onlyFailed": "仅失败",
+                "failedInView": "已加载{count, plural, other { # 条失败记录}}",
+                "clearFilters": "清除筛选",
+                "agentLimit": "最多可同时关注 20 个代理。取消选择一个即可添加另一个。",
+                "agentsGroup": "按代理筛选",
+                "kindsGroup": "按类型筛选"
+            },
+            "agentPicker": {
+                "title": "关注代理",
+                "search": "搜索代理",
+                "selectedCount": "已选择 {selected} 个（最多 20 个）",
+                "clearAll": "清除全部选择",
+                "done": "完成",
+                "noMatches": "没有与搜索匹配的代理。",
+                "entryCount": "{count, plural, other {# 条}}"
+            },
+            "kinds": {
+                "work": "工作",
+                "decision": "决策",
+                "delivery": "交付",
+                "problem": "问题",
+                "system": "系统"
+            },
+            "actors": {
+                "you": "您",
+                "unknownAgent": "已删除的代理",
+                "external": "外部来源",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "还没有发生任何事",
+                "body": "当您的代理接手工作、完成运行、发布文档或需要您做出决定时，都会实时显示在这里。",
+                "createAgent": "创建代理",
+                "startMission": "开始一个使命"
+            },
+            "emptyFiltered": {
+                "title": "您选择的代理没有活动",
+                "titleGeneric": "没有符合这些筛选条件的内容",
+                "body": "最近 90 天内没有匹配的内容。新活动发生时仍会显示在这里。"
+            },
+            "error": {
+                "title": "无法加载动态",
+                "body": "没有丢失任何内容：每个条目仍在您的活动日志中。",
+                "retry": "重试",
+                "openActivityLog": "打开活动日志"
+            },
+            "end": {
+                "title": "最近 90 天的内容到此为止",
+                "pageCapTitle": "本次访问最早只能回溯到这里",
+                "body": "更早的记录在您的活动日志中。",
+                "openActivityLog": "打开活动日志"
+            },
+            "time": {
+                "justNow": "刚刚",
+                "minutesAgo": "{count} 分钟前",
+                "hoursAgo": "{count} 小时前",
+                "yesterdayAt": "昨天 {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> 已归档",
-                "agentDeleted": "<b>{actor}</b> 已删除",
-                "missionNothingToFile": "<b>{actor}</b> 今天在某个任务的 App Works 或 Repository Works 上没有发现可录入的新内容",
-                "taskBlockerAdded": "<b>{actor}</b> 为任务添加了阻塞",
-                "taskBlockerRemoved": "<b>{actor}</b> 移除了任务的阻塞",
-                "appSpecNewerAccepted": "<b>{actor}</b> 已按读取的内容接受{hasVersion, select, yes {版本 {version} 的 App spec 文件} other {较新的 App spec 文件}}{hasWork, select, yes {（“{work}”）} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> 开始了一次运行",
+                "agentRunCompleted": "<b>{actor}</b> 完成了一次运行",
+                "agentRunFailed": "<b>{actor}</b> 的一次运行失败",
+                "agentRunCancelled": "<b>{actor}</b> 的一次运行已被取消",
+                "agentRunTriggered": "<b>{actor}</b> 被要求立即运行",
+                "agentHeartbeatStarted": "<b>{actor}</b> 开始了一次心跳运行",
+                "agentHeartbeatCompleted": "<b>{actor}</b> 完成了一次心跳运行",
+                "agentHeartbeatFailed": "<b>{actor}</b> 的一次心跳运行失败",
+                "agentCreated": "<b>{actor}</b> 已被创建",
+                "agentArchived": "<b>{actor}</b> 已被归档",
+                "agentDeleted": "<b>{actor}</b> 已被删除",
+                "agentPaused": "<b>{actor}</b> 已被暂停",
+                "agentResumed": "<b>{actor}</b> 已被恢复",
+                "agentBudgetExceeded": "<b>{actor}</b> 已达到预算上限",
+                "agentFileEdited": "<b>{actor}</b> 编辑了{hasSubject, select, yes {代理文件“{subject}”} other {一个代理文件}}",
+                "agentFileEditRejected": "<b>{actor}</b> 无法保存{hasSubject, select, yes {代理文件“{subject}”} other {一个代理文件}}，因为它已在别处被更改",
+                "agentTaskAssigned": "<b>{actor}</b> 被分配了一项任务",
+                "missionCreated": "<b>{actor}</b> 创建了{hasSubject, select, yes {使命“{subject}”} other {一个使命}}",
+                "missionCompleted": "<b>{actor}</b> 完成了{hasSubject, select, yes {使命“{subject}”} other {一个使命}}",
+                "missionFailed": "<b>{actor}</b> 未能运行一个使命",
+                "missionPaused": "<b>{actor}</b> 暂停了{hasSubject, select, yes {使命“{subject}”} other {一个使命}}",
+                "missionResumed": "<b>{actor}</b> 恢复了{hasSubject, select, yes {使命“{subject}”} other {一个使命}}",
+                "missionTick": "<b>{actor}</b> 运行了一轮使命{hasCount, select, yes {，{count, plural, =0 {未创建想法} other {创建了 # 个想法}}} other {}}",
+                "missionTickCapped": "<b>{actor}</b> 因达到上限而暂缓了一轮使命",
+                "missionNothingToFile": "<b>{actor}</b> 今天在一个使命的 App Works 或 Repository Works 上没有发现可录入的新内容",
+                "taskCreated": "<b>{actor}</b> 创建了{hasSubject, select, yes {任务“{subject}”} other {一项任务}}",
+                "taskAssigned": "<b>{actor}</b> 分配了一项任务",
+                "taskBlockerAdded": "<b>{actor}</b> 为一项任务添加了阻塞",
+                "taskBlockerRemoved": "<b>{actor}</b> 移除了一项任务的阻塞",
+                "taskTransitioned": "<b>{actor}</b> 将一项任务移至{to, select, backlog {“待办”} todo {“待办”} in_progress {“进行中”} in_review {“审核中”} blocked {“受阻”} done {“完成”} cancelled {“已取消”} other {新状态}}",
+                "taskCommented": "<b>{actor}</b> 评论了一项任务",
+                "taskCompleted": "<b>{actor}</b> 完成了一项任务",
+                "taskMerged": "<b>{actor}</b> 为一项任务合并了{hasPrNumber, select, yes {拉取请求 #{prNumber}} other {一个拉取请求}}",
+                "taskMergeRefused": "<b>{actor}</b> 未获准合并{hasPrNumber, select, yes {拉取请求 #{prNumber}} other {一个拉取请求}}",
+                "taskRecurrenceFired": "<b>{actor}</b> 创建了重复任务的下一个实例",
+                "goalLoopStarted": "<b>{actor}</b> 开始为一个目标工作",
+                "goalLoopCompleted": "<b>{actor}</b> 达成了一个目标",
+                "goalIterationDispatched": "<b>{actor}</b> 开始了一个目标的{hasIteration, select, yes {第 {iteration} 次迭代} other {下一次迭代}}",
+                "goalLimitTripped": "<b>{actor}</b> 因达到上限而停止了一个目标",
+                "ideaGenerated": "<b>{actor}</b> {hasCount, select, yes {{count, plural, =0 {未生成任何想法} other {生成了 # 个想法}}} other {生成了新想法}}",
+                "ideaAccepted": "<b>{actor}</b> 接受了一个想法",
+                "ideaFailed": "<b>{actor}</b> 未能构建一个想法",
+                "skillInvoked": "<b>{actor}</b> 使用了{hasSubject, select, yes {技能“{subject}”} other {一项技能}}",
+                "skillInstalled": "<b>{actor}</b> 安装了一项技能",
+                "skillAttachedToAgent": "<b>{actor}</b> 为一个代理授予了一项技能",
+                "inboxItemCreated": "<b>{actor}</b> 需要您做出决定",
+                "inboxItemAnswered": "<b>{actor}</b> 答复了一项决策",
+                "kbDocumentCreated": "<b>{actor}</b> 向知识库添加了{hasSubject, select, yes {“{subject}”} other {一个文档}}",
+                "kbDocumentUpdated": "<b>{actor}</b> 更新了知识库中的{hasSubject, select, yes {“{subject}”} other {一个文档}}",
+                "kbReembedCompleted": "<b>{actor}</b> 刷新了知识库的搜索索引",
+                "gitPushed": "<b>{actor}</b> 推送到了{hasSubject, select, yes { {subject}} other {一个仓库}}",
+                "gitCommitted": "<b>{actor}</b> 提交到了{hasSubject, select, yes { {subject}} other {一个仓库}}",
+                "gitMerged": "<b>{actor}</b> 合并了{hasSubject, select, yes { {subject} } other {一个仓库}}中的一个拉取请求",
+                "externalEventIngested": "<b>{actor}</b> 发送了{hasSubject, select, yes {一个“{subject}”事件} other {一个事件}}",
+                "scheduleExecuted": "<b>{actor}</b> 运行了一次计划更新{hasWork, select, yes {（“{work}”）} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> {status, select, pending {已排队等待部署} in_progress {开始部署} failed {未能部署} cancelled {停止了部署} other {部署了}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
+                "generationCompleted": "<b>{actor}</b> {status, select, pending {已排队等待生成} in_progress {开始生成} failed {未能生成} cancelled {停止了生成} other {已完成生成}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
+                "memoryFolderSynced": "<b>{actor}</b> 同步了{hasSubject, select, yes { Memory 文件夹“{subject}”} other {一个 Memory 文件夹}}",
+                "appSpecNewerAccepted": "<b>{actor}</b> 按读取到的内容接受了{hasVersion, select, yes {版本 {version} 的应用规范文件} other {较新的应用规范文件}}{hasWork, select, yes {（“{work}”）} other {}}"
             }
         },
         "works": {
@@ -4030,27 +4478,28 @@
             "tabs": {
                 "profile": "个人资料",
                 "preferences": "偏好设置",
-                "organization": "Organization",
+                "organization": "组织",
                 "security": "安全",
                 "apiKeys": "API 密钥",
                 "data": "数据",
                 "githubApp": "GitHub App",
-                "workAgent": "Work Agent",
+                "workAgent": "Work 智能体",
                 "gitProviders": "Git 提供商",
                 "dangerZone": "危险区域",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits",
+                "billing": "账单",
+                "usageCredits": "用量与积分",
                 "fleet": "Fleet",
-                "jobRuntime": "Job Runtime",
-                "digest": "Digest",
-                "notifications": "Notifications",
+                "jobRuntime": "作业运行时",
+                "digest": "摘要",
+                "notifications": "通知",
                 "appLauncher": "应用启动器",
-                "channels": "Channels",
-                "emails": "Email Addresses",
+                "channels": "频道",
+                "emails": "电子邮件地址",
                 "webhooks": "Webhook",
-                "environments": "Environments",
-                "connections": "Connections",
-                "repositories": "Repositories",
+                "everGauzy": "Ever Gauzy",
+                "environments": "环境",
+                "connections": "连接",
+                "repositories": "仓库",
                 "agentPlugins": "代理插件",
                 "everPlatform": "Ever Platform"
             },
@@ -4111,96 +4560,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Work 智能体规划",
+                        "description": "根据概括性的构建请求，准备可供批准的 Work 计划。在连接执行器之前，正式执行将一直被阻止。"
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "护栏",
+                        "description": "设置今后正式执行在创建 Works、添加项目或花费预算之前必须遵守的硬性限制。"
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "将构建请求加入队列",
+                        "description": "给智能体一个概括性的指令。它会在您的护栏范围内创建可供批准的计划。"
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "当前运行",
+                        "description": "当前状态和最近的智能体活动。"
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "最近的构建请求",
+                        "description": "待处理、运行中和已完成的 Work 智能体指令。"
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "自动生成想法",
+                        "description": "平台在您的整个账户中提出新想法的频率，以及每个周期提出的数量。同时适用于独立想法和由您的使命衍生的想法。"
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "自动构建 Works",
+                        "description": "平台在不询问的情况下根据您的想法构建 Works 的积极程度。每日限流限制自动构建器在 24 小时内最多可创建的 Works 数量；使命上限限制每个使命一次可排队的未处理想法数量。"
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "自动重试策略",
+                        "description": "当想法构建因临时错误（网络抖动、速率限制、上游 5xx）失败时，平台会以指数退避方式自动重试，直至达到上限。永久性失败（输入无效、未知错误）不会重试。"
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "账户级预算",
+                        "description": "可选的上限，限制您账户中所有 Work、想法和使命在每个自然月内的总支出。启用后一旦达到上限，平台会暂停想法生成和自动构建，直到下一个周期（如允许超额，则继续超额使用）。"
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "启用 Work 智能体",
+                    "autoApproveLowImpact": "自动批准低影响的更改",
+                    "dailySuggestions": "每日建议",
+                    "dryRunByDefault": "默认试运行",
+                    "maxWorksPerRun": "每次运行最多 Works 数",
+                    "maxItemsPerWork": "每个 Work 最多项目数",
+                    "maxBudgetPerRun": "每次运行最高预算",
+                    "approvalThreshold": "批准阈值",
+                    "confirmBeforeCreate": "创建 Works 前确认",
+                    "confirmBeforeDelete": "删除项目前确认",
+                    "dryRunThisGoal": "试运行此构建请求",
+                    "autoGenerateCadenceMinutes": "每 N 分钟运行一次",
+                    "autoGenerateBatchSize": "每个周期的想法数",
+                    "autoBuildThrottlePerDay": "每日自动构建上限",
+                    "missionDefaultOutstandingCap": "每个使命的默认未处理想法上限（-1 = 不限）",
+                    "maxAutoRetries": "最大重试次数（0–5）",
+                    "backoffSeconds": "初始退避时间（秒，10–3600）",
+                    "exponentialBackoffFactor": "退避系数（1.0–4.0）",
+                    "accountWideCapEnabled": "设置每月上限",
+                    "accountWideMonthlyCap": "每月支出上限（USD）",
+                    "accountWideAllowOverage": "允许超出上限（会发出警告）"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "保存设置",
+                    "saveSection": "保存",
+                    "useDefault": "使用默认",
+                    "queueGoal": "将构建请求加入队列",
+                    "preparePlan": "准备计划",
+                    "stop": "停止"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "创建一个收录医疗健康领域前 50 家 AI 初创公司的 Work"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "项目"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "试运行",
+                    "liveRun": "正式运行"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "没有正在进行的 Work 智能体运行。",
+                    "noGoals": "还没有 Work 智能体构建请求。",
+                    "waitingForUpdate": "正在等待第一次运行更新。"
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Work 智能体设置已保存",
+                    "settingsError": "保存设置失败",
+                    "goalQueued": "Work 智能体计划已准备好",
+                    "goalError": "将构建请求加入队列失败",
+                    "goalCanceled": "Work 智能体构建请求已取消",
+                    "cancelError": "取消构建请求失败"
                 }
             },
             "data": {
@@ -4329,9 +4778,9 @@
                 "title": "个人资料设置",
                 "subtitle": "更新您的个人资料信息和头像",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "预算提醒邮件",
                     "description": "当某个作品的月度支出超过 75%、90%、100% 或进入超额时接收电子邮件。无论此设置如何，应用内通知始终会发送。",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "通过邮件接收预算提醒"
                 },
                 "fields": {
                     "name": "名称",
@@ -4364,6 +4813,15 @@
                     "description": "覆盖 git 提交中使用的名称和电子邮件。留空以使用您的帐户名称 ({defaultName}) 和电子邮件 ({defaultEmail})。",
                     "nameLabel": "提交者名称",
                     "emailLabel": "提交者电子邮件"
+                },
+                "timeZone": {
+                    "title": "时区",
+                    "description": "显示时间所用的时区，适用于仪表板、运行记录，以及解读免打扰时段所用的时间。请选择您的本地时间，或选择始终不变的 UTC。",
+                    "local": "我的本地时间",
+                    "utc": "UTC",
+                    "current": "时间以 {zone} 显示。",
+                    "unset": "尚未选择时区，时间以 UTC 显示。",
+                    "saveFailed": "无法保存您的时区。"
                 }
             },
             "security": {
@@ -4578,6 +5036,43 @@
                         "revokeError": "撤销集成密钥失败",
                         "copyError": "复制到剪贴板失败"
                     }
+                }
+            },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "将此工作区连接到 Ever Gauzy，让任务、团队、目标等内容双向保持同步。",
+                "howTitle": "连接方法",
+                "steps": {
+                    "one": "使用 Ever Gauzy 预设创建一个集成密钥，并将其绑定到要同步的组织。",
+                    "two": "复制密钥。密钥以 ew_int_ 开头，只显示一次。",
+                    "three": "在 Ever Gauzy 中打开 Integrations → Ever Works → Connect，粘贴密钥以及此 API URL。"
+                },
+                "apiUrlLabel": "Ever Works API 地址",
+                "apiUrlMissing": "此安装未公开。请让其运维人员将 NEXT_PUBLIC_API_URL 设置为 API 的公开地址。",
+                "createKey": "创建 Ever Gauzy 密钥",
+                "keysTitle": "有效的 Ever Gauzy 密钥",
+                "noKeys": "还没有 Ever Gauzy 密钥。Ever Gauzy 尚未连接。",
+                "manageKeys": "管理密钥",
+                "revoke": "撤销",
+                "revokeHint": "撤销密钥会立即断开与 Ever Gauzy 的连接。",
+                "lastUsed": "最后使用于 {date}",
+                "neverUsed": "从未使用",
+                "revokeSuccess": "Ever Gauzy 密钥已撤销",
+                "revokeError": "撤销密钥失败",
+                "revokeHintWithWebhooks": "撤销密钥会立即断开与 Ever Gauzy 的连接，并停用它拥有的 {count, plural, other {# 个 Webhook 订阅}}。",
+                "revokeSuccessWithWebhooks": "Ever Gauzy 密钥已撤销；它拥有的 {count, plural, other {# 个 Webhook 订阅}}已停用",
+                "webhooksTitle": "{count, plural, other {# 个 Webhook 订阅}}",
+                "manageWebhooks": "管理 Webhook",
+                "noWebhooks": "还没有 Webhook 订阅。连接后，Ever Gauzy 会自行创建。",
+                "webhooksUnavailable": "无法加载 Webhook 订阅。",
+                "webhookEvents": "{count, plural, other {# 个事件筛选器}}",
+                "webhookLastDelivery": "上次投递：{date}",
+                "webhookNoDelivery": "尚未投递",
+                "webhookStatus": {
+                    "active": "已启用",
+                    "paused": "已暂停",
+                    "failed": "投递失败",
+                    "disabled": "已禁用"
                 }
             },
             "billing": {
@@ -4796,47 +5291,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "用量与积分",
+                "subtitle": "查看您的积分和支出的去向：按天、模型、代理和 Work 细分。",
+                "loadError": "部分用量数据无法加载。请刷新页面重试。",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "积分余额",
+                    "consumed": "已用积分",
+                    "added": "已添加积分",
+                    "spend": "当月支出",
+                    "tasksCompleted": "已完成任务",
+                    "worksActive": "活跃 Work",
+                    "agentRuns": "代理运行次数",
+                    "periodNote": "显示时段：{period}",
+                    "expired": "已过期积分",
+                    "pricingNote": "{perDollar} 积分 = $1 的平台计费用量。",
+                    "pricingNoteWithMargin": "{perDollar} 积分 = $1 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "每日用量",
+                    "byModel": "按模型统计的用量",
+                    "byAgent": "按代理统计的用量",
+                    "byWork": "按 Work 统计的用量",
+                    "range7d": "7 天",
+                    "range30d": "30 天",
+                    "empty": "此时段内没有用量。",
+                    "loading": "加载中…",
+                    "error": "加载图表数据失败。",
+                    "unattributed": "未归属"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "报告时段",
+                    "monthLabel": "日历月",
+                    "monthPlaceholder": "选择月份"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "导出 CSV",
+                    "csvHint": "将 {period} 内的所有用量事件下载为 CSV 文件"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "用量视图",
+                    "overview": "概览",
+                    "costs": "费用"
                 }
             },
             "fleet": {
@@ -5196,352 +5691,377 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "作业运行时",
+                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；BYO 模式保留同一提供商并使用租户凭据；覆盖模式同时切换提供商和凭据。",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "继承（平台默认）",
+                    "byo": "使用您自己的凭据",
+                    "override": "覆盖提供商和凭据"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "当前模式",
+                    "provider": "当前提供商",
+                    "providerNone": "平台默认",
+                    "credentialVersion": "凭据版本",
+                    "credentialsRef": "凭据指针",
+                    "noCredentials": "无",
+                    "noOverlay": "无覆盖层记录",
+                    "updatedAt": "最后更新",
+                    "enabled": "已启用",
+                    "yes": "是",
+                    "no": "否"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "提供商",
+                    "providerHelper": "选择为此租户调度后台作业所用的工作进程运行时。",
+                    "modeLabel": "模式",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "使用平台默认凭据。调度器会将此租户解析到与其他所有租户相同的运行时。",
+                        "byo": "保留与平台默认相同的提供商，但使用您自己的凭据。",
+                        "override": "切换到其他提供商，并提供您自己的凭据。"
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "启用",
+                    "enabledHelper": "软禁用，不会删除凭据指针。关闭时，调度器会将此租户视为继承模式，以便运维人员快速回退。"
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "凭据",
+                    "subtitle": "提供一个指向加密密钥存储的不透明指针。明文凭据绝不会经由此界面往返传输。粘贴 JSON 数据以记录已配置的内容；调度器解析的是密钥指针。",
+                    "secretRefLabel": "密钥指针",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "凭据 JSON（仅供参考）",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。"
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "使用平台共享的 Trigger.dev 项目。无需租户凭据，作业通过运维人员默认的项目调度。",
+                        "byo": "使用您自己的 Trigger.dev 账户和项目。请从 Trigger.dev 仪表板粘贴 PAT、项目密钥和项目引用。",
+                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。凭据结构与 BYO 相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "个人访问令牌（PAT）",
+                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。BYO / 覆盖模式下必填；继承模式下不使用。",
+                        "secretKeyLabel": "项目密钥",
+                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。BYO / 覆盖模式下必填。",
+                        "projectRefLabel": "项目引用",
+                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
+                        "apiUrlLabel": "API URL（仅限自托管）",
+                        "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "保存",
+                    "rotate": "轮换凭据",
+                    "forceInvalidate": "强制失效",
+                    "revert": "恢复为继承"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "强制凭据失效",
+                    "description": "提升凭据版本并写入一条审计记录。每分钟最多执行一次。进行中的运行会保留已获取的版本并平稳收尾；新入队的作业将使用提升后的版本。",
+                    "cancel": "取消",
+                    "confirm": "强制失效"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "恢复为继承",
+                    "description": "清除凭据指针，提升凭据版本，并让后续作业通过平台默认设置运行。此操作是幂等的：已处于继承模式的租户不会改变。",
+                    "cancel": "取消",
+                    "confirm": "恢复为继承"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "作业运行时配置已保存",
+                    "saveError": "无法保存作业运行时配置",
+                    "rotateSuccess": "凭据已轮换（当前为 v{version}）",
+                    "rotateError": "无法轮换凭据",
+                    "invalidateSuccess": "凭据已失效（当前为 v{version}）",
+                    "invalidateError": "无法强制凭据失效",
+                    "revertSuccess": "已恢复为继承",
+                    "revertError": "无法恢复为继承",
+                    "invalidJson": "凭据 JSON 不是有效的 JSON",
+                    "secretRefRequired": "模式不是继承时，必须填写密钥指针",
+                    "requiredFieldsMissing": "必填的凭据字段为空：{fields}",
+                    "providerNoLongerAllowed": "运维人员已不再启用提供商 {provider}。保存前，请恢复为继承或选择允许的提供商。",
+                    "noProvidersAvailable": "运维人员尚未为租户覆盖层启用任何作业运行时提供商。请切换到继承模式或联系运维人员。"
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "摘要",
+                "subtitle": "按您选择的频率定期发送的活动简报：代理运行、任务变动、拉取请求、已连接来源的事件以及目标进展。个人摘要和组织摘要是相互独立的设置，开启其中一个不会改变另一个。",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "个人",
+                    "organization": "组织"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "每日",
+                    "weekly": "每周"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "范围",
+                    "scopeHelper": "个人仅涵盖您自己的活动。组织涵盖整个组织中发生的一切。两者可以同时开启。",
+                    "orgContext": "正在编辑 {name} 的摘要。",
+                    "enabledLabel": "向我发送个人摘要",
+                    "enabledHelper": "通过应用内通知以及您已连接的所有通知频道发送。没有动态的时段会直接跳过，不会发送空的简报。",
+                    "orgEnabledLabel": "发送组织摘要",
+                    "orgEnabledHelper": "一份涵盖整个组织的共享简报，发送给组织所有者。成员仍会照常收到各自的个人摘要。",
+                    "cadenceLabel": "频率",
+                    "cadenceHelper": "每日涵盖过去 24 小时；每周涵盖过去 7 天。",
+                    "narrativeLabel": "包含 AI 总结",
+                    "narrativeHelper": "在统计数字之上添加一段简短的文字总结。统计数字始终精确计算；如果没有可用的 AI 提供商，将跳过总结，并在摘要中注明。",
+                    "lastRunAt": "上次发送于 {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "保存",
+                    "saving": "保存中..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "摘要设置已保存",
+                    "saveError": "保存摘要设置失败",
+                    "noOrg": "此会话没有活跃的组织，因此没有可配置的组织摘要。请先创建或切换到一个组织。",
+                    "noAiProvider": "未配置 AI 提供商，因此摘要将不含文字总结。所有统计数字仍会照常计算并发送。"
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "环境",
+                "subtitle": "可分配给代理的具名、可复用运行时环境，包含软件包和网络设置。",
+                "empty": "还没有环境。创建一个环境，定义代理运行时使用的软件包和网络。",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "新建环境",
+                    "editTitle": "编辑环境"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "名称",
+                    "networking": "网络",
+                    "status": "状态",
+                    "updated": "更新时间"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "草稿",
+                    "published": "已发布"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "不受限制",
+                    "limited": "受限（{count} 个主机）"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "不受限制：运行时可以访问任何主机",
+                    "limited": "受限：只能访问下方允许的主机"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "名称",
+                    "description": "描述",
+                    "availableInAllProjects": "在所有项目中可用",
+                    "availableInAllProjectsHelper": "在所有为代理分配环境的地方提供此环境。",
+                    "pipPackages": "Python 软件包（pip）",
+                    "pipPackagesHelper": "每行一个 pip 需求说明符，例如 pandas>=2.0,<3.0（说明符本身可能包含逗号）。",
+                    "npmPackages": "Node 软件包（npm）",
+                    "npmPackagesHelper": "每行一个 npm 软件包说明，例如 @scope/pkg@^1.2.0。",
+                    "networking": "网络",
+                    "allowedHosts": "允许的主机",
+                    "allowedHostsHelper": "每行一个主机（或用逗号分隔）。开头可以使用一个 *. 通配符，例如 *.example.com。",
+                    "allowPackageManagers": "允许包管理器",
+                    "allowPackageManagersHelper": "即使网络受限，也保持包管理器仓库可访问。"
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "新建环境",
+                    "edit": "编辑",
+                    "delete": "删除",
+                    "save": "保存草稿",
+                    "publish": "发布",
+                    "savePublish": "保存并发布",
+                    "cancel": "取消"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "请先为环境命名。",
+                    "saveSuccess": "环境已保存",
+                    "publishSuccess": "环境已发布",
+                    "deleteSuccess": "环境已删除",
+                    "error": "出现问题，请重试。"
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "删除环境",
+                    "description": "要删除 \"{name}\" 吗？必须先取消所有代理对它的分配：只要仍有代理在使用它，就无法删除。",
+                    "cancel": "取消",
+                    "confirm": "删除"
                 }
             },
             "connections": {
-                "title": "Connections",
-                "subtitle": "External MCP servers your agents can use as tools. Auth header values are encrypted and never shown again.",
-                "addConnection": "Add Connection",
-                "empty": "No connections yet. Add an MCP server URL to give your agents external tools.",
-                "authHeaders": "Auth headers",
-                "lastConnected": "Connected {date}",
-                "test": "Test",
-                "testOk": "OK — {count} tools ({tools})",
-                "testFailed": "Connection test failed.",
-                "delete": "Delete",
+                "title": "连接",
+                "subtitle": "代理可以作为工具使用的外部 MCP 服务器。认证标头的值会被加密，且不会再次显示。",
+                "addConnection": "添加连接",
+                "empty": "还没有连接。添加 MCP 服务器 URL，即可为代理提供外部工具。",
+                "authHeaders": "认证标头",
+                "lastConnected": "已于 {date} 连接",
+                "test": "测试",
+                "testOk": "OK：{count} 个工具（{tools}）",
+                "testFailed": "连接测试失败。",
+                "delete": "删除",
                 "form": {
-                    "name": "Name",
-                    "nameHelp": "Lowercase letters, digits, hyphens. Becomes the mcp__<name>__<tool> prefix.",
-                    "transport": "Transport",
+                    "provider": "连接类型",
+                    "accessToken": "访问令牌",
+                    "customServer": "自定义 MCP 服务器",
+                    "ever-pinler": "Ever Pinler",
+                    "external-seo": "External SEO Research",
+                    "providerHelp": "为您的 Work 启用对应的插件，然后输入服务器的 MCP 端点和 Bearer 凭据。",
+                    "name": "名称",
+                    "nameHelp": "仅限小写字母、数字和连字符。将作为 mcp__'<'name>__'<'tool> 前缀。",
+                    "transport": "传输方式",
                     "streamableHttp": "Streamable HTTP",
-                    "sse": "SSE (legacy)",
-                    "url": "Server URL",
-                    "headerName": "Auth header name",
-                    "headerValue": "Auth header value",
-                    "headerValueHelp": "Stored encrypted. Never shown again.",
-                    "cancel": "Cancel",
-                    "save": "Save"
+                    "sse": "SSE（旧版）",
+                    "url": "服务器 URL",
+                    "headerName": "认证标头名称",
+                    "headerValue": "认证标头值",
+                    "headerValueHelp": "加密存储，不会再次显示。",
+                    "cancel": "取消",
+                    "save": "保存",
+                    "urlHelp": "请使用 https:// 地址，以便加密认证标头。凭据引用仅适用于 https://。"
+                },
+                "banner": {
+                    "needsAttention": "{count, plural, other {# 个连接需要处理。}}",
+                    "insecureTransport": "{count, plural, other {# 个连接以未加密方式发送凭据。}}"
+                },
+                "health": {
+                    "unknown": "尚未检查",
+                    "healthy": "正常",
+                    "degraded": "有问题",
+                    "expired": "已过期",
+                    "unreachable": "无法访问",
+                    "credentialMissingHint": "此连接引用了一个不可用的凭据。请使该凭据可用或替换认证标头，然后重新测试。",
+                    "insecureTransportHint": "请将服务器 URL 改为 https:// 以加密这些凭据。",
+                    "credentialRejectedHint": "服务器拒绝了此凭据。请替换认证标头，然后重新测试。",
+                    "insecureTransport": "未加密",
+                    "insecureTransportWarning": "凭据通过 http:// 以未加密方式发送。",
+                    "httpsRequiredHint": "这些凭据只会发送到 https:// 地址（凭据引用始终如此；如果您的组织要求 https，则所有凭据均如此）。请将服务器 URL 改为 https://。"
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "仓库",
+                "subtitle": "一个全局仓库注册表，可向您的代理授予其中仓库的访问权限，独立于 Works。",
+                "addRepo": "添加仓库",
+                "editRepo": "编辑 {name}",
+                "emptyTitle": "暂无仓库",
+                "emptyDescription": "手动添加仓库，或从 GitHub App 安装中导入仓库，即可将其关联到您的代理。",
                 "columns": {
-                    "name": "Name",
+                    "name": "名称",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "凭据",
+                    "source": "来源",
+                    "updated": "更新时间"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "手动",
                     "work": "Work",
                     "github-app": "GitHub App"
                 },
                 "credential": {
-                    "inherit": "Inherited",
+                    "inherit": "继承",
                     "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "secret-ref": "密钥引用"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "常规",
+                    "environment": "环境"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "仓库 URL",
+                    "name": "名称",
+                    "mountPath": "挂载路径",
+                    "mountPathHint": "挂载于 /workspace/{path}",
+                    "defaultBranch": "默认分支",
+                    "credentialKey": "凭据键",
+                    "credentialInstallation": "选择安装",
+                    "description": "描述",
+                    "availableInAllProjects": "在所有项目中可用",
+                    "availableInAllProjectsHint": "无需单独关联，即可在所有地方提供此仓库。"
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "保存",
+                "cancel": "取消",
+                "edit": "编辑",
+                "delete": "删除",
+                "created": "仓库已添加",
+                "updated": "仓库已更新",
+                "deleted": "仓库已删除",
+                "saveError": "保存仓库失败",
+                "deleteError": "删除仓库失败",
+                "importTitle": "从 GitHub App 导入",
+                "importSubtitle": "通过您的 GitHub App 安装可用的仓库，只需点击一下即可导入。",
+                "import": "导入",
+                "imported": "仓库已导入",
+                "importError": "导入仓库失败",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "已存储 {count} 个 env 文件。内容在显示之前处于隐藏状态。",
+                    "reveal": "显示",
+                    "revealError": "加载 env 文件失败",
+                    "add": "添加 .env 文件",
+                    "remove": "移除文件",
+                    "saveAll": "全部保存",
+                    "saved": "env 文件已保存",
+                    "saveError": "保存 env 文件失败",
+                    "savedWithRepo": "env 文件会与仓库一起保存。"
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "仓库",
+                    "subtitle": "授予此代理访问您注册表中仓库的权限。",
+                    "fleetHint": "已关联的仓库会在 Fleet 运行时挂载到任务仓库旁边，发生更改时会各自生成拉取请求。",
+                    "empty": "您的注册表中还没有仓库。",
+                    "manageLink": "管理仓库",
+                    "toggleError": "更新仓库关联失败"
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "费用",
+                "subtitle": "所选时段内的 AI 总支出及其去向：按天、代理、模型和运行细分。",
+                "loadError": "部分费用数据无法加载。请刷新页面重试。",
+                "loading": "加载中…",
+                "empty": "此时段内没有支出。",
+                "cacheHitNote": "未显示缓存命中率：计量流程尚未记录缓存读取 token。",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "报告时段",
+                    "days": "{days} 天"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "总支出",
+                    "runs": "代理运行次数",
+                    "avgPerRun": "每次运行平均费用"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "每日支出（按代理）",
+                    "byAgent": "按代理",
+                    "byModel": "按模型",
+                    "topRuns": "费用最高的运行"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "其他代理",
+                    "unattributed": "未归属",
+                    "unknownAgent": "已删除的代理",
+                    "noModel": "无模型"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "代理",
+                    "colCost": "费用",
+                    "colRuns": "运行次数",
+                    "colAvg": "平均 / 次"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "费用",
+                    "colAgent": "代理",
+                    "colTask": "任务",
+                    "colModel": "模型",
+                    "colStarted": "开始时间",
+                    "colStatus": "状态",
+                    "noTask": "{trigger} 运行",
+                    "runHint": "运行 {runId}",
+                    "openReceipt": "打开此次运行的明细",
+                    "empty": "此时段内没有已结算费用的运行。",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "排队中",
+                        "running": "运行中",
+                        "completed": "已完成",
+                        "failed": "失败",
+                        "cancelled": "已取消"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} 单位",
+                    "total": "此时段内所有模型合计 {total}"
                 }
             },
             "agentPlugins": {
@@ -5995,6 +6515,81 @@
                     "linked": "组织已关联。",
                     "whatIsSent": "关联时会发送：代码、此帐户的 ID 以及组织的简称（slug）。不会发送任何其他名称、电子邮件地址或内容。"
                 }
+            },
+            "webhooksPage": {
+                "title": "Webhook",
+                "intro": "已签名的 HTTPS 回调。领域事件 Webhook（v2）携带事件信封，并使用 X-Ever-Works-Signature 标头（t=…,v1=…）签名。",
+                "newWebhook": "新建 Webhook",
+                "secretTitle": "签名密钥：仅显示一次",
+                "secretHint": "请立即保存，之后将无法再次读取。如需新密钥，请轮换。",
+                "copy": "复制",
+                "done": "完成",
+                "loadFailed": "无法加载您的 Webhook。请刷新页面后重试。",
+                "empty": "暂无 Webhook。",
+                "colEndpoint": "端点",
+                "colEvents": "事件",
+                "colStatus": "状态",
+                "colActions": "操作",
+                "legacyEvents": "Work 与部署（v1）",
+                "failedInARow": "连续失败 {count} 次",
+                "lastDelivery": "上次投递：{when}",
+                "neverDelivered": "从未投递",
+                "status": {
+                    "active": "已启用",
+                    "paused": "已暂停",
+                    "failed": "失败",
+                    "disabled": "已禁用"
+                },
+                "pause": "暂停",
+                "resume": "恢复",
+                "test": "测试",
+                "rotate": "轮换密钥",
+                "deliveries": "投递记录",
+                "hideDeliveries": "隐藏投递记录",
+                "delete": "删除",
+                "resumed": "已恢复",
+                "pausedNotice": "已暂停",
+                "updateFailed": "更新失败",
+                "testDelivered": "已投递：{outcome}",
+                "testFailedOutcome": "失败：{outcome}",
+                "httpStatus": "(HTTP {status})",
+                "testFailed": "测试失败",
+                "rotatedV2": "密钥已轮换；在轮换宽限期内，旧密钥仍会继续签名",
+                "rotated": "密钥已轮换",
+                "rotateFailed": "轮换失败",
+                "deleteFailed": "删除失败",
+                "deliveriesLoadFailed": "无法加载投递记录",
+                "loading": "加载中…",
+                "noDeliveries": "暂无投递记录。",
+                "dEvent": "事件",
+                "dStatus": "状态",
+                "dAttempts": "尝试次数",
+                "dResponse": "响应",
+                "dCreated": "创建时间",
+                "redeliver": "重新投递",
+                "redelivering": "正在发送…",
+                "resent": "已重新发送",
+                "redeliverFailed": "重新投递失败：{error}",
+                "dialogTitle": "新建 Webhook",
+                "endpointUrl": "端点 URL",
+                "description": "描述",
+                "organizations": "组织",
+                "noOrganizations": "您还没有任何组织。",
+                "events": "事件",
+                "runtimeHint": "（PR / CI / 运行状态，消息较多）",
+                "skipOrigins": "跳过来自这些来源的事件（用逗号分隔，可选）",
+                "errUrl": "请输入您端点的 https:// URL。",
+                "errOrg": "请至少选择一个组织。",
+                "errEvents": "请至少选择一个事件组。",
+                "createFailed": "无法创建 Webhook",
+                "creating": "正在创建…",
+                "create": "创建",
+                "cancel": "取消",
+                "confirmRotate": "要轮换 {url} 的签名密钥吗？",
+                "confirmRotateV1": "这是 v1 订阅：旧密钥会立即失效，请马上更新接收端。",
+                "confirmDelete": "要删除发送到 {url} 的 Webhook 吗？此操作无法撤销。",
+                "confirmIntegrationOwned": "此订阅由某个集成（例如 Ever Gauzy）创建：该集成将不再收到这些事件。",
+                "secretFor": "用于 {url}"
             },
             "preferences": {
                 "themeTitle": "主题",
@@ -6861,7 +7456,7 @@
                 "editDisplay": "编辑显示",
                 "editDisplayDescription": "切换精选状态并设置显示顺序。",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "编辑此项目的长篇 Markdown 正文。内容会写入数据仓库中的 '<slug>'.md。",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",
@@ -11229,11 +11824,11 @@
                 "accountSettings": "帐户设置",
                 "preferences": "偏好设置",
                 "helpDocs": "帮助与文档",
-                "docsSite": "文档网站",
                 "support": "支持",
                 "keyboardShortcuts": "键盘快捷键",
                 "billing": "账单",
                 "usageCredits": "用量与积分",
+                "docsSite": "文档网站",
                 "about": "关于 Ever Works"
             },
             "signOut": "退出登录",
@@ -12138,6 +12733,20 @@
                 "nodeSchedule": "计算机",
                 "appUpstreamSync": "上游同步"
             },
+            "cadence": {
+                "manual": "手动",
+                "onEvent": "事件触发时",
+                "minutes": "{count, plural, =1 {每分钟} other {每 # 分钟}}",
+                "hours": "{count, plural, =1 {每小时} other {每 # 小时}}",
+                "days": "{count, plural, =1 {每天} other {每 # 天}}",
+                "weeks": "{count, plural, =1 {每周} other {每 # 周}}",
+                "months": "{count, plural, =1 {每月} other {每 # 个月}}",
+                "weekdays": "周一至周五",
+                "weekday": "{day, select, sun {每周日} mon {每周一} tue {每周二} wed {每周三} thu {每周四} fri {每周五} other {每周六}}",
+                "weeksOn": "{weeks}（{days}）",
+                "monthDay": "每月 {day} 日",
+                "whenAt": "{when} {time}"
+            },
             "statuses": {
                 "active": "活跃",
                 "paused": "暂停",
@@ -12342,155 +12951,155 @@
             "confirmDelete": "删除此触发器？它的 Webhook URL 会立即失效，且此操作无法撤销。"
         },
         "taskTriggers": {
-            "title": "Task Triggers",
-            "subtitle": "Rules that fire on webhooks or platform events and create Tasks.",
-            "lead": "Triggers create Tasks automatically when a signed webhook arrives or an ingested platform event matches.",
-            "new": "New Trigger",
-            "empty": "No triggers yet. Create one to spawn Tasks from webhooks or platform events.",
-            "neverFired": "Never",
-            "confirmDelete": "Delete this trigger? Its webhook URL stops working immediately and this can't be undone.",
-            "createTitle": "New Trigger",
-            "createDescription": "Choose what fires the trigger and what Task it creates.",
-            "editTitle": "Edit Trigger",
-            "editDescription": "Update the trigger's rule and the Task it creates.",
+            "title": "任务触发器",
+            "subtitle": "由 Webhook 或平台事件触发并创建任务的规则。",
+            "lead": "当收到已签名的 Webhook，或接收到的平台事件符合条件时，触发器会自动创建任务。",
+            "new": "新建触发器",
+            "empty": "暂无触发器。创建一个即可通过 Webhook 或平台事件生成任务。",
+            "neverFired": "从未",
+            "confirmDelete": "删除此触发器？它的 Webhook URL 会立即失效，且此操作无法撤销。",
+            "createTitle": "新建触发器",
+            "createDescription": "选择触发器的触发条件以及它要创建的任务。",
+            "editTitle": "编辑触发器",
+            "editDescription": "更新触发器的规则及其创建的任务。",
             "tabs": {
-                "tasks": "Tasks",
-                "triggers": "Triggers"
+                "tasks": "任务",
+                "triggers": "触发器"
             },
             "columns": {
-                "name": "Name",
-                "mode": "Mode",
-                "target": "Target",
-                "status": "Enabled",
-                "lastFired": "Last Fired",
-                "fires": "Fires"
+                "name": "名称",
+                "mode": "模式",
+                "target": "目标",
+                "status": "已启用",
+                "lastFired": "最近触发",
+                "fires": "触发次数"
             },
             "mode": {
-                "template": "Template",
-                "task": "Task"
+                "template": "模板",
+                "task": "任务"
             },
             "target": {
-                "default": "Default task title"
+                "default": "默认任务标题"
             },
             "source": {
-                "webhook": "Webhook (signed URL)",
-                "event": "Platform event"
+                "webhook": "Webhook（已签名的 URL）",
+                "event": "平台事件"
             },
             "form": {
-                "name": "Name",
-                "namePlaceholder": "Deploy notifications",
-                "description": "Description",
-                "descriptionPlaceholder": "What fires this trigger?",
-                "source": "Source",
-                "sourceImmutable": "The source can't be changed after creation.",
-                "webhookHint": "You'll get a signed webhook URL and secret after creating.",
-                "matcherTitle": "Event matcher (at least one field)",
-                "matcherSourcePlaceholder": "Source, e.g. slack-connector or github*",
-                "matcherKindPlaceholder": "Kind, e.g. github.push or github.*",
-                "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
-                "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
-                "taskTitle": "Task title template",
-                "taskTitlePlaceholder": "Trigger: {name}",
-                "templateHint": "Placeholders: {{trigger.name}}, {{event.kind}}, {{event.title}}, {{event.payload.<key>}} …",
-                "taskDescription": "Task description template",
-                "taskDescriptionPlaceholder": "Optional. Same placeholders as the title; empty keeps the payload dump.",
-                "templateSlug": "Task template slug",
-                "templateSlugPlaceholder": "e.g. bug-triage (optional)",
-                "templateSlugHint": "Links a task template by slug once templates are available; resolved when the trigger fires.",
-                "agent": "Assign agent",
-                "agentNone": "No agent",
-                "agentUnknown": "This agent is not in your current list — it may have been removed.",
-                "enabled": "Enabled",
-                "enabledHint": "Disabled triggers ignore events and reject webhook calls.",
-                "mode": "Mode",
-                "modeImmutable": "The mode can't be changed after creation.",
-                "agentPrompt": "Agent instructions",
-                "agentPromptPlaceholder": "What should the agent do with each delivery?",
-                "agentPromptHint": "Instructions for the agent. The webhook body is appended in <webhook_body> tags.",
-                "variables": "Expected variables",
-                "variablesPlaceholder": "repo*\nbranch | Branch name",
-                "variablesHint": "One per line: key, or key* when required. A delivery missing a required key is refused. Add a label after |.",
-                "variablesInvalidKey": "A key may use only letters, digits, _ and - (up to 64 characters, no dots or spaces). Fix: {keys}",
-                "variablesDuplicateKey": "Each key may appear only once. Remove the repeated: {keys}",
-                "variablesLabelTooLong": "A label can be at most {max} characters. Shorten the label of: {keys}",
-                "variablesTooMany": "A trigger can declare at most {max} variables.",
-                "autoStart": "First task",
-                "replayWindow": "Replay window (seconds)",
-                "replayWindowHint": "Repeat deliveries inside this window are ignored.",
-                "replayWindowInvalid": "Enter a whole number of seconds from {min} to {max}.",
-                "showOnBoard": "Show on task board",
-                "showOnBoardHint": "The first task of each fire appears on the Kanban board."
+                "name": "名称",
+                "namePlaceholder": "部署通知",
+                "description": "描述",
+                "descriptionPlaceholder": "什么会触发它？",
+                "source": "来源",
+                "sourceImmutable": "来源在创建后无法更改。",
+                "webhookHint": "创建后，您将获得一个已签名的 Webhook URL 和密钥。",
+                "matcherTitle": "事件匹配条件（至少填写一项）",
+                "matcherSourcePlaceholder": "来源，例如 slack-connector 或 github*",
+                "matcherKindPlaceholder": "类型，例如 github.push 或 github.*",
+                "matcherWorkIdPlaceholder": "Work ID（可选，精确匹配）",
+                "matcherHint": "“来源”和“类型”允许在末尾使用 * 通配符；所有已填写的字段都必须匹配。",
+                "taskTitle": "任务标题模板",
+                "taskTitlePlaceholder": "触发器：'{name}'",
+                "templateHint": "占位符：'{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
+                "taskDescription": "任务描述模板",
+                "taskDescriptionPlaceholder": "可选。可使用与标题相同的占位符；留空则保留完整的载荷内容。",
+                "templateSlug": "任务模板标识符",
+                "templateSlugPlaceholder": "例如 bug-triage（可选）",
+                "templateSlugHint": "模板功能可用后，会按标识符关联任务模板；在触发器触发时解析。",
+                "agent": "分配代理",
+                "agentNone": "无代理",
+                "agentUnknown": "此代理不在您当前的列表中，可能已被移除。",
+                "enabled": "已启用",
+                "enabledHint": "已禁用的触发器会忽略事件并拒绝 Webhook 调用。",
+                "mode": "模式",
+                "modeImmutable": "模式在创建后无法更改。",
+                "agentPrompt": "代理指令",
+                "agentPromptPlaceholder": "代理应如何处理每次投递？",
+                "agentPromptHint": "给代理的指令。Webhook 正文会放在 '<webhook_body>' 标签中附加到末尾。",
+                "variables": "预期变量",
+                "variablesPlaceholder": "repo*\nbranch | 分支名称",
+                "variablesHint": "每行一个键；必填的键在末尾加 *。缺少必填键的投递会被拒绝。在 | 后面添加标签。",
+                "variablesInvalidKey": "键只能包含字母、数字、_ 和 -（最多 64 个字符，不能有点号或空格）。请修正：{keys}",
+                "variablesDuplicateKey": "每个键只能出现一次。请移除重复的键：{keys}",
+                "variablesLabelTooLong": "标签最多 {max} 个字符。请缩短以下键的标签：{keys}",
+                "variablesTooMany": "一个触发器最多可以声明 {max} 个变量。",
+                "autoStart": "首个任务",
+                "replayWindow": "忽略重复投递的时长（秒）",
+                "replayWindowHint": "在此时长内重复的投递会被忽略。",
+                "replayWindowInvalid": "请输入 {min} 到 {max} 之间的整数秒数。",
+                "showOnBoard": "在任务看板上显示",
+                "showOnBoardHint": "每次触发产生的首个任务会显示在看板上。"
             },
             "actions": {
-                "menu": "Trigger actions",
-                "testFire": "Test fire",
-                "edit": "Edit",
-                "rotate": "Rotate secret",
-                "delete": "Delete",
-                "cancel": "Cancel",
-                "create": "Create",
-                "save": "Save",
-                "fireNow": "Fire now"
+                "menu": "触发器操作",
+                "testFire": "测试触发",
+                "edit": "编辑",
+                "rotate": "轮换密钥",
+                "delete": "删除",
+                "cancel": "取消",
+                "create": "创建",
+                "save": "保存",
+                "fireNow": "立即触发"
             },
             "reveal": {
-                "title": "Trigger secret",
-                "warning": "Copy the secret now — you won't be able to see it again.",
+                "title": "触发器密钥",
+                "warning": "请立即复制密钥，之后将无法再次查看。",
                 "url": "Webhook URL",
-                "secret": "Signing secret",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "done": "Done"
+                "secret": "签名密钥",
+                "copy": "复制",
+                "copyFailed": "无法复制到剪贴板",
+                "done": "完成"
             },
             "toast": {
-                "created": "Trigger created",
-                "createFailed": "Could not create the trigger",
-                "updated": "Trigger updated",
-                "updateFailed": "Could not update the trigger",
-                "toggleFailed": "Could not update the trigger",
-                "deleted": "Trigger deleted",
-                "deleteFailed": "Could not delete the trigger",
-                "rotated": "Secret rotated",
-                "rotateFailed": "Could not rotate the secret",
-                "testFired": "Test task created: {title}",
-                "testFireFailed": "Could not test-fire the trigger",
-                "fired": "Trigger fired: {title}",
-                "fireFailed": "Could not fire the trigger"
+                "created": "触发器已创建",
+                "createFailed": "无法创建触发器",
+                "updated": "触发器已更新",
+                "updateFailed": "无法更新触发器",
+                "toggleFailed": "无法更新触发器",
+                "deleted": "触发器已删除",
+                "deleteFailed": "无法删除触发器",
+                "rotated": "密钥已轮换",
+                "rotateFailed": "无法轮换密钥",
+                "testFired": "测试任务已创建：{title}",
+                "testFireFailed": "无法测试触发此触发器",
+                "fired": "触发器已触发：{title}",
+                "fireFailed": "无法触发此触发器"
             },
             "autoStart": {
-                "always": "Start automatically",
-                "manual": "Leave in backlog"
+                "always": "自动开始",
+                "manual": "保留在待办中"
             },
             "detail": {
-                "title": "Trigger",
-                "fireNow": "Fire now",
-                "pause": "Pause",
-                "resume": "Resume",
-                "fireSummary": "{count} fires · {mode} mode",
+                "title": "触发器",
+                "fireNow": "立即触发",
+                "pause": "暂停",
+                "resume": "恢复",
+                "fireSummary": "触发 {count} 次 · 模式：{mode}",
                 "webhookTitle": "Webhook",
                 "webhookUrl": "Webhook URL",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "curlTitle": "Signed curl example",
-                "copyCurl": "Copy example",
-                "curlHint": "The signed timestamp must be within {window} seconds.",
-                "rotate": "Rotate secret",
-                "rotateHint": "The current secret stops working after a 24-hour grace period.",
-                "rotateConfirm": "Rotate the signing secret? The old one keeps working for 24 hours, then stops.",
-                "secretWarning": "Copy the new secret now — you won't be able to see it again.",
-                "recentFires": "Recent fires",
-                "noFires": "This trigger hasn't fired yet.",
+                "copy": "复制",
+                "copyFailed": "无法复制到剪贴板",
+                "curlTitle": "已签名的 curl 示例",
+                "copyCurl": "复制示例",
+                "curlHint": "已签名的时间戳必须在 {window} 秒以内。",
+                "rotate": "轮换密钥",
+                "rotateHint": "当前密钥将在 24 小时宽限期结束后失效。",
+                "rotateConfirm": "轮换签名密钥？旧密钥在 24 小时内仍可使用，之后将失效。",
+                "secretWarning": "请立即复制新密钥，之后将无法再次查看。",
+                "recentFires": "近期触发记录",
+                "noFires": "此触发器尚未触发过。",
                 "viewTask": "查看任务",
                 "fireStatus": {
-                    "running": "Running",
-                    "done": "Done",
-                    "failed": "Failed",
-                    "refused": "Refused"
+                    "running": "运行中",
+                    "done": "已完成",
+                    "failed": "失败",
+                    "refused": "已拒绝"
                 },
                 "fireOrigin": {
                     "webhook": "Webhook",
-                    "event": "Platform event",
-                    "manual": "Manual",
-                    "test": "Test"
+                    "event": "平台事件",
+                    "manual": "手动",
+                    "test": "测试"
                 }
             }
         },
@@ -12511,93 +13120,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "会议",
+            "subtitle": "平台记录的所有会议，最新的在前。附加转录内容后，系统会生成摘要、写入记忆并发布到你的动态信息流。",
+            "newMeeting": "新建会议",
+            "connectHint": "启用相应的连接器后，Zoom 录制文件和 Google Meet 转录内容会自动同步。",
+            "connectHintLink": "管理连接器",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手动",
+                "import": "导入",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "转录内容",
+                "noTranscript": "无转录内容"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "来源",
+                "anySource": "任意来源",
+                "work": "作品",
+                "anyWork": "任意作品",
+                "apply": "应用",
+                "reset": "重置"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "无法加载会议。"
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "还没有会议。",
+                "subtitle": "手动记录会议并粘贴转录内容，或启用会议连接器，让录制文件自动同步。"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "显示第 {from}-{to} 条",
+                "noResults": "此页没有结果",
+                "previous": "上一页",
+                "next": "下一页"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {无参与者} other {# 位参与者}}",
+                "durationPrefix": "时长：",
+                "durationUnknown": "仍在进行"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "新建会议",
+            "subtitle": "记录平台未自动同步的会议。现在粘贴转录内容，即可一步完成生成摘要、保存到 Memory 并发布到你的动态信息流。",
+            "backToMeetings": "返回会议列表",
+            "created": "已记录会议",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "会议来自哪里",
+                "participants": "参与者",
+                "transcript": "转录内容"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手动",
+                "import": "导入",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "标题",
+                "titlePlaceholder": "例如：每周路线图评审",
+                "startedAt": "开始时间",
+                "startedAtHint": "留空则使用当前时间。",
+                "endedAt": "结束时间（可选）",
+                "source": "来源",
+                "work": "作品",
+                "workNone": "全组织（不关联作品）",
+                "workHint": "将会议指向某个作品，或保留为全组织。",
+                "sourceUrl": "录制文件链接（可选）",
+                "externalId": "提供方会议 ID（可选）",
+                "externalIdHint": "用于在连接器日后同步同一会议时避免重复。",
+                "participants": "参与者",
+                "transcript": "转录内容（可选）",
+                "transcriptPlaceholder": "Ada：正在上线门禁。\nGrace：正在审查分支。",
+                "transcriptHint": "添加转录内容后，系统会生成摘要、保存到 Memory 并发布到动态信息流。你也可以稍后在会议页面附加。"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "标题为必填项。",
+                "startedAtInvalid": "开始时间不是有效日期。",
+                "endedAtInvalid": "结束时间不是有效日期。",
+                "endedBeforeStarted": "结束时间不能早于开始时间。",
                 "participantEmailInvalid": "请输入有效的邮箱地址，或留空。",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "无法记录会议，请重试。"
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "记录会议",
+                "cancel": "取消"
             }
         },
         "meetingDetail": {
@@ -12759,21 +13368,11 @@
             "startingSession": "正在启动…",
             "startFailed": "无法为此运行启动终端会话。"
         },
-        "licenceNotice": {
-            "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
-            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
-            "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
-            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
-            "addMembers": "添加成员",
-            "seeLicences": "查看许可证",
-            "opensInNewTab": "（在新标签页中打开）",
-            "dismiss": "关闭"
-        },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "未配置后台作业运行时。",
+            "message": "在设置好作业运行时（例如 Trigger.dev 凭据）之前，此安装环境无法执行代理运行。",
+            "docsLink": "设置指南",
+            "dismiss": "关闭"
         },
         "runner": {
             "label": "Runner",
@@ -13047,16 +13646,110 @@
             }
         },
         "home": {
+            "composer": {
+                "label": "把事情交给您的代理",
+                "send": "发送"
+            },
+            "needsYou": {
+                "title": "需要您处理",
+                "overdue": "等待超过 3 天：{count} 项",
+                "openAll": "打开全部 ({count})",
+                "moreWaiting": "还有 {count} 项在等待",
+                "kinds": {
+                    "approval": "审批",
+                    "question": "问题",
+                    "escalation": "上报"
+                },
+                "waitingMinutes": "已等 {count} 分",
+                "waitingHours": "已等 {count} 小时",
+                "waitingDays": "已等 {count} 天",
+                "blocking": "正在阻塞工作",
+                "open": "打开",
+                "emptyTitle": "目前没有需要您处理的事项。",
+                "emptyBody": "代理无法自行决定的事项都会向您提出。"
+            },
             "glance": {
+                "needsYou": "需要您处理",
+                "workingNow": "正在工作",
+                "doneToday": "今日完成",
+                "failedToday": "今日失败",
                 "title": "今日概览"
+            },
+            "thisWeek": {
+                "title": "本周",
+                "window": "最近 7 天（{scope}）",
+                "personalScope": "个人",
+                "organizationScope": "此组织",
+                "runs": "{count, plural, other {# 次运行}} · 平均每次 {avg}",
+                "noAverage": "—",
+                "capBar": "本计费周期：占账户总上限的 {percent}%",
+                "capScopeNote": "该上限适用于您的所有组织。",
+                "manageDescription": "打开整个账户的支出",
+                "blocked": "新的运行已被阻止。",
+                "overage": "允许超额。",
+                "noCap": "未设置支出上限。",
+                "setCap": "设置上限",
+                "manage": "管理支出"
+            },
+            "workingNow": {
+                "title": "正在工作 ({count})",
+                "heading": "正在工作",
+                "fallback": "工作中…",
+                "elapsedMinutes": "{minutes} 分",
+                "elapsedHours": "{hours} 小时 {minutes} 分",
+                "longRun": "长时间运行",
+                "stillGoing": "仍在运行",
+                "seeAll": "查看所有运行",
+                "seeAllCount": "查看所有运行 ({count})",
+                "empty": "目前没有代理在工作。",
+                "emptyAction": "分配一些工作",
+                "unknownAgent": "某个代理"
+            },
+            "recentActivity": {
+                "title": "最近活动",
+                "openFeed": "打开动态",
+                "empty": "还没有发生任何事。"
+            },
+            "block": {
+                "errorTitle": "无法加载{block}。",
+                "retry": "重试",
+                "loading": "加载中",
+                "names": {
+                    "needsYou": "需要您处理的事项",
+                    "glance": "今日概览",
+                    "today": "今天的计划",
+                    "thisWeek": "本周支出",
+                    "workingNow": "正在工作的代理",
+                    "recentActivity": "最近活动"
+                }
+            },
+            "summaryError": {
+                "title": "无法加载您的晨间报告。",
+                "body": "一切仍在运行，只是此页面目前无法显示。",
+                "action": "重试"
+            },
+            "firstRun": {
+                "title": "暂无内容。",
+                "body": "代理开始工作后，晨间报告会出现在这里：需要您处理的事项、运行过的内容以及花费。",
+                "action": "设置您的第一个代理"
+            },
+            "workspace": {
+                "title": "您的工作区",
+                "today": "今天",
+                "all": "全部"
+            },
+            "more": {
+                "title": "更多",
+                "show": "展开更多",
+                "hide": "收起"
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "代理组织架构图",
+            "subtitle": "您的代理如何组织：团队和汇报关系，不含人类成员。",
+            "backToAgents": "返回代理",
+            "empty": "还没有代理。创建代理后，它会显示在这里。",
+            "noOrg": "请先创建一个组织。代理组织架构图按组织绘制。"
         },
         "appLauncher": {
             "controlLabel": "应用启动器",
@@ -13110,17 +13803,122 @@
             "confirm": "退出登录"
         },
         "commandPalette": {
+            "trigger": "搜索…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "搜索和命令",
+            "placeholder": "搜索或输入命令…",
+            "clearQuery": "清除搜索",
+            "removeFilter": "移除“{group}”筛选",
+            "groups": {
+                "recent": "最近使用",
+                "suggested": "推荐",
+                "commands": "命令",
+                "screens": "页面",
+                "missions": "使命",
+                "tasks": "任务",
+                "agents": "代理",
+                "works": "作品",
+                "ideas": "想法",
+                "skills": "技能",
+                "teams": "团队",
+                "knowledge": "知识",
+                "runs": "运行记录",
+                "decisions": "我的决策",
+                "memory": "Memory",
+                "goals": "目标",
+                "meetings": "会议",
+                "computers": "计算机",
+                "connections": "连接"
+            },
+            "showAll": "显示全部 {count} 项",
+            "filteredHeader": "{group} · 显示 {shown} 项，共 {total} 项",
+            "openFullList": "打开“{group}”页面查看完整列表",
+            "loading": "搜索中…",
+            "tooShort": "请继续输入，至少需要 2 个字符。",
+            "announceResults": "{count, plural, other {# 个结果}}",
             "commands": {
+                "newMission": "新建使命",
+                "newIdea": "新建想法",
+                "newWork": "新建作品",
+                "newTask": "新任务",
+                "newAgent": "新代理",
+                "newTeam": "新建团队",
+                "newSkill": "新技能",
+                "newGoal": "新建目标",
+                "newMeeting": "新建会议",
+                "openHelp": "打开帮助",
+                "keyboardShortcuts": "键盘快捷键",
+                "toggleTheme": "切换深色模式",
+                "collapseSidebar": "折叠侧边栏",
+                "expandSidebar": "展开侧边栏",
                 "openChat": "打开 Ever SI",
-                "closeChat": "关闭 Ever SI"
+                "closeChat": "关闭 Ever SI",
+                "copyPageLink": "复制此页面的链接",
+                "switchWorkspace": "切换工作区 → {name}",
+                "switchWork": "切换 Work → {name}",
+                "signOut": "退出登录",
+                "openAppLauncher": "应用启动器"
             },
             "commandAliases": {
+                "newMission": "创建使命, 开始使命, 添加使命, mission",
+                "newIdea": "创建想法, 添加想法, 提出想法, 新想法",
+                "newWork": "创建work, 添加work, 构建work, 新建作品, 创建作品",
+                "newTask": "创建任务, 添加任务, 分配任务, 新建任务",
+                "newAgent": "创建代理, 添加代理, 雇用代理, 新建代理, 智能体",
+                "newTeam": "创建团队, 添加团队, 新团队",
+                "newSkill": "创建技能, 添加技能, 新建技能",
+                "newGoal": "创建目标, 添加目标, 设定目标, 新目标",
+                "newMeeting": "创建会议, 添加会议, 安排会议, 预约会议",
+                "searchWorks": "查找works, works列表, 筛选works, 查找作品, 作品列表",
+                "openHelp": "帮助文档, 文档, 使用说明, 支持, help",
+                "keyboardShortcuts": "热键, 快速键, 键盘帮助, 按键说明",
+                "toggleTheme": "浅色模式, 主题, 夜间模式, 暗黑模式, 外观",
+                "collapseSidebar": "隐藏侧边栏, 收起侧边栏, 最小化侧边栏, 侧栏",
+                "expandSidebar": "显示侧边栏, 打开侧边栏, 侧栏",
                 "openChat": "ever si, si, 聊天, 助手, chat, assistant, ask ai",
-                "closeChat": "ever si, si, 隐藏聊天, hide chat, chat, assistant"
+                "closeChat": "ever si, si, 隐藏聊天, hide chat, chat, assistant",
+                "copyPageLink": "复制url, 复制网址, 分享链接, 复制地址",
+                "switchWorkspace": "更换工作区, 切换组织, 更换组织",
+                "switchWork": "更换work, 前往work, 打开work, 切换作品, 打开作品",
+                "signOut": "登出, 注销, 退出账号, logout, log out",
+                "openAppLauncher": "启动器, 应用列表, 切换应用, app launcher"
             },
             "noResults": {
-                "askChat": "向 Ever SI 询问“{query}”"
+                "title": "没有与“{query}”匹配的项",
+                "hint": "试试更短的词，或选择以下操作之一：",
+                "askChat": "向 Ever SI 询问“{query}”",
+                "createTask": "用“{query}”创建任务",
+                "openHelp": "打开帮助"
+            },
+            "banner": {
+                "partial": "部分结果无法加载。正在显示已加载的结果。",
+                "timeout": "搜索耗时过长。请按 Enter 重试。",
+                "error": "搜索目前不可用。请按 Enter 重试。",
+                "offline": "您处于离线状态。仅显示最近使用的内容。",
+                "throttled": "搜索次数过多。请稍后重试。"
+            },
+            "linkCopied": "链接已复制",
+            "linkCopyFailed": "无法复制链接",
+            "switchWorkspaceFailed": "无法切换工作区。请重试。",
+            "footer": {
+                "navigate": "移动",
+                "open": "打开",
+                "newTab": "新标签页",
+                "filterGroup": "按组筛选",
+                "removeFilter": "移除筛选",
+                "close": "关闭"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
+            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
+            "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
+            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+            "addMembers": "添加成员",
+            "seeLicences": "查看许可证",
+            "opensInNewTab": "（在新标签页中打开）",
+            "dismiss": "关闭"
         }
     },
     "layout": {
@@ -17300,41 +18098,41 @@
     },
     "everConnect": {
         "provision": {
-            "title": "Create your company in Ever Works",
-            "confirmPageTitle": "Confirm your company",
-            "checking": "One moment, checking your request…",
+            "title": "在 Ever Works 中创建您的公司",
+            "confirmPageTitle": "确认您的公司",
+            "checking": "请稍候，正在检查您的请求…",
             "forHandle": "{name} · ever.co/{handle}",
-            "body": "Sign in with Ever ID to confirm. Nothing is created until you confirm.",
-            "continueEverId": "Continue with Ever ID",
-            "continue": "Continue",
-            "createHere": "Create a company in Ever Works",
-            "confirmTitle": "Create company {name}?",
-            "confirmSubtitle": "For ever.co/{handle}, in Ever Works.",
-            "existsTitle": "Your company is ready",
-            "name": "Company name",
-            "legalName": "Legal name",
-            "staffing": "Starter staff",
-            "staffingNone": "None",
-            "staffingHelp": "Agents arrive paused; you turn them on.",
-            "missionTitle": "First Mission",
-            "missionGoal": "Goal",
-            "create": "Create company",
-            "decline": "Not now",
-            "connectEverId": "Connect Ever ID in Settings",
+            "body": "请使用 Ever ID 登录以确认。在您确认之前，不会创建任何内容。",
+            "continueEverId": "使用 Ever ID 继续",
+            "continue": "继续",
+            "createHere": "在 Ever Works 中创建公司",
+            "confirmTitle": "要创建公司 {name} 吗？",
+            "confirmSubtitle": "在 Ever Works 中为 ever.co/{handle} 创建。",
+            "existsTitle": "您的公司已就绪",
+            "name": "公司名称",
+            "legalName": "法定名称",
+            "staffing": "初始员工",
+            "staffingNone": "无",
+            "staffingHelp": "代理加入时处于暂停状态，由您来开启。",
+            "missionTitle": "首个使命",
+            "missionGoal": "目标",
+            "create": "创建公司",
+            "decline": "暂不",
+            "connectEverId": "在设置中关联 Ever ID",
             "failure": {
-                "incomplete": "This link is not complete. Start again from Ever.",
-                "invalid": "This link is not valid any more. Start again from Ever.",
-                "expired": "This request has expired. Start again from Ever.",
-                "used": "This link was already used. Start again from Ever.",
-                "unavailable": "Creating a company from Ever is not available on this installation.",
-                "rateLimited": "Too many attempts. Wait a minute, then try again.",
-                "mismatch": "Sign in with the same Ever ID you used on app.ever.co.",
-                "tenantLinked": "Your account already has a company linked to Ever.",
-                "organizationLinked": "This Ever organization already has a company here.",
-                "inProgress": "This company is being created. Try again in a moment.",
-                "invalidValue": "One of these values cannot be used. Check them and try again.",
-                "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
-                "failed": "The company could not be created. Try again."
+                "incomplete": "此链接不完整。请从 Ever 重新开始。",
+                "invalid": "此链接已失效。请从 Ever 重新开始。",
+                "expired": "此请求已过期。请从 Ever 重新开始。",
+                "used": "此链接已被使用。请从 Ever 重新开始。",
+                "unavailable": "此安装不支持从 Ever 创建公司。",
+                "rateLimited": "尝试次数过多。请等待一分钟后重试。",
+                "mismatch": "请使用您在 app.ever.co 上所用的同一个 Ever ID 登录。",
+                "tenantLinked": "您的账户已有一家与 Ever 关联的公司。",
+                "organizationLinked": "此 Ever 组织在这里已有一家公司。",
+                "inProgress": "正在创建此公司。请稍后重试。",
+                "invalidValue": "其中有一个值无法使用。请检查后重试。",
+                "unreachable": "目前无法连接 Ever Platform。请一分钟后重试。",
+                "failed": "无法创建公司。请重试。"
             }
         }
     },

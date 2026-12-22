@@ -3,15 +3,10 @@
 import { CalendarClock, ChevronRight, Users, Video } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { Meeting } from '@/lib/api/meetings';
-import {
-    SourceBadge,
-    TranscriptBadge,
-    durationMinutes,
-    formatDateTime,
-    formatDuration,
-} from './meeting-ui';
+import { SourceBadge, TranscriptBadge, durationMinutes, formatDuration } from './meeting-ui';
 
 /**
  * Meetings — read-only summary card for a single meeting in the
@@ -26,6 +21,7 @@ import {
  */
 export function MeetingCard({ meeting }: { meeting: Meeting }) {
     const t = useTranslations('dashboard.meetingsPage.card');
+    const dateTimeText = useDateTimeText();
     const minutes = durationMinutes(meeting.startedAt, meeting.endedAt);
     const participantCount = meeting.participants?.length ?? 0;
     const summaryLine = meeting.summary?.trim().split(/\r?\n/)[0] ?? '';
@@ -64,10 +60,9 @@ export function MeetingCard({ meeting }: { meeting: Meeting }) {
                 <CalendarClock className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark" />
                 <time
                     dateTime={meeting.startedAt}
-                    suppressHydrationWarning
                     className="truncate text-xs font-medium text-text dark:text-text-dark"
                 >
-                    {formatDateTime(meeting.startedAt)}
+                    {dateTimeText(meeting.startedAt)}
                 </time>
             </div>
 

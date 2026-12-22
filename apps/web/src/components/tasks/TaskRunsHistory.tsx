@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ScrollText } from 'lucide-react';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -75,6 +76,7 @@ export function latestRunId(runs: readonly AgentRunSession[] | null | undefined)
 function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) {
     // Slice AU (review): the parked chip reuses the run controls' own strings.
     const t = useTranslations('dashboard.tasksPage.detail.runControls');
+    const dateTimeText = useDateTimeText();
     const tokens = formatTokens(run.totalTokens);
     const duration = formatDuration(run.durationMs);
     const started = run.startedAt ?? run.createdAt;
@@ -120,9 +122,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 >
                     {run.agentId.slice(0, 8)}
                 </Link>
-                <span className="text-[10px] text-text-muted">
-                    {started ? new Date(started).toLocaleString() : '—'}
-                </span>
+                <span className="text-[10px] text-text-muted">{dateTimeText(started)}</span>
                 {duration && <span className="text-[10px] text-text-muted">{duration}</span>}
                 {tokens && (
                     <span className="text-[10px] font-mono text-text-muted">{tokens} tok</span>

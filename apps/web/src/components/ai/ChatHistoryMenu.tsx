@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, History, List, SquarePen, Trash2 } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import {
     DropdownMenu,
@@ -64,6 +65,7 @@ export function ChatHistoryMenu({
     onRefresh,
 }: ChatHistoryMenuProps) {
     const t = useTranslations('dashboard.aiChat');
+    const dateTimeText = useDateTimeText();
     const label = t('history');
     const recent = conversations.slice(0, RECENT_CHATS_LIMIT);
     const dateLabels = {
@@ -139,10 +141,13 @@ export function ChatHistoryMenu({
                                             {conversation.title || t('historyUntitled')}
                                         </span>
                                         <span className="shrink-0 text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
-                                            {formatConversationDate(
-                                                conversation.updatedAt,
-                                                dateLabels,
-                                            )}
+                                            {formatConversationDate(conversation.updatedAt, {
+                                                ...dateLabels,
+                                                date: dateTimeText(
+                                                    conversation.updatedAt,
+                                                    SHORT_DATE,
+                                                ),
+                                            })}
                                         </span>
                                         <Check
                                             className={cn(

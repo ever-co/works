@@ -6,6 +6,7 @@ import { useAgentInbox } from '@/lib/hooks/use-agent-inbox';
 import { useInboxStream } from '@/lib/hooks/use-inbox-stream';
 import { isDecidableDraft } from '@/lib/agent-email-policy';
 import { AgentEmailDraftActions } from './AgentEmailDraftActions';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface Props {
     agentId: string;
@@ -41,6 +42,7 @@ interface Props {
  */
 export function AgentInboxPanel({ agentId, initialMessages }: Props) {
     const t = useTranslations('dashboard.agentsPage.email');
+    const dateTimeText = useDateTimeText();
     // AW-05 — the live hooks (shared per-Agent store + SSE with a polling
     // fallback). The server-rendered list shows until the first client fetch
     // lands, and stays if that fetch fails, so the page never goes blank.
@@ -125,7 +127,7 @@ export function AgentInboxPanel({ agentId, initialMessages }: Props) {
                                         </a>
                                     </td>
                                     <td className="py-2 text-xs text-muted-foreground">
-                                        {new Date(when).toLocaleString()}
+                                        {dateTimeText(when)}
                                     </td>
                                     <td className="py-2">
                                         {m.deliveryStatus ?? '—'}
