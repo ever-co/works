@@ -80,3 +80,25 @@ describe('the times on the computer cards', () => {
         expect(html).not.toContain(SINCE);
     });
 });
+
+describe('the number of live views in the title', () => {
+    it.each([
+        ['en', 1, 'studio-imac already has 1 live view'],
+        ['en', 3, 'studio-imac already has 3 live views'],
+        ['de', 1, 'studio-imac hat bereits 1 Live-Ansicht'],
+        ['de', 3, 'studio-imac hat bereits 3 Live-Ansichten'],
+        ['ru', 1, 'На компьютере studio-imac уже открыта 1 прямая трансляция'],
+        ['ru', 5, 'На компьютере studio-imac уже открыто 5 прямых трансляций'],
+    ])('reads right in %s for %i', (locale, limit, title) => {
+        render(inLocale(locale, overLimit(limit, null)));
+        expect(screen.getByRole('heading').textContent).toBe(title);
+    });
+
+    it.each([
+        [1, 'This workspace already has 1 live view'],
+        [3, 'This workspace already has 3 live views'],
+    ])('reads right for a workspace limit of %i', (limit, title) => {
+        render(inLocale('en', overLimit(limit, null, 'organization')));
+        expect(screen.getByRole('heading').textContent).toBe(title);
+    });
+});

@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} bilgisayarında zaten {count} canlı görünüm açık",
-                "titleOrganization": "Bu çalışma alanında zaten {count} canlı görünüm açık",
+                "title": "{node} bilgisayarında zaten {count, plural, one {# canlı görünüm} other {# canlı görünüm}} açık",
+                "titleOrganization": "Bu çalışma alanında zaten {count, plural, one {# canlı görünüm} other {# canlı görünüm}} açık",
                 "body": "Yenisini açmak için birini kapatın.",
                 "rowWatching": "{time} itibarıyla izleniyor",
                 "pickAnother": "Başka bir bilgisayar seç"

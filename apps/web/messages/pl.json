@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "Na komputerze {node} otwarto już tyle podglądów na żywo: {count}",
-                "titleOrganization": "W tym obszarze roboczym otwarto już tyle podglądów na żywo: {count}",
+                "title": "Na komputerze {node} otwarto już {count, plural, one {# podgląd na żywo} few {# podglądy na żywo} many {# podglądów na żywo} other {# podglądu na żywo}}",
+                "titleOrganization": "W tym obszarze roboczym otwarto już {count, plural, one {# podgląd na żywo} few {# podglądy na żywo} many {# podglądów na żywo} other {# podglądu na żywo}}",
                 "body": "Zamknij jeden, aby otworzyć inny.",
                 "rowWatching": "Podgląd od {time}",
                 "pickAnother": "Wybierz inny komputer"

@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "Dòng lệnh"
             },
             "overLimit": {
-                "title": "{node} đã có {count} lượt xem trực tiếp",
-                "titleOrganization": "Không gian làm việc này đã có {count} lượt xem trực tiếp",
+                "title": "{node} đã có {count, plural, other {# lượt xem trực tiếp}}",
+                "titleOrganization": "Không gian làm việc này đã có {count, plural, other {# lượt xem trực tiếp}}",
                 "body": "Đóng một lượt xem để mở lượt khác.",
                 "rowWatching": "Đang xem từ {time}",
                 "pickAnother": "Chọn máy tính khác"

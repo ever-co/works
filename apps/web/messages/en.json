@@ -13930,8 +13930,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} already has {count} live views",
-                "titleOrganization": "This workspace already has {count} live views",
+                "title": "{node} already has {count, plural, one {# live view} other {# live views}}",
+                "titleOrganization": "This workspace already has {count, plural, one {# live view} other {# live views}}",
                 "body": "Close one to open another.",
                 "rowWatching": "Watching since {time}",
                 "pickAnother": "Pick another computer"

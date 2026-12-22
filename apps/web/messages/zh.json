@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "终端"
             },
             "overLimit": {
-                "title": "{node} 已打开 {count} 个实时画面",
-                "titleOrganization": "此工作区已打开 {count} 个实时画面",
+                "title": "{node} 已打开 {count, plural, other {# 个实时画面}}",
+                "titleOrganization": "此工作区已打开 {count, plural, other {# 个实时画面}}",
                 "body": "请先关闭一个，再打开新的。",
                 "rowWatching": "自 {time} 起观看",
                 "pickAnother": "选择其他计算机"

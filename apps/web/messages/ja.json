@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "ターミナル"
             },
             "overLimit": {
-                "title": "{node} ではすでに {count} 件のライブビューが開いています",
-                "titleOrganization": "このワークスペースではすでに {count} 件のライブビューが開いています",
+                "title": "{node} ではすでに {count, plural, other {# 件}}のライブビューが開いています",
+                "titleOrganization": "このワークスペースではすでに {count, plural, other {# 件}}のライブビューが開いています",
                 "body": "別のビューを開くには、どれか 1 つを閉じてください。",
                 "rowWatching": "{time} から閲覧中",
                 "pickAnother": "別のコンピューターを選ぶ"

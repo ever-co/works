@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "터미널"
             },
             "overLimit": {
-                "title": "{node}에 이미 라이브 뷰가 {count}개 열려 있습니다",
-                "titleOrganization": "이 워크스페이스에 이미 라이브 뷰가 {count}개 열려 있습니다",
+                "title": "{node}에 이미 라이브 뷰가 {count, plural, other {#개}} 열려 있습니다",
+                "titleOrganization": "이 워크스페이스에 이미 라이브 뷰가 {count, plural, other {#개}} 열려 있습니다",
                 "body": "다른 뷰를 열려면 하나를 닫으세요.",
                 "rowWatching": "{time}부터 보는 중",
                 "pickAnother": "다른 컴퓨터 선택"

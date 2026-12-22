@@ -12561,8 +12561,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} hat bereits {count} Live-Ansichten",
-                "titleOrganization": "Dieser Arbeitsbereich hat bereits {count} Live-Ansichten",
+                "title": "{node} hat bereits {count, plural, one {# Live-Ansicht} other {# Live-Ansichten}}",
+                "titleOrganization": "Dieser Arbeitsbereich hat bereits {count, plural, one {# Live-Ansicht} other {# Live-Ansichten}}",
                 "body": "Schließen Sie eine, um eine andere zu öffnen.",
                 "rowWatching": "Zusehen seit {time}",
                 "pickAnother": "Anderen Computer wählen"

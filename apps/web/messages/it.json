@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "Terminale"
             },
             "overLimit": {
-                "title": "{node} ha già {count} viste in diretta",
-                "titleOrganization": "Questo workspace ha già {count} viste in diretta",
+                "title": "{node} ha già {count, plural, one {# vista in diretta} other {# viste in diretta}}",
+                "titleOrganization": "Questo workspace ha già {count, plural, one {# vista in diretta} other {# viste in diretta}}",
                 "body": "Chiudine una per aprirne un’altra.",
                 "rowWatching": "Visione in corso da {time}",
                 "pickAnother": "Scegli un altro computer"

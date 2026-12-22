@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "टर्मिनल"
             },
             "overLimit": {
-                "title": "{node} पर पहले से {count} लाइव व्यू खुले हैं",
-                "titleOrganization": "इस वर्कस्पेस में पहले से {count} लाइव व्यू खुले हैं",
+                "title": "{node} पर पहले से {count, plural, one {# लाइव व्यू खुला है} other {# लाइव व्यू खुले हैं}}",
+                "titleOrganization": "इस वर्कस्पेस में पहले से {count, plural, one {# लाइव व्यू खुला है} other {# लाइव व्यू खुले हैं}}",
                 "body": "दूसरा खोलने के लिए कोई एक बंद करें।",
                 "rowWatching": "{time} से देख रहे हैं",
                 "pickAnother": "दूसरा कंप्यूटर चुनें"

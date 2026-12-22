@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} sudah memiliki {count} tampilan langsung",
-                "titleOrganization": "Ruang kerja ini sudah memiliki {count} tampilan langsung",
+                "title": "{node} sudah memiliki {count, plural, other {# tampilan langsung}}",
+                "titleOrganization": "Ruang kerja ini sudah memiliki {count, plural, other {# tampilan langsung}}",
                 "body": "Tutup salah satu untuk membuka yang lain.",
                 "rowWatching": "Memantau sejak {time}",
                 "pickAnother": "Pilih komputer lain"

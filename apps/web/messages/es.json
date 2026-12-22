@@ -12561,8 +12561,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} ya tiene {count} vistas en vivo",
-                "titleOrganization": "Este espacio de trabajo ya tiene {count} vistas en vivo",
+                "title": "{node} ya tiene {count, plural, one {# vista en vivo} other {# vistas en vivo}}",
+                "titleOrganization": "Este espacio de trabajo ya tiene {count, plural, one {# vista en vivo} other {# vistas en vivo}}",
                 "body": "Cierra una para abrir otra.",
                 "rowWatching": "Observando desde {time}",
                 "pickAnother": "Elegir otra computadora"

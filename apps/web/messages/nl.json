@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} heeft al {count} liveweergaven",
-                "titleOrganization": "Deze workspace heeft al {count} liveweergaven",
+                "title": "{node} heeft al {count, plural, one {# liveweergave} other {# liveweergaven}}",
+                "titleOrganization": "Deze workspace heeft al {count, plural, one {# liveweergave} other {# liveweergaven}}",
                 "body": "Sluit er een om een andere te openen.",
                 "rowWatching": "Meekijken sinds {time}",
                 "pickAnother": "Andere computer kiezen"

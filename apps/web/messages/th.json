@@ -12562,8 +12562,8 @@
                 "capabilitiesTerminal": "เทอร์มินัล"
             },
             "overLimit": {
-                "title": "{node} มีมุมมองสดเปิดอยู่แล้ว {count} รายการ",
-                "titleOrganization": "พื้นที่ทำงานนี้มีมุมมองสดเปิดอยู่แล้ว {count} รายการ",
+                "title": "{node} มีมุมมองสดเปิดอยู่แล้ว {count, plural, other {# รายการ}}",
+                "titleOrganization": "พื้นที่ทำงานนี้มีมุมมองสดเปิดอยู่แล้ว {count, plural, other {# รายการ}}",
                 "body": "ปิดหนึ่งรายการเพื่อเปิดรายการใหม่",
                 "rowWatching": "ดูอยู่ตั้งแต่ {time}",
                 "pickAnother": "เลือกคอมพิวเตอร์เครื่องอื่น"

@@ -12561,8 +12561,8 @@
                 "capabilitiesTerminal": "מסוף"
             },
             "overLimit": {
-                "title": "במחשב {node} כבר פתוחות {count} תצוגות חיות",
-                "titleOrganization": "בסביבת העבודה הזו כבר פתוחות {count} תצוגות חיות",
+                "title": "במחשב {node} כבר {count, plural, one {פתוחה תצוגה חיה אחת} two {פתוחות # תצוגות חיות} other {פתוחות # תצוגות חיות}}",
+                "titleOrganization": "בסביבת העבודה הזו כבר {count, plural, one {פתוחה תצוגה חיה אחת} two {פתוחות # תצוגות חיות} other {פתוחות # תצוגות חיות}}",
                 "body": "סגור אחת כדי לפתוח אחרת.",
                 "rowWatching": "צפייה מאז {time}",
                 "pickAnother": "בחר מחשב אחר"
