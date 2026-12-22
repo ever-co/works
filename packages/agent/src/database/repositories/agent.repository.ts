@@ -752,6 +752,10 @@ export class AgentRepository {
      * Release the Agent back to `active` after a successful run, with
      * the computed `nextHeartbeatAt`. Resets errorCount + sets
      * lastRunStatus.
+     *
+     * The bookkeeping is always written; the status moves only while it is
+     * still the `running` the claim set, so an Agent archived or paused
+     * while its run was going stays archived or paused.
      */
     async releaseAfterRun(
         agentId: string,
@@ -759,11 +763,20 @@ export class AgentRepository {
         lastRunStatus: string,
     ): Promise<void> {
         await this.repository.update(agentId, {
-            status: AgentStatus.ACTIVE,
             nextHeartbeatAt,
             lastRunStatus,
             errorCount: 0,
         });
+        await this.releaseClaimedStatus(agentId, AgentStatus.ACTIVE);
+    }
+
+    /**
+     * Move the Agent out of the `running` its run claim set. `false` when the
+     * status changed meanwhile (archived, or paused by a halt), which is then
+     * left as it is.
+     */
+    private async releaseClaimedStatus(agentId: string, to: AgentStatus): Promise<boolean> {
+        return this.transitionStatus(agentId, AgentStatus.RUNNING, to);
     }
 
     /**
@@ -803,7 +816,8 @@ export class AgentRepository {
      * Restores the Agent to the priorStatus + priorNextHeartbeatAt
      * captured at claim time so an ERROR-status Agent doesn't get
      * silently promoted to ACTIVE just because the user clicked
-     * "Run now" and the trigger failed.
+     * "Run now" and the trigger failed. Like {@link releaseAfterRun}, the
+     * status moves only while it is still `running`.
      */
     async releaseAfterManualRunFailure(
         agentId: string,
@@ -811,16 +825,18 @@ export class AgentRepository {
         lastRunStatus: string,
     ): Promise<void> {
         await this.repository.update(agentId, {
-            status: prior.priorStatus,
             nextHeartbeatAt: prior.priorNextHeartbeatAt,
             lastRunStatus,
         });
+        await this.releaseClaimedStatus(agentId, prior.priorStatus);
     }
 
     /**
      * Increment the errorCount after a failed run. If the new value
      * crosses `pauseAfterFailures`, transition to `error`. Otherwise
-     * leave at `active` so the dispatcher will retry.
+     * leave at `active` so the dispatcher will retry. Like
+     * {@link releaseAfterRun}, the status moves only while it is still
+     * `running`; `paused` says whether this call moved it to `error`.
      */
     async incrementErrorCount(
         agentId: string,
@@ -833,17 +849,17 @@ export class AgentRepository {
         });
         if (agent && agent.errorCount >= agent.pauseAfterFailures) {
             await this.repository.update(agentId, {
-                status: AgentStatus.ERROR,
                 nextHeartbeatAt: null,
                 lastRunStatus: 'failed',
             });
-            return { paused: true };
+            const paused = await this.releaseClaimedStatus(agentId, AgentStatus.ERROR);
+            return { paused };
         }
         await this.repository.update(agentId, {
-            status: AgentStatus.ACTIVE,
             nextHeartbeatAt,
             lastRunStatus: 'failed',
         });
+        await this.releaseClaimedStatus(agentId, AgentStatus.ACTIVE);
         return { paused: false };
     }
 
@@ -1063,6 +1079,33 @@ export class AgentRepository {
                 lastRunAt: LessThanOrEqual(olderThan),
             },
         });
+    }
+
+    /**
+     * Put an Agent found by {@link findStuckRunning} back to `active` with its
+     * next slot, in one write that applies only while it is still stuck: an
+     * Agent archived meanwhile, released by its late worker, or claimed again
+     * since is left as it is. `true` when this call recovered it.
+     */
+    async recoverStuckRun(
+        agentId: string,
+        olderThan: Date,
+        nextHeartbeatAt: Date | null,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({
+                status: AgentStatus.ACTIVE,
+                nextHeartbeatAt,
+                lastRunStatus: 'recovered-stuck',
+                updatedAt: new Date(),
+            })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :running', { running: AgentStatus.RUNNING })
+            .andWhere('lastRunAt <= :olderThan', { olderThan })
+            .execute();
+        return (result.affected ?? 0) > 0;
     }
 
     /**

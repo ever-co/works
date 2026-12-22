@@ -2,9 +2,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
 
+const intl = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-    useLocale: () => 'en',
+    useLocale: () => intl.locale,
+    useTranslations: () => (key: string, values?: Record<string, string>) => {
+        if (values === undefined) {
+            return key;
+        }
+        return `${key} ${Object.values(values).join(' ')}`;
+    },
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
@@ -40,6 +47,7 @@ async function click(name: string) {
 describe('AgentBudgetsClient', () => {
     beforeEach(() => {
         getBudget.mockReset();
+        intl.locale = 'en';
     });
 
     it('offers the cap form when the budget was read', () => {
@@ -49,11 +57,47 @@ describe('AgentBudgetsClient', () => {
         expect(screen.getByTestId('agent-budget-cap-save')).toBeInTheDocument();
     });
 
+    it('reads every text of the card from the budget messages', () => {
+        render(<AgentBudgetsClient agentId="agent-1" initial={initial} />);
+
+        expect(screen.getByRole('heading', { name: 'title' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'refresh' })).toBeInTheDocument();
+        expect(screen.getByText('spentThisPeriod')).toBeInTheDocument();
+        expect(screen.getByText(/^capOf /)).toBeInTheDocument();
+        expect(screen.getByText('percentUsed 25.0%')).toBeInTheDocument();
+        expect(screen.getByText(/^window /)).toBeInTheDocument();
+        expect(screen.queryByText('Budget')).toBeNull();
+        expect(screen.queryByText(/cap used/)).toBeNull();
+    });
+
+    it('formats the spend, the cap, the share and the period in the page language', () => {
+        intl.locale = 'de';
+        const period = {
+            ...initial,
+            periodStart: '2026-12-15T12:00:00.000Z',
+            periodEnd: '2027-01-14T12:00:00.000Z',
+        };
+        render(<AgentBudgetsClient agentId="agent-1" initial={period} />);
+
+        expect(screen.getByText('12,50 $')).toBeInTheDocument();
+        expect(screen.getByText('capOf 50,00 $')).toBeInTheDocument();
+        expect(screen.getByText('percentUsed 25,0 %')).toBeInTheDocument();
+        expect(screen.getByText('window 15. Dez. 2026 14. Jan. 2027')).toBeInTheDocument();
+    });
+
+    it('says no cap is set from the budget messages', () => {
+        render(<AgentBudgetsClient agentId="agent-1" initial={{ ...initial, capCents: null }} />);
+
+        expect(screen.getByText('noCap')).toBeInTheDocument();
+        expect(screen.queryByText(/^capOf /)).toBeNull();
+        expect(screen.queryByText(/^percentUsed /)).toBeNull();
+    });
+
     it('says the budget could not be loaded instead of a spend or a cap form', () => {
         render(<AgentBudgetsClient agentId="agent-1" initial={null} />);
 
         expect(screen.getByRole('alert')).toHaveTextContent('readError.title');
-        expect(screen.queryByText('Spent this period')).toBeNull();
+        expect(screen.queryByText('spentThisPeriod')).toBeNull();
         expect(screen.queryByTestId('agent-budget-cap-input')).toBeNull();
     });
 
@@ -62,7 +106,7 @@ describe('AgentBudgetsClient', () => {
 
         expect(screen.getByText('readError.ownerOnly')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'readError.retry' })).toBeNull();
-        expect(screen.queryByText('Spent this period')).toBeNull();
+        expect(screen.queryByText('spentThisPeriod')).toBeNull();
         expect(screen.queryByTestId('agent-budget-cap-input')).toBeNull();
     });
 
@@ -83,14 +127,14 @@ describe('AgentBudgetsClient', () => {
         expect(getBudget).toHaveBeenCalledTimes(2);
         expect(getBudget).toHaveBeenLastCalledWith('agent-1');
         expect(screen.queryByRole('alert')).toBeNull();
-        expect(screen.getByText('Spent this period')).toBeInTheDocument();
+        expect(screen.getByText('spentThisPeriod')).toBeInTheDocument();
     });
 
     it('says the budget could not be loaded when a refresh fails', async () => {
         getBudget.mockRejectedValueOnce(new Error('API down'));
         render(<AgentBudgetsClient agentId="agent-1" initial={initial} />);
 
-        await click('Refresh');
+        await click('refresh');
 
         expect(await screen.findByRole('alert')).toHaveTextContent('readError.title');
         expect(screen.queryByTestId('agent-budget-cap-input')).toBeNull();

@@ -277,7 +277,9 @@ export function NewVirtualComputerDialog({
                         data-testid="fleet-virtual-note"
                     >
                         {isVm
-                            ? t('create.noteVm', { host: host?.name ?? '' })
+                            ? t('create.noteVm', {
+                                  host: host?.name ?? t('create.theHost'),
+                              })
                             : t('create.noteContainer', {
                                   host: host?.name ?? t('create.theHost'),
                               })}
