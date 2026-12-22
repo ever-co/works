@@ -72,7 +72,10 @@ function isInsideLeftToRight(source: string, index: number): boolean {
 function isInComment(source: string, index: number): boolean {
     const lineStart = source.lastIndexOf('\n', index) + 1;
     const before = source.slice(lineStart, index).trimStart();
-    return before.startsWith('*') || before.startsWith('//');
+    const continuesBlockComment = before.startsWith('*');
+    const isLineComment = before.startsWith('//');
+    const opensBlockComment = before.lastIndexOf('/*') > before.lastIndexOf('*/');
+    return continuesBlockComment || isLineComment || opensBlockComment;
 }
 
 function pairsOutsideIsolate(source: string): string[] {
@@ -107,6 +110,8 @@ describe('number pairs in right-to-left locales', () => {
         expect(pairsOutsideIsolate('<bdi dir="ltr">{done} / {total}</bdi>')).toEqual([]);
         expect(pairsOutsideIsolate('<span>{owner}/{repo}</span>')).toEqual([]);
         expect(pairsOutsideIsolate(' * `{count} / {max}` in a comment')).toEqual([]);
+        expect(pairsOutsideIsolate('{/* {count} / {max} */}')).toEqual([]);
+        expect(pairsOutsideIsolate('{/* note */} <span>{a} / {b}</span>')).toEqual(['{a} / {b}']);
     });
 
     it('isolates every pair of values a component writes with a spaced slash', () => {
