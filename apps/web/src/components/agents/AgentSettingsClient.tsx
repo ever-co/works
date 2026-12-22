@@ -38,6 +38,7 @@ import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
 import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
 import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
 import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
+import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
 import type { MergePolicyOverride } from '@ever-works/contracts';
 import { SearchableSelect, type SearchableSelectOption } from '@/components/ui/searchable-select';
@@ -328,9 +329,8 @@ export function AgentSettingsClient({
     };
 
     const isArchived = agent.status === 'archived';
-    const canPause = agent.status === 'active';
-    const canResume =
-        agent.status === 'draft' || agent.status === 'paused' || agent.status === 'error';
+    const canPause = canPauseAgent(agent.status);
+    const canResume = canResumeAgent(agent.status);
     const cadence = heartbeatCadence.trim();
     const runsOnItsOwn = cadence !== '' && cadence !== 'manual';
 

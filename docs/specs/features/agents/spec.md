@@ -125,7 +125,7 @@ Numbered, atomic, testable. `MUST` / `SHOULD` / `MUST NOT` per Spec Kit conventi
 - **FR-2** The system MUST enforce `UNIQUE(userId, scope, missionId?, ideaId?, workId?, name)` so the same name cannot collide within a scope (E1).
 - **FR-3** The system MUST validate `scope`, `missionId`, `ideaId`, `workId` are mutually consistent on insert: exactly one of {missionId, ideaId, workId} non-null iff scope is the matching enum value; all three null iff scope='tenant'.
 - **FR-4** The system MUST default `status` to `draft` on insert.
-- **FR-5** The system MUST allow status transitions only along this graph: `draft → active`, `active ⇄ paused`, `active ⇄ running`, `active → error`, `error → paused`, `paused → active`, `* → archived`. Other transitions return 409.
+- **FR-5** The system MUST allow status transitions only along this graph: `draft → active`, `active ⇄ paused`, `running ⇄ paused` (the run in progress finishes; back to `running` only while it still works), `active ⇄ running`, `active → error`, `error → paused`, `paused → active`, `* → archived`. Other transitions return 409.
 
 ### 3.2 Provider & model selection
 

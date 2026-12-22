@@ -27,8 +27,13 @@ import {
     type AgentTarget,
 } from '../entities/agent.entity';
 import { AgentAttachment } from '../entities/agent-attachment.entity';
+import {
+    AgentRun,
+    type AgentRunStatus,
+    type AgentRunTriggerKind,
+} from '../entities/agent-run.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { In, IsNull, Repository } from 'typeorm';
 import { Work } from '../entities/work.entity';
 import { Mission } from '../entities/mission.entity';
 import { WorkProposal } from '../entities/work-proposal.entity';
@@ -39,6 +44,7 @@ import { AgentMembershipRepository } from '../database/repositories/agent-member
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
+import { config } from '../config';
 import { slugifyText } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
@@ -205,6 +211,8 @@ export interface UpdateAgentInput {
  * Allowed status transitions (agents/spec.md §3.1 FR-5).
  * draft   → active
  * active ⇄ paused
+ * running ⇄ paused              (the run finishes; back to running only
+ *                                while that run still works)
  * active ⇄ running              (running set by dispatcher CAS-claim)
  * active  → error               (set by dispatcher after threshold)
  * error   → paused
@@ -218,11 +226,20 @@ export interface UpdateAgentInput {
 const USER_TRANSITIONS: Record<AgentStatus, AgentStatus[]> = {
     [AgentStatus.DRAFT]: [AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ACTIVE]: [AgentStatus.PAUSED, AgentStatus.ARCHIVED],
-    [AgentStatus.RUNNING]: [AgentStatus.ARCHIVED],
+    [AgentStatus.RUNNING]: [AgentStatus.PAUSED, AgentStatus.ARCHIVED],
     [AgentStatus.PAUSED]: [AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ERROR]: [AgentStatus.PAUSED, AgentStatus.ACTIVE, AgentStatus.ARCHIVED],
     [AgentStatus.ARCHIVED]: [],
 };
+
+/**
+ * The runs that claim the Agent when they start (`active → running`) and
+ * release it when they end: the scheduled heartbeat and "Run now". Task, chat
+ * and session runs never touch the Agent's status.
+ */
+const CLAIMING_RUN_KINDS: AgentRunTriggerKind[] = ['heartbeat', 'manual'];
+
+const UNFINISHED_RUN_STATUSES: AgentRunStatus[] = ['queued', 'running'];
 
 /**
  * Core service for the Agents feature (agents/plan.md §2 services
@@ -308,6 +325,11 @@ export class AgentsService {
         // converges on this service. Appended LAST + @Optional(): absent,
         // nothing is written.
         @Optional() private readonly activityLog?: ActivityLogService,
+        // Resume asks it whether the run the Agent was paused in still works.
+        // Appended LAST + @Optional(), raw repo like the ones above.
+        @Optional()
+        @InjectRepository(AgentRun)
+        private readonly agentRunRepo?: Repository<AgentRun>,
     ) {}
 
     /**
@@ -1185,7 +1207,8 @@ export class AgentsService {
         if (!allowed.includes(to)) {
             throw new BadRequestException(`Cannot transition Agent from ${agent.status} to ${to}.`);
         }
-        const ok = await this.agents.transitionStatus(id, agent.status, to);
+        const landing = await this.landingStatus(agent, to);
+        const ok = await this.agents.transitionStatus(id, agent.status, landing);
         if (!ok) {
             throw new ConflictException('Agent status changed between read and write — retry.');
         }
@@ -1216,9 +1239,55 @@ export class AgentsService {
             const next = computeNextHeartbeat(agent.heartbeatCadence, new Date()) ?? new Date();
             await this.agents.updateById(id, { nextHeartbeatAt: next });
         }
+        if (landing === AgentStatus.RUNNING) {
+            await this.releaseIfRunEnded(agent);
+        }
         const refreshed = await this.agents.findById(id);
         if (!refreshed) throw new NotFoundException('Agent vanished after transition');
         return toAgentDto(refreshed);
+    }
+
+    /**
+     * The status a transition writes. A pause lets the run in progress finish,
+     * so an Agent resumed before that run ends goes back to `running`: as
+     * `active`, its next slot or "Run now" would start a second run beside it.
+     * The run releases the Agent when it ends, as it does without a pause.
+     */
+    private async landingStatus(agent: Agent, to: AgentStatus): Promise<AgentStatus> {
+        const isResumeAfterPause = agent.status === AgentStatus.PAUSED && to === AgentStatus.ACTIVE;
+        if (!isResumeAfterPause) return to;
+        const runHoldsAgent = await this.isHeldByRun(agent);
+        if (runHoldsAgent) return AgentStatus.RUNNING;
+        return to;
+    }
+
+    /**
+     * Whether a run that claimed this Agent is still going. A claim older than
+     * the stuck timeout does not count, by the rule of the dispatcher's stuck
+     * sweep: its worker is gone and would never release the Agent.
+     */
+    private async isHeldByRun(agent: Agent): Promise<boolean> {
+        if (!this.agentRunRepo || !agent.lastRunAt) return false;
+        const stuckTimeoutMs = config.agents.getStuckTimeoutMinutes() * 60_000;
+        const claimAgeMs = Date.now() - agent.lastRunAt.getTime();
+        if (claimAgeMs >= stuckTimeoutMs) return false;
+        return this.agentRunRepo.existsBy({
+            agentId: agent.id,
+            triggerKind: In(CLAIMING_RUN_KINDS),
+            status: In(UNFINISHED_RUN_STATUSES),
+            queuedReason: IsNull(),
+        });
+    }
+
+    /**
+     * The run can end between the check and the write of `running`: its own
+     * release then found a paused Agent and left it alone, so nothing else
+     * would move this one back to `active`.
+     */
+    private async releaseIfRunEnded(agent: Agent): Promise<void> {
+        const runHoldsAgent = await this.isHeldByRun(agent);
+        if (runHoldsAgent) return;
+        await this.agents.transitionStatus(agent.id, AgentStatus.RUNNING, AgentStatus.ACTIVE);
     }
 
     /**
