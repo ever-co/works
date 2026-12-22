@@ -57,8 +57,8 @@ export function DeployTokenAlert({
                                 href={ROUTES.DASHBOARD_PLUGIN_DETAIL(providerId)}
                                 className={cn(
                                     'inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors',
-                                    'bg-primary dark:bg-primary-dark text-white',
-                                    'hover:bg-primary/90 dark:hover:bg-primary-dark/90',
+                                    'bg-primary text-white',
+                                    'hover:bg-primary/90',
                                 )}
                             >
                                 <Settings className="w-4 h-4" />
