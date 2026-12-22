@@ -23,6 +23,7 @@ export interface Binding {
     retrieval?: RetrievalMode;
     organizationId?: string | null;
     ownerId?: string;
+    ownershipEpoch?: number;
     payer?: WorkPayer;
     tenantId: string | null;
     knowledge?: KnowledgeGrant[];
@@ -186,6 +187,7 @@ export class SiteRegistry {
             tenantId: work.tenantId ?? null,
             organizationId: work.organizationId ?? null,
             ownerId: work.userId,
+            ownershipEpoch: epoch,
             payer,
             knowledge,
             origin,
@@ -198,8 +200,9 @@ export class SiteRegistry {
         };
     }
 
-    workForEvidence(authorization: string): string | undefined {
+    private evidenceGrant(authorization: string) {
         if (
+            this.env.WORK_SI_ENABLED !== 'true' ||
             typeof authorization !== 'string' ||
             authorization.length > 512 ||
             !authorization.startsWith('Bearer ')
@@ -211,7 +214,17 @@ export class SiteRegistry {
             const value = this.env[key];
             return value && value.length >= 32 && digest(value) === digest(authorization.slice(7));
         });
-        if (matches.length === 1 && typeof matches[0].workId === 'string') return matches[0].workId;
+        if (matches.length === 1) return matches[0];
+    }
+
+    workForEvidence(authorization: string): string | undefined {
+        const id = this.evidenceGrant(authorization)?.workId;
+        if (typeof id === 'string') return id;
+    }
+
+    allowsEvidence(work: WorkScope, authorization: string) {
+        const entry = this.evidenceGrant(authorization);
+        return Boolean(entry && matchesOwner(entry, work));
     }
 
     token(profile: Profile) {
