@@ -19,6 +19,7 @@ describeAreaStrings({
         'newDialog.teamLabel': ['de', 'it', 'nl'],
         'settings.orgCard.teamLabel': ['de', 'it', 'nl'],
         'guardrails.title': ['de'],
+        'budgets.title': ['de', 'fr', 'it', 'nl'],
         'pageTabs.teams': ['de', 'nl'],
         'pageTabs.agents': ['fr'],
         'pageTabs.sessions': ['fr'],
