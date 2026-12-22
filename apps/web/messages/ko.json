@@ -12850,6 +12850,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "에이전트에게 일 맡기기",
+                "send": "보내기"
+            },
+            "needsYou": {
+                "title": "조치 필요",
+                "overdue": "3일 넘게 대기 중: {count}건",
+                "openAll": "모두 열기({count})",
+                "moreWaiting": "{count}건 더 대기 중",
+                "kinds": {
+                    "approval": "승인",
+                    "question": "질문",
+                    "escalation": "에스컬레이션"
+                },
+                "waitingMinutes": "{count}분 대기",
+                "waitingHours": "{count}시간 대기",
+                "waitingDays": "{count}일 대기",
+                "blocking": "일이 막혀 있음",
+                "open": "열기",
+                "emptyTitle": "지금 조치가 필요한 항목이 없습니다.",
+                "emptyBody": "에이전트가 스스로 결정할 수 없는 일이 있으면 알려 드립니다."
+            },
+            "glance": {
+                "needsYou": "조치 필요",
+                "workingNow": "지금 작업 중",
+                "doneToday": "오늘 완료",
+                "failedToday": "오늘 실패"
+            },
+            "thisWeek": {
+                "title": "이번 주",
+                "window": "최근 7일({scope})",
+                "personalScope": "개인",
+                "organizationScope": "이 조직",
+                "runs": "{count, plural, other {실행 #회}} · 실행당 평균 {avg}",
+                "noAverage": "—",
+                "capBar": "이번 청구 기간: 계정 전체 한도의 {percent}%",
+                "capScopeNote": "한도는 모든 조직에 걸쳐 적용됩니다.",
+                "manageDescription": "계정 전체 지출을 엽니다",
+                "blocked": "새 실행이 차단되었습니다.",
+                "overage": "초과 사용이 허용됩니다.",
+                "noCap": "지출 한도가 설정되지 않았습니다.",
+                "setCap": "한도 설정",
+                "manage": "지출 관리"
+            },
+            "workingNow": {
+                "title": "지금 작업 중({count})",
+                "heading": "지금 작업 중",
+                "fallback": "작업 중…",
+                "elapsedMinutes": "{minutes}분",
+                "elapsedHours": "{hours}시간 {minutes}분",
+                "longRun": "긴 실행",
+                "stillGoing": "아직 진행 중",
+                "seeAll": "모든 실행 보기",
+                "seeAllCount": "모든 실행 보기({count})",
+                "empty": "지금 작업 중인 에이전트가 없습니다.",
+                "emptyAction": "일 맡기기",
+                "unknownAgent": "에이전트"
+            },
+            "recentActivity": {
+                "title": "최근 활동",
+                "openFeed": "피드 열기",
+                "empty": "아직 아무 일도 없었습니다."
+            },
+            "block": {
+                "errorTitle": "{block}을 불러오지 못했습니다.",
+                "retry": "다시 시도",
+                "loading": "불러오는 중",
+                "names": {
+                    "needsYou": "조치가 필요한 항목",
+                    "glance": "오늘의 요약",
+                    "today": "오늘 일정",
+                    "thisWeek": "이번 주 지출",
+                    "workingNow": "지금 작업 중인 에이전트 목록",
+                    "recentActivity": "최근 활동"
+                }
+            },
+            "summaryError": {
+                "title": "아침 보고서를 불러오지 못했습니다.",
+                "body": "모든 것이 계속 실행 중입니다. 지금 이 화면에서 볼 수 없을 뿐입니다.",
+                "action": "다시 시도"
+            },
+            "firstRun": {
+                "title": "아직 아무것도 없습니다.",
+                "body": "에이전트가 일을 시작하면 아침 보고서가 여기에 도착합니다: 조치가 필요한 일, 실행된 일, 들어간 비용.",
+                "action": "첫 에이전트 설정"
+            },
+            "workspace": {
+                "title": "내 워크스페이스",
+                "today": "오늘",
+                "all": "전체"
+            },
+            "more": {
+                "title": "기타",
+                "show": "더 보기",
+                "hide": "간단히 보기"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

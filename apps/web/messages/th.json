@@ -12850,6 +12850,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "มอบหมายงานให้เอเจนต์ของคุณ",
+                "send": "ส่ง"
+            },
+            "needsYou": {
+                "title": "รอคุณดำเนินการ",
+                "overdue": "รอเกิน 3 วัน: {count} รายการ",
+                "openAll": "เปิดทั้งหมด ({count})",
+                "moreWaiting": "รออยู่อีก {count} รายการ",
+                "kinds": {
+                    "approval": "การอนุมัติ",
+                    "question": "คำถาม",
+                    "escalation": "การยกระดับ"
+                },
+                "waitingMinutes": "รอ {count} นาที",
+                "waitingHours": "รอ {count} ชม.",
+                "waitingDays": "รอ {count} วัน",
+                "blocking": "บล็อกงานอยู่",
+                "open": "เปิด",
+                "emptyTitle": "ขณะนี้ไม่มีอะไรที่รอคุณดำเนินการ",
+                "emptyBody": "เอเจนต์ของคุณจะแจ้งทุกเรื่องที่ตัดสินใจเองไม่ได้"
+            },
+            "glance": {
+                "needsYou": "รอคุณดำเนินการ",
+                "workingNow": "กำลังทำงานอยู่",
+                "doneToday": "เสร็จสิ้นวันนี้",
+                "failedToday": "ล้มเหลววันนี้"
+            },
+            "thisWeek": {
+                "title": "สัปดาห์นี้",
+                "window": "7 วันล่าสุด ({scope})",
+                "personalScope": "ส่วนตัว",
+                "organizationScope": "องค์กรนี้",
+                "runs": "{count, plural, other {การรัน # ครั้ง}} · เฉลี่ย {avg} ต่อครั้ง",
+                "noAverage": "—",
+                "capBar": "{percent}% ของเพดานรวมทั้งบัญชีในรอบการเรียกเก็บเงินนี้",
+                "capScopeNote": "เพดานนี้ใช้ร่วมกันในทุกองค์กรของคุณ",
+                "manageDescription": "เปิดค่าใช้จ่ายของทั้งบัญชี",
+                "blocked": "การรันใหม่ถูกบล็อก",
+                "overage": "อนุญาตให้ใช้เกินเพดาน",
+                "noCap": "ยังไม่ได้กำหนดเพดานค่าใช้จ่าย",
+                "setCap": "กำหนดเพดาน",
+                "manage": "จัดการค่าใช้จ่าย"
+            },
+            "workingNow": {
+                "title": "กำลังทำงานอยู่ ({count})",
+                "heading": "กำลังทำงานอยู่",
+                "fallback": "กำลังทำงาน…",
+                "elapsedMinutes": "{minutes} นาที",
+                "elapsedHours": "{hours} ชม. {minutes} นาที",
+                "longRun": "รันนาน",
+                "stillGoing": "ยังรันอยู่",
+                "seeAll": "ดูการรันทั้งหมด",
+                "seeAllCount": "ดูการรันทั้งหมด ({count})",
+                "empty": "ขณะนี้ไม่มีเอเจนต์ทำงานอยู่",
+                "emptyAction": "มอบหมายงาน",
+                "unknownAgent": "เอเจนต์ตัวหนึ่ง"
+            },
+            "recentActivity": {
+                "title": "กิจกรรมล่าสุด",
+                "openFeed": "เปิดฟีด",
+                "empty": "ยังไม่มีอะไรเกิดขึ้น"
+            },
+            "block": {
+                "errorTitle": "โหลด{block}ไม่สำเร็จ",
+                "retry": "ลองอีกครั้ง",
+                "loading": "กำลังโหลด",
+                "names": {
+                    "needsYou": "รายการที่รอคุณดำเนินการ",
+                    "glance": "ภาพรวมวันนี้",
+                    "today": "กำหนดการของวันนี้",
+                    "thisWeek": "ค่าใช้จ่ายของสัปดาห์นี้",
+                    "workingNow": "รายชื่อเอเจนต์ที่กำลังทำงานอยู่",
+                    "recentActivity": "กิจกรรมล่าสุด"
+                }
+            },
+            "summaryError": {
+                "title": "โหลดรายงานประจำเช้าของคุณไม่สำเร็จ",
+                "body": "ทุกอย่างยังคงทำงานอยู่ เพียงแต่หน้าจอนี้แสดงให้เห็นไม่ได้ในขณะนี้",
+                "action": "ลองอีกครั้ง"
+            },
+            "firstRun": {
+                "title": "ยังไม่มีอะไร",
+                "body": "เมื่อเอเจนต์ของคุณเริ่มทำงาน รายงานประจำเช้าจะมาอยู่ที่นี่: สิ่งที่รอคุณดำเนินการ สิ่งที่รันไปแล้ว และค่าใช้จ่ายที่เกิดขึ้น",
+                "action": "ตั้งค่าเอเจนต์ตัวแรกของคุณ"
+            },
+            "workspace": {
+                "title": "พื้นที่ทำงานของคุณ",
+                "today": "วันนี้",
+                "all": "ทั้งหมด"
+            },
+            "more": {
+                "title": "เพิ่มเติม",
+                "show": "แสดงเพิ่มเติม",
+                "hide": "แสดงน้อยลง"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

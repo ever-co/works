@@ -12849,6 +12849,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "העברת משהו לטיפול הסוכנים שלך",
+                "send": "שלח"
+            },
+            "needsYou": {
+                "title": "דורש את תשומת ליבך",
+                "overdue": "בהמתנה יותר מ-3 ימים: {count}",
+                "openAll": "פתח הכול ({count})",
+                "moreWaiting": "עוד {count} בהמתנה",
+                "kinds": {
+                    "approval": "אישור",
+                    "question": "שאלה",
+                    "escalation": "הסלמה"
+                },
+                "waitingMinutes": "בהמתנה {count} דק׳",
+                "waitingHours": "בהמתנה {count} שע׳",
+                "waitingDays": "בהמתנה {count} ימ׳",
+                "blocking": "מעכב עבודה",
+                "open": "פתח",
+                "emptyTitle": "שום דבר לא דורש את תשומת ליבך כרגע.",
+                "emptyBody": "הסוכנים שלך יעלו בפניך כל מה שהם לא יכולים להחליט בעצמם."
+            },
+            "glance": {
+                "needsYou": "בהמתנה לך",
+                "workingNow": "בעבודה כעת",
+                "doneToday": "הושלם היום",
+                "failedToday": "נכשל היום"
+            },
+            "thisWeek": {
+                "title": "השבוע הזה",
+                "window": "7 הימים האחרונים · {scope}",
+                "personalScope": "אישי",
+                "organizationScope": "הארגון הזה",
+                "runs": "{count, plural, one {הרצה אחת} two {שתי הרצות} other {# הרצות}} · ממוצע להרצה: {avg}",
+                "noAverage": "—",
+                "capBar": "{percent}% מהמגבלה ברמת החשבון שלך בתקופת החיוב הנוכחית",
+                "capScopeNote": "המגבלה חלה על כל הארגונים שלך יחד.",
+                "manageDescription": "פותח את ההוצאות ברמת החשבון",
+                "blocked": "הרצות חדשות חסומות.",
+                "overage": "מותרת חריגה מהמגבלה.",
+                "noCap": "לא הוגדרה מגבלת הוצאה.",
+                "setCap": "הגדרת מגבלה",
+                "manage": "ניהול הוצאות"
+            },
+            "workingNow": {
+                "title": "בעבודה כעת ({count})",
+                "heading": "בעבודה כעת",
+                "fallback": "בעבודה…",
+                "elapsedMinutes": "{minutes} דק׳",
+                "elapsedHours": "{hours} שע׳ {minutes} דק׳",
+                "longRun": "הרצה ארוכה",
+                "stillGoing": "עדיין נמשכת",
+                "seeAll": "הצג את כל ההרצות",
+                "seeAllCount": "הצג את כל ההרצות ({count})",
+                "empty": "אף אחד לא עובד כרגע.",
+                "emptyAction": "הקצאת עבודה",
+                "unknownAgent": "סוכן"
+            },
+            "recentActivity": {
+                "title": "פעילות אחרונה",
+                "openFeed": "פתיחת הפיד",
+                "empty": "עדיין לא קרה כלום."
+            },
+            "block": {
+                "errorTitle": "לא ניתן היה לטעון את {block}.",
+                "retry": "נסה שוב",
+                "loading": "בטעינה",
+                "names": {
+                    "needsYou": "מה שדורש את תשומת ליבך",
+                    "glance": "המבט המהיר על היום",
+                    "today": "לוח הזמנים של היום",
+                    "thisWeek": "ההוצאות של השבוע הזה",
+                    "workingNow": "רשימת הסוכנים שבעבודה כעת",
+                    "recentActivity": "הפעילות האחרונה"
+                }
+            },
+            "summaryError": {
+                "title": "לא הצלחנו לטעון את דוח הבוקר שלך.",
+                "body": "הכל עדיין פועל, רק שהמסך הזה לא מצליח לראות את זה כרגע.",
+                "action": "נסה שוב"
+            },
+            "firstRun": {
+                "title": "עדיין אין כאן כלום.",
+                "body": "ברגע שהסוכנים שלך יתחילו לעבוד, דוח הבוקר יופיע כאן: מה דורש את תשומת ליבך, מה רץ וכמה זה עלה.",
+                "action": "הגדרת הסוכן הראשון שלך"
+            },
+            "workspace": {
+                "title": "סביבת העבודה שלך",
+                "today": "היום",
+                "all": "הכל"
+            },
+            "more": {
+                "title": "עוד",
+                "show": "הצג עוד",
+                "hide": "הסתר את התוכן הנוסף"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

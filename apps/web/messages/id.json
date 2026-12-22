@@ -12850,6 +12850,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Serahkan sesuatu kepada agen Anda",
+                "send": "Kirim"
+            },
+            "needsYou": {
+                "title": "Perlu tindakan Anda",
+                "overdue": "{count} menunggu lebih dari 3 hari",
+                "openAll": "Buka semua ({count})",
+                "moreWaiting": "{count} lagi menunggu",
+                "kinds": {
+                    "approval": "Persetujuan",
+                    "question": "Pertanyaan",
+                    "escalation": "Eskalasi"
+                },
+                "waitingMinutes": "menunggu {count}mnt",
+                "waitingHours": "menunggu {count}j",
+                "waitingDays": "menunggu {count}h",
+                "blocking": "menghambat pekerjaan",
+                "open": "Buka",
+                "emptyTitle": "Saat ini tidak ada yang perlu tindakan Anda.",
+                "emptyBody": "Agen Anda akan menyampaikan apa pun yang tidak bisa mereka putuskan sendiri."
+            },
+            "glance": {
+                "needsYou": "perlu tindakan Anda",
+                "workingNow": "sedang bekerja",
+                "doneToday": "selesai hari ini",
+                "failedToday": "gagal hari ini"
+            },
+            "thisWeek": {
+                "title": "Minggu ini",
+                "window": "7 hari terakhir di {scope}",
+                "personalScope": "ruang pribadi",
+                "organizationScope": "Organisasi ini",
+                "runs": "{count, plural, other {# eksekusi}} · rata-rata {avg} per eksekusi",
+                "noAverage": "—",
+                "capBar": "{percent}% dari batas untuk seluruh akun Anda pada periode penagihan ini",
+                "capScopeNote": "Batas ini berlaku untuk seluruh Organisasi Anda.",
+                "manageDescription": "Membuka pengeluaran seluruh akun",
+                "blocked": "Eksekusi baru diblokir.",
+                "overage": "Pengeluaran melebihi batas diizinkan.",
+                "noCap": "Batas pengeluaran belum ditetapkan.",
+                "setCap": "Tetapkan batas",
+                "manage": "Kelola pengeluaran"
+            },
+            "workingNow": {
+                "title": "Sedang bekerja ({count})",
+                "heading": "Sedang bekerja",
+                "fallback": "Sedang bekerja…",
+                "elapsedMinutes": "{minutes}mnt",
+                "elapsedHours": "{hours}j {minutes}mnt",
+                "longRun": "eksekusi panjang",
+                "stillGoing": "masih berlangsung",
+                "seeAll": "Lihat semua eksekusi",
+                "seeAllCount": "Lihat semua eksekusi ({count})",
+                "empty": "Saat ini tidak ada yang sedang bekerja.",
+                "emptyAction": "Berikan pekerjaan",
+                "unknownAgent": "Seorang agen"
+            },
+            "recentActivity": {
+                "title": "Aktivitas terbaru",
+                "openFeed": "Buka feed",
+                "empty": "Belum ada yang terjadi."
+            },
+            "block": {
+                "errorTitle": "Tidak dapat memuat {block}.",
+                "retry": "Coba lagi",
+                "loading": "Memuat",
+                "names": {
+                    "needsYou": "hal-hal yang perlu tindakan Anda",
+                    "glance": "ringkasan hari ini",
+                    "today": "jadwal hari ini",
+                    "thisWeek": "pengeluaran minggu ini",
+                    "workingNow": "daftar yang sedang bekerja",
+                    "recentActivity": "aktivitas terbaru"
+                }
+            },
+            "summaryError": {
+                "title": "Kami tidak dapat memuat laporan pagi Anda.",
+                "body": "Semuanya masih berjalan, hanya saja layar ini tidak bisa melihatnya saat ini.",
+                "action": "Coba lagi"
+            },
+            "firstRun": {
+                "title": "Belum ada apa-apa.",
+                "body": "Begitu agen Anda mulai bekerja, laporan pagi akan muncul di sini: apa yang perlu tindakan Anda, apa yang berjalan, dan berapa biayanya.",
+                "action": "Siapkan agen pertama Anda"
+            },
+            "workspace": {
+                "title": "Ruang kerja Anda",
+                "today": "Hari ini",
+                "all": "Semua"
+            },
+            "more": {
+                "title": "Lainnya",
+                "show": "Tampilkan lebih banyak",
+                "hide": "Sembunyikan lainnya"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

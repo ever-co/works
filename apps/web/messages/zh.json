@@ -12850,6 +12850,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "把事情交给您的代理",
+                "send": "发送"
+            },
+            "needsYou": {
+                "title": "需要您处理",
+                "overdue": "等待超过 3 天：{count} 项",
+                "openAll": "打开全部 ({count})",
+                "moreWaiting": "还有 {count} 项在等待",
+                "kinds": {
+                    "approval": "审批",
+                    "question": "问题",
+                    "escalation": "上报"
+                },
+                "waitingMinutes": "已等 {count} 分",
+                "waitingHours": "已等 {count} 小时",
+                "waitingDays": "已等 {count} 天",
+                "blocking": "正在阻塞工作",
+                "open": "打开",
+                "emptyTitle": "目前没有需要您处理的事项。",
+                "emptyBody": "代理无法自行决定的事项都会向您提出。"
+            },
+            "glance": {
+                "needsYou": "需要您处理",
+                "workingNow": "正在工作",
+                "doneToday": "今日完成",
+                "failedToday": "今日失败"
+            },
+            "thisWeek": {
+                "title": "本周",
+                "window": "最近 7 天（{scope}）",
+                "personalScope": "个人",
+                "organizationScope": "此组织",
+                "runs": "{count, plural, other {# 次运行}} · 平均每次 {avg}",
+                "noAverage": "—",
+                "capBar": "本计费周期：占账户总上限的 {percent}%",
+                "capScopeNote": "该上限适用于您的所有组织。",
+                "manageDescription": "打开整个账户的支出",
+                "blocked": "新的运行已被阻止。",
+                "overage": "允许超额。",
+                "noCap": "未设置支出上限。",
+                "setCap": "设置上限",
+                "manage": "管理支出"
+            },
+            "workingNow": {
+                "title": "正在工作 ({count})",
+                "heading": "正在工作",
+                "fallback": "工作中…",
+                "elapsedMinutes": "{minutes} 分",
+                "elapsedHours": "{hours} 小时 {minutes} 分",
+                "longRun": "长时间运行",
+                "stillGoing": "仍在运行",
+                "seeAll": "查看所有运行",
+                "seeAllCount": "查看所有运行 ({count})",
+                "empty": "目前没有代理在工作。",
+                "emptyAction": "分配一些工作",
+                "unknownAgent": "某个代理"
+            },
+            "recentActivity": {
+                "title": "最近活动",
+                "openFeed": "打开动态",
+                "empty": "还没有发生任何事。"
+            },
+            "block": {
+                "errorTitle": "无法加载{block}。",
+                "retry": "重试",
+                "loading": "加载中",
+                "names": {
+                    "needsYou": "需要您处理的事项",
+                    "glance": "今日概览",
+                    "today": "今天的计划",
+                    "thisWeek": "本周支出",
+                    "workingNow": "正在工作的代理",
+                    "recentActivity": "最近活动"
+                }
+            },
+            "summaryError": {
+                "title": "无法加载您的晨间报告。",
+                "body": "一切仍在运行，只是此页面目前无法显示。",
+                "action": "重试"
+            },
+            "firstRun": {
+                "title": "暂无内容。",
+                "body": "代理开始工作后，晨间报告会出现在这里：需要您处理的事项、运行过的内容以及花费。",
+                "action": "设置您的第一个代理"
+            },
+            "workspace": {
+                "title": "您的工作区",
+                "today": "今天",
+                "all": "全部"
+            },
+            "more": {
+                "title": "更多",
+                "show": "展开更多",
+                "hide": "收起"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

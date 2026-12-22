@@ -12849,6 +12849,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Възложете нещо на агентите си",
+                "send": "Изпрати"
+            },
+            "needsYou": {
+                "title": "Чака вас",
+                "overdue": "Чакащи повече от 3 дни: {count}",
+                "openAll": "Отвори всички ({count})",
+                "moreWaiting": "Още чакащи: {count}",
+                "kinds": {
+                    "approval": "Одобрение",
+                    "question": "Въпрос",
+                    "escalation": "Ескалация"
+                },
+                "waitingMinutes": "чака от {count} мин.",
+                "waitingHours": "чака от {count} ч.",
+                "waitingDays": "чака от {count} д.",
+                "blocking": "блокира работата",
+                "open": "Отвори",
+                "emptyTitle": "В момента нищо не ви чака.",
+                "emptyBody": "Агентите ви ще отнесат до вас всичко, което не могат да решат сами."
+            },
+            "glance": {
+                "needsYou": "нужно е вашето участие",
+                "workingNow": "в действие сега",
+                "doneToday": "завършено днес",
+                "failedToday": "неуспешно днес"
+            },
+            "thisWeek": {
+                "title": "Тази седмица",
+                "window": "последните 7 дни · {scope}",
+                "personalScope": "Лично",
+                "organizationScope": "тази организация",
+                "runs": "{count, plural, one {# изпълнение} other {# изпълнения}} · средно {avg} на изпълнение",
+                "noAverage": "—",
+                "capBar": "{percent}% от лимита за целия ви акаунт в този период на фактуриране",
+                "capScopeNote": "Лимитът е общ за всички ваши организации.",
+                "manageDescription": "Отваря разходите за целия акаунт",
+                "blocked": "Новите изпълнения са блокирани.",
+                "overage": "Превишението е разрешено.",
+                "noCap": "Няма зададен лимит на разходите.",
+                "setCap": "Задай лимит",
+                "manage": "Управление на разходите"
+            },
+            "workingNow": {
+                "title": "В действие сега ({count})",
+                "heading": "В действие сега",
+                "fallback": "Работи…",
+                "elapsedMinutes": "{minutes} мин.",
+                "elapsedHours": "{hours} ч. {minutes} мин.",
+                "longRun": "дълго изпълнение",
+                "stillGoing": "все още продължава",
+                "seeAll": "Виж всички изпълнения",
+                "seeAllCount": "Виж всички изпълнения ({count})",
+                "empty": "В момента никой не работи.",
+                "emptyAction": "Възложи работа",
+                "unknownAgent": "Агент"
+            },
+            "recentActivity": {
+                "title": "Последна активност",
+                "openFeed": "Отвори потока",
+                "empty": "Още нищо не се е случило."
+            },
+            "block": {
+                "errorTitle": "Не успяхме да заредим {block}.",
+                "retry": "Опитай отново",
+                "loading": "Зареждане",
+                "names": {
+                    "needsYou": "това, което ви чака",
+                    "glance": "краткия преглед за днес",
+                    "today": "графика за днес",
+                    "thisWeek": "разходите за тази седмица",
+                    "workingNow": "списъка на работещите в момента",
+                    "recentActivity": "последната активност"
+                }
+            },
+            "summaryError": {
+                "title": "Не успяхме да заредим сутрешния ви отчет.",
+                "body": "Всичко продължава да работи, просто този екран в момента не го вижда.",
+                "action": "Опитайте отново"
+            },
+            "firstRun": {
+                "title": "Още няма нищо.",
+                "body": "Щом агентите ви започнат да работят, тук ще се появява сутрешният отчет: какво ви чака, какво е изпълнено и колко е струвало.",
+                "action": "Настройте първия си агент"
+            },
+            "workspace": {
+                "title": "Вашето работно пространство",
+                "today": "Днес",
+                "all": "Всичко"
+            },
+            "more": {
+                "title": "Още",
+                "show": "Покажи повече",
+                "hide": "Покажи по-малко"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

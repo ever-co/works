@@ -12850,6 +12850,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Affida qualcosa ai tuoi agenti",
+                "send": "Invia"
+            },
+            "needsYou": {
+                "title": "Richiede il tuo intervento",
+                "overdue": "in attesa da più di 3 giorni: {count}",
+                "openAll": "Apri tutto ({count})",
+                "moreWaiting": "Altri elementi in attesa: {count}",
+                "kinds": {
+                    "approval": "Approvazione",
+                    "question": "Domanda",
+                    "escalation": "Richiesta di intervento"
+                },
+                "waitingMinutes": "in attesa da {count} min",
+                "waitingHours": "in attesa da {count} h",
+                "waitingDays": "in attesa da {count} g",
+                "blocking": "blocca il lavoro",
+                "open": "Apri",
+                "emptyTitle": "Al momento nulla richiede il tuo intervento.",
+                "emptyBody": "I tuoi agenti ti sottoporranno tutto ciò che non possono decidere da soli."
+            },
+            "glance": {
+                "needsYou": "In attesa del tuo intervento",
+                "workingNow": "Al lavoro adesso",
+                "doneToday": "Completato oggi",
+                "failedToday": "Non riuscito oggi"
+            },
+            "thisWeek": {
+                "title": "Questa settimana",
+                "window": "ultimi 7 giorni per {scope}",
+                "personalScope": "il tuo account personale",
+                "organizationScope": "questa organizzazione",
+                "runs": "{count, plural, one {# esecuzione} other {# esecuzioni}} · {avg} in media per esecuzione",
+                "noAverage": "—",
+                "capBar": "{percent}% del limite dell'intero account in questo periodo di fatturazione",
+                "capScopeNote": "Il limite si applica all'insieme delle tue organizzazioni.",
+                "manageDescription": "Apre la spesa dell'intero account",
+                "blocked": "Le nuove esecuzioni sono bloccate.",
+                "overage": "Il superamento del limite è consentito.",
+                "noCap": "Nessun limite di spesa impostato.",
+                "setCap": "Imposta un limite",
+                "manage": "Gestisci la spesa"
+            },
+            "workingNow": {
+                "title": "Al lavoro adesso ({count})",
+                "heading": "Al lavoro adesso",
+                "fallback": "Al lavoro…",
+                "elapsedMinutes": "{minutes} min",
+                "elapsedHours": "{hours} h {minutes} min",
+                "longRun": "esecuzione lunga",
+                "stillGoing": "ancora in corso",
+                "seeAll": "Vedi tutte le esecuzioni",
+                "seeAllCount": "Vedi tutte le esecuzioni ({count})",
+                "empty": "Nessuno sta lavorando in questo momento.",
+                "emptyAction": "Assegna del lavoro",
+                "unknownAgent": "Un agente"
+            },
+            "recentActivity": {
+                "title": "Attività recente",
+                "openFeed": "Apri il feed",
+                "empty": "Non è ancora successo nulla."
+            },
+            "block": {
+                "errorTitle": "Impossibile caricare {block}.",
+                "retry": "Riprova",
+                "loading": "Caricamento",
+                "names": {
+                    "needsYou": "ciò che richiede il tuo intervento",
+                    "glance": "il riepilogo di oggi",
+                    "today": "il programma di oggi",
+                    "thisWeek": "la spesa di questa settimana",
+                    "workingNow": "l'elenco di chi è al lavoro adesso",
+                    "recentActivity": "l'attività recente"
+                }
+            },
+            "summaryError": {
+                "title": "Non siamo riusciti a caricare il tuo report del mattino.",
+                "body": "Tutto continua a funzionare: è solo questa schermata che al momento non riesce a mostrarlo.",
+                "action": "Riprova"
+            },
+            "firstRun": {
+                "title": "Ancora niente.",
+                "body": "Quando i tuoi agenti inizieranno a lavorare, il report del mattino arriverà qui: cosa richiede il tuo intervento, cosa è stato eseguito, quanto è costato.",
+                "action": "Configura il tuo primo agente"
+            },
+            "workspace": {
+                "title": "Il tuo spazio di lavoro",
+                "today": "Oggi",
+                "all": "Tutto"
+            },
+            "more": {
+                "title": "Altro",
+                "show": "Mostra altro",
+                "hide": "Mostra meno"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

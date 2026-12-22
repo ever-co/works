@@ -12850,6 +12850,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Поручите что-нибудь своим агентам",
+                "send": "Отправить"
+            },
+            "needsYou": {
+                "title": "Ждёт вас",
+                "overdue": "В ожидании больше 3 дней: {count}",
+                "openAll": "Открыть все ({count})",
+                "moreWaiting": "Ещё в ожидании: {count}",
+                "kinds": {
+                    "approval": "Одобрение",
+                    "question": "Вопрос",
+                    "escalation": "Эскалация"
+                },
+                "waitingMinutes": "ждёт {count} мин",
+                "waitingHours": "ждёт {count} ч",
+                "waitingDays": "ждёт {count} д",
+                "blocking": "блокирует работу",
+                "open": "Открыть",
+                "emptyTitle": "Сейчас ваше участие не требуется.",
+                "emptyBody": "Агенты обратятся к вам со всем, что не могут решить сами."
+            },
+            "glance": {
+                "needsYou": "нужно ваше участие",
+                "workingNow": "сейчас в работе",
+                "doneToday": "завершено сегодня",
+                "failedToday": "с ошибкой сегодня"
+            },
+            "thisWeek": {
+                "title": "На этой неделе",
+                "window": "последние 7 дней · {scope}",
+                "personalScope": "Личное",
+                "organizationScope": "эта организация",
+                "runs": "{count, plural, one {# запуск} few {# запуска} many {# запусков} other {# запуска}} · в среднем {avg} за запуск",
+                "noAverage": "—",
+                "capBar": "{percent}% лимита на весь аккаунт в этом расчётном периоде",
+                "capScopeNote": "Лимит общий для всех ваших организаций.",
+                "manageDescription": "Открывает расходы по всему аккаунту",
+                "blocked": "Новые запуски заблокированы.",
+                "overage": "Превышение лимита разрешено.",
+                "noCap": "Лимит расходов не задан.",
+                "setCap": "Задать лимит",
+                "manage": "Управлять расходами"
+            },
+            "workingNow": {
+                "title": "Сейчас в работе ({count})",
+                "heading": "Сейчас в работе",
+                "fallback": "Работает…",
+                "elapsedMinutes": "{minutes} мин",
+                "elapsedHours": "{hours} ч {minutes} мин",
+                "longRun": "долгий запуск",
+                "stillGoing": "всё ещё выполняется",
+                "seeAll": "Показать все запуски",
+                "seeAllCount": "Показать все запуски ({count})",
+                "empty": "Сейчас никто не работает.",
+                "emptyAction": "Поручить работу",
+                "unknownAgent": "Агент"
+            },
+            "recentActivity": {
+                "title": "Недавняя активность",
+                "openFeed": "Открыть ленту",
+                "empty": "Пока ничего не произошло."
+            },
+            "block": {
+                "errorTitle": "Не удалось загрузить {block}.",
+                "retry": "Повторить",
+                "loading": "Загрузка",
+                "names": {
+                    "needsYou": "то, что ждёт вас",
+                    "glance": "сводку за сегодня",
+                    "today": "расписание на сегодня",
+                    "thisWeek": "расходы за эту неделю",
+                    "workingNow": "список тех, кто сейчас работает",
+                    "recentActivity": "недавнюю активность"
+                }
+            },
+            "summaryError": {
+                "title": "Не удалось загрузить ваш утренний отчёт.",
+                "body": "Всё по-прежнему работает, просто этот экран сейчас этого не видит.",
+                "action": "Повторить"
+            },
+            "firstRun": {
+                "title": "Пока ничего нет.",
+                "body": "Когда ваши агенты начнут работать, здесь появится утренний отчёт: что ждёт вас, что выполнялось и сколько это стоило.",
+                "action": "Настроить первого агента"
+            },
+            "workspace": {
+                "title": "Ваше рабочее пространство",
+                "today": "Сегодня",
+                "all": "Всё"
+            },
+            "more": {
+                "title": "Ещё",
+                "show": "Показать больше",
+                "hide": "Показать меньше"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",

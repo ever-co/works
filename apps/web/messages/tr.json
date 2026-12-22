@@ -12850,6 +12850,104 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Ajanlarınıza bir iş verin",
+                "send": "Gönder"
+            },
+            "needsYou": {
+                "title": "Müdahaleniz gerekiyor",
+                "overdue": "{count} öğe 3 günden uzun süredir bekliyor",
+                "openAll": "Tümünü aç ({count})",
+                "moreWaiting": "{count} öğe daha bekliyor",
+                "kinds": {
+                    "approval": "Onay",
+                    "question": "Soru",
+                    "escalation": "Eskalasyon"
+                },
+                "waitingMinutes": "bekleme: {count} dk",
+                "waitingHours": "bekleme: {count} sa",
+                "waitingDays": "bekleme: {count} g",
+                "blocking": "işi engelliyor",
+                "open": "Aç",
+                "emptyTitle": "Şu anda müdahalenizi gerektiren bir şey yok.",
+                "emptyBody": "Ajanlarınız kendi başlarına karar veremedikleri her şeyi size iletir."
+            },
+            "glance": {
+                "needsYou": "sizi bekliyor",
+                "workingNow": "şu anda çalışıyor",
+                "doneToday": "bugün tamamlandı",
+                "failedToday": "bugün başarısız oldu"
+            },
+            "thisWeek": {
+                "title": "Bu hafta",
+                "window": "son 7 gün, {scope} için",
+                "personalScope": "kişisel alan",
+                "organizationScope": "bu kuruluş",
+                "runs": "{count, plural, one {# çalıştırma} other {# çalıştırma}} · çalıştırma başına ortalama {avg}",
+                "noAverage": "—",
+                "capBar": "Bu faturalama döneminde hesap genelindeki limitinizin kullanımı: %{percent}",
+                "capScopeNote": "Limit, tüm kuruluşlarınızı birlikte kapsar.",
+                "manageDescription": "Hesap genelindeki harcamayı açar",
+                "blocked": "Yeni çalıştırmalar engelleniyor.",
+                "overage": "Limit aşımına izin veriliyor.",
+                "noCap": "Harcama limiti belirlenmedi.",
+                "setCap": "Limit belirle",
+                "manage": "Harcamayı yönet"
+            },
+            "workingNow": {
+                "title": "Şu anda çalışıyor ({count})",
+                "heading": "Şu anda çalışıyor",
+                "fallback": "Çalışıyor…",
+                "elapsedMinutes": "{minutes} dk",
+                "elapsedHours": "{hours} sa {minutes} dk",
+                "longRun": "uzun çalıştırma",
+                "stillGoing": "hâlâ sürüyor",
+                "seeAll": "Tüm çalıştırmaları gör",
+                "seeAllCount": "Tüm çalıştırmaları gör ({count})",
+                "empty": "Şu anda kimse çalışmıyor.",
+                "emptyAction": "Biraz iş ver",
+                "unknownAgent": "Bir ajan"
+            },
+            "recentActivity": {
+                "title": "Son etkinlik",
+                "openFeed": "Akışı aç",
+                "empty": "Henüz bir şey olmadı."
+            },
+            "block": {
+                "errorTitle": "{block} yüklenemedi.",
+                "retry": "Yeniden dene",
+                "loading": "Yükleniyor",
+                "names": {
+                    "needsYou": "Müdahalenizi gerektirenler",
+                    "glance": "Bugünün özeti",
+                    "today": "Bugünün programı",
+                    "thisWeek": "Bu haftanın harcaması",
+                    "workingNow": "Şu anda çalışanların listesi",
+                    "recentActivity": "Son etkinlik"
+                }
+            },
+            "summaryError": {
+                "title": "Sabah raporunuz yüklenemedi.",
+                "body": "Her şey çalışmaya devam ediyor, yalnızca bu ekran şu anda bunu göremiyor.",
+                "action": "Tekrar dene"
+            },
+            "firstRun": {
+                "title": "Henüz bir şey yok.",
+                "body": "Ajanlarınız çalışmaya başladığında sabah raporu burada görünür: neler müdahalenizi gerektiriyor, neler çalıştı, ne kadara mal oldu.",
+                "action": "İlk ajanınızı kurun"
+            },
+            "workspace": {
+                "title": "Çalışma alanınız",
+                "today": "Bugün",
+                "all": "Tümü"
+            },
+            "more": {
+                "title": "Daha fazla",
+                "show": "Daha fazla göster",
+                "hide": "Fazlasını gizle"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
