@@ -6066,60 +6066,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "التكاليف",
+                "subtitle": "إجمالي الإنفاق على الذكاء الاصطناعي في الفترة المحددة، وأين ذهب: حسب اليوم والوكيل والنموذج والتشغيل.",
+                "loadError": "تعذّر تحميل بعض بيانات التكلفة. حدّث الصفحة للمحاولة مرة أخرى.",
+                "loading": "جارٍ التحميل…",
+                "empty": "لا يوجد إنفاق في هذه الفترة.",
+                "cacheHitNote": "لا يُعرض معدل إصابة ذاكرة التخزين المؤقت: مسار القياس لا يسجّل بعدُ الرموز المقروءة من الذاكرة المؤقتة.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "فترة التقرير",
+                    "days": "{days} يوم"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "إجمالي الإنفاق",
+                    "runs": "عمليات تشغيل الوكلاء",
+                    "avgPerRun": "المتوسط لكل تشغيل"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "الإنفاق اليومي حسب الوكيل",
+                    "byAgent": "حسب الوكيل",
+                    "byModel": "حسب النموذج",
+                    "topRuns": "أعلى عمليات التشغيل تكلفة"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "وكلاء آخرون",
+                    "unattributed": "غير منسوب",
+                    "unknownAgent": "وكيل محذوف",
+                    "noModel": "بلا نموذج"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "الوكيل",
+                    "colCost": "التكلفة",
+                    "colRuns": "التشغيلات",
+                    "colAvg": "المتوسط / تشغيل"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "التكلفة",
+                    "colAgent": "الوكيل",
+                    "colTask": "المهمة",
+                    "colModel": "النموذج",
+                    "colStarted": "البدء",
+                    "colStatus": "الحالة",
+                    "noTask": "تشغيل {trigger}",
+                    "runHint": "التشغيل {runId}",
+                    "openReceipt": "فتح إيصال هذا التشغيل",
+                    "empty": "لا توجد عمليات تشغيل بتكلفة مسوّاة في هذه الفترة.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "في قائمة الانتظار",
+                        "running": "قيد التشغيل",
+                        "completed": "مكتمل",
+                        "failed": "فشل",
+                        "cancelled": "ملغى"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "الوحدات: {units}",
+                    "total": "{total} عبر كل النماذج في هذه الفترة"
                 }
             },
             "agentPlugins": {

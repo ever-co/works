@@ -5840,60 +5840,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "लागत",
+                "subtitle": "चुनी गई अवधि में AI पर कुल खर्च, और वह कहाँ गया: दिन, एजेंट, मॉडल और रन के अनुसार।",
+                "loadError": "कुछ लागत डेटा लोड नहीं हो सका। फिर से कोशिश करने के लिए पेज रीफ़्रेश करें।",
+                "loading": "लोड हो रहा है…",
+                "empty": "इस अवधि में कोई खर्च नहीं।",
+                "cacheHitNote": "कैश-हिट दर नहीं दिखाई जाती: मीटरिंग प्रक्रिया अभी कैश से पढ़े गए टोकन दर्ज नहीं करती।",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "रिपोर्टिंग अवधि",
+                    "days": "{days} दिन"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "कुल खर्च",
+                    "runs": "एजेंट रन",
+                    "avgPerRun": "प्रति रन औसत"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "प्रति दिन खर्च, एजेंट के अनुसार",
+                    "byAgent": "एजेंट के अनुसार",
+                    "byModel": "मॉडल के अनुसार",
+                    "topRuns": "सबसे महंगे रन"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "अन्य एजेंट",
+                    "unattributed": "अनिर्दिष्ट",
+                    "unknownAgent": "हटाया गया एजेंट",
+                    "noModel": "कोई मॉडल नहीं"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "एजेंट",
+                    "colCost": "लागत",
+                    "colRuns": "रन",
+                    "colAvg": "औसत / रन"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "लागत",
+                    "colAgent": "एजेंट",
+                    "colTask": "टास्क",
+                    "colModel": "मॉडल",
+                    "colStarted": "शुरू हुआ",
+                    "colStatus": "स्थिति",
+                    "noTask": "{trigger} रन",
+                    "runHint": "रन {runId}",
+                    "openReceipt": "इस रन की रसीद खोलें",
+                    "empty": "इस अवधि में तय लागत वाला कोई रन नहीं।",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "कतार में",
+                        "running": "चल रहा है",
+                        "completed": "पूर्ण",
+                        "failed": "विफल",
+                        "cancelled": "रद्द"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} यूनिट",
+                    "total": "इस अवधि में सभी मॉडल पर कुल {total}"
                 }
             },
             "agentPlugins": {

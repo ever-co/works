@@ -5840,60 +5840,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Kosten",
+                "subtitle": "De totale AI-uitgaven in de gekozen periode en waar ze naartoe gingen: per dag, agent, model en run.",
+                "loadError": "Een deel van de kostengegevens kon niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.",
+                "loading": "Laden…",
+                "empty": "Geen uitgaven in deze periode.",
+                "cacheHitNote": "Het cache-hitpercentage wordt niet getoond: de meting registreert nog geen tokens die uit de cache zijn gelezen.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Rapportageperiode",
+                    "days": "{days} d"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Totale uitgaven",
+                    "runs": "Agent-runs",
+                    "avgPerRun": "Gemiddeld per run"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Uitgaven per dag, per agent",
+                    "byAgent": "Per agent",
+                    "byModel": "Per model",
+                    "topRuns": "Duurste runs"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Andere agents",
+                    "unattributed": "Niet toegewezen",
+                    "unknownAgent": "Verwijderde agent",
+                    "noModel": "Geen model"
                 },
                 "byAgent": {
                     "colAgent": "Agent",
-                    "colCost": "Cost",
+                    "colCost": "Kosten",
                     "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAvg": "Gem. / run"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
+                    "colCost": "Kosten",
                     "colAgent": "Agent",
-                    "colTask": "Task",
+                    "colTask": "Taak",
                     "colModel": "Model",
-                    "colStarted": "Started",
+                    "colStarted": "Gestart",
                     "colStatus": "Status",
-                    "noTask": "{trigger} run",
+                    "noTask": "Run: {trigger}",
                     "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "openReceipt": "Bon van deze run openen",
+                    "empty": "Geen runs met definitieve kosten in deze periode.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "In wachtrij",
+                        "running": "Bezig",
+                        "completed": "Voltooid",
+                        "failed": "Mislukt",
+                        "cancelled": "Geannuleerd"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} eenheden",
+                    "total": "{total} over alle modellen in deze periode"
                 }
             },
             "agentPlugins": {

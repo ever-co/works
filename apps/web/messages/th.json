@@ -5840,60 +5840,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "ค่าใช้จ่าย",
+                "subtitle": "ยอดใช้จ่าย AI ทั้งหมดในช่วงเวลาที่เลือก และรายละเอียดว่าใช้ไปกับอะไร: ตามวัน เอเจนต์ โมเดล และการรัน",
+                "loadError": "โหลดข้อมูลค่าใช้จ่ายบางส่วนไม่ได้ โหลดหน้านี้ใหม่เพื่อลองอีกครั้ง",
+                "loading": "กำลังโหลด…",
+                "empty": "ไม่มียอดใช้จ่ายในช่วงเวลานี้",
+                "cacheHitNote": "ไม่แสดงอัตราการใช้แคช เนื่องจากระบบวัดการใช้งานยังไม่บันทึกโทเค็นที่อ่านจากแคช",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "ช่วงเวลาของรายงาน",
+                    "days": "{days} วัน"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "ยอดใช้จ่ายรวม",
+                    "runs": "การรันของเอเจนต์",
+                    "avgPerRun": "เฉลี่ยต่อการรัน"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "ยอดใช้จ่ายรายวันตามเอเจนต์",
+                    "byAgent": "ตามเอเจนต์",
+                    "byModel": "ตามโมเดล",
+                    "topRuns": "การรันที่มีค่าใช้จ่ายสูงสุด"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "เอเจนต์อื่น ๆ",
+                    "unattributed": "ไม่ได้ระบุที่มา",
+                    "unknownAgent": "เอเจนต์ที่ถูกลบ",
+                    "noModel": "ไม่มีโมเดล"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "เอเจนต์",
+                    "colCost": "ค่าใช้จ่าย",
+                    "colRuns": "การรัน",
+                    "colAvg": "เฉลี่ย / การรัน"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "ค่าใช้จ่าย",
+                    "colAgent": "เอเจนต์",
+                    "colTask": "งาน",
+                    "colModel": "โมเดล",
+                    "colStarted": "เริ่ม",
+                    "colStatus": "สถานะ",
+                    "noTask": "การรันแบบ {trigger}",
+                    "runHint": "การรัน {runId}",
+                    "openReceipt": "เปิดใบสรุปของการรันนี้",
+                    "empty": "ไม่มีการรันที่สรุปค่าใช้จ่ายแล้วในช่วงเวลานี้",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "อยู่ในคิว",
+                        "running": "กำลังทำงาน",
+                        "completed": "เสร็จสิ้น",
+                        "failed": "ล้มเหลว",
+                        "cancelled": "ยกเลิกแล้ว"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} หน่วย",
+                    "total": "{total} จากทุกโมเดลในช่วงเวลานี้"
                 }
             },
             "agentPlugins": {

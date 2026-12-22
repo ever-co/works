@@ -5840,60 +5840,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Chi phí",
+                "subtitle": "Tổng chi tiêu AI trong kỳ đã chọn và chi tiết đã chi vào đâu: theo ngày, tác nhân, mô hình và lượt chạy.",
+                "loadError": "Không thể tải một phần dữ liệu chi phí. Hãy tải lại trang để thử lại.",
+                "loading": "Đang tải…",
+                "empty": "Không có chi tiêu trong kỳ này.",
+                "cacheHitNote": "Tỷ lệ truy cập bộ nhớ đệm chưa được hiển thị: luồng đo lường chưa ghi nhận token đọc từ bộ nhớ đệm.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Kỳ báo cáo",
+                    "days": "{days} ngày"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Tổng chi tiêu",
+                    "runs": "Lượt chạy của tác nhân",
+                    "avgPerRun": "Trung bình mỗi lượt chạy"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Chi tiêu mỗi ngày, theo tác nhân",
+                    "byAgent": "Theo tác nhân",
+                    "byModel": "Theo mô hình",
+                    "topRuns": "Lượt chạy tốn kém nhất"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Tác nhân khác",
+                    "unattributed": "Chưa xác định nguồn",
+                    "unknownAgent": "Tác nhân đã xóa",
+                    "noModel": "Không có mô hình"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "Tác nhân",
+                    "colCost": "Chi phí",
+                    "colRuns": "Lượt chạy",
+                    "colAvg": "Trung bình / lượt"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
+                    "colCost": "Chi phí",
+                    "colAgent": "Tác nhân",
                     "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colModel": "Mô hình",
+                    "colStarted": "Bắt đầu",
+                    "colStatus": "Trạng thái",
+                    "noTask": "Lượt chạy {trigger}",
+                    "runHint": "Lượt chạy {runId}",
+                    "openReceipt": "Mở biên nhận của lượt chạy này",
+                    "empty": "Không có lượt chạy nào đã chốt chi phí trong kỳ này.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "Trong hàng đợi",
+                        "running": "Đang chạy",
+                        "completed": "Hoàn thành",
+                        "failed": "Thất bại",
+                        "cancelled": "Đã hủy"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} đơn vị",
+                    "total": "{total} trên tất cả mô hình trong kỳ này"
                 }
             },
             "agentPlugins": {

@@ -5840,60 +5840,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Расходы",
+                "subtitle": "Общие расходы на ИИ за выбранный период и на что они пошли: по дням, агентам, моделям и запускам.",
+                "loadError": "Не удалось загрузить часть данных о расходах. Обновите страницу, чтобы попробовать снова.",
+                "loading": "Загрузка…",
+                "empty": "За этот период расходов нет.",
+                "cacheHitNote": "Доля попаданий в кэш не показывается: учёт пока не записывает токены, прочитанные из кэша.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Отчётный период",
+                    "days": "{days} дн."
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Общие расходы",
+                    "runs": "Запуски агентов",
+                    "avgPerRun": "В среднем за запуск"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Расходы по дням и агентам",
+                    "byAgent": "По агентам",
+                    "byModel": "По моделям",
+                    "topRuns": "Самые дорогие запуски"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Другие агенты",
+                    "unattributed": "Без привязки",
+                    "unknownAgent": "Удалённый агент",
+                    "noModel": "Без модели"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "Агент",
+                    "colCost": "Стоимость",
+                    "colRuns": "Запуски",
+                    "colAvg": "Сред. / запуск"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "Стоимость",
+                    "colAgent": "Агент",
+                    "colTask": "Задача",
+                    "colModel": "Модель",
+                    "colStarted": "Начало",
+                    "colStatus": "Статус",
+                    "noTask": "Запуск: {trigger}",
+                    "runHint": "Запуск {runId}",
+                    "openReceipt": "Открыть квитанцию этого запуска",
+                    "empty": "За этот период нет запусков с окончательно рассчитанной стоимостью.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "В очереди",
+                        "running": "Выполняется",
+                        "completed": "Завершено",
+                        "failed": "Ошибка",
+                        "cancelled": "Отменено"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} ед.",
+                    "total": "{total} по всем моделям за этот период"
                 }
             },
             "agentPlugins": {

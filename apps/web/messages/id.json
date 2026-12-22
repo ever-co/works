@@ -5840,60 +5840,61 @@
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Biaya",
+                "subtitle": "Total pengeluaran AI untuk periode yang dipilih, dan ke mana perginya: per hari, agen, model, dan eksekusi.",
+                "loadError": "Sebagian data biaya tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
+                "loading": "Memuat…",
+                "empty": "Tidak ada pengeluaran dalam periode ini.",
+                "cacheHitNote": "Tingkat cache hit tidak ditampilkan: jalur pengukuran belum mencatat token yang dibaca dari cache.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Periode laporan",
+                    "days": "{days} hari"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Total pengeluaran",
+                    "runs": "Eksekusi agen",
+                    "avgPerRun": "Rata-rata per eksekusi"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Pengeluaran per hari, menurut agen",
+                    "byAgent": "Menurut agen",
+                    "byModel": "Menurut model",
+                    "topRuns": "Eksekusi termahal"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Agen lainnya",
+                    "unattributed": "Tidak teratribusi",
+                    "unknownAgent": "Agen yang dihapus",
+                    "noModel": "Tanpa model"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "Agen",
+                    "colCost": "Biaya",
+                    "colRuns": "Eksekusi",
+                    "colAvg": "Rata-rata / eksekusi"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
+                    "colCost": "Biaya",
+                    "colAgent": "Agen",
+                    "colTask": "Tugas",
                     "colModel": "Model",
-                    "colStarted": "Started",
+                    "colStarted": "Dimulai",
                     "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "noTask": "Eksekusi {trigger}",
+                    "runHint": "Eksekusi {runId}",
+                    "openReceipt": "Buka tanda terima eksekusi ini",
+                    "empty": "Tidak ada eksekusi dengan biaya final dalam periode ini.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "Dalam antrean",
+                        "running": "Berjalan",
+                        "completed": "Selesai",
+                        "failed": "Gagal",
+                        "cancelled": "Dibatalkan"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} unit",
+                    "total": "{total} di semua model dalam periode ini"
                 }
             },
             "agentPlugins": {
