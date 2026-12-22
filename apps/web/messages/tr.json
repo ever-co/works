@@ -11744,11 +11744,29 @@
                 "owner": "Sahip",
                 "cadence": "Sıklık",
                 "nextRun": "Sonraki çalıştırma",
-                "status": "Durum"
+                "status": "Durum",
+                "schedule": "Zamanlama",
+                "agent": "Ajan",
+                "next": "Sonraki",
+                "last": "Son",
+                "health": "Sağlık"
             },
             "filters": {
                 "all": "Tümü",
-                "activeOnly": "Yalnızca etkin"
+                "activeOnly": "Yalnızca etkin",
+                "agent": "Ajan",
+                "anyAgent": "Herhangi bir ajan",
+                "status": "Durum",
+                "anyStatus": "Herhangi bir durum",
+                "health": "Sağlık",
+                "anyHealth": "Herhangi bir sağlık durumu",
+                "healthOk": "Sorunsuz",
+                "healthNeverRuns": "Hiç çalışmayacak",
+                "search": "Zamanlamalarda ara…",
+                "searchLabel": "Zamanlamalarda ara",
+                "clear": "Filtreleri temizle",
+                "noMatchTitle": "Bu filtrelerle eşleşen zamanlama yok",
+                "unfilteredTotal": "{total, plural, one {Toplam # zamanlamanız var.} other {Toplam # zamanlamanız var.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Yinelenen görev",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "Kaynak doğrulama",
                 "dataSync": "Veri senkronizasyonu",
                 "inboundTrigger": "Gelen tetikleyici",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Bilgisayar",
+                "appUpstreamSync": "Kaynak depo senkronizasyonu"
             },
             "statuses": {
                 "active": "Aktif",
@@ -11772,10 +11791,143 @@
                 "description": "Yinelenen görevler, ajan sinyalleri, iş zamanlamaları, Mission tik'leri, kaynak doğrulama ve veri senkronizasyonu, bunları ayarladığınızda burada görünecek.",
                 "noResults": "Geçerli filtreyle eşleşen zamanlama yok."
             },
+            "pageSubtitle": "Siz olmadan çalışan her şey",
+            "summaryLine": "{total} zamanlama · {active} aktif · {paused} duraklatılmış",
+            "timezoneNote": "UTC (yerel saatle {local})",
+            "neverRunYet": "henüz hiç çalışmadı",
+            "lastNotTracked": "Bu kaynak için kaydedilmiyor",
             "lastSkipped": "Atlandı",
             "lastSkippedHint": "Son zamanlanmış çalıştırma atlandı: bu zamanlamanın çok fazla önceki çalıştırması hâlâ açık.",
+            "loadMore": "Daha fazla yükle",
+            "loading": "Zamanlamalar yükleniyor…",
+            "showingRange": "{total} zamanlamadan {shown} tanesi gösteriliyor",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "{name} için işlemler",
+                "runNow": "Şimdi çalıştır",
+                "pause": "Duraklat",
+                "resume": "Sürdür",
+                "edit": "Düzenle",
+                "duplicate": "Çoğalt",
+                "reassign": "Başka bir ajana ata…",
+                "openTask": "Görevi aç",
+                "openAgent": "Ajanı aç",
+                "openMission": "Misyonu aç",
+                "openWork": "Work’ü aç",
+                "openTriggers": "Tetikleyicileri aç",
+                "openComputer": "Bilgisayarı aç",
+                "seePastRuns": "Geçmiş çalıştırmaları gör",
+                "seeIdeasRaised": "Ürettiği fikirleri gör"
+            },
+            "controlReasons": {
+                "eventDriven": "Dışarıdan bir olay geldiğinde tetiklenir, bu yüzden şu anda çalıştırılacak bir şey yok",
+                "managedOnWork": "Work’ün kendi ayarlarından yönetilir",
+                "alreadyPaused": "Zaten duraklatılmış",
+                "notPaused": "Duraklatılmış değil",
+                "ended": "Bu zamanlama sona erdi",
+                "ownerArchived": "Sahibi olan ajan arşivlenmiş",
+                "ownerInactive": "Sahibi aktif değil",
+                "noAgent": "Bu zamanlamaya atanmış bir ajan yok",
+                "noAuthoredForm": "Bu zamanlamanın kopyalanabilecek veya taşınabilecek kendi tanımı yok",
+                "notAvailableYet": "Bu zamanlama için henüz kullanılamıyor",
+                "nodeOffline": "Bilgisayar çevrimdışı",
+                "consentMissing": "Bilgisayar --manage ile başlatılmadı"
+            },
+            "nextReasons": {
+                "paused": "Duraklatıldı: sıklık korunuyor",
+                "eventDriven": "Bir olayla tetiklenir",
+                "ended": "Sona erdi",
+                "beyondLookahead": "Bir aydan uzun bir süre sonra tetiklenir",
+                "notScheduledYet": "Henüz planlanmış bir tetiklenme yok",
+                "ownerInactive": "Sahibi aktif değil"
+            },
+            "countdown": {
+                "due": "şimdi",
+                "in": "{value} sonra",
+                "days": "{days} g {hours} sa",
+                "hours": "{hours} sa {minutes} dk",
+                "minutes": "{minutes} dk {seconds} sn",
+                "seconds": "{seconds} sn"
+            },
+            "health": {
+                "ok": "Sorunsuz",
+                "neverRuns": "HİÇ ÇALIŞMAYACAK",
+                "badgeLabel": "Sağlık: {status}",
+                "bannerCount": "{count, plural, one {# zamanlama hiçbir zaman çalışmayacak.} other {# zamanlama hiçbir zaman çalışmayacak.}}",
+                "reviewAndFix": "İncele",
+                "hideReview": "Gizle",
+                "dismiss": "Kapat",
+                "reviewTitle": "Hiçbir zaman çalışmayacak zamanlamalar",
+                "reviewLead": "Burada hiçbir şey değiştirilmez. Her satır, zamanlamanın neden tetiklenemediğini ve bir düzeltmenin neyi değiştireceğini gösterir.",
+                "before": "Önce",
+                "after": "Sonra",
+                "needsDecision": "Karar vermeniz gerekiyor.",
+                "needsEditing": "Düzenlenmesi gerekiyor.",
+                "open": "Aç",
+                "reasons": {
+                    "impossibleDate": "Sıklık, hiç gelmeyecek bir tarih belirtiyor",
+                    "ended": "Bitiş tarihi geçti",
+                    "exhausted": "İzin verilen en fazla çalıştırma sayısına ulaştı",
+                    "pastOneShot": "Tek seferlik çalışma zamanı geçmişte kaldı",
+                    "unparseable": "Sıklığı okunamıyor",
+                    "noAgent": "Çalıştırması için atanmış bir ajan yok",
+                    "ownerArchived": "Çalıştıran ajan arşivlenmiş veya artık yok",
+                    "consentMissing": "Bilgisayarı --manage ile başlatılmadı",
+                    "nodeRemoved": "Bilgisayarı kaldırıldı: başka bir bilgisayara taşıyın",
+                    "nodeUnsupported": "Bilgisayarındaki düğüm çok eski: güncelleyin"
+                },
+                "repairs": {
+                    "clearEndDate": "Bitiş tarihi yok",
+                    "clearOccurrenceCap": "Çalıştırma sınırı yok"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "“{name}” için çok fazla önceki çalıştırma hâlâ açık, bu yüzden sınırı bu çalıştırmayı bekletiyor. Yine de çalıştırılsın mı?"
+                "queuedToast": "Şimdi çalışıyor. Bu, planlanan bir sonraki tetiklenmeyi değiştirmez.",
+                "confirmOnComputer": "\"{name}\" şimdi kendi bilgisayarında çalıştırılsın mı? Bunlar gerçek makineler, deneme ortamı değil.",
+                "tooManyOpenConfirm": "“{name}” için çok fazla önceki çalıştırma hâlâ açık, bu yüzden sınırı bu çalıştırmayı bekletiyor. Yine de çalıştırılsın mı?",
+                "parkedToast": "Diğer çalıştırmaların arkasında sıraya alındı. Bu, planlanan bir sonraki tetiklenmeyi değiştirmez.",
+                "creditsToast": "Kredi bakiyeniz şu anda bir çalıştırma daha karşılamıyor.",
+                "missionTickToast": "Şimdi bir tik çalıştırılıyor. Tik, çalıştırma yerine fikir üretir: neler ürettiğini görmek için misyonu açın.",
+                "refused": {
+                    "alreadyRunning": "Bu zamanlama zaten çalışıyor.",
+                    "noAgent": "Bu zamanlamaya atanmış bir ajan yok.",
+                    "ownerArchived": "Sahibi olan ajan arşivlenmiş.",
+                    "rateLimited": "Son bir dakika içinde zamanlamaları 10 kez çalıştırdınız. Biraz sonra tekrar deneyin.",
+                    "unavailable": "Bu denetim bu zamanlama için kullanılamıyor.",
+                    "noRuntime": "Yapılandırılmış bir iş çalıştırma ortamı yok, bu yüzden bu zamanlama şu anda çalıştırılamaz.",
+                    "failed": "Bu zamanlama çalıştırılamadı. Hiçbir şey değiştirilmedi."
+                }
+            },
+            "pauseToast": "Duraklatıldı. Sıklık ve talimatlar korunuyor.",
+            "resumeToast": "Sürdürüldü. Her zamanki sıklığında tetiklenir.",
+            "pauseFailed": "Bu zamanlama duraklatılamadı. Hiçbir şey değiştirilmedi.",
+            "resumeFailed": "Bu zamanlama sürdürülemedi. Hiçbir şey değiştirilmedi.",
+            "missionPause": {
+                "confirmTitle": "\"{name}\" misyonunun tamamı duraklatılsın mı?",
+                "confirmBody": "Bu sıklık misyona aittir, bu yüzden onu duraklatmak misyonun kendisini duraklatır. Misyon yeni fikir üretmeyi, dolayısıyla yeni iş çıkarmayı bırakır.",
+                "alreadyRaisedNote": "Şimdiye kadar ürettiği fikirler ve Work’ler olduğu gibi kalır.",
+                "openMissionInstead": "Misyonu aç",
+                "confirm": "Misyonu duraklat",
+                "cancel": "İptal"
+            },
+            "degraded": {
+                "sourceFailed": "Bazı zamanlamalar yüklenemedi: {sources}. Diğer her şey gösteriliyor.",
+                "totalsExclude": "Aşağıdaki toplamlara bunlar dahil değildir."
+            },
+            "errors": {
+                "listFailed": "Zamanlamalar yüklenemedi",
+                "listFailedBody": "Sorun bizim tarafımızda, zamanlamalarınızda değil. Hiçbir şey duraklatılmadı veya değiştirilmedi.",
+                "healthFailed": "Sağlık durumu şu anda denetlenemedi."
+            },
+            "emptyWorkspace": {
+                "description": "Zamanlamalar, siz olmadan yapılan işlerdir: sabah taraması, haftalık rapor, her gece yenileme. Bunlardan biriyle başlayın.",
+                "recurringTask": "Bir görevi yinelenen yap",
+                "heartbeat": "Bir ajana sinyal ekle",
+                "workUpdates": "Bir Work’ü kendini güncelleyecek şekilde ayarla"
+            },
+            "create": {
+                "button": "Oluştur",
+                "inboundTriggerHint": "Görev oluşturan imzalı bir webhook"
             }
         },
         "triggers": {

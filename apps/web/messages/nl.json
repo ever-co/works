@@ -11744,11 +11744,29 @@
                 "owner": "Eigenaar",
                 "cadence": "Frequentie",
                 "nextRun": "Volgende uitvoering",
-                "status": "Status"
+                "status": "Status",
+                "schedule": "Planning",
+                "agent": "Agent",
+                "next": "Volgende",
+                "last": "Laatste",
+                "health": "Gezondheid"
             },
             "filters": {
                 "all": "Alle",
-                "activeOnly": "Alleen actieve"
+                "activeOnly": "Alleen actieve",
+                "agent": "Agent",
+                "anyAgent": "Elke agent",
+                "status": "Status",
+                "anyStatus": "Elke status",
+                "health": "Gezondheid",
+                "anyHealth": "Elke gezondheid",
+                "healthOk": "OK",
+                "healthNeverRuns": "Draait nooit",
+                "search": "Planningen zoeken…",
+                "searchLabel": "Planningen zoeken",
+                "clear": "Filters wissen",
+                "noMatchTitle": "Geen planningen voldoen aan deze filters",
+                "unfilteredTotal": "{total, plural, one {Je hebt in totaal # planning.} other {Je hebt in totaal # planningen.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Terugkerende taak",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "Bronvalidatie",
                 "dataSync": "Gegevenssynchronisatie",
                 "inboundTrigger": "Inkomende trigger",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Computer",
+                "appUpstreamSync": "Upstream-synchronisatie"
             },
             "statuses": {
                 "active": "Actief",
@@ -11772,10 +11791,143 @@
                 "description": "Terugkerende taken, agent-heartbeats, werkplanningen, Mission-ticks, bronvalidatie en gegevenssynchronisatie verschijnen hier zodra je ze hebt ingesteld.",
                 "noResults": "Geen planningen komen overeen met het huidige filter."
             },
+            "pageSubtitle": "Alles wat zonder jou draait",
+            "summaryLine": "Planningen: {total} · Actief: {active} · Gepauzeerd: {paused}",
+            "timezoneNote": "UTC ({local} lokale tijd)",
+            "neverRunYet": "nog nooit uitgevoerd",
+            "lastNotTracked": "Niet vastgelegd voor deze bron",
             "lastSkipped": "Overgeslagen",
             "lastSkippedHint": "De laatste geplande run is overgeslagen: er staan nog te veel eerdere runs van dit schema open.",
+            "loadMore": "Meer laden",
+            "loading": "Planningen laden…",
+            "showingRange": "{shown} van {total} weergegeven",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Acties voor {name}",
+                "runNow": "Nu uitvoeren",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "edit": "Bewerken",
+                "duplicate": "Dupliceren",
+                "reassign": "Toewijzen aan een andere agent…",
+                "openTask": "Taak openen",
+                "openAgent": "Agent openen",
+                "openMission": "Missie openen",
+                "openWork": "Work openen",
+                "openTriggers": "Triggers openen",
+                "openComputer": "Computer openen",
+                "seePastRuns": "Eerdere runs bekijken",
+                "seeIdeasRaised": "Aangedragen ideeën bekijken"
+            },
+            "controlReasons": {
+                "eventDriven": "Start wanneer er een externe gebeurtenis binnenkomt, dus er is nu niets om uit te voeren",
+                "managedOnWork": "Wordt beheerd in de instellingen van het Work zelf",
+                "alreadyPaused": "Al gepauzeerd",
+                "notPaused": "Niet gepauzeerd",
+                "ended": "Deze planning is beëindigd",
+                "ownerArchived": "De agent waar deze planning bij hoort, is gearchiveerd",
+                "ownerInactive": "De eigenaar is niet actief",
+                "noAgent": "Er is geen agent toegewezen aan deze planning",
+                "noAuthoredForm": "Deze planning heeft geen zelfgemaakte versie om te kopiëren of te verplaatsen",
+                "notAvailableYet": "Nog niet beschikbaar voor deze planning",
+                "nodeOffline": "De computer is offline",
+                "consentMissing": "De computer is niet gestart met --manage"
+            },
+            "nextReasons": {
+                "paused": "Gepauzeerd: de frequentie blijft bewaard",
+                "eventDriven": "Start bij een gebeurtenis",
+                "ended": "Beëindigd",
+                "beyondLookahead": "Start pas over meer dan een maand",
+                "notScheduledYet": "Nog geen start gepland",
+                "ownerInactive": "De eigenaar is niet actief"
+            },
+            "countdown": {
+                "due": "nu aan de beurt",
+                "in": "over {value}",
+                "days": "{days} d {hours} u",
+                "hours": "{hours} u {minutes} min",
+                "minutes": "{minutes} min {seconds} s",
+                "seconds": "{seconds} s"
+            },
+            "health": {
+                "ok": "OK",
+                "neverRuns": "DRAAIT NOOIT",
+                "badgeLabel": "Gezondheid: {status}",
+                "bannerCount": "{count, plural, one {# planning zal nooit draaien.} other {# planningen zullen nooit draaien.}}",
+                "reviewAndFix": "Bekijken",
+                "hideReview": "Verbergen",
+                "dismiss": "Sluiten",
+                "reviewTitle": "Planningen die nooit zullen draaien",
+                "reviewLead": "Hier wordt niets gewijzigd. Elke rij laat zien waarom de planning niet kan starten en wat een oplossing zou veranderen.",
+                "before": "Voor",
+                "after": "Na",
+                "needsDecision": "Er is een beslissing nodig.",
+                "needsEditing": "Moet worden bewerkt.",
+                "open": "Openen",
+                "reasons": {
+                    "impossibleDate": "De frequentie noemt een datum die nooit voorkomt",
+                    "ended": "De einddatum is verstreken",
+                    "exhausted": "Het maximale aantal runs is opgebruikt",
+                    "pastOneShot": "Het eenmalige tijdstip ligt in het verleden",
+                    "unparseable": "De frequentie kan niet worden gelezen",
+                    "noAgent": "Er is geen agent toegewezen om dit uit te voeren",
+                    "ownerArchived": "De agent die dit uitvoert, is gearchiveerd of bestaat niet meer",
+                    "consentMissing": "De bijbehorende computer is niet gestart met --manage",
+                    "nodeRemoved": "De bijbehorende computer is verwijderd: kies een andere",
+                    "nodeUnsupported": "De node op de bijbehorende computer is te oud: werk die bij"
+                },
+                "repairs": {
+                    "clearEndDate": "Geen einddatum",
+                    "clearOccurrenceCap": "Geen limiet op runs"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Er staan nog te veel eerdere runs van ‘{name}’ open, dus de limiet houdt deze run tegen. Toch uitvoeren?"
+                "queuedToast": "Wordt nu uitgevoerd. De volgende geplande start verandert hierdoor niet.",
+                "confirmOnComputer": "“{name}” nu uitvoeren op de bijbehorende computer? Dit zijn echte machines, geen sandbox.",
+                "tooManyOpenConfirm": "Er staan nog te veel eerdere runs van ‘{name}’ open, dus de limiet houdt deze run tegen. Toch uitvoeren?",
+                "parkedToast": "In de wachtrij achter andere runs. De volgende geplande start verandert hierdoor niet.",
+                "creditsToast": "Je creditsaldo is op dit moment niet genoeg voor nog een run.",
+                "missionTickToast": "Er wordt nu één tick uitgevoerd. Een tick levert ideeën op en start geen run. Open de missie om te zien wat eruit is gekomen.",
+                "refused": {
+                    "alreadyRunning": "Deze planning wordt al uitgevoerd.",
+                    "noAgent": "Er is geen agent toegewezen aan deze planning.",
+                    "ownerArchived": "De agent waar deze planning bij hoort, is gearchiveerd.",
+                    "rateLimited": "Je hebt in de afgelopen minuut 10 keer een planning uitgevoerd. Probeer het zo opnieuw.",
+                    "unavailable": "Deze actie is niet beschikbaar voor deze planning.",
+                    "noRuntime": "Er is geen job-runtime geconfigureerd, dus deze planning kan nu niet worden uitgevoerd.",
+                    "failed": "Deze planning kon niet worden uitgevoerd. Er is niets gewijzigd."
+                }
+            },
+            "pauseToast": "Gepauzeerd. De frequentie en instructies blijven bewaard.",
+            "resumeToast": "Hervat. De planning start weer op de gebruikelijke momenten.",
+            "pauseFailed": "Deze planning kon niet worden gepauzeerd. Er is niets gewijzigd.",
+            "resumeFailed": "Deze planning kon niet worden hervat. Er is niets gewijzigd.",
+            "missionPause": {
+                "confirmTitle": "De hele missie “{name}” pauzeren?",
+                "confirmBody": "Deze frequentie hoort bij de missie. Als je die pauzeert, pauzeer je dus de missie zelf. De missie draagt dan geen nieuwe ideeën meer aan en levert daardoor ook geen nieuw werk meer op.",
+                "alreadyRaisedNote": "De ideeën en Works die er al uit zijn voortgekomen, blijven precies zoals ze zijn.",
+                "openMissionInstead": "Missie openen",
+                "confirm": "Missie pauzeren",
+                "cancel": "Annuleren"
+            },
+            "degraded": {
+                "sourceFailed": "Sommige planningen konden niet worden geladen: {sources}. Al het andere wordt weergegeven.",
+                "totalsExclude": "In de totalen hieronder zijn ze niet meegeteld."
+            },
+            "errors": {
+                "listFailed": "Planningen konden niet worden geladen",
+                "listFailedBody": "Het probleem ligt bij ons, niet bij je planningen. Er is niets gepauzeerd of gewijzigd.",
+                "healthFailed": "De gezondheid kon nu niet worden gecontroleerd."
+            },
+            "emptyWorkspace": {
+                "description": "Planningen doen het werk dat zonder jou gebeurt: een ochtendscan, een weekrapport, een nachtelijke verversing. Begin met een van deze opties.",
+                "recurringTask": "Een taak laten terugkeren",
+                "heartbeat": "Een agent een heartbeat geven",
+                "workUpdates": "Een Work zichzelf laten bijwerken"
+            },
+            "create": {
+                "button": "Aanmaken",
+                "inboundTriggerHint": "Een ondertekende webhook die een taak aanmaakt"
             }
         },
         "triggers": {

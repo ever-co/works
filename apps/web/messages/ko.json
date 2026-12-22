@@ -11744,11 +11744,29 @@
                 "owner": "소유자",
                 "cadence": "주기",
                 "nextRun": "다음 실행",
-                "status": "상태"
+                "status": "상태",
+                "schedule": "일정",
+                "agent": "에이전트",
+                "next": "다음",
+                "last": "마지막",
+                "health": "상태 점검"
             },
             "filters": {
                 "all": "전체",
-                "activeOnly": "활성만"
+                "activeOnly": "활성만",
+                "agent": "에이전트",
+                "anyAgent": "모든 에이전트",
+                "status": "상태",
+                "anyStatus": "모든 상태",
+                "health": "상태 점검",
+                "anyHealth": "모든 점검 결과",
+                "healthOk": "정상",
+                "healthNeverRuns": "실행되지 않음",
+                "search": "일정 검색…",
+                "searchLabel": "일정 검색",
+                "clear": "필터 지우기",
+                "noMatchTitle": "이 필터와 일치하는 일정이 없습니다",
+                "unfilteredTotal": "{total, plural, other {일정이 모두 #개 있습니다.}}"
             },
             "sourceTypes": {
                 "recurringTask": "반복 작업",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "소스 검증",
                 "dataSync": "데이터 동기화",
                 "inboundTrigger": "수신 트리거",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "컴퓨터",
+                "appUpstreamSync": "업스트림 동기화"
             },
             "statuses": {
                 "active": "활성",
@@ -11772,10 +11791,143 @@
                 "description": "반복 작업, 에이전트 하트비트, 워크 일정, Mission 틱, 소스 검증, 데이터 동기화를 설정하면 여기에 표시됩니다.",
                 "noResults": "현재 필터와 일치하는 일정이 없습니다."
             },
+            "pageSubtitle": "직접 손대지 않아도 실행되는 모든 것",
+            "summaryLine": "일정 {total}개 · 활성 {active}개 · 일시중지 {paused}개",
+            "timezoneNote": "UTC(현지 시간 {local})",
+            "neverRunYet": "아직 실행된 적 없음",
+            "lastNotTracked": "이 소스에서는 기록되지 않습니다",
             "lastSkipped": "건너뜀",
             "lastSkippedHint": "마지막 예약 실행을 건너뛰었습니다: 이 스케줄의 이전 실행이 아직 너무 많이 열려 있습니다.",
+            "loadMore": "더 불러오기",
+            "loading": "일정을 불러오는 중…",
+            "showingRange": "{total}개 중 {shown}개 표시",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "{name} 작업",
+                "runNow": "지금 실행",
+                "pause": "일시중지",
+                "resume": "재개",
+                "edit": "편집",
+                "duplicate": "복제",
+                "reassign": "다른 에이전트에 다시 할당…",
+                "openTask": "작업 열기",
+                "openAgent": "에이전트 열기",
+                "openMission": "미션 열기",
+                "openWork": "Work 열기",
+                "openTriggers": "트리거 열기",
+                "openComputer": "컴퓨터 열기",
+                "seePastRuns": "지난 실행 보기",
+                "seeIdeasRaised": "제안된 아이디어 보기"
+            },
+            "controlReasons": {
+                "eventDriven": "외부 이벤트가 도착하면 실행되므로 지금 실행할 것이 없습니다",
+                "managedOnWork": "해당 Work의 설정에서 관리됩니다",
+                "alreadyPaused": "이미 일시중지되었습니다",
+                "notPaused": "일시중지되지 않았습니다",
+                "ended": "종료된 일정입니다",
+                "ownerArchived": "소유한 에이전트가 보관되었습니다",
+                "ownerInactive": "소유자가 활성 상태가 아닙니다",
+                "noAgent": "이 일정에 할당된 에이전트가 없습니다",
+                "noAuthoredForm": "이 일정에는 복제하거나 옮길 수 있는 정의가 없습니다",
+                "notAvailableYet": "이 일정에서는 아직 사용할 수 없습니다",
+                "nodeOffline": "컴퓨터가 오프라인입니다",
+                "consentMissing": "컴퓨터가 --manage 옵션으로 시작되지 않았습니다"
+            },
+            "nextReasons": {
+                "paused": "일시중지됨: 주기는 유지됩니다",
+                "eventDriven": "이벤트 발생 시 실행",
+                "ended": "종료됨",
+                "beyondLookahead": "한 달 이상 지난 후에 실행됩니다",
+                "notScheduledYet": "아직 예약된 실행이 없습니다",
+                "ownerInactive": "소유자가 활성 상태가 아닙니다"
+            },
+            "countdown": {
+                "due": "곧 실행",
+                "in": "{value} 후",
+                "days": "{days}일 {hours}시간",
+                "hours": "{hours}시간 {minutes}분",
+                "minutes": "{minutes}분 {seconds}초",
+                "seconds": "{seconds}초"
+            },
+            "health": {
+                "ok": "정상",
+                "neverRuns": "실행되지 않음",
+                "badgeLabel": "상태 점검: {status}",
+                "bannerCount": "{count, plural, other {앞으로 실행되지 않을 일정이 #개 있습니다.}}",
+                "reviewAndFix": "검토",
+                "hideReview": "숨기기",
+                "dismiss": "닫기",
+                "reviewTitle": "앞으로 실행되지 않을 일정",
+                "reviewLead": "여기서는 아무것도 변경되지 않습니다. 각 행에 실행할 수 없는 이유와 수정하면 무엇이 바뀌는지 표시됩니다.",
+                "before": "변경 전",
+                "after": "변경 후",
+                "needsDecision": "결정이 필요합니다.",
+                "needsEditing": "편집이 필요합니다.",
+                "open": "열기",
+                "reasons": {
+                    "impossibleDate": "주기에 존재하지 않는 날짜가 지정되어 있습니다",
+                    "ended": "종료일이 지났습니다",
+                    "exhausted": "최대 실행 횟수를 모두 사용했습니다",
+                    "pastOneShot": "일회성 실행 시각이 이미 지났습니다",
+                    "unparseable": "주기를 읽을 수 없습니다",
+                    "noAgent": "실행할 에이전트가 할당되지 않았습니다",
+                    "ownerArchived": "실행하는 에이전트가 보관되었거나 더 이상 존재하지 않습니다",
+                    "consentMissing": "해당 컴퓨터가 --manage 옵션으로 시작되지 않았습니다",
+                    "nodeRemoved": "해당 컴퓨터가 제거되었습니다. 다른 컴퓨터로 옮기세요",
+                    "nodeUnsupported": "해당 컴퓨터의 노드가 너무 오래되었습니다. 업데이트하세요"
+                },
+                "repairs": {
+                    "clearEndDate": "종료일 없음",
+                    "clearOccurrenceCap": "실행 횟수 제한 없음"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "“{name}”의 이전 실행이 아직 너무 많이 열려 있어 제한 때문에 이 실행이 보류되었습니다. 그래도 실행할까요?"
+                "queuedToast": "지금 실행합니다. 다음 예약 실행은 바뀌지 않습니다.",
+                "confirmOnComputer": "“{name}”을(를) 해당 컴퓨터에서 지금 실행할까요? 샌드박스가 아닌 실제 머신입니다.",
+                "tooManyOpenConfirm": "“{name}”의 이전 실행이 아직 너무 많이 열려 있어 제한 때문에 이 실행이 보류되었습니다. 그래도 실행할까요?",
+                "parkedToast": "다른 실행 뒤에 대기열에 추가되었습니다. 다음 예약 실행은 바뀌지 않습니다.",
+                "creditsToast": "현재 크레딧 잔액으로는 더 실행할 수 없습니다.",
+                "missionTickToast": "지금 틱을 한 번 실행합니다. 틱은 실행이 아니라 아이디어를 만들어 냅니다. 미션을 열어 제안된 내용을 확인하세요.",
+                "refused": {
+                    "alreadyRunning": "이 일정은 이미 실행 중입니다.",
+                    "noAgent": "이 일정에 할당된 에이전트가 없습니다.",
+                    "ownerArchived": "소유한 에이전트가 보관되었습니다.",
+                    "rateLimited": "지난 1분 동안 일정을 10번 실행했습니다. 잠시 후 다시 시도하세요.",
+                    "unavailable": "이 일정에서는 이 기능을 사용할 수 없습니다.",
+                    "noRuntime": "작업 런타임이 구성되지 않아 이 일정을 지금 실행할 수 없습니다.",
+                    "failed": "이 일정을 실행하지 못했습니다. 변경된 내용은 없습니다."
+                }
+            },
+            "pauseToast": "일시중지되었습니다. 주기와 지침은 유지됩니다.",
+            "resumeToast": "재개되었습니다. 평소 주기에 따라 실행됩니다.",
+            "pauseFailed": "이 일정을 일시중지하지 못했습니다. 변경된 내용은 없습니다.",
+            "resumeFailed": "이 일정을 재개하지 못했습니다. 변경된 내용은 없습니다.",
+            "missionPause": {
+                "confirmTitle": "“{name}” 미션 전체를 일시중지할까요?",
+                "confirmBody": "이 주기는 미션에 속하므로, 일시중지하면 미션 자체가 일시중지됩니다. 미션이 새 아이디어를 제안하지 않게 되어 새로운 일도 만들어지지 않습니다.",
+                "alreadyRaisedNote": "이미 제안된 아이디어와 Work는 그대로 유지됩니다.",
+                "openMissionInstead": "미션 열기",
+                "confirm": "미션 일시중지",
+                "cancel": "취소"
+            },
+            "degraded": {
+                "sourceFailed": "일부 일정을 불러오지 못했습니다: {sources}. 나머지는 모두 표시됩니다.",
+                "totalsExclude": "아래 합계에는 포함되지 않습니다."
+            },
+            "errors": {
+                "listFailed": "일정을 불러오지 못했습니다",
+                "listFailedBody": "일정이 아니라 저희 쪽의 문제입니다. 일시중지되거나 변경된 것은 없습니다.",
+                "healthFailed": "지금은 상태를 점검할 수 없습니다."
+            },
+            "emptyWorkspace": {
+                "description": "일정은 직접 하지 않아도 진행되는 일입니다. 아침 점검, 주간 보고서, 매일 밤 새로고침 같은 것들입니다. 다음 중 하나로 시작해 보세요.",
+                "recurringTask": "작업을 반복으로 설정",
+                "heartbeat": "에이전트에 하트비트 설정",
+                "workUpdates": "Work 자동 업데이트 설정"
+            },
+            "create": {
+                "button": "만들기",
+                "inboundTriggerHint": "작업을 생성하는 서명된 웹훅"
             }
         },
         "triggers": {

@@ -11744,11 +11744,29 @@
                 "owner": "Pemilik",
                 "cadence": "Frekuensi",
                 "nextRun": "Pelaksanaan berikutnya",
-                "status": "Status"
+                "status": "Status",
+                "schedule": "Jadwal",
+                "agent": "Agen",
+                "next": "Berikutnya",
+                "last": "Terakhir",
+                "health": "Kesehatan"
             },
             "filters": {
                 "all": "Semua",
-                "activeOnly": "Hanya aktif"
+                "activeOnly": "Hanya aktif",
+                "agent": "Agen",
+                "anyAgent": "Semua agen",
+                "status": "Status",
+                "anyStatus": "Semua status",
+                "health": "Kesehatan",
+                "anyHealth": "Semua status kesehatan",
+                "healthOk": "OK",
+                "healthNeverRuns": "Tidak akan pernah berjalan",
+                "search": "Cari jadwal…",
+                "searchLabel": "Cari jadwal",
+                "clear": "Hapus filter",
+                "noMatchTitle": "Tidak ada jadwal yang cocok dengan filter ini",
+                "unfilteredTotal": "{total, plural, other {Anda memiliki total # jadwal.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Tugas berulang",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "Validasi sumber",
                 "dataSync": "Sinkronisasi data",
                 "inboundTrigger": "Pemicu masuk",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Komputer",
+                "appUpstreamSync": "Sinkronisasi repositori sumber"
             },
             "statuses": {
                 "active": "Aktif",
@@ -11772,10 +11791,143 @@
                 "description": "Tugas berulang, heartbeat agen, jadwal karya, tick Mission, validasi sumber, dan sinkronisasi data akan muncul di sini setelah Anda mengaturnya.",
                 "noResults": "Tidak ada jadwal yang cocok dengan filter saat ini."
             },
+            "pageSubtitle": "Semua yang berjalan tanpa Anda",
+            "summaryLine": "{total} jadwal · {active} aktif · {paused} dijeda",
+            "timezoneNote": "UTC ({local} waktu setempat)",
+            "neverRunYet": "belum pernah berjalan",
+            "lastNotTracked": "Tidak dicatat untuk sumber ini",
             "lastSkipped": "Dilewati",
             "lastSkippedHint": "Eksekusi terjadwal terakhir dilewati: terlalu banyak eksekusi sebelumnya dari jadwal ini yang masih terbuka.",
+            "loadMore": "Muat lebih banyak",
+            "loading": "Memuat jadwal…",
+            "showingRange": "Menampilkan {shown} dari {total}",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Tindakan untuk {name}",
+                "runNow": "Jalankan sekarang",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "edit": "Ubah",
+                "duplicate": "Duplikat",
+                "reassign": "Alihkan ke agen lain…",
+                "openTask": "Buka tugas",
+                "openAgent": "Buka agen",
+                "openMission": "Buka misi",
+                "openWork": "Buka Work",
+                "openTriggers": "Buka pemicu",
+                "openComputer": "Buka komputer",
+                "seePastRuns": "Lihat eksekusi sebelumnya",
+                "seeIdeasRaised": "Lihat ide yang dihasilkan"
+            },
+            "controlReasons": {
+                "eventDriven": "Jadwal ini terpicu saat ada peristiwa dari luar, jadi tidak ada yang dapat dijalankan sekarang",
+                "managedOnWork": "Dikelola di pengaturan Work itu sendiri",
+                "alreadyPaused": "Sudah dijeda",
+                "notPaused": "Tidak sedang dijeda",
+                "ended": "Jadwal ini sudah berakhir",
+                "ownerArchived": "Agen pemiliknya diarsipkan",
+                "ownerInactive": "Pemiliknya tidak aktif",
+                "noAgent": "Tidak ada agen yang ditugaskan ke jadwal ini",
+                "noAuthoredForm": "Jadwal ini tidak memiliki definisi sendiri yang dapat disalin atau dipindahkan",
+                "notAvailableYet": "Belum tersedia untuk jadwal ini",
+                "nodeOffline": "Komputer sedang terputus",
+                "consentMissing": "Komputer tidak dijalankan dengan --manage"
+            },
+            "nextReasons": {
+                "paused": "Dijeda: frekuensinya tetap disimpan",
+                "eventDriven": "Terpicu oleh peristiwa",
+                "ended": "Berakhir",
+                "beyondLookahead": "Terpicu lebih dari sebulan lagi",
+                "notScheduledYet": "Belum ada waktu pemicuan yang terjadwal",
+                "ownerInactive": "Pemiliknya tidak aktif"
+            },
+            "countdown": {
+                "due": "sekarang",
+                "in": "dalam {value}",
+                "days": "{days}h {hours}j",
+                "hours": "{hours}j {minutes}mnt",
+                "minutes": "{minutes}mnt {seconds}dtk",
+                "seconds": "{seconds}dtk"
+            },
+            "health": {
+                "ok": "OK",
+                "neverRuns": "TIDAK AKAN BERJALAN",
+                "badgeLabel": "Kesehatan: {status}",
+                "bannerCount": "{count, plural, other {# jadwal tidak akan pernah berjalan.}}",
+                "reviewAndFix": "Tinjau",
+                "hideReview": "Sembunyikan",
+                "dismiss": "Tutup",
+                "reviewTitle": "Jadwal yang tidak akan pernah berjalan",
+                "reviewLead": "Tidak ada yang diubah di sini. Setiap baris menunjukkan mengapa jadwal tidak dapat terpicu dan apa yang akan diubah oleh perbaikannya.",
+                "before": "Sebelum",
+                "after": "Sesudah",
+                "needsDecision": "Perlu keputusan.",
+                "needsEditing": "Perlu diubah.",
+                "open": "Buka",
+                "reasons": {
+                    "impossibleDate": "Frekuensinya menyebut tanggal yang tidak pernah ada",
+                    "ended": "Tanggal berakhirnya sudah lewat",
+                    "exhausted": "Jumlah maksimum eksekusinya sudah habis",
+                    "pastOneShot": "Waktu sekali jalannya sudah lewat",
+                    "unparseable": "Frekuensinya tidak dapat dibaca",
+                    "noAgent": "Tidak ada agen yang ditugaskan untuk menjalankannya",
+                    "ownerArchived": "Agen yang menjalankannya diarsipkan atau sudah tidak ada",
+                    "consentMissing": "Komputernya tidak dijalankan dengan --manage",
+                    "nodeRemoved": "Komputernya sudah dihapus: pindahkan ke komputer lain",
+                    "nodeUnsupported": "Node di komputernya terlalu lama: perbarui node tersebut"
+                },
+                "repairs": {
+                    "clearEndDate": "Tanpa tanggal berakhir",
+                    "clearOccurrenceCap": "Tanpa batas eksekusi"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Terlalu banyak eksekusi sebelumnya dari “{name}” yang masih terbuka, jadi batasnya menahan eksekusi ini. Tetap jalankan?"
+                "queuedToast": "Sedang dijalankan. Ini tidak mengubah jadwal pemicuan berikutnya.",
+                "confirmOnComputer": "Jalankan \"{name}\" di komputernya sekarang? Ini mesin sungguhan, bukan lingkungan uji coba.",
+                "tooManyOpenConfirm": "Terlalu banyak eksekusi sebelumnya dari “{name}” yang masih terbuka, jadi batasnya menahan eksekusi ini. Tetap jalankan?",
+                "parkedToast": "Masuk antrean di belakang eksekusi lain. Ini tidak mengubah jadwal pemicuan berikutnya.",
+                "creditsToast": "Saldo kredit Anda saat ini tidak cukup untuk eksekusi lain.",
+                "missionTickToast": "Menjalankan satu tick sekarang. Tick menghasilkan ide, bukan eksekusi: buka misi untuk melihat hasilnya.",
+                "refused": {
+                    "alreadyRunning": "Jadwal ini sudah berjalan.",
+                    "noAgent": "Tidak ada agen yang ditugaskan ke jadwal ini.",
+                    "ownerArchived": "Agen pemiliknya diarsipkan.",
+                    "rateLimited": "Anda sudah menjalankan jadwal 10 kali dalam satu menit terakhir. Coba lagi sebentar lagi.",
+                    "unavailable": "Kontrol ini tidak tersedia untuk jadwal ini.",
+                    "noRuntime": "Tidak ada runtime job yang dikonfigurasi, jadi jadwal ini tidak dapat dijalankan sekarang.",
+                    "failed": "Tidak dapat menjalankan jadwal ini. Tidak ada yang berubah."
+                }
+            },
+            "pauseToast": "Dijeda. Frekuensi dan instruksinya tetap disimpan.",
+            "resumeToast": "Dilanjutkan. Jadwal terpicu sesuai frekuensi biasanya.",
+            "pauseFailed": "Tidak dapat menjeda jadwal ini. Tidak ada yang berubah.",
+            "resumeFailed": "Tidak dapat melanjutkan jadwal ini. Tidak ada yang berubah.",
+            "missionPause": {
+                "confirmTitle": "Jeda seluruh misi \"{name}\"?",
+                "confirmBody": "Frekuensi ini milik misi, jadi menjedanya berarti menjeda misi itu sendiri. Misi berhenti menghasilkan ide baru, sehingga tidak lagi menghasilkan pekerjaan baru.",
+                "alreadyRaisedNote": "Ide dan Work yang sudah dihasilkannya tetap seperti semula.",
+                "openMissionInstead": "Buka misi",
+                "confirm": "Jeda misi",
+                "cancel": "Batal"
+            },
+            "degraded": {
+                "sourceFailed": "Beberapa jadwal tidak dapat dimuat: {sources}. Yang lainnya tetap ditampilkan.",
+                "totalsExclude": "Total di bawah tidak mencakup jadwal tersebut."
+            },
+            "errors": {
+                "listFailed": "Jadwal tidak dapat dimuat",
+                "listFailedBody": "Masalahnya ada di pihak kami, bukan pada jadwal Anda. Tidak ada yang dijeda atau diubah.",
+                "healthFailed": "Kesehatan jadwal tidak dapat diperiksa saat ini."
+            },
+            "emptyWorkspace": {
+                "description": "Jadwal adalah pekerjaan yang berlangsung tanpa Anda: pemindaian pagi, laporan mingguan, pembaruan setiap malam. Mulailah dengan salah satu ini.",
+                "recurringTask": "Jadikan tugas berulang",
+                "heartbeat": "Beri agen sebuah heartbeat",
+                "workUpdates": "Atur Work agar memperbarui dirinya sendiri"
+            },
+            "create": {
+                "button": "Buat",
+                "inboundTriggerHint": "Webhook bertanda tangan yang membuat tugas"
             }
         },
         "triggers": {

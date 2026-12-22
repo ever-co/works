@@ -11744,11 +11744,29 @@
                 "owner": "Proprietário",
                 "cadence": "Ritmo",
                 "nextRun": "Próxima execução",
-                "status": "Status"
+                "status": "Status",
+                "schedule": "Agendamento",
+                "agent": "Agente",
+                "next": "Próxima",
+                "last": "Última",
+                "health": "Saúde"
             },
             "filters": {
                 "all": "Todas",
-                "activeOnly": "Apenas ativos"
+                "activeOnly": "Apenas ativos",
+                "agent": "Agente",
+                "anyAgent": "Qualquer agente",
+                "status": "Status",
+                "anyStatus": "Qualquer status",
+                "health": "Saúde",
+                "anyHealth": "Qualquer estado de saúde",
+                "healthOk": "OK",
+                "healthNeverRuns": "Nunca será executado",
+                "search": "Pesquisar agendamentos…",
+                "searchLabel": "Pesquisar agendamentos",
+                "clear": "Limpar filtros",
+                "noMatchTitle": "Nenhum agendamento corresponde a esses filtros",
+                "unfilteredTotal": "{total, plural, one {Você tem # agendamento no total.} other {Você tem # agendamentos no total.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Tarefa recorrente",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "Validação de fonte",
                 "dataSync": "Sincronização de dados",
                 "inboundTrigger": "Gatilho de entrada",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Computador",
+                "appUpstreamSync": "Sincronização com o repositório de origem"
             },
             "statuses": {
                 "active": "Ativo",
@@ -11772,10 +11791,143 @@
                 "description": "Tarefas recorrentes, heartbeats de agentes, agendamentos de trabalho, ticks de Mission, validação de fontes e sincronização de dados aparecerão aqui assim que você os configurar.",
                 "noResults": "Nenhum agendamento corresponde ao filtro atual."
             },
+            "pageSubtitle": "Tudo o que é executado sem você",
+            "summaryLine": "{total} agendamentos · {active} ativos · {paused} pausados",
+            "timezoneNote": "UTC ({local} no horário local)",
+            "neverRunYet": "ainda não executado",
+            "lastNotTracked": "Não registrado para esta origem",
             "lastSkipped": "Ignorada",
             "lastSkippedHint": "A última execução agendada foi ignorada: muitas execuções anteriores deste agendamento ainda estão abertas.",
+            "loadMore": "Carregar mais",
+            "loading": "Carregando agendamentos…",
+            "showingRange": "Mostrando {shown} de {total}",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Ações para {name}",
+                "runNow": "Executar agora",
+                "pause": "Pausar",
+                "resume": "Retomar",
+                "edit": "Editar",
+                "duplicate": "Duplicar",
+                "reassign": "Reatribuir a outro agente…",
+                "openTask": "Abrir a tarefa",
+                "openAgent": "Abrir o agente",
+                "openMission": "Abrir a missão",
+                "openWork": "Abrir o Work",
+                "openTriggers": "Abrir os gatilhos",
+                "openComputer": "Abrir o computador",
+                "seePastRuns": "Ver execuções anteriores",
+                "seeIdeasRaised": "Ver as ideias geradas"
+            },
+            "controlReasons": {
+                "eventDriven": "Ele dispara quando chega um evento externo, então não há nada para executar agora",
+                "managedOnWork": "Gerenciado nas configurações do próprio Work",
+                "alreadyPaused": "Já está pausado",
+                "notPaused": "Não está pausado",
+                "ended": "Este agendamento foi encerrado",
+                "ownerArchived": "O agente proprietário está arquivado",
+                "ownerInactive": "O proprietário não está ativo",
+                "noAgent": "Nenhum agente está atribuído a este agendamento",
+                "noAuthoredForm": "Este agendamento não tem uma definição própria que possa ser copiada ou movida",
+                "notAvailableYet": "Ainda não disponível para este agendamento",
+                "nodeOffline": "O computador está desconectado",
+                "consentMissing": "O computador não foi iniciado com --manage"
+            },
+            "nextReasons": {
+                "paused": "Pausado: o ritmo foi mantido",
+                "eventDriven": "Dispara com um evento",
+                "ended": "Encerrado",
+                "beyondLookahead": "Dispara daqui a mais de um mês",
+                "notScheduledYet": "Nenhum disparo agendado ainda",
+                "ownerInactive": "O proprietário não está ativo"
+            },
+            "countdown": {
+                "due": "agora",
+                "in": "em {value}",
+                "days": "{days}d {hours}h",
+                "hours": "{hours}h {minutes}min",
+                "minutes": "{minutes}min {seconds}s",
+                "seconds": "{seconds}s"
+            },
+            "health": {
+                "ok": "OK",
+                "neverRuns": "NUNCA EXECUTA",
+                "badgeLabel": "Saúde: {status}",
+                "bannerCount": "{count, plural, one {# agendamento nunca será executado.} other {# agendamentos nunca serão executados.}}",
+                "reviewAndFix": "Revisar",
+                "hideReview": "Ocultar",
+                "dismiss": "Dispensar",
+                "reviewTitle": "Agendamentos que nunca serão executados",
+                "reviewLead": "Nada é alterado aqui. Cada linha mostra por que o agendamento não pode disparar e o que uma correção mudaria.",
+                "before": "Antes",
+                "after": "Depois",
+                "needsDecision": "Requer uma decisão.",
+                "needsEditing": "Requer edição.",
+                "open": "Abrir",
+                "reasons": {
+                    "impossibleDate": "O ritmo indica uma data que nunca ocorre",
+                    "ended": "A data de término já passou",
+                    "exhausted": "O número máximo de execuções já foi usado",
+                    "pastOneShot": "O horário único programado já passou",
+                    "unparseable": "Não é possível ler o ritmo",
+                    "noAgent": "Nenhum agente está atribuído para executá-lo",
+                    "ownerArchived": "O agente que o executa foi arquivado ou não existe mais",
+                    "consentMissing": "O computador dele não foi iniciado com --manage",
+                    "nodeRemoved": "O computador dele foi removido: mova o agendamento para outro",
+                    "nodeUnsupported": "O nó no computador dele é antigo demais: atualize-o"
+                },
+                "repairs": {
+                    "clearEndDate": "Sem data de término",
+                    "clearOccurrenceCap": "Sem limite de execuções"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Muitas execuções anteriores de “{name}” ainda estão abertas, por isso o limite segura esta execução. Executar mesmo assim?"
+                "queuedToast": "Executando agora. Isso não altera o próximo disparo agendado.",
+                "confirmOnComputer": "Executar \"{name}\" no computador dele agora? São máquinas reais, não um ambiente de testes.",
+                "tooManyOpenConfirm": "Muitas execuções anteriores de “{name}” ainda estão abertas, por isso o limite segura esta execução. Executar mesmo assim?",
+                "parkedToast": "Na fila, atrás de outras execuções. Isso não altera o próximo disparo agendado.",
+                "creditsToast": "Seu saldo de créditos não cobre outra execução no momento.",
+                "missionTickToast": "Executando um tick agora. Um tick gera ideias em vez de uma execução: abra a missão para ver o que surgiu.",
+                "refused": {
+                    "alreadyRunning": "Este agendamento já está em execução.",
+                    "noAgent": "Nenhum agente está atribuído a este agendamento.",
+                    "ownerArchived": "O agente proprietário está arquivado.",
+                    "rateLimited": "Você executou agendamentos 10 vezes no último minuto. Tente novamente em breve.",
+                    "unavailable": "Este controle não está disponível para este agendamento.",
+                    "noRuntime": "Nenhum ambiente de execução de jobs está configurado, então este agendamento não pode ser executado agora.",
+                    "failed": "Não foi possível executar este agendamento. Nada foi alterado."
+                }
+            },
+            "pauseToast": "Pausado. O ritmo e as instruções foram mantidos.",
+            "resumeToast": "Retomado. Ele dispara no ritmo habitual.",
+            "pauseFailed": "Não foi possível pausar este agendamento. Nada foi alterado.",
+            "resumeFailed": "Não foi possível retomar este agendamento. Nada foi alterado.",
+            "missionPause": {
+                "confirmTitle": "Pausar toda a missão \"{name}\"?",
+                "confirmBody": "Este ritmo pertence à missão, então pausá-lo pausa a própria missão. A missão deixa de gerar novas ideias e, com isso, de produzir novos trabalhos.",
+                "alreadyRaisedNote": "As ideias e os Works que ela já gerou permanecem exatamente como estão.",
+                "openMissionInstead": "Abrir a missão",
+                "confirm": "Pausar a missão",
+                "cancel": "Cancelar"
+            },
+            "degraded": {
+                "sourceFailed": "Não foi possível carregar alguns agendamentos: {sources}. Todo o resto está sendo mostrado.",
+                "totalsExclude": "Os totais abaixo não os incluem."
+            },
+            "errors": {
+                "listFailed": "Não foi possível carregar os agendamentos",
+                "listFailedBody": "O problema é do nosso lado, não dos seus agendamentos. Nada foi pausado nem alterado.",
+                "healthFailed": "Não foi possível verificar a saúde agora."
+            },
+            "emptyWorkspace": {
+                "description": "Agendamentos são o trabalho que acontece sem você: uma verificação pela manhã, um relatório semanal, uma atualização toda noite. Comece por um destes.",
+                "recurringTask": "Tornar uma tarefa recorrente",
+                "heartbeat": "Dar um heartbeat a um agente",
+                "workUpdates": "Configurar um Work para se atualizar sozinho"
+            },
+            "create": {
+                "button": "Criar",
+                "inboundTriggerHint": "Um webhook assinado que cria uma tarefa"
             }
         },
         "triggers": {

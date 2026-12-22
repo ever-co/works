@@ -11744,11 +11744,29 @@
                 "owner": "Chủ sở hữu",
                 "cadence": "Chu kỳ",
                 "nextRun": "Lần chạy tiếp theo",
-                "status": "Trạng thái"
+                "status": "Trạng thái",
+                "schedule": "Lịch trình",
+                "agent": "Tác nhân",
+                "next": "Lần tới",
+                "last": "Lần gần nhất",
+                "health": "Tình trạng"
             },
             "filters": {
                 "all": "Tất cả",
-                "activeOnly": "Chỉ hoạt động"
+                "activeOnly": "Chỉ hoạt động",
+                "agent": "Tác nhân",
+                "anyAgent": "Tác nhân bất kỳ",
+                "status": "Trạng thái",
+                "anyStatus": "Trạng thái bất kỳ",
+                "health": "Tình trạng",
+                "anyHealth": "Tình trạng bất kỳ",
+                "healthOk": "Bình thường",
+                "healthNeverRuns": "Không bao giờ chạy",
+                "search": "Tìm lịch trình…",
+                "searchLabel": "Tìm lịch trình",
+                "clear": "Xóa bộ lọc",
+                "noMatchTitle": "Không có lịch trình nào khớp với các bộ lọc này",
+                "unfilteredTotal": "{total, plural, other {Bạn có tổng cộng # lịch trình.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Tác vụ định kỳ",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "Xác thực nguồn",
                 "dataSync": "Đồng bộ dữ liệu",
                 "inboundTrigger": "Trình kích hoạt đến",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Máy tính",
+                "appUpstreamSync": "Đồng bộ kho nguồn"
             },
             "statuses": {
                 "active": "Hoạt động",
@@ -11772,10 +11791,143 @@
                 "description": "Tác vụ định kỳ, nhịp Agent, lịch công việc, tick Mission, xác thực nguồn và đồng bộ dữ liệu sẽ xuất hiện ở đây sau khi bạn thiết lập.",
                 "noResults": "Không có lịch trình nào khớp với bộ lọc hiện tại."
             },
+            "pageSubtitle": "Mọi thứ tự chạy mà không cần bạn",
+            "summaryLine": "{total} lịch trình · {active} đang hoạt động · {paused} tạm dừng",
+            "timezoneNote": "UTC ({local} giờ địa phương)",
+            "neverRunYet": "chưa chạy lần nào",
+            "lastNotTracked": "Không được ghi lại cho nguồn này",
             "lastSkipped": "Đã bỏ qua",
             "lastSkippedHint": "Lần chạy theo lịch gần nhất đã bị bỏ qua: còn quá nhiều lần chạy trước của lịch này đang mở.",
+            "loadMore": "Tải thêm",
+            "loading": "Đang tải lịch trình…",
+            "showingRange": "Hiển thị {shown} trên {total}",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Hành động cho {name}",
+                "runNow": "Chạy ngay",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "edit": "Chỉnh sửa",
+                "duplicate": "Nhân bản",
+                "reassign": "Giao lại cho tác nhân khác…",
+                "openTask": "Mở Task",
+                "openAgent": "Mở tác nhân",
+                "openMission": "Mở sứ mệnh",
+                "openWork": "Mở Work",
+                "openTriggers": "Mở trình kích hoạt",
+                "openComputer": "Mở máy tính",
+                "seePastRuns": "Xem các lượt chạy trước",
+                "seeIdeasRaised": "Xem các ý tưởng đã đề xuất"
+            },
+            "controlReasons": {
+                "eventDriven": "Lịch trình này kích hoạt khi có sự kiện bên ngoài, nên hiện không có gì để chạy",
+                "managedOnWork": "Được quản lý trong phần cài đặt của chính Work đó",
+                "alreadyPaused": "Đã tạm dừng",
+                "notPaused": "Không ở trạng thái tạm dừng",
+                "ended": "Lịch trình này đã kết thúc",
+                "ownerArchived": "Tác nhân sở hữu đã được lưu trữ",
+                "ownerInactive": "Chủ sở hữu không hoạt động",
+                "noAgent": "Chưa có tác nhân nào được giao cho lịch trình này",
+                "noAuthoredForm": "Lịch trình này không có phần thiết lập riêng để sao chép hoặc chuyển đi",
+                "notAvailableYet": "Chưa khả dụng cho lịch trình này",
+                "nodeOffline": "Máy tính đang ngoại tuyến",
+                "consentMissing": "Máy tính không được khởi động với --manage"
+            },
+            "nextReasons": {
+                "paused": "Đã tạm dừng: chu kỳ vẫn được giữ",
+                "eventDriven": "Kích hoạt khi có sự kiện",
+                "ended": "Đã kết thúc",
+                "beyondLookahead": "Kích hoạt sau hơn một tháng nữa",
+                "notScheduledYet": "Chưa có lần kích hoạt nào được lên lịch",
+                "ownerInactive": "Chủ sở hữu không hoạt động"
+            },
+            "countdown": {
+                "due": "ngay bây giờ",
+                "in": "sau {value}",
+                "days": "{days} ngày {hours} giờ",
+                "hours": "{hours} giờ {minutes} phút",
+                "minutes": "{minutes} phút {seconds} giây",
+                "seconds": "{seconds} giây"
+            },
+            "health": {
+                "ok": "Bình thường",
+                "neverRuns": "KHÔNG BAO GIỜ CHẠY",
+                "badgeLabel": "Tình trạng: {status}",
+                "bannerCount": "{count, plural, other {# lịch trình sẽ không bao giờ chạy.}}",
+                "reviewAndFix": "Xem lại",
+                "hideReview": "Ẩn",
+                "dismiss": "Đóng",
+                "reviewTitle": "Các lịch trình sẽ không bao giờ chạy",
+                "reviewLead": "Không có gì bị thay đổi ở đây. Mỗi hàng cho biết vì sao lịch trình không thể kích hoạt và cách khắc phục sẽ thay đổi điều gì.",
+                "before": "Trước",
+                "after": "Sau",
+                "needsDecision": "Cần bạn quyết định.",
+                "needsEditing": "Cần chỉnh sửa.",
+                "open": "Mở",
+                "reasons": {
+                    "impossibleDate": "Chu kỳ chỉ định một ngày không bao giờ xảy ra",
+                    "ended": "Ngày kết thúc đã qua",
+                    "exhausted": "Đã dùng hết số lượt chạy tối đa",
+                    "pastOneShot": "Thời điểm chạy một lần đã qua",
+                    "unparseable": "Không đọc được chu kỳ",
+                    "noAgent": "Chưa có tác nhân nào được giao để chạy",
+                    "ownerArchived": "Tác nhân chạy lịch trình này đã được lưu trữ hoặc không còn tồn tại",
+                    "consentMissing": "Máy tính của lịch trình này không được khởi động với --manage",
+                    "nodeRemoved": "Máy tính của lịch trình này đã bị gỡ: hãy chuyển sang máy khác",
+                    "nodeUnsupported": "Node trên máy tính của lịch trình này quá cũ: hãy cập nhật"
+                },
+                "repairs": {
+                    "clearEndDate": "Không có ngày kết thúc",
+                    "clearOccurrenceCap": "Không giới hạn số lượt chạy"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Còn quá nhiều lần chạy trước của “{name}” đang mở, nên giới hạn đang giữ lần chạy này lại. Vẫn chạy chứ?"
+                "queuedToast": "Đang chạy. Việc này không làm thay đổi lần kích hoạt tiếp theo theo lịch.",
+                "confirmOnComputer": "Chạy \"{name}\" trên máy tính của lịch trình này ngay bây giờ? Đây là máy thật, không phải môi trường thử nghiệm.",
+                "tooManyOpenConfirm": "Còn quá nhiều lần chạy trước của “{name}” đang mở, nên giới hạn đang giữ lần chạy này lại. Vẫn chạy chứ?",
+                "parkedToast": "Đã xếp hàng sau các lượt chạy khác. Việc này không làm thay đổi lần kích hoạt tiếp theo theo lịch.",
+                "creditsToast": "Số dư tín dụng của bạn hiện không đủ cho một lượt chạy nữa.",
+                "missionTickToast": "Đang chạy một tick. Tick đề xuất ý tưởng chứ không tạo lượt chạy: hãy mở sứ mệnh để xem kết quả.",
+                "refused": {
+                    "alreadyRunning": "Lịch trình này đang chạy.",
+                    "noAgent": "Chưa có tác nhân nào được giao cho lịch trình này.",
+                    "ownerArchived": "Tác nhân sở hữu đã được lưu trữ.",
+                    "rateLimited": "Bạn đã chạy lịch trình 10 lần trong phút vừa qua. Hãy thử lại sau ít phút.",
+                    "unavailable": "Không thể dùng thao tác này cho lịch trình này.",
+                    "noRuntime": "Chưa cấu hình môi trường chạy tác vụ nền, nên hiện không thể chạy lịch trình này.",
+                    "failed": "Không thể chạy lịch trình này. Không có gì bị thay đổi."
+                }
+            },
+            "pauseToast": "Đã tạm dừng. Chu kỳ và hướng dẫn vẫn được giữ.",
+            "resumeToast": "Đã tiếp tục. Lịch trình kích hoạt theo chu kỳ thường lệ.",
+            "pauseFailed": "Không thể tạm dừng lịch trình này. Không có gì bị thay đổi.",
+            "resumeFailed": "Không thể tiếp tục lịch trình này. Không có gì bị thay đổi.",
+            "missionPause": {
+                "confirmTitle": "Tạm dừng toàn bộ sứ mệnh \"{name}\"?",
+                "confirmBody": "Chu kỳ này thuộc về sứ mệnh, nên tạm dừng chu kỳ cũng là tạm dừng chính sứ mệnh. Sứ mệnh sẽ ngừng đề xuất ý tưởng mới và do đó ngừng tạo ra công việc mới.",
+                "alreadyRaisedNote": "Các ý tưởng và Work đã được tạo ra trước đó vẫn giữ nguyên.",
+                "openMissionInstead": "Mở sứ mệnh",
+                "confirm": "Tạm dừng sứ mệnh",
+                "cancel": "Hủy"
+            },
+            "degraded": {
+                "sourceFailed": "Không thể tải một số lịch trình: {sources}. Mọi thứ khác vẫn được hiển thị.",
+                "totalsExclude": "Các tổng số bên dưới không bao gồm những lịch trình này."
+            },
+            "errors": {
+                "listFailed": "Không thể tải lịch trình",
+                "listFailedBody": "Đây là sự cố ở phía chúng tôi, không phải do lịch trình của bạn. Không có gì bị tạm dừng hay thay đổi.",
+                "healthFailed": "Hiện không thể kiểm tra tình trạng lịch trình."
+            },
+            "emptyWorkspace": {
+                "description": "Lịch trình là những công việc diễn ra mà không cần bạn: lượt quét buổi sáng, báo cáo hằng tuần, lần làm mới mỗi đêm. Hãy bắt đầu với một trong các mục sau.",
+                "recurringTask": "Đặt Task lặp lại định kỳ",
+                "heartbeat": "Đặt nhịp cho tác nhân",
+                "workUpdates": "Đặt Work tự cập nhật"
+            },
+            "create": {
+                "button": "Tạo",
+                "inboundTriggerHint": "Webhook có chữ ký, dùng để tạo Task"
             }
         },
         "triggers": {

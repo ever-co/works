@@ -3392,11 +3392,29 @@
                 "owner": "Propietario",
                 "cadence": "Cadencia",
                 "nextRun": "Siguiente ejecución",
-                "status": "Estado"
+                "status": "Estado",
+                "schedule": "Programación",
+                "agent": "Agente",
+                "next": "Siguiente",
+                "last": "Última",
+                "health": "Salud"
             },
             "filters": {
                 "all": "Todas",
-                "activeOnly": "Solo activas"
+                "activeOnly": "Solo activas",
+                "agent": "Agente",
+                "anyAgent": "Cualquier agente",
+                "status": "Estado",
+                "anyStatus": "Cualquier estado",
+                "health": "Salud",
+                "anyHealth": "Cualquier estado de salud",
+                "healthOk": "OK",
+                "healthNeverRuns": "Nunca se ejecuta",
+                "search": "Buscar programaciones…",
+                "searchLabel": "Buscar programaciones",
+                "clear": "Borrar filtros",
+                "noMatchTitle": "Ninguna programación coincide con estos filtros",
+                "unfilteredTotal": "{total, plural, one {Tienes # programación en total.} other {Tienes # programaciones en total.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Tarea recurrente",
@@ -3406,7 +3424,8 @@
                 "sourceValidation": "Validación de fuente",
                 "dataSync": "Sincronización de datos",
                 "inboundTrigger": "Disparador entrante",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Computadora",
+                "appUpstreamSync": "Sincronización con upstream"
             },
             "statuses": {
                 "active": "Activo",
@@ -3420,10 +3439,143 @@
                 "description": "Las tareas recurrentes, los latidos de agentes, las programaciones de trabajo, los ticks de Mission, la validación de fuentes y la sincronización de datos aparecerán aquí una vez que los configures.",
                 "noResults": "Ninguna programación coincide con el filtro actual."
             },
+            "pageSubtitle": "Todo lo que se ejecuta sin ti",
+            "summaryLine": "Programaciones: {total} · Activas: {active} · En pausa: {paused}",
+            "timezoneNote": "UTC ({local} hora local)",
+            "neverRunYet": "aún sin ejecutar",
+            "lastNotTracked": "No se registra para esta fuente",
             "lastSkipped": "Omitida",
             "lastSkippedHint": "Se omitió la última ejecución programada: demasiadas ejecuciones anteriores de esta programación siguen abiertas.",
+            "loadMore": "Cargar más",
+            "loading": "Cargando programaciones…",
+            "showingRange": "Mostrando {shown} de {total}",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Acciones para {name}",
+                "runNow": "Ejecutar ahora",
+                "pause": "Pausar",
+                "resume": "Reanudar",
+                "edit": "Editar",
+                "duplicate": "Duplicar",
+                "reassign": "Reasignar a otro agente…",
+                "openTask": "Abrir la tarea",
+                "openAgent": "Abrir el agente",
+                "openMission": "Abrir la misión",
+                "openWork": "Abrir el Work",
+                "openTriggers": "Abrir los disparadores",
+                "openComputer": "Abrir la computadora",
+                "seePastRuns": "Ver ejecuciones anteriores",
+                "seeIdeasRaised": "Ver las ideas que propuso"
+            },
+            "controlReasons": {
+                "eventDriven": "Se activa cuando llega un evento externo, así que no hay nada que ejecutar ahora",
+                "managedOnWork": "Se gestiona en la configuración del Work",
+                "alreadyPaused": "Ya está en pausa",
+                "notPaused": "No está en pausa",
+                "ended": "Esta programación ha finalizado",
+                "ownerArchived": "El agente propietario está archivado",
+                "ownerInactive": "El propietario no está activo",
+                "noAgent": "No hay ningún agente asignado a esta programación",
+                "noAuthoredForm": "Esta programación no se creó a mano, así que no hay nada que copiar ni mover",
+                "notAvailableYet": "Aún no disponible para esta programación",
+                "nodeOffline": "La computadora está sin conexión",
+                "consentMissing": "La computadora no se inició con --manage"
+            },
+            "nextReasons": {
+                "paused": "En pausa: se conserva la cadencia",
+                "eventDriven": "Se activa con un evento",
+                "ended": "Finalizada",
+                "beyondLookahead": "Se activa dentro de más de un mes",
+                "notScheduledYet": "Aún no hay ninguna activación programada",
+                "ownerInactive": "El propietario no está activo"
+            },
+            "countdown": {
+                "due": "ahora mismo",
+                "in": "en {value}",
+                "days": "{days} d {hours} h",
+                "hours": "{hours} h {minutes} min",
+                "minutes": "{minutes} min {seconds} s",
+                "seconds": "{seconds} s"
+            },
+            "health": {
+                "ok": "OK",
+                "neverRuns": "NUNCA SE EJECUTA",
+                "badgeLabel": "Salud: {status}",
+                "bannerCount": "{count, plural, one {# programación nunca se ejecutará.} other {# programaciones nunca se ejecutarán.}}",
+                "reviewAndFix": "Revisar",
+                "hideReview": "Ocultar",
+                "dismiss": "Descartar",
+                "reviewTitle": "Programaciones que nunca se ejecutarán",
+                "reviewLead": "Aquí no se cambia nada. Cada fila muestra por qué la programación no puede activarse y qué cambiaría una corrección.",
+                "before": "Antes",
+                "after": "Después",
+                "needsDecision": "Requiere una decisión.",
+                "needsEditing": "Requiere una edición.",
+                "open": "Abrir",
+                "reasons": {
+                    "impossibleDate": "La cadencia indica una fecha que nunca ocurre",
+                    "ended": "Su fecha de finalización ya pasó",
+                    "exhausted": "Agotó su número máximo de ejecuciones",
+                    "pastOneShot": "Su única fecha ya pasó",
+                    "unparseable": "Su cadencia no se puede leer",
+                    "noAgent": "No hay ningún agente asignado para ejecutarla",
+                    "ownerArchived": "El agente que la ejecuta está archivado o ya no existe",
+                    "consentMissing": "Su computadora no se inició con --manage",
+                    "nodeRemoved": "Se quitó su computadora: muévela a otra",
+                    "nodeUnsupported": "El nodo de su computadora es demasiado antiguo: actualízalo"
+                },
+                "repairs": {
+                    "clearEndDate": "Sin fecha de finalización",
+                    "clearOccurrenceCap": "Sin límite de ejecuciones"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Demasiadas ejecuciones anteriores de «{name}» siguen abiertas, así que su límite retiene esta ejecución. ¿Ejecutarla de todos modos?"
+                "queuedToast": "Se está ejecutando ahora. Esto no cambia la próxima activación programada.",
+                "confirmOnComputer": "¿Ejecutar «{name}» en su computadora ahora? Son máquinas reales, no un entorno de pruebas.",
+                "tooManyOpenConfirm": "Demasiadas ejecuciones anteriores de «{name}» siguen abiertas, así que su límite retiene esta ejecución. ¿Ejecutarla de todos modos?",
+                "parkedToast": "En cola detrás de otras ejecuciones. Esto no cambia la próxima activación programada.",
+                "creditsToast": "Tu saldo de créditos no alcanza para otra ejecución en este momento.",
+                "missionTickToast": "Se está ejecutando un tick. Un tick propone ideas y no inicia una ejecución. Abre la misión para ver qué propuso.",
+                "refused": {
+                    "alreadyRunning": "Esta programación ya se está ejecutando.",
+                    "noAgent": "No hay ningún agente asignado a esta programación.",
+                    "ownerArchived": "El agente propietario está archivado.",
+                    "rateLimited": "Has ejecutado programaciones 10 veces en el último minuto. Inténtalo de nuevo en unos instantes.",
+                    "unavailable": "Esta acción no está disponible para esta programación.",
+                    "noRuntime": "No hay ningún entorno de ejecución de jobs configurado, así que esta programación no se puede ejecutar ahora.",
+                    "failed": "No se pudo ejecutar esta programación. No se cambió nada."
+                }
+            },
+            "pauseToast": "En pausa. Se conservan la cadencia y las instrucciones.",
+            "resumeToast": "Reanudada. Se activa con su cadencia habitual.",
+            "pauseFailed": "No se pudo pausar esta programación. No se cambió nada.",
+            "resumeFailed": "No se pudo reanudar esta programación. No se cambió nada.",
+            "missionPause": {
+                "confirmTitle": "¿Pausar toda la misión «{name}»?",
+                "confirmBody": "Esta cadencia pertenece a la misión, así que al pausarla se pausa la propia misión. La misión deja de proponer ideas nuevas y, por tanto, de producir trabajo nuevo.",
+                "alreadyRaisedNote": "Las ideas y los Works que ya surgieron de ella quedan exactamente como están.",
+                "openMissionInstead": "Abrir la misión",
+                "confirm": "Pausar la misión",
+                "cancel": "Cancelar"
+            },
+            "degraded": {
+                "sourceFailed": "No se pudieron cargar algunas programaciones: {sources}. Todo lo demás se muestra.",
+                "totalsExclude": "Los totales de abajo no las incluyen."
+            },
+            "errors": {
+                "listFailed": "No se pudieron cargar las programaciones",
+                "listFailedBody": "El problema es nuestro, no de tus programaciones. No se ha pausado ni cambiado nada.",
+                "healthFailed": "No se pudo comprobar el estado de salud en este momento."
+            },
+            "emptyWorkspace": {
+                "description": "Las programaciones son el trabajo que se hace sin ti: un análisis por la mañana, un informe semanal, una actualización cada noche. Empieza con una de estas opciones.",
+                "recurringTask": "Hacer que una tarea sea recurrente",
+                "heartbeat": "Dar un latido a un agente",
+                "workUpdates": "Hacer que un Work se actualice solo"
+            },
+            "create": {
+                "button": "Crear",
+                "inboundTriggerHint": "Un webhook firmado que crea una tarea"
             }
         },
         "activity": {

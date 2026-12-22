@@ -3392,11 +3392,29 @@
                 "owner": "בעלים",
                 "cadence": "קצב",
                 "nextRun": "הרצה הבאה",
-                "status": "סטטוס"
+                "status": "סטטוס",
+                "schedule": "תזמון",
+                "agent": "סוכן",
+                "next": "הרצה הבאה",
+                "last": "הרצה אחרונה",
+                "health": "תקינות"
             },
             "filters": {
                 "all": "הכל",
-                "activeOnly": "פעילים בלבד"
+                "activeOnly": "פעילים בלבד",
+                "agent": "סוכן",
+                "anyAgent": "כל סוכן",
+                "status": "סטטוס",
+                "anyStatus": "כל סטטוס",
+                "health": "תקינות",
+                "anyHealth": "כל מצב תקינות",
+                "healthOk": "תקין",
+                "healthNeverRuns": "לא ירוץ לעולם",
+                "search": "חיפוש תזמונים…",
+                "searchLabel": "חיפוש תזמונים",
+                "clear": "נקה מסננים",
+                "noMatchTitle": "אין תזמונים שתואמים למסננים האלה",
+                "unfilteredTotal": "{total, plural, one {יש לך תזמון אחד בסך הכול.} two {יש לך # תזמונים בסך הכול.} other {יש לך # תזמונים בסך הכול.}}"
             },
             "sourceTypes": {
                 "recurringTask": "משימה חוזרת",
@@ -3406,7 +3424,8 @@
                 "sourceValidation": "אימות מקור",
                 "dataSync": "סנכרון נתונים",
                 "inboundTrigger": "טריגר נכנס",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "מחשב",
+                "appUpstreamSync": "סנכרון עם מאגר המקור"
             },
             "statuses": {
                 "active": "פעיל",
@@ -3420,10 +3439,143 @@
                 "description": "משימות חוזרות, פעימות סוכנים, תזמוני עבודה, פעימות Mission, אימות מקורות וסנכרון נתונים יופיעו כאן לאחר שתגדיר אותם.",
                 "noResults": "אין תזמונים התואמים את המסנן הנוכחי."
             },
+            "pageSubtitle": "כל מה שרץ בלעדיך",
+            "summaryLine": "{total} תזמונים · {active} פעילים · {paused} מושהים",
+            "timezoneNote": "UTC ({local} בשעון המקומי)",
+            "neverRunYet": "עדיין לא רץ",
+            "lastNotTracked": "לא נרשם עבור המקור הזה",
             "lastSkipped": "דולג",
             "lastSkippedHint": "ההרצה המתוזמנת האחרונה דולגה: יותר מדי הרצות קודמות של לוח הזמנים הזה עדיין פתוחות.",
+            "loadMore": "טען עוד",
+            "loading": "טוען תזמונים…",
+            "showingRange": "מוצגים {shown} מתוך {total}",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "פעולות עבור {name}",
+                "runNow": "הרץ עכשיו",
+                "pause": "השהה",
+                "resume": "המשך",
+                "edit": "ערוך",
+                "duplicate": "שכפל",
+                "reassign": "העבר לסוכן אחר…",
+                "openTask": "פתח את המשימה",
+                "openAgent": "פתח את הסוכן",
+                "openMission": "פתח את היוזמה",
+                "openWork": "פתח את ה-Work",
+                "openTriggers": "פתח את הטריגרים",
+                "openComputer": "פתח את המחשב",
+                "seePastRuns": "הצג הרצות קודמות",
+                "seeIdeasRaised": "הצג את הרעיונות שהעלתה"
+            },
+            "controlReasons": {
+                "eventDriven": "מופעל כשמתקבל אירוע חיצוני, ולכן אין מה להריץ עכשיו",
+                "managedOnWork": "מנוהל בהגדרות של ה-Work עצמו",
+                "alreadyPaused": "כבר מושהה",
+                "notPaused": "לא מושהה",
+                "ended": "התזמון הזה הסתיים",
+                "ownerArchived": "הסוכן שהתזמון שייך לו נמצא בארכיון",
+                "ownerInactive": "הבעלים לא פעיל",
+                "noAgent": "לא הוקצה סוכן לתזמון הזה",
+                "noAuthoredForm": "לתזמון הזה אין הגדרה משלו שאפשר להעתיק או להעביר",
+                "notAvailableYet": "עדיין לא זמין לתזמון הזה",
+                "nodeOffline": "המחשב מנותק",
+                "consentMissing": "המחשב הופעל ללא --manage"
+            },
+            "nextReasons": {
+                "paused": "מושהה: הקצב נשמר",
+                "eventDriven": "מופעל בעקבות אירוע",
+                "ended": "הסתיים",
+                "beyondLookahead": "יופעל בעוד יותר מחודש",
+                "notScheduledYet": "עדיין לא תוזמנה הרצה",
+                "ownerInactive": "הבעלים לא פעיל"
+            },
+            "countdown": {
+                "due": "עכשיו",
+                "in": "בעוד {value}",
+                "days": "{days} ימ׳ {hours} שע׳",
+                "hours": "{hours} שע׳ {minutes} דק׳",
+                "minutes": "{minutes} דק׳ {seconds} שנ׳",
+                "seconds": "{seconds} שנ׳"
+            },
+            "health": {
+                "ok": "תקין",
+                "neverRuns": "לא ירוץ לעולם",
+                "badgeLabel": "תקינות: {status}",
+                "bannerCount": "{count, plural, one {תזמון אחד לא ירוץ לעולם.} two {# תזמונים לא ירוצו לעולם.} other {# תזמונים לא ירוצו לעולם.}}",
+                "reviewAndFix": "בדוק",
+                "hideReview": "הסתר",
+                "dismiss": "סגור",
+                "reviewTitle": "תזמונים שלא ירוצו לעולם",
+                "reviewLead": "שום דבר לא משתנה כאן. בכל שורה מוסבר למה התזמון לא יכול לפעול ומה תיקון היה משנה.",
+                "before": "לפני",
+                "after": "אחרי",
+                "needsDecision": "נדרשת החלטה.",
+                "needsEditing": "נדרשת עריכה.",
+                "open": "פתח",
+                "reasons": {
+                    "impossibleDate": "הקצב מציין תאריך שלא יגיע לעולם",
+                    "ended": "תאריך הסיום שלו עבר",
+                    "exhausted": "מספר ההרצות המרבי שלו נוצל",
+                    "pastOneShot": "המועד החד-פעמי שלו כבר עבר",
+                    "unparseable": "לא ניתן לקרוא את הקצב שלו",
+                    "noAgent": "לא הוקצה סוכן שיריץ אותו",
+                    "ownerArchived": "הסוכן שמריץ אותו נמצא בארכיון או כבר לא קיים",
+                    "consentMissing": "המחשב שלו הופעל ללא --manage",
+                    "nodeRemoved": "המחשב שלו הוסר: העבר את התזמון למחשב אחר",
+                    "nodeUnsupported": "הצומת במחשב שלו ישן מדי: עדכן אותו"
+                },
+                "repairs": {
+                    "clearEndDate": "ללא תאריך סיום",
+                    "clearOccurrenceCap": "ללא הגבלה על מספר ההרצות"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "יותר מדי הרצות קודמות של \"{name}\" עדיין פתוחות, ולכן המגבלה שלו מעכבת את ההרצה הזו. להריץ בכל זאת?"
+                "queuedToast": "רץ עכשיו. ההרצה המתוזמנת הבאה לא משתנה.",
+                "confirmOnComputer": "להריץ את \"{name}\" במחשב שלו עכשיו? אלה מכונות אמיתיות, לא ארגז חול.",
+                "tooManyOpenConfirm": "יותר מדי הרצות קודמות של \"{name}\" עדיין פתוחות, ולכן המגבלה שלו מעכבת את ההרצה הזו. להריץ בכל זאת?",
+                "parkedToast": "ממתין בתור אחרי הרצות אחרות. ההרצה המתוזמנת הבאה לא משתנה.",
+                "creditsToast": "יתרת הקרדיטים שלך לא מספיקה כרגע להרצה נוספת.",
+                "missionTickToast": "פעימה אחת רצה עכשיו. פעימה מעלה רעיונות ולא יוצרת הרצה: פתח את היוזמה כדי לראות מה עלה.",
+                "refused": {
+                    "alreadyRunning": "התזמון הזה כבר רץ.",
+                    "noAgent": "לא הוקצה סוכן לתזמון הזה.",
+                    "ownerArchived": "הסוכן שהתזמון שייך לו נמצא בארכיון.",
+                    "rateLimited": "הרצת תזמונים 10 פעמים בדקה האחרונה. נסה שוב בעוד רגע.",
+                    "unavailable": "הפעולה הזו לא זמינה לתזמון הזה.",
+                    "noRuntime": "סביבת ההרצה של העבודות לא מוגדרת, ולכן לא ניתן להריץ את התזמון הזה עכשיו.",
+                    "failed": "לא ניתן היה להריץ את התזמון הזה. שום דבר לא השתנה."
+                }
+            },
+            "pauseToast": "מושהה. הקצב וההוראות נשמרו.",
+            "resumeToast": "התזמון חודש. הוא מופעל בקצב הרגיל שלו.",
+            "pauseFailed": "לא ניתן היה להשהות את התזמון הזה. שום דבר לא השתנה.",
+            "resumeFailed": "לא ניתן היה לחדש את התזמון הזה. שום דבר לא השתנה.",
+            "missionPause": {
+                "confirmTitle": "להשהות את כל היוזמה \"{name}\"?",
+                "confirmBody": "הקצב הזה שייך ליוזמה, ולכן השהייה שלו משהה את היוזמה עצמה. היוזמה מפסיקה להעלות רעיונות חדשים, וכך גם מפסיקה ליצור עבודה חדשה.",
+                "alreadyRaisedNote": "הרעיונות שהיוזמה כבר העלתה וה-Works שכבר נוצרו נשארים בדיוק כפי שהם.",
+                "openMissionInstead": "פתח את היוזמה",
+                "confirm": "השהה את היוזמה",
+                "cancel": "ביטול"
+            },
+            "degraded": {
+                "sourceFailed": "לא ניתן היה לטעון חלק מהתזמונים: {sources}. כל השאר מוצג.",
+                "totalsExclude": "הסיכומים שלמטה לא כוללים אותם."
+            },
+            "errors": {
+                "listFailed": "לא ניתן היה לטעון את התזמונים",
+                "listFailedBody": "זו בעיה בצד שלנו, לא בתזמונים שלך. שום דבר לא הושהה או השתנה.",
+                "healthFailed": "לא ניתן היה לבדוק את התקינות כרגע."
+            },
+            "emptyWorkspace": {
+                "description": "תזמונים הם העבודה שמתבצעת בלעדיך: סריקת בוקר, דוח שבועי, רענון לילי. התחל עם אחת מהאפשרויות האלה.",
+                "recurringTask": "הפוך משימה לחוזרת",
+                "heartbeat": "הגדר פעימה לסוכן",
+                "workUpdates": "הגדר Work שיתעדכן בעצמו"
+            },
+            "create": {
+                "button": "צור",
+                "inboundTriggerHint": "webhook חתום שיוצר משימה"
             }
         },
         "activity": {

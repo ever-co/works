@@ -11744,11 +11744,29 @@
                 "owner": "Właściciel",
                 "cadence": "Interwał",
                 "nextRun": "Następne uruchomienie",
-                "status": "Status"
+                "status": "Status",
+                "schedule": "Harmonogram",
+                "agent": "Agent",
+                "next": "Następne",
+                "last": "Ostatnie",
+                "health": "Kondycja"
             },
             "filters": {
                 "all": "Wszystkie",
-                "activeOnly": "Tylko aktywne"
+                "activeOnly": "Tylko aktywne",
+                "agent": "Agent",
+                "anyAgent": "Dowolny agent",
+                "status": "Status",
+                "anyStatus": "Dowolny status",
+                "health": "Kondycja",
+                "anyHealth": "Dowolna kondycja",
+                "healthOk": "W porządku",
+                "healthNeverRuns": "Nie uruchomi się",
+                "search": "Szukaj harmonogramów…",
+                "searchLabel": "Szukaj harmonogramów",
+                "clear": "Wyczyść filtry",
+                "noMatchTitle": "Żadne harmonogramy nie pasują do tych filtrów",
+                "unfilteredTotal": "{total, plural, one {Masz łącznie # harmonogram.} few {Masz łącznie # harmonogramy.} many {Masz łącznie # harmonogramów.} other {Masz łącznie # harmonogramu.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Zadanie cykliczne",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "Walidacja źródła",
                 "dataSync": "Synchronizacja danych",
                 "inboundTrigger": "Wyzwalacz przychodzący",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Komputer",
+                "appUpstreamSync": "Synchronizacja z repozytorium źródłowym"
             },
             "statuses": {
                 "active": "Aktywny",
@@ -11772,10 +11791,143 @@
                 "description": "Zadania cykliczne, pulsy agentów, harmonogramy pracy, takty Mission, walidacja źródeł i synchronizacja danych pojawią się tutaj po ich skonfigurowaniu.",
                 "noResults": "Żadne harmonogramy nie pasują do bieżącego filtra."
             },
+            "pageSubtitle": "Wszystko, co działa bez Ciebie",
+            "summaryLine": "Harmonogramy: {total} · aktywne: {active} · wstrzymane: {paused}",
+            "timezoneNote": "UTC ({local} czasu lokalnego)",
+            "neverRunYet": "jeszcze nie uruchomiono",
+            "lastNotTracked": "Nie jest zapisywane dla tego źródła",
             "lastSkipped": "Pominięte",
             "lastSkippedHint": "Ostatnie zaplanowane uruchomienie zostało pominięte: zbyt wiele wcześniejszych uruchomień tego harmonogramu jest nadal otwartych.",
+            "loadMore": "Załaduj więcej",
+            "loading": "Ładowanie harmonogramów…",
+            "showingRange": "Wyświetlono {shown} z {total}",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Akcje dla {name}",
+                "runNow": "Uruchom teraz",
+                "pause": "Wstrzymaj",
+                "resume": "Wznów",
+                "edit": "Edytuj",
+                "duplicate": "Duplikuj",
+                "reassign": "Przypisz innemu agentowi…",
+                "openTask": "Otwórz zadanie",
+                "openAgent": "Otwórz agenta",
+                "openMission": "Otwórz misję",
+                "openWork": "Otwórz Work",
+                "openTriggers": "Otwórz wyzwalacze",
+                "openComputer": "Otwórz komputer",
+                "seePastRuns": "Zobacz poprzednie uruchomienia",
+                "seeIdeasRaised": "Zobacz zgłoszone pomysły"
+            },
+            "controlReasons": {
+                "eventDriven": "Uruchamia się po zdarzeniu z zewnątrz, więc teraz nie ma czego uruchomić",
+                "managedOnWork": "Zarządzany w ustawieniach samego Work",
+                "alreadyPaused": "Już wstrzymany",
+                "notPaused": "Nie jest wstrzymany",
+                "ended": "Ten harmonogram się zakończył",
+                "ownerArchived": "Agent, do którego należy, jest zarchiwizowany",
+                "ownerInactive": "Właściciel nie jest aktywny",
+                "noAgent": "Do tego harmonogramu nie przypisano agenta",
+                "noAuthoredForm": "Ten harmonogram nie ma własnego opisu, który można skopiować lub przenieść",
+                "notAvailableYet": "Jeszcze niedostępne dla tego harmonogramu",
+                "nodeOffline": "Komputer jest rozłączony",
+                "consentMissing": "Komputer uruchomiono bez --manage"
+            },
+            "nextReasons": {
+                "paused": "Wstrzymany: interwał jest zachowany",
+                "eventDriven": "Uruchamia się po zdarzeniu",
+                "ended": "Zakończony",
+                "beyondLookahead": "Uruchomi się za ponad miesiąc",
+                "notScheduledYet": "Nie zaplanowano jeszcze uruchomienia",
+                "ownerInactive": "Właściciel nie jest aktywny"
+            },
+            "countdown": {
+                "due": "teraz",
+                "in": "za {value}",
+                "days": "{days} d {hours} godz.",
+                "hours": "{hours} godz. {minutes} min",
+                "minutes": "{minutes} min {seconds} s",
+                "seconds": "{seconds} s"
+            },
+            "health": {
+                "ok": "W porządku",
+                "neverRuns": "NIE URUCHOMI SIĘ",
+                "badgeLabel": "Kondycja: {status}",
+                "bannerCount": "{count, plural, one {# harmonogram nigdy się nie uruchomi.} few {# harmonogramy nigdy się nie uruchomią.} many {# harmonogramów nigdy się nie uruchomi.} other {# harmonogramu nigdy się nie uruchomi.}}",
+                "reviewAndFix": "Przejrzyj",
+                "hideReview": "Ukryj",
+                "dismiss": "Zamknij",
+                "reviewTitle": "Harmonogramy, które nigdy się nie uruchomią",
+                "reviewLead": "Tutaj nic się nie zmienia. Każdy wiersz pokazuje, dlaczego harmonogram nie może się uruchomić i co zmieniłaby poprawka.",
+                "before": "Przed",
+                "after": "Po",
+                "needsDecision": "Wymaga decyzji.",
+                "needsEditing": "Wymaga edycji.",
+                "open": "Otwórz",
+                "reasons": {
+                    "impossibleDate": "Interwał wskazuje datę, która nigdy nie wystąpi",
+                    "ended": "Jego data końcowa już minęła",
+                    "exhausted": "Wykorzystał maksymalną liczbę uruchomień",
+                    "pastOneShot": "Termin jednorazowego uruchomienia już minął",
+                    "unparseable": "Nie można odczytać jego interwału",
+                    "noAgent": "Nie przypisano agenta, który ma go wykonywać",
+                    "ownerArchived": "Agent, który go wykonuje, jest zarchiwizowany lub już nie istnieje",
+                    "consentMissing": "Jego komputer uruchomiono bez --manage",
+                    "nodeRemoved": "Jego komputer usunięto: przenieś harmonogram na inny",
+                    "nodeUnsupported": "Węzeł na jego komputerze jest zbyt stary: zaktualizuj go"
+                },
+                "repairs": {
+                    "clearEndDate": "Bez daty końcowej",
+                    "clearOccurrenceCap": "Bez limitu uruchomień"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Zbyt wiele wcześniejszych uruchomień „{name}” jest nadal otwartych, więc limit wstrzymuje to uruchomienie. Uruchomić mimo to?"
+                "queuedToast": "Uruchamianie. Nie zmienia to następnego zaplanowanego uruchomienia.",
+                "confirmOnComputer": "Uruchomić teraz „{name}” na jego komputerze? To prawdziwe maszyny, a nie piaskownica.",
+                "tooManyOpenConfirm": "Zbyt wiele wcześniejszych uruchomień „{name}” jest nadal otwartych, więc limit wstrzymuje to uruchomienie. Uruchomić mimo to?",
+                "parkedToast": "W kolejce za innymi uruchomieniami. Nie zmienia to następnego zaplanowanego uruchomienia.",
+                "creditsToast": "Twoje saldo kredytów nie wystarcza teraz na kolejne uruchomienie.",
+                "missionTickToast": "Trwa jeden takt. Takt zgłasza pomysły, zamiast tworzyć uruchomienie: otwórz misję, aby zobaczyć, co zgłosił.",
+                "refused": {
+                    "alreadyRunning": "Ten harmonogram jest już w toku.",
+                    "noAgent": "Do tego harmonogramu nie przypisano agenta.",
+                    "ownerArchived": "Agent, do którego należy, jest zarchiwizowany.",
+                    "rateLimited": "W ciągu ostatniej minuty uruchomiono harmonogramy 10 razy. Spróbuj ponownie za chwilę.",
+                    "unavailable": "Ta akcja nie jest dostępna dla tego harmonogramu.",
+                    "noRuntime": "Środowisko wykonawcze zadań nie jest skonfigurowane, więc tego harmonogramu nie można teraz uruchomić.",
+                    "failed": "Nie udało się uruchomić tego harmonogramu. Nic się nie zmieniło."
+                }
+            },
+            "pauseToast": "Wstrzymano. Interwał i instrukcje są zachowane.",
+            "resumeToast": "Wznowiono. Uruchamia się w swoim zwykłym interwale.",
+            "pauseFailed": "Nie udało się wstrzymać tego harmonogramu. Nic się nie zmieniło.",
+            "resumeFailed": "Nie udało się wznowić tego harmonogramu. Nic się nie zmieniło.",
+            "missionPause": {
+                "confirmTitle": "Wstrzymać całą misję „{name}”?",
+                "confirmBody": "Ten interwał należy do misji, więc jego wstrzymanie wstrzymuje samą misję. Misja przestaje zgłaszać nowe pomysły, a tym samym tworzyć nową pracę.",
+                "alreadyRaisedNote": "Zgłoszone już pomysły i utworzone Works pozostają dokładnie takie, jakie są.",
+                "openMissionInstead": "Otwórz misję",
+                "confirm": "Wstrzymaj misję",
+                "cancel": "Anuluj"
+            },
+            "degraded": {
+                "sourceFailed": "Nie udało się załadować niektórych harmonogramów: {sources}. Wszystko inne jest wyświetlone.",
+                "totalsExclude": "Poniższe sumy ich nie uwzględniają."
+            },
+            "errors": {
+                "listFailed": "Nie udało się załadować harmonogramów",
+                "listFailedBody": "To problem po naszej stronie, a nie z Twoimi harmonogramami. Niczego nie wstrzymano ani nie zmieniono.",
+                "healthFailed": "Nie udało się teraz sprawdzić kondycji."
+            },
+            "emptyWorkspace": {
+                "description": "Harmonogramy wykonują pracę bez Ciebie: poranny przegląd, cotygodniowy raport, nocne odświeżenie. Zacznij od jednej z tych opcji.",
+                "recurringTask": "Ustaw zadanie jako cykliczne",
+                "heartbeat": "Ustaw puls agenta",
+                "workUpdates": "Ustaw automatyczną aktualizację Work"
+            },
+            "create": {
+                "button": "Utwórz",
+                "inboundTriggerHint": "Podpisany webhook, który tworzy zadanie"
             }
         },
         "triggers": {

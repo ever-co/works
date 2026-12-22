@@ -11744,11 +11744,29 @@
                 "owner": "Proprietario",
                 "cadence": "Cadenza",
                 "nextRun": "Prossima esecuzione",
-                "status": "Stato"
+                "status": "Stato",
+                "schedule": "Pianificazione",
+                "agent": "Agente",
+                "next": "Prossima",
+                "last": "Ultima",
+                "health": "Salute"
             },
             "filters": {
                 "all": "Tutte",
-                "activeOnly": "Solo attive"
+                "activeOnly": "Solo attive",
+                "agent": "Agente",
+                "anyAgent": "Qualsiasi agente",
+                "status": "Stato",
+                "anyStatus": "Qualsiasi stato",
+                "health": "Salute",
+                "anyHealth": "Qualsiasi stato di salute",
+                "healthOk": "OK",
+                "healthNeverRuns": "Non parte mai",
+                "search": "Cerca pianificazioni…",
+                "searchLabel": "Cerca pianificazioni",
+                "clear": "Cancella filtri",
+                "noMatchTitle": "Nessuna pianificazione corrisponde a questi filtri",
+                "unfilteredTotal": "{total, plural, one {Hai # pianificazione in totale.} other {Hai # pianificazioni in totale.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Task ricorrente",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "Validazione sorgente",
                 "dataSync": "Sincronizzazione dati",
                 "inboundTrigger": "Trigger in entrata",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Computer",
+                "appUpstreamSync": "Sincronizzazione con l’upstream"
             },
             "statuses": {
                 "active": "Attivo",
@@ -11772,10 +11791,143 @@
                 "description": "Task ricorrenti, heartbeat degli agenti, pianificazioni dei lavori, tick delle Mission, validazione delle sorgenti e sincronizzazione dei dati appariranno qui una volta configurati.",
                 "noResults": "Nessuna pianificazione corrisponde al filtro corrente."
             },
+            "pageSubtitle": "Tutto ciò che viene eseguito senza di te",
+            "summaryLine": "Pianificazioni: {total} · Attive: {active} · In pausa: {paused}",
+            "timezoneNote": "UTC ({local} ora locale)",
+            "neverRunYet": "mai eseguita finora",
+            "lastNotTracked": "Non registrato per questa origine",
             "lastSkipped": "Saltata",
             "lastSkippedHint": "L’ultima esecuzione programmata è stata saltata: troppe esecuzioni precedenti di questo programma sono ancora aperte.",
+            "loadMore": "Carica altro",
+            "loading": "Caricamento delle pianificazioni…",
+            "showingRange": "{shown} di {total} visualizzate",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Azioni per {name}",
+                "runNow": "Esegui ora",
+                "pause": "Metti in pausa",
+                "resume": "Riprendi",
+                "edit": "Modifica",
+                "duplicate": "Duplica",
+                "reassign": "Riassegna a un altro agente…",
+                "openTask": "Apri il task",
+                "openAgent": "Apri l’agente",
+                "openMission": "Apri la missione",
+                "openWork": "Apri il Work",
+                "openTriggers": "Apri i trigger",
+                "openComputer": "Apri il computer",
+                "seePastRuns": "Vedi le esecuzioni passate",
+                "seeIdeasRaised": "Vedi le idee proposte"
+            },
+            "controlReasons": {
+                "eventDriven": "Si attiva quando arriva un evento esterno, quindi ora non c’è nulla da eseguire",
+                "managedOnWork": "Si gestisce nelle impostazioni del Work",
+                "alreadyPaused": "Già in pausa",
+                "notPaused": "Non è in pausa",
+                "ended": "Questa pianificazione è terminata",
+                "ownerArchived": "L’agente proprietario è archiviato",
+                "ownerInactive": "Il proprietario non è attivo",
+                "noAgent": "Nessun agente è assegnato a questa pianificazione",
+                "noAuthoredForm": "Questa pianificazione non è stata creata a mano, quindi non c’è nulla da copiare o spostare",
+                "notAvailableYet": "Non ancora disponibile per questa pianificazione",
+                "nodeOffline": "Il computer è offline",
+                "consentMissing": "Il computer non è stato avviato con --manage"
+            },
+            "nextReasons": {
+                "paused": "In pausa: la cadenza viene mantenuta",
+                "eventDriven": "Si attiva con un evento",
+                "ended": "Terminata",
+                "beyondLookahead": "Si attiva fra più di un mese",
+                "notScheduledYet": "Nessuna attivazione ancora pianificata",
+                "ownerInactive": "Il proprietario non è attivo"
+            },
+            "countdown": {
+                "due": "adesso",
+                "in": "tra {value}",
+                "days": "{days} g {hours} h",
+                "hours": "{hours} h {minutes} min",
+                "minutes": "{minutes} min {seconds} s",
+                "seconds": "{seconds} s"
+            },
+            "health": {
+                "ok": "OK",
+                "neverRuns": "NON PARTE MAI",
+                "badgeLabel": "Salute: {status}",
+                "bannerCount": "{count, plural, one {# pianificazione non partirà mai.} other {# pianificazioni non partiranno mai.}}",
+                "reviewAndFix": "Controlla",
+                "hideReview": "Nascondi",
+                "dismiss": "Chiudi",
+                "reviewTitle": "Pianificazioni che non partiranno mai",
+                "reviewLead": "Qui non viene modificato nulla. Ogni riga mostra perché la pianificazione non può attivarsi e cosa cambierebbe con una correzione.",
+                "before": "Prima",
+                "after": "Dopo",
+                "needsDecision": "Serve una decisione.",
+                "needsEditing": "Serve una modifica.",
+                "open": "Apri",
+                "reasons": {
+                    "impossibleDate": "La cadenza indica una data che non esiste mai",
+                    "ended": "La sua data di fine è passata",
+                    "exhausted": "Ha raggiunto il numero massimo di esecuzioni",
+                    "pastOneShot": "Il suo unico orario previsto è già passato",
+                    "unparseable": "La sua cadenza non è leggibile",
+                    "noAgent": "Nessun agente è assegnato per eseguirla",
+                    "ownerArchived": "L’agente che la esegue è archiviato o non esiste più",
+                    "consentMissing": "Il suo computer non è stato avviato con --manage",
+                    "nodeRemoved": "Il suo computer è stato rimosso: spostala su un altro",
+                    "nodeUnsupported": "Il nodo sul suo computer è troppo vecchio: aggiornalo"
+                },
+                "repairs": {
+                    "clearEndDate": "Nessuna data di fine",
+                    "clearOccurrenceCap": "Nessun limite di esecuzioni"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Troppe esecuzioni precedenti di «{name}» sono ancora aperte, quindi il suo limite trattiene questa esecuzione. Eseguirla comunque?"
+                "queuedToast": "In esecuzione ora. La prossima attivazione pianificata non cambia.",
+                "confirmOnComputer": "Eseguire «{name}» sul suo computer adesso? Sono macchine reali, non una sandbox.",
+                "tooManyOpenConfirm": "Troppe esecuzioni precedenti di «{name}» sono ancora aperte, quindi il suo limite trattiene questa esecuzione. Eseguirla comunque?",
+                "parkedToast": "In coda dietro ad altre esecuzioni. La prossima attivazione pianificata non cambia.",
+                "creditsToast": "Il tuo saldo crediti non basta per un’altra esecuzione in questo momento.",
+                "missionTickToast": "Un tick è in esecuzione ora. Un tick propone idee e non avvia un’esecuzione. Apri la missione per vedere cosa ha proposto.",
+                "refused": {
+                    "alreadyRunning": "Questa pianificazione è già in esecuzione.",
+                    "noAgent": "Nessun agente è assegnato a questa pianificazione.",
+                    "ownerArchived": "L’agente proprietario è archiviato.",
+                    "rateLimited": "Hai eseguito pianificazioni 10 volte nell’ultimo minuto. Riprova tra poco.",
+                    "unavailable": "Questa azione non è disponibile per questa pianificazione.",
+                    "noRuntime": "Nessun runtime per i job è configurato, quindi questa pianificazione non può essere eseguita ora.",
+                    "failed": "Impossibile eseguire questa pianificazione. Non è stato modificato nulla."
+                }
+            },
+            "pauseToast": "In pausa. La cadenza e le istruzioni vengono mantenute.",
+            "resumeToast": "Ripresa. Si attiva con la sua cadenza abituale.",
+            "pauseFailed": "Impossibile mettere in pausa questa pianificazione. Non è stato modificato nulla.",
+            "resumeFailed": "Impossibile riprendere questa pianificazione. Non è stato modificato nulla.",
+            "missionPause": {
+                "confirmTitle": "Mettere in pausa l’intera missione «{name}»?",
+                "confirmBody": "Questa cadenza appartiene alla missione, quindi metterla in pausa mette in pausa la missione stessa. La missione smette di proporre nuove idee e quindi di produrre nuovo lavoro.",
+                "alreadyRaisedNote": "Le idee e i Work già nati dalla missione restano esattamente come sono.",
+                "openMissionInstead": "Apri la missione",
+                "confirm": "Metti in pausa la missione",
+                "cancel": "Annulla"
+            },
+            "degraded": {
+                "sourceFailed": "Impossibile caricare alcune pianificazioni: {sources}. Tutto il resto è visualizzato.",
+                "totalsExclude": "I totali qui sotto non le includono."
+            },
+            "errors": {
+                "listFailed": "Impossibile caricare le pianificazioni",
+                "listFailedBody": "Il problema è nostro, non delle tue pianificazioni. Nulla è stato messo in pausa o modificato.",
+                "healthFailed": "Impossibile verificare lo stato di salute in questo momento."
+            },
+            "emptyWorkspace": {
+                "description": "Le pianificazioni sono il lavoro che si svolge senza di te: una scansione al mattino, un report settimanale, un aggiornamento ogni notte. Inizia da una di queste opzioni.",
+                "recurringTask": "Rendi ricorrente un task",
+                "heartbeat": "Dai un heartbeat a un agente",
+                "workUpdates": "Fai in modo che un Work si aggiorni da solo"
+            },
+            "create": {
+                "button": "Crea",
+                "inboundTriggerHint": "Un webhook firmato che crea un task"
             }
         },
         "triggers": {

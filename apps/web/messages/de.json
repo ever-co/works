@@ -3392,11 +3392,29 @@
                 "owner": "Besitzer",
                 "cadence": "Intervall",
                 "nextRun": "Nächster Lauf",
-                "status": "Status"
+                "status": "Status",
+                "schedule": "Zeitplan",
+                "agent": "Agent",
+                "next": "Nächste",
+                "last": "Letzte",
+                "health": "Zustand"
             },
             "filters": {
                 "all": "Alle",
-                "activeOnly": "Nur aktive"
+                "activeOnly": "Nur aktive",
+                "agent": "Agent",
+                "anyAgent": "Beliebiger Agent",
+                "status": "Status",
+                "anyStatus": "Beliebiger Status",
+                "health": "Zustand",
+                "anyHealth": "Beliebiger Zustand",
+                "healthOk": "OK",
+                "healthNeverRuns": "Läuft nie",
+                "search": "Zeitpläne suchen…",
+                "searchLabel": "Zeitpläne suchen",
+                "clear": "Filter zurücksetzen",
+                "noMatchTitle": "Keine Zeitpläne entsprechen diesen Filtern",
+                "unfilteredTotal": "{total, plural, one {Sie haben insgesamt # Zeitplan.} other {Sie haben insgesamt # Zeitpläne.}}"
             },
             "sourceTypes": {
                 "recurringTask": "Wiederkehrende Aufgabe",
@@ -3406,7 +3424,8 @@
                 "sourceValidation": "Quellenvalidierung",
                 "dataSync": "Datensynchronisierung",
                 "inboundTrigger": "Eingehender Trigger",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "Computer",
+                "appUpstreamSync": "Upstream-Synchronisierung"
             },
             "statuses": {
                 "active": "Aktiv",
@@ -3420,10 +3439,143 @@
                 "description": "Wiederkehrende Aufgaben, Agent-Heartbeats, Werk-Zeitpläne, Mission-Ticks, Quellenvalidierung und Datensynchronisierung erscheinen hier, sobald Sie sie eingerichtet haben.",
                 "noResults": "Keine Zeitpläne entsprechen dem aktuellen Filter."
             },
+            "pageSubtitle": "Alles, was ohne Ihr Zutun läuft",
+            "summaryLine": "Zeitpläne: {total} · Aktiv: {active} · Pausiert: {paused}",
+            "timezoneNote": "UTC ({local} Ortszeit)",
+            "neverRunYet": "noch nie ausgeführt",
+            "lastNotTracked": "Für diese Quelle nicht aufgezeichnet",
             "lastSkipped": "Übersprungen",
             "lastSkippedHint": "Der letzte geplante Lauf wurde übersprungen: Zu viele frühere Läufe dieses Zeitplans sind noch offen.",
+            "loadMore": "Mehr laden",
+            "loading": "Zeitpläne werden geladen…",
+            "showingRange": "{shown} von {total} angezeigt",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "Aktionen für {name}",
+                "runNow": "Jetzt ausführen",
+                "pause": "Pausieren",
+                "resume": "Fortsetzen",
+                "edit": "Bearbeiten",
+                "duplicate": "Duplizieren",
+                "reassign": "Einem anderen Agenten zuweisen…",
+                "openTask": "Aufgabe öffnen",
+                "openAgent": "Agenten öffnen",
+                "openMission": "Mission öffnen",
+                "openWork": "Work öffnen",
+                "openTriggers": "Trigger öffnen",
+                "openComputer": "Computer öffnen",
+                "seePastRuns": "Frühere Ausführungen ansehen",
+                "seeIdeasRaised": "Daraus entstandene Ideen ansehen"
+            },
+            "controlReasons": {
+                "eventDriven": "Wird durch ein externes Ereignis ausgelöst, daher gibt es jetzt nichts auszuführen",
+                "managedOnWork": "Wird in den Einstellungen des Works verwaltet",
+                "alreadyPaused": "Bereits pausiert",
+                "notPaused": "Nicht pausiert",
+                "ended": "Dieser Zeitplan ist beendet",
+                "ownerArchived": "Der Agent, dem der Zeitplan gehört, ist archiviert",
+                "ownerInactive": "Der Besitzer ist nicht aktiv",
+                "noAgent": "Diesem Zeitplan ist kein Agent zugewiesen",
+                "noAuthoredForm": "Für diesen Zeitplan gibt es keine selbst erstellte Fassung, die sich kopieren oder verschieben lässt",
+                "notAvailableYet": "Für diesen Zeitplan noch nicht verfügbar",
+                "nodeOffline": "Der Computer ist offline",
+                "consentMissing": "Der Computer wurde nicht mit --manage gestartet"
+            },
+            "nextReasons": {
+                "paused": "Pausiert: Das Intervall bleibt erhalten",
+                "eventDriven": "Wird durch ein Ereignis ausgelöst",
+                "ended": "Beendet",
+                "beyondLookahead": "Wird erst in mehr als einem Monat ausgelöst",
+                "notScheduledYet": "Noch keine Auslösung geplant",
+                "ownerInactive": "Der Besitzer ist nicht aktiv"
+            },
+            "countdown": {
+                "due": "jetzt fällig",
+                "in": "in {value}",
+                "days": "{days} T {hours} h",
+                "hours": "{hours} h {minutes} min",
+                "minutes": "{minutes} min {seconds} s",
+                "seconds": "{seconds} s"
+            },
+            "health": {
+                "ok": "OK",
+                "neverRuns": "LÄUFT NIE",
+                "badgeLabel": "Zustand: {status}",
+                "bannerCount": "{count, plural, one {# Zeitplan wird nie laufen.} other {# Zeitpläne werden nie laufen.}}",
+                "reviewAndFix": "Prüfen",
+                "hideReview": "Ausblenden",
+                "dismiss": "Schließen",
+                "reviewTitle": "Zeitpläne, die nie laufen werden",
+                "reviewLead": "Hier wird nichts geändert. Jede Zeile zeigt, warum der Zeitplan nicht auslösen kann und was eine Korrektur ändern würde.",
+                "before": "Vorher",
+                "after": "Nachher",
+                "needsDecision": "Entscheidung erforderlich.",
+                "needsEditing": "Bearbeitung erforderlich.",
+                "open": "Öffnen",
+                "reasons": {
+                    "impossibleDate": "Das Intervall nennt ein Datum, das es nie gibt",
+                    "ended": "Das Enddatum ist überschritten",
+                    "exhausted": "Die maximale Anzahl an Ausführungen ist aufgebraucht",
+                    "pastOneShot": "Der einmalige Termin liegt in der Vergangenheit",
+                    "unparseable": "Das Intervall ist nicht lesbar",
+                    "noAgent": "Für die Ausführung ist kein Agent zugewiesen",
+                    "ownerArchived": "Der ausführende Agent ist archiviert oder nicht mehr vorhanden",
+                    "consentMissing": "Der zugehörige Computer wurde nicht mit --manage gestartet",
+                    "nodeRemoved": "Der zugehörige Computer wurde entfernt: Verschieben Sie den Zeitplan auf einen anderen",
+                    "nodeUnsupported": "Der Node auf dem zugehörigen Computer ist zu alt: Aktualisieren Sie ihn"
+                },
+                "repairs": {
+                    "clearEndDate": "Kein Enddatum",
+                    "clearOccurrenceCap": "Keine Begrenzung der Ausführungen"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "Zu viele frühere Läufe von „{name}“ sind noch offen, daher hält das Limit diesen Lauf zurück. Trotzdem ausführen?"
+                "queuedToast": "Wird jetzt ausgeführt. Die nächste geplante Auslösung bleibt unverändert.",
+                "confirmOnComputer": "„{name}“ jetzt auf dem zugehörigen Computer ausführen? Das sind echte Geräte, keine Sandbox.",
+                "tooManyOpenConfirm": "Zu viele frühere Läufe von „{name}“ sind noch offen, daher hält das Limit diesen Lauf zurück. Trotzdem ausführen?",
+                "parkedToast": "Hinter anderen Ausführungen eingereiht. Die nächste geplante Auslösung bleibt unverändert.",
+                "creditsToast": "Ihr Credit-Guthaben reicht derzeit nicht für eine weitere Ausführung.",
+                "missionTickToast": "Ein Tick wird jetzt ausgeführt. Ein Tick bringt Ideen hervor und startet keine Ausführung. Öffnen Sie die Mission, um das Ergebnis zu sehen.",
+                "refused": {
+                    "alreadyRunning": "Dieser Zeitplan wird bereits ausgeführt.",
+                    "noAgent": "Diesem Zeitplan ist kein Agent zugewiesen.",
+                    "ownerArchived": "Der Agent, dem der Zeitplan gehört, ist archiviert.",
+                    "rateLimited": "Sie haben in der letzten Minute 10-mal Zeitpläne ausgeführt. Versuchen Sie es in Kürze erneut.",
+                    "unavailable": "Diese Aktion ist für diesen Zeitplan nicht verfügbar.",
+                    "noRuntime": "Es ist keine Job-Laufzeitumgebung konfiguriert, daher kann dieser Zeitplan jetzt nicht ausgeführt werden.",
+                    "failed": "Dieser Zeitplan konnte nicht ausgeführt werden. Es wurde nichts geändert."
+                }
+            },
+            "pauseToast": "Pausiert. Intervall und Anweisungen bleiben erhalten.",
+            "resumeToast": "Fortgesetzt. Der Zeitplan löst wieder im üblichen Intervall aus.",
+            "pauseFailed": "Dieser Zeitplan konnte nicht pausiert werden. Es wurde nichts geändert.",
+            "resumeFailed": "Dieser Zeitplan konnte nicht fortgesetzt werden. Es wurde nichts geändert.",
+            "missionPause": {
+                "confirmTitle": "Die gesamte Mission „{name}“ pausieren?",
+                "confirmBody": "Dieses Intervall gehört zur Mission. Wenn Sie es pausieren, wird auch die Mission selbst pausiert. Sie bringt dann keine neuen Ideen mehr hervor und erzeugt damit auch keine neue Arbeit.",
+                "alreadyRaisedNote": "Die bereits daraus entstandenen Ideen und Works bleiben genau so, wie sie sind.",
+                "openMissionInstead": "Mission öffnen",
+                "confirm": "Mission pausieren",
+                "cancel": "Abbrechen"
+            },
+            "degraded": {
+                "sourceFailed": "Einige Zeitpläne konnten nicht geladen werden: {sources}. Alles andere wird angezeigt.",
+                "totalsExclude": "In den Summen unten sind sie nicht enthalten."
+            },
+            "errors": {
+                "listFailed": "Zeitpläne konnten nicht geladen werden",
+                "listFailedBody": "Das Problem liegt bei uns, nicht bei Ihren Zeitplänen. Es wurde nichts pausiert oder geändert.",
+                "healthFailed": "Der Zustand konnte gerade nicht geprüft werden."
+            },
+            "emptyWorkspace": {
+                "description": "Zeitpläne erledigen die Arbeit, die ohne Ihr Zutun läuft: ein Scan am Morgen, ein Wochenbericht, eine nächtliche Aktualisierung. Beginnen Sie mit einer dieser Möglichkeiten.",
+                "recurringTask": "Eine Aufgabe wiederholen lassen",
+                "heartbeat": "Einem Agenten einen Heartbeat geben",
+                "workUpdates": "Ein Work sich selbst aktualisieren lassen"
+            },
+            "create": {
+                "button": "Erstellen",
+                "inboundTriggerHint": "Ein signierter Webhook, der eine Aufgabe anlegt"
             }
         },
         "activity": {

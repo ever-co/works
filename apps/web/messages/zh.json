@@ -11744,11 +11744,29 @@
                 "owner": "所有者",
                 "cadence": "节奏",
                 "nextRun": "下次运行",
-                "status": "状态"
+                "status": "状态",
+                "schedule": "计划任务",
+                "agent": "代理",
+                "next": "下次",
+                "last": "上次",
+                "health": "运行状况"
             },
             "filters": {
                 "all": "全部",
-                "activeOnly": "仅活跃"
+                "activeOnly": "仅活跃",
+                "agent": "代理",
+                "anyAgent": "任意代理",
+                "status": "状态",
+                "anyStatus": "任意状态",
+                "health": "运行状况",
+                "anyHealth": "任意运行状况",
+                "healthOk": "正常",
+                "healthNeverRuns": "永不运行",
+                "search": "搜索计划任务…",
+                "searchLabel": "搜索计划任务",
+                "clear": "清除筛选",
+                "noMatchTitle": "没有符合这些筛选条件的计划任务",
+                "unfilteredTotal": "{total, plural, other {您共有 # 个计划任务。}}"
             },
             "sourceTypes": {
                 "recurringTask": "定期任务",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "来源验证",
                 "dataSync": "数据同步",
                 "inboundTrigger": "入站触发器",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "计算机",
+                "appUpstreamSync": "上游同步"
             },
             "statuses": {
                 "active": "活跃",
@@ -11772,10 +11791,143 @@
                 "description": "设置后，定期任务、代理心跳、作品计划、Mission 滴答、来源验证和数据同步将显示在此处。",
                 "noResults": "没有符合当前筛选条件的计划任务。"
             },
+            "pageSubtitle": "无需您参与即可运行的一切",
+            "summaryLine": "{total} 个计划任务 · {active} 个活跃 · {paused} 个暂停",
+            "timezoneNote": "UTC（本地时间 {local}）",
+            "neverRunYet": "尚未运行过",
+            "lastNotTracked": "此来源不记录该信息",
             "lastSkipped": "已跳过",
             "lastSkippedHint": "上一次计划的运行已被跳过：此计划之前的运行仍有太多未完成。",
+            "loadMore": "加载更多",
+            "loading": "正在加载计划任务…",
+            "showingRange": "显示 {shown} 个，共 {total} 个",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "{name} 的操作",
+                "runNow": "立即运行",
+                "pause": "暂停",
+                "resume": "恢复",
+                "edit": "编辑",
+                "duplicate": "创建副本",
+                "reassign": "重新分配给其他代理…",
+                "openTask": "打开任务",
+                "openAgent": "打开代理",
+                "openMission": "打开 Mission",
+                "openWork": "打开 Work",
+                "openTriggers": "打开触发器",
+                "openComputer": "打开计算机",
+                "seePastRuns": "查看过往运行",
+                "seeIdeasRaised": "查看它提出的想法"
+            },
+            "controlReasons": {
+                "eventDriven": "它在外部事件到达时触发，因此现在没有可运行的内容",
+                "managedOnWork": "在 Work 自身的设置中管理",
+                "alreadyPaused": "已经暂停",
+                "notPaused": "未暂停",
+                "ended": "此计划任务已结束",
+                "ownerArchived": "所属代理已归档",
+                "ownerInactive": "所有者未处于活跃状态",
+                "noAgent": "此计划任务未分配代理",
+                "noAuthoredForm": "此计划任务没有可复制或移动的定义",
+                "notAvailableYet": "此计划任务暂不支持该操作",
+                "nodeOffline": "计算机处于离线状态",
+                "consentMissing": "该计算机启动时未使用 --manage"
+            },
+            "nextReasons": {
+                "paused": "已暂停：节奏保持不变",
+                "eventDriven": "由事件触发",
+                "ended": "已结束",
+                "beyondLookahead": "一个多月后才会触发",
+                "notScheduledYet": "尚未安排触发时间",
+                "ownerInactive": "所有者未处于活跃状态"
+            },
+            "countdown": {
+                "due": "即将运行",
+                "in": "{value}后",
+                "days": "{days} 天 {hours} 小时",
+                "hours": "{hours} 小时 {minutes} 分",
+                "minutes": "{minutes} 分 {seconds} 秒",
+                "seconds": "{seconds} 秒"
+            },
+            "health": {
+                "ok": "正常",
+                "neverRuns": "永不运行",
+                "badgeLabel": "运行状况：{status}",
+                "bannerCount": "{count, plural, other {有 # 个计划任务永远不会运行。}}",
+                "reviewAndFix": "查看",
+                "hideReview": "隐藏",
+                "dismiss": "关闭",
+                "reviewTitle": "永远不会运行的计划任务",
+                "reviewLead": "此处不会更改任何内容。每一行都会说明它为何无法触发，以及修复后会有哪些变化。",
+                "before": "更改前",
+                "after": "更改后",
+                "needsDecision": "需要您做出决定。",
+                "needsEditing": "需要编辑。",
+                "open": "打开",
+                "reasons": {
+                    "impossibleDate": "其节奏指定了一个不存在的日期",
+                    "ended": "其结束日期已过",
+                    "exhausted": "已达到最大运行次数",
+                    "pastOneShot": "其一次性运行时间已过",
+                    "unparseable": "无法读取其节奏",
+                    "noAgent": "未分配运行它的代理",
+                    "ownerArchived": "运行它的代理已归档或已不存在",
+                    "consentMissing": "其计算机启动时未使用 --manage",
+                    "nodeRemoved": "其计算机已被移除，请将它移到另一台计算机",
+                    "nodeUnsupported": "其计算机上的节点版本过旧，请更新"
+                },
+                "repairs": {
+                    "clearEndDate": "无结束日期",
+                    "clearOccurrenceCap": "不限运行次数"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "“{name}”之前的运行仍有太多未完成，因此其限制暂缓了这次运行。仍要运行吗？"
+                "queuedToast": "正在运行。这不会影响下一次计划触发。",
+                "confirmOnComputer": "立即在其计算机上运行“{name}”？这是真实的机器，并非沙盒。",
+                "tooManyOpenConfirm": "“{name}”之前的运行仍有太多未完成，因此其限制暂缓了这次运行。仍要运行吗？",
+                "parkedToast": "已排在其他运行之后。这不会影响下一次计划触发。",
+                "creditsToast": "您的积分余额目前不足以再运行一次。",
+                "missionTickToast": "正在执行一轮。这一轮会提出想法，而不会产生运行。请打开 Mission 查看它提出了什么。",
+                "refused": {
+                    "alreadyRunning": "此计划任务已在运行。",
+                    "noAgent": "此计划任务未分配代理。",
+                    "ownerArchived": "所属代理已归档。",
+                    "rateLimited": "过去一分钟内您已运行计划任务 10 次。请稍后再试。",
+                    "unavailable": "此计划任务不支持该操作。",
+                    "noRuntime": "未配置作业运行时，因此现在无法运行此计划任务。",
+                    "failed": "无法运行此计划任务。未做任何更改。"
+                }
+            },
+            "pauseToast": "已暂停。节奏和指令均已保留。",
+            "resumeToast": "已恢复。它将按平常的节奏触发。",
+            "pauseFailed": "无法暂停此计划任务。未做任何更改。",
+            "resumeFailed": "无法恢复此计划任务。未做任何更改。",
+            "missionPause": {
+                "confirmTitle": "暂停整个 Mission“{name}”？",
+                "confirmBody": "此节奏属于该 Mission，因此暂停它也会暂停 Mission 本身。Mission 将不再提出新想法，也就不再产生新的工作。",
+                "alreadyRaisedNote": "它已经提出的想法和 Works 会原样保留。",
+                "openMissionInstead": "打开 Mission",
+                "confirm": "暂停 Mission",
+                "cancel": "取消"
+            },
+            "degraded": {
+                "sourceFailed": "部分计划任务无法加载：{sources}。其余内容均已显示。",
+                "totalsExclude": "下方的总计不包含这些内容。"
+            },
+            "errors": {
+                "listFailed": "无法加载计划任务",
+                "listFailedBody": "这是我们这边的问题，与您的计划任务无关。没有任何内容被暂停或更改。",
+                "healthFailed": "目前无法检查运行状况。"
+            },
+            "emptyWorkspace": {
+                "description": "计划任务是无需您参与就能完成的工作：晨间扫描、每周报告、夜间刷新等。从下面任选一项开始吧。",
+                "recurringTask": "将任务设为定期执行",
+                "heartbeat": "为代理设置心跳",
+                "workUpdates": "让 Work 自动更新"
+            },
+            "create": {
+                "button": "创建",
+                "inboundTriggerHint": "用于创建任务的已签名 Webhook"
             }
         },
         "triggers": {

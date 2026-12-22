@@ -11744,11 +11744,29 @@
                 "owner": "所有者",
                 "cadence": "間隔",
                 "nextRun": "次回の実行",
-                "status": "ステータス"
+                "status": "ステータス",
+                "schedule": "スケジュール",
+                "agent": "エージェント",
+                "next": "次回",
+                "last": "前回",
+                "health": "ヘルス"
             },
             "filters": {
                 "all": "すべて",
-                "activeOnly": "有効のみ"
+                "activeOnly": "有効のみ",
+                "agent": "エージェント",
+                "anyAgent": "すべてのエージェント",
+                "status": "ステータス",
+                "anyStatus": "すべてのステータス",
+                "health": "ヘルス",
+                "anyHealth": "すべてのヘルス状態",
+                "healthOk": "正常",
+                "healthNeverRuns": "実行されない",
+                "search": "スケジュールを検索…",
+                "searchLabel": "スケジュールを検索",
+                "clear": "フィルターをクリア",
+                "noMatchTitle": "これらのフィルターに一致するスケジュールはありません",
+                "unfilteredTotal": "{total, plural, other {スケジュールは全部で # 件あります。}}"
             },
             "sourceTypes": {
                 "recurringTask": "定期タスク",
@@ -11758,7 +11776,8 @@
                 "sourceValidation": "ソースの検証",
                 "dataSync": "データ同期",
                 "inboundTrigger": "受信トリガー",
-                "appUpstreamSync": "Upstream sync"
+                "nodeSchedule": "コンピューター",
+                "appUpstreamSync": "上流リポジトリの同期"
             },
             "statuses": {
                 "active": "アクティブ",
@@ -11772,10 +11791,143 @@
                 "description": "定期タスク、エージェントのハートビート、ワークのスケジュール、Mission のティック、ソースの検証、データ同期を設定すると、ここに表示されます。",
                 "noResults": "現在のフィルターに一致するスケジュールはありません。"
             },
+            "pageSubtitle": "あなたが操作しなくても実行されるすべて",
+            "summaryLine": "スケジュール {total} 件 · アクティブ {active} 件 · 一時停止 {paused} 件",
+            "timezoneNote": "UTC（現地時刻 {local}）",
+            "neverRunYet": "まだ実行されていません",
+            "lastNotTracked": "このソースでは記録されません",
             "lastSkipped": "スキップ",
             "lastSkippedHint": "最後の予定された実行はスキップされました。このスケジュールの以前の実行がまだ多く開いています。",
+            "loadMore": "さらに読み込む",
+            "loading": "スケジュールを読み込み中…",
+            "showingRange": "{total} 件中 {shown} 件を表示",
+            "agentNone": "–",
+            "actions": {
+                "menuLabel": "{name} の操作",
+                "runNow": "今すぐ実行",
+                "pause": "一時停止",
+                "resume": "再開",
+                "edit": "編集",
+                "duplicate": "複製",
+                "reassign": "別のエージェントに割り当て直す…",
+                "openTask": "タスクを開く",
+                "openAgent": "エージェントを開く",
+                "openMission": "ミッションを開く",
+                "openWork": "Work を開く",
+                "openTriggers": "トリガーを開く",
+                "openComputer": "コンピューターを開く",
+                "seePastRuns": "過去の実行を見る",
+                "seeIdeasRaised": "提案されたアイデアを見る"
+            },
+            "controlReasons": {
+                "eventDriven": "外部のイベントが届いたときに起動するため、今すぐ実行できるものはありません",
+                "managedOnWork": "Work 自体の設定で管理されています",
+                "alreadyPaused": "すでに一時停止しています",
+                "notPaused": "一時停止していません",
+                "ended": "このスケジュールは終了しました",
+                "ownerArchived": "所有しているエージェントはアーカイブされています",
+                "ownerInactive": "所有者がアクティブではありません",
+                "noAgent": "このスケジュールにはエージェントが割り当てられていません",
+                "noAuthoredForm": "このスケジュールには、複製や移動ができる定義がありません",
+                "notAvailableYet": "このスケジュールではまだ利用できません",
+                "nodeOffline": "コンピューターがオフラインです",
+                "consentMissing": "コンピューターが --manage 付きで起動されていません"
+            },
+            "nextReasons": {
+                "paused": "一時停止中: 間隔は保持されます",
+                "eventDriven": "イベントで起動",
+                "ended": "終了",
+                "beyondLookahead": "次の起動は 1 か月以上先です",
+                "notScheduledYet": "起動の予定はまだありません",
+                "ownerInactive": "所有者がアクティブではありません"
+            },
+            "countdown": {
+                "due": "まもなく",
+                "in": "{value}後",
+                "days": "{days}日{hours}時間",
+                "hours": "{hours}時間{minutes}分",
+                "minutes": "{minutes}分{seconds}秒",
+                "seconds": "{seconds}秒"
+            },
+            "health": {
+                "ok": "正常",
+                "neverRuns": "実行されません",
+                "badgeLabel": "ヘルス: {status}",
+                "bannerCount": "{count, plural, other {# 件のスケジュールは今後実行されません。}}",
+                "reviewAndFix": "確認",
+                "hideReview": "非表示",
+                "dismiss": "閉じる",
+                "reviewTitle": "今後実行されないスケジュール",
+                "reviewLead": "ここでは何も変更されません。各行に、起動できない理由と、修正すると何が変わるかを表示しています。",
+                "before": "変更前",
+                "after": "変更後",
+                "needsDecision": "判断が必要です。",
+                "needsEditing": "編集が必要です。",
+                "open": "開く",
+                "reasons": {
+                    "impossibleDate": "間隔に存在しない日付が指定されています",
+                    "ended": "終了日を過ぎています",
+                    "exhausted": "実行回数の上限に達しました",
+                    "pastOneShot": "1 回限りの実行日時を過ぎています",
+                    "unparseable": "間隔を読み取れません",
+                    "noAgent": "実行するエージェントが割り当てられていません",
+                    "ownerArchived": "実行するエージェントがアーカイブ済みか、すでに存在しません",
+                    "consentMissing": "対象のコンピューターが --manage 付きで起動されていません",
+                    "nodeRemoved": "対象のコンピューターは削除されました。別のコンピューターに移動してください",
+                    "nodeUnsupported": "対象のコンピューターのノードが古すぎます。更新してください"
+                },
+                "repairs": {
+                    "clearEndDate": "終了日なし",
+                    "clearOccurrenceCap": "実行回数の上限なし"
+                }
+            },
             "runNow": {
-                "tooManyOpenConfirm": "「{name}」の以前の実行がまだ多く開いているため、上限によりこの実行が保留されています。それでも実行しますか？"
+                "queuedToast": "実行を開始しました。次回の予定は変わりません。",
+                "confirmOnComputer": "「{name}」を対象のコンピューターで今すぐ実行しますか？サンドボックスではなく、実際のマシンで実行されます。",
+                "tooManyOpenConfirm": "「{name}」の以前の実行がまだ多く開いているため、上限によりこの実行が保留されています。それでも実行しますか？",
+                "parkedToast": "ほかの実行の後に行われるよう、待機列に追加しました。次回の予定は変わりません。",
+                "creditsToast": "現在のクレジット残高では、これ以上実行できません。",
+                "missionTickToast": "ティックを 1 回実行しています。ティックで生まれるのは実行ではなくアイデアです。ミッションを開いて、提案された内容を確認してください。",
+                "refused": {
+                    "alreadyRunning": "このスケジュールはすでに実行中です。",
+                    "noAgent": "このスケジュールにはエージェントが割り当てられていません。",
+                    "ownerArchived": "所有しているエージェントはアーカイブされています。",
+                    "rateLimited": "直近 1 分間にスケジュールを 10 回実行しました。しばらくしてからもう一度お試しください。",
+                    "unavailable": "この操作はこのスケジュールでは利用できません。",
+                    "noRuntime": "ジョブのランタイムが構成されていないため、このスケジュールを今すぐ実行することはできません。",
+                    "failed": "このスケジュールを実行できませんでした。何も変更されていません。"
+                }
+            },
+            "pauseToast": "一時停止しました。間隔と指示は保持されます。",
+            "resumeToast": "再開しました。通常の間隔で起動します。",
+            "pauseFailed": "このスケジュールを一時停止できませんでした。何も変更されていません。",
+            "resumeFailed": "このスケジュールを再開できませんでした。何も変更されていません。",
+            "missionPause": {
+                "confirmTitle": "ミッション「{name}」全体を一時停止しますか？",
+                "confirmBody": "この間隔はミッションのものであるため、一時停止するとミッション自体が一時停止します。ミッションは新しいアイデアを提案しなくなり、新しい作業も生まれなくなります。",
+                "alreadyRaisedNote": "すでに提案されたアイデアと Work は、そのまま残ります。",
+                "openMissionInstead": "ミッションを開く",
+                "confirm": "ミッションを一時停止",
+                "cancel": "キャンセル"
+            },
+            "degraded": {
+                "sourceFailed": "一部のスケジュールを読み込めませんでした: {sources}。それ以外はすべて表示されています。",
+                "totalsExclude": "以下の合計には含まれていません。"
+            },
+            "errors": {
+                "listFailed": "スケジュールを読み込めませんでした",
+                "listFailedBody": "これはこちら側の問題で、お使いのスケジュールの問題ではありません。一時停止や変更は一切行われていません。",
+                "healthFailed": "現在、ヘルスを確認できません。"
+            },
+            "emptyWorkspace": {
+                "description": "スケジュールは、あなたがいなくても進む作業です。朝のスキャン、週次レポート、毎晩の更新などがあります。まずは次のいずれかから始めましょう。",
+                "recurringTask": "タスクを定期化",
+                "heartbeat": "エージェントにハートビートを設定",
+                "workUpdates": "Work の自動更新を設定"
+            },
+            "create": {
+                "button": "作成",
+                "inboundTriggerHint": "タスクを生成する署名付き Webhook"
             }
         },
         "triggers": {
