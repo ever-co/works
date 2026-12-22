@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "Belum dibaca",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1138,16 +1138,18 @@
                 "lastRunUnknown": "unknown"
             },
             "tabs": {
-                "dashboard": "Dashboard",
+                "dashboard": "Dasbor",
                 "activity": "Aktivitas",
                 "instructions": "Petunjuk",
                 "skills": "Keterampilan",
                 "budgets": "Anggaran",
                 "settings": "Pengaturan",
                 "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Kemampuan"
+                "collaborators": "Kolaborator",
+                "mcpServers": "Server MCP",
+                "capabilities": "Kemampuan",
+                "computer": "Komputer",
+                "inbox": "Kotak masuk"
             },
             "newDialog": {
                 "title": "Agen Baru",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "Proses agen ini sudah mulai berjalan.",
                     "runBusy": "Terlalu banyak proses yang berjalan saat ini. Coba lagi sebentar lagi.",
                     "runFailed": "Tidak dapat memulai proses. Coba lagi.",
+                    "runRefused": "Tidak dapat memulai proses. Pastikan agen aktif dan baca pemberitahuan di bagian atas halaman.",
                     "runReasonPaused": "Lanjutkan agen untuk menjalankannya sekarang.",
                     "runReasonDraft": "Aktifkan agen untuk menjalankannya sekarang.",
                     "runReasonRunning": "Ada proses yang sedang berjalan. Pantau di tab Aktivitas.",
@@ -1235,6 +1238,16 @@
                 "saveSuccess": "Pagar pengaman disimpan",
                 "saveError": "Tidak dapat menyimpan pagar pengaman",
                 "resetSuccess": "Pagar pengaman diatur ulang ke bawaan"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Batas per jam} day {Batas harian} week {Batas mingguan} other {Batas bulanan}} ({currency})",
+                "capHint": "Proses yang dimulai setelah pengeluaran agen ini mencapai batas akan dihentikan sampai periode berikutnya dimulai.",
+                "saveCap": "Simpan batas",
+                "removeCap": "Hapus batas",
+                "capInvalid": "Masukkan jumlah 0 atau lebih, misalnya 50.00.",
+                "capSaved": "Batas pengeluaran disimpan",
+                "capRemoved": "Batas pengeluaran dihapus",
+                "capSaveFailed": "Tidak dapat menyimpan batas pengeluaran. Coba lagi."
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1630,6 +1643,9 @@
                 "browse": "Telusuri",
                 "uploading": "Mengunggah…",
                 "detach": "Lepas",
+                "openFile": "Buka {filename}",
+                "detachFile": "Lepas {filename}",
+                "detachFailed": "Gagal melepas",
                 "attachmentsWorkOnly": "Lampiran hanya tersedia pada tugas yang terkait dengan Work. Pilih sebuah Work di panel Detail untuk melampirkan file.",
                 "workNone": "Tanpa Work (Workspace)",
                 "workPlaceholder": "Pilih sebuah Work…",
@@ -1936,8 +1952,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "Build",
+                "openDeployments": "Penerapan",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -1999,19 +2015,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
+                "sectionTitle": "Biaya",
+                "loading": "Memuat biaya…",
+                "unavailable": "Biaya tidak dapat dibaca.",
+                "runs": "Pelaksanaan {count} · {amount}",
+                "builds": "Build {count} · {minutes} menit runner ({payer})",
+                "paidByGithub": "dibayar oleh akun GitHub Anda",
+                "paidByEverWorks": "ditagihkan ke ruang kerja Anda",
+                "unknown": "tidak diketahui",
                 "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "noRuns": "Belum ada pelaksanaan.",
+                "runLabel": "Pelaksanaan {id}",
+                "receipt": "Tanda terima",
+                "runsTruncated": "Menampilkan {count} pelaksanaan terbaru.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2462,7 +2478,7 @@
                 "openCap": "Batas tugas terbuka per Work",
                 "appliesTo": "Berlaku untuk Works yang dilampirkan sebagai Meningkatkan atau Mengoperasikan.",
                 "noAppWork": "Lampirkan App Work atau Repository Work sebagai Meningkatkan atau Mengoperasikan untuk mencatat tugas di sana.",
-                "repoIsolationOff": "“Task isolation” nonaktif pada Repository Work yang terlampir, sehingga tidak ada tugas yang dicatat di sana. Aktifkan “Task isolation” di pengaturan Work tersebut.",
+                "repoIsolationOff": "“Isolasi tugas” nonaktif pada Repository Work yang terlampir, sehingga tidak ada tugas yang dicatat di sana. Aktifkan “Isolasi tugas” di pengaturan Work tersebut.",
                 "repoAgentCannotOpenPullRequests": "Agen yang akan menjalankan tugas di Repository Work yang terlampir tidak boleh melakukan commit dan membuka pull request, sehingga tidak ada tugas yang dicatat di sana. Pilih agen dengan kedua izin untuk keluaran tugas Misi ini, atau berikan izin tersebut kepada agen Work itu.",
                 "repoAllowsAgentMerge": "Kebijakan merge pada Repository Work yang terlampir mengizinkan agen me-merge pull request mereka sendiri, sehingga Misi ini tidak mencatat tugas di sana. Matikan merge oleh agen untuk Work tersebut agar Misi dapat mencatat tugas di sana.",
                 "tasksOnWorks": "Tugas di Works terlampir",
@@ -3653,7 +3669,85 @@
                     "copyError": "Gagal menyalin ke clipboard"
                 },
                 "integration": {
-                    "ownerOnly": "Hanya pemilik ruang kerja atau admin organisasi yang dapat membuat kunci integrasi. Admin mengelola kunci yang dibuatnya."
+                    "title": "Kunci integrasi",
+                    "subtitle": "Kunci untuk sistem lain, seperti Ever Gauzy. Setiap kunci terikat pada organisasi, hanya membawa cakupan yang Anda berikan, dan tidak pernah bisa mengelola kunci, akun Anda, atau penagihan.",
+                    "create": "Kunci integrasi baru",
+                    "empty": "Belum ada kunci integrasi.",
+                    "ownerOnly": "Hanya pemilik ruang kerja atau admin organisasi yang dapat membuat kunci integrasi. Admin mengelola kunci yang dibuatnya.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Integrasi"
+                    },
+                    "columns": {
+                        "name": "Nama",
+                        "key": "Kunci",
+                        "pins": "Organisasi",
+                        "scopes": "Cakupan",
+                        "lastUsed": "Terakhir digunakan",
+                        "actions": "Aksi"
+                    },
+                    "scopeCount": "{count, plural, other {# cakupan}}",
+                    "graceUntil": "Kunci sebelumnya berlaku hingga {date}",
+                    "dialog": {
+                        "title": "Kunci integrasi baru",
+                        "nameLabel": "Nama",
+                        "namePlaceholder": "mis. Ever Gauzy: Acme",
+                        "descriptionLabel": "Deskripsi (opsional)",
+                        "presetLabel": "Prasetel",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Kustom"
+                        },
+                        "presetHint": "Prasetel Ever Gauzy memberikan semua cakupan kecuali membuat organisasi (org:write) dan mengirim email (email:write). Centang keduanya hanya jika Anda membutuhkannya.",
+                        "organizationsLabel": "Organisasi",
+                        "organizationsHint": "Kunci hanya berfungsi di dalam organisasi yang Anda pilih.",
+                        "noOrganizations": "Buat organisasi terlebih dahulu: kunci integrasi terikat pada organisasi.",
+                        "scopesLabel": "Cakupan",
+                        "expirationLabel": "Kedaluwarsa",
+                        "createButton": "Buat kunci",
+                        "cancel": "Batal",
+                        "keyCreated": "Kunci integrasi dibuat",
+                        "keyWarning": "Salin kunci ini sekarang dan tempelkan ke sistem lain. Anda tidak akan bisa melihatnya lagi.",
+                        "copy": "Salin ke clipboard",
+                        "copied": "Disalin!",
+                        "done": "Selesai"
+                    },
+                    "rotate": {
+                        "action": "Putar",
+                        "title": "Putar kunci integrasi",
+                        "description": "Rahasia baru menggantikan rahasia saat ini untuk \"{name}\". Rahasia saat ini tetap berfungsi selama masa tenggang, sehingga Anda dapat memperbarui sistem lain tanpa waktu henti.",
+                        "graceLabel": "Masa tenggang",
+                        "grace": {
+                            "0": "Tidak ada (hentikan rahasia lama sekarang)",
+                            "1": "1 jam",
+                            "24": "24 jam",
+                            "72": "3 hari",
+                            "168": "7 hari"
+                        },
+                        "confirm": "Putar",
+                        "cancel": "Batal",
+                        "rotated": "Rahasia baru dibuat",
+                        "warning": "Salin rahasia baru sekarang. Anda tidak akan bisa melihatnya lagi."
+                    },
+                    "revoke": {
+                        "title": "Cabut kunci integrasi",
+                        "description": "Cabut \"{name}\"? Setiap sistem yang menggunakannya langsung terputus. Aksi ini tidak dapat dibatalkan.",
+                        "cancel": "Batal",
+                        "confirm": "Cabut"
+                    },
+                    "messages": {
+                        "nameRequired": "Masukkan nama untuk kunci",
+                        "organizationsRequired": "Pilih setidaknya satu organisasi",
+                        "scopesRequired": "Pilih setidaknya satu cakupan",
+                        "createSuccess": "Kunci integrasi dibuat",
+                        "createError": "Gagal membuat kunci integrasi",
+                        "rotateSuccess": "Kunci diputar",
+                        "rotateError": "Gagal memutar kunci",
+                        "revokeSuccess": "Kunci integrasi dicabut",
+                        "revokeError": "Gagal mencabut kunci integrasi",
+                        "copyError": "Gagal menyalin ke clipboard"
+                    }
                 }
             },
             "billing": {
@@ -6335,7 +6429,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "Pull request ke repositori sumber dinonaktifkan untuk ruang kerja ini. Administrator dapat mengaktifkannya.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6458,7 +6552,7 @@
                 "tabs": {
                     "general": "Umum",
                     "members": "Anggota",
-                    "budgets": "Budgets",
+                    "budgets": "Anggaran",
                     "appSpec": "Spesifikasi App",
                     "navigationLabel": "Tab pengaturan"
                 },
@@ -6660,67 +6754,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "Anggaran & Penggunaan",
                     "description": "Tetapkan batas pengeluaran bulanan untuk karya ini. Peringatan dikirim pada 75%, 90%, 100%; pada 100% panggilan plugin baru diblokir kecuali kelebihan pemakaian diizinkan.",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · terpakai {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "Batas global",
+                        "capLabel": "Batas bulanan ({currency})",
+                        "allowOverageLabel": "Izinkan kelebihan pemakaian (beri peringatan tetapi jangan blokir di 100%)",
+                        "createButton": "Buat batas global",
+                        "saveButton": "Simpan",
+                        "removeButton": "Hapus",
+                        "rowSpend": "Terpakai {spent} dari {cap} ({percent}%)",
+                        "overageSuffix": " · kelebihan pemakaian diizinkan",
+                        "errorPositive": "Masukkan nilai batas positif (mis. 50.00).",
+                        "createSuccess": "Anggaran global berhasil dibuat",
+                        "createError": "Gagal membuat anggaran global",
+                        "updateSuccess": "Anggaran global berhasil diperbarui",
+                        "updateError": "Gagal memperbarui anggaran global",
+                        "deleteSuccess": "Anggaran global berhasil dihapus",
+                        "deleteError": "Gagal menghapus anggaran global"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
+                        "heading": "Batas per plugin",
+                        "subheading": "Opsional. Membatasi satu plugin di samping batas global.",
+                        "empty": "Belum ada batas per plugin. Tambahkan di bawah.",
+                        "rowSpend": "Terpakai {spent} dari {cap} ({percent}%)",
+                        "overageSuffix": " · kelebihan pemakaian diizinkan",
+                        "addHeading": "Tambah batas plugin",
                         "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "pluginIdPlaceholder": "mis. openai",
+                        "pluginSelectPlaceholder": "Pilih plugin…",
                         "noEligiblePlugins": "Aktifkan plugin AI, pencarian, tangkapan layar, atau pengekstrak konten untuk karya ini agar dapat menetapkan batas per plugin.",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "Semua plugin yang memenuhi syarat sudah memiliki batas.",
+                        "noMatchingPlugins": "Tidak ada plugin yang cocok dengan pencarian ini.",
+                        "capLabel": "Batas bulanan ({currency})",
+                        "allowOverageLabel": "Izinkan kelebihan pemakaian",
+                        "addButton": "Tambah batas",
+                        "saveButton": "Simpan",
+                        "deleteAria": "Hapus anggaran",
+                        "errorPluginRequired": "ID plugin wajib diisi.",
+                        "errorPluginDuplicate": "Anggaran untuk plugin ini sudah ada.",
+                        "errorPositive": "Masukkan nilai batas positif.",
+                        "createSuccess": "Anggaran plugin berhasil dibuat",
+                        "createError": "Gagal membuat anggaran plugin",
+                        "updateSuccess": "Anggaran plugin berhasil diperbarui",
+                        "updateError": "Gagal memperbarui anggaran plugin",
+                        "deleteSuccess": "Anggaran plugin berhasil dihapus",
+                        "deleteError": "Gagal menghapus anggaran plugin"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
+                        "heading": "Pengeluaran per plugin",
+                        "subheading": "{period}: rincian hanya-baca yang bersumber dari PluginUsageEvent.",
+                        "empty": "Tidak ada penggunaan yang tercatat pada periode ini.",
                         "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "columnCapability": "Kemampuan",
+                        "columnUnits": "Unit",
+                        "columnCost": "Biaya"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "Unduh CSV",
+                        "downloadingCsv": "Menyiapkan CSV…",
+                        "csvFailed": "Ekspor CSV gagal"
                     }
                 },
                 "sourceSettings": "Repositori Sumber",
@@ -6952,7 +7046,7 @@
                             "themeSystem": "Sistem",
                             "defaultPagination": "Paginasi Default",
                             "paginationStandard": "Standar",
-                            "paginationInfinite": "Infinite Scroll",
+                            "paginationInfinite": "Gulir Tanpa Batas",
                             "paginationLoadMore": "Muat Lebih Banyak"
                         },
                         "homepage": {
@@ -6964,7 +7058,7 @@
                             "defaults": "Default",
                             "defaultView": "Tampilan Default",
                             "viewClassic": "Klasik",
-                            "viewGrid": "Grid",
+                            "viewGrid": "Kisi",
                             "viewList": "Daftar",
                             "defaultSort": "Urutan Default",
                             "sortPopularity": "Popularitas",
@@ -6995,7 +7089,7 @@
                     }
                 },
                 "committer": {
-                    "title": "Git Committer",
+                    "title": "Committer Git",
                     "description": "Timpa nama dan email kommitter untuk commit git di karya ini. Biarkan kosong untuk menggunakan pengaturan level pengguna atau default akun.",
                     "nameLabel": "Nama Committer",
                     "emailLabel": "Email Committer",
@@ -7004,37 +7098,37 @@
                     "saveFailed": "Gagal menyimpan pengaturan committer"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
+                    "title": "Sinkronisasi Umpan Aktivitas",
+                    "subtitle": "Pilih cara platform mengetahui peristiwa pengguna dari situs direktori ini yang sudah di-deploy (pendaftaran, pengiriman item, laporan).",
                     "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "modeLegend": "Metode pengiriman sinkronisasi Umpan Aktivitas",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "Tarik",
+                            "description": "Platform mengambil data dari situs yang di-deploy sesuai kebutuhan menggunakan rahasia HMAC per Work. Template harus menyediakan endpoint `/_platform/events`."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "Dorong",
+                            "description": "Situs yang di-deploy mengirim setiap peristiwa ke platform melalui POST dengan bearer token bersama. Keterikatan lebih longgar: template cukup menjalankan empat panggilan fetch."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "Nonaktif",
+                            "description": "Peristiwa situs web tidak ditampilkan di umpan. Log aktivitas platform dan riwayat generasi tetap muncul."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "Beralih ke mode {mode}",
+                    "modeUpdateFailed": "Gagal memperbarui mode sinkronisasi",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "Putar rahasia sinkronisasi",
+                        "description": "Membuat rahasia HMAC baru. Situs yang di-deploy baru memakai nilai baru setelah deploy berikutnya, jadi deploy ulang diperlukan.",
+                        "action": "Putar rahasia"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "Putar rahasia sinkronisasi Umpan Aktivitas? Situs yang di-deploy akan gagal sampai Anda memicu deploy ulang.",
+                    "rotateSuccess": "Rahasia diputar. Deploy ulang direktori ini untuk menerapkannya.",
+                    "rotateFailed": "Gagal memutar rahasia sinkronisasi",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "Penarikan terakhir yang berhasil: {time}",
+                        "lastError": "Kesalahan terakhir: {error}"
                     }
                 },
                 "providerRepoTitle": "Repositori {provider}",
@@ -7045,42 +7139,205 @@
                 "providerRepoUpdateFailed": "Gagal memperbarui pengaturan repositori",
                 "providerRepoDisabledNote": "Pembuatan dimatikan. Repositori yang ada dibiarkan apa adanya — hanya berhenti diperbarui.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "Isolasi tugas",
+                    "subtitle": "Jalankan setiap tugas terisolasi di cabangnya sendiri, bukan di jalur utama Work.",
+                    "enableLabel": "Isolasi tugas di cabang worktree",
+                    "enableDescription": "Saat nonaktif, agen bekerja langsung pada repositori Work. Saat aktif, setiap tugas mendapat cabangnya sendiri yang dibuat dari cabang dasar.",
+                    "baseBranchLabel": "Cabang dasar",
+                    "baseBranchDescription": "Cabang asal pembuatan cabang tugas. Biarkan kosong untuk memakai cabang default repositori.",
+                    "baseBranchPlaceholder": "Cabang default repositori",
+                    "baseBranchSave": "Simpan",
+                    "targetRepoLabel": "Repositori tujuan",
+                    "targetRepoWorkOutput": "Repositori keluaran Work",
+                    "targetRepoLinked": "Repositori tertaut (segera hadir)",
+                    "cleanupLabel": "Pembersihan cabang",
+                    "cleanupOnMerge": "Hapus cabang setelah digabungkan",
+                    "cleanupManual": "Simpan cabang (bersihkan manual)",
+                    "saved": "Pengaturan isolasi tugas diperbarui",
+                    "saveFailed": "Gagal memperbarui pengaturan isolasi tugas"
+                },
+                "defaultAgent": {
+                    "title": "Agen Default",
+                    "subtitle": "Agen yang menjalankan tugas baru Work ini saat tidak ada yang memilih agen: Jalankan, tugas Misi, iterasi pertama Sasaran, dan perubahan App semuanya mencobanya terlebih dahulu.",
+                    "label": "Agen default",
+                    "description": "Gunakan untuk agen yang melayani beberapa Work. Tanpa default, tugas dijalankan oleh satu-satunya agen Work. Agen yang Anda arsipkan nanti akan dilewati.",
+                    "none": "Tanpa default (gunakan satu-satunya agen Work)",
+                    "ownerOnly": "Hanya pemilik Work yang dapat mengubah agen default. Agen ini menjalankan tugas milik pemilik.",
+                    "saved": "Agen default diperbarui",
+                    "saveFailed": "Gagal memperbarui agen default"
+                },
+                "workSi": {
+                    "title": "Work SI yang di-hosting",
+                    "feedback": {
+                        "flag": "Laporkan masalah",
+                        "privacy": "Alasan dan entri yang dikutip dikirim ke pemilik Work. Pertanyaan dan jawaban Anda tidak dimasukkan ke laporan.",
+                        "incorrect": "Jawaban salah",
+                        "stale": "Informasi usang",
+                        "citation": "Kutipan hilang atau salah",
+                        "send": "Kirim laporan",
+                        "sent": "Laporan dikirim ke pemilik Work.",
+                        "error": "Tidak dapat menyimpan laporan. Tanyakan lagi untuk mendapatkan jawaban baru.",
+                        "queue": "Tinjau laporan jawaban",
+                        "loadingError": "Tidak dapat memuat laporan saat ini. Muat ulang rilis lalu coba lagi.",
+                        "saveError": "Tidak dapat memperbarui laporan ini. Segarkan daftar lalu coba lagi.",
+                        "refresh": "Segarkan laporan",
+                        "close": "Tutup laporan",
+                        "done": "Tidak ada laporan terbuka untuk rilis ini.",
+                        "scope": "Hanya laporan untuk rilis aktif yang muncul di sini. Meninjau laporan tidak menyetujui data untuk pelatihan.",
+                        "reviewed": "Tandai sudah ditinjau",
+                        "dismissed": "Abaikan",
+                        "empty": "Tidak ada entri yang dikutip",
+                        "work": "Work SI",
+                        "global": "Work SI dan Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Perubahan pada rilis aktif",
+                        "summary": "{added} baru · {changed} diperbarui · {retained} tidak berubah · {removed} dihapus",
+                        "profile": "Model akan berjalan pada profil yang berbeda.",
+                        "removeHint": "Setiap listing yang sebelumnya disetujui lalu tidak dicentang akan dihapus dari Work SI. Halaman direktorinya tetap terbit.",
+                        "added": "Baru",
+                        "changed": "Diperbarui",
+                        "retained": "Tidak berubah",
+                        "stale": "Rilis telah berubah. Muat ulang rilis saat ini dan tinjau sumber lagi."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Pertanyaan tentang direktori ini",
+                        "description": "Hanya pertanyaan ini yang dikirim ke model direktori. Gunakan informasi publik. Permintaan ini dihitung dalam kuota Work.",
+                        "global": "Minta Ever SI juga meninjau bukti publik",
+                        "ask": "Tanya Work SI",
+                        "both": "Tanya Work SI dan Ever SI",
+                        "empty": "Tidak ada listing yang disetujui yang mendukung jawaban.",
+                        "sources": "Sumber direktori",
+                        "clear": "Bersihkan",
+                        "error": "Rilis atau akses mungkin telah berubah. Buka kembali pengalih untuk memeriksa lagi."
+                    },
+                    "training": {
+                        "title": "Persetujuan fine-tuning",
+                        "review": "Tinjau contoh berlisensi",
+                        "help": "Pilih contoh persis yang boleh dibaca layanan pelatihan untuk Work ini hingga 24 jam. Persetujuan tidak memulai pekerjaan pelatihan atau mengizinkan pengeluaran.",
+                        "empty": "Tidak ada contoh berlisensi yang cocok dengan rilis saat ini.",
+                        "active": "{count, plural, other {# contoh disetujui}} hingga {until} UTC.",
+                        "license": "Referensi lisensi {id}",
+                        "rights": "Saya berhak menggunakan contoh ini untuk fine-tuning Qwen4 35B bagi Work ini.",
+                        "receipt": "ID persetujuan {id}",
+                        "approve": "Setujui {count, plural, other {# contoh}}",
+                        "stage": {
+                            "preparing": "Menyiapkan pekerjaan pelatihan",
+                            "running": "Pelatihan sedang berlangsung",
+                            "review": "Hasil pelatihan perlu ditinjau",
+                            "registered": "Model terdaftar untuk ditinjau",
+                            "cancelled": "Pelatihan dibatalkan",
+                            "stopped": "Pelatihan dihentikan",
+                            "expired": "Pendaftaran model kedaluwarsa"
+                        },
+                        "provider": {
+                            "customer": "Infrastruktur pelanggan",
+                            "local": "Infrastruktur yang di-hosting sendiri",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Percobaan {attempt, number}",
+                        "reserved": "{units} unit komputasi dipesan · Biaya belum final",
+                        "measured": "{units} unit komputasi terpakai · {cost}",
+                        "wiped": "File pelatihan sementara dihapus",
+                        "wipePending": "Pembersihan file sementara belum dikonfirmasi",
+                        "unavailable": "Tidak ada pembaruan pelatihan terverifikasi untuk persetujuan ini",
+                        "refresh": "Periksa kemajuan pelatihan",
+                        "withdrawHint": "Penarikan memblokir pembacaan berikutnya. Penarikan tidak dapat menghapus salinan yang sudah diterima layanan pelatihan.",
+                        "withdraw": "Tarik persetujuan pelatihan",
+                        "withdrawn": "Persetujuan pelatihan ditarik.",
+                        "error": "Tidak dapat memverifikasi persetujuan saat ini. Muat ulang model dan tinjau akses sebelum mencoba lagi."
+                    },
+                    "readyHint": "Tinjau sumber Anda dan aktifkan model di atas untuk menghubungkan direktori ini.",
+                    "draftTitle": "Buat draf entri dengan Work SI",
+                    "discoverable": "Siapa pun dapat melihat daftar entri ini melalui feed direktori publik selama chat Work SI diaktifkan.",
+                    "pipeline": "Pipeline generasi",
+                    "standard": "Standar · satu percobaan",
+                    "agent": "Agen · satu koreksi diizinkan",
+                    "decisionError": "Tinjauan tidak dapat dicatat. Periksa akses Anda dan rilis saat ini.",
+                    "rejectDraft": "Tolak draf",
+                    "rejected": "Draf ditolak. Tidak ada item yang ditambahkan.",
+                    "excerpt": "Tempel 30–6.000 karakter dari sumber publik. Work SI menerima teks ini dan alamat HTTPS di atas. Hapus detail pribadi dan gunakan alamat tanpa parameter kueri.",
+                    "draftAction": "Buat draf",
+                    "draftError": "Draf tidak dibuat. Periksa sumbernya, cari duplikat, dan pastikan Work ini memiliki model aktif.",
+                    "applyDraft": "Gunakan nama dan deskripsi ini",
+                    "manage": "Kelola model dan sumber",
+                    "profile": "Infrastruktur yang disetujui",
+                    "review": "Tinjau sumber direktori",
+                    "active": "{count, plural, other {# item disetujui}} · {remaining, plural, other {# permintaan tersisa}}",
+                    "approve": "Setujui hanya informasi publik. Pengunjung dapat melihat teks yang dipilih. Mengaktifkan model dapat menimbulkan biaya komputasi dan mengizinkan hingga {limit} permintaan pada rilis ini. Ini tidak memulai pelatihan.",
+                    "all": "Pilih semua {count} item",
+                    "empty": "Tidak ditemukan item direktori yang memenuhi syarat.",
+                    "activate": "Aktifkan dengan {count, plural, other {# item}}",
+                    "check": "Periksa kesiapan model",
+                    "pending": "Model sedang dimulai. Rilis sebelumnya tetap aktif hingga model baru siap.",
+                    "published": "Rilis aktif. Pilih Work SI sebagai layanan chat dan simpan pengaturan chat untuk menampilkannya kepada pengunjung.",
+                    "revoke": "Cabut rilis",
+                    "confirmRevoke": "Hentikan penyajian rilis saat ini sekarang juga? Penempatan chat tetap tersimpan.",
+                    "revokeNow": "Hentikan penyajian",
+                    "cancel": "Batal",
+                    "revoked": "Rilis dicabut. Matikan chat atau pilih layanan lain sebelum menerbitkan situs.",
+                    "error": "Tidak dapat menyelesaikan permintaan. Muat ulang rilis saat ini dan tinjau sumber lagi.",
+                    "reload": "Muat ulang"
+                },
+                "directoryChat": {
+                    "title": "Chat AI direktori",
+                    "subtitle": "Pilih siapa yang menjawab pengunjung dan di mana chat muncul di direktori ini.",
+                    "visibility": "Tampilkan chat kepada pengunjung",
+                    "on": "Aktif",
+                    "off": "Nonaktif",
+                    "inherit": "Situs ini mengikuti default template. Pilih Aktif atau Nonaktif untuk menggantinya.",
+                    "offHelp": "Pengunjung tetap dapat mencari di direktori. Tata letak chat Anda disimpan untuk nanti.",
+                    "connection": "Layanan chat",
+                    "work-si": "Work SI untuk Work ini",
+                    "custom": "Work SI yang di-hosting sendiri atau endpoint kustom",
+                    "template": "Penyedia template Classic",
+                    "available": "Work ini memiliki endpoint Work SI publik.",
+                    "unavailable": "Belum ada endpoint Work SI publik yang ditetapkan untuk Work ini. Minta administrator Anda untuk menetapkannya atau pilih layanan yang di-hosting sendiri.",
+                    "changed": "Endpoint Work SI yang ditetapkan telah berubah. Simpan untuk memperbarui direktori.",
+                    "nativeHelp": "Template Classic memerlukan kunci penyedia AI sendiri di server situs web.",
+                    "endpoint": "Endpoint chat publik",
+                    "required": "Masukkan endpoint chat publik untuk mengaktifkan chat. Jangan pernah menyertakan kunci atau token.",
+                    "endpointHelp": "Pengunjung mengirim pertanyaan langsung ke alamat ini. Gunakan HTTPS atau path di situs ini. Jangan pernah menyertakan kunci atau token.",
+                    "invalid": "Masukkan URL HTTPS publik atau path yang diawali satu garis miring. Hilangkan kredensial, query string, dan fragmen.",
+                    "placement": "Posisi chat",
+                    "sidebar-left": "Bilah sisi kiri",
+                    "sidebar-right": "Bilah sisi kanan",
+                    "floating-left": "Kiri bawah",
+                    "floating-right": "Kanan bawah",
+                    "page": "Halaman penuh",
+                    "canvas": "Chat dan kanvas",
+                    "classicLayouts": "Tata letak Classic lainnya",
+                    "floating": "Mengambang",
+                    "sidebar": "Bilah sisi",
+                    "hero-takeover": "Menggantikan bagian hero",
+                    "loadFailed": "Tidak dapat membaca pengaturan chat untuk Work ini.",
+                    "unsupported": "Template situs web yang dipilih tidak mendukung chat direktori.",
+                    "retry": "Coba lagi",
+                    "save": "Simpan pengaturan chat",
+                    "saved": "Pengaturan chat disimpan. Perubahan muncul saat direktori diperbarui atau di-deploy ulang.",
+                    "saveFailed": "Tidak dapat menyimpan pengaturan chat. Periksa koneksi lalu coba lagi."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "Gerbang kualitas",
+                    "subtitle": "Pemeriksaan penerimaan default yang harus dilewati tugas yang dijalankan agen di Work ini sebelum membuka pull request.",
+                    "saved": "Pengaturan gerbang kualitas disimpan",
+                    "saveFailed": "Gagal menyimpan pengaturan gerbang kualitas",
+                    "policyLabel": "Kebijakan pemeriksaan",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "Pemeriksaan tidak pernah dijalankan. Perilaku saat ini: gerbang dinonaktifkan untuk Work ini.",
+                        "warn": "Pemeriksaan dijalankan dan dilaporkan, tetapi gerbang merah tidak memblokir tugas.",
+                        "required": "Gerbang yang merah atau dilewati mencegah tugas membuka pull request."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "Nonaktif: jangan pernah menjalankan pemeriksaan",
+                    "policyWarn": "Peringatan: hanya jalankan dan laporkan",
+                    "policyRequired": "Wajib: merah memblokir",
+                    "maxAttemptsLabel": "Maksimum percobaan gerbang",
+                    "maxAttemptsDescription": "Berapa kali sebuah run boleh mencoba lagi setelah gerbang merah sebelum menyerah dan meminta bantuan (1–5).",
+                    "defaultsLabel": "Pemeriksaan default",
+                    "defaultsDescription": "Diwarisi oleh setiap tugas di Work ini. Pemeriksaan tugas dengan id yang sama menggantikan default-nya.",
+                    "defaultsSave": "Simpan pemeriksaan default",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7098,39 +7355,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "Klaim perutean peristiwa masuk",
+                    "subtitle": "Klaim kontainer eksternal yang peristiwanya milik Work ini. Peristiwa masuk yang membawa salah satu pengenal ini diarahkan ke sini, bukan tetap di tingkat seluruh akun. Repositori tidak dicantumkan: peristiwa repositori sudah diarahkan melalui repositori yang dideklarasikan Work ini.",
+                    "add": "Tambah",
+                    "save": "Simpan klaim",
+                    "saved": "Klaim perutean disimpan",
+                    "saveFailed": "Tidak dapat menyimpan klaim perutean",
+                    "remove": "Hapus {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "Saluran chat",
+                            "helper": "ID saluran chat yang pesannya milik Work ini (misalnya ID saluran Slack seperti C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "Tim pelacak",
+                            "helper": "Kunci tim pelacak isu yang isunya milik Work ini (misalnya pengenal tim ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "Basis data dokumen",
+                            "helper": "ID basis data dokumen yang halamannya milik Work ini (misalnya ID basis data wiki atau dokumentasi).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "Rapat",
+                            "helper": "ID rapat berulang yang transkrip dan catatannya milik Work ini.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "Pengenal itu sudah diklaim untuk jenis ini.",
+                        "tooLong": "Pengenal maksimal {max} karakter.",
+                        "tooMany": "Maksimal {max} pengenal per jenis."
                     }
                 }
             },
@@ -7325,12 +7582,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Basis Pengetahuan",
+                "subtitle": "Konteks institusional per Work: dokumen yang menjadi dasar pembuatan konten dan percakapan.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Dokumen",
+                        "empty": "Pohon dokumen akan muncul di sini setelah Anda mengunggah atau membuat dokumen Basis Pengetahuan.",
                         "inheritedSection": {
                             "title": "Diwarisi dari organisasi",
                             "description": "Dokumen baca-saja yang dimiliki organisasi Anda. Buka salah satu untuk melihat atau mengganti secara lokal.",
@@ -7339,25 +7596,25 @@
                     },
                     "editor": {
                         "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "empty": "Pilih dokumen di sebelah kiri untuk melihat atau mengeditnya. Seret berkas ke mana saja untuk mengunggahnya."
                     },
                     "ai": {
                         "title": "Agen ruang kerja",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Percakapan dengan agen ruang kerja akan muncul di sini. Gunakan @kb:path agar balasan berlandaskan Basis Pengetahuan."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Merek",
+                    "legal": "Hukum",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Gaya",
+                    "glossary": "Glosarium",
+                    "competitors": "Pesaing",
+                    "personas": "Persona",
+                    "research": "Riset",
+                    "output": "Keluaran",
+                    "freeform": "Bentuk bebas",
+                    "decision": "Keputusan"
                 },
                 "inherited": {
                     "bannerLabel": "Pemberitahuan dokumen warisan",
@@ -7369,171 +7626,171 @@
                     "overrideErrorFallback": "Tidak dapat mem-fork dokumen warisan. Coba lagi atau muat ulang halaman."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Draf",
+                    "active": "Aktif",
+                    "archived": "Diarsipkan"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Terkunci",
+                    "additions-only": "Hanya penambahan"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "Dokumen ini belum memiliki isi.",
+                    "tagsLabel": "Tag"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Simpan",
+                    "saving": "Menyimpan…",
+                    "saved": "Tersimpan",
+                    "error": "Gagal menyimpan",
+                    "idle": "Tidak ada perubahan",
+                    "dirty": "Perubahan belum disimpan…",
+                    "placeholder": "Mulai mengetik untuk menambahkan konten…",
+                    "additionsOnlyBanner": "Kunci hanya-penambahan: konten baru boleh ditambahkan di akhir, tetapi pengeditan atau penghapusan baris yang sudah ada akan ditolak oleh server."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Kunci",
+                    "unlock": "Buka kunci",
+                    "modeLabel": "Mode kunci"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Unggah ke Basis Pengetahuan",
+                    "hint": "Seret dan lepas berkas di sini, atau klik Pilih berkas. Isi berkas Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, dan PPTX diekstrak otomatis.",
+                    "browse": "Pilih berkas",
+                    "dismiss": "Tutup",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "Dalam antrean",
+                        "uploading": "Mengunggah",
+                        "succeeded": "Terunggah",
+                        "failed": "Gagal"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Klasifikasikan unggahan",
+                    "subtitle": "Pilih kelas dokumen, deskripsi opsional, dan tag. Judul tiap berkas dapat diedit di bawah.",
+                    "classLabel": "Kelas dokumen",
+                    "descriptionLabel": "Deskripsi (opsional)",
+                    "tagsLabel": "Tag",
+                    "tagsPlaceholder": "Ketik untuk mencari atau menambah tag, Enter untuk konfirmasi",
+                    "tagsFetchFailed": "Tidak dapat memuat tag yang ada ({error}). Anda tetap dapat mengetik tag baru.",
+                    "titleLabel": "Judul",
+                    "removeTag": "Hapus tag {tag}",
+                    "cancel": "Batal",
+                    "confirm": "Unggah {count, plural, other {# berkas}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Penampil PDF",
+                    "tooLargeTitle": "PDF terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di pembaca PDF lokal Anda.",
+                    "download": "Unduh PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Penampil DOCX",
+                    "loading": "Merender dokumen Word…",
+                    "renderFailed": "Tidak dapat merender DOCX ini secara langsung ({error}).",
+                    "tooLargeTitle": "DOCX terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Word.",
+                    "download": "Unduh DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Penampil spreadsheet",
+                    "loading": "Merender spreadsheet…",
+                    "renderFailed": "Tidak dapat merender XLSX ini secara langsung ({error}).",
+                    "tooLargeTitle": "Spreadsheet terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Excel.",
+                    "download": "Unduh XLSX",
+                    "sheetTabsLabel": "Tab lembar kerja",
+                    "truncated": "Menampilkan {cap} baris pertama dari {total}. Unduh berkas untuk melihat sisanya.",
+                    "emptyWorkbook": "Buku kerja tidak memiliki lembar kerja"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Penampil gambar",
+                    "tooLargeTitle": "Gambar terlalu besar untuk dipratinjau langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh.",
+                    "download": "Unduh gambar"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Penampil video",
+                    "tooLargeTitle": "Video terlalu besar untuk diputar langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pemutaran langsung {cap}. Klik untuk mengunduh dan memutarnya secara lokal.",
+                    "download": "Unduh video",
+                    "unsupported": "Browser Anda tidak mendukung pemutaran video langsung."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Penampil audio",
+                    "tooLargeTitle": "Audio terlalu besar untuk diputar langsung",
+                    "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pemutaran langsung {cap}. Klik untuk mengunduh dan memutarnya secara lokal.",
+                    "download": "Unduh audio",
+                    "unsupported": "Browser Anda tidak mendukung pemutaran audio langsung."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Cari di Basis Pengetahuan…",
+                    "dialogLabel": "Pencarian Basis Pengetahuan",
+                    "inputLabel": "Kueri pencarian",
+                    "placeholder": "Ketik untuk mencari dokumen…",
+                    "hint": "Ketik minimal {min} karakter untuk mencari.",
+                    "loading": "Mencari…",
+                    "empty": "Tidak ada dokumen yang cocok dengan \"{query}\".",
+                    "error": "Pencarian gagal ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Ketik untuk mencari dokumen Basis Pengetahuan…",
+                    "empty": "Tidak ada dokumen yang cocok dengan \"{query}\".",
+                    "listLabel": "Saran tautan wiki"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Ketik untuk mencari dokumen Basis Pengetahuan atau agen…",
+                    "empty": "Tidak ada yang cocok dengan \"{query}\".",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Dokumen",
+                        "agents": "Agen"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Memuat kutipan…",
+                    "missing": "Kutipan \"{raw}\" tidak ditemukan di basis pengetahuan ini.",
+                    "error": "Gagal menemukan sumber kutipan ({error}).",
+                    "open": "Buka dokumen",
+                    "citedLabel": "Dikutip:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Riwayat dokumen",
+                    "dialogLabel": "Riwayat dokumen Basis Pengetahuan",
+                    "close": "Tutup",
+                    "loading": "Memuat riwayat…",
+                    "error": "Gagal memuat riwayat ({error}).",
+                    "empty": "Belum ada versi sebelumnya. Hasil edit akan muncul di sini setelah dokumen dicerminkan ke Git.",
+                    "cancel": "Batal",
+                    "restore": "Pulihkan ke {sha}",
+                    "restoring": "Memulihkan…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Detail dokumen",
+                    "subtitle": "Metadata, status kunci, dan riwayat dokumen ini.",
                     "sections": {
-                        "class": "Class",
+                        "class": "Kelas",
                         "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "lock": "Kunci",
+                        "tags": "Tag",
+                        "description": "Deskripsi",
+                        "language": "Bahasa",
+                        "source": "Sumber",
+                        "counts": "Panjang",
+                        "history": "Riwayat"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Tidak terkunci",
+                    "emptyTags": "Tidak ada tag",
+                    "emptyDescription": "Tidak ada deskripsi",
+                    "wordCount": "{count, plural, other {# kata}}",
+                    "tokenCount": "{count, plural, other {# token}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Pengguna",
+                        "agent": "Agen",
+                        "imported": "Diimpor",
+                        "seeded": "Data awal"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Lihat riwayat Git",
+                    "historyComingSoon": "Tampilan riwayat Git hadir di rilis Basis Pengetahuan berikutnya."
                 },
                 "addDoc": {
                     "button": "+ Tambah",
@@ -7564,262 +7821,268 @@
                     "errorPartial": "Terhapus {ok}, gagal {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Tinjauan",
+                    "navAria": "Antrean tinjauan: {count} dokumen menunggu tinjauan",
+                    "metaTitle": "Antrean tinjauan Basis Pengetahuan",
+                    "title": "Antrean tinjauan",
+                    "subtitle": "Catatan yang ditulis agen tidak masuk ke konteks agen sampai Anda menerimanya.",
+                    "empty": "Tidak ada yang perlu ditinjau. Dokumen baru yang ditulis agen akan muncul di sini.",
+                    "loading": "Memuat antrean tinjauan…",
+                    "retry": "Coba lagi",
+                    "source": "Dari {source}",
+                    "accept": "Terima",
+                    "editThenAccept": "Edit lalu terima",
+                    "supersede": "Gantikan",
+                    "supersedePrompt": "Digantikan oleh",
+                    "supersedePlaceholder": "Pilih keputusan yang dipertahankan…",
+                    "supersedeConfirm": "Gantikan",
+                    "archive": "Arsipkan",
+                    "cancel": "Batal",
+                    "preview": "Tampilkan atau sembunyikan pratinjau isi",
+                    "previewLoading": "Memuat pratinjau…",
+                    "previewEmpty": "Dokumen ini belum memiliki isi.",
+                    "bannerMessage": "Dokumen ini sedang menunggu tinjauan dan belum masuk ke konteks agen. Edit jika perlu, lalu terima."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Meja kerja Basis Pengetahuan",
+                    "metaTitle": "Meja kerja Basis Pengetahuan",
+                    "empty": "Pilih dokumen dari pohon, atau seret berkas ke pohon untuk mengunggahnya.",
                     "tab": {
                         "kb": "Basis Pengetahuan",
-                        "originals": "Originals",
+                        "originals": "Berkas asli",
                         "agentMemory": "Memori agen"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Belum ada berkas asli. Seret berkas ke pohon untuk mengunggahnya.",
+                        "loading": "Memuat berkas asli…",
+                        "error": "Tidak dapat memuat berkas asli.",
+                        "retry": "Coba ekstraksi lagi",
+                        "retrying": "Mencoba lagi…",
+                        "openDocument": "Buka dokumen hasil ekstraksi",
+                        "download": "Unduh berkas asli",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Menunggu",
+                            "running": "Mengekstrak…",
+                            "succeeded": "Terekstrak",
+                            "skipped": "Tidak dapat diekstrak",
+                            "failed": "Ekstraksi gagal"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Pratinjau",
+                        "savedAt": "Disimpan {seconds} dtk lalu",
+                        "saving": "Menyimpan…",
+                        "placeholder": "Mulai menulis…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Mencari dokumen…",
+                        "noMatches": "Tidak ada yang cocok. Ketik lebih banyak.",
+                        "listLabel": "Saran tautan wiki"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Mencari…",
+                        "noMatches": "Tidak ada yang cocok. Ketik lebih banyak.",
+                        "listLabel": "Saran sebutan",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Dok",
+                            "agent": "Agen"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Dokumen ini diedit di tempat lain. Muat ulang untuk melihat versi terbaru.",
+                    "reload": "Muat ulang",
                     "keepMine": "Simpan versi saya",
-                    "locked": "This document is locked.",
+                    "locked": "Dokumen ini terkunci.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Lepaskan berkas di sini untuk mengunggah",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Unggah ke Basis Pengetahuan",
+                            "targetClass": "Kelas tujuan",
+                            "tags": "Tag",
+                            "tagsPlaceholder": "Ketik tag lalu tekan Enter",
+                            "description": "Deskripsi",
+                            "descriptionPlaceholder": "Ringkasan singkat berkas yang Anda unggah",
+                            "autoClassify": "Biarkan agen mengklasifikasikan ulang setelah ekstraksi",
+                            "upload": "Unggah",
+                            "cancel": "Batal"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Mengunggah",
+                            "done": "Selesai",
+                            "failed": "Gagal"
                         }
                     },
                     "metadata": {
                         "title": "Metadata",
-                        "class": "Class",
+                        "class": "Kelas",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Tag",
+                            "add": "Tambah tag",
+                            "placeholder": "Ketik tag lalu tekan Enter",
+                            "remove": "Hapus tag {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
+                        "description": "Deskripsi",
+                        "descriptionPlaceholder": "Ringkasan singkat dokumen ini",
                         "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "statusActive": "Aktif",
+                        "statusArchived": "Diarsipkan",
+                        "statusDraft": "Draf",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Terkunci",
+                            "mode": "Mode kunci",
+                            "modeFull": "Kunci penuh",
+                            "modeAdditionsOnly": "Hanya penambahan"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Bahasa",
+                        "languagePlaceholder": "Kode BCP-47 (mis. en, en-US)",
+                        "languageInvalid": "Gunakan kode bahasa sepanjang 2 hingga 8 karakter (mis. en, en-US).",
+                        "source": "Sumber",
+                        "history": "Lihat riwayat Git",
+                        "historyComingSoon": "Hadir di tahap E",
+                        "saveFailed": "Gagal menyimpan",
+                        "lockedBanner": "Dokumen ini terkunci."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Pratinjau tidak tersedia: berkas terlalu besar",
+                            "description": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Unduh untuk melihatnya secara lokal.",
+                            "download": "Unduh berkas asli"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Pratinjau tidak tersedia untuk format ini",
+                            "description": "Tidak ada penampil langsung untuk {mime}. Unduh berkas untuk membukanya di aplikasi yang sesuai.",
+                            "download": "Unduh berkas asli"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Ganti nama",
+                        "renameTitle": "Ganti nama dokumen",
+                        "renameDescription": "Beri jalur baru. Tautan ke dokumen ini di dokumen lain dalam Work ini akan diperbarui agar sesuai.",
+                        "renamePathLabel": "Jalur",
+                        "renamePathHint": "Folder kelas dan nama berkas berakhiran .md, misalnya brand/voice.md",
+                        "renameInvalidPath": "Gunakan folder kelas dan nama berkas berakhiran .md, hanya dengan huruf, angka, tanda hubung, garis bawah, dan titik (misalnya brand/voice.md).",
+                        "renamePathTaken": "Sudah ada dokumen lain di jalur tersebut.",
+                        "renameLinkedFromLocked": "Dokumen yang terkunci menautkan ke dokumen ini. Buka kuncinya terlebih dahulu agar tautannya dapat diperbarui.",
+                        "renameOrgDocumentPath": "Jalur itu milik dokumen yang diwarisi Work ini dari organisasinya. Mengganti nama ke atau dari jalur itu tidak didukung.",
                         "renamePathNesting": "Dokumen tidak dapat disimpan di dalam jalur dokumen lain (atau menampung dokumen lain di bawah jalurnya sendiri).",
                         "renameLinksSkipped": "Nama diubah. {count, plural, other {# dokumen}} masih menautkan ke jalur lama: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Anda tidak dapat mengganti nama dokumen ini: dokumen terkunci, atau Anda tidak dapat mengedit Work ini.",
+                        "renameNotFound": "Dokumen ini sudah tidak ada. Muat ulang halaman.",
+                        "renameFailed": "Tidak dapat mengganti nama dokumen. Coba lagi.",
+                        "duplicate": "Duplikat",
+                        "lock": "Kunci",
+                        "lockFull": "Kunci penuh",
+                        "lockAdditionsOnly": "Kunci hanya-penambahan",
+                        "unlock": "Buka kunci",
+                        "archive": "Arsipkan",
+                        "delete": "Hapus",
+                        "copyPath": "Salin jalur",
+                        "copyWikilink": "Salin tautan wiki",
+                        "lockedDisabledTooltip": "Buka kunci dokumen untuk melakukan tindakan ini.",
+                        "updateFailed": "Tidak dapat menyimpan perubahan. Coba lagi.",
+                        "lockFailed": "Tidak dapat mengunci dokumen. Coba lagi.",
+                        "unlockFailed": "Tidak dapat membuka kunci dokumen. Coba lagi.",
+                        "deleteFailed": "Tidak dapat menghapus dokumen. Coba lagi.",
+                        "deleteConfirmTitle": "Hapus dokumen?",
+                        "deleteConfirmInstruction": "Ketik \"{name}\" untuk mengonfirmasi. Tindakan ini tidak dapat dibatalkan.",
+                        "deleteConfirmInput": "Nama dokumen",
+                        "deleteCancel": "Batal",
+                        "deleteConfirm": "Hapus"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Cari dokumen Basis Pengetahuan…",
+                        "empty": "Ketik untuk mencari dokumen Basis Pengetahuan.",
+                        "noResults": "Tidak ada dokumen yang cocok dengan pencarian Anda.",
+                        "failed": "Pencarian tidak dapat dijalankan.",
+                        "searching": "Mencari…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
+                            "class": "Kelas",
+                            "tags": "Tag",
                             "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "locked": "Hanya yang terkunci",
+                            "language": "Bahasa"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Riwayat Git dokumen",
+                        "placeholder": "Belum ada commit untuk dokumen ini.",
+                        "placeholderDescription": "Tugas latar belakang pencerminan Git akan mengisi daftar ini setelah edit berikutnya masuk. Jika ini terus terjadi, endpoint backend mungkin masih diluncurkan: pantau tindak lanjutnya di EW-732.",
+                        "restore": "Pulihkan",
+                        "restored": "Dipulihkan",
+                        "failed": "Gagal memulihkan",
+                        "close": "Tutup"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Cari memori",
+                    "searchPlaceholder": "Cari judul dan isi…",
+                    "clear": "Hapus filter",
+                    "typeLabel": "Tipe",
+                    "sourceLabel": "Sumber",
+                    "noMatches": "Tidak ada dokumen yang cocok dengan filter ini.",
+                    "activeCount": "{count} cocok",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "Manusia",
+                        "agent": "Agen",
+                        "synthesized": "Disintesis",
+                        "connector": "Konektor"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Ditulis oleh seseorang",
+                        "agent": "Ditulis oleh proses agen",
+                        "synthesized": "Digabungkan oleh konsolidasi memori",
+                        "connector": "Berasal dari alat yang terhubung: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Kesehatan memori",
+                    "subtitle": "Seberapa baik Basis Pengetahuan menjawab pertanyaan yang benar-benar diajukan agen.",
+                    "loading": "Mengukur kesehatan memori…",
+                    "error": "Tidak dapat memuat kesehatan memori.",
+                    "retry": "Coba lagi",
+                    "window": "{days} hari terakhir",
+                    "notMeasurable": "Belum dapat diukur",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Tingkat ketepatan pengambilan",
+                        "explainer": "Dari dokumen yang kami sajikan kepada agen, berapa banyak yang benar-benar dipakainya. Nilai rendah berarti kami menyisipkan hal yang salah.",
+                        "detail": "{cited} dari {retrieved} dokumen yang disisipkan dikutip.",
+                        "noSignal": "Belum ada yang mengutip dokumen, jadi ini belum dapat diukur: angka 0% di sini hanya tebakan, bukan fakta."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Keputusan usang",
+                        "explainer": "Keputusan final yang tidak disentuh siapa pun selama {days} hari. Nilai tinggi berarti log keputusan makin menyimpang dari cara tim benar-benar bekerja.",
+                        "detail": "{stale} dari {accepted} keputusan yang diterima sudah usang.",
+                        "none": "Belum ada keputusan yang diterima."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Menunggu tinjauan",
+                        "explainer": "Catatan yang ditulis agen tidak masuk ke konteks agen sampai seseorang menerimanya. Antrean yang terus bertambah berarti pembelajaran tercatat lalu terbuang.",
+                        "detail": "Yang tertua sudah menunggu {oldest} hari; rata-rata {average} hari.",
+                        "none": "Tidak ada yang menunggu tinjauan."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Pertanyaan yang tidak dapat kami jawab",
+                        "explainer": "Pencarian yang tidak menghasilkan apa pun. Ini diteruskan ke putaran konsolidasi berikutnya sebagai kandidat sintesis.",
+                        "occurrences": "ditanyakan {count} kali",
+                        "none": "Setiap pertanyaan dalam periode ini mendapat hasil."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Disisipkan tetapi tidak pernah dipakai",
+                        "retrievals": "disisipkan {count} kali",
+                        "none": "Semua yang disisipkan sudah dipakai."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Tanya alasannya",
+                    "title": "Mengapa dokumen ini muncul",
+                    "subtitle": "Jejak pengambilan yang tercatat: tanpa AI, tanpa tebakan.",
+                    "loading": "Memuat jejak pengambilan…",
+                    "error": "Tidak dapat memuat jejak pengambilan.",
+                    "empty": "Dokumen ini tidak diambil dalam {days} hari terakhir.",
+                    "alwaysInjected": "Selalu disisipkan (tanpa kueri)",
+                    "resultCount": "{count} dokumen dikembalikan",
+                    "citations": "Dikutip {count} kali",
+                    "total": "{count} pengambilan dalam {days} hari terakhir",
+                    "close": "Tutup"
                 }
             },
             "runsSummary": {
@@ -10227,6 +10490,68 @@
             "configureDeployProvider": "Konfigurasikan Penyedia Penyebaran",
             "deployConfigured": "Penyedia penyebaran dikonfigurasikan ({provider})",
             "opened": "Dibuka",
+            "toolLabels": {
+                "listWorks": "Mengambil karya",
+                "getWorkDetails": "Memuat karya",
+                "getStats": "Memuat statistik",
+                "getWorkItemsSummary": "Memuat ringkasan item",
+                "getWorkConfig": "Memuat konfigurasi",
+                "getGenerationHistory": "Memuat riwayat",
+                "getScheduleStatus": "Memeriksa jadwal",
+                "syncWork": "Menyinkronkan karya",
+                "checkGitConnection": "Memeriksa Git",
+                "checkDeployConnection": "Memeriksa koneksi penyebaran",
+                "listGitProviders": "Memeriksa penyedia",
+                "listAvailablePipelines": "Memuat pipeline",
+                "createWorkManual": "Membuat karya",
+                "createWorkWithAI": "Membuat karya dengan AI",
+                "importWork": "Mengimpor karya",
+                "analyzeImportSource": "Menganalisis repositori",
+                "inspectAppSource": "Memeriksa repositori",
+                "updateWork": "Memperbarui karya",
+                "deleteWork": "Menghapus karya",
+                "addItem": "Menambahkan item",
+                "removeItem": "Menghapus item",
+                "updateItem": "Memperbarui item",
+                "generateItems": "Memulai pembuatan",
+                "checkItemHealth": "Memeriksa kondisi item",
+                "regenerateMarkdown": "Membuat ulang Markdown",
+                "deployWork": "Menyebarkan",
+                "checkDeploymentStatus": "Memeriksa penyebaran",
+                "listDomains": "Memuat domain",
+                "setSchedule": "Memperbarui jadwal",
+                "runScheduleNow": "Menjalankan jadwal",
+                "cancelSchedule": "Membatalkan jadwal",
+                "webSearch": "Mencari di web",
+                "getUserInfo": "Memuat profil pengguna",
+                "suggestWorks": "Meriset ide untuk karya baru",
+                "navigate": "Membuka halaman",
+                "reloadPage": "Menyegarkan"
+            },
+            "toolFailed": "{label}: gagal",
+            "toolFailedWithError": "{label}: gagal ({error})",
+            "connectFailed": "Gagal terhubung",
+            "confirmCard": {
+                "title": "Konfirmasi tindakan ini",
+                "destructive": "Tindakan ini tidak dapat dibatalkan.",
+                "privileged": "Ini mengubah apa yang dapat dilakukan, diketahui, atau diperintahkan kepada agen Anda.",
+                "confirm": "Konfirmasi",
+                "cancel": "Batal",
+                "confirming": "Mengonfirmasi…",
+                "cancelled": "Dibatalkan"
+            },
+            "searchResults": {
+                "unavailable": "Pencarian tidak tersedia",
+                "configure": "Konfigurasikan penyedia pencarian",
+                "noResults": "Tidak ada hasil",
+                "moreResults": "{count, plural, other {+# hasil lainnya}}"
+            },
+            "inCanvas": "di kanvas",
+            "stats": {
+                "works": "Karya",
+                "items": "Item",
+                "websites": "Situs web"
+            },
             "historyEmpty": "Belum ada percakapan. Tanyakan sesuatu kepada Ever SI untuk memulai.",
             "historyUntitled": "Percakapan tanpa judul",
             "historyToday": "Hari ini",
@@ -10268,6 +10593,37 @@
                 "noModels": "Tidak ada model tersedia",
                 "context": "konteks {value}"
             },
+            "conversations": {
+                "newConversation": "Percakapan baru",
+                "nameThis": "Beri nama percakapan ini",
+                "nameHint": "Tanpa nama, pesan pertama ditampilkan sebagai gantinya.",
+                "nameTooLong": "Nama paling banyak {max} karakter. Yang ini {count}.",
+                "nameLabel": "Nama percakapan",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Nama tidak dapat disimpan. Coba lagi.",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "emptyTitle": "Belum ada percakapan dengan {agent}.",
+                "emptyBody": "Kirim pesan untuk memulainya.",
+                "emptyAction": "Kirim pesan ke {agent}",
+                "loadError": "Percakapan tidak dapat dimuat.",
+                "tryAgain": "Coba lagi",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Misi",
+                    "task": "Tugas",
+                    "work": "Karya",
+                    "idea": "Ide",
+                    "agent": "Agen"
+                },
+                "messagesLoadError": "Percakapan ini tidak dapat dimuat.",
+                "startHint": "Kirim pesan untuk memulai percakapan dengan {agent}.",
+                "placeholder": "Pesan ke {agent}…",
+                "you": "Anda",
+                "attachments": "File terlampir",
+                "attachmentFallbackName": "Lampiran",
+                "openAttachment": "Buka {name}"
+            },
             "changeCard": {
                 "starting": "Memulai…",
                 "cancelled": "Dibatalkan",
@@ -10304,8 +10660,28 @@
                 "openCaps": "Buka batas"
             },
             "panel": {
+                "back": "Kembali",
+                "switch": "Ganti",
+                "switchPlaceholder": "Cari agen dan percakapan…",
+                "agents": "Agen",
                 "assistant": "Ever SI",
-                "close": "Tutup Ever SI"
+                "assistantHint": "Works, konten, dan data Anda",
+                "noAgents": "Tidak ada agen yang cocok.",
+                "agentsLoadError": "Agen Anda tidak dapat dimuat.",
+                "close": "Tutup Ever SI",
+                "resetWidth": "Atur ulang lebar",
+                "resizeHint": "Seret, atau gunakan tombol panah, untuk mengubah ukuran. Klik dua kali atau tekan Home untuk mengatur ulang.",
+                "unread": "Belum dibaca",
+                "aboutContext": "Pilih agen untuk membahas {name}.",
+                "notAddressable": "Saat ini tidak dapat dihubungi"
+            },
+            "mentions": {
+                "noMatch": "Tidak ada agen atau rekan tim yang cocok dengan \"{query}\".",
+                "noMatchHint": "Terus mengetik, atau tekan Esc untuk membiarkannya sebagai teks.",
+                "pickerHint": "↑↓ pindah · ↵ sisipkan · Esc ✕",
+                "pickerLabel": "Agen dan rekan tim untuk disebut",
+                "loading": "Mencari…",
+                "overLimit": "Hanya {max} sebutan yang masuk dalam satu pesan. Sisanya tetap teks biasa."
             },
             "secretOnce": {
                 "copy": "Salin",
@@ -12097,6 +12473,54 @@
                 "description": "Agen yang ditugaskan ke alamat ini berhenti mengirim dan menerima melaluinya. Riwayat pesannya ikut dihapus. Untuk menyimpan riwayat, nonaktifkan alamat ini saja.",
                 "cancel": "Batal",
                 "confirm": "Hapus"
+            },
+            "wizard": {
+                "title": "Tambah alamat email",
+                "step": "Langkah {step} dari 4",
+                "directionQuestion": "Alamat ini untuk apa?",
+                "directions": {
+                    "outbound": {
+                        "label": "Kirim",
+                        "hint": "Agen mengirim email dari alamat ini."
+                    },
+                    "inbound": {
+                        "label": "Terima",
+                        "hint": "Email ke alamat ini sampai ke agen."
+                    },
+                    "both": {
+                        "label": "Kirim dan terima",
+                        "hint": "Satu kotak surat untuk keduanya."
+                    }
+                },
+                "providerQuestion": "Penyedia mana yang menanganinya?",
+                "receivingNote": {
+                    "inbound": "Hanya {providers} yang dapat menerima email. Plugin penyedia yang dipilih harus diaktifkan dan dikonfigurasi di Pengaturan → Plugin.",
+                    "both": "Hanya {providers} yang dapat mengirim dan menerima email. Plugin penyedia yang dipilih harus diaktifkan dan dikonfigurasi di Pengaturan → Plugin."
+                },
+                "address": "Alamat email",
+                "addressPlaceholder": "agen@domain-anda.com",
+                "senderName": "Nama pengirim (opsional)",
+                "senderNamePlaceholder": "Dukungan Acme",
+                "defaultForReplies": "Gunakan sebagai alamat default untuk balasan",
+                "webhookTitle": "Daftarkan webhook masuk ini di {provider}:",
+                "webhookSecretRequired": "Webhook masuk tanpa rahasia yang valid ditolak, jadi email baru masuk setelah rahasia diatur.",
+                "inboundSecret": {
+                    "postmark": "Atur kolom \"Inbound webhook secret\" di plugin Postmark (Pengaturan → Plugin) dan daftarkan URL dengan nilai itu sebagai Basic auth: https://postmark:'<'secret>@…",
+                    "mailgun": "Atur kolom \"Webhook signing key\" di plugin Mailgun (Pengaturan → Plugin) dan arahkan forward() sebuah route Mailgun ke URL tersebut.",
+                    "everEmailRouter": "Gunakan alamat di domain router: @ever.email kecuali operator mengatur EVER_EMAIL_DOMAIN (satu pemilik per kotak surat). Router bersama sudah mengirim ke URL ini begitu operator mengatur EVER_EMAIL_ROUTER_SECRET; Anda tidak perlu mendaftarkan apa pun."
+                },
+                "invalidAddress": "Masukkan alamat email yang valid.",
+                "added": "<strong>{address}</strong> telah ditambahkan.",
+                "confirmationSent": "Kami telah mengirim tautan konfirmasi ke {address}. Buka tautan itu dan klik \"{action}\". Agen dapat mengirim dari alamat ini setelah dikonfirmasi. Tautan berlaku selama 24 jam.",
+                "beforeConfirm": "Sebelum agen dapat mengirim dari alamat ini, konfirmasikan bahwa Anda dapat membaca emailnya: kami mengirim tautan konfirmasi ke alamat tersebut.",
+                "receivingOnly": "Menerima tidak memerlukan konfirmasi. Tetapkan alamat ke agen di halaman kotak masuk agen untuk meneruskan emailnya.",
+                "back": "Kembali",
+                "next": "Berikutnya",
+                "adding": "Menambahkan…",
+                "sending": "Mengirim…",
+                "sendConfirmation": "Kirim email konfirmasi",
+                "later": "Nanti",
+                "done": "Selesai"
             }
         },
         "channels": {
@@ -12313,8 +12737,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Klaim undangan",
+        "page": {
+            "unavailableTitle": "Undangan tidak tersedia",
+            "ownerClaimTitle": "Klaim kepemilikan {workName}",
+            "inviteTitle": "Anda diundang ke {workName}",
+            "signInAs": "Masuk dengan akun yang tertaut ke <account>@{username}</account> untuk menerima undangan ini.",
+            "roleOnAccept": "Peran setelah diterima: <value>{role}</value>",
+            "upstream": "Repositori sumber: <link>{url}</link>",
+            "expires": "Kedaluwarsa {date}"
+        },
+        "form": {
+            "accepted": "Undangan diterima",
+            "transferPending": "Pengalihan repositori masih tertunda. Terima pengalihan tersebut di penyedia Git Anda untuk menyelesaikan serah terima.",
+            "openTransferPage": "Buka halaman pengalihan →",
+            "transferCompleted": "Pengalihan repositori selesai.",
+            "transferFailed": "Upaya pengalihan repositori gagal. Undangan sudah tercatat: hubungi orang yang mengundang Anda untuk mencoba lagi.",
+            "accessGranted": "Sekarang Anda memiliki akses ke <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, other {Repositori berikut tidak dialihkan dan tetap berada di tempatnya:}}",
+            "noReason": "Tidak ada alasan yang diberikan.",
+            "goToWork": "Buka {workName} →",
+            "accepting": "Menerima…",
+            "acceptAndTransfer": "Terima dan mulai pengalihan",
+            "accept": "Terima undangan",
+            "transferNote": "Menerima undangan akan memulai pengalihan repositori. Setelah itu, Anda mungkin perlu mengonfirmasinya di penyedia Git Anda."
+        },
         "errors": {
-            "outsideOrganization": "Work ini milik organisasi yang Anda bukan anggotanya, sehingga tidak dapat dipindahkan ke akun Anda. Sebagai gantinya, minta orang yang mengundang Anda untuk menambahkan Anda ke Work sebagai manajer."
+            "outsideOrganization": "Work ini milik organisasi yang Anda bukan anggotanya, sehingga tidak dapat dipindahkan ke akun Anda. Sebagai gantinya, minta orang yang mengundang Anda untuk menambahkan Anda ke Work sebagai manajer.",
+            "notFound": "Tautan undangan ini tidak valid.",
+            "revoked": "Undangan ini telah dicabut.",
+            "alreadyAccepted": "Undangan ini sudah diterima.",
+            "expired": "Undangan ini telah kedaluwarsa.",
+            "invalidToken": "Format token tidak valid.",
+            "loadFailed": "Kami tidak dapat memuat undangan ini. Coba buka tautannya lagi nanti.",
+            "mismatch": "Akun yang sedang masuk tidak cocok dengan penerima undangan ini.",
+            "stateChanged": "Orang lain baru saja menerima atau mencabut undangan ini.",
+            "claimFailed": "Kami tidak dapat menyelesaikan klaim. Harap coba lagi."
         }
     }
 }

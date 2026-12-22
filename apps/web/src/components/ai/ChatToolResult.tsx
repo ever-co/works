@@ -170,44 +170,53 @@ function humanizeToolName(name: string): string {
 
 const executedToolActions = new Set<string>();
 
-const LABELS: Record<string, string> = {
-    listWorks: 'Fetching works',
-    getWorkDetails: 'Loading work',
-    getStats: 'Loading stats',
-    getWorkItemsSummary: 'Loading items summary',
-    getWorkConfig: 'Loading config',
-    getGenerationHistory: 'Loading history',
-    getScheduleStatus: 'Checking schedule',
-    syncWork: 'Syncing work',
-    checkGitConnection: 'Checking git',
-    checkDeployConnection: 'Checking deploy',
-    listGitProviders: 'Checking providers',
-    listAvailablePipelines: 'Loading pipelines',
-    createWorkManual: 'Creating work',
-    createWorkWithAI: 'Creating work with AI',
-    importWork: 'Importing work',
-    analyzeImportSource: 'Analyzing repository',
-    inspectAppSource: 'Checking repository',
-    updateWork: 'Updating work',
-    deleteWork: 'Deleting work',
-    addItem: 'Adding item',
-    removeItem: 'Removing item',
-    updateItem: 'Updating item',
-    generateItems: 'Starting generation',
-    checkItemHealth: 'Checking item health',
-    regenerateMarkdown: 'Regenerating markdown',
-    deployWork: 'Deploying',
-    checkDeploymentStatus: 'Checking deployment',
-    listDomains: 'Loading domains',
-    setSchedule: 'Updating schedule',
-    runScheduleNow: 'Running schedule',
-    cancelSchedule: 'Cancelling schedule',
-    webSearch: 'Searching the web',
-    getUserInfo: 'Loading user profile',
-    suggestWorks: 'Researching ideas for new works',
-    navigate: 'Navigating',
-    reloadPage: 'Refreshing',
-};
+/** Tools with a label of their own under `dashboard.aiChat.toolLabels`. */
+const LABELLED_TOOLS = [
+    'listWorks',
+    'getWorkDetails',
+    'getStats',
+    'getWorkItemsSummary',
+    'getWorkConfig',
+    'getGenerationHistory',
+    'getScheduleStatus',
+    'syncWork',
+    'checkGitConnection',
+    'checkDeployConnection',
+    'listGitProviders',
+    'listAvailablePipelines',
+    'createWorkManual',
+    'createWorkWithAI',
+    'importWork',
+    'analyzeImportSource',
+    'inspectAppSource',
+    'updateWork',
+    'deleteWork',
+    'addItem',
+    'removeItem',
+    'updateItem',
+    'generateItems',
+    'checkItemHealth',
+    'regenerateMarkdown',
+    'deployWork',
+    'checkDeploymentStatus',
+    'listDomains',
+    'setSchedule',
+    'runScheduleNow',
+    'cancelSchedule',
+    'webSearch',
+    'getUserInfo',
+    'suggestWorks',
+    'navigate',
+    'reloadPage',
+] as const;
+
+type LabelledTool = (typeof LABELLED_TOOLS)[number];
+
+const LABELLED_TOOL_NAMES: ReadonlySet<string> = new Set(LABELLED_TOOLS);
+
+function isLabelledTool(name: string): name is LabelledTool {
+    return LABELLED_TOOL_NAMES.has(name);
+}
 
 export function ChatToolResult({
     toolCallId,
@@ -218,8 +227,16 @@ export function ChatToolResult({
     input,
 }: ChatToolResultProps) {
     const t = useTranslations('dashboard.aiChat');
+    const tTools = useTranslations('dashboard.aiChat.toolLabels');
     const locale = useLocale();
     const router = useRouter();
+
+    const labelOf = (name: string): string | undefined => {
+        if (!isLabelledTool(name)) {
+            return undefined;
+        }
+        return tTools(name);
+    };
 
     const isRunning = state === 'input-streaming' || state === 'input-available';
     const isDone = state === 'output-available';
@@ -260,17 +277,21 @@ export function ChatToolResult({
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-text-muted dark:text-text-muted-dark">
                 <Loader2 className="w-2.5 h-2.5 animate-spin" />
-                {LABELS[toolName] ?? humanizeToolName(toolName)}
+                {labelOf(toolName) ?? humanizeToolName(toolName)}
             </span>
         );
     }
 
     if (isError) {
-        const label = LABELS[toolName] ?? toolName;
+        const label = labelOf(toolName) ?? toolName;
+        let failure = t('toolFailed', { label });
+        if (errorText) {
+            failure = t('toolFailedWithError', { label, error: errorText });
+        }
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-danger">
                 <AlertCircle className="w-2.5 h-2.5" />
-                {label} failed{errorText ? `: ${errorText}` : ''}
+                {failure}
             </span>
         );
     }
@@ -325,7 +346,7 @@ export function ChatToolResult({
     if (secretOnce) {
         return (
             <SecretOnceBox
-                label={LABELS[toolName] ?? humanizeToolName(toolName)}
+                label={labelOf(toolName) ?? humanizeToolName(toolName)}
                 entries={secretOnce}
             />
         );
@@ -365,7 +386,7 @@ export function ChatToolResult({
         default: {
             // Generic completed indicator. Known tools use their LABEL; generated
             // tools fall back to a humanized name so every call shows a result.
-            const label = LABELS[toolName] ?? humanizeToolName(toolName);
+            const label = labelOf(toolName) ?? humanizeToolName(toolName);
             const data = output as GenericToolOutput | null;
             if (data?.error) {
                 return (
@@ -411,10 +432,15 @@ function ConfirmCard({
     kind?: 'destructive' | 'privileged';
     preview?: string;
 }) {
+    const t = useTranslations('dashboard.aiChat.confirmCard');
     const { sendMessage } = useChatContext();
     const [resolved, setResolved] = useState<null | 'confirmed' | 'cancelled'>(null);
 
     if (resolved) {
+        let resolvedLabel = t('cancelled');
+        if (resolved === 'confirmed') {
+            resolvedLabel = t('confirming');
+        }
         // "Confirming…" is intentionally a pending state, not a success claim:
         // the destructive tool only re-runs after the model processes the
         // confirmation message, so we can't assert it completed here.
@@ -432,9 +458,14 @@ function ConfirmCard({
                 ) : (
                     <X className="w-2.5 h-2.5" />
                 )}
-                {resolved === 'confirmed' ? 'Confirming…' : 'Cancelled'}
+                {resolvedLabel}
             </span>
         );
+    }
+
+    let consequence = t('destructive');
+    if (kind === 'privileged') {
+        consequence = t('privileged');
     }
 
     return (
@@ -442,15 +473,12 @@ function ConfirmCard({
             <div className="flex items-center gap-2 mb-1.5">
                 <ShieldAlert className="w-4 h-4 text-warning" />
                 <span className="text-xs font-medium text-text dark:text-text-dark">
-                    Confirm this action
+                    {t('title')}
                 </span>
             </div>
             <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-3">
                 {action}
-                {target ? ` (${target})` : ''}.{' '}
-                {kind === 'privileged'
-                    ? 'This changes what your agents can do, know or are told.'
-                    : 'This can’t be undone.'}
+                {target ? ` (${target})` : ''}. {consequence}
             </p>
             {preview ? (
                 // Rendered as text (React escapes it) — the content the
@@ -486,7 +514,7 @@ function ConfirmCard({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-danger text-white hover:bg-danger/90 transition-colors cursor-pointer"
                 >
                     <Check className="w-3 h-3" />
-                    Confirm
+                    {t('confirm')}
                 </button>
                 <button
                     onClick={() => {
@@ -499,7 +527,7 @@ function ConfirmCard({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-surface-secondary text-text dark:bg-surface-secondary-dark dark:text-text-dark hover:opacity-80 transition-opacity cursor-pointer"
                 >
                     <X className="w-3 h-3" />
-                    Cancel
+                    {t('cancel')}
                 </button>
             </div>
         </div>
@@ -575,6 +603,7 @@ function SecretOnceBox({ label, entries }: { label: string; entries: SecretOnceE
 
 /** Compact chip shown in chat when the agent rendered something to the canvas. */
 function CanvasChip({ artifact }: { artifact: CanvasArtifact }) {
+    const t = useTranslations('dashboard.aiChat');
     const canvas = useCanvasOptional();
     return (
         <button
@@ -589,7 +618,7 @@ function CanvasChip({ artifact }: { artifact: CanvasArtifact }) {
         >
             <BarChart3 className="w-3 h-3 text-primary dark:text-primary-400 shrink-0" />
             <span className="truncate">{artifact.title}</span>
-            <span className="text-text-muted dark:text-text-muted-dark">· in canvas</span>
+            <span className="text-text-muted dark:text-text-muted-dark">· {t('inCanvas')}</span>
         </button>
     );
 }
@@ -663,15 +692,16 @@ function WorkDetail({ output }: { output: unknown }) {
 }
 
 function Stats({ output }: { output: unknown }) {
+    const t = useTranslations('dashboard.aiChat.stats');
     const data = output as StatsOutput;
     if (!data) return null;
 
     return (
         <div className="flex gap-2 mt-1">
             {[
-                { label: 'Works', value: data.totalWorks ?? 0 },
-                { label: 'Items', value: data.totalItems ?? 0 },
-                { label: 'Websites', value: data.activeWebsites ?? 0 },
+                { label: t('works'), value: data.totalWorks ?? 0 },
+                { label: t('items'), value: data.totalItems ?? 0 },
+                { label: t('websites'), value: data.activeWebsites ?? 0 },
             ].map((s) => (
                 <div
                     key={s.label}
@@ -717,7 +747,7 @@ function GitConnection({ output }: { output: unknown }) {
             if (result.success && result.url) {
                 window.location.href = result.url;
             } else {
-                toast.error(result.error || 'Failed to connect');
+                toast.error(result.error || t('connectFailed'));
                 setPendingId(null);
             }
         });
@@ -813,6 +843,7 @@ function DeployConnection({ output }: { output: unknown }) {
 }
 
 function WebSearchResult({ output }: { output: unknown }) {
+    const t = useTranslations('dashboard.aiChat.searchResults');
     const data = output as WebSearchOutput;
     if (!data) return null;
 
@@ -825,7 +856,7 @@ function WebSearchResult({ output }: { output: unknown }) {
                 <div className="flex items-center gap-2 mb-2">
                     <AlertCircle className="w-4 h-4 text-warning" />
                     <span className="text-xs font-medium text-text dark:text-text-dark">
-                        Search unavailable
+                        {t('unavailable')}
                     </span>
                 </div>
                 <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-2">
@@ -840,7 +871,7 @@ function WebSearchResult({ output }: { output: unknown }) {
                         )}
                     >
                         <ExternalLink className="w-3 h-3" />
-                        Configure search provider
+                        {t('configure')}
                     </Link>
                 )}
             </div>
@@ -851,7 +882,7 @@ function WebSearchResult({ output }: { output: unknown }) {
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-text-muted dark:text-text-muted-dark">
                 <Check className="w-2.5 h-2.5" />
-                No results found
+                {t('noResults')}
             </span>
         );
     }
@@ -868,7 +899,7 @@ function WebSearchResult({ output }: { output: unknown }) {
         return (
             <span className="inline-flex items-center gap-1 text-[10px] text-text-muted dark:text-text-muted-dark">
                 <Check className="w-2.5 h-2.5" />
-                No results found
+                {t('noResults')}
             </span>
         );
     }
@@ -894,7 +925,7 @@ function WebSearchResult({ output }: { output: unknown }) {
             ))}
             {data.results.length > 5 && (
                 <span className="block px-2.5 text-[10px] text-text-muted dark:text-text-muted-dark">
-                    +{data.results.length - 5} more results
+                    {t('moreResults', { count: data.results.length - 5 })}
                 </span>
             )}
         </div>

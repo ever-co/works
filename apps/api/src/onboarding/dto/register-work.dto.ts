@@ -91,6 +91,11 @@ export class RegisterWorkResponseDto implements RegisterWorkResponse {
     @ApiProperty() subdomain!: string;
     @ApiPropertyOptional() deploymentUrl?: string;
     @ApiPropertyOptional({ type: [String] }) warnings?: string[];
+    @ApiPropertyOptional({
+        description:
+            'Signs the webhooks sent to webhookUrl. Returned once, when the registration is created with a webhookUrl.',
+    })
+    webhookSecret?: string;
 }
 
 export class RegisterWorkErrorDto implements RegisterWorkErrorBody {

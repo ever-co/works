@@ -125,18 +125,17 @@ describe('RunAgentNowButton', () => {
         expect(runButton()).toBeEnabled();
     });
 
-    it("shows the API's refusal", async () => {
-        runNowMock.mockResolvedValueOnce({
-            ok: false,
-            message: 'This agent is paused. Resume it first.',
-        });
+    it.each([
+        'This agent is paused. Resume it first.',
+        'Configure the SDK with configure({ accessToken }) before making API calls. See https://example.com/docs',
+    ])("shows a translated refusal, never the API's text: %s", async (apiMessage) => {
+        runNowMock.mockResolvedValueOnce({ ok: false, message: apiMessage });
         render(<RunAgentNowButton agentId="agent-1" status="active" />);
 
         fireEvent.click(runButton());
 
-        await waitFor(() =>
-            expect(toastError).toHaveBeenCalledWith('This agent is paused. Resume it first.'),
-        );
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith('runRefused'));
+        expect(toastError).toHaveBeenCalledTimes(1);
         expect(toastSuccess).not.toHaveBeenCalled();
         expect(runButton()).toBeEnabled();
     });

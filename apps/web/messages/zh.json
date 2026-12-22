@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "未读",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1144,10 +1144,12 @@
                 "skills": "技能",
                 "budgets": "预算",
                 "settings": "设置",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "能力"
+                "terminal": "终端",
+                "collaborators": "协作者",
+                "mcpServers": "MCP 服务器",
+                "capabilities": "能力",
+                "computer": "计算机",
+                "inbox": "收件箱"
             },
             "newDialog": {
                 "title": "新代理",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "此代理的一次运行已在启动中。",
                     "runBusy": "当前进行中的运行过多，请稍后重试。",
                     "runFailed": "无法开始运行，请重试。",
+                    "runRefused": "无法开始运行。请确认该代理已激活，并查看页面顶部的提示。",
                     "runReasonPaused": "恢复该代理后即可立即运行。",
                     "runReasonDraft": "激活该代理后即可立即运行。",
                     "runReasonRunning": "正在运行中。可在“活动”标签页中查看。",
@@ -1235,6 +1238,16 @@
                 "saveSuccess": "护栏已保存",
                 "saveError": "无法保存护栏",
                 "resetSuccess": "护栏已重置为默认"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {每小时上限} day {每日上限} week {每周上限} other {每月上限}} ({currency})",
+                "capHint": "此代理的支出达到上限后开始的运行将被停止，直到下一个周期开始。",
+                "saveCap": "保存上限",
+                "removeCap": "移除上限",
+                "capInvalid": "请输入 0 或以上的金额，例如 50.00。",
+                "capSaved": "支出上限已保存",
+                "capRemoved": "支出上限已移除",
+                "capSaveFailed": "无法保存支出上限，请重试。"
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1630,6 +1643,9 @@
                 "browse": "浏览",
                 "uploading": "上传中…",
                 "detach": "分离",
+                "openFile": "打开 {filename}",
+                "detachFile": "分离 {filename}",
+                "detachFailed": "分离失败",
                 "attachmentsWorkOnly": "附件仅在限定于 Work 的任务中可用。请在详细信息面板中选择一个 Work 以附加文件。",
                 "workNone": "无 Work（Workspace）",
                 "workPlaceholder": "选择一个 Work…",
@@ -1936,8 +1952,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "构建",
+                "openDeployments": "部署",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -1999,19 +2015,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "费用",
+                "loading": "正在加载费用…",
+                "unavailable": "无法读取费用。",
+                "runs": "运行 {count} · {amount}",
+                "builds": "构建 {count} · 运行器分钟数：{minutes}（{payer}）",
+                "paidByGithub": "由你的 GitHub 账户支付",
+                "paidByEverWorks": "计入你的工作区",
+                "unknown": "未知",
+                "total": "总计 {amount}",
+                "noRuns": "暂无运行。",
+                "runLabel": "运行 {id}",
+                "receipt": "费用明细",
+                "runsTruncated": "显示最新的 {count} 次运行。",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2462,7 +2478,7 @@
                 "openCap": "每个 Work 的未完成任务上限",
                 "appliesTo": "适用于以“改进”或“运营”关系附加的 Works。",
                 "noAppWork": "以“改进”或“运营”关系附加一个 App Work 或 Repository Work，才能在其上录入任务。",
-                "repoIsolationOff": "某个附加的 Repository Work 已关闭“Task isolation”，因此不会在其上录入任务。请在该 Work 的设置中开启“Task isolation”。",
+                "repoIsolationOff": "某个附加的 Repository Work 已关闭“任务隔离”，因此不会在其上录入任务。请在该 Work 的设置中开启“任务隔离”。",
                 "repoAgentCannotOpenPullRequests": "将在某个附加的 Repository Work 上运行任务的智能体没有提交和创建拉取请求的权限，因此不会在其上录入任务。请为此 Mission 的任务输出选择同时具备这两项权限的智能体，或为该 Work 的智能体授予这些权限。",
                 "repoAllowsAgentMerge": "某个附加的 Repository Work 的合并策略允许智能体合并自己的拉取请求，因此此 Mission 不会在其上录入任务。请在该 Work 上关闭由智能体合并，以便此 Mission 在其上录入任务。",
                 "tasksOnWorks": "附加的 Works 上的任务",
@@ -3653,7 +3669,85 @@
                     "copyError": "复制到剪贴板失败"
                 },
                 "integration": {
-                    "ownerOnly": "只有工作区所有者或组织管理员可以创建集成密钥。管理员管理自己创建的密钥。"
+                    "title": "集成密钥",
+                    "subtitle": "供其他系统（例如 Ever Gauzy）使用的密钥。每个密钥都绑定到特定组织，只拥有您授予的权限范围，并且永远无法管理密钥、您的账户或计费。",
+                    "create": "新建集成密钥",
+                    "empty": "尚无集成密钥。",
+                    "ownerOnly": "只有工作区所有者或组织管理员可以创建集成密钥。管理员管理自己创建的密钥。",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "集成"
+                    },
+                    "columns": {
+                        "name": "名称",
+                        "key": "密钥",
+                        "pins": "组织",
+                        "scopes": "权限范围",
+                        "lastUsed": "最后使用",
+                        "actions": "操作"
+                    },
+                    "scopeCount": "{count, plural, other {# 个权限范围}}",
+                    "graceUntil": "旧密钥在 {date} 之前仍可使用",
+                    "dialog": {
+                        "title": "新建集成密钥",
+                        "nameLabel": "名称",
+                        "namePlaceholder": "例如：Ever Gauzy - Acme",
+                        "descriptionLabel": "描述（可选）",
+                        "presetLabel": "预设",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "自定义"
+                        },
+                        "presetHint": "Ever Gauzy 预设会授予除创建组织 (org:write) 和发送电子邮件 (email:write) 之外的所有权限范围。仅在需要时才勾选这两项。",
+                        "organizationsLabel": "组织",
+                        "organizationsHint": "此密钥仅在您选择的组织内有效。",
+                        "noOrganizations": "请先创建组织：集成密钥需要绑定到组织。",
+                        "scopesLabel": "权限范围",
+                        "expirationLabel": "到期",
+                        "createButton": "创建密钥",
+                        "cancel": "取消",
+                        "keyCreated": "集成密钥已创建",
+                        "keyWarning": "立即复制此密钥并粘贴到其他系统中。您将无法再次查看它。",
+                        "copy": "复制到剪贴板",
+                        "copied": "已复制！",
+                        "done": "完成"
+                    },
+                    "rotate": {
+                        "action": "轮换",
+                        "title": "轮换集成密钥",
+                        "description": "新密钥将替换 \"{name}\" 的当前密钥。当前密钥在宽限期内仍可使用，因此您可以在不中断服务的情况下更新其他系统。",
+                        "graceLabel": "宽限期",
+                        "grace": {
+                            "0": "无（立即停用旧密钥）",
+                            "1": "1 小时",
+                            "24": "24 小时",
+                            "72": "3 天",
+                            "168": "7 天"
+                        },
+                        "confirm": "轮换",
+                        "cancel": "取消",
+                        "rotated": "新密钥已创建",
+                        "warning": "立即复制新密钥。您将无法再次查看它。"
+                    },
+                    "revoke": {
+                        "title": "撤销集成密钥",
+                        "description": "撤销 \"{name}\"？所有使用它的系统将立即断开连接。此操作无法撤销。",
+                        "cancel": "取消",
+                        "confirm": "撤销"
+                    },
+                    "messages": {
+                        "nameRequired": "请输入密钥的名称",
+                        "organizationsRequired": "请至少选择一个组织",
+                        "scopesRequired": "请至少选择一个权限范围",
+                        "createSuccess": "集成密钥已创建",
+                        "createError": "创建集成密钥失败",
+                        "rotateSuccess": "密钥已轮换",
+                        "rotateError": "轮换密钥失败",
+                        "revokeSuccess": "集成密钥已撤销",
+                        "revokeError": "撤销集成密钥失败",
+                        "copyError": "复制到剪贴板失败"
+                    }
                 }
             },
             "billing": {
@@ -6335,7 +6429,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "此工作区已关闭上游拉取请求。管理员可以开启。",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6458,7 +6552,7 @@
                 "tabs": {
                     "general": "常规",
                     "members": "成员",
-                    "budgets": "Budgets",
+                    "budgets": "预算",
                     "appSpec": "应用规范",
                     "navigationLabel": "设置标签"
                 },
@@ -6660,67 +6754,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "预算与用量",
                     "description": "为此作品设置每月支出上限。在 75%、90%、100% 时发送提醒；达到 100% 时，除非允许超额，否则新的插件调用将被阻止。",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · 已支出 {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "全局上限",
+                        "capLabel": "每月上限（{currency}）",
+                        "allowOverageLabel": "允许超额（达到 100% 时仅警告，不阻止）",
+                        "createButton": "创建全局上限",
+                        "saveButton": "保存",
+                        "removeButton": "移除",
+                        "rowSpend": "已支出 {spent} / {cap}（{percent}%）",
+                        "overageSuffix": " · 允许超额",
+                        "errorPositive": "请输入大于 0 的上限值（例如 50.00）。",
+                        "createSuccess": "已创建全局预算",
+                        "createError": "创建全局预算失败",
+                        "updateSuccess": "已更新全局预算",
+                        "updateError": "更新全局预算失败",
+                        "deleteSuccess": "已删除全局预算",
+                        "deleteError": "删除全局预算失败"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "单个插件上限",
+                        "subheading": "可选。在全局上限之外，为单个插件设置上限。",
+                        "empty": "暂无单个插件上限。请在下方添加。",
+                        "rowSpend": "已支出 {spent} / {cap}（{percent}%）",
+                        "overageSuffix": " · 允许超额",
+                        "addHeading": "添加插件上限",
+                        "pluginIdLabel": "插件",
+                        "pluginIdPlaceholder": "例如 openai",
+                        "pluginSelectPlaceholder": "选择插件…",
                         "noEligiblePlugins": "为此作品启用 AI、搜索、截图或内容提取插件，即可设置单个插件的上限。",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "所有符合条件的插件都已设置上限。",
+                        "noMatchingPlugins": "没有与此搜索匹配的插件。",
+                        "capLabel": "每月上限（{currency}）",
+                        "allowOverageLabel": "允许超额",
+                        "addButton": "添加上限",
+                        "saveButton": "保存",
+                        "deleteAria": "删除预算",
+                        "errorPluginRequired": "插件 ID 为必填项。",
+                        "errorPluginDuplicate": "此插件的预算已存在。",
+                        "errorPositive": "请输入大于 0 的上限值。",
+                        "createSuccess": "已创建插件预算",
+                        "createError": "创建插件预算失败",
+                        "updateSuccess": "已更新插件预算",
+                        "updateError": "更新插件预算失败",
+                        "deleteSuccess": "已删除插件预算",
+                        "deleteError": "删除插件预算失败"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "按插件统计的支出",
+                        "subheading": "{period}：基于 PluginUsageEvent 的只读明细。",
+                        "empty": "本周期内没有用量记录。",
+                        "columnPlugin": "插件",
+                        "columnCapability": "能力",
+                        "columnUnits": "单位数",
+                        "columnCost": "费用"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "下载 CSV",
+                        "downloadingCsv": "正在准备 CSV…",
+                        "csvFailed": "CSV 导出失败"
                     }
                 },
                 "sourceSettings": "源仓库",
@@ -6988,7 +7082,7 @@
                             "addLink": "添加链接",
                             "noLinks": "未添加自定义链接",
                             "labelPlaceholder": "链接标签",
-                            "pathPlaceholder": "/about or https://...",
+                            "pathPlaceholder": "/about 或 https://...",
                             "targetSelf": "同一标签页",
                             "targetBlank": "新标签页"
                         }
@@ -7004,37 +7098,37 @@
                     "saveFailed": "保存提交者设置失败"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "活动动态同步",
+                    "subtitle": "选择平台如何获知此目录已部署站点上面向用户的事件（注册、条目提交、报告）。",
+                    "defaultBadge": "默认",
+                    "modeLegend": "活动动态同步传输方式",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "拉取",
+                            "description": "平台使用每个 Work 独有的 HMAC 密钥，按需从已部署站点获取事件。要求模板公开 `/_platform/events` 端点。"
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "推送",
+                            "description": "已部署站点使用共享的 Bearer 令牌将每个事件 POST 到平台。耦合更松：模板只需发起四个 fetch 调用。"
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "已禁用",
+                            "description": "网站事件不会显示在动态中。平台活动日志和生成历史仍会显示。"
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "已切换到{mode}模式",
+                    "modeUpdateFailed": "更新同步模式失败",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "轮换同步密钥",
+                        "description": "生成新的 HMAC 密钥。已部署站点要到下一次部署后才会使用新值，因此需要重新部署。",
+                        "action": "轮换密钥"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "要轮换活动动态同步密钥吗？在您触发重新部署之前，已部署站点将一直出错。",
+                    "rotateSuccess": "密钥已轮换。请重新部署此目录以使其生效。",
+                    "rotateFailed": "轮换同步密钥失败",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "上次成功拉取：{time}",
+                        "lastError": "上次错误：{error}"
                     }
                 },
                 "providerRepoTitle": "{provider} 仓库",
@@ -7045,42 +7139,205 @@
                 "providerRepoUpdateFailed": "更新仓库设置失败",
                 "providerRepoDisabledNote": "生成已关闭。现有仓库保持不变，只是不再更新。",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "任务隔离",
+                    "subtitle": "让每个隔离的任务在自己的分支上运行，而不是在 Work 的主线上运行。",
+                    "enableLabel": "在工作树分支中隔离任务",
+                    "enableDescription": "关闭时，代理直接在 Work 的仓库中工作。开启时，每个任务都会获得一个从基础分支派生的独立分支。",
+                    "baseBranchLabel": "基础分支",
+                    "baseBranchDescription": "任务分支从此分支派生。留空则使用仓库的默认分支。",
+                    "baseBranchPlaceholder": "仓库默认分支",
+                    "baseBranchSave": "保存",
+                    "targetRepoLabel": "目标仓库",
+                    "targetRepoWorkOutput": "Work 输出仓库",
+                    "targetRepoLinked": "关联的仓库（即将推出）",
+                    "cleanupLabel": "分支清理",
+                    "cleanupOnMerge": "合并后删除分支",
+                    "cleanupManual": "保留分支（手动清理）",
+                    "saved": "任务隔离设置已更新",
+                    "saveFailed": "更新任务隔离设置失败"
+                },
+                "defaultAgent": {
+                    "title": "默认代理",
+                    "subtitle": "没有人选择代理时，由它运行此 Work 的新任务：运行、Mission 的任务、目标的首次迭代以及应用更改都会优先尝试它。",
+                    "label": "默认代理",
+                    "description": "适用于服务多个 Work 的代理。未设置默认代理时，由该 Work 唯一的代理运行其任务。之后归档的代理会被跳过。",
+                    "none": "无默认代理（使用该 Work 唯一的代理）",
+                    "ownerOnly": "只有 Work 的所有者可以更改默认代理。它会运行所有者的任务。",
+                    "saved": "默认代理已更新",
+                    "saveFailed": "更新默认代理失败"
+                },
+                "workSi": {
+                    "title": "托管 Work SI",
+                    "feedback": {
+                        "flag": "报告问题",
+                        "privacy": "将原因和引用的条目发送给 Work 所有者。您的问题和回答不会包含在报告中。",
+                        "incorrect": "回答不正确",
+                        "stale": "信息已过时",
+                        "citation": "引用缺失或不正确",
+                        "send": "发送报告",
+                        "sent": "报告已发送给 Work 所有者。",
+                        "error": "无法保存报告。请重新提问以获取新的回答。",
+                        "queue": "审核回答报告",
+                        "loadingError": "无法加载当前报告。请重新加载版本后重试。",
+                        "saveError": "无法更新此报告。请刷新列表后重试。",
+                        "refresh": "刷新报告",
+                        "close": "关闭报告",
+                        "done": "此版本没有待处理的报告。",
+                        "scope": "这里只显示当前生效版本的报告。审核报告并不代表批准将数据用于训练。",
+                        "reviewed": "标记为已审核",
+                        "dismissed": "忽略",
+                        "empty": "无引用条目",
+                        "work": "Work SI",
+                        "global": "Work SI 和 Ever SI"
+                    },
+                    "comparison": {
+                        "title": "对当前生效版本的更改",
+                        "summary": "新增 {added} · 更新 {changed} · 未变更 {retained} · 移除 {removed}",
+                        "profile": "模型将在不同的配置文件上运行。",
+                        "removeHint": "之前已批准但未勾选的条目将从 Work SI 中移除。其目录页面将保持发布状态。",
+                        "added": "新增",
+                        "changed": "已更新",
+                        "retained": "未变更",
+                        "stale": "版本已更改。请重新加载当前版本并再次审核来源。"
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "关于此目录的问题",
+                        "description": "仅将此问题发送给目录模型。请使用公开信息。此请求将计入该 Work 的额度。",
+                        "global": "同时请 Ever SI 审核公开证据",
+                        "ask": "询问 Work SI",
+                        "both": "询问 Work SI 和 Ever SI",
+                        "empty": "没有可支持回答的已批准条目。",
+                        "sources": "目录来源",
+                        "clear": "清除",
+                        "error": "版本或访问权限可能已更改。请重新打开切换器再次检查。"
+                    },
+                    "training": {
+                        "title": "微调批准",
+                        "review": "审核已授权的示例",
+                        "help": "选择训练方在最长 24 小时内可为此 Work 读取的具体示例。批准不会启动作业，也不会授权支出。",
+                        "empty": "没有与当前版本匹配的已授权示例。",
+                        "active": "已批准 {count, plural, other {# 个示例}}，有效期至 {until} UTC。",
+                        "license": "许可证引用 {id}",
+                        "rights": "我有权使用这些示例为此 Work 微调 Qwen4 35B。",
+                        "receipt": "批准 ID {id}",
+                        "approve": "批准 {count, plural, other {# 个示例}}",
+                        "stage": {
+                            "preparing": "正在准备训练作业",
+                            "running": "训练进行中",
+                            "review": "训练结果需要审核",
+                            "registered": "模型已注册，等待审核",
+                            "cancelled": "训练已取消",
+                            "stopped": "训练已停止",
+                            "expired": "模型注册已过期"
+                        },
+                        "provider": {
+                            "customer": "客户基础设施",
+                            "local": "自托管基础设施",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · 第 {attempt, number} 次尝试",
+                        "reserved": "已预留 {units} 个计算单元 · 费用待定",
+                        "measured": "已使用 {units} 个计算单元 · {cost}",
+                        "wiped": "临时训练文件已清除",
+                        "wipePending": "临时文件清理尚未确认",
+                        "unavailable": "此批准没有经过验证的训练进度",
+                        "refresh": "检查训练进度",
+                        "withdrawHint": "撤回会阻止之后的读取，但无法清除训练方已收到的副本。",
+                        "withdraw": "撤回训练批准",
+                        "withdrawn": "训练批准已撤回。",
+                        "error": "无法验证当前批准。请重新加载模型并检查访问权限后再试。"
+                    },
+                    "readyHint": "审核来源并在上方激活模型，即可连接此目录。",
+                    "draftTitle": "使用 Work SI 起草条目",
+                    "discoverable": "启用 Work SI 聊天期间，任何人都可以通过公开目录订阅源列出这些条目。",
+                    "pipeline": "生成流水线",
+                    "standard": "标准 · 一次尝试",
+                    "agent": "代理 · 允许一次修正",
+                    "decisionError": "无法记录审核结果。请检查您的访问权限和当前版本。",
+                    "rejectDraft": "拒绝草稿",
+                    "rejected": "草稿已拒绝。未添加任何条目。",
+                    "excerpt": "从公开来源粘贴 30–6,000 个字符。Work SI 会收到这段文本和上方的 HTTPS 地址。请删除私人信息，并使用不带查询参数的地址。",
+                    "draftAction": "生成草稿",
+                    "draftError": "未创建草稿。请检查来源、查找是否有重复项，并确认此 Work 有已激活的模型。",
+                    "applyDraft": "使用此名称和描述",
+                    "manage": "管理模型和来源",
+                    "profile": "已批准的基础设施",
+                    "review": "审核目录来源",
+                    "active": "{count, plural, other {# 个已批准条目}} · {remaining, plural, other {剩余 # 次请求}}",
+                    "approve": "仅批准公开信息。访客可以看到所选文本。激活模型可能会产生计算费用，并允许此版本最多处理 {limit} 次请求。这不会启动训练。",
+                    "all": "选择全部 {count} 个条目",
+                    "empty": "未找到符合条件的目录条目。",
+                    "activate": "使用 {count, plural, other {# 个条目}}激活",
+                    "check": "检查模型就绪状态",
+                    "pending": "模型正在启动。在新模型就绪之前，之前的版本将保持生效。",
+                    "published": "版本已生效。请选择 Work SI 作为聊天服务并保存聊天设置，以便向访客显示。",
+                    "revoke": "撤销版本",
+                    "confirmRevoke": "要立即停止提供当前版本吗？聊天位置设置将继续保存。",
+                    "revokeNow": "停止提供",
+                    "cancel": "取消",
+                    "revoked": "版本已撤销。发布网站前，请关闭聊天或选择其他服务。",
+                    "error": "无法完成请求。请重新加载当前版本并再次审核来源。",
+                    "reload": "重新加载"
+                },
+                "directoryChat": {
+                    "title": "目录 AI 聊天",
+                    "subtitle": "选择由谁回答访客，以及聊天在此目录中的显示位置。",
+                    "visibility": "向访客显示聊天",
+                    "on": "开启",
+                    "off": "关闭",
+                    "inherit": "此网站沿用模板默认设置。选择开启或关闭即可覆盖。",
+                    "offHelp": "访客仍可搜索目录。您的聊天布局会保存以供日后使用。",
+                    "connection": "聊天服务",
+                    "work-si": "此 Work 的 Work SI",
+                    "custom": "自托管 Work SI 或自定义端点",
+                    "template": "Classic 模板提供商",
+                    "available": "此 Work 有一个公开的 Work SI 端点。",
+                    "unavailable": "此 Work 未分配公开的 Work SI 端点。请让管理员分配一个，或选择自托管服务。",
+                    "changed": "分配的 Work SI 端点已更改。请保存以更新目录。",
+                    "nativeHelp": "Classic 模板需要在网站服务器上配置自己的 AI 提供商密钥。",
+                    "endpoint": "公开聊天端点",
+                    "required": "请输入公开聊天端点以启用聊天。切勿包含密钥或令牌。",
+                    "endpointHelp": "访客会将问题直接发送到此地址。请使用 HTTPS 或此网站上的路径。切勿包含密钥或令牌。",
+                    "invalid": "请输入公开的 HTTPS URL 或以单个斜杠开头的路径。请勿包含凭据、查询字符串和片段。",
+                    "placement": "聊天位置",
+                    "sidebar-left": "左侧边栏",
+                    "sidebar-right": "右侧边栏",
+                    "floating-left": "左下角",
+                    "floating-right": "右下角",
+                    "page": "整页",
+                    "canvas": "聊天与画布",
+                    "classicLayouts": "更多 Classic 布局",
+                    "floating": "浮动",
+                    "sidebar": "侧边栏",
+                    "hero-takeover": "接管英雄区",
+                    "loadFailed": "无法读取此 Work 的聊天设置。",
+                    "unsupported": "所选网站模板不支持目录聊天。",
+                    "retry": "重试",
+                    "save": "保存聊天设置",
+                    "saved": "聊天设置已保存。目录刷新或重新部署后，更改即会显示。",
+                    "saveFailed": "无法保存聊天设置。请检查连接后重试。"
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "质量门禁",
+                    "subtitle": "此 Work 下由代理执行的任务在创建拉取请求前必须通过的默认验收检查。",
+                    "saved": "质量门禁设置已保存",
+                    "saveFailed": "保存质量门禁设置失败",
+                    "policyLabel": "检查策略",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "从不运行检查。保持现有行为：此 Work 的门禁已禁用。",
+                        "warn": "运行检查并报告结果，但红色门禁不会阻止任务。",
+                        "required": "红色或被跳过的门禁会阻止任务创建拉取请求。"
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "关闭：从不运行检查",
+                    "policyWarn": "警告：仅运行并报告",
+                    "policyRequired": "必需：红色即阻止",
+                    "maxAttemptsLabel": "门禁最大尝试次数",
+                    "maxAttemptsDescription": "门禁变红后，运行在放弃并请求帮助之前可重试的次数（1–5）。",
+                    "defaultsLabel": "默认检查",
+                    "defaultsDescription": "此 Work 下的每个任务都会继承。ID 相同的任务检查会覆盖对应的默认检查。",
+                    "defaultsSave": "保存默认检查",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7098,39 +7355,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "导入路由认领",
+                    "subtitle": "认领其事件属于此 Work 的外部容器。携带这些标识符之一的导入事件会路由到这里，而不是停留在账户范围。仓库不在此列出：仓库事件已通过此 Work 声明的仓库进行路由。",
+                    "add": "添加",
+                    "save": "保存认领",
+                    "saved": "路由认领已保存",
+                    "saveFailed": "无法保存路由认领",
+                    "remove": "移除 {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "聊天频道",
+                            "helper": "其消息属于此 Work 的聊天频道 ID（例如 C0123456789 这样的 Slack 频道 ID）。",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "跟踪器团队",
+                            "helper": "其议题属于此 Work 的议题跟踪器团队键（例如团队标识符 ENG）。",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "文档数据库",
+                            "helper": "其页面属于此 Work 的文档数据库 ID（例如 wiki 或文档数据库 ID）。",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "会议",
+                            "helper": "其转录和笔记属于此 Work 的定期会议 ID。",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "该标识符已在此类型下被认领。",
+                        "tooLong": "标识符最多 {max} 个字符。",
+                        "tooMany": "每种类型最多 {max} 个标识符。"
                     }
                 }
             },
@@ -7325,12 +7582,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "知识库",
+                "subtitle": "每个 Work 的组织专属上下文：为生成内容和对话提供依据的文档。",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "文档",
+                        "empty": "上传或创建知识库文档后，文档树将显示在这里。",
                         "inheritedSection": {
                             "title": "继承自组织",
                             "description": "由您的组织拥有的只读文档。打开以查看或在本地覆盖。",
@@ -7338,26 +7595,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "编辑器",
+                        "empty": "在左侧选择一个文档以查看或编辑。将文件拖到任意位置即可上传。"
                     },
                     "ai": {
                         "title": "工作区智能体",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "与工作区智能体的对话将显示在这里。使用 @kb:path 为回复提供依据。"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "品牌",
+                    "legal": "法务",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "风格",
+                    "glossary": "术语表",
+                    "competitors": "竞争对手",
+                    "personas": "用户画像",
+                    "research": "研究",
+                    "output": "产出",
+                    "freeform": "自由格式",
+                    "decision": "决策"
                 },
                 "inherited": {
                     "bannerLabel": "继承文档通知",
@@ -7369,171 +7626,171 @@
                     "overrideErrorFallback": "无法分叉继承的文档。请重试或刷新页面。"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "草稿",
+                    "active": "有效",
+                    "archived": "已归档"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "已锁定",
+                    "additions-only": "仅限追加"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "此文档还没有正文。",
+                    "tagsLabel": "标签"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "已保存",
+                    "error": "保存失败",
+                    "idle": "空闲",
+                    "dirty": "有未保存的更改…",
+                    "placeholder": "开始输入以添加内容…",
+                    "additionsOnlyBanner": "仅限追加锁定：可以追加新内容，但对现有行的编辑或删除会被服务器拒绝。"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "锁定",
+                    "unlock": "解锁",
+                    "modeLabel": "锁定模式"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "上传到知识库",
+                    "hint": "将文件拖放到此处，或点击“浏览文件”。Markdown、HTML、PDF、DOCX、XLSX、CSV/TSV 和 PPTX 会自动提取。",
+                    "browse": "浏览文件",
+                    "dismiss": "关闭",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "排队中",
+                        "uploading": "上传中",
+                        "succeeded": "已上传",
+                        "failed": "失败"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "为上传内容分类",
+                    "subtitle": "选择文档类别，并可添加描述和标签。每个文件的标题可在下方编辑。",
+                    "classLabel": "文档类别",
+                    "descriptionLabel": "描述（可选）",
+                    "tagsLabel": "标签",
+                    "tagsPlaceholder": "输入以搜索或添加标签，按 Enter 确认",
+                    "tagsFetchFailed": "无法加载现有标签（{error}）。您仍可输入新标签。",
+                    "titleLabel": "标题",
+                    "removeTag": "移除标签 {tag}",
+                    "cancel": "取消",
+                    "confirm": "上传 {count, plural, other {# 个文件}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF 查看器",
+                    "tooLargeTitle": "PDF 过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后，在本地 PDF 阅读器中查看。",
+                    "download": "下载 PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX 查看器",
+                    "loading": "正在渲染 Word 文档…",
+                    "renderFailed": "无法内嵌渲染此 DOCX（{error}）。",
+                    "tooLargeTitle": "DOCX 过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Word 中打开。",
+                    "download": "下载 DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "电子表格查看器",
+                    "loading": "正在渲染电子表格…",
+                    "renderFailed": "无法内嵌渲染此 XLSX（{error}）。",
+                    "tooLargeTitle": "电子表格过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Excel 中打开。",
+                    "download": "下载 XLSX",
+                    "sheetTabsLabel": "工作表标签页",
+                    "truncated": "显示 {total} 行中的前 {cap} 行。下载文件以查看其余内容。",
+                    "emptyWorkbook": "工作簿中没有工作表"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "图片查看器",
+                    "tooLargeTitle": "图片过大，无法内嵌预览",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击即可下载。",
+                    "download": "下载图片"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "视频查看器",
+                    "tooLargeTitle": "视频过大，无法内嵌播放",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在本地播放。",
+                    "download": "下载视频",
+                    "unsupported": "您的浏览器不支持内嵌播放视频。"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "音频查看器",
+                    "tooLargeTitle": "音频过大，无法内嵌播放",
+                    "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在本地播放。",
+                    "download": "下载音频",
+                    "unsupported": "您的浏览器不支持内嵌播放音频。"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "搜索知识库…",
+                    "dialogLabel": "知识库搜索",
+                    "inputLabel": "搜索查询",
+                    "placeholder": "输入以搜索文档…",
+                    "hint": "请至少输入 {min} 个字符进行搜索。",
+                    "loading": "搜索中…",
+                    "empty": "没有与“{query}”匹配的文档。",
+                    "error": "搜索失败（{error}）。"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "输入以搜索知识库文档…",
+                    "empty": "没有与“{query}”匹配的文档。",
+                    "listLabel": "维基链接建议"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "输入以搜索知识库文档或智能体…",
+                    "empty": "没有与“{query}”匹配的内容。",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "文档",
+                        "agents": "智能体"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "正在加载引用…",
+                    "missing": "在此知识库中找不到引用“{raw}”。",
+                    "error": "无法解析引用（{error}）。",
+                    "open": "打开文档",
+                    "citedLabel": "引用："
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "文档历史记录",
+                    "dialogLabel": "知识库文档历史记录",
+                    "close": "关闭",
+                    "loading": "正在加载历史记录…",
+                    "error": "无法加载历史记录（{error}）。",
+                    "empty": "尚无以前的版本。文档镜像到 Git 后，编辑记录将显示在这里。",
+                    "cancel": "取消",
+                    "restore": "恢复到 {sha}",
+                    "restoring": "恢复中…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "文档详情",
+                    "subtitle": "此文档的元数据、锁定状态和历史记录。",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "类别",
+                        "status": "状态",
+                        "lock": "锁定",
+                        "tags": "标签",
+                        "description": "描述",
+                        "language": "语言",
+                        "source": "来源",
+                        "counts": "长度",
+                        "history": "历史记录"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "未锁定",
+                    "emptyTags": "无标签",
+                    "emptyDescription": "无描述",
+                    "wordCount": "{count, plural, other {# 个词}}",
+                    "tokenCount": "{count, plural, other {# 个 token}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "用户",
+                        "agent": "智能体",
+                        "imported": "导入",
+                        "seeded": "预置"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "查看 Git 历史记录",
+                    "historyComingSoon": "Git 历史记录视图将在下一次知识库更新中推出。"
                 },
                 "addDoc": {
                     "button": "+ 添加",
@@ -7564,262 +7821,268 @@
                     "errorPartial": "已删除 {ok}，失败 {failed}。"
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "审核",
+                    "navAria": "审核队列：{count} 个文档等待审核",
+                    "metaTitle": "知识库审核队列",
+                    "title": "审核队列",
+                    "subtitle": "智能体撰写的笔记在您接受之前不会进入智能体的上下文。",
+                    "empty": "没有需要审核的内容。智能体撰写的新文档将显示在这里。",
+                    "loading": "正在加载审核队列…",
+                    "retry": "重试",
+                    "source": "来自 {source}",
+                    "accept": "接受",
+                    "editThenAccept": "编辑并接受",
+                    "supersede": "替换",
+                    "supersedePrompt": "替换为",
+                    "supersedePlaceholder": "选择要保留的决策…",
+                    "supersedeConfirm": "替换",
+                    "archive": "归档",
+                    "cancel": "取消",
+                    "preview": "切换内容预览",
+                    "previewLoading": "正在加载预览…",
+                    "previewEmpty": "此文档还没有正文。",
+                    "bannerMessage": "此文档正在等待审核，尚未用于智能体的上下文。如有需要请先编辑，然后接受。"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "知识库工作台",
+                    "metaTitle": "知识库工作台",
+                    "empty": "从文档树中选择一个文档，或将文件拖到文档树上进行上传。",
                     "tab": {
                         "kb": "知识库",
-                        "originals": "Originals",
+                        "originals": "原件",
                         "agentMemory": "智能体记忆"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "还没有原始文件。将文件拖到文档树上即可上传。",
+                        "loading": "正在加载原件…",
+                        "error": "无法加载原件。",
+                        "retry": "重试提取",
+                        "retrying": "重试中…",
+                        "openDocument": "打开提取出的文档",
+                        "download": "下载原件",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "等待中",
+                            "running": "提取中…",
+                            "succeeded": "已提取",
+                            "skipped": "无法提取",
+                            "failed": "提取失败"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "预览",
+                        "savedAt": "{seconds} 秒前已保存",
+                        "saving": "保存中…",
+                        "placeholder": "开始写作…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "正在搜索文档…",
+                        "noMatches": "没有匹配项，请继续输入。",
+                        "listLabel": "维基链接建议"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "搜索中…",
+                        "noMatches": "没有匹配项，请继续输入。",
+                        "listLabel": "提及建议",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "文档",
+                            "agent": "智能体"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "此文档已在其他地方被编辑。请重新加载以查看最新内容。",
+                    "reload": "重新加载",
                     "keepMine": "保留我的版本",
-                    "locked": "This document is locked.",
+                    "locked": "此文档已锁定。",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "将文件拖放到此处上传",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "上传到知识库",
+                            "targetClass": "目标类别",
+                            "tags": "标签",
+                            "tagsPlaceholder": "输入标签后按 Enter",
+                            "description": "描述",
+                            "descriptionPlaceholder": "简要概述您要上传的文件",
+                            "autoClassify": "提取后由智能体重新分类",
+                            "upload": "上传",
+                            "cancel": "取消"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "上传中",
+                            "done": "完成",
+                            "failed": "失败"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "元数据",
+                        "class": "类别",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "标签",
+                            "add": "添加标签",
+                            "placeholder": "输入标签后按 Enter",
+                            "remove": "移除标签 {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "描述",
+                        "descriptionPlaceholder": "简要概述此文档",
+                        "status": "状态",
+                        "statusActive": "有效",
+                        "statusArchived": "已归档",
+                        "statusDraft": "草稿",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "已锁定",
+                            "mode": "锁定模式",
+                            "modeFull": "完全锁定",
+                            "modeAdditionsOnly": "仅限追加"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "语言",
+                        "languagePlaceholder": "BCP-47 代码（例如 en、en-US）",
+                        "languageInvalid": "请使用 2 到 8 个字符的语言代码（例如 en、en-US）。",
+                        "source": "来源",
+                        "history": "查看 Git 历史记录",
+                        "historyComingSoon": "将在切片 E 中推出",
+                        "saveFailed": "保存失败",
+                        "lockedBanner": "此文档已锁定。"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "无法预览：文件过大",
+                            "description": "此文件大小为 {size}，超过了 {cap} 的内嵌预览上限。请下载后在本地查看。",
+                            "download": "下载原件"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "无法预览此格式",
+                            "description": "没有适用于 {mime} 的内嵌查看器。请下载文件，在本机应用程序中打开。",
+                            "download": "下载原件"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "重命名",
+                        "renameTitle": "重命名文档",
+                        "renameDescription": "为它指定新路径。此 Work 其他文档中指向它的链接会随之更新。",
+                        "renamePathLabel": "路径",
+                        "renamePathHint": "类别文件夹加上以 .md 结尾的文件名，例如 brand/voice.md",
+                        "renameInvalidPath": "请使用类别文件夹和以 .md 结尾的文件名，且只能包含字母、数字、短横线、下划线和点（例如 brand/voice.md）。",
+                        "renamePathTaken": "该路径已有另一个文档。",
+                        "renameLinkedFromLocked": "有已锁定的文档链接到此文档。请先解锁它们，以便更新其中的链接。",
+                        "renameOrgDocumentPath": "该路径属于此 Work 从其组织继承的文档。不支持重命名为该路径，也不支持从该路径重命名。",
                         "renamePathNesting": "文档不能存放在另一个文档的路径之内（也不能在自己的路径下存放其他文档）。",
                         "renameLinksSkipped": "已重命名。仍有 {count, plural, other {# 个文档}}链接到旧路径：{paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "无法重命名此文档：文档已锁定，或您无权编辑此 Work。",
+                        "renameNotFound": "此文档已不存在。请重新加载页面。",
+                        "renameFailed": "无法重命名文档，请重试。",
+                        "duplicate": "创建副本",
+                        "lock": "锁定",
+                        "lockFull": "完全锁定",
+                        "lockAdditionsOnly": "仅限追加锁定",
+                        "unlock": "解锁",
+                        "archive": "归档",
+                        "delete": "删除",
+                        "copyPath": "复制路径",
+                        "copyWikilink": "复制维基链接",
+                        "lockedDisabledTooltip": "请先解锁文档再执行此操作。",
+                        "updateFailed": "无法保存更改，请重试。",
+                        "lockFailed": "无法锁定文档，请重试。",
+                        "unlockFailed": "无法解锁文档，请重试。",
+                        "deleteFailed": "无法删除文档，请重试。",
+                        "deleteConfirmTitle": "删除文档？",
+                        "deleteConfirmInstruction": "输入“{name}”以确认。此操作无法撤销。",
+                        "deleteConfirmInput": "文档名称",
+                        "deleteCancel": "取消",
+                        "deleteConfirm": "删除"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "搜索知识库文档…",
+                        "empty": "输入以搜索知识库文档。",
+                        "noResults": "没有与您的搜索匹配的文档。",
+                        "failed": "无法执行搜索。",
+                        "searching": "搜索中…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "类别",
+                            "tags": "标签",
+                            "status": "状态",
+                            "locked": "仅显示已锁定",
+                            "language": "语言"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "文档 Git 历史记录",
+                        "placeholder": "此文档还没有提交。",
+                        "placeholderDescription": "下一次编辑生效后，Git 镜像后台任务会填充此列表。如果一直如此，可能是后端接口仍在发布中，后续进展请关注 EW-732。",
+                        "restore": "恢复",
+                        "restored": "已恢复",
+                        "failed": "恢复失败",
+                        "close": "关闭"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "搜索记忆",
+                    "searchPlaceholder": "搜索标题和内容…",
+                    "clear": "清除筛选",
+                    "typeLabel": "类型",
+                    "sourceLabel": "来源",
+                    "noMatches": "没有与这些筛选条件匹配的文档。",
+                    "activeCount": "{count} 个匹配",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "人工",
+                        "agent": "智能体",
+                        "synthesized": "综合生成",
+                        "connector": "连接器"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "由人撰写",
+                        "agent": "由智能体运行撰写",
+                        "synthesized": "由记忆整合合并而成",
+                        "connector": "来自已连接的工具：{source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "记忆健康度",
+                    "subtitle": "知识库对智能体实际提出的问题回答得如何。",
+                    "loading": "正在评估记忆健康度…",
+                    "error": "无法加载记忆健康度。",
+                    "retry": "重试",
+                    "window": "最近 {days} 天",
+                    "notMeasurable": "暂时无法衡量",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "召回命中率",
+                        "explainer": "在我们提供给智能体的文档中，它实际使用了多少。偏低说明我们注入了不相关的内容。",
+                        "detail": "在注入的 {retrieved} 个文档中，有 {cited} 个被引用。",
+                        "noSignal": "还没有任何内容引用过文档，因此无法衡量。此处显示 0% 只是猜测，而非事实。"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "过时的决策",
+                        "explainer": "{days} 天内无人改动过的已定决策。偏高说明决策日志正在偏离团队的实际工作方式。",
+                        "detail": "在 {accepted} 个已接受的决策中，有 {stale} 个已过时。",
+                        "none": "还没有已接受的决策。"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "待审核",
+                        "explainer": "智能体撰写的笔记在有人接受之前不会进入智能体的上下文。积压不断增加，意味着学到的内容被记录下来后又被丢弃。",
+                        "detail": "最早的已等待 {oldest} 天，平均 {average} 天。",
+                        "none": "没有等待审核的内容。"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "我们无法回答的问题",
+                        "explainer": "没有返回任何结果的搜索。它们会作为综合生成的候选项进入下一次整合。",
+                        "occurrences": "被问 {count} 次",
+                        "none": "此时间段内的每个问题都有返回结果。"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "已注入但从未使用",
+                        "retrievals": "注入 {count} 次",
+                        "none": "所有注入的内容都已被使用。"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "查看原因",
+                    "title": "此文档出现的原因",
+                    "subtitle": "记录下来的检索轨迹：不使用 AI，也不靠猜测。",
+                    "loading": "正在加载检索轨迹…",
+                    "error": "无法加载检索轨迹。",
+                    "empty": "最近 {days} 天内此文档未被检索过。",
+                    "alwaysInjected": "始终注入（无查询）",
+                    "resultCount": "返回了 {count} 个文档",
+                    "citations": "被引用 {count} 次",
+                    "total": "最近 {days} 天内检索 {count} 次",
+                    "close": "关闭"
                 }
             },
             "runsSummary": {
@@ -10227,6 +10490,68 @@
             "configureDeployProvider": "配置部署提供商",
             "deployConfigured": "部署提供商已配置 ({provider})",
             "opened": "已打开",
+            "toolLabels": {
+                "listWorks": "正在获取作品",
+                "getWorkDetails": "正在加载作品",
+                "getStats": "正在加载统计",
+                "getWorkItemsSummary": "正在加载项目摘要",
+                "getWorkConfig": "正在加载配置",
+                "getGenerationHistory": "正在加载历史",
+                "getScheduleStatus": "正在检查计划",
+                "syncWork": "正在同步作品",
+                "checkGitConnection": "正在检查 Git",
+                "checkDeployConnection": "正在检查部署连接",
+                "listGitProviders": "正在检查提供商",
+                "listAvailablePipelines": "正在加载流水线",
+                "createWorkManual": "正在创建作品",
+                "createWorkWithAI": "正在用 AI 创建作品",
+                "importWork": "正在导入作品",
+                "analyzeImportSource": "正在分析仓库",
+                "inspectAppSource": "正在检查仓库",
+                "updateWork": "正在更新作品",
+                "deleteWork": "正在删除作品",
+                "addItem": "正在添加项目",
+                "removeItem": "正在移除项目",
+                "updateItem": "正在更新项目",
+                "generateItems": "正在开始生成",
+                "checkItemHealth": "正在检查项目状态",
+                "regenerateMarkdown": "正在重新生成 Markdown",
+                "deployWork": "正在部署",
+                "checkDeploymentStatus": "正在检查部署",
+                "listDomains": "正在加载域名",
+                "setSchedule": "正在更新计划",
+                "runScheduleNow": "正在运行计划",
+                "cancelSchedule": "正在取消计划",
+                "webSearch": "正在搜索网络",
+                "getUserInfo": "正在加载用户资料",
+                "suggestWorks": "正在研究新作品的创意",
+                "navigate": "正在跳转",
+                "reloadPage": "正在刷新"
+            },
+            "toolFailed": "{label}：失败",
+            "toolFailedWithError": "{label}：失败（{error}）",
+            "connectFailed": "连接失败",
+            "confirmCard": {
+                "title": "确认此操作",
+                "destructive": "此操作无法撤销。",
+                "privileged": "这会改变你的代理能做什么、知道什么或收到什么指示。",
+                "confirm": "确认",
+                "cancel": "取消",
+                "confirming": "正在确认…",
+                "cancelled": "已取消"
+            },
+            "searchResults": {
+                "unavailable": "搜索不可用",
+                "configure": "配置搜索提供商",
+                "noResults": "未找到结果",
+                "moreResults": "{count, plural, other {还有 # 个结果}}"
+            },
+            "inCanvas": "在画布中",
+            "stats": {
+                "works": "作品",
+                "items": "项目",
+                "websites": "网站"
+            },
             "historyEmpty": "还没有对话。向 Ever SI 提个问题即可开始。",
             "historyUntitled": "未命名对话",
             "historyToday": "今天",
@@ -10268,6 +10593,37 @@
                 "noModels": "没有可用模型",
                 "context": "{value} 上下文"
             },
+            "conversations": {
+                "newConversation": "新对话",
+                "nameThis": "为此对话命名",
+                "nameHint": "清空名称后，将改为显示第一条消息。",
+                "nameTooLong": "名称最多 {max} 个字符。当前为 {count} 个。",
+                "nameLabel": "对话名称",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "无法保存名称。请重试。",
+                "save": "保存",
+                "cancel": "取消",
+                "emptyTitle": "还没有与 {agent} 的对话。",
+                "emptyBody": "发送一条消息即可开始。",
+                "emptyAction": "给 {agent} 发消息",
+                "loadError": "无法加载对话。",
+                "tryAgain": "重试",
+                "contextChip": "{type}：{name}",
+                "contextTypes": {
+                    "mission": "使命",
+                    "task": "任务",
+                    "work": "作品",
+                    "idea": "想法",
+                    "agent": "代理"
+                },
+                "messagesLoadError": "无法加载此对话。",
+                "startHint": "发送一条消息，开始与 {agent} 的对话。",
+                "placeholder": "给 {agent} 发消息…",
+                "you": "你",
+                "attachments": "已附加的文件",
+                "attachmentFallbackName": "附件",
+                "openAttachment": "打开 {name}"
+            },
             "changeCard": {
                 "starting": "正在启动…",
                 "cancelled": "已取消",
@@ -10304,8 +10660,28 @@
                 "openCaps": "打开上限"
             },
             "panel": {
+                "back": "返回",
+                "switch": "切换",
+                "switchPlaceholder": "搜索代理和对话…",
+                "agents": "代理",
                 "assistant": "Ever SI",
-                "close": "关闭 Ever SI"
+                "assistantHint": "Works、内容和你的数据",
+                "noAgents": "没有匹配的代理。",
+                "agentsLoadError": "无法加载你的代理。",
+                "close": "关闭 Ever SI",
+                "resetWidth": "重置宽度",
+                "resizeHint": "拖动或使用方向键调整大小。双击或按 Home 键重置。",
+                "unread": "未读",
+                "aboutContext": "选择一个代理来讨论 {name}。",
+                "notAddressable": "当前无法联系"
+            },
+            "mentions": {
+                "noMatch": "没有与“{query}”匹配的代理或队友。",
+                "noMatchHint": "继续输入，或按 Esc 保留为文本。",
+                "pickerHint": "↑↓ 移动 · ↵ 插入 · Esc ✕",
+                "pickerLabel": "可提及的代理和队友",
+                "loading": "正在查找…",
+                "overLimit": "一条消息最多包含 {max} 个提及，其余保留为纯文本。"
             },
             "secretOnce": {
                 "copy": "复制",
@@ -12097,6 +12473,54 @@
                 "description": "分配给它的代理将停止通过它收发邮件。其消息历史会一并移除。如需保留历史，请改为停用该地址。",
                 "cancel": "取消",
                 "confirm": "移除"
+            },
+            "wizard": {
+                "title": "添加电子邮件地址",
+                "step": "第 {step} 步，共 4 步",
+                "directionQuestion": "这个地址用于什么？",
+                "directions": {
+                    "outbound": {
+                        "label": "发送",
+                        "hint": "代理从此地址发送电子邮件。"
+                    },
+                    "inbound": {
+                        "label": "接收",
+                        "hint": "发往此地址的邮件会送达代理。"
+                    },
+                    "both": {
+                        "label": "发送和接收",
+                        "hint": "一个邮箱同时用于两者。"
+                    }
+                },
+                "providerQuestion": "由哪个提供商处理？",
+                "receivingNote": {
+                    "inbound": "只有 {providers} 可以接收邮件。所选提供商的插件必须在 设置 → 插件 中启用并配置。",
+                    "both": "只有 {providers} 可以发送和接收邮件。所选提供商的插件必须在 设置 → 插件 中启用并配置。"
+                },
+                "address": "电子邮件地址",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "发件人名称（可选）",
+                "senderNamePlaceholder": "Acme 支持团队",
+                "defaultForReplies": "用作回复的默认地址",
+                "webhookTitle": "在 {provider} 注册此入站 Webhook：",
+                "webhookSecretRequired": "没有有效密钥的入站 Webhook 会被拒绝，因此只有设置密钥后邮件才会到达。",
+                "inboundSecret": {
+                    "postmark": "设置 Postmark 插件的“Inbound webhook secret”（设置 → 插件），并将其作为 Basic 认证注册该 URL：https://postmark:'<'secret>@…",
+                    "mailgun": "设置 Mailgun 插件的“Webhook signing key”（设置 → 插件），并将某个 Mailgun 路由的 forward() 指向该 URL。",
+                    "everEmailRouter": "使用路由器域名下的地址：除非运营者设置了 EVER_EMAIL_DOMAIN，否则为 @ever.email（每个邮箱一个所有者）。运营者设置 EVER_EMAIL_ROUTER_SECRET 后，共享路由器就会向此 URL 发送，您无需自行注册。"
+                },
+                "invalidAddress": "请输入有效的电子邮件地址。",
+                "added": "已添加 <strong>{address}</strong>。",
+                "confirmationSent": "我们已向 {address} 发送确认链接。请打开链接并点击“{action}”。确认后，代理即可从该地址发送。链接 24 小时内有效。",
+                "beforeConfirm": "在代理可以从该地址发送之前，请确认您能读取它的邮件：我们会向该地址发送确认链接。",
+                "receivingOnly": "接收无需确认。在代理的收件箱页面将该地址分配给代理，即可路由其邮件。",
+                "back": "返回",
+                "next": "下一步",
+                "adding": "正在添加…",
+                "sending": "正在发送…",
+                "sendConfirmation": "发送确认邮件",
+                "later": "稍后",
+                "done": "完成"
             }
         },
         "channels": {
@@ -12313,8 +12737,42 @@
         }
     },
     "claim": {
+        "metaTitle": "认领邀请",
+        "page": {
+            "unavailableTitle": "邀请不可用",
+            "ownerClaimTitle": "认领 {workName} 的所有权",
+            "inviteTitle": "您已受邀加入 {workName}",
+            "signInAs": "请使用与 <account>@{username}</account> 关联的账户登录以接受邀请。",
+            "roleOnAccept": "接受后的角色：<value>{role}</value>",
+            "upstream": "上游仓库：<link>{url}</link>",
+            "expires": "过期时间：{date}"
+        },
+        "form": {
+            "accepted": "已接受邀请",
+            "transferPending": "仓库转移正在等待处理。请在您的 Git 提供商处接受转移以完成交接。",
+            "openTransferPage": "打开转移页面 →",
+            "transferCompleted": "仓库转移已完成。",
+            "transferFailed": "仓库转移尝试失败。邀请已记录，请联系邀请人重试。",
+            "accessGranted": "您现在可以访问 <link>{workName}</link>。",
+            "keptRepositories": "{count, plural, other {以下仓库未转移，仍保留在原处：}}",
+            "noReason": "未提供原因。",
+            "goToWork": "前往 {workName} →",
+            "accepting": "正在接受…",
+            "acceptAndTransfer": "接受并开始转移",
+            "accept": "接受邀请",
+            "transferNote": "接受后将开始仓库转移。之后您可能需要在 Git 提供商处确认。"
+        },
         "errors": {
-            "outsideOrganization": "此 Work 属于您未加入的组织，因此无法转移到您的账户。请改为让邀请您的人将您以管理员身份添加到该 Work。"
+            "outsideOrganization": "此 Work 属于您未加入的组织，因此无法转移到您的账户。请改为让邀请您的人将您以管理员身份添加到该 Work。",
+            "notFound": "此邀请链接无效。",
+            "revoked": "此邀请已被撤销。",
+            "alreadyAccepted": "此邀请已被接受。",
+            "expired": "此邀请已过期。",
+            "invalidToken": "令牌格式错误。",
+            "loadFailed": "无法加载此邀请。请稍后再次打开该链接。",
+            "mismatch": "当前登录的账户与此邀请的接收者不匹配。",
+            "stateChanged": "其他人刚刚接受或撤销了此邀请。",
+            "claimFailed": "无法完成认领。请重试。"
         }
     }
 }

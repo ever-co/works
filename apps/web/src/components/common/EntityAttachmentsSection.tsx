@@ -168,7 +168,7 @@ export interface EntityAttachmentsSectionProps<TRow extends EntityAttachmentRow>
      * should call the matching `detach{...}Action`.
      */
     readonly onDetach: (attachmentId: string) => Promise<{ deleted: true }>;
-    /** Visible heading. Defaults to "Attachments". */
+    /** Visible heading. Defaults to the translated "Attachments". */
     readonly title?: string;
     /** Stable test hook prefix. */
     readonly testId?: string;
@@ -195,7 +195,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     initial,
     onAttach,
     onDetach,
-    title = 'Attachments',
+    title,
     testId,
     uploader,
     disabled = false,
@@ -213,6 +213,9 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     // workspace rides on the serve URL at render time.
     const workspace = useWorkspaceScope();
     const tComposer = useTranslations('common.promptComposer');
+    // The panel started on the Task page, whose bundle group still holds its labels.
+    const tPanel = useTranslations('dashboard.tasksPage.detail');
+    const heading = title ?? tPanel('attachments');
     const uploadErrorMessage = useUploadErrorMessage();
     const [error, setError] = useState<string | null>(initialError);
     const [busy, setBusy] = useState(false);
@@ -278,11 +281,20 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                         return next;
                     });
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Detach failed');
+                    let message = tPanel('detachFailed');
+                    if (err instanceof Error && err.message) {
+                        message = err.message;
+                    }
+                    setError(message);
                 }
             })();
         });
     };
+
+    let browseLabel = tPanel('browse');
+    if (busy) {
+        browseLabel = tPanel('uploading');
+    }
 
     const formatSize = (bytes: number): string => {
         if (bytes < 1024) return `${bytes} B`;
@@ -296,9 +308,9 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
             data-testid={testId}
         >
             <header className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-medium text-text dark:text-text-dark">{title}</h2>
+                <h2 className="text-sm font-medium text-text dark:text-text-dark">{heading}</h2>
                 <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
-                    {rows.length} file{rows.length === 1 ? '' : 's'}
+                    {tPanel('fileCount', { count: rows.length })}
                 </p>
             </header>
 
@@ -326,7 +338,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                 >
                     <Upload className="w-5 h-5 text-text-muted dark:text-text-muted-dark" />
                     <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                        Drag &amp; drop a file here or
+                        {tPanel('dropFiles')}
                     </p>
                     <Button
                         type="button"
@@ -336,7 +348,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                         disabled={busy}
                         data-testid={testId ? `${testId}-browse` : undefined}
                     >
-                        {busy ? 'Uploading…' : 'Browse'}
+                        {browseLabel}
                     </Button>
                     <input
                         ref={inputRef}
@@ -427,7 +439,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                         href={openUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        title={`Open ${filename}`}
+                                        title={tPanel('openFile', { filename })}
                                         className={cn(
                                             'relative flex aspect-4/3 items-center justify-center overflow-hidden',
                                             kind.previewBg,
@@ -481,8 +493,8 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                     type="button"
                                     onClick={() => handleRemove(r.id)}
                                     disabled={pending}
-                                    title="Detach"
-                                    aria-label={`Detach ${filename}`}
+                                    title={tPanel('detach')}
+                                    aria-label={tPanel('detachFile', { filename })}
                                     data-testid={testId ? `${testId}-detach-${r.id}` : undefined}
                                     className="absolute top-1.5 right-1.5 grid h-7 w-7 place-items-center rounded-md bg-card/90 dark:bg-card-primary-dark/90 text-text-muted opacity-0 shadow-sm backdrop-blur transition-opacity hover:text-danger group-hover:opacity-100 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
                                 >

@@ -1,4 +1,4 @@
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { config } from '../config';
 import { AgentRepository } from '../database/repositories/agent.repository';
@@ -59,6 +59,25 @@ export interface UnschedulableCadenceInput {
 /** Longest stretch of a cadence quoted in the error log line. */
 const LOGGED_CADENCE_MAX_CHARS = 100;
 
+/** The summary of a sweep that dispatched nothing. */
+function emptyDispatchSummary(limit: number): AgentDispatchSummary {
+    return {
+        limit,
+        dueCount: 0,
+        dispatched: 0,
+        skipped: 0,
+        failed: 0,
+        recoveredStuck: 0,
+        entries: [],
+    };
+}
+
+function canEnqueue(
+    trigger: AgentHeartbeatTrigger | null | undefined,
+): trigger is AgentHeartbeatTrigger {
+    return typeof trigger?.enqueue === 'function';
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6.2.
  *
@@ -90,6 +109,12 @@ export class AgentScheduleDispatcherService {
         // them an unschedulable cadence is logged and nothing else changes.
         @Optional() private readonly halt?: AgentHaltService,
         @Optional() private readonly activityLog?: ActivityLogService,
+        // Appended LAST + @Optional() for the same arity rule. The API
+        // binds it (the same adapter Run now uses); the scheduled sweep
+        // enqueues through it when the caller's trigger cannot.
+        @Optional()
+        @Inject(AGENT_HEARTBEAT_TRIGGER)
+        private readonly boundTrigger?: AgentHeartbeatTrigger,
     ) {}
 
     /**
@@ -238,27 +263,35 @@ export class AgentScheduleDispatcherService {
      * Caller is the Trigger.dev cron wrapper, which knows how to enqueue
      * downstream `agent-heartbeat` runs. Passing the trigger in keeps
      * this package free of a `@trigger.dev/sdk` runtime dependency.
+     *
+     * The worker reaches this method through its remote proxy, which
+     * serializes every argument: the trigger it passes arrives here as a
+     * plain object without its `enqueue`, so the API's bound trigger is
+     * used instead (see {@link resolveTrigger}).
      */
     async dispatchDue(
-        trigger: AgentHeartbeatTrigger,
+        trigger?: AgentHeartbeatTrigger | null,
         limit = config.agents.getMaxBatch(),
     ): Promise<AgentDispatchSummary> {
         if (!config.agents.dispatcherEnabled()) {
             this.logger.warn(
                 'Agent dispatcher disabled (AGENTS_DISPATCHER_ENABLED=false), skipping',
             );
-            return {
-                limit,
-                dueCount: 0,
-                dispatched: 0,
-                skipped: 0,
-                failed: 0,
-                recoveredStuck: 0,
-                entries: [],
-            };
+            return emptyDispatchSummary(limit);
         }
 
         const recoveredStuck = await this.recoverStuckRunning();
+
+        const heartbeatTrigger = this.resolveTrigger(trigger);
+        if (!heartbeatTrigger) {
+            // Nothing could enqueue the runs: claiming would move each due
+            // Agent's slot and write a failed run for a heartbeat that never
+            // had a chance to start. The Agents stay due for the next sweep.
+            this.logger.warn(
+                'No heartbeat trigger can enqueue runs (none passed, none bound), no Agent claimed this sweep',
+            );
+            return { ...emptyDispatchSummary(limit), recoveredStuck };
+        }
 
         const due = await this.agentRepository.findDueForHeartbeat(limit);
         const summary: AgentDispatchSummary = {
@@ -334,7 +367,7 @@ export class AgentScheduleDispatcherService {
                 });
                 createdRun = run ?? null;
 
-                const handle = await trigger.enqueue({
+                const handle = await heartbeatTrigger.enqueue({
                     agentId: agent.id,
                     userId: agent.userId,
                     scheduledFor: originalNext,
@@ -399,6 +432,17 @@ export class AgentScheduleDispatcherService {
         }
 
         return summary;
+    }
+
+    /**
+     * The trigger a sweep enqueues through: the caller's when it can
+     * enqueue (an in-process caller with a real trigger), else the one the
+     * API binds. Null when neither can.
+     */
+    private resolveTrigger(passed?: AgentHeartbeatTrigger | null): AgentHeartbeatTrigger | null {
+        if (canEnqueue(passed)) return passed;
+        if (canEnqueue(this.boundTrigger)) return this.boundTrigger;
+        return null;
     }
 
     /**

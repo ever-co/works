@@ -3,3 +3,5 @@ export * from './escalation.types.js';
 // identity card that composes it.
 export * from './status.types.js';
 export * from './identity.types.js';
+// The per-Agent spending cap bound.
+export * from './budget.types.js';

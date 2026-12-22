@@ -598,3 +598,26 @@ describe('GitHubStoragePlugin — transport override', () => {
 		expect(octokitMockState.createOrUpdateFileContents).not.toHaveBeenCalled();
 	});
 });
+
+describe('GitHubStoragePlugin — settings choices', () => {
+	it('labels the storage mode and both transports the way their descriptions name them', async () => {
+		const plugin = await loadPlugin();
+		const props = plugin.settingsSchema.properties ?? {};
+
+		expect(props.mode.enum).toEqual(['separate-repo', 'data-repo']);
+		expect(props.mode.oneOf).toEqual([
+			{ const: 'separate-repo', title: 'Separate repository' },
+			{ const: 'data-repo', title: 'Work data repository' }
+		]);
+		expect(props.lfsTransport.oneOf).toEqual([
+			{ const: 'api', title: 'Batch API over HTTPS' },
+			{ const: 'git-cli', title: 'git and git-lfs on the host' }
+		]);
+		expect(props.transport.oneOf).toEqual([
+			{ const: 'auto', title: 'Automatic' },
+			{ const: 'contents-api', title: 'Contents API' },
+			{ const: 'clone-and-push', title: 'Clone and push' }
+		]);
+		expect(props.transport.description).toContain('"Automatic" picks "Contents API"');
+	});
+});

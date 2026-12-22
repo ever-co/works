@@ -4,19 +4,15 @@ import { useState, useTransition } from 'react';
 import { RefreshCw, Wallet } from 'lucide-react';
 import { getAgentBudgetAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
+import type { AgentBudgetSnapshot } from '@/lib/api/agents';
 import { cn } from '@/lib/utils/cn';
-
-interface BudgetSnapshot {
-    currentSpendCents: number;
-    capCents: number | null;
-    periodStart: string;
-    periodEnd: string;
-    currency: string;
-}
+import { AgentBudgetCapForm } from './AgentBudgetCapForm';
 
 interface Props {
     agentId: string;
-    initial: BudgetSnapshot;
+    initial: AgentBudgetSnapshot;
+    /** False when the budget could not be read (not the owner, API down): no cap form then. */
+    canSetCap?: boolean;
 }
 
 function formatMoney(cents: number, currency: string): string {
@@ -31,7 +27,7 @@ function formatMoney(cents: number, currency: string): string {
     }
 }
 
-export function AgentBudgetsClient({ agentId, initial }: Props) {
+export function AgentBudgetsClient({ agentId, initial, canSetCap = false }: Props) {
     const [snapshot, setSnapshot] = useState(initial);
     const [pending, startTransition] = useTransition();
 
@@ -113,6 +109,16 @@ export function AgentBudgetsClient({ agentId, initial }: Props) {
                     Window: {new Date(snapshot.periodStart).toLocaleDateString()} →{' '}
                     {new Date(snapshot.periodEnd).toLocaleDateString()}
                 </div>
+
+                {canSetCap && (
+                    // Keyed on the cap so a refreshed or saved value resets the field.
+                    <AgentBudgetCapForm
+                        key={String(snapshot.capCents)}
+                        agentId={agentId}
+                        snapshot={snapshot}
+                        onSaved={setSnapshot}
+                    />
+                )}
             </section>
         </div>
     );

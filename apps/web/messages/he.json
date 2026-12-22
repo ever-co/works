@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "לא נקרא",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1175,10 +1175,12 @@
                 "skills": "מיומנויות",
                 "budgets": "תקציבים",
                 "settings": "הגדרות",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "יכולות"
+                "terminal": "מסוף",
+                "collaborators": "משתפי פעולה",
+                "mcpServers": "שרתי MCP",
+                "capabilities": "יכולות",
+                "computer": "מחשב",
+                "inbox": "דואר נכנס"
             },
             "newDialog": {
                 "title": "סוכן חדש",
@@ -1240,6 +1242,7 @@
                     "runAlreadyStarting": "הרצה של הסוכן הזה כבר מתחילה.",
                     "runBusy": "יש כרגע יותר מדי הרצות פעילות. נסה שוב בעוד רגע.",
                     "runFailed": "לא ניתן להתחיל את ההרצה. נסה שוב.",
+                    "runRefused": "לא ניתן להתחיל את ההרצה. ודא שהסוכן פעיל וקרא את ההודעות בראש הדף.",
                     "runReasonPaused": "המשך את הסוכן כדי להריץ אותו עכשיו.",
                     "runReasonDraft": "הפעל את הסוכן כדי להריץ אותו עכשיו.",
                     "runReasonRunning": "יש הרצה בתהליך. עקוב אחריה בלשונית פעילות.",
@@ -1290,6 +1293,16 @@
                 "saveSuccess": "מעקות הבטיחות נשמרו",
                 "saveError": "לא ניתן לשמור את מעקות הבטיחות",
                 "resetSuccess": "מעקות הבטיחות אופסו לברירת מחדל"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {מגבלה שעתית} day {מגבלה יומית} week {מגבלה שבועית} other {מגבלה חודשית}} ({currency})",
+                "capHint": "הרצות שמתחילות אחרי שההוצאה של הסוכן הזה מגיעה למגבלה נעצרות עד שהתקופה הבאה מתחילה.",
+                "saveCap": "שמור מגבלה",
+                "removeCap": "הסר מגבלה",
+                "capInvalid": "הזן סכום של 0 ומעלה, למשל 50.00.",
+                "capSaved": "מגבלת ההוצאה נשמרה",
+                "capRemoved": "מגבלת ההוצאה הוסרה",
+                "capSaveFailed": "לא ניתן לשמור את מגבלת ההוצאה. נסה שוב."
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1661,6 +1674,9 @@
                 "browse": "עיין",
                 "uploading": "מעלה...",
                 "detach": "נתק",
+                "openFile": "פתח את {filename}",
+                "detachFile": "נתק את {filename}",
+                "detachFailed": "הניתוק נכשל",
                 "attachmentsWorkOnly": "קבצים מצורפים זמינים רק במשימות בהיקף Work. בחר Work בלוח הפרטים כדי לצרף קבצים.",
                 "workNone": "ללא Work (Workspace)",
                 "workPlaceholder": "בחר Work…",
@@ -1967,8 +1983,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "בניות",
+                "openDeployments": "פריסות",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -2030,19 +2046,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "עלות",
+                "loading": "טוען עלות…",
+                "unavailable": "לא ניתן היה לקרוא את העלות.",
+                "runs": "הרצות {count} · {amount}",
+                "builds": "בניות {count} · דקות runner: {minutes} ({payer})",
+                "paidByGithub": "משולם על ידי חשבון GitHub שלך",
+                "paidByEverWorks": "מחויב לסביבת העבודה שלך",
+                "unknown": "לא ידוע",
+                "total": "סה\"כ {amount}",
+                "noRuns": "אין עדיין הרצות.",
+                "runLabel": "הרצה {id}",
+                "receipt": "קבלה",
+                "runsTruncated": "מוצגות {count} ההרצות האחרונות.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2493,7 +2509,7 @@
                 "openCap": "מכסת משימות פתוחות לכל Work",
                 "appliesTo": "חל על Works המצורפים כ„משפר” או „מפעיל”.",
                 "noAppWork": "צרפו App Work או Repository Work כ„משפר” או „מפעיל” כדי לתייק בו משימות.",
-                "repoIsolationOff": "ההגדרה „Task isolation” כבויה ב-Repository Work מצורף, ולכן לא מתויקות בו משימות. הפעילו את „Task isolation” בהגדרות של אותו Work.",
+                "repoIsolationOff": "ההגדרה „בידוד משימות” כבויה ב-Repository Work מצורף, ולכן לא מתויקות בו משימות. הפעילו את „בידוד משימות” בהגדרות של אותו Work.",
                 "repoAgentCannotOpenPullRequests": "הסוכן שיריץ משימות ב-Repository Work מצורף אינו מורשה לבצע commit ולפתוח pull requests, ולכן לא מתויקות בו משימות. בחרו לפלט המשימות של המשימה הזו סוכן עם שתי ההרשאות, או העניקו אותן לסוכן של ה-Work.",
                 "repoAllowsAgentMerge": "מדיניות המיזוג של Repository Work מצורף מאפשרת לסוכנים למזג את ה-pull requests שלהם, ולכן המשימה הזו לא מתייקת בו משימות. כבו מיזוג על ידי סוכנים ב-Work הזה כדי שהמשימה תוכל לתייק בו משימות.",
                 "tasksOnWorks": "משימות ב-Works המצורפים",
@@ -3727,7 +3743,85 @@
                     "copyError": "נכשל להעתיק ללוח"
                 },
                 "integration": {
-                    "ownerOnly": "רק הבעלים של סביבת העבודה או אדמין של ארגון יכולים ליצור מפתחות אינטגרציה. אדמין מנהל את המפתחות שיצר."
+                    "title": "מפתחות אינטגרציה",
+                    "subtitle": "מפתחות למערכות אחרות, כמו Ever Gauzy. כל מפתח מוצמד לארגונים, נושא רק את ההיקפים שאתה מעניק, ולעולם לא יכול לנהל מפתחות, את החשבון שלך או את החיוב.",
+                    "create": "מפתח אינטגרציה חדש",
+                    "empty": "עדיין אין מפתחות אינטגרציה.",
+                    "ownerOnly": "רק הבעלים של סביבת העבודה או אדמין של ארגון יכולים ליצור מפתחות אינטגרציה. אדמין מנהל את המפתחות שיצר.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "אינטגרציה"
+                    },
+                    "columns": {
+                        "name": "שם",
+                        "key": "מפתח",
+                        "pins": "ארגונים",
+                        "scopes": "היקפים",
+                        "lastUsed": "שימוש אחרון",
+                        "actions": "פעולות"
+                    },
+                    "scopeCount": "{count, plural, one {היקף אחד} two {שני היקפים} other {# היקפים}}",
+                    "graceUntil": "המפתח הקודם פועל עד {date}",
+                    "dialog": {
+                        "title": "מפתח אינטגרציה חדש",
+                        "nameLabel": "שם",
+                        "namePlaceholder": "לדוגמה: Ever Gauzy - Acme",
+                        "descriptionLabel": "תיאור (אופציונלי)",
+                        "presetLabel": "הגדרה קבועה מראש",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "מותאם אישית"
+                        },
+                        "presetHint": "ההגדרה הקבועה מראש Ever Gauzy מעניקה את כל ההיקפים מלבד יצירת ארגונים (org:write) ושליחת אימייל (email:write). סמן את שני אלה רק אם אתה צריך אותם.",
+                        "organizationsLabel": "ארגונים",
+                        "organizationsHint": "המפתח פועל רק בתוך הארגונים שתבחר.",
+                        "noOrganizations": "צור קודם ארגון: מפתחות אינטגרציה מוצמדים לארגונים.",
+                        "scopesLabel": "היקפים",
+                        "expirationLabel": "תפוגה",
+                        "createButton": "צור מפתח",
+                        "cancel": "ביטול",
+                        "keyCreated": "מפתח האינטגרציה נוצר",
+                        "keyWarning": "העתק את המפתח הזה עכשיו והדבק אותו במערכת האחרת. לא תוכל לראות אותו שוב.",
+                        "copy": "העתק ללוח",
+                        "copied": "הועתק!",
+                        "done": "סיום"
+                    },
+                    "rotate": {
+                        "action": "החלף",
+                        "title": "החלפת מפתח אינטגרציה",
+                        "description": "סוד חדש מחליף את הסוד הנוכחי של \"{name}\". הסוד הנוכחי ממשיך לפעול במהלך תקופת החסד, כך שתוכל לעדכן את המערכת האחרת ללא השבתה.",
+                        "graceLabel": "תקופת חסד",
+                        "grace": {
+                            "0": "ללא (הפסק את הסוד הישן עכשיו)",
+                            "1": "שעה אחת",
+                            "24": "24 שעות",
+                            "72": "3 ימים",
+                            "168": "7 ימים"
+                        },
+                        "confirm": "החלף",
+                        "cancel": "ביטול",
+                        "rotated": "נוצר סוד חדש",
+                        "warning": "העתק את הסוד החדש עכשיו. לא תוכל לראות אותו שוב."
+                    },
+                    "revoke": {
+                        "title": "ביטול תוקף של מפתח אינטגרציה",
+                        "description": "לבטל את התוקף של \"{name}\"? כל מערכת שמשתמשת בו תנותק מיד. פעולה זו אינה הפיכה.",
+                        "cancel": "ביטול",
+                        "confirm": "בטל תוקף"
+                    },
+                    "messages": {
+                        "nameRequired": "אנא הזן שם למפתח",
+                        "organizationsRequired": "בחר ארגון אחד לפחות",
+                        "scopesRequired": "בחר היקף אחד לפחות",
+                        "createSuccess": "מפתח האינטגרציה נוצר",
+                        "createError": "יצירת מפתח האינטגרציה נכשלה",
+                        "rotateSuccess": "המפתח הוחלף",
+                        "rotateError": "החלפת המפתח נכשלה",
+                        "revokeSuccess": "תוקף מפתח האינטגרציה בוטל",
+                        "revokeError": "ביטול התוקף של מפתח האינטגרציה נכשל",
+                        "copyError": "ההעתקה ללוח נכשלה"
+                    }
                 }
             },
             "billing": {
@@ -6409,7 +6503,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "בקשות משיכה למאגר המקור כבויות בסביבת העבודה הזו. מנהל יכול להפעיל אותן.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -7078,37 +7172,37 @@
                     "saveFailed": "נכשל בשמירת הגדרות מבצע"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "סנכרון פיד הפעילות",
+                    "subtitle": "בחרו איך הפלטפורמה לומדת על אירועים שפונים למשתמשים באתר הפרוס של המדריך הזה (הרשמות, הגשות פריטים, דיווחים).",
+                    "defaultBadge": "ברירת מחדל",
+                    "modeLegend": "אופן ההעברה של סנכרון פיד הפעילות",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "משיכה",
+                            "description": "הפלטפורמה מושכת נתונים מהאתר הפרוס לפי דרישה באמצעות סוד HMAC נפרד לכל Work. נדרש שהתבנית תחשוף נקודת קצה `/_platform/events`."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "דחיפה",
+                            "description": "האתר הפרוס שולח כל אירוע לפלטפורמה בבקשת POST עם אסימון bearer משותף. צימוד קל יותר: התבנית צריכה לבצע רק ארבע קריאות fetch."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "מושבת",
+                            "description": "אירועי האתר לא מוצגים בפיד. יומן הפעילות של הפלטפורמה והיסטוריית היצירה עדיין מופיעים."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "נבחר מצב {mode}",
+                    "modeUpdateFailed": "עדכון מצב הסנכרון נכשל",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "החלפת סוד הסנכרון",
+                        "description": "יוצר סוד HMAC חדש. האתר הפרוס יתחיל להשתמש בערך החדש רק אחרי הפריסה הבאה, ולכן נדרשת פריסה מחדש.",
+                        "action": "החלפת הסוד"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "להחליף את סוד הסנכרון של פיד הפעילות? האתר הפרוס ייכשל עד שתפעילו פריסה מחדש.",
+                    "rotateSuccess": "הסוד הוחלף. פרסו מחדש את המדריך הזה כדי להחיל את השינוי.",
+                    "rotateFailed": "החלפת סוד הסנכרון נכשלה",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "משיכה מוצלחת אחרונה: {time}",
+                        "lastError": "שגיאה אחרונה: {error}"
                     }
                 },
                 "providerRepoTitle": "מאגר {provider}",
@@ -7119,42 +7213,205 @@
                 "providerRepoUpdateFailed": "עדכון הגדרת המאגר נכשל",
                 "providerRepoDisabledNote": "היצירה כבויה. המאגר הקיים נשאר כפי שהוא — הוא פשוט מפסיק להתעדכן.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "בידוד משימות",
+                    "subtitle": "הריצו כל משימה מבודדת בענף משלה במקום בקו הראשי של ה-Work.",
+                    "enableLabel": "בידוד משימות בענפי worktree",
+                    "enableDescription": "כשהאפשרות כבויה, הסוכנים עובדים ישירות מול המאגרים של ה-Work. כשהיא פעילה, כל משימה מקבלת ענף משלה שמתפצל מענף הבסיס.",
+                    "baseBranchLabel": "ענף בסיס",
+                    "baseBranchDescription": "הענף שממנו מתפצלים ענפי המשימות. השאירו ריק כדי להשתמש בענף ברירת המחדל של המאגר.",
+                    "baseBranchPlaceholder": "ענף ברירת המחדל של המאגר",
+                    "baseBranchSave": "שמירה",
+                    "targetRepoLabel": "מאגר יעד",
+                    "targetRepoWorkOutput": "מאגר הפלט של ה-Work",
+                    "targetRepoLinked": "מאגר מקושר (בקרוב)",
+                    "cleanupLabel": "ניקוי ענפים",
+                    "cleanupOnMerge": "מחיקת הענף לאחר המיזוג",
+                    "cleanupManual": "שמירת הענפים (ניקוי ידני)",
+                    "saved": "הגדרות בידוד המשימות עודכנו",
+                    "saveFailed": "עדכון הגדרות בידוד המשימות נכשל"
+                },
+                "defaultAgent": {
+                    "title": "סוכן ברירת מחדל",
+                    "subtitle": "הסוכן שמריץ את המשימות החדשות של ה-Work הזה כשאף אחד לא בוחר סוכן: „הרצה”, המשימות של Mission, האיטרציה הראשונה של יעד ושינויים ב-App מנסים אותו קודם.",
+                    "label": "סוכן ברירת מחדל",
+                    "description": "השתמשו בו עבור סוכן שמשרת כמה Works. בלי ברירת מחדל, הסוכן היחיד של ה-Work מריץ את המשימות שלו. סוכן שתעבירו לארכיון בהמשך ידולג.",
+                    "none": "ללא ברירת מחדל (שימוש בסוכן היחיד של ה-Work)",
+                    "ownerOnly": "רק הבעלים של ה-Work יכולים לשנות את סוכן ברירת המחדל. הוא מריץ את המשימות של הבעלים.",
+                    "saved": "סוכן ברירת המחדל עודכן",
+                    "saveFailed": "עדכון סוכן ברירת המחדל נכשל"
+                },
+                "workSi": {
+                    "title": "Work SI מאוחסן",
+                    "feedback": {
+                        "flag": "דיווח על בעיה",
+                        "privacy": "שלחו את הסיבה ואת הרשומות שצוטטו לבעלים של ה-Work. השאלה והתשובה שלכם לא ייכללו בדיווח.",
+                        "incorrect": "תשובה שגויה",
+                        "stale": "מידע לא עדכני",
+                        "citation": "ציטוט חסר או שגוי",
+                        "send": "שליחת דיווח",
+                        "sent": "הדיווח נשלח לבעלים של ה-Work.",
+                        "error": "לא ניתן היה לשמור את הדיווח. שאלו שוב כדי לקבל תשובה חדשה.",
+                        "queue": "בדיקת דיווחים על תשובות",
+                        "loadingError": "לא ניתן היה לטעון את הדיווחים הנוכחיים. טענו מחדש את הגרסה ונסו שוב.",
+                        "saveError": "לא ניתן היה לעדכן את הדיווח הזה. רעננו את הרשימה ונסו שוב.",
+                        "refresh": "רענון הדיווחים",
+                        "close": "סגירת הדיווחים",
+                        "done": "אין דיווחים פתוחים לגרסה הזו.",
+                        "scope": "כאן מופיעים רק דיווחים על הגרסה הפעילה. בדיקת דיווח אינה מאשרת נתונים לאימון.",
+                        "reviewed": "סימון כנבדק",
+                        "dismissed": "דחייה",
+                        "empty": "אין רשומות מצוטטות",
+                        "work": "Work SI",
+                        "global": "Work SI ו-Ever SI"
+                    },
+                    "comparison": {
+                        "title": "שינויים בגרסה הפעילה",
+                        "summary": "{added} חדשים · {changed} עודכנו · {retained} ללא שינוי · {removed} הוסרו",
+                        "profile": "המודל ירוץ על פרופיל אחר.",
+                        "removeHint": "כל רישום שאושר בעבר ונשאר לא מסומן יוסר מ-Work SI. דף המדריך שלו יישאר מפורסם.",
+                        "added": "חדש",
+                        "changed": "עודכן",
+                        "retained": "ללא שינוי",
+                        "stale": "הגרסה השתנתה. טענו מחדש את הגרסה הנוכחית ובדקו שוב את המקורות."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "שאלה על המדריך הזה",
+                        "description": "שלחו רק את השאלה הזו למודל של המדריך. השתמשו במידע ציבורי. הבקשה הזו נספרת במכסה של ה-Work.",
+                        "global": "בקשו גם מ-Ever SI לבדוק את הראיות הציבוריות",
+                        "ask": "שאלו את Work SI",
+                        "both": "שאלו את Work SI ואת Ever SI",
+                        "empty": "אין רישום מאושר שתומך בתשובה.",
+                        "sources": "מקורות המדריך",
+                        "clear": "ניקוי",
+                        "error": "ייתכן שהגרסה או ההרשאות השתנו. פתחו מחדש את הבורר כדי לבדוק שוב."
+                    },
+                    "training": {
+                        "title": "אישור כוונון עדין",
+                        "review": "בדיקת דוגמאות ברישיון",
+                        "help": "בחרו את הדוגמאות המדויקות שמאמן רשאי לקרוא עבור ה-Work הזה למשך עד 24 שעות. האישור אינו מפעיל תהליך אימון ואינו מאשר הוצאה.",
+                        "empty": "אין דוגמאות ברישיון שתואמות את הגרסה הנוכחית.",
+                        "active": "{count, plural, one {דוגמה אחת אושרה} two {שתי דוגמאות אושרו} other {# דוגמאות אושרו}} עד {until} UTC.",
+                        "license": "אסמכתת רישיון {id}",
+                        "rights": "יש לי את הזכות להשתמש בדוגמאות האלה לכוונון עדין של Qwen4 35B עבור ה-Work הזה.",
+                        "receipt": "מזהה אישור {id}",
+                        "approve": "אישור {count, plural, one {דוגמה אחת} two {שתי דוגמאות} other {# דוגמאות}}",
+                        "stage": {
+                            "preparing": "מכינים את תהליך האימון",
+                            "running": "האימון מתבצע",
+                            "review": "תוצאת האימון דורשת בדיקה",
+                            "registered": "המודל נרשם לבדיקה",
+                            "cancelled": "האימון בוטל",
+                            "stopped": "האימון נעצר",
+                            "expired": "תוקף רישום המודל פג"
+                        },
+                        "provider": {
+                            "customer": "תשתית של הלקוח",
+                            "local": "תשתית באירוח עצמי",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · ניסיון {attempt, number}",
+                        "reserved": "יחידות מחשוב שמורות: {units} · העלות טרם נקבעה",
+                        "measured": "יחידות מחשוב שנוצלו: {units} · {cost}",
+                        "wiped": "קובצי האימון הזמניים נוקו",
+                        "wipePending": "ניקוי הקבצים הזמניים לא אושר",
+                        "unavailable": "אין עדכון אימון מאומת לאישור הזה",
+                        "refresh": "בדיקת התקדמות האימון",
+                        "withdrawHint": "ביטול האישור חוסם קריאות עתידיות. הוא לא יכול למחוק עותקים שהמאמן כבר קיבל.",
+                        "withdraw": "ביטול אישור האימון",
+                        "withdrawn": "אישור האימון בוטל.",
+                        "error": "לא ניתן היה לאמת את האישור הנוכחי. טענו מחדש את המודל ובדקו את ההרשאות לפני שתנסו שוב."
+                    },
+                    "readyHint": "בדקו את המקורות שלכם והפעילו מודל למעלה כדי לחבר את המדריך הזה.",
+                    "draftTitle": "ניסוח רשומה עם Work SI",
+                    "discoverable": "כל אחד יכול לקבל רשימה של הרשומות האלה דרך הפיד הציבורי של המדריך כל עוד הצ׳אט של Work SI פעיל.",
+                    "pipeline": "צינור יצירה",
+                    "standard": "סטנדרטי · ניסיון אחד",
+                    "agent": "סוכן · תיקון אחד מותר",
+                    "decisionError": "לא ניתן היה לתעד את הבדיקה. בדקו את ההרשאות שלכם ואת הגרסה הנוכחית.",
+                    "rejectDraft": "דחיית הטיוטה",
+                    "rejected": "הטיוטה נדחתה. לא נוסף פריט.",
+                    "excerpt": "הדביקו 30–6,000 תווים מהמקור הציבורי. Work SI מקבל את הטקסט הזה ואת כתובת ה-HTTPS שלמעלה. הסירו פרטים פרטיים והשתמשו בכתובת ללא פרמטרים של שאילתה.",
+                    "draftAction": "יצירת טיוטה",
+                    "draftError": "לא נוצרה טיוטה. בדקו את המקור, חפשו כפילות וודאו של-Work הזה יש מודל פעיל.",
+                    "applyDraft": "שימוש בשם ובתיאור האלה",
+                    "manage": "ניהול המודל והמקורות",
+                    "profile": "תשתית מאושרת",
+                    "review": "בדיקת מקורות המדריך",
+                    "active": "{count, plural, one {פריט מאושר אחד} two {שני פריטים מאושרים} other {# פריטים מאושרים}} · {remaining, plural, one {נותרה בקשה אחת} two {נותרו שתי בקשות} other {נותרו # בקשות}}",
+                    "approve": "אשרו רק מידע ציבורי. המבקרים יכולים לראות את הטקסט שנבחר. הפעלת מודל עשויה לגרור חיובי מחשוב ומאפשרת עד {limit} בקשות בגרסה הזו. היא אינה מתחילה אימון.",
+                    "all": "בחירת כל {count} הפריטים",
+                    "empty": "לא נמצאו פריטי מדריך מתאימים.",
+                    "activate": "הפעלה עם {count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}}",
+                    "check": "בדיקת מוכנות המודל",
+                    "pending": "המודל מופעל. הגרסה הקודמת תישאר פעילה עד שהמודל החדש יהיה מוכן.",
+                    "published": "הגרסה פעילה. בחרו ב-Work SI כשירות הצ׳אט ושמרו את הגדרות הצ׳אט כדי להציג אותו למבקרים.",
+                    "revoke": "שלילת הגרסה",
+                    "confirmRevoke": "להפסיק מיד להגיש את הגרסה הנוכחית? מיקום הצ׳אט יישאר שמור.",
+                    "revokeNow": "הפסקת ההגשה",
+                    "cancel": "ביטול",
+                    "revoked": "הגרסה נשללה. כבו את הצ׳אט או בחרו שירות אחר לפני פרסום האתר.",
+                    "error": "לא ניתן היה להשלים את הבקשה. טענו מחדש את הגרסה הנוכחית ובדקו שוב את המקורות.",
+                    "reload": "טעינה מחדש"
+                },
+                "directoryChat": {
+                    "title": "צ׳אט AI של המדריך",
+                    "subtitle": "בחרו מי עונה למבקרים והיכן הצ׳אט מופיע במדריך הזה.",
+                    "visibility": "הצגת הצ׳אט למבקרים",
+                    "on": "פעיל",
+                    "off": "כבוי",
+                    "inherit": "האתר הזה פועל לפי ברירת המחדל של התבנית. בחרו „פעיל” או „כבוי” כדי לעקוף אותה.",
+                    "offHelp": "המבקרים עדיין יכולים לחפש במדריך. פריסת הצ׳אט שלכם נשמרת לשימוש מאוחר יותר.",
+                    "connection": "שירות הצ׳אט",
+                    "work-si": "Work SI של ה-Work הזה",
+                    "custom": "Work SI באירוח עצמי או נקודת קצה מותאמת",
+                    "template": "ספק תבנית Classic",
+                    "available": "ל-Work הזה יש נקודת קצה ציבורית של Work SI.",
+                    "unavailable": "לא הוקצתה ל-Work הזה נקודת קצה ציבורית של Work SI. בקשו ממנהל המערכת להקצות אחת או בחרו שירות באירוח עצמי.",
+                    "changed": "נקודת הקצה של Work SI שהוקצתה השתנתה. שמרו כדי לעדכן את המדריך.",
+                    "nativeHelp": "תבנית Classic צריכה מפתח ספק AI משלה בשרת האתר.",
+                    "endpoint": "נקודת קצה ציבורית לצ׳אט",
+                    "required": "הזינו נקודת קצה ציבורית לצ׳אט כדי להפעיל אותו. לעולם אל תכללו מפתח או אסימון.",
+                    "endpointHelp": "המבקרים שולחים שאלות ישירות לכתובת הזו. השתמשו ב-HTTPS או בנתיב באתר הזה. לעולם אל תכללו מפתח או אסימון.",
+                    "invalid": "הזינו כתובת URL ציבורית מסוג HTTPS או נתיב שמתחיל בלוכסן אחד. השמיטו פרטי התחברות, מחרוזות שאילתה ומקטעים.",
+                    "placement": "מיקום הצ׳אט",
+                    "sidebar-left": "סרגל צד שמאלי",
+                    "sidebar-right": "סרגל צד ימני",
+                    "floating-left": "למטה משמאל",
+                    "floating-right": "למטה מימין",
+                    "page": "עמוד מלא",
+                    "canvas": "צ׳אט וקנבס",
+                    "classicLayouts": "עוד פריסות Classic",
+                    "floating": "צף",
+                    "sidebar": "סרגל צד",
+                    "hero-takeover": "השתלטות על קטע הגיבור",
+                    "loadFailed": "לא ניתן היה לקרוא את הגדרות הצ׳אט של ה-Work הזה.",
+                    "unsupported": "תבנית האתר שנבחרה אינה תומכת בצ׳אט מדריך.",
+                    "retry": "נסו שוב",
+                    "save": "שמירת הגדרות הצ׳אט",
+                    "saved": "הגדרות הצ׳אט נשמרו. השינוי יופיע כשהמדריך יתרענן או ייפרס מחדש.",
+                    "saveFailed": "לא ניתן היה לשמור את הגדרות הצ׳אט. בדקו את החיבור ונסו שוב."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "שערי איכות",
+                    "subtitle": "בדיקות קבלה המוגדרות כברירת מחדל, שמשימות שסוכנים מבצעים ב-Work הזה חייבות לעבור לפני פתיחת pull request.",
+                    "saved": "הגדרות שערי האיכות נשמרו",
+                    "saveFailed": "שמירת הגדרות שערי האיכות נכשלה",
+                    "policyLabel": "מדיניות הבדיקות",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "הבדיקות אף פעם לא רצות. ההתנהגות הקיימת: השער מושבת ל-Work הזה.",
+                        "warn": "הבדיקות רצות ומדווחות, אבל שער אדום לא חוסם את המשימה.",
+                        "required": "שער אדום או שדולג חוסם את המשימה מפתיחת pull request."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "כבוי: אף פעם לא להריץ בדיקות",
+                    "policyWarn": "אזהרה: הרצה ודיווח בלבד",
+                    "policyRequired": "חובה: אדום חוסם",
+                    "maxAttemptsLabel": "מספר ניסיונות מרבי לשער",
+                    "maxAttemptsDescription": "כמה פעמים ריצה יכולה לנסות שוב אחרי שער אדום לפני שהיא מוותרת ומבקשת עזרה (1–5).",
+                    "defaultsLabel": "בדיקות ברירת מחדל",
+                    "defaultsDescription": "כל משימה ב-Work הזה יורשת אותן. בדיקה של משימה עם אותו מזהה עוקפת את ברירת המחדל שלה.",
+                    "defaultsSave": "שמירת בדיקות ברירת המחדל",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7172,39 +7429,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "שיוכי ניתוב לאירועים נקלטים",
+                    "subtitle": "שייכו את המיכלים החיצוניים שהאירועים שלהם שייכים ל-Work הזה. אירועים נקלטים שנושאים אחד מהמזהים האלה מנותבים לכאן במקום להישאר ברמת החשבון. מאגרים אינם מופיעים כאן: אירועי מאגרים כבר מנותבים דרך המאגרים שה-Work הזה מצהיר עליהם.",
+                    "add": "הוספה",
+                    "save": "שמירת השיוכים",
+                    "saved": "שיוכי הניתוב נשמרו",
+                    "saveFailed": "לא ניתן היה לשמור את שיוכי הניתוב",
+                    "remove": "הסרת {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "ערוצי צ׳אט",
+                            "helper": "מזהי ערוצי צ׳אט שההודעות שלהם שייכות ל-Work הזה (לדוגמה, מזהה ערוץ Slack כמו C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "צוותים במערכת מעקב",
+                            "helper": "מפתחות של צוותים במערכת מעקב הבעיות, שהבעיות שלהם שייכות ל-Work הזה (לדוגמה, מזהה הצוות ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "מסדי נתונים של מסמכים",
+                            "helper": "מזהי מסדי נתונים של מסמכים שהדפים שלהם שייכים ל-Work הזה (לדוגמה, מזהה של מסד נתונים של wiki או של תיעוד).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "פגישות",
+                            "helper": "מזהי פגישות חוזרות שהתמלילים וההערות שלהן שייכים ל-Work הזה.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "המזהה הזה כבר משויך תחת הסוג הזה.",
+                        "tooLong": "מזהה יכול להכיל {max} תווים לכל היותר.",
+                        "tooMany": "לכל היותר {max} מזהים לכל סוג."
                     }
                 }
             },
@@ -7399,12 +7656,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "מאגר ידע",
+                "subtitle": "הקשר ארגוני לכל Work: מסמכים שעליהם מתבססות היצירה והשיחות.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "מסמכים",
+                        "empty": "עץ המסמכים יופיע כאן אחרי שתעלה או תיצור מסמך במאגר הידע.",
                         "inheritedSection": {
                             "title": "בירושה מהארגון",
                             "description": "מסמכים לקריאה בלבד בבעלות הארגון שלך. פתחו אחד כדי להציג או לעקוף אותו מקומית.",
@@ -7412,26 +7669,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "עורך",
+                        "empty": "בחר מסמך בעץ כדי להציג או לערוך אותו. גרור קובץ לכל מקום כדי להעלות אותו."
                     },
                     "ai": {
                         "title": "סוכן סביבת העבודה",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "השיחה עם סוכן סביבת העבודה תופיע כאן. השתמש ב-@kb:path כדי לבסס את התשובות על מסמך."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "מותג",
+                    "legal": "משפטי",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "סגנון",
+                    "glossary": "מילון מונחים",
+                    "competitors": "מתחרים",
+                    "personas": "פרסונות",
+                    "research": "מחקר",
+                    "output": "תוצרים",
+                    "freeform": "חופשי",
+                    "decision": "החלטה"
                 },
                 "inherited": {
                     "bannerLabel": "הודעת מסמך בירושה",
@@ -7443,171 +7700,171 @@
                     "overrideErrorFallback": "לא היה ניתן לפצל את המסמך הירוש. נסו שוב או רעננו את הדף."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "טיוטה",
+                    "active": "פעיל",
+                    "archived": "בארכיון"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "נעול",
+                    "additions-only": "הוספות בלבד"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "למסמך הזה אין עדיין תוכן.",
+                    "tagsLabel": "תגיות"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "שמור",
+                    "saving": "שומר…",
+                    "saved": "נשמר",
+                    "error": "השמירה נכשלה",
+                    "idle": "אין שינויים",
+                    "dirty": "שינויים שלא נשמרו…",
+                    "placeholder": "התחל להקליד כדי להוסיף תוכן…",
+                    "additionsOnlyBanner": "נעילת הוספות בלבד: אפשר להוסיף תוכן חדש בסוף, אבל השרת ידחה עריכה או מחיקה של שורות קיימות."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "נעל",
+                    "unlock": "בטל נעילה",
+                    "modeLabel": "מצב נעילה"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "העלאה למאגר הידע",
+                    "hint": "גרור ושחרר קבצים כאן, או לחץ על עיון בקבצים. הטקסט מקובצי Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV ו-PPTX מופק אוטומטית.",
+                    "browse": "עיון בקבצים",
+                    "dismiss": "סגור",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "בתור",
+                        "uploading": "מעלה",
+                        "succeeded": "הועלה",
+                        "failed": "נכשל"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "סיווג ההעלאה",
+                    "subtitle": "בחר את מחלקת המסמך, תיאור אופציונלי ותגיות. אפשר לערוך את הכותרת של כל קובץ למטה.",
+                    "classLabel": "מחלקת המסמך",
+                    "descriptionLabel": "תיאור (אופציונלי)",
+                    "tagsLabel": "תגיות",
+                    "tagsPlaceholder": "הקלד כדי לחפש או להוסיף תגית, Enter לאישור",
+                    "tagsFetchFailed": "לא ניתן לטעון את התגיות הקיימות ({error}). עדיין אפשר להקליד תגיות חדשות.",
+                    "titleLabel": "כותרת",
+                    "removeTag": "הסר את התגית {tag}",
+                    "cancel": "ביטול",
+                    "confirm": "העלה {count, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "מציג PDF",
+                    "tooLargeTitle": "קובץ ה-PDF גדול מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולהציג אותו בקורא ה-PDF שבמחשב שלך.",
+                    "download": "הורד PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "מציג DOCX",
+                    "loading": "מציג את מסמך ה-Word…",
+                    "renderFailed": "לא ניתן להציג את קובץ ה-DOCX הזה בדף ({error}).",
+                    "tooLargeTitle": "קובץ ה-DOCX גדול מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולפתוח אותו ב-Word.",
+                    "download": "הורד DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "מציג גיליונות אלקטרוניים",
+                    "loading": "מציג את הגיליון האלקטרוני…",
+                    "renderFailed": "לא ניתן להציג את קובץ ה-XLSX הזה בדף ({error}).",
+                    "tooLargeTitle": "הגיליון האלקטרוני גדול מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולפתוח אותו ב-Excel.",
+                    "download": "הורד XLSX",
+                    "sheetTabsLabel": "כרטיסיות הגיליונות",
+                    "truncated": "מוצגות {cap} השורות הראשונות מתוך {total}. הורד את הקובץ כדי לראות את השאר.",
+                    "emptyWorkbook": "בחוברת העבודה אין גיליונות"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "מציג תמונות",
+                    "tooLargeTitle": "התמונה גדולה מדי לתצוגה מקדימה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו.",
+                    "download": "הורד תמונה"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "מציג וידאו",
+                    "tooLargeTitle": "הסרטון גדול מדי להזרמה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולהפעיל אותו במחשב שלך.",
+                    "download": "הורד וידאו",
+                    "unsupported": "הדפדפן שלך אינו תומך בהפעלת וידאו בדף."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "מציג שמע",
+                    "tooLargeTitle": "קובץ השמע גדול מדי להזרמה בדף",
+                    "tooLargeBody": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה בדף של {cap}. לחץ כדי להוריד אותו ולהפעיל אותו במחשב שלך.",
+                    "download": "הורד שמע",
+                    "unsupported": "הדפדפן שלך אינו תומך בהשמעת שמע בדף."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "חיפוש במאגר הידע…",
+                    "dialogLabel": "חיפוש במאגר הידע",
+                    "inputLabel": "שאילתת חיפוש",
+                    "placeholder": "הקלד כדי לחפש מסמכים…",
+                    "hint": "הקלד לפחות {min} תווים כדי לחפש.",
+                    "loading": "מחפש…",
+                    "empty": "אין מסמכים שתואמים את \"{query}\".",
+                    "error": "החיפוש נכשל ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "הקלד כדי לחפש מסמך במאגר הידע…",
+                    "empty": "אין מסמכים שתואמים את \"{query}\".",
+                    "listLabel": "הצעות לקישורי ויקי"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "הקלד כדי לחפש מסמך במאגר הידע או סוכן…",
+                    "empty": "אין שום דבר שתואם את \"{query}\".",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "מסמכים",
+                        "agents": "סוכנים"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "טוען ציטוט…",
+                    "missing": "הציטוט \"{raw}\" לא נמצא במאגר הידע הזה.",
+                    "error": "לא ניתן לאתר את מקור הציטוט ({error}).",
+                    "open": "פתח מסמך",
+                    "citedLabel": "מקורות שצוטטו:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "היסטוריית המסמך",
+                    "dialogLabel": "היסטוריית מסמך במאגר הידע",
+                    "close": "סגור",
+                    "loading": "טוען היסטוריה…",
+                    "error": "טעינת ההיסטוריה נכשלה ({error}).",
+                    "empty": "אין עדיין גרסאות קודמות. עריכות יופיעו כאן אחרי שהמסמך ישוכפל ל-Git.",
+                    "cancel": "ביטול",
+                    "restore": "שחזר ל-{sha}",
+                    "restoring": "משחזר…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "פרטי המסמך",
+                    "subtitle": "מטא-נתונים, מצב נעילה והיסטוריה של המסמך הזה.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "מחלקה",
+                        "status": "סטטוס",
+                        "lock": "נעילה",
+                        "tags": "תגיות",
+                        "description": "תיאור",
+                        "language": "שפה",
+                        "source": "מקור",
+                        "counts": "אורך",
+                        "history": "היסטוריה"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "לא נעול",
+                    "emptyTags": "אין תגיות",
+                    "emptyDescription": "אין תיאור",
+                    "wordCount": "{count, plural, one {מילה אחת} two {שתי מילים} other {# מילים}}",
+                    "tokenCount": "{count, plural, one {אסימון אחד} two {שני אסימונים} other {# אסימונים}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "משתמש",
+                        "agent": "סוכן",
+                        "imported": "מיובא",
+                        "seeded": "התחלתי"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "הצג היסטוריית Git",
+                    "historyComingSoon": "תצוגת היסטוריית Git תגיע בגרסה הבאה של מאגר הידע."
                 },
                 "addDoc": {
                     "button": "+ הוסף",
@@ -7638,262 +7895,268 @@
                     "errorPartial": "נמחקו {ok}, נכשלו {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "בדיקה",
+                    "navAria": "תור הבדיקה: {count} מסמכים ממתינים לבדיקה",
+                    "metaTitle": "תור הבדיקה של מאגר הידע",
+                    "title": "תור הבדיקה",
+                    "subtitle": "הערות שסוכנים כתבו נשארות מחוץ להקשר של הסוכנים עד שתאשר אותן.",
+                    "empty": "אין מה לבדוק. מסמכים חדשים שסוכנים כתבו יופיעו כאן.",
+                    "loading": "טוען את תור הבדיקה…",
+                    "retry": "נסה שוב",
+                    "source": "מ-{source}",
+                    "accept": "אישור",
+                    "editThenAccept": "ערוך ואשר",
+                    "supersede": "החלף",
+                    "supersedePrompt": "הוחלף על ידי",
+                    "supersedePlaceholder": "בחר את ההחלטה שנשארת בתוקף…",
+                    "supersedeConfirm": "החלף",
+                    "archive": "העבר לארכיון",
+                    "cancel": "ביטול",
+                    "preview": "הצג או הסתר תצוגה מקדימה של התוכן",
+                    "previewLoading": "טוען תצוגה מקדימה…",
+                    "previewEmpty": "למסמך הזה אין עדיין תוכן.",
+                    "bannerMessage": "המסמך הזה ממתין לבדיקה, והוא עדיין לא מוזן להקשר של הסוכנים. ערוך אותו אם צריך, ואז אשר."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "שולחן העבודה של מאגר הידע",
+                    "metaTitle": "שולחן העבודה של מאגר הידע",
+                    "empty": "בחר מסמך מהעץ, או גרור קובץ אל העץ כדי להעלות אותו.",
                     "tab": {
                         "kb": "מאגר ידע",
-                        "originals": "Originals",
+                        "originals": "קבצים מקוריים",
                         "agentMemory": "זיכרון הסוכנים"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "אין עדיין קבצים מקוריים. גרור קובץ אל העץ כדי להעלות אותו.",
+                        "loading": "טוען קבצים מקוריים…",
+                        "error": "לא ניתן לטעון את הקבצים המקוריים.",
+                        "retry": "נסה שוב את ההפקה",
+                        "retrying": "מנסה שוב…",
+                        "openDocument": "פתח את המסמך שהופק",
+                        "download": "הורד את הקובץ המקורי",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "ממתין",
+                            "running": "מפיק…",
+                            "succeeded": "הופק",
+                            "skipped": "לא ניתן להפקה",
+                            "failed": "ההפקה נכשלה"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "תצוגה מקדימה",
+                        "savedAt": "נשמר לפני {seconds} שנ׳",
+                        "saving": "שומר…",
+                        "placeholder": "התחל לכתוב…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "מחפש מסמכים…",
+                        "noMatches": "אין התאמות. הקלד עוד.",
+                        "listLabel": "הצעות לקישורי ויקי"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "מחפש…",
+                        "noMatches": "אין התאמות. הקלד עוד.",
+                        "listLabel": "הצעות לאזכורים",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "מסמך",
+                            "agent": "סוכן"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "המסמך הזה נערך במקום אחר. טען מחדש כדי לראות את הגרסה העדכנית.",
+                    "reload": "טען מחדש",
                     "keepMine": "לשמור את הגרסה שלי",
-                    "locked": "This document is locked.",
+                    "locked": "המסמך הזה נעול.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "שחרר קבצים כאן כדי להעלות אותם",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "העלאה למאגר הידע",
+                            "targetClass": "מחלקת יעד",
+                            "tags": "תגיות",
+                            "tagsPlaceholder": "הקלד תגית והקש Enter",
+                            "description": "תיאור",
+                            "descriptionPlaceholder": "סיכום קצר של הקבצים שאתה מעלה",
+                            "autoClassify": "אפשר לסוכן לסווג מחדש אחרי ההפקה",
+                            "upload": "העלה",
+                            "cancel": "ביטול"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "מעלה",
+                            "done": "הסתיים",
+                            "failed": "נכשל"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "מטא-נתונים",
+                        "class": "מחלקה",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "תגיות",
+                            "add": "הוסף תגית",
+                            "placeholder": "הקלד תגית והקש Enter",
+                            "remove": "הסר את התגית {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "תיאור",
+                        "descriptionPlaceholder": "סיכום קצר של המסמך הזה",
+                        "status": "סטטוס",
+                        "statusActive": "פעיל",
+                        "statusArchived": "בארכיון",
+                        "statusDraft": "טיוטה",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "נעול",
+                            "mode": "מצב נעילה",
+                            "modeFull": "נעילה מלאה",
+                            "modeAdditionsOnly": "הוספות בלבד"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "שפה",
+                        "languagePlaceholder": "קוד BCP-47 (למשל en, en-US)",
+                        "languageInvalid": "השתמש בקוד שפה של 2 עד 8 תווים (למשל en, en-US).",
+                        "source": "מקור",
+                        "history": "הצג היסטוריית Git",
+                        "historyComingSoon": "יגיע בשלב E",
+                        "saveFailed": "השמירה נכשלה",
+                        "lockedBanner": "המסמך הזה נעול."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "אין תצוגה מקדימה: הקובץ גדול מדי",
+                            "description": "גודל הקובץ הוא {size}, מעל מגבלת התצוגה המקדימה בדף של {cap}. הורד אותו כדי להציג אותו במחשב שלך.",
+                            "download": "הורד את הקובץ המקורי"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "אין תצוגה מקדימה לפורמט הזה",
+                            "description": "אין מציג בדף עבור {mime}. הורד את הקובץ כדי לפתוח אותו ביישום מקומי.",
+                            "download": "הורד את הקובץ המקורי"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "שנה שם",
+                        "renameTitle": "שינוי שם המסמך",
+                        "renameDescription": "תן לו נתיב חדש. קישורים אליו במסמכים אחרים של ה-Work הזה יעודכנו בהתאם.",
+                        "renamePathLabel": "נתיב",
+                        "renamePathHint": "תיקיית מחלקה ושם קובץ שמסתיים ב-.md, למשל brand/voice.md",
+                        "renameInvalidPath": "השתמש בתיקיית מחלקה ובשם קובץ שמסתיים ב-.md, עם אותיות, ספרות, מקפים, קווים תחתונים ונקודות בלבד (למשל brand/voice.md).",
+                        "renamePathTaken": "כבר קיים מסמך אחר בנתיב הזה.",
+                        "renameLinkedFromLocked": "מסמכים נעולים מקשרים למסמך הזה. בטל קודם את הנעילה שלהם כדי שאפשר יהיה לעדכן את הקישורים שבהם.",
+                        "renameOrgDocumentPath": "הנתיב הזה שייך למסמך שה-Work הזה יורש מהארגון שלו. אין תמיכה בשינוי שם אליו או ממנו.",
                         "renamePathNesting": "לא ניתן לשמור מסמך בתוך הנתיב של מסמך אחר (או להכיל מסמכים אחרים תחת הנתיב שלו).",
                         "renameLinksSkipped": "השם שונה. {count, plural, one {מסמך אחד עדיין מקשר} other {# מסמכים עדיין מקשרים}} לנתיב הישן: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "אי אפשר לשנות את שם המסמך הזה: הוא נעול, או שאין לך הרשאה לערוך את ה-Work הזה.",
+                        "renameNotFound": "המסמך הזה כבר לא קיים. טען מחדש את הדף.",
+                        "renameFailed": "לא ניתן לשנות את שם המסמך. נסה שוב.",
+                        "duplicate": "שכפל",
+                        "lock": "נעל",
+                        "lockFull": "נעילה מלאה",
+                        "lockAdditionsOnly": "נעילת הוספות בלבד",
+                        "unlock": "בטל נעילה",
+                        "archive": "העבר לארכיון",
+                        "delete": "מחק",
+                        "copyPath": "העתק נתיב",
+                        "copyWikilink": "העתק קישור ויקי",
+                        "lockedDisabledTooltip": "בטל את נעילת המסמך כדי לבצע את הפעולה הזו.",
+                        "updateFailed": "לא ניתן לשמור את השינוי. נסה שוב.",
+                        "lockFailed": "לא ניתן לנעול את המסמך. נסה שוב.",
+                        "unlockFailed": "לא ניתן לבטל את נעילת המסמך. נסה שוב.",
+                        "deleteFailed": "לא ניתן למחוק את המסמך. נסה שוב.",
+                        "deleteConfirmTitle": "למחוק את המסמך?",
+                        "deleteConfirmInstruction": "הקלד \"{name}\" כדי לאשר. אי אפשר לבטל את הפעולה.",
+                        "deleteConfirmInput": "שם המסמך",
+                        "deleteCancel": "ביטול",
+                        "deleteConfirm": "מחק"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "חיפוש במסמכי מאגר הידע…",
+                        "empty": "הקלד כדי לחפש במסמכי מאגר הידע.",
+                        "noResults": "אין מסמכים שתואמים את החיפוש שלך.",
+                        "failed": "לא ניתן היה להריץ את החיפוש.",
+                        "searching": "מחפש…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "מחלקה",
+                            "tags": "תגיות",
+                            "status": "סטטוס",
+                            "locked": "נעולים בלבד",
+                            "language": "שפה"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "היסטוריית Git של המסמך",
+                        "placeholder": "אין עדיין commits למסמך הזה.",
+                        "placeholderDescription": "משימת הרקע של השכפול ל-Git תמלא את הרשימה הזו אחרי שהעריכה הבאה תיכנס. אם זה נמשך, ייתכן שנקודת הקצה בשרת עדיין בפריסה. אפשר לעקוב אחרי ההמשך ב-EW-732.",
+                        "restore": "שחזר",
+                        "restored": "שוחזר",
+                        "failed": "השחזור נכשל",
+                        "close": "סגור"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "חיפוש בזיכרון",
+                    "searchPlaceholder": "חפש בכותרות ובתוכן…",
+                    "clear": "נקה מסננים",
+                    "typeLabel": "סוג",
+                    "sourceLabel": "מקור",
+                    "noMatches": "אין מסמכים שתואמים את המסננים האלה.",
+                    "activeCount": "{count} תואמים",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "אנושי",
+                        "agent": "סוכן",
+                        "synthesized": "סוכם",
+                        "connector": "מחבר"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "נכתב על ידי אדם",
+                        "agent": "נכתב בריצת סוכן",
+                        "synthesized": "מוזג באיחוד הזיכרון",
+                        "connector": "הגיע מכלי מחובר: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "בריאות הזיכרון",
+                    "subtitle": "עד כמה מאגר הידע עונה על השאלות שהסוכנים באמת שואלים.",
+                    "loading": "מודד את בריאות הזיכרון…",
+                    "error": "לא ניתן לטעון את בריאות הזיכרון.",
+                    "retry": "נסה שוב",
+                    "window": "{days} הימים האחרונים",
+                    "notMeasurable": "עדיין לא ניתן למדידה",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "שיעור הפגיעה באחזור",
+                        "explainer": "מתוך המסמכים שהצגנו לסוכן, בכמה מהם הוא באמת השתמש. ערך נמוך אומר שאנחנו מזריקים את הדברים הלא נכונים.",
+                        "detail": "{cited} מתוך {retrieved} המסמכים שהוזרקו צוטטו.",
+                        "noSignal": "עדיין שום דבר לא ציטט מסמך, ולכן אי אפשר למדוד את זה. 0% כאן היה ניחוש, לא עובדה."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "החלטות מיושנות",
+                        "explainer": "החלטות סגורות שאף אחד לא נגע בהן {days} ימים. ערך גבוה אומר שיומן ההחלטות מתרחק מהאופן שבו הצוות באמת עובד.",
+                        "detail": "{stale} מתוך {accepted} ההחלטות שאושרו מיושנות.",
+                        "none": "אין עדיין החלטות שאושרו."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "ממתין לבדיקה",
+                        "explainer": "הערות שסוכנים כתבו נשארות מחוץ להקשר של הסוכנים עד שאדם מאשר אותן. תור שהולך וגדל אומר שהלמידה נקלטת ואז הולכת לאיבוד.",
+                        "detail": "הוותיק ביותר ממתין {oldest} ימים; הממוצע {average} ימים.",
+                        "none": "אין שום דבר שממתין לבדיקה."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "שאלות שלא הצלחנו לענות עליהן",
+                        "explainer": "חיפושים שלא החזירו דבר. הם מוזנים לסבב האיחוד הבא כמועמדים לסיכום.",
+                        "occurrences": "נשאל {count} פעמים",
+                        "none": "כל שאלה בפרק הזמן הזה החזירה משהו."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "הוזרקו אך מעולם לא שימשו",
+                        "retrievals": "הוזרק {count} פעמים",
+                        "none": "כל מה שהוזרק שימש."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "שאל למה",
+                    "title": "למה המסמך הזה הופיע",
+                    "subtitle": "מסלול האחזור המתועד: בלי AI, בלי ניחושים.",
+                    "loading": "טוען את מסלול האחזור…",
+                    "error": "לא ניתן לטעון את מסלול האחזור.",
+                    "empty": "המסמך הזה לא אוחזר ב-{days} הימים האחרונים.",
+                    "alwaysInjected": "מוזרק תמיד (ללא שאילתה)",
+                    "resultCount": "הוחזרו {count} מסמכים",
+                    "citations": "צוטט {count} פעמים",
+                    "total": "{count} אחזורים ב-{days} הימים האחרונים",
+                    "close": "סגור"
                 }
             },
             "runsSummary": {
@@ -10300,6 +10563,68 @@
             "configureDeployProvider": "הגדר ספק פריסה",
             "deployConfigured": "ספק פריסה מוגדר ({provider})",
             "opened": "נפתח",
+            "toolLabels": {
+                "listWorks": "מאחזר עבודות",
+                "getWorkDetails": "טוען עבודה",
+                "getStats": "טוען נתונים סטטיסטיים",
+                "getWorkItemsSummary": "טוען סיכום פריטים",
+                "getWorkConfig": "טוען הגדרות",
+                "getGenerationHistory": "טוען היסטוריה",
+                "getScheduleStatus": "בודק תזמון",
+                "syncWork": "מסנכרן עבודה",
+                "checkGitConnection": "בודק את Git",
+                "checkDeployConnection": "בודק חיבור פריסה",
+                "listGitProviders": "בודק ספקים",
+                "listAvailablePipelines": "טוען צינורות עיבוד",
+                "createWorkManual": "יוצר עבודה",
+                "createWorkWithAI": "יוצר עבודה עם AI",
+                "importWork": "מייבא עבודה",
+                "analyzeImportSource": "מנתח מאגר",
+                "inspectAppSource": "בודק מאגר",
+                "updateWork": "מעדכן עבודה",
+                "deleteWork": "מוחק עבודה",
+                "addItem": "מוסיף פריט",
+                "removeItem": "מסיר פריט",
+                "updateItem": "מעדכן פריט",
+                "generateItems": "מתחיל יצירה",
+                "checkItemHealth": "בודק את תקינות הפריט",
+                "regenerateMarkdown": "יוצר מחדש Markdown",
+                "deployWork": "פורס",
+                "checkDeploymentStatus": "בודק פריסה",
+                "listDomains": "טוען דומיינים",
+                "setSchedule": "מעדכן תזמון",
+                "runScheduleNow": "מריץ תזמון",
+                "cancelSchedule": "מבטל תזמון",
+                "webSearch": "מחפש באינטרנט",
+                "getUserInfo": "טוען פרופיל משתמש",
+                "suggestWorks": "מחפש רעיונות לעבודות חדשות",
+                "navigate": "מנווט",
+                "reloadPage": "מרענן"
+            },
+            "toolFailed": "{label}: נכשל",
+            "toolFailedWithError": "{label}: נכשל ({error})",
+            "connectFailed": "החיבור נכשל",
+            "confirmCard": {
+                "title": "אשר את הפעולה",
+                "destructive": "אי אפשר לבטל את זה.",
+                "privileged": "זה משנה מה הסוכנים שלך יכולים לעשות, מה הם יודעים או מה נאמר להם.",
+                "confirm": "אישור",
+                "cancel": "ביטול",
+                "confirming": "מאשר…",
+                "cancelled": "בוטל"
+            },
+            "searchResults": {
+                "unavailable": "החיפוש אינו זמין",
+                "configure": "הגדר ספק חיפוש",
+                "noResults": "לא נמצאו תוצאות",
+                "moreResults": "{count, plural, one {+# תוצאה נוספת} two {+# תוצאות נוספות} other {+# תוצאות נוספות}}"
+            },
+            "inCanvas": "בקנבס",
+            "stats": {
+                "works": "עבודות",
+                "items": "פריטים",
+                "websites": "אתרים"
+            },
             "historyEmpty": "אין עדיין שיחות. שאל את Ever SI משהו כדי להתחיל שיחה.",
             "historyUntitled": "שיחה ללא כותרת",
             "historyToday": "היום",
@@ -10341,6 +10666,37 @@
                 "noModels": "אין מודלים זמינים",
                 "context": "הקשר {value}"
             },
+            "conversations": {
+                "newConversation": "שיחה חדשה",
+                "nameThis": "תן שם לשיחה הזו",
+                "nameHint": "בלי שם, ההודעה הראשונה מוצגת במקומו.",
+                "nameTooLong": "שמות מוגבלים ל-{max} תווים. בשם הזה יש {count}.",
+                "nameLabel": "שם השיחה",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "לא ניתן היה לשמור את השם. נסה שוב.",
+                "save": "שמור",
+                "cancel": "ביטול",
+                "emptyTitle": "עדיין אין שיחות עם {agent}.",
+                "emptyBody": "שלח הודעה כדי להתחיל שיחה.",
+                "emptyAction": "שלח הודעה ל-{agent}",
+                "loadError": "לא ניתן היה לטעון את השיחות.",
+                "tryAgain": "נסה שוב",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "שליחות",
+                    "task": "משימה",
+                    "work": "עבודה",
+                    "idea": "רעיון",
+                    "agent": "סוכן"
+                },
+                "messagesLoadError": "לא ניתן היה לטעון את השיחה הזו.",
+                "startHint": "שלח הודעה כדי להתחיל שיחה עם {agent}.",
+                "placeholder": "הודעה ל-{agent}…",
+                "you": "אתה",
+                "attachments": "קבצים מצורפים",
+                "attachmentFallbackName": "קובץ מצורף",
+                "openAttachment": "פתח את {name}"
+            },
             "changeCard": {
                 "starting": "מתחיל…",
                 "cancelled": "בוטל",
@@ -10377,8 +10733,28 @@
                 "openCaps": "פתח את המגבלות"
             },
             "panel": {
+                "back": "חזרה",
+                "switch": "החלפה",
+                "switchPlaceholder": "חיפוש סוכנים ושיחות…",
+                "agents": "סוכנים",
                 "assistant": "Ever SI",
-                "close": "סגירת Ever SI"
+                "assistantHint": "Works, תוכן והנתונים שלך",
+                "noAgents": "אין סוכנים תואמים.",
+                "agentsLoadError": "לא ניתן היה לטעון את הסוכנים שלך.",
+                "close": "סגירת Ever SI",
+                "resetWidth": "איפוס רוחב",
+                "resizeHint": "גרור, או השתמש במקשי החיצים, כדי לשנות גודל. לחץ פעמיים או הקש Home כדי לאפס.",
+                "unread": "לא נקרא",
+                "aboutContext": "בחר סוכן כדי לדבר על {name}.",
+                "notAddressable": "לא זמין כרגע"
+            },
+            "mentions": {
+                "noMatch": "אין סוכן או חבר צוות שמתאים ל-\"{query}\".",
+                "noMatchHint": "המשך להקליד, או הקש Esc כדי להשאיר את זה כטקסט.",
+                "pickerHint": "↑↓ מעבר · ↵ הוספה · Esc ✕",
+                "pickerLabel": "סוכנים וחברי צוות לאזכור",
+                "loading": "מחפש…",
+                "overLimit": "רק {max} אזכורים נכנסים להודעה אחת. השאר נשארים טקסט רגיל."
             },
             "secretOnce": {
                 "copy": "העתקה",
@@ -12153,6 +12529,54 @@
                 "description": "סוכנים המשויכים אליה יפסיקו לשלוח ולקבל דרכה. היסטוריית ההודעות שלה תוסר יחד איתה. כדי לשמור את ההיסטוריה, השבת את הכתובת במקום זאת.",
                 "cancel": "ביטול",
                 "confirm": "הסר"
+            },
+            "wizard": {
+                "title": "הוספת כתובת דואר אלקטרוני",
+                "step": "שלב {step} מתוך 4",
+                "directionQuestion": "למה משמשת הכתובת הזו?",
+                "directions": {
+                    "outbound": {
+                        "label": "שליחה",
+                        "hint": "סוכנים שולחים דואר אלקטרוני מהכתובת הזו."
+                    },
+                    "inbound": {
+                        "label": "קבלה",
+                        "hint": "דואר לכתובת הזו מגיע לסוכן."
+                    },
+                    "both": {
+                        "label": "שליחה וקבלה",
+                        "hint": "תיבת דואר אחת לשניהם."
+                    }
+                },
+                "providerQuestion": "איזה ספק מטפל בה?",
+                "receivingNote": {
+                    "inbound": "רק {providers} יכולים לקבל דואר. התוסף של הספק שנבחר חייב להיות מופעל ומוגדר בהגדרות ← תוספים.",
+                    "both": "רק {providers} יכולים לשלוח ולקבל דואר. התוסף של הספק שנבחר חייב להיות מופעל ומוגדר בהגדרות ← תוספים."
+                },
+                "address": "כתובת דואר אלקטרוני",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "שם השולח (אופציונלי)",
+                "senderNamePlaceholder": "התמיכה של Acme",
+                "defaultForReplies": "השתמש ככתובת ברירת המחדל לתשובות",
+                "webhookTitle": "רשום את ה-webhook הנכנס הזה אצל {provider}:",
+                "webhookSecretRequired": "Webhooks נכנסים ללא סוד תקף נדחים, כך שדואר מגיע רק אחרי שהסוד מוגדר.",
+                "inboundSecret": {
+                    "postmark": "הגדר את השדה \"Inbound webhook secret\" בתוסף Postmark (הגדרות ← תוספים) ורשום איתו את כתובת ה-URL כאימות Basic: https://postmark:'<'secret>@…",
+                    "mailgun": "הגדר את השדה \"Webhook signing key\" בתוסף Mailgun (הגדרות ← תוספים) והפנה את forward() של נתיב ב-Mailgun לכתובת ה-URL.",
+                    "everEmailRouter": "השתמש בכתובת בדומיין של הנתב: @ever.email, אלא אם המפעיל הגדיר EVER_EMAIL_DOMAIN (בעלים אחד לכל תיבת דואר). הנתב המשותף כבר שולח לכתובת ה-URL הזו ברגע שהמפעיל מגדיר EVER_EMAIL_ROUTER_SECRET; אין צורך לרשום דבר בעצמך."
+                },
+                "invalidAddress": "הזן כתובת דואר אלקטרוני תקינה.",
+                "added": "<strong>{address}</strong> נוספה.",
+                "confirmationSent": "שלחנו קישור אישור אל {address}. פתח אותו ולחץ על \"{action}\". סוכנים יוכלו לשלוח ממנה אחרי שתאושר. הקישור תקף ל-24 שעות.",
+                "beforeConfirm": "לפני שסוכנים יוכלו לשלוח ממנה, אשר שאתה יכול לקרוא את הדואר שלה: אנחנו שולחים קישור אישור לכתובת.",
+                "receivingOnly": "קבלה לא דורשת אישור. הקצה את הכתובת לסוכן בדף תיבת הדואר הנכנס של הסוכן כדי לנתב אליו את הדואר שלה.",
+                "back": "חזור",
+                "next": "הבא",
+                "adding": "מוסיף…",
+                "sending": "שולח…",
+                "sendConfirmation": "שלח הודעת אישור",
+                "later": "מאוחר יותר",
+                "done": "סיום"
             }
         },
         "channels": {
@@ -12369,8 +12793,42 @@
         }
     },
     "claim": {
+        "metaTitle": "מימוש הזמנה",
+        "page": {
+            "unavailableTitle": "ההזמנה אינה זמינה",
+            "ownerClaimTitle": "תביעת בעלות על {workName}",
+            "inviteTitle": "הוזמנת אל {workName}",
+            "signInAs": "התחבר עם החשבון המקושר אל <account>@{username}</account> כדי לאשר.",
+            "roleOnAccept": "תפקיד לאחר האישור: <value>{role}</value>",
+            "upstream": "מקור: <link>{url}</link>",
+            "expires": "פג תוקף ב-{date}"
+        },
+        "form": {
+            "accepted": "ההזמנה אושרה",
+            "transferPending": "העברת המאגר ממתינה. אשר אותה אצל ספק ה-Git כדי להשלים את המסירה.",
+            "openTransferPage": "פתח את דף ההעברה →",
+            "transferCompleted": "העברת המאגר הושלמה.",
+            "transferFailed": "ניסיון העברת המאגר נכשל. ההזמנה נרשמה: פנה לאדם שהזמין אותך כדי לנסות שוב.",
+            "accessGranted": "כעת יש לך גישה אל <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {המאגר הזה לא הועבר ונשאר במקומו:} two {המאגרים האלה לא הועברו ונשארים במקומם:} other {המאגרים האלה לא הועברו ונשארים במקומם:}}",
+            "noReason": "לא צוינה סיבה.",
+            "goToWork": "עבור אל {workName} →",
+            "accepting": "מאשר…",
+            "acceptAndTransfer": "אשר והתחל בהעברה",
+            "accept": "אשר את ההזמנה",
+            "transferNote": "האישור יתחיל את העברת המאגר. ייתכן שתצטרך לאשר גם אצל ספק ה-Git לאחר מכן."
+        },
         "errors": {
-            "outsideOrganization": "ה-Work הזה שייך לארגון שאינך חבר בו, ולכן אי אפשר להעביר אותו לחשבון שלך. בקש מהאדם שהזמין אותך להוסיף אותך ל-Work כמנהל במקום זאת."
+            "outsideOrganization": "ה-Work הזה שייך לארגון שאינך חבר בו, ולכן אי אפשר להעביר אותו לחשבון שלך. בקש מהאדם שהזמין אותך להוסיף אותך ל-Work כמנהל במקום זאת.",
+            "notFound": "קישור ההזמנה הזה אינו תקף.",
+            "revoked": "ההזמנה הזו בוטלה.",
+            "alreadyAccepted": "ההזמנה הזו כבר אושרה.",
+            "expired": "תוקף ההזמנה הזו פג.",
+            "invalidToken": "האסימון פגום.",
+            "loadFailed": "לא הצלחנו לטעון את ההזמנה הזו. נסה את הקישור שוב מאוחר יותר.",
+            "mismatch": "החשבון המחובר אינו תואם לנמען של ההזמנה הזו.",
+            "stateChanged": "מישהו אחר אישר או ביטל את ההזמנה הזו זה עתה.",
+            "claimFailed": "לא הצלחנו להשלים את מימוש ההזמנה. נסה שוב."
         }
     }
 }

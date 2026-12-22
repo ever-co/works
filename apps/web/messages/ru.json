@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "Не прочитано",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1144,10 +1144,12 @@
                 "skills": "Навыки",
                 "budgets": "Бюджеты",
                 "settings": "Настройки",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Возможности"
+                "terminal": "Терминал",
+                "collaborators": "Соавторы",
+                "mcpServers": "MCP-серверы",
+                "capabilities": "Возможности",
+                "computer": "Компьютер",
+                "inbox": "Входящие"
             },
             "newDialog": {
                 "title": "Новый агент",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "Запуск этого агента уже начинается.",
                     "runBusy": "Сейчас выполняется слишком много запусков. Попробуйте ещё раз через минуту.",
                     "runFailed": "Не удалось начать запуск. Попробуйте ещё раз.",
+                    "runRefused": "Не удалось начать запуск. Проверьте, что агент активен, и прочитайте уведомления вверху страницы.",
                     "runReasonPaused": "Возобновите агента, чтобы запустить его сейчас.",
                     "runReasonDraft": "Активируйте агента, чтобы запустить его сейчас.",
                     "runReasonRunning": "Запуск выполняется. Следите за ним на вкладке «Активность».",
@@ -1235,6 +1238,16 @@
                 "saveSuccess": "Ограничители сохранены",
                 "saveError": "Не удалось сохранить ограничители",
                 "resetSuccess": "Ограничители сброшены к настройкам по умолчанию"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Лимит в час} day {Дневной лимит} week {Недельный лимит} other {Месячный лимит}} ({currency})",
+                "capHint": "Запуски, начатые после того, как расходы этого агента достигли лимита, останавливаются до начала следующего периода.",
+                "saveCap": "Сохранить лимит",
+                "removeCap": "Удалить лимит",
+                "capInvalid": "Введите сумму от 0, например 50.00.",
+                "capSaved": "Лимит расходов сохранён",
+                "capRemoved": "Лимит расходов удалён",
+                "capSaveFailed": "Не удалось сохранить лимит расходов. Попробуйте ещё раз."
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1630,6 +1643,9 @@
                 "browse": "Обзор",
                 "uploading": "Загрузка...",
                 "detach": "Отсоединить",
+                "openFile": "Открыть {filename}",
+                "detachFile": "Отсоединить {filename}",
+                "detachFailed": "Не удалось отсоединить",
                 "attachmentsWorkOnly": "Вложения доступны только для задач, привязанных к Work. Выберите Work на панели «Детали», чтобы прикреплять файлы.",
                 "workNone": "Без Work (Workspace)",
                 "workPlaceholder": "Выберите Work…",
@@ -1936,8 +1952,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "Сборки",
+                "openDeployments": "Развертывания",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -1999,19 +2015,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "Стоимость",
+                "loading": "Загрузка стоимости…",
+                "unavailable": "Не удалось получить стоимость.",
+                "runs": "Запуски {count} · {amount}",
+                "builds": "Сборки {count} · минуты раннера: {minutes} ({payer})",
+                "paidByGithub": "оплачивается вашим аккаунтом GitHub",
+                "paidByEverWorks": "оплачивается из вашего рабочего пространства",
+                "unknown": "неизвестно",
+                "total": "Всего {amount}",
+                "noRuns": "Запусков пока нет.",
+                "runLabel": "Запуск {id}",
+                "receipt": "Квитанция",
+                "runsTruncated": "Показаны последние запуски: {count}.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2462,7 +2478,7 @@
                 "openCap": "Лимит открытых задач на Work",
                 "appliesTo": "Относится к Works, прикреплённым как «Улучшает» или «Эксплуатирует».",
                 "noAppWork": "Прикрепите App Work или Repository Work как «Улучшает» или «Эксплуатирует», чтобы создавать в нём задачи.",
-                "repoIsolationOff": "Параметр «Task isolation» выключен для прикреплённого Repository Work, поэтому задачи в нём не создаются. Включите «Task isolation» в настройках этого Work.",
+                "repoIsolationOff": "Параметр «Изоляция задач» выключен для прикреплённого Repository Work, поэтому задачи в нём не создаются. Включите «Изоляция задач» в настройках этого Work.",
                 "repoAgentCannotOpenPullRequests": "Агент, который выполнял бы задачи в прикреплённом Repository Work, не может делать коммиты и открывать pull request’ы, поэтому задачи в нём не создаются. Выберите для вывода задач этой миссии агента с обоими правами или выдайте их агенту этого Work.",
                 "repoAllowsAgentMerge": "Политика слияния прикреплённого Repository Work разрешает агентам сливать собственные pull request’ы, поэтому эта миссия не создаёт в нём задач. Отключите слияние агентами для этого Work, чтобы миссия могла создавать там задачи.",
                 "tasksOnWorks": "Задачи в прикреплённых Works",
@@ -3653,7 +3669,85 @@
                     "copyError": "Не удалось скопировать в буфер обмена"
                 },
                 "integration": {
-                    "ownerOnly": "Создавать ключи интеграции может только владелец рабочего пространства или администратор организации. Администратор управляет ключами, которые создал сам."
+                    "title": "Ключи интеграции",
+                    "subtitle": "Ключи для других систем, например Ever Gauzy. Каждый ключ привязан к организациям, имеет только те области, которые вы выдали, и никогда не может управлять ключами, вашим аккаунтом или биллингом.",
+                    "create": "Новый ключ интеграции",
+                    "empty": "Ключей интеграции пока нет.",
+                    "ownerOnly": "Создавать ключи интеграции может только владелец рабочего пространства или администратор организации. Администратор управляет ключами, которые создал сам.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Интеграция"
+                    },
+                    "columns": {
+                        "name": "Название",
+                        "key": "Ключ",
+                        "pins": "Организации",
+                        "scopes": "Области",
+                        "lastUsed": "Последнее использование",
+                        "actions": "Действия"
+                    },
+                    "scopeCount": "{count, plural, one {# область} few {# области} many {# областей} other {# области}}",
+                    "graceUntil": "Предыдущий ключ работает до {date}",
+                    "dialog": {
+                        "title": "Новый ключ интеграции",
+                        "nameLabel": "Название",
+                        "namePlaceholder": "напр. Ever Gauzy для Acme",
+                        "descriptionLabel": "Описание (необязательно)",
+                        "presetLabel": "Предустановка",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Пользовательская"
+                        },
+                        "presetHint": "Предустановка Ever Gauzy выдаёт все области, кроме создания организаций (org:write) и отправки писем (email:write). Отмечайте эти две, только если они вам нужны.",
+                        "organizationsLabel": "Организации",
+                        "organizationsHint": "Ключ работает только в выбранных вами организациях.",
+                        "noOrganizations": "Сначала создайте организацию: ключи интеграции привязываются к организациям.",
+                        "scopesLabel": "Области",
+                        "expirationLabel": "Истечение",
+                        "createButton": "Создать ключ",
+                        "cancel": "Отмена",
+                        "keyCreated": "Ключ интеграции создан",
+                        "keyWarning": "Скопируйте этот ключ сейчас и вставьте его в другую систему. Вы больше не сможете его увидеть.",
+                        "copy": "Копировать в буфер обмена",
+                        "copied": "Скопировано!",
+                        "done": "Готово"
+                    },
+                    "rotate": {
+                        "action": "Сменить",
+                        "title": "Сменить ключ интеграции",
+                        "description": "Новый секрет заменит текущий для «{name}». Текущий секрет продолжит работать в течение переходного периода, чтобы вы могли обновить другую систему без простоя.",
+                        "graceLabel": "Переходный период",
+                        "grace": {
+                            "0": "Нет (отключить старый секрет сейчас)",
+                            "1": "1 час",
+                            "24": "24 часа",
+                            "72": "3 дня",
+                            "168": "7 дней"
+                        },
+                        "confirm": "Сменить",
+                        "cancel": "Отмена",
+                        "rotated": "Новый секрет создан",
+                        "warning": "Скопируйте новый секрет сейчас. Вы больше не сможете его увидеть."
+                    },
+                    "revoke": {
+                        "title": "Отозвать ключ интеграции",
+                        "description": "Отозвать «{name}»? Все системы, которые его используют, будут сразу отключены. Это действие нельзя отменить.",
+                        "cancel": "Отмена",
+                        "confirm": "Отозвать"
+                    },
+                    "messages": {
+                        "nameRequired": "Пожалуйста, введите название для ключа",
+                        "organizationsRequired": "Выберите хотя бы одну организацию",
+                        "scopesRequired": "Выберите хотя бы одну область",
+                        "createSuccess": "Ключ интеграции создан",
+                        "createError": "Не удалось создать ключ интеграции",
+                        "rotateSuccess": "Ключ сменён",
+                        "rotateError": "Не удалось сменить ключ",
+                        "revokeSuccess": "Ключ интеграции отозван",
+                        "revokeError": "Не удалось отозвать ключ интеграции",
+                        "copyError": "Не удалось скопировать в буфер обмена"
+                    }
                 }
             },
             "billing": {
@@ -6335,7 +6429,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "Пул-реквесты в исходный репозиторий отключены для этого рабочего пространства. Администратор может их включить.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6458,7 +6552,7 @@
                 "tabs": {
                     "general": "Общие",
                     "members": "Участники",
-                    "budgets": "Budgets",
+                    "budgets": "Бюджеты",
                     "appSpec": "Спецификация приложения",
                     "navigationLabel": "Вкладки настроек"
                 },
@@ -6660,67 +6754,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "Бюджеты и использование",
                     "description": "Задайте месячные лимиты расходов для этой работы. Оповещения срабатывают на 75%, 90% и 100%; при 100% новые вызовы плагинов блокируются, если не разрешено превышение.",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · потрачено {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "Глобальный лимит",
+                        "capLabel": "Месячный лимит ({currency})",
+                        "allowOverageLabel": "Разрешить превышение (предупреждать, но не блокировать на 100%)",
+                        "createButton": "Создать глобальный лимит",
+                        "saveButton": "Сохранить",
+                        "removeButton": "Удалить",
+                        "rowSpend": "Потрачено {spent} из {cap} ({percent}%)",
+                        "overageSuffix": " · превышение разрешено",
+                        "errorPositive": "Введите положительное значение лимита (например, 50.00).",
+                        "createSuccess": "Глобальный бюджет создан",
+                        "createError": "Не удалось создать глобальный бюджет",
+                        "updateSuccess": "Глобальный бюджет обновлён",
+                        "updateError": "Не удалось обновить глобальный бюджет",
+                        "deleteSuccess": "Глобальный бюджет удалён",
+                        "deleteError": "Не удалось удалить глобальный бюджет"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "Лимиты для плагинов",
+                        "subheading": "Необязательно. Ограничивает отдельный плагин в дополнение к глобальному лимиту.",
+                        "empty": "Лимитов для плагинов нет. Добавьте лимит ниже.",
+                        "rowSpend": "Потрачено {spent} из {cap} ({percent}%)",
+                        "overageSuffix": " · превышение разрешено",
+                        "addHeading": "Добавить лимит плагина",
+                        "pluginIdLabel": "Плагин",
+                        "pluginIdPlaceholder": "например, openai",
+                        "pluginSelectPlaceholder": "Выберите плагин…",
                         "noEligiblePlugins": "Включите плагин ИИ, поиска, скриншотов или извлечения контента для этой работы, чтобы задать лимит для плагина.",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "У всех подходящих плагинов уже есть лимит.",
+                        "noMatchingPlugins": "Нет плагинов, соответствующих поиску.",
+                        "capLabel": "Месячный лимит ({currency})",
+                        "allowOverageLabel": "Разрешить превышение",
+                        "addButton": "Добавить лимит",
+                        "saveButton": "Сохранить",
+                        "deleteAria": "Удалить бюджет",
+                        "errorPluginRequired": "Укажите идентификатор плагина.",
+                        "errorPluginDuplicate": "Бюджет для этого плагина уже существует.",
+                        "errorPositive": "Введите положительное значение лимита.",
+                        "createSuccess": "Бюджет плагина создан",
+                        "createError": "Не удалось создать бюджет плагина",
+                        "updateSuccess": "Бюджет плагина обновлён",
+                        "updateError": "Не удалось обновить бюджет плагина",
+                        "deleteSuccess": "Бюджет плагина удалён",
+                        "deleteError": "Не удалось удалить бюджет плагина"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "Расходы по плагинам",
+                        "subheading": "{period}: разбивка только для чтения на основе PluginUsageEvent.",
+                        "empty": "За этот период использование не зарегистрировано.",
+                        "columnPlugin": "Плагин",
+                        "columnCapability": "Возможность",
+                        "columnUnits": "Единицы",
+                        "columnCost": "Стоимость"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "Скачать CSV",
+                        "downloadingCsv": "Подготовка CSV…",
+                        "csvFailed": "Не удалось экспортировать CSV"
                     }
                 },
                 "sourceSettings": "Репозиторий источника",
@@ -7004,37 +7098,37 @@
                     "saveFailed": "Не удалось сохранить настройки автора"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "Синхронизация ленты активности",
+                    "subtitle": "Выберите, как платформа узнаёт о пользовательских событиях на развёрнутом сайте этого каталога (регистрации, отправка элементов, жалобы).",
+                    "defaultBadge": "по умолчанию",
+                    "modeLegend": "Способ синхронизации ленты активности",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "Получение",
+                            "description": "Платформа по запросу получает данные с развёрнутого сайта, используя секрет HMAC для каждого Work. Шаблон должен предоставлять конечную точку `/_platform/events`."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "Отправка",
+                            "description": "Развёрнутый сайт отправляет каждое событие на платформу запросом POST с общим bearer-токеном. Более слабая связанность: шаблону достаточно выполнить четыре вызова fetch."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "Отключено",
+                            "description": "События сайта не отображаются в ленте. Журнал активности платформы и история генерации по-прежнему отображаются."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "Режим переключён: {mode}",
+                    "modeUpdateFailed": "Не удалось обновить режим синхронизации",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "Сменить секрет синхронизации",
+                        "description": "Создаёт новый секрет HMAC. Развёрнутый сайт начнёт использовать новое значение только после следующего развёртывания: требуется повторное развёртывание.",
+                        "action": "Сменить секрет"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "Сменить секрет синхронизации ленты активности? Развёрнутый сайт будет выдавать ошибки, пока вы не запустите повторное развёртывание.",
+                    "rotateSuccess": "Секрет сменён. Разверните этот каталог повторно, чтобы применить изменение.",
+                    "rotateFailed": "Не удалось сменить секрет синхронизации",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "Последнее успешное получение: {time}",
+                        "lastError": "Последняя ошибка: {error}"
                     }
                 },
                 "providerRepoTitle": "Репозиторий {provider}",
@@ -7045,42 +7139,205 @@
                 "providerRepoUpdateFailed": "Не удалось обновить настройку репозитория",
                 "providerRepoDisabledNote": "Создание отключено. Существующий репозиторий остаётся нетронутым — он просто перестаёт обновляться.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "Изоляция задач",
+                    "subtitle": "Запускайте каждую изолированную задачу в собственной ветке, а не в основной линии Work.",
+                    "enableLabel": "Изолировать задачи в ветках worktree",
+                    "enableDescription": "Когда выключено, агенты работают напрямую с репозиториями Work. Когда включено, каждая задача получает собственную ветку, созданную от базовой ветки.",
+                    "baseBranchLabel": "Базовая ветка",
+                    "baseBranchDescription": "Ветка, от которой создаются ветки задач. Оставьте пустым, чтобы использовать ветку репозитория по умолчанию.",
+                    "baseBranchPlaceholder": "Ветка репозитория по умолчанию",
+                    "baseBranchSave": "Сохранить",
+                    "targetRepoLabel": "Целевой репозиторий",
+                    "targetRepoWorkOutput": "Выходной репозиторий Work",
+                    "targetRepoLinked": "Связанный репозиторий (скоро)",
+                    "cleanupLabel": "Очистка веток",
+                    "cleanupOnMerge": "Удалять ветку после слияния",
+                    "cleanupManual": "Сохранять ветки (очищать вручную)",
+                    "saved": "Настройки изоляции задач обновлены",
+                    "saveFailed": "Не удалось обновить настройки изоляции задач"
+                },
+                "defaultAgent": {
+                    "title": "Агент по умолчанию",
+                    "subtitle": "Агент, который запускает новые задачи этого Work, когда никто не выбрал агента: запуск, задачи миссии, первая итерация цели и изменения приложения сначала пробуют его.",
+                    "label": "Агент по умолчанию",
+                    "description": "Используйте его для агента, который обслуживает несколько Works. Без агента по умолчанию задачи Work запускает его единственный агент. Агент, которого вы позже архивируете, пропускается.",
+                    "none": "Без агента по умолчанию (использовать единственного агента Work)",
+                    "ownerOnly": "Только владелец Work может изменить агента по умолчанию. Этот агент запускает задачи владельца.",
+                    "saved": "Агент по умолчанию обновлён",
+                    "saveFailed": "Не удалось обновить агента по умолчанию"
+                },
+                "workSi": {
+                    "title": "Размещённый Work SI",
+                    "feedback": {
+                        "flag": "Сообщить о проблеме",
+                        "privacy": "Отправьте причину и процитированные записи владельцу Work. Ваш вопрос и ответ не попадут в жалобу.",
+                        "incorrect": "Неверный ответ",
+                        "stale": "Устаревшая информация",
+                        "citation": "Отсутствующая или неверная цитата",
+                        "send": "Отправить жалобу",
+                        "sent": "Жалоба отправлена владельцу Work.",
+                        "error": "Не удалось сохранить жалобу. Задайте вопрос ещё раз, чтобы получить новый ответ.",
+                        "queue": "Просмотреть жалобы на ответы",
+                        "loadingError": "Не удалось загрузить текущие жалобы. Перезагрузите релиз и повторите попытку.",
+                        "saveError": "Не удалось обновить эту жалобу. Обновите список и повторите попытку.",
+                        "refresh": "Обновить жалобы",
+                        "close": "Закрыть жалобы",
+                        "done": "Нет открытых жалоб для этого релиза.",
+                        "scope": "Здесь показаны только жалобы для активного релиза. Просмотр жалобы не одобряет данные для обучения.",
+                        "reviewed": "Отметить как просмотренную",
+                        "dismissed": "Отклонить",
+                        "empty": "Нет процитированных записей",
+                        "work": "Work SI",
+                        "global": "Work SI и Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Изменения в активном релизе",
+                        "summary": "Новых: {added} · Обновлённых: {changed} · Без изменений: {retained} · Удалённых: {removed}",
+                        "profile": "Модель будет работать на другом профиле.",
+                        "removeHint": "Все ранее одобренные записи, с которых снят флажок, будут удалены из Work SI. Их страницы в каталоге останутся опубликованными.",
+                        "added": "Добавлено",
+                        "changed": "Изменено",
+                        "retained": "Без изменений",
+                        "stale": "Релиз изменился. Перезагрузите текущий релиз и снова проверьте источники."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Вопрос об этом каталоге",
+                        "description": "Отправьте модели каталога только этот вопрос. Используйте общедоступную информацию. Этот запрос учитывается в лимите Work.",
+                        "global": "Также попросить Ever SI проверить общедоступные данные",
+                        "ask": "Спросить Work SI",
+                        "both": "Спросить Work SI и Ever SI",
+                        "empty": "Ни одна одобренная запись не подтверждает ответ.",
+                        "sources": "Источники каталога",
+                        "clear": "Очистить",
+                        "error": "Релиз или доступ могли измениться. Снова откройте переключатель, чтобы проверить ещё раз."
+                    },
+                    "training": {
+                        "title": "Одобрение дообучения",
+                        "review": "Просмотреть лицензированные примеры",
+                        "help": "Выберите, какие именно примеры сервис обучения может читать для этого Work в течение не более 24 часов. Одобрение не запускает обучение и не разрешает расходы.",
+                        "empty": "Нет лицензированных примеров, соответствующих текущему релизу.",
+                        "active": "{count, plural, one {Одобрен # пример} few {Одобрено # примера} many {Одобрено # примеров} other {Одобрено # примера}} до {until} UTC.",
+                        "license": "Ссылка на лицензию {id}",
+                        "rights": "У меня есть право использовать эти примеры для дообучения Qwen4 35B для этого Work.",
+                        "receipt": "ID одобрения {id}",
+                        "approve": "Одобрить {count, plural, one {# пример} few {# примера} many {# примеров} other {# примера}}",
+                        "stage": {
+                            "preparing": "Подготовка обучения",
+                            "running": "Идёт обучение",
+                            "review": "Результат обучения требует проверки",
+                            "registered": "Модель зарегистрирована для проверки",
+                            "cancelled": "Обучение отменено",
+                            "stopped": "Обучение остановлено",
+                            "expired": "Срок регистрации модели истёк"
+                        },
+                        "provider": {
+                            "customer": "Инфраструктура клиента",
+                            "local": "Собственная инфраструктура",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Попытка {attempt, number}",
+                        "reserved": "Зарезервировано вычислительных единиц: {units} · Стоимость уточняется",
+                        "measured": "Использовано вычислительных единиц: {units} · {cost}",
+                        "wiped": "Временные файлы обучения удалены",
+                        "wipePending": "Очистка временных файлов не подтверждена",
+                        "unavailable": "Нет проверенных обновлений обучения для этого одобрения",
+                        "refresh": "Проверить ход обучения",
+                        "withdrawHint": "Отзыв блокирует будущие чтения. Он не может удалить копии, которые сервис обучения уже получил.",
+                        "withdraw": "Отозвать одобрение обучения",
+                        "withdrawn": "Одобрение обучения отозвано.",
+                        "error": "Не удалось проверить текущее одобрение. Перезагрузите модель и проверьте доступ, прежде чем пытаться снова."
+                    },
+                    "readyHint": "Проверьте источники и активируйте модель выше, чтобы подключить этот каталог.",
+                    "draftTitle": "Подготовить запись с Work SI",
+                    "discoverable": "Пока чат Work SI включён, любой может получить список этих записей через публичную ленту каталога.",
+                    "pipeline": "Конвейер генерации",
+                    "standard": "Стандартный · одна попытка",
+                    "agent": "Агент · допускается одно исправление",
+                    "decisionError": "Не удалось записать проверку. Проверьте доступ и текущий релиз.",
+                    "rejectDraft": "Отклонить черновик",
+                    "rejected": "Черновик отклонён. Элемент не добавлен.",
+                    "excerpt": "Вставьте от 30 до 6000 символов из общедоступного источника. Work SI получит этот текст и указанный выше HTTPS-адрес. Удалите личные данные и используйте адрес без параметров запроса.",
+                    "draftAction": "Создать черновик",
+                    "draftError": "Черновик не создан. Проверьте источник, поищите дубликат и убедитесь, что у этого Work есть активная модель.",
+                    "applyDraft": "Использовать это название и описание",
+                    "manage": "Управлять моделью и источниками",
+                    "profile": "Одобренная инфраструктура",
+                    "review": "Проверить источники каталога",
+                    "active": "{count, plural, one {# одобренный элемент} few {# одобренных элемента} many {# одобренных элементов} other {# одобренного элемента}} · {remaining, plural, one {остался # запрос} few {осталось # запроса} many {осталось # запросов} other {осталось # запроса}}",
+                    "approve": "Одобряйте только общедоступную информацию. Посетители могут видеть выбранный текст. Активация модели может повлечь плату за вычисления и позволяет выполнить до {limit} запросов в этом релизе. Обучение при этом не запускается.",
+                    "all": "Выбрать все элементы ({count})",
+                    "empty": "Подходящих элементов каталога не найдено.",
+                    "activate": "Активировать с {count, plural, one {# элементом} few {# элементами} many {# элементами} other {# элемента}}",
+                    "check": "Проверить готовность модели",
+                    "pending": "Модель запускается. Предыдущий релиз остаётся активным, пока новая модель не будет готова.",
+                    "published": "Релиз активен. Выберите Work SI в качестве сервиса чата и сохраните настройки чата, чтобы показать его посетителям.",
+                    "revoke": "Отозвать релиз",
+                    "confirmRevoke": "Немедленно прекратить обслуживание текущего релиза? Размещение чата останется сохранённым.",
+                    "revokeNow": "Прекратить обслуживание",
+                    "cancel": "Отмена",
+                    "revoked": "Релиз отозван. Выключите чат или выберите другой сервис, прежде чем публиковать сайт.",
+                    "error": "Не удалось выполнить запрос. Перезагрузите текущий релиз и снова проверьте источники.",
+                    "reload": "Перезагрузить"
+                },
+                "directoryChat": {
+                    "title": "ИИ-чат каталога",
+                    "subtitle": "Выберите, кто отвечает посетителям и где в этом каталоге появляется чат.",
+                    "visibility": "Показывать чат посетителям",
+                    "on": "Вкл.",
+                    "off": "Выкл.",
+                    "inherit": "Этот сайт использует значение по умолчанию из шаблона. Выберите «Вкл.» или «Выкл.», чтобы переопределить его.",
+                    "offHelp": "Посетители по-прежнему могут искать по каталогу. Макет чата сохранится на будущее.",
+                    "connection": "Сервис чата",
+                    "work-si": "Work SI для этого Work",
+                    "custom": "Собственный Work SI или пользовательская конечная точка",
+                    "template": "Провайдер шаблона Classic",
+                    "available": "У этого Work есть публичная конечная точка Work SI.",
+                    "unavailable": "Этому Work не назначена публичная конечная точка Work SI. Попросите администратора назначить её или выберите собственный сервис.",
+                    "changed": "Назначенная конечная точка Work SI изменилась. Сохраните, чтобы обновить каталог.",
+                    "nativeHelp": "Шаблону Classic нужен собственный ключ провайдера ИИ на сервере сайта.",
+                    "endpoint": "Публичная конечная точка чата",
+                    "required": "Введите публичную конечную точку чата, чтобы включить чат. Никогда не указывайте ключ или токен.",
+                    "endpointHelp": "Посетители отправляют вопросы напрямую на этот адрес. Используйте HTTPS или путь на этом сайте. Никогда не указывайте ключ или токен.",
+                    "invalid": "Введите публичный HTTPS-адрес или путь, начинающийся с одной косой черты. Не указывайте учётные данные, строки запроса и фрагменты.",
+                    "placement": "Расположение чата",
+                    "sidebar-left": "Левая боковая панель",
+                    "sidebar-right": "Правая боковая панель",
+                    "floating-left": "Слева внизу",
+                    "floating-right": "Справа внизу",
+                    "page": "Вся страница",
+                    "canvas": "Чат и холст",
+                    "classicLayouts": "Другие макеты Classic",
+                    "floating": "Плавающий",
+                    "sidebar": "Боковая панель",
+                    "hero-takeover": "Чат вместо hero-блока",
+                    "loadFailed": "Не удалось прочитать настройки чата для этого Work.",
+                    "unsupported": "Выбранный шаблон сайта не поддерживает чат каталога.",
+                    "retry": "Повторить",
+                    "save": "Сохранить настройки чата",
+                    "saved": "Настройки чата сохранены. Изменение появится после обновления или повторного развёртывания каталога.",
+                    "saveFailed": "Не удалось сохранить настройки чата. Проверьте подключение и повторите попытку."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "Шлюзы качества",
+                    "subtitle": "Стандартные приёмочные проверки, которые задачи этого Work, выполняемые агентами, должны пройти перед открытием пул-реквеста.",
+                    "saved": "Настройки шлюзов качества сохранены",
+                    "saveFailed": "Не удалось сохранить настройки шлюзов качества",
+                    "policyLabel": "Политика проверок",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "Проверки никогда не выполняются. Прежнее поведение: шлюз отключён для этого Work.",
+                        "warn": "Проверки выполняются и сообщают результат, но непройденный шлюз не блокирует задачу.",
+                        "required": "Непройденный или пропущенный шлюз не позволяет задаче открыть пул-реквест."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "Выкл.: никогда не запускать проверки",
+                    "policyWarn": "Предупреждать: только запускать и сообщать",
+                    "policyRequired": "Обязательно: провал блокирует",
+                    "maxAttemptsLabel": "Макс. число попыток шлюза",
+                    "maxAttemptsDescription": "Сколько раз запуск может повторить попытку после непройденного шлюза, прежде чем сдаться и попросить помощи (1–5).",
+                    "defaultsLabel": "Проверки по умолчанию",
+                    "defaultsDescription": "Наследуются каждой задачей этого Work. Проверка задачи с тем же id переопределяет проверку по умолчанию.",
+                    "defaultsSave": "Сохранить проверки по умолчанию",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7098,39 +7355,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "Закрепление маршрутизации входящих событий",
+                    "subtitle": "Закрепите внешние контейнеры, события которых относятся к этому Work. Входящие события с одним из этих идентификаторов направляются сюда, а не остаются на уровне аккаунта. Репозитории здесь не перечислены: события репозиториев уже направляются через репозитории, объявленные в этом Work.",
+                    "add": "Добавить",
+                    "save": "Сохранить закрепления",
+                    "saved": "Закрепления маршрутизации сохранены",
+                    "saveFailed": "Не удалось сохранить закрепления маршрутизации",
+                    "remove": "Удалить {id}",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "Каналы чата",
+                            "helper": "ID каналов чата, сообщения которых относятся к этому Work (например, ID канала Slack вида C0123456789).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "Команды трекера",
+                            "helper": "Ключи команд в трекере задач, тикеты которых относятся к этому Work (например, идентификатор команды ENG).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "Базы документов",
+                            "helper": "ID баз документов, страницы которых относятся к этому Work (например, ID базы вики или документации).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "Встречи",
+                            "helper": "ID регулярных встреч, расшифровки и заметки которых относятся к этому Work.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "Этот идентификатор уже закреплён для этого типа.",
+                        "tooLong": "Идентификаторы могут содержать не более {max} символов.",
+                        "tooMany": "Не более {max} идентификаторов на тип."
                     }
                 }
             },
@@ -7325,12 +7582,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "База знаний",
+                "subtitle": "Институциональный контекст каждого Work: документы, на которые опираются генерация и диалоги.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Документы",
+                        "empty": "Дерево документов появится здесь, когда вы загрузите или создадите документ базы знаний.",
                         "inheritedSection": {
                             "title": "Унаследовано от организации",
                             "description": "Документы только для чтения, принадлежащие вашей организации. Откройте один, чтобы просмотреть или переопределить локально.",
@@ -7338,26 +7595,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Редактор",
+                        "empty": "Выберите документ слева, чтобы просмотреть или изменить его. Перетащите файл в любое место, чтобы загрузить его."
                     },
                     "ai": {
                         "title": "Агент рабочего пространства",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Здесь появится диалог с агентом рабочего пространства. Используйте @kb:path, чтобы ответы опирались на документы."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Бренд",
+                    "legal": "Юридическое",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Стиль",
+                    "glossary": "Глоссарий",
+                    "competitors": "Конкуренты",
+                    "personas": "Персоны",
+                    "research": "Исследования",
+                    "output": "Результаты",
+                    "freeform": "Свободная форма",
+                    "decision": "Решение"
                 },
                 "inherited": {
                     "bannerLabel": "Уведомление о унаследованном документе",
@@ -7369,171 +7626,171 @@
                     "overrideErrorFallback": "Не удалось создать форк унаследованного документа. Повторите попытку или обновите страницу."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Черновик",
+                    "active": "Активен",
+                    "archived": "В архиве"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Заблокирован",
+                    "additions-only": "Только добавление"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "У этого документа пока нет содержимого.",
+                    "tagsLabel": "Теги"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Сохранить",
+                    "saving": "Сохранение…",
+                    "saved": "Сохранено",
+                    "error": "Не удалось сохранить",
+                    "idle": "Ожидание",
+                    "dirty": "Несохранённые изменения…",
+                    "placeholder": "Начните печатать, чтобы добавить содержимое…",
+                    "additionsOnlyBanner": "Блокировка «только добавление»: добавлять новое содержимое можно, но правки и удаление существующих строк сервер отклонит."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Заблокировать",
+                    "unlock": "Разблокировать",
+                    "modeLabel": "Режим блокировки"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Загрузка в базу знаний",
+                    "hint": "Перетащите файлы сюда или нажмите «Выбрать файлы». Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV и PPTX извлекаются автоматически.",
+                    "browse": "Выбрать файлы",
+                    "dismiss": "Закрыть",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "В очереди",
+                        "uploading": "Загрузка",
+                        "succeeded": "Загружено",
+                        "failed": "Ошибка"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Классификация загрузки",
+                    "subtitle": "Выберите класс документа, при желании добавьте описание и теги. Заголовки отдельных файлов можно изменить ниже.",
+                    "classLabel": "Класс документа",
+                    "descriptionLabel": "Описание (необязательно)",
+                    "tagsLabel": "Теги",
+                    "tagsPlaceholder": "Введите для поиска или добавления тега, Enter для подтверждения",
+                    "tagsFetchFailed": "Не удалось загрузить существующие теги ({error}). Вы по-прежнему можете вводить новые теги.",
+                    "titleLabel": "Заголовок",
+                    "removeTag": "Удалить тег {tag}",
+                    "cancel": "Отмена",
+                    "confirm": "Загрузить {count, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "Просмотр PDF",
+                    "tooLargeTitle": "PDF слишком большой для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и открыть в локальной программе для чтения PDF.",
+                    "download": "Скачать PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "Просмотр DOCX",
+                    "loading": "Отрисовка документа Word…",
+                    "renderFailed": "Не удалось показать этот DOCX на странице ({error}).",
+                    "tooLargeTitle": "DOCX слишком большой для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и открыть в Word.",
+                    "download": "Скачать DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Просмотр таблиц",
+                    "loading": "Отрисовка таблицы…",
+                    "renderFailed": "Не удалось показать этот XLSX на странице ({error}).",
+                    "tooLargeTitle": "Таблица слишком большая для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и открыть в Excel.",
+                    "download": "Скачать XLSX",
+                    "sheetTabsLabel": "Вкладки листов",
+                    "truncated": "Показаны первые {cap} из {total} строк. Скачайте файл, чтобы увидеть остальные.",
+                    "emptyWorkbook": "В книге нет листов"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Просмотр изображений",
+                    "tooLargeTitle": "Изображение слишком большое для предпросмотра на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его.",
+                    "download": "Скачать изображение"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Просмотр видео",
+                    "tooLargeTitle": "Видео слишком большое для воспроизведения на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и воспроизвести локально.",
+                    "download": "Скачать видео",
+                    "unsupported": "Ваш браузер не поддерживает воспроизведение видео на странице."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Просмотр аудио",
+                    "tooLargeTitle": "Аудиофайл слишком большой для воспроизведения на странице",
+                    "tooLargeBody": "Размер файла {size}, это больше лимита {cap} для показа на странице. Нажмите, чтобы скачать его и воспроизвести локально.",
+                    "download": "Скачать аудио",
+                    "unsupported": "Ваш браузер не поддерживает воспроизведение аудио на странице."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Поиск по базе знаний…",
+                    "dialogLabel": "Поиск по базе знаний",
+                    "inputLabel": "Поисковый запрос",
+                    "placeholder": "Начните вводить для поиска документов…",
+                    "hint": "Введите не менее {min} символов для поиска.",
+                    "loading": "Поиск…",
+                    "empty": "Нет документов, соответствующих «{query}».",
+                    "error": "Не удалось выполнить поиск ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Начните вводить для поиска документа базы знаний…",
+                    "empty": "Нет документов, соответствующих «{query}».",
+                    "listLabel": "Подсказки вики-ссылок"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Начните вводить для поиска документа базы знаний или агента…",
+                    "empty": "Ничего не найдено по запросу «{query}».",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Документы",
+                        "agents": "Агенты"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Загрузка цитаты…",
+                    "missing": "Цитата «{raw}» не найдена в этой базе знаний.",
+                    "error": "Не удалось обработать цитату ({error}).",
+                    "open": "Открыть документ",
+                    "citedLabel": "Цитируется:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "История документа",
+                    "dialogLabel": "История документа базы знаний",
+                    "close": "Закрыть",
+                    "loading": "Загрузка истории…",
+                    "error": "Не удалось загрузить историю ({error}).",
+                    "empty": "Предыдущих версий пока нет. Правки появятся здесь, когда документ будет отражён в Git.",
+                    "cancel": "Отмена",
+                    "restore": "Восстановить до {sha}",
+                    "restoring": "Восстановление…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Сведения о документе",
+                    "subtitle": "Метаданные, состояние блокировки и история этого документа.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "Класс",
+                        "status": "Статус",
+                        "lock": "Блокировка",
+                        "tags": "Теги",
+                        "description": "Описание",
+                        "language": "Язык",
+                        "source": "Источник",
+                        "counts": "Объём",
+                        "history": "История"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Разблокирован",
+                    "emptyTags": "Нет тегов",
+                    "emptyDescription": "Нет описания",
+                    "wordCount": "{count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}",
+                    "tokenCount": "{count, plural, one {# токен} few {# токена} many {# токенов} other {# токена}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Пользователь",
+                        "agent": "Агент",
+                        "imported": "Импортирован",
+                        "seeded": "Предзагружен"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Открыть историю Git",
+                    "historyComingSoon": "Просмотр истории Git появится в следующем выпуске базы знаний."
                 },
                 "addDoc": {
                     "button": "+ Добавить",
@@ -7564,262 +7821,268 @@
                     "errorPartial": "Удалено {ok}, не удалось {failed}."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "Проверка",
+                    "navAria": "Очередь на проверку, ожидают проверки: {count}",
+                    "metaTitle": "Очередь на проверку базы знаний",
+                    "title": "Очередь на проверку",
+                    "subtitle": "Заметки, написанные агентами, не попадают в контекст агентов, пока вы их не примете.",
+                    "empty": "Проверять нечего. Новые документы, написанные агентами, появятся здесь.",
+                    "loading": "Загрузка очереди на проверку…",
+                    "retry": "Повторить",
+                    "source": "Источник: {source}",
+                    "accept": "Принять",
+                    "editThenAccept": "Изменить и принять",
+                    "supersede": "Заменить",
+                    "supersedePrompt": "Заменяется на",
+                    "supersedePlaceholder": "Выберите решение, которое останется…",
+                    "supersedeConfirm": "Заменить",
+                    "archive": "Архивировать",
+                    "cancel": "Отмена",
+                    "preview": "Показать или скрыть предпросмотр содержимого",
+                    "previewLoading": "Загрузка предпросмотра…",
+                    "previewEmpty": "У этого документа пока нет содержимого.",
+                    "bannerMessage": "Этот документ ожидает проверки и пока не попадает в контекст агентов. При необходимости измените его, затем примите."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Мастерская базы знаний",
+                    "metaTitle": "Мастерская базы знаний",
+                    "empty": "Выберите документ в дереве или перетащите файл на дерево, чтобы загрузить его.",
                     "tab": {
                         "kb": "База знаний",
-                        "originals": "Originals",
+                        "originals": "Оригиналы",
                         "agentMemory": "Память агентов"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Оригинальных файлов пока нет. Перетащите файл на дерево, чтобы загрузить его.",
+                        "loading": "Загрузка оригиналов…",
+                        "error": "Не удалось загрузить оригиналы.",
+                        "retry": "Повторить извлечение",
+                        "retrying": "Повтор…",
+                        "openDocument": "Открыть извлечённый документ",
+                        "download": "Скачать оригинал",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "В ожидании",
+                            "running": "Извлечение…",
+                            "succeeded": "Извлечено",
+                            "skipped": "Не извлекается",
+                            "failed": "Ошибка извлечения"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Предпросмотр",
+                        "savedAt": "Сохранено {seconds} с назад",
+                        "saving": "Сохранение…",
+                        "placeholder": "Начните писать…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Поиск документов…",
+                        "noMatches": "Совпадений нет. Введите больше.",
+                        "listLabel": "Подсказки вики-ссылок"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Поиск…",
+                        "noMatches": "Совпадений нет. Введите больше.",
+                        "listLabel": "Подсказки упоминаний",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Документ",
+                            "agent": "Агент"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Этот документ был изменён в другом месте. Перезагрузите, чтобы увидеть последнюю версию.",
+                    "reload": "Перезагрузить",
                     "keepMine": "Оставить мою версию",
-                    "locked": "This document is locked.",
+                    "locked": "Этот документ заблокирован.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Перетащите файлы сюда, чтобы загрузить их",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Загрузка в базу знаний",
+                            "targetClass": "Целевой класс",
+                            "tags": "Теги",
+                            "tagsPlaceholder": "Введите тег и нажмите Enter",
+                            "description": "Описание",
+                            "descriptionPlaceholder": "Краткое описание загружаемых файлов",
+                            "autoClassify": "Разрешить агенту переклассифицировать после извлечения",
+                            "upload": "Загрузить",
+                            "cancel": "Отмена"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Загрузка",
+                            "done": "Готово",
+                            "failed": "Ошибка"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Метаданные",
+                        "class": "Класс",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Теги",
+                            "add": "Добавить тег",
+                            "placeholder": "Введите тег и нажмите Enter",
+                            "remove": "Удалить тег {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "Описание",
+                        "descriptionPlaceholder": "Краткое описание этого документа",
+                        "status": "Статус",
+                        "statusActive": "Активен",
+                        "statusArchived": "В архиве",
+                        "statusDraft": "Черновик",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Заблокирован",
+                            "mode": "Режим блокировки",
+                            "modeFull": "Полная блокировка",
+                            "modeAdditionsOnly": "Только добавление"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Язык",
+                        "languagePlaceholder": "Код BCP-47 (например, en, en-US)",
+                        "languageInvalid": "Используйте код языка длиной от 2 до 8 символов (например, en, en-US).",
+                        "source": "Источник",
+                        "history": "Открыть историю Git",
+                        "historyComingSoon": "Появится на этапе E",
+                        "saveFailed": "Не удалось сохранить",
+                        "lockedBanner": "Этот документ заблокирован."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Предпросмотр недоступен: файл слишком большой",
+                            "description": "Размер файла {size}, это больше лимита предпросмотра на странице ({cap}). Скачайте его, чтобы просмотреть локально.",
+                            "download": "Скачать оригинал"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Предпросмотр недоступен для этого формата",
+                            "description": "Для {mime} нет встроенного средства просмотра. Скачайте файл, чтобы открыть его в приложении на устройстве.",
+                            "download": "Скачать оригинал"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Переименовать",
+                        "renameTitle": "Переименовать документ",
+                        "renameDescription": "Задайте новый путь. Ссылки на документ в других документах этого Work будут обновлены соответственно.",
+                        "renamePathLabel": "Путь",
+                        "renamePathHint": "Папка класса и имя файла с окончанием .md, например brand/voice.md",
+                        "renameInvalidPath": "Укажите папку класса и имя файла с окончанием .md, используя только буквы, цифры, дефисы, подчёркивания и точки (например, brand/voice.md).",
+                        "renamePathTaken": "По этому пути уже есть другой документ.",
+                        "renameLinkedFromLocked": "На этот документ ссылаются заблокированные документы. Сначала разблокируйте их, чтобы их ссылки можно было обновить.",
+                        "renameOrgDocumentPath": "Этот путь принадлежит документу, который этот Work наследует от своей организации. Переименование в этот путь или из него не поддерживается.",
                         "renamePathNesting": "Документ нельзя сохранить внутри пути другого документа (или хранить другие документы под своим путём).",
                         "renameLinksSkipped": "Переименовано. {count, plural, one {# документ всё ещё ссылается} few {# документа всё ещё ссылаются} many {# документов всё ещё ссылаются} other {# документа всё ещё ссылаются}} на старый путь: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Вы не можете переименовать этот документ: он заблокирован или у вас нет прав на изменение этого Work.",
+                        "renameNotFound": "Этот документ больше не существует. Перезагрузите страницу.",
+                        "renameFailed": "Не удалось переименовать документ. Попробуйте снова.",
+                        "duplicate": "Дублировать",
+                        "lock": "Заблокировать",
+                        "lockFull": "Полная блокировка",
+                        "lockAdditionsOnly": "Блокировка «только добавление»",
+                        "unlock": "Разблокировать",
+                        "archive": "Архивировать",
+                        "delete": "Удалить",
+                        "copyPath": "Копировать путь",
+                        "copyWikilink": "Копировать вики-ссылку",
+                        "lockedDisabledTooltip": "Разблокируйте документ, чтобы выполнить это действие.",
+                        "updateFailed": "Не удалось сохранить изменение. Попробуйте снова.",
+                        "lockFailed": "Не удалось заблокировать документ. Попробуйте снова.",
+                        "unlockFailed": "Не удалось разблокировать документ. Попробуйте снова.",
+                        "deleteFailed": "Не удалось удалить документ. Попробуйте снова.",
+                        "deleteConfirmTitle": "Удалить документ?",
+                        "deleteConfirmInstruction": "Введите «{name}», чтобы подтвердить. Действие нельзя отменить.",
+                        "deleteConfirmInput": "Название документа",
+                        "deleteCancel": "Отмена",
+                        "deleteConfirm": "Удалить"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Поиск документов базы знаний…",
+                        "empty": "Начните вводить для поиска документов базы знаний.",
+                        "noResults": "Ни один документ не соответствует запросу.",
+                        "failed": "Не удалось выполнить поиск.",
+                        "searching": "Поиск…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "Класс",
+                            "tags": "Теги",
+                            "status": "Статус",
+                            "locked": "Только заблокированные",
+                            "language": "Язык"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "История Git документа",
+                        "placeholder": "Для этого документа пока нет коммитов.",
+                        "placeholderDescription": "Фоновый процесс зеркалирования в Git заполнит этот список после следующей правки. Если ничего не меняется, возможно, эндпоинт бэкенда ещё развёртывается: следите за ходом работ в EW-732.",
+                        "restore": "Восстановить",
+                        "restored": "Восстановлено",
+                        "failed": "Не удалось восстановить",
+                        "close": "Закрыть"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Поиск по памяти",
+                    "searchPlaceholder": "Поиск по заголовкам и содержимому…",
+                    "clear": "Сбросить фильтры",
+                    "typeLabel": "Тип",
+                    "sourceLabel": "Источник",
+                    "noMatches": "Нет документов, соответствующих этим фильтрам.",
+                    "activeCount": "Совпадений: {count}",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "Человек",
+                        "agent": "Агент",
+                        "synthesized": "Синтезирован",
+                        "connector": "Коннектор"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Написано человеком",
+                        "agent": "Написано при запуске агента",
+                        "synthesized": "Объединено при консолидации памяти",
+                        "connector": "Получено из подключённого инструмента: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Состояние памяти",
+                    "subtitle": "Насколько хорошо база знаний отвечает на вопросы, которые агенты действительно задают.",
+                    "loading": "Оценка состояния памяти…",
+                    "error": "Не удалось загрузить состояние памяти.",
+                    "retry": "Повторить",
+                    "window": "Последние {days} дн.",
+                    "notMeasurable": "Пока невозможно измерить",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Доля попаданий при извлечении",
+                        "explainer": "Сколько из документов, которые мы показываем агенту, он действительно использовал. Низкое значение означает, что мы подставляем не то.",
+                        "detail": "Процитировано {cited} из {retrieved} подставленных документов.",
+                        "noSignal": "Пока ни один документ не процитирован, поэтому измерить это нельзя: 0% здесь был бы догадкой, а не фактом."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Устаревшие решения",
+                        "explainer": "Принятые решения, которые никто не трогал {days} дн. Высокое значение означает, что журнал решений расходится с тем, как команда работает на самом деле.",
+                        "detail": "Устарело {stale} из {accepted} принятых решений.",
+                        "none": "Принятых решений пока нет."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "Ожидают проверки",
+                        "explainer": "Заметки, написанные агентами, не попадают в контекст агентов, пока человек их не примет. Растущая очередь означает, что знания собираются, а затем отбрасываются.",
+                        "detail": "Дней в ожидании: самый старый {oldest}, в среднем {average}.",
+                        "none": "Ничто не ожидает проверки."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Вопросы, на которые мы не смогли ответить",
+                        "explainer": "Поиски, которые ничего не вернули. Они передаются в следующий проход консолидации как кандидаты для синтеза.",
+                        "occurrences": "запросов: {count}",
+                        "none": "Каждый вопрос за этот период что-то вернул."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Подставлены, но не использованы",
+                        "retrievals": "подстановок: {count}",
+                        "none": "Всё подставленное было использовано."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Спросить почему",
+                    "title": "Почему появился этот документ",
+                    "subtitle": "Записанная история извлечений: без ИИ и без догадок.",
+                    "loading": "Загрузка истории извлечений…",
+                    "error": "Не удалось загрузить историю извлечений.",
+                    "empty": "Этот документ не извлекался за последние {days} дн.",
+                    "alwaysInjected": "Подставляется всегда (без запроса)",
+                    "resultCount": "Возвращено документов: {count}",
+                    "citations": "Цитирований: {count}",
+                    "total": "Извлечений за последние {days} дн.: {count}",
+                    "close": "Закрыть"
                 }
             },
             "runsSummary": {
@@ -10227,6 +10490,68 @@
             "configureDeployProvider": "Настроить провайдер развертывания",
             "deployConfigured": "Провайдер развертывания настроен ({provider})",
             "opened": "Открыт",
+            "toolLabels": {
+                "listWorks": "Получение работ",
+                "getWorkDetails": "Загрузка работы",
+                "getStats": "Загрузка статистики",
+                "getWorkItemsSummary": "Загрузка сводки по элементам",
+                "getWorkConfig": "Загрузка конфигурации",
+                "getGenerationHistory": "Загрузка истории",
+                "getScheduleStatus": "Проверка расписания",
+                "syncWork": "Синхронизация работы",
+                "checkGitConnection": "Проверка Git",
+                "checkDeployConnection": "Проверка подключения к развертыванию",
+                "listGitProviders": "Проверка провайдеров",
+                "listAvailablePipelines": "Загрузка конвейеров",
+                "createWorkManual": "Создание работы",
+                "createWorkWithAI": "Создание работы с ИИ",
+                "importWork": "Импорт работы",
+                "analyzeImportSource": "Анализ репозитория",
+                "inspectAppSource": "Проверка репозитория",
+                "updateWork": "Обновление работы",
+                "deleteWork": "Удаление работы",
+                "addItem": "Добавление элемента",
+                "removeItem": "Удаление элемента",
+                "updateItem": "Обновление элемента",
+                "generateItems": "Запуск генерации",
+                "checkItemHealth": "Проверка состояния элемента",
+                "regenerateMarkdown": "Повторное создание Markdown",
+                "deployWork": "Развертывание",
+                "checkDeploymentStatus": "Проверка развертывания",
+                "listDomains": "Загрузка доменов",
+                "setSchedule": "Обновление расписания",
+                "runScheduleNow": "Запуск расписания",
+                "cancelSchedule": "Отмена расписания",
+                "webSearch": "Поиск в интернете",
+                "getUserInfo": "Загрузка профиля пользователя",
+                "suggestWorks": "Поиск идей для новых работ",
+                "navigate": "Переход на страницу",
+                "reloadPage": "Обновление страницы"
+            },
+            "toolFailed": "{label}: ошибка",
+            "toolFailedWithError": "{label}: ошибка ({error})",
+            "connectFailed": "Не удалось подключиться",
+            "confirmCard": {
+                "title": "Подтвердите действие",
+                "destructive": "Это нельзя отменить.",
+                "privileged": "Это меняет то, что ваши агенты могут делать, знают или какие указания получают.",
+                "confirm": "Подтвердить",
+                "cancel": "Отмена",
+                "confirming": "Подтверждение…",
+                "cancelled": "Отменено"
+            },
+            "searchResults": {
+                "unavailable": "Поиск недоступен",
+                "configure": "Настроить провайдер поиска",
+                "noResults": "Ничего не найдено",
+                "moreResults": "{count, plural, one {Ещё # результат} few {Ещё # результата} many {Ещё # результатов} other {Ещё # результата}}"
+            },
+            "inCanvas": "на холсте",
+            "stats": {
+                "works": "Работы",
+                "items": "Элементы",
+                "websites": "Веб-сайты"
+            },
             "historyEmpty": "Разговоров пока нет. Спросите что-нибудь у Ever SI, чтобы начать.",
             "historyUntitled": "Безымянный разговор",
             "historyToday": "Сегодня",
@@ -10268,6 +10593,37 @@
                 "noModels": "Нет доступных моделей",
                 "context": "контекст {value}"
             },
+            "conversations": {
+                "newConversation": "Новый разговор",
+                "nameThis": "Назвать этот разговор",
+                "nameHint": "Если очистить название, вместо него будет показано первое сообщение.",
+                "nameTooLong": "Максимум символов в названии: {max}. В этом: {count}.",
+                "nameLabel": "Название разговора",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Не удалось сохранить название. Попробуйте ещё раз.",
+                "save": "Сохранить",
+                "cancel": "Отмена",
+                "emptyTitle": "Разговоров с {agent} пока нет.",
+                "emptyBody": "Отправьте сообщение, чтобы начать разговор.",
+                "emptyAction": "Написать {agent}",
+                "loadError": "Не удалось загрузить разговоры.",
+                "tryAgain": "Повторить",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Миссия",
+                    "task": "Задача",
+                    "work": "Работа",
+                    "idea": "Идея",
+                    "agent": "Агент"
+                },
+                "messagesLoadError": "Не удалось загрузить этот разговор.",
+                "startHint": "Отправьте сообщение, чтобы начать разговор с {agent}.",
+                "placeholder": "Сообщение для {agent}…",
+                "you": "Вы",
+                "attachments": "Прикреплённые файлы",
+                "attachmentFallbackName": "Вложение",
+                "openAttachment": "Открыть {name}"
+            },
             "changeCard": {
                 "starting": "Запуск…",
                 "cancelled": "Отменено",
@@ -10304,8 +10660,28 @@
                 "openCaps": "Открыть лимиты"
             },
             "panel": {
+                "back": "Назад",
+                "switch": "Переключить",
+                "switchPlaceholder": "Поиск агентов и разговоров…",
+                "agents": "Агенты",
                 "assistant": "Ever SI",
-                "close": "Закрыть Ever SI"
+                "assistantHint": "Works, контент и ваши данные",
+                "noAgents": "Подходящих агентов нет.",
+                "agentsLoadError": "Не удалось загрузить ваших агентов.",
+                "close": "Закрыть Ever SI",
+                "resetWidth": "Сбросить ширину",
+                "resizeHint": "Перетащите или используйте клавиши со стрелками, чтобы изменить размер. Дважды щёлкните или нажмите Home, чтобы сбросить.",
+                "unread": "Не прочитано",
+                "aboutContext": "Выберите агента, чтобы поговорить о {name}.",
+                "notAddressable": "Сейчас недоступен"
+            },
+            "mentions": {
+                "noMatch": "Нет агента или участника команды, подходящего под «{query}».",
+                "noMatchHint": "Продолжайте печатать или нажмите Esc, чтобы оставить это текстом.",
+                "pickerHint": "↑↓ выбор · ↵ вставить · Esc ✕",
+                "pickerLabel": "Агенты и участники команды для упоминания",
+                "loading": "Поиск…",
+                "overLimit": "Упоминаний в одном сообщении: не больше {max}. Остальные останутся обычным текстом."
             },
             "secretOnce": {
                 "copy": "Копировать",
@@ -12097,6 +12473,54 @@
                 "description": "Назначенные агенты перестанут отправлять и получать через него. История сообщений удаляется вместе с ним. Чтобы сохранить историю, лучше отключите адрес.",
                 "cancel": "Отмена",
                 "confirm": "Удалить"
+            },
+            "wizard": {
+                "title": "Добавить адрес электронной почты",
+                "step": "Шаг {step} из 4",
+                "directionQuestion": "Для чего этот адрес?",
+                "directions": {
+                    "outbound": {
+                        "label": "Отправка",
+                        "hint": "Агенты отправляют письма с этого адреса."
+                    },
+                    "inbound": {
+                        "label": "Получение",
+                        "hint": "Письма на этот адрес попадают к агенту."
+                    },
+                    "both": {
+                        "label": "Отправка и получение",
+                        "hint": "Один ящик для обоих."
+                    }
+                },
+                "providerQuestion": "Какой провайдер его обслуживает?",
+                "receivingNote": {
+                    "inbound": "Получать почту могут только {providers}. Плагин выбранного провайдера должен быть включён и настроен в разделе Настройки → Плагины.",
+                    "both": "Отправлять и получать почту могут только {providers}. Плагин выбранного провайдера должен быть включён и настроен в разделе Настройки → Плагины."
+                },
+                "address": "Адрес электронной почты",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "Имя отправителя (необязательно)",
+                "senderNamePlaceholder": "Поддержка Acme",
+                "defaultForReplies": "Использовать как адрес по умолчанию для ответов",
+                "webhookTitle": "Зарегистрируйте этот входящий вебхук в {provider}:",
+                "webhookSecretRequired": "Входящие вебхуки без действительного секрета отклоняются, поэтому почта начнёт приходить только после того, как секрет будет задан.",
+                "inboundSecret": {
+                    "postmark": "Задайте поле «Inbound webhook secret» в плагине Postmark (Настройки → Плагины) и зарегистрируйте URL с этим секретом как Basic-аутентификацию: https://postmark:'<'secret>@…",
+                    "mailgun": "Задайте поле «Webhook signing key» в плагине Mailgun (Настройки → Плагины) и направьте forward() маршрута Mailgun на этот URL.",
+                    "everEmailRouter": "Используйте адрес в домене маршрутизатора: @ever.email, если оператор не задал EVER_EMAIL_DOMAIN (один владелец на ящик). Общий маршрутизатор уже отправляет на этот URL, как только оператор задаёт EVER_EMAIL_ROUTER_SECRET; регистрировать ничего не нужно."
+                },
+                "invalidAddress": "Введите действительный адрес электронной почты.",
+                "added": "Адрес <strong>{address}</strong> добавлен.",
+                "confirmationSent": "Мы отправили ссылку для подтверждения на {address}. Откройте её и нажмите «{action}». Агенты смогут отправлять письма с этого адреса после подтверждения. Ссылка действует 24 часа.",
+                "beforeConfirm": "Прежде чем агенты смогут отправлять с этого адреса, подтвердите, что можете читать его почту: мы отправим ссылку для подтверждения на этот адрес.",
+                "receivingOnly": "Для получения подтверждение не нужно. Назначьте адрес агенту на странице входящих этого агента, чтобы направлять туда почту.",
+                "back": "Назад",
+                "next": "Далее",
+                "adding": "Добавление…",
+                "sending": "Отправка…",
+                "sendConfirmation": "Отправить письмо для подтверждения",
+                "later": "Позже",
+                "done": "Готово"
             }
         },
         "channels": {
@@ -12313,8 +12737,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Активация приглашения",
+        "page": {
+            "unavailableTitle": "Приглашение недоступно",
+            "ownerClaimTitle": "Стать владельцем {workName}",
+            "inviteTitle": "Вас пригласили в {workName}",
+            "signInAs": "Чтобы принять приглашение, войдите в аккаунт, связанный с <account>@{username}</account>.",
+            "roleOnAccept": "Роль после принятия: <value>{role}</value>",
+            "upstream": "Исходный репозиторий: <link>{url}</link>",
+            "expires": "Истекает {date}"
+        },
+        "form": {
+            "accepted": "Приглашение принято",
+            "transferPending": "Передача репозитория ожидает подтверждения. Примите её у своего провайдера Git, чтобы завершить передачу владения.",
+            "openTransferPage": "Открыть страницу передачи →",
+            "transferCompleted": "Передача репозитория завершена.",
+            "transferFailed": "Не удалось передать репозиторий. Приглашение сохранено: свяжитесь с пригласившим вас человеком, чтобы повторить попытку.",
+            "accessGranted": "Теперь у вас есть доступ к <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, =1 {Этот репозиторий не был передан и остаётся на месте:} one {Эти репозитории не были переданы и остаются на месте:} few {Эти репозитории не были переданы и остаются на месте:} many {Эти репозитории не были переданы и остаются на месте:} other {Эти репозитории не были переданы и остаются на месте:}}",
+            "noReason": "Причина не указана.",
+            "goToWork": "Перейти к {workName} →",
+            "accepting": "Принятие…",
+            "acceptAndTransfer": "Принять и начать передачу",
+            "accept": "Принять приглашение",
+            "transferNote": "После принятия начнётся передача репозитория. Возможно, потом потребуется подтвердить её у вашего провайдера Git."
+        },
         "errors": {
-            "outsideOrganization": "Этот Work принадлежит организации, в которую вы не входите, поэтому его нельзя перенести в ваш аккаунт. Попросите пригласившего вас человека добавить вас в Work как менеджера."
+            "outsideOrganization": "Этот Work принадлежит организации, в которую вы не входите, поэтому его нельзя перенести в ваш аккаунт. Попросите пригласившего вас человека добавить вас в Work как менеджера.",
+            "notFound": "Эта ссылка-приглашение недействительна.",
+            "revoked": "Это приглашение отозвано.",
+            "alreadyAccepted": "Это приглашение уже принято.",
+            "expired": "Срок действия этого приглашения истёк.",
+            "invalidToken": "Токен имеет неверный формат.",
+            "loadFailed": "Не удалось загрузить это приглашение. Попробуйте открыть ссылку позже.",
+            "mismatch": "Аккаунт, в который выполнен вход, не совпадает с получателем этого приглашения.",
+            "stateChanged": "Кто-то другой только что принял или отозвал это приглашение.",
+            "claimFailed": "Не удалось завершить активацию приглашения. Пожалуйста, попробуйте снова."
         }
     }
 }

@@ -348,7 +348,7 @@ export function ComparisonsPageClient({
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 className="text-2xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
@@ -357,7 +357,7 @@ export function ComparisonsPageClient({
                         {t('subtitle')}
                     </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                     <Button
                         variant="secondary"
                         size="sm"

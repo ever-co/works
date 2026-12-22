@@ -39,7 +39,9 @@ export function RunAgentNowButton({ agentId, status }: Props) {
             try {
                 const result = await runAgentNowAction(agentId);
                 if (!result.ok) {
-                    toast.error(result.message || t('runFailed'));
+                    // The API's refusal text is English and written for operators,
+                    // so the page shows its own translated line instead.
+                    toast.error(t('runRefused'));
                     return;
                 }
                 if (result.outcome === 'dispatched') {

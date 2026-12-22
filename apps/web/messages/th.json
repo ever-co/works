@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "ยังไม่ได้อ่าน",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1144,10 +1144,12 @@
                 "skills": "ทักษะ",
                 "budgets": "งบประมาณ",
                 "settings": "การตั้งค่า",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "ความสามารถ"
+                "terminal": "เทอร์มินัล",
+                "collaborators": "ผู้ร่วมงาน",
+                "mcpServers": "เซิร์ฟเวอร์ MCP",
+                "capabilities": "ความสามารถ",
+                "computer": "คอมพิวเตอร์",
+                "inbox": "กล่องจดหมาย"
             },
             "newDialog": {
                 "title": "เอเจนต์ใหม่",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "การรันของเอเจนต์นี้กำลังเริ่มอยู่แล้ว",
                     "runBusy": "ขณะนี้มีการรันอยู่มากเกินไป ลองอีกครั้งในอีกสักครู่",
                     "runFailed": "ไม่สามารถเริ่มการรันได้ ลองอีกครั้ง",
+                    "runRefused": "ไม่สามารถเริ่มการรันได้ ตรวจสอบว่าเอเจนต์เปิดใช้งานอยู่ และอ่านประกาศที่ด้านบนของหน้า",
                     "runReasonPaused": "ดำเนินการต่อเอเจนต์เพื่อรันทันที",
                     "runReasonDraft": "เปิดใช้งานเอเจนต์เพื่อรันทันที",
                     "runReasonRunning": "มีการรันกำลังดำเนินอยู่ ติดตามได้ในแท็บกิจกรรม",
@@ -1235,6 +1238,16 @@
                 "saveSuccess": "บันทึกการ์ดเรลแล้ว",
                 "saveError": "ไม่สามารถบันทึกการ์ดเรลได้",
                 "resetSuccess": "รีเซ็ตการ์ดเรลเป็นค่าเริ่มต้นแล้ว"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {วงเงินรายชั่วโมง} day {วงเงินรายวัน} week {วงเงินรายสัปดาห์} other {วงเงินรายเดือน}} ({currency})",
+                "capHint": "การรันที่เริ่มหลังจากค่าใช้จ่ายของเอเจนต์นี้ถึงวงเงินแล้วจะถูกหยุดจนกว่าจะเริ่มรอบถัดไป",
+                "saveCap": "บันทึกวงเงิน",
+                "removeCap": "ลบวงเงิน",
+                "capInvalid": "ป้อนจำนวนตั้งแต่ 0 ขึ้นไป เช่น 50.00",
+                "capSaved": "บันทึกวงเงินค่าใช้จ่ายแล้ว",
+                "capRemoved": "ลบวงเงินค่าใช้จ่ายแล้ว",
+                "capSaveFailed": "ไม่สามารถบันทึกวงเงินค่าใช้จ่ายได้ ลองอีกครั้ง"
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1630,6 +1643,9 @@
                 "browse": "เรียกดู",
                 "uploading": "กำลังอัปโหลด...",
                 "detach": "แยกออก",
+                "openFile": "เปิด {filename}",
+                "detachFile": "แยก {filename} ออก",
+                "detachFailed": "แยกออกไม่สำเร็จ",
                 "attachmentsWorkOnly": "ไฟล์แนบใช้ได้เฉพาะกับงานที่อยู่ใน Work เท่านั้น เลือก Work ในแผงรายละเอียดเพื่อแนบไฟล์",
                 "workNone": "ไม่มี Work (Workspace)",
                 "workPlaceholder": "เลือก Work…",
@@ -1936,8 +1952,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "บิลด์",
+                "openDeployments": "การเผยแพร่",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -1999,19 +2015,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "ค่าใช้จ่าย",
+                "loading": "กำลังโหลดค่าใช้จ่าย…",
+                "unavailable": "อ่านค่าใช้จ่ายไม่ได้",
+                "runs": "การรัน {count} · {amount}",
+                "builds": "บิลด์ {count} · นาทีของรันเนอร์: {minutes} ({payer})",
+                "paidByGithub": "ชำระโดยบัญชี GitHub ของคุณ",
+                "paidByEverWorks": "เรียกเก็บจากเวิร์กสเปซของคุณ",
+                "unknown": "ไม่ทราบ",
+                "total": "ทั้งหมด {amount}",
+                "noRuns": "ยังไม่มีการรัน",
+                "runLabel": "การรัน {id}",
+                "receipt": "ใบสรุป",
+                "runsTruncated": "แสดงการรันล่าสุด {count} รายการ",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2462,7 +2478,7 @@
                 "openCap": "จำนวนงานที่เปิดอยู่สูงสุดต่อ Work",
                 "appliesTo": "ใช้กับ Works ที่แนบในฐานะ “ปรับปรุง” หรือ “ดูแล”",
                 "noAppWork": "แนบ App Work หรือ Repository Work ในฐานะ “ปรับปรุง” หรือ “ดูแล” เพื่อบันทึกงานลงไป",
-                "repoIsolationOff": "“Task isolation” ปิดอยู่ใน Repository Work ที่แนบไว้ จึงไม่มีการบันทึกงานลงในนั้น เปิด “Task isolation” ในการตั้งค่าของ Work นั้น",
+                "repoIsolationOff": "“การแยกงาน” ปิดอยู่ใน Repository Work ที่แนบไว้ จึงไม่มีการบันทึกงานลงในนั้น เปิด “การแยกงาน” ในการตั้งค่าของ Work นั้น",
                 "repoAgentCannotOpenPullRequests": "เอเจนต์ที่จะรันงานใน Repository Work ที่แนบไว้ไม่มีสิทธิ์ commit และเปิด pull request จึงไม่มีการบันทึกงานลงในนั้น เลือกเอเจนต์ที่มีทั้งสองสิทธิ์สำหรับผลลัพธ์งานของภารกิจนี้ หรือให้สิทธิ์เหล่านั้นแก่เอเจนต์ของ Work นั้น",
                 "repoAllowsAgentMerge": "นโยบายการ merge ของ Repository Work ที่แนบไว้อนุญาตให้เอเจนต์ merge pull request ของตัวเองได้ ภารกิจนี้จึงไม่บันทึกงานลงในนั้น ปิดการ merge โดยเอเจนต์สำหรับ Work นั้นเพื่อให้ภารกิจบันทึกงานลงไปได้",
                 "tasksOnWorks": "งานใน Works ที่แนบไว้",
@@ -3653,7 +3669,85 @@
                     "copyError": "ล้มเหลวในการคัดลอกไปยังคลิปบอร์ด"
                 },
                 "integration": {
-                    "ownerOnly": "เฉพาะเจ้าของพื้นที่ทำงานหรือผู้ดูแลขององค์กรเท่านั้นที่สร้างคีย์การผสานรวมได้ ผู้ดูแลจัดการคีย์ที่ตนสร้างเอง"
+                    "title": "คีย์การผสานรวม",
+                    "subtitle": "คีย์สำหรับระบบอื่น เช่น Ever Gauzy แต่ละคีย์ผูกกับองค์กรที่กำหนด มีเฉพาะขอบเขตที่คุณให้สิทธิ์ และไม่สามารถจัดการคีย์ บัญชีของคุณ หรือการเรียกเก็บเงินได้เลย",
+                    "create": "คีย์การผสานรวมใหม่",
+                    "empty": "ยังไม่มีคีย์การผสานรวม",
+                    "ownerOnly": "เฉพาะเจ้าของพื้นที่ทำงานหรือผู้ดูแลขององค์กรเท่านั้นที่สร้างคีย์การผสานรวมได้ ผู้ดูแลจัดการคีย์ที่ตนสร้างเอง",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "การผสานรวม"
+                    },
+                    "columns": {
+                        "name": "ชื่อ",
+                        "key": "คีย์",
+                        "pins": "องค์กร",
+                        "scopes": "ขอบเขต",
+                        "lastUsed": "ใช้งานล่าสุด",
+                        "actions": "การดำเนินการ"
+                    },
+                    "scopeCount": "{count, plural, other {# ขอบเขต}}",
+                    "graceUntil": "คีย์ก่อนหน้าใช้งานได้ถึง {date}",
+                    "dialog": {
+                        "title": "คีย์การผสานรวมใหม่",
+                        "nameLabel": "ชื่อ",
+                        "namePlaceholder": "เช่น Ever Gauzy - Acme",
+                        "descriptionLabel": "คำอธิบาย (ไม่บังคับ)",
+                        "presetLabel": "ค่าที่ตั้งไว้ล่วงหน้า",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "กำหนดเอง"
+                        },
+                        "presetHint": "ค่าที่ตั้งไว้ล่วงหน้า Ever Gauzy ให้ทุกขอบเขต ยกเว้นการสร้างองค์กร (org:write) และการส่งอีเมล (email:write) เลือกสองรายการนี้เฉพาะเมื่อคุณต้องการ",
+                        "organizationsLabel": "องค์กร",
+                        "organizationsHint": "คีย์นี้ใช้งานได้เฉพาะภายในองค์กรที่คุณเลือก",
+                        "noOrganizations": "สร้างองค์กรก่อน: คีย์การผสานรวมจะผูกกับองค์กร",
+                        "scopesLabel": "ขอบเขต",
+                        "expirationLabel": "วันหมดอายุ",
+                        "createButton": "สร้างคีย์",
+                        "cancel": "ยกเลิก",
+                        "keyCreated": "สร้างคีย์การผสานรวมแล้ว",
+                        "keyWarning": "คัดลอกคีย์นี้ตอนนี้แล้ววางลงในระบบอื่น คุณจะไม่สามารถดูได้อีก",
+                        "copy": "คัดลอกไปยังคลิปบอร์ด",
+                        "copied": "คัดลอกแล้ว!",
+                        "done": "เสร็จสิ้น"
+                    },
+                    "rotate": {
+                        "action": "หมุนคีย์",
+                        "title": "หมุนคีย์การผสานรวม",
+                        "description": "รหัสลับใหม่จะแทนที่รหัสลับปัจจุบันของ \"{name}\" รหัสลับปัจจุบันยังใช้งานได้ตลอดระยะผ่อนผัน คุณจึงอัปเดตระบบอื่นได้โดยไม่มีช่วงหยุดให้บริการ",
+                        "graceLabel": "ระยะผ่อนผัน",
+                        "grace": {
+                            "0": "ไม่มี (หยุดรหัสลับเดิมทันที)",
+                            "1": "1 ชั่วโมง",
+                            "24": "24 ชั่วโมง",
+                            "72": "3 วัน",
+                            "168": "7 วัน"
+                        },
+                        "confirm": "หมุนคีย์",
+                        "cancel": "ยกเลิก",
+                        "rotated": "สร้างรหัสลับใหม่แล้ว",
+                        "warning": "คัดลอกรหัสลับใหม่ตอนนี้ คุณจะไม่สามารถดูได้อีก"
+                    },
+                    "revoke": {
+                        "title": "เพิกถอนคีย์การผสานรวม",
+                        "description": "เพิกถอน \"{name}\" หรือไม่? ทุกระบบที่ใช้คีย์นี้จะถูกตัดการเชื่อมต่อทันที การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+                        "cancel": "ยกเลิก",
+                        "confirm": "เพิกถอน"
+                    },
+                    "messages": {
+                        "nameRequired": "กรุณาใส่ชื่อสำหรับคีย์",
+                        "organizationsRequired": "เลือกอย่างน้อยหนึ่งองค์กร",
+                        "scopesRequired": "เลือกอย่างน้อยหนึ่งขอบเขต",
+                        "createSuccess": "สร้างคีย์การผสานรวมแล้ว",
+                        "createError": "ล้มเหลวในการสร้างคีย์การผสานรวม",
+                        "rotateSuccess": "หมุนคีย์แล้ว",
+                        "rotateError": "ล้มเหลวในการหมุนคีย์",
+                        "revokeSuccess": "เพิกถอนคีย์การผสานรวมแล้ว",
+                        "revokeError": "ล้มเหลวในการเพิกถอนคีย์การผสานรวม",
+                        "copyError": "ล้มเหลวในการคัดลอกไปยังคลิปบอร์ด"
+                    }
                 }
             },
             "billing": {
@@ -6335,7 +6429,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "พูลรีเควสต์ไปยังที่เก็บต้นทางถูกปิดสำหรับเวิร์กสเปซนี้ ผู้ดูแลระบบสามารถเปิดได้",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6458,7 +6552,7 @@
                 "tabs": {
                     "general": "ทั่วไป",
                     "members": "สมาชิก",
-                    "budgets": "Budgets",
+                    "budgets": "งบประมาณ",
                     "appSpec": "สเปกแอป",
                     "navigationLabel": "แท็บการตั้งค่า"
                 },
@@ -6660,67 +6754,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "งบประมาณและการใช้งาน",
                     "description": "กำหนดเพดานค่าใช้จ่ายรายเดือนสำหรับงานนี้ การแจ้งเตือนจะทำงานที่ 75%, 90%, 100%; เมื่อถึง 100% การเรียกปลั๊กอินใหม่จะถูกบล็อก เว้นแต่อนุญาตให้ใช้เกินได้",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · ใช้ไป {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "เพดานรวม",
+                        "capLabel": "เพดานรายเดือน ({currency})",
+                        "allowOverageLabel": "อนุญาตให้ใช้เกินเพดาน (เตือนแต่ไม่บล็อกที่ 100%)",
+                        "createButton": "สร้างเพดานรวม",
+                        "saveButton": "บันทึก",
+                        "removeButton": "นำออก",
+                        "rowSpend": "ใช้ไป {spent} จาก {cap} ({percent}%)",
+                        "overageSuffix": " · อนุญาตให้ใช้เกินเพดาน",
+                        "errorPositive": "ป้อนค่าเพดานที่เป็นบวก (เช่น 50.00)",
+                        "createSuccess": "สร้างงบประมาณรวมสำเร็จ",
+                        "createError": "สร้างงบประมาณรวมไม่สำเร็จ",
+                        "updateSuccess": "อัปเดตงบประมาณรวมสำเร็จ",
+                        "updateError": "อัปเดตงบประมาณรวมไม่สำเร็จ",
+                        "deleteSuccess": "ลบงบประมาณรวมสำเร็จ",
+                        "deleteError": "ลบงบประมาณรวมไม่สำเร็จ"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "เพดานต่อปลั๊กอิน",
+                        "subheading": "ไม่บังคับ ใช้กำหนดเพดานให้ปลั๊กอินเดียวควบคู่กับเพดานรวม",
+                        "empty": "ยังไม่มีเพดานต่อปลั๊กอิน เพิ่มได้ด้านล่าง",
+                        "rowSpend": "ใช้ไป {spent} จาก {cap} ({percent}%)",
+                        "overageSuffix": " · อนุญาตให้ใช้เกินเพดาน",
+                        "addHeading": "เพิ่มเพดานปลั๊กอิน",
+                        "pluginIdLabel": "ปลั๊กอิน",
+                        "pluginIdPlaceholder": "เช่น openai",
+                        "pluginSelectPlaceholder": "เลือกปลั๊กอิน…",
                         "noEligiblePlugins": "เปิดใช้ปลั๊กอิน AI, การค้นหา, ภาพหน้าจอ หรือการดึงเนื้อหาสำหรับงานนี้ เพื่อกำหนดเพดานต่อปลั๊กอิน",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "ปลั๊กอินที่มีสิทธิ์ทั้งหมดมีเพดานแล้ว",
+                        "noMatchingPlugins": "ไม่มีปลั๊กอินที่ตรงกับการค้นหานี้",
+                        "capLabel": "เพดานรายเดือน ({currency})",
+                        "allowOverageLabel": "อนุญาตให้ใช้เกินเพดาน",
+                        "addButton": "เพิ่มเพดาน",
+                        "saveButton": "บันทึก",
+                        "deleteAria": "ลบงบประมาณ",
+                        "errorPluginRequired": "ต้องระบุรหัสปลั๊กอิน",
+                        "errorPluginDuplicate": "มีงบประมาณสำหรับปลั๊กอินนี้อยู่แล้ว",
+                        "errorPositive": "ป้อนค่าเพดานที่เป็นบวก",
+                        "createSuccess": "สร้างงบประมาณปลั๊กอินสำเร็จ",
+                        "createError": "สร้างงบประมาณปลั๊กอินไม่สำเร็จ",
+                        "updateSuccess": "อัปเดตงบประมาณปลั๊กอินสำเร็จ",
+                        "updateError": "อัปเดตงบประมาณปลั๊กอินไม่สำเร็จ",
+                        "deleteSuccess": "ลบงบประมาณปลั๊กอินสำเร็จ",
+                        "deleteError": "ลบงบประมาณปลั๊กอินไม่สำเร็จ"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "ค่าใช้จ่ายตามปลั๊กอิน",
+                        "subheading": "{period}: รายละเอียดแบบอ่านอย่างเดียวจาก PluginUsageEvent",
+                        "empty": "ไม่มีการใช้งานที่บันทึกไว้ในช่วงนี้",
+                        "columnPlugin": "ปลั๊กอิน",
+                        "columnCapability": "ความสามารถ",
+                        "columnUnits": "หน่วย",
+                        "columnCost": "ค่าใช้จ่าย"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "ดาวน์โหลด CSV",
+                        "downloadingCsv": "กำลังเตรียม CSV…",
+                        "csvFailed": "ส่งออก CSV ไม่สำเร็จ"
                     }
                 },
                 "sourceSettings": "คลังต้นทาง",
@@ -6745,7 +6839,7 @@
                     },
                     "sourceTypes": {
                         "dataRepo": "คลังข้อมูล",
-                        "awesomeReadme": "Awesome README",
+                        "awesomeReadme": "README แบบ Awesome",
                         "linkExisting": "เชื่อมโยงคลังที่มีอยู่",
                         "worksConfig": ".works/works.yml"
                     }
@@ -6831,9 +6925,9 @@
                 "visibilityWarningNotRestored": "ดาวและผู้ติดตามจะไม่ถูกคืนหากคุณตั้งค่าคลังเป็นสาธารณะอีกครั้ง",
                 "visibilityConfirmPrivate": "ใช่ ตั้งค่าเป็นส่วนตัว",
                 "advancedPrompts": {
-                    "title": "Standard Pipeline",
+                    "title": "ไปป์ไลน์มาตรฐาน",
                     "subtitle": "พรอมต์แบบกำหนดเอง",
-                    "comparisonTitle": "Comparison",
+                    "comparisonTitle": "การเปรียบเทียบ",
                     "comparisonSubtitle": "พรอมต์แบบกำหนดเอง",
                     "save": "บันทึกพรอมต์",
                     "saveSuccess": "บันทึกพรอมต์ขั้นสูงเรียบร้อยแล้ว",
@@ -6841,12 +6935,12 @@
                     "saveComparisonSuccess": "บันทึกพรอมต์เปรียบเทียบเรียบร้อยแล้ว",
                     "prompts": {
                         "relevanceAssessment": {
-                            "title": "Relevance Assessment",
+                            "title": "การประเมินความเกี่ยวข้อง",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการกรองหน้าเว็บตามความเกี่ยวข้องกับหัวข้องานของคุณ",
                             "placeholder": "เช่น รวมเฉพาะหน้าที่เน้นโครงการโอเพ่นซอร์สเท่านั้น..."
                         },
                         "itemGeneration": {
-                            "title": "Item Generation",
+                            "title": "การสร้างรายการ",
                             "description": "คำแนะนำเพิ่มเติมสำหรับรายการเริ่มต้นที่สร้างโดย AI ก่อนการค้นหาเว็บ",
                             "placeholder": "เช่น เน้นโซลูชันระดับองค์กรที่มีการบำรุงรักษาที่ใช้งานอยู่..."
                         },
@@ -6856,27 +6950,27 @@
                             "placeholder": "เช่น ให้ความสำคัญกับเครื่องมือที่มีลิงก์เอกสารอย่างเป็นทางการ..."
                         },
                         "searchQuery": {
-                            "title": "Search Query Generation",
+                            "title": "การสร้างคำค้นหา",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการสร้างคำค้นหาเพื่อค้นหาเนื้อหา",
                             "placeholder": "เช่น รวมคำค้นหาที่มุ่งเป้าไปที่คลัง GitHub และเอกสารอย่างเป็นทางการ..."
                         },
                         "categorization": {
-                            "title": "Categorization",
+                            "title": "การจัดหมวดหมู่",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการจัดหมวดหมู่และแท็กที่ดึงรายการ",
                             "placeholder": "เช่น ใช้หมวดหมู่อาชีพ เช่น 'CLI Tools', 'Libraries', 'Frameworks'..."
                         },
                         "deduplication": {
-                            "title": "Deduplication",
+                            "title": "การลบรายการซ้ำ",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการระบุและลบรายการที่ซ้ำซ้อน",
                             "placeholder": "เช่น พิจารณารายการที่มีคลัง GitHub คล้ายกันว่าเป็นรายการซ้ำ..."
                         },
                         "sourceValidation": {
-                            "title": "Source Validation",
+                            "title": "การตรวจสอบแหล่งที่มา",
                             "description": "คำแนะนำเพิ่มเติมสำหรับการตรวจสอบ URL แหล่งที่มารายการ",
                             "placeholder": "เช่น ชอบเว็บไซต์โครงการอย่างเป็นทางการมากกว่าการรีวิวจากบุคคลที่สาม..."
                         },
                         "comparisonCustomPrompt": {
-                            "title": "Custom Prompt",
+                            "title": "พรอมต์แบบกำหนดเอง",
                             "description": "คำแนะนำเพิ่มเติมที่ต่อท้ายพรอมต์การสร้างการเปรียบเทียบ",
                             "placeholder": "เช่น \"Focus on pricing differences\", \"Write in a casual tone\""
                         }
@@ -6906,7 +7000,7 @@
                     },
                     "sections": {
                         "siteName": {
-                            "title": "Site Identity",
+                            "title": "อัตลักษณ์เว็บไซต์",
                             "label": "ชื่อเว็บไซต์",
                             "placeholder": "งานของฉัน",
                             "helper": "ชื่อที่แสดงในส่วนหัวเว็บไซต์และแท็บเบราว์เซอร์"
@@ -6917,7 +7011,7 @@
                             "helper": "URL ของบริษัทหรือเว็บไซต์งานของคุณ"
                         },
                         "global": {
-                            "title": "Global Features",
+                            "title": "ฟีเจอร์ส่วนกลาง",
                             "categories": "หมวดหมู่",
                             "categoriesHelper": "แสดงการกรองและนำทางหมวดหมู่",
                             "collections": "คอลเลกชัน",
@@ -6930,7 +7024,7 @@
                             "surveysHelper": "เปิดใช้งานฟังก์ชันแบบสำรวจ"
                         },
                         "header": {
-                            "title": "Header Settings",
+                            "title": "การตั้งค่าส่วนหัว",
                             "submit": "ปุ่มส่ง",
                             "submitHelper": "แสดงปุ่มส่งรายการในส่วนหัว",
                             "pricing": "ลิงก์ราคา",
@@ -6943,21 +7037,21 @@
                             "themeSelectorHelper": "อนุญาตให้ผู้ใช้สลับระหว่างธีม",
                             "defaults": "ค่าเริ่มต้น",
                             "defaultLayout": "Layout เริ่มต้น",
-                            "layoutHome1": "Home 1",
-                            "layoutHome2": "Home 2",
-                            "layoutHome3": "Home 3",
+                            "layoutHome1": "หน้าหลัก 1",
+                            "layoutHome2": "หน้าหลัก 2",
+                            "layoutHome3": "หน้าหลัก 3",
                             "defaultTheme": "ธีมเริ่มต้น",
                             "themeLight": "สว่าง",
                             "themeDark": "มืด",
                             "themeSystem": "ระบบ",
                             "defaultPagination": "Pagination เริ่มต้น",
                             "paginationStandard": "มาตรฐาน",
-                            "paginationInfinite": "Infinite Scroll",
-                            "paginationLoadMore": "Load More"
+                            "paginationInfinite": "เลื่อนดูต่อเนื่องไม่สิ้นสุด",
+                            "paginationLoadMore": "โหลดเพิ่มเติม"
                         },
                         "homepage": {
-                            "title": "Homepage Settings",
-                            "hero": "Hero Section",
+                            "title": "การตั้งค่าหน้าหลัก",
+                            "hero": "ส่วน hero",
                             "heroHelper": "แสดงส่วน hero พร้อมชื่อเรื่องและคำอธิบาย",
                             "search": "แถบค้นหา",
                             "searchHelper": "แสดงแถบค้นหาในหน้าหลัก",
@@ -6972,7 +7066,7 @@
                             "sortAlphabetical": "ตามตัวอักษร"
                         },
                         "footer": {
-                            "title": "Footer Settings",
+                            "title": "การตั้งค่าส่วนท้าย",
                             "subscribe": "สมัครรับจดหมายข่าว",
                             "subscribeHelper": "แสดงฟอร์มสมัครรับจดหมายข่าว",
                             "version": "แสดงเวอร์ชัน",
@@ -6981,7 +7075,7 @@
                             "themeSelectorHelper": "แสดงตัวสลับธีมในส่วนท้าย"
                         },
                         "customMenu": {
-                            "title": "Custom Menu Links",
+                            "title": "ลิงก์เมนูแบบกำหนดเอง",
                             "description": "เพิ่มลิงก์แบบกำหนดเองลงในนำทางส่วนหัวและส่วนท้ายของเว็บไซต์",
                             "headerLinks": "ลิงก์ส่วนหัว",
                             "footerLinks": "ลิงก์ส่วนท้าย",
@@ -6995,7 +7089,7 @@
                     }
                 },
                 "committer": {
-                    "title": "Git Committer",
+                    "title": "ผู้ Commit ของ Git",
                     "description": "แทนที่ชื่อและอีเมลของผู้ commit สำหรับ git commits ในงานนี้ ทิ้งว่างเพื่อใช้การตั้งค่าของผู้ใช้หรือค่าเริ่มต้นของบัญชี",
                     "nameLabel": "ชื่อผู้ Commit",
                     "emailLabel": "อีเมลผู้ Commit",
@@ -7004,37 +7098,37 @@
                     "saveFailed": "ไม่สามารถบันทึกการตั้งค่า Committer ได้"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "การซิงค์ฟีดกิจกรรม",
+                    "subtitle": "เลือกวิธีที่แพลตฟอร์มรับรู้เหตุการณ์ฝั่งผู้ใช้จากเว็บไซต์ที่ปรับใช้ของไดเรกทอรีนี้ (การสมัคร การส่งรายการ รายงาน)",
+                    "defaultBadge": "ค่าเริ่มต้น",
+                    "modeLegend": "วิธีส่งข้อมูลของการซิงค์ฟีดกิจกรรม",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "ดึงข้อมูล",
+                            "description": "แพลตฟอร์มดึงข้อมูลจากเว็บไซต์ที่ปรับใช้เมื่อต้องการ โดยใช้ซีเคร็ต HMAC แยกตาม Work เทมเพลตต้องเปิดเอนด์พอยต์ `/_platform/events`"
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "ส่งข้อมูล",
+                            "description": "เว็บไซต์ที่ปรับใช้จะ POST แต่ละเหตุการณ์ไปยังแพลตฟอร์มพร้อมโทเค็น bearer ที่ใช้ร่วมกัน ผูกกันน้อยกว่า: เทมเพลตเพียงเรียก fetch สี่ครั้ง"
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "ปิดใช้งาน",
+                            "description": "เหตุการณ์ของเว็บไซต์จะไม่แสดงในฟีด บันทึกกิจกรรมของแพลตฟอร์มและประวัติการสร้างยังคงแสดงอยู่"
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "เปลี่ยนเป็นโหมด{mode}แล้ว",
+                    "modeUpdateFailed": "อัปเดตโหมดการซิงค์ไม่สำเร็จ",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "หมุนเวียนซีเคร็ตการซิงค์",
+                        "description": "สร้างซีเคร็ต HMAC ใหม่ เว็บไซต์ที่ปรับใช้จะเริ่มใช้ค่าใหม่หลังการปรับใช้ครั้งถัดไปเท่านั้น จึงต้องปรับใช้ใหม่",
+                        "action": "หมุนเวียนซีเคร็ต"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "หมุนเวียนซีเคร็ตการซิงค์ฟีดกิจกรรมหรือไม่? เว็บไซต์ที่ปรับใช้จะเริ่มล้มเหลวจนกว่าคุณจะสั่งปรับใช้ใหม่",
+                    "rotateSuccess": "หมุนเวียนซีเคร็ตแล้ว ปรับใช้ไดเรกทอรีนี้ใหม่เพื่อให้ค่าใหม่มีผล",
+                    "rotateFailed": "หมุนเวียนซีเคร็ตการซิงค์ไม่สำเร็จ",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "ดึงข้อมูลสำเร็จล่าสุด: {time}",
+                        "lastError": "ข้อผิดพลาดล่าสุด: {error}"
                     }
                 },
                 "providerRepoTitle": "คลัง {provider}",
@@ -7045,42 +7139,205 @@
                 "providerRepoUpdateFailed": "อัปเดตการตั้งค่าคลังไม่สำเร็จ",
                 "providerRepoDisabledNote": "การสร้างถูกปิดอยู่ คลังที่มีอยู่ยังคงเดิม เพียงแต่จะไม่ถูกอัปเดตอีก",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "การแยกงาน",
+                    "subtitle": "รันงานที่แยกไว้แต่ละงานบน branch ของตัวเองแทนสายหลักของ Work",
+                    "enableLabel": "แยกงานไว้ใน branch ของ worktree",
+                    "enableDescription": "เมื่อปิด เอเจนต์จะทำงานกับรีโพซิทอรีของ Work โดยตรง เมื่อเปิด งานแต่ละงานจะได้ branch ของตัวเองที่แตกออกมาจาก branch ฐาน",
+                    "baseBranchLabel": "Branch ฐาน",
+                    "baseBranchDescription": "Branch ที่ branch ของงานแตกออกมา เว้นว่างไว้เพื่อใช้ branch เริ่มต้นของรีโพซิทอรี",
+                    "baseBranchPlaceholder": "Branch เริ่มต้นของรีโพซิทอรี",
+                    "baseBranchSave": "บันทึก",
+                    "targetRepoLabel": "รีโพซิทอรีเป้าหมาย",
+                    "targetRepoWorkOutput": "รีโพซิทอรีผลลัพธ์ของ Work",
+                    "targetRepoLinked": "รีโพซิทอรีที่เชื่อมโยง (เร็วๆ นี้)",
+                    "cleanupLabel": "การล้าง branch",
+                    "cleanupOnMerge": "ลบ branch เมื่อ merge แล้ว",
+                    "cleanupManual": "เก็บ branch ไว้ (ล้างด้วยตนเอง)",
+                    "saved": "อัปเดตการตั้งค่าการแยกงานแล้ว",
+                    "saveFailed": "อัปเดตการตั้งค่าการแยกงานไม่สำเร็จ"
+                },
+                "defaultAgent": {
+                    "title": "เอเจนต์เริ่มต้น",
+                    "subtitle": "เอเจนต์ที่รันงานใหม่ของ Work นี้เมื่อไม่มีใครเลือกเอเจนต์: “รัน” งานของภารกิจ รอบแรกของเป้าหมาย และการเปลี่ยนแปลงแอป จะลองใช้เอเจนต์นี้ก่อน",
+                    "label": "เอเจนต์เริ่มต้น",
+                    "description": "ใช้กับเอเจนต์ที่ให้บริการหลาย Works หากไม่มีค่าเริ่มต้น เอเจนต์เพียงตัวเดียวของ Work จะรันงานของ Work นั้น เอเจนต์ที่คุณเก็บถาวรในภายหลังจะถูกข้าม",
+                    "none": "ไม่มีค่าเริ่มต้น (ใช้เอเจนต์เพียงตัวเดียวของ Work)",
+                    "ownerOnly": "เฉพาะเจ้าของ Work เท่านั้นที่เปลี่ยนเอเจนต์เริ่มต้นได้ เอเจนต์นี้รันงานของเจ้าของ",
+                    "saved": "อัปเดตเอเจนต์เริ่มต้นแล้ว",
+                    "saveFailed": "อัปเดตเอเจนต์เริ่มต้นไม่สำเร็จ"
+                },
+                "workSi": {
+                    "title": "Work SI แบบโฮสต์",
+                    "feedback": {
+                        "flag": "รายงานปัญหา",
+                        "privacy": "ส่งเหตุผลและรายการที่อ้างอิงไปยังเจ้าของ Work คำถามและคำตอบของคุณจะไม่อยู่ในรายงาน",
+                        "incorrect": "คำตอบไม่ถูกต้อง",
+                        "stale": "ข้อมูลล้าสมัย",
+                        "citation": "การอ้างอิงขาดหายหรือไม่ถูกต้อง",
+                        "send": "ส่งรายงาน",
+                        "sent": "ส่งรายงานถึงเจ้าของ Work แล้ว",
+                        "error": "บันทึกรายงานไม่ได้ ถามอีกครั้งเพื่อรับคำตอบใหม่",
+                        "queue": "ตรวจสอบรายงานคำตอบ",
+                        "loadingError": "โหลดรายงานปัจจุบันไม่ได้ โหลดรีลีสใหม่แล้วลองอีกครั้ง",
+                        "saveError": "อัปเดตรายงานนี้ไม่ได้ รีเฟรชรายการแล้วลองอีกครั้ง",
+                        "refresh": "รีเฟรชรายงาน",
+                        "close": "ปิดรายงาน",
+                        "done": "ไม่มีรายงานที่เปิดอยู่สำหรับรีลีสนี้",
+                        "scope": "ที่นี่แสดงเฉพาะรายงานของรีลีสที่ใช้งานอยู่ การตรวจสอบรายงานไม่ได้เป็นการอนุมัติข้อมูลสำหรับการฝึก",
+                        "reviewed": "ทำเครื่องหมายว่าตรวจสอบแล้ว",
+                        "dismissed": "ปิดทิ้ง",
+                        "empty": "ไม่มีรายการที่อ้างอิง",
+                        "work": "Work SI",
+                        "global": "Work SI และ Ever SI"
+                    },
+                    "comparison": {
+                        "title": "การเปลี่ยนแปลงในรีลีสที่ใช้งานอยู่",
+                        "summary": "ใหม่ {added} · อัปเดต {changed} · ไม่เปลี่ยนแปลง {retained} · นำออก {removed}",
+                        "profile": "โมเดลจะรันบนโปรไฟล์อื่น",
+                        "removeHint": "รายการที่เคยอนุมัติไว้แต่ไม่ได้เลือกจะถูกนำออกจาก Work SI หน้าไดเรกทอรีของรายการนั้นจะยังคงเผยแพร่อยู่",
+                        "added": "ใหม่",
+                        "changed": "อัปเดตแล้ว",
+                        "retained": "ไม่เปลี่ยนแปลง",
+                        "stale": "รีลีสเปลี่ยนไปแล้ว โหลดรีลีสปัจจุบันใหม่และตรวจสอบแหล่งที่มาอีกครั้ง"
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "คำถามเกี่ยวกับไดเรกทอรีนี้",
+                        "description": "ส่งเฉพาะคำถามนี้ไปยังโมเดลของไดเรกทอรี ใช้ข้อมูลสาธารณะ คำขอนี้นับรวมในโควตาของ Work",
+                        "global": "ให้ Ever SI ตรวจสอบหลักฐานสาธารณะด้วย",
+                        "ask": "ถาม Work SI",
+                        "both": "ถาม Work SI และ Ever SI",
+                        "empty": "ไม่มีรายการที่อนุมัติซึ่งรองรับคำตอบได้",
+                        "sources": "แหล่งที่มาของไดเรกทอรี",
+                        "clear": "ล้าง",
+                        "error": "รีลีสหรือสิทธิ์เข้าถึงอาจเปลี่ยนไปแล้ว เปิดตัวสลับอีกครั้งเพื่อตรวจสอบใหม่"
+                    },
+                    "training": {
+                        "title": "การอนุมัติการ fine-tune",
+                        "review": "ตรวจสอบตัวอย่างที่มีสัญญาอนุญาต",
+                        "help": "เลือกตัวอย่างที่ผู้ฝึกโมเดลอ่านได้สำหรับ Work นี้ได้นานสูงสุด 24 ชั่วโมง การอนุมัติไม่ได้เริ่มกระบวนการฝึกหรืออนุญาตให้ใช้จ่าย",
+                        "empty": "ไม่มีตัวอย่างที่มีสัญญาอนุญาตซึ่งตรงกับรีลีสปัจจุบัน",
+                        "active": "อนุมัติ {count, plural, other {# ตัวอย่าง}} แล้วจนถึง {until} UTC",
+                        "license": "หมายเลขอ้างอิงสัญญาอนุญาต {id}",
+                        "rights": "ฉันมีสิทธิ์ใช้ตัวอย่างเหล่านี้เพื่อ fine-tune Qwen4 35B สำหรับ Work นี้",
+                        "receipt": "รหัสการอนุมัติ {id}",
+                        "approve": "อนุมัติ {count, plural, other {# ตัวอย่าง}}",
+                        "stage": {
+                            "preparing": "กำลังเตรียมกระบวนการฝึก",
+                            "running": "กำลังฝึก",
+                            "review": "ผลการฝึกต้องได้รับการตรวจสอบ",
+                            "registered": "ลงทะเบียนโมเดลเพื่อตรวจสอบแล้ว",
+                            "cancelled": "ยกเลิกการฝึกแล้ว",
+                            "stopped": "หยุดการฝึกแล้ว",
+                            "expired": "การลงทะเบียนโมเดลหมดอายุแล้ว"
+                        },
+                        "provider": {
+                            "customer": "โครงสร้างพื้นฐานของลูกค้า",
+                            "local": "โครงสร้างพื้นฐานแบบโฮสต์เอง",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · ครั้งที่ {attempt, number}",
+                        "reserved": "จองหน่วยประมวลผล {units} หน่วย · รอคิดค่าใช้จ่าย",
+                        "measured": "ใช้หน่วยประมวลผล {units} หน่วย · {cost}",
+                        "wiped": "ล้างไฟล์การฝึกชั่วคราวแล้ว",
+                        "wipePending": "ยังไม่ยืนยันการล้างไฟล์ชั่วคราว",
+                        "unavailable": "ไม่มีความคืบหน้าการฝึกที่ยืนยันแล้วสำหรับการอนุมัตินี้",
+                        "refresh": "ตรวจสอบความคืบหน้าการฝึก",
+                        "withdrawHint": "การถอนการอนุมัติจะบล็อกการอ่านในอนาคต แต่ลบสำเนาที่ผู้ฝึกได้รับไปแล้วไม่ได้",
+                        "withdraw": "ถอนการอนุมัติการฝึก",
+                        "withdrawn": "ถอนการอนุมัติการฝึกแล้ว",
+                        "error": "ยืนยันการอนุมัติปัจจุบันไม่ได้ โหลดโมเดลใหม่และตรวจสอบสิทธิ์เข้าถึงก่อนลองอีกครั้ง"
+                    },
+                    "readyHint": "ตรวจสอบแหล่งที่มาของคุณและเปิดใช้งานโมเดลด้านบนเพื่อเชื่อมต่อไดเรกทอรีนี้",
+                    "draftTitle": "ร่างรายการด้วย Work SI",
+                    "discoverable": "ทุกคนดูรายการเหล่านี้ได้ผ่านฟีดไดเรกทอรีสาธารณะขณะที่แชท Work SI เปิดใช้งานอยู่",
+                    "pipeline": "ไปป์ไลน์การสร้าง",
+                    "standard": "มาตรฐาน · พยายามหนึ่งครั้ง",
+                    "agent": "เอเจนต์ · แก้ไขได้หนึ่งครั้ง",
+                    "decisionError": "บันทึกผลการตรวจสอบไม่ได้ ตรวจสอบสิทธิ์เข้าถึงของคุณและรีลีสปัจจุบัน",
+                    "rejectDraft": "ปฏิเสธฉบับร่าง",
+                    "rejected": "ปฏิเสธฉบับร่างแล้ว ไม่มีการเพิ่มรายการ",
+                    "excerpt": "วางข้อความ 30–6,000 อักขระจากแหล่งที่มาสาธารณะ Work SI จะได้รับข้อความนี้และที่อยู่ HTTPS ด้านบน ลบรายละเอียดส่วนตัวออกและใช้ที่อยู่ที่ไม่มีพารามิเตอร์คิวรี",
+                    "draftAction": "สร้างฉบับร่าง",
+                    "draftError": "ไม่ได้สร้างฉบับร่าง ตรวจสอบแหล่งที่มา ดูว่ามีรายการซ้ำหรือไม่ และยืนยันว่า Work นี้มีโมเดลที่ใช้งานอยู่",
+                    "applyDraft": "ใช้ชื่อและคำอธิบายนี้",
+                    "manage": "จัดการโมเดลและแหล่งที่มา",
+                    "profile": "โครงสร้างพื้นฐานที่อนุมัติ",
+                    "review": "ตรวจสอบแหล่งที่มาของไดเรกทอรี",
+                    "active": "{count, plural, other {อนุมัติแล้ว # รายการ}} · {remaining, plural, other {เหลือคำขอ # ครั้ง}}",
+                    "approve": "อนุมัติเฉพาะข้อมูลสาธารณะ ผู้เยี่ยมชมจะเห็นข้อความที่เลือก การเปิดใช้งานโมเดลอาจมีค่าประมวลผลและอนุญาตคำขอได้สูงสุด {limit} ครั้งในรีลีสนี้ แต่ไม่ได้เริ่มการฝึก",
+                    "all": "เลือกทั้งหมด {count} รายการ",
+                    "empty": "ไม่พบรายการในไดเรกทอรีที่มีสิทธิ์",
+                    "activate": "เปิดใช้งานด้วย {count, plural, other {# รายการ}}",
+                    "check": "ตรวจสอบความพร้อมของโมเดล",
+                    "pending": "โมเดลกำลังเริ่มทำงาน รีลีสก่อนหน้าจะยังใช้งานอยู่จนกว่าโมเดลใหม่จะพร้อม",
+                    "published": "รีลีสใช้งานอยู่ เลือก Work SI เป็นบริการแชทและบันทึกการตั้งค่าแชทเพื่อแสดงต่อผู้เยี่ยมชม",
+                    "revoke": "เพิกถอนรีลีส",
+                    "confirmRevoke": "หยุดให้บริการรีลีสปัจจุบันทันทีหรือไม่? ตำแหน่งแชทจะยังบันทึกอยู่",
+                    "revokeNow": "หยุดให้บริการ",
+                    "cancel": "ยกเลิก",
+                    "revoked": "เพิกถอนรีลีสแล้ว ปิดแชทหรือเลือกบริการอื่นก่อนเผยแพร่เว็บไซต์",
+                    "error": "ดำเนินการคำขอไม่สำเร็จ โหลดรีลีสปัจจุบันใหม่และตรวจสอบแหล่งที่มาอีกครั้ง",
+                    "reload": "โหลดใหม่"
+                },
+                "directoryChat": {
+                    "title": "แชท AI ของไดเรกทอรี",
+                    "subtitle": "เลือกผู้ที่ตอบผู้เยี่ยมชมและตำแหน่งที่แชทปรากฏบนไดเรกทอรีนี้",
+                    "visibility": "แสดงแชทต่อผู้เยี่ยมชม",
+                    "on": "เปิด",
+                    "off": "ปิด",
+                    "inherit": "เว็บไซต์นี้ใช้ค่าเริ่มต้นของเทมเพลต เลือก “เปิด” หรือ “ปิด” เพื่อแทนที่ค่านี้",
+                    "offHelp": "ผู้เยี่ยมชมยังค้นหาในไดเรกทอรีได้ เลย์เอาต์แชทของคุณจะถูกบันทึกไว้ใช้ภายหลัง",
+                    "connection": "บริการแชท",
+                    "work-si": "Work SI สำหรับ Work นี้",
+                    "custom": "Work SI แบบโฮสต์เองหรือเอนด์พอยต์แบบกำหนดเอง",
+                    "template": "ผู้ให้บริการของเทมเพลต Classic",
+                    "available": "Work นี้มีเอนด์พอยต์ Work SI สาธารณะ",
+                    "unavailable": "ยังไม่ได้กำหนดเอนด์พอยต์ Work SI สาธารณะให้ Work นี้ ขอให้ผู้ดูแลระบบกำหนดให้หรือเลือกบริการแบบโฮสต์เอง",
+                    "changed": "เอนด์พอยต์ Work SI ที่กำหนดไว้เปลี่ยนไปแล้ว บันทึกเพื่ออัปเดตไดเรกทอรี",
+                    "nativeHelp": "เทมเพลต Classic ต้องมีคีย์ผู้ให้บริการ AI ของตัวเองบนเซิร์ฟเวอร์เว็บไซต์",
+                    "endpoint": "เอนด์พอยต์แชทสาธารณะ",
+                    "required": "ป้อนเอนด์พอยต์แชทสาธารณะเพื่อเปิดใช้แชท ห้ามใส่คีย์หรือโทเค็น",
+                    "endpointHelp": "ผู้เยี่ยมชมจะส่งคำถามไปยังที่อยู่นี้โดยตรง ใช้ HTTPS หรือพาธบนเว็บไซต์นี้ ห้ามใส่คีย์หรือโทเค็น",
+                    "invalid": "ป้อน URL แบบ HTTPS สาธารณะหรือพาธที่ขึ้นต้นด้วยเครื่องหมายทับหนึ่งตัว ไม่ต้องใส่ข้อมูลรับรอง สตริงคิวรี และแฟรกเมนต์",
+                    "placement": "ตำแหน่งแชท",
+                    "sidebar-left": "แถบด้านข้างซ้าย",
+                    "sidebar-right": "แถบด้านข้างขวา",
+                    "floating-left": "ล่างซ้าย",
+                    "floating-right": "ล่างขวา",
+                    "page": "เต็มหน้า",
+                    "canvas": "แชทและแคนวาส",
+                    "classicLayouts": "เลย์เอาต์ Classic เพิ่มเติม",
+                    "floating": "ลอย",
+                    "sidebar": "แถบด้านข้าง",
+                    "hero-takeover": "แทนที่ส่วน hero",
+                    "loadFailed": "อ่านการตั้งค่าแชทของ Work นี้ไม่ได้",
+                    "unsupported": "เทมเพลตเว็บไซต์ที่เลือกไม่รองรับแชทของไดเรกทอรี",
+                    "retry": "ลองอีกครั้ง",
+                    "save": "บันทึกการตั้งค่าแชท",
+                    "saved": "บันทึกการตั้งค่าแชทแล้ว การเปลี่ยนแปลงจะปรากฏเมื่อไดเรกทอรีรีเฟรชหรือปรับใช้ใหม่",
+                    "saveFailed": "บันทึกการตั้งค่าแชทไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "เกตคุณภาพ",
+                    "subtitle": "การตรวจสอบเพื่อการยอมรับเริ่มต้นที่งานซึ่งเอเจนต์ดำเนินการภายใต้ Work นี้ต้องผ่านก่อนเปิด pull request",
+                    "saved": "บันทึกการตั้งค่าเกตคุณภาพแล้ว",
+                    "saveFailed": "บันทึกการตั้งค่าเกตคุณภาพไม่สำเร็จ",
+                    "policyLabel": "นโยบายการตรวจสอบ",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "การตรวจสอบจะไม่รันเลย ลักษณะการทำงานเดิม: เกตถูกปิดสำหรับ Work นี้",
+                        "warn": "การตรวจสอบจะรันและรายงานผล แต่เกตสีแดงจะไม่บล็อกงาน",
+                        "required": "เกตสีแดงหรือที่ถูกข้ามจะบล็อกไม่ให้งานเปิด pull request"
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "ปิด: ไม่รันการตรวจสอบเลย",
+                    "policyWarn": "เตือน: รันและรายงานผลเท่านั้น",
+                    "policyRequired": "บังคับ: สีแดงจะบล็อก",
+                    "maxAttemptsLabel": "จำนวนครั้งสูงสุดของเกต",
+                    "maxAttemptsDescription": "จำนวนครั้งที่การรันลองใหม่ได้หลังเกตเป็นสีแดง ก่อนจะยอมแพ้และขอความช่วยเหลือ (1–5)",
+                    "defaultsLabel": "การตรวจสอบเริ่มต้น",
+                    "defaultsDescription": "ทุกงานภายใต้ Work นี้จะสืบทอดค่านี้ การตรวจสอบของงานที่มี id เดียวกันจะแทนที่ค่าเริ่มต้น",
+                    "defaultsSave": "บันทึกการตรวจสอบเริ่มต้น",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7098,39 +7355,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "การอ้างสิทธิ์การกำหนดเส้นทางเหตุการณ์ที่นำเข้า",
+                    "subtitle": "อ้างสิทธิ์คอนเทนเนอร์ภายนอกที่เหตุการณ์เป็นของ Work นี้ เหตุการณ์ที่นำเข้าซึ่งมีตัวระบุเหล่านี้จะถูกส่งมาที่นี่แทนที่จะอยู่ในระดับบัญชี รีโพซิทอรีไม่ได้แสดงไว้ที่นี่ เพราะเหตุการณ์ของรีโพซิทอรีถูกส่งผ่านรีโพซิทอรีที่ Work นี้ประกาศไว้อยู่แล้ว",
+                    "add": "เพิ่ม",
+                    "save": "บันทึกการอ้างสิทธิ์",
+                    "saved": "บันทึกการอ้างสิทธิ์การกำหนดเส้นทางแล้ว",
+                    "saveFailed": "บันทึกการอ้างสิทธิ์การกำหนดเส้นทางไม่ได้",
+                    "remove": "นำ {id} ออก",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "ช่องแชท",
+                            "helper": "ID ของช่องแชทที่ข้อความเป็นของ Work นี้ (เช่น ID ช่อง Slack อย่าง C0123456789)",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "ทีมในระบบติดตาม",
+                            "helper": "คีย์ทีมในระบบติดตามปัญหาที่ issue เป็นของ Work นี้ (เช่น ตัวระบุทีม ENG)",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "ฐานข้อมูลเอกสาร",
+                            "helper": "ID ของฐานข้อมูลเอกสารที่หน้าต่างๆ เป็นของ Work นี้ (เช่น ID ของฐานข้อมูล wiki หรือเอกสาร)",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "การประชุม",
+                            "helper": "ID ของการประชุมที่จัดซ้ำซึ่งบันทึกถอดเสียงและโน้ตเป็นของ Work นี้",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "ตัวระบุนี้ถูกอ้างสิทธิ์ภายใต้ประเภทนี้แล้ว",
+                        "tooLong": "ตัวระบุมีได้สูงสุด {max} อักขระ",
+                        "tooMany": "สูงสุด {max} ตัวระบุต่อประเภท"
                     }
                 }
             },
@@ -7325,12 +7582,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "ฐานความรู้",
+                "subtitle": "บริบทขององค์กรสำหรับแต่ละ Work: เอกสารที่เป็นพื้นฐานของการสร้างเนื้อหาและการสนทนา",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "เอกสาร",
+                        "empty": "แผนผังเอกสารจะแสดงที่นี่เมื่อคุณอัปโหลดหรือสร้างเอกสารในฐานความรู้",
                         "inheritedSection": {
                             "title": "รับช่วงต่อจากองค์กร",
                             "description": "เอกสารแบบอ่านอย่างเดียวที่เป็นขององค์กรของคุณ เปิดดูหรือสร้างเวอร์ชันท้องถิ่นทับ",
@@ -7338,26 +7595,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "ตัวแก้ไข",
+                        "empty": "เลือกเอกสารทางด้านซ้ายเพื่อดูหรือแก้ไข ลากไฟล์มาวางที่ใดก็ได้เพื่ออัปโหลด"
                     },
                     "ai": {
                         "title": "เอเจนต์ของพื้นที่ทำงาน",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "การสนทนากับเอเจนต์ของพื้นที่ทำงานจะแสดงที่นี่ ใช้ @kb:path เพื่อให้คำตอบอ้างอิงจากเอกสาร"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "แบรนด์",
+                    "legal": "กฎหมาย",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "สไตล์",
+                    "glossary": "อภิธานศัพท์",
+                    "competitors": "คู่แข่ง",
+                    "personas": "เพอร์โซนา",
+                    "research": "งานวิจัย",
+                    "output": "ผลลัพธ์",
+                    "freeform": "รูปแบบอิสระ",
+                    "decision": "การตัดสินใจ"
                 },
                 "inherited": {
                     "bannerLabel": "การแจ้งเตือนเอกสารที่รับช่วงต่อ",
@@ -7369,171 +7626,171 @@
                     "overrideErrorFallback": "ไม่สามารถสร้างสำเนาของเอกสารที่รับช่วงต่อได้ ลองอีกครั้งหรือรีเฟรชหน้า"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "ร่าง",
+                    "active": "ใช้งานอยู่",
+                    "archived": "เก็บถาวรแล้ว"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "ล็อกอยู่",
+                    "additions-only": "เพิ่มได้อย่างเดียว"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "เอกสารนี้ยังไม่มีเนื้อหา",
+                    "tagsLabel": "แท็ก"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "บันทึก",
+                    "saving": "กำลังบันทึก…",
+                    "saved": "บันทึกแล้ว",
+                    "error": "บันทึกไม่สำเร็จ",
+                    "idle": "ไม่มีการเปลี่ยนแปลง",
+                    "dirty": "มีการเปลี่ยนแปลงที่ยังไม่บันทึก…",
+                    "placeholder": "เริ่มพิมพ์เพื่อเพิ่มเนื้อหา…",
+                    "additionsOnlyBanner": "ล็อกแบบเพิ่มได้อย่างเดียว: เพิ่มเนื้อหาใหม่ต่อท้ายได้ แต่เซิร์ฟเวอร์จะปฏิเสธการแก้ไขหรือการลบบรรทัดที่มีอยู่"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "ล็อก",
+                    "unlock": "ปลดล็อก",
+                    "modeLabel": "โหมดล็อก"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "อัปโหลดไปยังฐานความรู้",
+                    "hint": "ลากและวางไฟล์ที่นี่ หรือคลิกเรียกดูไฟล์ ระบบจะดึงข้อความจากไฟล์ Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV และ PPTX โดยอัตโนมัติ",
+                    "browse": "เรียกดูไฟล์",
+                    "dismiss": "ปิด",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "อยู่ในคิว",
+                        "uploading": "กำลังอัปโหลด",
+                        "succeeded": "อัปโหลดแล้ว",
+                        "failed": "ล้มเหลว"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "จัดประเภทไฟล์ที่อัปโหลด",
+                    "subtitle": "เลือกคลาสของเอกสาร คำอธิบาย (ไม่บังคับ) และแท็ก แก้ไขชื่อของแต่ละไฟล์ได้ด้านล่าง",
+                    "classLabel": "คลาสของเอกสาร",
+                    "descriptionLabel": "คำอธิบาย (ไม่บังคับ)",
+                    "tagsLabel": "แท็ก",
+                    "tagsPlaceholder": "พิมพ์เพื่อค้นหาหรือเพิ่มแท็ก กด Enter เพื่อยืนยัน",
+                    "tagsFetchFailed": "ไม่สามารถโหลดแท็กที่มีอยู่ได้ ({error}) คุณยังพิมพ์แท็กใหม่ได้",
+                    "titleLabel": "ชื่อ",
+                    "removeTag": "ลบแท็ก {tag}",
+                    "cancel": "ยกเลิก",
+                    "confirm": "อัปโหลด {count, plural, other {# ไฟล์}}"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "ตัวแสดง PDF",
+                    "tooLargeTitle": "PDF มีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเปิดดูในโปรแกรมอ่าน PDF ในเครื่องของคุณ",
+                    "download": "ดาวน์โหลด PDF"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "ตัวแสดง DOCX",
+                    "loading": "กำลังแสดงเอกสาร Word…",
+                    "renderFailed": "ไม่สามารถแสดง DOCX นี้ในหน้าได้ ({error})",
+                    "tooLargeTitle": "DOCX มีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเปิดใน Word",
+                    "download": "ดาวน์โหลด DOCX"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "ตัวแสดงสเปรดชีต",
+                    "loading": "กำลังแสดงสเปรดชีต…",
+                    "renderFailed": "ไม่สามารถแสดง XLSX นี้ในหน้าได้ ({error})",
+                    "tooLargeTitle": "สเปรดชีตมีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเปิดใน Excel",
+                    "download": "ดาวน์โหลด XLSX",
+                    "sheetTabsLabel": "แท็บเวิร์กชีต",
+                    "truncated": "แสดง {cap} แถวแรกจากทั้งหมด {total} แถว ดาวน์โหลดไฟล์เพื่อดูส่วนที่เหลือ",
+                    "emptyWorkbook": "เวิร์กบุ๊กไม่มีเวิร์กชีต"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "ตัวแสดงรูปภาพ",
+                    "tooLargeTitle": "รูปภาพมีขนาดใหญ่เกินกว่าจะแสดงตัวอย่างในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลด",
+                    "download": "ดาวน์โหลดรูปภาพ"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "ตัวแสดงวิดีโอ",
+                    "tooLargeTitle": "วิดีโอมีขนาดใหญ่เกินกว่าจะสตรีมในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเล่นในเครื่องของคุณ",
+                    "download": "ดาวน์โหลดวิดีโอ",
+                    "unsupported": "เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอในหน้า"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "ตัวแสดงเสียง",
+                    "tooLargeTitle": "ไฟล์เสียงมีขนาดใหญ่เกินกว่าจะสตรีมในหน้า",
+                    "tooLargeBody": "ไฟล์นี้มีขนาด {size} เกินขีดจำกัดการแสดงในหน้าที่ {cap} คลิกเพื่อดาวน์โหลดและเล่นในเครื่องของคุณ",
+                    "download": "ดาวน์โหลดเสียง",
+                    "unsupported": "เบราว์เซอร์ของคุณไม่รองรับการเล่นเสียงในหน้า"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "ค้นหาในฐานความรู้…",
+                    "dialogLabel": "ค้นหาในฐานความรู้",
+                    "inputLabel": "คำค้นหา",
+                    "placeholder": "พิมพ์เพื่อค้นหาเอกสาร…",
+                    "hint": "พิมพ์อย่างน้อย {min} ตัวอักษรเพื่อค้นหา",
+                    "loading": "กำลังค้นหา…",
+                    "empty": "ไม่มีเอกสารที่ตรงกับ \"{query}\"",
+                    "error": "การค้นหาล้มเหลว ({error})"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "พิมพ์เพื่อค้นหาเอกสารในฐานความรู้…",
+                    "empty": "ไม่มีเอกสารที่ตรงกับ \"{query}\"",
+                    "listLabel": "คำแนะนำวิกิลิงก์"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "พิมพ์เพื่อค้นหาเอกสารในฐานความรู้หรือเอเจนต์…",
+                    "empty": "ไม่มีสิ่งใดตรงกับ \"{query}\"",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "เอกสาร",
+                        "agents": "เอเจนต์"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "กำลังโหลดการอ้างอิง…",
+                    "missing": "ไม่พบการอ้างอิง \"{raw}\" ในฐานความรู้นี้",
+                    "error": "ไม่สามารถระบุแหล่งที่มาของการอ้างอิงได้ ({error})",
+                    "open": "เปิดเอกสาร",
+                    "citedLabel": "อ้างอิง:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "ประวัติเอกสาร",
+                    "dialogLabel": "ประวัติเอกสารในฐานความรู้",
+                    "close": "ปิด",
+                    "loading": "กำลังโหลดประวัติ…",
+                    "error": "ไม่สามารถโหลดประวัติได้ ({error})",
+                    "empty": "ยังไม่มีเวอร์ชันก่อนหน้า การแก้ไขจะแสดงที่นี่เมื่อเอกสารถูกมิเรอร์ไปยัง Git แล้ว",
+                    "cancel": "ยกเลิก",
+                    "restore": "กู้คืนเป็น {sha}",
+                    "restoring": "กำลังกู้คืน…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "รายละเอียดเอกสาร",
+                    "subtitle": "ข้อมูลเมตา สถานะการล็อก และประวัติของเอกสารนี้",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "คลาส",
+                        "status": "สถานะ",
+                        "lock": "การล็อก",
+                        "tags": "แท็ก",
+                        "description": "คำอธิบาย",
+                        "language": "ภาษา",
+                        "source": "แหล่งที่มา",
+                        "counts": "ความยาว",
+                        "history": "ประวัติ"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "ไม่ได้ล็อก",
+                    "emptyTags": "ไม่มีแท็ก",
+                    "emptyDescription": "ไม่มีคำอธิบาย",
+                    "wordCount": "{count, plural, other {# คำ}}",
+                    "tokenCount": "{count, plural, other {# โทเค็น}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "ผู้ใช้",
+                        "agent": "เอเจนต์",
+                        "imported": "นำเข้า",
+                        "seeded": "เริ่มต้น"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "ดูประวัติ Git",
+                    "historyComingSoon": "มุมมองประวัติ Git จะมาในการอัปเดตฐานความรู้ครั้งถัดไป"
                 },
                 "addDoc": {
                     "button": "+ เพิ่ม",
@@ -7564,262 +7821,268 @@
                     "errorPartial": "ลบสำเร็จ {ok}, ล้มเหลว {failed}"
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "ตรวจสอบ",
+                    "navAria": "คิวตรวจสอบ: เอกสาร {count} ฉบับรอการตรวจสอบ",
+                    "metaTitle": "คิวตรวจสอบของฐานความรู้",
+                    "title": "คิวตรวจสอบ",
+                    "subtitle": "บันทึกที่เอเจนต์เขียนจะไม่ถูกใช้ในบริบทของเอเจนต์จนกว่าคุณจะยอมรับ",
+                    "empty": "ไม่มีรายการให้ตรวจสอบ เอกสารใหม่ที่เอเจนต์เขียนจะแสดงที่นี่",
+                    "loading": "กำลังโหลดคิวตรวจสอบ…",
+                    "retry": "ลองอีกครั้ง",
+                    "source": "จาก {source}",
+                    "accept": "ยอมรับ",
+                    "editThenAccept": "แก้ไขและยอมรับ",
+                    "supersede": "แทนที่",
+                    "supersedePrompt": "แทนที่ด้วย",
+                    "supersedePlaceholder": "เลือกการตัดสินใจที่จะคงไว้…",
+                    "supersedeConfirm": "แทนที่",
+                    "archive": "เก็บถาวร",
+                    "cancel": "ยกเลิก",
+                    "preview": "แสดงหรือซ่อนตัวอย่างเนื้อหา",
+                    "previewLoading": "กำลังโหลดตัวอย่าง…",
+                    "previewEmpty": "เอกสารนี้ยังไม่มีเนื้อหา",
+                    "bannerMessage": "เอกสารนี้กำลังรอการตรวจสอบ และยังไม่ถูกใช้ในบริบทของเอเจนต์ แก้ไขหากจำเป็น แล้วจึงยอมรับ"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "เวิร์กเบนช์ฐานความรู้",
+                    "metaTitle": "เวิร์กเบนช์ฐานความรู้",
+                    "empty": "เลือกเอกสารจากแผนผัง หรือลากไฟล์มาวางบนแผนผังเพื่ออัปโหลด",
                     "tab": {
                         "kb": "ฐานความรู้",
-                        "originals": "Originals",
+                        "originals": "ไฟล์ต้นฉบับ",
                         "agentMemory": "หน่วยความจำเอเจนต์"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "ยังไม่มีไฟล์ต้นฉบับ ลากไฟล์มาวางบนแผนผังเพื่ออัปโหลด",
+                        "loading": "กำลังโหลดไฟล์ต้นฉบับ…",
+                        "error": "ไม่สามารถโหลดไฟล์ต้นฉบับได้",
+                        "retry": "ลองดึงข้อความอีกครั้ง",
+                        "retrying": "กำลังลองอีกครั้ง…",
+                        "openDocument": "เปิดเอกสารที่ดึงข้อความแล้ว",
+                        "download": "ดาวน์โหลดไฟล์ต้นฉบับ",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "รอดำเนินการ",
+                            "running": "กำลังดึงข้อความ…",
+                            "succeeded": "ดึงข้อความแล้ว",
+                            "skipped": "ดึงข้อความไม่ได้",
+                            "failed": "ดึงข้อความไม่สำเร็จ"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "ตัวอย่าง",
+                        "savedAt": "บันทึกเมื่อ {seconds} วินาทีที่แล้ว",
+                        "saving": "กำลังบันทึก…",
+                        "placeholder": "เริ่มเขียน…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "กำลังค้นหาเอกสาร…",
+                        "noMatches": "ไม่พบรายการที่ตรงกัน พิมพ์เพิ่มอีก",
+                        "listLabel": "คำแนะนำวิกิลิงก์"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "กำลังค้นหา…",
+                        "noMatches": "ไม่พบรายการที่ตรงกัน พิมพ์เพิ่มอีก",
+                        "listLabel": "คำแนะนำการกล่าวถึง",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "เอกสาร",
+                            "agent": "เอเจนต์"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "เอกสารนี้ถูกแก้ไขจากที่อื่น โหลดใหม่เพื่อดูเวอร์ชันล่าสุด",
+                    "reload": "โหลดใหม่",
                     "keepMine": "เก็บเวอร์ชันของฉัน",
-                    "locked": "This document is locked.",
+                    "locked": "เอกสารนี้ถูกล็อก",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "วางไฟล์ที่นี่เพื่ออัปโหลด",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "อัปโหลดไปยังฐานความรู้",
+                            "targetClass": "คลาสปลายทาง",
+                            "tags": "แท็ก",
+                            "tagsPlaceholder": "พิมพ์แท็กแล้วกด Enter",
+                            "description": "คำอธิบาย",
+                            "descriptionPlaceholder": "สรุปสั้นๆ ของไฟล์ที่คุณกำลังอัปโหลด",
+                            "autoClassify": "ให้เอเจนต์จัดประเภทใหม่หลังดึงข้อความ",
+                            "upload": "อัปโหลด",
+                            "cancel": "ยกเลิก"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "กำลังอัปโหลด",
+                            "done": "เสร็จสิ้น",
+                            "failed": "ล้มเหลว"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "ข้อมูลเมตา",
+                        "class": "คลาส",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "แท็ก",
+                            "add": "เพิ่มแท็ก",
+                            "placeholder": "พิมพ์แท็กแล้วกด Enter",
+                            "remove": "ลบแท็ก {tag}"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "คำอธิบาย",
+                        "descriptionPlaceholder": "สรุปสั้นๆ ของเอกสารนี้",
+                        "status": "สถานะ",
+                        "statusActive": "ใช้งานอยู่",
+                        "statusArchived": "เก็บถาวรแล้ว",
+                        "statusDraft": "ร่าง",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "ล็อกอยู่",
+                            "mode": "โหมดล็อก",
+                            "modeFull": "ล็อกทั้งหมด",
+                            "modeAdditionsOnly": "เพิ่มได้อย่างเดียว"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "ภาษา",
+                        "languagePlaceholder": "รหัส BCP-47 (เช่น en, en-US)",
+                        "languageInvalid": "ใช้รหัสภาษาที่ยาว 2 ถึง 8 ตัวอักษร (เช่น en, en-US)",
+                        "source": "แหล่งที่มา",
+                        "history": "ดูประวัติ Git",
+                        "historyComingSoon": "จะมาในเฟส E",
+                        "saveFailed": "บันทึกไม่สำเร็จ",
+                        "lockedBanner": "เอกสารนี้ถูกล็อก"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "แสดงตัวอย่างไม่ได้: ไฟล์มีขนาดใหญ่เกินไป",
+                            "description": "ไฟล์นี้มีขนาด {size} ซึ่งเกินขีดจำกัดการแสดงตัวอย่างในหน้าที่ {cap} ดาวน์โหลดเพื่อเปิดดูในเครื่อง",
+                            "download": "ดาวน์โหลดไฟล์ต้นฉบับ"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "ไม่มีตัวอย่างสำหรับรูปแบบนี้",
+                            "description": "ไม่มีตัวแสดงในหน้าสำหรับ {mime} ดาวน์โหลดไฟล์เพื่อเปิดในแอปพลิเคชันบนเครื่อง",
+                            "download": "ดาวน์โหลดไฟล์ต้นฉบับ"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "เปลี่ยนชื่อ",
+                        "renameTitle": "เปลี่ยนชื่อเอกสาร",
+                        "renameDescription": "กำหนดพาธใหม่ให้เอกสารนี้ ลิงก์ที่ชี้มายังเอกสารนี้ในเอกสารอื่นของ Work นี้จะได้รับการอัปเดตให้ตรงกัน",
+                        "renamePathLabel": "พาธ",
+                        "renamePathHint": "โฟลเดอร์คลาสและชื่อไฟล์ที่ลงท้ายด้วย .md เช่น brand/voice.md",
+                        "renameInvalidPath": "ใช้โฟลเดอร์คลาสและชื่อไฟล์ที่ลงท้ายด้วย .md โดยมีเฉพาะตัวอักษร ตัวเลข ขีดกลาง ขีดล่าง และจุด (เช่น brand/voice.md)",
+                        "renamePathTaken": "มีเอกสารอื่นอยู่ที่พาธนั้นแล้ว",
+                        "renameLinkedFromLocked": "มีเอกสารที่ถูกล็อกลิงก์มายังเอกสารนี้ ปลดล็อกเอกสารเหล่านั้นก่อนเพื่อให้อัปเดตลิงก์ได้",
+                        "renameOrgDocumentPath": "พาธนั้นเป็นของเอกสารที่ Work นี้รับช่วงต่อจากองค์กร ไม่รองรับการเปลี่ยนชื่อไปยังหรือจากพาธนั้น",
                         "renamePathNesting": "ไม่สามารถเก็บเอกสารไว้ภายในพาธของเอกสารอื่นได้ (และไม่สามารถมีเอกสารอื่นอยู่ใต้พาธของตัวเองได้)",
                         "renameLinksSkipped": "เปลี่ยนชื่อแล้ว {count, plural, other {เอกสาร # รายการ}}ยังคงลิงก์ไปยังพาธเดิม: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "คุณเปลี่ยนชื่อเอกสารนี้ไม่ได้: เอกสารถูกล็อก หรือคุณไม่มีสิทธิ์แก้ไข Work นี้",
+                        "renameNotFound": "เอกสารนี้ไม่มีอยู่แล้ว โหลดหน้าใหม่",
+                        "renameFailed": "เปลี่ยนชื่อเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "duplicate": "ทำสำเนา",
+                        "lock": "ล็อก",
+                        "lockFull": "ล็อกทั้งหมด",
+                        "lockAdditionsOnly": "ล็อกแบบเพิ่มได้อย่างเดียว",
+                        "unlock": "ปลดล็อก",
+                        "archive": "เก็บถาวร",
+                        "delete": "ลบ",
+                        "copyPath": "คัดลอกพาธ",
+                        "copyWikilink": "คัดลอกวิกิลิงก์",
+                        "lockedDisabledTooltip": "ปลดล็อกเอกสารเพื่อดำเนินการนี้",
+                        "updateFailed": "บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง",
+                        "lockFailed": "ล็อกเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "unlockFailed": "ปลดล็อกเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "deleteFailed": "ลบเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "deleteConfirmTitle": "ลบเอกสารหรือไม่?",
+                        "deleteConfirmInstruction": "พิมพ์ \"{name}\" เพื่อยืนยัน การดำเนินการนี้ย้อนกลับไม่ได้",
+                        "deleteConfirmInput": "ชื่อเอกสาร",
+                        "deleteCancel": "ยกเลิก",
+                        "deleteConfirm": "ลบ"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "ค้นหาเอกสารในฐานความรู้…",
+                        "empty": "พิมพ์เพื่อค้นหาเอกสารในฐานความรู้",
+                        "noResults": "ไม่มีเอกสารที่ตรงกับการค้นหาของคุณ",
+                        "failed": "ไม่สามารถเรียกใช้การค้นหาได้",
+                        "searching": "กำลังค้นหา…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "คลาส",
+                            "tags": "แท็ก",
+                            "status": "สถานะ",
+                            "locked": "เฉพาะที่ล็อก",
+                            "language": "ภาษา"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "ประวัติ Git ของเอกสาร",
+                        "placeholder": "ยังไม่มี commit สำหรับเอกสารนี้",
+                        "placeholderDescription": "งานเบื้องหลังที่มิเรอร์ไปยัง Git จะเติมรายการนี้หลังจากการแก้ไขครั้งถัดไปเข้ามา หากยังเป็นเช่นนี้อยู่ ปลายทางฝั่งเซิร์ฟเวอร์อาจยังอยู่ระหว่างการเปิดใช้ ติดตามความคืบหน้าได้ที่ EW-732",
+                        "restore": "กู้คืน",
+                        "restored": "กู้คืนแล้ว",
+                        "failed": "กู้คืนไม่สำเร็จ",
+                        "close": "ปิด"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "ค้นหาในหน่วยความจำ",
+                    "searchPlaceholder": "ค้นหาชื่อและเนื้อหา…",
+                    "clear": "ล้างตัวกรอง",
+                    "typeLabel": "ประเภท",
+                    "sourceLabel": "แหล่งที่มา",
+                    "noMatches": "ไม่มีเอกสารที่ตรงกับตัวกรองเหล่านี้",
+                    "activeCount": "ตรงกัน {count} รายการ",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "มนุษย์",
+                        "agent": "เอเจนต์",
+                        "synthesized": "สังเคราะห์",
+                        "connector": "ตัวเชื่อมต่อ"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "เขียนโดยบุคคล",
+                        "agent": "เขียนโดยการรันของเอเจนต์",
+                        "synthesized": "ผสานโดยการรวมหน่วยความจำ",
+                        "connector": "มาจากเครื่องมือที่เชื่อมต่อ: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "สุขภาพของหน่วยความจำ",
+                    "subtitle": "ฐานความรู้ตอบคำถามที่เอเจนต์ถามจริงได้ดีเพียงใด",
+                    "loading": "กำลังวัดสุขภาพของหน่วยความจำ…",
+                    "error": "ไม่สามารถโหลดสุขภาพของหน่วยความจำได้",
+                    "retry": "ลองอีกครั้ง",
+                    "window": "{days} วันล่าสุด",
+                    "notMeasurable": "ยังวัดไม่ได้",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "อัตราการใช้เอกสารที่ดึงมา",
+                        "explainer": "จากเอกสารที่เรานำไปให้เอเจนต์ เอเจนต์ใช้จริงกี่ฉบับ ค่าต่ำหมายความว่าเรากำลังใส่สิ่งที่ไม่เหมาะสมลงในบริบท",
+                        "detail": "เอกสารที่ใส่ในบริบทถูกอ้างอิง {cited} จาก {retrieved} ฉบับ",
+                        "noSignal": "ยังไม่มีสิ่งใดอ้างอิงเอกสาร จึงยังวัดค่านี้ไม่ได้ ค่า 0% ตรงนี้จะเป็นการเดา ไม่ใช่ข้อเท็จจริง"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "การตัดสินใจที่ล้าสมัย",
+                        "explainer": "การตัดสินใจที่ได้ข้อสรุปแล้วแต่ไม่มีใครแตะต้องมา {days} วัน ค่าสูงหมายความว่าบันทึกการตัดสินใจเริ่มห่างจากวิธีที่ทีมทำงานจริง",
+                        "detail": "การตัดสินใจที่ยอมรับแล้ว {stale} จาก {accepted} รายการล้าสมัย",
+                        "none": "ยังไม่มีการตัดสินใจที่ยอมรับแล้ว"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "รอการตรวจสอบ",
+                        "explainer": "บันทึกที่เอเจนต์เขียนจะไม่ถูกใช้ในบริบทของเอเจนต์จนกว่าจะมีคนยอมรับ งานค้างที่เพิ่มขึ้นหมายความว่าสิ่งที่เรียนรู้ถูกบันทึกไว้แล้วถูกทิ้งไป",
+                        "detail": "รายการที่เก่าที่สุดรอมา {oldest} วัน เฉลี่ย {average} วัน",
+                        "none": "ไม่มีรายการรอการตรวจสอบ"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "คำถามที่เราตอบไม่ได้",
+                        "explainer": "การค้นหาที่ไม่พบผลลัพธ์ใดเลย รายการเหล่านี้จะถูกส่งเข้ารอบการรวมข้อมูลครั้งถัดไปเพื่อเป็นตัวเลือกสำหรับการสังเคราะห์",
+                        "occurrences": "ถูกถาม {count} ครั้ง",
+                        "none": "ทุกคำถามในช่วงเวลานี้ได้รับผลลัพธ์"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "ใส่ในบริบทแล้วแต่ไม่เคยถูกใช้",
+                        "retrievals": "ใส่ในบริบท {count} ครั้ง",
+                        "none": "ทุกอย่างที่ใส่ในบริบทถูกใช้แล้ว"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "ถามว่าทำไม",
+                    "title": "เหตุใดเอกสารนี้จึงปรากฏ",
+                    "subtitle": "ร่องรอยการดึงข้อมูลที่บันทึกไว้: ไม่ใช้ AI ไม่มีการเดา",
+                    "loading": "กำลังโหลดร่องรอยการดึงข้อมูล…",
+                    "error": "ไม่สามารถโหลดร่องรอยการดึงข้อมูลได้",
+                    "empty": "เอกสารนี้ไม่ถูกดึงข้อมูลเลยในช่วง {days} วันล่าสุด",
+                    "alwaysInjected": "ใส่ในบริบทเสมอ (ไม่มีคำค้น)",
+                    "resultCount": "ได้เอกสาร {count} ฉบับ",
+                    "citations": "ถูกอ้างอิง {count} ครั้ง",
+                    "total": "ดึงข้อมูล {count} ครั้งในช่วง {days} วันล่าสุด",
+                    "close": "ปิด"
                 }
             },
             "runsSummary": {
@@ -10227,6 +10490,68 @@
             "configureDeployProvider": "กำหนดค่าผู้ให้บริการการปรับใช้",
             "deployConfigured": "กำหนดค่าผู้ให้บริการการปรับใช้แล้ว ({provider})",
             "opened": "เปิด",
+            "toolLabels": {
+                "listWorks": "กำลังดึงงาน",
+                "getWorkDetails": "กำลังโหลดงาน",
+                "getStats": "กำลังโหลดสถิติ",
+                "getWorkItemsSummary": "กำลังโหลดสรุปรายการ",
+                "getWorkConfig": "กำลังโหลดการกำหนดค่า",
+                "getGenerationHistory": "กำลังโหลดประวัติ",
+                "getScheduleStatus": "กำลังตรวจสอบกำหนดการ",
+                "syncWork": "กำลังซิงค์งาน",
+                "checkGitConnection": "กำลังตรวจสอบ Git",
+                "checkDeployConnection": "กำลังตรวจสอบการเชื่อมต่อการปรับใช้",
+                "listGitProviders": "กำลังตรวจสอบผู้ให้บริการ",
+                "listAvailablePipelines": "กำลังโหลดไปป์ไลน์",
+                "createWorkManual": "กำลังสร้างงาน",
+                "createWorkWithAI": "กำลังสร้างงานด้วย AI",
+                "importWork": "กำลังนำเข้างาน",
+                "analyzeImportSource": "กำลังวิเคราะห์ที่เก็บโค้ด",
+                "inspectAppSource": "กำลังตรวจสอบที่เก็บโค้ด",
+                "updateWork": "กำลังอัปเดตงาน",
+                "deleteWork": "กำลังลบงาน",
+                "addItem": "กำลังเพิ่มรายการ",
+                "removeItem": "กำลังนำรายการออก",
+                "updateItem": "กำลังอัปเดตรายการ",
+                "generateItems": "กำลังเริ่มการสร้าง",
+                "checkItemHealth": "กำลังตรวจสอบสถานะของรายการ",
+                "regenerateMarkdown": "กำลังสร้าง Markdown ใหม่",
+                "deployWork": "กำลังปรับใช้",
+                "checkDeploymentStatus": "กำลังตรวจสอบการปรับใช้",
+                "listDomains": "กำลังโหลดโดเมน",
+                "setSchedule": "กำลังอัปเดตกำหนดการ",
+                "runScheduleNow": "กำลังเรียกใช้กำหนดการ",
+                "cancelSchedule": "กำลังยกเลิกกำหนดการ",
+                "webSearch": "กำลังค้นหาเว็บ",
+                "getUserInfo": "กำลังโหลดโปรไฟล์ผู้ใช้",
+                "suggestWorks": "กำลังค้นหาไอเดียสำหรับงานใหม่",
+                "navigate": "กำลังไปยังหน้า",
+                "reloadPage": "กำลังรีเฟรช"
+            },
+            "toolFailed": "{label}: ล้มเหลว",
+            "toolFailedWithError": "{label}: ล้มเหลว ({error})",
+            "connectFailed": "เชื่อมต่อไม่สำเร็จ",
+            "confirmCard": {
+                "title": "ยืนยันการดำเนินการนี้",
+                "destructive": "การดำเนินการนี้ย้อนกลับไม่ได้",
+                "privileged": "การดำเนินการนี้จะเปลี่ยนสิ่งที่เอเจนต์ของคุณทำได้ สิ่งที่รู้ หรือคำสั่งที่ได้รับ",
+                "confirm": "ยืนยัน",
+                "cancel": "ยกเลิก",
+                "confirming": "กำลังยืนยัน…",
+                "cancelled": "ยกเลิกแล้ว"
+            },
+            "searchResults": {
+                "unavailable": "การค้นหาไม่พร้อมใช้งาน",
+                "configure": "กำหนดค่าผู้ให้บริการค้นหา",
+                "noResults": "ไม่พบผลลัพธ์",
+                "moreResults": "{count, plural, other {อีก # ผลลัพธ์}}"
+            },
+            "inCanvas": "ในแคนวาส",
+            "stats": {
+                "works": "งาน",
+                "items": "รายการ",
+                "websites": "เว็บไซต์"
+            },
             "historyEmpty": "ยังไม่มีบทสนทนา ถาม Ever SI เพื่อเริ่มบทสนทนา",
             "historyUntitled": "สนทนาที่ไม่มีชื่อ",
             "historyToday": "วันนี้",
@@ -10268,6 +10593,37 @@
                 "noModels": "ไม่มีโมเดลที่ใช้ได้",
                 "context": "บริบท {value}"
             },
+            "conversations": {
+                "newConversation": "บทสนทนาใหม่",
+                "nameThis": "ตั้งชื่อบทสนทนานี้",
+                "nameHint": "หากล้างชื่อ จะแสดงข้อความแรกแทน",
+                "nameTooLong": "ชื่อยาวได้ไม่เกิน {max} อักขระ ชื่อนี้มี {count}",
+                "nameLabel": "ชื่อบทสนทนา",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "บันทึกชื่อไม่ได้ ลองอีกครั้ง",
+                "save": "บันทึก",
+                "cancel": "ยกเลิก",
+                "emptyTitle": "ยังไม่มีบทสนทนากับ {agent}",
+                "emptyBody": "ส่งข้อความเพื่อเริ่มบทสนทนา",
+                "emptyAction": "ส่งข้อความถึง {agent}",
+                "loadError": "โหลดบทสนทนาไม่ได้",
+                "tryAgain": "ลองอีกครั้ง",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "ภารกิจ",
+                    "task": "งาน",
+                    "work": "ผลงาน",
+                    "idea": "ความคิด",
+                    "agent": "เอเจนต์"
+                },
+                "messagesLoadError": "โหลดบทสนทนานี้ไม่ได้",
+                "startHint": "ส่งข้อความเพื่อเริ่มบทสนทนากับ {agent}",
+                "placeholder": "ข้อความถึง {agent}…",
+                "you": "คุณ",
+                "attachments": "ไฟล์ที่แนบ",
+                "attachmentFallbackName": "ไฟล์แนบ",
+                "openAttachment": "เปิด {name}"
+            },
             "changeCard": {
                 "starting": "กำลังเริ่ม…",
                 "cancelled": "ถูกยกเลิก",
@@ -10304,8 +10660,28 @@
                 "openCaps": "เปิดเพดาน"
             },
             "panel": {
+                "back": "กลับ",
+                "switch": "สลับ",
+                "switchPlaceholder": "ค้นหาเอเจนต์และบทสนทนา…",
+                "agents": "เอเจนต์",
                 "assistant": "Ever SI",
-                "close": "ปิด Ever SI"
+                "assistantHint": "Works เนื้อหา และข้อมูลของคุณ",
+                "noAgents": "ไม่มีเอเจนต์ที่ตรงกัน",
+                "agentsLoadError": "โหลดเอเจนต์ของคุณไม่ได้",
+                "close": "ปิด Ever SI",
+                "resetWidth": "รีเซ็ตความกว้าง",
+                "resizeHint": "ลาก หรือใช้ปุ่มลูกศร เพื่อปรับขนาด ดับเบิลคลิกหรือกด Home เพื่อรีเซ็ต",
+                "unread": "ยังไม่ได้อ่าน",
+                "aboutContext": "เลือกเอเจนต์เพื่อคุยเกี่ยวกับ {name}",
+                "notAddressable": "ติดต่อไม่ได้ในขณะนี้"
+            },
+            "mentions": {
+                "noMatch": "ไม่มีเอเจนต์หรือเพื่อนร่วมทีมที่ตรงกับ \"{query}\"",
+                "noMatchHint": "พิมพ์ต่อ หรือกด Esc เพื่อปล่อยไว้เป็นข้อความ",
+                "pickerHint": "↑↓ เลื่อน · ↵ แทรก · Esc ✕",
+                "pickerLabel": "เอเจนต์และเพื่อนร่วมทีมที่จะกล่าวถึง",
+                "loading": "กำลังค้นหา…",
+                "overLimit": "ข้อความหนึ่งรับการกล่าวถึงได้เพียง {max} รายการ ที่เหลือจะเป็นข้อความธรรมดา"
             },
             "secretOnce": {
                 "copy": "คัดลอก",
@@ -12097,6 +12473,54 @@
                 "description": "เอเจนต์ที่ได้รับมอบหมายจะหยุดส่งและรับผ่านที่อยู่นี้ ประวัติข้อความจะถูกลบไปด้วย หากต้องการเก็บประวัติไว้ ให้ปิดใช้งานที่อยู่แทน",
                 "cancel": "ยกเลิก",
                 "confirm": "ลบ"
+            },
+            "wizard": {
+                "title": "เพิ่มที่อยู่อีเมล",
+                "step": "ขั้นตอนที่ {step} จาก 4",
+                "directionQuestion": "ที่อยู่นี้ใช้สำหรับอะไร",
+                "directions": {
+                    "outbound": {
+                        "label": "ส่ง",
+                        "hint": "เอเจนต์ส่งอีเมลจากที่อยู่นี้"
+                    },
+                    "inbound": {
+                        "label": "รับ",
+                        "hint": "อีเมลที่ส่งมายังที่อยู่นี้จะถึงเอเจนต์"
+                    },
+                    "both": {
+                        "label": "ส่งและรับ",
+                        "hint": "กล่องจดหมายเดียวสำหรับทั้งสองอย่าง"
+                    }
+                },
+                "providerQuestion": "ผู้ให้บริการรายใดจัดการที่อยู่นี้",
+                "receivingNote": {
+                    "inbound": "มีเพียง {providers} ที่รับอีเมลได้ ต้องเปิดใช้งานและกำหนดค่าปลั๊กอินของผู้ให้บริการที่เลือกใน การตั้งค่า → ปลั๊กอิน",
+                    "both": "มีเพียง {providers} ที่ส่งและรับอีเมลได้ ต้องเปิดใช้งานและกำหนดค่าปลั๊กอินของผู้ให้บริการที่เลือกใน การตั้งค่า → ปลั๊กอิน"
+                },
+                "address": "ที่อยู่อีเมล",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "ชื่อผู้ส่ง (ไม่บังคับ)",
+                "senderNamePlaceholder": "ฝ่ายสนับสนุน Acme",
+                "defaultForReplies": "ใช้เป็นที่อยู่เริ่มต้นสำหรับการตอบกลับ",
+                "webhookTitle": "ลงทะเบียนเว็บฮุกขาเข้านี้ที่ {provider}:",
+                "webhookSecretRequired": "เว็บฮุกขาเข้าที่ไม่มีความลับที่ถูกต้องจะถูกปฏิเสธ อีเมลจึงจะเข้ามาได้หลังจากตั้งค่าความลับแล้วเท่านั้น",
+                "inboundSecret": {
+                    "postmark": "ตั้งค่าช่อง \"Inbound webhook secret\" ของปลั๊กอิน Postmark (การตั้งค่า → ปลั๊กอิน) แล้วลงทะเบียน URL โดยใช้ค่านั้นเป็น Basic auth: https://postmark:'<'secret>@…",
+                    "mailgun": "ตั้งค่าช่อง \"Webhook signing key\" ของปลั๊กอิน Mailgun (การตั้งค่า → ปลั๊กอิน) แล้วชี้ forward() ของเส้นทาง Mailgun ไปที่ URL นี้",
+                    "everEmailRouter": "ใช้ที่อยู่บนโดเมนของเราเตอร์: @ever.email เว้นแต่ผู้ดูแลระบบตั้งค่า EVER_EMAIL_DOMAIN ไว้ (หนึ่งเจ้าของต่อหนึ่งกล่องจดหมาย) เราเตอร์ที่ใช้ร่วมกันจะส่งมายัง URL นี้อยู่แล้วเมื่อผู้ดูแลระบบตั้งค่า EVER_EMAIL_ROUTER_SECRET คุณจึงไม่ต้องลงทะเบียนอะไรเอง"
+                },
+                "invalidAddress": "ป้อนที่อยู่อีเมลที่ถูกต้อง",
+                "added": "เพิ่ม <strong>{address}</strong> แล้ว",
+                "confirmationSent": "เราส่งลิงก์ยืนยันไปที่ {address} แล้ว เปิดลิงก์แล้วคลิก \"{action}\" เอเจนต์จะส่งอีเมลจากที่อยู่นี้ได้เมื่อยืนยันแล้ว ลิงก์ใช้ได้ 24 ชั่วโมง",
+                "beforeConfirm": "ก่อนที่เอเจนต์จะส่งอีเมลจากที่อยู่นี้ได้ ให้ยืนยันว่าคุณอ่านอีเมลของที่อยู่นี้ได้ โดยเราจะส่งลิงก์ยืนยันไปที่ที่อยู่นั้น",
+                "receivingOnly": "การรับไม่ต้องยืนยัน มอบหมายที่อยู่ให้เอเจนต์ในหน้ากล่องจดหมายเข้าของเอเจนต์เพื่อส่งต่ออีเมล",
+                "back": "ย้อนกลับ",
+                "next": "ถัดไป",
+                "adding": "กำลังเพิ่ม…",
+                "sending": "กำลังส่ง…",
+                "sendConfirmation": "ส่งอีเมลยืนยัน",
+                "later": "ภายหลัง",
+                "done": "เสร็จสิ้น"
             }
         },
         "channels": {
@@ -12313,8 +12737,42 @@
         }
     },
     "claim": {
+        "metaTitle": "อ้างสิทธิ์คำเชิญ",
+        "page": {
+            "unavailableTitle": "คำเชิญใช้งานไม่ได้",
+            "ownerClaimTitle": "อ้างสิทธิ์ความเป็นเจ้าของ {workName}",
+            "inviteTitle": "คุณได้รับคำเชิญเข้าร่วม {workName}",
+            "signInAs": "เข้าสู่ระบบด้วยบัญชีที่เชื่อมโยงกับ <account>@{username}</account> เพื่อยอมรับ",
+            "roleOnAccept": "บทบาทเมื่อยอมรับ: <value>{role}</value>",
+            "upstream": "ต้นทาง: <link>{url}</link>",
+            "expires": "หมดอายุ {date}"
+        },
+        "form": {
+            "accepted": "ยอมรับคำเชิญแล้ว",
+            "transferPending": "การโอนรีโพสิทอรีกำลังรอดำเนินการ โปรดยอมรับการโอนที่ผู้ให้บริการ Git ของคุณเพื่อส่งมอบให้เสร็จสิ้น",
+            "openTransferPage": "เปิดหน้าการโอน →",
+            "transferCompleted": "โอนรีโพสิทอรีเสร็จสมบูรณ์แล้ว",
+            "transferFailed": "การพยายามโอนรีโพสิทอรีล้มเหลว ระบบบันทึกคำเชิญไว้แล้ว โปรดติดต่อผู้ที่เชิญคุณเพื่อลองอีกครั้ง",
+            "accessGranted": "ตอนนี้คุณเข้าถึง <link>{workName}</link> ได้แล้ว",
+            "keptRepositories": "{count, plural, other {รีโพสิทอรีต่อไปนี้ไม่ได้ถูกโอนและยังคงอยู่ที่เดิม:}}",
+            "noReason": "ไม่ได้ระบุเหตุผล",
+            "goToWork": "ไปที่ {workName} →",
+            "accepting": "กำลังยอมรับ…",
+            "acceptAndTransfer": "ยอมรับและเริ่มการโอน",
+            "accept": "ยอมรับคำเชิญ",
+            "transferNote": "การยอมรับจะเริ่มการโอนรีโพสิทอรี คุณอาจต้องยืนยันที่ผู้ให้บริการ Git ของคุณในภายหลัง"
+        },
         "errors": {
-            "outsideOrganization": "Work นี้เป็นขององค์กรที่คุณไม่ได้เป็นสมาชิก จึงย้ายมาที่บัญชีของคุณไม่ได้ โปรดขอให้ผู้ที่เชิญคุณเพิ่มคุณเข้า Work ในฐานะผู้จัดการแทน"
+            "outsideOrganization": "Work นี้เป็นขององค์กรที่คุณไม่ได้เป็นสมาชิก จึงย้ายมาที่บัญชีของคุณไม่ได้ โปรดขอให้ผู้ที่เชิญคุณเพิ่มคุณเข้า Work ในฐานะผู้จัดการแทน",
+            "notFound": "ลิงก์คำเชิญนี้ไม่ถูกต้อง",
+            "revoked": "คำเชิญนี้ถูกเพิกถอนแล้ว",
+            "alreadyAccepted": "คำเชิญนี้ได้รับการยอมรับแล้ว",
+            "expired": "คำเชิญนี้หมดอายุแล้ว",
+            "invalidToken": "โทเค็นมีรูปแบบไม่ถูกต้อง",
+            "loadFailed": "เราโหลดคำเชิญนี้ไม่ได้ ลองเปิดลิงก์อีกครั้งในภายหลัง",
+            "mismatch": "บัญชีที่เข้าสู่ระบบอยู่ไม่ตรงกับผู้รับคำเชิญนี้",
+            "stateChanged": "มีผู้อื่นเพิ่งยอมรับหรือเพิกถอนคำเชิญนี้",
+            "claimFailed": "เราดำเนินการอ้างสิทธิ์ไม่สำเร็จ โปรดลองอีกครั้ง"
         }
     }
 }

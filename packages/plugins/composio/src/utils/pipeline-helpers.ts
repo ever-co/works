@@ -8,7 +8,12 @@ import type {
 	PipelineMetrics,
 	StepStatus
 } from '@ever-works/plugin';
-import { buildCancelledPipelineResult, buildErrorPipelineResult, createEmptyPipelineOutputs } from '@ever-works/plugin';
+import {
+	buildCancelledPipelineResult,
+	buildErrorPipelineResult,
+	createEmptyPipelineOutputs,
+	readScopedSettings
+} from '@ever-works/plugin';
 import type { ComposioStepId, ComposioPipelineMetrics } from '../types.js';
 import { COMPOSIO_STEP_IDS } from '../types.js';
 import { STEP_DEFINITIONS } from '../steps.js';
@@ -73,7 +78,7 @@ export function reportProgress(
 	});
 }
 
-/** Merges user and work-level settings (work overrides user). */
+/** The member's settings, with only what the Work itself set laid over them. */
 export async function resolveSettings(
 	context: PluginContext | null,
 	userId: string,
@@ -82,22 +87,7 @@ export async function resolveSettings(
 	if (!context) return {};
 
 	try {
-		const [userSettings, workSettings] = await Promise.all([
-			context.getSettings('user', userId),
-			context.getSettings('work', workId)
-		]);
-
-		// Spread into a fresh object — `context.getSettings()` may return a
-		// shared cache reference, and mutating it in place would leak work-level
-		// overrides into subsequent reads for the same user.
-		const merged: PluginSettings = { ...userSettings };
-		for (const key in workSettings) {
-			if (workSettings[key] !== undefined && workSettings[key] !== null) {
-				merged[key] = workSettings[key];
-			}
-		}
-
-		return merged;
+		return await readScopedSettings(context, userId, workId);
 	} catch {
 		return {};
 	}

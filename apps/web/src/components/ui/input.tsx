@@ -57,8 +57,6 @@ const Input = ({
                 'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
                 'focus:border-primary dark:focus:border-white/9',
                 'disabled:bg-surface-tertiary dark:disabled:bg-white/9 disabled:text-text-muted dark:disabled:text-text-muted-dark disabled:cursor-not-allowed',
-                isNumber &&
-                    '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none pr-8',
                 // Variant-specific styles
                 variant === 'form' && ['px-4 py-2'],
                 variant === 'default' && [
@@ -71,6 +69,9 @@ const Input = ({
                     variant === 'default' &&
                     'border-danger/50 focus:border-danger focus:ring-danger/20',
                 error && variant === 'form' && 'border-danger/50 focus:border-danger',
+                // After the variant padding: a later px-* would drop the room kept for the spinner.
+                isNumber &&
+                    '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none pe-8',
                 className,
             )}
             {...props}
@@ -90,7 +91,7 @@ const Input = ({
             {isNumber ? (
                 <div className="relative">
                     {inputElement}
-                    <div className="absolute right-0 inset-y-0 flex flex-col border-l border-card-border dark:border-white/9 rounded-r-lg overflow-hidden">
+                    <div className="absolute end-0 inset-y-0 flex flex-col border-s border-card-border dark:border-white/9 rounded-e-lg overflow-hidden">
                         <button
                             type="button"
                             tabIndex={-1}

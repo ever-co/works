@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import { ClaudeCodePlugin } from '../claude-code.plugin';
 import type { PluginContext, PluginSettings } from '@ever-works/plugin';
+import { createLayeredSettingsContext, type SettingsLevels } from '@ever-works/plugin/testing';
 import type { TaxonomyWatcherOptions } from '../utils/taxonomy-watcher';
 
 // Capture the onNewItem callback passed to startTaxonomyWatcher
@@ -391,6 +392,7 @@ describe('ClaudeCodePlugin', () => {
 					});
 				}
 				return Promise.resolve({
+					oauthToken: { key: 'oauthToken', value: settings.oauthToken, source: 'env', isFallback: true },
 					authMode: { key: 'authMode', value: 'api-key', source: 'user', isFallback: false }
 				});
 			});
@@ -428,6 +430,68 @@ describe('ClaudeCodePlugin', () => {
 					message: 'This run uses the Claude subscription token (OAuth), source not known.'
 				})
 			);
+		});
+
+		describe('which subscription token a generation runs with', () => {
+			const INSTALLATION: SettingsLevels = {
+				admin: { oauthToken: 'admin-token' },
+				env: { oauthToken: 'env-token' },
+				platform: { oauthToken: 'platform-token' }
+			};
+
+			it.each<[string, SettingsLevels, string, string]>([
+				[
+					"the Work's token over the member's",
+					{ ...INSTALLATION, work: { oauthToken: 'work-token' }, user: { oauthToken: 'member-token' } },
+					'work-token',
+					'set on this Work'
+				],
+				[
+					"the member's own token over the installation's",
+					{ ...INSTALLATION, user: { oauthToken: 'member-token' } },
+					'member-token',
+					"set in the member's own settings"
+				],
+				[
+					"the admin's token over the environment's",
+					INSTALLATION,
+					'admin-token',
+					'set for the whole installation by its admin'
+				],
+				[
+					"the environment's token over Ever Platform's",
+					{ env: INSTALLATION.env, platform: INSTALLATION.platform },
+					'env-token',
+					"set in the installation's environment"
+				],
+				[
+					"Ever Platform's token when no one else set one",
+					{ platform: INSTALLATION.platform },
+					'platform-token',
+					'provided to the installation by Ever Platform'
+				],
+				[
+					"the installation's token when the member set none",
+					{ user: { model: 'opus' }, admin: { oauthToken: 'installation-token' } },
+					'installation-token',
+					'set for the whole installation by its admin'
+				]
+			])('runs with %s', async (_name, levels, token, sourceLabel) => {
+				await plugin.onLoad(createLayeredSettingsContext(levels, { pluginId: 'claude-code' }));
+
+				const logs: { message: string }[] = [];
+				await plugin.execute(work, request, existing, { onLogEntry: (log) => logs.push(log) });
+
+				const { executeClaudeCode } = await import('../utils/process-runner');
+				expect(vi.mocked(executeClaudeCode)).toHaveBeenCalledWith(
+					expect.objectContaining({ env: expect.objectContaining({ CLAUDE_CODE_OAUTH_TOKEN: token }) })
+				);
+				expect(logs).toContainEqual(
+					expect.objectContaining({
+						message: `This run uses the Claude subscription token (OAuth), ${sourceLabel}.`
+					})
+				);
+			});
 		});
 
 		it('should include a warning when CLI exits with non-zero code', async () => {

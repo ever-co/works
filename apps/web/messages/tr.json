@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "Okunmadı",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1145,9 +1145,11 @@
                 "budgets": "Bütçeler",
                 "settings": "Ayarlar",
                 "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "Yetkinlikler"
+                "collaborators": "Ortak çalışanlar",
+                "mcpServers": "MCP sunucuları",
+                "capabilities": "Yetkinlikler",
+                "computer": "Bilgisayar",
+                "inbox": "Gelen kutusu"
             },
             "newDialog": {
                 "title": "Yeni Ajan",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "Bu ajanın bir çalıştırması zaten başlıyor.",
                     "runBusy": "Şu anda çok fazla çalıştırma sürüyor. Biraz sonra tekrar deneyin.",
                     "runFailed": "Çalıştırma başlatılamadı. Tekrar deneyin.",
+                    "runRefused": "Çalıştırma başlatılamadı. Ajanın etkin olduğunu kontrol edin ve sayfanın üstündeki bildirimleri okuyun.",
                     "runReasonPaused": "Şimdi çalıştırmak için ajanı sürdürün.",
                     "runReasonDraft": "Şimdi çalıştırmak için ajanı etkinleştirin.",
                     "runReasonRunning": "Bir çalıştırma sürüyor. Aktivite sekmesinden takip edin.",
@@ -1235,6 +1238,16 @@
                 "saveSuccess": "Korkuluklar kaydedildi",
                 "saveError": "Korkuluklar kaydedilemedi",
                 "resetSuccess": "Korkuluklar varsayılana sıfırlandı"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {Saatlik limit} day {Günlük limit} week {Haftalık limit} other {Aylık limit}} ({currency})",
+                "capHint": "Bu ajanın harcaması limite ulaştıktan sonra başlayan çalıştırmalar bir sonraki dönem başlayana kadar durdurulur.",
+                "saveCap": "Limiti kaydet",
+                "removeCap": "Limiti kaldır",
+                "capInvalid": "0 veya daha büyük bir tutar girin, örneğin 50.00.",
+                "capSaved": "Harcama limiti kaydedildi",
+                "capRemoved": "Harcama limiti kaldırıldı",
+                "capSaveFailed": "Harcama limiti kaydedilemedi. Tekrar deneyin."
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1630,6 +1643,9 @@
                 "browse": "Gözat",
                 "uploading": "Yükleniyor…",
                 "detach": "Ayır",
+                "openFile": "{filename} dosyasını aç",
+                "detachFile": "{filename} dosyasını ayır",
+                "detachFailed": "Ayırma başarısız oldu",
                 "attachmentsWorkOnly": "Ekler yalnızca Work kapsamındaki görevlerde kullanılabilir. Dosya eklemek için Ayrıntılar panelinden bir Work seçin.",
                 "workNone": "Work yok (Workspace)",
                 "workPlaceholder": "Bir Work seçin…",
@@ -1936,8 +1952,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "Derlemeler",
+                "openDeployments": "Dağıtımlar",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -1999,19 +2015,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "Maliyet",
+                "loading": "Maliyet yükleniyor…",
+                "unavailable": "Maliyet okunamadı.",
+                "runs": "Çalıştırmalar {count} · {amount}",
+                "builds": "Derlemeler {count} · çalıştırıcı dakikası: {minutes} ({payer})",
+                "paidByGithub": "GitHub hesabınız tarafından ödenir",
+                "paidByEverWorks": "çalışma alanınıza faturalandırılır",
+                "unknown": "bilinmiyor",
+                "total": "Toplam {amount}",
+                "noRuns": "Henüz çalıştırma yok.",
+                "runLabel": "Çalıştırma {id}",
+                "receipt": "Fiş",
+                "runsTruncated": "En yeni {count} çalıştırma gösteriliyor.",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2462,7 +2478,7 @@
                 "openCap": "Work başına açık iş sınırı",
                 "appliesTo": "“İyileştirir” veya “İşletir” olarak eklenen Works için geçerlidir.",
                 "noAppWork": "İş kaydetmek için bir App Work veya Repository Work’ü “İyileştirir” veya “İşletir” olarak ekleyin.",
-                "repoIsolationOff": "Ekli bir Repository Work’te “Task isolation” kapalı olduğundan oraya iş kaydedilmiyor. O Work’ün ayarlarından “Task isolation”ı açın.",
+                "repoIsolationOff": "Ekli bir Repository Work’te “Görev yalıtımı” kapalı olduğundan oraya iş kaydedilmiyor. O Work’ün ayarlarından “Görev yalıtımı”nı açın.",
                 "repoAgentCannotOpenPullRequests": "Ekli bir Repository Work’te işleri çalıştıracak ajanın commit yapma ve pull request açma izni olmadığından oraya iş kaydedilmiyor. Bu Görevin iş çıktısı için iki izne de sahip bir ajan seçin veya bu izinleri o Work’ün ajanına verin.",
                 "repoAllowsAgentMerge": "Ekli bir Repository Work’ün birleştirme politikası ajanların kendi pull request’lerini birleştirmesine izin verdiğinden bu Görev oraya iş kaydetmiyor. Görevin oraya iş kaydedebilmesi için o Work’te ajanlarla birleştirmeyi kapatın.",
                 "tasksOnWorks": "Ekli Works üzerindeki işler",
@@ -3653,7 +3669,85 @@
                     "copyError": "Panoya kopyalanamadı"
                 },
                 "integration": {
-                    "ownerOnly": "Entegrasyon anahtarlarını yalnızca çalışma alanı sahibi veya bir kuruluş yöneticisi oluşturabilir. Yönetici, kendi oluşturduğu anahtarları yönetir."
+                    "title": "Entegrasyon anahtarları",
+                    "subtitle": "Ever Gauzy gibi diğer sistemler için anahtarlar. Her anahtar kuruluşlara sabitlenir, yalnızca verdiğiniz kapsamları taşır ve anahtarları, hesabınızı veya faturalamayı asla yönetemez.",
+                    "create": "Yeni entegrasyon anahtarı",
+                    "empty": "Henüz entegrasyon anahtarı yok.",
+                    "ownerOnly": "Entegrasyon anahtarlarını yalnızca çalışma alanı sahibi veya bir kuruluş yöneticisi oluşturabilir. Yönetici, kendi oluşturduğu anahtarları yönetir.",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "Entegrasyon"
+                    },
+                    "columns": {
+                        "name": "Ad",
+                        "key": "Anahtar",
+                        "pins": "Kuruluşlar",
+                        "scopes": "Kapsamlar",
+                        "lastUsed": "Son kullanım",
+                        "actions": "Eylemler"
+                    },
+                    "scopeCount": "{count, plural, one {# kapsam} other {# kapsam}}",
+                    "graceUntil": "Önceki anahtar {date} tarihine kadar çalışır",
+                    "dialog": {
+                        "title": "Yeni entegrasyon anahtarı",
+                        "nameLabel": "Ad",
+                        "namePlaceholder": "ör. Ever Gauzy: Acme",
+                        "descriptionLabel": "Açıklama (isteğe bağlı)",
+                        "presetLabel": "Ön ayar",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "Özel"
+                        },
+                        "presetHint": "Ever Gauzy ön ayarı, kuruluş oluşturma (org:write) ve e-posta gönderme (email:write) dışındaki tüm kapsamları verir. Bu ikisini yalnızca ihtiyacınız varsa işaretleyin.",
+                        "organizationsLabel": "Kuruluşlar",
+                        "organizationsHint": "Anahtar yalnızca seçtiğiniz kuruluşların içinde çalışır.",
+                        "noOrganizations": "Önce bir kuruluş oluşturun: entegrasyon anahtarları kuruluşlara sabitlenir.",
+                        "scopesLabel": "Kapsamlar",
+                        "expirationLabel": "Sona erme",
+                        "createButton": "Anahtar oluştur",
+                        "cancel": "İptal",
+                        "keyCreated": "Entegrasyon anahtarı oluşturuldu",
+                        "keyWarning": "Bu anahtarı şimdi kopyalayın ve diğer sisteme yapıştırın. Tekrar göremeyeceksiniz.",
+                        "copy": "Panoya kopyala",
+                        "copied": "Kopyalandı!",
+                        "done": "Tamam"
+                    },
+                    "rotate": {
+                        "action": "Değiştir",
+                        "title": "Entegrasyon anahtarını değiştir",
+                        "description": "Yeni bir gizli anahtar, \"{name}\" için mevcut olanın yerini alır. Mevcut gizli anahtar ek süre boyunca çalışmaya devam eder, böylece diğer sistemi kesinti olmadan güncelleyebilirsiniz.",
+                        "graceLabel": "Ek süre",
+                        "grace": {
+                            "0": "Yok (eski gizli anahtarı şimdi durdur)",
+                            "1": "1 saat",
+                            "24": "24 saat",
+                            "72": "3 gün",
+                            "168": "7 gün"
+                        },
+                        "confirm": "Değiştir",
+                        "cancel": "İptal",
+                        "rotated": "Yeni gizli anahtar oluşturuldu",
+                        "warning": "Yeni gizli anahtarı şimdi kopyalayın. Tekrar göremeyeceksiniz."
+                    },
+                    "revoke": {
+                        "title": "Entegrasyon anahtarını iptal et",
+                        "description": "\"{name}\" iptal edilsin mi? Onu kullanan tüm sistemlerin bağlantısı hemen kesilir. Bu işlem geri alınamaz.",
+                        "cancel": "İptal",
+                        "confirm": "İptal et"
+                    },
+                    "messages": {
+                        "nameRequired": "Lütfen anahtar için bir ad girin",
+                        "organizationsRequired": "En az bir kuruluş seçin",
+                        "scopesRequired": "En az bir kapsam seçin",
+                        "createSuccess": "Entegrasyon anahtarı oluşturuldu",
+                        "createError": "Entegrasyon anahtarı oluşturulamadı",
+                        "rotateSuccess": "Anahtar değiştirildi",
+                        "rotateError": "Anahtar değiştirilemedi",
+                        "revokeSuccess": "Entegrasyon anahtarı iptal edildi",
+                        "revokeError": "Entegrasyon anahtarı iptal edilemedi",
+                        "copyError": "Panoya kopyalanamadı"
+                    }
                 }
             },
             "billing": {
@@ -6335,7 +6429,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "Bu çalışma alanında kaynak depoya pull request açma kapalı. Bir yönetici bunu açabilir.",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6458,7 +6552,7 @@
                 "tabs": {
                     "general": "Genel",
                     "members": "Üyeler",
-                    "budgets": "Budgets",
+                    "budgets": "Bütçeler",
                     "appSpec": "Uygulama belirtimi",
                     "navigationLabel": "Ayarlar sekmeleri"
                 },
@@ -6660,67 +6754,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "Bütçeler ve Kullanım",
                     "description": "Bu iş için aylık harcama limitleri belirleyin. Uyarılar %75, %90 ve %100'de tetiklenir; %100'de, limit aşımına izin verilmedikçe yeni eklenti çağrıları engellenir.",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · harcanan {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "Genel limit",
+                        "capLabel": "Aylık limit ({currency})",
+                        "allowOverageLabel": "Limit aşımına izin ver (%100’de uyar ama engelleme)",
+                        "createButton": "Genel limit oluştur",
+                        "saveButton": "Kaydet",
+                        "removeButton": "Kaldır",
+                        "rowSpend": "Harcanan: {spent} / {cap} (%{percent})",
+                        "overageSuffix": " · limit aşımına izin verildi",
+                        "errorPositive": "Pozitif bir limit değeri girin (örn. 50.00).",
+                        "createSuccess": "Genel bütçe oluşturuldu",
+                        "createError": "Genel bütçe oluşturulamadı",
+                        "updateSuccess": "Genel bütçe güncellendi",
+                        "updateError": "Genel bütçe güncellenemedi",
+                        "deleteSuccess": "Genel bütçe silindi",
+                        "deleteError": "Genel bütçe silinemedi"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "Eklenti başına limitler",
+                        "subheading": "İsteğe bağlı. Genel limitin yanında tek bir eklentiyi sınırlar.",
+                        "empty": "Eklenti başına limit yok. Aşağıdan bir tane ekleyin.",
+                        "rowSpend": "Harcanan: {spent} / {cap} (%{percent})",
+                        "overageSuffix": " · limit aşımına izin verildi",
+                        "addHeading": "Eklenti limiti ekle",
+                        "pluginIdLabel": "Eklenti",
+                        "pluginIdPlaceholder": "örn. openai",
+                        "pluginSelectPlaceholder": "Bir eklenti seçin…",
                         "noEligiblePlugins": "Eklenti başına limit belirlemek için bu iş için bir yapay zekâ, arama, ekran görüntüsü veya içerik çıkarıcı eklentisini etkinleştirin.",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "Uygun tüm eklentilerin zaten bir limiti var.",
+                        "noMatchingPlugins": "Bu aramayla eşleşen eklenti yok.",
+                        "capLabel": "Aylık limit ({currency})",
+                        "allowOverageLabel": "Limit aşımına izin ver",
+                        "addButton": "Limit ekle",
+                        "saveButton": "Kaydet",
+                        "deleteAria": "Bütçeyi sil",
+                        "errorPluginRequired": "Eklenti kimliği zorunludur.",
+                        "errorPluginDuplicate": "Bu eklenti için zaten bir bütçe var.",
+                        "errorPositive": "Pozitif bir limit değeri girin.",
+                        "createSuccess": "Eklenti bütçesi oluşturuldu",
+                        "createError": "Eklenti bütçesi oluşturulamadı",
+                        "updateSuccess": "Eklenti bütçesi güncellendi",
+                        "updateError": "Eklenti bütçesi güncellenemedi",
+                        "deleteSuccess": "Eklenti bütçesi silindi",
+                        "deleteError": "Eklenti bütçesi silinemedi"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "Eklentiye göre harcama",
+                        "subheading": "{period}: PluginUsageEvent verilerinden alınan salt okunur döküm.",
+                        "empty": "Bu dönemde kayıtlı kullanım yok.",
+                        "columnPlugin": "Eklenti",
+                        "columnCapability": "Yetenek",
+                        "columnUnits": "Birim",
+                        "columnCost": "Maliyet"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "CSV indir",
+                        "downloadingCsv": "CSV hazırlanıyor…",
+                        "csvFailed": "CSV dışa aktarılamadı"
                     }
                 },
                 "sourceSettings": "Kaynak Deposu",
@@ -7004,37 +7098,37 @@
                     "saveFailed": "Committer ayarları kaydedilemedi"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "Etkinlik Akışı senkronizasyonu",
+                    "subtitle": "Platformun bu dizinin dağıtılmış sitesindeki kullanıcı olaylarından (kayıtlar, öğe gönderimleri, şikâyetler) nasıl haberdar olacağını seçin.",
+                    "defaultBadge": "varsayılan",
+                    "modeLegend": "Etkinlik Akışı senkronizasyon aktarımı",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "Çekme",
+                            "description": "Platform, Work’e özel bir HMAC gizli anahtarıyla dağıtılmış siteden gerektiğinde veri çeker. Şablonun bir `/_platform/events` uç noktası sunması gerekir."
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "Gönderme",
+                            "description": "Dağıtılmış site her olayı paylaşılan bir bearer token ile platforma POST eder. Daha gevşek bağlılık: şablonun yalnızca dört fetch çağrısı yapması yeterlidir."
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "Devre dışı",
+                            "description": "Web sitesi olayları akışta gösterilmez. Platform etkinlik günlüğü ve oluşturma geçmişi görünmeye devam eder."
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "{mode} moduna geçildi",
+                    "modeUpdateFailed": "Senkronizasyon modu güncellenemedi",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "Senkronizasyon gizli anahtarını değiştir",
+                        "description": "Yeni bir HMAC gizli anahtarı oluşturur. Dağıtılmış site yeni değeri yalnızca bir sonraki dağıtımdan sonra kullanmaya başlar, bu yüzden yeniden dağıtım gerekir.",
+                        "action": "Gizli anahtarı değiştir"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "Etkinlik Akışı senkronizasyon gizli anahtarı değiştirilsin mi? Siz yeniden dağıtım başlatana kadar dağıtılmış site hata verir.",
+                    "rotateSuccess": "Gizli anahtar değiştirildi. Yaymak için bu dizini yeniden dağıtın.",
+                    "rotateFailed": "Senkronizasyon gizli anahtarı değiştirilemedi",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "Son başarılı çekme: {time}",
+                        "lastError": "Son hata: {error}"
                     }
                 },
                 "providerRepoTitle": "{provider} Deposu",
@@ -7045,42 +7139,205 @@
                 "providerRepoUpdateFailed": "Depo ayarı güncellenemedi",
                 "providerRepoDisabledNote": "Oluşturma kapalı. Mevcut depoya dokunulmaz — yalnızca güncellenmesi durur.",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "Görev yalıtımı",
+                    "subtitle": "Her yalıtılmış görevi, Work’ün ana hattı yerine kendi dalında çalıştırın.",
+                    "enableLabel": "Görevleri worktree dallarında yalıt",
+                    "enableDescription": "Kapalıyken ajanlar doğrudan Work’ün depoları üzerinde çalışır. Açıkken her görev, temel daldan ayrılan kendi dalını alır.",
+                    "baseBranchLabel": "Temel dal",
+                    "baseBranchDescription": "Görev dallarının ayrıldığı dal. Deponun varsayılan dalını kullanmak için boş bırakın.",
+                    "baseBranchPlaceholder": "Deponun varsayılan dalı",
+                    "baseBranchSave": "Kaydet",
+                    "targetRepoLabel": "Hedef depo",
+                    "targetRepoWorkOutput": "Work çıktı deposu",
+                    "targetRepoLinked": "Bağlı depo (yakında)",
+                    "cleanupLabel": "Dal temizliği",
+                    "cleanupOnMerge": "Birleştirildiğinde dalı sil",
+                    "cleanupManual": "Dalları koru (elle temizle)",
+                    "saved": "Görev yalıtımı ayarları güncellendi",
+                    "saveFailed": "Görev yalıtımı ayarları güncellenemedi"
+                },
+                "defaultAgent": {
+                    "title": "Varsayılan Ajan",
+                    "subtitle": "Kimse seçim yapmadığında bu Work’ün yeni görevlerini çalıştıran ajan: Çalıştır, bir Mission’ın görevleri, bir Hedefin ilk yinelemesi ve uygulama değişiklikleri önce onu dener.",
+                    "label": "Varsayılan Ajan",
+                    "description": "Birden fazla Work’e hizmet eden bir ajan için kullanın. Varsayılan yoksa görevleri Work’ün tek ajanı çalıştırır. Daha sonra arşivlediğiniz bir ajan atlanır.",
+                    "none": "Varsayılan yok (Work’ün tek ajanını kullan)",
+                    "ownerOnly": "Varsayılan ajanı yalnızca Work’ün sahibi değiştirebilir. Bu ajan sahibin görevlerini çalıştırır.",
+                    "saved": "Varsayılan ajan güncellendi",
+                    "saveFailed": "Varsayılan ajan güncellenemedi"
+                },
+                "workSi": {
+                    "title": "Barındırılan Work SI",
+                    "feedback": {
+                        "flag": "Sorun bildir",
+                        "privacy": "Neden ve alıntılanan kayıtlar Work sahibine gönderilir. Sorunuz ve aldığınız yanıt rapora dahil edilmez.",
+                        "incorrect": "Yanlış yanıt",
+                        "stale": "Güncel olmayan bilgi",
+                        "citation": "Eksik veya yanlış kaynak gösterimi",
+                        "send": "Raporu gönder",
+                        "sent": "Rapor Work sahibine gönderildi.",
+                        "error": "Rapor kaydedilemedi. Yeni bir yanıt için yeniden sorun.",
+                        "queue": "Yanıt raporlarını incele",
+                        "loadingError": "Geçerli raporlar yüklenemedi. Sürümü yeniden yükleyip tekrar deneyin.",
+                        "saveError": "Bu rapor güncellenemedi. Listeyi yenileyip tekrar deneyin.",
+                        "refresh": "Raporları yenile",
+                        "close": "Raporları kapat",
+                        "done": "Bu sürüm için açık rapor yok.",
+                        "scope": "Burada yalnızca etkin sürümün raporları görünür. Bir raporu incelemek, verileri eğitim için onaylamaz.",
+                        "reviewed": "İncelendi olarak işaretle",
+                        "dismissed": "Yoksay",
+                        "empty": "Alıntılanan kayıt yok",
+                        "work": "Work SI",
+                        "global": "Work SI ve Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Etkin sürümdeki değişiklikler",
+                        "summary": "{added} yeni · {changed} güncellenen · {retained} değişmeyen · {removed} kaldırılan",
+                        "profile": "Model farklı bir profilde çalışacak.",
+                        "removeHint": "Daha önce onaylanmış ve işareti kaldırılmış her kayıt Work SI’dan kaldırılır. Dizin sayfası yayında kalır.",
+                        "added": "Yeni",
+                        "changed": "Güncellendi",
+                        "retained": "Değişmedi",
+                        "stale": "Sürüm değişti. Geçerli sürümü yeniden yükleyip kaynakları tekrar inceleyin."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Bu dizinle ilgili soru",
+                        "description": "Dizin modeline yalnızca bu soru gönderilir. Herkese açık bilgileri kullanın. Bu istek Work’ün kotasından düşülür.",
+                        "global": "Ever SI’dan herkese açık kanıtları da incelemesini iste",
+                        "ask": "Work SI’a sor",
+                        "both": "Work SI’a ve Ever SI’a sor",
+                        "empty": "Bir yanıtı destekleyen onaylı kayıt yok.",
+                        "sources": "Dizin kaynakları",
+                        "clear": "Temizle",
+                        "error": "Sürüm veya erişim değişmiş olabilir. Tekrar kontrol etmek için seçiciyi yeniden açın."
+                    },
+                    "training": {
+                        "title": "İnce ayar onayı",
+                        "review": "Lisanslı örnekleri incele",
+                        "help": "Bir eğitim hizmetinin bu Work için en fazla 24 saat boyunca okuyabileceği örnekleri tek tek seçin. Onay bir eğitim işi başlatmaz ve harcamaya izin vermez.",
+                        "empty": "Geçerli sürümle eşleşen lisanslı örnek yok.",
+                        "active": "{count, plural, one {# örnek} other {# örnek}} {until} UTC’ye kadar onaylı.",
+                        "license": "Lisans referansı {id}",
+                        "rights": "Bu örnekleri bu Work için Qwen4 35B modeline ince ayar yapmak üzere kullanma hakkına sahibim.",
+                        "receipt": "Onay kimliği {id}",
+                        "approve": "{count, plural, one {# örneği} other {# örneği}} onayla",
+                        "stage": {
+                            "preparing": "Eğitim işi hazırlanıyor",
+                            "running": "Eğitim sürüyor",
+                            "review": "Eğitim sonucu inceleme bekliyor",
+                            "registered": "Model inceleme için kaydedildi",
+                            "cancelled": "Eğitim iptal edildi",
+                            "stopped": "Eğitim durduruldu",
+                            "expired": "Model kaydının süresi doldu"
+                        },
+                        "provider": {
+                            "customer": "Müşteri altyapısı",
+                            "local": "Kendi barındırdığınız altyapı",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Deneme {attempt, number}",
+                        "reserved": "{units} işlem birimi ayrıldı · Maliyet bekleniyor",
+                        "measured": "{units} işlem birimi kullanıldı · {cost}",
+                        "wiped": "Geçici eğitim dosyaları temizlendi",
+                        "wipePending": "Geçici dosya temizliği doğrulanmadı",
+                        "unavailable": "Bu onay için doğrulanmış eğitim güncellemesi yok",
+                        "refresh": "Eğitim ilerlemesini kontrol et",
+                        "withdrawHint": "Geri çekme, sonraki okumaları engeller. Bir eğitim hizmetinin önceden aldığı kopyaları silemez.",
+                        "withdraw": "Eğitim onayını geri çek",
+                        "withdrawn": "Eğitim onayı geri çekildi.",
+                        "error": "Geçerli onay doğrulanamadı. Yeniden denemeden önce modeli yeniden yükleyin ve erişimi gözden geçirin."
+                    },
+                    "readyHint": "Bu dizini bağlamak için kaynaklarınızı inceleyin ve yukarıdan bir model etkinleştirin.",
+                    "draftTitle": "Work SI ile kayıt taslağı oluştur",
+                    "discoverable": "Work SI sohbeti etkinken herkes bu kayıtları herkese açık dizin akışı üzerinden listeleyebilir.",
+                    "pipeline": "Oluşturma pipeline’ı",
+                    "standard": "Standart · tek deneme",
+                    "agent": "Ajan · bir düzeltmeye izin verilir",
+                    "decisionError": "İnceleme kaydedilemedi. Erişiminizi ve geçerli sürümü kontrol edin.",
+                    "rejectDraft": "Taslağı reddet",
+                    "rejected": "Taslak reddedildi. Hiçbir öğe eklenmedi.",
+                    "excerpt": "Herkese açık kaynaktan 30–6.000 karakter yapıştırın. Work SI bu metni ve yukarıdaki HTTPS adresini alır. Özel bilgileri kaldırın ve sorgu parametresi içermeyen bir adres kullanın.",
+                    "draftAction": "Taslak oluştur",
+                    "draftError": "Taslak oluşturulmadı. Kaynağı kontrol edin, yinelenen bir kayıt olup olmadığına bakın ve bu Work’ün etkin bir modeli olduğunu doğrulayın.",
+                    "applyDraft": "Bu adı ve açıklamayı kullan",
+                    "manage": "Modeli ve kaynakları yönet",
+                    "profile": "Onaylı altyapı",
+                    "review": "Dizin kaynaklarını incele",
+                    "active": "{count, plural, one {# onaylı öğe} other {# onaylı öğe}} · {remaining, plural, one {# istek kaldı} other {# istek kaldı}}",
+                    "approve": "Yalnızca herkese açık bilgileri onaylayın. Ziyaretçiler seçilen metni görebilir. Bir modeli etkinleştirmek işlem ücretlerine yol açabilir ve bu sürümde en fazla {limit} isteğe izin verir. Eğitim başlatmaz.",
+                    "all": "{count} öğenin tümünü seç",
+                    "empty": "Uygun dizin öğesi bulunamadı.",
+                    "activate": "{count, plural, one {# öğeyle} other {# öğeyle}} etkinleştir",
+                    "check": "Model hazırlığını kontrol et",
+                    "pending": "Model başlatılıyor. Yeni model hazır olana kadar önceki sürüm etkin kalır.",
+                    "published": "Sürüm etkin. Ziyaretçilere göstermek için sohbet hizmeti olarak Work SI’ı seçin ve sohbet ayarlarını kaydedin.",
+                    "revoke": "Sürümü iptal et",
+                    "confirmRevoke": "Geçerli sürümün sunulması hemen durdurulsun mu? Sohbet yerleşimi kayıtlı kalır.",
+                    "revokeNow": "Sunmayı durdur",
+                    "cancel": "İptal",
+                    "revoked": "Sürüm iptal edildi. Siteyi yayımlamadan önce sohbeti kapatın veya başka bir hizmet seçin.",
+                    "error": "İstek tamamlanamadı. Geçerli sürümü yeniden yükleyip kaynakları tekrar inceleyin.",
+                    "reload": "Yeniden yükle"
+                },
+                "directoryChat": {
+                    "title": "Dizin yapay zekâ sohbeti",
+                    "subtitle": "Ziyaretçilere kimin yanıt vereceğini ve sohbetin bu dizinde nerede görüneceğini seçin.",
+                    "visibility": "Sohbeti ziyaretçilere göster",
+                    "on": "Açık",
+                    "off": "Kapalı",
+                    "inherit": "Bu site şablonun varsayılan ayarını izliyor. Bunu geçersiz kılmak için Açık veya Kapalı’yı seçin.",
+                    "offHelp": "Ziyaretçiler dizinde arama yapmaya devam edebilir. Sohbet düzeniniz daha sonrası için kaydedildi.",
+                    "connection": "Sohbet hizmeti",
+                    "work-si": "Bu Work için Work SI",
+                    "custom": "Kendi barındırdığınız Work SI veya özel uç nokta",
+                    "template": "Classic şablonunun sağlayıcısı",
+                    "available": "Bu Work’ün herkese açık bir Work SI uç noktası var.",
+                    "unavailable": "Bu Work’e herkese açık bir Work SI uç noktası atanmadı. Yöneticinizden bir tane atamasını isteyin veya kendi barındırdığınız bir hizmet seçin.",
+                    "changed": "Atanan Work SI uç noktası değişti. Dizini güncellemek için kaydedin.",
+                    "nativeHelp": "Classic şablonu, web sitesi sunucusunda kendi yapay zekâ sağlayıcı anahtarına ihtiyaç duyar.",
+                    "endpoint": "Herkese açık sohbet uç noktası",
+                    "required": "Sohbeti etkinleştirmek için herkese açık bir sohbet uç noktası girin. Asla anahtar veya token eklemeyin.",
+                    "endpointHelp": "Ziyaretçiler soruları doğrudan bu adrese gönderir. HTTPS veya bu sitedeki bir yol kullanın. Asla anahtar veya token eklemeyin.",
+                    "invalid": "Herkese açık bir HTTPS URL’si veya tek eğik çizgiyle başlayan bir yol girin. Kimlik bilgilerini, sorgu dizelerini ve parçaları çıkarın.",
+                    "placement": "Sohbet konumu",
+                    "sidebar-left": "Sol kenar çubuğu",
+                    "sidebar-right": "Sağ kenar çubuğu",
+                    "floating-left": "Sol alt",
+                    "floating-right": "Sağ alt",
+                    "page": "Tam sayfa",
+                    "canvas": "Sohbet ve tuval",
+                    "classicLayouts": "Diğer Classic düzenleri",
+                    "floating": "Kayan",
+                    "sidebar": "Kenar çubuğu",
+                    "hero-takeover": "Hero bölümü yerine",
+                    "loadFailed": "Bu Work’ün sohbet ayarları okunamadı.",
+                    "unsupported": "Seçilen web sitesi şablonu dizin sohbetini desteklemiyor.",
+                    "retry": "Tekrar dene",
+                    "save": "Sohbet ayarlarını kaydet",
+                    "saved": "Sohbet ayarları kaydedildi. Değişiklik, dizin yenilendiğinde veya yeniden dağıtıldığında görünür.",
+                    "saveFailed": "Sohbet ayarları kaydedilemedi. Bağlantıyı kontrol edip tekrar deneyin."
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "Kalite kapıları",
+                    "subtitle": "Bu Work altında ajanların yürüttüğü görevlerin pull request açmadan önce geçmesi gereken varsayılan kabul kontrolleri.",
+                    "saved": "Kalite kapısı ayarları kaydedildi",
+                    "saveFailed": "Kalite kapısı ayarları kaydedilemedi",
+                    "policyLabel": "Kontrol politikası",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "Kontroller hiç çalışmaz. Mevcut davranış: kapı bu Work için devre dışı.",
+                        "warn": "Kontroller çalışır ve rapor verir, ancak kırmızı bir kapı görevi engellemez.",
+                        "required": "Kırmızı veya atlanmış bir kapı, görevin pull request açmasını engeller."
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "Kapalı: kontrolleri hiç çalıştırma",
+                    "policyWarn": "Uyar: yalnızca çalıştır ve raporla",
+                    "policyRequired": "Zorunlu: kırmızı engeller",
+                    "maxAttemptsLabel": "En fazla kapı denemesi",
+                    "maxAttemptsDescription": "Bir çalıştırmanın kırmızı bir kapıdan sonra pes edip yardım istemeden önce kaç kez yeniden deneyebileceği (1–5).",
+                    "defaultsLabel": "Varsayılan kontroller",
+                    "defaultsDescription": "Bu Work altındaki her görev tarafından devralınır. Aynı id’ye sahip bir görev kontrolü varsayılanı geçersiz kılar.",
+                    "defaultsSave": "Varsayılan kontrolleri kaydet",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7098,39 +7355,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "Gelen olaylar için yönlendirme sahiplikleri",
+                    "subtitle": "Olayları bu Work’e ait olan harici kapsayıcıları sahiplenin. Bu tanımlayıcılardan birini taşıyan alınan olaylar, hesap genelinde kalmak yerine buraya yönlendirilir. Depolar listelenmez: depo olayları zaten bu Work’ün tanımladığı depolar üzerinden yönlendirilir.",
+                    "add": "Ekle",
+                    "save": "Sahiplikleri kaydet",
+                    "saved": "Yönlendirme sahiplikleri kaydedildi",
+                    "saveFailed": "Yönlendirme sahiplikleri kaydedilemedi",
+                    "remove": "{id} değerini kaldır",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "Sohbet kanalları",
+                            "helper": "Mesajları bu Work’e ait olan sohbet kanalı kimlikleri (örneğin C0123456789 gibi bir Slack kanal kimliği).",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "Takip aracı ekipleri",
+                            "helper": "Kayıtları bu Work’e ait olan sorun takip aracı ekip anahtarları (örneğin ENG ekip tanımlayıcısı).",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "Belge veritabanları",
+                            "helper": "Sayfaları bu Work’e ait olan belge veritabanı kimlikleri (örneğin bir wiki veya doküman veritabanı kimliği).",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "Toplantılar",
+                            "helper": "Dökümleri ve notları bu Work’e ait olan yinelenen toplantı kimlikleri.",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "Bu tanımlayıcı bu türde zaten sahiplenilmiş.",
+                        "tooLong": "Tanımlayıcılar en fazla {max} karakter olabilir.",
+                        "tooMany": "Tür başına en fazla {max} tanımlayıcı."
                     }
                 }
             },
@@ -7325,12 +7582,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "Bilgi Tabanı",
+                "subtitle": "Her Work’e özel kurumsal bağlam: üretimin ve sohbetlerin dayandığı belgeler.",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "Belgeler",
+                        "empty": "Bir Bilgi Tabanı belgesi yüklediğinizde veya oluşturduğunuzda belge ağacı burada görünür.",
                         "inheritedSection": {
                             "title": "Kuruluştan devralındı",
                             "description": "Kuruluşunuza ait salt okunur belgeler. Görüntülemek veya yerel olarak geçersiz kılmak için birini açın.",
@@ -7338,26 +7595,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "Düzenleyici",
+                        "empty": "Görüntülemek veya düzenlemek için soldan bir belge seçin. Yüklemek için herhangi bir yere dosya sürükleyin."
                     },
                     "ai": {
                         "title": "Çalışma alanı aracısı",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "Çalışma alanı aracısıyla yapılan konuşma burada görünecek. Yanıtları bilgi tabanına dayandırmak için @kb:path kullanın."
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "Marka",
+                    "legal": "Hukuk",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "Stil",
+                    "glossary": "Sözlük",
+                    "competitors": "Rakipler",
+                    "personas": "Personalar",
+                    "research": "Araştırma",
+                    "output": "Çıktılar",
+                    "freeform": "Serbest biçim",
+                    "decision": "Karar"
                 },
                 "inherited": {
                     "bannerLabel": "Devralınan belge bildirimi",
@@ -7369,171 +7626,171 @@
                     "overrideErrorFallback": "Devralınan belge çatallanamadı. Tekrar deneyin veya sayfayı yenileyin."
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "Taslak",
+                    "active": "Etkin",
+                    "archived": "Arşivlendi"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "Kilitli",
+                    "additions-only": "Yalnızca ekleme"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "Bu belgenin henüz içeriği yok.",
+                    "tagsLabel": "Etiketler"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "Kaydet",
+                    "saving": "Kaydediliyor…",
+                    "saved": "Kaydedildi",
+                    "error": "Kaydedilemedi",
+                    "idle": "Değişiklik yok",
+                    "dirty": "Kaydedilmemiş değişiklikler…",
+                    "placeholder": "İçerik eklemek için yazmaya başlayın…",
+                    "additionsOnlyBanner": "Yalnızca ekleme kilidi: sona yeni içerik ekleyebilirsiniz, ancak mevcut satırlardaki düzenlemeler veya silmeler sunucu tarafından reddedilir."
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "Kilitle",
+                    "unlock": "Kilidi aç",
+                    "modeLabel": "Kilit modu"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "Bilgi Tabanına yükle",
+                    "hint": "Dosyaları buraya sürükleyip bırakın veya Dosya seç’e tıklayın. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV ve PPTX dosyalarının içeriği otomatik olarak çıkarılır.",
+                    "browse": "Dosya seç",
+                    "dismiss": "Kapat",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "Sırada",
+                        "uploading": "Yükleniyor",
+                        "succeeded": "Yüklendi",
+                        "failed": "Başarısız"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "Yüklemeyi sınıflandır",
+                    "subtitle": "Belge sınıfını, isteğe bağlı açıklamayı ve etiketleri seçin. Dosya başlıkları aşağıda tek tek düzenlenebilir.",
+                    "classLabel": "Belge sınıfı",
+                    "descriptionLabel": "Açıklama (isteğe bağlı)",
+                    "tagsLabel": "Etiketler",
+                    "tagsPlaceholder": "Aramak veya etiket eklemek için yazın, onaylamak için Enter",
+                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi ({error}). Yine de yeni etiketler yazabilirsiniz.",
+                    "titleLabel": "Başlık",
+                    "removeTag": "{tag} etiketini kaldır",
+                    "cancel": "İptal",
+                    "confirm": "{count, plural, one {# dosya} other {# dosya}} yükle"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF görüntüleyici",
+                    "tooLargeTitle": "PDF, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip yerel PDF okuyucunuzda görüntülemek için tıklayın.",
+                    "download": "PDF’yi indir"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX görüntüleyici",
+                    "loading": "Word belgesi işleniyor…",
+                    "renderFailed": "Bu DOCX sayfa içinde görüntülenemedi ({error}).",
+                    "tooLargeTitle": "DOCX, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Word’de açmak için tıklayın.",
+                    "download": "DOCX’i indir"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "Elektronik tablo görüntüleyici",
+                    "loading": "Elektronik tablo işleniyor…",
+                    "renderFailed": "Bu XLSX sayfa içinde görüntülenemedi ({error}).",
+                    "tooLargeTitle": "Elektronik tablo, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Excel’de açmak için tıklayın.",
+                    "download": "XLSX’i indir",
+                    "sheetTabsLabel": "Çalışma sayfası sekmeleri",
+                    "truncated": "{total} satırın ilk {cap} tanesi gösteriliyor. Kalanını görmek için dosyayı indirin.",
+                    "emptyWorkbook": "Çalışma kitabında çalışma sayfası yok"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "Görsel görüntüleyici",
+                    "tooLargeTitle": "Görsel, sayfada önizlenemeyecek kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirmek için tıklayın.",
+                    "download": "Görseli indir"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "Video oynatıcı",
+                    "tooLargeTitle": "Video, sayfada oynatılamayacak kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi oynatma sınırı olan {cap} değerini aşıyor. İndirip cihazınızda oynatmak için tıklayın.",
+                    "download": "Videoyu indir",
+                    "unsupported": "Tarayıcınız sayfa içi video oynatmayı desteklemiyor."
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "Ses oynatıcı",
+                    "tooLargeTitle": "Ses dosyası, sayfada oynatılamayacak kadar büyük",
+                    "tooLargeBody": "Bu dosya {size}; sayfa içi oynatma sınırı olan {cap} değerini aşıyor. İndirip cihazınızda oynatmak için tıklayın.",
+                    "download": "Sesi indir",
+                    "unsupported": "Tarayıcınız sayfa içi ses oynatmayı desteklemiyor."
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "Bilgi tabanında ara…",
+                    "dialogLabel": "Bilgi Tabanı araması",
+                    "inputLabel": "Arama sorgusu",
+                    "placeholder": "Belgelerde aramak için yazın…",
+                    "hint": "Aramak için en az {min} karakter yazın.",
+                    "loading": "Aranıyor…",
+                    "empty": "\"{query}\" ile eşleşen belge yok.",
+                    "error": "Arama başarısız oldu ({error})."
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "Bir Bilgi Tabanı belgesi aramak için yazın…",
+                    "empty": "\"{query}\" ile eşleşen belge yok.",
+                    "listLabel": "Wiki bağlantısı önerileri"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "Bir Bilgi Tabanı belgesi veya ajan aramak için yazın…",
+                    "empty": "\"{query}\" ile eşleşen bir şey yok.",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "Belgeler",
+                        "agents": "Ajanlar"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "Atıf yükleniyor…",
+                    "missing": "\"{raw}\" atfı bu bilgi tabanında bulunamadı.",
+                    "error": "Atıf çözümlenemedi ({error}).",
+                    "open": "Belgeyi aç",
+                    "citedLabel": "Atıf yapılanlar:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "Belge geçmişi",
+                    "dialogLabel": "Bilgi Tabanı belge geçmişi",
+                    "close": "Kapat",
+                    "loading": "Geçmiş yükleniyor…",
+                    "error": "Geçmiş yüklenemedi ({error}).",
+                    "empty": "Henüz önceki sürüm yok. Belge Git’e yansıtıldığında düzenlemeler burada görünür.",
+                    "cancel": "İptal",
+                    "restore": "{sha} sürümüne geri yükle",
+                    "restoring": "Geri yükleniyor…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "Belge ayrıntıları",
+                    "subtitle": "Bu belgenin meta verileri, kilit durumu ve geçmişi.",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "Sınıf",
+                        "status": "Durum",
+                        "lock": "Kilit",
+                        "tags": "Etiketler",
+                        "description": "Açıklama",
+                        "language": "Dil",
+                        "source": "Kaynak",
+                        "counts": "Uzunluk",
+                        "history": "Geçmiş"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "Kilitsiz",
+                    "emptyTags": "Etiket yok",
+                    "emptyDescription": "Açıklama yok",
+                    "wordCount": "{count, plural, one {# kelime} other {# kelime}}",
+                    "tokenCount": "{count, plural, one {# token} other {# token}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "Kullanıcı",
+                        "agent": "Ajan",
+                        "imported": "İçe aktarıldı",
+                        "seeded": "Başlangıç verisi"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git geçmişini görüntüle",
+                    "historyComingSoon": "Git geçmişi görünümü bir sonraki Bilgi Tabanı sürümüyle geliyor."
                 },
                 "addDoc": {
                     "button": "+ Ekle",
@@ -7564,262 +7821,268 @@
                     "errorPartial": "{ok} silindi, {failed} başarısız."
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "İnceleme",
+                    "navAria": "İnceleme kuyruğu: inceleme bekleyen {count} belge",
+                    "metaTitle": "Bilgi Tabanı inceleme kuyruğu",
+                    "title": "İnceleme kuyruğu",
+                    "subtitle": "Ajanların yazdığı notlar, siz kabul edene kadar ajan bağlamının dışında kalır.",
+                    "empty": "İncelenecek bir şey yok. Ajanların yazdığı yeni belgeler burada görünecek.",
+                    "loading": "İnceleme kuyruğu yükleniyor…",
+                    "retry": "Tekrar dene",
+                    "source": "Kaynak: {source}",
+                    "accept": "Kabul et",
+                    "editThenAccept": "Düzenle ve kabul et",
+                    "supersede": "Değiştir",
+                    "supersedePrompt": "Yerine geçen",
+                    "supersedePlaceholder": "Geçerli kalacak kararı seçin…",
+                    "supersedeConfirm": "Değiştir",
+                    "archive": "Arşivle",
+                    "cancel": "İptal",
+                    "preview": "İçerik önizlemesini aç veya kapat",
+                    "previewLoading": "Önizleme yükleniyor…",
+                    "previewEmpty": "Bu belgenin henüz içeriği yok.",
+                    "bannerMessage": "Bu belge inceleme bekliyor ve henüz ajan bağlamına girmiyor. Gerekirse düzenleyin, ardından kabul edin."
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "Bilgi Tabanı çalışma masası",
+                    "metaTitle": "Bilgi Tabanı çalışma masası",
+                    "empty": "Ağaçtan bir belge seçin veya yüklemek için ağaca bir dosya sürükleyin.",
                     "tab": {
                         "kb": "Bilgi Tabanı",
-                        "originals": "Originals",
+                        "originals": "Orijinaller",
                         "agentMemory": "Ajan belleği"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "Henüz orijinal dosya yok. Yüklemek için ağaca bir dosya sürükleyin.",
+                        "loading": "Orijinaller yükleniyor…",
+                        "error": "Orijinaller yüklenemedi.",
+                        "retry": "Çıkarmayı yeniden dene",
+                        "retrying": "Yeniden deneniyor…",
+                        "openDocument": "Çıkarılan belgeyi aç",
+                        "download": "Orijinali indir",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "Beklemede",
+                            "running": "Çıkarılıyor…",
+                            "succeeded": "Çıkarıldı",
+                            "skipped": "Çıkarılamaz",
+                            "failed": "Çıkarma başarısız"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "Önizleme",
+                        "savedAt": "{seconds} sn önce kaydedildi",
+                        "saving": "Kaydediliyor…",
+                        "placeholder": "Yazmaya başlayın…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "Belgeler aranıyor…",
+                        "noMatches": "Eşleşme yok, biraz daha yazın.",
+                        "listLabel": "Wiki bağlantısı önerileri"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "Aranıyor…",
+                        "noMatches": "Eşleşme yok, biraz daha yazın.",
+                        "listLabel": "Bahsetme önerileri",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "Belge",
+                            "agent": "Ajan"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "Bu belge başka bir yerde düzenlendi. En son hâlini görmek için yeniden yükleyin.",
+                    "reload": "Yeniden yükle",
                     "keepMine": "Benim sürümümü koru",
-                    "locked": "This document is locked.",
+                    "locked": "Bu belge kilitli.",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "Yüklemek için dosyaları buraya bırakın",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "Bilgi Tabanına yükle",
+                            "targetClass": "Hedef sınıf",
+                            "tags": "Etiketler",
+                            "tagsPlaceholder": "Bir etiket yazıp Enter’a basın",
+                            "description": "Açıklama",
+                            "descriptionPlaceholder": "Yüklediğiniz dosyaların kısa özeti",
+                            "autoClassify": "Çıkarmadan sonra ajan yeniden sınıflandırsın",
+                            "upload": "Yükle",
+                            "cancel": "İptal"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "Yükleniyor",
+                            "done": "Tamamlandı",
+                            "failed": "Başarısız"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "Meta veriler",
+                        "class": "Sınıf",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "Etiketler",
+                            "add": "Etiket ekle",
+                            "placeholder": "Bir etiket yazıp Enter’a basın",
+                            "remove": "{tag} etiketini kaldır"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "Açıklama",
+                        "descriptionPlaceholder": "Bu belgenin kısa özeti",
+                        "status": "Durum",
+                        "statusActive": "Etkin",
+                        "statusArchived": "Arşivlendi",
+                        "statusDraft": "Taslak",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "Kilitli",
+                            "mode": "Kilit modu",
+                            "modeFull": "Tam kilit",
+                            "modeAdditionsOnly": "Yalnızca ekleme"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "Dil",
+                        "languagePlaceholder": "BCP-47 kodu (ör. en, en-US)",
+                        "languageInvalid": "2 ila 8 karakterlik bir dil kodu kullanın (ör. en, en-US).",
+                        "source": "Kaynak",
+                        "history": "Git geçmişini görüntüle",
+                        "historyComingSoon": "E aşamasında geliyor",
+                        "saveFailed": "Kaydedilemedi",
+                        "lockedBanner": "Bu belge kilitli."
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "Önizleme kullanılamıyor: dosya çok büyük",
+                            "description": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. Cihazınızda görüntülemek için indirin.",
+                            "download": "Orijinali indir"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "Bu biçim için önizleme kullanılamıyor",
+                            "description": "{mime} için sayfa içi görüntüleyici yok. Dosyayı uygun bir uygulamada açmak için indirin.",
+                            "download": "Orijinali indir"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "Yeniden adlandır",
+                        "renameTitle": "Belgeyi yeniden adlandır",
+                        "renameDescription": "Yeni bir yol verin. Bu Work’ün diğer belgelerinde bu belgeye verilen bağlantılar buna göre güncellenir.",
+                        "renamePathLabel": "Yol",
+                        "renamePathHint": "Bir sınıf klasörü ve .md ile biten bir dosya adı, örneğin brand/voice.md",
+                        "renameInvalidPath": "Bir sınıf klasörü ve .md ile biten, yalnızca harf, rakam, tire, alt çizgi ve nokta içeren bir dosya adı kullanın (örneğin brand/voice.md).",
+                        "renamePathTaken": "Bu yolda zaten başka bir belge var.",
+                        "renameLinkedFromLocked": "Kilitli belgeler bu belgeye bağlantı veriyor. Bağlantılarının güncellenebilmesi için önce onların kilidini açın.",
+                        "renameOrgDocumentPath": "Bu yol, bu Work’ün kuruluşundan devraldığı bir belgeye ait. Bu yola veya bu yoldan yeniden adlandırma desteklenmiyor.",
                         "renamePathNesting": "Bir belge başka bir belgenin yolunun içinde saklanamaz (kendi yolunun altında başka belgeler de tutamaz).",
                         "renameLinksSkipped": "Yeniden adlandırıldı. {count, plural, other {# belge}} hâlâ eski yola bağlantı veriyor: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "Bu belgeyi yeniden adlandıramazsınız: belge kilitli ya da bu Work’ü düzenleyemiyorsunuz.",
+                        "renameNotFound": "Bu belge artık yok. Sayfayı yeniden yükleyin.",
+                        "renameFailed": "Belge yeniden adlandırılamadı. Tekrar deneyin.",
+                        "duplicate": "Çoğalt",
+                        "lock": "Kilitle",
+                        "lockFull": "Tam kilit",
+                        "lockAdditionsOnly": "Yalnızca ekleme kilidi",
+                        "unlock": "Kilidi aç",
+                        "archive": "Arşivle",
+                        "delete": "Sil",
+                        "copyPath": "Yolu kopyala",
+                        "copyWikilink": "Wiki bağlantısını kopyala",
+                        "lockedDisabledTooltip": "Bu işlemi yapmak için belgenin kilidini açın.",
+                        "updateFailed": "Değişiklik kaydedilemedi. Tekrar deneyin.",
+                        "lockFailed": "Belge kilitlenemedi. Tekrar deneyin.",
+                        "unlockFailed": "Belgenin kilidi açılamadı. Tekrar deneyin.",
+                        "deleteFailed": "Belge silinemedi. Tekrar deneyin.",
+                        "deleteConfirmTitle": "Belge silinsin mi?",
+                        "deleteConfirmInstruction": "Onaylamak için \"{name}\" yazın. Bu işlem geri alınamaz.",
+                        "deleteConfirmInput": "Belge adı",
+                        "deleteCancel": "İptal",
+                        "deleteConfirm": "Sil"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "Bilgi Tabanı belgelerinde ara…",
+                        "empty": "Bilgi Tabanı belgelerinde aramak için yazın.",
+                        "noResults": "Aramanızla eşleşen belge yok.",
+                        "failed": "Arama çalıştırılamadı.",
+                        "searching": "Aranıyor…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "Sınıf",
+                            "tags": "Etiketler",
+                            "status": "Durum",
+                            "locked": "Yalnızca kilitli",
+                            "language": "Dil"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "Belgenin Git geçmişi",
+                        "placeholder": "Bu belge için henüz commit yok.",
+                        "placeholderDescription": "Git yansıtma arka plan işi, bir sonraki düzenleme kaydedildikten sonra bu listeyi dolduracak. Bu durum sürerse arka uç uç noktası hâlâ devreye alınıyor olabilir: takip için EW-732’ye bakın.",
+                        "restore": "Geri yükle",
+                        "restored": "Geri yüklendi",
+                        "failed": "Geri yükleme başarısız",
+                        "close": "Kapat"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "Bellekte ara",
+                    "searchPlaceholder": "Başlıklarda ve içerikte ara…",
+                    "clear": "Filtreleri temizle",
+                    "typeLabel": "Tür",
+                    "sourceLabel": "Kaynak",
+                    "noMatches": "Bu filtrelerle eşleşen belge yok.",
+                    "activeCount": "{count} eşleşme",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "İnsan",
+                        "agent": "Ajan",
+                        "synthesized": "Sentezlenmiş",
+                        "connector": "Bağlayıcı"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "Bir kişi tarafından yazıldı",
+                        "agent": "Bir ajan çalıştırması tarafından yazıldı",
+                        "synthesized": "Bellek birleştirmesiyle birleştirildi",
+                        "connector": "Bağlı bir araçtan geldi: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "Bellek sağlığı",
+                    "subtitle": "Bilgi Tabanı’nın ajanların gerçekten sorduğu sorulara ne kadar iyi yanıt verdiği.",
+                    "loading": "Bellek sağlığı ölçülüyor…",
+                    "error": "Bellek sağlığı yüklenemedi.",
+                    "retry": "Tekrar dene",
+                    "window": "Son {days} gün",
+                    "notMeasurable": "Henüz ölçülemiyor",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "Geri çağırma isabet oranı",
+                        "explainer": "Bir ajanın önüne koyduğumuz belgelerden kaçını gerçekten kullandığı. Düşük değer, bağlama yanlış şeyler eklediğimiz anlamına gelir.",
+                        "detail": "Bağlama eklenen {retrieved} belgeden {cited} tanesine atıf yapıldı.",
+                        "noSignal": "Henüz hiçbir şey bir belgeye atıf yapmadı, bu yüzden bu ölçülemiyor: burada %0 göstermek bir gerçek değil, bir tahmin olurdu."
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "Eskimiş kararlar",
+                        "explainer": "{days} gündür kimsenin dokunmadığı kesinleşmiş kararlar. Yüksek değer, karar kaydının ekibin gerçek çalışma biçiminden uzaklaştığı anlamına gelir.",
+                        "detail": "Kabul edilen {accepted} karardan {stale} tanesi eskimiş.",
+                        "none": "Henüz kabul edilmiş karar yok."
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "İnceleme bekleyenler",
+                        "explainer": "Ajanların yazdığı notlar, bir insan kabul edene kadar ajan bağlamının dışında kalır. Büyüyen bir birikim, öğrenilenlerin kaydedilip sonra çöpe gittiği anlamına gelir.",
+                        "detail": "En eskisi {oldest} gündür bekliyor; ortalama {average} gün.",
+                        "none": "İnceleme bekleyen bir şey yok."
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "Yanıtlayamadığımız sorular",
+                        "explainer": "Hiç sonuç döndürmeyen aramalar. Bunlar bir sonraki birleştirme turuna sentez adayı olarak aktarılır.",
+                        "occurrences": "{count} kez soruldu",
+                        "none": "Bu dönemdeki her soru bir sonuç döndürdü."
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "Bağlama eklendi ama hiç kullanılmadı",
+                        "retrievals": "{count} kez bağlama eklendi",
+                        "none": "Bağlama eklenen her şey kullanıldı."
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "Nedenini sor",
+                    "title": "Bu belge neden çıktı",
+                    "subtitle": "Kaydedilmiş getirme izi: AI yok, tahmin yok.",
+                    "loading": "Getirme izi yükleniyor…",
+                    "error": "Getirme izi yüklenemedi.",
+                    "empty": "Bu belge son {days} gün içinde getirilmedi.",
+                    "alwaysInjected": "Her zaman bağlama eklenir (sorgu yok)",
+                    "resultCount": "{count} belge döndü",
+                    "citations": "{count} kez atıf yapıldı",
+                    "total": "Son {days} günde {count} getirme",
+                    "close": "Kapat"
                 }
             },
             "runsSummary": {
@@ -10227,6 +10490,68 @@
             "configureDeployProvider": "Dağıtım Sağlayıcısını Yapılandır",
             "deployConfigured": "Dağıtım sağlayıcısı yapılandırıldı ({provider})",
             "opened": "Açıldı",
+            "toolLabels": {
+                "listWorks": "İşler getiriliyor",
+                "getWorkDetails": "İş yükleniyor",
+                "getStats": "İstatistikler yükleniyor",
+                "getWorkItemsSummary": "Öğe özeti yükleniyor",
+                "getWorkConfig": "Yapılandırma yükleniyor",
+                "getGenerationHistory": "Geçmiş yükleniyor",
+                "getScheduleStatus": "Zamanlama kontrol ediliyor",
+                "syncWork": "İş eşitleniyor",
+                "checkGitConnection": "Git kontrol ediliyor",
+                "checkDeployConnection": "Dağıtım bağlantısı kontrol ediliyor",
+                "listGitProviders": "Sağlayıcılar kontrol ediliyor",
+                "listAvailablePipelines": "İşlem hatları yükleniyor",
+                "createWorkManual": "İş oluşturuluyor",
+                "createWorkWithAI": "İş yapay zekâyla oluşturuluyor",
+                "importWork": "İş içe aktarılıyor",
+                "analyzeImportSource": "Depo analiz ediliyor",
+                "inspectAppSource": "Depo inceleniyor",
+                "updateWork": "İş güncelleniyor",
+                "deleteWork": "İş siliniyor",
+                "addItem": "Öğe ekleniyor",
+                "removeItem": "Öğe kaldırılıyor",
+                "updateItem": "Öğe güncelleniyor",
+                "generateItems": "Oluşturma başlatılıyor",
+                "checkItemHealth": "Öğenin durumu kontrol ediliyor",
+                "regenerateMarkdown": "Markdown yeniden oluşturuluyor",
+                "deployWork": "Dağıtılıyor",
+                "checkDeploymentStatus": "Dağıtım kontrol ediliyor",
+                "listDomains": "Alan adları yükleniyor",
+                "setSchedule": "Zamanlama güncelleniyor",
+                "runScheduleNow": "Zamanlama çalıştırılıyor",
+                "cancelSchedule": "Zamanlama iptal ediliyor",
+                "webSearch": "Web'de aranıyor",
+                "getUserInfo": "Kullanıcı profili yükleniyor",
+                "suggestWorks": "Yeni işler için fikir araştırılıyor",
+                "navigate": "Sayfaya gidiliyor",
+                "reloadPage": "Yenileniyor"
+            },
+            "toolFailed": "{label}: başarısız",
+            "toolFailedWithError": "{label}: başarısız ({error})",
+            "connectFailed": "Bağlanılamadı",
+            "confirmCard": {
+                "title": "Bu işlemi onaylayın",
+                "destructive": "Bu işlem geri alınamaz.",
+                "privileged": "Bu, ajanlarınızın neler yapabileceğini, neler bildiğini veya onlara ne söylendiğini değiştirir.",
+                "confirm": "Onayla",
+                "cancel": "İptal",
+                "confirming": "Onaylanıyor…",
+                "cancelled": "İptal edildi"
+            },
+            "searchResults": {
+                "unavailable": "Arama kullanılamıyor",
+                "configure": "Arama sağlayıcısını yapılandır",
+                "noResults": "Sonuç bulunamadı",
+                "moreResults": "{count, plural, other {+# sonuç daha}}"
+            },
+            "inCanvas": "tuvalde",
+            "stats": {
+                "works": "İşler",
+                "items": "Öğeler",
+                "websites": "Web siteleri"
+            },
             "historyEmpty": "Henüz sohbet yok. Başlatmak için Ever SI'a bir şey sorun.",
             "historyUntitled": "Başlıksız sohbet",
             "historyToday": "Bugün",
@@ -10268,6 +10593,37 @@
                 "noModels": "Kullanılabilir model yok",
                 "context": "{value} bağlam"
             },
+            "conversations": {
+                "newConversation": "Yeni sohbet",
+                "nameThis": "Bu sohbete ad verin",
+                "nameHint": "Ad silinirse yerine ilk mesaj gösterilir.",
+                "nameTooLong": "Adlar en fazla {max} karakter olabilir. Bu ad {count} karakter.",
+                "nameLabel": "Sohbet adı",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "Ad kaydedilemedi. Yeniden deneyin.",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "emptyTitle": "{agent} ile henüz sohbet yok.",
+                "emptyBody": "Başlatmak için bir mesaj gönderin.",
+                "emptyAction": "{agent} ile mesajlaş",
+                "loadError": "Sohbetler yüklenemedi.",
+                "tryAgain": "Yeniden dene",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "Misyon",
+                    "task": "Görev",
+                    "work": "İş",
+                    "idea": "Fikir",
+                    "agent": "Ajan"
+                },
+                "messagesLoadError": "Bu sohbet yüklenemedi.",
+                "startHint": "{agent} ile sohbet başlatmak için bir mesaj gönderin.",
+                "placeholder": "{agent} için mesaj…",
+                "you": "Siz",
+                "attachments": "Ekli dosyalar",
+                "attachmentFallbackName": "Ek",
+                "openAttachment": "{name} öğesini aç"
+            },
             "changeCard": {
                 "starting": "Başlatılıyor…",
                 "cancelled": "İptal edildi",
@@ -10304,8 +10660,28 @@
                 "openCaps": "Limitleri aç"
             },
             "panel": {
+                "back": "Geri",
+                "switch": "Değiştir",
+                "switchPlaceholder": "Ajanlarda ve sohbetlerde ara…",
+                "agents": "Ajanlar",
                 "assistant": "Ever SI",
-                "close": "Ever SI'ı kapat"
+                "assistantHint": "Works, içerik ve verileriniz",
+                "noAgents": "Eşleşen ajan yok.",
+                "agentsLoadError": "Ajanlarınız yüklenemedi.",
+                "close": "Ever SI'ı kapat",
+                "resetWidth": "Genişliği sıfırla",
+                "resizeHint": "Boyutlandırmak için sürükleyin veya ok tuşlarını kullanın. Sıfırlamak için çift tıklayın veya Home tuşuna basın.",
+                "unread": "Okunmadı",
+                "aboutContext": "{name} hakkında konuşmak için bir ajan seçin.",
+                "notAddressable": "Şu anda ulaşılamıyor"
+            },
+            "mentions": {
+                "noMatch": "\"{query}\" ile eşleşen ajan veya ekip arkadaşı yok.",
+                "noMatchHint": "Yazmaya devam edin ya da metin olarak bırakmak için Esc tuşuna basın.",
+                "pickerHint": "↑↓ gezin · ↵ ekle · Esc ✕",
+                "pickerLabel": "Bahsedilecek ajanlar ve ekip arkadaşları",
+                "loading": "Aranıyor…",
+                "overLimit": "Bir mesaja en fazla {max} bahsetme girer. Geri kalanı düz metin olarak kalır."
             },
             "secretOnce": {
                 "copy": "Kopyala",
@@ -12097,6 +12473,54 @@
                 "description": "Atanan ajanlar bu adres üzerinden gönderip almayı bırakır. Mesaj geçmişi de onunla birlikte kaldırılır. Geçmişi korumak için bunun yerine adresi devre dışı bırakın.",
                 "cancel": "İptal",
                 "confirm": "Kaldır"
+            },
+            "wizard": {
+                "title": "E-posta adresi ekle",
+                "step": "Adım {step}/4",
+                "directionQuestion": "Bu adres ne için?",
+                "directions": {
+                    "outbound": {
+                        "label": "Gönder",
+                        "hint": "Ajanlar bu adresten e-posta gönderir."
+                    },
+                    "inbound": {
+                        "label": "Al",
+                        "hint": "Bu adrese gelen e-posta bir ajana ulaşır."
+                    },
+                    "both": {
+                        "label": "Gönder ve al",
+                        "hint": "İkisi için tek posta kutusu."
+                    }
+                },
+                "providerQuestion": "Hangi sağlayıcı yönetiyor?",
+                "receivingNote": {
+                    "inbound": "Yalnızca {providers} e-posta alabilir. Seçilen sağlayıcının eklentisi Ayarlar → Eklentiler altında etkinleştirilmiş ve yapılandırılmış olmalıdır.",
+                    "both": "Yalnızca {providers} e-posta gönderip alabilir. Seçilen sağlayıcının eklentisi Ayarlar → Eklentiler altında etkinleştirilmiş ve yapılandırılmış olmalıdır."
+                },
+                "address": "E-posta adresi",
+                "addressPlaceholder": "ajanlar@alan-adiniz.com",
+                "senderName": "Gönderen adı (isteğe bağlı)",
+                "senderNamePlaceholder": "Acme Destek",
+                "defaultForReplies": "Yanıtlar için varsayılan adres olarak kullan",
+                "webhookTitle": "Bu gelen webhook'u {provider} üzerinde kaydedin:",
+                "webhookSecretRequired": "Geçerli bir gizli anahtarı olmayan gelen webhook'lar reddedilir, bu yüzden e-posta ancak gizli anahtar ayarlandığında gelir.",
+                "inboundSecret": {
+                    "postmark": "Postmark eklentisinin \"Inbound webhook secret\" alanını ayarlayın (Ayarlar → Eklentiler) ve URL'yi bununla Basic kimlik doğrulaması olarak kaydedin: https://postmark:'<'secret>@…",
+                    "mailgun": "Mailgun eklentisinin \"Webhook signing key\" alanını ayarlayın (Ayarlar → Eklentiler) ve bir Mailgun rotasının forward() çağrısını bu URL'ye yönlendirin.",
+                    "everEmailRouter": "Yönlendirici alan adında bir adres kullanın: operatör EVER_EMAIL_DOMAIN ayarlamadıysa @ever.email (posta kutusu başına bir sahip). Operatör EVER_EMAIL_ROUTER_SECRET ayarladığında paylaşılan yönlendirici bu URL'ye zaten gönderir; sizin kaydetmeniz gereken bir şey yok."
+                },
+                "invalidAddress": "Geçerli bir e-posta adresi girin.",
+                "added": "<strong>{address}</strong> eklendi.",
+                "confirmationSent": "{address} adresine bir onay bağlantısı gönderdik. Bağlantıyı açıp \"{action}\" düğmesine tıklayın. Adres onaylandığında ajanlar bu adresten gönderebilir. Bağlantı 24 saat geçerlidir.",
+                "beforeConfirm": "Ajanların bu adresten gönderebilmesi için önce adresin postasını okuyabildiğinizi onaylayın: adrese bir onay bağlantısı göndeririz.",
+                "receivingOnly": "Almak için onay gerekmez. Postasını yönlendirmek için adresi, ajanın gelen kutusu sayfasından bir ajana atayın.",
+                "back": "Geri",
+                "next": "İleri",
+                "adding": "Ekleniyor…",
+                "sending": "Gönderiliyor…",
+                "sendConfirmation": "Onay e-postası gönder",
+                "later": "Sonra",
+                "done": "Bitti"
             }
         },
         "channels": {
@@ -12313,8 +12737,42 @@
         }
     },
     "claim": {
+        "metaTitle": "Davet kabulü",
+        "page": {
+            "unavailableTitle": "Davet kullanılamıyor",
+            "ownerClaimTitle": "{workName} sahipliğini talep edin",
+            "inviteTitle": "{workName} için davet edildiniz",
+            "signInAs": "Kabul etmek için <account>@{username}</account> ile bağlantılı hesapla oturum açın.",
+            "roleOnAccept": "Kabul sonrası rol: <value>{role}</value>",
+            "upstream": "Kaynak depo: <link>{url}</link>",
+            "expires": "Son geçerlilik: {date}"
+        },
+        "form": {
+            "accepted": "Davet kabul edildi",
+            "transferPending": "Depo aktarımı beklemede. Devri tamamlamak için aktarımı Git sağlayıcınızda kabul edin.",
+            "openTransferPage": "Aktarım sayfasını aç →",
+            "transferCompleted": "Depo aktarımı tamamlandı.",
+            "transferFailed": "Depo aktarımı denemesi başarısız oldu. Davet kaydedildi: yeniden denemek için sizi davet eden kişiyle iletişime geçin.",
+            "accessGranted": "<link>{workName}</link> artık erişiminize açık.",
+            "keptRepositories": "{count, plural, one {Bu depo aktarılmadı ve olduğu yerde kalıyor:} other {Bu depolar aktarılmadı ve oldukları yerde kalıyor:}}",
+            "noReason": "Bir neden belirtilmedi.",
+            "goToWork": "{workName} sayfasına git →",
+            "accepting": "Kabul ediliyor…",
+            "acceptAndTransfer": "Kabul et ve aktarımı başlat",
+            "accept": "Daveti kabul et",
+            "transferNote": "Kabul ettiğinizde depo aktarımı başlatılır. Ardından Git sağlayıcınızda onay vermeniz gerekebilir."
+        },
         "errors": {
-            "outsideOrganization": "Bu Work üyesi olmadığınız bir kuruluşa ait olduğu için hesabınıza taşınamaz. Bunun yerine sizi davet eden kişiden sizi Work'e yönetici olarak eklemesini isteyin."
+            "outsideOrganization": "Bu Work üyesi olmadığınız bir kuruluşa ait olduğu için hesabınıza taşınamaz. Bunun yerine sizi davet eden kişiden sizi Work'e yönetici olarak eklemesini isteyin.",
+            "notFound": "Bu davet bağlantısı geçersiz.",
+            "revoked": "Bu davet iptal edildi.",
+            "alreadyAccepted": "Bu davet zaten kabul edildi.",
+            "expired": "Bu davetin süresi doldu.",
+            "invalidToken": "Jetonun biçimi hatalı.",
+            "loadFailed": "Bu davet yüklenemedi. Bağlantıyı daha sonra tekrar deneyin.",
+            "mismatch": "Oturum açtığınız hesap bu davetin alıcısıyla eşleşmiyor.",
+            "stateChanged": "Başka biri bu daveti az önce kabul etti veya iptal etti.",
+            "claimFailed": "Talep tamamlanamadı. Lütfen tekrar deneyin."
         }
     }
 }

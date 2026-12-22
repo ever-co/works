@@ -699,7 +699,7 @@
             "title": "Inbox",
             "subtitle": "Questions, approvals and notices your agents and works sent you.",
             "unreadCount": "{count} unread",
-            "unreadDot": "Unread",
+            "unreadDot": "未読",
             "tabs": {
                 "active": "Active",
                 "archived": "Archived"
@@ -1144,10 +1144,12 @@
                 "skills": "スキル",
                 "budgets": "予算",
                 "settings": "設定",
-                "terminal": "Terminal",
-                "collaborators": "Collaborators",
-                "mcpServers": "MCP Servers",
-                "capabilities": "機能"
+                "terminal": "ターミナル",
+                "collaborators": "コラボレーター",
+                "mcpServers": "MCP サーバー",
+                "capabilities": "機能",
+                "computer": "コンピューター",
+                "inbox": "受信トレイ"
             },
             "newDialog": {
                 "title": "新しいエージェント",
@@ -1185,6 +1187,7 @@
                     "runAlreadyStarting": "このエージェントの実行はすでに開始中です。",
                     "runBusy": "現在実行中の処理が多すぎます。しばらくしてからもう一度お試しください。",
                     "runFailed": "実行を開始できませんでした。もう一度お試しください。",
+                    "runRefused": "実行を開始できませんでした。エージェントが有効になっているか確認し、ページ上部のお知らせをお読みください。",
                     "runReasonPaused": "今すぐ実行するにはエージェントを再開してください。",
                     "runReasonDraft": "今すぐ実行するにはエージェントを有効化してください。",
                     "runReasonRunning": "実行中です。アクティビティタブで確認できます。",
@@ -1235,6 +1238,16 @@
                 "saveSuccess": "ガードレールを保存しました",
                 "saveError": "ガードレールを保存できませんでした",
                 "resetSuccess": "ガードレールをデフォルトに戻しました"
+            },
+            "budgets": {
+                "capLabel": "{interval, select, hour {1時間あたりの上限} day {1日あたりの上限} week {週あたりの上限} other {月あたりの上限}} ({currency})",
+                "capHint": "このエージェントの支出が上限に達した後に開始された実行は、次の期間が始まるまで停止されます。",
+                "saveCap": "上限を保存",
+                "removeCap": "上限を削除",
+                "capInvalid": "0以上の金額を入力してください（例: 50.00）。",
+                "capSaved": "支出上限を保存しました",
+                "capRemoved": "支出上限を削除しました",
+                "capSaveFailed": "支出上限を保存できませんでした。もう一度お試しください。"
             },
             "scorecard": {
                 "title": "Scorecard",
@@ -1630,6 +1643,9 @@
                 "browse": "参照",
                 "uploading": "アップロード中…",
                 "detach": "取り外す",
+                "openFile": "{filename} を開く",
+                "detachFile": "{filename} を取り外す",
+                "detachFailed": "取り外しに失敗しました",
                 "attachmentsWorkOnly": "添付ファイルは Work にスコープされたタスクでのみ利用できます。ファイルを添付するには、詳細パネルで Work を選択してください。",
                 "workNone": "Work なし（Workspace）",
                 "workPlaceholder": "Work を選択…",
@@ -1936,8 +1952,8 @@
                 "buildLogs": "Build logs",
                 "deployment": "Deployment #{number}",
                 "deploymentUnnumbered": "Deployment",
-                "openBuilds": "Builds",
-                "openDeployments": "Deployments",
+                "openBuilds": "ビルド",
+                "openDeployments": "デプロイ",
                 "liveAt": "Live at {url}",
                 "chipMerged": "Merged ✓ · Waiting for a build",
                 "chipBuilding": "Build ⟳",
@@ -1999,19 +2015,19 @@
                 "openFixTask": "Open the fix Task"
             },
             "cost": {
-                "sectionTitle": "Cost",
-                "loading": "Loading cost…",
-                "unavailable": "Cost could not be read.",
-                "runs": "Runs {count} · {amount}",
-                "builds": "Builds {count} · {minutes} runner minutes ({payer})",
-                "paidByGithub": "Paid by your GitHub account",
-                "paidByEverWorks": "Billed to your workspace",
-                "unknown": "unknown",
-                "total": "Total {amount}",
-                "noRuns": "No runs yet.",
-                "runLabel": "Run {id}",
-                "receipt": "Receipt",
-                "runsTruncated": "Showing the newest {count} runs.",
+                "sectionTitle": "コスト",
+                "loading": "コストを読み込み中…",
+                "unavailable": "コストを読み取れませんでした。",
+                "runs": "実行 {count} · {amount}",
+                "builds": "ビルド {count} · ランナー分数: {minutes}（{payer}）",
+                "paidByGithub": "GitHub アカウントで支払い",
+                "paidByEverWorks": "ワークスペースに請求",
+                "unknown": "不明",
+                "total": "合計 {amount}",
+                "noRuns": "まだ実行はありません。",
+                "runLabel": "実行 {id}",
+                "receipt": "レシート",
+                "runsTruncated": "最新の {count} 件の実行を表示しています。",
                 "containment": {
                     "title": "Containment",
                     "lastRun": "Latest Fleet run on {node}",
@@ -2462,7 +2478,7 @@
                 "openCap": "Work ごとの未完了タスク上限",
                 "appliesTo": "「改善」または「運用」として添付された Works に適用されます。",
                 "noAppWork": "タスクを登録するには、App Work または Repository Work を「改善」または「運用」として添付してください。",
-                "repoIsolationOff": "添付された Repository Work で「Task isolation」がオフになっているため、そこにはタスクが登録されません。その Work の設定で「Task isolation」をオンにしてください。",
+                "repoIsolationOff": "添付された Repository Work で「タスクの分離」がオフになっているため、そこにはタスクが登録されません。その Work の設定で「タスクの分離」をオンにしてください。",
                 "repoAgentCannotOpenPullRequests": "添付された Repository Work でタスクを実行するエージェントにコミットとプルリクエスト作成の権限がないため、そこにはタスクが登録されません。このミッションのタスク出力に両方の権限を持つエージェントを選ぶか、その Work のエージェントに権限を付与してください。",
                 "repoAllowsAgentMerge": "添付された Repository Work のマージポリシーでエージェントが自分のプルリクエストをマージできるため、このミッションはそこにタスクを登録しません。ミッションがタスクを登録できるよう、その Work でエージェントによるマージをオフにしてください。",
                 "tasksOnWorks": "添付された Works のタスク",
@@ -3653,7 +3669,85 @@
                     "copyError": "クリップボードへのコピーに失敗しました"
                 },
                 "integration": {
-                    "ownerOnly": "統合キーを作成できるのは、ワークスペースのオーナーまたは組織の管理者だけです。管理者は自分が作成したキーを管理します。"
+                    "title": "統合キー",
+                    "subtitle": "Ever Gauzy などの他のシステム向けのキーです。各キーは特定の組織に固定され、付与したスコープのみを持ち、キー、アカウント、請求を管理することはできません。",
+                    "create": "新しい統合キー",
+                    "empty": "統合キーはまだありません。",
+                    "ownerOnly": "統合キーを作成できるのは、ワークスペースのオーナーまたは組織の管理者だけです。管理者は自分が作成したキーを管理します。",
+                    "kinds": {
+                        "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
+                        "generic": "統合"
+                    },
+                    "columns": {
+                        "name": "名前",
+                        "key": "キー",
+                        "pins": "組織",
+                        "scopes": "スコープ",
+                        "lastUsed": "最終使用",
+                        "actions": "操作"
+                    },
+                    "scopeCount": "{count, plural, other {# 個のスコープ}}",
+                    "graceUntil": "以前のキーは {date} まで有効です",
+                    "dialog": {
+                        "title": "新しい統合キー",
+                        "nameLabel": "名前",
+                        "namePlaceholder": "例: Ever Gauzy - Acme",
+                        "descriptionLabel": "説明（任意）",
+                        "presetLabel": "プリセット",
+                        "presets": {
+                            "ever-gauzy": "Ever Gauzy",
+                            "custom": "カスタム"
+                        },
+                        "presetHint": "Ever Gauzy プリセットは、組織の作成 (org:write) とメール送信 (email:write) を除くすべてのスコープを付与します。この2つは必要な場合にのみチェックしてください。",
+                        "organizationsLabel": "組織",
+                        "organizationsHint": "このキーは選択した組織の中でのみ機能します。",
+                        "noOrganizations": "先に組織を作成してください。統合キーは組織に固定されます。",
+                        "scopesLabel": "スコープ",
+                        "expirationLabel": "有効期限",
+                        "createButton": "キーを作成",
+                        "cancel": "キャンセル",
+                        "keyCreated": "統合キーが作成されました",
+                        "keyWarning": "このキーを今すぐコピーして、他のシステムに貼り付けてください。再度表示することはできません。",
+                        "copy": "クリップボードにコピー",
+                        "copied": "コピーしました！",
+                        "done": "完了"
+                    },
+                    "rotate": {
+                        "action": "ローテーション",
+                        "title": "統合キーをローテーション",
+                        "description": "\"{name}\" の現在のシークレットを新しいシークレットに置き換えます。現在のシークレットは猶予期間中も引き続き使用できるため、ダウンタイムなしで他のシステムを更新できます。",
+                        "graceLabel": "猶予期間",
+                        "grace": {
+                            "0": "なし（古いシークレットを今すぐ無効化）",
+                            "1": "1時間",
+                            "24": "24時間",
+                            "72": "3日間",
+                            "168": "7日間"
+                        },
+                        "confirm": "ローテーション",
+                        "cancel": "キャンセル",
+                        "rotated": "新しいシークレットを作成しました",
+                        "warning": "新しいシークレットを今すぐコピーしてください。再度表示することはできません。"
+                    },
+                    "revoke": {
+                        "title": "統合キーを取り消す",
+                        "description": "\"{name}\" を取り消しますか？このキーを使用しているすべてのシステムの接続が直ちに解除されます。この操作は元に戻せません。",
+                        "cancel": "キャンセル",
+                        "confirm": "取り消す"
+                    },
+                    "messages": {
+                        "nameRequired": "キーの名前を入力してください",
+                        "organizationsRequired": "組織を1つ以上選択してください",
+                        "scopesRequired": "スコープを1つ以上選択してください",
+                        "createSuccess": "統合キーが作成されました",
+                        "createError": "統合キーの作成に失敗しました",
+                        "rotateSuccess": "キーをローテーションしました",
+                        "rotateError": "キーのローテーションに失敗しました",
+                        "revokeSuccess": "統合キーが取り消されました",
+                        "revokeError": "統合キーの取り消しに失敗しました",
+                        "copyError": "クリップボードへのコピーに失敗しました"
+                    }
                 }
             },
             "billing": {
@@ -6335,7 +6429,7 @@
                     "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
                     "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
                     "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
-                    "disabled": "Upstream pull requests are turned off for this workspace. An administrator can enable them.",
+                    "disabled": "このワークスペースでは、上流リポジトリへのプルリクエストがオフになっています。管理者がオンにできます。",
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
@@ -6458,7 +6552,7 @@
                 "tabs": {
                     "general": "一般",
                     "members": "メンバー",
-                    "budgets": "Budgets",
+                    "budgets": "予算",
                     "appSpec": "アプリスペック",
                     "navigationLabel": "設定タブ"
                 },
@@ -6660,67 +6754,67 @@
                     }
                 },
                 "budgets": {
-                    "title": "Budgets & Usage",
+                    "title": "予算と使用量",
                     "description": "このワークの月間支出上限を設定します。アラートは 75%、90%、100% で送信されます。100% に達すると、超過が許可されていない限り新しいプラグイン呼び出しはブロックされます。",
-                    "periodLabel": "{period} · spent {spent}",
+                    "periodLabel": "{period} · 支出 {spent}",
                     "globalCap": {
-                        "heading": "Global cap",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage (warn but don’t block at 100%)",
-                        "createButton": "Create global cap",
-                        "saveButton": "Save",
-                        "removeButton": "Remove",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "errorPositive": "Enter a positive cap value (e.g. 50.00).",
-                        "createSuccess": "Create global budget succeeded",
-                        "createError": "Create global budget failed",
-                        "updateSuccess": "Update global budget succeeded",
-                        "updateError": "Update global budget failed",
-                        "deleteSuccess": "Delete global budget succeeded",
-                        "deleteError": "Delete global budget failed"
+                        "heading": "全体の上限",
+                        "capLabel": "月間上限 ({currency})",
+                        "allowOverageLabel": "超過を許可 (100% で警告のみ、ブロックしない)",
+                        "createButton": "全体の上限を作成",
+                        "saveButton": "保存",
+                        "removeButton": "削除",
+                        "rowSpend": "支出 {spent} / {cap} ({percent}%)",
+                        "overageSuffix": " · 超過を許可",
+                        "errorPositive": "正の上限値を入力してください (例: 50.00)。",
+                        "createSuccess": "全体の予算を作成しました",
+                        "createError": "全体の予算を作成できませんでした",
+                        "updateSuccess": "全体の予算を更新しました",
+                        "updateError": "全体の予算を更新できませんでした",
+                        "deleteSuccess": "全体の予算を削除しました",
+                        "deleteError": "全体の予算を削除できませんでした"
                     },
                     "pluginCaps": {
-                        "heading": "Per-plugin caps",
-                        "subheading": "Optional. Caps a single plugin alongside the global cap.",
-                        "empty": "No per-plugin caps. Add one below.",
-                        "rowSpend": "Spent {spent} of {cap} ({percent}%)",
-                        "overageSuffix": " · overage allowed",
-                        "addHeading": "Add plugin cap",
-                        "pluginIdLabel": "Plugin",
-                        "pluginIdPlaceholder": "e.g. openai",
-                        "pluginSelectPlaceholder": "Select a plugin…",
+                        "heading": "プラグインごとの上限",
+                        "subheading": "任意。全体の上限に加えて、個別のプラグインに上限を設定します。",
+                        "empty": "プラグインごとの上限はありません。下で追加してください。",
+                        "rowSpend": "支出 {spent} / {cap} ({percent}%)",
+                        "overageSuffix": " · 超過を許可",
+                        "addHeading": "プラグインの上限を追加",
+                        "pluginIdLabel": "プラグイン",
+                        "pluginIdPlaceholder": "例: openai",
+                        "pluginSelectPlaceholder": "プラグインを選択…",
                         "noEligiblePlugins": "プラグインごとの上限を設定するには、このワークで AI、検索、スクリーンショット、またはコンテンツ抽出のプラグインを有効にしてください。",
-                        "allPluginsCapped": "All eligible plugins already have a cap.",
-                        "noMatchingPlugins": "No plugins match this search.",
-                        "capLabel": "Monthly cap ({currency})",
-                        "allowOverageLabel": "Allow overage",
-                        "addButton": "Add cap",
-                        "saveButton": "Save",
-                        "deleteAria": "Delete budget",
-                        "errorPluginRequired": "Plugin id is required.",
-                        "errorPluginDuplicate": "A budget for this plugin already exists.",
-                        "errorPositive": "Enter a positive cap value.",
-                        "createSuccess": "Create plugin budget succeeded",
-                        "createError": "Create plugin budget failed",
-                        "updateSuccess": "Update plugin budget succeeded",
-                        "updateError": "Update plugin budget failed",
-                        "deleteSuccess": "Delete plugin budget succeeded",
-                        "deleteError": "Delete plugin budget failed"
+                        "allPluginsCapped": "対象のプラグインにはすべて上限が設定済みです。",
+                        "noMatchingPlugins": "この検索に一致するプラグインはありません。",
+                        "capLabel": "月間上限 ({currency})",
+                        "allowOverageLabel": "超過を許可",
+                        "addButton": "上限を追加",
+                        "saveButton": "保存",
+                        "deleteAria": "予算を削除",
+                        "errorPluginRequired": "プラグイン ID は必須です。",
+                        "errorPluginDuplicate": "このプラグインの予算はすでに存在します。",
+                        "errorPositive": "正の上限値を入力してください。",
+                        "createSuccess": "プラグインの予算を作成しました",
+                        "createError": "プラグインの予算を作成できませんでした",
+                        "updateSuccess": "プラグインの予算を更新しました",
+                        "updateError": "プラグインの予算を更新できませんでした",
+                        "deleteSuccess": "プラグインの予算を削除しました",
+                        "deleteError": "プラグインの予算を削除できませんでした"
                     },
                     "spendByPlugin": {
-                        "heading": "Spend by plugin",
-                        "subheading": "{period} — read-only breakdown sourced from PluginUsageEvent.",
-                        "empty": "No usage recorded this period.",
-                        "columnPlugin": "Plugin",
-                        "columnCapability": "Capability",
-                        "columnUnits": "Units",
-                        "columnCost": "Cost"
+                        "heading": "プラグイン別の支出",
+                        "subheading": "{period}: PluginUsageEvent に基づく読み取り専用の内訳。",
+                        "empty": "この期間の使用記録はありません。",
+                        "columnPlugin": "プラグイン",
+                        "columnCapability": "機能",
+                        "columnUnits": "ユニット数",
+                        "columnCost": "コスト"
                     },
                     "export": {
-                        "downloadCsv": "Download CSV",
-                        "downloadingCsv": "Preparing CSV…",
-                        "csvFailed": "CSV export failed"
+                        "downloadCsv": "CSV をダウンロード",
+                        "downloadingCsv": "CSV を準備中…",
+                        "csvFailed": "CSV のエクスポートに失敗しました"
                     }
                 },
                 "sourceSettings": "ソース リポジトリ",
@@ -7004,37 +7098,37 @@
                     "saveFailed": "コミッター設定の保存に失敗しました"
                 },
                 "activitySync": {
-                    "title": "Activity Feed sync",
-                    "subtitle": "Choose how the platform learns about user-facing events from this directory's deployed site (signups, item submissions, reports).",
-                    "defaultBadge": "default",
-                    "modeLegend": "Activity Feed sync transport",
+                    "title": "アクティビティフィードの同期",
+                    "subtitle": "このディレクトリのデプロイ済みサイトで発生したユーザー向けイベント (サインアップ、アイテムの投稿、レポート) を、プラットフォームがどのように把握するかを選択します。",
+                    "defaultBadge": "デフォルト",
+                    "modeLegend": "アクティビティフィードの同期方式",
                     "modes": {
                         "pull": {
-                            "label": "Pull",
-                            "description": "Platform fetches the deployed site on demand using a per-Work HMAC secret. Requires the template to expose a `/_platform/events` endpoint."
+                            "label": "プル",
+                            "description": "プラットフォームが Work ごとの HMAC シークレットを使い、必要に応じてデプロイ済みサイトから取得します。テンプレートが `/_platform/events` エンドポイントを公開している必要があります。"
                         },
                         "push": {
-                            "label": "Push",
-                            "description": "Deployed site POSTs each event to the platform with a shared bearer token. Lighter coupling — template only needs to fire four fetch calls."
+                            "label": "プッシュ",
+                            "description": "デプロイ済みサイトが共有の Bearer トークンを使って各イベントをプラットフォームに POST します。結合度が低く、テンプレートは 4 つの fetch 呼び出しを行うだけで済みます。"
                         },
                         "disabled": {
-                            "label": "Disabled",
-                            "description": "Website events are not surfaced in the feed. Platform activity-log + generation history still appear."
+                            "label": "無効",
+                            "description": "ウェブサイトのイベントはフィードに表示されません。プラットフォームのアクティビティログと生成履歴は引き続き表示されます。"
                         }
                     },
-                    "modeUpdated": "Switched to {mode} mode",
-                    "modeUpdateFailed": "Failed to update sync mode",
+                    "modeUpdated": "{mode} モードに切り替えました",
+                    "modeUpdateFailed": "同期モードを更新できませんでした",
                     "rotate": {
-                        "label": "Rotate sync secret",
-                        "description": "Generates a new HMAC secret. The deployed site will start using the new value only after the next deploy — redeploy required.",
-                        "action": "Rotate secret"
+                        "label": "同期シークレットを再生成",
+                        "description": "新しい HMAC シークレットを生成します。デプロイ済みサイトが新しい値を使い始めるのは次回のデプロイ後のため、再デプロイが必要です。",
+                        "action": "シークレットを再生成"
                     },
-                    "rotateConfirm": "Rotate the Activity Feed sync secret? The deployed site will start failing until you trigger a redeploy.",
-                    "rotateSuccess": "Secret rotated. Redeploy this directory to propagate.",
-                    "rotateFailed": "Failed to rotate sync secret",
+                    "rotateConfirm": "アクティビティフィードの同期シークレットを再生成しますか？再デプロイを実行するまで、デプロイ済みサイトでエラーが発生するようになります。",
+                    "rotateSuccess": "シークレットを再生成しました。反映するには、このディレクトリを再デプロイしてください。",
+                    "rotateFailed": "同期シークレットを再生成できませんでした",
                     "status": {
-                        "lastSuccess": "Last successful pull: {time}",
-                        "lastError": "Last error: {error}"
+                        "lastSuccess": "最後に成功したプル: {time}",
+                        "lastError": "最後のエラー: {error}"
                     }
                 },
                 "providerRepoTitle": "{provider} リポジトリ",
@@ -7045,42 +7139,205 @@
                 "providerRepoUpdateFailed": "リポジトリ設定を更新できませんでした",
                 "providerRepoDisabledNote": "生成はオフです。既存のリポジトリはそのまま残り、更新されなくなるだけです。",
                 "taskIsolation": {
-                    "title": "Task isolation",
-                    "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",
-                    "enableLabel": "Isolate Tasks in worktree branches",
-                    "enableDescription": "When off, agents work directly against the Work's repositories. When on, each Task gets its own branch forked from the base branch.",
-                    "baseBranchLabel": "Base branch",
-                    "baseBranchDescription": "Branch Task branches fork from. Leave empty to use the repository's default branch.",
-                    "baseBranchPlaceholder": "Repository default branch",
-                    "baseBranchSave": "Save",
-                    "targetRepoLabel": "Target repository",
-                    "targetRepoWorkOutput": "Work output repository",
-                    "targetRepoLinked": "Linked repository (coming soon)",
-                    "cleanupLabel": "Branch cleanup",
-                    "cleanupOnMerge": "Delete branch when merged",
-                    "cleanupManual": "Keep branches (clean up manually)",
-                    "saved": "Task isolation settings updated",
-                    "saveFailed": "Failed to update task isolation settings"
+                    "title": "タスクの分離",
+                    "subtitle": "分離された各タスクを、Work のメインラインではなく専用のブランチで実行します。",
+                    "enableLabel": "タスクをワークツリーブランチで分離",
+                    "enableDescription": "オフの場合、エージェントは Work のリポジトリで直接作業します。オンの場合、各タスクにはベースブランチから分岐した専用のブランチが作成されます。",
+                    "baseBranchLabel": "ベースブランチ",
+                    "baseBranchDescription": "タスクのブランチの分岐元となるブランチです。空欄にすると、リポジトリのデフォルトブランチを使用します。",
+                    "baseBranchPlaceholder": "リポジトリのデフォルトブランチ",
+                    "baseBranchSave": "保存",
+                    "targetRepoLabel": "対象リポジトリ",
+                    "targetRepoWorkOutput": "Work の出力リポジトリ",
+                    "targetRepoLinked": "リンクされたリポジトリ (近日対応)",
+                    "cleanupLabel": "ブランチのクリーンアップ",
+                    "cleanupOnMerge": "マージ時にブランチを削除",
+                    "cleanupManual": "ブランチを保持 (手動でクリーンアップ)",
+                    "saved": "タスク分離の設定を更新しました",
+                    "saveFailed": "タスク分離の設定を更新できませんでした"
+                },
+                "defaultAgent": {
+                    "title": "デフォルトのエージェント",
+                    "subtitle": "誰もエージェントを選ばないときに、この Work の新しいタスクを実行するエージェントです。実行、ミッションのタスク、ゴールの最初のイテレーション、アプリの変更は、いずれもまずこのエージェントを試します。",
+                    "label": "デフォルトのエージェント",
+                    "description": "複数の Work で使うエージェントに設定します。デフォルトがない場合は、Work の唯一のエージェントがタスクを実行します。後でアーカイブしたエージェントはスキップされます。",
+                    "none": "デフォルトなし (Work の唯一のエージェントを使用)",
+                    "ownerOnly": "デフォルトのエージェントを変更できるのは Work のオーナーのみです。このエージェントはオーナーのタスクを実行します。",
+                    "saved": "デフォルトのエージェントを更新しました",
+                    "saveFailed": "デフォルトのエージェントを更新できませんでした"
+                },
+                "workSi": {
+                    "title": "ホスト型 Work SI",
+                    "feedback": {
+                        "flag": "問題を報告",
+                        "privacy": "理由と引用されたエントリを Work のオーナーに送信します。質問と回答はレポートに含まれません。",
+                        "incorrect": "回答が正しくない",
+                        "stale": "情報が古い",
+                        "citation": "引用がない、または正しくない",
+                        "send": "レポートを送信",
+                        "sent": "レポートを Work のオーナーに送信しました。",
+                        "error": "レポートを保存できませんでした。もう一度質問して、新しい回答を受け取ってください。",
+                        "queue": "回答レポートを確認",
+                        "loadingError": "現在のレポートを読み込めませんでした。リリースを再読み込みして、もう一度お試しください。",
+                        "saveError": "このレポートを更新できませんでした。一覧を更新して、もう一度お試しください。",
+                        "refresh": "レポートを更新",
+                        "close": "レポートを閉じる",
+                        "done": "このリリースに未対応のレポートはありません。",
+                        "scope": "ここには有効なリリースのレポートのみが表示されます。レポートを確認しても、データがトレーニング用に承認されるわけではありません。",
+                        "reviewed": "確認済みにする",
+                        "dismissed": "却下",
+                        "empty": "引用されたエントリなし",
+                        "work": "Work SI",
+                        "global": "Work SI と Ever SI"
+                    },
+                    "comparison": {
+                        "title": "有効なリリースへの変更",
+                        "summary": "新規 {added} 件 · 更新 {changed} 件 · 変更なし {retained} 件 · 削除 {removed} 件",
+                        "profile": "モデルは別のプロファイルで実行されます。",
+                        "removeHint": "以前承認された掲載項目のうち、チェックを外したものは Work SI から削除されます。そのディレクトリページは公開されたままです。",
+                        "added": "新規",
+                        "changed": "更新",
+                        "retained": "変更なし",
+                        "stale": "リリースが変更されました。現在のリリースを再読み込みして、ソースをもう一度確認してください。"
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "このディレクトリについての質問",
+                        "description": "この質問だけをディレクトリのモデルに送信します。公開情報を使用してください。このリクエストは Work の利用枠にカウントされます。",
+                        "global": "Ever SI にも公開されている根拠の確認を依頼する",
+                        "ask": "Work SI に質問",
+                        "both": "Work SI と Ever SI に質問",
+                        "empty": "回答の根拠となる承認済みの掲載項目がありません。",
+                        "sources": "ディレクトリのソース",
+                        "clear": "クリア",
+                        "error": "リリースまたはアクセス権が変更された可能性があります。スイッチャーを開き直して、もう一度確認してください。"
+                    },
+                    "training": {
+                        "title": "ファインチューニングの承認",
+                        "review": "ライセンス済みの例を確認",
+                        "help": "この Work のために、トレーナーが最大 24 時間読み取れる例を個別に選択します。承認してもジョブは開始されず、支出も許可されません。",
+                        "empty": "現在のリリースに一致するライセンス済みの例はありません。",
+                        "active": "{until} UTC まで {count, plural, other {# 件の例}}が承認されています。",
+                        "license": "ライセンス参照 {id}",
+                        "rights": "この Work のために、これらの例を使って Qwen4 35B をファインチューニングする権利を有しています。",
+                        "receipt": "承認 ID {id}",
+                        "approve": "{count, plural, other {# 件の例}}を承認",
+                        "stage": {
+                            "preparing": "トレーニングジョブを準備中",
+                            "running": "トレーニング中",
+                            "review": "トレーニング結果の確認が必要です",
+                            "registered": "モデルを確認用に登録しました",
+                            "cancelled": "トレーニングはキャンセルされました",
+                            "stopped": "トレーニングは停止しました",
+                            "expired": "モデルの登録は期限切れです"
+                        },
+                        "provider": {
+                            "customer": "お客様のインフラ",
+                            "local": "セルフホストのインフラ",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · 試行 {attempt, number} 回目",
+                        "reserved": "{units} コンピュートユニットを予約済み · コストは未確定",
+                        "measured": "{units} コンピュートユニットを使用 · {cost}",
+                        "wiped": "一時的なトレーニングファイルを削除しました",
+                        "wipePending": "一時ファイルの削除は未確認です",
+                        "unavailable": "この承認について検証済みのトレーニング情報はありません",
+                        "refresh": "トレーニングの進捗を確認",
+                        "withdrawHint": "取り下げると、今後の読み取りはブロックされます。トレーナーがすでに受け取ったコピーは消去できません。",
+                        "withdraw": "トレーニングの承認を取り下げる",
+                        "withdrawn": "トレーニングの承認を取り下げました。",
+                        "error": "現在の承認を検証できませんでした。モデルを再読み込みし、アクセス権を確認してから、もう一度お試しください。"
+                    },
+                    "readyHint": "ソースを確認し、上でモデルを有効にすると、このディレクトリに接続できます。",
+                    "draftTitle": "Work SI でエントリを下書き",
+                    "discoverable": "Work SI チャットが有効な間は、誰でも公開ディレクトリフィードからこれらのエントリを一覧表示できます。",
+                    "pipeline": "生成パイプライン",
+                    "standard": "標準 · 試行 1 回",
+                    "agent": "エージェント · 修正 1 回まで",
+                    "decisionError": "レビューを記録できませんでした。アクセス権と現在のリリースを確認してください。",
+                    "rejectDraft": "下書きを却下",
+                    "rejected": "下書きを却下しました。アイテムは追加されていません。",
+                    "excerpt": "公開ソースから 30〜6,000 文字を貼り付けてください。Work SI はこのテキストと上の HTTPS アドレスを受け取ります。非公開の情報は削除し、クエリパラメーターのないアドレスを使用してください。",
+                    "draftAction": "下書きを生成",
+                    "draftError": "下書きは作成されませんでした。ソースを確認し、重複がないか調べ、この Work に有効なモデルがあることを確認してください。",
+                    "applyDraft": "この名前と説明を使用",
+                    "manage": "モデルとソースを管理",
+                    "profile": "承認済みのインフラ",
+                    "review": "ディレクトリのソースを確認",
+                    "active": "{count, plural, other {承認済みアイテム # 件}} · {remaining, plural, other {残りリクエスト # 件}}",
+                    "approve": "公開情報のみを承認してください。選択したテキストは訪問者に表示されます。モデルを有効にするとコンピュート料金が発生する場合があり、このリリースでは最大 {limit} 件のリクエストが可能になります。トレーニングは開始されません。",
+                    "all": "{count} 件のアイテムをすべて選択",
+                    "empty": "対象となるディレクトリアイテムが見つかりませんでした。",
+                    "activate": "{count, plural, other {# 件のアイテム}}で有効化",
+                    "check": "モデルの準備状況を確認",
+                    "pending": "モデルを起動中です。新しいモデルの準備ができるまで、以前のリリースが有効なままです。",
+                    "published": "リリースが有効になりました。チャットサービスとして Work SI を選び、チャット設定を保存すると、訪問者に表示されます。",
+                    "revoke": "リリースを取り消す",
+                    "confirmRevoke": "現在のリリースの提供をすぐに停止しますか？チャットの配置は保存されたままです。",
+                    "revokeNow": "提供を停止",
+                    "cancel": "キャンセル",
+                    "revoked": "リリースを取り消しました。サイトを公開する前に、チャットをオフにするか、別のサービスを選択してください。",
+                    "error": "リクエストを完了できませんでした。現在のリリースを再読み込みして、ソースをもう一度確認してください。",
+                    "reload": "再読み込み"
+                },
+                "directoryChat": {
+                    "title": "ディレクトリの AI チャット",
+                    "subtitle": "訪問者に誰が回答するか、このディレクトリのどこにチャットを表示するかを選択します。",
+                    "visibility": "訪問者にチャットを表示",
+                    "on": "オン",
+                    "off": "オフ",
+                    "inherit": "このサイトはテンプレートのデフォルトに従います。上書きするには、オンまたはオフを選択してください。",
+                    "offHelp": "訪問者は引き続きディレクトリを検索できます。チャットのレイアウトは後で使えるよう保存されます。",
+                    "connection": "チャットサービス",
+                    "work-si": "この Work の Work SI",
+                    "custom": "セルフホストの Work SI またはカスタムエンドポイント",
+                    "template": "Classic テンプレートのプロバイダー",
+                    "available": "この Work には公開 Work SI エンドポイントがあります。",
+                    "unavailable": "この Work には公開 Work SI エンドポイントが割り当てられていません。管理者に割り当てを依頼するか、セルフホストのサービスを選択してください。",
+                    "changed": "割り当てられた Work SI エンドポイントが変更されました。保存してディレクトリを更新してください。",
+                    "nativeHelp": "Classic テンプレートには、ウェブサイトのサーバー上に専用の AI プロバイダーキーが必要です。",
+                    "endpoint": "公開チャットエンドポイント",
+                    "required": "チャットを有効にするには、公開チャットエンドポイントを入力してください。キーやトークンは絶対に含めないでください。",
+                    "endpointHelp": "訪問者はこのアドレスに直接質問を送信します。HTTPS またはこのサイト上のパスを使用してください。キーやトークンは絶対に含めないでください。",
+                    "invalid": "公開 HTTPS URL、またはスラッシュ 1 つで始まるパスを入力してください。認証情報、クエリ文字列、フラグメントは含めないでください。",
+                    "placement": "チャットの位置",
+                    "sidebar-left": "左サイドバー",
+                    "sidebar-right": "右サイドバー",
+                    "floating-left": "左下",
+                    "floating-right": "右下",
+                    "page": "フルページ",
+                    "canvas": "チャットとキャンバス",
+                    "classicLayouts": "その他の Classic レイアウト",
+                    "floating": "フローティング",
+                    "sidebar": "サイドバー",
+                    "hero-takeover": "ヒーローセクションを置き換え",
+                    "loadFailed": "この Work のチャット設定を読み込めませんでした。",
+                    "unsupported": "選択したウェブサイトテンプレートはディレクトリチャットに対応していません。",
+                    "retry": "再試行",
+                    "save": "チャット設定を保存",
+                    "saved": "チャット設定を保存しました。変更はディレクトリの更新または再デプロイ時に反映されます。",
+                    "saveFailed": "チャット設定を保存できませんでした。接続を確認して、もう一度お試しください。"
                 },
                 "qualityGates": {
-                    "title": "Quality gates",
-                    "subtitle": "Default acceptance checks agent-executed Tasks under this Work must pass before opening a pull request.",
-                    "saved": "Quality gates settings saved",
-                    "saveFailed": "Failed to save quality gates settings",
-                    "policyLabel": "Checks policy",
+                    "title": "品質ゲート",
+                    "subtitle": "この Work でエージェントが実行するタスクが、プルリクエストを作成する前に合格する必要があるデフォルトの受け入れチェックです。",
+                    "saved": "品質ゲートの設定を保存しました",
+                    "saveFailed": "品質ゲートの設定を保存できませんでした",
+                    "policyLabel": "チェックのポリシー",
                     "policyHint": {
-                        "off": "Checks never run. Existing behavior — the gate is disabled for this Work.",
-                        "warn": "Checks run and report, but a red gate does not block the Task.",
-                        "required": "A red or skipped gate blocks the Task from opening a pull request."
+                        "off": "チェックは実行されません。従来どおりの動作で、この Work ではゲートが無効です。",
+                        "warn": "チェックは実行されて結果が報告されますが、ゲートが赤になってもタスクはブロックされません。",
+                        "required": "ゲートが赤になるかスキップされると、タスクはプルリクエストを作成できません。"
                     },
-                    "policyOff": "Off — never run checks",
-                    "policyWarn": "Warn — run and report only",
-                    "policyRequired": "Required — red blocks",
-                    "maxAttemptsLabel": "Max gate attempts",
-                    "maxAttemptsDescription": "How many times a run may retry after a red gate before it gives up and asks for help (1–5).",
-                    "defaultsLabel": "Default checks",
-                    "defaultsDescription": "Inherited by every Task under this Work. A Task check with the same id overrides its default.",
-                    "defaultsSave": "Save default checks",
+                    "policyOff": "オフ: チェックを実行しない",
+                    "policyWarn": "警告: 実行して報告のみ",
+                    "policyRequired": "必須: 赤ならブロック",
+                    "maxAttemptsLabel": "ゲートの最大試行回数",
+                    "maxAttemptsDescription": "ゲートが赤になった後、実行が諦めてヘルプを求めるまでに再試行できる回数です (1〜5)。",
+                    "defaultsLabel": "デフォルトのチェック",
+                    "defaultsDescription": "この Work のすべてのタスクに継承されます。同じ ID を持つタスクのチェックは、そのデフォルトを上書きします。",
+                    "defaultsSave": "デフォルトのチェックを保存",
                     "appChecks": {
                         "title": "App checks on your machines",
                         "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
@@ -7098,39 +7355,39 @@
                     }
                 },
                 "externalRefs": {
-                    "title": "Ingest routing claims",
-                    "subtitle": "Claim the external containers whose events belong to this Work. Ingested events carrying one of these identifiers are routed here instead of staying account-wide. Repositories are not listed — repository events already route through the repositories this Work declares.",
-                    "add": "Add",
-                    "save": "Save claims",
-                    "saved": "Routing claims saved",
-                    "saveFailed": "Could not save the routing claims",
-                    "remove": "Remove {id}",
+                    "title": "取り込みルーティングの紐付け",
+                    "subtitle": "この Work に属するイベントを持つ外部コンテナを紐付けます。これらの識別子のいずれかを含む取り込みイベントは、アカウント全体に留まらず、ここにルーティングされます。リポジトリは一覧に含まれません。リポジトリのイベントは、この Work が宣言したリポジトリを通じてすでにルーティングされています。",
+                    "add": "追加",
+                    "save": "紐付けを保存",
+                    "saved": "ルーティングの紐付けを保存しました",
+                    "saveFailed": "ルーティングの紐付けを保存できませんでした",
+                    "remove": "{id} を削除",
                     "kinds": {
                         "chat-channel": {
-                            "label": "Chat channels",
-                            "helper": "Chat channel IDs whose messages belong to this Work (for example a Slack channel id like C0123456789).",
+                            "label": "チャットチャンネル",
+                            "helper": "メッセージがこの Work に属するチャットチャンネルの ID (例: C0123456789 のような Slack チャンネル ID)。",
                             "placeholder": "C0123456789"
                         },
                         "tracker-team": {
-                            "label": "Tracker teams",
-                            "helper": "Issue-tracker team keys whose issues belong to this Work (for example the team identifier ENG).",
+                            "label": "トラッカーのチーム",
+                            "helper": "課題がこの Work に属する課題トラッカーのチームキー (例: チーム識別子 ENG)。",
                             "placeholder": "ENG"
                         },
                         "doc-database": {
-                            "label": "Doc databases",
-                            "helper": "Document database IDs whose pages belong to this Work (for example a wiki or docs database id).",
+                            "label": "ドキュメントデータベース",
+                            "helper": "ページがこの Work に属するドキュメントデータベースの ID (例: Wiki やドキュメントのデータベース ID)。",
                             "placeholder": "db_2f19c4a7"
                         },
                         "meeting": {
-                            "label": "Meetings",
-                            "helper": "Recurring meeting IDs whose transcripts and notes belong to this Work.",
+                            "label": "ミーティング",
+                            "helper": "文字起こしとメモがこの Work に属する定例ミーティングの ID です。",
                             "placeholder": "meeting-8891"
                         }
                     },
                     "errors": {
-                        "duplicate": "That identifier is already claimed under this kind.",
-                        "tooLong": "Identifiers can be at most {max} characters.",
-                        "tooMany": "At most {max} identifiers per kind."
+                        "duplicate": "その識別子は、この種類ですでに紐付けられています。",
+                        "tooLong": "識別子は最大 {max} 文字です。",
+                        "tooMany": "種類ごとの識別子は最大 {max} 個です。"
                     }
                 }
             },
@@ -7325,12 +7582,12 @@
                 }
             },
             "kb": {
-                "title": "Knowledge Base",
-                "subtitle": "Per-Work institutional context — documents that ground generation and conversations.",
+                "title": "ナレッジベース",
+                "subtitle": "Work ごとの組織固有のコンテキスト: 生成と会話の根拠となるドキュメントです。",
                 "panes": {
                     "tree": {
-                        "title": "Documents",
-                        "empty": "Document tree appears here once you upload or create a KB document.",
+                        "title": "ドキュメント",
+                        "empty": "ナレッジベースのドキュメントをアップロードまたは作成すると、ここにドキュメントツリーが表示されます。",
                         "inheritedSection": {
                             "title": "組織から継承",
                             "description": "組織が所有する読み取り専用のドキュメント。表示するか、ローカルでオーバーライドするには開いてください。",
@@ -7338,26 +7595,26 @@
                         }
                     },
                     "editor": {
-                        "title": "Editor",
-                        "empty": "Select a document on the left to view or edit it. Drag a file anywhere to upload."
+                        "title": "エディター",
+                        "empty": "左側のドキュメントを選択して表示または編集します。ファイルをどこかにドラッグするとアップロードできます。"
                     },
                     "ai": {
                         "title": "ワークスペースエージェント",
-                        "empty": "Conversation with the workspace agent will appear here. Use @kb:path to ground replies."
+                        "empty": "ワークスペースエージェントとの会話がここに表示されます。@kb:path を使うと回答の根拠を指定できます。"
                     }
                 },
                 "classes": {
-                    "brand": "Brand",
-                    "legal": "Legal",
+                    "brand": "ブランド",
+                    "legal": "法務",
                     "seo": "SEO",
-                    "style": "Style",
-                    "glossary": "Glossary",
-                    "competitors": "Competitors",
-                    "personas": "Personas",
-                    "research": "Research",
-                    "output": "Outputs",
-                    "freeform": "Freeform",
-                    "decision": "Decision"
+                    "style": "スタイル",
+                    "glossary": "用語集",
+                    "competitors": "競合",
+                    "personas": "ペルソナ",
+                    "research": "リサーチ",
+                    "output": "成果物",
+                    "freeform": "自由形式",
+                    "decision": "決定事項"
                 },
                 "inherited": {
                     "bannerLabel": "継承ドキュメントの通知",
@@ -7369,171 +7626,171 @@
                     "overrideErrorFallback": "継承ドキュメントをフォークできませんでした。再試行するかページを再読み込みしてください。"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "active": "Active",
-                    "archived": "Archived"
+                    "draft": "ドラフト",
+                    "active": "有効",
+                    "archived": "アーカイブ済み"
                 },
                 "lock": {
-                    "full": "Locked",
-                    "additions-only": "Additions only"
+                    "full": "ロック中",
+                    "additions-only": "追記のみ"
                 },
                 "document": {
-                    "emptyBody": "This document has no body yet.",
-                    "tagsLabel": "Tags"
+                    "emptyBody": "このドキュメントにはまだ本文がありません。",
+                    "tagsLabel": "タグ"
                 },
                 "editor": {
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "error": "Save failed",
-                    "idle": "Idle",
-                    "dirty": "Unsaved changes…",
-                    "placeholder": "Start typing to add content…",
-                    "additionsOnlyBanner": "Additions-only lock — appending new content is OK, but edits or deletions to existing lines will be rejected by the server."
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "保存済み",
+                    "error": "保存に失敗しました",
+                    "idle": "アイドル",
+                    "dirty": "未保存の変更…",
+                    "placeholder": "入力してコンテンツを追加…",
+                    "additionsOnlyBanner": "追記のみのロック: 新しい内容の追加はできますが、既存の行の編集や削除はサーバーで拒否されます。"
                 },
                 "lockControls": {
-                    "lock": "Lock",
-                    "unlock": "Unlock",
-                    "modeLabel": "Lock mode"
+                    "lock": "ロック",
+                    "unlock": "ロック解除",
+                    "modeLabel": "ロックモード"
                 },
                 "upload": {
-                    "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
-                    "browse": "Browse files",
-                    "dismiss": "Dismiss",
+                    "title": "ナレッジベースにアップロード",
+                    "hint": "ここにファイルをドラッグ＆ドロップするか、「ファイルを参照」をクリックしてください。Markdown、HTML、PDF、DOCX、XLSX、CSV/TSV、PPTX は自動的に抽出されます。",
+                    "browse": "ファイルを参照",
+                    "dismiss": "閉じる",
                     "status": {
-                        "queued": "Queued",
-                        "uploading": "Uploading",
-                        "succeeded": "Uploaded",
-                        "failed": "Failed"
+                        "queued": "待機中",
+                        "uploading": "アップロード中",
+                        "succeeded": "アップロード済み",
+                        "failed": "失敗"
                     }
                 },
                 "classify": {
-                    "title": "Classify upload",
-                    "subtitle": "Pick the document class, optional description, and tags. Per-file titles are editable below.",
-                    "classLabel": "Document class",
-                    "descriptionLabel": "Description (optional)",
-                    "tagsLabel": "Tags",
-                    "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
-                    "titleLabel": "Title",
-                    "removeTag": "Remove tag {tag}",
-                    "cancel": "Cancel",
-                    "confirm": "Upload {count, plural, one {# file} other {# files}}"
+                    "title": "アップロードを分類",
+                    "subtitle": "ドキュメントのクラス、任意の説明、タグを選びます。ファイルごとのタイトルは下で編集できます。",
+                    "classLabel": "ドキュメントのクラス",
+                    "descriptionLabel": "説明 (任意)",
+                    "tagsLabel": "タグ",
+                    "tagsPlaceholder": "入力して検索または追加、Enter で確定",
+                    "tagsFetchFailed": "既存のタグを読み込めませんでした ({error})。新しいタグは引き続き入力できます。",
+                    "titleLabel": "タイトル",
+                    "removeTag": "タグ {tag} を削除",
+                    "cancel": "キャンセル",
+                    "confirm": "{count, plural, other {# 件のファイル}}をアップロード"
                 },
                 "pdf": {
-                    "label": "PDF viewer",
-                    "tooLargeTitle": "PDF too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and view in your local PDF reader.",
-                    "download": "Download PDF"
+                    "label": "PDF ビューアー",
+                    "tooLargeTitle": "PDF が大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、ローカルの PDF リーダーで表示してください。",
+                    "download": "PDF をダウンロード"
                 },
                 "docx": {
-                    "label": "DOCX viewer",
-                    "loading": "Rendering Word document…",
-                    "renderFailed": "Could not render this DOCX inline ({error}).",
-                    "tooLargeTitle": "DOCX too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
-                    "download": "Download DOCX"
+                    "label": "DOCX ビューアー",
+                    "loading": "Word 文書をレンダリング中…",
+                    "renderFailed": "この DOCX をインラインでレンダリングできませんでした ({error})。",
+                    "tooLargeTitle": "DOCX が大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、Word で開いてください。",
+                    "download": "DOCX をダウンロード"
                 },
                 "xlsx": {
-                    "label": "Spreadsheet viewer",
-                    "loading": "Rendering spreadsheet…",
-                    "renderFailed": "Could not render this XLSX inline ({error}).",
-                    "tooLargeTitle": "Spreadsheet too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
-                    "download": "Download XLSX",
-                    "sheetTabsLabel": "Worksheet tabs",
-                    "truncated": "Showing first {cap} of {total} rows. Download the file to see the rest.",
-                    "emptyWorkbook": "Workbook has no worksheets"
+                    "label": "スプレッドシートビューアー",
+                    "loading": "スプレッドシートをレンダリング中…",
+                    "renderFailed": "この XLSX をインラインでレンダリングできませんでした ({error})。",
+                    "tooLargeTitle": "スプレッドシートが大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、Excel で開いてください。",
+                    "download": "XLSX をダウンロード",
+                    "sheetTabsLabel": "ワークシートのタブ",
+                    "truncated": "{total} 行のうち最初の {cap} 行を表示しています。残りを見るにはファイルをダウンロードしてください。",
+                    "emptyWorkbook": "ワークブックにワークシートがありません"
                 },
                 "image": {
-                    "label": "Image viewer",
-                    "tooLargeTitle": "Image too large to preview inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download.",
-                    "download": "Download image"
+                    "label": "画像ビューアー",
+                    "tooLargeTitle": "画像が大きすぎるため、インラインでプレビューできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードしてください。",
+                    "download": "画像をダウンロード"
                 },
                 "video": {
-                    "label": "Video viewer",
-                    "tooLargeTitle": "Video too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download video",
-                    "unsupported": "Your browser does not support inline video playback."
+                    "label": "動画ビューアー",
+                    "tooLargeTitle": "動画が大きすぎるため、インラインでストリーミングできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、ローカルで再生してください。",
+                    "download": "動画をダウンロード",
+                    "unsupported": "お使いのブラウザーはインラインでの動画再生に対応していません。"
                 },
                 "audio": {
-                    "label": "Audio viewer",
-                    "tooLargeTitle": "Audio too large to stream inline",
-                    "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and play locally.",
-                    "download": "Download audio",
-                    "unsupported": "Your browser does not support inline audio playback."
+                    "label": "音声ビューアー",
+                    "tooLargeTitle": "音声が大きすぎるため、インラインでストリーミングできません",
+                    "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、ローカルで再生してください。",
+                    "download": "音声をダウンロード",
+                    "unsupported": "お使いのブラウザーはインラインでの音声再生に対応していません。"
                 },
                 "search": {
-                    "triggerLabel": "Search KB…",
-                    "dialogLabel": "Knowledge Base search",
-                    "inputLabel": "Search query",
-                    "placeholder": "Type to search documents…",
-                    "hint": "Type at least {min} characters to search.",
-                    "loading": "Searching…",
-                    "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "triggerLabel": "ナレッジベースを検索…",
+                    "dialogLabel": "ナレッジベースの検索",
+                    "inputLabel": "検索クエリ",
+                    "placeholder": "入力してドキュメントを検索…",
+                    "hint": "{min} 文字以上入力して検索してください。",
+                    "loading": "検索中…",
+                    "empty": "「{query}」に一致するドキュメントはありません。",
+                    "error": "検索に失敗しました ({error})。"
                 },
                 "wikilink": {
-                    "hint": "Type to search for a KB document…",
-                    "empty": "No documents match \"{query}\".",
-                    "listLabel": "Wikilink suggestions"
+                    "hint": "入力してナレッジベースのドキュメントを検索…",
+                    "empty": "「{query}」に一致するドキュメントはありません。",
+                    "listLabel": "ウィキリンクの候補"
                 },
                 "mention": {
-                    "hint": "Type to search for a KB document or agent…",
-                    "empty": "Nothing matches \"{query}\".",
+                    "hint": "入力してナレッジベースのドキュメントまたはエージェントを検索…",
+                    "empty": "「{query}」に一致するものはありません。",
                     "sections": {
-                        "docs": "Documents",
-                        "agents": "Agents"
+                        "docs": "ドキュメント",
+                        "agents": "エージェント"
                     }
                 },
                 "citation": {
-                    "loading": "Loading citation…",
-                    "missing": "Citation \"{raw}\" not found in this knowledge base.",
-                    "error": "Failed to resolve citation ({error}).",
-                    "open": "Open document",
-                    "citedLabel": "Cited:"
+                    "loading": "引用を読み込み中…",
+                    "missing": "引用「{raw}」はこのナレッジベースに見つかりません。",
+                    "error": "引用を解決できませんでした ({error})。",
+                    "open": "ドキュメントを開く",
+                    "citedLabel": "引用元:"
                 },
                 "history": {
-                    "title": "Document history",
-                    "dialogLabel": "Knowledge Base document history",
-                    "close": "Close",
-                    "loading": "Loading history…",
-                    "error": "Failed to load history ({error}).",
-                    "empty": "No prior versions yet. Edits will appear here once the doc has been mirrored to Git.",
-                    "cancel": "Cancel",
-                    "restore": "Restore to {sha}",
-                    "restoring": "Restoring…"
+                    "title": "ドキュメントの履歴",
+                    "dialogLabel": "ナレッジベースのドキュメント履歴",
+                    "close": "閉じる",
+                    "loading": "履歴を読み込み中…",
+                    "error": "履歴を読み込めませんでした ({error})。",
+                    "empty": "以前のバージョンはまだありません。ドキュメントが Git にミラーされると、編集内容がここに表示されます。",
+                    "cancel": "キャンセル",
+                    "restore": "{sha} に復元",
+                    "restoring": "復元中…"
                 },
                 "sidePanel": {
-                    "title": "Document details",
-                    "subtitle": "Metadata, lock state, and history for this document.",
+                    "title": "ドキュメントの詳細",
+                    "subtitle": "このドキュメントのメタデータ、ロック状態、履歴です。",
                     "sections": {
-                        "class": "Class",
-                        "status": "Status",
-                        "lock": "Lock",
-                        "tags": "Tags",
-                        "description": "Description",
-                        "language": "Language",
-                        "source": "Source",
-                        "counts": "Length",
-                        "history": "History"
+                        "class": "クラス",
+                        "status": "ステータス",
+                        "lock": "ロック",
+                        "tags": "タグ",
+                        "description": "説明",
+                        "language": "言語",
+                        "source": "ソース",
+                        "counts": "長さ",
+                        "history": "履歴"
                     },
-                    "unlocked": "Unlocked",
-                    "emptyTags": "No tags",
-                    "emptyDescription": "No description",
-                    "wordCount": "{count, plural, one {# word} other {# words}}",
-                    "tokenCount": "{count, plural, one {# token} other {# tokens}}",
+                    "unlocked": "ロックなし",
+                    "emptyTags": "タグなし",
+                    "emptyDescription": "説明なし",
+                    "wordCount": "{count, plural, other {# 語}}",
+                    "tokenCount": "{count, plural, other {# トークン}}",
                     "sources": {
-                        "user": "User",
-                        "agent": "Agent",
-                        "imported": "Imported",
-                        "seeded": "Seeded"
+                        "user": "ユーザー",
+                        "agent": "エージェント",
+                        "imported": "インポート",
+                        "seeded": "初期データ"
                     },
-                    "viewHistory": "View Git history",
-                    "historyComingSoon": "Git history view ships in the next KB drop."
+                    "viewHistory": "Git 履歴を表示",
+                    "historyComingSoon": "Git 履歴ビューは次回のナレッジベース更新で提供されます。"
                 },
                 "addDoc": {
                     "button": "+ 追加",
@@ -7564,262 +7821,268 @@
                     "errorPartial": "削除 {ok} 件、失敗 {failed} 件。"
                 },
                 "review": {
-                    "nav": "Review",
-                    "navAria": "Review queue — {count} documents awaiting review",
-                    "metaTitle": "Knowledge Base review queue",
-                    "title": "Review queue",
-                    "subtitle": "Agent-written notes stay out of agent context until you accept them.",
-                    "empty": "Nothing to review. New agent-written documents will appear here.",
-                    "loading": "Loading the review queue…",
-                    "retry": "Try again",
-                    "source": "From {source}",
-                    "accept": "Accept",
-                    "editThenAccept": "Edit & accept",
-                    "supersede": "Supersede",
-                    "supersedePrompt": "Replaced by",
-                    "supersedePlaceholder": "Pick the surviving decision…",
-                    "supersedeConfirm": "Supersede",
-                    "archive": "Archive",
-                    "cancel": "Cancel",
-                    "preview": "Toggle content preview",
-                    "previewLoading": "Loading preview…",
-                    "previewEmpty": "This document has no body yet.",
-                    "bannerMessage": "This document is awaiting review — it is not feeding agent context yet. Edit it if needed, then accept."
+                    "nav": "レビュー",
+                    "navAria": "レビューキュー: {count} 件のドキュメントがレビュー待ちです",
+                    "metaTitle": "ナレッジベースのレビューキュー",
+                    "title": "レビューキュー",
+                    "subtitle": "エージェントが書いたメモは、承認するまでエージェントのコンテキストに含まれません。",
+                    "empty": "レビューするものはありません。エージェントが書いた新しいドキュメントはここに表示されます。",
+                    "loading": "レビューキューを読み込み中…",
+                    "retry": "もう一度試す",
+                    "source": "{source} から",
+                    "accept": "承認",
+                    "editThenAccept": "編集して承認",
+                    "supersede": "置き換え",
+                    "supersedePrompt": "置き換え先",
+                    "supersedePlaceholder": "残す決定事項を選択…",
+                    "supersedeConfirm": "置き換える",
+                    "archive": "アーカイブ",
+                    "cancel": "キャンセル",
+                    "preview": "内容のプレビューを切り替え",
+                    "previewLoading": "プレビューを読み込み中…",
+                    "previewEmpty": "このドキュメントにはまだ本文がありません。",
+                    "bannerMessage": "このドキュメントはレビュー待ちで、まだエージェントのコンテキストには使われていません。必要なら編集してから承認してください。"
                 },
                 "workbench": {
-                    "title": "Knowledge Base workbench",
-                    "metaTitle": "Knowledge Base workbench",
-                    "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "title": "ナレッジベースのワークベンチ",
+                    "metaTitle": "ナレッジベースのワークベンチ",
+                    "empty": "ツリーからドキュメントを選択するか、ツリーにファイルをドラッグしてアップロードしてください。",
                     "tab": {
                         "kb": "ナレッジベース",
-                        "originals": "Originals",
+                        "originals": "オリジナル",
                         "agentMemory": "エージェントメモリ"
                     },
                     "originals": {
-                        "empty": "No original files yet. Drag a file onto the tree to upload one.",
-                        "loading": "Loading originals…",
-                        "error": "Could not load originals.",
-                        "retry": "Retry extraction",
-                        "retrying": "Retrying…",
-                        "openDocument": "Open extracted document",
-                        "download": "Download original",
+                        "empty": "元のファイルはまだありません。ツリーにファイルをドラッグしてアップロードしてください。",
+                        "loading": "オリジナルを読み込み中…",
+                        "error": "オリジナルを読み込めませんでした。",
+                        "retry": "抽出を再試行",
+                        "retrying": "再試行中…",
+                        "openDocument": "抽出されたドキュメントを開く",
+                        "download": "元のファイルをダウンロード",
                         "status": {
-                            "pending": "Pending",
-                            "running": "Extracting…",
-                            "succeeded": "Extracted",
-                            "skipped": "Not extractable",
-                            "failed": "Extraction failed"
+                            "pending": "待機中",
+                            "running": "抽出中…",
+                            "succeeded": "抽出済み",
+                            "skipped": "抽出できません",
+                            "failed": "抽出に失敗"
                         }
                     },
                     "editor": {
-                        "preview": "Preview",
-                        "savedAt": "Saved {seconds}s ago",
-                        "saving": "Saving…",
-                        "placeholder": "Start writing…"
+                        "preview": "プレビュー",
+                        "savedAt": "{seconds} 秒前に保存",
+                        "saving": "保存中…",
+                        "placeholder": "書き始めてください…"
                     },
                     "wikilink": {
-                        "searching": "Searching documents…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Wikilink suggestions"
+                        "searching": "ドキュメントを検索中…",
+                        "noMatches": "一致するものがありません。さらに入力してください。",
+                        "listLabel": "ウィキリンクの候補"
                     },
                     "mention": {
-                        "searching": "Searching…",
-                        "noMatches": "No matches — type more.",
-                        "listLabel": "Mention suggestions",
+                        "searching": "検索中…",
+                        "noMatches": "一致するものがありません。さらに入力してください。",
+                        "listLabel": "メンションの候補",
                         "label": {
-                            "doc": "Doc",
-                            "agent": "Agent"
+                            "doc": "ドキュメント",
+                            "agent": "エージェント"
                         }
                     },
-                    "conflict": "This document was edited elsewhere. Reload to see the latest.",
-                    "reload": "Reload",
+                    "conflict": "このドキュメントは別の場所で編集されました。再読み込みして最新の内容を表示してください。",
+                    "reload": "再読み込み",
                     "keepMine": "自分のバージョンを保持",
-                    "locked": "This document is locked.",
+                    "locked": "このドキュメントはロックされています。",
                     "upload": {
-                        "dropPrompt": "Drop files here to upload",
+                        "dropPrompt": "ここにファイルをドロップしてアップロード",
                         "modal": {
-                            "title": "Upload to Knowledge Base",
-                            "targetClass": "Target class",
-                            "tags": "Tags",
-                            "tagsPlaceholder": "Type a tag and press Enter",
-                            "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
-                            "autoClassify": "Let the agent reclassify after extraction",
-                            "upload": "Upload",
-                            "cancel": "Cancel"
+                            "title": "ナレッジベースにアップロード",
+                            "targetClass": "保存先のクラス",
+                            "tags": "タグ",
+                            "tagsPlaceholder": "タグを入力して Enter キーを押してください",
+                            "description": "説明",
+                            "descriptionPlaceholder": "アップロードするファイルの短い概要",
+                            "autoClassify": "抽出後にエージェントに再分類させる",
+                            "upload": "アップロード",
+                            "cancel": "キャンセル"
                         },
                         "progress": {
-                            "uploading": "Uploading",
-                            "done": "Done",
-                            "failed": "Failed"
+                            "uploading": "アップロード中",
+                            "done": "完了",
+                            "failed": "失敗"
                         }
                     },
                     "metadata": {
-                        "title": "Metadata",
-                        "class": "Class",
+                        "title": "メタデータ",
+                        "class": "クラス",
                         "tags": {
-                            "label": "Tags",
-                            "add": "Add tag",
-                            "placeholder": "Type a tag and press Enter",
-                            "remove": "Remove tag {tag}"
+                            "label": "タグ",
+                            "add": "タグを追加",
+                            "placeholder": "タグを入力して Enter キーを押してください",
+                            "remove": "タグ {tag} を削除"
                         },
-                        "description": "Description",
-                        "descriptionPlaceholder": "Short summary of this document",
-                        "status": "Status",
-                        "statusActive": "Active",
-                        "statusArchived": "Archived",
-                        "statusDraft": "Draft",
+                        "description": "説明",
+                        "descriptionPlaceholder": "このドキュメントの短い概要",
+                        "status": "ステータス",
+                        "statusActive": "有効",
+                        "statusArchived": "アーカイブ済み",
+                        "statusDraft": "ドラフト",
                         "lock": {
-                            "toggle": "Locked",
-                            "mode": "Lock mode",
-                            "modeFull": "Full lock",
-                            "modeAdditionsOnly": "Additions only"
+                            "toggle": "ロック中",
+                            "mode": "ロックモード",
+                            "modeFull": "完全ロック",
+                            "modeAdditionsOnly": "追記のみ"
                         },
-                        "language": "Language",
-                        "languagePlaceholder": "BCP-47 code (e.g. en, en-US)",
-                        "source": "Source",
-                        "history": "View Git history",
-                        "historyComingSoon": "Coming in slice E",
-                        "saveFailed": "Save failed",
-                        "lockedBanner": "This document is locked."
+                        "language": "言語",
+                        "languagePlaceholder": "BCP-47 コード (例: en、en-US)",
+                        "languageInvalid": "2〜8 文字の言語コードを使用してください (例: en、en-US)。",
+                        "source": "ソース",
+                        "history": "Git 履歴を表示",
+                        "historyComingSoon": "スライス E で提供予定",
+                        "saveFailed": "保存に失敗しました",
+                        "lockedBanner": "このドキュメントはロックされています。"
                     },
                     "viewer": {
                         "sizeBlocked": {
-                            "title": "Preview unavailable — file too large",
-                            "description": "This file is {size} which exceeds the inline preview cap of {cap}. Download it to view locally.",
-                            "download": "Download original"
+                            "title": "プレビューできません: ファイルが大きすぎます",
+                            "description": "このファイルは {size} で、インラインプレビューの上限 {cap} を超えています。ダウンロードしてローカルで表示してください。",
+                            "download": "元のファイルをダウンロード"
                         },
                         "unsupported": {
-                            "title": "Preview unavailable for this format",
-                            "description": "No inline viewer is available for {mime}. Download the file to open it in a native application.",
-                            "download": "Download original"
+                            "title": "この形式はプレビューできません",
+                            "description": "{mime} に対応するインラインビューアーはありません。ファイルをダウンロードして、ネイティブアプリケーションで開いてください。",
+                            "download": "元のファイルをダウンロード"
                         }
                     },
                     "contextMenu": {
-                        "rename": "Rename",
-                        "renameTitle": "Rename document",
-                        "renameDescription": "Give it a new path. Links to it in other documents of this Work are updated to match.",
-                        "renamePathLabel": "Path",
-                        "renamePathHint": "A class folder and a file name ending in .md, for example brand/voice.md",
-                        "renameInvalidPath": "Use a class folder and a file name ending in .md, with only letters, digits, dashes, underscores and dots (for example brand/voice.md).",
-                        "renamePathTaken": "Another document is already at that path.",
-                        "renameLinkedFromLocked": "Locked documents link to this one. Unlock them first so their links can be updated.",
-                        "renameOrgDocumentPath": "That path belongs to a document this Work inherits from its organization. Renaming to or from it is not supported.",
+                        "rename": "名前を変更",
+                        "renameTitle": "ドキュメントの名前を変更",
+                        "renameDescription": "新しいパスを指定します。この Work の他のドキュメントにある、このドキュメントへのリンクも合わせて更新されます。",
+                        "renamePathLabel": "パス",
+                        "renamePathHint": "クラスのフォルダーと、.md で終わるファイル名。例: brand/voice.md",
+                        "renameInvalidPath": "クラスのフォルダーと .md で終わるファイル名を使い、英字、数字、ハイフン、アンダースコア、ドットだけを含めてください (例: brand/voice.md)。",
+                        "renamePathTaken": "そのパスには別のドキュメントが既にあります。",
+                        "renameLinkedFromLocked": "ロックされたドキュメントがこのドキュメントにリンクしています。リンクを更新できるよう、先にそれらのロックを解除してください。",
+                        "renameOrgDocumentPath": "そのパスは、この Work が組織から継承しているドキュメントのものです。そのパスへの変更や、そのパスからの変更はできません。",
                         "renamePathNesting": "ドキュメントを別のドキュメントのパスの中に保存することはできません（自分のパスの下に他のドキュメントを置くこともできません）。",
                         "renameLinksSkipped": "名前を変更しました。{count, plural, other {# 件のドキュメント}}がまだ古いパスにリンクしています: {paths}",
-                        "renameForbidden": "You can't rename this document: it is locked, or you can't edit this Work.",
-                        "renameNotFound": "This document no longer exists. Reload the page.",
-                        "renameFailed": "Couldn't rename the document — try again.",
-                        "duplicate": "Duplicate",
-                        "lock": "Lock",
-                        "lockFull": "Full lock",
-                        "lockAdditionsOnly": "Additions-only lock",
-                        "unlock": "Unlock",
-                        "archive": "Archive",
-                        "delete": "Delete",
-                        "copyPath": "Copy path",
-                        "copyWikilink": "Copy wikilink",
-                        "lockedDisabledTooltip": "Unlock the document to perform this action.",
-                        "deleteConfirmTitle": "Delete document?",
-                        "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
-                        "deleteConfirmInput": "Document name",
-                        "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "renameForbidden": "このドキュメントの名前は変更できません。ロックされているか、この Work を編集する権限がありません。",
+                        "renameNotFound": "このドキュメントはもう存在しません。ページを再読み込みしてください。",
+                        "renameFailed": "ドキュメントの名前を変更できませんでした。もう一度お試しください。",
+                        "duplicate": "複製",
+                        "lock": "ロック",
+                        "lockFull": "完全ロック",
+                        "lockAdditionsOnly": "追記のみのロック",
+                        "unlock": "ロック解除",
+                        "archive": "アーカイブ",
+                        "delete": "削除",
+                        "copyPath": "パスをコピー",
+                        "copyWikilink": "ウィキリンクをコピー",
+                        "lockedDisabledTooltip": "この操作を行うには、ドキュメントのロックを解除してください。",
+                        "updateFailed": "変更を保存できませんでした。もう一度お試しください。",
+                        "lockFailed": "ドキュメントをロックできませんでした。もう一度お試しください。",
+                        "unlockFailed": "ドキュメントのロックを解除できませんでした。もう一度お試しください。",
+                        "deleteFailed": "ドキュメントを削除できませんでした。もう一度お試しください。",
+                        "deleteConfirmTitle": "ドキュメントを削除しますか？",
+                        "deleteConfirmInstruction": "確認のため「{name}」と入力してください。この操作は元に戻せません。",
+                        "deleteConfirmInput": "ドキュメント名",
+                        "deleteCancel": "キャンセル",
+                        "deleteConfirm": "削除"
                     },
                     "search": {
-                        "placeholder": "Search Knowledge Base documents…",
-                        "empty": "Type to search KB documents.",
-                        "noResults": "No documents matched your search.",
-                        "searching": "Searching…",
+                        "placeholder": "ナレッジベースのドキュメントを検索…",
+                        "empty": "入力してナレッジベースのドキュメントを検索します。",
+                        "noResults": "検索に一致するドキュメントはありません。",
+                        "failed": "検索を実行できませんでした。",
+                        "searching": "検索中…",
                         "filter": {
-                            "class": "Class",
-                            "tags": "Tags",
-                            "status": "Status",
-                            "locked": "Locked only",
-                            "language": "Language"
+                            "class": "クラス",
+                            "tags": "タグ",
+                            "status": "ステータス",
+                            "locked": "ロック中のみ",
+                            "language": "言語"
                         }
                     },
                     "history": {
-                        "title": "Document Git history",
-                        "placeholder": "No commits yet for this document.",
-                        "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
-                        "restore": "Restore",
-                        "restored": "Restored",
-                        "failed": "Restore failed",
-                        "close": "Close"
+                        "title": "ドキュメントの Git 履歴",
+                        "placeholder": "このドキュメントのコミットはまだありません。",
+                        "placeholderDescription": "次の編集が反映されると、Git ミラーのバックグラウンドジョブがこの一覧を作成します。この状態が続く場合は、バックエンドのエンドポイントがまだ展開中の可能性があります。続報は EW-732 で確認してください。",
+                        "restore": "復元",
+                        "restored": "復元しました",
+                        "failed": "復元に失敗しました",
+                        "close": "閉じる"
                     }
                 },
                 "facets": {
-                    "searchLabel": "Search memory",
-                    "searchPlaceholder": "Search titles and content…",
-                    "clear": "Clear filters",
-                    "typeLabel": "Type",
-                    "sourceLabel": "Source",
-                    "noMatches": "No documents match these filters.",
-                    "activeCount": "{count} matching",
+                    "searchLabel": "メモリを検索",
+                    "searchPlaceholder": "タイトルと内容を検索…",
+                    "clear": "フィルターをクリア",
+                    "typeLabel": "タイプ",
+                    "sourceLabel": "ソース",
+                    "noMatches": "これらのフィルターに一致するドキュメントはありません。",
+                    "activeCount": "{count} 件が一致",
                     "badge": {
-                        "human": "Human",
-                        "agent": "Agent",
-                        "synthesized": "Synthesized",
-                        "connector": "Connector"
+                        "human": "人間",
+                        "agent": "エージェント",
+                        "synthesized": "統合生成",
+                        "connector": "コネクター"
                     },
                     "badgeAria": {
-                        "human": "Written by a person",
-                        "agent": "Written by an agent run",
-                        "synthesized": "Merged by memory consolidation",
-                        "connector": "Came from a connected tool: {source}"
+                        "human": "人が作成",
+                        "agent": "エージェントの実行で作成",
+                        "synthesized": "メモリの統合でマージ",
+                        "connector": "接続されたツールから取得: {source}"
                     }
                 },
                 "health": {
-                    "title": "Memory health",
-                    "subtitle": "How well the Knowledge Base is answering the questions agents actually ask.",
-                    "loading": "Measuring memory health…",
-                    "error": "Could not load memory health.",
-                    "retry": "Try again",
-                    "window": "Last {days} days",
-                    "notMeasurable": "Not measurable yet",
+                    "title": "メモリの健全性",
+                    "subtitle": "エージェントが実際に尋ねる質問に、ナレッジベースがどれだけ答えられているかを示します。",
+                    "loading": "メモリの健全性を測定中…",
+                    "error": "メモリの健全性を読み込めませんでした。",
+                    "retry": "もう一度試す",
+                    "window": "過去 {days} 日間",
+                    "notMeasurable": "まだ測定できません",
                     "recall": {
-                        "label": "Recall hit rate",
-                        "explainer": "Of the documents we put in front of an agent, how many did it actually use. Low means we are injecting the wrong things.",
-                        "detail": "{cited} of {retrieved} injected documents were cited.",
-                        "noSignal": "Nothing has cited a document yet, so this cannot be measured — a 0% here would be a guess, not a fact."
+                        "label": "リコールのヒット率",
+                        "explainer": "エージェントに提示したドキュメントのうち、実際に使われた数です。低い場合は、的外れなものを注入しています。",
+                        "detail": "注入された {retrieved} 件のドキュメントのうち {cited} 件が引用されました。",
+                        "noSignal": "まだどのドキュメントも引用されていないため、測定できません。ここで 0% と表示しても、事実ではなく推測になります。"
                     },
                     "stale": {
-                        "label": "Stale decisions",
-                        "explainer": "Settled decisions nobody has touched in {days} days. High means the decision log is drifting from how the team actually works.",
-                        "detail": "{stale} of {accepted} accepted decisions are stale.",
-                        "none": "No accepted decisions yet."
+                        "label": "古くなった決定事項",
+                        "explainer": "{days} 日間誰も手を付けていない確定済みの決定事項です。高い場合は、決定ログがチームの実際の働き方からずれてきています。",
+                        "detail": "承認済みの決定事項 {accepted} 件のうち {stale} 件が古くなっています。",
+                        "none": "承認済みの決定事項はまだありません。"
                     },
                     "backlog": {
-                        "label": "Awaiting review",
-                        "explainer": "Agent-written notes stay out of agent context until a human accepts them. A growing backlog means learning is being captured and then discarded.",
-                        "detail": "Oldest has waited {oldest} days; average {average} days.",
-                        "none": "Nothing is waiting for review."
+                        "label": "レビュー待ち",
+                        "explainer": "エージェントが書いたメモは、人が承認するまでエージェントのコンテキストに含まれません。未処理が増えているのは、学習した内容が記録されたまま捨てられていることを意味します。",
+                        "detail": "最も古いものは {oldest} 日待機しています。平均は {average} 日です。",
+                        "none": "レビュー待ちのものはありません。"
                     },
                     "gaps": {
-                        "label": "Questions we could not answer",
-                        "explainer": "Searches that returned nothing. These are fed into the next consolidation pass as synthesis candidates.",
-                        "occurrences": "asked {count}x",
-                        "none": "Every question in this window returned something."
+                        "label": "回答できなかった質問",
+                        "explainer": "何も返さなかった検索です。これらは次回の統合処理で、統合生成の候補として使われます。",
+                        "occurrences": "{count} 回質問",
+                        "none": "この期間の質問にはすべて何らかの結果が返されました。"
                     },
                     "uncited": {
-                        "label": "Injected but never used",
-                        "retrievals": "injected {count}x",
-                        "none": "Everything injected has been used."
+                        "label": "注入されたが未使用",
+                        "retrievals": "{count} 回注入",
+                        "none": "注入されたものはすべて使われています。"
                     }
                 },
                 "askWhy": {
-                    "trigger": "Ask why",
-                    "title": "Why this document showed up",
-                    "subtitle": "The recorded retrieval trail — no AI, no guessing.",
-                    "loading": "Loading the retrieval trail…",
-                    "error": "Could not load the retrieval trail.",
-                    "empty": "This document has not been retrieved in the last {days} days.",
-                    "alwaysInjected": "Always injected (no query)",
-                    "resultCount": "{count} documents returned",
-                    "citations": "Cited {count}x",
-                    "total": "{count} retrievals in the last {days} days",
-                    "close": "Close"
+                    "trigger": "理由を見る",
+                    "title": "このドキュメントが表示された理由",
+                    "subtitle": "記録された取得履歴です。AI も推測も使っていません。",
+                    "loading": "取得履歴を読み込み中…",
+                    "error": "取得履歴を読み込めませんでした。",
+                    "empty": "このドキュメントは過去 {days} 日間に取得されていません。",
+                    "alwaysInjected": "常に注入 (クエリなし)",
+                    "resultCount": "{count} 件のドキュメントを返却",
+                    "citations": "{count} 回引用",
+                    "total": "過去 {days} 日間に {count} 回取得",
+                    "close": "閉じる"
                 }
             },
             "runsSummary": {
@@ -10227,6 +10490,68 @@
             "configureDeployProvider": "デプロイプロバイダーを設定",
             "deployConfigured": "デプロイプロバイダー設定済み ({provider})",
             "opened": "開いた",
+            "toolLabels": {
+                "listWorks": "ワークを取得中",
+                "getWorkDetails": "ワークを読み込み中",
+                "getStats": "統計を読み込み中",
+                "getWorkItemsSummary": "アイテムの概要を読み込み中",
+                "getWorkConfig": "設定を読み込み中",
+                "getGenerationHistory": "履歴を読み込み中",
+                "getScheduleStatus": "スケジュールを確認中",
+                "syncWork": "ワークを同期中",
+                "checkGitConnection": "Git を確認中",
+                "checkDeployConnection": "デプロイ接続を確認中",
+                "listGitProviders": "プロバイダーを確認中",
+                "listAvailablePipelines": "パイプラインを読み込み中",
+                "createWorkManual": "ワークを作成中",
+                "createWorkWithAI": "AI でワークを作成中",
+                "importWork": "ワークをインポート中",
+                "analyzeImportSource": "リポジトリを分析中",
+                "inspectAppSource": "リポジトリを確認中",
+                "updateWork": "ワークを更新中",
+                "deleteWork": "ワークを削除中",
+                "addItem": "アイテムを追加中",
+                "removeItem": "アイテムを削除中",
+                "updateItem": "アイテムを更新中",
+                "generateItems": "生成を開始中",
+                "checkItemHealth": "アイテムの状態を確認中",
+                "regenerateMarkdown": "Markdown を再生成中",
+                "deployWork": "デプロイ中",
+                "checkDeploymentStatus": "デプロイを確認中",
+                "listDomains": "ドメインを読み込み中",
+                "setSchedule": "スケジュールを更新中",
+                "runScheduleNow": "スケジュールを実行中",
+                "cancelSchedule": "スケジュールをキャンセル中",
+                "webSearch": "ウェブを検索中",
+                "getUserInfo": "ユーザープロフィールを読み込み中",
+                "suggestWorks": "新しいワークのアイデアを調査中",
+                "navigate": "ページを移動中",
+                "reloadPage": "更新中"
+            },
+            "toolFailed": "{label}: 失敗しました",
+            "toolFailedWithError": "{label}: 失敗しました（{error}）",
+            "connectFailed": "接続できませんでした",
+            "confirmCard": {
+                "title": "この操作を確認",
+                "destructive": "この操作は元に戻せません。",
+                "privileged": "エージェントができること、知っていること、指示される内容が変わります。",
+                "confirm": "確認",
+                "cancel": "キャンセル",
+                "confirming": "確認中…",
+                "cancelled": "キャンセルしました"
+            },
+            "searchResults": {
+                "unavailable": "検索を利用できません",
+                "configure": "検索プロバイダーを設定",
+                "noResults": "結果が見つかりません",
+                "moreResults": "{count, plural, other {ほか # 件の結果}}"
+            },
+            "inCanvas": "キャンバス内",
+            "stats": {
+                "works": "ワーク",
+                "items": "アイテム",
+                "websites": "ウェブサイト"
+            },
             "historyEmpty": "まだ会話はありません。Ever SI に質問して会話を始めましょう。",
             "historyUntitled": "無題の会話",
             "historyToday": "今日",
@@ -10268,6 +10593,37 @@
                 "noModels": "利用できるモデルがありません",
                 "context": "コンテキスト {value}"
             },
+            "conversations": {
+                "newConversation": "新しい会話",
+                "nameThis": "この会話に名前を付ける",
+                "nameHint": "名前を消すと、代わりに最初のメッセージが表示されます。",
+                "nameTooLong": "名前は {max} 文字までです。この名前は {count} 文字です。",
+                "nameLabel": "会話の名前",
+                "nameCount": "{count} / {max}",
+                "nameFailed": "名前を保存できませんでした。もう一度お試しください。",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "emptyTitle": "{agent} との会話はまだありません。",
+                "emptyBody": "メッセージを送って会話を始めましょう。",
+                "emptyAction": "{agent} にメッセージ",
+                "loadError": "会話を読み込めませんでした。",
+                "tryAgain": "再試行",
+                "contextChip": "{type}: {name}",
+                "contextTypes": {
+                    "mission": "ミッション",
+                    "task": "タスク",
+                    "work": "ワーク",
+                    "idea": "アイデア",
+                    "agent": "エージェント"
+                },
+                "messagesLoadError": "この会話を読み込めませんでした。",
+                "startHint": "メッセージを送って {agent} との会話を始めましょう。",
+                "placeholder": "{agent} にメッセージ…",
+                "you": "あなた",
+                "attachments": "添付ファイル",
+                "attachmentFallbackName": "添付",
+                "openAttachment": "{name} を開く"
+            },
             "changeCard": {
                 "starting": "開始中…",
                 "cancelled": "キャンセル済み",
@@ -10304,8 +10660,28 @@
                 "openCaps": "上限を開く"
             },
             "panel": {
+                "back": "戻る",
+                "switch": "切り替え",
+                "switchPlaceholder": "エージェントと会話を検索…",
+                "agents": "エージェント",
                 "assistant": "Ever SI",
-                "close": "Ever SI を閉じる"
+                "assistantHint": "Works、コンテンツ、データ",
+                "noAgents": "一致するエージェントはありません。",
+                "agentsLoadError": "エージェントを読み込めませんでした。",
+                "close": "Ever SI を閉じる",
+                "resetWidth": "幅をリセット",
+                "resizeHint": "ドラッグするか矢印キーでサイズを変更します。ダブルクリックするか Home キーでリセットします。",
+                "unread": "未読",
+                "aboutContext": "{name} について話すエージェントを選んでください。",
+                "notAddressable": "現在は宛先にできません"
+            },
+            "mentions": {
+                "noMatch": "「{query}」に一致するエージェントやチームメンバーはいません。",
+                "noMatchHint": "入力を続けるか、Esc を押してテキストのままにします。",
+                "pickerHint": "↑↓ 移動 · ↵ 挿入 · Esc ✕",
+                "pickerLabel": "メンションするエージェントとチームメンバー",
+                "loading": "検索中…",
+                "overLimit": "1 つのメッセージに入るメンションは {max} 件までです。残りは通常のテキストになります。"
             },
             "secretOnce": {
                 "copy": "コピー",
@@ -12097,6 +12473,54 @@
                 "description": "割り当てられたエージェントは、このアドレスでの送受信を停止します。メッセージ履歴も一緒に削除されます。履歴を残すには、代わりにアドレスを無効にしてください。",
                 "cancel": "キャンセル",
                 "confirm": "削除"
+            },
+            "wizard": {
+                "title": "メールアドレスを追加",
+                "step": "ステップ {step}/4",
+                "directionQuestion": "このアドレスの用途は？",
+                "directions": {
+                    "outbound": {
+                        "label": "送信",
+                        "hint": "エージェントがこのアドレスからメールを送信します。"
+                    },
+                    "inbound": {
+                        "label": "受信",
+                        "hint": "このアドレス宛てのメールがエージェントに届きます。"
+                    },
+                    "both": {
+                        "label": "送受信",
+                        "hint": "1 つのメールボックスで両方に対応します。"
+                    }
+                },
+                "providerQuestion": "どのプロバイダーで処理しますか？",
+                "receivingNote": {
+                    "inbound": "メールを受信できるのは {providers} のみです。選択したプロバイダーのプラグインを 設定 → プラグイン で有効にして設定する必要があります。",
+                    "both": "メールを送受信できるのは {providers} のみです。選択したプロバイダーのプラグインを 設定 → プラグイン で有効にして設定する必要があります。"
+                },
+                "address": "メールアドレス",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "送信者名（任意）",
+                "senderNamePlaceholder": "Acme サポート",
+                "defaultForReplies": "返信のデフォルトアドレスとして使用する",
+                "webhookTitle": "この受信 Webhook を {provider} に登録してください:",
+                "webhookSecretRequired": "有効なシークレットのない受信 Webhook は拒否されるため、シークレットを設定するまでメールは届きません。",
+                "inboundSecret": {
+                    "postmark": "Postmark プラグインの「Inbound webhook secret」を設定し（設定 → プラグイン）、それを Basic 認証として URL を登録します: https://postmark:'<'secret>@…",
+                    "mailgun": "Mailgun プラグインの「Webhook signing key」を設定し（設定 → プラグイン）、Mailgun のルートの forward() をこの URL に向けます。",
+                    "everEmailRouter": "ルーターのドメインのアドレスを使用してください: オペレーターが EVER_EMAIL_DOMAIN を設定していない限り @ever.email です（メールボックスごとに所有者は 1 人）。オペレーターが EVER_EMAIL_ROUTER_SECRET を設定すると、共有ルーターがこの URL に送信するため、自分で登録するものはありません。"
+                },
+                "invalidAddress": "有効なメールアドレスを入力してください。",
+                "added": "<strong>{address}</strong> を追加しました。",
+                "confirmationSent": "{address} に確認リンクを送信しました。リンクを開いて「{action}」をクリックしてください。確認が済むと、エージェントはこのアドレスから送信できます。リンクの有効期間は 24 時間です。",
+                "beforeConfirm": "エージェントがこのアドレスから送信する前に、そのメールを読めることを確認してください。アドレス宛てに確認リンクを送信します。",
+                "receivingOnly": "受信には確認は不要です。メールを振り分けるには、エージェントの受信トレイページでアドレスをエージェントに割り当ててください。",
+                "back": "戻る",
+                "next": "次へ",
+                "adding": "追加中…",
+                "sending": "送信中…",
+                "sendConfirmation": "確認メールを送信",
+                "later": "後で",
+                "done": "完了"
             }
         },
         "channels": {
@@ -12313,8 +12737,42 @@
         }
     },
     "claim": {
+        "metaTitle": "招待の受け取り",
+        "page": {
+            "unavailableTitle": "招待を利用できません",
+            "ownerClaimTitle": "{workName} の所有権を請求",
+            "inviteTitle": "{workName} に招待されています",
+            "signInAs": "承認するには、<account>@{username}</account> と連携しているアカウントでサインインしてください。",
+            "roleOnAccept": "承認後の役割: <value>{role}</value>",
+            "upstream": "上流リポジトリ: <link>{url}</link>",
+            "expires": "有効期限: {date}"
+        },
+        "form": {
+            "accepted": "招待を承認しました",
+            "transferPending": "リポジトリの移転は保留中です。引き継ぎを完了するには、Git プロバイダーで移転を承認してください。",
+            "openTransferPage": "移転ページを開く →",
+            "transferCompleted": "リポジトリの移転が完了しました。",
+            "transferFailed": "リポジトリの移転に失敗しました。招待は記録されています。再試行するには、招待した人に連絡してください。",
+            "accessGranted": "<link>{workName}</link> にアクセスできるようになりました。",
+            "keptRepositories": "{count, plural, other {次のリポジトリは移転されず、現在の場所に残ります:}}",
+            "noReason": "理由は示されていません。",
+            "goToWork": "{workName} へ移動 →",
+            "accepting": "承認中…",
+            "acceptAndTransfer": "承認して移転を開始",
+            "accept": "招待を承認",
+            "transferNote": "承認するとリポジトリの移転が始まります。その後、Git プロバイダーでの確認が必要になる場合があります。"
+        },
         "errors": {
-            "outsideOrganization": "この Work はあなたが所属していない組織のものなので、あなたのアカウントに移すことはできません。代わりに、招待した人に Work の管理者として追加してもらってください。"
+            "outsideOrganization": "この Work はあなたが所属していない組織のものなので、あなたのアカウントに移すことはできません。代わりに、招待した人に Work の管理者として追加してもらってください。",
+            "notFound": "この招待リンクは無効です。",
+            "revoked": "この招待は取り消されています。",
+            "alreadyAccepted": "この招待はすでに承認されています。",
+            "expired": "この招待は期限切れです。",
+            "invalidToken": "トークンの形式が正しくありません。",
+            "loadFailed": "この招待を読み込めませんでした。後でもう一度リンクを開いてください。",
+            "mismatch": "サインイン中のアカウントが、この招待の受信者と一致しません。",
+            "stateChanged": "ほかの人がたった今この招待を承認したか、取り消しました。",
+            "claimFailed": "請求を完了できませんでした。もう一度お試しください。"
         }
     }
 }

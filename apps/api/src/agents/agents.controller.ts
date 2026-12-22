@@ -54,6 +54,9 @@ import {
     type AgentTemplate,
     AgentTemplatesService,
     PluginUsageRepository,
+    getCurrentPeriodStart,
+    getNextPeriodStart,
+    type AgentBudgetRead,
 } from '@ever-works/agent/agents';
 import {
     AGENT_TASK_EXECUTE_DISPATCHER,
@@ -97,6 +100,7 @@ import {
     ResumeRunDto,
     SessionDetailQueryDto,
     SteerRunDto,
+    UpdateAgentBudgetDto,
     UpdateAgentDto,
     UpdateAgentGuardrailsDto,
 } from './dto/agent.dto';
@@ -137,6 +141,16 @@ import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
  * `details.resourceId = agentId`, so adding a type here is enough to
  * surface any future tryLog() emitter.
  */
+/** `GET` / `PUT /api/agents/:id/budget` answer. `intervalUnit` is `null` when no cap is enforced. */
+interface AgentBudgetSnapshot {
+    currentSpendCents: number;
+    capCents: number | null;
+    intervalUnit: string | null;
+    periodStart: string;
+    periodEnd: string;
+    currency: string;
+}
+
 const AGENT_LIFECYCLE_EVENT_TYPES: ActivityActionType[] = [
     ActivityActionType.AGENT_CREATED,
     ActivityActionType.AGENT_PAUSED,
@@ -1878,36 +1892,38 @@ export class AgentsController {
     async getBudget(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
-    ): Promise<{
-        currentSpendCents: number;
-        capCents: number | null;
-        periodStart: string;
-        periodEnd: string;
-        currency: string;
-    }> {
-        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
-        // Default window — caller-tunable in a future revision; this
-        // covers the rolling-30-day view shown in the budgets tab.
-        const now = new Date();
-        const periodStart = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-        const periodEnd = now;
-        const currency = 'USD';
-        const currentSpendCents = await this.pluginUsage.getTotalSpendCentsForOwner(
-            'agent',
-            id,
-            periodStart,
-            periodEnd,
-            undefined,
-            // Usage rows store the currency in lower case.
-            currency.toLowerCase(),
+    ): Promise<AgentBudgetSnapshot> {
+        const stored = await this.service.getBudget(auth.userId, id, this.scopeContext?.getScope());
+        return this.budgetSnapshot(stored);
+    }
+
+    @Put(':id/budget')
+    @ApiOperation({
+        summary:
+            'Set this Agent\'s spending cap in cents for its budget period (a calendar month unless the row already has another interval). Pass {"capCents": null} to remove the cap. Answers the same snapshot as the GET.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    async setBudget(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: UpdateAgentBudgetDto,
+        // Appended LAST so positional callers (specs) keep their meaning.
+        @Req() req?: MachinePrincipalRequest,
+    ): Promise<AgentBudgetSnapshot> {
+        // The cap decides whether later unattended runs may spend: raising or
+        // removing it is a person's call, never a fleet run's or an integration's.
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            "change an Agent's spending cap",
+            'a person sets the cap in the app.',
         );
-        return {
-            currentSpendCents,
-            capCents: null,
-            periodStart: periodStart.toISOString(),
-            periodEnd: periodEnd.toISOString(),
-            currency,
-        };
+        const scope = this.scopeContext?.getScope();
+        // Cross-user 404 (never 403) and the value check both live in the service.
+        await this.service.setBudgetCap(auth.userId, id, body.capCents, scope);
+        const stored = await this.service.getBudget(auth.userId, id, scope);
+        return this.budgetSnapshot(stored);
     }
 
     @Post(':id/assign-task')
@@ -2061,6 +2077,61 @@ export class AgentsController {
             details: { runId: run.id, taskId: body.taskId },
         });
         return { runId: run.id };
+    }
+
+    /**
+     * With an enforced cap, the period and the spend are the ones the run
+     * precheck (`AgentRunService.checkBudget`) compares against it, so the
+     * Budgets tab never reads "under the cap" while runs are refused.
+     * Without one, the rolling 30-day readout is unchanged.
+     */
+    private async budgetSnapshot({ agent, budget }: AgentBudgetRead): Promise<AgentBudgetSnapshot> {
+        const isEnforced = budget !== null && budget.intervalUnit !== 'unlimited';
+        if (!isEnforced) {
+            return this.rollingSpendSnapshot(agent.id);
+        }
+        const now = new Date();
+        const periodStart = getCurrentPeriodStart(budget.intervalUnit, now);
+        const periodEnd = getNextPeriodStart(budget.intervalUnit, now);
+        const currentSpendCents = await this.pluginUsage.getTotalSpendCentsForAgent(
+            agent.userId,
+            agent.id,
+            periodStart,
+            periodEnd,
+            budget.currency,
+        );
+        return {
+            currentSpendCents,
+            capCents: budget.capCents,
+            intervalUnit: budget.intervalUnit,
+            periodStart: periodStart.toISOString(),
+            periodEnd: periodEnd.toISOString(),
+            currency: budget.currency.toUpperCase(),
+        };
+    }
+
+    private async rollingSpendSnapshot(agentId: string): Promise<AgentBudgetSnapshot> {
+        const now = new Date();
+        const periodStart = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        const periodEnd = now;
+        const currency = 'USD';
+        const currentSpendCents = await this.pluginUsage.getTotalSpendCentsForOwner(
+            'agent',
+            agentId,
+            periodStart,
+            periodEnd,
+            undefined,
+            // Usage rows store the currency in lower case.
+            currency.toLowerCase(),
+        );
+        return {
+            currentSpendCents,
+            capCents: null,
+            intervalUnit: null,
+            periodStart: periodStart.toISOString(),
+            periodEnd: periodEnd.toISOString(),
+            currency,
+        };
     }
 
     private async tryLog(args: {
