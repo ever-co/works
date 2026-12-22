@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogClose, DialogTitle } from '@/components/ui/dialog';
-import { useRelativeTimeText } from '@/components/ui/show-datetime';
+import { useDateTimeText, useRelativeTimeText } from '@/components/ui/show-datetime';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import type { GenerationStepLog } from '@/lib/api/types-only';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
@@ -18,28 +18,14 @@ import { useMounted } from '@/lib/hooks/use-mounted';
 
 // ─── Timestamp ──────────────────────────────────────────────────────────────
 
-const dateTimeFormatterCache = new Map<string, Intl.DateTimeFormat>();
-
-function formatAbsolute(value: string, locale: string) {
-    if (!dateTimeFormatterCache.has(locale)) {
-        dateTimeFormatterCache.set(
-            locale,
-            new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }),
-        );
-    }
-    return dateTimeFormatterCache.get(locale)!.format(new Date(value));
-}
-
 function ActivityTimestamp({ value, className }: { value: string; className?: string }) {
-    const locale = useLocale();
-    const mounted = useMounted();
+    const dateTimeText = useDateTimeText();
     const relativeTimeText = useRelativeTimeText();
+    const mounted = useMounted();
     if (!mounted) return <time dateTime={value} className={className} />;
-    const absolute = formatAbsolute(value, locale);
-    const relative = relativeTimeText(value);
     return (
-        <time dateTime={value} title={relative} className={className}>
-            {absolute}
+        <time dateTime={value} title={relativeTimeText(value)} className={className}>
+            {dateTimeText(value)}
         </time>
     );
 }
