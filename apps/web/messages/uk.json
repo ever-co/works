@@ -11952,6 +11952,20 @@
                 "nodeSchedule": "Комп’ютер",
                 "appUpstreamSync": "Синхронізація з вихідним репозиторієм"
             },
+            "cadence": {
+                "manual": "Вручну",
+                "onEvent": "За подією",
+                "minutes": "{count, plural, =1 {Щохвилини} one {Кожні # хвилину} few {Кожні # хвилини} many {Кожні # хвилин} other {Кожні # хвилини}}",
+                "hours": "{count, plural, =1 {Щогодини} one {Кожні # годину} few {Кожні # години} many {Кожні # годин} other {Кожні # години}}",
+                "days": "{count, plural, =1 {Щодня} one {Кожні # день} few {Кожні # дні} many {Кожні # днів} other {Кожні # дня}}",
+                "weeks": "{count, plural, =1 {Щотижня} one {Кожні # тиждень} few {Кожні # тижні} many {Кожні # тижнів} other {Кожні # тижня}}",
+                "months": "{count, plural, =1 {Щомісяця} one {Кожні # місяць} few {Кожні # місяці} many {Кожні # місяців} other {Кожні # місяця}}",
+                "weekdays": "З понеділка по п’ятницю",
+                "weekday": "{day, select, sun {Щонеділі} mon {Щопонеділка} tue {Щовівторка} wed {Щосереди} thu {Щочетверга} fri {Щоп’ятниці} other {Щосуботи}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Щомісяця {day}-го числа",
+                "whenAt": "{when} о {time}"
+            },
             "statuses": {
                 "active": "Активний",
                 "paused": "Призупинено",

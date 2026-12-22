@@ -11952,6 +11952,20 @@
                 "nodeSchedule": "Bilgisayar",
                 "appUpstreamSync": "Kaynak depo senkronizasyonu"
             },
+            "cadence": {
+                "manual": "Manuel",
+                "onEvent": "Olay gerçekleştiğinde",
+                "minutes": "{count, plural, one {Her dakika} other {Her # dakikada bir}}",
+                "hours": "{count, plural, one {Her saat} other {Her # saatte bir}}",
+                "days": "{count, plural, one {Her gün} other {Her # günde bir}}",
+                "weeks": "{count, plural, one {Her hafta} other {Her # haftada bir}}",
+                "months": "{count, plural, one {Her ay} other {Her # ayda bir}}",
+                "weekdays": "Pazartesiden cumaya her gün",
+                "weekday": "{day, select, sun {Her pazar} mon {Her pazartesi} tue {Her salı} wed {Her çarşamba} thu {Her perşembe} fri {Her cuma} other {Her cumartesi}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Her ayın {day}. günü",
+                "whenAt": "{when} saat {time}"
+            },
             "statuses": {
                 "active": "Aktif",
                 "paused": "Duraklatıldı",

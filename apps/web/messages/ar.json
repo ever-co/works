@@ -3541,6 +3541,20 @@
                 "nodeSchedule": "الحاسوب",
                 "appUpstreamSync": "المزامنة مع المصدر الأصلي"
             },
+            "cadence": {
+                "manual": "يدوي",
+                "onEvent": "عند وقوع حدث",
+                "minutes": "{count, plural, zero {كل # دقيقة} one {كل دقيقة} two {كل دقيقتين} few {كل # دقائق} many {كل # دقيقة} other {كل # دقيقة}}",
+                "hours": "{count, plural, zero {كل # ساعة} one {كل ساعة} two {كل ساعتين} few {كل # ساعات} many {كل # ساعة} other {كل # ساعة}}",
+                "days": "{count, plural, zero {كل # يوم} one {كل يوم} two {كل يومين} few {كل # أيام} many {كل # يومًا} other {كل # يوم}}",
+                "weeks": "{count, plural, zero {كل # أسبوع} one {كل أسبوع} two {كل أسبوعين} few {كل # أسابيع} many {كل # أسبوعًا} other {كل # أسبوع}}",
+                "months": "{count, plural, zero {كل # شهر} one {كل شهر} two {كل شهرين} few {كل # أشهر} many {كل # شهرًا} other {كل # شهر}}",
+                "weekdays": "من الإثنين إلى الجمعة",
+                "weekday": "{day, select, sun {كل يوم أحد} mon {كل يوم إثنين} tue {كل يوم ثلاثاء} wed {كل يوم أربعاء} thu {كل يوم خميس} fri {كل يوم جمعة} other {كل يوم سبت}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "كل شهر في اليوم {day}",
+                "whenAt": "{when} الساعة {time}"
+            },
             "statuses": {
                 "active": "نشط",
                 "paused": "موقوف",

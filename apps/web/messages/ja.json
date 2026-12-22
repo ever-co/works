@@ -11952,6 +11952,20 @@
                 "nodeSchedule": "コンピューター",
                 "appUpstreamSync": "上流リポジトリの同期"
             },
+            "cadence": {
+                "manual": "手動",
+                "onEvent": "イベント発生時",
+                "minutes": "{count, plural, other {#分ごと}}",
+                "hours": "{count, plural, other {#時間ごと}}",
+                "days": "{count, plural, =1 {毎日} other {#日ごと}}",
+                "weeks": "{count, plural, =1 {毎週} other {#週間ごと}}",
+                "months": "{count, plural, =1 {毎月} other {#か月ごと}}",
+                "weekdays": "月曜日から金曜日",
+                "weekday": "{day, select, sun {毎週日曜日} mon {毎週月曜日} tue {毎週火曜日} wed {毎週水曜日} thu {毎週木曜日} fri {毎週金曜日} other {毎週土曜日}}",
+                "weeksOn": "{weeks}（{days}）",
+                "monthDay": "毎月{day}日",
+                "whenAt": "{when} {time}"
+            },
             "statuses": {
                 "active": "アクティブ",
                 "paused": "一時停止",

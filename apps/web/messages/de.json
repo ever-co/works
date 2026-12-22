@@ -3541,6 +3541,20 @@
                 "nodeSchedule": "Computer",
                 "appUpstreamSync": "Upstream-Synchronisierung"
             },
+            "cadence": {
+                "manual": "Manuell",
+                "onEvent": "Bei Ereignis",
+                "minutes": "{count, plural, one {Jede Minute} other {Alle # Minuten}}",
+                "hours": "{count, plural, one {Jede Stunde} other {Alle # Stunden}}",
+                "days": "{count, plural, one {Täglich} other {Alle # Tage}}",
+                "weeks": "{count, plural, one {Wöchentlich} other {Alle # Wochen}}",
+                "months": "{count, plural, one {Monatlich} other {Alle # Monate}}",
+                "weekdays": "Montag bis Freitag",
+                "weekday": "{day, select, sun {Jeden Sonntag} mon {Jeden Montag} tue {Jeden Dienstag} wed {Jeden Mittwoch} thu {Jeden Donnerstag} fri {Jeden Freitag} other {Jeden Samstag}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Monatlich am {day}.",
+                "whenAt": "{when} um {time}"
+            },
             "statuses": {
                 "active": "Aktiv",
                 "paused": "Pausiert",

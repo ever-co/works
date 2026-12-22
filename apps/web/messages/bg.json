@@ -3541,6 +3541,20 @@
                 "nodeSchedule": "Компютър",
                 "appUpstreamSync": "Синхронизиране с изходното хранилище"
             },
+            "cadence": {
+                "manual": "Ръчно",
+                "onEvent": "При събитие",
+                "minutes": "{count, plural, one {Всяка минута} other {На всеки # минути}}",
+                "hours": "{count, plural, one {На всеки час} other {На всеки # часа}}",
+                "days": "{count, plural, one {Всеки ден} other {На всеки # дни}}",
+                "weeks": "{count, plural, one {Всяка седмица} other {На всеки # седмици}}",
+                "months": "{count, plural, one {Всеки месец} other {На всеки # месеца}}",
+                "weekdays": "От понеделник до петък",
+                "weekday": "{day, select, sun {Всяка неделя} mon {Всеки понеделник} tue {Всеки вторник} wed {Всяка сряда} thu {Всеки четвъртък} fri {Всеки петък} other {Всяка събота}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Всеки месец, ден {day}",
+                "whenAt": "{when} в {time}"
+            },
             "statuses": {
                 "active": "Активен",
                 "paused": "Паузиран",

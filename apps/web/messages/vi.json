@@ -11952,6 +11952,20 @@
                 "nodeSchedule": "Máy tính",
                 "appUpstreamSync": "Đồng bộ kho nguồn"
             },
+            "cadence": {
+                "manual": "Thủ công",
+                "onEvent": "Khi có sự kiện",
+                "minutes": "{count, plural, =1 {Mỗi phút} other {Cứ # phút}}",
+                "hours": "{count, plural, =1 {Mỗi giờ} other {Cứ # giờ}}",
+                "days": "{count, plural, =1 {Hàng ngày} other {Cứ # ngày}}",
+                "weeks": "{count, plural, =1 {Hàng tuần} other {Cứ # tuần}}",
+                "months": "{count, plural, =1 {Hàng tháng} other {Cứ # tháng}}",
+                "weekdays": "Thứ Hai đến Thứ Sáu",
+                "weekday": "{day, select, sun {Chủ Nhật hàng tuần} mon {Thứ Hai hàng tuần} tue {Thứ Ba hàng tuần} wed {Thứ Tư hàng tuần} thu {Thứ Năm hàng tuần} fri {Thứ Sáu hàng tuần} other {Thứ Bảy hàng tuần}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Ngày {day} hàng tháng",
+                "whenAt": "{when} lúc {time}"
+            },
             "statuses": {
                 "active": "Hoạt động",
                 "paused": "Tạm dừng",

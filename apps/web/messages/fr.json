@@ -3541,6 +3541,20 @@
                 "nodeSchedule": "Ordinateur",
                 "appUpstreamSync": "Synchronisation avec l’amont"
             },
+            "cadence": {
+                "manual": "Manuelle",
+                "onEvent": "Sur événement",
+                "minutes": "{count, plural, one {Toutes les minutes} other {Toutes les # minutes}}",
+                "hours": "{count, plural, one {Toutes les heures} other {Toutes les # heures}}",
+                "days": "{count, plural, one {Tous les jours} other {Tous les # jours}}",
+                "weeks": "{count, plural, one {Toutes les semaines} other {Toutes les # semaines}}",
+                "months": "{count, plural, one {Tous les mois} other {Tous les # mois}}",
+                "weekdays": "Du lundi au vendredi",
+                "weekday": "{day, select, sun {Tous les dimanches} mon {Tous les lundis} tue {Tous les mardis} wed {Tous les mercredis} thu {Tous les jeudis} fri {Tous les vendredis} other {Tous les samedis}}",
+                "weeksOn": "{weeks} : {days}",
+                "monthDay": "Le {day} de chaque mois",
+                "whenAt": "{when} à {time}"
+            },
             "statuses": {
                 "active": "Active",
                 "paused": "En pause",

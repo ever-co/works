@@ -11952,6 +11952,20 @@
                 "nodeSchedule": "Komputer",
                 "appUpstreamSync": "Synchronizacja z repozytorium źródłowym"
             },
+            "cadence": {
+                "manual": "Ręcznie",
+                "onEvent": "Po zdarzeniu",
+                "minutes": "{count, plural, one {Co minutę} few {Co # minuty} many {Co # minut} other {Co # minuty}}",
+                "hours": "{count, plural, one {Co godzinę} few {Co # godziny} many {Co # godzin} other {Co # godziny}}",
+                "days": "{count, plural, one {Codziennie} few {Co # dni} many {Co # dni} other {Co # dnia}}",
+                "weeks": "{count, plural, one {Co tydzień} few {Co # tygodnie} many {Co # tygodni} other {Co # tygodnia}}",
+                "months": "{count, plural, one {Co miesiąc} few {Co # miesiące} many {Co # miesięcy} other {Co # miesiąca}}",
+                "weekdays": "Od poniedziałku do piątku",
+                "weekday": "{day, select, sun {W każdą niedzielę} mon {W każdy poniedziałek} tue {W każdy wtorek} wed {W każdą środę} thu {W każdy czwartek} fri {W każdy piątek} other {W każdą sobotę}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Co miesiąc {day}. dnia",
+                "whenAt": "{when} o {time}"
+            },
             "statuses": {
                 "active": "Aktywny",
                 "paused": "Wstrzymany",
