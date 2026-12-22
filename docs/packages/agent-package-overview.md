@@ -225,7 +225,7 @@ The `build` script runs `nest build -b swc` followed by `tsc -p tsconfig.types.j
 cd packages/agent && pnpm test
 
 # Run tests matching a pattern
-cd packages/agent && npx jest --testPathPattern='work-operations'
+cd packages/agent && npx jest --testPathPatterns='work-operations'
 
 # Watch mode
 cd packages/agent && pnpm test:watch

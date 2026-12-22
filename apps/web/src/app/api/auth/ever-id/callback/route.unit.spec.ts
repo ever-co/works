@@ -1,3 +1,6 @@
+// @vitest-environment node
+// iron-session 9 seals through iron-webcrypto 2, whose `instanceof ArrayBuffer` misses the
+// cross-realm buffers WebCrypto returns under jsdom. This is server-only code: it runs in Node.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -314,6 +317,7 @@ describe('GET /api/auth/ever-id/callback — errors go where the intent says', (
 
     it.each([
         ['transaction_invalid', 400],
+        ['sign_in_expired', 401],
         ['email_not_verified', 422],
         ['sign_up_not_allowed', 403],
         ['subject_linked', 409],
@@ -335,6 +339,7 @@ describe('GET /api/auth/ever-id/callback — errors go where the intent says', (
 
     it.each([
         ['reauth_required', 403],
+        ['sign_in_expired', 401],
         ['user_has_issuer', 409],
         ['subject_linked', 409],
         ['session_required', 403],

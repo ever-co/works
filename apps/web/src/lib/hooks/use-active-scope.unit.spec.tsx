@@ -56,6 +56,7 @@ describe('useActiveScope', () => {
 
         expect(result.current.activeOrganization?.id).toBe('org-ever');
         expect(result.current.slug).toBe('ever');
+        expect(result.current.scope).toEqual({ kind: 'organization', slug: 'ever' });
         expect(fetch).not.toHaveBeenCalled();
     });
 
@@ -64,6 +65,7 @@ describe('useActiveScope', () => {
 
         expect(result.current.activeOrganization).toBeNull();
         expect(result.current.slug).toBeNull();
+        expect(result.current.scope).toEqual({ kind: 'personal' });
         expect(fetch).not.toHaveBeenCalled();
     });
 

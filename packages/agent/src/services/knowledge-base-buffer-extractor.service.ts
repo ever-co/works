@@ -3,16 +3,8 @@ import TurndownService from 'turndown';
 import type * as ExcelJS from 'exceljs';
 import JSZip from 'jszip';
 import Papa from 'papaparse';
-// `mammoth` / `exceljs` load lazily — see `lazy-office-libs.ts` for why.
-import { loadExcelJs, loadMammoth } from '../utils/lazy-office-libs';
-// `pdf-parse`'s index.js runs a debug self-test against a bundled PDF
-// when imported as the default. Import the lib entry directly so we
-// avoid the side-effect — `pdf-parse/lib/pdf-parse.js` exposes the same
-// function without the self-test wrapper.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const pdfParse: (
-    data: Buffer,
-) => Promise<{ text: string; numpages?: number }> = require('pdf-parse/lib/pdf-parse.js');
+// `mammoth` / `exceljs` / `pdf-parse` load lazily — see `lazy-office-libs.ts` for why.
+import { loadExcelJs, loadMammoth, loadPdfParse } from '../utils/lazy-office-libs';
 
 /**
  * EW-641 Phase 1B/c — in-process extractor that converts an uploaded
@@ -259,11 +251,18 @@ export class KnowledgeBaseBufferExtractorService {
     }
 
     private async extractPdf(buffer: Buffer): Promise<string> {
-        let result: { text: string; numpages?: number };
+        let result: { text: string };
+        let parser: { destroy(): Promise<void> } | undefined;
         try {
-            result = await pdfParse(buffer);
+            const { PDFParse } = await loadPdfParse();
+            const pdf = new PDFParse({ data: buffer });
+            parser = pdf;
+            // `pageJoiner: ''` keeps the v1 output: no "-- 1 of N --" page markers.
+            result = await pdf.getText({ pageJoiner: '' });
         } catch (error) {
             throw new Error(`KB PDF extraction failed: ${(error as Error).message}`);
+        } finally {
+            await parser?.destroy();
         }
         const text = (result.text ?? '').trim();
         if (!text) {

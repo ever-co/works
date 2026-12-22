@@ -508,13 +508,20 @@ describe('AppSyncService', () => {
             expect(await rows()).toEqual([]);
         });
 
-        it.each(['unlinked_org', 'integration_disabled'])(
+        it.each([
+            'unlinked_org',
+            'integration_disabled',
+            // The integration's row went back to `coming_soon` on Ever Platform (not offered yet).
+            'integration_not_available',
+        ])(
             '`rejected` %s: nothing is owed any more, and the states are read again',
             async (code) => {
                 push.mockImplementationOnce(async (batch) => answerAll('rejected', code)(batch));
                 expect(await mirror.drainOnce(new Date())).toBe(0);
                 expect(await rows()).toEqual([]);
                 expect(refresh).toHaveBeenCalledTimes(1);
+                // Dropped, never given up as a failure for the operator.
+                expect(await mirror.status()).toMatchObject({ failed: 0 });
             },
         );
 
@@ -599,15 +606,18 @@ describe('AppSyncService', () => {
             expect(new Date(row.nextAttemptAt).getTime() - at.getTime()).toBe(120_000);
         });
 
-        it('403 (no link has the integration): the states are read again and the row waits', async () => {
-            push.mockRejectedValueOnce(problem(403, 'integration_disabled'));
-            await mirror.drainOnce(new Date());
-            expect(refresh).toHaveBeenCalledTimes(1);
-            expect((await rows())[0]).toMatchObject({
-                state: 'pending',
-                lastError: 'integration_disabled',
-            });
-        });
+        it.each(['integration_disabled', 'integration_not_available'])(
+            '403 %s (no link has the integration): the states are read again and the row waits',
+            async (code) => {
+                push.mockRejectedValueOnce(problem(403, code));
+                await mirror.drainOnce(new Date());
+                expect(refresh).toHaveBeenCalledTimes(1);
+                expect((await rows())[0]).toMatchObject({
+                    state: 'pending',
+                    lastError: code,
+                });
+            },
+        );
 
         it.each([
             [

@@ -67,20 +67,21 @@ The binary is cached locally and reused across generations. Version can be overr
 
 ### Settings Schema
 
-| Field          | Type     | Default     | Description                                                              |
-| -------------- | -------- | ----------- | ------------------------------------------------------------------------ |
-| `oauthToken`   | `string` | -           | OAuth token for Claude Code authentication (`x-secret`, `x-scope: user`) |
-| `apiKey`       | `string` | -           | API key alternative for authentication (`x-secret`, `x-scope: user`)     |
-| `version`      | `string` | `'2.1.311'` | Claude Code CLI version to use                                           |
-| `maxTurns`     | `number` | `500`       | Maximum conversation turns for the CLI                                   |
-| `maxBudgetUsd` | `number` | -           | Maximum budget in USD for the generation                                 |
-| `model`        | `string` | `'sonnet'`  | CLI alias (`sonnet`, `opus`, `haiku`) or full model id                   |
+| Field          | Type     | Default     | Description                                                                                                                                                                                                                                                                                                                                                    |
+| -------------- | -------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `authMode`     | `string` | -           | Billing Mode, Claude subscription (`subscription`) or Anthropic API key (`api-key`) (`x-scope: user`). Claude subscription uses only `oauthToken` and fails without it; Anthropic API key uses `apiKey` and, without one, falls back to `oauthToken`, which can be a subscription token set for the installation; unset prefers `oauthToken` when both are set |
+| `oauthToken`   | `string` | -           | OAuth token for Claude Code authentication (`x-secret`, `x-scope: user`)                                                                                                                                                                                                                                                                                       |
+| `apiKey`       | `string` | -           | API key alternative for authentication (`x-secret`, `x-scope: user`)                                                                                                                                                                                                                                                                                           |
+| `version`      | `string` | `'2.1.311'` | Claude Code CLI version to use                                                                                                                                                                                                                                                                                                                                 |
+| `maxTurns`     | `number` | `500`       | Maximum conversation turns for the CLI                                                                                                                                                                                                                                                                                                                         |
+| `maxBudgetUsd` | `number` | -           | Maximum budget in USD for the generation                                                                                                                                                                                                                                                                                                                       |
+| `model`        | `string` | `'sonnet'`  | CLI alias (`sonnet`, `opus`, `haiku`) or full model id                                                                                                                                                                                                                                                                                                         |
 
 Model defaults as of 2026-11-05 — source: [Claude Code model configuration](https://code.claude.com/docs/en/model-config) and the [Claude models overview](https://platform.claude.com/docs/en/about-claude/models/overview). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. On the Anthropic API, `sonnet` resolves to Sonnet 5.5, `opus` to Opus 5.5 and `haiku` to Haiku 5.5; the picker also lists `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-1` and the legacy `claude-sonnet-4-5-20250929` (retires 2026-11-30) and `claude-haiku-4-5-20251001`.
 
 **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default stays the `sonnet` alias, but with the CLI pin moved from `2.1.76` to `2.1.311` it now resolves to Sonnet 5.5.
 
-These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/ever-works/pull/3087).
+These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/works/pull/3087).
 
 ### Constants
 
@@ -143,12 +144,7 @@ class ClaudeCodePlugin implements IPlugin, IPipelinePlugin<ClaudeCodeStepId>, IF
 
 ```typescript
 type ClaudeCodeStepId =
-	| 'setup-claude-code'
-	| 'prepare-context'
-	| 'generate-items'
-	| 'collect-results'
-	| 'capture-screenshots'
-	| 'cleanup';
+	'setup-claude-code' | 'prepare-context' | 'generate-items' | 'collect-results' | 'capture-screenshots' | 'cleanup';
 ```
 
 ## Implementation Details

@@ -15,6 +15,7 @@ import {
     BillingProvider,
     BillingProviderError,
     BillingProviderNotConfiguredError,
+    type BillingInvoiceSnapshot,
     type BillingSubscriptionSnapshot,
     type BillingWebhookEvent,
 } from './billing.provider';
@@ -605,7 +606,20 @@ export class BillingService {
         if (!profile) {
             return this.unattributed(event);
         }
+        const outcome = await this.creditPurchase(event, profile);
+        // An automatic top-up is a paid INVOICE, and its `invoice.paid` is both the purchase and
+        // the invoice's final state. Mirror it here too, after the credit, so a failure while
+        // mirroring redelivers the event to an already-idempotent credit instead of losing it.
+        if (event.invoice) {
+            await this.mirrorInvoiceSnapshot(event, profile, event.invoice);
+        }
+        return outcome;
+    }
 
+    private async creditPurchase(
+        event: BillingWebhookEvent,
+        profile: BillingProfile,
+    ): Promise<WebhookOutcome> {
         // The credits granted come from the SERVER pack table keyed by the
         // pack id we stamped at checkout — not from the event's amount and
         // certainly not from any client. The event's amount is still read
@@ -687,7 +701,19 @@ export class BillingService {
         if (!profile || !event.invoice) {
             return this.unattributed(event);
         }
-        const snapshot = event.invoice;
+        await this.mirrorInvoiceSnapshot(event, profile, event.invoice);
+        return { eventId: event.id, kind: event.kind, action: 'invoice-mirrored' };
+    }
+
+    /**
+     * Upsert one provider invoice into the owner's history (idempotent on the provider invoice id),
+     * plus the pay-as-you-go side effect for a usage-subscription invoice.
+     */
+    private async mirrorInvoiceSnapshot(
+        event: BillingWebhookEvent,
+        profile: BillingProfile,
+        snapshot: BillingInvoiceSnapshot,
+    ): Promise<void> {
         const mirrored = await this.invoiceRepository.mirror({
             userId: profile.userId,
             organizationId: profile.organizationId ?? null,
@@ -733,7 +759,6 @@ export class BillingService {
                 );
             }
         }
-        return { eventId: event.id, kind: event.kind, action: 'invoice-mirrored' };
     }
 
     private async applyPaymentMethod(event: BillingWebhookEvent): Promise<WebhookOutcome> {

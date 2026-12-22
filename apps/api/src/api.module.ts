@@ -109,6 +109,7 @@ import { PrReviewApiModule } from './pr-review/pr-review.module';
 import { TelemetryModule } from './telemetry/telemetry.module';
 import { UsersModule } from './users/users.module';
 import { ScopeModule } from './scope/scope.module';
+import { AccountRequiredGuard } from './auth/account-required/account-required.guard';
 import { ScopeOwnershipGuard } from './scope/scope-ownership.guard';
 import { SessionScopeGuard } from './scope/session-scope.guard';
 import { IntegrationPrincipalGuard } from './auth/integration/integration-principal.guard';
@@ -141,6 +142,10 @@ import { UpstreamPullRequestsModule } from '@ever-works/agent/upstream-pull-requ
 // Anonymous usage statistics — imported only when EVER_STATS_ENABLED is `true`
 // (off by default); with it off the module is absent (no route, no timer, no request).
 import { instanceStatsModuleImports } from './instance-stats';
+// Public statistics (GET /api/public/stats) — imported only when
+// EVER_PUBLIC_STATS_ENABLED is `true` (off by default); with it off the module
+// is absent (no route, no query).
+import { publicStatsModuleImports } from './public-stats';
 import { everConnectModuleImports } from './ever-connect';
 import { LicenceSummaryModule } from './ever-connect/licence/licence-summary.module';
 import { everConnectProvisionModuleImports } from './ever-connect/provision/ever-connect-provision.module';
@@ -538,6 +543,11 @@ import { DemoModule } from './demo/demo.module';
         // in the graph only when EVER_STATS_ENABLED is `true` (off by default;
         // read once, here, at boot). Nothing above moves.
         ...instanceStatsModuleImports(),
+        // Public statistics — additive and conditional: one unauthenticated
+        // route, GET /api/public/stats (counts of Agents and runs, nothing
+        // else), in the graph only when EVER_PUBLIC_STATS_ENABLED is `true`
+        // (off by default; read once, here, at boot). Nothing above moves.
+        ...publicStatsModuleImports(),
         // Ever Connect (Sign in with Ever ID and people's data requests for an
         // installation connected to Ever Platform) — additive and conditional: in
         // the graph only when EVER_CONNECT_ENABLED is `true` (off by default).
@@ -614,6 +624,13 @@ import { DemoModule } from './demo/demo.module';
         {
             provide: APP_GUARD,
             useClass: ScopeOwnershipGuard,
+        },
+        // Publishing, inviting, paying, domains, API keys and schedules need a saved account:
+        // refused to a temporary one with `403 ACCOUNT_REQUIRED`. Runs after the session guard
+        // (who is calling) and the scope checks (so it never answers for someone else's Work).
+        {
+            provide: APP_GUARD,
+            useClass: AccountRequiredGuard,
         },
         {
             provide: APP_GUARD,

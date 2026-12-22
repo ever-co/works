@@ -50,6 +50,7 @@
                 "everIdDisabled": "Signing in with Ever ID isn't available here.",
                 "providerUnavailable": "Ever ID isn't responding. Try again in a minute, or sign in another way.",
                 "transactionInvalid": "That sign-in expired or was already used. Start again.",
+                "signInExpired": "Ever ID refused this sign-in because it took too long or was already used. Start again.",
                 "emailNotVerified": "Verify your e-mail address with Ever ID first, then try again.",
                 "emailInUse": "An Ever Works account already uses this e-mail address. Sign in to it the way you usually do, then connect Ever ID in Settings → Security.",
                 "signUpNotAllowed": "New accounts can't be created with Ever ID here. Ask an administrator for an invitation.",
@@ -1303,6 +1304,7 @@
                 "viewWork": "View Work",
                 "dismiss": "Dismiss",
                 "dismissAria": "Dismiss this idea",
+                "createAgent": "Create a new Idea-scoped Agent",
                 "refresh": "Suggest more"
             },
             "researching": {
@@ -1384,6 +1386,17 @@
                 "label": "Start a new Mission",
                 "submitTitle": "Create Mission",
                 "minLength": "Description must be at least 10 characters.",
+                "uploading": "Wait for attachments to finish uploading before starting the chat.",
+                "uploadFailed": "Remove failed attachments before starting the chat.",
+                "startInChat": "Start in chat",
+                "examples": {
+                    "aiCodingAssistants": "e.g. \"Curate the best AI coding assistants and refresh the list weekly\"",
+                    "climateTech": "e.g. \"Maintain a directory of remote-friendly climate-tech companies\"",
+                    "mcpServers": "e.g. \"Track new MCP servers shipped each week and tag the standout ones\"",
+                    "observability": "e.g. \"Publish a fresh investor-targeted comparison of OSS observability tools every month\"",
+                    "eslintRules": "e.g. \"Keep an awesome-list of TypeScript ESLint rules in sync with the latest releases\"",
+                    "tailwindLibraries": "e.g. \"Spin up a niche directory of Tailwind component libraries and refresh metadata\""
+                },
                 "created": "Mission created",
                 "error": "Couldn't create Mission. Please try again."
             },
@@ -2019,7 +2032,13 @@
             "prompt": {
                 "label": "Describe the Agent you want",
                 "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent"
+                "submitTitle": "Build this Agent",
+                "examples": {
+                    "researchAssistant": "e.g. \"Research assistant that fetches AI safety papers and summarizes them weekly\"",
+                    "contentEditor": "e.g. \"Content editor that rewrites our directory descriptions in a consistent voice\"",
+                    "releaseNotes": "e.g. \"Release-notes drafter that watches a repo and proposes draft notes\"",
+                    "prTriage": "e.g. \"PR triage agent that labels new community PRs and suggests reviewers\""
+                }
             },
             "chips": {
                 "viewAll": "View All",
@@ -2034,6 +2053,16 @@
             },
             "settings": {
                 "identity": {
+                    "runNow": "Run now",
+                    "runStarted": "Run started. Follow it on the Activity tab.",
+                    "runAlreadyStarting": "A run of this Agent is already starting.",
+                    "runBusy": "Too many runs are in progress right now. Try again in a moment.",
+                    "runFailed": "Couldn't start the run. Try again.",
+                    "runRefused": "The run couldn't start. Check that the Agent is active and read any notice at the top of the page.",
+                    "runReasonPaused": "Resume the Agent to run it now.",
+                    "runReasonDraft": "Activate the Agent to run it now.",
+                    "runReasonRunning": "A run is in progress. Follow it on the Activity tab.",
+                    "runReasonArchived": "Restore the Agent to run it now.",
                     "pause": "Pause",
                     "resume": "Resume",
                     "activate": "Activate",
@@ -2048,6 +2077,11 @@
                     "reportsToNone": "No manager",
                     "save": "Save",
                     "saving": "Saving…"
+                },
+                "idleBehavior": {
+                    "propose": "Propose work",
+                    "noop": "Do nothing",
+                    "observe": "Observe only"
                 }
             },
             "guardrails": {
@@ -2075,6 +2109,28 @@
                 "saveSuccess": "Guardrails saved",
                 "saveError": "Could not save guardrails",
                 "resetSuccess": "Guardrails reset to default"
+            },
+            "budgets": {
+                "title": "Budget",
+                "refresh": "Refresh",
+                "spentThisPeriod": "Spent this period",
+                "capOf": "of {cap} cap",
+                "noCap": "no cap configured for this Agent",
+                "percentUsed": "{percent} of cap used",
+                "window": "Window: {start} → {end}",
+                "capLabel": "{interval, select, hour {Hourly cap} day {Daily cap} week {Weekly cap} other {Monthly cap}} ({currency})",
+                "capHint": "Runs that start after this Agent's spend reaches the cap are stopped until the next period begins.",
+                "saveCap": "Save cap",
+                "removeCap": "Remove cap",
+                "capInvalid": "Enter an amount of 0 or more, for example 50.00.",
+                "capSaved": "Spending cap saved",
+                "capRemoved": "Spending cap removed",
+                "capSaveFailed": "Couldn't save the spending cap. Try again.",
+                "readError": {
+                    "title": "Couldn't load this Agent's budget.",
+                    "retry": "Try again",
+                    "ownerOnly": "Only this Agent's owner can see its budget."
+                }
             },
             "pageTabs": {
                 "teams": "Teams",
@@ -2618,6 +2674,9 @@
                 "browse": "Browse",
                 "uploading": "Uploading…",
                 "detach": "Detach",
+                "openFile": "Open {filename}",
+                "detachFile": "Detach {filename}",
+                "detachFailed": "Detach failed",
                 "attachmentsWorkOnly": "Attachments are only available on Work-scoped tasks. Pick a Work in the Details panel to attach files.",
                 "workNone": "No Work (Workspace)",
                 "workPlaceholder": "Select a Work…",
@@ -3650,6 +3709,11 @@
                 }
             },
             "backToMissions": "Back to Missions",
+            "tabs": {
+                "overview": "Overview",
+                "tasks": "Tasks",
+                "agents": "Agents"
+            },
             "badges": {
                 "scheduled": "Scheduled",
                 "oneShot": "One-shot",
@@ -3846,13 +3910,25 @@
                 "placeholder": "Describe an Idea — e.g. \"A curated list of the best AI coding agents released this year\"",
                 "submit": "Add",
                 "submitTitle": "Add Idea",
-                "minLength": "Description must be at least 10 characters."
+                "minLength": "Description must be at least 10 characters.",
+                "uploading": "Wait for attachments to finish uploading before starting the chat.",
+                "uploadFailed": "Remove failed attachments before starting the chat.",
+                "startInChat": "Start in chat",
+                "examples": {
+                    "aiCodingAgents": "e.g. \"A curated list of the best AI coding agents released this year\"",
+                    "fintechLanding": "e.g. \"Landing page for my fintech startup with hero, pricing, and CTA\"",
+                    "reactState": "e.g. \"Awesome list: best React state-management libraries with benchmarks\"",
+                    "mcpDirectory": "e.g. \"Directory of MCP servers — capabilities, language, install command, source repo\"",
+                    "sdkKnowledgeBase": "e.g. \"Knowledge base for our open-source SDK with search and versioning\"",
+                    "indieGameBlog": "e.g. \"Blog about indie game development with categories for postmortems and tooling\""
+                }
             },
             "toggles": {
                 "showAccepted": "Show accepted",
                 "showDismissed": "Show dismissed"
             },
             "filters": {
+                "actionable": "Actionable",
                 "all": "All",
                 "pending": "Pending",
                 "queued": "Queued",
@@ -3875,7 +3951,8 @@
                 "ideaCreateError": "Couldn't add idea. Please try again.",
                 "ideaQueued": "Build queued",
                 "ideaQueueError": "Couldn't queue build. Please try again.",
-                "ideaGone": "This Idea is no longer available."
+                "ideaGone": "This Idea is no longer available.",
+                "ideaDismissError": "Could not dismiss Idea."
             },
             "empty": {
                 "title": "No Ideas match these filters.",
@@ -3914,6 +3991,48 @@
                     "rebuilt": "Rebuilt",
                     "matched": "Matched"
                 }
+            },
+            "buildDialog": {
+                "title": "Build this Idea",
+                "loading": "Loading build options…",
+                "loadFailed": "Couldn't load the build options.",
+                "tryAgain": "Try again",
+                "openForm": "Open the Work form",
+                "into": {
+                    "label": "What should this Idea do?",
+                    "new-work": "Create a new Work",
+                    "existing-work": "Improve an existing Work"
+                },
+                "kind": {
+                    "label": "Work type",
+                    "suggested": "Suggested",
+                    "soon": "Soon",
+                    "repositoryNote": "You choose the repository in the next step. This Idea is not linked to that Work."
+                },
+                "work": {
+                    "label": "Work to improve",
+                    "hint": "Its content is updated with this Idea. It must have been generated at least once.",
+                    "empty": "You have no Work this Idea can improve yet.",
+                    "search": "Search Works…",
+                    "noMatch": "No Work matches that search.",
+                    "more": "Only your most recently changed Works are listed."
+                },
+                "plugins": {
+                    "label": "Plugins",
+                    "hint": "Turned on for this Work only.",
+                    "alwaysOn": "Always on",
+                    "needs": {
+                        "key": "Needs a key",
+                        "account": "Needs a connected account"
+                    },
+                    "setUp": "Set up"
+                },
+                "cancel": "Cancel",
+                "continue": "Continue to the Work form",
+                "build": "Build",
+                "improve": "Improve this Work",
+                "improving": "Updating {name} with this Idea",
+                "failed": "The build did not start. Please try again."
             },
             "detail": {
                 "live": "Live",
@@ -4550,7 +4669,204 @@
                     "logout": "Logout",
                     "delegatedAccess": "Delegated Access",
                     "identityProviderConfigChanged": "Identity Provider Configured",
-                    "appChange": "App change"
+                    "appChange": "App change",
+                    "agentCreated": "Agent Created",
+                    "agentArchived": "Agent Archived",
+                    "agentDeleted": "Agent Deleted",
+                    "taskBlockerRemoved": "Task Blocker Removed",
+                    "taskRecurrenceFired": "Next Occurrence Created",
+                    "itemAdded": "Item Added",
+                    "itemUpdated": "Item Updated",
+                    "itemRemoved": "Item Removed",
+                    "pluginInstalled": "Plugin Installed",
+                    "pluginInstallFailed": "Plugin Install Failed",
+                    "pluginUninstalled": "Plugin Uninstalled",
+                    "templateAdded": "Template Added",
+                    "templateUpdated": "Template Updated",
+                    "templateArchived": "Template Archived",
+                    "templateForked": "Template Forked",
+                    "templateDefaultSet": "Default Template Set",
+                    "scheduleUpdated": "Schedule Updated",
+                    "scheduleDeleted": "Schedule Deleted",
+                    "schedulePaused": "Schedule Paused",
+                    "scheduleResumed": "Schedule Resumed",
+                    "export": "Export",
+                    "settingsUpdated": "Settings Updated",
+                    "websiteSettingsUpdated": "Website Settings Updated",
+                    "promptsUpdated": "Prompts Updated",
+                    "worksConfigSync": "Works Config Synced",
+                    "providerConnected": "Provider Connected",
+                    "relayTokenIssued": "Relay Token Issued",
+                    "chatConversation": "Chat Conversation",
+                    "communityPrMerged": "Community Pull Request Merged",
+                    "websiteUserRegistered": "Website User Registered",
+                    "websiteItemSubmitted": "Website Item Submitted",
+                    "websiteReportFiled": "Website Report Filed",
+                    "websiteReportResolved": "Website Report Resolved",
+                    "dataSyncSuccess": "Data Sync Succeeded",
+                    "dataSyncSkipped": "Data Sync Skipped",
+                    "dataSyncFailed": "Data Sync Failed",
+                    "kbUploadCreated": "File Uploaded",
+                    "kbUploadDeduped": "Duplicate Upload Skipped",
+                    "kbUploadExtracted": "Upload Text Extracted",
+                    "kbUploadExtractionFailed": "Upload Text Extraction Failed",
+                    "kbUploadExtractionSkipped": "Upload Text Extraction Skipped",
+                    "kbUploadTombstoned": "Upload Marked Missing",
+                    "kbUploadRevived": "Upload Restored",
+                    "kbUploadTranscribed": "Upload Transcribed",
+                    "kbUploadTranscriptionFailed": "Upload Transcription Failed",
+                    "kbDocumentCreated": "Document Created",
+                    "kbDocumentUpdated": "Document Updated",
+                    "kbDocumentDeleted": "Document Deleted",
+                    "kbDocumentLocked": "Document Locked",
+                    "kbDocumentUnlocked": "Document Unlocked",
+                    "kbDocumentRestored": "Document Restored",
+                    "kbDocumentLockViolation": "Locked Document Edit Blocked",
+                    "kbDocumentArchived": "Document Archived",
+                    "kbDocumentUnarchived": "Document Unarchived",
+                    "kbDocumentFiled": "Document Filed",
+                    "kbDocumentExported": "Document Exported",
+                    "kbReconcileCompleted": "Knowledge Base Reconciled",
+                    "kbContextTruncated": "Knowledge Context Truncated",
+                    "kbWikilinkRewritten": "Document Links Updated",
+                    "kbReembedStarted": "Search Index Refresh Started",
+                    "kbReembedCompleted": "Search Index Refreshed",
+                    "kbReembedFailed": "Search Index Refresh Failed",
+                    "memoryFolderCreated": "Memory Folder Created",
+                    "memoryFolderDeleted": "Memory Folder Deleted",
+                    "memoryFolderSynced": "Memory Folder Synced",
+                    "memoryFolderRenamed": "Memory Folder Renamed",
+                    "missionCreated": "Mission Created",
+                    "missionPaused": "Mission Paused",
+                    "missionResumed": "Mission Resumed",
+                    "missionCompleted": "Mission Completed",
+                    "missionFailed": "Mission Failed",
+                    "missionDeleted": "Mission Deleted",
+                    "missionTick": "Mission Tick",
+                    "missionTickCapped": "Mission Tick Held at Limit",
+                    "missionNothingToFile": "Mission Found Nothing to File",
+                    "goalLoopStarted": "Goal Started",
+                    "goalLoopPaused": "Goal Paused",
+                    "goalLoopResumed": "Goal Resumed",
+                    "goalLoopCancelled": "Goal Cancelled",
+                    "goalLoopCompleted": "Goal Reached",
+                    "goalIterationDispatched": "Goal Iteration Started",
+                    "goalIterationNudged": "Goal Iteration Nudged",
+                    "goalLimitTripped": "Goal Stopped at Limit",
+                    "goalDodUpdated": "Definition of Done Updated",
+                    "goalArchived": "Goal Archived",
+                    "goalUnarchived": "Goal Unarchived",
+                    "ideaGenerated": "Ideas Generated",
+                    "ideaDismissed": "Idea Dismissed",
+                    "ideaQueued": "Idea Queued",
+                    "ideaAccepted": "Idea Accepted",
+                    "ideaFailed": "Idea Build Failed",
+                    "ideaRebuildStarted": "Idea Rebuild Started",
+                    "ideaDeleted": "Idea Deleted",
+                    "agentPaused": "Agent Paused",
+                    "agentResumed": "Agent Resumed",
+                    "agentUnarchived": "Agent Unarchived",
+                    "agentHeartbeatStarted": "Heartbeat Run Started",
+                    "agentHeartbeatCompleted": "Heartbeat Run Completed",
+                    "agentHeartbeatFailed": "Heartbeat Run Failed",
+                    "agentRunStarted": "Agent Run Started",
+                    "agentRunCompleted": "Agent Run Completed",
+                    "agentRunFailed": "Agent Run Failed",
+                    "agentRunCancelled": "Agent Run Cancelled",
+                    "agentRunTriggered": "Agent Run Requested",
+                    "agentTaskAssigned": "Task Assigned to Agent",
+                    "agentFileEdited": "Agent Edited a File",
+                    "agentFileReverted": "Agent File Edit Reverted",
+                    "agentFileEditFailed": "Agent File Edit Failed",
+                    "agentBudgetExceeded": "Agent Budget Reached",
+                    "agentExported": "Agent Exported",
+                    "agentImported": "Agent Imported",
+                    "agentBlockedOnCredential": "Agent Waiting for a Credential",
+                    "agentRunHeld": "Agent Run Held",
+                    "agentRunsReleased": "Agent Runs Released",
+                    "agentCollaboratorEnabled": "Collaborator Enabled",
+                    "agentCollaboratorDisabled": "Collaborator Disabled",
+                    "agentCollaboratorRemoved": "Collaborator Removed",
+                    "agentComputerControlled": "Agent Used the Computer",
+                    "environmentCreated": "Environment Created",
+                    "environmentUpdated": "Environment Updated",
+                    "environmentPublished": "Environment Published",
+                    "environmentDeleted": "Environment Deleted",
+                    "skillInstalled": "Skill Installed",
+                    "skillAttachedToAgent": "Skill Given to Agent",
+                    "skillInvoked": "Skill Used",
+                    "skillFileEdited": "Skill File Edited",
+                    "skillEnabled": "Skill Enabled",
+                    "skillDisabled": "Skill Disabled",
+                    "repoConnectionCreated": "Repository Connected",
+                    "repoConnectionUpdated": "Repository Connection Updated",
+                    "repoConnectionDeleted": "Repository Disconnected",
+                    "repoConnectionImported": "Repository Connections Imported",
+                    "repoAttachedToAgent": "Repository Given to Agent",
+                    "repoDetachedFromAgent": "Repository Removed from Agent",
+                    "taskCreated": "Task Created",
+                    "taskUpdated": "Task Updated",
+                    "taskDeleted": "Task Deleted",
+                    "taskAssigned": "Task Assigned",
+                    "taskAssigneeAdded": "Task Assignee Added",
+                    "taskAssigneeRemoved": "Task Assignee Removed",
+                    "taskBlockerAdded": "Task Blocker Added",
+                    "taskTransitioned": "Task Moved",
+                    "taskCommented": "Task Commented",
+                    "taskCompleted": "Task Completed",
+                    "taskMerged": "Task Merged",
+                    "taskMergeRefused": "Task Merge Refused",
+                    "externalEventIngested": "External Event Received",
+                    "gitPushed": "Git Push",
+                    "gitCommitted": "Git Commit",
+                    "gitMerged": "Pull Request Merged",
+                    "mcpConnectionCreated": "MCP Connection Created",
+                    "mcpConnectionUpdated": "MCP Connection Updated",
+                    "mcpConnectionDeleted": "MCP Connection Deleted",
+                    "mcpConnectionTested": "MCP Connection Tested",
+                    "mcpBindingUpdated": "MCP Tools Updated",
+                    "inboxItemCreated": "Decision Requested",
+                    "inboxItemAnswered": "Decision Answered",
+                    "memoryFactCreated": "Memory Fact Added",
+                    "memoryFactUpdated": "Memory Fact Updated",
+                    "memoryFactForgotten": "Memory Fact Forgotten",
+                    "memoryFactRestored": "Memory Fact Restored",
+                    "memoryFactAccepted": "Memory Fact Accepted",
+                    "memoryFactDiscarded": "Memory Fact Discarded",
+                    "memoryFactsCleared": "Memory Facts Cleared",
+                    "contextFileUpdated": "Context File Updated",
+                    "contextFileRestored": "Context File Restored",
+                    "contextFileModeChanged": "Context File Mode Changed",
+                    "contextBudgetExceeded": "Context Budget Reached",
+                    "modelAccountAdded": "Model Account Added",
+                    "modelAccountUpdated": "Model Account Updated",
+                    "modelAccountReordered": "Model Accounts Reordered",
+                    "modelAccountPaused": "Model Account Paused",
+                    "modelAccountResumed": "Model Account Resumed",
+                    "modelAccountReconnected": "Model Account Reconnected",
+                    "modelAccountRemoved": "Model Account Removed",
+                    "modelPolicyUpdated": "Model Policy Updated",
+                    "sharedViewEnabled": "Shared View Enabled",
+                    "sharedViewDisabled": "Shared View Disabled",
+                    "sharedViewRegenerated": "Shared View Link Regenerated",
+                    "sharedViewSectionsChanged": "Shared View Sections Changed",
+                    "sharedViewIndexingChanged": "Shared View Indexing Changed",
+                    "workspaceBackupCreated": "Workspace Backup Created",
+                    "workspaceBackupDownloaded": "Workspace Backup Downloaded",
+                    "workspaceBackupDeleted": "Workspace Backup Deleted",
+                    "appSpec": "App Spec",
+                    "appBuild": "App Build",
+                    "appDeploy": "App Deploy",
+                    "appJob": "App Job",
+                    "appSmoke": "App Smoke Test",
+                    "appHealth": "App Health",
+                    "appEnv": "App Environment",
+                    "appDependency": "App Dependency",
+                    "appUpstreamPr": "Upstream Pull Request",
+                    "integrationWrite": "Integration Write",
+                    "integrationKeyCreated": "Integration Key Created",
+                    "integrationKeyRotated": "Integration Key Rotated",
+                    "integrationKeyRevoked": "Integration Key Revoked"
                 },
                 "statuses": {
                     "allStatuses": "All Statuses",
@@ -4708,6 +5024,8 @@
                 "agentHeartbeatCompleted": "<b>{actor}</b> finished a heartbeat run",
                 "agentHeartbeatFailed": "<b>{actor}</b> had a heartbeat run fail",
                 "agentCreated": "<b>{actor}</b> was created",
+                "agentArchived": "<b>{actor}</b> was archived",
+                "agentDeleted": "<b>{actor}</b> was deleted",
                 "agentPaused": "<b>{actor}</b> was paused",
                 "agentResumed": "<b>{actor}</b> was resumed",
                 "agentBudgetExceeded": "<b>{actor}</b> reached its budget limit",
@@ -4724,6 +5042,8 @@
                 "missionNothingToFile": "<b>{actor}</b> found nothing new to file on a Mission’s App or Repository Works today",
                 "taskCreated": "<b>{actor}</b> created {hasSubject, select, yes {the task “{subject}”} other {a task}}",
                 "taskAssigned": "<b>{actor}</b> assigned a task",
+                "taskBlockerAdded": "<b>{actor}</b> added a blocker to a task",
+                "taskBlockerRemoved": "<b>{actor}</b> removed a blocker from a task",
                 "taskTransitioned": "<b>{actor}</b> moved a task to {to, select, backlog {Backlog} todo {To do} in_progress {In progress} in_review {In review} blocked {Blocked} done {Done} cancelled {Cancelled} other {a new status}}",
                 "taskCommented": "<b>{actor}</b> commented on a task",
                 "taskCompleted": "<b>{actor}</b> completed a task",
@@ -4752,7 +5072,8 @@
                 "scheduleExecuted": "<b>{actor}</b> ran a scheduled update{hasWork, select, yes { for “{work}”} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {queued a deployment of} in_progress {started deploying} failed {could not deploy} cancelled {stopped deploying} other {deployed}} {hasWork, select, yes {“{work}”} other {a Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {queued generation for} in_progress {started generating} failed {could not generate} cancelled {stopped generating} other {finished generating}} {hasWork, select, yes {“{work}”} other {a Work}}",
-                "memoryFolderSynced": "<b>{actor}</b> synced {hasSubject, select, yes {the memory folder “{subject}”} other {a memory folder}}"
+                "memoryFolderSynced": "<b>{actor}</b> synced {hasSubject, select, yes {the memory folder “{subject}”} other {a memory folder}}",
+                "appSpecNewerAccepted": "<b>{actor}</b> accepted {hasVersion, select, yes {a version {version} App spec file} other {a newer App spec file}} as it is read{hasWork, select, yes { for “{work}”} other {}}"
             }
         },
         "works": {
@@ -4997,6 +5318,15 @@
                 "exportDescription": "Download your account data including works, plugin settings, and profile information as a JSON file.",
                 "includeSecrets": "Include secret settings (API keys, tokens) — exported as masked values",
                 "secretsWarning": "Secret settings will be exported as masked values. You will need to manually replace them with real credentials before importing.",
+                "sections": {
+                    "alsoExport": "Also export",
+                    "alsoSync": "Also sync",
+                    "agents": "Agents",
+                    "skills": "Skills and their bindings",
+                    "tasks": "Tasks",
+                    "taskChat": "Task chat threads",
+                    "taskChatNote": "Chat threads can make this much larger. Turn them on only when you need them."
+                },
                 "exportButton": "Export Data",
                 "exporting": "Exporting...",
                 "exportSuccess": "Data exported successfully",
@@ -5110,7 +5440,7 @@
                 "subtitle": "Update your profile information and avatar",
                 "budgetAlerts": {
                     "title": "Budget alert emails",
-                    "description": "Receive an email when a directory's monthly spend crosses 75%, 90%, 100%, or goes into overage. The in-app notification always fires regardless of this setting.",
+                    "description": "Receive an email when a Work's monthly spend crosses 75%, 90%, 100%, or goes into overage. The in-app notification always fires regardless of this setting.",
                     "toggleLabel": "Email me budget alerts"
                 },
                 "fields": {
@@ -5292,9 +5622,10 @@
                     "subtitle": "Keys for other systems, such as Ever Gauzy. Each key is pinned to organizations, carries only the scopes you grant, and can never manage keys, your account or billing.",
                     "create": "New integration key",
                     "empty": "No integration keys yet.",
-                    "ownerOnly": "Only the workspace owner can create and manage integration keys.",
+                    "ownerOnly": "Only the workspace owner or an Organization admin can create integration keys. An admin manages the keys they created.",
                     "kinds": {
                         "ever-gauzy": "Ever Gauzy",
+                        "ever-si": "Ever SI",
                         "generic": "Integration"
                     },
                     "columns": {
@@ -6566,7 +6897,37 @@
                     "licenceHint": "Running it for your business? A licence covers {included, number} members, and ${price, number} per additional member per month.",
                     "connect": "Connect to Ever Platform",
                     "enableModule": "Connecting is switched off on this installation. Its operator sets <code>EVER_CONNECT_ENABLED=true</code> for the API and restarts it. The form for a connect code then appears on this page.",
-                    "askAdmin": "A platform administrator of this installation connects it to Ever Platform, on this page."
+                    "askAdmin": "A platform administrator of this installation connects it to Ever Platform, on this page.",
+                    "everAi": "Ever AI",
+                    "everAiCredits": "{credits, number} credits a month with your plan",
+                    "everAiCreditsUnknown": "Included with your plan (the monthly credits are shown once this installation has read its plan)",
+                    "everAiBalance": "{balance, number} credits left",
+                    "everAiAvailable": "Available. An admin of this installation enables the Ever AI provider among the AI providers to use it. A request it cannot serve goes to your own AI keys when another AI provider is enabled.",
+                    "everAiOwnKeys": "Your own AI keys are used instead.",
+                    "everAiLastOwnKeys": "Last request Ever AI did not answer: {at} UTC. Ever Platform debited nothing for it. Your own AI keys answered it if another AI provider could; otherwise it failed.",
+                    "everAiLastFailed": "Last request Ever AI could not finish: {at} UTC. Ever Platform charges what the call used, so it was not sent to your own AI keys as well.",
+                    "everAiLastFailedCredits": "Last request Ever AI could not finish: {at} UTC. Ever Platform debited {credits, number} credits for it, so it was not sent to your own AI keys as well.",
+                    "everAiLastCreditsHeld": "Last request Ever AI could not take: {at} UTC. The organization's Ever AI calls in flight held the credits it needed; it was sent again a few times, then not sent to your own AI keys. Nothing was debited, and no credits need to be added: try it again.",
+                    "everAiLastFailedNothingDebited": "Last request Ever AI could not finish: {at} UTC. Nothing was debited; part of its answer had already arrived, so it was not sent to your own AI keys.",
+                    "everAiFreeDailyLimitAt": "{scope, select, person {Today's free Ever AI credits shared by the organizations of the person who created this organization on Ever Platform are used up} platform {Ever Platform's free Ever AI credits for today are used up} other {Today's free Ever AI credits of the organization are used up}}; they come back at {time} UTC. Buying credits on Ever Platform removes this daily limit.",
+                    "everAiFreeCreditsOff": "{scope, select, person {Free credits of the person who created this organization on Ever Platform do} platform {Free credits do} other {The organization's free credits do}} not pay for Ever AI on Ever Platform. Buying credits on Ever Platform lets Ever AI answer.",
+                    "everAiUnavailable": {
+                        "switched_off": "Ever AI is switched off on this installation.",
+                        "not_connected": "This installation is not connected to Ever Platform.",
+                        "not_offered": "Ever Platform does not offer Ever AI right now.",
+                        "not_consented": "The organization that connected this installation has not enabled hosted chat completions for it on Ever Platform. An owner or admin of that organization enables them for its link on app.ever.co; that consent covers every AI request this installation sends, whatever the organization or user here that sends it.",
+                        "no_payer_link": "No Organization of this installation is linked to the organization that connected it on Ever Platform, so there is no link to enable hosted chat completions on. Link an Organization here to that organization (Settings → Ever Platform → Organization link, with a link code from app.ever.co); then an owner or admin of that organization enables hosted chat completions for the link.",
+                        "credits_exhausted": "The organization's Ever Platform credits are used up for now.",
+                        "free_daily_limit": "A daily allowance of free Ever AI credits is used up; it starts again at midnight UTC. Buying credits on Ever Platform removes this daily limit.",
+                        "cooling_down": "Ever Platform asked this installation to wait before it sends more AI requests (too many requests, or the last ones failed). Ever AI is tried again in a few minutes.",
+                        "busy": "Ever Platform is busy and cannot answer AI requests right now. Ever AI is tried again in a few minutes.",
+                        "credential_refused": "Ever Platform did not accept this installation's credential, even with a new token. Ever AI is tried again in 10 minutes; if this lasts, reconnect the installation in Settings → Ever Platform.",
+                        "refused": "Ever Platform refused the request.",
+                        "unreachable": "Ever Platform could not be reached.",
+                        "credits_held": "The organization's Ever AI calls in flight hold the credits this request needs. It is sent again in a few seconds; no credits need to be added.",
+                        "unbilled_daily_limit": "Today the organization's whole (not streamed) Ever AI answers that ran out of time, unbilled, reached Ever Platform's daily limit. Ever AI is used again at midnight UTC.",
+                        "misconfigured": "Ever AI is unavailable: Ever Platform's hosted chat completions are not configured correctly right now. Ever AI is tried again in 15 minutes."
+                    }
                 },
                 "installRequests": {
                     "title": "Install requests",
@@ -6980,13 +7341,13 @@
         },
         "adminUsage": {
             "title": "Platform usage",
-            "description": "Cross-user, cross-directory spend for the current period. Self-hosted operators only.",
+            "description": "Cross-user, cross-Work spend for the current period. Self-hosted operators only.",
             "periodLabel": "{period}",
             "totalSpend": "Total spend: {amount}",
             "empty": "No usage recorded this period.",
             "columnUser": "User",
             "columnEmail": "Email",
-            "columnWork": "Directory",
+            "columnWork": "Work",
             "columnUnits": "Units",
             "columnCost": "Cost",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
@@ -7201,16 +7562,41 @@
                     "success": "Member invited successfully.",
                     "modes": {
                         "direct": {
+                            "label": "Direct invite",
                             "description": "Add an existing user as a member right away by their email. They get the assigned role immediately."
                         },
                         "link": {
-                            "description": "Generate a single-use link to share. The recipient redeems it to join — or claim ownership, if you create an owner-claim link."
+                            "label": "Claim link",
+                            "description": "Generate a single-use link to share. The recipient redeems it to join — or claim ownership, if you create an owner-claim link.",
+                            "submit": "Create link",
+                            "createdTitle": "Invitation created",
+                            "createdDescription": "Single-use link shown only once. Share it with the recipient.",
+                            "copy": "Copy URL",
+                            "copied": "Copied!",
+                            "done": "Done"
                         }
+                    },
+                    "ownerClaim": {
+                        "label": "Owner (claim)",
+                        "description": "Transfer work ownership on accept.",
+                        "usernameLabel": "Provider username (e.g. GitHub login)",
+                        "usernamePlaceholder": "example-user",
+                        "emailLabel": "Email address (optional)",
+                        "emailPlaceholder": "leave blank to deliver manually"
                     },
                     "errors": {
                         "emailRequired": "Email address is required.",
+                        "providerUsernameRequired": "Provider username is required for owner-claim invitations.",
                         "failed": "Failed to invite member. Please try again."
                     }
+                },
+                "pendingInvitations": {
+                    "title": "Pending invitations",
+                    "description": "Single-use links awaiting acceptance.",
+                    "linkOnly": "(link-only)",
+                    "expires": "Expires {date}",
+                    "revoke": "Revoke",
+                    "revoking": "Revoking…"
                 },
                 "confirmRemove": {
                     "title": "Remove Member",
@@ -7432,6 +7818,10 @@
                     "extendedAnalysisLabel": "Extended Analysis",
                     "extendedAnalysisDescription": "Generate an in-depth deep-dive analysis alongside each comparison"
                 },
+                "schedule": {
+                    "label": "Generate on a schedule",
+                    "description": "Writes the next comparison on its own at the cadence set in the Comparison Generator plugin. Checked every 6 hours."
+                },
                 "manualForm": {
                     "title": "Compare Two Items",
                     "itemA": "Item A",
@@ -7473,6 +7863,9 @@
                     "noRemaining": "No remaining pairs to generate",
                     "consecutiveErrors": "Stopped after 3 consecutive errors",
                     "deleted": "Comparison deleted",
+                    "scheduleOn": "Scheduled comparisons turned on",
+                    "scheduleOff": "Scheduled comparisons turned off",
+                    "scheduleFailed": "Couldn't save the schedule. Try again.",
                     "aiConfigSaved": "AI model settings saved",
                     "aiConfigFailed": "Failed to save AI config"
                 },
@@ -7627,7 +8020,7 @@
             },
             "activity": {
                 "title": "Activity Feed",
-                "subtitle": "Everything that's happening on this directory",
+                "subtitle": "Everything that's happening on this Work",
                 "noActivity": "No activity yet",
                 "created": "Work Created",
                 "workCreated": "Work was successfully created",
@@ -7991,6 +8384,7 @@
                 "unconfiguredProviders": "{providers} not configured. Visit Settings → Plugins to set up before generating.",
                 "operationStartedSuccessfully": "Operation started successfully",
                 "failedToStartOperation": "Failed to start operation",
+                "templateSwitched": "Template changed. Start generation again to continue with the new template.",
                 "loadingFormSchema": "Loading form configuration...",
                 "failedToLoadFormSchema": "Failed to load form configuration",
                 "selectOption": "Select an option",
@@ -8013,6 +8407,10 @@
                 "recreateWork": "Recreate Work",
                 "showAdvancedOptions": "Show Advanced Options",
                 "hideAdvancedOptions": "Hide Advanced Options",
+                "offTopicTitle": "This prompt looks like another topic",
+                "offTopicDescription": "It does not seem to match “{name}”. You can update this Work anyway, or create a new Work from this prompt.",
+                "offTopicUpdateAnyway": "Update anyway",
+                "offTopicCreateNew": "Create a new Work",
                 "cancel": "Cancel",
                 "companyInformation": "Company Information",
                 "companyInfoDescription": "Optional company details for branded content",
@@ -8128,10 +8526,18 @@
                     "categoriesTagsProcessing": "Processing categories and tags",
                     "sourcesValidation": "Validating sources",
                     "badgesProcessing": "Processing quality badges",
+                    "imageCapture": "Capturing images",
                     "markdownGeneration": "Generating markdown content",
+                    "prepareContext": "Preparing context",
+                    "generateItems": "Generating items",
+                    "collectResults": "Collecting results",
+                    "captureScreenshots": "Capturing screenshots",
+                    "cleanup": "Cleaning up",
+                    "syncing": "Syncing with the source repository",
                     "processing": "Processing..."
                 },
                 "progress": "Progress",
+                "itemsGenerated": "{count, plural, one {# item generated} other {# items generated}}",
                 "closeNote": "This may take a few minutes. You can close this page and come back later.",
                 "showLogs": "Show step logs",
                 "hideLogs": "Hide step logs",
@@ -8416,6 +8822,8 @@
                         "outOfRange": "A value is outside the allowed range.",
                         "pattern": "`{key}` does not match the required format.",
                         "unknownField": "Unknown field `{key}`.",
+                        "newerVersionNotEffective": "The spec declares `appSpecVersion: {appSpecVersion}`, but this installation reads version {supported}. This version does not come into force; the last version in force keeps running.",
+                        "specNotChecked": "The spec could not be checked, so it does not come into force. Try again later.",
                         "unknownFieldNewerVersion": "Unknown field `{key}`. The spec declares `appSpecVersion: {appSpecVersion}` while this build reads {supported}, so the key may be defined there.",
                         "blueprintModeForbiddenKey": "This key is not allowed in blueprint mode.",
                         "patternUnsupported": "`{entry}` uses a `validate.pattern` the resolver cannot run.",
@@ -8465,7 +8873,33 @@
                         "blueprintUnknown": "The Apps catalog does not list the Blueprint `{id}`.",
                         "buildStrategyUnavailable": "No enabled build plugin supports the `{strategy}` strategy.",
                         "dependencyUnavailable": "No {kind} provider is available.",
-                        "trackedBranchMissing": "The tracked branch does not exist."
+                        "trackedBranchMissing": "The tracked branch does not exist.",
+                        "overrideNotAllowed": "`{name}` cannot be changed here. What can be changed: {allowed}.",
+                        "needsSpecVersion2": "`{name}` belongs to version 2 of the App spec. Write `appSpecVersion: 2`.",
+                        "exactlyOneOf": "Exactly one of `{first}` and `{second}` must be there.",
+                        "formForbidsField": "An App of the form `{form}` cannot have this.",
+                        "publicRouteTooWide": "This cannot be a public route. Write one path, or the start of some paths ending in `/*`, and no more than everybody may open.",
+                        "publicAccessProposed": "The App opens to everybody only after a person agrees. Until then, only the members of the workspace can open it.",
+                        "purposeMissing": "Say in one sentence what the App does with this. A person reads it before granting the right.",
+                        "secretInDocument": "A secret never stands in the spec. Use `prompt` or `generate`.",
+                        "reservedName": "This name, or one the App gets because of it, already belongs to `{other}`.",
+                        "needDeclaredTwice": "The App already has this need because of `{other}`. Keep one of the two.",
+                        "environmentWiderAccess": "An environment can only let in fewer people than the spec, which says `{limit}`.",
+                        "categoryUnknown": "The Apps catalog has no such category, so nobody finds the App there.",
+                        "overrideUnknownName": "The App has nothing of this name, so nothing is changed.",
+                        "environmentShowsSecret": "This setting is a secret in the spec, so it is a secret in every environment.",
+                        "targetExcluded": "The spec says that the App cannot run on this target.",
+                        "formUnavailable": "This target cannot run what is declared here.",
+                        "sqlEngineUnavailable": "This target has none of the database engines the App works with.",
+                        "settledEngineUnavailable": "The App’s data is in `{engine}` here, but this target or this version of the App no longer works with it.",
+                        "needUnavailable": "This target does not offer `{type}`.",
+                        "needOptionMissing": "This target offers the need, but not with this option.",
+                        "sqliteOneCopy": "The App keeps its data in one SQLite file here, so only one copy of it can run.",
+                        "signInModeUnavailable": "On this target, other callers can reach the App without passing the platform, so it must not trust sign-in headers.",
+                        "limitAboveTarget": "The App asks for {wanted} as `{limit}`, and this target allows {offered}.",
+                        "serviceUnavailable": "The App runs on this target, but one of the services it uses is not available there.",
+                        "rightsWaiting": "This version asks for more than a person has agreed to. It runs with the earlier rights until somebody answers.",
+                        "previewRightsWithheld": "Nobody vouches for the source of this preview, so it gets no production data, no connections and no right to act on the App’s behalf."
                     },
                     "blueprint": {
                         "title": "Blueprint",
@@ -8527,7 +8961,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Usage",
-                    "description": "Set monthly spend caps for this directory. Alerts fire at 75%, 90%, 100%; at 100% new plugin calls are blocked unless overage is allowed.",
+                    "description": "Set monthly spend caps for this Work. Alerts fire at 75%, 90%, 100%; at 100% new plugin calls are blocked unless overage is allowed.",
                     "periodLabel": "{period} · spent {spent}",
                     "globalCap": {
                         "heading": "Global cap",
@@ -8556,7 +8990,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "e.g. openai",
                         "pluginSelectPlaceholder": "Select a plugin…",
-                        "noEligiblePlugins": "Enable an AI, search, screenshot or content-extractor plugin for this directory to set a per-plugin cap.",
+                        "noEligiblePlugins": "Enable an AI, search, screenshot or content-extractor plugin for this Work to set a per-plugin cap.",
                         "allPluginsCapped": "All eligible plugins already have a cap.",
                         "noMatchingPlugins": "No plugins match this search.",
                         "capLabel": "Monthly cap ({currency})",
@@ -8811,6 +9245,159 @@
                     "saved": "Default Agent updated",
                     "saveFailed": "Failed to update the default Agent"
                 },
+                "workSi": {
+                    "title": "Hosted Work SI",
+                    "feedback": {
+                        "flag": "Report an issue",
+                        "privacy": "Send the reason and cited entries to the Work owner. Your question and answer stay out of the report.",
+                        "incorrect": "Incorrect answer",
+                        "stale": "Outdated information",
+                        "citation": "Missing or incorrect citation",
+                        "send": "Send report",
+                        "sent": "Report sent to the Work owner.",
+                        "error": "Couldn’t save the report. Ask again for a new answer.",
+                        "queue": "Review answer reports",
+                        "loadingError": "Couldn’t load the current reports. Reload the release and try again.",
+                        "saveError": "Couldn’t update this report. Refresh the list and try again.",
+                        "refresh": "Refresh reports",
+                        "close": "Close reports",
+                        "done": "No open reports for this release.",
+                        "scope": "Only reports for the active release appear here. Reviewing a report doesn’t approve data for training.",
+                        "reviewed": "Mark reviewed",
+                        "dismissed": "Dismiss",
+                        "empty": "No cited entries",
+                        "work": "Work SI",
+                        "global": "Work SI and Ever SI"
+                    },
+                    "comparison": {
+                        "title": "Changes to the active release",
+                        "summary": "{added} new · {changed} updated · {retained} unchanged · {removed} removed",
+                        "profile": "The model will run on a different profile.",
+                        "removeHint": "Any previously approved listing left unchecked will be removed from Work SI. Its directory page will stay published.",
+                        "added": "New",
+                        "changed": "Updated",
+                        "retained": "Unchanged",
+                        "stale": "The release changed. Reload the current release and review the sources again."
+                    },
+                    "member": {
+                        "title": "Work SI",
+                        "question": "Question about this directory",
+                        "description": "Send only this question to the directory model. Use public information. This request counts against the Work’s allowance.",
+                        "global": "Also ask Ever SI to review the public evidence",
+                        "ask": "Ask Work SI",
+                        "both": "Ask Work SI and Ever SI",
+                        "empty": "No approved listing supports an answer.",
+                        "sources": "Directory sources",
+                        "clear": "Clear",
+                        "error": "The release or access may have changed. Reopen the switcher to check again."
+                    },
+                    "training": {
+                        "title": "Fine-tuning approval",
+                        "review": "Review licensed examples",
+                        "help": "Choose the exact examples a trainer may read for this Work for up to 24 hours. Approval does not start a job or authorize spending.",
+                        "empty": "No licensed examples match the current release.",
+                        "active": "{count, plural, one {# example approved} other {# examples approved}} until {until} UTC.",
+                        "license": "License reference {id}",
+                        "rights": "I have the right to use these examples to fine-tune Qwen4 35B for this Work.",
+                        "receipt": "Approval ID {id}",
+                        "approve": "Approve {count, plural, one {# example} other {# examples}}",
+                        "stage": {
+                            "preparing": "Preparing the training job",
+                            "running": "Training in progress",
+                            "review": "Training result needs review",
+                            "registered": "Model registered for review",
+                            "cancelled": "Training cancelled",
+                            "stopped": "Training stopped",
+                            "expired": "Model registration expired"
+                        },
+                        "provider": {
+                            "customer": "Customer infrastructure",
+                            "local": "Self-hosted infrastructure",
+                            "tinker": "Tinker",
+                            "runpod": "RunPod"
+                        },
+                        "trial": "{provider} · Attempt {attempt, number}",
+                        "reserved": "{units} compute units reserved · Cost pending",
+                        "measured": "{units} compute units used · {cost}",
+                        "wiped": "Temporary training files cleared",
+                        "wipePending": "Temporary file cleanup unconfirmed",
+                        "unavailable": "No verified training update for this approval",
+                        "refresh": "Check training progress",
+                        "withdrawHint": "Withdrawal blocks future reads. It cannot erase copies a trainer has already received.",
+                        "withdraw": "Withdraw training approval",
+                        "withdrawn": "Training approval withdrawn.",
+                        "error": "Could not verify the current approval. Reload the model and review access before trying again."
+                    },
+                    "readyHint": "Review your sources and activate a model above to connect this directory.",
+                    "draftTitle": "Draft an entry with Work SI",
+                    "discoverable": "Anyone can list these entries through the public directory feed while Work SI chat is enabled.",
+                    "pipeline": "Generation pipeline",
+                    "standard": "Standard · one attempt",
+                    "agent": "Agent · one correction allowed",
+                    "decisionError": "The review could not be recorded. Check your access and the current release.",
+                    "rejectDraft": "Reject draft",
+                    "rejected": "Draft rejected. No item was added.",
+                    "excerpt": "Paste 30–6,000 characters from the public source. Work SI receives this text and the HTTPS address above. Remove private details and use an address without query parameters.",
+                    "draftAction": "Generate draft",
+                    "draftError": "No draft was created. Check the source, look for a duplicate and confirm that this Work has an active model.",
+                    "applyDraft": "Use this name and description",
+                    "manage": "Manage model and sources",
+                    "profile": "Approved infrastructure",
+                    "review": "Review directory sources",
+                    "active": "{count, plural, one {# approved item} other {# approved items}} · {remaining, plural, one {# request remaining} other {# requests remaining}}",
+                    "approve": "Approve only public information. Visitors can see the selected text. Activating a model can incur compute charges and allows up to {limit} requests on this release. It does not start training.",
+                    "all": "Select all {count} items",
+                    "empty": "No eligible directory items were found.",
+                    "activate": "Activate with {count, plural, one {# item} other {# items}}",
+                    "check": "Check model readiness",
+                    "pending": "The model is starting. The previous release remains active until the new model is ready.",
+                    "published": "Release active. Choose Work SI as the chat service and save the chat settings to show it to visitors.",
+                    "revoke": "Revoke release",
+                    "confirmRevoke": "Stop serving the current release immediately? The chat placement will stay saved.",
+                    "revokeNow": "Stop serving",
+                    "cancel": "Cancel",
+                    "revoked": "Release revoked. Turn chat off or select another service before publishing the site.",
+                    "error": "Could not complete the request. Reload the current release and review the sources again.",
+                    "reload": "Reload"
+                },
+                "directoryChat": {
+                    "title": "Directory AI chat",
+                    "subtitle": "Choose who answers visitors and where chat appears on this directory.",
+                    "visibility": "Show chat to visitors",
+                    "on": "On",
+                    "off": "Off",
+                    "inherit": "This site follows the template default. Choose On or Off to override it.",
+                    "offHelp": "Visitors can still search the directory. Your chat layout is saved for later.",
+                    "connection": "Chat service",
+                    "work-si": "Work SI for this Work",
+                    "custom": "Self-hosted Work SI or custom endpoint",
+                    "template": "Classic template provider",
+                    "available": "This Work has a public Work SI endpoint.",
+                    "unavailable": "No public Work SI endpoint is assigned to this Work. Ask your administrator to assign one or choose a self-hosted service.",
+                    "changed": "The assigned Work SI endpoint has changed. Save to update the directory.",
+                    "nativeHelp": "The Classic template needs its own AI provider key on the website server.",
+                    "endpoint": "Public chat endpoint",
+                    "required": "Enter a public chat endpoint to enable chat. Never include a key or token.",
+                    "endpointHelp": "Visitors send questions directly to this address. Use HTTPS or a path on this site. Never include a key or token.",
+                    "invalid": "Enter a public HTTPS URL or a path starting with one slash. Omit credentials, query strings and fragments.",
+                    "placement": "Chat position",
+                    "sidebar-left": "Left sidebar",
+                    "sidebar-right": "Right sidebar",
+                    "floating-left": "Bottom left",
+                    "floating-right": "Bottom right",
+                    "page": "Full page",
+                    "canvas": "Chat and canvas",
+                    "classicLayouts": "More Classic layouts",
+                    "floating": "Floating",
+                    "sidebar": "Sidebar",
+                    "hero-takeover": "Hero takeover",
+                    "loadFailed": "Could not read the chat settings for this Work.",
+                    "unsupported": "The selected website template does not support directory chat.",
+                    "retry": "Try again",
+                    "save": "Save chat settings",
+                    "saved": "Chat settings saved. The change appears when the directory refreshes or redeploys.",
+                    "saveFailed": "Could not save chat settings. Check the connection and try again."
+                },
                 "websiteConfig": {
                     "title": "Website Configuration",
                     "subtitle": "Customize how your Work's website looks and behaves",
@@ -9050,6 +9637,7 @@
                 "noTokenAlert": {
                     "title": "{provider} Token Required",
                     "description": "To deploy your Work, you need to configure your {provider} API token in Plugin Settings.",
+                    "unknownProvider": "Deployment Provider",
                     "configureButton": "Configure in Plugin Settings",
                     "getTokenButton": "Get API Token",
                     "howTo": {
@@ -9070,6 +9658,7 @@
                         "title": "Deploy Work",
                         "description": "Deploy your Work repository.",
                         "deployButton": "Deploy to {provider}",
+                        "unknownProvider": "Provider",
                         "deployingButton": "Deploying...",
                         "deployingStateButton": "Deploying ({state})...",
                         "successMessage": "Your website has been successfully deployed!",
@@ -9122,6 +9711,8 @@
                         "autoUpdateDescription": "Check for template updates every hour and apply automatically.",
                         "useBeta": "Use beta version of template",
                         "useBetaDescription": "Use the stage branch instead of the stable main branch.",
+                        "redeploy": "Redeploy after template updates",
+                        "redeployDescription": "When this is on, each template update redeploys this site, which uses GitHub calls from the hourly limit of the Work owner's GitHub account. When it is off, the site gets the new template with its next deploy.",
                         "lastUpdated": "Last updated",
                         "lastChecked": "Last checked",
                         "lastError": "Last error",
@@ -9195,7 +9786,7 @@
                     "pendingDnsBadge": "DNS propagating",
                     "liveBadge": "Live",
                     "editLabel": "Change subdomain",
-                    "placeholder": "my-directory",
+                    "placeholder": "my-site",
                     "saveButton": "Save",
                     "saveSuccess": "Subdomain updated.",
                     "saveFailed": "Failed to update subdomain",
@@ -9815,10 +10406,12 @@
                 "openOnGitHub": "Open on GitHub",
                 "reconnectGitHub": "Reconnect GitHub",
                 "openPullRequest": "Open pull request",
+                "openActivity": "Open Activity",
                 "retryLimit": "You've used all 3 retries for this hour. Try again later.",
                 "retryFailed": "Couldn't start another attempt. Try again.",
                 "failedReasons": {
                     "works_yml_unparseable": ".works/works.yml on the default branch isn't valid YAML. Fix or remove the file, then try again.",
+                    "works_yml_not_writable": "Ever Works couldn't update .works/works.yml without rewriting the whole file, so it left the file as it is. This Work's Activity names the change to make by hand: make it in the file, then try again.",
                     "works_yml_other_kind": ".works/works.yml already declares a different kind of Work. Set kind: app or remove the file, then try again.",
                     "push_rejected": "GitHub kept rejecting the commit that adds .works/works.yml.",
                     "provider_unsupported": "This repository's Git provider can't be set up automatically.",
@@ -10419,6 +11012,11 @@
                     "pullCredentialUnavailable": "The credential to pull the image isn't available.",
                     "namespaceForeign": "That namespace already belongs to something else on the cluster.",
                     "verificationNamespaceForbidden": "That namespace is reserved for verification runs."
+                },
+                "warnings": {
+                    "volumeStateUnknown": "{reason, select, forbidden {The cluster credential may not list this app's volume claims} timeout {Listing this app's volume claims timed out} other {This app's volume claims could not be listed}}, so volume sizes were not checked before this Deployment and no storage class was set on a volume.",
+                    "storageClassKept": "The volume claim {claim} already exists, so it keeps the storage class it was created with: a claim's class cannot change. The target's storage class {class} applies to new volume claims only.",
+                    "storageClassInvalid": "The saved storage class is not a valid Kubernetes name, so it was not used and new volume claims get the cluster's default class. Save the setting again with a valid name."
                 },
                 "license": {
                     "loading": "Reading the license…",
@@ -11076,7 +11674,7 @@
                 "formTitle": "New Work — Repository",
                 "formSubtitle": "Register an existing code repository as a Work. Nothing is generated or deployed — Tasks, Goals and fleet runs simply work in that repository.",
                 "urlLabel": "Repository URL",
-                "urlPlaceholder": "https://github.com/ever-co/ever-works",
+                "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "A GitHub repository you can access. It becomes the Work’s data repository as-is.",
                 "nameLabel": "Work Name",
                 "slugLabel": "Work Slug",
@@ -12261,7 +12859,8 @@
             },
             "tooltips": {
                 "expandSidebar": "Expand sidebar",
-                "collapseSidebar": "Collapse sidebar"
+                "collapseSidebar": "Collapse sidebar",
+                "closeSidebar": "Close sidebar"
             },
             "profileMenu": {
                 "accountSettings": "Account Settings",
@@ -12368,6 +12967,68 @@
             "configureDeployProvider": "Configure Deploy Provider",
             "deployConfigured": "Deploy provider configured ({provider})",
             "opened": "Opened",
+            "toolLabels": {
+                "listWorks": "Fetching works",
+                "getWorkDetails": "Loading work",
+                "getStats": "Loading stats",
+                "getWorkItemsSummary": "Loading items summary",
+                "getWorkConfig": "Loading config",
+                "getGenerationHistory": "Loading history",
+                "getScheduleStatus": "Checking schedule",
+                "syncWork": "Syncing work",
+                "checkGitConnection": "Checking git",
+                "checkDeployConnection": "Checking deploy",
+                "listGitProviders": "Checking providers",
+                "listAvailablePipelines": "Loading pipelines",
+                "createWorkManual": "Creating work",
+                "createWorkWithAI": "Creating work with AI",
+                "importWork": "Importing work",
+                "analyzeImportSource": "Analyzing repository",
+                "inspectAppSource": "Checking repository",
+                "updateWork": "Updating work",
+                "deleteWork": "Deleting work",
+                "addItem": "Adding item",
+                "removeItem": "Removing item",
+                "updateItem": "Updating item",
+                "generateItems": "Starting generation",
+                "checkItemHealth": "Checking item health",
+                "regenerateMarkdown": "Regenerating markdown",
+                "deployWork": "Deploying",
+                "checkDeploymentStatus": "Checking deployment",
+                "listDomains": "Loading domains",
+                "setSchedule": "Updating schedule",
+                "runScheduleNow": "Running schedule",
+                "cancelSchedule": "Cancelling schedule",
+                "webSearch": "Searching the web",
+                "getUserInfo": "Loading user profile",
+                "suggestWorks": "Researching ideas for new works",
+                "navigate": "Navigating",
+                "reloadPage": "Refreshing"
+            },
+            "toolFailed": "{label} failed",
+            "toolFailedWithError": "{label} failed: {error}",
+            "connectFailed": "Failed to connect",
+            "confirmCard": {
+                "title": "Confirm this action",
+                "destructive": "This can’t be undone.",
+                "privileged": "This changes what your agents can do, know or are told.",
+                "confirm": "Confirm",
+                "cancel": "Cancel",
+                "confirming": "Confirming…",
+                "cancelled": "Cancelled"
+            },
+            "searchResults": {
+                "unavailable": "Search unavailable",
+                "configure": "Configure search provider",
+                "noResults": "No results found",
+                "moreResults": "{count, plural, one {+# more result} other {+# more results}}"
+            },
+            "inCanvas": "in canvas",
+            "stats": {
+                "works": "Works",
+                "items": "Items",
+                "websites": "Websites"
+            },
             "historyEmpty": "No conversations yet. Ask Ever SI something to start one.",
             "historyUntitled": "Untitled conversation",
             "historyToday": "Today",
@@ -12901,7 +13562,8 @@
                 "inheritedDescription": "This work will follow your current default template until you pin a specific one.",
                 "pinnedTitle": "Pinned template",
                 "pinnedDescription": "This work will keep using this template even if your default changes later."
-            }
+            },
+            "noBlueprintsForKind": "No blueprints exist for this kind of Work yet."
         },
         "workPlugins": {
             "title": "Work Plugins",
@@ -13275,8 +13937,8 @@
                 "capabilitiesTerminal": "Terminal"
             },
             "overLimit": {
-                "title": "{node} already has {count} live views",
-                "titleOrganization": "This workspace already has {count} live views",
+                "title": "{node} already has {count, plural, one {# live view} other {# live views}}",
+                "titleOrganization": "This workspace already has {count, plural, one {# live view} other {# live views}}",
                 "body": "Close one to open another.",
                 "rowWatching": "Watching since {time}",
                 "pickAnother": "Pick another computer"
@@ -13563,7 +14225,12 @@
             "lineRec": "Screen capture and recording",
             "lineTraduora": "Translation management for teams",
             "lineDemand": "Commerce and on-demand marketplaces",
-            "lineTech": "Engineers and operated agents for hire"
+            "lineTech": "Engineers and operated agents for hire",
+            "lineOne": "The open platform under Ever apps",
+            "lineNow": "The open market for time",
+            "lineOps": "Mission control for AI agents and teams",
+            "linePay": "Payments that stream by the second",
+            "lineFire": "Local AI, tuned to your machine"
         },
         "signOut": {
             "title": "Sign out of Ever Works?",
@@ -13628,6 +14295,15 @@
         }
     },
     "anonymousAccount": {
+        "required": {
+            "publish": "Sign up to publish this.",
+            "share": "Sign up to invite people or share this.",
+            "payment": "Sign up to buy a plan or credits.",
+            "domain": "Sign up to add your own domain.",
+            "apiKey": "Sign up to create API keys.",
+            "schedule": "Sign up to run this on a schedule.",
+            "save": "Save my account"
+        },
         "strip": {
             "message": "You're using a temporary account. Sign up to keep your Works.",
             "deletedInDays": "Deleted in {days, plural, one {# day} other {# days}} {hours} h",
@@ -13867,7 +14543,8 @@
         "works": {
             "slug": {
                 "required": "Slug is required",
-                "format": "Slug must be lowercase letters, numbers, and hyphens only"
+                "format": "Slug must be lowercase letters, numbers, and hyphens only",
+                "maxLength": "The slug can be at most {max} characters long. Shorten it."
             },
             "name": {
                 "required": "Name is required",
@@ -14050,7 +14727,7 @@
             "loading": "Loading the editor…",
             "hintRich": "Saved as Markdown. Use the toolbar or type Markdown: ## heading, - list, **bold**.",
             "hintInline": "Saved as Markdown, on one line: **bold**, *italic*, `code` and links.",
-            "richUnavailable": "Shown as Markdown: this text has formatting the rich editor can't keep (a table, image, footnote, task list or HTML).",
+            "richUnavailable": "Shown as Markdown: this text has formatting the rich editor can't keep (an image, footnote, task list or HTML).",
             "richUnavailableComplex": "Shown as Markdown: this text is too long or too deeply nested for the rich editor.",
             "resizeLabel": "Resize {field}",
             "resizeHint": "Drag or use the arrow keys to resize; double-click to fit the text again.",
@@ -14071,6 +14748,95 @@
             },
             "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
         },
+        "promptComposer": {
+            "status": {
+                "uploading": "Uploading {count, plural, one {# file} other {# files}}",
+                "failed": "{count, plural, one {# upload failed} other {# uploads failed}}",
+                "attached": "{count, plural, one {# file attached} other {# files attached}}"
+            },
+            "uploadingPercent": "Uploading {progress} percent",
+            "uploadFailed": "Upload failed",
+            "attachButton": "Add attachment",
+            "attachTitle": "Add images, files, or folders",
+            "attachTitleWithRepo": "Add images, files, folders, or a GitHub repo",
+            "attachMenuLabel": "Attachment options",
+            "attachMenu": {
+                "image": {
+                    "label": "Add photos",
+                    "hint": "Or paste a screenshot"
+                },
+                "file": {
+                    "label": "Upload files",
+                    "hint": "PDF, docs, data, code"
+                },
+                "folder": {
+                    "label": "Upload a folder",
+                    "hint": "Everything inside it"
+                },
+                "github": {
+                    "label": "Import GitHub repo",
+                    "hint": "Public repository URL"
+                }
+            },
+            "githubForm": {
+                "label": "GitHub repo URL",
+                "invalidUrl": "Enter a URL like https://github.com/owner/repo",
+                "cancel": "Cancel",
+                "add": "Add"
+            },
+            "dictation": {
+                "start": "Start dictation",
+                "title": "Dictate your prompt",
+                "listening": "Listening…",
+                "discard": "Discard dictation",
+                "stopAndKeep": "Stop dictation and keep text"
+            },
+            "attachment": {
+                "list": "Attachments",
+                "preview": "Preview {name}",
+                "download": "Download",
+                "downloadName": "Download {name}",
+                "retry": "Retry upload",
+                "retryName": "Retry upload of {name}",
+                "remove": "Remove {name}",
+                "githubRepo": "GitHub repo"
+            },
+            "folder": {
+                "files": "Files in {name}",
+                "expand": "Expand folder {name}",
+                "collapse": "Collapse folder {name}",
+                "expandTitle": "{name} — click to expand",
+                "collapseTitle": "{name} — click to collapse",
+                "remove": "Remove folder {name}",
+                "failed": "{failed} of {count} failed",
+                "uploading": "{progress}% · {count, plural, one {# file} other {# files}}",
+                "ready": "{count, plural, one {# file} other {# files}} · {size}"
+            },
+            "preview": {
+                "dialog": "Attachment preview: {name}",
+                "position": "{index} of {count}",
+                "close": "Close attachment preview",
+                "closeTitle": "Close (Esc)",
+                "previous": "Previous attachment",
+                "next": "Next attachment",
+                "reading": "Reading file…",
+                "truncated": "Showing the first {size} of this file.",
+                "unreadable": "Could not read this file."
+            }
+        },
+        "uploadErrors": {
+            "aborted": "Upload aborted",
+            "invalidScope": "Invalid workspace scope",
+            "network": "Network error during upload",
+            "timeout": "Upload timed out",
+            "malformed": "Upload succeeded but response was malformed",
+            "invalidResponse": "Upload response was not valid JSON",
+            "rejected": "Upload failed ({status})",
+            "tooLarge": "This file is larger than the upload limit.",
+            "typeNotAllowed": "This file type can't be uploaded.",
+            "typeMismatch": "This file's content doesn't match its type.",
+            "empty": "This file is empty."
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -14090,6 +14856,63 @@
         "settings": {
             "title": "Organization",
             "subtitle": "Manage your Organization's shared context.",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "Clear question and answer",
+                "expired": "This answer is no longer available. Ask again to check current access.",
+                "connection": {
+                    "title": "Directory connection",
+                    "manage": "Manage access",
+                    "refresh": "Refresh status",
+                    "review": "Review entry and permissions",
+                    "none": "No directory connected",
+                    "pending": "Waiting for Company SI",
+                    "connected": "Connection registered",
+                    "read": "Read one approved entry",
+                    "ideas": "Read one entry and propose Ideas for review",
+                    "access": "Company SI can read this public entry while its release and permissions remain current.",
+                    "option": "Allow Company SI to propose pending Ideas. Each proposal needs separate approval.",
+                    "create": "Create one-time code",
+                    "copy": "Copy one-time code",
+                    "help": "Paste this code into the trusted Company SI setup within 15 minutes. Keep it out of chats and messages.",
+                    "copied": "Code copied",
+                    "manual": "Select and copy the one-time code",
+                    "expired": "The code expired. Refresh the status to check the connection.",
+                    "resume": "Refresh the status after setup. If you lost the code, cancel setup to start again.",
+                    "cancel": "Cancel setup",
+                    "disconnect": "Disconnect directory",
+                    "confirm": "Stop this connection? Company SI will lose access to the entry. Existing Ideas will stay in Ever Works.",
+                    "keep": "Go back",
+                    "error": "Could not verify access. Ask an organization administrator to refresh the status."
+                },
+                "catalog": "Directory evidence",
+                "reviewShare": "Review public entry",
+                "reviewWithdrawal": "Review withdrawal",
+                "record": "Item {slug} in Work {work}",
+                "audience": "Approved roles · {roles}",
+                "shareHelp": "Company SI can use this text for one hour. This copy is separate from the website. Withdraw it here if the source changes.",
+                "withdrawHelp": "Withdraw this entry from Company SI. The directory stays unchanged.",
+                "share": "Share for one hour",
+                "withdraw": "Withdraw from Company SI",
+                "shared": "Entry shared with Company SI.",
+                "withdrawn": "Entry withdrawn from Company SI.",
+                "feedError": "Could not verify the entry or its delivery. Review the current source and try again.",
+                "description": "Only this question goes to Company SI. Your answer stays here for up to five minutes and clears when you leave this view.",
+                "question": "Question for this organization",
+                "ask": "Ask Company SI",
+                "manage": "Manage organization model",
+                "refresh": "Refresh model profiles",
+                "noEvidence": "No approved records support an answer yet.",
+                "sources": "Sources",
+                "profile": "Qwen4 35B · approved infrastructure",
+                "off": "Disconnect Ever Works",
+                "approve": "I approve this model profile for the organization. It can affect other connected apps and incur compute charges.",
+                "disconnect": "Disconnect Ever Works from Company SI. Other connected apps will keep their access.",
+                "save": "Apply changes",
+                "saved": "Organization model settings saved.",
+                "askError": "No answer was returned. Check your organization membership and Company SI connection.",
+                "managementError": "Could not load or update model settings. An organization administrator can refresh the approved profiles and try again."
+            },
             "loading": "Loading…",
             "selectLabel": "Organization",
             "visionLabel": "Vision",
@@ -14146,7 +14969,10 @@
             "createNew": "Create organization",
             "addNew": "Add organization",
             "loading": "Loading…",
-            "switchFailed": "Couldn't switch organization. Try again."
+            "switchFailed": "Couldn't switch organization. Try again.",
+            "personal": "Personal",
+            "switching": "Switching to {name}…",
+            "lostAccess": "You no longer have access to that organization."
         },
         "create": {
             "visionToggle": "Add company vision (optional)",
@@ -14221,7 +15047,14 @@
             "title": "Email Addresses",
             "subtitle": "Tenant-managed inbound + outbound addresses for agents.",
             "addAddress": "Add address",
-            "empty": "No email addresses yet. Click Add address to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "empty": "No email addresses yet. Click <strong>Add address</strong> to register a Postmark / Resend / Mailgun / Sendgrid / Mailchimp inbox.",
+            "disabledMarker": "(disabled)",
+            "notConfirmed": "Not confirmed: agents cannot send from it yet",
+            "directions": {
+                "inbound": "Inbound",
+                "outbound": "Outbound",
+                "both": "Both"
+            },
             "columns": {
                 "address": "Address",
                 "direction": "Direction",
@@ -14232,7 +15065,68 @@
                 "edit": "Edit",
                 "disable": "Disable",
                 "remove": "Remove",
-                "verify": "Resend verification"
+                "verify": "Resend verification",
+                "enable": "Enable",
+                "sendConfirmation": "Send confirmation"
+            },
+            "toasts": {
+                "alreadyConfirmed": "{address} is already confirmed",
+                "confirmationSent": "Confirmation email sent to {address}",
+                "removed": "{address} removed"
+            },
+            "removeDialog": {
+                "title": "Remove {address}?",
+                "description": "Agents assigned to it stop sending and receiving through it. Its message history is removed with it. To keep the history, disable the address instead.",
+                "cancel": "Cancel",
+                "confirm": "Remove"
+            },
+            "wizard": {
+                "title": "Add an email address",
+                "step": "Step {step} of 4",
+                "directionQuestion": "What is this address for?",
+                "directions": {
+                    "outbound": {
+                        "label": "Send",
+                        "hint": "Agents send email from this address."
+                    },
+                    "inbound": {
+                        "label": "Receive",
+                        "hint": "Email to this address reaches an agent."
+                    },
+                    "both": {
+                        "label": "Send and receive",
+                        "hint": "One mailbox for both."
+                    }
+                },
+                "providerQuestion": "Which provider handles it?",
+                "receivingNote": {
+                    "inbound": "Only {providers} can receive mail. The chosen provider's plugin must be enabled and configured under Settings → Plugins.",
+                    "both": "Only {providers} can send and receive mail. The chosen provider's plugin must be enabled and configured under Settings → Plugins."
+                },
+                "address": "Email address",
+                "addressPlaceholder": "agents@your-domain.com",
+                "senderName": "Sender name (optional)",
+                "senderNamePlaceholder": "Acme Support",
+                "defaultForReplies": "Use as the default address for replies",
+                "webhookTitle": "Register this inbound webhook at {provider}:",
+                "webhookSecretRequired": "Inbound webhooks without a valid secret are refused, so mail only arrives once the secret is set.",
+                "inboundSecret": {
+                    "postmark": "Set the Postmark plugin's \"Inbound webhook secret\" (Settings → Plugins) and register the URL with it as Basic auth: https://postmark:'<'secret>@…",
+                    "mailgun": "Set the Mailgun plugin's \"Webhook signing key\" (Settings → Plugins) and point a Mailgun route's forward() at the URL.",
+                    "everEmailRouter": "Use an address on the router domain: @ever.email unless the operator set EVER_EMAIL_DOMAIN (one owner per mailbox). The shared router already posts to this URL once the operator sets EVER_EMAIL_ROUTER_SECRET; there is nothing to register yourself."
+                },
+                "invalidAddress": "Enter a valid email address.",
+                "added": "<strong>{address}</strong> was added.",
+                "confirmationSent": "We emailed a confirmation link to {address}. Open it and click “{action}”. Agents can send from it once it is confirmed. The link works for 24 hours.",
+                "beforeConfirm": "Before agents can send from it, confirm you can read its mail: we send a confirmation link to the address.",
+                "receivingOnly": "Receiving needs no confirmation. Assign the address to an agent on the agent's inbox page to route its mail.",
+                "back": "Back",
+                "next": "Next",
+                "adding": "Adding…",
+                "sending": "Sending…",
+                "sendConfirmation": "Send confirmation email",
+                "later": "Later",
+                "done": "Done"
             }
         },
         "channels": {
@@ -17808,6 +18702,45 @@
                 "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
                 "failed": "The company could not be created. Try again."
             }
+        }
+    },
+    "claim": {
+        "metaTitle": "Claim invitation",
+        "page": {
+            "unavailableTitle": "Invitation unavailable",
+            "ownerClaimTitle": "Claim ownership of {workName}",
+            "inviteTitle": "You're invited to {workName}",
+            "signInAs": "Sign in with the account linked to <account>@{username}</account> to accept.",
+            "roleOnAccept": "Role on accept: <value>{role}</value>",
+            "upstream": "Upstream: <link>{url}</link>",
+            "expires": "Expires {date}"
+        },
+        "form": {
+            "accepted": "Invitation accepted",
+            "transferPending": "The repository transfer is pending. Accept it on your git provider to finish handover.",
+            "openTransferPage": "Open transfer page →",
+            "transferCompleted": "Repository transfer completed.",
+            "transferFailed": "The repository transfer attempt failed. The invitation is recorded — contact the inviter to retry.",
+            "accessGranted": "You now have access to <link>{workName}</link>.",
+            "keptRepositories": "{count, plural, one {This repository was not transferred and stays where it is:} other {These repositories were not transferred and stay where they are:}}",
+            "noReason": "No reason was given.",
+            "goToWork": "Go to {workName} →",
+            "accepting": "Accepting…",
+            "acceptAndTransfer": "Accept and start transfer",
+            "accept": "Accept invitation",
+            "transferNote": "Accepting will initiate the repository transfer. You may need to confirm on your git provider afterward."
+        },
+        "errors": {
+            "outsideOrganization": "This Work belongs to an organization you are not part of, so it cannot move to your account. Ask the person who invited you to add you to the Work as a manager instead.",
+            "notFound": "This invitation link is invalid.",
+            "revoked": "This invitation has been revoked.",
+            "alreadyAccepted": "This invitation has already been accepted.",
+            "expired": "This invitation has expired.",
+            "invalidToken": "The token is malformed.",
+            "loadFailed": "We could not load this invitation. Try the link again later.",
+            "mismatch": "The signed-in account does not match the recipient on this invitation.",
+            "stateChanged": "Someone else just accepted or revoked this invitation.",
+            "claimFailed": "We could not complete the claim. Please try again."
         }
     }
 }

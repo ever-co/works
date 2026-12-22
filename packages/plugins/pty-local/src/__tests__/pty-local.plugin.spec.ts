@@ -221,7 +221,9 @@ describe('PtyLocalPlugin', () => {
 			h.transport
 		);
 
-		h.send({ kind: 'stdin', data: Buffer.from('ping\n', 'utf8').toString('base64') });
+		// A terminal's Enter key sends CR. Windows ConPTY ends a line only on CR,
+		// Linux maps it to LF, and the pipe floor passes it through to the trim.
+		h.send({ kind: 'stdin', data: Buffer.from('ping\r', 'utf8').toString('base64') });
 
 		const outcome = await handle.exited;
 		expect(outcome.reason).toBe('completed');

@@ -18,11 +18,11 @@ Use custom domains when you want a branded URL for your work — for example, `t
 
 A deployed Work can answer on more than one hostname, and the addresses are **additive** — attaching your own domain never takes the previous one away.
 
-| Address                                       | Where it comes from                                                                                                                                    | Managed from                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| **Managed subdomain** `<label>.ever.works`    | Allocated by the platform for Works on the **Ever Works** provider, and for **Kubernetes** Works when the operator enabled the managed-subdomain mode. | The **Site URL / Subdomain** card on **Work → Deploy**.                 |
-| **Provider-assigned host** e.g. `.vercel.app` | Created by the deploy provider itself on the first successful deploy.                                                                                  | The provider. Shown in the domain list with an **Auto-assigned** badge. |
-| **Custom domain** `work.yourdomain.com`       | A domain you own and attach yourself.                                                                                                                  | The **Custom Domains** card on **Work → Deploy**, or the domains API.   |
+| Address                                       | Where it comes from                                                                                                                                                                | Managed from                                                            |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Managed subdomain** `<label>.ever.works`    | Allocated by the platform for Works on the **Ever Works** and **Cloudflare Workers** providers, and for **Kubernetes** Works when the operator enabled the managed-subdomain mode. | The **Site URL / Subdomain** card on **Work → Deploy**.                 |
+| **Provider-assigned host** e.g. `.vercel.app` | Created by the deploy provider itself on the first successful deploy.                                                                                                              | The provider. Shown in the domain list with an **Auto-assigned** badge. |
+| **Custom domain** `work.yourdomain.com`       | A domain you own and attach yourself.                                                                                                                                              | The **Custom Domains** card on **Work → Deploy**, or the domains API.   |
 
 On Kubernetes and on managed hosting the managed subdomain stays the Work's **primary** host and every attached custom domain is merged in as an **additional** ingress host on the next deploy.
 
@@ -34,7 +34,7 @@ What this does **not** do: Ever Works manages records in DNS zones that already 
 - You must own or control the domain's DNS settings
 - A deployment provider plugin must be enabled and configured
 
-All three deploy targets handle custom domains today: **Vercel** (`vercel`), **Kubernetes** (`k8s`), and **Ever Works** managed hosting (`ever-works` — its domain operations run through the Kubernetes plugin). The **Custom Domains** card only renders once the Work has a website URL, and the API refuses domain calls on a Work that has never deployed with _"No deployment exists for this work. Deploy first before managing domains."_ Deploy once, then attach the domain.
+All four deploy targets handle custom domains today: **Vercel** (`vercel`), **Kubernetes** (`k8s`), **Cloudflare Workers** (`cloudflare`, on your own Cloudflare account) and **Ever Works** managed hosting (`ever-works`: its domain operations run through the Kubernetes plugin). The **Custom Domains** card only renders once the Work has a website URL, and the API refuses domain calls on a Work that has never deployed with _"No deployment exists for this work. Deploy first before managing domains."_ Deploy once, then attach the domain.
 
 ## How It Works
 
@@ -88,11 +88,11 @@ On Kubernetes and managed hosting that re-sync happens on the next deploy: every
 
 ## Managed `*.ever.works` subdomains
 
-Works on the **Ever Works** provider — and Kubernetes Works on installations where the operator turned the managed-subdomain mode on — get a platform address of their own before you attach anything. It is the Work's default, primary URL; custom domains sit on top of it.
+Works on the **Ever Works** and **Cloudflare Workers** providers — and Kubernetes Works on installations where the operator turned the managed-subdomain mode on — get a platform address of their own before you attach anything. It is the Work's default, primary URL; custom domains sit on top of it.
 
 ### The Site URL / Subdomain card
 
-On **Work → Deploy** (`/works/:id/deploy`) a card titled **Site URL / Subdomain** renders **directly above Custom Domains**, and only for Works whose deploy provider is `ever-works` or `k8s`.
+On **Work → Deploy** (`/works/:id/deploy`) a card titled **Site URL / Subdomain** renders **directly above Custom Domains**, and only for Works whose deploy provider is `ever-works`, `k8s` or `cloudflare`.
 
 | What you see                                                              | What it means                                                                                        |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -102,11 +102,11 @@ On **Work → Deploy** (`/works/:id/deploy`) a card titled **Site URL / Subdomai
 | **Change subdomain** input with a fixed `.ever.works` suffix and **Save** | The claim is editable for this Work.                                                                 |
 | _Managed subdomain is read-only for this Work._                           | The Work's provider (or this environment's flag) does not allow re-allocation.                       |
 
-Editing is always allowed on the `ever-works` provider, and on `k8s` only when the operator has `K8S_MANAGED_SUBDOMAIN` on — the same gate the deploy path uses.
+Editing is always allowed on the `ever-works` and `cloudflare` providers, and on `k8s` only when the operator has `K8S_MANAGED_SUBDOMAIN` on — the same gate the deploy path uses.
 
 ### Renaming rules
 
-A rename removes the old DNS record, persists the new claim, then creates the new record; if that record cannot be created the claim is rolled back, so you are never left with a half-applied rename. The label must be 1–63 lowercase letters, digits and hyphens with no leading or trailing hyphen (the form's own hint asks for 3–63), reserved platform labels such as `www`, `api`, `app`, `admin` and `docs` are refused with `400`, and a label already held by another Work returns `409`.
+A rename persists the new claim, creates the new record, then removes the old DNS record; if that record cannot be created the claim is rolled back, so you are never left with a half-applied rename. The label must be 1–63 lowercase letters, digits and hyphens with no leading or trailing hyphen (the form's own hint asks for 3–63), reserved platform labels such as `www`, `api`, `app`, `admin` and `docs` are refused with `400`, and a label already held by another Work returns `409`.
 
 The full managed-hosting story — allocation, HTTPS, the `GET` / `PUT /api/deploy/works/:id/subdomain` endpoints and the operator environment variables — is in [Managed Hosting](./managed-hosting.md).
 
@@ -120,6 +120,8 @@ Type the hostname into the field (placeholder `example.com`) and press **Add**, 
 
 - **Added, not yet verified** — the toast reads _"Domain added. Configure DNS to verify it."_ and the new row expands automatically to show its DNS instructions.
 - **Added and verified immediately** — _"Domain added and verified!"_. This happens when the domain was already attached and verified at the provider; the platform imports it instead of creating a duplicate.
+
+A name under the platform's own domain is refused. That is `EVER_WORKS_DOMAIN` (`ever.works` when unset), plus the App Works domains when they differ. Adding `docs.ever.works`, or the domain itself, answers `400` with the code `PLATFORM_DOMAIN_NOT_ALLOWED` and the message _"Domains under ever.works can't be added as a custom domain. Use the managed subdomain setting instead."_ An address under the platform domain comes from the Work's [managed subdomain](./managed-hosting.md). The check covers whole labels only, so `my-ever.works` is not refused.
 
 Domains already attached at the provider are also imported into the list while the Work has no custom domain of its own, so a domain you wired up outside Ever Works shows up rather than silently disappearing.
 
@@ -222,7 +224,7 @@ If what you want is a different `*.ever.works` label rather than your own domain
 
 ## API
 
-`GET` requires view permission on the work; add, remove and verify require edit permission. All endpoints accept JWT or API key authentication, and all of them refuse a work that has never been deployed.
+`GET` requires view permission on the work; add, remove and verify require edit permission. All endpoints accept a session token or an API key, and all of them refuse a work that has never been deployed.
 
 ### List Domains
 
@@ -361,7 +363,7 @@ A Work cannot hold the same domain twice — the row is unique per work and doma
 | Symptom                                                                  | Cause and fix                                                                                                                                                                            |
 | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | _"No deployment exists for this work. Deploy first…"_                    | The Work has never deployed, so there is no project or Ingress to attach a domain to. Deploy from `/works/:id/deploy`, then add the domain.                                              |
-| _"Domain management is not supported by this provider"_                  | The Work's deploy plugin does not implement domain operations. Vercel and Kubernetes — including managed hosting — do.                                                                   |
+| _"Domain management is not supported by this provider"_                  | The Work's deploy plugin does not implement domain operations. Vercel and Kubernetes (including managed hosting) do, and so does Cloudflare Workers on your own Cloudflare account.      |
 | Row stays on **Pending** after the record is created                     | Propagation, or the record points somewhere else. Kubernetes verification requires the domain to resolve to the cluster's ingress load balancer, not merely to resolve.                  |
 | DNS instructions show `cluster ingress load balancer` instead of a value | The Ingress has no load-balancer address yet. Wait for the cluster to assign one, then reopen the instructions.                                                                          |
 | The `.vercel.app` row has no **Remove** button                           | It is auto-assigned while the Work still deploys to Vercel. Switch the Work's deploy provider away from Vercel and the row becomes removable.                                            |

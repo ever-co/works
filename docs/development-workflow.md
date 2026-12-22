@@ -253,7 +253,7 @@ cd packages/agent && pnpm test:watch    # Watch mode
 cd packages/agent && pnpm test:cov      # With coverage
 
 # Run a specific test pattern
-cd packages/agent && npx jest --testPathPattern='generators'
+cd packages/agent && npx jest --testPathPatterns='generators'
 
 # Plugin tests (Vitest)
 cd packages/plugins/openai && pnpm test

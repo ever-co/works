@@ -33,6 +33,7 @@ import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { GitOperationNotSupportedError } from '../../facades/git.facade';
 import { GitProviderRequestError } from '@ever-works/plugin';
+import { APP_SPEC_FILE_MAX_BYTES } from '@ever-works/contracts';
 import { DistributedTaskLockService } from '../../cache/distributed-task-lock.service';
 import { WorkUpstreamState } from '../../entities/work-upstream-state.entity';
 import { WorkRepository } from '../../database/repositories/work.repository';
@@ -60,7 +61,9 @@ import {
     sameSourceBlock,
     serializeDocument,
     stripDangerousKeys,
+    writeSourceBlock,
 } from '../app-source-initializer.service';
+import * as yaml from 'yaml';
 
 /**
  * APW-01 T15 — `AppSourceInitializerService`, clause by clause.
@@ -785,6 +788,55 @@ describe('AppSourceInitializerService (APW-01 T15)', () => {
             expect(h.git.commitFiles).not.toHaveBeenCalled();
         });
 
+        it('refuses a file whose spec is a YAML alias as not writable, untouched, naming the change', async () => {
+            const h = harness({
+                current: [
+                    'version: 2',
+                    'kind: app',
+                    'x-spec: &spec',
+                    '  kind: app',
+                    '  custom: true',
+                    'spec: *spec',
+                    '',
+                ].join('\n'),
+            });
+
+            const outcome = await h.run();
+
+            expect(APP_SOURCE_INITIALIZER_FAILURES.worksYmlNotWritable).toBe(
+                'works_yml_not_writable',
+            );
+            expect(outcome).toEqual({
+                result: 'failed',
+                reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlNotWritable,
+            });
+            expect(h.git.commitFiles).not.toHaveBeenCalled();
+            // The Activity row carries the reason, the path and the value to write, so the member
+            // can set it themselves; its summary — the line the Work's Activity shows — names them.
+            const row = h.activity.log.mock.calls[0][0] as {
+                summary: string;
+                details: { notWritable: { value: Record<string, unknown> } };
+            };
+            expect(row.summary).toBe(
+                'The App source could not be recorded in the Work Repository: .works/works.yml was left ' +
+                    `as it is; set spec.source to ${JSON.stringify(row.details.notWritable.value)} in it ` +
+                    'by hand (it is reached through a YAML alias).',
+            );
+            expect(row.summary.length).toBeLessThanOrEqual(500);
+            expect(h.activity.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    details: {
+                        reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlNotWritable,
+                        notWritable: {
+                            reason: 'aliased_value',
+                            path: ['spec', 'source'],
+                            value: expect.objectContaining({ relation: expect.any(String) }),
+                        },
+                    },
+                }),
+            );
+        });
+
         it('refuses a file that declares another kind, untouched', async () => {
             const h = harness({ current: ['version: 2', 'kind: blog', ''].join('\n') });
 
@@ -866,6 +918,200 @@ describe('AppSourceInitializerService (APW-01 T15)', () => {
     /* ===================================================================== *
      * 4. The minimal path — a link and an adopted fork (ACC-01-01, ACC-01-04)
      * ===================================================================== */
+
+    describe("the file's bytes, when the provider has them (APW-18, S1 §1)", () => {
+        const SWITCH = 'EVER_WORKS_APP_SPEC_V2_ENABLED';
+        const saved = process.env[SWITCH];
+        afterEach(() => {
+            if (saved === undefined) delete process.env[SWITCH];
+            else process.env[SWITCH] = saved;
+        });
+
+        /** A comment line whose `é` is one Latin-1 byte, 0xE9: not UTF-8. */
+        const latin1Comment = Buffer.from([0x23, 0x20, 0x63, 0x61, 0x66, 0xe9, 0x0a]);
+        const version2 = Buffer.concat([
+            Buffer.from(
+                'version: 2\nkind: app\nname: notes\nspec:\n    appSpecVersion: 2\n    runtime: { form: container }\n',
+                'utf8',
+            ),
+            latin1Comment,
+        ]);
+        const version1 = Buffer.concat([
+            Buffer.from('version: 1\nname: My Widgets\nspec:\n  custom: true\n', 'utf8'),
+            latin1Comment,
+        ]);
+
+        /**
+         * The harness over a provider that has the bytes read: the head's file is `bytes`, answered as the GitHub
+         * plugin does (the size, and the bytes unless the file is larger than `maxBytes`).
+         */
+        function withBytes(bytes: Buffer | undefined) {
+            const h = harness({
+                current: bytes === undefined ? undefined : bytes.toString('utf8'),
+            });
+            const getFileBytes = jest.fn(
+                async (
+                    _owner: string,
+                    _repo: string,
+                    _path: string,
+                    _options: unknown,
+                    ref?: string,
+                    maxBytes?: number,
+                ) => {
+                    if (ref !== HEAD_SHA || bytes === undefined) return null;
+                    const tooLarge = maxBytes !== undefined && bytes.length > maxBytes;
+                    return { size: bytes.length, bytes: tooLarge ? null : new Uint8Array(bytes) };
+                },
+            );
+            Object.assign(h.git, { getFileBytes });
+            return { h, getFileBytes };
+        }
+
+        it('refuses a version 2 file that is not UTF-8 as unparseable, untouched (the switch on)', async () => {
+            process.env[SWITCH] = 'true';
+            const { h, getFileBytes } = withBytes(version2);
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({
+                result: 'failed',
+                reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlUnparseable,
+            });
+            expect(getFileBytes).toHaveBeenCalledWith(
+                expect.any(String),
+                expect.any(String),
+                APP_SOURCE_INITIALIZER_FILE,
+                expect.anything(),
+                HEAD_SHA,
+                APP_SPEC_FILE_MAX_BYTES,
+            );
+            expect(h.git.getFileContent).not.toHaveBeenCalled();
+            expect(h.git.commitFiles).not.toHaveBeenCalled();
+        });
+
+        it('refuses a file larger than an App spec may be as unparseable, untouched and not downloaded', async () => {
+            const large = Buffer.concat([
+                Buffer.from(composedFor('fork'), 'utf8'),
+                Buffer.from(`# ${'a'.repeat(APP_SPEC_FILE_MAX_BYTES)}\n`, 'utf8'),
+            ]);
+            const { h, getFileBytes } = withBytes(large);
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({
+                result: 'failed',
+                reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlUnparseable,
+            });
+            await expect(getFileBytes.mock.results[0]?.value).resolves.toEqual({
+                size: large.length,
+                bytes: null,
+            });
+            expect(h.git.getFileContent).not.toHaveBeenCalled();
+            expect(h.git.commitFiles).not.toHaveBeenCalled();
+        });
+
+        it('refuses a 90 MB file on the size the provider answered', async () => {
+            const h = harness({ current: composedFor('fork') });
+            const getFileBytes = jest.fn(async () => ({ size: 90_000_000, bytes: null }));
+            Object.assign(h.git, { getFileBytes });
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({
+                result: 'failed',
+                reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlUnparseable,
+            });
+            expect(h.git.getFileContent).not.toHaveBeenCalled();
+            expect(h.git.commitFiles).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['a version 1 file, the switch on', version1, 'true'],
+            ['a version 1 file, the switch off', version1, undefined],
+            ['a version 2 file, the switch off', version2, undefined],
+        ])(
+            'refuses %s that is not UTF-8 too, untouched: its bytes are never written back as U+FFFD',
+            async (_name, bytes, switchValue) => {
+                if (switchValue === undefined) delete process.env[SWITCH];
+                else process.env[SWITCH] = switchValue;
+                const { h } = withBytes(bytes);
+
+                const outcome = await h.run();
+
+                expect(outcome).toEqual({
+                    result: 'failed',
+                    reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlUnparseable,
+                });
+                expect(h.git.getFileContent).not.toHaveBeenCalled();
+                expect(h.git.commitFiles).not.toHaveBeenCalled();
+                expect(h.git.createPullRequest).not.toHaveBeenCalled();
+            },
+        );
+
+        it('still initialises a version 1 file that is UTF-8 from its bytes', async () => {
+            const { h } = withBytes(
+                Buffer.from(
+                    'version: 1\nname: My Widgets\nspec:\n  custom: true\n# café\n',
+                    'utf8',
+                ),
+            );
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({ result: 'initialized' });
+            const content = (
+                (commitsOn(h.git, 'main')[0] as unknown[])[2] as {
+                    files: Array<{ content: string }>;
+                }
+            ).files[0].content;
+            expect(content).toContain('name: My Widgets');
+            expect(content).toContain('custom: true');
+            expect(content).toContain('# café');
+            expect(content).not.toContain('\uFFFD');
+            expect(h.git.getFileContent).not.toHaveBeenCalled();
+        });
+
+        it('initialises from the bytes of a UTF-8 file exactly as from its text', async () => {
+            const { h } = withBytes(Buffer.from(composedFor('fork'), 'utf8'));
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({ result: 'unchanged' });
+            expect(h.git.getFileContent).not.toHaveBeenCalled();
+            expect(h.git.commitFiles).not.toHaveBeenCalled();
+        });
+
+        it('takes no file from the bytes read as an absent file, and writes the first one', async () => {
+            const { h } = withBytes(undefined);
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({ result: 'initialized' });
+            expect(commitsOn(h.git, 'main')).toHaveLength(1);
+            expect(h.git.getFileContent).not.toHaveBeenCalled();
+        });
+
+        it('reads the text as before when the provider has no bytes read (the facade answers undefined)', async () => {
+            const h = harness({ current: composedFor('fork') });
+            const getFileBytes = jest.fn(async () => undefined);
+            Object.assign(h.git, { getFileBytes });
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({ result: 'unchanged' });
+            expect(getFileBytes).toHaveBeenCalledTimes(1);
+            expect(h.git.getFileContent).toHaveBeenCalledTimes(1);
+        });
+
+        it('reads the text when the facade has no bytes read at all', async () => {
+            const h = harness({ current: composedFor('fork') });
+
+            const outcome = await h.run();
+
+            expect(outcome).toEqual({ result: 'unchanged' });
+            expect(h.git.getFileContent).toHaveBeenCalledTimes(1);
+        });
+    });
 
     describe('the minimal path on a link (ACC-01-01)', () => {
         const LINK = {
@@ -1561,6 +1807,57 @@ describe('AppSourceInitializerService (APW-01 T15)', () => {
             expect(branchCarries(composed, composed)).toBe(true);
             expect(branchCarries('', composed)).toBe(false);
             expect(branchCarries('version: 2\nkind: app\n', composed)).toBe(false);
+        });
+
+        it('compares the whole document: a branch holding only the source does not carry a Blueprint spec', () => {
+            const sourceOnly = serializeDocument({}, { relation: 'link', branch: 'main' });
+            const withBlueprint = serializeDocument(
+                { spec: { display: { name: 'Cal' }, blueprint: { id: 'cal' } } },
+                { relation: 'link', branch: 'main' },
+            );
+            expect(branchCarries(sourceOnly, withBlueprint)).toBe(false);
+            // Comments and key order do not count.
+            const reordered = [
+                '# a comment',
+                'kind: app',
+                'spec:',
+                '  source: { branch: main, relation: link }',
+                '  blueprint: { id: cal }',
+                '  display: { name: Cal }',
+                'version: 2',
+                '',
+            ].join('\n');
+            expect(branchCarries(reordered, withBlueprint)).toBe(true);
+        });
+
+        it('writes spec.source into the existing text, keeping every comment and the key order (FR-29)', () => {
+            const current = [
+                '# Our app, described by hand.',
+                'version: 2',
+                'kind: app',
+                'name: Ours',
+                'spec:',
+                '  # How it is shown.',
+                '  display:',
+                '    name: Ours   # keep this note',
+                '',
+            ].join('\n');
+            const source = { relation: 'link' as const, branch: 'main' };
+
+            const written = writeSourceBlock(
+                current,
+                yaml.parse(current) as Record<string, unknown>,
+                source,
+            );
+
+            // Every original line is still there, in order, and only the source was added.
+            expect(written.startsWith(current.trimEnd())).toBe(true);
+            expect(yaml.parse(written)).toEqual({
+                version: 2,
+                kind: 'app',
+                name: 'Ours',
+                spec: { display: { name: 'Ours' }, source },
+            });
         });
     });
 });

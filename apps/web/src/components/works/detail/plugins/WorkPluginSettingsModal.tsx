@@ -1,7 +1,7 @@
 'use client';
 
+import { useRouter } from '@/i18n/navigation';
 import { useState, useCallback, useEffect, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { WorkPlugin } from '@/lib/api/plugins';
 import {
@@ -53,9 +53,7 @@ export function WorkPluginSettingsModal({
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as
-                | { success: boolean; message: string }
-                | null
-                | undefined;
+                { success: boolean; message: string } | null | undefined;
 
             if (validation && !validation.success) {
                 return { validationError: validation.message };

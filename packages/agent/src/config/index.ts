@@ -1216,6 +1216,19 @@ export const config = {
             getGenInProgressNoiseWindowMs() {
                 return parseInt(process.env.DATA_SYNC_GEN_IN_PROGRESS_NOISE_WINDOW_MS || '900000');
             },
+            /**
+             * The largest data repository a sync clones, in KiB of the git
+             * provider's reported size (`DATA_SYNC_MAX_DATA_REPO_SIZE_MB`, default
+             * 50 MB; `0` turns the gate off). The render clones the data repository
+             * inside the API process (isomorphic-git), so a repository far bigger
+             * than any data repository (prod 2026-12-09: a Work whose data
+             * repository is the 228 MB Works monorepo) OOMKilled the pod on every
+             * poll. The biggest real data repository was 14 MB then.
+             */
+            getMaxDataRepoSizeKb() {
+                const mb = Number.parseInt(process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB || '50', 10);
+                return (Number.isFinite(mb) && mb >= 0 ? mb : 50) * 1024;
+            },
         },
     },
 
@@ -1843,10 +1856,38 @@ export const config = {
             getPat() {
                 return process.env.EVER_WORKS_CUSTOMERS_GITHUB_PAT || '';
             },
+            /** Whether the platform holds a credential of its own for this storage. */
+            hasCredential(): boolean {
+                return this.getPat() !== '' || config.everWorks.serviceGitHubApp.isConfigured();
+            },
             getVisibility(): 'private' | 'public' {
                 return process.env.EVER_WORKS_CUSTOMERS_GITHUB_VISIBILITY === 'public'
                     ? 'public'
                     : 'private';
+            },
+        },
+
+        // The service GitHub App: the platform's own GitHub calls run on its
+        // installation tokens instead of a person's token. A second App beside
+        // `githubApp`, which is the one people install on their own accounts.
+        serviceGitHubApp: {
+            getAppId() {
+                return (process.env.EVER_WORKS_SERVICE_GITHUB_APP_ID || '').trim();
+            },
+            getPrivateKey() {
+                return (process.env.EVER_WORKS_SERVICE_GITHUB_APP_PRIVATE_KEY || '')
+                    .replace(/\\n/g, '\n')
+                    .trim();
+            },
+            isConfigured() {
+                return this.getAppId() !== '' && this.getPrivateKey() !== '';
+            },
+            /** Organizations whose platform administrators' Works use the App too. Empty: none. */
+            getAdminWorkOrgs(): string[] {
+                return (process.env.EVER_WORKS_SERVICE_GITHUB_APP_ADMIN_WORK_ORGS || '')
+                    .split(',')
+                    .map((organization) => organization.trim().toLowerCase())
+                    .filter((organization) => organization !== '');
             },
         },
 
@@ -3046,7 +3087,39 @@ export const config = {
         createPerIpPerHour: (): number =>
             demoPositiveInt('DEMO_CREATE_PER_IP_PER_HOUR', DEMO_DEFAULTS.createPerIpPerHour),
     },
+
+    /**
+     * Temporary accounts of "start without sign-up" (`POST /api/auth/anonymous`).
+     */
+    anonymousUsers: {
+        /**
+         * `ANONYMOUS_USER_REPO_CLEANUP_ENABLED` — what the nightly purge of expired
+         * anonymous accounts (`AnonymousUserCleanupService`) does with their Works
+         * before the account goes (`AnonymousUserWorkCleanupService`):
+         *
+         *   - `true` → `on`: each Work nobody else shares goes through the normal Work
+         *     delete, which takes down its site and DNS record and deletes the one
+         *     repository the platform made for it in its own GitHub org, when that is
+         *     proven to be the Work's.
+         *   - `dry-run` → logs what `on` would delete and deletes nothing.
+         *   - unset, empty or anything else → `off`: the account row goes and its Works
+         *     with it (database cascade); every repository and site stays.
+         *
+         * Read on every sweep. Case and surrounding blanks are ignored.
+         */
+        repoCleanupMode(): AnonymousUserRepoCleanupMode {
+            const raw = (process.env.ANONYMOUS_USER_REPO_CLEANUP_ENABLED ?? '')
+                .trim()
+                .toLowerCase();
+            if (raw === 'true') return 'on';
+            if (raw === 'dry-run') return 'dry-run';
+            return 'off';
+        },
+    },
 };
+
+/** `config.anonymousUsers.repoCleanupMode()` — see there. */
+export type AnonymousUserRepoCleanupMode = 'off' | 'dry-run' | 'on';
 
 /** Demo env var: a positive integer, else the default. */
 function demoPositiveInt(name: string, fallback: number): number {

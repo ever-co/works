@@ -120,19 +120,15 @@ describe('ApiKeyGuard (H-08 constant-time + H-21 dual mode)', () => {
 			expect(() => guard.canActivate(ctx)).toThrow(/Shared API key not accepted/);
 		});
 
-		it('accepts a request with only the per-user JWT and stashes it on the request', () => {
-			const guard = buildGuard();
+		it('accepts a request with only the per-user JWT and seeds it as the caller', () => {
+			const callerContext = new CallerContextService();
+			const guard = buildGuard(callerContext);
 			const headers = { 'x-ever-works-jwt': 'user-jwt-abc' };
-			const request: { headers: typeof headers; __callerJwt?: string } = { headers };
-			const ctx = {
-				switchToHttp: () => ({
-					getRequest: () => request,
-					getResponse: () => ({}),
-					getNext: () => undefined
-				})
-			} as unknown as ExecutionContext;
-			expect(guard.canActivate(ctx)).toBe(true);
-			expect(request.__callerJwt).toBe('user-jwt-abc');
+			const seeded = callerContext.run(() => {
+				expect(guard.canActivate(buildContext(headers))).toBe(true);
+				return callerContext.getCallerJwt();
+			});
+			expect(seeded).toBe('user-jwt-abc');
 		});
 	});
 
@@ -149,21 +145,17 @@ describe('ApiKeyGuard (H-08 constant-time + H-21 dual mode)', () => {
 		});
 
 		it('accepts when BOTH shared key AND JWT are present', () => {
-			const guard = buildGuard();
+			const callerContext = new CallerContextService();
+			const guard = buildGuard(callerContext);
 			const headers = {
 				authorization: 'Bearer secret-key',
 				'x-ever-works-jwt': 'user-jwt-abc'
 			};
-			const request: { headers: typeof headers; __callerJwt?: string } = { headers };
-			const ctx = {
-				switchToHttp: () => ({
-					getRequest: () => request,
-					getResponse: () => ({}),
-					getNext: () => undefined
-				})
-			} as unknown as ExecutionContext;
-			expect(guard.canActivate(ctx)).toBe(true);
-			expect(request.__callerJwt).toBe('user-jwt-abc');
+			const seeded = callerContext.run(() => {
+				expect(guard.canActivate(buildContext(headers))).toBe(true);
+				return callerContext.getCallerJwt();
+			});
+			expect(seeded).toBe('user-jwt-abc');
 		});
 	});
 
@@ -178,18 +170,14 @@ describe('ApiKeyGuard (H-08 constant-time + H-21 dual mode)', () => {
 		});
 
 		it('accepts a JWT-only request', () => {
-			const guard = buildGuard();
+			const callerContext = new CallerContextService();
+			const guard = buildGuard(callerContext);
 			const headers = { 'x-ever-works-jwt': 'user-jwt-abc' };
-			const request: { headers: typeof headers; __callerJwt?: string } = { headers };
-			const ctx = {
-				switchToHttp: () => ({
-					getRequest: () => request,
-					getResponse: () => ({}),
-					getNext: () => undefined
-				})
-			} as unknown as ExecutionContext;
-			expect(guard.canActivate(ctx)).toBe(true);
-			expect(request.__callerJwt).toBe('user-jwt-abc');
+			const seeded = callerContext.run(() => {
+				expect(guard.canActivate(buildContext(headers))).toBe(true);
+				return callerContext.getCallerJwt();
+			});
+			expect(seeded).toBe('user-jwt-abc');
 		});
 
 		it('rejects when neither credential is present', () => {

@@ -5,13 +5,12 @@ import { connectOAuthProvider, disconnectOAuthProvider } from '@/app/actions/das
 import { toast } from 'sonner';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
-import { usePathname } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import {
     GitProviderInfo,
     GitProviderConnectionInfo,
     GitOrganization,
 } from '@/lib/api/plugins-capabilities/git-providers';
-import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils/cn';
 import {

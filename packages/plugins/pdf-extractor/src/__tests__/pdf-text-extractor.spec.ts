@@ -24,7 +24,7 @@ describe('PdfTextExtractor', () => {
 
 		mockGetDocumentProxy.mockResolvedValue({
 			numPages: 3,
-			destroy: mockDestroy
+			loadingTask: { destroy: mockDestroy }
 		});
 		mockGetMeta.mockResolvedValue({ info: {} });
 	});
@@ -37,7 +37,7 @@ describe('PdfTextExtractor', () => {
 		it('should extract text from a valid PDF buffer', async () => {
 			mockGetDocumentProxy.mockResolvedValue({
 				numPages: 3,
-				destroy: mockDestroy
+				loadingTask: { destroy: mockDestroy }
 			});
 			mockExtractText.mockResolvedValue({
 				totalPages: 3,
@@ -56,7 +56,7 @@ describe('PdfTextExtractor', () => {
 		it('should respect maxPages parameter', async () => {
 			mockGetDocumentProxy.mockResolvedValue({
 				numPages: 100,
-				destroy: mockDestroy
+				loadingTask: { destroy: mockDestroy }
 			});
 			const pageTexts = Array.from({ length: 100 }, (_, i) => `Page ${i + 1}`);
 			mockExtractText.mockResolvedValue({ totalPages: 100, text: pageTexts });
@@ -70,7 +70,7 @@ describe('PdfTextExtractor', () => {
 		it('should process all pages when maxPages is 0', async () => {
 			mockGetDocumentProxy.mockResolvedValue({
 				numPages: 3,
-				destroy: mockDestroy
+				loadingTask: { destroy: mockDestroy }
 			});
 			mockExtractText.mockResolvedValue({
 				totalPages: 3,
@@ -85,7 +85,7 @@ describe('PdfTextExtractor', () => {
 		it('should cap maxPages to actual page count', async () => {
 			mockGetDocumentProxy.mockResolvedValue({
 				numPages: 3,
-				destroy: mockDestroy
+				loadingTask: { destroy: mockDestroy }
 			});
 			mockExtractText.mockResolvedValue({
 				totalPages: 3,
@@ -101,7 +101,7 @@ describe('PdfTextExtractor', () => {
 		it('should handle empty PDF text', async () => {
 			mockGetDocumentProxy.mockResolvedValue({
 				numPages: 1,
-				destroy: mockDestroy
+				loadingTask: { destroy: mockDestroy }
 			});
 			mockExtractText.mockResolvedValue({
 				totalPages: 1,

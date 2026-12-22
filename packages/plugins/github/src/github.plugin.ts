@@ -36,8 +36,10 @@ import type {
 	GitCloneOptions,
 	GitCloneBranchOptions,
 	GitPushOptions,
+	GitAddAllOptions,
 	GitCommitter,
 	GitFileChange,
+	GitFileBytes,
 	GitLocalCommit,
 	OAuthConfig,
 	OAuthToken,
@@ -80,7 +82,14 @@ import { GitHubApiService } from './github-api.service.js';
 // import the same resolver without importing this plugin back (a cycle).
 import { resolveGitHubE2eFakeOrigin } from './e2e-fakes.js';
 import { GitHubActionsService } from './github-actions.service.js';
-import type { GitHubSettings, GitHubPublicKey, GitHubCommitStatus } from './types.js';
+import type {
+	GitHubSettings,
+	GitHubPublicKey,
+	GitHubActionSecretTime,
+	GitHubActionSecretWrite,
+	GitHubActionVariable,
+	GitHubCommitStatus
+} from './types.js';
 import { GITHUB_CONNECTION_SCOPE_PRESETS } from './github.connection-scopes.js';
 
 export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, IConnectionScopesPlugin {
@@ -521,6 +530,11 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.getLatestCommit(owner, repo, branch, token, settings.apiBaseUrl);
 	}
 
+	async getCommitShaForRef(owner: string, repo: string, ref: string, token: string): Promise<string | null> {
+		const settings = await this.getSettings();
+		return this.apiService.getCommitShaForRef(owner, repo, ref, token, settings.apiBaseUrl);
+	}
+
 	// IGitProviderPlugin - Pull Request operations
 
 	async createPullRequest(options: CreatePROptions, token: string): Promise<GitPullRequest> {
@@ -712,9 +726,9 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.add(dir, paths);
 	}
 
-	async addAll(dir: string): Promise<void> {
+	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
 		this.ensureGitOps();
-		return this.gitOps!.addAll(dir);
+		return options ? this.gitOps!.addAll(dir, options) : this.gitOps!.addAll(dir);
 	}
 
 	async commit(dir: string, message: string, committer?: GitCommitter): Promise<string | null> {
@@ -790,6 +804,18 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.getFileContent(owner, repo, path, token || '', ref, settings.apiBaseUrl);
 	}
 
+	async getFileBytes(
+		owner: string,
+		repo: string,
+		path: string,
+		ref?: string,
+		token?: string,
+		maxBytes?: number
+	): Promise<GitFileBytes | null> {
+		const settings = await this.getSettings();
+		return this.apiService.getFileBytes(owner, repo, path, token || '', ref, settings.apiBaseUrl, maxBytes);
+	}
+
 	async listFileCommits(
 		owner: string,
 		repo: string,
@@ -836,9 +862,21 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		data: { key: string; value: string; repo: string; owner: string },
 		publicKey: GitHubPublicKey,
 		token: string
-	): Promise<void> {
+	): Promise<GitHubActionSecretWrite> {
 		const settings = await this.getSettings();
 		return this.actionsService.setActionSecret(data, publicKey, token, settings.apiBaseUrl);
+	}
+
+	/** The repository's Actions secrets with when each was last set. Never a value: GitHub does not return one. */
+	async listActionSecrets(data: { repo: string; owner: string }, token: string): Promise<GitHubActionSecretTime[]> {
+		const settings = await this.getSettings();
+		return this.actionsService.listActionSecrets(data.owner, data.repo, token, settings.apiBaseUrl);
+	}
+
+	/** The repository's Actions variables with their values. */
+	async listActionVariables(data: { repo: string; owner: string }, token: string): Promise<GitHubActionVariable[]> {
+		const settings = await this.getSettings();
+		return this.actionsService.listActionVariables(data.owner, data.repo, token, settings.apiBaseUrl);
 	}
 
 	/**
@@ -885,8 +923,9 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.actionsService.deleteActionSecret(data, token, settings.apiBaseUrl);
 	}
 
+	/** `exists: false` says the repository was just seen without it, so it is created without trying an update first. */
 	async setActionVariable(
-		data: { key: string; value: string; repo: string; owner: string },
+		data: { key: string; value: string; repo: string; owner: string; exists?: boolean },
 		token: string
 	): Promise<void> {
 		const settings = await this.getSettings();

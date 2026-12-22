@@ -111,10 +111,14 @@ export class LocalAiMonitor {
 	 * Re-probe ONE provider now, in the background — after a request to it
 	 * failed at the transport, so the next heartbeat (and the lane's lease gate)
 	 * see it down without waiting out the probe interval. Never rejects.
+	 *
+	 * Forced like {@link refresh}: the failure is news the last answer did not
+	 * have, even when that answer was stored in the same millisecond. A round
+	 * already in flight is still shared, not doubled.
 	 */
 	recheck(providerId: string): Promise<void> {
 		const provider = this.settings.providers.find((candidate) => candidate.id === providerId);
-		return provider ? this.probe([provider]) : Promise.resolve();
+		return provider ? this.probe([provider], true) : Promise.resolve();
 	}
 
 	/** The agent CLIs the operator bound to a local provider (bound, whatever their health). */

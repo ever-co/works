@@ -6,7 +6,7 @@ sidebar_label: Store Builder
 
 # Store Builder (eCommerce)
 
-> **Status: early.** `store` is a [Work kind](./work-kinds.md). Pick the **Store** chip on the ever.works home page or on the dashboard's `/new` and `/works/new` (or create a Work with `kind: "store"` through the API) and its generation builds a product catalog: the directory item pipeline, told that every item is a product with a price, publishes products with their name, a description that ends with the price as text (also written to the product's `price` field, which a directory template with that field shows on the card and the product page), a category, tags and a link to the product's own page through the directory template. Both Store chips are gated by the `works-store` flag and show as an inert **Soon** chip while it is off. There is no checkout, no commerce backend and no payment integration yet; the rest of this page describes where it's going.
+> **Status: early.** `store` is a [Work kind](./work-kinds.md). Pick the **Store** chip on the ever.works home page or on the dashboard's `/new` and `/works/new` (or create a Work with `kind: "store"` through the API) and its generation builds a product catalog: the directory item pipeline, told that every item is a product with a price, publishes products with their name, a description, a price (the product's `price` field, which the directory template shows on the card and the product page), a category, tags and a link to the product's own page through the directory template. Both Store chips are gated by the `works-store` flag and show as an inert **Soon** chip while it is off. There is no checkout, no commerce backend and no payment integration yet; the rest of this page describes where it's going.
 
 A **Store** is a Work whose output is a working storefront — products, copy, categories, checkout — built from a commerce [template](./website-templates.md) and then _kept running_ by your [Agents](./agents.md). The point isn't to hand you an empty shop. It's to research the catalog, write the product copy, populate the storefront, and keep optimizing it on a schedule. An AI workforce that's built to **act on your business, not just advise it**.
 
@@ -29,7 +29,7 @@ You can start a Store directly when you know exactly what you want, or let a [Mi
 A Store is a **Work of type "Store"** — you choose how it's built:
 
 - **Many storefront templates** — pick from a catalog of eCommerce [templates](./website-templates.md), or bring your own **Custom** template.
-- **The backend you choose** — a self-hostable **open-source commerce backend** deployed for you, a **hosted commerce platform**, or one you already run — connected through deployment plugins, so you're never locked to one commerce stack. None of those commerce deployment plugins ships yet; the two `deployment` plugins in `packages/plugins/` today are Kubernetes and Vercel.
+- **The backend you choose** — a self-hostable **open-source commerce backend** deployed for you, a **hosted commerce platform**, or one you already run — connected through deployment plugins, so you're never locked to one commerce stack. None of those commerce deployment plugins ships yet; the four `deployment` plugins in `packages/plugins/` today are Kubernetes, Vercel, Cloudflare Workers and the managed host for App Works.
 - **Grow it over time** — start small and let the Store expand its catalog, content, and experiments as it runs, the same way any [Work](./creating-a-work.md) keeps improving.
 
 ## What the Store builder is planned to do

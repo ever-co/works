@@ -53,24 +53,26 @@ interface MockEntry {
 }
 
 /**
- * A request that lands on a kept-alive connection just as the mock closes it for
- * being idle fails with `TypeError: fetch failed` ("other side closed"), and the
- * request never reached the mock. That happens when a test's database setup runs
- * as long as the mock's keep-alive timeout (seen on loaded CI pods: main
- * 2026-12-03, stage 2026-12-04). One more attempt on a fresh connection is safe,
- * because the mock saw nothing.
+ * `fetch`, on a new connection every time. Node's `fetch` keeps finished
+ * connections open for the next request, and even one request at a time can
+ * leave two of them idle. The mock closes an idle connection after its
+ * keep-alive timeout (Node's default, 5 s). A test's database setup on a loaded
+ * CI pod can take that long, so the next request lands on a connection the mock
+ * has just closed and fails with `TypeError: fetch failed` ("other side
+ * closed") before it reaches the mock. Retrying once was not enough: the retry
+ * took the second dead connection (stage rounds 34-36, develop `ff3bc1d89`).
+ * `connection: close` leaves nothing open between requests, so there is nothing
+ * stale to reuse. The sender's request goes through it too; every other byte of
+ * that request is the real sender's.
  */
-async function fetchOnce(url: string, init: RequestInit): Promise<Response> {
-    try {
-        return await fetch(url, init);
-    } catch (error) {
-        if (!(error instanceof TypeError)) throw error;
-        return fetch(url, init);
-    }
-}
+const freshFetch = (input: string, init: RequestInit = {}): Promise<Response> => {
+    const headers = new Headers(init.headers);
+    headers.set('connection', 'close');
+    return fetch(input, { ...init, headers });
+};
 
 async function mock<T>(path: string, method = 'GET'): Promise<T> {
-    const response = await fetchOnce(`${MOCK_URL}${path}`, { method });
+    const response = await freshFetch(`${MOCK_URL}${path}`, { method });
     if (!response.ok) throw new Error(`mock ${method} ${path} answered ${response.status}`);
     return (await response.json()) as T;
 }
@@ -84,7 +86,7 @@ describeMock('instance statistics — against the SDK mock platform', () => {
         await mock('/__mock/reset', 'POST');
         dataSource = await createStatsDataSource();
         await seedOneUserInstance(dataSource, '2026-10');
-        plugin = new EverStatsSinkPlugin();
+        plugin = new EverStatsSinkPlugin(freshFetch);
         const registry = {
             get: (id: string) =>
                 id === 'ever-stats-sink'
@@ -161,14 +163,8 @@ describeMock('instance statistics — against the SDK mock platform', () => {
                 timeoutMs: 10_000,
                 userAgent: h.sender.userAgent(),
             };
-            let result = await plugin.send(await signed(body), options);
-            let after = (await mock<MockEntry[]>('/__mock/requests')).length;
-            if (result.errorCode === 'network' && after === before) {
-                // The dropped-connection race of `fetchOnce`, on the sender's own request:
-                // the mock saw nothing, so the same body goes once more.
-                result = await plugin.send(await signed(body), options);
-                after = (await mock<MockEntry[]>('/__mock/requests')).length;
-            }
+            const result = await plugin.send(await signed(body), options);
+            const after = (await mock<MockEntry[]>('/__mock/requests')).length;
 
             if (want.status === 413) {
                 // Never posted: the sender refuses a body above 16 KiB itself.

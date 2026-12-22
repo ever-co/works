@@ -55,6 +55,27 @@ export function isWebTemplate(template: Pick<WebsiteTemplateConfig, 'id' | 'repo
 }
 
 /**
+ * Whether the site's BUILD reads the Work's data repository (its copy, posts
+ * and pages): the `web` template and the `web-minimal` template, each the
+ * built-in entry or a catalog copy of its repository. Both fetch
+ * `DATA_REPOSITORY` (an https clone URL) in `apps/web/scripts/clone.cjs`
+ * before they build, so their builds need the data repository's URL, which
+ * the deploy pushes as the `DATA_REPOSITORY_URL` Actions variable.
+ *
+ * Only the build input: the content renderer and the rebuild after a data
+ * change still go by {@link isWebTemplate}.
+ */
+export function buildReadsDataRepository(
+    template: Pick<WebsiteTemplateConfig, 'id' | 'repo'>,
+): boolean {
+    return (
+        isWebTemplate(template) ||
+        template.id === 'web-minimal' ||
+        template.repo === 'web-minimal-template'
+    );
+}
+
+/**
  * Writes a content-kind Work's generated content into its website
  * repository, in the files the `web` template reads.
  *

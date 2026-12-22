@@ -9,16 +9,28 @@ export interface ConstraintError {
 }
 
 /**
+ * Names one allowed choice of a field in its "must be one of" message.
+ */
+export type SettingChoiceNamer = (property: PluginSettingsSchemaProperty, choice: unknown) => string;
+
+export interface SettingsConstraintOptions {
+	/** Names each allowed choice, for example by its label. Without it the stored values are listed. */
+	readonly nameChoice?: SettingChoiceNamer;
+}
+
+/**
  * Validate settings values against their schema constraints (min/max, minLength/maxLength, pattern, enum).
  * Skips empty/null/undefined values — required-field checks are handled separately.
  *
  * @param values - Flat key→value map of all settings (regular + secret merged)
  * @param properties - Visible schema properties to validate against
+ * @param options - How the allowed choices are named in a "must be one of" message
  * @returns Array of constraint errors (empty if all valid)
  */
 export function validateSettingsConstraints(
 	values: Record<string, unknown>,
-	properties: Record<string, PluginSettingsSchemaProperty>
+	properties: Record<string, PluginSettingsSchemaProperty>,
+	options: SettingsConstraintOptions = {}
 ): ConstraintError[] {
 	const errors: ConstraintError[] = [];
 
@@ -81,11 +93,22 @@ export function validateSettingsConstraints(
 			if (!propSchema.enum.includes(val)) {
 				errors.push({
 					field: key,
-					message: `${label} must be one of: ${propSchema.enum.join(', ')}`
+					message: `${label} must be one of: ${allowedChoices(propSchema, propSchema.enum, options.nameChoice)}`
 				});
 			}
 		}
 	}
 
 	return errors;
+}
+
+function allowedChoices(
+	property: PluginSettingsSchemaProperty,
+	choices: readonly unknown[],
+	nameChoice: SettingChoiceNamer | undefined
+): string {
+	if (!nameChoice) {
+		return choices.join(', ');
+	}
+	return choices.map((choice) => nameChoice(property, choice)).join(', ');
 }

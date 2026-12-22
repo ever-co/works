@@ -93,6 +93,7 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     // Domain events (EW-P1-1) — the outbox and the relay's state row.
     'DomainEvent',
     'DomainEventRelayState',
+    'DomainEventKnowledgeFloor',
     'EmailConversation',
     'EmailMessage',
     // Environments (Settings → Environments) — named, reusable runtime
@@ -222,6 +223,7 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     // AW-18 Shared view — one Workspace's read-only published face.
     'SharedView',
     // Skills family (PR #1019) ──
+    'SiteBuildSecretRecord',
     'Skill',
     'SkillBinding',
     'SkillFile',
@@ -332,6 +334,10 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     'WorkProposal',
     'WorkProposalAttachment',
     'WorkSchedule',
+    'WorkSiFeedback',
+    'WorkSiProposal',
+    'WorkSiRelease',
+    'WorkSiTraining',
     // APW-09 — the Upstream pull requests toggle's in-flight state (one per App Work).
     'WorkUpstreamPrSetting',
     // APW-02 Fork lifecycle — one per App Work; readiness through sync.

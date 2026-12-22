@@ -83,7 +83,8 @@ website and mission templates.
 :::note Only standard templates can be forked
 Forking is restricted to `built_in` templates — a custom template is
 already your own repo, so it doesn't need forking again
-(`forkTemplateForUser` rejects non-built-in sources).
+(`forkTemplateForUser` rejects non-built-in sources unless the operator sets
+`EVER_WORKS_APP_WORKS_ENABLED=true`; then a custom template can also be forked into an account that does not own it).
 :::
 
 ## Custom templates
@@ -130,7 +131,7 @@ The button calls `POST /api/templates/custom` with `kind: "work"`:
 
 ```bash
 curl -X POST http://localhost:3100/api/templates/custom \
-  -H "Authorization: Bearer <jwt-token>" \
+  -H "Authorization: Bearer <session-token>" \
   -H "Content-Type: application/json" \
   -d '{
     "kind": "work",
@@ -319,7 +320,7 @@ you are looking at and re-reads the catalog:
 
 ```bash
 curl -X POST http://localhost:3100/api/templates/refresh \
-  -H "Authorization: Bearer <jwt-token>" \
+  -H "Authorization: Bearer <session-token>" \
   -H "Content-Type: application/json" \
   -d '{ "kind": "work" }'
 ```

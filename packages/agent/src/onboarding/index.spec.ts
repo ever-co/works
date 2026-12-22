@@ -149,6 +149,12 @@ describe('agent/onboarding barrel', () => {
             const exported = Object.keys(onboarding).sort();
             expect(exported).toEqual(
                 [
+                    // #3574: which repositories an accepted owner-claim may hand over
+                    // (the API claim controller reads both).
+                    'CLAIM_KEPT_REPOSITORY_REASONS',
+                    'planClaimRepositoryTransfers',
+                    // #3858: the claim's status, read from its repository transfers (same controller).
+                    'transferStatusOf',
                     'FetchWebhookHttpClient',
                     'ONBOARDING_ACCOUNT_UPSERT',
                     'ONBOARDING_GIT_PROVIDER',

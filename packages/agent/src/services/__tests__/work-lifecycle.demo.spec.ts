@@ -206,6 +206,9 @@ describe('WorkLifecycleService — demo Works', () => {
             // the shared org (the seeded draft has the same slug for every visitor).
             expect(stored!.getWebsiteRepo()).toBe('demo-1a2b3c4d-my-tools-website');
             expect(stored!.getRepoOwner('website')).toBe(ORG);
+            // Reserved for this Work, not yet made by it (website repository ownership).
+            expect(stored!.websiteRepositoryFullName).toBe(`${ORG}/demo-1a2b3c4d-my-tools-website`);
+            expect(stored!.websiteRepositoryId).toBeNull();
         });
 
         it('stores no deploy provider, whatever the request asked for', async () => {

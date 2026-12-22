@@ -222,6 +222,38 @@ describe('workspace-manager', () => {
 			expect(result[0].description).toBe('Updated');
 		});
 
+		it('keeps the relations an item carries, even a malformed list, for the platform to check', async () => {
+			vi.mocked(fs.readdir).mockResolvedValue([
+				{ name: 'flowpilot.json', isDirectory: () => false },
+				{ name: 'relaybox.json', isDirectory: () => false }
+			] as unknown as Awaited<ReturnType<typeof fs.readdir>>);
+			const relations = [
+				{ type: 'alternative_to', name: 'Gridnote', url: 'https://gridnote.example' },
+				{ type: 'integrates_with', item: 'relaybox' }
+			];
+
+			vi.mocked(fs.readFile).mockImplementation(((filePath: string) => {
+				if (filePath.includes('seeded.json')) return Promise.reject(new Error('ENOENT'));
+				const isFlowpilot = filePath.includes('flowpilot');
+				return Promise.resolve(
+					JSON.stringify({
+						name: isFlowpilot ? 'Flowpilot' : 'Relaybox',
+						description: 'Desc',
+						source_url: 'https://example.com',
+						category: 'Automation',
+						tags: [],
+						relations: isFlowpilot ? relations : 'alternative_to flowpilot'
+					})
+				);
+			}) as typeof fs.readFile);
+
+			const result = await readGeneratedItems('/workspace', mockLogger);
+
+			expect(result).toHaveLength(2);
+			expect(result.find((item) => item.name === 'Flowpilot')?.relations).toEqual(relations);
+			expect(result.find((item) => item.name === 'Relaybox')).toHaveProperty('relations');
+		});
+
 		it('should skip invalid items and log warnings', async () => {
 			vi.mocked(fs.readdir).mockResolvedValue([
 				{ name: 'bad.json', isDirectory: () => false },

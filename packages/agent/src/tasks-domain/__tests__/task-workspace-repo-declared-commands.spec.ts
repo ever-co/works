@@ -153,9 +153,7 @@ describe('TaskWorkspaceService.readFleetRepoDeclaredCommands', () => {
         works.findById.mockResolvedValue(
             makeWork({ mode: 'allowlist', allow: ['pnpm install --frozen-lockfile', 'pnpm lint'] }),
         );
-        await expect(read()).rejects.toThrowError(
-            /'pnpm test', which is not on this Work's allow-list/,
-        );
+        await expect(read()).rejects.toThrow(/'pnpm test', which is not on this Work's allow-list/);
     });
 
     it('REFUSES a provider error instead of resolving to an empty set', async () => {
@@ -164,7 +162,7 @@ describe('TaskWorkspaceService.readFleetRepoDeclaredCommands', () => {
         // "We could not read the file that says how to verify this change,
         // so we verified it with nothing" is the silent fallback the slice
         // removes.
-        await expect(read()).rejects.toThrowError(
+        await expect(read()).rejects.toThrow(
             /Could not read \.works\/works\.yml .*502 Bad Gateway/,
         );
     });
@@ -175,10 +173,10 @@ describe('TaskWorkspaceService.readFleetRepoDeclaredCommands', () => {
             content: 'spec: [unclosed',
             encoding: 'utf8',
         });
-        await expect(read()).rejects.toThrowError(/is not valid YAML/);
+        await expect(read()).rejects.toThrow(/is not valid YAML/);
 
         gitFacade.getFileContent.mockResolvedValue({ content: '- one\n- two\n', encoding: 'utf8' });
-        await expect(read()).rejects.toThrowError(/must contain a YAML mapping at the root/);
+        await expect(read()).rejects.toThrow(/must contain a YAML mapping at the root/);
     });
 
     it('REFUSES a malformed spec.tasks rather than grading nothing', async () => {
@@ -187,7 +185,7 @@ describe('TaskWorkspaceService.readFleetRepoDeclaredCommands', () => {
             content: 'spec:\n  tasks:\n    checks: pnpm test\n',
             encoding: 'utf8',
         });
-        await expect(read()).rejects.toThrowError(/spec\.tasks\.checks must be a list of commands/);
+        await expect(read()).rejects.toThrow(/spec\.tasks\.checks must be a list of commands/);
     });
 
     it('treats a repository with no config file, or one declaring nothing, as declaring nothing', async () => {
@@ -216,7 +214,7 @@ describe('TaskWorkspaceService.readFleetRepoDeclaredCommands', () => {
                 userId: 'user-1',
                 workspace: noMounts,
             }),
-        ).rejects.toThrowError(/repository 'template', which this Task does not mount/);
+        ).rejects.toThrow(/repository 'template', which this Task does not mount/);
     });
 
     /**
@@ -233,7 +231,7 @@ describe('TaskWorkspaceService.readFleetRepoDeclaredCommands', () => {
             getRepoOwner: () => '',
             getDataRepo: () => 'ever-works',
         });
-        await expect(read()).rejects.toThrowError(/repository coordinates do not resolve/);
+        await expect(read()).rejects.toThrow(/repository coordinates do not resolve/);
         expect(gitFacade.getFileContent).not.toHaveBeenCalled();
     });
 
@@ -251,6 +249,6 @@ describe('TaskWorkspaceService.readFleetRepoDeclaredCommands', () => {
                 userId: 'user-1',
                 workspace,
             }),
-        ).rejects.toThrowError(/no git facade is available/);
+        ).rejects.toThrow(/no git facade is available/);
     });
 });

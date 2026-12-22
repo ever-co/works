@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
@@ -27,6 +27,13 @@ vi.mock('@/app/actions/dashboard/work-proposals', () => ({
     dismissProposalAction: (...args: unknown[]) => dismissProposalMock(...args),
 }));
 
+// Its own spec covers what the dialog offers; here only that the card opens it.
+vi.mock('./BuildIdeaDialog', () => ({
+    BuildIdeaDialog: ({ idea, open }: { idea: { id: string }; open: boolean }) =>
+        open ? <div data-testid="build-idea-dialog">{idea.id}</div> : null,
+}));
+
+import { toast } from 'sonner';
 import { IdeaCard } from './IdeaCard';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 
@@ -133,19 +140,32 @@ describe('IdeaCard (Phase 5 PR M)', () => {
         expect(container.textContent).not.toContain('p4');
     });
 
-    it('navigates to /works/new?proposal=<id> on Build click', () => {
+    it('opens the Build dialog on Build click, and stays on the page', () => {
         routerPushMock.mockClear();
         render(<IdeaCard proposal={minimalProposal} />);
+        expect(screen.queryByTestId('build-idea-dialog')).toBeNull();
         fireEvent.click(screen.getByText('actions.accept'));
-        expect(routerPushMock).toHaveBeenCalledWith('/works/new?proposal=prop-1');
+        expect(screen.getByTestId('build-idea-dialog').textContent).toBe('prop-1');
+        expect(routerPushMock).not.toHaveBeenCalled();
     });
 
-    describe('CTA always opens the /works/new build flow', () => {
-        // The card never calls the build endpoint directly: it rejects
-        // any status other than pending/failed AND needs git/provider
-        // config that only /works/new collects. So every non-Done status
-        // routes to /works/new — reliable, never a server-side error.
-        it.each(['pending', 'failed', 'queued', 'building'] as const)(
+    describe('CTA always leads to a build', () => {
+        it.each(['pending', 'failed', 'queued', 'dismissed'] as const)(
+            'opens the Build dialog for a %s Idea and stays clickable',
+            (status) => {
+                render(<IdeaCard proposal={{ ...minimalProposal, status }} />);
+                // Queued has its own label: find the CTA as "not the dismiss X".
+                const cta = screen
+                    .getAllByRole('button')
+                    .find((b) => b.getAttribute('aria-label') !== 'actions.dismissAria');
+                expect((cta as HTMLButtonElement).disabled).toBe(false);
+                fireEvent.click(cta as HTMLButtonElement);
+                expect(screen.getByTestId('build-idea-dialog')).toBeTruthy();
+            },
+        );
+
+        // A running build already read its choices, so the dialog has nothing to offer.
+        it.each(['building'] as const)(
             'opens /works/new for a %s Idea and stays clickable',
             (status) => {
                 routerPushMock.mockClear();
@@ -333,6 +353,23 @@ describe('IdeaCard (Phase 5 PR M)', () => {
         expect(onDismissed).not.toHaveBeenCalled();
     });
 
+    it('says a failed dismiss through its message, in the page language', async () => {
+        vi.mocked(toast.error).mockClear();
+        dismissProposalMock.mockClear();
+        dismissProposalMock.mockRejectedValueOnce(new Error('boom'));
+        render(<IdeaCard proposal={minimalProposal} />);
+        fireEvent.click(screen.getByLabelText('actions.dismissAria'));
+        await waitFor(() => {
+            expect(toast.error).toHaveBeenCalledWith('toasts.ideaDismissError');
+        });
+    });
+
+    it('names the new agent button through its message', () => {
+        render(<IdeaCard proposal={minimalProposal} />);
+        const link = screen.getByRole('link', { name: 'actions.createAgent' });
+        expect(link).toHaveAttribute('href', '/ideas/prop-1/agents/new');
+    });
+
     describe('Done CTA (Phase 5 PR P)', () => {
         it('shows "View Work" CTA when ACCEPTED + acceptedWorkId is set', () => {
             const accepted = {
@@ -370,13 +407,12 @@ describe('IdeaCard (Phase 5 PR M)', () => {
             expect(screen.getByText('actions.accept')).toBeTruthy();
         });
 
-        it('Build CTA + /works/new flow used when there is no linked Work', () => {
-            routerPushMock.mockClear();
+        it('Build CTA + Build dialog used when there is no linked Work', () => {
             // Status PENDING with no acceptedWorkId → no Work exists yet,
             // so this row uses the Build flow.
             render(<IdeaCard proposal={minimalProposal} />);
             fireEvent.click(screen.getByText('actions.accept'));
-            expect(routerPushMock).toHaveBeenCalledWith('/works/new?proposal=prop-1');
+            expect(screen.getByTestId('build-idea-dialog')).toBeTruthy();
         });
 
         it.each(['queued', 'building', 'failed'] as const)(
@@ -527,7 +563,7 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               <a
                 class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md border border-border dark:border-border-dark px-2.5 py-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:border-primary/40 hover:text-primary dark:hover:text-primary transition-colors"
                 href="/ideas/prop-1/agents/new"
-                title="Create a new Idea-scoped Agent"
+                title="actions.createAgent"
               >
                 <svg
                   aria-hidden="true"

@@ -1240,6 +1240,113 @@ describe('PluginLoaderService — registering a runtime-installed plugin (T27)',
         await expect(loader.discover()).resolves.toEqual([]);
     });
 
+    describe('a CommonJS entry that cannot load an ESM-only dependency', () => {
+        /**
+         * A package whose `main` throws `mainError` the way a CommonJS entry does when it
+         * `require()`s an ESM-only dependency (`@perplexity-ai/perplexity_ai` 0.45 answers
+         * ERR_PACKAGE_PATH_NOT_EXPORTED), and whose `module` entry is a working plugin.
+         */
+        function writeDualPackage(
+            id: string,
+            mainError: { code?: string; message: string },
+            moduleField: string | null = './esm.js',
+        ): string {
+            const dir = versioned(id);
+            fsSync.mkdirSync(dir, { recursive: true });
+            fsSync.writeFileSync(
+                nodePath.join(dir, 'package.json'),
+                JSON.stringify({
+                    name: `@ever-works/${id}-plugin`,
+                    version: '1.2.0',
+                    main: './index.cjs',
+                    ...(moduleField === null ? {} : { module: moduleField }),
+                    everworks: {
+                        plugin: {
+                            id,
+                            name: `Plugin ${id}`,
+                            version: '1.2.0',
+                            category: 'search',
+                            capabilities: [],
+                            description: 'A dual-entry fixture.',
+                            builtIn: true,
+                        },
+                    },
+                }),
+            );
+            fsSync.writeFileSync(
+                nodePath.join(dir, 'index.cjs'),
+                `const e = new Error(${JSON.stringify(mainError.message)});\n` +
+                    (mainError.code ? `e.code = ${JSON.stringify(mainError.code)};\n` : '') +
+                    'throw e;\n',
+            );
+            fsSync.writeFileSync(
+                nodePath.join(dir, 'esm.js'),
+                `module.exports = class P {\n` +
+                    `  constructor() { this.id = ${JSON.stringify(id)}; this.loadedFrom = 'module'; }\n` +
+                    `  async onLoad() {}\n` +
+                    `  async onUnload() {}\n` +
+                    `};\n`,
+            );
+            return dir;
+        }
+
+        const load = (dir: string, id: string) =>
+            (loader as any).loadPluginModule(dir, { id }) as Promise<{
+                id: string;
+                loadedFrom?: string;
+            } | null>;
+
+        it.each(['ERR_PACKAGE_PATH_NOT_EXPORTED', 'ERR_REQUIRE_ESM'])(
+            'loads the ESM `module` entry when `main` fails with %s',
+            async (code) => {
+                const id = `dual-${code.toLowerCase().replace(/_/g, '-')}`;
+                const dir = writeDualPackage(id, {
+                    code,
+                    message: 'No "exports" main defined in @perplexity-ai/perplexity_ai',
+                });
+                await makeLoader();
+
+                const plugin = await load(dir, id);
+
+                expect(plugin?.id).toBe(id);
+                expect(plugin?.loadedFrom).toBe('module');
+            },
+        );
+
+        it('does not fall back for any other load error', async () => {
+            const dir = writeDualPackage('dual-other', { message: 'boom at load' });
+            await makeLoader();
+
+            await expect(load(dir, 'dual-other')).resolves.toBeNull();
+        });
+
+        it('does not fall back when the package has no `module` entry', async () => {
+            const dir = writeDualPackage(
+                'dual-no-module',
+                { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED', message: 'esm-only dependency' },
+                null,
+            );
+            await makeLoader();
+
+            await expect(load(dir, 'dual-no-module')).resolves.toBeNull();
+        });
+
+        it('confines the `module` entry to the plugin directory like `main`', async () => {
+            const dir = writeDualPackage(
+                'dual-escape',
+                { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED', message: 'esm-only dependency' },
+                '../../../escape.js',
+            );
+            fsSync.writeFileSync(
+                nodePath.join(dir, '..', '..', '..', 'escape.js'),
+                'module.exports = class P { constructor() { this.id = "dual-escape"; } async onLoad() {} async onUnload() {} };\n',
+            );
+            await makeLoader();
+
+            await expect(load(dir, 'dual-escape')).resolves.toBeNull();
+        });
+    });
+
     describe('which export of a plugin module is the plugin', () => {
         /** A package whose entry is the given CommonJS source (tsup's `dist/index.cjs` shape). */
         function writeModule(id: string, source: string): string {

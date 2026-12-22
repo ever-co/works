@@ -202,7 +202,7 @@ cd packages/agent && pnpm build
 cd packages/agent && pnpm test
 
 # Run specific test pattern
-cd packages/agent && npx jest --testPathPattern='pipeline'
+cd packages/agent && npx jest --testPathPatterns='pipeline'
 
 # Coverage report
 cd packages/agent && pnpm test:cov

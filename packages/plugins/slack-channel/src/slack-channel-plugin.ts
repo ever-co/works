@@ -135,8 +135,10 @@ export class SlackChannelPlugin implements INotificationChannelPlugin {
 		try {
 			await new IncomingWebhook(webhookUrl).send(message);
 		} catch (err) {
-			const e = err as { message?: string; original?: { response?: { status?: number } } };
-			const status = e.original?.response?.status ?? 'error';
+			// @slack/webhook 8 puts the HTTP status on the error itself
+			// (`IncomingWebhookHTTPError.statusCode`); 7 left it on the wrapped axios error.
+			const e = err as { message?: string; statusCode?: number; original?: { response?: { status?: number } } };
+			const status = e.statusCode ?? e.original?.response?.status ?? 'error';
 			throw new Error(`Slack webhook failed (${status}): ${e.message ?? 'unknown error'}`);
 		}
 		// Success body is the literal "ok"; no id to capture.

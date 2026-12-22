@@ -18,6 +18,7 @@ import { ImportFlow } from './ImportFlow';
 
 export function GitHubSync() {
     const t = useTranslations('dashboard.settings.data.sync');
+    const tSections = useTranslations('dashboard.settings.data.sections');
     const [status, setStatus] = useState<SyncStatus | null>(null);
     const [isPending, startTransition] = useTransition();
     const [repoName, setRepoName] = useState('');
@@ -159,7 +160,7 @@ export function GitHubSync() {
                         {t('connectGitHub')}
                     </span>
                 </div>
-                <p className="text-sm text-text-muted dark:text-text-muted-dark leading-relaxed pl-11">
+                <p className="text-sm text-text-muted dark:text-text-muted-dark leading-relaxed ps-11">
                     {t('connectGitHubDescription')}
                 </p>
             </div>
@@ -327,64 +328,65 @@ export function GitHubSync() {
                     sync. */}
                 <fieldset className="mt-4 pt-3 border-t border-border/40 dark:border-border-dark/40 space-y-1.5">
                     <legend className="text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark mb-1">
-                        Additional sections (v2 payload)
+                        {tSections('alsoSync')}
                     </legend>
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
-                        <input
-                            type="checkbox"
-                            checked={includeAgents}
-                            onChange={(e) => setIncludeAgents(e.target.checked)}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Agents
-                        </span>
-                    </label>
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group ml-3">
-                        <input
-                            type="checkbox"
-                            checked={includeSkills}
-                            onChange={(e) => setIncludeSkills(e.target.checked)}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Skills (+ bindings)
-                        </span>
-                    </label>
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group ml-3">
-                        <input
-                            type="checkbox"
-                            checked={includeTasks}
-                            onChange={(e) => {
-                                setIncludeTasks(e.target.checked);
-                                if (!e.target.checked) setIncludeTaskChat(false);
-                            }}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Tasks
-                        </span>
-                    </label>
-                    <label
-                        className={`inline-flex items-center gap-2.5 select-none group ml-8 ${
-                            includeTasks ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
-                        }`}
-                    >
-                        <input
-                            type="checkbox"
-                            checked={includeTasks && includeTaskChat}
-                            disabled={!includeTasks}
-                            onChange={(e) => setIncludeTaskChat(e.target.checked)}
-                            className="rounded border-border dark:border-border-dark"
-                        />
-                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
-                            Include Task chat threads
-                        </span>
-                    </label>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                            <input
+                                type="checkbox"
+                                checked={includeAgents}
+                                onChange={(e) => setIncludeAgents(e.target.checked)}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('agents')}
+                            </span>
+                        </label>
+                        <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                            <input
+                                type="checkbox"
+                                checked={includeSkills}
+                                onChange={(e) => setIncludeSkills(e.target.checked)}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('skills')}
+                            </span>
+                        </label>
+                        <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                            <input
+                                type="checkbox"
+                                checked={includeTasks}
+                                onChange={(e) => {
+                                    setIncludeTasks(e.target.checked);
+                                    if (!e.target.checked) setIncludeTaskChat(false);
+                                }}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('tasks')}
+                            </span>
+                        </label>
+                        <label
+                            className={`inline-flex items-center gap-2.5 select-none group ms-5 ${
+                                includeTasks ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
+                            }`}
+                        >
+                            <input
+                                type="checkbox"
+                                checked={includeTasks && includeTaskChat}
+                                disabled={!includeTasks}
+                                onChange={(e) => setIncludeTaskChat(e.target.checked)}
+                                className="rounded border-border dark:border-border-dark"
+                            />
+                            <span className="text-xs text-text-secondary dark:text-text-secondary-dark group-hover:text-text dark:group-hover:text-text-dark transition-colors">
+                                {tSections('taskChat')}
+                            </span>
+                        </label>
+                    </div>
                     {includeTaskChat && includeTasks && (
-                        <p className="text-[11px] text-text-muted dark:text-text-muted-dark pl-8 leading-relaxed">
-                            Chat threads bloat the payload — only enable when you actually need
-                            them.
+                        <p className="text-[11px] text-text-muted dark:text-text-muted-dark ps-5 leading-relaxed">
+                            {tSections('taskChatNote')}
                         </p>
                     )}
                 </fieldset>
@@ -416,7 +418,7 @@ export function GitHubSync() {
                     disabled={isPending}
                     variant="ghost"
                     size="sm"
-                    className="h-8 px-3 text-destructive hover:text-destructive hover:bg-destructive/10 gap-1.5 active:scale-[0.97] transition-all duration-150 ml-auto"
+                    className="h-8 px-3 text-destructive hover:text-destructive hover:bg-destructive/10 gap-1.5 active:scale-[0.97] transition-all duration-150 ms-auto"
                 >
                     <Trash2 className="w-3.5 h-3.5" />
                     {t('disconnect')}

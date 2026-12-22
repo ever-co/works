@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 import { withUploadServeScope } from '@/lib/api/upload-serve-url';
 import { safeDownloadHref } from '@/lib/utils/safe-link';
@@ -99,8 +100,12 @@ function stateTagOf(a: ComposerFileAttachment): string {
 function Caption({ name, meta }: { readonly name: string; readonly meta: string }) {
     return (
         <span className="mt-1 block w-16">
-            <span className="block truncate text-[11px] font-medium leading-tight text-text dark:text-text-dark">
-                {name}
+            {/* A name runs in its own direction, so a Latin name on a right-to-left
+                page keeps its start and ends in an ellipsis. */}
+            <span className="block text-[11px] font-medium leading-tight text-text dark:text-text-dark">
+                <span dir="auto" className="inline-block max-w-full truncate align-top">
+                    {name}
+                </span>
             </span>
             <span className="block truncate text-[10px] leading-tight text-text-muted dark:text-text-muted-dark">
                 {meta}
@@ -140,12 +145,13 @@ function RetryButton({
     readonly onClick: () => void;
     readonly className?: string;
 }) {
+    const t = useTranslations('common.promptComposer');
     return (
         <button
             type="button"
             onClick={onClick}
             aria-label={label}
-            title="Retry upload"
+            title={t('attachment.retry')}
             className={className}
         >
             <RotateCcw className="size-3" aria-hidden="true" />
@@ -154,6 +160,7 @@ function RetryButton({
 }
 
 function TileFace({ attachment }: { readonly attachment: ComposerFileAttachment }) {
+    const t = useTranslations('common.promptComposer');
     const { displayName, uploading, progress, error, file } = attachment;
     const kind = fileIconKind(displayName, file.type);
     const Icon = KIND_ICONS[kind];
@@ -180,7 +187,7 @@ function TileFace({ attachment }: { readonly attachment: ComposerFileAttachment 
                     <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                     <span
                         className="text-[10px] font-medium tabular-nums"
-                        aria-label={`Uploading ${progress} percent`}
+                        aria-label={t('uploadingPercent', { progress })}
                     >
                         {progress}%
                     </span>
@@ -210,6 +217,7 @@ function FileTile({
     readonly onRetry: () => void;
     readonly testId?: string;
 }) {
+    const t = useTranslations('common.promptComposer');
     const { displayName, uploading, progress, error, file } = attachment;
     const label = fileTypeLabel(displayName, file.type);
     const meta = error
@@ -232,61 +240,77 @@ function FileTile({
             className={ITEM}
             data-testid={testId ? `${testId}-attachment-${stateTagOf(attachment)}` : undefined}
         >
-            {/* Element type comes from the file, never from upload state, so the
+            {/* The bottom badges sit on the tile's corners, not on the caption below it. */}
+            <div className="relative">
+                {/* Element type comes from the file, never from upload state, so the
                 tile never remounts (or loses focus) when an upload lands. */}
-            {onOpen ? (
-                <button
-                    type="button"
-                    onClick={onOpen}
-                    aria-label={`Preview ${displayName}`}
-                    title={
-                        error
-                            ? `${displayName} — ${error}`
-                            : `${displayName} · ${formatBytes(file.size)}`
-                    }
-                    className={tileClass}
-                >
-                    <TileFace attachment={attachment} />
-                </button>
-            ) : (
-                <span
-                    className={tileClass}
-                    title={error ? `${displayName} — ${error}` : displayName}
-                >
-                    <TileFace attachment={attachment} />
-                </span>
-            )}
+                {onOpen ? (
+                    <button
+                        type="button"
+                        onClick={onOpen}
+                        aria-label={t('attachment.preview', { name: displayName })}
+                        title={
+                            error
+                                ? `${displayName} — ${error}`
+                                : `${displayName} · ${formatBytes(file.size)}`
+                        }
+                        className={tileClass}
+                    >
+                        <TileFace attachment={attachment} />
+                    </button>
+                ) : (
+                    <span
+                        className={tileClass}
+                        title={error ? `${displayName} — ${error}` : displayName}
+                    >
+                        <TileFace attachment={attachment} />
+                    </span>
+                )}
+
+                {/* Outside the tile button so a badge click never also opens the preview. */}
+                {error ? (
+                    <RetryButton
+                        label={t('attachment.retryName', { name: displayName })}
+                        onClick={onRetry}
+                        className={cn(BADGE, '-bottom-1 -start-1')}
+                    />
+                ) : null}
+
+                {downloadHref ? (
+                    <a
+                        href={downloadHref}
+                        download={displayName}
+                        aria-label={t('attachment.downloadName', { name: displayName })}
+                        title={t('attachment.download')}
+                        className={cn(BADGE, '-bottom-1 -end-1', BADGE_REVEAL)}
+                    >
+                        <Download className="size-3" aria-hidden="true" />
+                    </a>
+                ) : null}
+            </div>
 
             <Caption name={displayName} meta={meta} />
 
-            {/* Outside the tile button so a badge click never also opens the preview. */}
-            {error ? (
-                <RetryButton
-                    label={`Retry upload of ${displayName}`}
-                    onClick={onRetry}
-                    className={cn(BADGE, '-bottom-1 -left-1')}
-                />
-            ) : null}
-
-            {downloadHref ? (
-                <a
-                    href={downloadHref}
-                    download={displayName}
-                    aria-label={`Download ${displayName}`}
-                    title="Download"
-                    className={cn(BADGE, '-bottom-1 -right-1', BADGE_REVEAL)}
-                >
-                    <Download className="size-3" aria-hidden="true" />
-                </a>
-            ) : null}
-
             <RemoveButton
-                label={`Remove ${displayName}`}
+                label={t('attachment.remove', { name: displayName })}
                 onClick={onRemove}
-                className={cn(BADGE, '-right-1.5 -top-1.5', BADGE_REVEAL)}
+                className={cn(BADGE, '-end-1.5 -top-1.5', BADGE_REVEAL)}
             />
         </li>
     );
+}
+
+/** The folder card's caption: failures first, then upload progress, then size. */
+function useFolderMeta(group: ComposerFolderGroup): string {
+    const t = useTranslations('common.promptComposer.folder');
+    const count = group.files.length;
+    if (group.failedCount > 0) {
+        return t('failed', { failed: group.failedCount, count });
+    }
+    if (group.uploadingCount > 0) {
+        return t('uploading', { progress: group.progress, count });
+    }
+    return t('ready', { count, size: formatBytes(group.totalBytes) });
 }
 
 function FolderTile({
@@ -302,15 +326,17 @@ function FolderTile({
     readonly onRemoveFolder: () => void;
     readonly testId?: string;
 }) {
-    const { name, files, totalBytes, uploadingCount, failedCount, progress } = group;
+    const t = useTranslations('common.promptComposer.folder');
+    const { name, files, uploadingCount, failedCount, progress } = group;
     const count = files.length;
+    const meta = useFolderMeta(group);
 
-    const meta =
-        failedCount > 0
-            ? `${failedCount} of ${count} failed`
-            : uploadingCount > 0
-              ? `${progress}% · ${count} files`
-              : `${count} file${count === 1 ? '' : 's'} · ${formatBytes(totalBytes)}`;
+    let toggleLabel = t('expand', { name });
+    let toggleTitle = t('expandTitle', { name });
+    if (expanded) {
+        toggleLabel = t('collapse', { name });
+        toggleTitle = t('collapseTitle', { name });
+    }
 
     return (
         <li className={ITEM} data-testid={testId ? `${testId}-attachment-folder` : undefined}>
@@ -318,8 +344,8 @@ function FolderTile({
                 type="button"
                 onClick={onToggle}
                 aria-expanded={expanded}
-                aria-label={`${expanded ? 'Collapse' : 'Expand'} folder ${name}`}
-                title={`${name} — click to ${expanded ? 'collapse' : 'expand'}`}
+                aria-label={toggleLabel}
+                title={toggleTitle}
                 className={cn(
                     TILE_BASE,
                     failedCount > 0 ? TILE_ERROR : TILE_QUIET,
@@ -331,7 +357,7 @@ function FolderTile({
                     className="size-6 text-text-secondary dark:text-text-secondary-dark"
                     aria-hidden="true"
                 />
-                <span className="absolute bottom-1 right-1 rounded px-1 text-[10px] font-medium tabular-nums text-text-muted dark:text-text-muted-dark">
+                <span className="absolute bottom-1 end-1 rounded px-1 text-[10px] font-medium tabular-nums text-text-muted dark:text-text-muted-dark">
                     {count}
                 </span>
 
@@ -350,9 +376,9 @@ function FolderTile({
             <Caption name={name} meta={meta} />
 
             <RemoveButton
-                label={`Remove folder ${name}`}
+                label={t('remove', { name })}
                 onClick={onRemoveFolder}
-                className={cn(BADGE, '-right-1.5 -top-1.5', BADGE_REVEAL)}
+                className={cn(BADGE, '-end-1.5 -top-1.5', BADGE_REVEAL)}
             />
         </li>
     );
@@ -365,6 +391,7 @@ function RepoTile({
     readonly attachment: Extract<ComposerAttachment, { kind: 'github-repo' }>;
     readonly onRemove: () => void;
 }) {
+    const t = useTranslations('common.promptComposer.attachment');
     const { displayName, url } = attachment;
     return (
         <li className={ITEM}>
@@ -374,11 +401,11 @@ function RepoTile({
                     aria-hidden="true"
                 />
             </span>
-            <Caption name={displayName} meta="GitHub repo" />
+            <Caption name={displayName} meta={t('githubRepo')} />
             <RemoveButton
-                label={`Remove ${displayName}`}
+                label={t('remove', { name: displayName })}
                 onClick={onRemove}
-                className={cn(BADGE, '-right-1.5 -top-1.5', BADGE_REVEAL)}
+                className={cn(BADGE, '-end-1.5 -top-1.5', BADGE_REVEAL)}
             />
         </li>
     );
@@ -399,12 +426,16 @@ function FolderFileList({
     readonly onRetryFile: (localId: string) => void;
     readonly onOpenFile: (localId: string) => void;
 }) {
+    const t = useTranslations('common.promptComposer');
     return (
         <div className="rounded-lg border border-border/40 bg-foreground/[0.02] p-1 dark:border-white/[0.07] dark:bg-white/[0.02]">
             <p className="px-1.5 py-1 text-[10px] font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                 {group.name}
             </p>
-            <ul className="flex flex-col gap-px" aria-label={`Files in ${group.name}`}>
+            <ul
+                className="flex flex-col gap-px"
+                aria-label={t('folder.files', { name: group.name })}
+            >
                 {group.files.map((f) => {
                     const relative = folderRelativePath(f.displayName);
                     const previewable = isPreviewableAttachment(f);
@@ -433,8 +464,8 @@ function FolderFileList({
                                 <button
                                     type="button"
                                     onClick={() => onOpenFile(f.localId)}
-                                    className="min-w-0 flex-1 truncate text-left text-[11px] text-text underline-offset-2 hover:underline dark:text-text-dark"
-                                    title={`Preview ${relative}`}
+                                    className="min-w-0 flex-1 truncate text-start text-[11px] text-text underline-offset-2 hover:underline dark:text-text-dark"
+                                    title={t('attachment.preview', { name: relative })}
                                 >
                                     {relative}
                                 </button>
@@ -451,13 +482,13 @@ function FolderFileList({
                             </span>
                             {f.error ? (
                                 <RetryButton
-                                    label={`Retry upload of ${relative}`}
+                                    label={t('attachment.retryName', { name: relative })}
                                     onClick={() => onRetryFile(f.localId)}
                                     className={ROW_ACTION}
                                 />
                             ) : null}
                             <RemoveButton
-                                label={`Remove ${relative}`}
+                                label={t('attachment.remove', { name: relative })}
                                 onClick={() => onRemoveFile(f.localId)}
                                 className={ROW_ACTION}
                             />
@@ -485,6 +516,7 @@ export function AttachmentStrip({
     onPreview,
     testId,
 }: AttachmentStripProps) {
+    const t = useTranslations('common.promptComposer.attachment');
     // Held here rather than in the tile because the file list renders outside the row.
     const [expandedFolder, setExpandedFolder] = useState<string | null>(null);
 
@@ -502,7 +534,7 @@ export function AttachmentStrip({
             className="flex flex-col gap-2 px-4 pb-2.5 pt-1"
             data-testid={testId ? `${testId}-attachments` : undefined}
         >
-            <ul className="flex flex-wrap items-start gap-3" aria-label="Attachments">
+            <ul className="flex flex-wrap items-start gap-3" aria-label={t('list')}>
                 {loose.map((a) => (
                     <FileTile
                         key={a.localId}

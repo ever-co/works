@@ -471,6 +471,48 @@ export class PluginLoaderService {
     }
 
     /**
+     * Import a plugin's entry: its `main` (tsup's `dist/index.cjs`), or its ESM
+     * `module` entry when the CommonJS one cannot load an ESM-only dependency.
+     *
+     * A CommonJS entry `require()`s its dependencies, and a dependency that
+     * ships only an `import` export condition answers
+     * `ERR_PACKAGE_PATH_NOT_EXPORTED` (`ERR_REQUIRE_ESM` on a runtime that
+     * refuses `require` of ESM). `@perplexity-ai/perplexity_ai` 0.45 is such a
+     * dependency: the perplexity plugin failed its first load, went to `error`,
+     * and its settings schema stayed the cold proxy's `{}`. Its `dist/index.js`
+     * imports the same dependency without trouble. Only those two codes fall
+     * back, and only to a `module` entry other than `main`, so every plugin that
+     * loads from `main` today keeps loading from it; anything else is rethrown.
+     */
+    private async importPluginEntry(
+        pluginPath: string,
+        mainEntry: string,
+        moduleEntry: unknown,
+    ): Promise<{ module: Record<string, unknown>; entryPath: string }> {
+        const entryPath = this.confinePluginEntry(pluginPath, mainEntry);
+        try {
+            return { module: await import(entryPath), entryPath };
+        } catch (error) {
+            const code = (error as { code?: unknown } | null)?.code;
+            if (
+                (code !== 'ERR_PACKAGE_PATH_NOT_EXPORTED' && code !== 'ERR_REQUIRE_ESM') ||
+                typeof moduleEntry !== 'string' ||
+                !moduleEntry
+            ) {
+                throw error;
+            }
+            // Confined like `main`: `module` is the plugin's own (untrusted) value too.
+            const esmEntryPath = this.confinePluginEntry(pluginPath, moduleEntry);
+            if (esmEntryPath === entryPath) throw error;
+            this.logger.warn(
+                `Plugin entry ${entryPath} cannot load an ESM-only dependency (${code}); ` +
+                    `loading its ESM entry ${esmEntryPath}`,
+            );
+            return { module: await import(esmEntryPath), entryPath: esmEntryPath };
+        }
+    }
+
+    /**
      * Load a plugin module from disk
      */
     private async loadPluginModule(
@@ -495,10 +537,11 @@ export class PluginLoaderService {
             // can't escape and execute arbitrary modules in the host process
             // (zip-slip / path-traversal RCE). Mirrors the containment idiom in
             // GitHubSyncService.safeSlugDir / DataRepository.confineSlugPath.
-            const entryPath = this.confinePluginEntry(pluginPath, mainEntry);
-
-            // Dynamic import
-            const module = await import(entryPath);
+            const { module, entryPath } = await this.importPluginEntry(
+                pluginPath,
+                mainEntry,
+                packageJson.module,
+            );
 
             const selected = this.selectPluginExport(module, manifest.id);
             // A class the scan already constructed (and matched by id).

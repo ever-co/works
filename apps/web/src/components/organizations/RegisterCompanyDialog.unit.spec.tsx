@@ -42,7 +42,8 @@ vi.mock('@/lib/workspace-navigation', async (importOriginal) => ({
     navigateToWorkspaceDashboard: navigateToWorkspaceDashboardMock,
 }));
 
-vi.mock('@/lib/auth/cookies', () => ({
+vi.mock('@/lib/auth/cookies', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@/lib/auth/cookies')>()),
     getAuthAccessCookie: vi.fn(async () => 'fake-jwt'),
 }));
 
@@ -230,7 +231,10 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
         const registerCall = upstreamCalls.find((call) => call.kind === 'register');
         const persistCall = upstreamCalls.find((call) => call.kind === 'persist');
         expect(new Headers(registerCall?.init.headers).get('x-scope-slug')).toBe('ever');
-        expect(new Headers(persistCall?.init.headers).get('x-scope-slug')).toBe('ever');
+        // The saved selection belongs to the account, not to the tab's
+        // Organization: it is always written in the personal scope, so a tab
+        // whose Organization is gone can still switch.
+        expect(new Headers(persistCall?.init.headers).get('x-scope-slug')).toBe('@personal');
         const body = JSON.parse(String(registerCall?.init.body));
         // countryCode is sent raw; the server normalizes (single source of
         // truth — Greptile P2 on PR #1071).

@@ -98,6 +98,12 @@ const sidebars: SidebarsConfig = {
 				// rail that can drive both. They follow the settings map
 				// because that is where the wizard's choices are changed.
 				'features/dashboard',
+				// Three surfaces the dashboard's sidebar and top bar open on
+				// every page: the search and command palette, the product
+				// updates panel, and the Help drawer's Manual tab.
+				'features/command-palette',
+				'features/whats-new',
+				'features/in-app-manual',
 				'features/new-page',
 				'features/platform-chat',
 				'features/missions',
@@ -400,6 +406,7 @@ const sidebars: SidebarsConfig = {
 				'api/ai-conversation',
 				'api/deployment',
 				'api/other-modules',
+				'api/public-stats',
 				'api/subscriptions',
 				'api/notifications',
 				'api/mail',
@@ -640,6 +647,7 @@ const sidebars: SidebarsConfig = {
 				'devops/environment-management',
 				'devops/logging-aggregation',
 				'devops/disaster-recovery',
+				'runbooks/backup-and-restore',
 				'devops/performance-monitoring',
 				'devops/kubernetes',
 				'devops/k8s-e2e-runbook'

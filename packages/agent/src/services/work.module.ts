@@ -1,3 +1,5 @@
+import { WorkSiService } from '../work-si/work-si.service';
+import { ReleaseStore } from '../work-si/store';
 import { Module } from '@nestjs/common';
 import { DomainEventsModule } from '../domain-events/domain-events.module';
 import { DataGeneratorModule } from '../generators/data-generator/data-generator.module';
@@ -13,15 +15,21 @@ import { ComparisonGeneratorModule } from '../comparison-generator/comparison-ge
 import { TemplateCatalogModule } from '../template-catalog/template-catalog.module';
 import { AppWorksModule } from '../app-works/app-works.module';
 import { WorkDetailService } from './work-detail.service';
+import { WorkPromptTopicService } from './work-prompt-topic.service';
 import { WorkOwnershipService } from './work-ownership.service';
 import { WorkQueryService } from './work-query.service';
 import { WorkLifecycleService } from './work-lifecycle.service';
 import { WorkSourceRepositoryRefreshService } from './work-source-repository-refresh.service';
+import { WorkClaimTransferFollowService } from './work-claim-transfer-follow.service';
 import { WorkGenerationService } from './work-generation.service';
 import { WorkMemoryService } from './work-memory.service';
 import { WorkScheduleService } from './work-schedule.service';
 import { WorkScheduleDispatcherService } from './work-schedule-dispatcher.service';
-import { AnonymousUserCleanupService } from './anonymous-user-cleanup.service';
+import {
+    ANON_CLEANUP_WORK_CLEANUP,
+    AnonymousUserCleanupService,
+} from './anonymous-user-cleanup.service';
+import { AnonymousUserWorkCleanupService } from './anonymous-user-work-cleanup.service';
 import { WorkMemberService } from './work-member.service';
 import { WorkInvitationService } from './work-invitation.service';
 import { WorkImportService } from './work-import.service';
@@ -99,17 +107,28 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         AppWorksModule,
     ],
     providers: [
+        WorkSiService,
+        ReleaseStore,
         WorkOwnershipService,
         WorkWebsiteRepositoryStateService,
         WorkQueryService,
         WorkLifecycleService,
         WorkSourceRepositoryRefreshService,
+        // Follows the repositories an owner-claim transferred (`WorkQueryService.getWork`).
+        // Internal: not exported.
+        WorkClaimTransferFollowService,
         WorkGenerationService,
         WorkMemoryService,
         WorkDetailService,
+        WorkPromptTopicService,
         WorkScheduleService,
         WorkScheduleDispatcherService,
         AnonymousUserCleanupService,
+        // Handover C4b — the Works of an expired anonymous account, before the account
+        // goes, when `ANONYMOUS_USER_REPO_CLEANUP_ENABLED` asks for it. Reaches
+        // `AnonymousUserCleanupService` through the token below only. Internal: not exported.
+        AnonymousUserWorkCleanupService,
+        { provide: ANON_CLEANUP_WORK_CLEANUP, useExisting: AnonymousUserWorkCleanupService },
         WorkMemberService,
         WorkInvitationService,
         WorkImportService,
@@ -168,6 +187,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         },
     ],
     exports: [
+        WorkSiService,
         WorkOwnershipService,
         WorkWebsiteRepositoryStateService,
         WorkQueryService,
@@ -176,6 +196,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkGenerationService,
         WorkMemoryService,
         WorkDetailService,
+        WorkPromptTopicService,
         WorkScheduleService,
         WorkScheduleDispatcherService,
         AnonymousUserCleanupService,

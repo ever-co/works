@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { loadExcelJs, loadMammoth } from '../lazy-office-libs';
+import { loadExcelJs, loadMammoth, loadPdfParse } from '../lazy-office-libs';
 
 /**
  * `exceljs` and `mammoth` must stay off every import-time path of this
@@ -9,6 +9,8 @@ import { loadExcelJs, loadMammoth } from '../lazy-office-libs';
  * ~19 MB source map of the bundle's largest chunk synchronously, which pushed
  * the deploy indexer past its fixed 20 s budget ("Failed to index deployment
  * ... Worker timed out") and slowed every worker cold start by seconds.
+ * `pdf-parse` stays off them too: its pdfjs needs the native `@napi-rs/canvas`
+ * at module init, which the internal CLI bundle does not ship.
  */
 describe('lazy-office-libs', () => {
     it('loads exceljs on demand and hands back a usable Workbook', async () => {
@@ -24,16 +26,22 @@ describe('lazy-office-libs', () => {
         expect(typeof mammoth.convertToHtml).toBe('function');
     });
 
+    it('loads pdf-parse on demand and exposes the PDFParse class', async () => {
+        const { PDFParse } = await loadPdfParse();
+        expect(typeof PDFParse).toBe('function');
+    });
+
     it('caches each module after the first load', async () => {
         const [firstExcel, secondExcel] = await Promise.all([loadExcelJs(), loadExcelJs()]);
         expect(secondExcel).toBe(firstExcel);
         expect(await loadMammoth()).toBe(await loadMammoth());
+        expect(await loadPdfParse()).toBe(await loadPdfParse());
     });
 
-    it('no source file imports exceljs, mammoth or bluebird eagerly', () => {
+    it('no source file imports exceljs, mammoth, bluebird or pdf-parse eagerly', () => {
         const srcRoot = join(__dirname, '..', '..');
         const eager =
-            /^\s*import\s+(?!type\b)[^;]*?\bfrom\s+['"](exceljs|mammoth|bluebird|unzipper)['"]|require\(\s*['"](exceljs|mammoth|bluebird|unzipper)['"]\s*\)/m;
+            /^\s*import\s+(?!type\b)[^;]*?\bfrom\s+['"](exceljs|mammoth|bluebird|unzipper|pdf-parse)['"]|require\(\s*['"](exceljs|mammoth|bluebird|unzipper|pdf-parse)['"]\s*\)/m;
         const offenders: string[] = [];
         const walk = (dir: string): void => {
             for (const entry of readdirSync(dir, { withFileTypes: true })) {

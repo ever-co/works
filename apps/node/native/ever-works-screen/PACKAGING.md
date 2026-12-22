@@ -134,7 +134,7 @@ review gate needs `enforce_admins` on `develop` and `main` plus a tag ruleset fo
    (`apps/node/build.js`, `SCREEN_HELPER_RELEASE_DIR=native/ever-works-screen/dist`,
    `SCREEN_HELPER_REQUIRED_TARGETS=linux-x64,win32-x64`). `apps/node/screen-helper-release.js` checks each binary
    against its metadata and bakes its SHA-256 and URL,
-   `https://github.com/ever-co/ever-works/releases/download/node-v<version>/ever-works-screen-<helper version>-linux-x64`
+   `https://github.com/ever-co/works/releases/download/node-v<version>/ever-works-screen-<helper version>-linux-x64`
    and `…-win32-x64.exe`, into `cli.js`, which also ships the manifest as `helper-manifest.json`. A required target
    that was not built fails the release;
 2. `release-screen-helper` checks the assets against the bundle npm will publish (the same `helper-manifest.json`,
@@ -150,7 +150,7 @@ baked fingerprint; `helper admit` shows both fingerprints and records a **publis
 `--allow-unpublished`). A dispatch of the workflow is a dry run, also on a `node-v*` tag ref (only a tag push
 publishes): it builds and bakes, uploads nothing and runs `npm publish --dry-run`. In the cluster, by hand from the
 homelab repo:
-`python scripts/ci-builds-run.py ever-co/ever-works <branch> publish-node.yml 4 --event workflow_dispatch --no-push`.
+`python scripts/ci-builds-run.py ever-co/works <branch> publish-node.yml 4 --event workflow_dispatch --no-push`.
 
 **macOS is not published yet.** Its helpers need a macOS build machine (Apple's SDK and linker), and the in-cluster
 engine runs Linux only. Until one builds them, Macs build and admit the helper themselves (below and

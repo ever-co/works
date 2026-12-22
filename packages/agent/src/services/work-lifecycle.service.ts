@@ -98,8 +98,11 @@ import {
 import {
     getWorkCapabilities,
     isRepositoryWorkKind,
+    isWorkSlugLimitedForKind,
+    isWorkSlugTooLong,
     normalizeWorkRepoDeclaredCommandPolicy,
     workKindHasRepository,
+    workSlugTooLongMessage,
     type AppSourceRecord,
 } from '@ever-works/contracts';
 import type { OnboardingWizardStateV2 } from '@ever-works/contracts/api';
@@ -116,6 +119,8 @@ import {
     hasRepositoryRole,
     isRepositoryWork,
 } from '@src/works/repository-work-guard';
+import { assertNotAppWork } from '@src/works/app-work-guard';
+import { decideWebsiteRepositoryDeletion } from '@src/works/website-repository-ownership';
 import { ActivityLogService } from '@src/activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '@src/entities/activity-log.types';
 import {
@@ -670,6 +675,15 @@ export class WorkLifecycleService {
                 : this.appWorkCreate.create(createWorkDto, user);
         }
 
+        // Refused before any side effect. The rule is here, not in the DTO: it
+        // depends on the kind, and the internal CLI calls this service directly.
+        if (isWorkSlugLimitedForKind(normalizedKind) && isWorkSlugTooLong(slug)) {
+            throw new BadRequestException({
+                status: 'error',
+                message: workSlugTooLongMessage(slug),
+            });
+        }
+
         // Repository Work (self-build slice D, EW-766) — resolve and verify
         // the source repository FIRST so a bad, missing, unreachable or
         // already-wrapped URL fails before any side effect. A `repo` Work
@@ -828,7 +842,7 @@ export class WorkLifecycleService {
             }
 
             workData.id = workId;
-            Object.assign(workData, this.managedRepositoryFields(everWorksRepo!));
+            Object.assign(workData, this.managedRepositoryFields(everWorksRepo!, slug));
         }
 
         try {
@@ -1710,7 +1724,7 @@ export class WorkLifecycleService {
                 this.rethrowEverWorksGitError(error);
             }
 
-            const fields = this.managedRepositoryFields(repo);
+            const fields = this.managedRepositoryFields(repo, current.slug);
             const stored = await this.workRepository.update(current.id, fields);
             this.logger.log(
                 `Provisioned ${repo.fullName} for demo Work ${current.id} at generation`,
@@ -1773,18 +1787,37 @@ export class WorkLifecycleService {
      * `<repo>-website` beside it: the derived `<slug>-website` would be one shared
      * repository for every sandbox (they all seed the same slug) and would carry
      * no demo prefix for the sweeper.
+     *
+     * The website repository's name is RESERVED too (`websiteRepositoryFullName`
+     * with no id): the org is shared by every account and environment, so a
+     * repository of that name may already exist and belong to another Work. The
+     * website create then never reuses it and takes this Work's `-<shortId>` name
+     * instead (`WebsiteGeneratorService.createOwnWebsiteRepository`), and the Work
+     * delete removes only the repository this Work recorded making.
      */
     private managedRepositoryFields(
         repo: EverWorksGitRepoRef,
-    ): Pick<Work, 'owner' | 'organization' | 'sourceRepository'> {
+        slug: string,
+    ): Pick<
+        Work,
+        | 'owner'
+        | 'organization'
+        | 'sourceRepository'
+        | 'websiteRepositoryFullName'
+        | 'websiteRepositoryId'
+    > {
         const relatedRepositories: NonNullable<Work['sourceRepository']>['relatedRepositories'] = {
             work: { owner: repo.owner, repo: repo.repo },
             data: { owner: repo.owner, repo: repo.repo },
         };
+        // The name `Work.getWebsiteRepo()` resolves to: recorded on a demo
+        // instance, else the slug-derived default.
+        let websiteRepo = `${slug}-website`;
         if (config.demo.isEnabled()) {
+            websiteRepo = demoWebsiteRepositoryName(repo.repo);
             relatedRepositories.website = {
                 owner: repo.owner,
-                repo: demoWebsiteRepositoryName(repo.repo),
+                repo: websiteRepo,
             };
         }
         const sourceRepository: NonNullable<Work['sourceRepository']> = {
@@ -1806,6 +1839,8 @@ export class WorkLifecycleService {
             owner: repo.owner,
             organization: true,
             sourceRepository,
+            websiteRepositoryFullName: `${repo.owner}/${websiteRepo}`,
+            websiteRepositoryId: null,
         };
     }
 
@@ -2223,6 +2258,10 @@ export class WorkLifecycleService {
                 updateData.websiteTemplateAutoUpdate = updateDto.websiteTemplateAutoUpdate;
             }
 
+            if (updateDto.websiteTemplateAutoRedeploy !== undefined) {
+                updateData.websiteTemplateAutoRedeploy = updateDto.websiteTemplateAutoRedeploy;
+            }
+
             if (updateDto.websiteTemplateUseBeta !== undefined) {
                 updateData.websiteTemplateUseBeta = updateDto.websiteTemplateUseBeta;
                 // Clear last commit when switching branches to force re-check
@@ -2355,6 +2394,16 @@ export class WorkLifecycleService {
             }
             if (updateDto.communityPrAutoClose !== undefined) {
                 updateData.communityPrAutoClose = updateDto.communityPrAutoClose;
+            }
+
+            // Refused where the scheduler's own call would refuse every pass
+            // (`generateNextComparison`); turning it off is always allowed.
+            if (updateDto.comparisonsEnabled !== undefined) {
+                if (updateDto.comparisonsEnabled) {
+                    assertNotRepositoryWork(work, 'scheduled comparison generation');
+                    assertNotAppWork(work, 'scheduled comparison generation');
+                }
+                updateData.comparisonsEnabled = updateDto.comparisonsEnabled;
             }
 
             // Handle committer overrides (allow null to clear them)
@@ -3026,7 +3075,7 @@ export class WorkLifecycleService {
             // member LINKED. `websiteRoleRemoval` decides whether it is the
             // platform's to remove, and every refusal it makes is reported in
             // the response.
-            const websiteRoleRemoval = this.websiteRoleRemoval(work, deleteWorkDto);
+            const websiteRoleRemoval = await this.websiteRepositoryRemoval(work, deleteWorkDto);
             // For an App Work the `website` role IS the Work Repository (see above), so
             // this is FR-53's `repositoryDeleted` for `app_work.deleted`.
             let workRepositoryDeleted = false;
@@ -3567,6 +3616,55 @@ export class WorkLifecycleService {
             );
         }
         return true;
+    }
+
+    /**
+     * May the Work delete remove the `website` role's repository? {@link websiteRoleRemoval}
+     * first (the caller's flag; an App Work's own rule), then — for every kind but `app` —
+     * ownership: the website repository is named after the slug, a slug is unique per account
+     * only, and managed storage keeps every account's repositories of every environment in one
+     * org, worked with the platform's token. So the repository is removed only when this Work
+     * recorded making it, no other Work names it, and GitHub still answers the recorded id
+     * under that name (`works/website-repository-ownership.ts`). Otherwise it stays, with one
+     * log line and a note in the response saying why. An App Work keeps its own rule
+     * (`createdByThisWork`, an explicit request).
+     */
+    private async websiteRepositoryRemoval(
+        work: Work,
+        dto: DeleteWorkDto,
+    ): Promise<{ remove: boolean; keepBecause?: string }> {
+        const removal = this.websiteRoleRemoval(work, dto);
+        if (!removal.remove || isAppWorkKind(work.kind) || !hasRepositoryRole(work, 'website')) {
+            return removal;
+        }
+
+        // The credential the removal itself would use (`WebsiteGeneratorService.removeRepository`).
+        const workOwnerId = work.user?.id || work.userId;
+        const decision = await decideWebsiteRepositoryDeletion(work, {
+            otherWorksNaming: (owner, repo) =>
+                this.workRepository.findOtherWorksResolvingToRepository(owner, repo, work.id),
+            identity: (owner, repo) => {
+                if (!this.gitFacade) {
+                    throw Object.assign(new Error('The git facade is not bound'), {
+                        code: 'GitFacadeUnavailable',
+                    });
+                }
+                return this.gitFacade.getRepositoryIdentity(owner, repo, {
+                    userId: workOwnerId,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                });
+            },
+        });
+        if (decision.remove) {
+            return { remove: true };
+        }
+        this.logQuietly(() =>
+            this.logger.warn(
+                `Work ${work.id}: kept website repository ${decision.target.fullName}: ${decision.reason}`,
+            ),
+        );
+        return { remove: false, keepBecause: `kept: ${decision.reason}` };
     }
 
     /**

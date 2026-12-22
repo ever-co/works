@@ -9,7 +9,7 @@ image, its database a SQLite file on a volume, no App dependency. It is the firs
 
 ## What this repository is
 
-The Ever Works App Blueprint for [`ever-co/ever-traduora`](https://github.com/ever-co/ever-traduora), **metadata-only**:
+The Ever Works App Blueprint for [`ever-co/traduora`](https://github.com/ever-co/traduora), **metadata-only**:
 the application's source is not in this repository.
 
 - `.works/works.yml` — the App spec, the only file the Blueprint resolver reads and applies.
@@ -57,8 +57,8 @@ the application's source is not in this repository.
 
 ## The other Ever products
 
-Ever Gauzy (`../ever-gauzy/`) and Ever Teams (`../ever-teams/`) have Blueprints too. Ever Gauzy ships its API and its
-web interface as two images, which an App spec runs since components may name their own image
+Ever Gauzy (`../ever-gauzy/`) and Ever Teams (`../ever-teams/`) have Blueprints too. Ever Gauzy ships its API, its
+web interface and its worker as three images, which an App spec runs since components may name their own image
 (`components[].image`, with `build.strategy: image`). Ever Teams is one web image over a Gauzy API that the person
 names at setup. Ever Rec (`../ever-rec/`) is a draft blocked on an upstream change: its portal image has its
 addresses compiled in and calls the API cross-origin.

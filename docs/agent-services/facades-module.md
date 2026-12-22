@@ -177,6 +177,8 @@ Wraps all git operations with dual authentication support.
 | `deleteRepository(owner, repo, facadeOptions)`     | Deletes a repository                    |
 | `getFileContent(owner, repo, path, facadeOptions)` | Reads a single file from the repo       |
 
+**Repository descriptions**: `createRepository`, `createRepositoryFromTemplate` and `updateRepository` send the description as one line of plain text, at most 350 characters. Callers pass the Work's Markdown as it is.
+
 ### DeployFacadeService
 
 Manages deployment operations and custom domain lifecycle.
@@ -273,9 +275,7 @@ The NestJS module that registers all facade services:
 		DataSourceFacadeService,
 		OAuthFacadeService
 	],
-	exports: [
-		/* all facade services */
-	]
+	exports: [/* all facade services */]
 })
 export class FacadesModule {}
 ```

@@ -648,7 +648,7 @@ export class KbController {
     @ApiOperation({
         summary: 'Transition the status of a decision-class KB document',
         description:
-            'Platform-side decision status machine (proposed → accepted → superseded → archived; archived reachable from every non-terminal state). Owner-scoped; validates the transition and returns 409 on an illegal move. Transitioning to superseded with `supersededByDocId` records the replacement chain on both documents.',
+            'Platform-side decision status machine (proposed → accepted → superseded → archived; a proposed decision can also be superseded directly; archived reachable from every non-terminal state). Owner-scoped; validates the transition and returns 409 on an illegal move. Transitioning to superseded with `supersededByDocId` records the replacement chain on both documents.',
     })
     @ApiResponse({ status: 200, description: 'Decision status transitioned' })
     @ApiResponse({ status: 400, description: 'Not a decision-class document' })
@@ -1006,12 +1006,15 @@ export class KbController {
     @ApiOperation({
         summary: 'Re-run extraction for a failed or skipped KB upload',
         description:
-            'Owner / manager only. Reads the persisted bytes from storage and runs extract+materialize again. If the MIME type still has no extractor route (Phase 1B/b text passthrough only), the upload stays skipped with an updated reason.',
+            'Owner / manager only. Reads the persisted bytes from storage and runs extract+materialize again; the text of a failed PDF, DOCX or XLSX fills the empty document its first pass left. If the MIME type has no extractor route, the upload stays skipped with an updated reason.',
     })
     @ApiResponse({ status: 200, description: 'Re-extraction kicked off / completed' })
     @ApiResponse({ status: 403, description: 'Manager+ role required' })
     @ApiResponse({ status: 404, description: 'Upload not found' })
-    @ApiResponse({ status: 409, description: 'Upload already produced a KB document' })
+    @ApiResponse({
+        status: 409,
+        description: 'Upload already produced a KB document that has text',
+    })
     async retryUploadExtraction(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', new ParseUUIDPipe()) workId: string,

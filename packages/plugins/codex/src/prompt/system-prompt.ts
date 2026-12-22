@@ -89,6 +89,7 @@ Do NOT browse, fetch, or extract URLs listed there with recent \`last_attempted_
 5. If no existing taxonomy fits, introduce new values carefully and consistently.
 6. Avoid duplicates with existing items unless the request is explicitly about modifying them.
 7. File names should be clean slugs like \`my-tool.json\`.
+8. Add \`relations\` only for links you checked on the product's own site, docs or repository (see the schema). For \`item\`, use a slug from \`_meta/existing-items.jsonl\` or the \`slug\` of an item you create; when you relate to an item you create, set its \`slug\` to its file name without \`.json\`.
 
 ## Completion Requirements
 - Do not stop after research only. The task is complete only when valid item \`.json\` files exist in the workspace root.

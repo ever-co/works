@@ -4,13 +4,14 @@
 // a `.env` loaded later is invisible to it. Pinned by `__tests__/load-env.spec.ts`.
 import './load-env';
 import { NestFactory } from '@nestjs/core';
-import { Logger, ValidationPipe } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { SwaggerModule } from '@nestjs/swagger';
 import { serveIntegrationOpenApi } from './integrations-api/v1/integration-openapi';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { apiReference } from '@scalar/nestjs-api-reference';
 import { ApiModule } from './api.module';
 import { buildOpenApiConfig } from './openapi/openapi-document.config';
+import { GlobalValidationPipe } from './common/pipes/global-validation.pipe';
 import helmet from 'helmet';
 import { initSentry, initPostHog, PostHogLoggerService } from '@ever-works/monitoring';
 import { IncomingMessage, ServerResponse } from 'http';
@@ -28,10 +29,14 @@ import type { AuthProvider } from './auth/providers/auth-provider.abstract';
 import { ApiKeyService } from './auth/services/api-key.service';
 import { UserRepository } from '@ever-works/agent/database';
 import { assertProductionCorsConfig } from './cors-validation';
+import { WorkSiSiteRegistry } from '@ever-works/agent/services';
+import { applicationCors } from './works/work-si-cors';
 import { config as appConfig } from './config/constants';
 import { config as agentConfig } from '@ever-works/agent/config';
 import { resolveTrustProxyHops } from './config/trust-proxy';
 import { applyHttpKeepAliveTimeouts } from './config/http-keep-alive';
+import { resolveListenAddress } from './config/listen-address';
+import { unrecognisedJobRuntimeWarning } from './config/job-runtime-boot-log';
 import { FleetPreviewHostHandler } from './fleet/ports/preview-host.handler';
 import { DataSource } from 'typeorm';
 import { assertMigrationsLoaded } from './config/migrations-loaded';
@@ -75,12 +80,7 @@ async function bootstrap() {
     const activeRuntime = agentConfig.jobRuntime.getActiveProviderId();
     const requestedRaw = (process.env.EVER_WORKS_JOB_RUNTIME ?? '').trim();
     if (requestedRaw && requestedRaw.toLowerCase() !== activeRuntime) {
-        bootLogger.warn(
-            `EVER_WORKS_JOB_RUNTIME='${requestedRaw}' is not a recognised provider id; ` +
-                `falling back to the default ('${activeRuntime}'). ` +
-                `Valid ids: trigger | temporal | bullmq | pgboss | inngest. ` +
-                `See docs/specs/architecture/job-runtime-providers.md §4.`,
-        );
+        bootLogger.warn(unrecognisedJobRuntimeWarning(requestedRaw, activeRuntime));
     }
     if (agentConfig.jobRuntime.isExperimentalProvider()) {
         bootLogger.warn(
@@ -188,7 +188,6 @@ async function bootstrap() {
     if (requestedBodyLimit) {
         const parsed = parseByteSize(requestedBodyLimit);
         if (parsed === null || parsed > MAX_BODY_LIMIT_BYTES) {
-            // eslint-disable-next-line no-console
             console.warn(
                 `[bootstrap] BODY_LIMIT="${requestedBodyLimit}" is invalid or exceeds the ${MAX_BODY_LIMIT_BYTES}-byte cap; falling back to ${DEFAULT_BODY_LIMIT}.`,
             );
@@ -276,30 +275,15 @@ async function bootstrap() {
     const allowedOrigins = assertProductionCorsConfig(process.env);
     const effectiveOrigins =
         allowedOrigins && allowedOrigins.length > 0 ? allowedOrigins : ['http://localhost:3000'];
-    // H-19 follow-up: use a callback so we only echo `Access-Control-Allow-
-    // Origin` (and let cors set `Access-Control-Allow-Credentials`) when the
-    // request origin is on the allowlist. Passing `origin` as a static array
-    // makes the cors package still emit `ACAC: true` for evil origins (with
-    // an empty ACAO) — that's the exact cache-poisoning shape the
-    // cors-origin-allowlist e2e contract is meant to catch.
-    app.enableCors({
-        origin: (
-            origin: string | undefined,
-            callback: (err: Error | null, allow?: boolean) => void,
-        ) => {
-            if (!origin || effectiveOrigins.includes(origin)) {
-                callback(null, true);
-            } else {
-                callback(null, false);
-            }
-        },
-        credentials: true,
-        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-        allowedHeaders: ['Content-Type', 'Authorization'],
-    });
+    // Match origins per request so rejected origins never receive credential headers.
+    // The visitor and server-only evidence endpoints have independent policies.
+    const workSiSites = new WorkSiSiteRegistry();
+    app.enableCors(
+        applicationCors(effectiveOrigins, (origin) => Boolean(workSiSites.workForOrigin(origin))),
+    );
 
     app.useGlobalPipes(
-        new ValidationPipe({
+        new GlobalValidationPipe({
             whitelist: true,
             transform: true,
             forbidNonWhitelisted: true,
@@ -343,6 +327,13 @@ async function bootstrap() {
     // server's keep-alive above the proxy's. See `config/http-keep-alive.ts`.
     applyHttpKeepAliveTimeouts(app.getHttpServer());
 
-    await app.listen(process.env.PORT ?? 3100);
+    // `API_HOST` narrows the bind (the desktop app keeps its API on 127.0.0.1);
+    // unset, the API listens on every interface. See `config/listen-address.ts`.
+    const { port, host } = resolveListenAddress(process.env);
+    if (host) {
+        await app.listen(port, host);
+    } else {
+        await app.listen(port);
+    }
 }
 bootstrap();

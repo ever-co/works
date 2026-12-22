@@ -87,7 +87,9 @@ export interface PluginSettingsSchemaProperty {
 	/** Discriminated-union branches for object fields. Each branch declares a
 	 * `kind` (or equivalent) property with a `const` value; the UI picks the
 	 * branch matching the field's current value and renders that branch's
-	 * properties. Used by e.g. the k8s plugin's container-registry field. */
+	 * properties. Used by e.g. the k8s plugin's container-registry field.
+	 * On a string field with `enum`, each branch pairs a `const` value with the
+	 * `title` the dropdown shows for it (see `labeledChoices`). */
 	oneOf?: readonly PluginSettingsSchemaProperty[];
 	/** Groups of fields where at least one must be set. Each group is independent. */
 	requiredGroups?: readonly {

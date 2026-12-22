@@ -30,6 +30,7 @@ import type {
     GitCommitFilesResult,
     GitRepositoryTree,
     GitRepositoryTreeOptions,
+    GitAddAllOptions,
     GitCommitter,
     GitFileChange,
     GitLocalCommit,
@@ -65,6 +66,8 @@ import type {
     GitActionsPermissionsInput,
     GitActionsPermissionsResult,
     GitWebhookInput,
+    // APW-18 — a file's bytes and size, for the App spec readers.
+    GitFileBytes,
 } from '@ever-works/plugin';
 import { PLUGIN_CAPABILITIES } from '@ever-works/plugin';
 import { readPluginString } from '../plugins/services/lazy-plugin-proxy';
@@ -96,6 +99,8 @@ import { FacadeError } from './base.facade';
 import { rollUpAppCiState } from '../tasks-domain/app-check-legs';
 import { config } from '@src/config';
 import { requestGitHubAppInstallationAccessTokenDetails } from '@src/utils';
+import { ServiceGitHubAppTokenService } from '../ever-works-providers/service-github-app-token.service';
+import { toRepositoryDescription } from '@src/utils/repository-description';
 
 // Facade-specific types that don't require token (facade resolves token internally)
 export interface FacadeCloneOptions {
@@ -116,6 +121,12 @@ export interface FacadeCloneOptions {
      * default.
      */
     readonly expectExisting?: boolean;
+    /**
+     * Shallow working copy of the last `depth` commits, for a caller that only reads the files at
+     * the tip (the data sync's render). Omitted keeps full history; a call without it never
+     * receives a shallow checkout. See `GitCloneOptions.depth`.
+     */
+    readonly depth?: number;
 }
 
 /**
@@ -255,6 +266,24 @@ export interface GitFacadeUserAuth extends GitFacadeBaseOptions {
 
 /** Git facade options: must provide at least token OR userId */
 export type GitFacadeOptions = GitFacadeTokenAuth | GitFacadeUserAuth;
+
+/**
+ * In place of a repository owner: a call the platform's App token cannot make. GitHub refuses an
+ * installation token for calls that act as a user, and one token reaches one organization only, so
+ * a call that spans two owners would fail on the other's private repository.
+ */
+const PERSONAL_TOKEN_ONLY = null;
+
+/** The owner both sides of a two-repository call share, else {@link PERSONAL_TOKEN_ONLY}. */
+function singleOwner(first: string, second: string | undefined): string | null {
+    const isSameOwner = first.toLowerCase() === second?.toLowerCase();
+    return isSameOwner ? first : PERSONAL_TOKEN_ONLY;
+}
+
+function withPlainDescription<T extends { readonly description?: string }>(request: T): T {
+    if (request.description === undefined) return request;
+    return { ...request, description: toRepositoryDescription(request.description) };
+}
 
 /** The per-call options a plugin read takes (only when there is something to pass). */
 function requestOptionsOf(options: GitFacadeOptions): { signal: AbortSignal } | undefined {
@@ -438,8 +467,15 @@ export class GitFacadeService implements IGitFacade {
      * Entries are removed as soon as the operation settles, so this is an
      * in-flight dedupe, never a cache — a later call still re-pulls and sees
      * fresh commits.
+     *
+     * `shallow` marks an operation started with `depth`: its checkout serves
+     * the callers that asked for a shallow one, never a full-history caller
+     * (see {@link cloneOrPull}).
      */
-    private readonly cloneOrPullRequests = new Map<string, Promise<string>>();
+    private readonly cloneOrPullRequests = new Map<
+        string,
+        { readonly promise: Promise<string>; readonly shallow: boolean }
+    >();
 
     constructor(
         private readonly registry: PluginRegistryService,
@@ -475,6 +511,10 @@ export class GitFacadeService implements IGitFacade {
         @Optional()
         @Inject(DEMO_REPO_LEDGER)
         private readonly demoRepoLedger?: DemoRepoLedgerPort,
+        // The platform's own GitHub App. Unbound or unconfigured, the platform's personal tokens
+        // are used. Appended LAST + @Optional() per the positional-spec arity rule.
+        @Optional()
+        private readonly serviceGitHubApp?: ServiceGitHubAppTokenService,
     ) {}
 
     /**
@@ -784,8 +824,7 @@ export class GitFacadeService implements IGitFacade {
             if (account) {
                 const username =
                     ((account.metadata as Record<string, unknown> | null | undefined)?.login as
-                        | string
-                        | undefined) ||
+                        string | undefined) ||
                     account.username ||
                     undefined;
                 const email = account.email || undefined;
@@ -832,13 +871,13 @@ export class GitFacadeService implements IGitFacade {
     }
 
     async getUser(options: GitFacadeOptions): Promise<GitUser> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, PERSONAL_TOKEN_ONLY);
         const requestOptions = requestOptionsOf(options);
         return requestOptions ? plugin.getUser(token, requestOptions) : plugin.getUser(token);
     }
 
     async getOrganizations(options: GitFacadeOptions): Promise<GitOrganization[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, PERSONAL_TOKEN_ONLY);
         return plugin.getOrganizations(token);
     }
 
@@ -847,7 +886,7 @@ export class GitFacadeService implements IGitFacade {
         repo: string,
         options: GitFacadeOptions,
     ): Promise<GitRepositoryWithPermissions | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const requestOptions = requestOptionsOf(options);
         return requestOptions
             ? plugin.getRepository(owner, repo, token, requestOptions)
@@ -870,7 +909,7 @@ export class GitFacadeService implements IGitFacade {
         repo: string,
         options: GitFacadeOptions,
     ): Promise<GitRepositoryIdentity | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (typeof plugin.getRepositoryIdentity !== 'function') return null;
         return plugin.getRepositoryIdentity(owner, repo, token);
     }
@@ -914,7 +953,11 @@ export class GitFacadeService implements IGitFacade {
         perPage?: number,
         listOptions?: ListRepositoriesOptions,
     ): Promise<GitRepositoryWithPermissions[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const listedOrganization = listOptions?.type === 'org' ? listOptions.owner : undefined;
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            listedOrganization ?? PERSONAL_TOKEN_ONLY,
+        );
         if (plugin.listRepositories) {
             return plugin.listRepositories(token, page, perPage, listOptions);
         }
@@ -940,11 +983,15 @@ export class GitFacadeService implements IGitFacade {
      * refused before any provider call.
      */
     async createRepository(
-        createOptions: CreateRepoOptions,
+        requested: CreateRepoOptions,
         options: GitFacadeOptions,
     ): Promise<GitRepository> {
+        const createOptions = withPlainDescription(requested);
         const ledger = this.demoRepoLedgerForCreate(this.demoRepoLedger);
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            createOptions.organization ?? PERSONAL_TOKEN_ONLY,
+        );
         if (!ledger) {
             return plugin.createRepository(createOptions, token);
         }
@@ -960,7 +1007,7 @@ export class GitFacadeService implements IGitFacade {
     }
 
     async deleteRepository(owner: string, repo: string, options: GitFacadeOptions): Promise<void> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         return plugin.deleteRepository(owner, repo, token);
     }
 
@@ -970,9 +1017,9 @@ export class GitFacadeService implements IGitFacade {
         data: UpdateRepoOptions,
         options: GitFacadeOptions,
     ): Promise<GitRepository> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.updateRepository) {
-            return plugin.updateRepository(owner, repo, data, token);
+            return plugin.updateRepository(owner, repo, withPlainDescription(data), token);
         }
         throw new GitFacadeError(
             'Update repository not supported by this provider',
@@ -986,7 +1033,7 @@ export class GitFacadeService implements IGitFacade {
         repo: string,
         options: GitFacadeOptions,
     ): Promise<boolean> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.hasRepositoryAccess) {
             return plugin.hasRepositoryAccess(owner, repo, token);
         }
@@ -1000,7 +1047,10 @@ export class GitFacadeService implements IGitFacade {
         forkOptions: ForkRepositoryOptions,
         options: GitFacadeOptions,
     ): Promise<GitRepository | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(owner, forkOptions.organization),
+        );
         if (plugin.forkRepository) {
             return plugin.forkRepository(owner, repo, forkOptions, token);
         }
@@ -1017,7 +1067,7 @@ export class GitFacadeService implements IGitFacade {
         transferOptions: TransferRepoOptions,
         options: GitFacadeOptions,
     ): Promise<TransferRepoResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, PERSONAL_TOKEN_ONLY);
         if (plugin.transferRepository) {
             return plugin.transferRepository(owner, repo, transferOptions, token);
         }
@@ -1032,11 +1082,15 @@ export class GitFacadeService implements IGitFacade {
     async createRepositoryFromTemplate(
         templateOwner: string,
         templateRepo: string,
-        createOptions: CreateRepoOptions,
+        requested: CreateRepoOptions,
         options: GitFacadeOptions,
     ): Promise<GitRepository | null> {
+        const createOptions = withPlainDescription(requested);
         const ledger = this.demoRepoLedgerForCreate(this.demoRepoLedger);
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(templateOwner, createOptions.organization),
+        );
         if (plugin.createRepositoryFromTemplate) {
             const create = () =>
                 plugin.createRepositoryFromTemplate!(
@@ -1072,7 +1126,10 @@ export class GitFacadeService implements IGitFacade {
         parentRepo: string,
         options: GitFacadeOptions,
     ): Promise<boolean> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(forkOwner, parentOwner),
+        );
         if (plugin.hasForkRelationship) {
             return plugin.hasForkRelationship(forkOwner, forkRepo, parentOwner, parentRepo, token);
         }
@@ -1084,7 +1141,7 @@ export class GitFacadeService implements IGitFacade {
         repo: string,
         options: GitFacadeOptions,
     ): Promise<boolean> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         // Without a signal the plugin is called exactly as before.
         const requestOptions = requestOptionsOf(options);
         if (plugin.repositoryExists) {
@@ -1103,7 +1160,7 @@ export class GitFacadeService implements IGitFacade {
         repo: string,
         options: GitFacadeOptions,
     ): Promise<GitBranch[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         return plugin.listBranches(owner, repo, token);
     }
 
@@ -1114,7 +1171,7 @@ export class GitFacadeService implements IGitFacade {
         fromRef: string,
         options: GitFacadeOptions,
     ): Promise<GitBranch> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.createBranch) {
             return plugin.createBranch(owner, repo, name, fromRef, token);
         }
@@ -1131,7 +1188,7 @@ export class GitFacadeService implements IGitFacade {
         name: string,
         options: GitFacadeOptions,
     ): Promise<void> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.deleteBranch) {
             return plugin.deleteBranch(owner, repo, name, token);
         }
@@ -1148,11 +1205,30 @@ export class GitFacadeService implements IGitFacade {
         branch: string,
         options: GitFacadeOptions,
     ): Promise<GitCommit | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.getLatestCommit) {
             return plugin.getLatestCommit(owner, repo, branch, token);
         }
         return null;
+    }
+
+    /**
+     * APW-03 — the commit sha a ref names (a tag, a branch or a sha), so an App Blueprint
+     * release is read and recorded AT the commit its `v<version>` tag points to
+     * (`catalog.md` §1.3). `null` when the provider does not know the ref, INCLUDING a
+     * provider without the method: the caller then has no tag pin and falls back to a
+     * branch head it can name with {@link getLatestCommit}.
+     */
+    async getCommitShaForRef(
+        owner: string,
+        repo: string,
+        ref: string,
+        options: GitFacadeOptions,
+    ): Promise<string | null> {
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
+        const impl = plugin.getCommitShaForRef;
+        if (typeof impl !== 'function') return null;
+        return impl.call(plugin, owner, repo, ref, token);
     }
 
     async getFileContent(
@@ -1162,11 +1238,31 @@ export class GitFacadeService implements IGitFacade {
         options: GitFacadeOptions,
         ref?: string,
     ): Promise<{ content: string; encoding: string } | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.getFileContent) {
             return plugin.getFileContent(owner, repo, path, ref, token);
         }
         return null;
+    }
+
+    /**
+     * APW-18 — the bytes of a file, not decoded, for a reader that must tell a file that is not UTF-8 (the App spec
+     * readers). `undefined` when the provider has no bytes read: the caller then reads the text with
+     * {@link getFileContent}, as before. `null` for no such file; a broken read throws. With `maxBytes`, a larger file
+     * is answered with its `size` and `bytes: null`, without being downloaded.
+     */
+    async getFileBytes(
+        owner: string,
+        repo: string,
+        path: string,
+        options: GitFacadeOptions,
+        ref?: string,
+        maxBytes?: number,
+    ): Promise<GitFileBytes | null | undefined> {
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
+        const impl = plugin.getFileBytes;
+        if (typeof impl !== 'function') return undefined;
+        return impl.call(plugin, owner, repo, path, ref, token, maxBytes);
     }
 
     /**
@@ -1182,7 +1278,7 @@ export class GitFacadeService implements IGitFacade {
         options: GitFacadeOptions,
         limit?: number,
     ): Promise<GitCommit[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.listFileCommits) {
             return plugin.listFileCommits(owner, repo, path, token, limit);
         }
@@ -1195,7 +1291,7 @@ export class GitFacadeService implements IGitFacade {
         options: GitFacadeOptions,
         ref?: string,
     ): Promise<{ content: string; path: string } | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.getReadme) {
             return plugin.getReadme(owner, repo, ref, token);
         }
@@ -1230,7 +1326,7 @@ export class GitFacadeService implements IGitFacade {
         type: 'file' | 'dir' | 'submodule' | 'symlink';
         path: string;
     }> | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.getWorkContents) {
             return plugin.getWorkContents(owner, repo, path, token);
         }
@@ -1241,7 +1337,10 @@ export class GitFacadeService implements IGitFacade {
         prOptions: CreatePROptions,
         options: GitFacadeOptions,
     ): Promise<GitPullRequest> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(prOptions.owner, prOptions.headOwner ?? prOptions.owner),
+        );
         return plugin.createPullRequest(prOptions, token);
     }
 
@@ -1251,7 +1350,7 @@ export class GitFacadeService implements IGitFacade {
         prNumber: number,
         options: GitFacadeOptions,
     ): Promise<GitPullRequest | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.getPullRequest) {
             return plugin.getPullRequest(owner, repo, prNumber, token);
         }
@@ -1289,7 +1388,7 @@ export class GitFacadeService implements IGitFacade {
             options,
             agentActor,
         );
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const pinned = expectedHeadSha
             ? { ...(mergeOptions ?? {}), expectedHeadSha }
             : mergeOptions;
@@ -1689,7 +1788,7 @@ export class GitFacadeService implements IGitFacade {
         listOptions: ListPullRequestsOptions | undefined,
         options: GitFacadeOptions,
     ): Promise<GitPullRequest[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.listPullRequests) {
             return plugin.listPullRequests(owner, repo, listOptions, token);
         }
@@ -1702,7 +1801,7 @@ export class GitFacadeService implements IGitFacade {
         prNumber: number,
         options: GitFacadeOptions,
     ): Promise<GitPullRequestFile[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.getPullRequestFiles) {
             return plugin.getPullRequestFiles(owner, repo, prNumber, token);
         }
@@ -1727,7 +1826,7 @@ export class GitFacadeService implements IGitFacade {
         prNumber: number,
         options: GitFacadeOptions,
     ): Promise<GitPullRequestStatus | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.getPullRequestStatus;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('getPullRequestStatus', plugin.id);
@@ -1748,7 +1847,7 @@ export class GitFacadeService implements IGitFacade {
         diffOptions: GitDiffOptions | undefined,
         options: GitFacadeOptions,
     ): Promise<GitDiffResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.getPullRequestDiff;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('getPullRequestDiff', plugin.id);
@@ -1785,7 +1884,7 @@ export class GitFacadeService implements IGitFacade {
         headSha: string,
         options: GitFacadeOptions,
     ): Promise<GitWorkflowRun | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         // The lazy-plugin proxy over-reports optional methods, so the
         // method is materialised off the resolved plugin before it is
         // called (same rule as the PR-insights reads above).
@@ -1805,7 +1904,7 @@ export class GitFacadeService implements IGitFacade {
         diffOptions: GitDiffOptions | undefined,
         options: GitFacadeOptions,
     ): Promise<GitDiffResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.getCompareDiff;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('getCompareDiff', plugin.id);
@@ -1829,7 +1928,7 @@ export class GitFacadeService implements IGitFacade {
         descendantSha: string,
         options: GitFacadeOptions,
     ): Promise<boolean | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.isAncestorCommit;
         if (typeof impl !== 'function') return null;
         return impl.call(plugin, owner, repo, ancestorSha, descendantSha, token);
@@ -1872,7 +1971,7 @@ export class GitFacadeService implements IGitFacade {
         sha: string,
         options: GitFacadeOptions,
     ): Promise<GitBranch> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.createBranchFromSha;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('createBranchFromSha', plugin.id);
@@ -1893,7 +1992,7 @@ export class GitFacadeService implements IGitFacade {
         input: GitCommitFilesInput,
         options: GitFacadeOptions,
     ): Promise<GitCommitFilesResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.commitFiles;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('commitFiles', plugin.id);
@@ -1914,7 +2013,7 @@ export class GitFacadeService implements IGitFacade {
         treeOptions: GitRepositoryTreeOptions,
         options: GitFacadeOptions,
     ): Promise<GitRepositoryTree | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.getRepositoryTree;
         if (typeof impl !== 'function') {
             return null;
@@ -1938,7 +2037,7 @@ export class GitFacadeService implements IGitFacade {
         refOptions: { force: false },
         options: GitFacadeOptions,
     ): Promise<GitBranch> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.updateBranchRef;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('updateBranchRef', plugin.id);
@@ -1962,7 +2061,7 @@ export class GitFacadeService implements IGitFacade {
         prNumber: number,
         options: GitFacadeOptions,
     ): Promise<GitPullRequestReview[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.listPullRequestReviews;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('listPullRequestReviews', plugin.id);
@@ -1981,7 +2080,7 @@ export class GitFacadeService implements IGitFacade {
         prNumber: number,
         options: GitFacadeOptions,
     ): Promise<GitPullRequestReviewComment[]> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.listPullRequestReviewComments;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('listPullRequestReviewComments', plugin.id);
@@ -2005,7 +2104,7 @@ export class GitFacadeService implements IGitFacade {
         repo: string,
         options: GitFacadeOptions,
     ): Promise<GitInteractionLimit | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.getInteractionLimit;
         if (typeof impl !== 'function') {
             return null;
@@ -2020,7 +2119,7 @@ export class GitFacadeService implements IGitFacade {
         body: string,
         options: GitFacadeOptions,
     ): Promise<{ id: number; body: string }> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.createPullRequestComment) {
             return plugin.createPullRequestComment(owner, repo, prNumber, body, token);
         }
@@ -2037,7 +2136,7 @@ export class GitFacadeService implements IGitFacade {
         prNumber: number,
         options: GitFacadeOptions,
     ): Promise<GitPullRequest> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.closePullRequest) {
             return plugin.closePullRequest(owner, repo, prNumber, token);
         }
@@ -2061,7 +2160,7 @@ export class GitFacadeService implements IGitFacade {
         changes: { title?: string; body?: string },
         options: GitFacadeOptions,
     ): Promise<GitPullRequest> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.updatePullRequest;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('updatePullRequest', plugin.id);
@@ -2108,7 +2207,10 @@ export class GitFacadeService implements IGitFacade {
         targetOwner: string,
         options: GitFacadeOptions,
     ): Promise<GitRepository | null> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(upstreamOwner, targetOwner),
+        );
         const impl = plugin.findExistingFork;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('findExistingFork', plugin.id);
@@ -2128,7 +2230,7 @@ export class GitFacadeService implements IGitFacade {
         branch: string,
         options: GitFacadeOptions,
     ): Promise<GitForkSyncResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, PERSONAL_TOKEN_ONLY);
         const impl = plugin.syncForkBranch;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('syncForkBranch', plugin.id);
@@ -2152,7 +2254,10 @@ export class GitFacadeService implements IGitFacade {
         upstreamBranch: string,
         options: GitFacadeOptions,
     ): Promise<GitForkDivergence> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(forkOwner, upstreamOwner),
+        );
         const impl = plugin.getForkDivergence;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('getForkDivergence', plugin.id);
@@ -2186,7 +2291,10 @@ export class GitFacadeService implements IGitFacade {
         input: GitRepositoryCopyInput,
         options: GitFacadeOptions,
     ): Promise<GitRepositoryCopyResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(input.sourceOwner, input.targetOwner),
+        );
         const impl = plugin.createRepositoryCopy;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('createRepositoryCopy', plugin.id);
@@ -2204,7 +2312,10 @@ export class GitFacadeService implements IGitFacade {
         input: GitRepositoryCopyDivergenceInput,
         options: GitFacadeOptions,
     ): Promise<GitRepositoryCopyDivergence> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(input.sourceOwner, input.targetOwner),
+        );
         const impl = plugin.getRepositoryCopyDivergence;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('getRepositoryCopyDivergence', plugin.id);
@@ -2222,7 +2333,10 @@ export class GitFacadeService implements IGitFacade {
         input: GitRepositoryCopyBranchMoveInput,
         options: GitFacadeOptions,
     ): Promise<GitRepositoryCopyBranchMoveResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(
+            options,
+            singleOwner(input.sourceOwner, input.targetOwner),
+        );
         const impl = plugin.moveRepositoryCopyBranch;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('moveRepositoryCopyBranch', plugin.id);
@@ -2247,7 +2361,7 @@ export class GitFacadeService implements IGitFacade {
         input: GitActionsPermissionsInput,
         options: GitFacadeOptions,
     ): Promise<GitActionsPermissionsResult> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.setActionsPermissions;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('setActionsPermissions', plugin.id);
@@ -2269,7 +2383,7 @@ export class GitFacadeService implements IGitFacade {
         input: GitWebhookInput,
         options: GitFacadeOptions,
     ): Promise<{ id: number; created: boolean }> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.createWebhook;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('createWebhook', plugin.id);
@@ -2287,7 +2401,7 @@ export class GitFacadeService implements IGitFacade {
         hookId: number,
         options: GitFacadeOptions,
     ): Promise<void> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.deleteWebhook;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('deleteWebhook', plugin.id);
@@ -2299,7 +2413,7 @@ export class GitFacadeService implements IGitFacade {
         cloneOptions: FacadeCloneOptions,
         options: GitFacadeOptions,
     ): Promise<string> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, cloneOptions.owner);
 
         // Key on everything that selects a distinct working copy. `token` is
         // deliberately NOT part of the key: it is a credential, not a
@@ -2324,23 +2438,39 @@ export class GitFacadeService implements IGitFacade {
             // that does not exist yet. Two calls with the same coordinates and
             // opposite expectations therefore never share one in-flight clone.
             cloneOptions.expectExisting === true,
+            // `depth` is NOT part of the key: a shallow and a full call for one
+            // directory must still never run side by side. Instead, a
+            // full-history operation serves every caller, and a shallow one only
+            // the callers that asked for a shallow checkout.
         ].join('\0');
 
+        const shallow = cloneOptions.depth !== undefined;
         const inFlight = this.cloneOrPullRequests.get(key);
-        if (inFlight) {
+        if (inFlight && (shallow || !inFlight.shallow)) {
             this.logger.debug(
                 `Coalescing concurrent cloneOrPull for ${cloneOptions.owner}/${cloneOptions.repo} onto the in-flight request`,
             );
-            return inFlight;
+            return inFlight.promise;
         }
 
-        const request = plugin.cloneOrPull({ ...cloneOptions, token }).finally(() => {
-            this.cloneOrPullRequests.delete(key);
-        });
+        // Nothing in flight, or a shallow operation this full-history caller
+        // cannot share: it starts once that one settles (whatever its outcome),
+        // so the directory still sees one git operation at a time, and the
+        // plugin then replaces the shallow checkout with a full clone.
+        const run = () => plugin.cloneOrPull({ ...cloneOptions, token });
+        const started = inFlight ? inFlight.promise.then(run, run) : run();
+        const entry = {
+            shallow,
+            promise: started.finally(() => {
+                if (this.cloneOrPullRequests.get(key) === entry) {
+                    this.cloneOrPullRequests.delete(key);
+                }
+            }),
+        };
 
-        this.cloneOrPullRequests.set(key, request);
+        this.cloneOrPullRequests.set(key, entry);
 
-        return request;
+        return entry.promise;
     }
 
     /**
@@ -2360,7 +2490,7 @@ export class GitFacadeService implements IGitFacade {
         cloneOptions: FacadeCloneBranchOptions,
         options: GitFacadeOptions,
     ): Promise<string> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, cloneOptions.owner);
         const impl = plugin.cloneBranch;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('cloneBranch', plugin.id);
@@ -2382,9 +2512,9 @@ export class GitFacadeService implements IGitFacade {
         return plugin.add(dir, paths);
     }
 
-    async addAll(providerId: string, dir: string): Promise<void> {
+    async addAll(providerId: string, dir: string, options?: GitAddAllOptions): Promise<void> {
         const plugin = await this.getPlugin(providerId);
-        return plugin.addAll(dir);
+        return options ? plugin.addAll(dir, options) : plugin.addAll(dir);
     }
 
     async commit(
@@ -2468,7 +2598,7 @@ export class GitFacadeService implements IGitFacade {
     }
 
     async push(pushOptions: FacadePushOptions, options: GitFacadeOptions): Promise<void> {
-        const { plugin, token } = await this.resolvePluginAndToken(options);
+        const { plugin, token } = await this.resolvePluginAndToken(options, pushOptions.owner);
         return plugin.push({ ...pushOptions, token });
     }
 
@@ -2620,8 +2750,14 @@ export class GitFacadeService implements IGitFacade {
         return plugin.renameBranch(dir, oldName, newName);
     }
 
+    /**
+     * `repositoryOwner` is the owner of the repository the call reaches, so the platform's token
+     * can be the App token of that organization. Omitted, the Work's platform organization is
+     * meant (a push or pull of a checkout, which names no owner).
+     */
     private async resolvePluginAndToken(
         options: GitFacadeOptions,
+        repositoryOwner?: string | null,
     ): Promise<{ plugin: IGitProviderPlugin; token: string }> {
         const plugin = await this.resolvePlugin(options.providerId, options.userId, options.workId);
 
@@ -2633,10 +2769,13 @@ export class GitFacadeService implements IGitFacade {
         // EW-614 — when the Work was created via "Ever Works Git" storage,
         // the underlying repo lives in the platform org (`ever-works-cloud`)
         // and the user's personal OAuth token cannot reach it. Short-circuit
-        // to the platform PAT BEFORE any user-credential lookup. Works
+        // to the platform token BEFORE any user-credential lookup. Works
         // transparently for every git-facade method that takes `workId`
         // (createRepository, push, pull, status, getRepository, ...).
-        const platformToken = await this.tryResolveEverWorksGitPlatformToken(options);
+        const platformToken = await this.tryResolveEverWorksGitPlatformToken(
+            options,
+            repositoryOwner,
+        );
         if (platformToken) {
             return { plugin, token: platformToken };
         }
@@ -2652,6 +2791,11 @@ export class GitFacadeService implements IGitFacade {
         const linkedToken = await this.getInstallationTokenForWork(options);
         if (linkedToken) {
             return { plugin, token: linkedToken };
+        }
+
+        const adminWorkToken = await this.tryResolveAdminWorkToken(options, repositoryOwner);
+        if (adminWorkToken) {
+            return { plugin, token: adminWorkToken };
         }
 
         // 1. Try the connected provider account first (for OAuth-based plugins like GitHub)
@@ -2690,13 +2834,13 @@ export class GitFacadeService implements IGitFacade {
     }
 
     /**
-     * EW-614 — return the platform PAT when the Work's `storageProvider`
-     * is `'ever-works-git'` AND the global env flag is on. Returns `null`
-     * when:
+     * EW-614 — return the platform's token when the Work's `storageProvider`
+     * is `'ever-works-git'` AND the global env flag is on: the service GitHub
+     * App's token for `repositoryOwner`, else the PAT. Returns `null` when:
      *   - no `workId` is provided (one-off facade calls without a Work),
      *   - the Work doesn't exist or has a different storageProvider,
      *   - the feature flag is off, or
-     *   - the PAT env var is empty.
+     *   - neither the App nor the PAT gives a token.
      *
      * Short-lived `repo lookup` failures (DB transient errors) are swallowed
      * — falling through to the existing user-OAuth resolution path is the
@@ -2706,6 +2850,7 @@ export class GitFacadeService implements IGitFacade {
      */
     private async tryResolveEverWorksGitPlatformToken(
         options: GitFacadeOptions,
+        repositoryOwner: string | null = config.everWorks.git.getOrg(),
     ): Promise<string | null> {
         if (!options.workId) return null;
         if (!config.everWorks.git.isEnabled()) return null;
@@ -2718,8 +2863,11 @@ export class GitFacadeService implements IGitFacade {
         }
         if (!work || work.storageProvider !== 'ever-works-git') return null;
 
-        const pat = config.everWorks.git.getPat();
-        return pat || null;
+        const appToken =
+            options.providerId === 'github'
+                ? await this.serviceGitHubApp?.tokenFor(repositoryOwner)
+                : null;
+        return appToken || config.everWorks.git.getPat() || null;
     }
 
     private async resolvePlugin(
@@ -2757,15 +2905,19 @@ export class GitFacadeService implements IGitFacade {
 
     /**
      * System-level installation token for an org/user login (no Work
-     * context). Reuses the platform GitHub App: looks up the active
+     * context). The service GitHub App answers first. Without it this
+     * reuses the platform GitHub App: looks up the active
      * installation for `ownerLogin` (e.g. the `ever-works` org — the
      * same App that lets the platform create repos there) and mints an
-     * installation access token. Returns null when the App isn't
+     * installation access token. Returns null when neither App is
      * installed on that account or app credentials are unset, so callers
      * can fall back to other auth. Used for reading org-owned catalog
      * repos like `ever-works/agents` from system endpoints.
      */
     async getInstallationTokenForOwner(ownerLogin: string): Promise<string | null> {
+        const serviceToken = await this.serviceGitHubApp?.tokenFor(ownerLogin);
+        if (serviceToken) return serviceToken;
+
         const installation =
             await this.gitHubAppInstallationRepository.findActiveByAccountLogin(ownerLogin);
         if (!installation || installation.deletedAt || installation.suspendedAt) {
@@ -3021,6 +3173,32 @@ export class GitFacadeService implements IGitFacade {
             return { githubUserId, login };
         }
         return null;
+    }
+
+    /**
+     * The service App's token for a Work a platform administrator keeps in one of the platform's
+     * own organizations (`EVER_WORKS_SERVICE_GITHUB_APP_ADMIN_WORK_ORGS`, empty by default). Their
+     * own connection would spend that person's hourly calls on the platform's work.
+     *
+     * Only for a call made for the administrator who owns the Work: the App reaches every
+     * repository it is installed on, so anyone else keeps the reach of their own connection.
+     */
+    private async tryResolveAdminWorkToken(
+        options: GitFacadeOptions,
+        repositoryOwner: string | null | undefined,
+    ): Promise<string | null> {
+        if (!this.serviceGitHubApp || !options.workId || !repositoryOwner) return null;
+        if (options.providerId !== 'github') return null;
+
+        const organizations = config.everWorks.serviceGitHubApp.getAdminWorkOrgs();
+        if (!organizations.includes(repositoryOwner.toLowerCase())) return null;
+
+        const work = await this.workRepository.findById(options.workId).catch(() => null);
+        const workOwner = work?.user;
+        const isCallForWorkOwner = Boolean(workOwner) && workOwner.id === options.userId;
+        if (!isCallForWorkOwner || workOwner.isPlatformAdmin !== true) return null;
+
+        return this.serviceGitHubApp.tokenFor(repositoryOwner);
     }
 
     private async getInstallationTokenForWork(options: GitFacadeOptions): Promise<string | null> {

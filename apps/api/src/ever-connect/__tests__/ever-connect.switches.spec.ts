@@ -1,5 +1,12 @@
 // The Organization module pulls in the whole auth stack; this test needs only
 // its name in the link module's imports.
+// The feed is off in these linking tests. Loading its optional Work module would
+// bootstrap the entire API, including the ESM-only interactive login provider.
+jest.mock('@ever-works/agent/services', () => ({
+    WorkModule: class WorkModule {},
+    WorkSiService: class WorkSiService {},
+}));
+
 jest.mock('../../organizations/organizations.module', () => ({
     OrganizationsModule: class OrganizationsModule {},
 }));
@@ -15,6 +22,7 @@ import {
     isBlueprintHandoffEnabled,
     isEntitlementGatesEnabled,
     isEntitlementsEnabled,
+    isEverAiEnabled,
     isHeartbeatEnabled,
     isLinkCodesEnabled,
 } from '../ever-connect.switches';
@@ -29,6 +37,7 @@ const ALL_OFF = {
     appsWrite: false,
     appsRepository: false,
     blueprintHandoff: false,
+    everAi: false,
 };
 
 /** What writing for a person needs besides its switch: the apps that may. */
@@ -52,6 +61,7 @@ describe('Ever Connect — switches', () => {
             'blueprintHandoff',
             {},
         ],
+        ['EVER_CONNECT_EVER_AI_ENABLED', isEverAiEnabled, 'everAi', {}],
     ] as const;
 
     it.each(SWITCHES)(

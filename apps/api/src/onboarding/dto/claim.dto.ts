@@ -19,6 +19,16 @@ export class ClaimPreviewResponseDto {
     sourceUrl?: string | null;
 }
 
+export class ClaimRepoTransferDto {
+    @ApiPropertyOptional() owner?: string;
+    @ApiProperty() repo: string;
+    @ApiProperty({ description: 'completed | pending_recipient_acceptance | failed | kept' })
+    status: string;
+    @ApiPropertyOptional() providerAcceptanceUrl?: string;
+    @ApiPropertyOptional() error?: string;
+    @ApiPropertyOptional() reason?: string;
+}
+
 export class ClaimAcceptResponseDto {
     @ApiProperty() invitationId: string;
     @ApiProperty() workId: string;
@@ -33,4 +43,10 @@ export class ClaimAcceptResponseDto {
             'For owner-claim, the path to follow on the git provider to confirm the transfer.',
     })
     providerAcceptanceUrl?: string;
+    @ApiPropertyOptional({
+        type: () => [ClaimRepoTransferDto],
+        description:
+            'For owner-claim, one entry per repository the claim considered. status `kept` means it was not transferred because nothing proves it is this Work’s repository (it stays where it is; `reason` says why).',
+    })
+    repoTransfers?: ClaimRepoTransferDto[];
 }

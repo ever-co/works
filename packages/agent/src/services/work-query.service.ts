@@ -11,7 +11,16 @@ import { WorkOwnershipService } from './work-ownership.service';
 import { normalizeGeneratorError, rethrowAsNormalized } from './utils/error.utils';
 import { assertNotRepositoryWork, isRepositoryWork } from '@src/works/repository-work-guard';
 import { isAppWork } from '@src/works/app-work-guard';
-import { workKindHasRepository } from '@ever-works/contracts';
+import {
+    canConfigureDirectoryChat,
+    truncateWorkSlug,
+    workKindHasRepository,
+    workSlugWithSuffix,
+    type DirectoryChatConfig,
+} from '@ever-works/contracts';
+import { WebsiteTemplateResolverService } from '@src/generators/website-generator/website-template-resolver.service';
+import { publicWorkSiEndpoint, readDirectoryChat, resolveDirectoryChat } from './directory-chat';
+import { WorkSiService } from '../work-si/work-si.service';
 import { trimEdgeChars } from '@src/utils/text.utils';
 import {
     WorkGenerationHistoryDto,
@@ -20,6 +29,7 @@ import {
 import { WorkGenerationHistory } from '@src/entities/work-generation-history.entity';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
 import { WorkWebsiteRepositoryStateService } from './work-website-repository-state.service';
+import { WorkClaimTransferFollowService } from './work-claim-transfer-follow.service';
 import { WorkDeploymentRepository } from '@src/database/repositories/work-deployment.repository';
 import { DeploymentEnvironment, WorkDeployment } from '@src/entities/work-deployment.entity';
 import { WorkCustomDomainRepository } from '@src/database/repositories/work-custom-domain.repository';
@@ -136,6 +146,11 @@ export class WorkQueryService {
         // `effectiveExposed` and simply cannot see a verified custom domain.
         @Optional()
         private readonly workCustomDomainRepository?: WorkCustomDomainRepository,
+        @Optional() private readonly websiteTemplates?: WebsiteTemplateResolverService,
+        @Optional() private readonly hostedSi?: WorkSiService,
+        // Appended last + @Optional(): without it a Work whose owner-claim transfer completed
+        // keeps resolving its repositories under the previous owner, as before.
+        @Optional() private readonly claimTransfers?: WorkClaimTransferFollowService,
     ) {}
 
     async getWorks(
@@ -278,6 +293,7 @@ export class WorkQueryService {
         try {
             const accessResult = await this.ownershipService.ensureAccess(id, user.id);
             const work = accessResult.work;
+            await this.claimTransfers?.followCompletedTransfers(work);
             work.owner = work.getRepoOwner();
             const websiteRepositoryInitialized = await this.websiteRepositoryState.isInitialized(
                 work,
@@ -580,12 +596,19 @@ export class WorkQueryService {
      * **per user**, so the lookup is scoped to `user.id`. Returns the
      * normalized slug we actually checked plus, when taken, a free
      * `<slug>-N` suggestion the UI can offer as a one-click fix.
+     *
+     * `fromName` is for a caller that derives the new Work's slug from its name
+     * instead of passing on one somebody typed: a long name is then shortened
+     * to the limit of a new Work's slug before the check. A suggestion always
+     * fits that limit.
      */
     async checkSlugAvailability(
         rawSlug: string,
         user: User,
+        options: { readonly fromName?: boolean } = {},
     ): Promise<{ available: boolean; slug: string; suggestion?: string }> {
-        const slug = this.normalizeSlug(rawSlug);
+        const normalized = this.normalizeSlug(rawSlug);
+        const slug = options.fromName ? truncateWorkSlug(normalized) : normalized;
         if (!slug) {
             return { available: false, slug: '' };
         }
@@ -601,14 +624,14 @@ export class WorkQueryService {
         // unique even in the (degenerate) case where -2..-20 are all taken.
         let suggestion: string | undefined;
         for (let i = 2; i <= 20; i += 1) {
-            const candidate = `${slug}-${i}`;
+            const candidate = workSlugWithSuffix(slug, i);
             if (!(await this.workRepository.existsByUserAndSlug(user.id, candidate))) {
                 suggestion = candidate;
                 break;
             }
         }
         if (!suggestion) {
-            suggestion = `${slug}-${Date.now().toString(36)}`;
+            suggestion = workSlugWithSuffix(slug, Date.now().toString(36));
         }
 
         return { available: false, slug, suggestion };
@@ -713,6 +736,20 @@ export class WorkQueryService {
         }
     }
 
+    private async directoryTemplate(work: Work): Promise<'classic' | 'minimal' | undefined> {
+        if (!canConfigureDirectoryChat(work.kind, work.websiteTemplateId)) return undefined;
+        if (work.websiteTemplateId === 'classic' || work.websiteTemplateId === 'minimal') {
+            return work.websiteTemplateId;
+        }
+        // Unpinned sites inherit the owner's preference, then the deployment default.
+        const template = await this.websiteTemplates?.resolveForWork(work);
+        return template?.id === 'classic' || template?.id === 'minimal' ? template.id : undefined;
+    }
+
+    private async chatEndpoint(work: Work) {
+        return publicWorkSiEndpoint(work) ?? (await this.hostedSi?.availableEndpoint(work));
+    }
+
     async getWebsiteSettings(workId: string, user: User) {
         // Any access level can view settings
         const { work } = await this.ownershipService.ensureCanView(workId, user.id);
@@ -731,8 +768,19 @@ export class WorkQueryService {
 
         try {
             const config = await this.dataGenerator.getConfig(work, user);
+            const template = await this.directoryTemplate(work);
             return {
                 status: 'success',
+                directoryChat: template
+                    ? {
+                          ...readDirectoryChat(
+                              template,
+                              await this.chatEndpoint(work),
+                              config?.aiChat,
+                          ),
+                          hosted: this.hostedSi?.configured(work) ?? false,
+                      }
+                    : null,
                 company_name: config?.company_name || defaultCompanyName,
                 company_website: config?.company_website || '',
                 settings: config?.settings || {},
@@ -767,6 +815,7 @@ export class WorkQueryService {
         workId: string,
         user: User,
         dto: {
+            aiChat?: DirectoryChatConfig;
             company_name?: string;
             company_website?: string;
             categories_enabled?: boolean;
@@ -823,8 +872,18 @@ export class WorkQueryService {
             assertNotRepositoryWork(work, 'website settings update');
         }
 
+        const { aiChat, custom_menu, company_name, company_website, ...settings } = dto;
+        const chat =
+            aiChat === undefined
+                ? undefined
+                : resolveDirectoryChat(
+                      await this.directoryTemplate(work),
+                      aiChat.enabled && aiChat.connection === 'work-si'
+                          ? await this.chatEndpoint(work)
+                          : undefined,
+                      aiChat,
+                  );
         try {
-            const { custom_menu, company_name, company_website, ...settings } = dto;
             await this.dataGenerator.updateWebsiteSettings(
                 work,
                 user,
@@ -832,6 +891,7 @@ export class WorkQueryService {
                 custom_menu,
                 company_name,
                 company_website,
+                chat,
             );
             return {
                 status: 'success',

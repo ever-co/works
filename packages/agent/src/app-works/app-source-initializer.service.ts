@@ -1,5 +1,6 @@
 import { HttpException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import {
+    APP_SPEC_FILE_MAX_BYTES,
     APP_SOURCE_REPOSITORY_TYPE_BY_MODE,
     APP_SOURCE_SPEC_FILE,
     APP_SOURCE_SPEC_KIND,
@@ -9,9 +10,16 @@ import {
     type AppSourceBlock,
     type AppSourceRecord,
 } from '@ever-works/contracts';
-import { GitProviderRequestError } from '@ever-works/plugin';
+import { GitProviderRequestError, type GitFileBytes } from '@ever-works/plugin';
 import * as yaml from 'yaml';
 import { parseWorksYaml } from '../works-config/works-yaml';
+import { appSpecTextOfBytes } from '../works-config/schema/v2/app-spec-v2.text-bytes';
+import {
+    patchWorksYamlText,
+    WorksYamlNotWritableError,
+    type WorksYamlNotWritable,
+} from '../works-config/works-yaml-patch';
+import { notWritableDetails, notWritableSummary } from '../works-config/works-yaml-change-summary';
 import { APP_LICENSE_SERVICE } from '../app-runtime/app-license-gate';
 import { AppSpecService } from '../app-spec/app-spec.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
@@ -168,6 +176,14 @@ export const APP_SOURCE_INITIALIZER_FAILURES = {
     headUnreadable: 'head_unreadable',
     /** `.works/works.yml` is not a YAML object, or the loader refused it. */
     worksYmlUnparseable: 'works_yml_unparseable',
+    /**
+     * `.works/works.yml` parses, but the source block cannot be written by changing its text
+     * only (APW-18): a field is reached through a YAML alias (`aliased_value`) or only writing
+     * the file anew could make the change (`not_spliceable`). The file is left as it is; the
+     * Activity row carries the reason, the path and the value to write, so the member can set
+     * it themselves.
+     */
+    worksYmlNotWritable: 'works_yml_not_writable',
     /** `.works/works.yml` declares another kind — refused, file untouched. */
     worksYmlOtherKind: 'works_yml_other_kind',
     /** The provider cannot commit a file without a clone (APW-03 T22 absent). */
@@ -218,6 +234,8 @@ export interface AppBlueprintApplyOutcome {
     readonly code?: string;
     /** An alternative spelling of {@link code}, for a service that answers `reason`. */
     readonly reason?: string;
+    /** With `worksYmlNotWritable`: the change that could not be written (APW-18). */
+    readonly notWritable?: WorksYamlNotWritable;
 }
 
 /** APW-03 T28's `AppBlueprintApplyService`, as the ready handler consumes it. */
@@ -371,6 +389,8 @@ interface InitializerContext {
     gitOptions: GitFacadeOptions;
     createdByThisWork: boolean;
     blueprintId: string | null;
+    /** The Blueprint version the member was shown at create time (`null` on older Works). */
+    blueprintVersion: string | null;
     blueprintMatchSource: string | null;
     /** `false` only when the member explicitly declined FR-29a's automatic start. */
     autoProvision: boolean;
@@ -382,6 +402,8 @@ interface InitializerContext {
 interface MinimalPathResult {
     outcome: 'initialized' | 'unchanged' | 'waiting_for_setup_pr' | 'failed';
     reason?: string;
+    /** With `works_yml_not_writable`: the change that could not be written (APW-18). */
+    notWritable?: WorksYamlNotWritable;
     /** The commit the source is on: the one `commitFiles` returned, or the head read. */
     sha: string | null;
     setupPullRequestUrl?: string;
@@ -395,7 +417,14 @@ interface MinimalPathResult {
  * `strictNullChecks: false`, under which a boolean discriminant does not narrow a union
  * (the rule `app-deploy-preconditions.service.ts:158-162` records).
  */
-type ReadResult<T> = { status: 'ok'; value: T } | { status: 'failed'; reason: string };
+type ReadResult<T> =
+    | { status: 'ok'; value: T }
+    | {
+          status: 'failed';
+          reason: string;
+          /** With `blueprint_worksYmlNotWritable`: the change the Blueprint text could not take. */
+          notWritable?: WorksYamlNotWritable;
+      };
 
 @Injectable()
 export class AppSourceInitializerService implements AppForkReadyHandler {
@@ -488,23 +517,40 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
         // repository this Work created) or ONE setup pull request (anything else) —
         // the file still has exactly one writer per run. A service without `compose`
         // keeps the original "request and wait" contract.
+        //
+        // A file already on the default branch is never replaced (APW-01 FR-29: "Any
+        // other content already in that file MUST be preserved"): another kind, or a file
+        // that cannot be read, is refused before anything is composed — the minimal path's
+        // own refusals — and an App spec already there is merged with the Blueprint and
+        // proposed as a pull request, never committed over (APW-03 FR-46).
         let base = current.value;
         let blueprintApplied = false;
+        let forcePullRequest = false;
         if (context.blueprintId && !recordsBlueprint(current.value, context.blueprintId)) {
             const inline = inlineApplyOf(this.blueprintApply);
             if (!inline) {
                 return this.requestBlueprint(context);
             }
-            const composed = await this.composeBlueprint(context, inline);
-            if (composed.status !== 'ok') {
-                return this.fail(context, composed.reason);
+            const refusal = await this.refuseExistingFile(context, current.value);
+            if (refusal) {
+                return this.fail(context, refusal);
             }
-            base = composed.value;
+            const composed = await this.composeBlueprint(context, inline, current.value);
+            if (composed.status !== 'ok') {
+                return this.fail(context, composed.reason, composed.notWritable);
+            }
+            base = composed.value.text;
+            forcePullRequest = composed.value.review;
             blueprintApplied = true;
         }
 
         // ── steps 3–6: the minimal path ───────────────────────────────────────
-        const minimal = await this.initializeSource(context, base, head.value);
+        const minimal = await this.initializeSource(context, base, head.value, {
+            // The composed Blueprint is not what is on the branch, whatever its
+            // `spec.source` says: only the file read at head can be `unchanged`.
+            baseIsCurrent: !blueprintApplied,
+            forcePullRequest,
+        });
 
         if (blueprintApplied) {
             await this.reportBlueprintLanding(context, minimal);
@@ -618,6 +664,7 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
             },
             createdByThisWork: record.createdByThisWork === true,
             blueprintId: firstNonEmpty(record.blueprintId) ?? null,
+            blueprintVersion: firstNonEmpty(record.blueprintVersion) ?? null,
             blueprintMatchSource: firstNonEmpty(record.blueprintMatchSource) ?? null,
             // Absent means ON (APW-01 plan §3.3); only an explicit `false` skips step 8's
             // `start`. The flag is read from the Work row on EVERY invocation, so the
@@ -699,33 +746,125 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
      * a 404 (the provider's own documented behaviour), and this handler reads that as
      * `''` — a fork whose default branch has no `.works/` directory yet, which is the
      * normal case for the first commit an App Work ever lands.
+     *
+     * APW-18: when the provider gives the file's **bytes**, they are read instead (S1 §1: a
+     * document is UTF-8). A file with a byte that is not UTF-8 is `works_yml_unparseable` in
+     * every version, the file untouched: writing its text back would put U+FFFD where the
+     * person's bytes were, and this handler writes the file. (The validator still reads a
+     * version 1 file as today, each such byte a U+FFFD; it writes nothing.) A UTF-8 file
+     * reads as before, its text the one the provider's own read gives. The read asks for {@link APP_SPEC_FILE_MAX_BYTES}
+     * at most: a larger file is not downloaded and is `works_yml_unparseable` too, untouched,
+     * since no App spec of that size can be read (the evaluation refuses it as `file_too_large`).
      */
     private async readFile(
         context: InitializerContext,
         path: string,
         sha: string,
     ): Promise<ReadResult<string>> {
-        const file = await this.safe(() =>
+        const file = await this.readBytes(context, path, sha);
+        if (file !== undefined) {
+            if (file === null) {
+                return { status: 'ok', value: '' };
+            }
+            const bytes = file.bytes;
+            if (bytes === null) {
+                this.logger.warn(
+                    `App source initializer: ${path} on ${context.owner}/${context.repo} is ` +
+                        `${file.size} bytes, over the ${APP_SPEC_FILE_MAX_BYTES} an App spec may have; ` +
+                        `it is not read and left as it is.`,
+                );
+                return {
+                    status: 'failed',
+                    reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlUnparseable,
+                };
+            }
+            const read = appSpecTextOfBytes(bytes);
+            if (read.notUtf8 !== null) {
+                this.logger.warn(
+                    `App source initializer: ${path} on ${context.owner}/${context.repo} is not ` +
+                        `UTF-8 at byte ${read.notUtf8.byte}; the file is left as it is.`,
+                );
+                return {
+                    status: 'failed',
+                    reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlUnparseable,
+                };
+            }
+            return { status: 'ok', value: read.text };
+        }
+        const text = await this.safe(() =>
             this.git!.getFileContent(context.owner, context.repo, path, context.gitOptions, sha),
         );
-        if (file === null) {
+        if (text === null) {
             return { status: 'ok', value: '' };
         }
         return {
             status: 'ok',
-            value: typeof file.content === 'string' ? file.content : '',
+            value: typeof text.content === 'string' ? text.content : '',
         };
+    }
+
+    /**
+     * The file's bytes and size (APW-18): `undefined` when the provider has no bytes read,
+     * `null` for no file — and, as {@link safe} answers for the text, for a read that failed.
+     */
+    private async readBytes(
+        context: InitializerContext,
+        path: string,
+        sha: string,
+    ): Promise<GitFileBytes | null | undefined> {
+        if (typeof this.git!.getFileBytes !== 'function') {
+            return undefined;
+        }
+        try {
+            return await this.git!.getFileBytes(
+                context.owner,
+                context.repo,
+                path,
+                context.gitOptions,
+                sha,
+                APP_SPEC_FILE_MAX_BYTES,
+            );
+        } catch (error) {
+            this.logger.warn(
+                `App source initializer: a collaborator call failed (${errorText(error)}).`,
+            );
+            return null;
+        }
     }
 
     /* ---------------------------------------------------------------------- *
      * Step 2a — the Blueprint path (plan §6 step 2, ACC-01-19)
      * ---------------------------------------------------------------------- */
 
-    /** APW-03 T28's inline compose: the Blueprint document, or the named refusal. */
+    /**
+     * Before a Blueprint is composed over the file already on the default branch: that
+     * file must be readable and must declare `kind: app` (or nothing) — the two refusals
+     * the minimal path has (plan §9's failure table), which the Blueprint path used to
+     * skip by composing over the file instead of reading it. `null` when it may proceed.
+     */
+    private async refuseExistingFile(
+        context: InitializerContext,
+        current: string,
+    ): Promise<string | null> {
+        if (!current.trim()) {
+            return null;
+        }
+        const parsed = await this.parseExisting(context, current);
+        if (typeof parsed === 'string') {
+            return parsed;
+        }
+        const declared = declaredKind(parsed);
+        return declared && declared !== APP_SOURCE_SPEC_KIND
+            ? APP_SOURCE_INITIALIZER_FAILURES.worksYmlOtherKind
+            : null;
+    }
+
+    /** APW-03 T28's inline compose: the document to land, or the named refusal. */
     private async composeBlueprint(
         context: InitializerContext,
         inline: InlineBlueprintApply,
-    ): Promise<ReadResult<string>> {
+        current: string,
+    ): Promise<ReadResult<{ text: string; review: boolean }>> {
         const blueprintId = context.blueprintId as string;
         try {
             const composed = await inline.compose({
@@ -740,6 +879,9 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
                     context.relation === 'link'
                         ? context.owner
                         : (context.record.upstream?.owner ?? null),
+                // The release the member was shown (APW-01 FR-29), and the file it lands on.
+                blueprintVersion: context.blueprintVersion,
+                currentText: current,
             });
             if (composed?.status === 'composed' && typeof composed.text === 'string') {
                 if (composed.dropped && composed.dropped.length > 0) {
@@ -748,17 +890,32 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
                             `was adapted for relation ${context.relation} (dropped ${composed.dropped.join(', ')}).`,
                     );
                 }
-                return { status: 'ok', value: composed.text };
+                return {
+                    status: 'ok',
+                    value: { text: composed.text, review: composed.review === true },
+                };
             }
             const code = firstNonEmpty(composed?.code) ?? 'unavailable';
             await this.safe(() =>
                 inline.recordOutcome(
                     context.work.id,
-                    { kind: 'failed', reason: code },
+                    {
+                        kind: 'failed',
+                        reason: code,
+                        ...(composed?.notWritable === undefined
+                            ? {}
+                            : { notWritable: composed.notWritable }),
+                    },
                     context.work.userId,
                 ),
             );
-            return { status: 'failed', reason: `${BLUEPRINT_FAILURE_PREFIX}${code}` };
+            return {
+                status: 'failed',
+                reason: `${BLUEPRINT_FAILURE_PREFIX}${code}`,
+                ...(composed?.notWritable === undefined
+                    ? {}
+                    : { notWritable: composed.notWritable }),
+            };
         } catch (error) {
             this.logger.warn(
                 `App source initializer: composing Blueprint "${blueprintId}" for work ` +
@@ -780,7 +937,13 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
         if (!inline) return;
         const landing: InlineBlueprintLanding =
             minimal.outcome === 'failed'
-                ? { kind: 'failed', reason: minimal.reason ?? 'unexpected' }
+                ? {
+                      kind: 'failed',
+                      reason: minimal.reason ?? 'unexpected',
+                      ...(minimal.notWritable === undefined
+                          ? {}
+                          : { notWritable: minimal.notWritable }),
+                  }
                 : minimal.outcome === 'waiting_for_setup_pr'
                   ? {
                         kind: 'pull_request',
@@ -864,6 +1027,7 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
 
         let refusal: string | null = null;
         let threwWithoutCode = false;
+        let notWritable: WorksYamlNotWritable | undefined;
         try {
             const answer = await this.blueprintApply.request(context.work.id, blueprintId, {
                 userId: context.work.userId,
@@ -873,6 +1037,7 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
                 confirmForkMatch: false,
             });
             refusal = refusalCodeOf(answer);
+            notWritable = (answer as AppBlueprintApplyOutcome | undefined)?.notWritable;
         } catch (error) {
             refusal = refusalCodeOfError(error);
             threwWithoutCode = refusal === null;
@@ -885,7 +1050,7 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
         }
 
         if (refusal !== null && refusal !== APPLY_IN_PROGRESS_CODE) {
-            return this.fail(context, `${BLUEPRINT_FAILURE_PREFIX}${refusal}`);
+            return this.fail(context, `${BLUEPRINT_FAILURE_PREFIX}${refusal}`, notWritable);
         }
         if (threwWithoutCode) {
             // A fault with no §4.2 code is NOT an acceptance: reporting
@@ -915,13 +1080,25 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
         context: InitializerContext,
         current: string,
         head: string,
+        options: { baseIsCurrent: boolean; forcePullRequest: boolean } = {
+            baseIsCurrent: true,
+            forcePullRequest: false,
+        },
     ): Promise<MinimalPathResult> {
         const composed = await this.composeDocument(context, current);
         if (typeof composed === 'string') {
             return { outcome: 'failed', reason: composed, sha: null };
         }
+        if ('notWritable' in composed) {
+            return {
+                outcome: 'failed',
+                reason: APP_SOURCE_INITIALIZER_FAILURES.worksYmlNotWritable,
+                notWritable: composed.notWritable,
+                sha: null,
+            };
+        }
 
-        if (composed.unchanged) {
+        if (composed.unchanged && options.baseIsCurrent) {
             // The source is already exactly what this handler would write — which is what
             // the `setup_merged` re-invocation of a link returns, and what a file that
             // already holds the Blueprint plus `spec.source` returns.
@@ -937,7 +1114,9 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
             };
         }
 
-        if (context.createdByThisWork) {
+        // FR-45 / FR-46: one commit only on a repository this Work created AND only when
+        // nothing of the member's own is being merged; every other case is reviewed.
+        if (context.createdByThisWork && !options.forcePullRequest) {
             return this.commitOnDefaultBranch(context, composed.text, head, capability);
         }
 
@@ -961,7 +1140,9 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
     private async composeDocument(
         context: InitializerContext,
         current: string,
-    ): Promise<{ text: string; unchanged: boolean } | string> {
+    ): Promise<
+        { text: string; unchanged: boolean } | { notWritable: WorksYamlNotWritable } | string
+    > {
         const source: AppSourceBlock = {
             relation: context.relation,
             // `upstream` is forbidden for a link (schema R13) and is the single
@@ -1002,7 +1183,21 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
             return { text: current, unchanged: true };
         }
 
-        return { text: serializeDocument(parsed, source), unchanged: false };
+        try {
+            return { text: writeSourceBlock(current, parsed, source), unchanged: false };
+        } catch (error) {
+            // APW-18: the source block cannot be written by changing its text only — a field
+            // is reached through a YAML alias, or only writing the file anew could make the
+            // change. The file is left untouched (S1 §8) and the change is named.
+            if (!(error instanceof WorksYamlNotWritableError)) throw error;
+            this.logger.warn(
+                `App source: work ${context.work.id}'s .works/works.yml is left as it is ` +
+                    `(${error.reason}: ${error.path.join('.')}).`,
+            );
+            return {
+                notWritable: { reason: error.reason, path: error.path, value: error.value },
+            };
+        }
     }
 
     /**
@@ -1449,11 +1644,20 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
                 actionType: APP_SOURCE_ACTIVITY_ACTION_TYPE as unknown as ActivityActionType,
                 action,
                 status: failed ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
+                // APW-18: a change the file could not take is named in the summary (the line
+                // the Work's Activity shows), so the person can make it by hand.
                 summary: failed
-                    ? 'The App source could not be recorded in the Work Repository'
+                    ? result.notWritable === undefined
+                        ? APP_SOURCE_FAILED_SUMMARY
+                        : notWritableSummary(APP_SOURCE_FAILED_SUMMARY, result.notWritable)
                     : 'The App source was recorded in the Work Repository',
                 details: failed
-                    ? { reason: result.reason ?? APP_SOURCE_INITIALIZER_FAILURES.unexpected }
+                    ? {
+                          reason: result.reason ?? APP_SOURCE_INITIALIZER_FAILURES.unexpected,
+                          ...(result.notWritable === undefined
+                              ? {}
+                              : { notWritable: notWritableDetails(result.notWritable) }),
+                      }
                     : {
                           blueprint,
                           setupPullRequest: result.outcome === 'waiting_for_setup_pr',
@@ -1510,10 +1714,19 @@ export class AppSourceInitializerService implements AppForkReadyHandler {
      * ---------------------------------------------------------------------- */
 
     /** The one Activity row a short-circuit failure answers with. */
-    private async fail(context: InitializerContext, reason: string): Promise<AppForkReadyOutcome> {
+    private async fail(
+        context: InitializerContext,
+        reason: string,
+        notWritable?: WorksYamlNotWritable,
+    ): Promise<AppForkReadyOutcome> {
         await this.recordActivity(
             context,
-            { outcome: 'failed', reason, sha: null },
+            {
+                outcome: 'failed',
+                reason,
+                sha: null,
+                ...(notWritable === undefined ? {} : { notWritable }),
+            },
             Boolean(context.blueprintId),
         );
         return { result: 'failed', reason };
@@ -1560,7 +1773,7 @@ const APPLY_IN_PROGRESS_CODE = 'applyInProgress';
 type InlineBlueprintLanding =
     | { kind: 'commit'; sha: string; url?: string }
     | { kind: 'pull_request'; number: number; url: string }
-    | { kind: 'failed'; reason: string };
+    | { kind: 'failed'; reason: string; notWritable?: WorksYamlNotWritable };
 
 /** APW-03 T28's inline half (`AppBlueprintApplyService.compose` / `recordOutcome`). */
 interface InlineBlueprintApply {
@@ -1571,7 +1784,18 @@ interface InlineBlueprintApply {
         matchSource?: string | null;
         userId?: string;
         sourceOwner?: string | null;
-    }): Promise<{ status: string; text?: string; dropped?: readonly string[]; code?: string }>;
+        blueprintVersion?: string | null;
+        currentText?: string | null;
+    }): Promise<{
+        status: string;
+        text?: string;
+        dropped?: readonly string[];
+        code?: string;
+        /** With `worksYmlNotWritable`: the change that could not be written (APW-18). */
+        notWritable?: WorksYamlNotWritable;
+        /** The text merges into an existing App spec: land it as a pull request (FR-46). */
+        review?: boolean;
+    }>;
     recordOutcome(workId: string, landing: InlineBlueprintLanding, userId?: string): Promise<void>;
 }
 
@@ -1591,6 +1815,9 @@ function inlineApplyOf(
 function commitWebUrl(context: { owner: string; repo: string }, sha: string): string {
     return `https://github.com/${context.owner}/${context.repo}/commit/${sha}`;
 }
+
+/** The summary of a failed `app.source.*` Activity entry. */
+const APP_SOURCE_FAILED_SUMMARY = 'The App source could not be recorded in the Work Repository';
 
 /** The `failed/blueprint_<code>` prefix plan §6 step 2 fixes. */
 const BLUEPRINT_FAILURE_PREFIX = 'blueprint_';
@@ -1660,14 +1887,44 @@ export function serializeDocument(
     existing: Record<string, unknown>,
     source: AppSourceBlock,
 ): string {
+    return yaml.stringify(documentWithSource(existing, source));
+}
+
+/** The document {@link serializeDocument} writes, as data. */
+function documentWithSource(
+    existing: Record<string, unknown>,
+    source: AppSourceBlock,
+): Record<string, unknown> {
     const spec = isRecord(existing.spec) ? existing.spec : {};
-    const next: Record<string, unknown> = {
+    return {
         ...existing,
         version: APP_SOURCE_SPEC_VERSION,
         kind: APP_SOURCE_SPEC_KIND,
         spec: { ...spec, source },
     };
-    return yaml.stringify(next);
+}
+
+/**
+ * {@link serializeDocument}'s document, written into the file's own TEXT: `version`,
+ * `kind` and `spec.source` are set field by field where they stand, and every other byte
+ * — comments, key order, layout — stays as it was (APW-01 FR-29: "Any other content
+ * already in that file MUST be preserved"; the Blueprint's `# verified:` notes are part of
+ * that content). The result always parses to exactly that document (`patchWorksYamlText`).
+ */
+export function writeSourceBlock(
+    text: string,
+    existing: Record<string, unknown>,
+    source: AppSourceBlock,
+): string {
+    return patchWorksYamlText(
+        text,
+        [
+            { path: ['version'], value: APP_SOURCE_SPEC_VERSION },
+            { path: ['kind'], value: APP_SOURCE_SPEC_KIND },
+            { path: ['spec', 'source'], value: source },
+        ],
+        documentWithSource(existing, source),
+    );
 }
 
 /** The kind a document declares — `spec.kind` first, then the root (the loader's rule). */
@@ -1707,8 +1964,11 @@ export function recordsBlueprint(current: string, blueprintId: string): boolean 
  *
  * The setup path's idempotency key: a retry that finds its document on
  * `ever-works/app-setup` commits nothing, so a link lands exactly one commit however many
- * times the readiness job is re-dispatched. Compared semantically (the source block, not
- * the bytes) because a YAML round trip is free to reorder keys.
+ * times the readiness job is re-dispatched. Compared semantically (the whole document, not
+ * the bytes — comments and key order do not count). The WHOLE document, not only the
+ * source block: a branch an earlier run left with the source alone must still receive the
+ * Blueprint spec a later run composed, or the pull request would propose less than the
+ * apply recorded.
  */
 export function branchCarries(current: string, composed: string): boolean {
     if (!current.trim()) {
@@ -1720,12 +1980,27 @@ export function branchCarries(current: string, composed: string): boolean {
         if (!isRecord(left) || !isRecord(right)) {
             return false;
         }
-        const leftSpec = isRecord(left.spec) ? left.spec : {};
-        const rightSpec = isRecord(right.spec) ? right.spec : {};
-        return sameSourceBlock(leftSpec.source, rightSpec.source);
+        return canonicalJson(left) === canonicalJson(right);
     } catch {
         return false;
     }
+}
+
+/** JSON with sorted keys — structural, key-order-insensitive equality. */
+function canonicalJson(value: unknown): string {
+    if (Array.isArray(value)) {
+        return `[${value.map(canonicalJson).join(',')}]`;
+    }
+    if (isRecord(value) && !(value instanceof Date)) {
+        return `{${Object.keys(value)
+            .sort()
+            .map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`)
+            .join(',')}}`;
+    }
+    if (value instanceof Date) {
+        return JSON.stringify(value.toISOString());
+    }
+    return value === undefined ? 'undefined' : (JSON.stringify(value) ?? String(value));
 }
 
 /** Structural (key-order-insensitive) equality of two source blocks. */

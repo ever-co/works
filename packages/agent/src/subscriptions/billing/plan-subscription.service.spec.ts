@@ -1234,6 +1234,87 @@ describe('applyWebhook — activation and revocation', () => {
         expect(written.tenantId).toBeUndefined();
     });
 
+    /**
+     * REGRESSION (LIVE evt_1UitDJDdBrwbGEirywbKhk2j, 2026-12-04). A plan
+     * `checkout.session.completed` carries no subscription object, so it has no period end, and
+     * `user_subscriptions.currentPeriodEnd` is NOT NULL. Writing `null` failed the delivery with
+     * a 500 on the first attempt and on every retry for three days.
+     */
+    describe('a delivery without a billing period end never writes a null period end', () => {
+        const checkout = (overrides: Partial<BillingWebhookEvent> = {}): BillingWebhookEvent =>
+            event({ currentPeriodEnd: null, amountCents: 0, ...overrides });
+
+        function setup() {
+            const subscriptionRepository = makeSubscriptionRepository();
+            const built = build({
+                subscriptionRepository,
+                profileRepository: makeProfileRepository({
+                    findByCustomerId: jest.fn().mockResolvedValue({ userId: 'u1' }),
+                    updateSubscriptionState: jest.fn().mockResolvedValue(undefined),
+                }),
+            });
+            return { ...built, subscriptionRepository };
+        }
+
+        it('a trial checkout that arrives first records the trial end as the period end', async () => {
+            const trialEnd = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000);
+            const { service, subscriptionRepository, subscriptionService } = setup();
+
+            await expect(service.applyWebhook(checkout({ inTrial: true, trialEnd }))).resolves.toBe(
+                'subscription-activated',
+            );
+
+            const written = subscriptionRepository.createOrUpdate.mock.calls[0][1];
+            expect(written.currentPeriodEnd).toEqual(trialEnd);
+            expect(written.trialEndsAt).toEqual(trialEnd);
+            expect(subscriptionService.assignPlanToUser).toHaveBeenCalled();
+        });
+
+        it('a replay for the subscription on file keeps the period end it has', async () => {
+            const { service, subscriptionRepository, subscriptionService } = setup();
+            // The subscription's own delivery already wrote the row, with the provider's period.
+            subscriptionRepository.findActiveByUser.mockResolvedValue({
+                providerSubscriptionId: 'sub_1',
+                currentPeriodEnd: new Date('2027-03-04T09:55:26Z'),
+                trialEndsAt: new Date('2027-03-04T09:55:26Z'),
+                tenantId: null,
+            });
+
+            await expect(
+                service.applyWebhook(
+                    checkout({ inTrial: true, trialEnd: new Date('2027-03-04T09:55:37Z') }),
+                ),
+            ).resolves.toBe('subscription-activated');
+
+            const written = subscriptionRepository.createOrUpdate.mock.calls[0][1];
+            expect(written).not.toHaveProperty('currentPeriodEnd');
+            expect(written.status).toBe('active');
+            expect(subscriptionService.assignPlanToUser).toHaveBeenCalled();
+        });
+
+        it('a paid checkout with no row and no period end leaves the grant to the subscription event', async () => {
+            const { service, subscriptionRepository, subscriptionService } = setup();
+
+            await expect(service.applyWebhook(checkout({ inTrial: false }))).resolves.toBe(
+                'ignored',
+            );
+
+            expect(subscriptionRepository.createOrUpdate).not.toHaveBeenCalled();
+            expect(subscriptionService.assignPlanToUser).not.toHaveBeenCalled();
+        });
+
+        it('a known period end is written as the provider sent it', async () => {
+            const { service, subscriptionRepository } = setup();
+            const periodEnd = new Date('2026-09-01T00:00:00Z');
+
+            await service.applyWebhook(event({ currentPeriodEnd: periodEnd }));
+
+            expect(subscriptionRepository.createOrUpdate.mock.calls[0][1].currentPeriodEnd).toEqual(
+                periodEnd,
+            );
+        });
+    });
+
     it('does not grant an allowance for a self-hosted licence purchase', async () => {
         const { service, planCreditGrantService } = build({
             planRepository: makePlanRepository({

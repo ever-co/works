@@ -136,7 +136,7 @@ green.
 ### GHCR image owner
 
 The images live under `ghcr.io/ever-works/<image>` although the repository is
-`ever-co/ever-works` (moved on 2026-11-05). `k8s-build.yml`, `docker-build-publish-*.yml`,
+`ever-co/works` (moved to `ever-co/works` on 2026-11-05, renamed `ever-co/works` on 2026-12-05). `k8s-build.yml`, `docker-build-publish-*.yml`,
 `docker-hub-publish.yml` and `egress-audit.yml` build every GHCR path from one workflow-level
 variable, `IMAGE_OWNER: ${{ vars.GHCR_IMAGE_OWNER || 'ever-works' }}`, instead of the repository
 owner, so the clusters, ArgoCD Image Updater and the pull secrets keep reading the same paths.
@@ -212,7 +212,7 @@ dependencies are published as caret ranges.
 `@ever-works` scope, "bypass 2FA", at most 90 days (npm's cap for write tokens; classic tokens
 were revoked on 2025-12-09). Rotate it when the job fails with 401 or `E404 PUT`. npm tries
 trusted publishing (OIDC) first, so packages configured with
-`npm trust github <name> --file publish-plugins.yml --repo ever-co/ever-works --allow-publish`
+`npm trust github <name> --file publish-plugins.yml --repo ever-co/works --allow-publish`
 need no token at all. `GITHUB_TOKEN` covers GitHub Packages.
 
 ## Kubernetes Deploy Workflows
@@ -257,8 +257,8 @@ The manifests receive a comprehensive set of environment variables:
 | ----------------- | -------------------------------------------------------------------- |
 | `WEB_URL`         | `https://app.ever.works` (prod) / `https://app-dev.ever.works` (dev) |
 | `ALLOWED_ORIGINS` | `https://app.ever.works,https://api.ever.works`                      |
-| `JWT_SECRET`      | From secrets                                                         |
-| `AUTH_SECRET`     | From secrets                                                         |
+| `AUTH_SECRET`     | From secrets, at least 32 characters                                 |
+| `JWT_SECRET`      | From secrets. Still passed, no longer read by the API                |
 
 **Trigger.dev:**
 
@@ -407,8 +407,8 @@ flowchart LR
 | ---------------------------------------------------- | ----------------------------- |
 | `API_URL`                                            | CI, CLI publish               |
 | `WEB_URL`                                            | CI, CLI publish               |
-| `JWT_SECRET`                                         | K8s deploys                   |
 | `AUTH_SECRET`                                        | K8s deploys                   |
+| `JWT_SECRET`                                         | K8s deploys (no longer read)  |
 | `DIGITALOCEAN_ACCESS_TOKEN`                          | Docker builds, K8s deploys    |
 | `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN`             | Docker Hub publish            |
 | `GITHUB_TOKEN`                                       | Docker builds (auto-provided) |

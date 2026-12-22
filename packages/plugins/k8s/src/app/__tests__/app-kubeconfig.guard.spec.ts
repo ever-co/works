@@ -752,7 +752,7 @@ describe('a mocked 307 from /version is not followed (plan §6.1 step 4)', () =>
 				return new k8s.ResponseContext(
 					307,
 					{ location: 'https://169.254.169.254/version' },
-					{ text: async () => '', binary: async () => Buffer.alloc(0) }
+					{ text: async () => '', binary: async () => Buffer.alloc(0), stream: () => null }
 				);
 			}
 		});

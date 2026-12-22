@@ -170,7 +170,9 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
                         <span
                             className={cn(
                                 'inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform',
-                                enabled ? 'translate-x-4' : 'translate-x-0.5',
+                                enabled
+                                    ? 'translate-x-4 rtl:-translate-x-4'
+                                    : 'translate-x-0.5 rtl:-translate-x-0.5',
                             )}
                         />
                     </button>

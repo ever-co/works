@@ -36,15 +36,6 @@ import { DeploymentVerifierService } from './deployment-verifier.service';
 // `@ever-works/agent/plugins` is mocked above.
 import { createLazyPluginProxy } from '../../../../../../packages/agent/src/plugins/services/lazy-plugin-proxy';
 
-type DeploymentReadyState =
-    | 'BUILDING'
-    | 'ERROR'
-    | 'INITIALIZING'
-    | 'QUEUED'
-    | 'READY'
-    | 'CANCELED'
-    | 'TIMEOUT';
-
 const POLL_INTERVAL_MS = 10 * 1000;
 const FETCH_LIMIT = 18;
 
@@ -155,6 +146,47 @@ describe('DeploymentVerifierService', () => {
             expect((service as any).queue.has('work-A')).toBe(true);
             expect((service as any).queue.has('work-B')).toBe(true);
             expect(eventEmitter.emit).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('the outcome names the deployment it verified', () => {
+        beforeEach(() => {
+            jest.useFakeTimers().setSystemTime(new Date('2026-01-01T00:00:00Z'));
+        });
+
+        it('READY carries the deployment id the verification was started with', async () => {
+            deployFacade.lookupExistingDeployment.mockResolvedValueOnce({
+                found: true,
+                website: 'https://acme-site.example.com',
+                deploymentState: 'READY',
+            });
+            pluginRegistry.get.mockReturnValueOnce({ plugin: { providerName: 'Vercel' } } as any);
+
+            await service.startVerification(buildWork() as any, 'user-1', undefined, 'dep-9');
+            await jest.advanceTimersByTimeAsync(POLL_INTERVAL_MS);
+
+            const completedEvent = eventEmitter.emit.mock.calls.find(
+                (c) => c[0] === DeploymentCompletedEvent.EVENT_NAME,
+            );
+            expect((completedEvent?.[1] as any).payload.deploymentId).toBe('dep-9');
+        });
+
+        it("a new verification of the Work cancels the previous one under the previous deployment's id", async () => {
+            pluginRegistry.get.mockReturnValue({ plugin: { providerName: 'Vercel' } } as any);
+
+            await service.startVerification(buildWork() as any, 'user-1', undefined, 'dep-A');
+            await service.startVerification(buildWork() as any, 'user-1', undefined, 'dep-B');
+
+            const failedEvent = eventEmitter.emit.mock.calls.find(
+                (c) => c[0] === DeploymentFailedEvent.EVENT_NAME,
+            );
+            expect((failedEvent?.[1] as any).payload).toMatchObject({
+                terminalState: 'CANCELED',
+                deploymentId: 'dep-A',
+            });
+
+            const cancel = (service as any).queue.get('work-1');
+            cancel?.();
         });
     });
 

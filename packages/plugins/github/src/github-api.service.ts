@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import { Octokit, RequestError } from 'octokit';
 import type {
+	GitFileBytes,
 	GitProviderRequestOptions,
 	GitRepository,
 	GitUser,
@@ -281,7 +282,8 @@ function labelNames(raw: unknown): readonly string[] | undefined {
 
 /** The fields of a repository GitHub's create response describes. */
 interface CreatedRepositoryPayload {
-	readonly id?: number;
+	/** octokit 5 types GitHub's int64 ids as `number | bigint`. */
+	readonly id?: number | bigint;
 	readonly owner: { readonly login: string };
 	readonly name: string;
 	readonly full_name: string;
@@ -307,7 +309,7 @@ function createdRepository(data: CreatedRepositoryPayload): GitRepository {
 		isPrivate: data.private,
 		url: data.html_url,
 		cloneUrl: data.clone_url,
-		...(typeof data.id === 'number' ? { id: String(data.id) } : {})
+		...(typeof data.id === 'number' || typeof data.id === 'bigint' ? { id: String(data.id) } : {})
 	};
 }
 
@@ -1736,7 +1738,8 @@ export class GitHubApiService {
 		// for a moment while GitHub finishes it. Neither the id nor the repository is lost then:
 		// the generated one is answered, and the caller waits for it as for any new repository.
 		const readBack = await this.getRepository(targetOwner, options.name, token, baseUrl);
-		const id = typeof generated?.id === 'number' ? String(generated.id) : undefined;
+		const id =
+			typeof generated?.id === 'number' || typeof generated?.id === 'bigint' ? String(generated.id) : undefined;
 		if (readBack) return id === undefined ? readBack : { ...readBack, id };
 		return generated?.full_name ? createdRepository(generated) : null;
 	}
@@ -2072,6 +2075,32 @@ export class GitHubApiService {
 			};
 		} catch (err) {
 			if (err instanceof RequestError && err.status === 404) {
+				return null;
+			}
+			throw err;
+		}
+	}
+
+	/**
+	 * The commit sha a ref names (a tag, a branch or a sha), through
+	 * `repos.getCommit` — which peels an annotated tag to its commit, unlike
+	 * `git.getRef`. `per_page: 1` because only the commit's own `sha` is read, never
+	 * its file list. A 404 (no such repository or ref) and a 422 (GitHub's "No commit
+	 * found for SHA" for a ref it cannot resolve) are `null`; anything else throws.
+	 */
+	async getCommitShaForRef(
+		owner: string,
+		repo: string,
+		ref: string,
+		token: string,
+		baseUrl?: string
+	): Promise<string | null> {
+		const octokit = this.createOctokit(token, baseUrl);
+		try {
+			const { data } = await octokit.rest.repos.getCommit({ owner, repo, ref, per_page: 1 });
+			return typeof data?.sha === 'string' && /^[0-9a-f]{40}$/i.test(data.sha) ? data.sha.toLowerCase() : null;
+		} catch (err) {
+			if (err instanceof RequestError && (err.status === 404 || err.status === 422)) {
 				return null;
 			}
 			throw err;
@@ -2721,7 +2750,8 @@ export class GitHubApiService {
 			});
 
 			return (data ?? []).slice(0, REVIEWS_PER_PAGE).map((review) => ({
-				id: review.id,
+				// octokit 5 types int64 ids as `number | bigint`; GitHub's ids fit a number.
+				id: Number(review.id),
 				state: REVIEW_STATE_MAP[review.state ?? ''] ?? 'commented',
 				author: review.user?.login ?? null,
 				submittedAt: review.submitted_at ?? null,
@@ -2755,7 +2785,7 @@ export class GitHubApiService {
 			});
 
 			return (data ?? []).slice(0, REVIEWS_PER_PAGE).map((comment) => ({
-				id: comment.id,
+				id: Number(comment.id),
 				author: comment.user?.login ?? null,
 				body: truncateUtf8(comment.body ?? '', REVIEW_COMMENT_BODY_MAX_BYTES),
 				path: comment.path ?? null,
@@ -2838,7 +2868,7 @@ export class GitHubApiService {
 			body
 		});
 
-		return { id: data.id, body: data.body || '' };
+		return { id: Number(data.id), body: data.body || '' };
 	}
 
 	/**
@@ -3085,6 +3115,60 @@ export class GitHubApiService {
 	}
 
 	/**
+	 * APW-18 — the same read as {@link getFileContent}, but the file's bytes as GitHub sent them (base64 undone, nothing
+	 * decoded), so a byte that is not UTF-8 reaches the caller unchanged. `null` for no such file or a path that is not
+	 * a file.
+	 *
+	 * The contents answer carries the file's `size` either way, so a file larger than `maxBytes` is answered with its
+	 * size and `bytes: null`, and nothing more is downloaded. Over 1 MB the contents API sends no content
+	 * (`encoding: 'none'`, `content: ''`); a file that size within `maxBytes` (or with none given) is then read through
+	 * the blob API by its `sha` (up to 100 MB), so it never reads as an empty file.
+	 */
+	async getFileBytes(
+		owner: string,
+		repo: string,
+		path: string,
+		token: string,
+		ref?: string,
+		baseUrl?: string,
+		maxBytes?: number
+	): Promise<GitFileBytes | null> {
+		const octokit = this.createOctokit(token, baseUrl);
+
+		try {
+			const { data } = await octokit.rest.repos.getContent({
+				owner,
+				repo,
+				path,
+				ref
+			});
+
+			if ('content' in data && data.type === 'file') {
+				const size = data.size;
+				if (maxBytes !== undefined && size > maxBytes) {
+					return { size, bytes: null };
+				}
+				if ((data.encoding === 'none' || data.content === '') && size > 0) {
+					const { data: blob } = await octokit.rest.git.getBlob({ owner, repo, file_sha: data.sha });
+					const bytes = new Uint8Array(
+						Buffer.from(blob.content, blob.encoding === 'base64' ? 'base64' : 'utf8')
+					);
+					return { size: bytes.length, bytes };
+				}
+				const bytes = new Uint8Array(Buffer.from(data.content, 'base64'));
+				return { size: bytes.length, bytes };
+			}
+
+			return null;
+		} catch (err) {
+			if (err instanceof RequestError && err.status === 404) {
+				return null;
+			}
+			throw err;
+		}
+	}
+
+	/**
 	 * EW-641 Phase 1B/d row 18b — list commits touching `path` via
 	 * `GET /repos/{owner}/{repo}/commits?path=…`. Newest first, capped
 	 * to `[1, 100]` (the GitHub `per_page` limit).
@@ -3112,17 +3196,15 @@ export class GitHubApiService {
 			// `commit.author.name` field is set but `data.author` (the
 			// repo-user record) is null — fall back to the commit-level
 			// author so the dialog still shows a meaningful display name.
-			return data.map(
-				(row): GitCommit => ({
-					sha: row.sha,
-					message: row.commit.message,
-					author: {
-						name: row.commit.author?.name ?? row.author?.login ?? '',
-						email: row.commit.author?.email ?? ''
-					},
-					date: row.commit.author?.date ?? row.commit.committer?.date ?? ''
-				})
-			);
+			return data.map((row): GitCommit => ({
+				sha: row.sha,
+				message: row.commit.message,
+				author: {
+					name: row.commit.author?.name ?? row.author?.login ?? '',
+					email: row.commit.author?.email ?? ''
+				},
+				date: row.commit.author?.date ?? row.commit.committer?.date ?? ''
+			}));
 		} catch (err) {
 			if (err instanceof RequestError && err.status === 404) {
 				return [];

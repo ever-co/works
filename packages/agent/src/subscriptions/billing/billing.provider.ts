@@ -252,7 +252,10 @@ export interface OffSessionChargeRequest {
 }
 
 export interface OffSessionChargeResult {
-    /** Provider payment id; becomes the ledger idempotency key suffix. */
+    /**
+     * Provider id of what was charged (Stripe: the auto-recharge INVOICE), for correlation and logs
+     * only. Credits are granted by the webhook, keyed on the provider event id, never on this.
+     */
     readonly paymentId: string;
     /** `succeeded` credits immediately; `pending` waits for the webhook. */
     readonly status: 'succeeded' | 'pending' | 'failed';
@@ -448,7 +451,7 @@ export interface BillingPortalSession {
  * type must never 500 a webhook (the provider would retry forever).
  */
 export type BillingWebhookEventKind =
-    /** A credit top-up (checkout or off-session charge) settled. */
+    /** A credit top-up (checkout, or the off-session auto-recharge invoice) settled. */
     | 'credits.purchased'
     /** A settled payment was refunded or charged back. */
     | 'credits.refunded'
@@ -508,7 +511,10 @@ export interface BillingWebhookEvent {
     /** Amount the provider actually moved, in cents. Server truth. */
     readonly amountCents: number | null;
     readonly currency: string | null;
-    /** Populated for `invoice.updated`. */
+    /**
+     * Populated for `invoice.updated`, and for a `credits.purchased` that a paid invoice settled
+     * (auto-recharge), so the same delivery also mirrors the invoice.
+     */
     readonly invoice?: BillingInvoiceSnapshot;
     /** Populated for `payment_method.updated` and `payment_method.removed`. */
     readonly paymentMethod?: PaymentMethodSummary;

@@ -106,8 +106,10 @@ export function WorkPluginsList({
                     >
                         <span
                             className={cn(
-                                'absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-white shadow-sm transition-transform duration-200',
-                                showInstalledOnly ? 'translate-x-4' : 'translate-x-0',
+                                'absolute top-0.5 start-0.5 w-3 h-3 rounded-full bg-white shadow-sm transition-transform duration-200',
+                                showInstalledOnly
+                                    ? 'translate-x-4 rtl:-translate-x-4'
+                                    : 'translate-x-0',
                             )}
                         />
                         <input

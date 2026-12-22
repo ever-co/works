@@ -13,7 +13,7 @@ import Link from '@docusaurus/Link';
 // an "Add your company" button that pointed back at the site root. Both are
 // replaced with real Ever Works destinations so every link on the page resolves
 // somewhere useful.
-const SHOWCASE_SUBMISSION_URL = 'https://github.com/ever-co/ever-works/issues/new';
+const SHOWCASE_SUBMISSION_URL = 'https://github.com/ever-co/works/issues/new';
 
 function UserspageHeader() {
 	return (
@@ -26,8 +26,8 @@ function UserspageHeader() {
 				</Heading>
 				<p className="hero__subtitle text--primary">
 					<Translate id="users.subtitle" description="Users page subtitle">
-						Ever Works powers directories, blogs and other content-rich sites that AI agents build, deploy
-						and keep up to date.
+						Ever Works powers websites, apps, directories, blogs and more that AI agents build, deploy and
+						keep up to date.
 					</Translate>
 				</p>
 

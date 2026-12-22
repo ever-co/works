@@ -1,4 +1,13 @@
-jest.mock('pdf-parse/lib/pdf-parse.js', () => jest.fn());
+// pdf-parse v2: `new PDFParse({ data }).getText()`, then `destroy()`.
+jest.mock('pdf-parse', () => {
+    const getText = jest.fn();
+    const destroy = jest.fn(async () => undefined);
+    return {
+        PDFParse: jest.fn(() => ({ getText, destroy })),
+        mockGetText: getText,
+        mockDestroy: destroy,
+    };
+});
 jest.mock('mammoth', () => ({
     __esModule: true,
     default: { convertToHtml: jest.fn() },
@@ -6,7 +15,12 @@ jest.mock('mammoth', () => ({
 }));
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const pdfParseMock = require('pdf-parse/lib/pdf-parse.js') as jest.Mock;
+const pdfParseModule = require('pdf-parse') as {
+    PDFParse: jest.Mock;
+    mockGetText: jest.Mock;
+    mockDestroy: jest.Mock;
+};
+const pdfParseMock = pdfParseModule.mockGetText;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const mammothMock = require('mammoth') as {
     default: { convertToHtml: jest.Mock };
@@ -30,6 +44,8 @@ describe('KnowledgeBaseBufferExtractorService', () => {
 
     beforeEach(() => {
         pdfParseMock.mockReset();
+        pdfParseModule.mockDestroy.mockClear();
+        pdfParseModule.PDFParse.mockClear();
         mammothMock.default.convertToHtml.mockReset();
         mammothMock.convertToHtml.mockReset();
         service = new KnowledgeBaseBufferExtractorService();
@@ -102,7 +118,7 @@ describe('KnowledgeBaseBufferExtractorService', () => {
         it('calls pdf-parse and returns text wrapped via the cap helper', async () => {
             pdfParseMock.mockResolvedValueOnce({
                 text: 'Page 1 body.\n\nPage 2 body.',
-                numpages: 2,
+                total: 2,
             });
 
             const result = await service.extract(Buffer.from('%PDF-fake'), 'application/pdf');
@@ -111,6 +127,8 @@ describe('KnowledgeBaseBufferExtractorService', () => {
             expect(result!.via).toBe('pdf-parse');
             expect(result!.markdown).toBe('Page 1 body.\n\nPage 2 body.');
             expect(pdfParseMock).toHaveBeenCalledTimes(1);
+            expect(pdfParseModule.PDFParse).toHaveBeenCalledWith({ data: expect.any(Buffer) });
+            expect(pdfParseModule.mockDestroy).toHaveBeenCalledTimes(1);
         });
 
         it('also accepts application/x-pdf alias', async () => {
@@ -131,6 +149,7 @@ describe('KnowledgeBaseBufferExtractorService', () => {
             await expect(
                 service.extract(Buffer.from('not-a-pdf'), 'application/pdf'),
             ).rejects.toThrow(/KB PDF extraction failed: corrupt header/);
+            expect(pdfParseModule.mockDestroy).toHaveBeenCalledTimes(1);
         });
     });
 

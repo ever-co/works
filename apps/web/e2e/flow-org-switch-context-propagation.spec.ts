@@ -112,7 +112,8 @@ test.describe('Organization workspace request authority', () => {
         const yo = await createOrganizationViaAPI(request, user.access_token, `Yo ${suffix}`);
 
         // Deliberately make the mutable preference disagree with the first
-        // request. It is a future-login default, never request authority.
+        // request. It decides where an unprefixed entry opens, never request
+        // authority.
         await setLoginDefault(request, user.access_token, yo.slug);
         const sharedTitle = `parallel-same-title-${suffix}`;
 

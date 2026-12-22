@@ -32,7 +32,18 @@ export type SyncEventSkipReason =
 	| 'no-changes'
 	| 'app-not-installed-and-no-credentials'
 	/** The data repository has no `data/` directory: no items to render yet. */
-	| 'data-repo-empty';
+	| 'data-repo-empty'
+	/**
+	 * The git provider reports no `data/` directory at the data repository's
+	 * HEAD: skipped before anything is cloned (no items to render yet).
+	 */
+	| 'no-data-dir'
+	/**
+	 * The data repository is bigger than `DATA_SYNC_MAX_DATA_REPO_SIZE_MB` (the
+	 * provider's reported size): it is not cloned, because the clone runs inside
+	 * the API process.
+	 */
+	| 'data-repo-too-large';
 
 /**
  * Failure classes the render gate maps caught errors to. The set is
@@ -41,11 +52,7 @@ export type SyncEventSkipReason =
  * fallback when nothing matches.
  */
 export type SyncEventErrorClass =
-	| 'data-repo-unreachable'
-	| 'main-repo-push-rejected'
-	| 'work-not-found'
-	| 'timeout'
-	| 'unknown';
+	'data-repo-unreachable' | 'main-repo-push-rejected' | 'work-not-found' | 'timeout' | 'unknown';
 
 export interface SyncEventSuccess {
 	kind: 'success';

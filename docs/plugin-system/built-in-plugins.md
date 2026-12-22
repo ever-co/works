@@ -7,7 +7,7 @@ sidebar_position: 5
 
 # Built-in Plugins
 
-The platform ships with 108 plugins under `packages/plugins/`, spanning **23 of the 28 categories** declared by `PLUGIN_CATEGORIES` in `packages/plugin/src/contracts/plugin-manifest.types.ts`: AI provider, search, content extractor, screenshot, git provider, deployment, data source, pipeline, storage, database, vector store, DNS, secret store resolver, job runtime, email provider, notification channel, connector, metrics, utility, build, identity, integration, and machine provider. (`form`, `theme`, `memory`, `rag`, and `app-dependency` are declared as contracts but have no shipped plugin yet.) This page documents the most widely used ones, with configuration and environment variables for each.
+The platform ships with 117 plugins under `packages/plugins/`, spanning **23 of the 28 categories** declared by `PLUGIN_CATEGORIES` in `packages/plugin/src/contracts/plugin-manifest.types.ts`: AI provider, search, content extractor, screenshot, git provider, deployment, data source, pipeline, storage, database, vector store, DNS, secret store resolver, job runtime, email provider, notification channel, connector, metrics, utility, build, identity, integration, and machine provider. (`form`, `theme`, `memory`, `rag`, and `app-dependency` are declared as contracts but have no shipped plugin yet.) This page documents the most widely used ones, with configuration and environment variables for each.
 
 ## Plugin count by category
 
@@ -16,28 +16,28 @@ Counted from each package's `everworks.plugin.category` field.
 | Category                | Count | Plugin IDs                                                                                                                                                                                                                               |
 | ----------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pipeline`              | 14    | `activepieces`, `agent-pipeline`, `claude-code`, `claude-managed-agent`, `codex`, `composio`, `gemini`, `gtm-pipeline`, `hermes-agent`, `make`, `opencode`, `sim-ai`, `standard-pipeline`, `zapier`                                      |
-| `ai-provider`           | 11    | `anthropic`, `google`, `grok`, `groq`, `lm-studio`, `mistral`, `ollama`, `openai`, `openrouter`, `vercel-ai-gateway`, `vllm`                                                                                                             |
-| `connector`             | 11    | `bluesky-connector`, `discord-connector`, `google-workspace-connector`, `hubspot-connector`, `jira-connector`, `linear-connector`, `mastodon-connector`, `notion-connector`, `pipedrive-connector`, `slack-connector`, `zoom-connector`  |
+| `ai-provider`           | 13    | `anthropic`, `ever-ai`, `fleet-local-ai`, `google`, `grok`, `groq`, `lm-studio`, `mistral`, `ollama`, `openai`, `openrouter`, `vercel-ai-gateway`, `vllm`                                                                                |
 | `utility`               | 12    | `agentmemory`, `browser-automation`, `comparison-generator`, `everworks-playbooks`, `everworks-skills`, `everworks-task-tracker`, `langfuse`, `local-workspace`, `memanto`, `memory-pipeline-modifier`, `pty-local`, `sandbox-workspace` |
+| `connector`             | 11    | `bluesky-connector`, `discord-connector`, `google-workspace-connector`, `hubspot-connector`, `jira-connector`, `linear-connector`, `mastodon-connector`, `notion-connector`, `pipedrive-connector`, `slack-connector`, `zoom-connector`  |
 | `search`                | 9     | `brave`, `brightdata`, `exa`, `firecrawl`, `linkup`, `perplexity`, `serpapi`, `tavily`, `valyu`                                                                                                                                          |
 | `secret-store-resolver` | 7     | `secret-store-aws-sm`, `secret-store-azure-kv`, `secret-store-doppler`, `secret-store-gcp-sm`, `secret-store-infisical`, `secret-store-k8s`, `secret-store-vault`                                                                        |
-| `job-runtime`           | 6     | `job-runtime-bullmq`, `job-runtime-inngest`, `job-runtime-node`, `job-runtime-pgboss`, `job-runtime-temporal`, `job-runtime-trigger`                                                                                                     |
 | `content-extractor`     | 6     | `jina`, `local-content-extractor`, `notion-extractor`, `officecli-extractor`, `pdf-extractor`, `scrapfly`                                                                                                                                |
-| `notification-channel`  | 5     | `discord-channel`, `novu-channel`, `slack-channel`, `telegram-channel`, `whatsapp-channel`                                                                                                                                               |
 | `email-provider`        | 6     | `ever-email-router`, `mailchimp-transactional`, `mailgun`, `postmark`, `resend`, `sendgrid`                                                                                                                                              |
-| `storage`               | 4     | `aws-s3`, `github-storage`, `local-fs`, `minio`                                                                                                                                                                                          |
+| `job-runtime`           | 6     | `job-runtime-bullmq`, `job-runtime-inngest`, `job-runtime-node`, `job-runtime-pgboss`, `job-runtime-temporal`, `job-runtime-trigger`                                                                                                     |
+| `notification-channel`  | 5     | `discord-channel`, `novu-channel`, `slack-channel`, `telegram-channel`, `whatsapp-channel`                                                                                                                                               |
+| `deployment`            | 4     | `cloudflare`, `k8s`, `k8s-apps-tier`, `vercel`                                                                                                                                                                                           |
 | `metrics`               | 4     | `custom-http-metrics`, `google-analytics-metrics`, `posthog-metrics`, `stripe-metrics`                                                                                                                                                   |
-| `vector-store`          | 2     | `pgvector`, `qdrant`                                                                                                                                                                                                                     |
+| `storage`               | 4     | `aws-s3`, `github-storage`, `local-fs`, `minio`                                                                                                                                                                                          |
+| `data-source`           | 3     | `apify`, `ever-pinler`, `external-seo`                                                                                                                                                                                                   |
 | `screenshot`            | 3     | `gotenberg`, `screenshotone`, `urlbox`                                                                                                                                                                                                   |
-| `deployment`            | 2     | `k8s`, `vercel`                                                                                                                                                                                                                          |
-| `git-provider`          | 1     | `github`                                                                                                                                                                                                                                 |
-| `database`              | 1     | `postgres-db`                                                                                                                                                                                                                            |
-| `data-source`           | 1     | `apify`                                                                                                                                                                                                                                  |
-| `dns`                   | 1     | `cloudflare-dns`                                                                                                                                                                                                                         |
+| `integration`           | 2     | `ever-stats-sink`, `github-actions-runners`                                                                                                                                                                                              |
+| `vector-store`          | 2     | `pgvector`, `qdrant`                                                                                                                                                                                                                     |
 | `build`                 | 1     | `github-actions-build`                                                                                                                                                                                                                   |
+| `database`              | 1     | `postgres-db`                                                                                                                                                                                                                            |
+| `dns`                   | 1     | `cloudflare-dns`                                                                                                                                                                                                                         |
+| `git-provider`          | 1     | `github`                                                                                                                                                                                                                                 |
 | `identity`              | 1     | `oidc-identity`                                                                                                                                                                                                                          |
 | `machine-provider`      | 1     | `digitalocean-machines`                                                                                                                                                                                                                  |
-| `integration`           | 1     | `github-actions-runners`                                                                                                                                                                                                                 |
 
 A plugin's **capabilities** are independent of its category: `scrapfly` sits in `content-extractor` but also advertises `screenshot`, and every `search` plugin except `brave`, `perplexity` and `serpapi` also advertises `content-extractor`.
 
@@ -51,19 +51,12 @@ the npm registry under `@ever-works/*`, installable at runtime when
 plugin's manifest (`everworks.plugin.distribution`); when absent, the
 default is `core` for `systemPlugin: true` and `registry` otherwise.
 
-**Core (27):** `agent-pipeline`, `comparison-generator`, `github`,
-`job-runtime-bullmq`, `job-runtime-inngest`, `job-runtime-node`,
-`job-runtime-pgboss`, `job-runtime-temporal`, `job-runtime-trigger`,
-`k8s`, `local-content-extractor`, `local-fs`, `local-workspace`,
-`openrouter`, `pgvector`, `postgres-db`, `sandbox-workspace`,
-`secret-store-aws-sm`, `secret-store-azure-kv`, `secret-store-doppler`,
-`secret-store-gcp-sm`, `secret-store-infisical`, `secret-store-k8s`,
-`secret-store-vault`, `standard-pipeline`, `tavily`, `vercel`. These
+**Core (36):** `agent-pipeline`, `cloudflare`, `comparison-generator`, `ever-ai`, `ever-pinler`, `ever-stats-sink`, `external-seo`, `fleet-local-ai`, `github`, `github-actions-runners`, `gotenberg`, `job-runtime-bullmq`, `job-runtime-inngest`, `job-runtime-node`, `job-runtime-pgboss`, `job-runtime-temporal`, `job-runtime-trigger`, `k8s`, `k8s-apps-tier`, `local-content-extractor`, `local-fs`, `local-workspace`, `openrouter`, `pgvector`, `postgres-db`, `sandbox-workspace`, `secret-store-aws-sm`, `secret-store-azure-kv`, `secret-store-doppler`, `secret-store-gcp-sm`, `secret-store-infisical`, `secret-store-k8s`, `secret-store-vault`, `standard-pipeline`, `tavily`, `vercel`. These
 are bundled in every image. `local-fs` is the default boot-storage so
 the API can serve without any distributable storage plugin enabled
 (FR-4).
 
-**Distributable (78):** every other plugin under `packages/plugins/*`.
+**Distributable (81):** every other plugin under `packages/plugins/*`.
 In `bundled` mode these still ship in the image (so a fresh deploy
 behaves byte-for-byte the same as pre-EW-693); in `dynamic` mode they
 are stripped from the image and pulled from `@ever-works/<id>-plugin`
@@ -72,13 +65,11 @@ generated from each plugin's `package.json` `everworks.plugin`
 manifest — see `scripts/strip-non-core-plugins.js` for the runtime
 classification rule.
 
-27 core plus 78 distributable accounts for all 105 plugins. Sixteen
-plugins state `distribution: 'core'` explicitly (the six job runtimes,
-the seven secret stores, `local-fs`, `pgvector`, `postgres-db`); the
-other eleven inherit `core` from `systemPlugin: true`. Everything added
-since — including `hermes-agent`, `gtm-pipeline`, `officecli-extractor`,
-`grok`, `qdrant`, `cloudflare-dns`, the connectors, the email providers,
-the notification channels and the metrics providers — is `registry`,
+36 core plus 81 distributable accounts for all 117 plugins. Twenty-three
+plugins state `distribution: 'core'` explicitly; the other thirteen inherit
+`core` from `systemPlugin: true`. Every other plugin, including the
+connectors, the email providers, the notification channels and the metrics
+providers, is `registry`,
 so it is stripped from a `dynamic`-mode image and installed on demand.
 
 See `docs/specs/features/dynamic-plugin-distribution/spec.md` for the
@@ -1161,24 +1152,25 @@ Generation pipeline that uses the Claude Code CLI to autonomously research and g
 
 **Settings:**
 
-| Setting        | Type   | Default   | Description                                                 |
-| -------------- | ------ | --------- | ----------------------------------------------------------- |
-| `oauthToken`   | string | —         | Claude Code OAuth token (secret, from `claude setup-token`) |
-| `apiKey`       | string | —         | Anthropic API key (secret, alternative to OAuth)            |
-| `model`        | string | `sonnet`  | Model alias or full id (e.g., `sonnet`, `opus`, `haiku`)    |
-| `version`      | string | `2.1.311` | Claude Code CLI version                                     |
-| `maxTurns`     | number | `500`     | Maximum conversation turns (1–100)                          |
-| `maxBudgetUsd` | number | —         | Maximum budget in USD                                       |
+| Setting        | Type   | Default   | Description                                                                                                                                                                                                                                                                                                    |
+| -------------- | ------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `authMode`     | string | —         | Billing Mode: Claude subscription (`subscription`) uses only the OAuth token and fails without it; Anthropic API key (`api-key`) uses the API key and, without one, falls back to the OAuth token, which can be a subscription token set for the installation; unset prefers the OAuth token when both are set |
+| `oauthToken`   | string | —         | Claude Code OAuth token (secret, from `claude setup-token`)                                                                                                                                                                                                                                                    |
+| `apiKey`       | string | —         | Anthropic API key (secret, alternative to OAuth)                                                                                                                                                                                                                                                               |
+| `model`        | string | `sonnet`  | Model alias or full id (e.g., `sonnet`, `opus`, `haiku`)                                                                                                                                                                                                                                                       |
+| `version`      | string | `2.1.311` | Claude Code CLI version                                                                                                                                                                                                                                                                                        |
+| `maxTurns`     | number | `500`     | Maximum conversation turns (1–100)                                                                                                                                                                                                                                                                             |
+| `maxBudgetUsd` | number | —         | Maximum budget in USD                                                                                                                                                                                                                                                                                          |
 
 Model defaults as of 2026-11-05 — source: [Claude Code model configuration](https://code.claude.com/docs/en/model-config). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. With CLI `2.1.311` the `sonnet` alias resolves to Sonnet 5.5 on the Anthropic API.
 
-**Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default stays `sonnet`; the CLI pin moved from `2.1.76` to `2.1.311`, so `sonnet` now means Sonnet 5.5. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/ever-works/pull/3087).
+**Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default stays `sonnet`; the CLI pin moved from `2.1.76` to `2.1.311`, so `sonnet` now means Sonnet 5.5. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/works/pull/3087).
 
 **Environment Variables:**
 
-| Variable                         | Required | Description                                       |
-| -------------------------------- | -------- | ------------------------------------------------- |
-| `PLUGIN_CLAUDE_CODE_OAUTH_TOKEN` | No       | OAuth token (can be set in user settings instead) |
+| Variable                         | Required | Description                                                                                                                                                      |
+| -------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PLUGIN_CLAUDE_CODE_OAUTH_TOKEN` | No       | OAuth token for the whole installation (can be set in user settings instead). Billing Mode Anthropic API key (`api-key`) falls back to it when no API key is set |
 
 ### Claude Managed Agent
 
@@ -1193,7 +1185,7 @@ Hosted Claude Managed Agent pipeline. Delegates the full work generation to Anth
 
 See [Claude Managed Agent Plugin](./claude-managed-agent-plugin.md) for setup, settings, and the full list of environment variables. Refer to `packages/plugins/claude-managed-agent/src/` for the latest schema.
 
-Default model: `claude-sonnet-5-5`. Model defaults as of 2026-11-05 — source: [Managed Agents agent setup](https://platform.claude.com/docs/en/managed-agents/agent-setup). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default moved from `claude-sonnet-4-6`. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/ever-works/pull/3087).
+Default model: `claude-sonnet-5-5`. Model defaults as of 2026-11-05 — source: [Managed Agents agent setup](https://platform.claude.com/docs/en/managed-agents/agent-setup). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default moved from `claude-sonnet-4-6`. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/works/pull/3087).
 
 ### Codex Generator
 
@@ -1208,7 +1200,7 @@ Pipeline plugin that delegates the full generation to OpenAI Codex. Useful when 
 
 See [Codex Plugin](./codex-plugin.md) for setup. Refer to `packages/plugins/codex/src/` for the current settings schema.
 
-Default model: `gpt-6.1-sol`; Codex CLI pinned to `0.166.0` (musl build on Linux). Model defaults as of 2026-11-05 — source: [Codex models](https://learn.chatgpt.com/docs/models). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default moved from `gpt-5.4` and the CLI pin from `0.120.0`. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/ever-works/pull/3087).
+Default model: `gpt-6.1-sol`; Codex CLI pinned to `0.177.4` (musl build on Linux; was `0.166.0` until 2026-12-13). Runs report token usage from `codex exec --json`, with no cost (Codex prints no price). Model defaults as of 2026-11-05 — source: [Codex models](https://learn.chatgpt.com/docs/models). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default moved from `gpt-5.4` and the CLI pin from `0.120.0`. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/works/pull/3087).
 
 ### Gemini Generator
 
@@ -1223,7 +1215,7 @@ Pipeline plugin that delegates the full generation to the Gemini CLI agent. Dist
 
 See [Gemini Plugin](./gemini-plugin.md) for setup. Refer to `packages/plugins/gemini/src/` for the current settings schema.
 
-Default model: `gemini-3.8-flash`; Gemini CLI pinned to `0.67.0`. Model defaults as of 2026-11-05 — source: [Gemini API models](https://aistudio.google.com/docs/models). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default moved from `gemini-2.5-flash`, and the CLI pin from `0.45.2`. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/ever-works/pull/3087).
+Default model: `gemini-3.8-flash`; Gemini CLI pinned to `0.67.0`. Model defaults as of 2026-11-05 — source: [Gemini API models](https://aistudio.google.com/docs/models). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The default moved from `gemini-2.5-flash`, and the CLI pin from `0.45.2`. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/works/pull/3087).
 
 ### OpenCode Generator
 
@@ -1238,7 +1230,7 @@ Pipeline plugin that delegates the full generation to OpenCode, an open-source c
 
 See [OpenCode Plugin](./opencode-plugin.md) for setup. Refer to `packages/plugins/opencode/src/` for the current settings schema.
 
-OpenCode runs the work's active AI provider model (no model list of its own) and is pinned to CLI `v1.19.5` from [`anomalyco/opencode`](https://github.com/anomalyco/opencode) (was `v1.0.223` from `sst/opencode`), as of 2026-11-05. These values ship with the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/ever-works/pull/3087).
+OpenCode runs the work's active AI provider model (no model list of its own) and is pinned to CLI `v2.5.1` from [`anomalyco/opencode`](https://github.com/anomalyco/opencode), as of 2026-12-13 (was `v1.19.5` from 2026-11-05, set by the CLI-agents models refresh, [PR #3087](https://github.com/ever-co/works/pull/3087), and `v1.0.223` from `sst/opencode` before). It reports the run's summed tokens and cost, marked partial when a step's usage is missing.
 
 ### Make.com Workflows
 

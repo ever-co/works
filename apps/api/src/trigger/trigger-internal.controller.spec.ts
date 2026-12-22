@@ -101,6 +101,7 @@ jest.mock('@ever-works/agent/work-operations', () => ({
 }));
 jest.mock('@ever-works/agent/tasks', () => ({}));
 jest.mock('@ever-works/agent/services', () => ({
+    GenerationAdvancedPromptsService: class GenerationAdvancedPromptsService {},
     WorkOwnershipService: class WorkOwnershipService {},
     WorkScheduleDispatcherService: class WorkScheduleDispatcherService {},
     WorkScheduleService: class WorkScheduleService {},
@@ -1310,6 +1311,102 @@ describe('TriggerInternalController', () => {
     });
 
     /**
+     * APW-06 plan §9.2 — `app-health-poll` calls `cleanExpired()` on its `CACHE_MANAGER`
+     * every minute, which reaches the API as `CacheManager.cleanExpired`.
+     *
+     * The injected cache manager has no such method (it is the adapter's, one level down),
+     * so the derived allow-list refused the call and the live tick reported
+     * `cacheSweep: unavailable — Method not in allow-list for CacheManager: cleanExpired`.
+     * `cacheManagerRemoteTarget` (`cache-manager.remote.ts`) publishes that one method when a
+     * store behind the cache can sweep; these cases pin it through the controller.
+     */
+    describe('the CacheManager remote target — cleanExpired (APW-06 §9.2)', () => {
+        let store: { cleanExpired: jest.Mock };
+
+        beforeEach(() => {
+            store = { cleanExpired: jest.fn(async () => 3) };
+            // The shape `@nestjs/cache-manager` builds: cache-manager's own methods, and
+            // `stores` — Keyv instances, each exposing the store it wraps as `store`.
+            cacheManager = {
+                get: jest.fn(async (key: string) => `value:${key}`),
+                set: jest.fn(async () => undefined),
+                del: jest.fn(async () => true),
+                clear: jest.fn(async () => true),
+                stores: [{ store }],
+            };
+            controller = buildController();
+        });
+
+        it('reaches the store’s cleanExpired() over the RPC hop and answers the rows it deleted', async () => {
+            const response = await controller.callRemote(VALID_SECRET, {
+                name: 'CacheManager',
+                method: 'cleanExpired',
+                args: superjson.serialize([]) as any,
+            });
+
+            expect(store.cleanExpired).toHaveBeenCalledTimes(1);
+            expect(superjson.deserialize(response.result as any)).toBe(3);
+        });
+
+        it('never forwards a caller’s arguments to the store', async () => {
+            await controller.callRemote(VALID_SECRET, {
+                name: 'CacheManager',
+                method: 'cleanExpired',
+                args: superjson.serialize([{ expiresAt: 0 }, 'cache_entries']) as any,
+            });
+
+            expect(store.cleanExpired).toHaveBeenCalledWith();
+        });
+
+        it('adds exactly that one name to the cache manager’s own allow-list', () => {
+            const allowed = (controller as any).allowedMethods.CacheManager as Set<string>;
+
+            expect([...allowed].sort()).toEqual(['cleanExpired', 'clear', 'del', 'get', 'set']);
+        });
+
+        it('still serves the cache manager’s own methods, on the injected cache', async () => {
+            const response = await controller.callRemote(VALID_SECRET, {
+                name: 'CacheManager',
+                method: 'get',
+                args: superjson.serialize(['k']) as any,
+            });
+
+            expect(cacheManager.get).toHaveBeenCalledWith('k');
+            expect(superjson.deserialize(response.result as any)).toBe('value:k');
+        });
+
+        it('does not publish the store itself: its other methods stay refused', async () => {
+            (store as any).deleteUnscopedEntriesLike = jest.fn();
+            const rebuilt = buildController();
+
+            await expect(
+                rebuilt.callRemote(VALID_SECRET, {
+                    name: 'CacheManager',
+                    method: 'deleteUnscopedEntriesLike',
+                    args: superjson.serialize(['%']) as any,
+                }),
+            ).rejects.toThrow(
+                'Method not in allow-list for CacheManager: deleteUnscopedEntriesLike',
+            );
+            expect((store as any).deleteUnscopedEntriesLike).not.toHaveBeenCalled();
+        });
+
+        it('keeps refusing cleanExpired by name on a cache with no store that can sweep', async () => {
+            cacheManager = { get: jest.fn(), stores: [{ store: new Map() }] };
+            const inMemory = buildController();
+
+            expect((inMemory as any).remoteMap.CacheManager).toBe(cacheManager);
+            await expect(
+                inMemory.callRemote(VALID_SECRET, {
+                    name: 'CacheManager',
+                    method: 'cleanExpired',
+                    args: superjson.serialize([]) as any,
+                }),
+            ).rejects.toThrow('Method not in allow-list for CacheManager: cleanExpired');
+        });
+    });
+
+    /**
      * APW-01 T15 — the ready handler, the RPC target the `app-fork-readiness` run calls
      * once the Work Repository has content.
      *
@@ -2201,13 +2298,139 @@ describe('TriggerInternalController', () => {
             ).rejects.toThrow('Unknown remote target: FleetAiCompletionService');
         });
 
-        it('appends the service last, in the @Optional() tail', () => {
+        it('appends the service in the @Optional() tail', () => {
             const paramTypes: unknown[] =
                 Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
             const optionalIndices: number[] =
                 Reflect.getMetadata('optional:paramtypes', TriggerInternalController) ?? [];
             const at = paramTypes.findIndex(
                 (type) => (type as { name?: string })?.name === 'FleetAiCompletionService',
+            );
+
+            // In the tail (generator skills appended one more after it).
+            expect(at).toBeGreaterThan(0);
+            expect(at).toBeLessThan(paramTypes.length);
+            expect(optionalIndices).toContain(at);
+        });
+    });
+
+    /**
+     * Skills feature: a Work generation the Trigger.dev worker runs reads the skills
+     * bound for the generator from the API, which holds the binding table.
+     */
+    describe('the GeneratorSkillsService remote target (generator-bound skills)', () => {
+        const call = (method: string, args: unknown[]) => ({
+            name: 'GeneratorSkillsService',
+            method,
+            args: superjson.serialize(args) as any,
+        });
+
+        class GeneratorSkillsStub {
+            resolveForGeneration = jest.fn().mockResolvedValue('## Skills');
+        }
+
+        it('reaches resolveForGeneration over the hop', async () => {
+            const skills = new GeneratorSkillsStub();
+            (controller as any).generatorSkillsService = skills;
+            controller.onModuleInit();
+
+            const response = await controller.callRemote(
+                VALID_SECRET,
+                call('resolveForGeneration', ['user-1', 'work-1']),
+            );
+
+            expect(skills.resolveForGeneration).toHaveBeenCalledWith('user-1', 'work-1');
+            expect(superjson.deserialize(response.result as any)).toBe('## Skills');
+        });
+
+        it('is an unknown target without the service', async () => {
+            (controller as any).generatorSkillsService = undefined;
+            controller.onModuleInit();
+
+            await expect(
+                controller.callRemote(VALID_SECRET, call('resolveForGeneration', ['u', 'w'])),
+            ).rejects.toThrow('Unknown remote target: GeneratorSkillsService');
+        });
+
+        it('appends the service in the @Optional() tail', () => {
+            const paramTypes: unknown[] =
+                Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
+            const optionalIndices: number[] =
+                Reflect.getMetadata('optional:paramtypes', TriggerInternalController) ?? [];
+            const at = paramTypes.findIndex(
+                (type) => (type as { name?: string })?.name === 'GeneratorSkillsService',
+            );
+
+            // In the tail (the advanced prompts reader appended one more after it).
+            expect(at).toBeGreaterThan(0);
+            expect(at).toBeLessThan(paramTypes.length);
+            expect(optionalIndices).toContain(at);
+        });
+    });
+
+    /**
+     * Advanced prompts feature: a Work generation the Trigger.dev worker runs reads the
+     * Work's saved custom prompts from the API, which holds the table. The lookup checks
+     * no access, so the hop exposes `resolveForGeneration` and nothing else.
+     */
+    describe('the GenerationAdvancedPromptsService remote target (Work advanced prompts)', () => {
+        const call = (method: string, args: unknown[]) => ({
+            name: 'GenerationAdvancedPromptsService',
+            method,
+            args: superjson.serialize(args) as any,
+        });
+        const SAVED = { itemGeneration: 'Name the origin of each coffee.', searchQuery: null };
+
+        let reader: { resolveForGeneration: jest.Mock; otherRead: jest.Mock };
+
+        beforeEach(() => {
+            reader = {
+                resolveForGeneration: jest.fn().mockResolvedValue(SAVED),
+                otherRead: jest.fn(),
+            };
+        });
+
+        it('reaches resolveForGeneration over the hop', async () => {
+            (controller as any).generationAdvancedPromptsService = reader;
+            controller.onModuleInit();
+
+            const response = await controller.callRemote(
+                VALID_SECRET,
+                call('resolveForGeneration', ['work-coffee']),
+            );
+
+            expect(reader.resolveForGeneration).toHaveBeenCalledWith('work-coffee');
+            expect(superjson.deserialize(response.result as any)).toEqual(SAVED);
+        });
+
+        it('exposes resolveForGeneration ONLY', async () => {
+            (controller as any).generationAdvancedPromptsService = reader;
+            controller.onModuleInit();
+
+            await expect(
+                controller.callRemote(VALID_SECRET, call('otherRead', ['work-coffee'])),
+            ).rejects.toThrow(
+                'Method not in allow-list for GenerationAdvancedPromptsService: otherRead',
+            );
+            expect(reader.otherRead).not.toHaveBeenCalled();
+        });
+
+        it('is an unknown target without the service', async () => {
+            (controller as any).generationAdvancedPromptsService = undefined;
+            controller.onModuleInit();
+
+            await expect(
+                controller.callRemote(VALID_SECRET, call('resolveForGeneration', ['w'])),
+            ).rejects.toThrow('Unknown remote target: GenerationAdvancedPromptsService');
+        });
+
+        it('appends the service last, in the @Optional() tail', () => {
+            const paramTypes: unknown[] =
+                Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
+            const optionalIndices: number[] =
+                Reflect.getMetadata('optional:paramtypes', TriggerInternalController) ?? [];
+            const at = paramTypes.findIndex(
+                (type) => (type as { name?: string })?.name === 'GenerationAdvancedPromptsService',
             );
 
             expect(at).toBe(paramTypes.length - 1);

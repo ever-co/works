@@ -1,9 +1,9 @@
 'use client';
 
+import { Link } from '@/i18n/navigation';
 import { useState } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { ChevronRight, ChevronDown } from 'lucide-react';
-import Link from 'next/link';
 
 interface SettingsNavItemProps {
     label: string;

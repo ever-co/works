@@ -17,14 +17,14 @@ Connect the MCP server to Claude Desktop, Claude Code, or any MCP-compatible cli
 
 - A running Ever Works API instance
 - An [API key](./api-keys.md) for authentication
-- Node.js 20 or later
+- Node.js 26 or later
 
 ## Architecture
 
 The MCP server is a standalone NestJS application in `apps/mcp/` that:
 
 1. **Fetches** the Ever Works API's OpenAPI spec at startup
-2. **Filters** endpoints through a curated whitelist of 240 operations
+2. **Filters** endpoints through a curated whitelist of 243 operations
 3. **Converts** OpenAPI schemas to MCP tool definitions automatically
 4. **Proxies** tool calls to the API using your API key
 
@@ -34,13 +34,15 @@ This means tool descriptions, parameter names, types, and validation rules are a
 
 ### Environment Variables
 
-| Variable                | Required | Default                 | Description                                                                           |
-| ----------------------- | -------- | ----------------------- | ------------------------------------------------------------------------------------- |
-| `EVER_WORKS_API_KEY`    | Yes      | —                       | API key for authentication                                                            |
-| `EVER_WORKS_API_URL`    | No       | `http://localhost:3100` | Base URL of the Ever Works API                                                        |
-| `EVER_WORKS_MCP_PORT`   | No       | `3200`                  | Port for HTTP transport mode                                                          |
-| `MCP_TRANSPORT`         | No       | `stdio`                 | Transport: `stdio` or `streamable-http`                                               |
-| `EVER_WORKS_SCOPE_SLUG` | No       | — (personal scope)      | Organization slug every tool call runs under, sent as `x-scope-slug` (or `@personal`) |
+| Variable                   | Required | Default                 | Description                                                                                                                                    |
+| -------------------------- | -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EVER_WORKS_API_KEY`       | Yes      | —                       | API key for authentication. Not needed when `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`                                                            |
+| `EVER_WORKS_API_URL`       | No       | `http://localhost:3100` | Base URL of the Ever Works API                                                                                                                 |
+| `EVER_WORKS_MCP_PORT`      | No       | `3200`                  | Port for HTTP transport mode                                                                                                                   |
+| `MCP_TRANSPORT`            | No       | `stdio`                 | Transport: `stdio` or `streamable-http`                                                                                                        |
+| `EVER_WORKS_SCOPE_SLUG`    | No       | — (personal scope)      | Organization slug every tool call runs under, sent as `x-scope-slug` (or `@personal`)                                                          |
+| `EVER_WORKS_MCP_AUTH_MODE` | No       | `hybrid`                | `shared-key`, `shared-key-jwt`, `per-user-jwt` or `hybrid`. With `NODE_ENV=production` the server refuses to start in `hybrid` or `shared-key` |
+| `MCP_PRIVILEGED_TOOLS`     | No       | off                     | `true` also registers the privileged tools (see the tool tables below)                                                                         |
 
 ### Organization scope
 
@@ -97,7 +99,7 @@ EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:stdio
 EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:http
 ```
 
-In HTTP mode, all requests to the `/mcp` endpoint require an `Authorization: Bearer <API_KEY>` header.
+In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a per-user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
 
 ## Claude Desktop Integration
 
@@ -148,9 +150,9 @@ Add the MCP server to your project's `.mcp.json`:
 > the Agent tools and `ever-works fleet …`: the same confirmation fields, the same typed refusals. See
 > [Fleet tools for Agents, the MCP server and the CLI](./fleet-agent-tools.md).
 
-The MCP server exposes 240 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
+The MCP server exposes 243 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
 
-Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **247 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees fewer. There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision (works-security lane 3a, 2026-10-18); a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
+Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **250 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 207 tools (243 minus the 43 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
 
 ### Human-in-the-loop gates are not tools
 
@@ -228,6 +230,50 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 | `generate_comparison`        | Auto-generate the next comparison          |
 | `generate_manual_comparison` | Generate comparison for two specific items |
 | `delete_comparison`          | Delete a comparison                        |
+
+### Missions (14 tools)
+
+A [Mission](./missions.md) is a long-running goal you give the platform; it proposes Ideas and can build them. Without `MCP_PRIVILEGED_TOOLS`, `create_mission` and `update_mission` drop the `schedule`, `autoBuildWorks` and `guardrailsOverride` fields, so a client can file and edit a one-shot Mission and a person starts it in the app.
+
+| Tool                       | Description                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------- |
+| `list_missions`            | List my Missions                                                                                   |
+| `create_mission`           | Create a Mission                                                                                   |
+| `get_mission`              | Get one Mission                                                                                    |
+| `get_mission_budget`       | This period's spend and cap status for the Mission                                                 |
+| `update_mission`           | Update Mission fields (partial)                                                                    |
+| `delete_mission`           | Delete a Mission, whatever its status (privileged)                                                 |
+| `pause_mission`            | Pause an active Mission                                                                            |
+| `resume_mission`           | Resume a paused Mission (privileged)                                                               |
+| `complete_mission`         | Mark an active or paused Mission complete                                                          |
+| `clone_mission`            | Copy a Mission and its Ideas that were not dismissed, as pending; no Works are copied (privileged) |
+| `run_mission_now`          | Run the Mission once now, outside its schedule (privileged)                                        |
+| `list_mission_works`       | List the Works the Mission relates to                                                              |
+| `attach_work_to_mission`   | Attach an existing Work to the Mission with a relation                                             |
+| `detach_work_from_mission` | Remove one Mission and Work relation; the Work itself is untouched                                 |
+
+### Ideas (16 tools)
+
+An [Idea](./ideas.md) is a proposed Work. The tools use the API's `/api/me/work-proposals` routes.
+
+| Tool                       | Description                                                                      |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| `create_idea`              | Create an Idea yourself                                                          |
+| `list_ideas`               | List my Ideas                                                                    |
+| `get_ideas_refresh_status` | Whether a research run is in progress, and whether a new one can start           |
+| `refresh_ideas`            | Start a fresh research run that proposes Ideas                                   |
+| `get_idea_preferences`     | Get my research preferences                                                      |
+| `update_idea_preferences`  | Update my research preferences                                                   |
+| `get_idea`                 | Get one Idea, whatever its status                                                |
+| `get_idea_budget`          | This period's spend and cap status for the Idea                                  |
+| `dismiss_idea`             | Dismiss a pending Idea                                                           |
+| `get_idea_build_options`   | What the Idea can be built into: Work types, suggested plugins, Works to improve |
+| `set_idea_build_choices`   | Record the type, plugins and target Work of the next build                       |
+| `build_idea`               | Queue the Idea for a build (privileged)                                          |
+| `retry_idea`               | Retry a failed build (privileged)                                                |
+| `rebuild_idea`             | Build a done Idea again into a new Work; the first Work stays (privileged)       |
+| `improve_work_with_idea`   | Improve an existing Work with the Idea, now (privileged)                         |
+| `accept_idea`              | Accept the Idea against a Work (privileged)                                      |
 
 ### Tasks (23 tools)
 
@@ -402,7 +448,7 @@ The tool's description, parameters, and validation are derived automatically fro
 - **Human gates stay human** — the routes that answer an approval, resolve an escalation, approve a definition of done, force a Task past its approvers or switch its approver policy off (`requireAllApprovers`) are not tools, so an Agent bound to this server cannot approve its own work; never bind the server to an Agent with the owner's credentials
 - **Scope selection, not widening** — `EVER_WORKS_SCOPE_SLUG` is forwarded as `x-scope-slug` and the API authorises the caller against it the same way it does for the web client
 - **Fleet run tokens are the narrowest credential here** — a run on one of your machines authenticates with an `ew_run_…` token bound to one job, one run, one Organization and one machine, expiring with that job's lease and revoked when it settles. It reaches the tool surface only: not `/api/auth/**`, not the fleet lease protocol, and not the fleet mutations. See [From a fleet run](#from-a-fleet-run)
-- **Request timeout** — API calls time out after 2 minutes
+- **Request timeout** — API calls time out after 30 seconds
 
 ## Use it from any Agent Plugins client
 

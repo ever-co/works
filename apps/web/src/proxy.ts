@@ -1,7 +1,14 @@
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { NextRequest, NextResponse } from 'next/server';
-import { ALLOWED_REDIRECT_URLS, LOCALES, PUBLIC_ROUTES, ROUTES } from './lib/constants';
+import {
+    ALLOWED_REDIRECT_URLS,
+    API_URL,
+    LOCALES,
+    PUBLIC_ROUTES,
+    ROUTES,
+    WEB_URL,
+} from './lib/constants';
 import {
     AUTH_COOKIE_NAME,
     authCookieName,
@@ -14,10 +21,23 @@ import { getAuthFromRequest } from './lib/auth';
 import { blueprintHandoffSignInHref } from './lib/works/blueprint-handoff.shared';
 import {
     BROWSER_WORKSPACE_SCOPE_HEADER,
+    buildWorkspaceHref,
     getLegacyOrganizationDashboardRedirect,
+    isWorkspaceExitPath,
     parseWorkspacePath,
     serializeWorkspaceScope,
+    type WorkspaceScope,
 } from './lib/workspace-scope';
+import {
+    decideWorkspaceRestore,
+    fetchAccountSelection,
+    readWorkspaceSelection,
+    setWorkspaceSelectionCookie,
+    workspaceSelectionCookieName,
+    workspaceSelectionOwner,
+} from './lib/workspace-selection';
+import { configuredPublicOrigin } from './lib/public-origin';
+import { signedOutPageHref } from './lib/signed-out-pages';
 
 const nextIntlMiddleware = createMiddleware(routing);
 
@@ -231,6 +251,97 @@ function detectLegacyLocalePrefix(pathname: string): { locale: string; rest: str
     return { locale: first, rest: rest === '/' ? '/' : rest };
 }
 
+/** A page read (document, RSC navigation or prefetch); never a Server Action or form POST. */
+function isPageRead(req: NextRequest): boolean {
+    return req.method === 'GET' || req.method === 'HEAD';
+}
+
+/** Same-origin paths that are signed-in app pages, as opposed to doors, assets or the BFF. */
+function isAppPagePath(pathname: string): boolean {
+    return (
+        !pathname.startsWith('/api/') &&
+        !pathname.startsWith('/_next') &&
+        !isStaticAssetPath(pathname) &&
+        !isWorkspaceExitPath(pathname) &&
+        !isPublicRoute(pathname)
+    );
+}
+
+/**
+ * Apply `decideWorkspaceRestore` to a signed-in, unprefixed page read: a
+ * redirect into the Organization the page belongs in, or nothing (the page
+ * stays personal). When this browser had no copy of the selection, it is read
+ * from the account once and returned to be stored.
+ */
+async function restoreSelectedWorkspace(
+    req: NextRequest,
+    pathname: string,
+    token: string,
+): Promise<{
+    redirect: NextResponse | null;
+    seeded: { owner: string; scope: WorkspaceScope } | null;
+}> {
+    const owner = await workspaceSelectionOwner(token);
+    const origins = [req.nextUrl.origin];
+    const configured = configuredPublicOrigin();
+    if (configured !== null) origins.push(configured);
+
+    const decision = decideWorkspaceRestore({
+        pathname,
+        referer: req.headers.get('referer'),
+        origins,
+        selection: readWorkspaceSelection(
+            req.cookies.get(workspaceSelectionCookieName())?.value,
+            owner,
+        ),
+        isAppPage: isAppPagePath,
+    });
+
+    let slug: string | null = decision.action === 'enter' ? decision.slug : null;
+    let seeded: { owner: string; scope: WorkspaceScope } | null = null;
+    if (decision.action === 'seed') {
+        const scope = await fetchAccountSelection(API_URL, token);
+        if (scope !== null) {
+            seeded = { owner, scope };
+            if (scope.kind === 'organization') slug = scope.slug;
+        }
+    }
+    if (slug === null) return { redirect: null, seeded };
+
+    // Same request, same query (an RSC navigation keeps its `_rsc` marker),
+    // inside the Organization; the home page by its canonical address.
+    const target = req.nextUrl.clone();
+    target.pathname = buildWorkspaceHref(
+        { kind: 'organization', slug },
+        pathname === '/' ? '/dashboard' : pathname,
+    );
+    const redirect = NextResponse.redirect(target, 307);
+    redirect.headers.set('Cache-Control', 'no-store');
+    if (seeded) setWorkspaceSelectionCookie(redirect, seeded.owner, seeded.scope);
+    return { redirect: applySecurityHeaders(redirect), seeded: null };
+}
+
+/**
+ * `/about`, `/contact` and `/help` for a signed-out visitor of Ever's own hosted app: the public
+ * page instead of sign-in or "Page not found". `null` for everyone and everything else.
+ */
+async function redirectSignedOutToPublicPage(
+    req: NextRequest,
+    pathname: string,
+): Promise<NextResponse | null> {
+    const href = signedOutPageHref(pathname, WEB_URL);
+    if (!href || !isPageRead(req)) return null;
+
+    const auth = await getAuthFromRequest();
+    const isSignedIn = auth.isAuthenticated && !auth.isExpired;
+    if (isSignedIn) return null;
+
+    const response = NextResponse.redirect(href, 307);
+    // The same address is a page of the app for a signed-in person.
+    response.headers.set('Cache-Control', 'no-store');
+    return applySecurityHeaders(response);
+}
+
 export default async function proxy(req: NextRequest) {
     const pathname = req.nextUrl.pathname;
 
@@ -285,16 +396,22 @@ export default async function proxy(req: NextRequest) {
     const scopedHeaders = new Headers(req.headers);
     scopedHeaders.set(BROWSER_WORKSPACE_SCOPE_HEADER, serializeWorkspaceScope(selectedScope));
     const scopedRequest = new NextRequest(req, { headers: scopedHeaders });
-    if (selectedScope.kind === 'organization') {
-        const prefix = `/org/${selectedScope.slug}`;
-        const internalPath = pathname.slice(prefix.length);
-        scopedRequest.nextUrl.pathname =
-            internalPath === '' ||
-            internalPath === '/' ||
-            internalPath === '/dashboard' ||
-            internalPath === '/dashboard/'
-                ? '/'
-                : internalPath;
+    // Each workspace's dashboard is the home page: `/org/<slug>/dashboard` and
+    // the personal `/dashboard` (the workspace switcher's and the invitation
+    // page's destination) both render `/`.
+    const internalPath =
+        selectedScope.kind === 'organization'
+            ? pathname.slice(`/org/${selectedScope.slug}`.length)
+            : pathname;
+    if (
+        internalPath === '' ||
+        internalPath === '/' ||
+        internalPath === '/dashboard' ||
+        internalPath === '/dashboard/'
+    ) {
+        scopedRequest.nextUrl.pathname = '/';
+    } else if (selectedScope.kind === 'organization') {
+        scopedRequest.nextUrl.pathname = internalPath;
     }
 
     // 2) Let next-intl resolve the locale from the cookie / Accept-Language.
@@ -302,8 +419,10 @@ export default async function proxy(req: NextRequest) {
     //    internally (the visible URL stays unprefixed).
     const intlResponse = alignLocaleRewriteOrigin(req, await nextIntlMiddleware(scopedRequest));
 
-    // 3) Public routes need no auth check.
+    // 3) Public routes need no auth check, except the three whose signed-out visitor is sent on.
     if (isPublicRoute(pathname)) {
+        const publicPage = await redirectSignedOutToPublicPage(req, pathname);
+        if (publicPage) return publicPage;
         const response = applySecurityHeaders(intlResponse);
         return isAccountDeletionPage(pathname) ? applyAccountDeletionHeaders(response) : response;
     }
@@ -352,11 +471,26 @@ export default async function proxy(req: NextRequest) {
         return applySecurityHeaders(response);
     }
 
+    // 6) The selected workspace sticks. A signed-in page with no `/org/<slug>`
+    //    prefix opens where the tab already is; the app's front door (`/`,
+    //    `/dashboard`) entered from anywhere else — a new tab, a bookmark, the
+    //    landing after any sign-in — opens the workspace the person last
+    //    picked. See `decideWorkspaceRestore`.
+    let seededSelection: { owner: string; scope: WorkspaceScope } | null = null;
+    if (selectedScope.kind === 'personal' && auth.token && isPageRead(req)) {
+        const restored = await restoreSelectedWorkspace(req, pathname, auth.token);
+        if (restored.redirect) return restored.redirect;
+        seededSelection = restored.seeded;
+    }
+
     // A signed-in visitor can reach the deletion pages under a workspace
     // prefix (`/org/<slug>/delete-account/...`), which is not a public route;
     // the auth gate above stays, and the response still gets no-store /
     // no-referrer.
     const response = applySecurityHeaders(intlResponse);
+    if (seededSelection) {
+        setWorkspaceSelectionCookie(response, seededSelection.owner, seededSelection.scope);
+    }
     // R-16: a signed-in visitor still on the legacy plain-name session cookie moves to
     // `__Host-everworks_auth_token` here, once, while the fallback lasts; after its end a
     // left-over plain cookie is expired (the only place this request can write cookies).

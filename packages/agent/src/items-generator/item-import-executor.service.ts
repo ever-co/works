@@ -1,7 +1,7 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import pMap from 'p-map';
 import { format } from 'date-fns';
-import type { MutableItemData } from '@ever-works/contracts';
+import type { ItemRelation, MutableItemData } from '@ever-works/contracts';
 import { GitFacadeService } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
@@ -118,11 +118,17 @@ export class ItemImportExecutorService {
         // slug — otherwise `writeItem` (which skips `createItemDir` on update)
         // tries to write into a directory that doesn't exist.
         const urlToExistingSlug = new Map<string, string>();
+        // An import file has no relations column, so an item it updates keeps
+        // the relations its YAML has.
+        const relationsBySlug = new Map<string, ItemRelation[]>();
         for (const item of existingItems) {
             if (item.slug) existingSlugs.add(item.slug);
             if (item.source_url) {
                 existingUrls.add(item.source_url);
                 if (item.slug) urlToExistingSlug.set(item.source_url, item.slug);
+            }
+            if (item.slug && Array.isArray(item.relations)) {
+                relationsBySlug.set(item.slug, [...item.relations]);
             }
         }
 
@@ -205,6 +211,10 @@ export class ItemImportExecutorService {
                     !matchedBySlug && existingSlug && existingSlug !== slug
                         ? { ...itemData, slug: existingSlug }
                         : itemData;
+                const existingRelations = relationsBySlug.get(updateData.slug ?? '');
+                if (existingRelations) {
+                    updateData.relations = existingRelations;
+                }
                 plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData: updateData });
                 // Even on update, mark the URL as taken so a subsequent row
                 // with the same source_url is also routed to update / skip

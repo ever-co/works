@@ -82,6 +82,16 @@ export class UpdateWorkDto {
     @IsBoolean()
     websiteTemplateAutoUpdate?: boolean;
 
+    @ApiPropertyOptional({
+        description:
+            'Whether to redeploy the live site after each automatic template update. Defaults to false: ' +
+            "every redeploy makes GitHub calls, which count toward the hourly limit of the Work owner's " +
+            'GitHub account.',
+    })
+    @IsOptional()
+    @IsBoolean()
+    websiteTemplateAutoRedeploy?: boolean;
+
     @ApiPropertyOptional({ description: 'Whether to use the beta website template' })
     @IsOptional()
     @IsBoolean()
@@ -218,6 +228,15 @@ export class UpdateWorkDto {
     @IsOptional()
     @IsBoolean()
     communityPrAutoClose?: boolean;
+
+    @ApiPropertyOptional({
+        description:
+            'Whether the comparison scheduler writes the next comparison for this Work on its own ' +
+            '(checked every 6 hours, at the cadence of the comparison-generator plugin settings). Off by default.',
+    })
+    @IsOptional()
+    @IsBoolean()
+    comparisonsEnabled?: boolean;
 
     @ApiPropertyOptional({ description: 'Custom git committer name for this work', maxLength: 120 })
     @IsString()

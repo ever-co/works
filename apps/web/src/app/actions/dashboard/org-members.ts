@@ -2,10 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 import { orgMembersAPI, type OrgInvitation, type OrgMember } from '@/lib/api/org-members';
+import { accountRequiredMessageOf } from '@/lib/anonymous/account-required';
 
 export type InviteResult =
-    | { status: 'sent'; invitation: OrgInvitation }
-    | { status: 'error'; code: InviteErrorCode };
+    { status: 'sent'; invitation: OrgInvitation } | { status: 'error'; code: InviteErrorCode };
 
 /**
  * The failures a person inviting a colleague can actually hit. Each needs a
@@ -18,9 +18,11 @@ export type InviteErrorCode =
     | 'user_added_directly'
     | 'invalid_email'
     | 'organization_has_no_tenant'
+    | 'account_required'
     | 'unknown';
 
 function classify(error: unknown): InviteErrorCode {
+    if (accountRequiredMessageOf(error)) return 'account_required';
     const message = error instanceof Error ? error.message : String(error ?? '');
     const known: InviteErrorCode[] = [
         'invitation_already_pending',

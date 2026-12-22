@@ -14,7 +14,7 @@ This section covers the individual capabilities that make that possible, beyond 
 > New here? Read the [Platform Overview](../overview.md) for the big picture, or the [Founder Journey guide](../guides/founder-journey.md) for the Start → Build → Sell → Scale playbook that ties these features together.
 
 :::note Where these live in the sidebar
-A few features share a sidebar entry rather than owning one. **Teams** is the hub for people _and_ Agents — tabs **Teams | Agents | Sessions | Archived**, with the **Agents Chart** button (`/agents/chart`) and the **Skills** catalog on the Agents tab. **Memory** hosts the **Meetings** catalog as a block. The retired index links still work: `/skills` redirects to `/agents#skills` and `/meetings` to `/memory#meetings`, filters and all. Detail pages (`/agents/:id`, `/teams/:id`, `/skills/:id`, `/meetings/:id`) are unchanged.
+A few features share a sidebar entry rather than owning one. **Teams** is the hub for people _and_ Agents — tabs **Teams | Agents | Archived**. The Agents tab has its own sub-tabs, **Agents | Skills | Activity**, and the **Agents Chart** button (`/agents/chart`). **Memory** hosts the **Meetings** catalog as a block. The retired index links still work: `/skills` redirects to `/agents/skills`, `/agents/sessions` to `/agents/activity` and `/meetings` to `/memory#meetings`, filters and all. Detail pages (`/agents/:id`, `/teams/:id`, `/skills/:id`, `/meetings/:id`) are unchanged.
 :::
 
 ## Getting started
@@ -24,46 +24,49 @@ A few features share a sidebar entry rather than owning one. **Teams** is the hu
 | [Creating an Account](./creating-an-account.md) | Signing up, social sign-in, magic links, password reset — and what the terms checkbox records                             |
 | [Onboarding & Setup Wizard](./onboarding.md)    | The guided walkthrough that picks your AI, storage, database, deployment and plugins                                      |
 | [The Dashboard](./dashboard.md)                 | The home cockpit at `/`, the sidebar, the header, the Help drawer and the keyboard shortcuts                              |
+| [Command Palette](./command-palette.md)         | One search box for records, screens and commands, opened with `Ctrl` + `K` or `/`                                         |
+| [What's new](./whats-new.md)                    | The top-bar panel of product updates, with an unread count and filters by area                                            |
+| [In-App Manual](./in-app-manual.md)             | The Manual tab of the Help drawer: the documentation of your version, searchable, by screen                               |
 | [The + New page](./new-page.md)                 | One prompt box plus chips for Missions, Ideas, Agents, Tasks, every Work kind, and Companies                              |
 | [Platform Chat & Canvas](./platform-chat.md)    | The chat rail on every page — one tool per platform operation, confirmed before anything destructive, answers on a Canvas |
 | [The Settings Map](./settings-map.md)           | What lives where under Settings, including Usage & Credits                                                                |
 
 ## The core loop
 
-| Feature                                                   | Description                                                                                                        |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [Missions](./missions.md)                                 | Long-running goals that spawn Ideas and optionally auto-build Works on a schedule                                  |
-| [Ideas](./ideas.md)                                       | Proposed Works in the queue between "topic" and "finished website" — build, retry, dismiss, accept                 |
-| [Goals](./goals.md)                                       | A number you want to move — read from a metrics provider on a schedule and checked against a target                |
-| [Analytics & Metrics](/features/analytics)                | The four `metrics-provider` plugins a Goal reads from — Stripe, PostHog, Google Analytics, your own HTTP endpoints |
-| [Creating a Work](./creating-a-work.md)                   | The buildable unit — websites, blogs, directories, landing pages — created with AI, manually, or by import         |
-| [Tasks](./tasks.md)                                       | One trackable unit of work — status, priority, labels, and optionally the Agent that executes it                   |
-| [Agents (AI Employees)](./agents.md)                      | Named, persistent AI workers you create, scope, schedule, and budget — your standing team                          |
-| [Agents Catalog](./agents-catalog.md)                     | Pre-built specialists (PM, Coder, Researcher, …) with a role prompt, default Skills and a starter KB               |
-| [Agent Capabilities](./agent-capabilities.md)             | Per-tool grants, Skills, MCP connections, repositories, environment, init script and the Collaborators list        |
-| [Browser Automation](/features/browser-automation)        | A headless Chromium an agent can read a JavaScript-rendered page with, behind a default-deny host allowlist        |
-| [Skills Catalog](./skills-catalog.md)                     | Reusable `SKILL.md` instruction blocks an Agent pulls in when they are relevant                                    |
-| [Teams](./teams.md)                                       | Nested groups of Agents and people inside an organization, plus the Works and Agents they own                      |
-| [Agent Scorecards](./agent-scorecards.md)                 | Target, current, floor and stretch per metric, so an AI worker's output is measurable                              |
-| [Agent Email & Inboxes](./agent-email.md)                 | Inbound + outbound mailboxes per Agent / Mission / Idea / Work — your AI team's email                              |
-| [Inbox](./inbox.md)                                       | The operator message center at `/inbox` — blocking questions, approval requests, escalations and notices           |
-| [Approvals & Escalations](./approvals-and-escalations.md) | The three moments a human stays in the loop — action proposals, escalations, and guardrail modes                   |
-| [Agent Terminals](./agent-terminals.md)                   | Attach a real terminal to a live agent run — take the keyboard, watch read-only, replay the transcript             |
-| [Knowledge Base & Memory](./knowledge-base.md)            | Per-Work, typed, Git-backed institutional context and long-term memory every run reads from                        |
-| [Memory (Org-Wide)](./memory.md)                          | Every Work's KB plus org-level documents in one place — files, agent memory, review queue, consolidation           |
-| [Knowledge Library](./knowledge-library.md)               | The Library view of Memory — every KB document on one shelf, in shared folders, with archive, restore and export   |
-| [Meetings](./meetings.md)                                 | Meeting records with transcripts — entered by hand or synced from Zoom and Google Meet, then summarized            |
-| [Notifications](./notifications.md)                       | The in-app bell, the Slack / Discord / Telegram / WhatsApp / Novu channels, and event subscriptions                |
-| [Digests](./digests.md)                                   | Daily and weekly briefings composed from real runs, tasks, pull requests, escalations and goal progress            |
-| [Inbound Triggers](./inbound-triggers.md)                 | Signed HTTPS endpoints and platform-event rules that spawn a Task — and start an Agent — from outside              |
-| [Outbound Webhooks](/features/webhooks)                   | The other direction — HMAC-signed POSTs to an endpoint you own when a Work is created, generated or deployed       |
-| [Campaigns](./campaigns.md)                               | The `campaign` Work kind — one brief provisions the Goal, the go-to-market Agents and the first Tasks              |
-| [Autonomous Operation](./autonomous-operation.md)         | How the platform keeps working 24/7 — the half one-shot builders don't have                                        |
-| [Workers](./workers.md)                                   | The background-execution engine that runs Agents, pipelines, and schedules in parallel                             |
+| Feature                                                   | Description                                                                                                                                                                                        |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Missions](./missions.md)                                 | Long-running goals that spawn Ideas and optionally auto-build Works on a schedule                                                                                                                  |
+| [Ideas](./ideas.md)                                       | Proposed Works between "topic" and "finished Work". Each suggests a Work type; Build creates a new Work of the type and plugins you pick, or improves an existing one. Also retry, dismiss, accept |
+| [Goals](./goals.md)                                       | A number you want to move — read from a metrics provider on a schedule and checked against a target                                                                                                |
+| [Analytics & Metrics](/features/analytics)                | The four `metrics-provider` plugins a Goal reads from — Stripe, PostHog, Google Analytics, your own HTTP endpoints                                                                                 |
+| [Creating a Work](./creating-a-work.md)                   | The buildable unit — websites, blogs, directories, landing pages — created with AI, manually, or by import                                                                                         |
+| [Tasks](./tasks.md)                                       | One trackable unit of work — status, priority, labels, and optionally the Agent that executes it                                                                                                   |
+| [Agents (AI Employees)](./agents.md)                      | Named, persistent AI workers you create, scope, schedule, and budget — your standing team                                                                                                          |
+| [Agents Catalog](./agents-catalog.md)                     | Pre-built specialists (PM, Coder, Researcher, …) with a role prompt, default Skills and a starter KB                                                                                               |
+| [Agent Capabilities](./agent-capabilities.md)             | Per-tool grants, Skills, MCP connections, repositories, environment, init script and the Collaborators list                                                                                        |
+| [Browser Automation](/features/browser-automation)        | A headless Chromium an agent can read a JavaScript-rendered page with, behind a default-deny host allowlist                                                                                        |
+| [Skills Catalog](./skills-catalog.md)                     | Reusable `SKILL.md` instruction blocks an Agent pulls in when they are relevant                                                                                                                    |
+| [Teams](./teams.md)                                       | Nested groups of Agents and people inside an organization, plus the Works and Agents they own                                                                                                      |
+| [Agent Scorecards](./agent-scorecards.md)                 | Target, current, floor and stretch per metric, so an AI worker's output is measurable                                                                                                              |
+| [Agent Email & Inboxes](./agent-email.md)                 | Inbound + outbound mailboxes per Agent / Mission / Idea / Work — your AI team's email                                                                                                              |
+| [Inbox](./inbox.md)                                       | The operator message center at `/inbox` — blocking questions, approval requests, escalations and notices                                                                                           |
+| [Approvals & Escalations](./approvals-and-escalations.md) | The three moments a human stays in the loop — action proposals, escalations, and guardrail modes                                                                                                   |
+| [Agent Terminals](./agent-terminals.md)                   | Attach a real terminal to a live agent run — take the keyboard, watch read-only, replay the transcript                                                                                             |
+| [Knowledge Base & Memory](./knowledge-base.md)            | Per-Work, typed, Git-backed institutional context and long-term memory every run reads from                                                                                                        |
+| [Memory (Org-Wide)](./memory.md)                          | Every Work's KB plus org-level documents in one place — files, agent memory, review queue, consolidation                                                                                           |
+| [Knowledge Library](./knowledge-library.md)               | The Library view of Memory — every KB document on one shelf, in shared folders, with archive, restore and export                                                                                   |
+| [Meetings](./meetings.md)                                 | Meeting records with transcripts — entered by hand or synced from Zoom and Google Meet, then summarized                                                                                            |
+| [Notifications](./notifications.md)                       | The in-app bell, the Slack / Discord / Telegram / WhatsApp / Novu channels, and event subscriptions                                                                                                |
+| [Digests](./digests.md)                                   | Daily and weekly briefings composed from real runs, tasks, pull requests, escalations and goal progress                                                                                            |
+| [Inbound Triggers](./inbound-triggers.md)                 | Signed HTTPS endpoints and platform-event rules that spawn a Task — and start an Agent — from outside                                                                                              |
+| [Outbound Webhooks](/features/webhooks)                   | The other direction — HMAC-signed POSTs to an endpoint you own when a Work is created, generated or deployed                                                                                       |
+| [Campaigns](./campaigns.md)                               | The `campaign` Work kind — one brief provisions the Goal, the go-to-market Agents and the first Tasks                                                                                              |
+| [Autonomous Operation](./autonomous-operation.md)         | How the platform keeps working 24/7 — the half one-shot builders don't have                                                                                                                        |
+| [Workers](./workers.md)                                   | The background-execution engine that runs Agents, pipelines, and schedules in parallel                                                                                                             |
 
 ## Work types & templates
 
-A Work's **kind** is chosen once, at creation, and decides what that Work has. The kinds you can pick are `website`, `landing-page`, `blog`, `directory` and `awesome-repo`; the platform also mints `company` and `campaign` Works through their own dedicated flows. `app` — an existing GitHub repository run as a Work — is a preview an operator has to switch on. This section covers those kinds, the templates a Work is built from, and the places Works and Agents actually run.
+A Work's **kind** is chosen once, at creation, and decides what that Work has. The kinds you can pick are `website`, `landing-page`, `blog`, `directory`, `awesome-repo`, `knowledge-base`, `repo`, `app` (where App Works are switched on) and `store` (marked Soon while it is switched off); the platform also mints `company`, `campaign` and `project` Works through their own dedicated flows. `app` — an existing GitHub repository run as a Work — is a preview an operator has to switch on. This section covers those kinds, the templates a Work is built from, and the places Works and Agents actually run.
 
 | Feature                                                   | Description                                                                                                                                                            |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -76,7 +79,7 @@ A Work's **kind** is chosen once, at creation, and decides what that Work has. T
 | [Work Templates](./work-templates.md)                     | Pre-baked starters that point at a real GitHub boilerplate repository you fork into a new Work                                                                         |
 | [Work Blueprints](./work-blueprints.md)                   | Ready-made Work definitions from the public `ever-works/works` catalog, offered in the Template picker                                                                 |
 | [Mission Templates](./mission-templates.md)               | Pre-built Mission playbooks (cadence, guardrails, KB seed, pre-declared Agents) you fork via "Use this Template"                                                       |
-| [Generated Site](./generated-site.md)                     | The three Git repositories every Work gets, what the generated site ships with, and what you own                                                                       |
+| [Generated Site](./generated-site.md)                     | The Git repositories a Work gets (up to three, depending on its kind), what the generated site ships with, and what you own                                            |
 | [Store Builder](./store-builder.md)                       | _(Coming soon)_ eCommerce storefronts an AI team researches, stocks, writes, and optimizes                                                                             |
 | [Company Builder](./company-builder.md)                   | Register and run a whole company staffed by AI Agents — registration v1 ships today with a manual provider; automated incorporation providers are still on the roadmap |
 | [Organizations](./organizations.md)                       | Your workspace is an Organization — create one, switch between them, invite people, set the Vision, import a Company                                                   |
@@ -127,7 +130,7 @@ A Work's **kind** is chosen once, at creation, and decides what that Work has. T
 | [Custom Domains](./custom-domains.md)        | Assign your own domain name to a work's deployed website                                               |
 | [Managed Hosting](./managed-hosting.md)      | A `*.ever.works` address, a database per Work, managed Git storage and DNS — nothing to operate        |
 | [K8s Deployment](./k8s-deployment.md)        | Deploy a Work to a Kubernetes cluster                                                                  |
-| [Cloudflare](./cloudflare-deployment.md)     | Host a static directory website on Cloudflare Workers, one Worker per Work                             |
+| [Cloudflare](./cloudflare-deployment.md)     | Host a Work's static website on Cloudflare Workers, one Worker per Work                                |
 | [MCP Server](./mcp-server.md)                | Expose the Ever Works API as tools for AI assistants like Claude                                       |
 | [MCP Connections](./mcp-connections.md)      | The other direction — register external MCP servers and bind their tools to an Agent                   |
 | [Plugins](./plugins.md)                      | Every plugin your install carries, what each socket does, and how to enable and configure one          |

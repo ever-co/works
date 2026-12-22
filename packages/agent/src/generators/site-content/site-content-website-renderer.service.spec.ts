@@ -12,6 +12,7 @@ import { blogSiteCopy } from './__tests__/fixtures';
 import { buildBlogSiteContent, buildSiteContent } from './site-content.normalize';
 import {
     SiteContentWebsiteRendererService,
+    buildReadsDataRepository,
     isWebTemplate,
 } from './site-content-website-renderer.service';
 import {
@@ -437,6 +438,36 @@ describe('SiteContentWebsiteRendererService', () => {
         expect(isWebTemplate({ id: 'my-fork', repo: 'web-template' })).toBe(true);
         expect(isWebTemplate({ id: 'web', repo: 'anything' })).toBe(true);
         expect(isWebTemplate({ id: 'classic', repo: 'directory-web-template' })).toBe(false);
+    });
+
+    it('says which templates read the data repository while they build: web and web-minimal', () => {
+        for (const id of ['web', 'web-minimal']) {
+            expect(buildReadsDataRepository(getWebsiteTemplateConfig(id))).toBe(true);
+        }
+        // A catalog copy, by its repository.
+        expect(buildReadsDataRepository({ id: 'my-fork', repo: 'web-template' })).toBe(true);
+        expect(buildReadsDataRepository({ id: 'my-fork', repo: 'web-minimal-template' })).toBe(
+            true,
+        );
+        // The directory templates read it at run time; the minimal one's
+        // repository is not web-minimal-template.
+        for (const id of ['classic', 'minimal']) {
+            expect(buildReadsDataRepository(getWebsiteTemplateConfig(id))).toBe(false);
+        }
+        expect(
+            buildReadsDataRepository({ id: 'minimal', repo: 'directory-web-minimal-template' }),
+        ).toBe(false);
+        // The web-minimal template has no content renderer.
+        expect(isWebTemplate(getWebsiteTemplateConfig('web-minimal'))).toBe(false);
+    });
+
+    it('leaves a web-minimal Work alone: its build reads the data repository itself', async () => {
+        resolver.resolveForWork.mockResolvedValue(getWebsiteTemplateConfig('web-minimal'));
+        await expect(renderer().render(workOf('blog'), user)).resolves.toEqual({
+            rendered: false,
+            reason: 'template-not-supported',
+        });
+        expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
     });
 
     it('does nothing when the data repository has no content yet', async () => {

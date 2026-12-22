@@ -148,15 +148,17 @@ with secrets decrypted in memory.
 
 ### 5. The plugin-categories registry
 
-Plugins are bucketed by their `category` field. Active categories on
-`develop` (see `PLUGIN_CATEGORIES` in `@ever-works/plugin`):
+Plugins are bucketed by their `category` field (`PLUGIN_CATEGORIES` in
+`@ever-works/plugin`). The table shows the core categories the generation
+pipeline relies on; all 23 categories in use today are listed in
+[Plugins](../features/plugins.md#categories).
 
 | Category            | What it does                                                              | Default plugin            |
 | ------------------- | ------------------------------------------------------------------------- | ------------------------- |
 | `ai-provider`       | Chat / embeddings / transcription via LangChain                           | resolved per scope        |
 | `search`            | Web search (Tavily, Brave, Exa, SerpAPI, Perplexity, Jina, Linkup, ...)   | `tavily`                  |
 | `content-extractor` | URL → markdown (local HTML, Notion, PDF, Scrapfly, ...)                   | `local-content-extractor` |
-| `screenshot`        | Page → image (ScreenshotOne, URLBox, Scrapfly)                            | `screenshotone`           |
+| `screenshot`        | Page → image (Gotenberg, ScreenshotOne, Urlbox)                           | `gotenberg`               |
 | `git-provider`      | Clone / commit / push / OAuth (GitHub)                                    | `github`                  |
 | `deployment`        | Deploy a generated site (Vercel)                                          | `vercel`                  |
 | `pipeline`          | The 15-step standard pipeline plus alt agent pipelines (Claude, Codex...) | `standard-pipeline`       |
@@ -295,6 +297,32 @@ export const settingsSchema = {
 } as const;
 ```
 
+A string setting with a fixed list of values renders as a dropdown. By
+default each option shows its value as written. To show a label instead,
+build the field with `labeledChoices` from `@ever-works/plugin`: it writes
+`enum` with the stored values and `oneOf` branches that pair each value
+(`const`) with its label (`title`). The stored value stays the value; a
+value without a label keeps showing as written. Labels are plain text from
+the plugin, like `title` and `description`, so they show in the same
+language in every locale.
+
+```typescript
+import { labeledChoices } from '@ever-works/plugin';
+
+mode: {
+	type: 'string',
+	title: 'Storage mode',
+	...labeledChoices([
+		{ value: 'separate-repo', label: 'Separate repository' },
+		{ value: 'data-repo', label: 'Work data repository' }
+	]),
+	default: 'separate-repo'
+}
+```
+
+If a description names the choices, name them by their labels, since the
+labels are what the form shows.
+
 ### 5. Build & test
 
 `tsup` produces ESM under `./dist`; Vitest tests live alongside the
@@ -324,7 +352,9 @@ under [EW-693 Dynamic Plugin Distribution](../specs/features/dynamic-plugin-dist
 - **Bundled** — `packages/plugins/*` are workspace packages built by
   Turborepo and pre-installed on every API process. The discovery path
   `./packages/plugins` finds them at boot. This is the path used for
-  the 39+ official plugins.
+  the 117 official plugins. With `PLUGIN_DISTRIBUTION_MODE=dynamic`
+  the image keeps only the 36 core ones, and the others are pulled
+  from the registry when first enabled.
 - **Dynamic (filesystem)** — operators can drop additional plugin
   packages into `./plugins` or install them into
   `./node_modules/@ever-works` and the same discovery loop picks them

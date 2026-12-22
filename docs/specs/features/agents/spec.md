@@ -139,7 +139,7 @@ Numbered, atomic, testable. `MUST` / `SHOULD` / `MUST NOT` per Spec Kit conventi
 - **FR-10** The system MUST run an `agent-heartbeat-dispatcher` Trigger.dev cron task every `AGENT_DISPATCH_INTERVAL_MINUTES` minutes (default 1).
 - **FR-11** The dispatcher MUST select Agents with `status='active'` and `nextHeartbeatAt <= now()`, CAS-update them to `status='running'`, and dispatch `agent-heartbeat` runs in batches.
 - **FR-12** Each heartbeat run MUST insert an `agent_runs` row (status=`running`), update on terminal state, and emit `AGENT_HEARTBEAT_STARTED` / `AGENT_HEARTBEAT_COMPLETED` / `AGENT_HEARTBEAT_FAILED` activity rows.
-- **FR-13** On `failed` terminal state the system MUST increment `agents.errorCount`. On `errorCount >= pauseAfterFailures` (default 3), the system MUST transition the agent to `status='error'` and emit `AGENT_PAUSED`.
+- **FR-13** On `failed` terminal state the system MUST increment `agents.errorCount`. On `errorCount >= pauseAfterFailures` (default 3), the system MUST transition the agent to `status='error'` and emit `AGENT_PAUSED`. A heartbeat the budget refused (S6) or a person interrupted MUST NOT change `errorCount`: the Agent goes back to its next slot with `lastRunStatus` saying why. Resuming the Agent MUST reset `errorCount` to 0.
 
 ### 3.4 Budgets
 
@@ -278,7 +278,7 @@ When the dispatcher fires for an `active` Agent and the Agent has no pending tas
 - **Edit own MD file** (when `canEditAgentFiles = true`, max 1 file per run) — for example, append a paragraph to `SOUL.md` capturing a learning.
 - **Read scope state** (KB, activity, recent items) and **do nothing this tick** — recorded as `summary: "observed, no action"`.
 
-This is configurable via `agent.yml` field `idleBehavior: 'propose' | 'noop' | 'observe'` (default `propose`). See [QUESTIONS C1](../../QUESTIONS-agents-skills-tasks.md#c1--heartbeat-tick-semantics-what-does-an-agent-do-when-nothing-is-assigned).
+This is configurable via `agent.yml` field `idleBehavior: 'propose' | 'noop' | 'observe'` (default `propose`). See [QUESTIONS C1](../../QUESTIONS-agents-skills-tasks.md#c1--heartbeat-tick-semantics-what-does-an-agent-do-when-nothing-is-assigned). `noop` skips the idle tick in the dispatcher (no run, no AI call); `observe` runs it with read-only tools and a read-only prompt; a tick with assigned work, Run now, and Task or chat runs are unaffected.
 
 ## 5.3 Memory model
 
@@ -434,4 +434,4 @@ This is **distinct from** the bulk account-transfer flow in [ADR-008](../../deci
 - Architecture: [`../../architecture/agents-skills-tasks.md`](../../architecture/agents-skills-tasks.md)
 - Related feature: [Skills](../skills/spec.md), [Task-tracking](../task-tracking/spec.md), [Missions / Ideas / Works](../missions-ideas-works/spec.md)
 - ADR-006: [`../../decisions/006-agents-skills-tasks-as-core-not-plugins.md`](../../decisions/006-agents-skills-tasks-as-core-not-plugins.md)
-- Constitution: [`../../../.specify/memory/constitution.md`](https://github.com/ever-works/ever-works/blob/develop/.specify/memory/constitution.md)
+- Constitution: [`../../../.specify/memory/constitution.md`](https://github.com/ever-co/works/blob/develop/.specify/memory/constitution.md)

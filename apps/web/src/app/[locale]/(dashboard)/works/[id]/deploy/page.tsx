@@ -16,6 +16,7 @@ import { isAppWorkKind } from '@ever-works/contracts';
 import { appRuntimeAPI } from '@/lib/api/app-runtime';
 import { deriveAppTargetFromProvider, type AppTargetView } from '@/lib/api/app-runtime.types';
 import { AppDeployPage } from '@/components/works/detail/deploy/app/AppDeployPage';
+import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -71,21 +72,20 @@ export default async function DeployPage({ params }: DeployPageParams) {
         // A failed read never 404s the tab: the target falls back to the one
         // derived from `deployProvider`, and the status to "not running".
         const [appTarget, appStatus] = await Promise.all([
-            appRuntimeAPI.getAppTarget(id, work.deployProvider).catch(
-                (): AppTargetView => ({
-                    target: deriveAppTargetFromProvider(work.deployProvider),
-                    settings: null,
-                    namespace: null,
-                    clusterCheck: null,
-                    clusterCheckedAt: null,
-                    eligibility: null,
-                    routeAvailable: false,
-                }),
-            ),
+            appRuntimeAPI.getAppTarget(id, work.deployProvider).catch((): AppTargetView => ({
+                target: deriveAppTargetFromProvider(work.deployProvider),
+                settings: null,
+                namespace: null,
+                clusterCheck: null,
+                clusterCheckedAt: null,
+                eligibility: null,
+                routeAvailable: false,
+            })),
             appRuntimeAPI.getAppStatus(id).catch(() => null),
         ]);
         return (
             <div className="space-y-4">
+                <AccountRequiredNote action="publish" />
                 <AppDeployPage
                     work={{ id: work.id, slug: work.slug, name: work.name }}
                     initialTarget={appTarget}
@@ -134,7 +134,14 @@ export default async function DeployPage({ params }: DeployPageParams) {
     // If no provider is selected, show just the selector
     if (!work.deployProvider) {
         return (
-            <DeployProviderSelector workId={work.id} providers={providers} currentProviderId="" />
+            <div className="space-y-4">
+                <AccountRequiredNote action="publish" />
+                <DeployProviderSelector
+                    workId={work.id}
+                    providers={providers}
+                    currentProviderId=""
+                />
+            </div>
         );
     }
 
@@ -147,6 +154,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
         // For owned works, show the provider selector + token configuration alert
         return (
             <div className="space-y-4">
+                <AccountRequiredNote action="publish" />
                 <DeployProviderSelector
                     workId={work.id}
                     providers={providers}
@@ -173,8 +181,12 @@ export default async function DeployPage({ params }: DeployPageParams) {
         }
     }
 
+    // The setting is left out when it cannot have an effect, or when the API cannot tell.
+    const templateRedeploy = await deployAPI.getTemplateRedeploy(id).catch(() => null);
+
     return (
         <div className="space-y-4">
+            <AccountRequiredNote action="publish" />
             <DeployProviderSelector
                 workId={work.id}
                 providers={providers}
@@ -185,6 +197,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
                 isDeploying={isDeploying(work)}
                 providerName={providerName}
                 websiteTemplates={websiteTemplates}
+                canRedeployAfterTemplateUpdates={templateRedeploy?.available === true}
             />
             <DeployProgressPanel workId={work.id} isDeploying={isDeploying(work)} />
             {/*

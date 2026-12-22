@@ -12,12 +12,31 @@ export interface ClaimPreview {
     sourceUrl?: string | null;
 }
 
+/**
+ * One repository an owner-claim considered: the API's `ClaimRepoTransferDto` (the provider's
+ * error text of a failed transfer is left out of the response).
+ */
+export interface ClaimRepoTransfer {
+    /** Account the repository lives under. */
+    owner?: string;
+    repo: string;
+    /**
+     * `kept`: the claim did not transfer it, because nothing proves it is this Work's
+     * repository. It stays where it is; `reason` says why, in words meant for the claimant.
+     */
+    status: 'completed' | 'pending_recipient_acceptance' | 'failed' | 'kept';
+    providerAcceptanceUrl?: string;
+    reason?: string;
+}
+
 export interface ClaimAcceptResult {
     invitationId: string;
     workId: string;
     role: string;
     transferStatus: 'completed' | 'pending_recipient_acceptance' | 'failed' | 'not_required';
     providerAcceptanceUrl?: string;
+    /** For owner-claim, one entry per repository the claim considered. */
+    repoTransfers?: ClaimRepoTransfer[];
 }
 
 export const claimAPI = {

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { LessThan, Repository } from 'typeorm';
+import { EntityManager, LessThan, Repository } from 'typeorm';
 import { WorkInvitation } from '../../entities/work-invitation.entity';
 import { WorkInvitationStatus, WorkInvitationTransferState } from '../../entities/types';
 
@@ -39,15 +39,36 @@ export class WorkInvitationRepository {
     }
 
     /**
+     * Every invitation of the Work, whatever its status, newest first. The
+     * expired-anonymous-account cleanup reads it to leave alone a Work that
+     * was offered to or taken by another account.
+     */
+    async listForWork(workId: string): Promise<WorkInvitation[]> {
+        return this.repository.find({
+            where: { workId },
+            order: { createdAt: 'DESC' },
+        });
+    }
+
+    /**
      * Compare-and-swap from pending → accepted. Returns true on success;
      * false if someone else already consumed/revoked/expired this row.
+     *
+     * `manager` runs the write in the caller's transaction (an owner-claim
+     * consumes the invitation and hands the Work over together). Callers that
+     * pass nothing keep the previous behaviour exactly.
      */
     async tryMarkAccepted(
         id: string,
         acceptedByUserId: string,
         acceptedAt: Date,
+        manager?: EntityManager,
     ): Promise<boolean> {
-        const result = await this.repository
+        let invitations = this.repository;
+        if (manager) {
+            invitations = manager.getRepository(WorkInvitation);
+        }
+        const result = await invitations
             .createQueryBuilder()
             .update(WorkInvitation)
             .set({

@@ -10,7 +10,7 @@ API. An App spec cannot depend on another App, so the API is named by its addres
 
 ## What this repository is
 
-The Ever Works App Blueprint for [`ever-co/ever-teams`](https://github.com/ever-co/ever-teams), **metadata-only**: the
+The Ever Works App Blueprint for [`ever-co/teams`](https://github.com/ever-co/teams), **metadata-only**: the
 application's source is not in this repository.
 
 - `.works/works.yml` — the App spec, the only file the Blueprint resolver reads and applies.
@@ -58,6 +58,7 @@ application's source is not in this repository.
 2. Whether the root filesystem can be read-only (`writableRootFilesystem: false`).
 3. Memory request and limit.
 4. Sign-in and sign-up end to end in proxy mode against an Ever Gauzy App made from `../ever-gauzy/`, including the
-   invitation e-mail links.
+   invitation e-mail links. That App is one company's installation: its API refuses a registration (403), so people
+   join by invitation, and it sends no mail until its owner adds a mail server.
 5. Live updates (`NEXT_PUBLIC_REALTIME_ENABLED`, off by default): in proxy mode its socket address must be given
    explicitly (`NEXT_PUBLIC_REALTIME_URL`); the Blueprint leaves the feature off.

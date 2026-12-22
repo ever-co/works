@@ -70,7 +70,7 @@ export function UsageBreakdownChart({
                         tickLine={false}
                     />
                     <Tooltip
-                        formatter={(value: number) => formatCents(value)}
+                        formatter={(value) => formatCents(Number(value))}
                         contentStyle={{
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(148, 163, 184, 0.2)',

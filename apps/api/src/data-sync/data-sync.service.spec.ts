@@ -24,6 +24,13 @@ jest.mock('@ever-works/agent/config', () => ({
                 getRetryBackoffSeconds: () => 300,
                 getGenInProgressNoiseWindowMs: () => 900_000,
                 getSkipNoiseWindowMs: () => 3_600_000,
+                // The real getter (DATA_SYNC_MAX_DATA_REPO_SIZE_MB, default 50 MB, 0 = off),
+                // so the tests cannot drift from its parse.
+                getMaxDataRepoSizeKb: (): number => {
+                    type RealConfig = typeof import('@ever-works/agent/config');
+                    const real = jest.requireActual<RealConfig>('@ever-works/agent/config');
+                    return real.config.subscriptions.dataSync.getMaxDataRepoSizeKb();
+                },
             },
         },
     },
@@ -57,13 +64,22 @@ import type { SyncSource } from './data-sync.types';
  *     spec the dispatcher commit adds.
  */
 describe('DataSyncService (EW-628)', () => {
+    // The size-limit tests restore DATA_SYNC_MAX_DATA_REPO_SIZE_MB in their own
+    // `finally`; this puts it back after every test as well, so no value can
+    // reach a later test through the real getter.
+    const sizeLimitEnv = process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+    afterEach(() => {
+        if (sizeLimitEnv === undefined) delete process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+        else process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = sizeLimitEnv;
+    });
+
     let service: DataSyncService;
     let taskLockService: jest.Mocked<DistributedTaskLockService>;
     let cacheEntryRepository: { findOne: jest.Mock };
     let cacheManager: { get: jest.Mock; set: jest.Mock; del: jest.Mock };
     let activityLogService: { log: jest.Mock };
     let workRepository: { findById: jest.Mock; update: jest.Mock };
-    let markdownGenerator: { syncFromDataRepo: jest.Mock; readDataRepoHeadSha: jest.Mock };
+    let markdownGenerator: { syncFromDataRepo: jest.Mock; readDataRepoHead: jest.Mock };
     let analyticsService: { track: jest.Mock };
     let eventEmitter: { emit: jest.Mock };
 
@@ -98,7 +114,7 @@ describe('DataSyncService (EW-628)', () => {
         };
         markdownGenerator = {
             syncFromDataRepo: jest.fn(),
-            readDataRepoHeadSha: jest.fn().mockResolvedValue(undefined),
+            readDataRepoHead: jest.fn().mockResolvedValue({}),
         };
         analyticsService = { track: jest.fn() };
         eventEmitter = { emit: jest.fn() };
@@ -463,6 +479,398 @@ describe('DataSyncService (EW-628)', () => {
                 );
             });
 
+            // Prod 2026-12-12: the Work whose data repository is the 233 MB
+            // platform monorepo (no data/) passed the raised size gate and
+            // cloned it in full on every poll that landed on a pod without a
+            // checkout; each clone ran the API pod out of memory. The provider
+            // now reports the missing data/ before any clone.
+            it('no data/ at the data-repo HEAD (provider check, no clone): skipped:no-data-dir, HEAD recorded, one warning and one skip row per window, no backoff', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                const debugSpy = jest
+                    .spyOn(Logger.prototype, 'debug')
+                    .mockImplementation(() => undefined);
+                const cached = new Set<string>();
+                cacheManager.get.mockImplementation(async (key: string) =>
+                    cached.has(key) ? '1' : null,
+                );
+                cacheManager.set.mockImplementation(async (key: string) => {
+                    cached.add(key);
+                });
+                workRepository.findById.mockResolvedValue(generatedWork('work-monorepo'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sha: 'sha-monorepo',
+                    sizeKb: 233_383,
+                });
+                markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                    skipped: 'no-data-dir',
+                    filesChanged: 0,
+                    durationMs: 3,
+                });
+                process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = '300';
+
+                for (const source of ['poll', 'manual'] as const) {
+                    await expect(service.runDataSync('work-monorepo', source)).resolves.toEqual({
+                        status: 'skipped',
+                        reason: 'no-data-dir',
+                    });
+                }
+
+                expect(markdownGenerator.syncFromDataRepo).toHaveBeenCalledWith(
+                    expect.objectContaining({ id: 'work-monorepo' }),
+                    expect.anything(),
+                    { expectedSourceSha: 'sha-monorepo' },
+                );
+                expect(workRepository.update).toHaveBeenCalledWith('work-monorepo', {
+                    lastSyncedDataRepoSha: 'sha-monorepo',
+                    pendingSyncRequestedAt: null,
+                    lastPolledAt: expect.any(Date),
+                });
+                expect(activityLogService.log).toHaveBeenCalledTimes(1);
+                expect(activityLogService.log).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        actionType: ActivityActionType.DATA_SYNC_SKIPPED,
+                        summary: 'Sync skipped: no-data-dir',
+                        details: expect.objectContaining({ reason: 'no-data-dir', source: 'poll' }),
+                    }),
+                );
+                const notCloned = expect.stringContaining(
+                    'the data repository has no data/ directory at sha-monorepo; not cloned',
+                );
+                expect(
+                    warnSpy.mock.calls.filter(([message]) => /not cloned/.test(String(message))),
+                ).toEqual([[notCloned]]);
+                expect(debugSpy).toHaveBeenCalledWith(notCloned);
+                expect(cached.has('data-sync:retry-after:work-monorepo')).toBe(false);
+                warnSpy.mockRestore();
+                debugSpy.mockRestore();
+            });
+
+            it('data repository without data/ found by the clone: the HEAD read before it is recorded too', async () => {
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-empty'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-empty' });
+                markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                    skipped: 'no-data',
+                    filesChanged: 0,
+                    durationMs: 12,
+                });
+
+                await expect(service.runDataSync('work-empty', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'data-repo-empty',
+                });
+                expect(workRepository.update).toHaveBeenCalledWith('work-empty', {
+                    lastSyncedDataRepoSha: 'sha-empty',
+                    pendingSyncRequestedAt: null,
+                    lastPolledAt: expect.any(Date),
+                });
+            });
+
+            // Prod 2026-12-09: a Work whose data repository was the 228 MB Works
+            // monorepo OOMKilled the API pod on every poll, because the render
+            // clones the data repository inside the process.
+            it('data repository over the size limit: skipped:data-repo-too-large before any clone, no failure row, no backoff', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sha: 'sha-huge',
+                    sizeKb: 233_383,
+                });
+
+                for (const source of ['poll', 'webhook', 'manual'] as const) {
+                    await expect(service.runDataSync('work-huge', source)).resolves.toEqual({
+                        status: 'skipped',
+                        reason: 'data-repo-too-large',
+                    });
+                }
+
+                expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
+                expect(activityLogService.log).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        actionType: ActivityActionType.DATA_SYNC_SKIPPED,
+                        details: expect.objectContaining({
+                            reason: 'data-repo-too-large',
+                            source: 'poll',
+                        }),
+                    }),
+                );
+                expect(activityLogService.log).not.toHaveBeenCalledWith(
+                    expect.objectContaining({ actionType: ActivityActionType.DATA_SYNC_FAILED }),
+                );
+                expect(cacheManager.set).not.toHaveBeenCalledWith(
+                    'data-sync:retry-after:work-huge',
+                    expect.anything(),
+                    expect.anything(),
+                );
+                expect(warnSpy).toHaveBeenCalledWith(
+                    expect.stringContaining('the data repository is 228 MB, over the 50 MB limit'),
+                );
+                warnSpy.mockRestore();
+            });
+
+            // Prod 2026-12-09: the "not cloned" warning was logged on every poll
+            // of the oversized Work, while its skip row is written once an hour.
+            it.each([
+                [
+                    'data-repo-too-large',
+                    () =>
+                        markdownGenerator.readDataRepoHead.mockResolvedValue({
+                            sha: 'sha-quiet',
+                            sizeKb: 233_383,
+                        }),
+                    'not cloned',
+                ],
+                [
+                    'app-not-installed-and-no-credentials',
+                    () =>
+                        markdownGenerator.syncFromDataRepo.mockRejectedValue(
+                            Object.assign(new Error('No connected account found'), {
+                                name: 'NoGitCredentialsError',
+                            }),
+                        ),
+                    'No connected account found',
+                ],
+            ])(
+                'skipped as %s inside its noise window: logged at debug level, not as a warning',
+                async (reason, arrange, text) => {
+                    const warnSpy = jest
+                        .spyOn(Logger.prototype, 'warn')
+                        .mockImplementation(() => undefined);
+                    const debugSpy = jest
+                        .spyOn(Logger.prototype, 'debug')
+                        .mockImplementation(() => undefined);
+                    cacheManager.get.mockImplementation(async (key: string) =>
+                        key === `data-sync:skip-noise:${reason}:work-quiet` ? '1' : null,
+                    );
+                    workRepository.findById.mockResolvedValue(generatedWork('work-quiet'));
+                    arrange();
+
+                    await expect(service.runDataSync('work-quiet', 'poll')).resolves.toEqual({
+                        status: 'skipped',
+                        reason,
+                    });
+                    const logged = (spy: jest.SpyInstance) =>
+                        spy.mock.calls.map((call) => String(call[0])).join('\n');
+                    expect(logged(warnSpy)).not.toContain(text);
+                    expect(logged(debugSpy)).toContain(text);
+                    expect(activityLogService.log).not.toHaveBeenCalled();
+                    warnSpy.mockRestore();
+                    debugSpy.mockRestore();
+                },
+            );
+
+            it('latest-commit read failed but the size is known: still skipped:data-repo-too-large', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sizeKb: 233_383,
+                    commitError: new Error('502 Bad Gateway'),
+                });
+
+                await expect(service.runDataSync('work-huge', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'data-repo-too-large',
+                });
+                expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
+                warnSpy.mockRestore();
+            });
+
+            it('over the size limit with a moved HEAD: not announced, and the size is remembered', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sha: 'sha-huge-new',
+                    sizeKb: 233_383,
+                });
+
+                await expect(service.runDataSync('work-huge', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'data-repo-too-large',
+                });
+                expect(eventEmitter.emit).not.toHaveBeenCalledWith(
+                    DataRepositoryChangedEvent.EVENT_NAME,
+                    expect.anything(),
+                );
+                expect(cacheManager.set).toHaveBeenCalledWith(
+                    'data-sync:too-large:work-huge',
+                    '233383',
+                    7 * 24 * 60 * 60 * 1000,
+                );
+                warnSpy.mockRestore();
+            });
+
+            describe('the provider does not report the size (its API failed)', () => {
+                const rememberedSize = (kb: string | null) =>
+                    cacheManager.get.mockImplementation(async (key: string) =>
+                        key === 'data-sync:too-large:work-huge' ? kb : null,
+                    );
+
+                it.each([
+                    [
+                        'the repository read threw',
+                        () => Promise.reject(new Error('502 Bad Gateway')),
+                    ],
+                    ['the size was missing', () => Promise.resolve({ sha: 'sha-huge-new' })],
+                ])(
+                    'last seen over the limit (%s): fails closed, skipped:data-repo-too-large without a clone',
+                    async (_case, read) => {
+                        const warnSpy = jest
+                            .spyOn(Logger.prototype, 'warn')
+                            .mockImplementation(() => undefined);
+                        rememberedSize('233383');
+                        workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                        markdownGenerator.readDataRepoHead.mockImplementation(read);
+
+                        await expect(service.runDataSync('work-huge', 'poll')).resolves.toEqual({
+                            status: 'skipped',
+                            reason: 'data-repo-too-large',
+                        });
+                        expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
+                        expect(eventEmitter.emit).not.toHaveBeenCalledWith(
+                            DataRepositoryChangedEvent.EVENT_NAME,
+                            expect.anything(),
+                        );
+                        expect(warnSpy).toHaveBeenCalledWith(
+                            expect.stringContaining(
+                                'is 228 MB (last size seen; the provider did not report it now), over the 50 MB limit',
+                            ),
+                        );
+                        warnSpy.mockRestore();
+                    },
+                );
+
+                it('never seen over the limit, or the limit since raised above it: fails open and renders as before', async () => {
+                    workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                    markdownGenerator.readDataRepoHead.mockRejectedValue(
+                        new Error('502 Bad Gateway'),
+                    );
+                    markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                        beforeSha: undefined,
+                        afterSha: 'sha-after',
+                        filesChanged: 1,
+                        durationMs: 5,
+                    });
+
+                    rememberedSize(null);
+                    await expect(service.runDataSync('work-huge', 'poll')).resolves.toMatchObject({
+                        status: 'success',
+                    });
+
+                    rememberedSize('233383');
+                    process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = '300';
+                    try {
+                        await expect(
+                            service.runDataSync('work-huge', 'poll'),
+                        ).resolves.toMatchObject({ status: 'success' });
+                    } finally {
+                        delete process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+                    }
+                    expect(markdownGenerator.syncFromDataRepo).toHaveBeenCalledTimes(2);
+                });
+            });
+
+            it('a read under the limit forgets a size remembered from an earlier skip, even when the render then fails', async () => {
+                const warnSpy = jest
+                    .spyOn(Logger.prototype, 'warn')
+                    .mockImplementation(() => undefined);
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-shrunk'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sha: 'sha-new',
+                    sizeKb: 2_048,
+                });
+                markdownGenerator.syncFromDataRepo.mockRejectedValue(new Error('clone failed'));
+
+                await expect(service.runDataSync('work-shrunk', 'poll')).resolves.toMatchObject({
+                    status: 'failed',
+                });
+                expect(cacheManager.del).toHaveBeenCalledWith('data-sync:too-large:work-shrunk');
+                expect(cacheManager.set).not.toHaveBeenCalledWith(
+                    'data-sync:too-large:work-shrunk',
+                    expect.anything(),
+                    expect.anything(),
+                );
+                warnSpy.mockRestore();
+            });
+
+            it('latest-commit read failed for a missing git account: rethrown as before, even with the size known', async () => {
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-nocreds'));
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sizeKb: 10,
+                    commitError: Object.assign(new Error('No connected account found'), {
+                        name: 'NoGitCredentialsError',
+                    }),
+                });
+
+                await expect(service.runDataSync('work-nocreds', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'app-not-installed-and-no-credentials',
+                });
+                expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
+            });
+
+            it('data repository at the size limit, or of unreported size: rendered as before', async () => {
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(generatedWork('work-big'));
+                markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                    beforeSha: undefined,
+                    afterSha: 'sha-big',
+                    filesChanged: 1,
+                    durationMs: 5,
+                });
+
+                markdownGenerator.readDataRepoHead.mockResolvedValue({
+                    sha: 'sha-big',
+                    sizeKb: 50 * 1024,
+                });
+                await expect(service.runDataSync('work-big', 'poll')).resolves.toMatchObject({
+                    status: 'success',
+                });
+                markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-big' });
+                await expect(service.runDataSync('work-big', 'manual')).resolves.toMatchObject({
+                    status: 'success',
+                });
+                expect(markdownGenerator.syncFromDataRepo).toHaveBeenCalledTimes(2);
+            });
+
+            it('data repository over the limit with the gate turned off (DATA_SYNC_MAX_DATA_REPO_SIZE_MB=0): rendered', async () => {
+                const previous = process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+                process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = '0';
+                try {
+                    cacheManager.get.mockResolvedValue(null);
+                    workRepository.findById.mockResolvedValue(generatedWork('work-huge'));
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({
+                        sha: 'sha-huge',
+                        sizeKb: 233_383,
+                    });
+                    markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                        afterSha: 'sha-huge',
+                        filesChanged: 0,
+                        durationMs: 5,
+                    });
+
+                    await expect(service.runDataSync('work-huge', 'poll')).resolves.toMatchObject({
+                        status: 'success',
+                    });
+                    expect(markdownGenerator.syncFromDataRepo).toHaveBeenCalledTimes(1);
+                } finally {
+                    if (previous === undefined) delete process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB;
+                    else process.env.DATA_SYNC_MAX_DATA_REPO_SIZE_MB = previous;
+                }
+            });
+
             it('owner without a connected git account: skipped:app-not-installed-and-no-credentials, no failure row, no backoff', async () => {
                 const warnSpy = jest
                     .spyOn(Logger.prototype, 'warn')
@@ -528,14 +936,14 @@ describe('DataSyncService (EW-628)', () => {
             it('HEAD unchanged: skipped:no-changes, no render, Work stamped, one rate-limited skip row, no backoff', async () => {
                 cacheManager.get.mockResolvedValue(null);
                 workRepository.findById.mockResolvedValue(syncedWork('work-same'));
-                markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-synced');
+                markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-synced' });
 
                 await expect(service.runDataSync('work-same', 'poll')).resolves.toEqual({
                     status: 'skipped',
                     reason: 'no-changes',
                 });
 
-                expect(markdownGenerator.readDataRepoHeadSha).toHaveBeenCalledWith(
+                expect(markdownGenerator.readDataRepoHead).toHaveBeenCalledWith(
                     expect.objectContaining({ id: 'work-same' }),
                 );
                 expect(markdownGenerator.syncFromDataRepo).not.toHaveBeenCalled();
@@ -569,7 +977,7 @@ describe('DataSyncService (EW-628)', () => {
                     key === 'data-sync:skip-noise:no-changes:work-same' ? '1' : null,
                 );
                 workRepository.findById.mockResolvedValue(syncedWork('work-same'));
-                markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-synced');
+                markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-synced' });
 
                 await expect(service.runDataSync('work-same', 'poll')).resolves.toEqual({
                     status: 'skipped',
@@ -588,7 +996,7 @@ describe('DataSyncService (EW-628)', () => {
             it('HEAD moved: renders against it (expectedSourceSha) and records the rendered SHA', async () => {
                 cacheManager.get.mockResolvedValue(null);
                 workRepository.findById.mockResolvedValue(syncedWork('work-moved'));
-                markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-new');
+                markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-new' });
                 markdownGenerator.syncFromDataRepo.mockResolvedValue(renderStats);
 
                 await expect(service.runDataSync('work-moved', 'poll')).resolves.toMatchObject({
@@ -610,7 +1018,7 @@ describe('DataSyncService (EW-628)', () => {
             it('first sync (no SHA recorded yet): renders', async () => {
                 cacheManager.get.mockResolvedValue(null);
                 workRepository.findById.mockResolvedValue(syncedWork('work-first', null));
-                markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-first');
+                markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-first' });
                 markdownGenerator.syncFromDataRepo.mockResolvedValue({
                     ...renderStats,
                     beforeSha: undefined,
@@ -630,7 +1038,7 @@ describe('DataSyncService (EW-628)', () => {
             it('HEAD read fails (provider error): renders as before, without an expected SHA', async () => {
                 cacheManager.get.mockResolvedValue(null);
                 workRepository.findById.mockResolvedValue(syncedWork('work-flaky'));
-                markdownGenerator.readDataRepoHeadSha.mockRejectedValue(
+                markdownGenerator.readDataRepoHead.mockRejectedValue(
                     new Error('HTTP Error: 502 Bad Gateway'),
                 );
                 markdownGenerator.syncFromDataRepo.mockResolvedValue(renderStats);
@@ -658,7 +1066,7 @@ describe('DataSyncService (EW-628)', () => {
                     'No connected account found for user owner-1 with provider github',
                 );
                 noCredentials.name = 'NoGitCredentialsError';
-                markdownGenerator.readDataRepoHeadSha.mockRejectedValue(noCredentials);
+                markdownGenerator.readDataRepoHead.mockRejectedValue(noCredentials);
 
                 await expect(service.runDataSync('work-nocreds', 'poll')).resolves.toEqual({
                     status: 'skipped',
@@ -676,7 +1084,7 @@ describe('DataSyncService (EW-628)', () => {
                 async (source) => {
                     cacheManager.get.mockResolvedValue(null);
                     workRepository.findById.mockResolvedValue(syncedWork('work-forced'));
-                    markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-synced');
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-synced' });
                     markdownGenerator.syncFromDataRepo.mockResolvedValue({
                         ...renderStats,
                         afterSha: 'sha-synced',
@@ -700,6 +1108,83 @@ describe('DataSyncService (EW-628)', () => {
                 },
             );
 
+            // The HEAD a no-data/ skip records is what stops the next polls: on
+            // whichever pod they run, they end at `no-changes` without asking
+            // the provider again, let alone cloning, until a commit lands.
+            it.each([
+                ['no-data-dir', 'no-data-dir'],
+                ['no-data', 'data-repo-empty'],
+            ] as const)(
+                'skipped as %s: the next poll with the same HEAD stops at no-changes; a new HEAD is checked again',
+                async (renderSkip, reason) => {
+                    cacheManager.get.mockResolvedValue(null);
+                    // The Work row as the database holds it between polls.
+                    const row: Record<string, unknown> = syncedWork('work-no-data', null);
+                    workRepository.findById.mockImplementation(async () => ({ ...row }));
+                    workRepository.update.mockImplementation(
+                        async (_id: string, patch: Record<string, unknown>) => {
+                            Object.assign(row, patch);
+                        },
+                    );
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-1' });
+                    markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                        skipped: renderSkip,
+                        filesChanged: 0,
+                        durationMs: 3,
+                    });
+
+                    await expect(service.runDataSync('work-no-data', 'poll')).resolves.toEqual({
+                        status: 'skipped',
+                        reason,
+                    });
+                    expect(row.lastSyncedDataRepoSha).toBe('sha-1');
+
+                    await expect(service.runDataSync('work-no-data', 'poll')).resolves.toEqual({
+                        status: 'skipped',
+                        reason: 'no-changes',
+                    });
+                    expect(markdownGenerator.syncFromDataRepo).toHaveBeenCalledTimes(1);
+
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-2' });
+                    markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                        ...renderStats,
+                        afterSha: 'sha-2',
+                    });
+                    await expect(
+                        service.runDataSync('work-no-data', 'poll'),
+                    ).resolves.toMatchObject({
+                        status: 'success',
+                    });
+                    expect(markdownGenerator.syncFromDataRepo).toHaveBeenCalledTimes(2);
+                    expect(markdownGenerator.syncFromDataRepo).toHaveBeenLastCalledWith(
+                        expect.anything(),
+                        expect.anything(),
+                        { expectedSourceSha: 'sha-2' },
+                    );
+                    expect(row.lastSyncedDataRepoSha).toBe('sha-2');
+                },
+            );
+
+            it('HEAD unknown (read failed) and no data/: skipped, nothing recorded as synced', async () => {
+                cacheManager.get.mockResolvedValue(null);
+                workRepository.findById.mockResolvedValue(syncedWork('work-flaky', null));
+                markdownGenerator.readDataRepoHead.mockRejectedValue(new Error('502'));
+                markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                    skipped: 'no-data',
+                    filesChanged: 0,
+                    durationMs: 3,
+                });
+
+                await expect(service.runDataSync('work-flaky', 'poll')).resolves.toEqual({
+                    status: 'skipped',
+                    reason: 'data-repo-empty',
+                });
+                expect(workRepository.update).toHaveBeenCalledWith('work-flaky', {
+                    pendingSyncRequestedAt: null,
+                    lastPolledAt: expect.any(Date),
+                });
+            });
+
             describe('announces a moved data repository (sites that build from it)', () => {
                 const announced = () =>
                     eventEmitter.emit.mock.calls.filter(
@@ -711,7 +1196,7 @@ describe('DataSyncService (EW-628)', () => {
                     async (source) => {
                         cacheManager.get.mockResolvedValue(null);
                         workRepository.findById.mockResolvedValue(syncedWork('work-moved'));
-                        markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-new');
+                        markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-new' });
                         markdownGenerator.syncFromDataRepo.mockResolvedValue(renderStats);
 
                         await expect(
@@ -732,7 +1217,7 @@ describe('DataSyncService (EW-628)', () => {
                 it('first sync (no SHA recorded yet): announced', async () => {
                     cacheManager.get.mockResolvedValue(null);
                     workRepository.findById.mockResolvedValue(syncedWork('work-first', null));
-                    markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-first');
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-first' });
                     markdownGenerator.syncFromDataRepo.mockResolvedValue(renderStats);
 
                     await service.runDataSync('work-first', 'poll');
@@ -743,7 +1228,7 @@ describe('DataSyncService (EW-628)', () => {
                 it('a landing page (no data/ folder, the render skips) is announced too', async () => {
                     cacheManager.get.mockResolvedValue(null);
                     workRepository.findById.mockResolvedValue(syncedWork('work-landing'));
-                    markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-new');
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-new' });
                     markdownGenerator.syncFromDataRepo.mockResolvedValue({ skipped: true });
 
                     await expect(service.runDataSync('work-landing', 'webhook')).resolves.toEqual({
@@ -753,12 +1238,34 @@ describe('DataSyncService (EW-628)', () => {
                     expect(announced()).toHaveLength(1);
                 });
 
+                it('a data repository the provider reports without data/ (not cloned) is announced too', async () => {
+                    cacheManager.get.mockResolvedValue(null);
+                    workRepository.findById.mockResolvedValue(syncedWork('work-landing'));
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-new' });
+                    markdownGenerator.syncFromDataRepo.mockResolvedValue({
+                        skipped: 'no-data-dir',
+                        filesChanged: 0,
+                        durationMs: 3,
+                    });
+
+                    await expect(service.runDataSync('work-landing', 'poll')).resolves.toEqual({
+                        status: 'skipped',
+                        reason: 'no-data-dir',
+                    });
+                    expect(announced()).toEqual([
+                        [
+                            DataRepositoryChangedEvent.EVENT_NAME,
+                            new DataRepositoryChangedEvent('work-landing', 'sha-new'),
+                        ],
+                    ]);
+                });
+
                 it.each<SyncSource>(['poll', 'webhook'])(
                     'HEAD unchanged (%s): not announced',
                     async (source) => {
                         cacheManager.get.mockResolvedValue(null);
                         workRepository.findById.mockResolvedValue(syncedWork('work-same'));
-                        markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-synced');
+                        markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-synced' });
                         markdownGenerator.syncFromDataRepo.mockResolvedValue(renderStats);
 
                         await service.runDataSync('work-same', source);
@@ -770,7 +1277,7 @@ describe('DataSyncService (EW-628)', () => {
                 it('HEAD unknown (read failed): not announced, the render runs as before', async () => {
                     cacheManager.get.mockResolvedValue(null);
                     workRepository.findById.mockResolvedValue(syncedWork('work-flaky'));
-                    markdownGenerator.readDataRepoHeadSha.mockRejectedValue(new Error('502'));
+                    markdownGenerator.readDataRepoHead.mockRejectedValue(new Error('502'));
                     markdownGenerator.syncFromDataRepo.mockResolvedValue(renderStats);
 
                     await expect(service.runDataSync('work-flaky', 'poll')).resolves.toMatchObject({
@@ -782,7 +1289,7 @@ describe('DataSyncService (EW-628)', () => {
                 it('a listener that throws does not fail the sync', async () => {
                     cacheManager.get.mockResolvedValue(null);
                     workRepository.findById.mockResolvedValue(syncedWork('work-moved'));
-                    markdownGenerator.readDataRepoHeadSha.mockResolvedValue('sha-new');
+                    markdownGenerator.readDataRepoHead.mockResolvedValue({ sha: 'sha-new' });
                     markdownGenerator.syncFromDataRepo.mockResolvedValue(renderStats);
                     eventEmitter.emit.mockImplementation(() => {
                         throw new Error('listener blew up');
@@ -810,7 +1317,7 @@ describe('DataSyncService (EW-628)', () => {
                     status: 'skipped',
                     reason: 'generation-in-progress',
                 });
-                expect(markdownGenerator.readDataRepoHeadSha).not.toHaveBeenCalled();
+                expect(markdownGenerator.readDataRepoHead).not.toHaveBeenCalled();
             });
         });
 

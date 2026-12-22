@@ -214,7 +214,7 @@ export class ToolRegistrationService {
 		const mask = Object.fromEntries(present.map((name) => [name, true as const])) as Parameters<
 			typeof parameters.omit
 		>[0];
-		return parameters.omit(mask) as z.ZodObject<Record<string, z.ZodTypeAny>>;
+		return parameters.omit(mask);
 	}
 
 	private createHandler(

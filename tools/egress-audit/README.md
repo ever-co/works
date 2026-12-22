@@ -21,12 +21,12 @@ host or any name outside the compose services, requests an Ever host, or renders
 
 The harness is the egress audit of the Ever Platform SDK, with its mock platform: the dev-only
 [`@ever-co/connect-tools`](https://www.npmjs.com/package/@ever-co/connect-tools) package (Apache-2.0,
-source in [`ever-co/ever-connect-sdk`](https://github.com/ever-co/ever-connect-sdk)). Nothing of it
+source in [`ever-co/connect-sdk`](https://github.com/ever-co/connect-sdk)). Nothing of it
 is copied here: this directory is a small workspace package (`@ever-works/egress-audit`) whose only
 dependency is that package, **pinned to one exact version** and installed from the repository's
 lockfile. The workflow runs its `ever-egress-audit` bin; the statistics job against the mock runs
 its `ever-mock-platform` bin. The browser leg is specified in the SDK's
-[`docs/egress-audit.md`](https://github.com/ever-co/ever-connect-sdk/blob/main/docs/egress-audit.md).
+[`docs/egress-audit.md`](https://github.com/ever-co/connect-sdk/blob/main/docs/egress-audit.md).
 
 | Pinned version | Where it is set                                               |
 | -------------- | ------------------------------------------------------------- |
@@ -119,13 +119,12 @@ and fails on them whatever it says. The names below are third-party services tha
 app (not the statistics module) look up; a lookup of any other name fails the run. None of them
 answers inside the sealed network.
 
-| Host                                                                                                              | Who looks it up      | Why                                                                                                |
-| ----------------------------------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------- |
-| `api.github.com`, `raw.githubusercontent.com`                                                                     | the API              | the template catalogue syncs the website templates it discovers on GitHub                          |
-| `opengraph.githubassets.com`                                                                                      | the web app (server) | template previews, fetched by the image optimizer                                                  |
-| `cdn.jsdelivr.net`, `unpkg.com`                                                                                   | the browser          | the animation player loads its WebAssembly from a CDN; plugin icons (dashboard-icons on jsDelivr)  |
-| `challenges.cloudflare.com`                                                                                       | the browser          | the Cloudflare Turnstile script of the onboarding wizard (its built-in site key is the hosted one) |
-| `framerusercontent.com`, `jina.ai`, `cdn.scrapfly.io`, `composio.dev`, `www.make.com`, `www.sim.ai`, `zapier.com` | the browser          | the logos of plugins on the plugins page, served by their vendors (favicon images)                 |
+| Host                                                                                                              | Who looks it up      | Why                                                                                |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------- |
+| `api.github.com`, `raw.githubusercontent.com`                                                                     | the API              | the template catalogue syncs the website templates it discovers on GitHub          |
+| `opengraph.githubassets.com`                                                                                      | the web app (server) | template previews, fetched by the image optimizer                                  |
+| `cdn.jsdelivr.net`                                                                                                | the browser          | plugin icons (dashboard-icons on jsDelivr)                                         |
+| `framerusercontent.com`, `jina.ai`, `cdn.scrapfly.io`, `composio.dev`, `www.make.com`, `www.sim.ai`, `zapier.com` | the browser          | the logos of plugins on the plugins page, served by their vendors (favicon images) |
 
 ## The DOM baseline
 

@@ -36,7 +36,9 @@ interface Mocks {
         delete: jest.Mock;
         findByManagedSubdomain: jest.Mock;
         findByDeployProvidersForUserOrSlug: jest.Mock;
+        findOtherWorksResolvingToRepository: jest.Mock;
     };
+    gitFacade: { getRepositoryIdentity: jest.Mock };
     dataGenerator: { removeRepository: jest.Mock; cleanup: jest.Mock };
     markdownGenerator: { removeRepository: jest.Mock; cleanup: jest.Mock };
     websiteGenerator: { removeRepository: jest.Mock; cleanup: jest.Mock };
@@ -53,6 +55,15 @@ function makeService(work: Record<string, unknown>): {
             delete: jest.fn().mockResolvedValue(undefined),
             findByManagedSubdomain: jest.fn().mockResolvedValue(null),
             findByDeployProvidersForUserOrSlug: jest.fn().mockResolvedValue([]),
+            findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue([]),
+        },
+        // Website repository ownership: GitHub still answers the name with the id
+        // `directoryWork()` records.
+        gitFacade: {
+            getRepositoryIdentity: jest.fn(async (owner: string, repo: string) => ({
+                id: '4242',
+                fullName: `${owner}/${repo}`,
+            })),
         },
         dataGenerator: {
             removeRepository: jest.fn().mockResolvedValue(undefined),
@@ -92,7 +103,7 @@ function makeService(work: Record<string, unknown>): {
         {} as never,
         { emit: jest.fn(), emitAsync: jest.fn() } as never,
         {} as never,
-        {} as never,
+        mocks.gitFacade as never,
     );
     return { service, mocks };
 }
@@ -136,6 +147,9 @@ function directoryWork(kind = 'directory'): Record<string, unknown> {
         userId: user.id,
         gitProvider: 'github',
         deployProvider: 'vercel',
+        // It recorded making its website repository (GitHub id 4242).
+        websiteRepositoryFullName: 'acme/best-tools-website',
+        websiteRepositoryId: '4242',
         getRepoOwner: () => 'acme',
         getDataRepo: () => 'best-tools-data',
         getMainRepo: () => 'best-tools',
@@ -250,6 +264,152 @@ describe('WorkLifecycleService.deleteWork — other kinds keep their behaviour',
         expect(mocks.markdownGenerator.removeRepository).toHaveBeenCalledTimes(1);
         expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
         expect(result.deleted_repositories).toEqual(['acme/best-tools-data', 'acme/best-tools']);
+    });
+});
+
+/**
+ * Website repository ownership. A website repository is named after the slug, a slug is
+ * unique per account only, and managed storage keeps every account's repositories — of every
+ * environment — in one org, worked with the platform's token: two Works with the same slug
+ * resolve to ONE repository. The delete removes it only when this Work recorded making it, no
+ * other Work names it, and GitHub still answers the recorded id under that name; otherwise it
+ * stays, with one log line and a note in the response. The Work itself is always deleted.
+ */
+describe('WorkLifecycleService.deleteWork — the website repository goes only when it is provably this Work’s', () => {
+    const WEBSITE_ONLY: DeleteWorkDto = {
+        delete_data_repository: false,
+        delete_markdown_repository: false,
+        delete_website_repository: true,
+    };
+
+    function managedWork(record: Record<string, unknown> = {}): Record<string, unknown> {
+        return {
+            ...directoryWork(),
+            id: 'w-managed-site',
+            slug: 'tools',
+            owner: 'ever-works-cloud',
+            storageProvider: 'ever-works-git',
+            websiteRepositoryFullName: null,
+            websiteRepositoryId: null,
+            getRepoOwner: () => 'ever-works-cloud',
+            getWebsiteRepo: () => 'tools-website',
+            ...record,
+        };
+    }
+
+    it('deletes the website repository this Work recorded making, after checking GitHub and the other Works', async () => {
+        const { service, mocks } = makeService(
+            managedWork({
+                websiteRepositoryFullName: 'ever-works-cloud/tools-website',
+                websiteRepositoryId: '4242',
+            }),
+        );
+
+        const result = await service.deleteWork('w-managed-site', WEBSITE_ONLY, user);
+
+        expect(mocks.workRepository.findOtherWorksResolvingToRepository).toHaveBeenCalledWith(
+            'ever-works-cloud',
+            'tools-website',
+            'w-managed-site',
+        );
+        expect(mocks.gitFacade.getRepositoryIdentity).toHaveBeenCalledWith(
+            'ever-works-cloud',
+            'tools-website',
+            { userId: user.id, providerId: 'github', workId: 'w-managed-site' },
+        );
+        expect(mocks.websiteGenerator.removeRepository).toHaveBeenCalledTimes(1);
+        expect(result.deleted_repositories).toEqual(['ever-works-cloud/tools-website']);
+    });
+
+    it('keeps a <slug>-website it has no record of making (another account’s Work may use it), and still deletes the Work', async () => {
+        const { service, mocks } = makeService(managedWork());
+        const warn = jest
+            .spyOn((service as unknown as { logger: { warn: () => void } }).logger, 'warn')
+            .mockImplementation(() => undefined);
+
+        const result = await service.deleteWork('w-managed-site', WEBSITE_ONLY, user);
+
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.gitFacade.getRepositoryIdentity).not.toHaveBeenCalled();
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-managed-site');
+        expect(result.status).toBe('success');
+        expect(result.deleted_repositories).toEqual([]);
+        expect(result.message).toContain(
+            'Kept: ever-works-cloud/tools-website (kept: this Work has no record of creating it',
+        );
+        expect(warn).toHaveBeenCalledWith(
+            expect.stringContaining(
+                'Work w-managed-site: kept website repository ever-works-cloud/tools-website: this Work has no record',
+            ),
+        );
+    });
+
+    it('keeps it when another Work of this database names it', async () => {
+        const { service, mocks } = makeService(
+            managedWork({
+                websiteRepositoryFullName: 'ever-works-cloud/tools-website',
+                websiteRepositoryId: '4242',
+            }),
+        );
+        mocks.workRepository.findOtherWorksResolvingToRepository.mockResolvedValue(['w-other']);
+
+        const result = await service.deleteWork('w-managed-site', WEBSITE_ONLY, user);
+
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.gitFacade.getRepositoryIdentity).not.toHaveBeenCalled();
+        expect(result.message).toContain('(kept: 1 other Work(s) name it)');
+    });
+
+    it('keeps it when GitHub answers another repository under that name', async () => {
+        const { service, mocks } = makeService(
+            managedWork({
+                websiteRepositoryFullName: 'ever-works-cloud/tools-website',
+                websiteRepositoryId: '4242',
+            }),
+        );
+        mocks.gitFacade.getRepositoryIdentity.mockResolvedValue({
+            id: '9999',
+            fullName: 'ever-works-cloud/tools-website',
+        });
+
+        const result = await service.deleteWork('w-managed-site', WEBSITE_ONLY, user);
+
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(result.message).toContain('id 9999');
+    });
+
+    it('keeps it, and still deletes the Work, when GitHub cannot be asked', async () => {
+        const { service, mocks } = makeService(
+            managedWork({
+                websiteRepositoryFullName: 'ever-works-cloud/tools-website',
+                websiteRepositoryId: '4242',
+            }),
+        );
+        mocks.gitFacade.getRepositoryIdentity.mockRejectedValue(
+            Object.assign(new Error('boom'), { status: 502 }),
+        );
+
+        const result = await service.deleteWork('w-managed-site', WEBSITE_ONLY, user);
+
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-managed-site');
+        expect(result.status).toBe('success');
+        expect(result.message).toContain('GitHub could not be asked about it (HTTP 502)');
+    });
+
+    it('asks nothing when the caller keeps the website repository anyway', async () => {
+        const { service, mocks } = makeService(managedWork());
+
+        const result = await service.deleteWork(
+            'w-managed-site',
+            { ...WEBSITE_ONLY, delete_website_repository: false },
+            user,
+        );
+
+        expect(mocks.workRepository.findOtherWorksResolvingToRepository).not.toHaveBeenCalled();
+        expect(mocks.gitFacade.getRepositoryIdentity).not.toHaveBeenCalled();
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(result.message).not.toContain('Kept:');
     });
 });
 

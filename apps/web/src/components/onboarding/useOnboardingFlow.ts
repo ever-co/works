@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import type { HandoffWorkKind } from './prompt-handoff';
 import {
     ONBOARDING_DEFAULT_STATE,
@@ -343,19 +343,15 @@ export function useOnboardingFlow({
 }: UseOnboardingFlowOptions): UseOnboardingFlowResult {
     void _catalog; // referenced via consumers; not stored
 
-    const [reducerState, dispatch] = useReducer(
-        reduce,
-        undefined,
-        (): FlowReducerState => ({
-            state: initial.state ?? ONBOARDING_DEFAULT_STATE,
-            history: [],
-            stepIndex: clampToSteps(
-                initial.state?.lastStep ?? 0,
-                initial.state ?? ONBOARDING_DEFAULT_STATE,
-            ),
-            refreshNonce: 0,
-        }),
-    );
+    const [reducerState, dispatch] = useReducer(reduce, undefined, (): FlowReducerState => ({
+        state: initial.state ?? ONBOARDING_DEFAULT_STATE,
+        history: [],
+        stepIndex: clampToSteps(
+            initial.state?.lastStep ?? 0,
+            initial.state ?? ONBOARDING_DEFAULT_STATE,
+        ),
+        refreshNonce: 0,
+    }));
 
     const steps = useMemo(() => computeStepList(reducerState.state), [reducerState.state]);
     const currentStep = steps[reducerState.stepIndex] ?? steps[0];
@@ -363,7 +359,15 @@ export function useOnboardingFlow({
 
     // Persist the latest state to the server in the background. We don't
     // await — failures are surfaced via `patchState`'s own toast handling.
-    const lastPushedRef = useRef<string>('');
+    //
+    // Seeded with the state the wizard started from, so only a CHANGE is
+    // pushed. The dashboard mounts this wizard (closed) on every page; starting
+    // from '' wrote the unchanged state back on every page load, and that write
+    // went first in the page's server-action queue (Next runs server actions
+    // one at a time), so every other action on the page, including the first
+    // thing a person clicks, waited behind it.
+    const [initialSerialised] = useState(() => JSON.stringify(reducerState.state));
+    const lastPushedRef = useRef<string>(initialSerialised);
     const pushState = useCallback(
         (next: OnboardingWizardStateV2) => {
             const serialised = JSON.stringify(next);

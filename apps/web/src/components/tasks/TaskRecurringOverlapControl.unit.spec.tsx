@@ -10,16 +10,13 @@ vi.mock('next-intl', () => ({
 }));
 
 const refresh = vi.fn();
-vi.mock('next/navigation', () => ({
-    useRouter: () => ({ refresh, push: vi.fn() }),
-}));
 
 // `Button` pulls in the locale-aware Link, which resolves `next/navigation` through next-intl —
 // unavailable under jsdom.
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) =>
         React.createElement('a', { href, ...rest }, children),
-    useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
+    useRouter: () => ({ refresh, push: vi.fn() }),
 }));
 
 const setTaskRecurringAction = vi.fn();

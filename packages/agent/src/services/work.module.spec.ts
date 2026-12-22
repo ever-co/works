@@ -50,11 +50,17 @@ jest.mock('@src/notifications', () => ({
 // Provider classes — replace with empty shells so the metadata still records
 // the right class identities without dragging in the full implementations.
 jest.mock('./work-detail.service', () => ({ WorkDetailService: class {} }));
+jest.mock('./work-prompt-topic.service', () => ({ WorkPromptTopicService: class {} }));
+jest.mock('../work-si/work-si.service', () => ({ WorkSiService: class {} }));
+jest.mock('../work-si/store', () => ({ ReleaseStore: class {} }));
 jest.mock('./work-ownership.service', () => ({ WorkOwnershipService: class {} }));
 jest.mock('./work-query.service', () => ({ WorkQueryService: class {} }));
 jest.mock('./work-lifecycle.service', () => ({ WorkLifecycleService: class {} }));
 jest.mock('./work-source-repository-refresh.service', () => ({
     WorkSourceRepositoryRefreshService: class {},
+}));
+jest.mock('./work-claim-transfer-follow.service', () => ({
+    WorkClaimTransferFollowService: class {},
 }));
 jest.mock('./work-generation.service', () => ({ WorkGenerationService: class {} }));
 jest.mock('./work-memory.service', () => ({ WorkMemoryService: class {} }));
@@ -135,6 +141,9 @@ import {
     EverWorksDnsService,
 } from '@src/ever-works-providers';
 import { WorkDetailService } from './work-detail.service';
+import { WorkPromptTopicService } from './work-prompt-topic.service';
+import { WorkSiService } from '../work-si/work-si.service';
+import { ReleaseStore } from '../work-si/store';
 import { WorkOwnershipService } from './work-ownership.service';
 import { WorkQueryService } from './work-query.service';
 import { WorkLifecycleService } from './work-lifecycle.service';
@@ -143,9 +152,14 @@ import { WorkGenerationService } from './work-generation.service';
 import { WorkMemoryService } from './work-memory.service';
 import { WorkScheduleService } from './work-schedule.service';
 import { WorkScheduleDispatcherService } from './work-schedule-dispatcher.service';
-import { AnonymousUserCleanupService } from './anonymous-user-cleanup.service';
+import {
+    ANON_CLEANUP_WORK_CLEANUP,
+    AnonymousUserCleanupService,
+} from './anonymous-user-cleanup.service';
+import { AnonymousUserWorkCleanupService } from './anonymous-user-work-cleanup.service';
 import { WorkMemberService } from './work-member.service';
 import { WorkInvitationService } from './work-invitation.service';
+import { WorkClaimTransferFollowService } from './work-claim-transfer-follow.service';
 import { WorkImportService } from './work-import.service';
 import { WorkAdvancedPromptsService } from './work-advanced-prompts.service';
 import { WorkTaxonomyService } from './work-taxonomy.service';
@@ -225,6 +239,8 @@ describe('WorkModule', () => {
 
     describe('providers', () => {
         const expectedProviders = [
+            WorkSiService,
+            ReleaseStore,
             WorkOwnershipService,
             WorkWebsiteRepositoryStateService,
             WorkQueryService,
@@ -232,13 +248,18 @@ describe('WorkModule', () => {
             // Follows a linked repository that was moved or renamed; exported so the API's
             // Works controller and the Fleet task planner can inject the one instance.
             WorkSourceRepositoryRefreshService,
+            // Follows the repositories an owner-claim transferred (internal, not exported).
+            WorkClaimTransferFollowService,
             WorkGenerationService,
             // Scheduled-run learnings → shared Memory (develop eb3a317a).
             WorkMemoryService,
             WorkDetailService,
+            WorkPromptTopicService,
             WorkScheduleService,
             WorkScheduleDispatcherService,
             AnonymousUserCleanupService,
+            // Handover C4b: the expired anonymous account's Works (internal, not exported).
+            AnonymousUserWorkCleanupService,
             WorkMemberService,
             WorkInvitationService,
             WorkImportService,
@@ -275,12 +296,31 @@ describe('WorkModule', () => {
             expect(meta('providers')).toContain(provider);
         });
 
-        it('keeps the providers list at the documented shape (class providers + the EverWorks quota counter factory)', () => {
-            // 40 class providers + 1 factory provider object for the
-            // EVER_WORKS_DEPLOY_QUOTA_COUNTER token = 41 entries total.
+        it('keeps the providers list at the documented shape (class providers + the EverWorks quota counter factory + the Work clean-up alias)', () => {
+            // The class providers + 1 factory provider object for the
+            // EVER_WORKS_DEPLOY_QUOTA_COUNTER token + 1 alias for the
+            // ANON_CLEANUP_WORK_CLEANUP token (handover C4b).
             // (EW-120 added PlatformSyncSecretService; EW-614 added EverWorksGitProvider;
             // the repository-move follow added WorkSourceRepositoryRefreshService.)
-            expect(meta('providers')).toHaveLength(expectedProviders.length + 1);
+            expect(meta('providers')).toHaveLength(expectedProviders.length + 2);
+        });
+
+        it('binds ANON_CLEANUP_WORK_CLEANUP to AnonymousUserWorkCleanupService, so the nightly sweep reaches the Work clean-up', () => {
+            const providers = meta('providers') as Array<{
+                provide?: unknown;
+                useExisting?: unknown;
+            }>;
+            const alias = providers.find(
+                (p) =>
+                    typeof p === 'object' &&
+                    p !== null &&
+                    'provide' in p &&
+                    p.provide === ANON_CLEANUP_WORK_CLEANUP,
+            );
+            expect(alias).toEqual({
+                provide: ANON_CLEANUP_WORK_CLEANUP,
+                useExisting: AnonymousUserWorkCleanupService,
+            });
         });
 
         it('declares the EVER_WORKS_DEPLOY_QUOTA_COUNTER factory provider so the quota service has a live counter', () => {
@@ -305,38 +345,33 @@ describe('WorkModule', () => {
     });
 
     describe('exports', () => {
-        it('exports every service that is also a provider EXCEPT the listener and the schema-validator (intentional internal-only)', () => {
+        it('exports the public services and keeps internal providers private', () => {
             const exports = meta('exports');
             const providers = meta('providers');
 
-            // Pinned: WorksConfigSyncListener is NOT exported (Nest doesn't
-            // export listeners, they're internal) and SettingsSchemaValidatorService
-            // is NOT exported (consumers go through PluginOperationsService).
-            // PluginOperationsService IS now exported (campaign activation pins
-            // the Work's pipeline provider through it from CampaignsModule);
-            // the global PluginsModule does not export it, so WorkModule is the
-            // single reachable instance.
+            const internal = new Set<unknown>([
+                // Consumers access releases through WorkSiService.
+                ReleaseStore,
+                WorksConfigSyncListener,
+                // Consumers validate settings through PluginOperationsService.
+                SettingsSchemaValidatorService,
+                EverWorksDeployQuotaService,
+                // WorkLifecycleService creates Works. DeployService manages the cluster and DNS.
+                EverWorksGitProvider,
+                EverWorksK8sDeployProvider,
+                EverWorksDnsService,
+                AgentRepository,
+                // The cleanup service is available only through the cleanup alias.
+                AnonymousUserWorkCleanupService,
+                // Only WorkQueryService follows claim transfers.
+                WorkClaimTransferFollowService,
+            ]);
             for (const provider of providers) {
-                // Skip non-class providers (the EVER_WORKS_DEPLOY_QUOTA_COUNTER
-                // factory is an object, not a class).
+                // Check classes here. The quota factory and cleanup alias have separate checks.
                 if (typeof provider !== 'function') {
                     continue;
                 }
-                if (
-                    provider === WorksConfigSyncListener ||
-                    provider === SettingsSchemaValidatorService ||
-                    provider === EverWorksDeployQuotaService ||
-                    provider === EverWorksGitProvider ||
-                    provider === EverWorksK8sDeployProvider ||
-                    provider === EverWorksDnsService ||
-                    provider === AgentRepository
-                ) {
-                    // EW-614: EverWorksGitProvider is consumed inside the
-                    // module (by WorkLifecycleService.createWork); not exported.
-                    // EverWorksK8sDeployProvider is likewise consumed internally
-                    // by DeployService and not exported through WorkModule.
-                    // EW-617 G5: EverWorksDnsService is consumed by DeployService;
-                    // not exported through WorkModule.
+                if (internal.has(provider)) {
                     expect(exports).not.toContain(provider);
                 } else {
                     expect(exports).toContain(provider);
@@ -351,7 +386,7 @@ describe('WorkModule', () => {
             expect(exports).toContain(TemplateCatalogModule);
         });
 
-        it('keeps the exports list at the documented 36-entry shape (33 services + 3 re-exported modules)', () => {
+        it('keeps the exports list at the documented 38-entry shape (35 services + 3 re-exported modules)', () => {
             // Bumped to 28 with the PlatformSyncSecretService resurrection for
             // EW-120 dual-mode (pull/push/disabled) Activity Feed sync.
             // Bumped to 29 with AnonymousUserCleanupService for EW-617 G2
@@ -367,7 +402,8 @@ describe('WorkModule', () => {
             // Bumped to 35 with PluginOperationsService, now exported so
             // CampaignsModule can pin `gtm-pipeline` on a campaign Work.
             // Bumped to 36 with WorkSourceRepositoryRefreshService (follow a moved repository).
-            expect(meta('exports')).toHaveLength(36);
+            // WorkSiService is public. ReleaseStore belongs to this module only.
+            expect(meta('exports')).toHaveLength(38);
         });
 
         it('does NOT re-export DatabaseModule (callers must import it explicitly when they need entities/repositories)', () => {

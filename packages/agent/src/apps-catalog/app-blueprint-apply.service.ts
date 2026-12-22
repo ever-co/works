@@ -14,15 +14,27 @@
  *
  *  1. `compose(…)` reads the Blueprint (explicit path, `ever-works/<id>-template`, through
  *     {@link AppBlueprintResolverService} — the same SSRF-contained, public-only,
- *     topic-checked read the catalog adapter uses), adapts the relation-dependent blocks
- *     (GAP-02: a `link` drops `upstreamSync` and forces `upstreamPullRequests.enabled:
- *     false`; the dropped keys are reported) and returns the YAML text. It persists the
- *     match on the App spec state row (`markBlueprintMatched`, FR-82's once-only guard)
- *     plus `blueprintRepo`/`displayName` (FR-63).
+ *     topic-checked read the catalog adapter uses) **at a commit**: the one its
+ *     `v<version>` tag points to for the version recorded at create time, else the
+ *     default branch's head resolved to its sha (`catalog.md` §1.3 "The platform applies
+ *     the sha, never a branch"; plan §2.5 step 1 — no sha ⇒ `blueprintShaMissing`, nothing
+ *     written). It edits the Blueprint's own TEXT (`patchWorksYamlText`): only the
+ *     platform-owned fields change — `spec.blueprint.sha` is stamped with that commit and,
+ *     for a `link`, GAP-02 drops `upstreamSync` and forces `upstreamPullRequests.enabled:
+ *     false` (the dropped keys are reported) — so the Blueprint's comments, order and
+ *     layout reach the Work Repository unchanged. When the Work Repository's file already
+ *     holds an App spec, the Blueprint is MERGED into it (`mergeAppSpecDocuments`, the
+ *     member's values win every conflict, which is annotated) and marked for review
+ *     (FR-46: "an existing spec … MUST open a pull request"; APW-01 FR-29: "any other
+ *     content already in that file MUST be preserved"). It persists the match on the App
+ *     spec state row (`markBlueprintMatched`, FR-82's once-only guard) plus
+ *     `blueprintRepo`/`blueprintSha`/`displayName` (FR-63) — the sha is the base a later
+ *     upgrade merges from.
  *  2. `AppSourceInitializerService` uses that text as the base document of its minimal
- *     path, so the Blueprint spec and `spec.source` land in ONE `commitFiles` commit on a
- *     repository this Work created (R-4, no clone), or ONE setup pull request on anything
- *     else (a Link is never pushed to).
+ *     path, setting `spec.source` field by field in the same text, so the Blueprint spec
+ *     and `spec.source` land in ONE `commitFiles` commit on a repository this Work created
+ *     with no App spec of its own (R-4, no clone), or ONE setup pull request on anything
+ *     else (a Link, an existing spec — nothing is ever pushed over them).
  *  3. `recordOutcome(…)` stores `blueprintApplyStatus` / `blueprintApplyRef` and writes
  *     `app.blueprint.applied` / `app.blueprint.apply_failed` Activity.
  *
@@ -47,13 +59,22 @@ import type {
     AppSourceRecord,
     BlueprintMatchSource,
 } from '@ever-works/contracts';
-import * as yaml from 'yaml';
+import { APP_SOURCE_SPEC_KIND } from '@ever-works/contracts';
 import { parseWorksYaml } from '../works-config/works-yaml';
+import {
+    patchWorksYamlText,
+    WorksYamlNotWritableError,
+    type WorksYamlChange,
+    type WorksYamlNotWritable,
+} from '../works-config/works-yaml-patch';
+import { notWritableDetails, notWritableSummary } from '../works-config/works-yaml-change-summary';
+import { mergeAppSpecDocuments, renderMergedAppSpecText } from './app-spec-merge';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityStatus, type ActivityActionType } from '../entities/activity-log.types';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkAppSpecStateRepository } from '../database/repositories/work-app-spec-state.repository';
 import {
+    declaredKind,
     relationOf,
     type AppBlueprintApplyCapability,
     type AppBlueprintApplyOutcome,
@@ -80,6 +101,9 @@ export const APP_BLUEPRINT_ACTIVITY_EVENTS = {
     applyFailed: 'app.blueprint.apply_failed',
 } as const;
 
+/** The summary of a failed `app.blueprint.apply_failed` Activity entry. */
+const BLUEPRINT_FAILED_SUMMARY = 'The Blueprint could not be applied to the Work Repository';
+
 /** The §4.2 refusal codes this service answers with. */
 export const APP_BLUEPRINT_APPLY_CODES = {
     applyInProgress: 'applyInProgress',
@@ -87,7 +111,73 @@ export const APP_BLUEPRINT_APPLY_CODES = {
     workNotFound: 'workNotFound',
     catalogUnavailable: 'catalogUnavailable',
     blueprintUnparseable: 'blueprintUnparseable',
+    /** Plan §2.5 step 1: no commit could be named for the Blueprint — nothing is written. */
+    blueprintShaMissing: 'blueprintShaMissing',
+    /** The Work Repository's own `.works/works.yml` cannot be read, so it cannot be kept. */
+    worksYmlUnparseable: 'worksYmlUnparseable',
+    /** The Work Repository's `.works/works.yml` declares another kind: it is left as it is. */
+    worksYmlOtherKind: 'worksYmlOtherKind',
+    /**
+     * The Blueprint's `.works/works.yml` parses, but a field the apply writes cannot be
+     * written by changing its text only (APW-18): it is reached through a YAML alias
+     * (`aliased_value`) or only writing the file anew could make the change
+     * (`not_spliceable`). Nothing is written; the refusal carries the change. The ready
+     * handler's `works_yml_not_writable`, in this service's spelling.
+     */
+    worksYmlNotWritable: 'worksYmlNotWritable',
 } as const;
+
+/**
+ * Why the Work Repository's current `.works/works.yml` cannot take a Blueprint, or `null`:
+ * unreadable (not YAML, or not a mapping) or of another kind ({@link declaredKind}, as the
+ * ready handler reads it). An absent or empty file takes it.
+ */
+function refuseCurrentFile(current: string): { code: string } | { document: unknown } {
+    if (current.trim() === '') {
+        return { document: null };
+    }
+    let document: unknown;
+    try {
+        document = parseWorksYaml(current);
+    } catch {
+        return { code: APP_BLUEPRINT_APPLY_CODES.worksYmlUnparseable };
+    }
+    if (!isRecord(document)) {
+        return { code: APP_BLUEPRINT_APPLY_CODES.worksYmlUnparseable };
+    }
+    const kind = declaredKind(document);
+    return kind && kind !== APP_SOURCE_SPEC_KIND
+        ? { code: APP_BLUEPRINT_APPLY_CODES.worksYmlOtherKind }
+        : { document };
+}
+
+/**
+ * The `spec` keys a file may hold and still count as holding NO App spec of its own
+ * (plan §2.5 step 4: `specKeys(file) ⊆ {kind, appSpecVersion, source}` — what APW-01's
+ * minimal path writes).
+ */
+const NO_APP_SPEC_KEYS: ReadonlySet<string> = new Set(['kind', 'appSpecVersion', 'source']);
+
+/** The root keys APW-01's minimal path writes; any other root key is the member's. */
+const PLATFORM_ROOT_KEYS: ReadonlySet<string> = new Set(['version', 'kind', 'spec']);
+
+/**
+ * Does this parsed `.works/works.yml` hold content beyond what the platform wrote — an App
+ * spec (plan §2.5 step 4's `spec` key rule), or any root key of the member's own (a `name`,
+ * say: APW-01 FR-29 keeps "any other content already in that file")?
+ */
+export function holdsAppSpec(document: unknown): boolean {
+    if (!isRecord(document)) {
+        return false;
+    }
+    if (Object.keys(document).some((key) => !PLATFORM_ROOT_KEYS.has(key))) {
+        return true;
+    }
+    if (!isRecord(document.spec)) {
+        return false;
+    }
+    return Object.keys(document.spec).some((key) => !NO_APP_SPEC_KEYS.has(key));
+}
 
 /** The relations the ready handler passes (APW-01's `AppRepositoryMode`). */
 export type AppBlueprintRelation = 'link' | 'fork' | 'private-copy';
@@ -95,29 +185,45 @@ export type AppBlueprintRelation = 'link' | 'fork' | 'private-copy';
 /** What {@link AppBlueprintApplyService.compose} hands the ready handler. */
 export interface AppBlueprintComposeResult {
     readonly status: 'composed';
-    /** The Blueprint's document, relation-adapted, WITHOUT `spec.source` (the handler adds it). */
+    /**
+     * The document to land: the Blueprint's own text, relation-adapted, with
+     * `spec.blueprint.sha` stamped — or, when the Work Repository already holds an App
+     * spec, that file with the Blueprint merged in. Its `spec.source`, if any, is the
+     * handler's to overwrite.
+     */
     readonly text: string;
     readonly blueprint: {
         readonly id: string;
         readonly version: string;
         readonly repo: string;
+        /** The commit the Blueprint was read at — stamped into `spec.blueprint.sha`. */
+        readonly sha: string;
         readonly displayName?: string;
     };
     /** Keys GAP-02 dropped for this relation (`spec.upstreamSync`, …) — never silent. */
     readonly dropped: readonly string[];
+    /**
+     * `true` when the text merges the Blueprint into an App spec the Work Repository
+     * already had: it MUST land as a pull request, never as a direct commit (FR-46).
+     */
+    readonly review: boolean;
+    /** Conflicts the merge kept the member's value for (annotated in the text). */
+    readonly conflictCount: number;
 }
 
 /** A refusal with a §4.2 code. */
 export interface AppBlueprintComposeRefusal {
     readonly status: 'refused';
     readonly code: string;
+    /** With `worksYmlNotWritable`: the change that could not be written (APW-18). */
+    readonly notWritable?: WorksYamlNotWritable;
 }
 
 /** What the landing path did with the composed document. */
 export type AppBlueprintApplyLanding =
     | { kind: 'commit'; sha: string; url?: string }
     | { kind: 'pull_request'; number: number; url: string }
-    | { kind: 'failed'; reason: string };
+    | { kind: 'failed'; reason: string; notWritable?: WorksYamlNotWritable };
 
 /** The extended capability the ready handler prefers (see the class docstring). */
 export interface AppBlueprintInlineApplyCapability extends AppBlueprintApplyCapability {
@@ -133,6 +239,13 @@ export interface AppBlueprintInlineApplyCapability extends AppBlueprintApplyCapa
          * read (`allowsPrivateBlueprint`).
          */
         sourceOwner?: string | null;
+        /**
+         * The Blueprint version the member was shown at create time
+         * (`sourceRepository.blueprintVersion`); the apply reads that release.
+         */
+        blueprintVersion?: string | null;
+        /** The Work Repository's `.works/works.yml` today (`''` when absent). */
+        currentText?: string | null;
     }): Promise<AppBlueprintComposeResult | AppBlueprintComposeRefusal>;
     recordOutcome(
         workId: string,
@@ -197,16 +310,21 @@ function toMatchSource(value: string | null | undefined): BlueprintMatchSource {
 /**
  * GAP-02 — make a Blueprint document valid for the Work's relation. Pure; returns the
  * adapted document and the dotted keys it dropped or forced.
+ *
+ * The Blueprint's own `spec.source` is dropped (the upgrade merge's `theirs`, whose
+ * `source` never wins) unless `keepSource` — the apply keeps the block in place so the
+ * ready handler overwrites it field by field and its comments survive.
  */
 export function adaptBlueprintForRelation(
     document: Record<string, unknown>,
     relation: AppBlueprintRelation,
+    options: { keepSource?: boolean } = {},
 ): { document: Record<string, unknown>; dropped: string[] } {
     const dropped: string[] = [];
     const spec = isRecord(document.spec) ? { ...document.spec } : {};
 
     // The Work's own `source` block is the ready handler's to write, never the Blueprint's.
-    if ('source' in spec) {
+    if ('source' in spec && options.keepSource !== true) {
         delete spec.source;
         dropped.push('spec.source');
     }
@@ -223,6 +341,41 @@ export function adaptBlueprintForRelation(
     }
 
     return { document: { ...document, spec }, dropped };
+}
+
+/**
+ * The Blueprint's `.works/works.yml` TEXT, made into the Work's document: GAP-02's
+ * relation adaptations and `spec.blueprint.sha = sha`, spliced into the text so every
+ * other byte (comments, order, layout) stays the Blueprint's. Returns the text, the
+ * document it parses to, and the keys GAP-02 dropped or forced.
+ *
+ * @throws {WorksYamlNotWritableError} when a field it writes cannot be written by changing
+ *   the Blueprint's text only (`aliased_value`, `not_spliceable`; APW-18).
+ */
+export function composeBlueprintText(
+    text: string,
+    parsed: Record<string, unknown>,
+    relation: AppBlueprintRelation,
+    sha: string,
+): { text: string; document: Record<string, unknown>; dropped: string[] } {
+    const { document, dropped } = adaptBlueprintForRelation(
+        stripDangerous(parsed) as Record<string, unknown>,
+        relation,
+        { keepSource: true },
+    );
+    const changes: WorksYamlChange[] = [];
+    if (dropped.includes('spec.upstreamSync')) {
+        changes.push({ path: ['spec', 'upstreamSync'], value: undefined });
+    }
+    if (dropped.includes('spec.upstreamPullRequests.enabled')) {
+        changes.push({ path: ['spec', 'upstreamPullRequests', 'enabled'], value: false });
+    }
+    const spec = isRecord(document.spec) ? document.spec : {};
+    if (isRecord(spec.blueprint)) {
+        document.spec = { ...spec, blueprint: { ...spec.blueprint, sha } };
+        changes.push({ path: ['spec', 'blueprint', 'sha'], value: sha });
+    }
+    return { text: patchWorksYamlText(text, changes, document), document, dropped };
 }
 
 @Injectable()
@@ -279,8 +432,13 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
             userId: options?.userId,
             sourceOwner:
                 relation === 'link' ? (record.owner ?? null) : (record.upstream?.owner ?? null),
+            blueprintVersion:
+                record.blueprintId === blueprintId ? (record.blueprintVersion ?? null) : null,
         });
-        return composed.status === 'composed' ? { status: 'composed' } : { code: composed.code };
+        if (composed.status === 'composed') return { status: 'composed' };
+        return composed.notWritable === undefined
+            ? { code: composed.code }
+            : { code: composed.code, notWritable: composed.notWritable };
     }
 
     async compose(input: {
@@ -295,9 +453,21 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
          * read (`allowsPrivateBlueprint`).
          */
         sourceOwner?: string | null;
+        /** The version the member was shown at create time; that release is applied. */
+        blueprintVersion?: string | null;
+        /** The Work Repository's `.works/works.yml` today (`''` when absent). */
+        currentText?: string | null;
     }): Promise<AppBlueprintComposeResult | AppBlueprintComposeRefusal> {
         if (!this.resolver) {
             return { status: 'refused', code: APP_BLUEPRINT_APPLY_CODES.catalogUnavailable };
+        }
+        // A file of another kind, or one that cannot be read, is never written over — checked
+        // before the catalog is read (the ready handler checks it first too; a direct caller
+        // is held to it here).
+        const current = typeof input.currentText === 'string' ? input.currentText : '';
+        const existing = refuseCurrentFile(current);
+        if ('code' in existing) {
+            return { status: 'refused', code: existing.code };
         }
 
         let read: Awaited<ReturnType<AppBlueprintResolverService['readBlueprintDocument']>>;
@@ -306,6 +476,7 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
             // the Work's relation; the Work Repository itself is never read as a Blueprint.
             read = await this.resolver.readBlueprintDocument(input.blueprintId, {
                 sourceOwner: input.sourceOwner ?? null,
+                version: input.blueprintVersion ?? null,
             });
         } catch (error) {
             if (!(error instanceof AppsCatalogCredentialUnavailableError)) {
@@ -319,6 +490,10 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
         if (!read) {
             return { status: 'refused', code: APP_BLUEPRINT_APPLY_CODES.blueprintNotFound };
         }
+        // Plan §2.5 step 1 — "Missing sha ⇒ `blueprintShaMissing`, write nothing."
+        if (typeof read.sha !== 'string' || read.sha === '') {
+            return { status: 'refused', code: APP_BLUEPRINT_APPLY_CODES.blueprintShaMissing };
+        }
         const resolution = read.hit;
 
         let parsed: unknown;
@@ -331,10 +506,43 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
             return { status: 'refused', code: APP_BLUEPRINT_APPLY_CODES.blueprintUnparseable };
         }
 
-        const { document, dropped } = adaptBlueprintForRelation(
-            stripDangerous(parsed) as Record<string, unknown>,
-            input.relation,
-        );
+        let composed: ReturnType<typeof composeBlueprintText>;
+        try {
+            composed = composeBlueprintText(read.text, parsed, input.relation, read.sha);
+        } catch (error) {
+            // APW-18: a field the apply writes cannot be written by changing the Blueprint's
+            // text only (S1 §8): nothing is written, and the refusal names the change.
+            if (!(error instanceof WorksYamlNotWritableError)) throw error;
+            this.logger.warn(
+                `Blueprint apply: "${input.blueprintId}" for work ${input.workId} is not written ` +
+                    `(${error.reason}: ${error.path.join('.')}).`,
+            );
+            return {
+                status: 'refused',
+                code: APP_BLUEPRINT_APPLY_CODES.worksYmlNotWritable,
+                notWritable: { reason: error.reason, path: error.path, value: error.value },
+            };
+        }
+
+        // FR-46 / APW-01 FR-29 — an App spec already in the Work Repository is kept: the
+        // Blueprint is merged into it (two-way, the member's values win every conflict and
+        // the conflict is annotated) and proposed for review, never committed over it.
+        let text = composed.text;
+        let review = false;
+        let conflictCount = 0;
+        if (holdsAppSpec(existing.document)) {
+            const merge = mergeAppSpecDocuments(
+                {},
+                stripDangerous(existing.document) as Record<string, unknown>,
+                composed.document,
+            );
+            text = renderMergedAppSpecText(current, merge.merged, {
+                conflicts: merge.conflicts,
+                blueprintVersion: resolution.version,
+            });
+            review = true;
+            conflictCount = merge.conflictCount;
+        }
 
         await this.recordMatch(
             input.workId,
@@ -342,6 +550,7 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
                 id: resolution.id,
                 version: resolution.version,
                 repo: resolution.repo,
+                sha: read.sha,
                 displayName: resolution.displayName,
                 matchSource: toMatchSource(input.matchSource),
             },
@@ -350,14 +559,17 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
 
         return {
             status: 'composed',
-            text: yaml.stringify(document),
+            text,
             blueprint: {
                 id: resolution.id,
                 version: resolution.version,
                 repo: resolution.repo,
+                sha: read.sha,
                 ...(resolution.displayName ? { displayName: resolution.displayName } : {}),
             },
-            dropped,
+            dropped: composed.dropped,
+            review,
+            conflictCount,
         };
     }
 
@@ -432,15 +644,27 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
                     ? APP_BLUEPRINT_ACTIVITY_EVENTS.applyFailed
                     : APP_BLUEPRINT_ACTIVITY_EVENTS.applied,
                 status: failed ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
-                summary: failed
-                    ? 'The Blueprint could not be applied to the Work Repository'
-                    : landing.kind === 'pull_request'
-                      ? 'The Blueprint was proposed in a setup pull request'
-                      : 'The Blueprint was applied to the Work Repository',
+                // APW-18: a change the file could not take is named in the summary (the line
+                // the Work's Activity shows), so the person can make it by hand.
+                summary:
+                    landing.kind === 'failed'
+                        ? landing.notWritable === undefined
+                            ? BLUEPRINT_FAILED_SUMMARY
+                            : notWritableSummary(BLUEPRINT_FAILED_SUMMARY, landing.notWritable)
+                        : landing.kind === 'pull_request'
+                          ? 'The Blueprint was proposed in a setup pull request'
+                          : 'The Blueprint was applied to the Work Repository',
                 details: {
                     blueprintId: state?.blueprintId ?? null,
                     blueprintVersion: state?.blueprintVersion ?? null,
-                    ...(failed ? { reason: landing.reason } : { ref }),
+                    ...(landing.kind === 'failed'
+                        ? {
+                              reason: landing.reason,
+                              ...(landing.notWritable === undefined
+                                  ? {}
+                                  : { notWritable: notWritableDetails(landing.notWritable) }),
+                          }
+                        : { ref }),
                 },
             } as never);
         } catch (error) {
@@ -456,6 +680,8 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
             id: string;
             version: string;
             repo: string;
+            /** The commit applied — the base a later upgrade three-way merges from. */
+            sha: string;
             displayName?: string;
             matchSource: BlueprintMatchSource;
         },
@@ -473,6 +699,7 @@ export class AppBlueprintApplyService implements AppBlueprintInlineApplyCapabili
             );
             await states.patchBlueprint(workId, {
                 blueprintRepo: match.repo,
+                blueprintSha: match.sha,
                 blueprintApplyStatus: 'applying',
                 blueprintApplyError: null,
                 ...(match.displayName ? { displayName: match.displayName } : {}),

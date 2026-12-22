@@ -15,12 +15,12 @@ export class PdfTextExtractor {
 		const pages = maxPages > 0 ? text.slice(0, Math.min(maxPages, totalPages)) : text;
 		const combined = pages.join('\n');
 
-		await pdf.destroy();
+		await pdf.loadingTask.destroy();
 
 		return {
 			text: combined.trim(),
 			numPages: totalPages,
-			info: info ?? {}
+			info: { ...info }
 		};
 	}
 

@@ -192,6 +192,7 @@ describe('DataSyncController (EW-628 Phase 6)', () => {
             'no-changes',
             'app-not-installed-and-no-credentials',
             'data-repo-empty',
+            'data-repo-too-large',
         ] as const;
         it.each(skipReasons)(
             'maps skipped outcome (reason=%s) to { status: "skipped", reason }',

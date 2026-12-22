@@ -1,7 +1,7 @@
 'use client';
 
+import { Link } from '@/i18n/navigation';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { FleetCommandLastRunResponse } from '@ever-works/contracts';
 import { ROUTES } from '@/lib/constants';

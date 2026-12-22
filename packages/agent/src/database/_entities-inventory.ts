@@ -25,7 +25,12 @@ import { UserUpload } from '../entities/user-upload.entity';
 import { Work } from '../entities/work.entity';
 import { WorkAdvancedPrompts } from '../entities/work-advanced-prompts.entity';
 import { WorkCustomDomain } from '../entities/work-custom-domain.entity';
+import { WorkSiRelease } from '../entities/work-si-release.entity';
+import { WorkSiProposal } from '../entities/work-si-proposal.entity';
+import { WorkSiTraining } from '../entities/work-si-training.entity';
+import { WorkSiFeedback } from '../entities/work-si-feedback.entity';
 import { WorkDeployment } from '../entities/work-deployment.entity';
+import { SiteBuildSecretRecord } from '../entities/site-build-secret-record.entity';
 import { WorkMember } from '../entities/work-member.entity';
 import { WorkInvitation } from '../entities/work-invitation.entity';
 import { OrganizationInvitation } from '../entities/organization-invitation.entity';
@@ -222,6 +227,7 @@ import { EverStatsReport } from '../entities/ever-stats-report.entity';
 import { EverStatsLease } from '../entities/ever-stats-lease.entity';
 import { DomainEvent } from '../entities/domain-event.entity';
 import { DomainEventRelayState } from '../entities/domain-event-relay-state.entity';
+import { DomainEventKnowledgeFloor } from '../entities/domain-event-knowledge-floor.entity';
 import { PluginEventCursor } from '../entities/plugin-event-cursor.entity';
 import { ExternalRecordLink } from '../entities/external-record-link.entity';
 import { IntegrationIdempotencyKey } from '../entities/integration-idempotency-key.entity';
@@ -255,7 +261,14 @@ export const ENTITIES = [
     Work,
     WorkAdvancedPrompts,
     WorkCustomDomain,
+    WorkSiRelease,
+    WorkSiProposal,
+    WorkSiTraining,
+    WorkSiFeedback,
     WorkDeployment,
+    // What the platform last wrote in a website repository's Actions secrets
+    // (keyed hashes), so a redeploy writes only the ones that changed.
+    SiteBuildSecretRecord,
     WorkMember,
     WorkInvitation,
     OrganizationInvitation,
@@ -602,6 +615,7 @@ export const ENTITIES = [
     // delivery cursors.
     DomainEvent,
     DomainEventRelayState,
+    DomainEventKnowledgeFloor,
     PluginEventCursor,
     // Integration API v1 (EW-P1-4) — external record links and the
     // `Idempotency-Key` response store.

@@ -426,7 +426,7 @@ jobs:
       - name: Platform side — the DTOs still accept what a deployed node sends
         env:
           NODE_OPTIONS: --max-old-space-size=8192
-        run: pnpm --filter ever-works-api exec jest --maxWorkers=3 --testPathPattern="fleet/__tests__/node-contract"
+        run: pnpm --filter ever-works-api exec jest --maxWorkers=3 --testPathPatterns="fleet/__tests__/node-contract"
 
       # `apps/node` is the ONE exception to the note above. Its vitest resolves
       # `@ever-works/contracts` through the package ENTRY, not through source,

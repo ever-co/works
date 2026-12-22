@@ -364,6 +364,12 @@ Existing tags are unchanged (`terminal`, `workspace`, `browser`, `gpu`, `gpu:<ve
 | `helper:screen`  | native screen helper admitted (`hash-pinned` or `signed`)                 | FL-07                               |
 | `actions-runner` | an Actions runner service can be installed here                           | `--work` + service manager          |
 | `usage-scan`     | `--usage-scan` is on and a supported CLI transcript root exists           | consent                             |
+| `shell-commands` | the owner allows node-run shell commands (setup, command steps, checks)   | owner's `ever-works-node policy`    |
+
+A job whose payload makes the node run shell commands (setup, the legacy command step or acceptance
+checks) requires `shell-commands` (control 18). Only the machine's heartbeat sets the tag: a hand
+edit of the tags keeps the node's last report. A daemon older than 0.2.17 cannot report its policy
+and is matched as it was before the tag existed.
 
 The existing `input` tag becomes advertised when either the browser injector or the desktop
 helper can inject (FL-07 fixes the stale "nothing injects input yet").
@@ -688,8 +694,14 @@ The `health` snapshot (heartbeat field and `FleetNode.health`) is one sample plu
 { id, nodeId, severity: 'info'|'warn'|'critical', kind, title, detail, action?: { label, route|command }, since }
 kinds: disk-low · node-throttled · node-quarantined · node-upgrade-required · runner-stopped ·
        job-unassignable · session-needs-you · session-unconfirmed · service-failed · schedule-failed · cloud-idle ·
-       helper-untrusted · consent-missing
+       helper-untrusted · consent-missing · agent-not-ready · run-failed
 ```
+
+`run-failed` (`warn`): the newest finished Agent runs of the viewer's on a computer failed, meaning the node could not
+carry them out (the fetch or workspace failed, the run crashed, its lease ran out). Red checks are not failures: the node
+reports such a run done. Computed from the newest ten finished runs, raised only while the latest failure is under
+24 hours old, and cleared by the next run that finishes. The detail names the node's classified provision cause when the
+run message carries one (` (cause: <value>)`), in fixed words, never the message itself.
 
 ### 4.7 Git line (jsonb snapshot, used by sessions and checkouts)
 

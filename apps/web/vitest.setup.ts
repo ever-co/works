@@ -17,7 +17,16 @@ import { configure } from '@testing-library/react';
 // false never becomes true, it just takes longer to be reported. This mirrors
 // the reasoning already applied to `testTimeout`/`hookTimeout` (30000ms) in
 // this config and in packages/tasks + apps/api.
-configure({ asyncUtilTimeout: 5000 });
+//
+// `lint-and-test` in ci.yml runs every package's tests at once in one pod and
+// says so with EW_TEST_SKIP_LINEAR_TIME_GROWTH=1 (the same switch that gives
+// `testTimeout` 120 s in vitest.config.ts). There the first render of the rich
+// editor, which loads its chunk on demand, has outlasted 5 s (GoalForm,
+// MarkdownField and MissionEditDialog on develop `ff3bc1d89`), so the budget
+// there is 30 s, still well inside the test timeout.
+configure({
+    asyncUtilTimeout: process.env.EW_TEST_SKIP_LINEAR_TIME_GROWTH === '1' ? 30_000 : 5000,
+});
 
 // Register jest-dom matchers (toBeInTheDocument, toBeDisabled, toHaveAttribute, …)
 // against vitest's `expect`. The `@testing-library/jest-dom/vitest` side-effect

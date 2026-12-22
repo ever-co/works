@@ -285,13 +285,17 @@ export async function runAppBuildPrepareTask(
                 // `prepared` is info; a skip is a warning (a pass that did nothing
                 // is worth seeing); a runner-reported failure is an error. The run
                 // itself still COMPLETES in Trigger.dev — this job never throws.
-                const log =
+                // The LEVEL is picked, and the method is called ON the logger: the
+                // Trigger.dev logger's methods read `this`, so one taken off it and
+                // called bare throws after the work is done, and the `catch` below
+                // would then report a finished run as failed.
+                const level =
                     outcome.status === 'prepared'
-                        ? logger.info
+                        ? 'info'
                         : outcome.status === 'skipped'
-                          ? logger.warn
-                          : logger.error;
-                log('app-build-prepare finished', {
+                          ? 'warn'
+                          : 'error';
+                logger[level]('app-build-prepare finished', {
                     workId,
                     reason,
                     status: outcome.status,

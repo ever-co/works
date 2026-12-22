@@ -469,9 +469,14 @@ export class AppSyncService
                     await this.outbox.delete({ id: row.id, seq: row.seq });
                 } else {
                     const code = rejected[0].code ?? 'rejected';
-                    if (code === 'unlinked_org' || code === 'integration_disabled') {
-                        // Ever Platform ended the link or the consent: nothing is owed,
-                        // and the states are read again.
+                    if (
+                        code === 'unlinked_org' ||
+                        code === 'integration_disabled' ||
+                        code === 'integration_not_available'
+                    ) {
+                        // Ever Platform ended the link or the consent, or no longer offers the
+                        // integration (`integration_not_available`: its row went back to
+                        // `coming_soon`): nothing is owed, and the states are read again.
                         refresh = true;
                         await this.outbox.delete({ id: row.id, seq: row.seq });
                     } else if (code === 'unknown_app') {

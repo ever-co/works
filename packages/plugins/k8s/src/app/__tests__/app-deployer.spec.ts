@@ -38,6 +38,8 @@ import {
 	type AppDeployerApi,
 	type AppDeployerOptions
 } from '../app-deployer';
+import { APP_ROLLOUT_IMAGE_PULL_S } from '../app-rollout';
+import { APP_VOLUME_STATE_UNKNOWN } from '../app-volume-state';
 import {
 	APP_LABEL_COMPONENT,
 	APP_LABEL_JOB,
@@ -580,7 +582,12 @@ class TestClock {
 interface Recorded {
 	phases: string[];
 	details: (Record<string, unknown> | undefined)[];
-	verify: { urls: readonly string[]; checks: readonly unknown[]; windowSeconds: number }[];
+	verify: {
+		urls: readonly string[];
+		checks: readonly unknown[];
+		windowSeconds: number;
+		ingressAddress?: { ip?: string; hostname?: string } | null;
+	}[];
 	cancelChecks: number;
 }
 
@@ -670,6 +677,13 @@ function harness(options: HarnessOptions = {}): Harness {
 			}).deployApp(input, KUBECONFIG, hooks)
 	};
 }
+
+/** A pull the registry refuses on every retry — containerd's wording for a tag that does not exist. */
+const PULL_NOT_FOUND =
+	'failed to pull and unpack image "ghcr.io/acme/web:missing": failed to resolve reference "ghcr.io/acme/web:missing": ghcr.io/acme/web:missing: not found';
+/** The pull error the managed tier hit on 2026-12-13 — one the kubelet's own retry cured. */
+const PULL_UNREACHABLE =
+	'failed to pull and unpack image "ghcr.io/acme/web@sha256:2689": failed to copy: httpReadSeeker: failed open: failed to do request: dial tcp [2001:db8::154]:443: connect: network is unreachable';
 
 /** A live version to roll back to: a previous image and a previous env copy (ACC-06-10/15). */
 const OLD_IMAGE = `registry.example.com/example-org/analytics@sha256:${'a'.repeat(64)}`;
@@ -1531,6 +1545,23 @@ describe('FR-26 — the phase table', () => {
 		expect(later.record.verify[0].windowSeconds).toBe(APP_PUBLIC_SMOKE_WINDOW_LATER_S);
 	});
 
+	it('7 · hands the platform the address the Ingress reported, which its DNS check compares with (stage 2026-12-13)', async () => {
+		// The address was read in `publish` and returned in the result, but never given to
+		// `verifyPublic`: the platform refused every public check for want of it and the first
+		// Deployment waited out the whole 600 s window.
+		const reported = harness();
+		const result = await reported.deploy();
+		expect(reported.record.verify[0].ingressAddress).toEqual({ ip: '203.0.113.10' });
+		expect(reported.record.verify[0].ingressAddress).toEqual(result.ingressAddress);
+
+		// A controller that never reports one: `null`, never a guessed or stale address.
+		const silent = harness();
+		silent.cluster.ingressAddress = null;
+		await silent.deploy();
+		expect(silent.record.verify).toHaveLength(1);
+		expect(silent.record.verify[0].ingressAddress).toBeNull();
+	});
+
 	it('8 · Post-deploy jobs — each job’s timeout; a failure is Live with warnings', async () => {
 		const h = harness({ change: (draft) => void draft.jobs.push(postDeployJob()) });
 		h.cluster.jobStatus.set(`job-seed-${DEPLOYMENT_SHORT}`, 'failed');
@@ -1613,6 +1644,197 @@ function jobObject(name: string, label: string, creationTimestamp: string): Json
 }
 
 /* ------------------------------------------------------------------------- *
+ * The image-pull allowance (plan §5.4; stage, 2026-12-13)
+ * ------------------------------------------------------------------------- */
+
+describe('a component’s deadline does not count its image download (plan §5.4, stage 2026-12-13)', () => {
+	/** What the cluster shows for one component at `elapsedMs`; `null` means "as the fake stored it". */
+	type Shown = { waiting?: Json; conditions?: Json[] } | null;
+
+	/**
+	 * Rewrite what the cluster answers for `component` while `shown(elapsed)` is not `null`: the
+	 * Deployment is not available yet, and its pod's container is waiting (or, without `waiting`,
+	 * running but not ready).
+	 */
+	function showing(h: Harness, component: string, shown: (elapsedMs: number) => Shown): void {
+		const startedAt = h.clock.millis;
+		const read = h.cluster.readObject.bind(h.cluster);
+		const list = h.cluster.listObjects.bind(h.cluster);
+
+		h.cluster.readObject = (async (...args: unknown[]) => {
+			const object = await (read as (...a: unknown[]) => Promise<Json | null>)(...args);
+			const state = shown(h.clock.millis - startedAt);
+			if (!object || !state || args[2] !== 'Deployment' || args[4] !== component || !object.status) {
+				return object;
+			}
+			const replicas = Number(object.spec?.replicas ?? 1);
+			return {
+				...object,
+				status: {
+					...object.status,
+					readyReplicas: 0,
+					availableReplicas: 0,
+					unavailableReplicas: replicas,
+					conditions: state.conditions ?? []
+				}
+			};
+		}) as typeof h.cluster.readObject;
+
+		h.cluster.listObjects = (async (...args: unknown[]) => {
+			const objects = await (list as (...a: unknown[]) => Promise<Json[]>)(...args);
+			const state = shown(h.clock.millis - startedAt);
+			if (!state || args[2] !== 'Pod' || args[4] !== `${APP_LABEL_COMPONENT}=${component}`) {
+				return objects;
+			}
+			return objects.map((pod) => ({
+				...pod,
+				status: {
+					phase: state.waiting ? 'Pending' : 'Running',
+					containerStatuses: [
+						{
+							name: component,
+							ready: false,
+							started: !state.waiting,
+							restartCount: 0,
+							state: state.waiting
+								? { waiting: state.waiting }
+								: { running: { startedAt: '2026-09-17T10:06:00.000Z' } }
+						}
+					]
+				}
+			}));
+		}) as typeof h.cluster.listObjects;
+	}
+
+	const CREATING = { reason: 'ContainerCreating' };
+	const EXCEEDED = [{ type: 'Progressing', status: 'False', reason: 'ProgressDeadlineExceeded' }];
+
+	it('lets a component whose image took six minutes to pull roll out, on a 300 s deadline', async () => {
+		// Deployment 25e07f62: `worker` (no probes, the 300 s floor) sat in ContainerCreating while
+		// 3.04 GB came down, the Deployment failed at 300 s and the healthy components went with it.
+		const h = harness({ fixtureName: TWO_WEB_FIXTURE });
+		const startedAt = h.clock.millis;
+		showing(h, 'admin', (elapsed) => (elapsed < 360_000 ? { waiting: CREATING } : null));
+
+		const result = await h.deploy();
+
+		expect(result.failure).toBeUndefined();
+		expect(['succeeded', 'succeeded-with-warnings']).toContain(result.outcome);
+		expect(h.clock.millis - startedAt).toBeGreaterThanOrEqual(360_000);
+	});
+
+	it('leaves the app its whole deadline to start once the image has arrived', async () => {
+		const h = harness({ fixtureName: TWO_WEB_FIXTURE });
+		const startedAt = h.clock.millis;
+		// 360 s of pulling, then a container that runs and never becomes ready.
+		showing(h, 'admin', (elapsed) => (elapsed < 360_000 ? { waiting: CREATING } : {}));
+
+		const result = await h.deploy();
+		const elapsed = h.clock.millis - startedAt;
+
+		expect(result.failure).toMatchObject({ phase: 'rollout', code: 'rollout_timeout' });
+		expect(result.failure?.message).toContain("Component 'admin'");
+		expect(result.failure?.message).toMatch(/its 300 s deadline, after 3[56]\d s more for its image to be pulled/);
+		expect(elapsed).toBeGreaterThanOrEqual(650_000);
+		expect(elapsed).toBeLessThan(680_000);
+	});
+
+	it('extends the deadline by no more than the allowance when the image never arrives', async () => {
+		const h = harness({ fixtureName: TWO_WEB_FIXTURE });
+		const startedAt = h.clock.millis;
+		showing(h, 'admin', () => ({ waiting: CREATING }));
+
+		const result = await h.deploy();
+		const elapsed = h.clock.millis - startedAt;
+
+		expect(result.failure).toMatchObject({ phase: 'rollout', code: 'rollout_timeout' });
+		expect(result.failure?.message).toContain(
+			`after ${APP_ROLLOUT_IMAGE_PULL_S} s more for its image to be pulled`
+		);
+		expect(elapsed).toBeGreaterThanOrEqual((300 + APP_ROLLOUT_IMAGE_PULL_S) * 1_000);
+		expect(elapsed).toBeLessThan((300 + APP_ROLLOUT_IMAGE_PULL_S) * 1_000 + 30_000);
+	});
+
+	it('honours `imagePullSeconds`', async () => {
+		const h = harness({ fixtureName: TWO_WEB_FIXTURE, options: { imagePullSeconds: 60 } });
+		const startedAt = h.clock.millis;
+		showing(h, 'admin', () => ({ waiting: CREATING }));
+
+		const result = await h.deploy();
+		const elapsed = h.clock.millis - startedAt;
+
+		expect(result.failure).toMatchObject({ phase: 'rollout', code: 'rollout_timeout' });
+		expect(elapsed).toBeGreaterThanOrEqual(360_000);
+		expect(elapsed).toBeLessThan(390_000);
+	});
+
+	it('does not take the Deployment’s own ProgressDeadlineExceeded as the verdict while the allowance applies', async () => {
+		// The rendered `progressDeadlineSeconds` is the deadline without the allowance, so the
+		// Deployment controller reports the condition at 300 s while the image is still coming.
+		const h = harness({ fixtureName: TWO_WEB_FIXTURE });
+		showing(h, 'admin', (elapsed) =>
+			elapsed < 360_000 ? { waiting: CREATING, conditions: elapsed >= 300_000 ? EXCEEDED : [] } : null
+		);
+
+		const result = await h.deploy();
+
+		expect(result.failure).toBeUndefined();
+	});
+
+	it('still takes that condition as the verdict for a component that never waited for an image', async () => {
+		const h = harness({ fixtureName: TWO_WEB_FIXTURE });
+		const startedAt = h.clock.millis;
+		showing(h, 'admin', (elapsed) => ({ conditions: elapsed >= 100_000 ? EXCEEDED : [] }));
+
+		const result = await h.deploy();
+
+		expect(result.failure).toMatchObject({ phase: 'rollout', code: 'rollout_timeout' });
+		expect(h.clock.millis - startedAt).toBeLessThan(120_000);
+	});
+
+	it('keeps a component that is not waiting for an image on its own deadline', async () => {
+		const h = harness({ fixtureName: TWO_WEB_FIXTURE });
+		const startedAt = h.clock.millis;
+		showing(h, 'admin', () => ({}));
+
+		const result = await h.deploy();
+		const elapsed = h.clock.millis - startedAt;
+
+		expect(result.failure).toMatchObject({ phase: 'rollout', code: 'rollout_timeout' });
+		expect(result.failure?.message).toContain('within its 300 s deadline (FR-26 #3');
+		expect(elapsed).toBeGreaterThanOrEqual(300_000);
+		expect(elapsed).toBeLessThan(330_000);
+	});
+
+	it('fails a pull the registry refused at 180 s, and one the kubelet retries only at the allowance', async () => {
+		const refused = harness({ fixtureName: TWO_WEB_FIXTURE });
+		const refusedAt = refused.clock.millis;
+		showing(refused, 'admin', () => ({ waiting: { reason: 'ErrImagePull', message: PULL_NOT_FOUND } }));
+
+		const first = await refused.deploy();
+
+		expect(first.failure).toMatchObject({ phase: 'rollout', code: 'image_pull' });
+		expect(refused.clock.millis - refusedAt).toBeGreaterThanOrEqual(180_000);
+		expect(refused.clock.millis - refusedAt).toBeLessThan(210_000);
+
+		const retried = harness({ fixtureName: TWO_WEB_FIXTURE });
+		const retriedAt = retried.clock.millis;
+		showing(retried, 'admin', (elapsed) => ({
+			waiting:
+				elapsed < 10_000
+					? { reason: 'ErrImagePull', message: PULL_UNREACHABLE }
+					: { reason: 'ImagePullBackOff', message: 'Back-off pulling image' }
+		}));
+
+		const second = await retried.deploy();
+
+		expect(second.failure).toMatchObject({ phase: 'rollout', code: 'image_pull' });
+		expect(retried.clock.millis - retriedAt).toBeGreaterThanOrEqual(APP_ROLLOUT_IMAGE_PULL_S * 1_000);
+		expect(retried.clock.millis - retriedAt).toBeLessThan(APP_ROLLOUT_IMAGE_PULL_S * 1_000 + 30_000);
+	});
+});
+
+/* ------------------------------------------------------------------------- *
  * A Job whose pod can never start fails fast (prod `cal-e2e`, 2026-10-18)
  * ------------------------------------------------------------------------- */
 
@@ -1653,6 +1875,25 @@ describe('a Job whose pod can never start fails with the rollout’s own code (2
 		return h;
 	}
 
+	/** From `afterMs` on, the Job's pod shows `waiting` instead of what it was seeded with. */
+	function waitingAfter(h: Harness, afterMs: number, waiting: Json): void {
+		const startedAt = h.clock.millis;
+		const list = h.cluster.listObjects.bind(h.cluster);
+		h.cluster.listObjects = (async (...args: unknown[]) => {
+			const objects = await (list as (...a: unknown[]) => Promise<Json[]>)(...args);
+			if (args[2] !== 'Pod' || h.clock.millis - startedAt < afterMs) {
+				return objects;
+			}
+			return objects.map((pod) => ({
+				...pod,
+				status: {
+					phase: 'Pending',
+					containerStatuses: [{ name: 'migrate', ready: false, restartCount: 0, state: { waiting } }]
+				}
+			}));
+		}) as typeof h.cluster.listObjects;
+	}
+
 	it('ends `managed_root_forbidden` on the first poll — not after the 1800 s job timeout — and says how to fix it', async () => {
 		const h = stuckMigrate({ reason: 'CreateContainerConfigError', message: ROOT_KUBELET_MESSAGE });
 		const startedAt = h.clock.millis;
@@ -1688,8 +1929,11 @@ describe('a Job whose pod can never start fails with the rollout’s own code (2
 		expect(result.failure?.message).toContain('numeric');
 	});
 
-	it('ends `image_pull` after §5.4’s 180 s window, long before the job timeout', async () => {
-		const h = stuckMigrate({ reason: 'ImagePullBackOff', message: 'Back-off pulling image' });
+	it('ends `image_pull` after §5.4’s 180 s window for a pull the registry refused, long before the job timeout', async () => {
+		const h = stuckMigrate({
+			reason: 'ImagePullBackOff',
+			message: `Back-off pulling image "ghcr.io/acme/web:missing": ErrImagePull: ${PULL_NOT_FOUND}`
+		});
 		const startedAt = h.clock.millis;
 
 		const result = await h.deploy();
@@ -1698,6 +1942,55 @@ describe('a Job whose pod can never start fails with the rollout’s own code (2
 		const elapsed = h.clock.millis - startedAt;
 		expect(elapsed).toBeGreaterThanOrEqual(180_000);
 		expect(elapsed).toBeLessThan(300_000);
+	});
+
+	it('remembers a refusal seen as `ErrImagePull` once the kubelet shows only its back-off', async () => {
+		// Before Kubernetes 1.32 the back-off message names no cause; the deployer keeps the last one.
+		const h = stuckMigrate({ reason: 'ErrImagePull', message: PULL_NOT_FOUND });
+		const startedAt = h.clock.millis;
+		waitingAfter(h, 10_000, { reason: 'ImagePullBackOff', message: 'Back-off pulling image' });
+
+		const result = await h.deploy();
+
+		expect(result.failure).toMatchObject({ phase: 'pre-deploy-jobs', code: 'image_pull' });
+		const elapsed = h.clock.millis - startedAt;
+		expect(elapsed).toBeGreaterThanOrEqual(180_000);
+		expect(elapsed).toBeLessThan(300_000);
+	});
+
+	it('gives a pull the kubelet is still retrying the image-pull window, then ends `image_pull`', async () => {
+		const h = stuckMigrate({ reason: 'ImagePullBackOff', message: 'Back-off pulling image' });
+		const startedAt = h.clock.millis;
+
+		const result = await h.deploy();
+
+		expect(result.failure).toMatchObject({ phase: 'pre-deploy-jobs', code: 'image_pull' });
+		const elapsed = h.clock.millis - startedAt;
+		expect(elapsed).toBeGreaterThanOrEqual(APP_ROLLOUT_IMAGE_PULL_S * 1_000);
+		expect(elapsed).toBeLessThan(APP_ROLLOUT_IMAGE_PULL_S * 1_000 + 60_000);
+	});
+
+	it('does not fail a Job at 180 s for one pull error in front of a large image (stage 2026-12-13)', async () => {
+		// Deployment 4ddae1fa: the first pull of a 3.08 GB image failed with "network is unreachable",
+		// the kubelet's retry delivered it after 5.4 minutes, and the platform had already failed the
+		// Deployment at 180 s with `image_pull`.
+		const h = stuckMigrate({ reason: 'ErrImagePull', message: PULL_UNREACHABLE });
+		const startedAt = h.clock.millis;
+		waitingAfter(h, 10_000, { reason: 'ImagePullBackOff', message: 'Back-off pulling image' });
+		const readJob = h.cluster.readObject.bind(h.cluster);
+		h.cluster.readObject = (async (...args: unknown[]) => {
+			const object = await (readJob as (...a: unknown[]) => Promise<Json | null>)(...args);
+			if (!object || args[2] !== 'Job' || args[4] !== MIGRATE_JOB || h.clock.millis - startedAt < 324_000) {
+				return object;
+			}
+			return { ...object, status: { succeeded: 1, conditions: [{ type: 'Complete', status: 'True' }] } };
+		}) as typeof h.cluster.readObject;
+
+		const result = await h.deploy();
+
+		expect(result.jobs[0]).toMatchObject({ name: 'migrate', status: 'succeeded' });
+		expect(result.failure?.phase).not.toBe('pre-deploy-jobs');
+		expect(h.clock.millis - startedAt).toBeGreaterThanOrEqual(324_000);
 	});
 
 	it('names the pull failure when the Job’s own deadline is SHORTER than the 180 s window (prod 2026-10-18)', async () => {
@@ -1849,5 +2142,285 @@ describe('`jobs[].expectsWork`: a Job that exits 0 must also report the work it 
 		const result = await h.deploy();
 
 		expect(result.jobs[0]).toMatchObject({ name: 'migrate', status: 'succeeded' });
+	});
+});
+
+/* ------------------------------------------------------------------------- *
+ * APW-15 — the live claims, read once before the render (§4.6)
+ * ------------------------------------------------------------------------- */
+
+describe('APW-15 — the deployer reads the live claims before it renders (§4.6)', () => {
+	/** The single-web input with two volumes on `web`: claims `web-data` and `web-cache`. */
+	const withVolumes =
+		(dataSize = '2Gi') =>
+		(draft: Json): void => {
+			draft.components[0].volumes = [
+				{ name: 'data', path: '/data', size: dataSize, backup: true },
+				{ name: 'cache', path: '/cache', size: '1Gi', backup: false }
+			];
+		};
+
+	const liveClaim = (name: string, spec: Json): Json => ({
+		apiVersion: 'v1',
+		kind: 'PersistentVolumeClaim',
+		metadata: { name, namespace: NAMESPACE },
+		spec: { accessModes: ['ReadWriteOnce'], ...spec },
+		status: { phase: 'Bound', capacity: { storage: '8Gi' } }
+	});
+
+	const claimLists = (h: Harness) =>
+		h.cluster.calls.filter((call) => call.op === 'list' && call.kind === 'PersistentVolumeClaim');
+	const appliedClaim = (h: Harness, name: string): Json | undefined =>
+		h.cluster.applied('PersistentVolumeClaim').find((object) => object.metadata?.name === name);
+	const unknownWarnings = (result: { warnings: readonly { code: string; message: string }[] }) =>
+		result.warnings.filter((warning) => warning.code === APP_VOLUME_STATE_UNKNOWN);
+
+	/** Every claim list fails with `error`; every other list answers from the fake cluster. */
+	function failClaimList(h: Harness, answer: () => Promise<never>): void {
+		const list = h.cluster.listObjects.bind(h.cluster);
+		h.cluster.listObjects = (async (...args: unknown[]) => {
+			if (args[2] === 'PersistentVolumeClaim') {
+				h.cluster.calls.push({ op: 'list', apiVersion: 'v1', kind: 'PersistentVolumeClaim' });
+				return answer();
+			}
+			return (list as (...rest: unknown[]) => Promise<unknown[]>)(...args);
+		}) as typeof h.cluster.listObjects;
+	}
+
+	it('list ok: an existing claim keeps its live class, a new claim gets the plugin default', async () => {
+		const h = harness({ change: withVolumes(), render: { storageClassName: 'fast-ssd' } });
+		h.cluster.seed(
+			liveClaim('web-data', { resources: { requests: { storage: '2Gi' } }, storageClassName: 'standard' })
+		);
+
+		const result = await h.deploy();
+
+		expect(result.outcome).toBe('succeeded');
+		expect(claimLists(h)).toHaveLength(1);
+		expect(appliedClaim(h, 'web-data')?.spec.storageClassName).toBe('standard');
+		expect(appliedClaim(h, 'web-cache')?.spec.storageClassName).toBe('fast-ssd');
+		expect(unknownWarnings(result)).toEqual([]);
+	});
+
+	it('list ok: a live "" class stays "", and a live claim without a class gets none', async () => {
+		const h = harness({ change: withVolumes(), render: { storageClassName: 'fast-ssd' } });
+		h.cluster.seed(liveClaim('web-data', { resources: { requests: { storage: '2Gi' } }, storageClassName: '' }));
+		h.cluster.seed(liveClaim('web-cache', { resources: { requests: { storage: '1Gi' } } }));
+
+		await h.deploy();
+
+		expect(appliedClaim(h, 'web-data')?.spec.storageClassName).toBe('');
+		expect(appliedClaim(h, 'web-cache')?.spec).not.toHaveProperty('storageClassName');
+	});
+
+	it('no claims: the list answers empty, every claim is new, and no warning is carried', async () => {
+		const h = harness({ change: withVolumes() });
+
+		const result = await h.deploy();
+
+		expect(result.outcome).toBe('succeeded');
+		expect(claimLists(h)).toHaveLength(1);
+		expect(appliedClaim(h, 'web-data')?.spec).not.toHaveProperty('storageClassName');
+		expect(result.warnings).toEqual([]);
+	});
+
+	it('a shrink is refused in prepare before the first write, with `volume_shrink` naming the claim', async () => {
+		const h = harness({ change: withVolumes('2Gi') });
+		withLiveVersion(h);
+		h.cluster.seed(
+			liveClaim('web-data', { resources: { requests: { storage: '5Gi' } }, storageClassName: 'standard' })
+		);
+
+		const result = await h.deploy();
+
+		expect(result.outcome).toBe('failed');
+		expect(result.failure).toMatchObject({ phase: 'prepare', code: 'volume_shrink' });
+		expect(result.failure?.message).toContain('web-data');
+		expect(h.cluster.appliedNames()).toEqual([]);
+		expect(phaseAttrs(h)).toEqual(['prepare']);
+	});
+
+	it('forbidden: renders as before, carries `volume_state_unknown` naming the reason, and stays succeeded', async () => {
+		const h = harness({ change: withVolumes('2Gi') });
+		// A live claim larger than the request: with the list refused, nothing can see it.
+		h.cluster.seed(
+			liveClaim('web-data', { resources: { requests: { storage: '5Gi' } }, storageClassName: 'standard' })
+		);
+		failClaimList(h, async () => {
+			throw new K8sPluginError(
+				'UNAUTHORIZED',
+				'persistentvolumeclaims is forbidden: cannot list resource "persistentvolumeclaims"',
+				Object.assign(new Error('Forbidden'), { code: 403 })
+			);
+		});
+
+		const result = await h.deploy();
+
+		expect(result.outcome).toBe('succeeded');
+		expect(unknownWarnings(result)).toHaveLength(1);
+		expect(unknownWarnings(result)[0].message).toMatch(
+			/^The cluster credential may not list this app's volume claims, so/
+		);
+		expect(appliedClaim(h, 'web-data')?.spec).not.toHaveProperty('storageClassName');
+		expect(appliedClaim(h, 'web-data')?.spec.resources.requests.storage).toBe('2Gi');
+	});
+
+	it('timeout: a list that never answers is given up after the timeout, with the same warning', async () => {
+		const h = harness({ change: withVolumes(), options: { volumeStateTimeoutMs: 5 } });
+		failClaimList(h, () => new Promise<never>(() => undefined));
+
+		const result = await h.deploy();
+
+		expect(result.outcome).toBe('succeeded');
+		expect(unknownWarnings(result)).toHaveLength(1);
+		expect(unknownWarnings(result)[0].message).toMatch(/^Listing this app's volume claims timed out, so/);
+	});
+
+	it('any other failure is `other`, and the scrubbed reason follows the sentence', async () => {
+		const h = harness({ change: withVolumes() });
+		failClaimList(h, async () => {
+			throw new K8sPluginError('CLUSTER_UNREACHABLE', 'connect ECONNREFUSED 192.0.2.1:6443');
+		});
+
+		const result = await h.deploy();
+
+		expect(unknownWarnings(result)[0].message).toMatch(
+			/^This app's volume claims could not be listed, so .+ \(.*ECONNREFUSED.*\)$/
+		);
+	});
+
+	it('reads nothing when no volume is declared, nor for a verification, nor before a cancel check', async () => {
+		const plain = harness();
+		await plain.deploy();
+		expect(claimLists(plain)).toEqual([]);
+
+		const verification = harness({
+			change: (draft) => {
+				withVolumes()(draft);
+				draft.purpose = 'verification';
+				draft.ttlMinutes = 60;
+				draft.ref.namespace = verificationNamespaceName(NAMESPACE, 'ffffffff-1111-4222-8333-444444444444', 1);
+			},
+			render: { now: '2026-09-17T10:00:00.000Z' }
+		});
+		await verification.deploy();
+		expect(claimLists(verification)).toEqual([]);
+
+		const cancelled = harness({ change: withVolumes(), cancelled: () => true });
+		const result = await cancelled.deploy();
+		expect(result.outcome).toBe('cancelled');
+		expect(claimLists(cancelled)).toEqual([]);
+	});
+
+	describe("the target's storage class (input.storageClass)", () => {
+		const withClass =
+			(storageClass: string) =>
+			(draft: Json): void => {
+				withVolumes()(draft);
+				draft.storageClass = storageClass;
+			};
+		const keptWarnings = (result: { warnings: readonly { code: string; message: string }[] }) =>
+			result.warnings.filter((warning) => warning.code === 'storage_class_kept');
+
+		it('a new claim gets it; an existing one keeps its own, with `storage_class_kept`, and the outcome stays succeeded', async () => {
+			const h = harness({ change: withClass('fast-ssd'), render: { storageClassName: 'plugin-default' } });
+			h.cluster.seed(
+				liveClaim('web-data', { resources: { requests: { storage: '2Gi' } }, storageClassName: 'standard' })
+			);
+
+			const result = await h.deploy();
+
+			expect(result.outcome).toBe('succeeded');
+			expect(appliedClaim(h, 'web-data')?.spec.storageClassName).toBe('standard');
+			expect(appliedClaim(h, 'web-cache')?.spec.storageClassName).toBe('fast-ssd');
+			expect(keptWarnings(result)).toHaveLength(1);
+			expect(keptWarnings(result)[0].message).toContain('web-data');
+			expect(keptWarnings(result)[0].message).toContain('fast-ssd');
+		});
+
+		it('a live claim without a class keeps none, and a live "" stays ""', async () => {
+			const h = harness({ change: withClass('fast-ssd') });
+			h.cluster.seed(liveClaim('web-data', { resources: { requests: { storage: '2Gi' } } }));
+			h.cluster.seed(
+				liveClaim('web-cache', { resources: { requests: { storage: '1Gi' } }, storageClassName: '' })
+			);
+
+			const result = await h.deploy();
+
+			expect(appliedClaim(h, 'web-data')?.spec).not.toHaveProperty('storageClassName');
+			expect(appliedClaim(h, 'web-cache')?.spec.storageClassName).toBe('');
+			expect(keptWarnings(result).map((warning) => warning.message.includes('web-data'))).toEqual([true, false]);
+			expect(keptWarnings(result)).toHaveLength(2);
+		});
+
+		const forbidden = async (): Promise<never> => {
+			throw new K8sPluginError(
+				'UNAUTHORIZED',
+				'persistentvolumeclaims is forbidden: cannot list resource "persistentvolumeclaims"',
+				Object.assign(new Error('Forbidden'), { code: 403 })
+			);
+		};
+
+		// Server-side apply owns `storageClassName` on a claim this deployer created with the target's
+		// class; a render without the read could drop or change that immutable field, so no render is safe.
+		it('a refused list ends the Deployment Failed in prepare with `apply_forbidden`, before any write', async () => {
+			const h = harness({ change: withClass('fast-ssd') });
+			failClaimList(h, forbidden);
+
+			const result = await h.deploy();
+
+			expect(result.outcome).toBe('failed');
+			expect(result.failure).toMatchObject({ phase: 'prepare', code: 'apply_forbidden' });
+			expect(result.failure?.message).toMatch(/^The cluster credential may not list this app's volume claims/);
+			expect(result.failure?.message).toContain('The target names a storage class');
+			expect(result.failure?.message).toContain('a retry is safe');
+			expect(h.cluster.appliedNames()).toEqual([]);
+			expect(phaseAttrs(h)).toEqual(['prepare']);
+			expect(unknownWarnings(result)).toEqual([]);
+		});
+
+		it('a list that times out or fails ends it Failed in prepare with `cluster_unreachable`, before any write', async () => {
+			for (const answer of [
+				() => new Promise<never>(() => undefined),
+				async (): Promise<never> => {
+					throw new Error('connect ECONNREFUSED 10.0.0.1:6443');
+				}
+			]) {
+				const h = harness({ change: withClass('fast-ssd'), options: { volumeStateTimeoutMs: 5 } });
+				failClaimList(h, answer);
+
+				const result = await h.deploy();
+
+				expect(result.outcome).toBe('failed');
+				expect(result.failure).toMatchObject({ phase: 'prepare', code: 'cluster_unreachable' });
+				expect(result.failure?.message).toContain('a retry is safe');
+				expect(h.cluster.appliedNames()).toEqual([]);
+			}
+		});
+
+		it('without a class from the target, a failed list still goes ahead with `volume_state_unknown`', async () => {
+			const h = harness({ change: withVolumes() });
+			failClaimList(h, forbidden);
+
+			const result = await h.deploy();
+
+			expect(result.outcome).toBe('succeeded');
+			expect(unknownWarnings(result)).toHaveLength(1);
+		});
+
+		it('with a class but no volume nothing is read, and the Deployment goes ahead', async () => {
+			const h = harness({
+				change: (draft: Json): void => {
+					draft.storageClass = 'fast-ssd';
+				}
+			});
+			failClaimList(h, forbidden);
+
+			const result = await h.deploy();
+
+			expect(result.outcome).toBe('succeeded');
+			expect(claimLists(h)).toEqual([]);
+			expect(result.warnings).toEqual([]);
+		});
 	});
 });

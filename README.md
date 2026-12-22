@@ -7,9 +7,9 @@
 
 ![visitors](https://visitor-badge.laobi.icu/badge?page_id=ever-co.ever-works-platform)
 [![License: AGPL v3][uri_license_image]][uri_license]
-[![Status](https://img.shields.io/badge/Status-Pre--release-yellow.svg)](https://github.com/ever-co/ever-works/releases)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/ever-co/ever-works)
-[![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/ever-co/ever-works)
+[![Status](https://img.shields.io/badge/Status-Pre--release-yellow.svg)](https://github.com/ever-co/works/releases)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/ever-co/works)
+[![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/ever-co/works)
 
 ## 🌟 What is it
 
@@ -129,7 +129,7 @@ Note: it's currently in pre-release/testing mode, please use it cautiously!
 ## 🧱 Technology Stack and Requirements
 
 - [TypeScript](https://www.typescriptlang.org)
-- [Node.js](https://nodejs.org) (>= 22) / [NestJS](https://nestjs.com) — REST API
+- [Node.js](https://nodejs.org) (>= 26) / [NestJS](https://nestjs.com) — REST API
 - [Next.js](https://nextjs.org) (App Router) / [React](https://react.dev) / [Tailwind CSS](https://tailwindcss.com) — Web UI
 - [Turborepo](https://turbo.build/repo) / [pnpm](https://pnpm.io) workspaces — monorepo orchestration
 - [TypeORM](https://typeorm.io) — database & migrations
@@ -182,13 +182,14 @@ Please refer to our official [Platform Documentation][uri_docs].
 
 #### Demo
 
+- In `.env.demo.compose`, set `AUTH_SECRET` (output of `openssl rand -base64 48`) and `PLATFORM_ENCRYPTION_KEY` (output of `openssl rand -hex 32`). The API stops without them.
 - Run `docker compose -f docker-compose.demo.yml up`, if you want to run the platform in a basic configuration (e.g. for demo / exploring functionality / a quick run) using our prebuilt Docker images from [GitHub Container Registry](https://github.com/orgs/ever-works/packages). Check the `.env.demo.compose` file for optional settings.
-- Open <http://localhost:3000> in your browser (the API runs on <http://localhost:3100>, the MCP server on <http://localhost:3200>).
+- Open <http://localhost:3000> in your browser (the API runs on <http://localhost:3100>). The MCP server starts separately, once its auth mode is set: see [Docker Compose Setup](docs/devops/docker-compose.md).
 - Enjoy!
 
 #### Production
 
-- Edit `.env.compose` (if needed) to use your custom settings.
+- Edit `.env.compose`: set `AUTH_SECRET` and `PLATFORM_ENCRYPTION_KEY` as above, then change anything else you need.
 - Run `docker compose up -d`, if you want to run the platform in a minimal production configuration using our prebuilt Docker images.
 
 Note: we recommend using Kubernetes for production workloads instead of Docker Compose!
@@ -206,12 +207,12 @@ Notes:
 
 #### Required
 
-- Install [Node.js](https://nodejs.org/en/download) LTS (>= 22).
-- Install [pnpm](https://pnpm.io/installation) (>= 9.9).
+- Install [Node.js](https://nodejs.org/en/download) (>= 26).
+- Install [pnpm](https://pnpm.io/installation) (10.x).
 - Install dependencies with `pnpm install`.
 - If you will make code changes (and push to the Git repo), run `pnpm prepare:husky`.
 - Copy the example env files and adjust settings:
-    - `apps/api/.env.example` → `apps/api/.env`
+    - `apps/api/.env.example` → `apps/api/.env` (set `AUTH_SECRET`, at least 32 characters)
     - `apps/web/.env.example` → `apps/web/.env.local`
 - Build workspace packages first (Turborepo handles dependency order): `pnpm build`.
 - Run the apps:
@@ -223,7 +224,7 @@ Notes:
 
 Notes:
 
-- The API self-applies pending database migrations on startup, so there is nothing to run manually on a fresh setup.
+- The API creates its tables on a fresh database (`DATABASE_AUTOMIGRATE=true` in `apps/api/.env.example`), so there is nothing to run by hand.
 - For Redis and PostgreSQL during local development, you can use `docker compose -f docker-compose.infra.yml up -d`.
 
 ### Production
@@ -268,7 +269,7 @@ This software is available under the [GNU Affero General Public License v3.0](ht
 ## ™️ Trademarks
 
 **Ever**® is a registered trademark of [Ever Co. LTD](https://ever.co).
-**Ever® Demand™**, **Ever® Gauzy™**, **Ever® Teams™**, **Ever® Rec™**, **Ever® Recu™**, **Ever® Cloc™**, **Ever® Works™** and **Ever® OpenSaaS™** are all trademarks of [Ever Co. LTD](https://ever.co).
+**Ever® Demand™**, **Ever® Gauzy™**, **Ever® Teams™**, **Ever® Rec™**, **Ever® Recu™**, **Ever® Works™** and **Ever® OpenSaaS™** are all trademarks of [Ever Co. LTD](https://ever.co).
 
 The trademarks may only be used with the written permission of Ever Co. LTD. and may not be used to promote or otherwise market competitive products or services.
 
@@ -277,7 +278,7 @@ All other brand and product names are trademarks, registered trademarks, or serv
 ## 🍺 Contribute
 
 - Please give us a :star: on Github, it **helps**!
-- You are more than welcome to submit feature requests in the [separate repo](https://github.com/ever-co/ever-works/issues).
+- You are more than welcome to submit feature requests in the [separate repo](https://github.com/ever-co/works/issues).
 - Pull requests are always welcome! Please base pull requests against the _develop_ branch and follow the [contributing guide](.github/CONTRIBUTING.md).
 
 ### Automated contributions
@@ -292,14 +293,14 @@ See the [Fleet documentation](https://docs.ever.works/docs/features/fleet) for m
 This project was initially developed in a private repository before its public release.
 We are grateful to the current and former team members who contributed to the project during that phase.
 
-See [CONTRIBUTORS.md](https://github.com/ever-co/ever-works/blob/develop/.github/CONTRIBUTORS.md).
-You can also view a full list of our [contributors tracked by GitHub](https://github.com/ever-co/ever-works/graphs/contributors).
+See [CONTRIBUTORS.md](https://github.com/ever-co/works/blob/develop/.github/CONTRIBUTORS.md).
+You can also view a full list of our [contributors tracked by GitHub](https://github.com/ever-co/works/graphs/contributors).
 
-<img src="https://contributors-img.web.app/image?repo=ever-co/ever-works" />
+<img src="https://contributors-img.web.app/image?repo=ever-co/works" />
 
 ## ⭐ Star History
 
-[![Star History Chart](https://stats-github.ever.works/svg?repos=ever-co/ever-works&type=Date)](https://stats-github.ever.works/#ever-co/ever-works&Date)
+[![Star History Chart](https://stats-github.ever.works/svg?repos=ever-co/works&type=Date)](https://stats-github.ever.works/#ever-co/works&Date)
 
 ## ❤️ Powered By
 
@@ -321,6 +322,6 @@ You can also view a full list of our [contributors tracked by GitHub](https://gi
 
 ## 🔥 P.S
 
-- If you are interested in an Open Business Management Platform (ERP/CRM/HRM), check out our open-source [Ever Gauzy](https://github.com/ever-co/ever-gauzy) platform.
+- If you are interested in an Open Business Management Platform (ERP/CRM/HRM), check out our open-source [Ever Gauzy](https://github.com/ever-co/gauzy) platform.
 - Explore the rest of the [Ever Platform](https://ever.co) family of products.
 - [We are Hiring: remote developers](https://github.com/ever-co/jobs#available-positions)!

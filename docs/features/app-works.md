@@ -7,19 +7,23 @@ description: An App Work runs an existing GitHub repository as a Work — linked
 
 # App Works
 
-An **App Work** is a Work whose code is a repository that already exists on GitHub — yours, or someone else's open-source project. Ever Works links it, forks it or makes a private copy of it in your own GitHub account, records where it came from in `.works/works.yml`, and lets your agents keep changing it through Tasks. How the app is built and run, and the rules agents must follow, go in the **App spec** in that same file, which you write yourself in this preview.
+An **App Work** is a Work whose code is a repository that already exists on GitHub — yours, or someone else's open-source project. Ever Works links it, forks it or makes a private copy of it in your own GitHub account, records where it came from in `.works/works.yml`, and lets your agents keep changing it through Tasks. How the app is built and run, and the rules agents must follow, go in the **App spec** in that same file, which comes from a matched [Blueprint](./app-blueprints.md), from the App Provisioner agent's pull request, or from you.
 
 :::warning Preview — off by default
 App Works are a **preview**. Every installation ships with them switched off, and several parts described on this page are not built yet — each section says what works today, and [What works today](#what-works-today) sums it up. Four operator switches control the surface:
 
-| Switch                            | Read by                                      | Default          | What it does                                                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EVER_WORKS_APP_WORKS_ENABLED`    | API (and the web app when it has no PostHog) | `false`          | Only the exact value `true` turns App Works on. Off, the API refuses to inspect a repository for an App Work or to create one (`app_works_disabled`).                                                                                         |
-| `works-app` (PostHog flag)        | Web app                                      | Off when missing | Gates the dashboard's **App** chip, which has not shipped yet. It fails **closed**: only a flag that resolves strictly to `true` shows the chip; a missing flag, an error or a timeout hides it. Without PostHog, the variable above decides. |
-| `EVER_WORKS_APP_LAUNCHER_ENABLED` | API                                          | `false`          | Turns on the [App Launcher](./app-launcher.md), where live App Works appear. Only the exact value `true` turns it on.                                                                                                                         |
-| `APP_WORKS_CLOUD_PUSH_ENABLED`    | API                                          | `false`          | Lets a cloud (API-side) agent run push an App Work branch and open its pull request. Off, only [Fleet](./fleet.md) runs publish changes — see [Evolving the app](#evolving-the-app-with-agents). Read when the API starts.                    |
+| Switch                            | Read by                                                             | Default          | What it does                                                                                                                                                                                                                                     |
+| --------------------------------- | ------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `EVER_WORKS_APP_WORKS_ENABLED`    | API and Trigger.dev worker (and the web app when it has no PostHog) | `false`          | Only the exact value `true` turns App Works on. Off, the API refuses to inspect a repository for an App Work or to create one (`app_works_disabled`), and the worker's two scheduled App tasks skip every tick.                                  |
+| `works-app` (PostHog flag)        | Web app                                                             | Off when missing | Gates the dashboard's **App** chip and its **New App Work** form. It fails **closed**: only a flag that resolves strictly to `true` shows the chip; a missing flag, an error or a timeout hides it. Without PostHog, the variable above decides. |
+| `EVER_WORKS_APP_LAUNCHER_ENABLED` | API                                                                 | `false`          | Turns on the [App Launcher](./app-launcher.md), where live App Works appear. Only the exact value `true` turns it on.                                                                                                                            |
+| `APP_WORKS_CLOUD_PUSH_ENABLED`    | API                                                                 | `false`          | Lets a cloud (API-side) agent run push an App Work branch and open its pull request. Off, only [Fleet](./fleet.md) runs publish changes — see [Evolving the app](#evolving-the-app-with-agents). Read when the API starts.                       |
 
-Set `EVER_WORKS_APP_WORKS_ENABLED` on the API and web deployments alike, and keep the `works-app` flag in step with it. The other App Works variables are listed in the [Environment Variables reference](../environment-variables.md#app-works-preview).
+Set `EVER_WORKS_APP_WORKS_ENABLED` on the API and web deployments alike, and keep the `works-app` flag in step with it.
+
+**The Trigger.dev worker needs it too.** The worker reads its own copy, from its Trigger.dev project's environment-variable store (one store per environment), not from the API. Without it there, the scheduled tasks `app-health-poll` and `app-build-sweep` answer `skipped` on every tick (`app_works_disabled` and `appWorksDisabled`) while the API accepts App Works as usual: no App Work is health-checked, expired cache rows are not swept, and a requested Build that nothing dispatched is neither retried nor marked lost. [Where the variables go](./app-works-managed-target.md#where-the-variables-go) says how to set a variable in that store.
+
+The other App Works variables are listed in the [Environment Variables reference](../environment-variables.md#app-works-preview).
 :::
 
 ## What an App Work is
@@ -39,25 +43,25 @@ It also differs from a **Repository Work** (`repo`): a Repository Work only atta
 
 ## What works today
 
-| Part                                                                                            | Status in this preview                                                                                                                                                       |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inspecting a repository before creating                                                         | **Available** through the API.                                                                                                                                               |
-| Creating an App Work (link, fork, private copy)                                                 | **Available** through the API. There is no create form or **App** chip in the dashboard yet.                                                                                 |
-| Recording the source in `.works/works.yml`                                                      | **Available where Trigger.dev runs background jobs** — a commit, or a setup pull request, once the repository is ready. See [What happens next](#what-happens-next).         |
-| The App spec page and its validation                                                            | **Available** under the Work's **Settings → App spec**, once the readiness job has run.                                                                                      |
-| The **Upstream** tab                                                                            | **Available** for forks and private copies (relation, readiness, workflow state). Syncing itself is not running yet, so the divergence reading and the last sync stay empty. |
-| Agent changes through Tasks, with the change guard                                              | **Available**. Cloud runs do not push unless an operator allows it.                                                                                                          |
-| Deleting an App Work                                                                            | **Available**, with the repository protections below.                                                                                                                        |
-| License classification                                                                          | **Available** in the inspect preview. The owner's license confirmation is not built.                                                                                         |
-| [App Blueprints](./app-blueprints.md)                                                           | Recognised, but **not applied** — a matching Blueprint is held back.                                                                                                         |
-| [Builds](./app-runtime.md#builds)                                                               | The GitHub Actions build pipeline exists, but **nothing starts a Build** yet, and there is no Builds tab.                                                                    |
-| [Deployments](./app-runtime.md#deploying)                                                       | The deploy request and its checks exist, but a Deployment **cannot complete** yet.                                                                                           |
-| **Ever Works Apps** (managed hosting for App Works)                                             | **Not available.**                                                                                                                                                           |
-| The App Provisioner agent, proposing changes upstream, App environment and dependencies screens | **Not built.**                                                                                                                                                               |
+| Part                                                                                            | Status in this preview                                                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inspecting a repository before creating                                                         | **Available** through the API.                                                                                                                                                                                                                                                            |
+| Creating an App Work (link, fork, private copy)                                                 | **Available** through the API. The dashboard's **New App Work** form (the **App** chip) does the same.                                                                                                                                                                                    |
+| Recording the source in `.works/works.yml`                                                      | **Available where Trigger.dev runs background jobs** — a commit, or a setup pull request, once the repository is ready. See [What happens next](#what-happens-next).                                                                                                                      |
+| The App spec page and its validation                                                            | **Available** under the Work's **Settings → App spec**, once the readiness job has run.                                                                                                                                                                                                   |
+| The **Upstream** tab                                                                            | **Available** for forks and private copies (relation, readiness, workflow state, divergence and the last sync), with syncs running **where Trigger.dev runs background jobs**.                                                                                                            |
+| Agent changes through Tasks, with the change guard                                              | **Available**. Cloud runs do not push unless an operator allows it.                                                                                                                                                                                                                       |
+| Deleting an App Work                                                                            | **Available**, with the repository protections below.                                                                                                                                                                                                                                     |
+| License classification                                                                          | **Available** in the inspect preview. The owner confirms an amber, red or unknown license on the **Deploy** tab before a deploy to your own cluster.                                                                                                                                      |
+| [App Blueprints](./app-blueprints.md)                                                           | **Applied where Trigger.dev runs background jobs** — the matched version, pinned to its commit, as a commit or a pull request.                                                                                                                                                            |
+| [Builds](./app-runtime.md#builds)                                                               | **Available**: **Start build** on the **Builds** tab, or `POST /api/works/:id/builds`, runs it in the repository's GitHub Actions.                                                                                                                                                        |
+| [Deployments](./app-runtime.md#deploying)                                                       | **Available**: **Deploy now** on the **Deploy** tab, where the isolated worker is attested (see [The isolated worker](./app-runtime.md#the-isolated-worker)).                                                                                                                             |
+| **Ever Works Apps** (managed hosting for App Works)                                             | **Off by default**: an operator opens it with `EVER_WORKS_APPS_MANAGED_ENABLED=true`. See [Ever Works (managed)](./app-works-managed-target.md).                                                                                                                                          |
+| The App Provisioner agent, proposing changes upstream, App environment and dependencies screens | **Available**: the App Provisioner drafts an App spec when no Blueprint matches (the **Provisioning** card on the Overview), pull requests a fork offers to the original project are listed on its **Upstream** tab, and the **Deploy** tab holds the environment and dependencies cards. |
 
 ## Creating an App Work
 
-Creating an App Work is an API call today; the dashboard form that will wrap these two calls has not shipped. Both calls need a signed-in session (or an [API key](./api-keys.md)) and a connected GitHub account — GitHub is the only provider App Works read.
+In the dashboard, pick the **App** chip on `/new` or `/works/new`: the **New App Work** form takes a **Repository URL**, runs **Check repository**, then offers **Link**, **Fork** or **Private copy** and where it runs. Through the API it is the two calls below. Both calls need a signed-in session (or an [API key](./api-keys.md)) and a connected GitHub account — GitHub is the only provider App Works read.
 
 ### 1. Inspect the repository
 
@@ -85,14 +89,14 @@ curl -X POST https://api.ever.works/api/works \
       }'
 ```
 
-| Field            | Required                      | Meaning                                                                                                                                              |
-| ---------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kind`           | Yes                           | `"app"`.                                                                                                                                             |
-| `repositoryUrl`  | Yes                           | The GitHub repository to run (`https://github.com/<owner>/<repo>`).                                                                                  |
-| `repositoryMode` | Yes                           | `link`, `fork` or `private-copy` — see below.                                                                                                        |
-| `targetOwner`    | For `fork` and `private-copy` | The GitHub account or organization the fork or copy is created in. It must be one inspect listed for you.                                            |
-| `deployProvider` | No                            | The deploy target. Leave it out for **None — don't deploy yet**. See [Deploy targets](./app-runtime.md#deploy-targets).                              |
-| `blueprintId`    | No                            | A Blueprint id to use. Refused today with `blueprint_mismatch`, because no Blueprint can be applied yet — see [App Blueprints](./app-blueprints.md). |
+| Field            | Required                      | Meaning                                                                                                                                                      |
+| ---------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `kind`           | Yes                           | `"app"`.                                                                                                                                                     |
+| `repositoryUrl`  | Yes                           | The GitHub repository to run (`https://github.com/<owner>/<repo>`).                                                                                          |
+| `repositoryMode` | Yes                           | `link`, `fork` or `private-copy` — see below.                                                                                                                |
+| `targetOwner`    | For `fork` and `private-copy` | The GitHub account or organization the fork or copy is created in. It must be one inspect listed for you.                                                    |
+| `deployProvider` | No                            | The deploy target. Leave it out for **None — don't deploy yet**. See [Deploy targets](./app-runtime.md#deploy-targets).                                      |
+| `blueprintId`    | No                            | A Blueprint id to use. Refused with `blueprint_mismatch` when the catalog cannot confirm it for this repository — see [App Blueprints](./app-blueprints.md). |
 
 The answer carries the Work and an `appSource` block: the relation, the readiness (`preparing` at first), the Work Repository, the upstream (absent for a link) and the deploy target.
 
@@ -179,11 +183,11 @@ The inspect preview classifies the repository's license into one of four classes
 - **Green**, **amber** and **red** come from a license registry; anything the registry does not list is **unknown**. The built-in registry is a small, not yet legal-reviewed seed: `MIT`, `Apache-2.0` and `AGPL-3.0-only` are green, `BUSL-1.1` is amber, and `PolyForm-Noncommercial-1.0.0` is red. Every other license is unknown for now.
 - An SPDX expression takes the **best** class of an `OR` and the **worst** of an `AND`, on the order green, amber, unknown, red.
 - **`NOASSERTION` is red.** That is what GitHub reports when it finds a license file it cannot name — terms nobody has identified — so it is treated as the strictest class rather than as unknown. A repository with **no** license file is unknown.
-- When the Apps catalog cannot answer — including, today, whenever a Blueprint would match (see [App Blueprints](./app-blueprints.md#status-no-blueprint-is-applied-yet)) — the preview says the license is unknown rather than guessing.
+- When a [Blueprint](./app-blueprints.md) matches, the preview shows the class of the license the Blueprint declares. When the Apps catalog cannot answer, the preview says the license is unknown rather than guessing.
 
 What each class will allow, per [deploy target](./app-runtime.md#deploy-targets):
 
-| Class   | None          | Your cluster                    | Ever Works Apps (not available yet)     |
+| Class   | None          | Your cluster                    | Ever Works Apps (off by default)        |
 | ------- | ------------- | ------------------------------- | --------------------------------------- |
 | Green   | Never refused | Allowed                         | Allowed                                 |
 | Amber   | Never refused | After the Work's owner confirms | Only with a recorded upstream agreement |
@@ -192,7 +196,7 @@ What each class will allow, per [deploy target](./app-runtime.md#deploy-targets)
 
 Attesting a licence (`POST /api/works/:id/app-license/attest`) is the Work owner's statement, so it is taken only from the owner **signed in to Ever Works** — never from an API key, a fleet run or an integration key (`APP_LICENSE_ATTEST_SESSION_ONLY`, default on; exactly `false` restores attesting with the owner's personal API key).
 
-**Today:** the owner's confirmation is not built, so a deploy to your own cluster is not refused over its license — it carries a `license_eligibility_unavailable` warning instead — while Ever Works Apps refuses in the same state. **None** runs nothing, so no license can refuse it.
+**Today:** the owner confirms in the license card on the App Work's **Deploy** tab. Until then, a deploy of an amber, red or unknown license to your own cluster is refused with `license_attestation_missing`, and a license change asks for the confirmation again. **None** runs nothing, so no license can refuse it.
 
 ## Staying in sync with the original project
 
@@ -205,7 +209,7 @@ The sync rules the platform implements:
 - **Upstream changes to workflows wait for a person.** Moving `ever-works/upstream-sync`, opening the sync pull request and fast-forwarding your branch all put the original project's commits into your repository, where GitHub would run any workflow they carry with your repository's secrets. So when the incoming range touches `.github/workflows/**` or `.github/actions/**` — or the platform cannot read the comparison in full (for example a range of 300 files or more) — the sync moves nothing, opens nothing, and records the reason `held_for_workflow_review`. One Activity entry names the changed paths (never their contents). Every sync takes the same path: scheduled, **Sync now** and retries. The hold lifts by itself once upstream no longer carries the change; an operator can let a specific App Work through with `APP_UPSTREAM_WORKFLOW_CHANGES_ALLOWED_WORKS`. Nothing in the App spec can turn the hold off.
 - Syncs are scheduled **weekly, on Mondays at 06:00 UTC** by default, each Work shifted by a stable delay of up to five minutes. **Sync now** (`POST /api/works/:id/upstream/sync`) is limited to six times in a rolling hour. **Sync now** and the readiness **Try again** need edit access: a viewer can read the card but is refused `403 edit_access_required`.
 
-**Today:** the sync job itself is not wired to a worker. **Sync now** is accepted (`202`), but no sync runs, and no scheduled sync runs either. The divergence reading and the last-sync time come from that same job, so they stay empty — the tab shows _Divergence unknown_ and _Not synced yet_. Syncing a private copy additionally needs a provider capability that does not exist yet. The `upstreamSync` block of your App spec is validated but not yet read by the sync.
+**Today:** syncs run where Trigger.dev runs background jobs. The scheduled task `app-upstream-sync-dispatcher` looks every ten minutes for App Works whose sync is due and starts one `app-upstream-sync` run for each; **Sync now** starts one straight away. Every run reads the `upstreamSync` block of your App spec afresh, and a private copy is compared and synced by the Git provider itself, as a fork is. The divergence reading and the last-sync time come from those runs. On an installation without Trigger.dev, **Sync now** is still accepted (`202`) but no sync runs, and the tab keeps showing _Divergence unknown_ and _Not synced yet_.
 
 ## Evolving the app with agents
 
@@ -241,11 +245,11 @@ Delete it from the Work's **Settings**, or with `POST /api/works/:id/delete`. Th
 
 ## Builds, deployments and addresses
 
-How an App Work is meant to be built (in your repository's GitHub Actions, with the image published to GitHub's container registry and its digest confirmed), where it can run (**None**, **Your cluster**, **Ever Works Apps**), and what address it gets (a verified custom domain, else a managed subdomain) are on their own page: [App Builds & Deployments](./app-runtime.md). In this preview none of it runs end to end yet.
+How an App Work is meant to be built (in your repository's GitHub Actions, with the image published to GitHub's container registry and its digest confirmed), where it can run (**None**, **Your cluster**, **Ever Works Apps**), and what address it gets (a verified custom domain, else a managed subdomain) are on their own page: [App Builds & Deployments](./app-runtime.md). Builds start from the **Builds** tab, and Deployments run where the isolated worker is attested.
 
 ## The App Launcher
 
-An App Work appears in the [App Launcher](./app-launcher.md) as soon as it is **live** — no switch to turn on. Because an App Work cannot complete a Deployment in this preview, none is live yet, so none appears there today.
+An App Work appears in the [App Launcher](./app-launcher.md) as soon as it is **live** — no switch to turn on.
 
 ## Related
 

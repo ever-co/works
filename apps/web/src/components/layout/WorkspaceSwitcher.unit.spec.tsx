@@ -31,7 +31,9 @@ const { navigateToWorkspaceDashboardMock, toastErrorMock } = vi.hoisted(() => ({
     toastErrorMock: vi.fn(),
 }));
 vi.mock('sonner', () => ({ toast: { error: toastErrorMock } }));
-vi.mock('@/lib/workspace-navigation', () => ({
+// Real persistence (through `fetch`), recorded navigation.
+vi.mock('@/lib/workspace-navigation', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@/lib/workspace-navigation')>()),
     navigateToWorkspaceDashboard: navigateToWorkspaceDashboardMock,
 }));
 
@@ -156,13 +158,12 @@ describe('WorkspaceSwitcher — EW-660 Phase 8', () => {
     it('keeps the menu when the Organizations read failed', () => {
         __seedOrganizationsStoreForTests({ data: [], isLoading: false, error: new Error('503') });
 
-        render(<WorkspaceSwitcher />);
+        render(<WorkspaceSwitcher personalLabel="ada" />);
 
         expect(screen.queryByTestId('workspace-switcher-create')).toBeNull();
         const trigger = screen.getAllByRole('button')[0];
-        expect(trigger).toHaveTextContent('organizations.switcher.heading');
-        // No Organization to show: the trigger is named outright.
-        expect(trigger).toHaveAccessibleName('organizations.switcher.heading');
+        // The tab's own workspace is known without the list.
+        expect(trigger).toHaveAccessibleName('ada organizations.switcher.heading');
         fireEvent.click(trigger);
         expect(screen.getByText('organizations.switcher.addNew')).toBeInTheDocument();
     });
@@ -188,6 +189,7 @@ describe('WorkspaceSwitcher — EW-660 Phase 8', () => {
      * state only.
      */
     it('renders org avatar + org name + trigger when the user has 1 organization', () => {
+        pathnameMock.mockReturnValue('/org/acme/dashboard');
         const org = makeOrg({ displayName: 'Acme Inc', slug: 'acme' });
         __seedOrganizationsStoreForTests({
             data: [org],
@@ -281,6 +283,7 @@ describe('WorkspaceSwitcher — EW-660 Phase 8', () => {
     });
 
     it('uses the org slug as the trigger label when displayName is null', () => {
+        pathnameMock.mockReturnValue('/org/fallback-org/dashboard');
         const org = makeOrg({ displayName: null, slug: 'fallback-org' });
         __seedOrganizationsStoreForTests({
             data: [org],
@@ -316,6 +319,7 @@ describe('WorkspaceSwitcher — EW-660 Phase 8', () => {
      * opens the popover listing the org and the create row.
      */
     it('renders the org-initial avatar and no label/wordmark when isCollapsed + active org', () => {
+        pathnameMock.mockReturnValue('/org/acme/dashboard');
         const org = makeOrg({ displayName: 'Acme Inc', slug: 'acme' });
         __seedOrganizationsStoreForTests({
             data: [org],
@@ -402,13 +406,13 @@ describe('WorkspaceSwitcher — EW-660 Phase 8', () => {
         expect(routerPushMock).not.toHaveBeenCalled();
     });
     /** Two Organizations, the page in the first: the shape the switch tests share. */
-    function renderInYoWithEverToo() {
+    function renderInYoWithEverToo(personalLabel?: string) {
         const yo = makeOrg({ id: 'o-yo', slug: 'yo-inc', displayName: 'Yo Incorporated' });
         const ever = makeOrg({ id: 'o-ever', slug: 'ever', displayName: 'Ever' });
         pathnameMock.mockReturnValue('/org/yo-inc/dashboard');
         window.history.replaceState({}, '', '/org/yo-inc/dashboard');
         __seedOrganizationsStoreForTests({ data: [yo, ever], isLoading: false, error: null });
-        render(<WorkspaceSwitcher />);
+        render(<WorkspaceSwitcher personalLabel={personalLabel} />);
     }
 
     function answerTheSwitchWith(response: Partial<Response>) {
@@ -493,5 +497,236 @@ describe('WorkspaceSwitcher — EW-660 Phase 8', () => {
         expect(current).toHaveLength(1);
         expect(current[0]).toHaveTextContent('Yo Incorporated');
         expect(screen.getByRole('menuitem', { name: 'Ever' })).not.toHaveAttribute('aria-current');
+    });
+
+    /** A `fetch` stub answering by method + path; the switch POST can be held open. */
+    function routeFetch(routes: {
+        organizations?: OrganizationResponse[];
+        selection?: string | null;
+        switchResponse?: Promise<unknown>;
+    }) {
+        const fetchMock = vi.mocked(fetch);
+        fetchMock.mockImplementation((input, init) => {
+            const path = String(input);
+            if (init?.method === 'POST' && path === '/api/users/me/scope') {
+                return (routes.switchResponse ??
+                    Promise.resolve(
+                        Response.json({
+                            organizationSlug: JSON.parse(String(init.body)).organizationSlug,
+                        }),
+                    )) as Promise<Response>;
+            }
+            if (path === '/api/users/me/scope') {
+                return Promise.resolve(
+                    Response.json({ organizationSlug: routes.selection ?? null }),
+                );
+            }
+            if (path === '/api/organizations') {
+                return Promise.resolve(Response.json(routes.organizations ?? []));
+            }
+            return Promise.reject(new Error(`unexpected fetch ${path}`));
+        });
+        return fetchMock;
+    }
+
+    const switchPosts = () =>
+        vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'POST');
+
+    // Symptom 1: "switching sometimes doesn't switch, or takes a long time".
+    // The menu closed on the click and nothing changed until the next document
+    // arrived, so a slow load read as a dead click; the pending flag was reset
+    // as soon as `location.assign` returned, so the next click started a second,
+    // competing switch.
+    describe('a switch shows at once and runs alone', () => {
+        it('shows the target, a spinner and a busy, closed trigger from the click until the page is replaced', async () => {
+            let answer!: (response: Response) => void;
+            routeFetch({ switchResponse: new Promise((resolve) => (answer = resolve)) });
+            renderInYoWithEverToo();
+
+            fireEvent.click(screen.getByRole('button', { name: /^Yo Incorporated/ }));
+            fireEvent.click(screen.getByText('Ever'));
+
+            const trigger = screen.getAllByRole('button')[0];
+            expect(screen.getByTestId('workspace-switcher-label')).toHaveTextContent('Ever');
+            expect(screen.getByTestId('workspace-switcher-pending')).toBeInTheDocument();
+            expect(trigger).toHaveAttribute('aria-busy', 'true');
+            expect(trigger).toBeDisabled();
+            expect(screen.getByRole('status')).toHaveTextContent(
+                'organizations.switcher.switching',
+            );
+
+            answer(Response.json({ organizationSlug: 'ever' }));
+            await waitFor(() =>
+                expect(navigateToWorkspaceDashboardMock).toHaveBeenCalledWith({
+                    kind: 'organization',
+                    slug: 'ever',
+                }),
+            );
+            // Still switching: the new document replaces this one.
+            expect(screen.getByTestId('workspace-switcher-pending')).toBeInTheDocument();
+            expect(trigger).toBeDisabled();
+        });
+
+        it('cannot start a second switch while one runs', async () => {
+            routeFetch({ switchResponse: new Promise(() => {}) });
+            renderInYoWithEverToo();
+
+            fireEvent.click(screen.getByRole('button', { name: /^Yo Incorporated/ }));
+            fireEvent.click(screen.getByText('Ever'));
+            // Whatever is still on screen: the rows are disabled and the trigger
+            // will not reopen the menu.
+            for (const row of screen.queryAllByRole('menuitem')) fireEvent.click(row);
+            fireEvent.click(screen.getAllByRole('button')[0]);
+            for (const row of screen.queryAllByRole('menuitem')) fireEvent.click(row);
+
+            await Promise.resolve();
+            expect(switchPosts()).toHaveLength(1);
+            expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();
+        });
+
+        it('does nothing when the chosen workspace is the one the tab is in', async () => {
+            routeFetch({});
+            renderInYoWithEverToo();
+
+            fireEvent.click(screen.getByRole('button', { name: /^Yo Incorporated/ }));
+            fireEvent.click(screen.getByRole('menuitem', { name: 'Yo Incorporated' }));
+
+            await Promise.resolve();
+            expect(switchPosts()).toHaveLength(0);
+            expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();
+            expect(screen.queryByTestId('workspace-switcher-pending')).toBeNull();
+        });
+
+        it('comes back usable, on the tab it was on, when the switch is refused', async () => {
+            routeFetch({ switchResponse: Promise.resolve(Response.json({}, { status: 500 })) });
+            renderInYoWithEverToo();
+
+            fireEvent.click(screen.getByRole('button', { name: /^Yo Incorporated/ }));
+            fireEvent.click(screen.getByText('Ever'));
+
+            await waitFor(() =>
+                expect(toastErrorMock).toHaveBeenCalledWith('organizations.switcher.switchFailed'),
+            );
+            const trigger = screen.getAllByRole('button')[0];
+            expect(trigger).not.toBeDisabled();
+            expect(screen.getByTestId('workspace-switcher-label')).toHaveTextContent(
+                'Yo Incorporated',
+            );
+        });
+    });
+
+    // Symptom 2: "clicking around switches to some other org on its own". Any
+    // page without the /org/<slug> prefix showed the FIRST Organization in the
+    // trigger, so a link that dropped the prefix looked like a switch to it.
+    describe('the trigger shows the tab, never a stand-in Organization', () => {
+        it('on a personal page shows the person, not the first Organization', () => {
+            pathnameMock.mockReturnValue('/works/1');
+            __seedOrganizationsStoreForTests({
+                data: [makeOrg({ id: 'o-1', slug: 'acme', displayName: 'Acme Inc' })],
+                isLoading: false,
+                error: null,
+            });
+
+            render(<WorkspaceSwitcher personalLabel="ada" />);
+
+            expect(screen.getByTestId('workspace-switcher-label')).toHaveTextContent('ada');
+            expect(screen.queryByText('Acme Inc')).toBeNull();
+        });
+
+        it("on an Organization page whose list is loading shows that Organization's slug", () => {
+            pathnameMock.mockReturnValue('/org/yo-inc/works');
+            __seedOrganizationsStoreForTests({ data: [], isLoading: true, error: null });
+
+            render(<WorkspaceSwitcher personalLabel="ada" />);
+
+            expect(screen.getByTestId('workspace-switcher-label')).toHaveTextContent('yo-inc');
+        });
+
+        it('lists the personal workspace first, named after the person, and switches to it', async () => {
+            routeFetch({});
+            renderInYoWithEverToo('ada');
+
+            fireEvent.click(screen.getByRole('button', { name: /^Yo Incorporated/ }));
+            const rows = screen.getAllByRole('menuitem');
+            expect(rows[0]).toHaveTextContent('ada');
+            fireEvent.click(rows[0]);
+
+            await waitFor(() =>
+                expect(navigateToWorkspaceDashboardMock).toHaveBeenCalledWith({ kind: 'personal' }),
+            );
+            expect(JSON.parse(String(switchPosts()[0][1]?.body))).toEqual({
+                organizationSlug: null,
+            });
+        });
+
+        it('marks the personal row current on a personal page', () => {
+            pathnameMock.mockReturnValue('/dashboard');
+            __seedOrganizationsStoreForTests({
+                data: [makeOrg({ id: 'o-1', slug: 'acme', displayName: 'Acme Inc' })],
+                isLoading: false,
+                error: null,
+            });
+            render(<WorkspaceSwitcher personalLabel="ada" />);
+
+            fireEvent.click(screen.getAllByRole('button')[0]);
+
+            expect(screen.getByRole('menuitem', { name: 'ada' })).toHaveAttribute(
+                'aria-current',
+                'true',
+            );
+        });
+    });
+
+    // "…nothing other than an explicit user switch (or the org becoming
+    // inaccessible) may change it."
+    describe('an Organization that became inaccessible', () => {
+        it("sends the tab to the account's selection after a fresh read confirms the loss", async () => {
+            const acme = makeOrg({ id: 'o-acme', slug: 'acme', displayName: 'Acme Inc' });
+            routeFetch({ organizations: [acme], selection: 'acme' });
+            pathnameMock.mockReturnValue('/org/gone/dashboard');
+            __seedOrganizationsStoreForTests({ data: [acme], isLoading: false, error: null });
+
+            render(<WorkspaceSwitcher personalLabel="ada" />);
+
+            await waitFor(() =>
+                expect(navigateToWorkspaceDashboardMock).toHaveBeenCalledWith({
+                    kind: 'organization',
+                    slug: 'acme',
+                }),
+            );
+            expect(toastErrorMock).toHaveBeenCalledWith('organizations.switcher.lostAccess');
+        });
+
+        it('stays when the fresh read has the Organization (joined after the list was read)', async () => {
+            const acme = makeOrg({ id: 'o-acme', slug: 'acme', displayName: 'Acme Inc' });
+            const joined = makeOrg({ id: 'o-new', slug: 'new-co', displayName: 'New Co' });
+            const fetchMock = routeFetch({ organizations: [acme, joined] });
+            pathnameMock.mockReturnValue('/org/new-co/dashboard');
+            __seedOrganizationsStoreForTests({ data: [acme], isLoading: false, error: null });
+
+            render(<WorkspaceSwitcher personalLabel="ada" />);
+
+            await waitFor(() =>
+                expect(screen.getByTestId('workspace-switcher-label')).toHaveTextContent('New Co'),
+            );
+            expect(fetchMock).toHaveBeenCalledWith('/api/organizations', expect.anything());
+            expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();
+            expect(toastErrorMock).not.toHaveBeenCalled();
+        });
+
+        it('never calls an Organization lost on a failed read', async () => {
+            pathnameMock.mockReturnValue('/org/yo-inc/dashboard');
+            __seedOrganizationsStoreForTests({
+                data: [],
+                isLoading: false,
+                error: new Error('503'),
+            });
+
+            render(<WorkspaceSwitcher personalLabel="ada" />);
+
+            await Promise.resolve();
+            expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();
+            expect(screen.getByTestId('workspace-switcher-label')).toHaveTextContent('yo-inc');
+        });
     });
 });

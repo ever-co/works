@@ -20,7 +20,7 @@ VM, and then enrolls the node with the one-time token you paste. Agents run in t
 :::info Status
 
 Linux hosts with KVM and Windows Pro with Hyper-V: available. macOS (QEMU with Apple's hypervisor): built, not yet tested on a Mac. Spec:
-[FL-21](https://github.com/ever-co/ever-works/tree/develop/docs/specs/features/fleet/FL-21-fenced-vm).
+[FL-21](https://github.com/ever-co/works/tree/develop/docs/specs/features/fleet/FL-21-fenced-vm).
 
 :::
 
@@ -67,7 +67,7 @@ sudo ever-works-node vm doctor --fence-test
 | `vm fence-test <name>` / `vm doctor [name]`                                                                                           | Prove the fence now; check the host and every fence.                                                                                    |
 | `vm claude-token <name> [--token-file f]`                                                                                             | Sign Claude Code in inside a running VM. The setup-token comes from `claude setup-token`; it is never printed or kept on this computer. |
 
-The enrollment token comes from **Fleet → Add computer → Headless node**. It is valid for 15 minutes, so
+The enrollment token comes from **Fleet → Add computer → Computer (command-line node)**. It is valid for 15 minutes, so
 `vm create` asks for it only when the VM is ready to enroll. You can paste it (it is not shown), or pass it as a
 file with `--token-file` (mode 0600; the command waits for the file to appear and deletes it after reading).
 Claude Code stays off in the VM until you sign it in: at create time with `--claude-token-file`, or later with

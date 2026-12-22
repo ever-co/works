@@ -96,6 +96,8 @@ export interface PrereqCheckResult {
 	version?: string;
 	ok: boolean;
 	message?: string;
+	/** A passing prerequisite that still needs the person's attention (an older Node.js). */
+	warning?: string;
 }
 
 export interface RuntimeFieldDescriptor {
@@ -139,6 +141,8 @@ export interface ServiceStatus {
 	restarts: number;
 	lastExitCode?: number | null;
 	healthy: boolean;
+	/** Where the service answers (`http://127.0.0.1:<port>`); its port is picked at each start. */
+	url?: string;
 }
 
 export interface LogEntry {

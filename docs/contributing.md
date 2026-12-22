@@ -13,17 +13,17 @@ Thank you for your interest in contributing to Ever Works. This guide covers eve
 
 Ever Works is split across multiple repositories. The platform monorepo lives in the [ever-co](https://github.com/ever-co) GitHub organization; the templates and other Ever Works repositories live in the [ever-works](https://github.com/ever-works) organization:
 
-| Repository                                                                           | Description                                                      |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [ever-works](https://github.com/ever-co/ever-works)                                  | Platform monorepo (API, Web Dashboard, CLI, AI agents, plugins)  |
-| [directory-web-template](https://github.com/ever-works/directory-web-template)       | Standalone Next.js work website template                         |
-| [ever-works/apps/docs](https://github.com/ever-co/ever-works/tree/develop/apps/docs) | Documentation site (this site), built from the platform monorepo |
+| Repository                                                                     | Description                                                      |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [works](https://github.com/ever-co/works)                                      | Platform monorepo (API, Web Dashboard, CLI, AI agents, plugins)  |
+| [directory-web-template](https://github.com/ever-works/directory-web-template) | Standalone Next.js work website template                         |
+| [works/apps/docs](https://github.com/ever-co/works/tree/develop/apps/docs)     | Documentation site (this site), built from the platform monorepo |
 
 Each repository has its own issue tracker. File issues in the repository most relevant to your contribution.
 
 :::note The documentation is not a separate repository
 
-Every page on **docs.ever.works** is a Markdown file under `docs/` in the `ever-works` monorepo, rendered by the Docusaurus app in `apps/docs/`. `apps/docs/docusaurus.config.ts` sets `path: '../../docs/'` and `routeBasePath: '/'`, and points `editUrl` at `https://github.com/ever-co/ever-works/tree/main/` — which is why the **Edit this page** link at the bottom of any page opens the exact source file in `ever-works`. Run the site locally with `pnpm dev:docs`, and open documentation issues and PRs against `ever-works`.
+Every page on **docs.ever.works** is a Markdown file under `docs/` in the `ever-works` monorepo, rendered by the Docusaurus app in `apps/docs/`. `apps/docs/docusaurus.config.ts` sets `path: '../../docs/'` and `routeBasePath: '/'`, and points `editUrl` at `https://github.com/ever-co/works/tree/main/` — which is why the **Edit this page** link at the bottom of any page opens the exact source file in `ever-works`. Run the site locally with `pnpm dev:docs`, and open documentation issues and PRs against `ever-works`.
 
 :::
 
@@ -31,7 +31,7 @@ Every page on **docs.ever.works** is a Markdown file under `docs/` in the `ever-
 
 Before you begin, make sure you have the following installed:
 
-- **Node.js** >= 22 (LTS recommended; matches the `node:22-alpine` Docker base image and the root `package.json` engines field)
+- **Node.js** >= 26 (matches the `node:26-alpine` Docker base image and the root `package.json` engines field)
 - **pnpm** >= 10.x (strictly enforced; do not use npm or yarn)
 - **Git** >= 2.30
 - **Docker** (optional, for running the Platform locally with containers)
@@ -42,7 +42,8 @@ Before you begin, make sure you have the following installed:
 If you do not already have pnpm installed:
 
 ```bash
-# Using corepack (recommended, ships with Node.js 20+)
+# Using corepack (recommended; Node.js no longer ships it since 25)
+npm install -g corepack
 corepack enable
 corepack prepare pnpm@latest --activate
 
@@ -57,7 +58,7 @@ npm install -g pnpm
 ### Platform (Monorepo)
 
 ```bash
-git clone https://github.com/ever-co/ever-works.git
+git clone https://github.com/ever-co/works.git
 cd ever-works
 pnpm install
 
@@ -186,7 +187,7 @@ cold `pnpm test` fails to resolve workspace entry points.
 
 ```bash
 pnpm --filter @ever-works/contracts test
-pnpm --filter ever-works-api exec jest --testPathPattern="fleet/__tests__/node-contract"
+pnpm --filter ever-works-api exec jest --testPathPatterns="fleet/__tests__/node-contract"
 pnpm --filter @ever-works/contracts build
 pnpm --filter ever-works-node exec vitest run src/core/node-contract.conformance.spec.ts src/core/api-base.spec.ts
 ```
@@ -380,7 +381,7 @@ All contributors are expected to follow the project's Code of Conduct. Be respec
 
 If you have questions about contributing:
 
-- Open a [GitHub Discussion](https://github.com/ever-co/ever-works/discussions) for general questions
+- Open a [GitHub Discussion](https://github.com/ever-co/works/discussions) for general questions
 - Join the [Discord community](https://discord.gg/ever) for real-time help
 - Email [ever@ever.co](mailto:ever@ever.co) for private inquiries
 

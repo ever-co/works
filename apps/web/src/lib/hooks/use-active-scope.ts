@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
 import { useOrganizations } from './use-organizations';
-import { parseWorkspacePath } from '../workspace-scope';
+import { parseWorkspacePath, type WorkspaceScope } from '../workspace-scope';
 
 export interface UseActiveScopeResult {
     /**
@@ -21,6 +21,8 @@ export interface UseActiveScopeResult {
      * because the API only returns orgs the user can see).
      */
     activeOrganization: OrganizationResponse | null;
+    /** The workspace the visible URL is in — personal unless it is `/org/<slug>/…`. */
+    scope: WorkspaceScope;
 }
 
 /**
@@ -45,5 +47,5 @@ export function useActiveScope(): UseActiveScopeResult {
         ? (organizations.find((org) => org.slug === slug) ?? null)
         : null;
 
-    return { slug, activeOrganization };
+    return { slug, activeOrganization, scope: workspace };
 }

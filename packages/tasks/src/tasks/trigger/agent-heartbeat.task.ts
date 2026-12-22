@@ -1,8 +1,15 @@
 import { task } from '@trigger.dev/sdk';
+import type { INestApplicationContext } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { config } from '@ever-works/agent/config';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
-import { AgentRunService, computeNextHeartbeat } from '@ever-works/agent/agents';
+import {
+    AgentRunService,
+    AgentScheduleDispatcherService,
+    computeNextHeartbeat,
+    isScheduledCadence,
+    type AgentRunExecuteResult,
+} from '@ever-works/agent/agents';
 import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-internal.module';
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
 // Security: import assertUuid to validate Trigger.dev payload fields before any DB access
@@ -14,6 +21,54 @@ export interface AgentHeartbeatPayload {
     runId?: string;
     /** ISO string — Date doesn't serialize cleanly across Trigger.dev. */
     scheduledFor: string;
+}
+
+/**
+ * Results that are neither a success nor a failure of the Agent. A run its
+ * spending cap refused never started: counted as a failure, it stopped a
+ * capped Agent for good after `pauseAfterFailures` ticks, while its Budgets
+ * tab promises runs come back when the next period begins. A run a person
+ * interrupted says nothing about whether the Agent works either.
+ */
+const UNCOUNTED_HEARTBEAT_RESULTS: ReadonlySet<AgentRunExecuteResult['status']> = new Set([
+    'budget-blocked',
+    'interrupted',
+]);
+
+interface HeartbeatAgent {
+    id: string;
+    userId: string;
+    heartbeatCadence?: string | null;
+}
+
+/**
+ * True when a scheduled cadence produced no next slot. A manual cadence
+ * answers null by design and is released as before.
+ */
+function scheduleLost(cadence: string | null | undefined, nextSlot: Date | null): boolean {
+    if (nextSlot !== null) return false;
+    return isScheduledCadence(cadence);
+}
+
+/**
+ * Released with a null slot, the Agent stayed `active` with nothing
+ * scheduled and every surface read it as idle. The dispatcher pauses it
+ * with the schedule as its stated reason instead, so the owner sees why.
+ */
+async function pauseForLostSchedule(
+    appContext: INestApplicationContext,
+    agent: HeartbeatAgent,
+    runId: string | null,
+): Promise<void> {
+    const cadence = agent.heartbeatCadence;
+    if (!isScheduledCadence(cadence)) return;
+    const dispatcher = appContext.get(AgentScheduleDispatcherService);
+    await dispatcher.pauseForUnschedulableCadence({
+        agentId: agent.id,
+        userId: agent.userId,
+        cadence,
+        runId,
+    });
 }
 
 /**
@@ -57,13 +112,19 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 // natural next fire — not "right now".
                 const agent = await agents.findById(payload.agentId);
                 const next = agent ? computeNextHeartbeat(agent.heartbeatCadence) : null;
-                await agents.incrementErrorCount(payload.agentId, next);
+                const failure = await agents.incrementErrorCount(payload.agentId, next);
 
                 const run = payload.runId
                     ? await runs.findById(payload.runId)
                     : await runs.findInFlightForAgent(payload.agentId);
                 if (run && (run.status === 'queued' || run.status === 'running')) {
                     await runs.markFailed(run.id, message);
+                }
+
+                if (agent && !failure.paused) {
+                    if (scheduleLost(agent.heartbeatCadence, next)) {
+                        await pauseForLostSchedule(appContext, agent, run?.id ?? null);
+                    }
                 }
             } finally {
                 await appContext.close();
@@ -114,6 +175,9 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             if (run && run.status === 'cancelled') {
                 const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
                 await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
+                if (scheduleLost(agent.heartbeatCadence, nextSlot)) {
+                    await pauseForLostSchedule(appContext, agent, run.id);
+                }
                 return {
                     status: 'skipped',
                     reason: 'run-cancelled',
@@ -125,6 +189,9 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             if (run && run.status !== 'queued' && run.status !== 'running') {
                 const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
                 await agents.releaseAfterRun(agent.id, nextSlot, run.status);
+                if (scheduleLost(agent.heartbeatCadence, nextSlot)) {
+                    await pauseForLostSchedule(appContext, agent, run.id);
+                }
                 return {
                     status: 'skipped',
                     reason: `run-${run.status}`,
@@ -195,6 +262,8 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
             const completed = result.status === 'assembled' || result.status === 'dispatched';
             const cancelled = result.status === 'cancelled';
+            const uncounted = UNCOUNTED_HEARTBEAT_RESULTS.has(result.status);
+            let pausedByFailures = false;
             if (cancelled) {
                 // A user cancel is not an agent failure. Without this arm the
                 // widened status union still compiles and silently falls into
@@ -204,8 +273,14 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
             } else if (completed) {
                 await agents.releaseAfterRun(agent.id, nextSlot, 'completed');
+            } else if (uncounted) {
+                await agents.releaseAfterUncountedRun(agent.id, nextSlot, result.status);
             } else {
-                await agents.incrementErrorCount(agent.id, nextSlot);
+                const failure = await agents.incrementErrorCount(agent.id, nextSlot);
+                pausedByFailures = failure.paused;
+            }
+            if (!pausedByFailures && scheduleLost(agent.heartbeatCadence, nextSlot)) {
+                await pauseForLostSchedule(appContext, agent, run.id);
             }
 
             return {

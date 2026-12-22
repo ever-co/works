@@ -6,7 +6,6 @@ jest.mock('@ever-works/agent/database', () => ({
 }));
 
 import { Logger } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { WorkGenerationHistoryRepository } from '@ever-works/agent/database';
 import { GenerateStatusType } from '@ever-works/contracts/api';
 import { TriggerRunStatusSubscriber } from '../trigger-run-status.subscriber';
@@ -101,6 +100,39 @@ describe('TriggerRunStatusSubscriber', () => {
             expect(updates.status).toBe(terminal);
             expect(updates.finishedAt).toBeInstanceOf(Date);
         });
+    });
+
+    it('uses the envelope created_at as finishedAt', async () => {
+        history.findByTriggerRunId.mockResolvedValue({
+            id: 'hist-1',
+            status: GenerateStatusType.GENERATING,
+        } as never);
+        history.updateEntry.mockResolvedValue({ id: 'hist-1' } as never);
+
+        await subscriber.onRunSucceeded(envelope(TRIGGER_WEBHOOK_EVENTS.RUN_SUCCEEDED));
+
+        const [, updates] = history.updateEntry.mock.calls[0];
+        expect((updates.finishedAt as Date).toISOString()).toBe('2026-06-21T12:00:00.000Z');
+    });
+
+    it('falls back to now when created_at is not a date', async () => {
+        history.findByTriggerRunId.mockResolvedValue({
+            id: 'hist-1',
+            status: GenerateStatusType.GENERATING,
+        } as never);
+        history.updateEntry.mockResolvedValue({ id: 'hist-1' } as never);
+        const before = Date.now();
+
+        await subscriber.onRunSucceeded({
+            ...envelope(TRIGGER_WEBHOOK_EVENTS.RUN_SUCCEEDED),
+            createdAt: 'not-a-date',
+        });
+
+        const [, updates] = history.updateEntry.mock.calls[0];
+        const finishedAt = updates.finishedAt as Date;
+        expect(Number.isNaN(finishedAt.getTime())).toBe(false);
+        expect(finishedAt.getTime()).toBeGreaterThanOrEqual(before);
+        expect(finishedAt.getTime()).toBeLessThanOrEqual(Date.now());
     });
 
     it('persists errorMessage from payload.run.error.message on RUN_FAILED', async () => {
