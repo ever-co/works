@@ -5148,47 +5148,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "사용량 및 크레딧",
+                "subtitle": "크레딧과 지출이 어디에 쓰였는지 일별, 모델별, 에이전트별, Work별로 보여 줍니다.",
+                "loadError": "일부 사용량 데이터를 불러오지 못했습니다. 페이지를 새로고침하고 다시 시도하세요.",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "크레딧 잔액",
+                    "consumed": "사용한 크레딧",
+                    "added": "추가된 크레딧",
+                    "spend": "월 지출",
+                    "tasksCompleted": "완료된 작업",
+                    "worksActive": "활성 Work",
+                    "agentRuns": "에이전트 실행",
+                    "periodNote": "표시 기간: {period}",
+                    "expired": "만료된 크레딧",
+                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1.",
+                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "일별 사용량",
+                    "byModel": "모델별 사용량",
+                    "byAgent": "에이전트별 사용량",
+                    "byWork": "Work별 사용량",
+                    "range7d": "7일",
+                    "range30d": "30일",
+                    "empty": "이 기간에는 사용량이 없습니다.",
+                    "loading": "불러오는 중…",
+                    "error": "차트 데이터를 불러오지 못했습니다.",
+                    "unattributed": "미배정"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "보고 기간",
+                    "monthLabel": "달력 월",
+                    "monthPlaceholder": "월 선택"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "CSV 내보내기",
+                    "csvHint": "{period}의 모든 사용량 이벤트를 CSV 파일로 다운로드"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "사용량 보기",
+                    "overview": "개요",
+                    "costs": "비용"
                 }
             },
             "fleet": {

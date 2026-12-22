@@ -5148,47 +5148,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "用量与积分",
+                "subtitle": "查看您的积分和支出的去向：按天、模型、代理和 Work 细分。",
+                "loadError": "部分用量数据无法加载。请刷新页面重试。",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "积分余额",
+                    "consumed": "已用积分",
+                    "added": "已添加积分",
+                    "spend": "当月支出",
+                    "tasksCompleted": "已完成任务",
+                    "worksActive": "活跃 Work",
+                    "agentRuns": "代理运行次数",
+                    "periodNote": "显示时段：{period}",
+                    "expired": "已过期积分",
+                    "pricingNote": "{perDollar} 积分 = $1 的平台计费用量。",
+                    "pricingNoteWithMargin": "{perDollar} 积分 = $1 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "每日用量",
+                    "byModel": "按模型统计的用量",
+                    "byAgent": "按代理统计的用量",
+                    "byWork": "按 Work 统计的用量",
+                    "range7d": "7 天",
+                    "range30d": "30 天",
+                    "empty": "此时段内没有用量。",
+                    "loading": "加载中…",
+                    "error": "加载图表数据失败。",
+                    "unattributed": "未归属"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "报告时段",
+                    "monthLabel": "日历月",
+                    "monthPlaceholder": "选择月份"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "导出 CSV",
+                    "csvHint": "将 {period} 内的所有用量事件下载为 CSV 文件"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "用量视图",
+                    "overview": "概览",
+                    "costs": "费用"
                 }
             },
             "fleet": {

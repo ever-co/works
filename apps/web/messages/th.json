@@ -5148,47 +5148,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "การใช้งานและเครดิต",
+                "subtitle": "ดูว่าเครดิตและยอดใช้จ่ายของคุณถูกใช้ไปกับอะไร: ตามวัน โมเดล เอเจนต์ และ Work",
+                "loadError": "โหลดข้อมูลการใช้งานบางส่วนไม่ได้ โหลดหน้านี้ใหม่เพื่อลองอีกครั้ง",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "ยอดเครดิตคงเหลือ",
+                    "consumed": "เครดิตที่ใช้ไป",
+                    "added": "เครดิตที่เพิ่ม",
+                    "spend": "ยอดใช้จ่ายของเดือน",
+                    "tasksCompleted": "งานที่เสร็จสิ้น",
+                    "worksActive": "Work ที่ใช้งานอยู่",
+                    "agentRuns": "การรันของเอเจนต์",
+                    "periodNote": "แสดงช่วง {period}",
+                    "expired": "เครดิตที่หมดอายุ",
+                    "pricingNote": "{perDollar} เครดิต = การใช้งานที่แพลตฟอร์มเรียกเก็บ $1",
+                    "pricingNoteWithMargin": "{perDollar} เครดิต = การใช้งานที่แพลตฟอร์มเรียกเก็บ $1 อัตราของแพลตฟอร์มรวมค่าบริการ {margin}% เพิ่มจากราคาประกาศของผู้ให้บริการ"
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "การใช้งานรายวัน",
+                    "byModel": "การใช้งานตามโมเดล",
+                    "byAgent": "การใช้งานตามเอเจนต์",
+                    "byWork": "การใช้งานตาม Work",
+                    "range7d": "7 วัน",
+                    "range30d": "30 วัน",
+                    "empty": "ไม่มีการใช้งานในช่วงนี้",
+                    "loading": "กำลังโหลด…",
+                    "error": "โหลดข้อมูลแผนภูมิไม่สำเร็จ",
+                    "unattributed": "ไม่ได้ระบุที่มา"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "ช่วงเวลาของรายงาน",
+                    "monthLabel": "เดือนตามปฏิทิน",
+                    "monthPlaceholder": "เลือกเดือน"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "ส่งออก CSV",
+                    "csvHint": "ดาวน์โหลดเหตุการณ์การใช้งานทั้งหมดใน {period} เป็นไฟล์ CSV"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "มุมมองการใช้งาน",
+                    "overview": "ภาพรวม",
+                    "costs": "ค่าใช้จ่าย"
                 }
             },
             "fleet": {
