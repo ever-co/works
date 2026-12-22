@@ -110,6 +110,12 @@ function grantName(value: unknown, pattern: RegExp) {
     return typeof value === 'string' && pattern.test(value) ? value : undefined;
 }
 
+// `fetch` trims a header value, so a secret stored with a final line break still authorizes.
+function usableGrant(value: string | undefined) {
+    const grant = value?.trim();
+    if (grant && /^[!-~]{32,}$/.test(grant)) return grant;
+}
+
 function visitorEndpoint(value: unknown): value is string {
     return isDirectoryChatEndpoint(value) && value.endsWith('/api/work-si/ask');
 }
@@ -230,6 +236,44 @@ export class SiteRegistry {
     token(profile: Profile) {
         const value = this.env[profile.tokenEnv];
         return value && value.length >= 32 ? value : undefined;
+    }
+
+    private uniqueGlobalGrant(workId: string, value: string) {
+        const matches = this.entries.filter((entry) => {
+            const name = grantName(entry.globalTokenEnv, /^WORK_SI_GLOBAL_[A-Z0-9_]+$/);
+            return name && this.env[name]?.trim() === value;
+        });
+        return matches.length === 1 && matches[0].workId === workId;
+    }
+
+    /** Ephemeral comparison only. Never include a grant or its fingerprint in a release or reply. */
+    dispatchGrant(binding: Binding, profile: Profile, delegated: boolean) {
+        const local = this.token(profile);
+        if (!local) return;
+        if (!delegated) return digest(local);
+        if (!binding.globalTokenEnv || !binding.evidenceTokenEnv) return;
+        return this.delegationGrant(
+            binding.workId,
+            local.trim(),
+            binding.globalTokenEnv,
+            binding.evidenceTokenEnv,
+        );
+    }
+
+    private delegationGrant(
+        workId: string,
+        local: string,
+        globalName: string,
+        evidenceName: string,
+    ) {
+        const global = usableGrant(this.env[globalName]);
+        const evidence = usableGrant(this.env[evidenceName]);
+        if (!global || !evidence) return;
+        const grants = [local, global, evidence];
+        if (new Set(grants).size !== grants.length) return;
+        if (!this.uniqueGlobalGrant(workId, global)) return;
+        if (this.workForEvidence('Bearer ' + evidence) !== workId) return;
+        return digest(grants);
     }
 }
 

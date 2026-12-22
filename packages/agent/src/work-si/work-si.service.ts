@@ -6,9 +6,9 @@ import { WorkOwnershipService } from '../services/work-ownership.service';
 import { DataGeneratorService } from '../generators/data-generator/data-generator.service';
 import type { User } from '../entities/user.entity';
 import type { Work } from '../entities/work.entity';
-import { SiteRegistry } from './bindings';
+import { SiteRegistry, type Binding } from './bindings';
 import { HostedModelGateway } from './gateway';
-import { WorkSiRuntime } from './runtime';
+import { publicEnabled, WorkSiRuntime } from './runtime';
 import { ReleaseStore } from './store';
 import { Training } from './training';
 import { compareSources } from './comparison';
@@ -139,8 +139,11 @@ export class WorkSiService {
         const binding = this.runtime.binding(work);
         const { release } = await this.runtime.status(work);
         if (!release) throw new NotFoundException('Work SI is unavailable.');
+        const current = await this.currentMemberWork(binding, user.id);
         const global = Boolean(
-            release.public && binding.globalTokenEnv && binding.evidenceTokenEnv,
+            release.public &&
+            publicEnabled(current, binding) &&
+            this.runtime.canConsult(binding, release.profile),
         );
         return {
             binding,
@@ -155,8 +158,20 @@ export class WorkSiService {
 
     async consultation(workId: string, user: User) {
         const { view } = await this.memberRelease(workId, user);
-        await this.access.ensureCanView(workId, user.id);
         return view;
+    }
+
+    private async currentMemberWork(binding: Binding, actor: string) {
+        const work = this.directory((await this.access.ensureCanView(binding.workId, actor)).work);
+        if (this.runtime.binding(work).scope !== binding.scope) throw new NotFoundException();
+        return work;
+    }
+
+    private memberCheck(binding: Binding, actor: string, publicOnly = false) {
+        return async () => {
+            const work = await this.currentMemberWork(binding, actor);
+            if (publicOnly && !publicEnabled(work, binding)) throw new NotFoundException();
+        };
     }
 
     async memberQuestion(workId: string, user: User, input: unknown) {
@@ -170,16 +185,22 @@ export class WorkSiService {
         const { binding, view } = await this.memberRelease(workId, user);
         if (fields.releaseId !== view.releaseId || (fields.target === 'global' && !view.global))
             throw bad();
+        const recheck = this.memberCheck(binding, user.id, fields.target === 'global');
         const reply =
             fields.target === 'global'
-                ? await this.runtime.consult(binding, { question: query.question }, view.releaseId)
+                ? await this.runtime.consult(
+                      binding,
+                      { question: query.question },
+                      view.releaseId,
+                      recheck,
+                  )
                 : await this.runtime.ask(
                       binding,
                       { question: query.question },
                       false,
                       view.releaseId,
+                      recheck,
                   );
-        await this.access.ensureCanView(workId, user.id);
         return {
             feedback:
                 process.env.WORK_SI_FEEDBACK_ENABLED === 'true'
@@ -232,16 +253,25 @@ export class WorkSiService {
 
     async ask(workId: string, user: User, input: unknown) {
         const work = this.directory((await this.access.ensureCanView(workId, user.id)).work);
-        const answer = await this.runtime.ask(this.runtime.binding(work), input);
-        await this.access.ensureCanView(workId, user.id);
-        return answer;
+        const binding = this.runtime.binding(work);
+        return this.runtime.ask(
+            binding,
+            input,
+            false,
+            undefined,
+            this.memberCheck(binding, user.id),
+        );
     }
 
     async consult(workId: string, user: User, input: unknown) {
         const work = this.directory((await this.access.ensureCanView(workId, user.id)).work);
-        const answer = await this.runtime.consult(this.runtime.binding(work), input);
-        await this.access.ensureCanView(workId, user.id);
-        return answer;
+        const binding = this.runtime.binding(work);
+        return this.runtime.consult(
+            binding,
+            input,
+            undefined,
+            this.memberCheck(binding, user.id, true),
+        );
     }
 
     private async reviewScope(workId: string, user: User) {
@@ -283,6 +313,7 @@ export class WorkSiService {
                         release: scope.release,
                         operation,
                         repair,
+                        recheckAccess: recheck,
                     });
                 },
             ),

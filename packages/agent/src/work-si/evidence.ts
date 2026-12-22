@@ -1,5 +1,9 @@
 import { plainPublicText } from './public-text';
-import { BadRequestException, ServiceUnavailableException } from '@nestjs/common';
+import {
+    BadRequestException,
+    NotFoundException,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import type {
     WorkSiSource,
     WorkSiCandidate,
@@ -255,5 +259,58 @@ export function groundedAnswer(
             cards.length === 1
                 ? { type: 'page', path: cards[0].path }
                 : { type: 'list', title: 'Directory matches', items: cards },
+    };
+}
+
+export const missing = () => new NotFoundException('Work SI is unavailable for this site.');
+
+function verifiedConsultation(value: unknown, releaseId: string) {
+    const response = value as {
+        release: string;
+        evidence: { id: string; text: string; url: string }[];
+    };
+    if (
+        response?.release !== releaseId ||
+        !Array.isArray(response.evidence) ||
+        response.evidence.length > 6
+    )
+        throw missing();
+
+    return response;
+}
+
+// Only verified public quotations may cross the delegation boundary. Never relay provider prose.
+export function consultationAnswer(
+    raw: unknown,
+    releaseId: string,
+    approved: WorkSiSource[],
+    origin: string,
+) {
+    const response = verifiedConsultation(raw, releaseId);
+    const citations = response.evidence.map((row) => {
+        const item = approved.find((candidate) => candidate.slug === row?.id);
+        if (
+            !item ||
+            row.url !== origin + '/item/' + item.slug ||
+            row.text !== item.title + ' — ' + item.description
+        )
+            throw missing();
+        return {
+            source: item.slug,
+            path: '/item/' + item.slug,
+            digest: digest(item),
+            span: { field: 'description' as const, start: 0, end: item.description.length },
+            text: row.text,
+        };
+    });
+    return {
+        answer: citations.map((row) => row.text).join('\n'),
+        claims: citations.map(({ source, path, digest, span }) => ({
+            source,
+            path,
+            digest,
+            span,
+        })),
+        work_si_release: releaseId,
     };
 }
