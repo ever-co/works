@@ -168,7 +168,7 @@ export function ChatModelSelector({
     if (!providerId) return null;
 
     return (
-        <div ref={ref} className="relative min-w-0">
+        <div ref={ref} className="relative min-w-0 max-w-40">
             <button
                 type="button"
                 onClick={() => !disabled && setOpen((p) => !p)}
@@ -177,7 +177,7 @@ export function ChatModelSelector({
                 title={`${t('label')}: ${activeLabel}`}
                 data-testid="chat-model-selector"
                 className={cn(
-                    'flex h-7 min-w-0 max-w-40 shrink items-center gap-1 rounded-lg px-1.5',
+                    'flex h-7 max-w-full items-center gap-1 rounded-lg px-1.5',
                     'text-[10px] font-medium',
                     'text-text-muted dark:text-white/40',
                     'hover:bg-card-hover hover:text-text dark:hover:bg-white/10 dark:hover:text-white',

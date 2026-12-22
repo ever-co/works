@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { GoalEvent } from '@/lib/api/goals';
-import { formatDateTime } from './goal-ui';
 import { EventKindBadge } from './goal-loop-ui';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
  * Autonomy layer — the Orchestrator tab.
@@ -18,6 +18,7 @@ import { EventKindBadge } from './goal-loop-ui';
  */
 export function GoalOrchestratorLog({ events }: { events: GoalEvent[] }) {
     const t = useTranslations('dashboard.goalDetail.orchestrator');
+    const dateTimeText = useDateTimeText();
 
     if (events.length === 0) {
         return (
@@ -47,9 +48,8 @@ export function GoalOrchestratorLog({ events }: { events: GoalEvent[] }) {
                         <time
                             className="ml-auto text-[11px] text-text-muted dark:text-text-muted-dark"
                             dateTime={event.createdAt}
-                            suppressHydrationWarning
                         >
-                            {formatDateTime(event.createdAt)}
+                            {dateTimeText(event.createdAt, DAY_AND_TIME)}
                         </time>
                     </div>
                     <p className="mt-1.5 text-sm text-text dark:text-text-dark">{event.message}</p>

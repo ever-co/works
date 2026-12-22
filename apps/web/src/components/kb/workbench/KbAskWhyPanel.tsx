@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ChevronDown, ChevronRight, HelpCircle } from 'lucide-react';
 import type { KbRetrievalTrail } from '@ever-works/contracts';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -40,6 +41,7 @@ export function KbAskWhyPanel({
     className,
 }: KbAskWhyPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.askWhy');
+    const dateTimeText = useDateTimeText();
     const [open, setOpen] = useState(defaultOpen ?? false);
     const [trail, setTrail] = useState<KbRetrievalTrail | null>(initialTrail ?? null);
     const [loading, setLoading] = useState(false);
@@ -138,7 +140,7 @@ export function KbAskWhyPanel({
                                                 {entry.query ?? t('alwaysInjected')}
                                             </span>
                                             <span className="text-[11px] text-text-muted dark:text-text-muted-dark/60">
-                                                {new Date(entry.at).toLocaleString()} ·{' '}
+                                                {dateTimeText(entry.at)} ·{' '}
                                                 {t('resultCount', { count: entry.resultCount })}
                                                 {entry.consumerKind
                                                     ? ` · ${entry.consumerKind}`

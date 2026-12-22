@@ -14,6 +14,7 @@ import { formatConversationDate } from './conversation-date';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values && 'days' in values ? `${key}:${String(values.days)}` : key,
+    useLocale: () => 'en',
 }));
 // The header's shared button look lives beside a component that links pages.
 vi.mock('@/i18n/navigation', () => ({
@@ -169,6 +170,7 @@ describe('formatConversationDate', () => {
         today: 'today',
         yesterday: 'yesterday',
         daysAgo: (days: number) => `${days} days ago`,
+        date: 'Nov 1, 2026',
     };
     const now = new Date('2026-11-28T12:00:00Z');
 
@@ -179,8 +181,7 @@ describe('formatConversationDate', () => {
     });
 
     it('gives the date after a week, and "today" for a clock slightly ahead', () => {
-        const old = '2026-11-01T08:00:00Z';
-        expect(formatConversationDate(old, labels, now)).toBe(new Date(old).toLocaleDateString());
+        expect(formatConversationDate('2026-11-01T08:00:00Z', labels, now)).toBe('Nov 1, 2026');
         expect(formatConversationDate('2026-11-28T13:00:00Z', labels, now)).toBe('today');
     });
 });

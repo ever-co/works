@@ -7,6 +7,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}(${JSON.stringify(vars)})` : key,
+    useLocale: () => 'en',
 }));
 
 const refresh = vi.fn();
@@ -161,8 +162,9 @@ describe('TaskRecurringSection with the overlap limit', () => {
         );
         expect(screen.getByTestId('task-recurring-max-open-editor')).toBeTruthy();
         expect(screen.getByText('lastSkipped')).toBeTruthy();
+        const format = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' });
         expect(screen.getByTestId('task-recurring-last-skipped').textContent).toBe(
-            new Date('2026-11-11T09:00:05.000Z').toLocaleString(),
+            format.format(new Date('2026-11-11T09:00:05.000Z')),
         );
     });
 

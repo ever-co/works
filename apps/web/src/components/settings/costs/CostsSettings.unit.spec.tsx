@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => 'en',
 }));
 
 // `@/i18n/navigation` pulls the next-intl routing config (and with it the

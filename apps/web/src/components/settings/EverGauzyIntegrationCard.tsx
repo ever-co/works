@@ -9,6 +9,7 @@ import type { IntegrationKeySummary } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { revokeApiKey } from '@/app/actions/api-keys';
 import type { WebhookSubscription } from '@/lib/api/webhooks';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 
 const WEBHOOK_STATUS_STYLE: Record<WebhookSubscription['status'], string> = {
@@ -49,6 +50,7 @@ export function EverGauzyIntegrationCard({
     webhooks = [],
 }: EverGauzyIntegrationCardProps) {
     const t = useTranslations('dashboard.settings.everGauzy');
+    const dateTimeText = useDateTimeText();
     const [keys, setKeys] = useState(initialKeys);
     const [isPending, startTransition] = useTransition();
     const [revoking, setRevoking] = useState<string | null>(null);
@@ -158,9 +160,7 @@ export function EverGauzyIntegrationCard({
                                         {' · '}
                                         {key.lastUsedAt
                                             ? t('lastUsed', {
-                                                  date: new Date(
-                                                      key.lastUsedAt,
-                                                  ).toLocaleDateString(),
+                                                  date: dateTimeText(key.lastUsedAt, SHORT_DATE),
                                               })
                                             : t('neverUsed')}
                                     </div>
@@ -204,6 +204,7 @@ function KeyWebhooks({
     webhooks: WebhookSubscription[] | null;
     t: ReturnType<typeof useTranslations>;
 }) {
+    const dateTimeText = useDateTimeText();
     if (webhooks === null) {
         return (
             <p className="mt-2 text-xs text-text-muted dark:text-text-muted-dark">
@@ -246,7 +247,7 @@ function KeyWebhooks({
                         <span>
                             {sub.lastDeliveryAt
                                 ? t('webhookLastDelivery', {
-                                      date: new Date(sub.lastDeliveryAt).toLocaleDateString(),
+                                      date: dateTimeText(sub.lastDeliveryAt, SHORT_DATE),
                                   })
                                 : t('webhookNoDelivery')}
                         </span>
