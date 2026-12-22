@@ -2438,7 +2438,7 @@
             "subtitle": "Ajanların ilgili olduğunda çalışmaya ekleyebileceği yeniden kullanılabilir, sürümlü talimatlar.",
             "empty": {
                 "title": "Henüz hiç Yetenek yok.",
-                "subtitle": "Yetenekler, Ajanlar/Yetenekler/Görevler dağıtımının daha sonraki bir aşamasında gelecek. Sayfa, kenar çubuğu gezinme rotasının çözülmesi için ayrılmıştır."
+                "subtitle": "Katalogdan bir Yetenek yükleyin veya çalışma alanınız için özel bir Yetenek oluşturun."
             },
             "list": {
                 "newSkill": "Yeni Yetenek",
@@ -2451,16 +2451,16 @@
             "detail": {
                 "instructions": "Talimatlar",
                 "bindings": "Bağlantılar",
-                "bindingHelper": "Bu Yeteneği bir Ajana, Göreve, Fikre veya İşe bağlayın. Öncelik 1 = en yüksek öncelik.",
+                "bindingHelper": "Bu Yeteneği bir Ajana, Misyona, Fikre veya Work’e bağlayın. Öncelik 1 = en yüksek öncelik.",
                 "addBinding": "+ Bağ ekle",
                 "removeBinding": "Kaldır",
                 "targetType": "Şuna bağla",
                 "priority": "Öncelik",
                 "agent": "Ajan",
-                "mission": "Görev",
+                "mission": "Misyon",
                 "idea": "Fikir",
-                "work": "İş",
-                "tenant": "Kiracı",
+                "work": "Work",
+                "tenant": "Çalışma alanı",
                 "backToSkills": "Yeteneklere dön",
                 "body": {
                     "write": "Yaz",
@@ -6039,7 +6039,7 @@
             "title": "Yakında",
             "more": "+{n} daha",
             "source": {
-                "work": "İş",
+                "work": "Work",
                 "mission": "Misyon",
                 "recurringTask": "yinelenen görev",
                 "agentHeartbeat": "kalp atışı",

@@ -2438,7 +2438,7 @@
             "subtitle": "Petunjuk yang dapat digunakan kembali dan versi, yang Agen dapat ambil saat berjalan jika relevan.",
             "empty": {
                 "title": "Belum ada Keterampilan.",
-                "subtitle": "Keterampilan akan tersedia di fase berikutnya dari peluncuran Agen/Keterampilan/Tugas. Halaman ini telah disiapkan agar rute navigasi sidebar dapat teratasi."
+                "subtitle": "Pasang Keterampilan dari katalog atau buat Keterampilan kustom untuk ruang kerja Anda."
             },
             "list": {
                 "newSkill": "Keterampilan Baru",
@@ -2451,7 +2451,7 @@
             "detail": {
                 "instructions": "Petunjuk",
                 "bindings": "Penyambungan",
-                "bindingHelper": "Sambungkan Keterampilan ini ke Agen, Misi, Ide, atau Karya. Prioritas 1 = prioritas tertinggi.",
+                "bindingHelper": "Sambungkan Keterampilan ini ke Agen, Misi, Ide, atau Work. Prioritas 1 = prioritas tertinggi.",
                 "addBinding": "+ Tambahkan penyambungan",
                 "removeBinding": "Hapus",
                 "targetType": "Sambungkan ke",
@@ -2459,8 +2459,8 @@
                 "agent": "Agen",
                 "mission": "Misi",
                 "idea": "Ide",
-                "work": "Karya",
-                "tenant": "Penyewa",
+                "work": "Work",
+                "tenant": "Ruang kerja",
                 "backToSkills": "Kembali ke Keterampilan",
                 "body": {
                     "write": "Tulis",
@@ -6039,7 +6039,7 @@
             "title": "Segera hadir",
             "more": "+{n} lainnya",
             "source": {
-                "work": "Karya",
+                "work": "Work",
                 "mission": "Misi",
                 "recurringTask": "tugas berulang",
                 "agentHeartbeat": "heartbeat",

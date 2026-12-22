@@ -2438,7 +2438,7 @@
             "subtitle": "Herbruikbare, versiebeheerde instructies die Agenten kunnen gebruiken wanneer relevant.",
             "empty": {
                 "title": "Nog geen Vaardigheden.",
-                "subtitle": "Vaardigheden komen in een latere fase van de Agents/Skills/Tasks uitrol. De pagina is gereserveerd zodat de zijbalk navigatie route werkt."
+                "subtitle": "Installeer er een uit de catalogus of maak een aangepaste vaardigheid voor je werkruimte."
             },
             "list": {
                 "newSkill": "Nieuwe Vaardigheid",
@@ -2451,7 +2451,7 @@
             "detail": {
                 "instructions": "Instructies",
                 "bindings": "Bindingen",
-                "bindingHelper": "Bind deze Vaardigheid aan een Agent, Missie, Idee, of Work. Prioriteit 1 = hoogste voorrang.",
+                "bindingHelper": "Bind deze vaardigheid aan een agent, missie, idee of Work. Prioriteit 1 = hoogste voorrang.",
                 "addBinding": "+ Binding toevoegen",
                 "removeBinding": "Verwijderen",
                 "targetType": "Bind aan",
@@ -2460,7 +2460,7 @@
                 "mission": "Missie",
                 "idea": "Idee",
                 "work": "Work",
-                "tenant": "Tenant",
+                "tenant": "Werkruimte",
                 "backToSkills": "Terug naar vaardigheden",
                 "body": {
                     "write": "Schrijven",
@@ -6039,7 +6039,7 @@
             "title": "Binnenkort",
             "more": "+{n} meer",
             "source": {
-                "work": "Werk",
+                "work": "Work",
                 "mission": "Missie",
                 "recurringTask": "terugkerende taak",
                 "agentHeartbeat": "heartbeat",

@@ -2438,7 +2438,7 @@
             "subtitle": "Istruzioni riutilizzabili e versionate che gli Agenti possono utilizzare durante un'esecuzione quando rilevanti.",
             "empty": {
                 "title": "Nessuna Competenza ancora.",
-                "subtitle": "Le Competenze saranno disponibili in una fase successiva del rollout Agenti/Competenze/Task. La pagina è riservata in modo che il percorso di navigazione laterale si risolva."
+                "subtitle": "Installane una dal catalogo o crea una competenza personalizzata per il tuo spazio di lavoro."
             },
             "list": {
                 "newSkill": "Nuova Competenza",
@@ -2451,7 +2451,7 @@
             "detail": {
                 "instructions": "Istruzioni",
                 "bindings": "Collegamenti",
-                "bindingHelper": "Collega questa Competenza a un Agente, Missione, Idea o Lavoro. Priorità 1 = precedenza più alta.",
+                "bindingHelper": "Collega questa competenza a un agente, una missione, un'idea o un Work. Priorità 1 = precedenza più alta.",
                 "addBinding": "+ Aggiungi collegamento",
                 "removeBinding": "Rimuovi",
                 "targetType": "Collega a",
@@ -2459,8 +2459,8 @@
                 "agent": "Agente",
                 "mission": "Missione",
                 "idea": "Idea",
-                "work": "Lavoro",
-                "tenant": "Tenant",
+                "work": "Work",
+                "tenant": "Spazio di lavoro",
                 "backToSkills": "Torna alle competenze",
                 "body": {
                     "write": "Scrivi",
@@ -6039,7 +6039,7 @@
             "title": "Prossimamente",
             "more": "+{n} altri",
             "source": {
-                "work": "Lavoro",
+                "work": "Work",
                 "mission": "Missione",
                 "recurringTask": "task ricorrente",
                 "agentHeartbeat": "heartbeat",

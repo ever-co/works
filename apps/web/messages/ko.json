@@ -2438,7 +2438,7 @@
             "subtitle": "재사용 가능하고 버전 관리된 지시사항입니다. 관련 시점에 에이전트가 실행 중에 가져올 수 있습니다.",
             "empty": {
                 "title": "아직 기술이 없습니다.",
-                "subtitle": "기술은 에이전트/기술/작업 롤아웃의 후반 단계에서 제공됩니다. 페이지는 사이드바 네비게이션 경로가 해결되도록 예약되어 있습니다."
+                "subtitle": "카탈로그에서 설치하거나 워크스페이스용 사용자 지정 기술을 만드세요."
             },
             "list": {
                 "newSkill": "새 기술",
@@ -2451,16 +2451,16 @@
             "detail": {
                 "instructions": "지시사항",
                 "bindings": "바인딩",
-                "bindingHelper": "이 기술을 에이전트, 임무, 아이디어 또는 작업에 바인딩하세요. 우선순위 1 = 가장 높은 우선순위입니다.",
+                "bindingHelper": "이 기술을 에이전트, 미션, 아이디어 또는 Work에 바인딩하세요. 우선순위 1 = 가장 높은 우선순위.",
                 "addBinding": "+ 바인딩 추가",
                 "removeBinding": "제거",
                 "targetType": "바인딩 대상",
                 "priority": "우선순위",
                 "agent": "에이전트",
-                "mission": "임무",
+                "mission": "미션",
                 "idea": "아이디어",
-                "work": "작업",
-                "tenant": "테넌트",
+                "work": "Work",
+                "tenant": "워크스페이스",
                 "backToSkills": "기술로 돌아가기",
                 "body": {
                     "write": "작성",
@@ -6039,7 +6039,7 @@
             "title": "예정됨",
             "more": "외 {n}개",
             "source": {
-                "work": "워크",
+                "work": "Work",
                 "mission": "미션",
                 "recurringTask": "반복 작업",
                 "agentHeartbeat": "하트비트",

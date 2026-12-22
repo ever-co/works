@@ -2438,7 +2438,7 @@
             "subtitle": "可重用的、版本化的指令，代理可以在相关时运行。",
             "empty": {
                 "title": "还没有技能。",
-                "subtitle": "技能将在代理/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。"
+                "subtitle": "从目录中安装一项，或为您的工作区创建自定义技能。"
             },
             "list": {
                 "newSkill": "新技能",
@@ -2451,16 +2451,16 @@
             "detail": {
                 "instructions": "指令",
                 "bindings": "绑定",
-                "bindingHelper": "将此技能绑定到代理、任务、想法或工作。优先级1 = 最高优先级。",
+                "bindingHelper": "将此技能绑定到代理、使命、想法或 Work。优先级 1 = 最高优先级。",
                 "addBinding": "+ 添加绑定",
                 "removeBinding": "移除",
                 "targetType": "绑定到",
                 "priority": "优先级",
                 "agent": "代理",
-                "mission": "任务",
+                "mission": "使命",
                 "idea": "想法",
-                "work": "工作",
-                "tenant": "租户",
+                "work": "Work",
+                "tenant": "工作区",
                 "backToSkills": "返回技能",
                 "body": {
                     "write": "编写",
@@ -6039,7 +6039,7 @@
             "title": "即将进行",
             "more": "还有 {n} 个",
             "source": {
-                "work": "作品",
+                "work": "Work",
                 "mission": "使命",
                 "recurringTask": "定期任务",
                 "agentHeartbeat": "心跳",

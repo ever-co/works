@@ -2438,7 +2438,7 @@
             "subtitle": "Wielokrotnie używalne, wersjonowane instrukcje, które Agenci mogą wykorzystać podczas działania, gdy są odpowiednie.",
             "empty": {
                 "title": "Brak Umiejętności.",
-                "subtitle": "Umiejętności będą dostępne w późniejszej fazie wdrożenia Agentów/Umiejętności/Zadań. Strona jest zarezerwowana, aby trasa nawigacji paska bocznego była dostępna."
+                "subtitle": "Zainstaluj umiejętność z katalogu lub utwórz własną dla swojego obszaru roboczego."
             },
             "list": {
                 "newSkill": "Nowa Umiejętność",
@@ -2451,7 +2451,7 @@
             "detail": {
                 "instructions": "Instrukcje",
                 "bindings": "Powiązania",
-                "bindingHelper": "Powiąż tę Umiejętność z Agentem, Misją, Pomysłem lub Pracą. Priorytet 1 = najwyższy pierwszeństwo.",
+                "bindingHelper": "Powiąż tę umiejętność z agentem, misją, pomysłem lub Work. Priorytet 1 = najwyższe pierwszeństwo.",
                 "addBinding": "+ Dodaj powiązanie",
                 "removeBinding": "Usuń",
                 "targetType": "Powiąż z",
@@ -2459,8 +2459,8 @@
                 "agent": "Agent",
                 "mission": "Misja",
                 "idea": "Pomysł",
-                "work": "Praca",
-                "tenant": "Organizacja",
+                "work": "Work",
+                "tenant": "Obszar roboczy",
                 "backToSkills": "Wróć do umiejętności",
                 "body": {
                     "write": "Edycja",
@@ -6039,7 +6039,7 @@
             "title": "Wkrótce",
             "more": "+{n} więcej",
             "source": {
-                "work": "Praca",
+                "work": "Work",
                 "mission": "Misja",
                 "recurringTask": "zadanie cykliczne",
                 "agentHeartbeat": "puls",

@@ -2485,7 +2485,7 @@
             },
             "empty": {
                 "title": "Aún no hay Habilidades.",
-                "subtitle": "Las Habilidades se lanzarán en una fase posterior del despliegue de Agentes/Habilidades/Tareas. La página está reservada para que la ruta de navegación de la barra lateral se resuelva."
+                "subtitle": "Instala una del catálogo o crea una habilidad personalizada para tu espacio de trabajo."
             },
             "catalog": {
                 "emptyTitle": "No hay habilidades del catálogo disponibles.",
@@ -2529,7 +2529,7 @@
             "detail": {
                 "instructions": "Instrucciones",
                 "bindings": "Vínculos",
-                "bindingHelper": "Vincula esta Habilidad a un Agente, Misión, Idea o Trabajo. Prioridad 1 = mayor precedencia.",
+                "bindingHelper": "Vincula esta habilidad a un agente, una misión, una idea o un Work. Prioridad 1 = máxima precedencia.",
                 "addBinding": "+ Agregar vínculo",
                 "removeBinding": "Eliminar",
                 "targetType": "Vincular a",
@@ -2537,8 +2537,8 @@
                 "agent": "Agente",
                 "mission": "Misión",
                 "idea": "Idea",
-                "work": "Trabajo",
-                "tenant": "Inquilino",
+                "work": "Work",
+                "tenant": "Espacio de trabajo",
                 "backToSkills": "Volver a las habilidades",
                 "body": {
                     "write": "Escribir",
@@ -2605,18 +2605,18 @@
                 "scopeTenantLabel": "Espacio de trabajo",
                 "scopeTenantDesc": "Disponible en todo tu espacio de trabajo.",
                 "scopeMissionDesc": "Limitada a una sola misión.",
-                "scopeWorkDesc": "Limitada a un solo trabajo.",
+                "scopeWorkDesc": "Limitada a un solo Work.",
                 "scopeIdeaDesc": "Limitada a una sola idea.",
                 "scopeAgentDesc": "Propiedad de un solo agente.",
                 "noMissions": "Aún no hay misiones — crea una primero o elige otro alcance.",
-                "noWorks": "Aún no hay trabajos — crea uno primero o elige otro alcance.",
+                "noWorks": "Aún no hay Works: crea uno primero o elige otro alcance.",
                 "noIdeas": "Aún no hay ideas — crea una primero o elige otro alcance.",
                 "noAgents": "Aún no hay agentes — crea uno primero o elige otro alcance.",
-                "parentLabel": "¿Qué {scope}?",
+                "parentLabel": "Elige: {scope}",
                 "parentPlaceholder": "Seleccionar…",
-                "pickParentHint": "Elige un {scope} para continuar, o elige el alcance del espacio de trabajo.",
+                "pickParentHint": "Haz una selección para continuar ({scope}) o elige el alcance Espacio de trabajo.",
                 "nextDisabledReason": "Selecciona un elemento padre para continuar",
-                "scopeSuffix": "alcance —",
+                "scopeSuffix": "alcance:",
                 "detailsStepTitle": "Describe la habilidad",
                 "titleLabel": "Título",
                 "titlePlaceholder": "p. ej. Lista de verificación de revisión de código",
@@ -6265,7 +6265,7 @@
             "title": "Próximamente",
             "more": "+{n} más",
             "source": {
-                "work": "Trabajo",
+                "work": "Work",
                 "mission": "Misión",
                 "recurringTask": "tarea recurrente",
                 "agentHeartbeat": "pulso",

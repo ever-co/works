@@ -2485,7 +2485,7 @@
             },
             "empty": {
                 "title": "Noch keine Fähigkeiten.",
-                "subtitle": "Fähigkeiten erscheinen in einer späteren Phase der Agenten/Fähigkeiten/Aufgaben-Einführung. Die Seite ist reserviert, damit der Navigationsweg der Seitenleiste aufgelöst wird."
+                "subtitle": "Installieren Sie eine aus dem Katalog oder erstellen Sie eine benutzerdefinierte Fähigkeit für Ihren Arbeitsbereich."
             },
             "catalog": {
                 "emptyTitle": "Keine Katalog-Skills verfügbar.",
@@ -2529,7 +2529,7 @@
             "detail": {
                 "instructions": "Anweisungen",
                 "bindings": "Bindungen",
-                "bindingHelper": "Binden Sie diese Fähigkeit an einen Agenten, eine Mission, eine Idee oder eine Aufgabe. Priorität 1 = höchste Priorität.",
+                "bindingHelper": "Binden Sie diese Fähigkeit an einen Agenten, eine Mission, eine Idee oder ein Work. Priorität 1 = höchster Vorrang.",
                 "addBinding": "+ Bindung hinzufügen",
                 "removeBinding": "Entfernen",
                 "targetType": "Binden an",
@@ -2537,8 +2537,8 @@
                 "agent": "Agent",
                 "mission": "Mission",
                 "idea": "Idee",
-                "work": "Aufgabe",
-                "tenant": "Mandant",
+                "work": "Work",
+                "tenant": "Arbeitsbereich",
                 "backToSkills": "Zurück zu den Fähigkeiten",
                 "body": {
                     "write": "Schreiben",
@@ -2609,14 +2609,14 @@
                 "scopeIdeaDesc": "Auf eine einzelne Idee beschränkt.",
                 "scopeAgentDesc": "Gehört einem einzelnen Agent.",
                 "noMissions": "Noch keine Missionen — erstelle zuerst eine oder wähle einen anderen Bereich.",
-                "noWorks": "Noch keine Works — erstelle zuerst eines oder wähle einen anderen Bereich.",
+                "noWorks": "Noch keine Works. Erstellen Sie zuerst eines oder wählen Sie einen anderen Bereich.",
                 "noIdeas": "Noch keine Ideen — erstelle zuerst eine oder wähle einen anderen Bereich.",
                 "noAgents": "Noch keine Agents — erstelle zuerst einen oder wähle einen anderen Bereich.",
-                "parentLabel": "Welche(r) {scope}?",
+                "parentLabel": "Auswählen: {scope}",
                 "parentPlaceholder": "Auswählen…",
-                "pickParentHint": "Wähle eine(n) {scope}, um fortzufahren, oder wähle den Arbeitsbereich.",
+                "pickParentHint": "Treffen Sie eine Auswahl, um fortzufahren ({scope}), oder wählen Sie den Bereich „Arbeitsbereich“.",
                 "nextDisabledReason": "Wähle ein übergeordnetes Element, um fortzufahren",
-                "scopeSuffix": "Bereich —",
+                "scopeSuffix": "Bereich:",
                 "detailsStepTitle": "Beschreibe den Skill",
                 "titleLabel": "Titel",
                 "titlePlaceholder": "z. B. Code-Review-Checkliste",
@@ -6265,7 +6265,7 @@
             "title": "Demnächst",
             "more": "+{n} weitere",
             "source": {
-                "work": "Werk",
+                "work": "Work",
                 "mission": "Mission",
                 "recurringTask": "wiederkehrende Aufgabe",
                 "agentHeartbeat": "Heartbeat",

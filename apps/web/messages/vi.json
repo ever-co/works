@@ -2438,7 +2438,7 @@
             "subtitle": "Hướng dẫn có thể tái sử dụng, phiên bản hóa mà Agents có thể kéo vào một lần chạy khi liên quan.",
             "empty": {
                 "title": "Chưa có Skill nào.",
-                "subtitle": "Skills sẽ được phát hành trong giai đoạn sau của việc triển khai Agents/Skills/Tasks. Trang này được giữ lại để định tuyến điều hướng thanh bên được giải quyết."
+                "subtitle": "Hãy cài đặt một Skill từ danh mục hoặc tạo Skill tùy chỉnh cho không gian làm việc của bạn."
             },
             "list": {
                 "newSkill": "Skill mới",
@@ -2451,16 +2451,16 @@
             "detail": {
                 "instructions": "Hướng dẫn",
                 "bindings": "Ràng buộc",
-                "bindingHelper": "Gắn Skill này với một Agent, Nhiệm vụ, Ý tưởng, hoặc Công việc. Ưu tiên 1 = mức độ ưu tiên cao nhất.",
+                "bindingHelper": "Gắn Skill này với một tác nhân, sứ mệnh, ý tưởng hoặc Work. Ưu tiên 1 = mức ưu tiên cao nhất.",
                 "addBinding": "+ Thêm ràng buộc",
                 "removeBinding": "Xóa bỏ",
                 "targetType": "Gắn với",
                 "priority": "Ưu tiên",
                 "agent": "Tác nhân",
-                "mission": "Nhiệm vụ",
+                "mission": "Sứ mệnh",
                 "idea": "Ý tưởng",
-                "work": "Công việc",
-                "tenant": "Tenant",
+                "work": "Work",
+                "tenant": "Không gian làm việc",
                 "backToSkills": "Quay lại Skills",
                 "body": {
                     "write": "Soạn thảo",
@@ -6039,7 +6039,7 @@
             "title": "Sắp tới",
             "more": "+{n} khác",
             "source": {
-                "work": "Công việc",
+                "work": "Work",
                 "mission": "Sứ mệnh",
                 "recurringTask": "nhiệm vụ định kỳ",
                 "agentHeartbeat": "nhịp đập",

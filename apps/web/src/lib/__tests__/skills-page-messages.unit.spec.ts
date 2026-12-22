@@ -7,13 +7,16 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Skills',
     root: 'dashboard.skillsPage',
-    sameInEveryLocale: ['detail.invocation.placeholder', 'newPage.invocationPlaceholder'],
+    sameInEveryLocale: [
+        'detail.work',
+        'detail.invocation.placeholder',
+        'newPage.invocationPlaceholder',
+    ],
     sameAsEnglishIn: {
         'detail.instructions': ['fr'],
         'detail.agent': ['de', 'fr', 'nl', 'pl'],
         'detail.mission': ['de', 'fr'],
         'detail.idea': ['es', 'it'],
-        'detail.work': ['fr', 'nl'],
         'detail.files.kind.script': ['es', 'fr', 'it', 'nl', 'pt'],
         'shelf.sortName': ['de'],
         'shelf.tagsLabel': ['de', 'nl'],

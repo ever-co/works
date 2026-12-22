@@ -40,6 +40,7 @@ describeAreaStrings({
 describeAreaStrings({
     name: "Help, About, What's new and Soon",
     root: 'dashboard.soon',
+    sameInEveryLocale: ['source.work'],
     sameAsEnglishIn: {
         'source.mission': ['de', 'fr'],
         'source.agentHeartbeat': ['fr', 'id', 'it', 'nl', 'pt'],

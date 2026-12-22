@@ -2485,7 +2485,7 @@
             },
             "empty": {
                 "title": "Aucune Compétence pour l'instant.",
-                "subtitle": "Les Compétences seront disponibles dans une phase ultérieure du déploiement Agents/Skills/Tasks. La page est réservée pour que la route de navigation de la barre latérale soit résolue."
+                "subtitle": "Installez-en une depuis le catalogue ou créez une compétence personnalisée pour votre espace de travail."
             },
             "catalog": {
                 "emptyTitle": "Aucune compétence du catalogue disponible.",
@@ -2529,7 +2529,7 @@
             "detail": {
                 "instructions": "Instructions",
                 "bindings": "Associations",
-                "bindingHelper": "Associez cette Compétence à un Agent, une Mission, une Idée ou un Work. La priorité 1 = la plus haute précédence.",
+                "bindingHelper": "Associez cette compétence à un agent, une mission, une idée ou un Work. Priorité 1 = priorité la plus élevée.",
                 "addBinding": "+ Ajouter une association",
                 "removeBinding": "Supprimer",
                 "targetType": "Associer à",
@@ -2538,7 +2538,7 @@
                 "mission": "Mission",
                 "idea": "Idée",
                 "work": "Work",
-                "tenant": "Locataire",
+                "tenant": "Espace de travail",
                 "backToSkills": "Retour aux compétences",
                 "body": {
                     "write": "Rédiger",
@@ -2605,18 +2605,18 @@
                 "scopeTenantLabel": "Espace de travail",
                 "scopeTenantDesc": "Disponible dans tout votre espace de travail.",
                 "scopeMissionDesc": "Limitée à une seule mission.",
-                "scopeWorkDesc": "Limitée à un seul travail.",
+                "scopeWorkDesc": "Limitée à un seul Work.",
                 "scopeIdeaDesc": "Limitée à une seule idée.",
                 "scopeAgentDesc": "Détenue par un seul agent.",
                 "noMissions": "Pas encore de missions — créez-en une d’abord ou choisissez une autre portée.",
-                "noWorks": "Pas encore de travaux — créez-en un d’abord ou choisissez une autre portée.",
+                "noWorks": "Aucun Work pour l'instant : créez-en un d'abord ou choisissez une autre portée.",
                 "noIdeas": "Pas encore d’idées — créez-en une d’abord ou choisissez une autre portée.",
                 "noAgents": "Pas encore d’agents — créez-en un d’abord ou choisissez une autre portée.",
-                "parentLabel": "Quel {scope} ?",
+                "parentLabel": "Choisissez : {scope}",
                 "parentPlaceholder": "Sélectionner…",
-                "pickParentHint": "Choisissez un {scope} pour continuer, ou choisissez la portée espace de travail.",
+                "pickParentHint": "Faites un choix pour continuer ({scope}), ou choisissez la portée Espace de travail.",
                 "nextDisabledReason": "Sélectionnez un parent pour continuer",
-                "scopeSuffix": "portée —",
+                "scopeSuffix": "portée :",
                 "detailsStepTitle": "Décrivez la compétence",
                 "titleLabel": "Titre",
                 "titlePlaceholder": "p. ex. Checklist de revue de code",
@@ -6265,7 +6265,7 @@
             "title": "À venir",
             "more": "+{n} de plus",
             "source": {
-                "work": "Travail",
+                "work": "Work",
                 "mission": "Mission",
                 "recurringTask": "tâche récurrente",
                 "agentHeartbeat": "heartbeat",

@@ -2438,7 +2438,7 @@
             "subtitle": "Instruções reutilizáveis e versionadas que Agentes podem usar em uma execução quando relevantes.",
             "empty": {
                 "title": "Nenhuma Habilidade ainda.",
-                "subtitle": "Habilidades serão lançadas em uma fase posterior da implementação de Agentes/Habilidades/Tarefas. A página está reservada para que a rota de navegação na barra lateral seja resolvida."
+                "subtitle": "Instale uma do catálogo ou crie uma habilidade personalizada para o seu espaço de trabalho."
             },
             "list": {
                 "newSkill": "Nova Habilidade",
@@ -2451,7 +2451,7 @@
             "detail": {
                 "instructions": "Instruções",
                 "bindings": "Vinculações",
-                "bindingHelper": "Vincule esta Habilidade a um Agente, Missão, Ideia ou Trabalho. Prioridade 1 = maior precedência.",
+                "bindingHelper": "Vincule esta habilidade a um agente, uma missão, uma ideia ou um Work. Prioridade 1 = maior precedência.",
                 "addBinding": "+ Adicionar vinculação",
                 "removeBinding": "Remover",
                 "targetType": "Vincular a",
@@ -2459,8 +2459,8 @@
                 "agent": "Agente",
                 "mission": "Missão",
                 "idea": "Ideia",
-                "work": "Trabalho",
-                "tenant": "Inquilino",
+                "work": "Work",
+                "tenant": "Espaço de trabalho",
                 "backToSkills": "Voltar às habilidades",
                 "body": {
                     "write": "Escrever",
@@ -6039,7 +6039,7 @@
             "title": "Em breve",
             "more": "+{n} mais",
             "source": {
-                "work": "Trabalho",
+                "work": "Work",
                 "mission": "Missão",
                 "recurringTask": "tarefa recorrente",
                 "agentHeartbeat": "heartbeat",
