@@ -11,8 +11,12 @@ const ROOT = 'fleet';
 
 /** Leaves of each checked group in `en.json`. */
 const ENGLISH_LEAF_COUNTS = {
+    gitIdentity: 27,
+    taskHandoff: 67,
     sessionGit: 154,
     checkouts: 144,
+    history: 27,
+    commands: 83,
     sessions: 282,
     logs: 88,
     files: 121,
@@ -20,6 +24,10 @@ const ENGLISH_LEAF_COUNTS = {
 
 /** Leaves of these groups that nothing in the app reads: the translated bundles leave them out. */
 const NOT_READ = new Set<string>([
+    'taskHandoff.palette',
+    'history.peak',
+    'commands.description',
+    'commands.card.fullOutputSoon',
     'sessions.start.computer',
     'sessions.start.agentLater',
     'sessions.start.checkouts',
@@ -49,10 +57,16 @@ const NOT_READ = new Set<string>([
 
 /** Product names, code and bare placeholders read the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set<string>([
+    'taskHandoff.dialog.subtitle',
     'sessionGit.prPill.label',
     'checkouts.row.reaperNote',
     'checkouts.gitLine.ahead',
     'checkouts.gitLine.behind',
+    'history.metrics.cpu',
+    'commands.composer.placeholder',
+    'commands.card.done',
+    'commands.card.refused',
+    'commands.errors.withHint',
     'sessions.providers.claudeCode',
     'sessions.providers.codex',
     'sessions.states.withQualifier',
@@ -70,6 +84,21 @@ const SAME_IN_EVERY_LOCALE = new Set<string>([
 
 /** Locales whose own word is spelled like the English one. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'gitIdentity.card.name': ['de'],
+    'gitIdentity.card.email': ['id', 'it', 'vi'],
+    'gitIdentity.card.helper': ['de', 'id', 'it', 'nl'],
+    'gitIdentity.confirm.name': ['de'],
+    'gitIdentity.confirm.email': ['id', 'it', 'vi'],
+    'taskHandoff.dialog.computer': ['de', 'it', 'nl'],
+    'taskHandoff.dialog.agent': ['de', 'fr', 'nl', 'pl', 'vi'],
+    'taskHandoff.dialog.checkout': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
+    'taskHandoff.dialog.online': ['de', 'it', 'nl'],
+    'taskHandoff.dialog.offlineShort': ['de', 'it', 'nl'],
+    'taskHandoff.reasons.offline': ['de', 'it', 'nl'],
+    'taskHandoff.checkout.label': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
+    'taskHandoff.block.title': ['de', 'it', 'nl'],
+    'taskHandoff.block.offline': ['nl'],
+    'taskHandoff.chip.title': ['it'],
     'sessionGit.instructions.default': ['id'],
     'sessionGit.prPill.states.open': ['nl'],
     'sessionGit.changes.status.conflicted': ['nl'],
@@ -193,6 +222,34 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'checkouts.newDialog.where': ['de', 'it', 'nl'],
     'checkouts.newDialog.offline': ['de', 'it', 'nl'],
     'checkouts.newDialog.branch': ['de', 'it', 'nl', 'th'],
+    'history.ranges.1h': ['es', 'fr', 'it', 'pt'],
+    'history.ranges.24h': ['es', 'fr', 'it', 'pt'],
+    'history.ranges.7d': ['es', 'nl', 'pl', 'pt'],
+    'history.ranges.90d': ['es', 'nl', 'pl', 'pt'],
+    'history.metrics.disk': ['id', 'tr'],
+    'history.valuePercent': [
+        'ar',
+        'bg',
+        'es',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'commands.composer.timeoutMinutes': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
+    'commands.composer.folder': ['id', 'pl'],
+    'commands.picker.reasons.offlineNever': ['de', 'it', 'nl'],
+    'commands.recent.title': ['nl'],
     'sessions.providers.shell': [
         'ar',
         'bg',

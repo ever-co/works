@@ -12552,6 +12552,127 @@
         }
     },
     "fleet": {
+        "gitIdentity": {
+            "card": {
+                "title": "{node}의 Git",
+                "refresh": "다시 읽기",
+                "loading": "git 설정을 읽는 중…",
+                "name": "이름",
+                "email": "이메일",
+                "helper": "헬퍼",
+                "set": "설정됨",
+                "notSet": "설정 안 됨",
+                "none": "없음",
+                "canPushYes": "Ever Works가 에이전트 대신 푸시: 가능({repositories})",
+                "canPushNo": "Ever Works가 에이전트 대신 푸시: 불가({reason})",
+                "useMine": "내 Ever Works 사용자 정보 사용",
+                "fixHint": "이 컴퓨터의 전역 Git 설정에 이름과 이메일을 설정합니다. 다른 항목은 바뀌지 않습니다.",
+                "fixHintIncomplete": "이름 또는 이메일이 설정되지 않았습니다. 이 작업은 이 컴퓨터의 전역 Git 설정에 둘 다 설정하며, 다른 항목은 바뀌지 않습니다."
+            },
+            "confirm": {
+                "name": "이름",
+                "email": "이메일",
+                "nothingElse": "user.name과 user.email만 바뀝니다. 자격 증명, 토큰, 헬퍼는 기록되지 않습니다.",
+                "cancel": "취소",
+                "set": "사용자 정보 설정"
+            },
+            "warnings": {
+                "accountEmail": "내 계정 이메일이 공개 커밋에 표시됩니다."
+            },
+            "errors": {
+                "failed": "git 사용자 정보를 설정할 수 없습니다.",
+                "readFailed": "git 설정을 읽을 수 없습니다.",
+                "needsManage": "git 설정을 읽으려면 {node}에서 노드를 --manage로 시작하세요."
+            },
+            "line": {
+                "loading": "{node}의 git을 읽는 중…",
+                "needsManage": "{node}의 Git: 확인하려면 --manage가 필요합니다",
+                "unknown": "{node}의 Git: 확인할 수 없습니다",
+                "summary": "Git: {node}   이름 {name} · 이메일 {email} · Ever Works가 에이전트 대신 푸시 {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "이 컴퓨터의 에이전트로 수정",
+            "dialog": {
+                "title": "이 컴퓨터의 에이전트로 수정",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "모든 컴퓨터가 중지되었습니다. 세션을 시작하려면 설정 → Fleet에서 중지를 해제하세요.",
+                "loadFailed": "내 컴퓨터를 읽을 수 없습니다.",
+                "computer": "컴퓨터",
+                "agent": "에이전트",
+                "checkout": "체크아웃",
+                "firstMessage": "첫 메시지",
+                "firstMessageHint": "세션이 시작되기 전에 수정하세요. 이 메시지가 세션의 첫 번째 입력이 됩니다.",
+                "noComputer": "지금 {agent}을(를) 실행할 수 있는 컴퓨터가 없습니다.",
+                "runWithAgentHint": "대신 \"에이전트로 실행\"을 사용하면 이 태스크를 클라우드에서 실행할 수 있습니다.",
+                "noAgent": "이 태스크에 할당된 에이전트가 없고, 해당 Work에도 기본 에이전트가 없습니다.",
+                "online": "온라인",
+                "offlineShort": "오프라인",
+                "pinned": "고정됨",
+                "pinNote": "{agent}은(는) {node}에 고정되어 있습니다. {agent}의 기능 탭에서 변경하세요.",
+                "creatingCheckout": "{node}에서 체크아웃을 준비하는 중…",
+                "checkoutFailed": "체크아웃을 만들 수 없습니다.",
+                "checkoutNotReady": "체크아웃의 상태는 {state}이며, 준비가 완료되지 않았습니다. 컴퓨터의 체크아웃 탭에서 확인하세요.",
+                "waiting": "{node}이(가) 세션을 시작하기를 기다리는 중…",
+                "notStartedYet": "{node}이(가) 아직 세션을 시작하지 않았습니다.",
+                "keepWaiting": "계속 기다리기",
+                "openSession": "세션 열기",
+                "started": "{agent}이(가) {node}에서 작업 중입니다.",
+                "busy": "{agent}이(가) 이미 이 태스크를 작업 중입니다.",
+                "alreadyWorking": "{agent}이(가) 이미 세션에서 이 태스크를 작업 중입니다.",
+                "failed": "세션을 시작할 수 없습니다.",
+                "close": "닫기",
+                "cancel": "취소",
+                "start": "세션 시작",
+                "starting": "시작 중…"
+            },
+            "sources": {
+                "assignee": "할당됨",
+                "task": "태스크 에이전트",
+                "workDefault": "Work 기본값"
+            },
+            "reasons": {
+                "offline": "오프라인",
+                "needsWork": "{node}에 --work 필요",
+                "missingCli": "{agent}에 {cli} 필요",
+                "noSlot": "빈 에이전트 슬롯 없음",
+                "notPinned": "{agent}이(가) 고정된 컴퓨터가 아님",
+                "killSwitch": "모든 컴퓨터가 중지됨",
+                "noAccess": "내 컴퓨터가 아님"
+            },
+            "checkout": {
+                "label": "체크아웃",
+                "worktree": "{path}의 새 워크트리({branch})",
+                "worktreeNoBranch": "{path}의 새 워크트리",
+                "existing": "{path} 그대로 사용",
+                "clone": "{repository}의 새 클론",
+                "noMatching": "{node}에 아직 {repository}의 체크아웃이 없습니다. 새 클론을 선택하면 만들어집니다.",
+                "noRepository": "이 태스크의 Work에는 리포지토리가 없습니다. 컴퓨터의 체크아웃이나 홈 폴더에서 시작하세요.",
+                "none": "없음(홈 폴더)"
+            },
+            "cost": "{node}에서 {agent}의 모델({model})로 세션을 시작합니다. 비용은 세션과 {slug}에 표시됩니다.",
+            "costNoModel": "{node}에서 {agent}의 모델로 세션을 시작합니다. 비용은 세션과 {slug}에 표시됩니다.",
+            "block": {
+                "title": "컴퓨터",
+                "empty": "아직 컴퓨터에서 실행된 세션이 없습니다",
+                "unknownNode": "컴퓨터",
+                "unknownAgent": "에이전트",
+                "endedAgo": "{ago} 전에 종료됨",
+                "ended": "종료됨",
+                "open": "열기",
+                "end": "종료",
+                "offlineAgo": "{node}은(는) 오프라인입니다(마지막 확인 {ago} 전)",
+                "offline": "{node}은(는) 오프라인입니다",
+                "noPr": "아직 PR 없음"
+            },
+            "chip": {
+                "title": "태스크 {slug}: {title}"
+            },
+            "pr": {
+                "head": "풀 리퀘스트 #{number} · 해당 브랜치 {branch}을(를) 체크아웃합니다",
+                "forkReadOnly": "포크에서 온 풀 리퀘스트: {agent}은(는) 검토하고 댓글을 달 수 있지만 푸시할 수는 없습니다"
+            }
+        },
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "체크아웃 아님",
@@ -12918,6 +13039,147 @@
                 "delete": "삭제",
                 "forget": "기록 삭제",
                 "failed": "삭제할 수 없습니다."
+            }
+        },
+        "history": {
+            "heading": "기록",
+            "regionLabel": "{name}의 상태 기록",
+            "rangeLabel": "기간",
+            "metricsLabel": "그래프 선",
+            "ranges": {
+                "1h": "1시간",
+                "24h": "24시간",
+                "7d": "7일",
+                "90d": "90일"
+            },
+            "rangeWords": {
+                "1h": "지난 1시간",
+                "24h": "지난 24시간",
+                "7d": "지난 7일",
+                "90d": "지난 90일"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "메모리",
+                "disk": "디스크"
+            },
+            "off": "이 배포에서는 기록이 꺼져 있습니다.",
+            "empty": "아직 측정값이 없습니다. 첫 번째 값은 다음 체크인 때 들어옵니다.",
+            "loading": "기록을 불러오는 중…",
+            "error": "기록을 불러올 수 없습니다.",
+            "tryAgain": "다시 시도",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: {range} 평균 {mean}%, 최고 {peak}%({time}).",
+            "summaryNoPeak": "{metric}: {range} 평균 {mean}%.",
+            "summaryNone": "{metric}: {range} 동안 측정값이 없습니다.",
+            "gapNote": "선이 끊긴 부분은 컴퓨터가 체크인하지 않은 시간입니다.",
+            "sparklineLabel": "지난 1시간의 CPU"
+        },
+        "commands": {
+            "title": "명령 실행",
+            "sandbox": "샌드박스가 아닌 실제 머신입니다. 명령은 내 권한으로, 내 로그인 셸에서 실행됩니다.",
+            "costNote": "명령을 실행해도 모델 토큰이나 크레딧은 들지 않습니다.",
+            "stop": "중지",
+            "composer": {
+                "label": "명령",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "제한 시간",
+                "timeoutMinutes": "{minutes}분",
+                "folder": "폴더",
+                "folderPlaceholder": "홈 (~)",
+                "run": "{count}대에서 실행",
+                "runNone": "실행",
+                "scheduleThis": "일정 만들기…"
+            },
+            "picker": {
+                "label": "실행할 컴퓨터",
+                "none": "지금 명령을 받을 수 있는 컴퓨터가 없습니다",
+                "reasons": {
+                    "offline": "오프라인 · 마지막 확인 {time} 전",
+                    "offlineNever": "오프라인",
+                    "manageOff": "관리가 꺼져 있습니다. 노드를 --manage로 시작하세요",
+                    "notAllowed": "{name}의 소유자가 명령 실행을 허용하지 않았습니다",
+                    "paused": "일시 중지됨",
+                    "disabled": "비활성화됨",
+                    "enrolling": "아직 등록 중",
+                    "cluster": "클러스터 노드",
+                    "linkDown": "지금 연결되어 있지 않음"
+                }
+            },
+            "confirm": {
+                "title": "컴퓨터 {count}대에서 실행할까요?",
+                "titleOne": "{name}에서 실행할까요?",
+                "description": "명령과 실행할 위치를 확인하세요.",
+                "line": "{name} · {os} · 머신 소유자 권한으로 {shell} 사용, 시작 폴더 {folder}",
+                "lineNoOs": "{name} · 머신 소유자 권한으로 {shell} 사용, 시작 폴더 {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "제한 시간 {minutes}분 · 입력할 수 없음(입력을 요구하면 실패하므로 -y를 붙이세요)",
+                "nothingRunnable": "이 컴퓨터들 중 실행할 수 있는 컴퓨터가 없습니다.",
+                "cancel": "취소",
+                "run": "{count}대에서 실행",
+                "running": "시작 중…"
+            },
+            "card": {
+                "running": "실행 중 · {duration}",
+                "linkDown": "{name}과(와)의 연결이 끊어졌습니다. 명령이 아직 실행 중일 수 있습니다",
+                "done": "✓ {duration}",
+                "exit": "종료 코드 {code} · {duration}",
+                "timedOut": "{clock} 후 시간 초과",
+                "killSwitch": "Fleet 중지로 중지됨",
+                "drain": "중지됨: Fleet이 드레인 중입니다",
+                "linkLost": "{name}과(와)의 연결이 끊어졌습니다. 전체 출력은 컴퓨터에 남아 있습니다",
+                "nodeRestart": "실행 중에 {name}이(가) 다시 시작되었습니다",
+                "cancelled": "중지됨",
+                "shellFailed": "셸을 시작할 수 없습니다: {hint}",
+                "refused": "{hint}",
+                "failed": "실패 · {duration}",
+                "truncated": "처음 64 KiB와 마지막 64 KiB 표시",
+                "capped": "출력이 10 MiB로 제한됨",
+                "noOutput": "출력 없음",
+                "removed": "제거된 컴퓨터",
+                "expand": "펼치기",
+                "collapse": "접기",
+                "copy": "복사",
+                "copied": "복사됨",
+                "fullOutput": "전체 출력 열기",
+                "fullOutputOffline": "전체 출력은 {name}에 있으며, 현재 오프라인입니다",
+                "fullOutputNone": "컴퓨터에 이 실행의 전체 출력이 남아 있지 않습니다",
+                "fullOutputLoading": "읽는 중…",
+                "fullOutputFailed": "전체 출력을 읽을 수 없습니다."
+            },
+            "summary": {
+                "running": "{total}대 중 {running}대 실행 중",
+                "allDone": "모두 완료 · {duration}",
+                "someFailed": "{total}대 중 {failed}대 실패 · {duration}"
+            },
+            "recent": {
+                "title": "최근",
+                "empty": "아직 명령이 없습니다",
+                "loading": "최근 명령을 불러오는 중"
+            },
+            "empty": {
+                "title": "아직 컴퓨터가 없습니다",
+                "body": "명령을 실행하려면 컴퓨터를 추가하세요."
+            },
+            "errors": {
+                "generic": "명령을 보낼 수 없습니다.",
+                "withHint": "{hint}",
+                "network": "Ever Works에 연결할 수 없습니다. 다시 시도하세요."
+            },
+            "menu": {
+                "runCommand": "명령 실행…",
+                "notAllowed": "{name}의 소유자가 명령 실행을 허용하지 않았습니다"
+            },
+            "last": {
+                "label": "마지막 명령:",
+                "ago": "{time} 전",
+                "open": "명령"
+            },
+            "rerun": {
+                "action": "다시 실행",
+                "label": "{command} 다시 실행",
+                "redacted": "저장된 명령의 일부가 가려져 있습니다. 실행하려면 다시 입력하세요.",
+                "none": "지금 명령을 받을 수 있는 컴퓨터가 이 중에 없습니다."
             }
         },
         "sessions": {

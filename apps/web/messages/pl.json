@@ -12552,6 +12552,127 @@
         }
     },
     "fleet": {
+        "gitIdentity": {
+            "card": {
+                "title": "Git na {node}",
+                "refresh": "Odczytaj ponownie",
+                "loading": "Odczytywanie ustawień git…",
+                "name": "Nazwa",
+                "email": "E-mail",
+                "helper": "Pomocnik",
+                "set": "ustawiono",
+                "notSet": "nie ustawiono",
+                "none": "brak",
+                "canPushYes": "Ever Works może robić push za agentów: tak ({repositories})",
+                "canPushNo": "Ever Works może robić push za agentów: nie ({reason})",
+                "useMine": "Użyj mojej tożsamości z Ever Works",
+                "fixHint": "Ustawia nazwę i e-mail w globalnej konfiguracji Git na tym komputerze. Nic więcej się nie zmienia.",
+                "fixHintIncomplete": "Nazwa lub e-mail nie są ustawione. Ta opcja ustawia oba w globalnej konfiguracji Git na tym komputerze; nic więcej się nie zmienia."
+            },
+            "confirm": {
+                "name": "Nazwa",
+                "email": "E-mail",
+                "nothingElse": "Zmieniają się tylko user.name i user.email. Żadne poświadczenie, token ani pomocnik nie są zapisywane.",
+                "cancel": "Anuluj",
+                "set": "Ustaw tożsamość"
+            },
+            "warnings": {
+                "accountEmail": "E-mail Twojego konta będzie widoczny w publicznych commitach."
+            },
+            "errors": {
+                "failed": "Nie udało się ustawić tożsamości git.",
+                "readFailed": "Nie udało się odczytać ustawień git.",
+                "needsManage": "Uruchom węzeł z --manage na {node}, aby odczytać jego ustawienia git."
+            },
+            "line": {
+                "loading": "Odczytywanie git na {node}…",
+                "needsManage": "Git na {node}: sprawdzenie wymaga --manage",
+                "unknown": "Git na {node}: nie udało się sprawdzić",
+                "summary": "Git na {node}   nazwa {name} · e-mail {email} · Ever Works może robić push za agentów {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "Napraw z agentem na tym komputerze",
+            "dialog": {
+                "title": "Napraw z agentem na tym komputerze",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "Wszystkie komputery są zatrzymane. Odwołaj zatrzymanie w Ustawienia → Fleet, aby uruchamiać sesje.",
+                "loadFailed": "Nie udało się odczytać Twoich komputerów.",
+                "computer": "Komputer",
+                "agent": "Agent",
+                "checkout": "Checkout",
+                "firstMessage": "Pierwsza wiadomość",
+                "firstMessageHint": "Możesz ją zmienić przed uruchomieniem sesji: to od niej sesja się zaczyna.",
+                "noComputer": "Żaden komputer nie może teraz uruchomić agenta {agent}.",
+                "runWithAgentHint": "Użyj opcji „Uruchom z agentem”, aby wykonać to zadanie w chmurze.",
+                "noAgent": "Do tego zadania nie przypisano agenta, a jego Work nie ma domyślnego agenta.",
+                "online": "połączony",
+                "offlineShort": "rozłączony",
+                "pinned": "przypięty",
+                "pinNote": "{agent} jest przypięty do {node}. Zmienisz to na karcie Możliwości agenta {agent}.",
+                "creatingCheckout": "Przygotowywanie checkoutu na {node}…",
+                "checkoutFailed": "Nie udało się utworzyć checkoutu.",
+                "checkoutNotReady": "Checkout nie jest gotowy, stan: {state}. Obejrzyj go na karcie Checkouty komputera.",
+                "waiting": "Oczekiwanie, aż {node} uruchomi sesję…",
+                "notStartedYet": "{node} jeszcze nie uruchomił sesji.",
+                "keepWaiting": "Czekaj dalej",
+                "openSession": "Otwórz sesję",
+                "started": "{agent} pracuje na {node}.",
+                "busy": "{agent} już pracuje nad tym zadaniem.",
+                "alreadyWorking": "{agent} już pracuje nad tym zadaniem w sesji.",
+                "failed": "Nie udało się uruchomić sesji.",
+                "close": "Zamknij",
+                "cancel": "Anuluj",
+                "start": "Uruchom sesję",
+                "starting": "Uruchamianie…"
+            },
+            "sources": {
+                "assignee": "Przypisany",
+                "task": "Agent zadania",
+                "workDefault": "Domyślny w Work"
+            },
+            "reasons": {
+                "offline": "Rozłączony",
+                "needsWork": "Wymaga --work na {node}",
+                "missingCli": "{agent} wymaga {cli}",
+                "noSlot": "Brak wolnego miejsca na agenta",
+                "notPinned": "{agent} jest przypięty do innego komputera",
+                "killSwitch": "Wszystkie komputery są zatrzymane",
+                "noAccess": "To nie jest Twój komputer"
+            },
+            "checkout": {
+                "label": "Checkout",
+                "worktree": "Nowy worktree z {path} na gałęzi {branch}",
+                "worktreeNoBranch": "Nowy worktree z {path}",
+                "existing": "Sam checkout {path}",
+                "clone": "Nowy klon {repository}",
+                "noMatching": "{node} nie ma jeszcze checkoutu {repository}; utworzy go nowy klon.",
+                "noRepository": "Work tego zadania nie ma repozytorium: zacznij w checkoucie na komputerze albo w folderze domowym.",
+                "none": "Brak (folder domowy)"
+            },
+            "cost": "Uruchamia na {node} sesję z modelem agenta {agent} ({model}); koszt będzie widoczny w sesji i w {slug}.",
+            "costNoModel": "Uruchamia na {node} sesję z modelem agenta {agent}; koszt będzie widoczny w sesji i w {slug}.",
+            "block": {
+                "title": "Komputer",
+                "empty": "Nie ma jeszcze sesji na komputerze",
+                "unknownNode": "komputer",
+                "unknownAgent": "agent",
+                "endedAgo": "zakończona {ago} temu",
+                "ended": "zakończona",
+                "open": "Otwórz",
+                "end": "Zakończ",
+                "offlineAgo": "{node} jest rozłączony, ostatnio widziany {ago} temu",
+                "offline": "{node} jest rozłączony",
+                "noPr": "jeszcze bez pull requesta"
+            },
+            "chip": {
+                "title": "Zadanie {slug}: {title}"
+            },
+            "pr": {
+                "head": "Pull request #{number} · checkout na jego gałęzi {branch}",
+                "forkReadOnly": "Pochodzi z forka: {agent} może przeglądać i komentować, ale nie może zrobić push"
+            }
+        },
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "Poza checkoutem",
@@ -12918,6 +13039,147 @@
                 "delete": "Usuń",
                 "forget": "Zapomnij",
                 "failed": "Nie udało się usunąć."
+            }
+        },
+        "history": {
+            "heading": "Historia",
+            "regionLabel": "Historia kondycji {name}",
+            "rangeLabel": "Zakres",
+            "metricsLabel": "Linie",
+            "ranges": {
+                "1h": "1 godz.",
+                "24h": "24 godz.",
+                "7d": "7 d",
+                "90d": "90 d"
+            },
+            "rangeWords": {
+                "1h": "ostatniej godziny",
+                "24h": "ostatnich 24 godzin",
+                "7d": "ostatnich 7 dni",
+                "90d": "ostatnich 90 dni"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "Pamięć",
+                "disk": "Dysk"
+            },
+            "off": "Historia jest wyłączona w tym wdrożeniu.",
+            "empty": "Nie ma jeszcze pomiarów: pierwszy pojawi się, gdy komputer znowu się zgłosi.",
+            "loading": "Wczytywanie historii…",
+            "error": "Nie udało się wczytać historii.",
+            "tryAgain": "Spróbuj ponownie",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: średnio {mean}% w ciągu {range}, szczyt {peak}% ({time}).",
+            "summaryNoPeak": "{metric}: średnio {mean}% w ciągu {range}.",
+            "summaryNone": "{metric}: brak odczytów w ciągu {range}.",
+            "gapNote": "Przerwy w linii to okresy, w których komputer się nie zgłaszał.",
+            "sparklineLabel": "CPU w ciągu ostatniej godziny"
+        },
+        "commands": {
+            "title": "Uruchom polecenie",
+            "sandbox": "To są prawdziwe maszyny, a nie sandbox. Polecenie działa w Twoim imieniu, w Twojej powłoce logowania.",
+            "costNote": "Uruchomienie polecenia nie zużywa tokenów modelu ani kredytów.",
+            "stop": "Zatrzymaj",
+            "composer": {
+                "label": "Polecenie",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "Limit czasu",
+                "timeoutMinutes": "{minutes} min",
+                "folder": "Folder",
+                "folderPlaceholder": "folder domowy (~)",
+                "run": "Uruchom na {count}",
+                "runNone": "Uruchom",
+                "scheduleThis": "Zaplanuj to polecenie…"
+            },
+            "picker": {
+                "label": "Na",
+                "none": "Żaden komputer nie może teraz przyjąć polecenia",
+                "reasons": {
+                    "offline": "rozłączony · ostatnio widziany {time} temu",
+                    "offlineNever": "rozłączony",
+                    "manageOff": "zarządzanie jest wyłączone: uruchom węzeł z --manage",
+                    "notAllowed": "właściciel {name} nie zezwolił Ci na uruchamianie na nim poleceń",
+                    "paused": "wstrzymany",
+                    "disabled": "wyłączony",
+                    "enrolling": "jeszcze się rejestruje",
+                    "cluster": "węzeł klastra",
+                    "linkDown": "nie jest teraz połączony"
+                }
+            },
+            "confirm": {
+                "title": "Uruchomić na {count} komputerach?",
+                "titleOne": "Uruchomić na {name}?",
+                "description": "Sprawdź polecenie i miejsce, w którym zostanie uruchomione.",
+                "line": "{name} · {os} · {shell} jako właściciel maszyny, folder: {folder}",
+                "lineNoOs": "{name} · {shell} jako właściciel maszyny, folder: {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "Limit czasu {minutes} min · nie można nic wpisać (prośby o potwierdzenie zakończą się błędem: dodaj -y)",
+                "nothingRunnable": "Żaden z tych komputerów nie może go uruchomić.",
+                "cancel": "Anuluj",
+                "run": "Uruchom na {count}",
+                "running": "Uruchamianie…"
+            },
+            "card": {
+                "running": "W toku · {duration}",
+                "linkDown": "{name}: utracono połączenie, polecenie może nadal tam działać",
+                "done": "✓ {duration}",
+                "exit": "Kod wyjścia {code} · {duration}",
+                "timedOut": "Przekroczono limit czasu po {clock}",
+                "killSwitch": "Zatrzymano: zatrzymanie Fleet",
+                "drain": "Zatrzymano: trwa opróżnianie Fleet",
+                "linkLost": "{name}: utracono połączenie, pełne dane wyjściowe pozostają na komputerze",
+                "nodeRestart": "{name} uruchomił się ponownie w trakcie wykonywania",
+                "cancelled": "Zatrzymano",
+                "shellFailed": "Nie udało się uruchomić powłoki: {hint}",
+                "refused": "{hint}",
+                "failed": "Niepowodzenie · {duration}",
+                "truncated": "pokazano pierwsze 64 KiB i ostatnie 64 KiB",
+                "capped": "Dane wyjściowe ograniczone do 10 MiB",
+                "noOutput": "Brak danych wyjściowych",
+                "removed": "usunięty komputer",
+                "expand": "Rozwiń",
+                "collapse": "Zwiń",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano",
+                "fullOutput": "Otwórz pełne dane wyjściowe",
+                "fullOutputOffline": "Pełne dane wyjściowe są na komputerze, który jest rozłączony: {name}",
+                "fullOutputNone": "Komputer nie zachował pełnych danych wyjściowych tego uruchomienia",
+                "fullOutputLoading": "Odczytywanie…",
+                "fullOutputFailed": "Nie udało się odczytać pełnych danych wyjściowych."
+            },
+            "summary": {
+                "running": "W toku: {running} z {total}",
+                "allDone": "Wszystko gotowe · {duration}",
+                "someFailed": "Niepowodzenia: {failed} z {total} · {duration}"
+            },
+            "recent": {
+                "title": "Ostatnie",
+                "empty": "Nie ma jeszcze poleceń",
+                "loading": "Wczytywanie ostatnich poleceń"
+            },
+            "empty": {
+                "title": "Nie ma jeszcze komputerów",
+                "body": "Dodaj komputer, aby uruchamiać na nim polecenia."
+            },
+            "errors": {
+                "generic": "Nie udało się wysłać polecenia.",
+                "withHint": "{hint}",
+                "network": "Nie udało się połączyć z Ever Works. Spróbuj ponownie."
+            },
+            "menu": {
+                "runCommand": "Uruchom polecenie…",
+                "notAllowed": "Właściciel {name} nie zezwolił Ci na uruchamianie na nim poleceń"
+            },
+            "last": {
+                "label": "Ostatnie polecenie:",
+                "ago": "{time} temu",
+                "open": "Polecenia"
+            },
+            "rerun": {
+                "action": "Uruchom ponownie",
+                "label": "Uruchom ponownie {command}",
+                "redacted": "W zapisanym poleceniu ukryto sekret: wpisz je ponownie, aby je uruchomić.",
+                "none": "Żaden z tych komputerów nie może teraz przyjąć polecenia."
             }
         },
         "sessions": {

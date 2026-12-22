@@ -12608,6 +12608,127 @@
         }
     },
     "fleet": {
+        "gitIdentity": {
+            "card": {
+                "title": "Git ב-{node}",
+                "refresh": "קריאה מחדש",
+                "loading": "קורא את הגדרות git…",
+                "name": "שם",
+                "email": "אימייל",
+                "helper": "כלי עזר",
+                "set": "מוגדר",
+                "notSet": "לא מוגדר",
+                "none": "אין",
+                "canPushYes": "Ever Works יכולה לדחוף עבור סוכנים: כן, {repositories}",
+                "canPushNo": "Ever Works יכולה לדחוף עבור סוכנים: לא, {reason}",
+                "useMine": "שימוש בזהות שלי ב-Ever Works",
+                "fixHint": "מגדיר שם ואימייל בהגדרות Git הגלובליות של המחשב הזה. שום דבר אחר לא משתנה.",
+                "fixHintIncomplete": "השם או האימייל לא מוגדרים. הפעולה מגדירה את שניהם בהגדרות Git הגלובליות של המחשב הזה, ושום דבר אחר לא משתנה."
+            },
+            "confirm": {
+                "name": "שם",
+                "email": "אימייל",
+                "nothingElse": "רק user.name ו-user.email משתנים. לא נכתבים פרטי גישה, אסימון או כלי עזר.",
+                "cancel": "ביטול",
+                "set": "הגדרת הזהות"
+            },
+            "warnings": {
+                "accountEmail": "האימייל של החשבון שלכם יופיע בקומיטים ציבוריים."
+            },
+            "errors": {
+                "failed": "לא ניתן היה להגדיר את זהות git.",
+                "readFailed": "לא ניתן היה לקרוא את הגדרות git.",
+                "needsManage": "הפעילו את הצומת עם --manage ב-{node} כדי לקרוא את הגדרות git שלו."
+            },
+            "line": {
+                "loading": "קורא את git ב-{node}…",
+                "needsManage": "Git ב-{node}: הבדיקה דורשת --manage",
+                "unknown": "Git ב-{node}: לא ניתן היה לבדוק",
+                "summary": "Git ב-{node}   שם {name} · אימייל {email} · Ever Works יכולה לדחוף עבור סוכנים {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "תיקון עם סוכן במחשב הזה",
+            "dialog": {
+                "title": "תיקון עם סוכן במחשב הזה",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "כל המחשבים נעצרו. בטלו את העצירה תחת הגדרות → Fleet כדי להתחיל הפעלות.",
+                "loadFailed": "לא ניתן היה לקרוא את רשימת המחשבים שלכם.",
+                "computer": "מחשב",
+                "agent": "סוכן",
+                "checkout": "עותק עבודה",
+                "firstMessage": "הודעה ראשונה",
+                "firstMessageHint": "ערכו אותה לפני שההפעלה מתחילה: זה הדבר הראשון שההפעלה תקבל.",
+                "noComputer": "אין כרגע מחשב שיכול להריץ את {agent}.",
+                "runWithAgentHint": "אפשר להשתמש ב\"הרצה עם סוכן\" כדי להריץ את המשימה הזו בענן במקום זאת.",
+                "noAgent": "לא משויך סוכן למשימה הזו, ול-Work שלה אין סוכן ברירת מחדל.",
+                "online": "מחובר",
+                "offlineShort": "מנותק",
+                "pinned": "נעוץ",
+                "pinNote": "{agent} נעוץ ל-{node}. אפשר לשנות זאת בלשונית \"יכולות\" של {agent}.",
+                "creatingCheckout": "מכין את עותק העבודה ב-{node}…",
+                "checkoutFailed": "לא ניתן היה ליצור את עותק העבודה.",
+                "checkoutNotReady": "מצב עותק העבודה: {state}, והוא לא מוכן. אפשר לראות אותו בלשונית \"עותקי עבודה\" של המחשב.",
+                "waiting": "ממתין ש-{node} יתחיל את ההפעלה…",
+                "notStartedYet": "{node} עוד לא התחיל את ההפעלה.",
+                "keepWaiting": "להמשיך להמתין",
+                "openSession": "פתיחת ההפעלה",
+                "started": "{agent} עובד ב-{node}.",
+                "busy": "{agent} כבר עובד על המשימה הזו.",
+                "alreadyWorking": "{agent} כבר עובד על המשימה הזו בהפעלה.",
+                "failed": "לא ניתן היה להתחיל את ההפעלה.",
+                "close": "סגירה",
+                "cancel": "ביטול",
+                "start": "התחלת הפעלה",
+                "starting": "מתחיל…"
+            },
+            "sources": {
+                "assignee": "משויך",
+                "task": "סוכן המשימה",
+                "workDefault": "ברירת המחדל של ה-Work"
+            },
+            "reasons": {
+                "offline": "מנותק",
+                "needsWork": "דורש --work ב-{node}",
+                "missingCli": "{agent} צריך את {cli}",
+                "noSlot": "אין מקום פנוי לסוכן",
+                "notPinned": "לא המחשב ש-{agent} נעוץ אליו",
+                "killSwitch": "כל המחשבים נעצרו",
+                "noAccess": "לא אחד מהמחשבים שלכם"
+            },
+            "checkout": {
+                "label": "עותק עבודה",
+                "worktree": "worktree חדש של {path} על {branch}",
+                "worktreeNoBranch": "worktree חדש של {path}",
+                "existing": "{path} עצמו",
+                "clone": "שכפול חדש של {repository}",
+                "noMatching": "ב-{node} אין עדיין עותק עבודה של {repository}. שכפול חדש ייצור אחד.",
+                "noRepository": "ל-Work של המשימה הזו אין מאגר: התחילו בעותק עבודה במחשב או בתיקיית הבית.",
+                "none": "ללא (תיקיית הבית)"
+            },
+            "cost": "מתחיל הפעלה עם המודל של {agent} ({model}) ב-{node}. העלות מופיעה בהפעלה וב-{slug}.",
+            "costNoModel": "מתחיל הפעלה עם המודל של {agent} ב-{node}. העלות מופיעה בהפעלה וב-{slug}.",
+            "block": {
+                "title": "מחשב",
+                "empty": "אין עדיין הפעלה במחשב",
+                "unknownNode": "מחשב",
+                "unknownAgent": "סוכן",
+                "endedAgo": "הסתיימה לפני {ago}",
+                "ended": "הסתיימה",
+                "open": "פתיחה",
+                "end": "סיום",
+                "offlineAgo": "{node} מנותק, נראה לאחרונה לפני {ago}",
+                "offline": "{node} מנותק",
+                "noPr": "אין עדיין PR"
+            },
+            "chip": {
+                "title": "משימה {slug}: {title}"
+            },
+            "pr": {
+                "head": "בקשת משיכה #{number} · עובר לענף שלה {branch}",
+                "forkReadOnly": "מפורק: {agent} יכול לסקור ולהגיב, אבל לא לדחוף"
+            }
+        },
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "לא בעותק עבודה",
@@ -12974,6 +13095,147 @@
                 "delete": "מחיקה",
                 "forget": "הסרה מהרשימה",
                 "failed": "לא ניתן היה למחוק."
+            }
+        },
+        "history": {
+            "heading": "היסטוריה",
+            "regionLabel": "היסטוריית התקינות של {name}",
+            "rangeLabel": "טווח",
+            "metricsLabel": "קווים",
+            "ranges": {
+                "1h": "שעה",
+                "24h": "24 שע׳",
+                "7d": "7 ימים",
+                "90d": "90 ימים"
+            },
+            "rangeWords": {
+                "1h": "השעה האחרונה",
+                "24h": "24 השעות האחרונות",
+                "7d": "7 הימים האחרונים",
+                "90d": "90 הימים האחרונים"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "זיכרון",
+                "disk": "דיסק"
+            },
+            "off": "ההיסטוריה כבויה בהתקנה הזו.",
+            "empty": "אין עדיין מדידות: הראשונה תגיע בדיווח הבא של המחשב.",
+            "loading": "טוען היסטוריה…",
+            "error": "לא ניתן היה לטעון את ההיסטוריה.",
+            "tryAgain": "נסה שוב",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: ממוצע {mean}% במשך {range}, שיא {peak}% ב-{time}.",
+            "summaryNoPeak": "{metric}: ממוצע {mean}% במשך {range}.",
+            "summaryNone": "{metric}: אין מדידות במשך {range}.",
+            "gapNote": "רווחים בקו הם זמנים שבהם המחשב לא דיווח.",
+            "sparklineLabel": "CPU במשך השעה האחרונה"
+        },
+        "commands": {
+            "title": "הרצת פקודה",
+            "sandbox": "אלה מכונות אמיתיות, לא סביבת ניסוי. הפקודה רצה בשמכם, ב-shell ההתחברות שלכם.",
+            "costNote": "הרצת פקודה לא צורכת אסימונים של המודל ולא קרדיטים.",
+            "stop": "עצירה",
+            "composer": {
+                "label": "פקודה",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "מגבלת זמן",
+                "timeoutMinutes": "{minutes} דק׳",
+                "folder": "תיקייה",
+                "folderPlaceholder": "תיקיית הבית (~)",
+                "run": "הרצה במחשבים ({count})",
+                "runNone": "הרצה",
+                "scheduleThis": "תזמון הפקודה…"
+            },
+            "picker": {
+                "label": "היכן",
+                "none": "אין כרגע מחשב שיכול לקבל פקודה",
+                "reasons": {
+                    "offline": "מנותק · נראה לאחרונה לפני {time}",
+                    "offlineNever": "מנותק",
+                    "manageOff": "הניהול כבוי: הפעילו את הצומת עם --manage",
+                    "notAllowed": "הבעלים של {name} לא הרשו לכם להריץ בו פקודות",
+                    "paused": "מושהה",
+                    "disabled": "מושבת",
+                    "enrolling": "עדיין בהרשמה",
+                    "cluster": "צומת באשכול",
+                    "linkDown": "אין אליו חיבור כרגע"
+                }
+            },
+            "confirm": {
+                "title": "להריץ ב-{count} מחשבים?",
+                "titleOne": "להריץ ב-{name}?",
+                "description": "בדקו את הפקודה והיכן היא תרוץ.",
+                "line": "{name} · {os} · {shell} בשם הבעלים של המכונה, מתוך {folder}",
+                "lineNoOs": "{name} · {shell} בשם הבעלים של המכונה, מתוך {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "מגבלת זמן {minutes} דק׳ · אי אפשר להזין קלט (שאלות אישור ייכשלו: הוסיפו -y)",
+                "nothingRunnable": "אף אחד מהמחשבים האלה לא יכול להריץ אותה.",
+                "cancel": "ביטול",
+                "run": "הרצה במחשבים ({count})",
+                "running": "מתחיל…"
+            },
+            "card": {
+                "running": "רצה · {duration}",
+                "linkDown": "החיבור אל {name} אבד: ייתכן שהפקודה עדיין רצה שם",
+                "done": "✓ {duration}",
+                "exit": "קוד יציאה {code} · {duration}",
+                "timedOut": "חרגה ממגבלת הזמן אחרי {clock}",
+                "killSwitch": "נעצרה עקב עצירת ה-Fleet",
+                "drain": "נעצרה: ה-Fleet בריקון",
+                "linkLost": "החיבור אל {name} אבד: הפלט המלא נשאר במחשב",
+                "nodeRestart": "{name} הופעל מחדש בזמן הריצה",
+                "cancelled": "נעצרה",
+                "shellFailed": "לא ניתן היה להפעיל את ה-shell: {hint}",
+                "refused": "{hint}",
+                "failed": "נכשלה · {duration}",
+                "truncated": "מוצגים 64 KiB הראשונים ו-64 KiB האחרונים",
+                "capped": "הפלט הוגבל ל-10 MiB",
+                "noOutput": "אין פלט",
+                "removed": "מחשב שהוסר",
+                "expand": "הרחבה",
+                "collapse": "צמצום",
+                "copy": "העתקה",
+                "copied": "הועתק",
+                "fullOutput": "פתיחת הפלט המלא",
+                "fullOutputOffline": "הפלט המלא נמצא ב-{name}, והוא מנותק",
+                "fullOutputNone": "המחשב לא שמר את הפלט המלא של ההרצה הזו",
+                "fullOutputLoading": "קורא…",
+                "fullOutputFailed": "לא ניתן היה לקרוא את הפלט המלא."
+            },
+            "summary": {
+                "running": "{running} מתוך {total} רצות",
+                "allDone": "הכול הסתיים · {duration}",
+                "someFailed": "{failed} מתוך {total} נכשלו · {duration}"
+            },
+            "recent": {
+                "title": "אחרונות",
+                "empty": "אין עדיין פקודות",
+                "loading": "טוען פקודות אחרונות"
+            },
+            "empty": {
+                "title": "אין עדיין מחשבים",
+                "body": "הוסיפו מחשב כדי להריץ בו פקודות."
+            },
+            "errors": {
+                "generic": "לא ניתן היה לשלוח את הפקודה.",
+                "withHint": "{hint}",
+                "network": "לא ניתן היה להגיע אל Ever Works. נסו שוב."
+            },
+            "menu": {
+                "runCommand": "הרצת פקודה…",
+                "notAllowed": "הבעלים של {name} לא הרשו לכם להריץ בו פקודות"
+            },
+            "last": {
+                "label": "פקודה אחרונה:",
+                "ago": "לפני {time}",
+                "open": "פקודות"
+            },
+            "rerun": {
+                "action": "הרצה חוזרת",
+                "label": "הרצה חוזרת של {command}",
+                "redacted": "חלק מהפקודה השמורה הוסתר: הקלידו אותה שוב כדי להריץ.",
+                "none": "אף אחד מהמחשבים האלה לא יכול לקבל פקודה כרגע."
             }
         },
         "sessions": {

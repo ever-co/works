@@ -12552,6 +12552,127 @@
         }
     },
     "fleet": {
+        "gitIdentity": {
+            "card": {
+                "title": "{node} の Git",
+                "refresh": "再読み取り",
+                "loading": "git の設定を読み取り中…",
+                "name": "名前",
+                "email": "メール",
+                "helper": "ヘルパー",
+                "set": "設定済み",
+                "notSet": "未設定",
+                "none": "なし",
+                "canPushYes": "Ever Works によるエージェントの代理プッシュ: 可能（{repositories}）",
+                "canPushNo": "Ever Works によるエージェントの代理プッシュ: 不可（{reason}）",
+                "useMine": "自分の Ever Works のユーザー情報を使用",
+                "fixHint": "このコンピューターのグローバル Git 設定に名前とメールを設定します。ほかの設定は変わりません。",
+                "fixHintIncomplete": "名前またはメールが設定されていません。この操作で、このコンピューターのグローバル Git 設定に両方を設定します。ほかの設定は変わりません。"
+            },
+            "confirm": {
+                "name": "名前",
+                "email": "メール",
+                "nothingElse": "変更されるのは user.name と user.email のみです。認証情報、トークン、ヘルパーは書き込まれません。",
+                "cancel": "キャンセル",
+                "set": "ユーザー情報を設定"
+            },
+            "warnings": {
+                "accountEmail": "アカウントのメールアドレスが公開コミットに表示されます。"
+            },
+            "errors": {
+                "failed": "git のユーザー情報を設定できませんでした。",
+                "readFailed": "git の設定を読み取れませんでした。",
+                "needsManage": "git の設定を読み取るには、{node} でノードを --manage 付きで起動してください。"
+            },
+            "line": {
+                "loading": "{node} の git を読み取り中…",
+                "needsManage": "{node} の Git: 確認するには --manage が必要です",
+                "unknown": "{node} の Git: 確認できませんでした",
+                "summary": "Git: {node}   名前 {name} · メール {email} · Ever Works によるエージェントの代理プッシュ {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "このコンピューターのエージェントで修正",
+            "dialog": {
+                "title": "このコンピューターのエージェントで修正",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "すべてのコンピューターが停止されています。セッションを開始するには、設定 → Fleet で停止を解除してください。",
+                "loadFailed": "コンピューターを読み取れませんでした。",
+                "computer": "コンピューター",
+                "agent": "エージェント",
+                "checkout": "チェックアウト",
+                "firstMessage": "最初のメッセージ",
+                "firstMessageHint": "セッションの開始前に編集できます。これがセッションの最初のやり取りになります。",
+                "noComputer": "現在 {agent} を実行できるコンピューターはありません。",
+                "runWithAgentHint": "代わりに「エージェントで実行」を使うと、このタスクをクラウドで実行できます。",
+                "noAgent": "このタスクにはエージェントが割り当てられておらず、その Work にもデフォルトのエージェントがありません。",
+                "online": "オンライン",
+                "offlineShort": "オフライン",
+                "pinned": "固定済み",
+                "pinNote": "{agent} は {node} に固定されています。{agent} の「機能」タブで変更できます。",
+                "creatingCheckout": "{node} でチェックアウトを準備中…",
+                "checkoutFailed": "チェックアウトを作成できませんでした。",
+                "checkoutNotReady": "チェックアウトの状態は {state} で、準備が完了していません。コンピューターの「チェックアウト」タブで確認してください。",
+                "waiting": "{node} がセッションを開始するのを待っています…",
+                "notStartedYet": "{node} はまだセッションを開始していません。",
+                "keepWaiting": "待機を続ける",
+                "openSession": "セッションを開く",
+                "started": "{agent} が {node} で作業中です。",
+                "busy": "{agent} はすでにこのタスクで作業中です。",
+                "alreadyWorking": "{agent} はすでにセッションでこのタスクの作業を進めています。",
+                "failed": "セッションを開始できませんでした。",
+                "close": "閉じる",
+                "cancel": "キャンセル",
+                "start": "セッションを開始",
+                "starting": "開始中…"
+            },
+            "sources": {
+                "assignee": "割り当て済み",
+                "task": "タスクのエージェント",
+                "workDefault": "Work のデフォルト"
+            },
+            "reasons": {
+                "offline": "オフライン",
+                "needsWork": "{node} で --work が必要です",
+                "missingCli": "{agent} には {cli} が必要です",
+                "noSlot": "エージェントの空きがありません",
+                "notPinned": "{agent} の固定先ではありません",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "noAccess": "ご自身のコンピューターではありません"
+            },
+            "checkout": {
+                "label": "チェックアウト",
+                "worktree": "{path} の新しいワークツリー（{branch}）",
+                "worktreeNoBranch": "{path} の新しいワークツリー",
+                "existing": "{path} をそのまま使用",
+                "clone": "{repository} の新規クローン",
+                "noMatching": "{node} には {repository} のチェックアウトがまだありません。新規クローンを選ぶと作成されます。",
+                "noRepository": "このタスクの Work にはリポジトリがありません。コンピューター上のチェックアウトまたはホームフォルダーで開始してください。",
+                "none": "なし（ホームフォルダー）"
+            },
+            "cost": "{agent} のモデル（{model}）を使って {node} でセッションを開始します。コストはセッションと {slug} に表示されます。",
+            "costNoModel": "{agent} のモデルを使って {node} でセッションを開始します。コストはセッションと {slug} に表示されます。",
+            "block": {
+                "title": "コンピューター",
+                "empty": "コンピューター上のセッションはまだありません",
+                "unknownNode": "コンピューター",
+                "unknownAgent": "エージェント",
+                "endedAgo": "{ago} 前に終了",
+                "ended": "終了",
+                "open": "開く",
+                "end": "終了",
+                "offlineAgo": "{node} はオフラインです（最終確認 {ago} 前）",
+                "offline": "{node} はオフラインです",
+                "noPr": "PR はまだありません"
+            },
+            "chip": {
+                "title": "タスク {slug}: {title}"
+            },
+            "pr": {
+                "head": "プルリクエスト #{number} · そのブランチ {branch} をチェックアウトします",
+                "forkReadOnly": "フォークからのプルリクエスト: {agent} はレビューとコメントができますが、プッシュはできません"
+            }
+        },
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "チェックアウト外",
@@ -12918,6 +13039,147 @@
                 "delete": "削除",
                 "forget": "記録を削除",
                 "failed": "削除できませんでした。"
+            }
+        },
+        "history": {
+            "heading": "履歴",
+            "regionLabel": "{name} のヘルス履歴",
+            "rangeLabel": "期間",
+            "metricsLabel": "グラフの線",
+            "ranges": {
+                "1h": "1 時間",
+                "24h": "24 時間",
+                "7d": "7 日",
+                "90d": "90 日"
+            },
+            "rangeWords": {
+                "1h": "過去 1 時間",
+                "24h": "過去 24 時間",
+                "7d": "過去 7 日間",
+                "90d": "過去 90 日間"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "メモリ",
+                "disk": "ディスク"
+            },
+            "off": "このデプロイでは履歴がオフになっています。",
+            "empty": "測定値はまだありません。最初の値は次回のチェックイン時に届きます。",
+            "loading": "履歴を読み込み中…",
+            "error": "履歴を読み込めませんでした。",
+            "tryAgain": "再試行",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: {range}の平均は {mean}%、ピークは {peak}%（{time}）でした。",
+            "summaryNoPeak": "{metric}: {range}の平均は {mean}% でした。",
+            "summaryNone": "{metric}: {range}の測定値はありません。",
+            "gapNote": "線が途切れている箇所は、コンピューターがチェックインしていなかった時間帯です。",
+            "sparklineLabel": "過去 1 時間の CPU"
+        },
+        "commands": {
+            "title": "コマンドを実行",
+            "sandbox": "これらはサンドボックスではなく実際のマシンです。コマンドはあなたの権限で、あなたのログインシェルで実行されます。",
+            "costNote": "コマンドの実行には、モデルのトークンもクレジットもかかりません。",
+            "stop": "停止",
+            "composer": {
+                "label": "コマンド",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "タイムアウト",
+                "timeoutMinutes": "{minutes} 分",
+                "folder": "フォルダー",
+                "folderPlaceholder": "ホーム (~)",
+                "run": "{count} 台で実行",
+                "runNone": "実行",
+                "scheduleThis": "スケジュールを設定…"
+            },
+            "picker": {
+                "label": "実行先",
+                "none": "現在コマンドを受け付けられるコンピューターはありません",
+                "reasons": {
+                    "offline": "オフライン · 最終確認 {time} 前",
+                    "offlineNever": "オフライン",
+                    "manageOff": "管理がオフです。ノードを --manage 付きで起動してください",
+                    "notAllowed": "{name} の所有者が、あなたによるコマンドの実行を許可していません",
+                    "paused": "一時停止中",
+                    "disabled": "無効",
+                    "enrolling": "まだ登録中",
+                    "cluster": "クラスターノード",
+                    "linkDown": "現在接続されていません"
+                }
+            },
+            "confirm": {
+                "title": "{count} 台のコンピューターで実行しますか？",
+                "titleOne": "{name} で実行しますか？",
+                "description": "コマンドと実行先を確認してください。",
+                "line": "{name} · {os} · マシンの所有者として {shell} を使用、開始フォルダー {folder}",
+                "lineNoOs": "{name} · マシンの所有者として {shell} を使用、開始フォルダー {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "タイムアウト {minutes} 分 · 入力はできません（入力を求められると失敗するため、-y を付けてください）",
+                "nothingRunnable": "これらのコンピューターでは実行できません。",
+                "cancel": "キャンセル",
+                "run": "{count} 台で実行",
+                "running": "開始中…"
+            },
+            "card": {
+                "running": "実行中 · {duration}",
+                "linkDown": "{name} との接続が切れました。コマンドは引き続き実行されている可能性があります",
+                "done": "✓ {duration}",
+                "exit": "終了コード {code} · {duration}",
+                "timedOut": "{clock} でタイムアウト",
+                "killSwitch": "Fleet の停止により停止",
+                "drain": "停止: Fleet はドレイン中です",
+                "linkLost": "{name} との接続が切れました。出力全体はコンピューターに残っています",
+                "nodeRestart": "実行中に {name} が再起動しました",
+                "cancelled": "停止",
+                "shellFailed": "シェルを起動できませんでした: {hint}",
+                "refused": "{hint}",
+                "failed": "失敗 · {duration}",
+                "truncated": "最初の 64 KiB と最後の 64 KiB を表示",
+                "capped": "出力は 10 MiB で打ち切られました",
+                "noOutput": "出力なし",
+                "removed": "削除されたコンピューター",
+                "expand": "展開",
+                "collapse": "折りたたむ",
+                "copy": "コピー",
+                "copied": "コピーしました",
+                "fullOutput": "出力全体を開く",
+                "fullOutputOffline": "出力全体は {name} にありますが、現在オフラインです",
+                "fullOutputNone": "コンピューターにこの実行の出力全体は残っていません",
+                "fullOutputLoading": "読み取り中…",
+                "fullOutputFailed": "出力全体を読み取れませんでした。"
+            },
+            "summary": {
+                "running": "{total} 台中 {running} 台で実行中",
+                "allDone": "すべて完了 · {duration}",
+                "someFailed": "{total} 台中 {failed} 台で失敗 · {duration}"
+            },
+            "recent": {
+                "title": "最近使用",
+                "empty": "コマンドはまだありません",
+                "loading": "最近のコマンドを読み込み中"
+            },
+            "empty": {
+                "title": "コンピューターはまだありません",
+                "body": "コマンドを実行するには、コンピューターを追加してください。"
+            },
+            "errors": {
+                "generic": "コマンドを送信できませんでした。",
+                "withHint": "{hint}",
+                "network": "Ever Works に接続できませんでした。もう一度お試しください。"
+            },
+            "menu": {
+                "runCommand": "コマンドを実行…",
+                "notAllowed": "{name} の所有者が、あなたによるコマンドの実行を許可していません"
+            },
+            "last": {
+                "label": "最後のコマンド:",
+                "ago": "{time} 前",
+                "open": "コマンド"
+            },
+            "rerun": {
+                "action": "もう一度実行",
+                "label": "{command} をもう一度実行",
+                "redacted": "保存されたコマンドは一部が伏せられています。実行するには、もう一度入力してください。",
+                "none": "これらのコンピューターは現在コマンドを受け付けられません。"
             }
         },
         "sessions": {

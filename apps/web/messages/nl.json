@@ -12552,6 +12552,127 @@
         }
     },
     "fleet": {
+        "gitIdentity": {
+            "card": {
+                "title": "Git op {node}",
+                "refresh": "Opnieuw lezen",
+                "loading": "De git-instellingen lezen…",
+                "name": "Naam",
+                "email": "E-mail",
+                "helper": "Helper",
+                "set": "ingesteld",
+                "notSet": "niet ingesteld",
+                "none": "geen",
+                "canPushYes": "Ever Works kan pushen voor agents: ja · {repositories}",
+                "canPushNo": "Ever Works kan pushen voor agents: nee · {reason}",
+                "useMine": "Mijn Ever Works-identiteit gebruiken",
+                "fixHint": "Stelt naam en e-mail in de globale Git-configuratie van deze computer in. Verder verandert er niets.",
+                "fixHintIncomplete": "Naam of e-mail is niet ingesteld. Dit stelt beide in de globale Git-configuratie van deze computer in; verder verandert er niets."
+            },
+            "confirm": {
+                "name": "Naam",
+                "email": "E-mail",
+                "nothingElse": "Alleen user.name en user.email veranderen. Er wordt geen referentie, token of helper geschreven.",
+                "cancel": "Annuleren",
+                "set": "Identiteit instellen"
+            },
+            "warnings": {
+                "accountEmail": "Het e-mailadres van je account wordt zichtbaar in openbare commits."
+            },
+            "errors": {
+                "failed": "De git-identiteit kon niet worden ingesteld.",
+                "readFailed": "De git-instellingen konden niet worden gelezen.",
+                "needsManage": "Start de node met --manage op {node} om de git-instellingen daar te lezen."
+            },
+            "line": {
+                "loading": "Git lezen op {node}…",
+                "needsManage": "Git op {node}: --manage is nodig om te controleren",
+                "unknown": "Git op {node}: kon niet worden gecontroleerd",
+                "summary": "Git op {node}   naam {name} · e-mail {email} · Ever Works kan pushen voor agents {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "Oplossen met een agent op deze computer",
+            "dialog": {
+                "title": "Oplossen met een agent op deze computer",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "Alle computers zijn gestopt. Hef de stop op onder Instellingen → Fleet om sessies te starten.",
+                "loadFailed": "Je computers konden niet worden gelezen.",
+                "computer": "Computer",
+                "agent": "Agent",
+                "checkout": "Checkout",
+                "firstMessage": "Eerste bericht",
+                "firstMessageHint": "Pas het aan voordat de sessie start: de sessie begint ermee.",
+                "noComputer": "Geen enkele computer kan {agent} nu uitvoeren.",
+                "runWithAgentHint": "Gebruik \"Uitvoeren met agent\" om deze taak in plaats daarvan in de cloud uit te voeren.",
+                "noAgent": "Er is geen agent aan deze taak toegewezen en het Work ervan heeft geen standaardagent.",
+                "online": "online",
+                "offlineShort": "offline",
+                "pinned": "vastgezet",
+                "pinNote": "{agent} is vastgezet op {node}. Wijzig dat op het tabblad Mogelijkheden van {agent}.",
+                "creatingCheckout": "De checkout op {node} voorbereiden…",
+                "checkoutFailed": "De checkout kon niet worden gemaakt.",
+                "checkoutNotReady": "De checkout is niet gereed (status: {state}). Bekijk die op het tabblad Checkouts van de computer.",
+                "waiting": "Wachten tot {node} de sessie start…",
+                "notStartedYet": "{node} heeft de sessie nog niet gestart.",
+                "keepWaiting": "Blijven wachten",
+                "openSession": "Sessie openen",
+                "started": "{agent} werkt op {node}.",
+                "busy": "{agent} werkt al aan deze taak.",
+                "alreadyWorking": "{agent} werkt al in een sessie aan deze taak.",
+                "failed": "De sessie kon niet worden gestart.",
+                "close": "Sluiten",
+                "cancel": "Annuleren",
+                "start": "Sessie starten",
+                "starting": "Starten…"
+            },
+            "sources": {
+                "assignee": "Toegewezen",
+                "task": "Agent van de taak",
+                "workDefault": "Standaard van het Work"
+            },
+            "reasons": {
+                "offline": "Offline",
+                "needsWork": "Vereist --work op {node}",
+                "missingCli": "{agent} heeft {cli} nodig",
+                "noSlot": "Geen vrije plek voor een agent",
+                "notPinned": "{agent} is op een andere computer vastgezet",
+                "killSwitch": "Alle computers zijn gestopt",
+                "noAccess": "Niet een van je computers"
+            },
+            "checkout": {
+                "label": "Checkout",
+                "worktree": "Nieuwe worktree van {path} op {branch}",
+                "worktreeNoBranch": "Nieuwe worktree van {path}",
+                "existing": "{path} zelf",
+                "clone": "Nieuwe kloon van {repository}",
+                "noMatching": "{node} heeft nog geen checkout van {repository}; een nieuwe kloon maakt er een.",
+                "noRepository": "Het Work van deze taak heeft geen repository: start in een checkout op de computer of in de homemap.",
+                "none": "Geen (homemap)"
+            },
+            "cost": "Start een sessie met het model van {agent} ({model}) op {node}; de kosten verschijnen bij de sessie en bij {slug}.",
+            "costNoModel": "Start een sessie met het model van {agent} op {node}; de kosten verschijnen bij de sessie en bij {slug}.",
+            "block": {
+                "title": "Computer",
+                "empty": "Nog geen sessie op een computer",
+                "unknownNode": "een computer",
+                "unknownAgent": "een agent",
+                "endedAgo": "{ago} geleden beëindigd",
+                "ended": "beëindigd",
+                "open": "Openen",
+                "end": "Beëindigen",
+                "offlineAgo": "{node} is offline, laatst gezien {ago} geleden",
+                "offline": "{node} is offline",
+                "noPr": "nog geen PR"
+            },
+            "chip": {
+                "title": "Taak {slug}: {title}"
+            },
+            "pr": {
+                "head": "Pull request #{number} · checkt de bijbehorende branch {branch} uit",
+                "forkReadOnly": "Uit een fork: {agent} kan beoordelen en reageren, maar niet pushen"
+            }
+        },
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "Niet in een checkout",
@@ -12918,6 +13039,147 @@
                 "delete": "Verwijderen",
                 "forget": "Vergeten",
                 "failed": "Verwijderen is niet gelukt."
+            }
+        },
+        "history": {
+            "heading": "Geschiedenis",
+            "regionLabel": "Gezondheidsgeschiedenis van {name}",
+            "rangeLabel": "Periode",
+            "metricsLabel": "Lijnen",
+            "ranges": {
+                "1h": "1 u",
+                "24h": "24 u",
+                "7d": "7 d",
+                "90d": "90 d"
+            },
+            "rangeWords": {
+                "1h": "het afgelopen uur",
+                "24h": "de afgelopen 24 uur",
+                "7d": "de afgelopen 7 dagen",
+                "90d": "de afgelopen 90 dagen"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "Geheugen",
+                "disk": "Schijf"
+            },
+            "off": "De geschiedenis is uitgeschakeld op deze omgeving.",
+            "empty": "Nog geen metingen: de eerste komt zodra de computer zich weer meldt.",
+            "loading": "Geschiedenis laden…",
+            "error": "De geschiedenis kon niet worden geladen.",
+            "tryAgain": "Opnieuw",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: gemiddeld {mean}% in {range}, piek {peak}% op {time}.",
+            "summaryNoPeak": "{metric}: gemiddeld {mean}% in {range}.",
+            "summaryNone": "{metric}: geen metingen in {range}.",
+            "gapNote": "Onderbrekingen in een lijn zijn momenten waarop de computer zich niet meldde.",
+            "sparklineLabel": "CPU in het afgelopen uur"
+        },
+        "commands": {
+            "title": "Een opdracht uitvoeren",
+            "sandbox": "Dit zijn echte machines, geen sandbox. De opdracht wordt uitgevoerd onder jouw gebruiker, in je login-shell.",
+            "costNote": "Een opdracht uitvoeren kost geen modeltokens en geen credits.",
+            "stop": "Stoppen",
+            "composer": {
+                "label": "Opdracht",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "Tijdslimiet",
+                "timeoutMinutes": "{minutes} min",
+                "folder": "Map",
+                "folderPlaceholder": "homemap (~)",
+                "run": "Uitvoeren op {count}",
+                "runNone": "Uitvoeren",
+                "scheduleThis": "Dit inplannen…"
+            },
+            "picker": {
+                "label": "Op",
+                "none": "Geen enkele computer kan nu een opdracht aannemen",
+                "reasons": {
+                    "offline": "offline · laatst gezien {time} geleden",
+                    "offlineNever": "offline",
+                    "manageOff": "beheer is uitgeschakeld: start de node met --manage",
+                    "notAllowed": "de eigenaar van {name} heeft je niet toegestaan er opdrachten uit te voeren",
+                    "paused": "gepauzeerd",
+                    "disabled": "uitgeschakeld",
+                    "enrolling": "wordt nog geregistreerd",
+                    "cluster": "een clusternode",
+                    "linkDown": "op dit moment niet verbonden"
+                }
+            },
+            "confirm": {
+                "title": "Uitvoeren op {count} computers?",
+                "titleOne": "Uitvoeren op {name}?",
+                "description": "Controleer de opdracht en waar die wordt uitgevoerd.",
+                "line": "{name} · {os} · {shell} als eigenaar van de machine, vanuit {folder}",
+                "lineNoOs": "{name} · {shell} als eigenaar van de machine, vanuit {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "Tijdslimiet {minutes} min · geen invoer mogelijk (vragen mislukken: geef -y mee)",
+                "nothingRunnable": "Geen van deze computers kan de opdracht uitvoeren.",
+                "cancel": "Annuleren",
+                "run": "Uitvoeren op {count}",
+                "running": "Starten…"
+            },
+            "card": {
+                "running": "Bezig · {duration}",
+                "linkDown": "Verbinding met {name} verbroken: de opdracht loopt daar misschien nog",
+                "done": "✓ {duration}",
+                "exit": "Afsluitcode {code} · {duration}",
+                "timedOut": "Tijdslimiet bereikt na {clock}",
+                "killSwitch": "Gestopt door de Fleet-stop",
+                "drain": "Gestopt: Fleet wordt leeggemaakt",
+                "linkLost": "Verbinding met {name} verbroken: de volledige uitvoer blijft op de computer",
+                "nodeRestart": "{name} is tijdens het uitvoeren opnieuw gestart",
+                "cancelled": "Gestopt",
+                "shellFailed": "De shell kon niet worden gestart: {hint}",
+                "refused": "{hint}",
+                "failed": "Mislukt · {duration}",
+                "truncated": "de eerste en de laatste 64 KiB worden getoond",
+                "capped": "Uitvoer beperkt tot 10 MiB",
+                "noOutput": "Geen uitvoer",
+                "removed": "een verwijderde computer",
+                "expand": "Uitklappen",
+                "collapse": "Inklappen",
+                "copy": "Kopiëren",
+                "copied": "Gekopieerd",
+                "fullOutput": "Volledige uitvoer openen",
+                "fullOutputOffline": "De volledige uitvoer staat op {name}, en die computer is offline",
+                "fullOutputNone": "De computer heeft de volledige uitvoer van deze uitvoering niet bewaard",
+                "fullOutputLoading": "Lezen…",
+                "fullOutputFailed": "De volledige uitvoer kon niet worden gelezen."
+            },
+            "summary": {
+                "running": "{running} van {total} bezig",
+                "allDone": "Allemaal klaar · {duration}",
+                "someFailed": "{failed} van {total} mislukt · {duration}"
+            },
+            "recent": {
+                "title": "Recent",
+                "empty": "Nog geen opdrachten",
+                "loading": "Recente opdrachten laden"
+            },
+            "empty": {
+                "title": "Nog geen computers",
+                "body": "Voeg een computer toe om er opdrachten op uit te voeren."
+            },
+            "errors": {
+                "generic": "De opdracht kon niet worden verzonden.",
+                "withHint": "{hint}",
+                "network": "Ever Works kon niet worden bereikt. Probeer het opnieuw."
+            },
+            "menu": {
+                "runCommand": "Een opdracht uitvoeren…",
+                "notAllowed": "De eigenaar van {name} heeft je niet toegestaan er opdrachten uit te voeren"
+            },
+            "last": {
+                "label": "Laatste opdracht:",
+                "ago": "{time} geleden",
+                "open": "Opdrachten"
+            },
+            "rerun": {
+                "action": "Opnieuw uitvoeren",
+                "label": "{command} opnieuw uitvoeren",
+                "redacted": "In de opgeslagen opdracht is iets geheims verborgen: typ de opdracht opnieuw om die uit te voeren.",
+                "none": "Geen van deze computers kan nu een opdracht aannemen."
             }
         },
         "sessions": {

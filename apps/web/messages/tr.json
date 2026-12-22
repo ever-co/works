@@ -12552,6 +12552,127 @@
         }
     },
     "fleet": {
+        "gitIdentity": {
+            "card": {
+                "title": "{node} üzerinde Git",
+                "refresh": "Yeniden oku",
+                "loading": "git ayarları okunuyor…",
+                "name": "Ad",
+                "email": "E-posta",
+                "helper": "Yardımcı",
+                "set": "ayarlı",
+                "notSet": "ayarlı değil",
+                "none": "yok",
+                "canPushYes": "Ever Works ajanlar için push yapabilir: evet, {repositories}",
+                "canPushNo": "Ever Works ajanlar için push yapabilir: hayır, {reason}",
+                "useMine": "Ever Works kimliğimi kullan",
+                "fixHint": "Bu bilgisayarın genel Git ayarlarında adı ve e-postayı ayarlar. Başka hiçbir şey değişmez.",
+                "fixHintIncomplete": "Ad veya e-posta ayarlı değil. Bu işlem ikisini de bu bilgisayarın genel Git ayarlarında ayarlar; başka hiçbir şey değişmez."
+            },
+            "confirm": {
+                "name": "Ad",
+                "email": "E-posta",
+                "nothingElse": "Yalnızca user.name ve user.email değişir. Kimlik bilgisi, jeton veya yardımcı yazılmaz.",
+                "cancel": "İptal",
+                "set": "Kimliği ayarla"
+            },
+            "warnings": {
+                "accountEmail": "Hesabınızın e-postası herkese açık commit’lerde görünecek."
+            },
+            "errors": {
+                "failed": "git kimliği ayarlanamadı.",
+                "readFailed": "git ayarları okunamadı.",
+                "needsManage": "git ayarlarını okumak için {node} üzerinde düğümü --manage ile çalıştırın."
+            },
+            "line": {
+                "loading": "{node} üzerinde git okunuyor…",
+                "needsManage": "{node} üzerinde Git: kontrol için --manage gerekir",
+                "unknown": "{node} üzerinde Git: kontrol edilemedi",
+                "summary": "{node} üzerinde Git   ad {name} · e-posta {email} · Ever Works ajanlar için push yapabilir {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "Bu bilgisayarda bir ajanla düzelt",
+            "dialog": {
+                "title": "Bu bilgisayarda bir ajanla düzelt",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "Tüm bilgisayarlar durduruldu. Oturum başlatmak için Ayarlar → Fleet altında durdurmayı kaldırın.",
+                "loadFailed": "Bilgisayarlarınızın listesi okunamadı.",
+                "computer": "Bilgisayar",
+                "agent": "Ajan",
+                "checkout": "Çalışma kopyası",
+                "firstMessage": "İlk mesaj",
+                "firstMessageHint": "Oturum başlamadan önce düzenleyin. Oturuma ilk iletilen budur.",
+                "noComputer": "Şu anda hiçbir bilgisayar {agent} ajanını çalıştıramıyor.",
+                "runWithAgentHint": "Bu görevi bunun yerine bulutta çalıştırmak için \"Ajanla çalıştır\" düğmesini kullanın.",
+                "noAgent": "Bu göreve atanmış bir ajan yok ve görevin Work’ünün varsayılan ajanı yok.",
+                "online": "çevrimiçi",
+                "offlineShort": "çevrimdışı",
+                "pinned": "sabitlenmiş",
+                "pinNote": "{agent} şu bilgisayara sabitlenmiş: {node}. Bunu {agent} ajanının \"Yetkinlikler\" sekmesinde değiştirebilirsiniz.",
+                "creatingCheckout": "{node} üzerinde çalışma kopyası hazırlanıyor…",
+                "checkoutFailed": "Çalışma kopyası oluşturulamadı.",
+                "checkoutNotReady": "Çalışma kopyasının durumu: {state}; hazır değil. Bilgisayarın \"Çalışma kopyaları\" sekmesinde görebilirsiniz.",
+                "waiting": "{node} bilgisayarının oturumu başlatması bekleniyor…",
+                "notStartedYet": "{node} oturumu henüz başlatmadı.",
+                "keepWaiting": "Beklemeye devam et",
+                "openSession": "Oturumu aç",
+                "started": "{agent}, {node} üzerinde çalışıyor.",
+                "busy": "{agent} zaten bu görev üzerinde çalışıyor.",
+                "alreadyWorking": "{agent} zaten bir oturumda bu görev üzerinde çalışıyor.",
+                "failed": "Oturum başlatılamadı.",
+                "close": "Kapat",
+                "cancel": "İptal",
+                "start": "Oturumu başlat",
+                "starting": "Başlatılıyor…"
+            },
+            "sources": {
+                "assignee": "Atandı",
+                "task": "Görevin ajanı",
+                "workDefault": "Work varsayılanı"
+            },
+            "reasons": {
+                "offline": "Çevrimdışı",
+                "needsWork": "{node} üzerinde --work gerekir",
+                "missingCli": "{agent} için {cli} gerekir",
+                "noSlot": "Ajan için boş yer yok",
+                "notPinned": "{agent} bu bilgisayara sabitlenmemiş",
+                "killSwitch": "Tüm bilgisayarlar durduruldu",
+                "noAccess": "Sizin bilgisayarınız değil"
+            },
+            "checkout": {
+                "label": "Çalışma kopyası",
+                "worktree": "{branch} üzerinde yeni {path} worktree",
+                "worktreeNoBranch": "Yeni {path} worktree",
+                "existing": "Doğrudan {path}",
+                "clone": "Yeni {repository} klonu",
+                "noMatching": "{node} üzerinde henüz {repository} çalışma kopyası yok. Yeni bir klon bunu oluşturur.",
+                "noRepository": "Bu görevin Work’ünün deposu yok: bilgisayardaki bir çalışma kopyasında veya ana klasörde başlayın.",
+                "none": "Yok (ana klasör)"
+            },
+            "cost": "{node} üzerinde {agent} ajanının modeliyle ({model}) bir oturum başlatır. Maliyet oturumda ve {slug} görevinde görünür.",
+            "costNoModel": "{node} üzerinde {agent} ajanının modeliyle bir oturum başlatır. Maliyet oturumda ve {slug} görevinde görünür.",
+            "block": {
+                "title": "Bilgisayar",
+                "empty": "Henüz bir bilgisayarda oturum yok",
+                "unknownNode": "bir bilgisayar",
+                "unknownAgent": "bir ajan",
+                "endedAgo": "{ago} önce sona erdi",
+                "ended": "Sona erdi",
+                "open": "Aç",
+                "end": "Sonlandır",
+                "offlineAgo": "{node} çevrimdışı, son görülme {ago} önce",
+                "offline": "{node} çevrimdışı",
+                "noPr": "henüz PR yok"
+            },
+            "chip": {
+                "title": "Görev {slug}: {title}"
+            },
+            "pr": {
+                "head": "Pull Request #{number} · {branch} dalına geçilir",
+                "forkReadOnly": "Bir çataldan: {agent} inceleyip yorum yapabilir, push yapamaz"
+            }
+        },
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "Çalışma kopyasında değil",
@@ -12918,6 +13039,147 @@
                 "delete": "Sil",
                 "forget": "Listeden çıkar",
                 "failed": "Silinemedi."
+            }
+        },
+        "history": {
+            "heading": "Geçmiş",
+            "regionLabel": "{name} sağlık geçmişi",
+            "rangeLabel": "Aralık",
+            "metricsLabel": "Çizgiler",
+            "ranges": {
+                "1h": "1 sa",
+                "24h": "24 sa",
+                "7d": "7 gün",
+                "90d": "90 gün"
+            },
+            "rangeWords": {
+                "1h": "son bir saatte",
+                "24h": "son 24 saatte",
+                "7d": "son 7 günde",
+                "90d": "son 90 günde"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "Bellek",
+                "disk": "Disk"
+            },
+            "off": "Geçmiş bu dağıtımda kapalı.",
+            "empty": "Henüz ölçüm yok: ilk ölçüm, bilgisayarın bir sonraki bildirimiyle gelir.",
+            "loading": "Geçmiş yükleniyor…",
+            "error": "Geçmiş yüklenemedi.",
+            "tryAgain": "Yeniden dene",
+            "valuePercent": "%{value}",
+            "summary": "{metric}: {range} ortalama %{mean}, en yüksek %{peak} ({time}).",
+            "summaryNoPeak": "{metric}: {range} ortalama %{mean}.",
+            "summaryNone": "{metric}: {range} ölçüm yok.",
+            "gapNote": "Çizgideki boşluklar, bilgisayarın bildirim göndermediği zamanlardır.",
+            "sparklineLabel": "Son bir saatte CPU"
+        },
+        "commands": {
+            "title": "Komut çalıştır",
+            "sandbox": "Bunlar gerçek makinelerdir, deneme ortamı değil. Komut sizin adınıza, oturum açma kabuğunuzda çalışır.",
+            "costNote": "Komut çalıştırmak model jetonu veya kredi harcamaz.",
+            "stop": "Durdur",
+            "composer": {
+                "label": "Komut",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "Zaman aşımı",
+                "timeoutMinutes": "{minutes} dk",
+                "folder": "Klasör",
+                "folderPlaceholder": "Ana klasör (~)",
+                "run": "{count} bilgisayarda çalıştır",
+                "runNone": "Çalıştır",
+                "scheduleThis": "Bunu zamanla…"
+            },
+            "picker": {
+                "label": "Nerede",
+                "none": "Şu anda komut alabilecek bir bilgisayar yok",
+                "reasons": {
+                    "offline": "çevrimdışı · son görülme {time} önce",
+                    "offlineNever": "çevrimdışı",
+                    "manageOff": "yönetim kapalı: düğümü --manage ile çalıştırın",
+                    "notAllowed": "{name} bilgisayarının sahibi, üzerinde komut çalıştırmanıza izin vermedi",
+                    "paused": "duraklatıldı",
+                    "disabled": "devre dışı",
+                    "enrolling": "hâlâ kaydediliyor",
+                    "cluster": "küme düğümü",
+                    "linkDown": "şu anda bağlı değil"
+                }
+            },
+            "confirm": {
+                "title": "{count} bilgisayarda çalıştırılsın mı?",
+                "titleOne": "{name} üzerinde çalıştırılsın mı?",
+                "description": "Komutu ve nerede çalışacağını kontrol edin.",
+                "line": "{name} · {os} · makinenin sahibi olarak {shell}, klasör: {folder}",
+                "lineNoOs": "{name} · makinenin sahibi olarak {shell}, klasör: {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "Zaman aşımı {minutes} dk · hiçbir şey yazılamaz (onay soruları başarısız olur: -y ekleyin)",
+                "nothingRunnable": "Bu bilgisayarların hiçbiri bunu çalıştıramaz.",
+                "cancel": "İptal",
+                "run": "{count} bilgisayarda çalıştır",
+                "running": "Başlatılıyor…"
+            },
+            "card": {
+                "running": "çalışıyor · {duration}",
+                "linkDown": "{name} ile bağlantı koptu: komut orada hâlâ çalışıyor olabilir",
+                "done": "✓ {duration}",
+                "exit": "Çıkış kodu {code} · {duration}",
+                "timedOut": "{clock} sonra zaman aşımına uğradı",
+                "killSwitch": "Fleet durdurması nedeniyle durduruldu",
+                "drain": "Durduruldu: Fleet boşaltılıyor",
+                "linkLost": "{name} ile bağlantı koptu: tam çıktı bilgisayarda duruyor",
+                "nodeRestart": "Komut çalışırken {name} yeniden başlatıldı",
+                "cancelled": "Durduruldu",
+                "shellFailed": "Kabuk başlatılamadı: {hint}",
+                "refused": "{hint}",
+                "failed": "Başarısız · {duration}",
+                "truncated": "ilk 64 KiB ve son 64 KiB gösteriliyor",
+                "capped": "Çıktı 10 MiB ile sınırlandı",
+                "noOutput": "Çıktı yok",
+                "removed": "kaldırılan bir bilgisayar",
+                "expand": "Genişlet",
+                "collapse": "Daralt",
+                "copy": "Kopyala",
+                "copied": "Kopyalandı",
+                "fullOutput": "Tam çıktıyı aç",
+                "fullOutputOffline": "Tam çıktı {name} üzerinde ve bu bilgisayar çevrimdışı",
+                "fullOutputNone": "Bilgisayar bu çalıştırmanın tam çıktısını saklamadı",
+                "fullOutputLoading": "Okunuyor…",
+                "fullOutputFailed": "Tam çıktı okunamadı."
+            },
+            "summary": {
+                "running": "{running} / {total} çalışıyor",
+                "allDone": "Tümü bitti · {duration}",
+                "someFailed": "{failed} / {total} başarısız · {duration}"
+            },
+            "recent": {
+                "title": "Son kullanılanlar",
+                "empty": "Henüz komut yok",
+                "loading": "Son komutlar yükleniyor"
+            },
+            "empty": {
+                "title": "Henüz bilgisayar yok",
+                "body": "Üzerinde komut çalıştırmak için bir bilgisayar ekleyin."
+            },
+            "errors": {
+                "generic": "Komut gönderilemedi.",
+                "withHint": "{hint}",
+                "network": "Ever Works’e ulaşılamadı. Yeniden deneyin."
+            },
+            "menu": {
+                "runCommand": "Komut çalıştır…",
+                "notAllowed": "{name} bilgisayarının sahibi, üzerinde komut çalıştırmanıza izin vermedi"
+            },
+            "last": {
+                "label": "Son komut:",
+                "ago": "{time} önce",
+                "open": "Komutlar"
+            },
+            "rerun": {
+                "action": "Yeniden çalıştır",
+                "label": "Yeniden çalıştır: {command}",
+                "redacted": "Kaydedilen komutun bir kısmı gizlendi: çalıştırmak için yeniden yazın.",
+                "none": "Bu bilgisayarların hiçbiri şu anda komut alamaz."
             }
         },
         "sessions": {

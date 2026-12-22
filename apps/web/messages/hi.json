@@ -12552,6 +12552,127 @@
         }
     },
     "fleet": {
+        "gitIdentity": {
+            "card": {
+                "title": "{node} पर Git",
+                "refresh": "फिर से पढ़ें",
+                "loading": "git सेटिंग्स पढ़ी जा रही हैं…",
+                "name": "नाम",
+                "email": "ईमेल",
+                "helper": "हेल्पर",
+                "set": "सेट है",
+                "notSet": "सेट नहीं है",
+                "none": "कोई नहीं",
+                "canPushYes": "Ever Works एजेंटों के लिए पुश कर सकता है: हाँ, {repositories}",
+                "canPushNo": "Ever Works एजेंटों के लिए पुश कर सकता है: नहीं, {reason}",
+                "useMine": "मेरी Ever Works पहचान का उपयोग करें",
+                "fixHint": "इस कंप्यूटर की ग्लोबल Git सेटिंग्स में नाम और ईमेल सेट करता है। और कुछ नहीं बदलता।",
+                "fixHintIncomplete": "नाम या ईमेल सेट नहीं है। यह दोनों को इस कंप्यूटर की ग्लोबल Git सेटिंग्स में सेट करता है; और कुछ नहीं बदलता।"
+            },
+            "confirm": {
+                "name": "नाम",
+                "email": "ईमेल",
+                "nothingElse": "केवल user.name और user.email बदलते हैं। कोई क्रेडेंशियल, टोकन या हेल्पर नहीं लिखा जाता।",
+                "cancel": "रद्द करें",
+                "set": "पहचान सेट करें"
+            },
+            "warnings": {
+                "accountEmail": "आपके खाते का ईमेल सार्वजनिक कमिट में दिखेगा।"
+            },
+            "errors": {
+                "failed": "git पहचान सेट नहीं हो सकी।",
+                "readFailed": "git सेटिंग्स पढ़ी नहीं जा सकीं।",
+                "needsManage": "{node} की git सेटिंग्स पढ़ने के लिए वहाँ नोड को --manage के साथ चलाएँ।"
+            },
+            "line": {
+                "loading": "{node} पर git पढ़ा जा रहा है…",
+                "needsManage": "{node} पर Git: जाँचने के लिए --manage ज़रूरी है",
+                "unknown": "{node} पर Git: जाँचा नहीं जा सका",
+                "summary": "{node} पर Git   नाम {name} · ईमेल {email} · Ever Works एजेंटों के लिए पुश कर सकता है {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "इस कंप्यूटर पर एजेंट से ठीक कराएँ",
+            "dialog": {
+                "title": "इस कंप्यूटर पर एजेंट से ठीक कराएँ",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "सभी कंप्यूटर रोक दिए गए हैं। सत्र शुरू करने के लिए सेटिंग्स → Fleet में रोक हटाएँ।",
+                "loadFailed": "आपके कंप्यूटरों की सूची पढ़ी नहीं जा सकी।",
+                "computer": "कंप्यूटर",
+                "agent": "एजेंट",
+                "checkout": "चेकआउट",
+                "firstMessage": "पहला संदेश",
+                "firstMessageHint": "सत्र शुरू होने से पहले इसे संपादित करें। सत्र को सबसे पहले यही मिलता है।",
+                "noComputer": "अभी कोई कंप्यूटर {agent} को नहीं चला सकता।",
+                "runWithAgentHint": "इसके बजाय इस टास्क को क्लाउड में चलाने के लिए \"एजेंट के साथ चलाएँ\" का उपयोग करें।",
+                "noAgent": "इस टास्क को कोई एजेंट असाइन नहीं है और इसके Work का कोई डिफ़ॉल्ट एजेंट नहीं है।",
+                "online": "ऑनलाइन",
+                "offlineShort": "ऑफ़लाइन",
+                "pinned": "पिन किया गया",
+                "pinNote": "{agent} को {node} पर पिन किया गया है। इसे {agent} के \"क्षमताएँ\" टैब में बदलें।",
+                "creatingCheckout": "{node} पर चेकआउट तैयार हो रहा है…",
+                "checkoutFailed": "चेकआउट बनाया नहीं जा सका।",
+                "checkoutNotReady": "चेकआउट की स्थिति: {state}; यह तैयार नहीं है। इसे कंप्यूटर के \"चेकआउट\" टैब में देखें।",
+                "waiting": "{node} के सत्र शुरू करने की प्रतीक्षा है…",
+                "notStartedYet": "{node} ने अभी तक सत्र शुरू नहीं किया है।",
+                "keepWaiting": "प्रतीक्षा जारी रखें",
+                "openSession": "सत्र खोलें",
+                "started": "{agent} {node} पर काम कर रहा है।",
+                "busy": "{agent} पहले से इस टास्क पर काम कर रहा है।",
+                "alreadyWorking": "{agent} पहले से एक सत्र में इस टास्क पर काम कर रहा है।",
+                "failed": "सत्र शुरू नहीं हो सका।",
+                "close": "बंद करें",
+                "cancel": "रद्द करें",
+                "start": "सत्र शुरू करें",
+                "starting": "शुरू हो रहा है…"
+            },
+            "sources": {
+                "assignee": "असाइन किया गया",
+                "task": "टास्क का एजेंट",
+                "workDefault": "Work का डिफ़ॉल्ट"
+            },
+            "reasons": {
+                "offline": "ऑफ़लाइन",
+                "needsWork": "{node} पर --work ज़रूरी है",
+                "missingCli": "{agent} को {cli} चाहिए",
+                "noSlot": "एजेंट के लिए कोई खाली स्लॉट नहीं",
+                "notPinned": "{agent} इस कंप्यूटर पर पिन नहीं है",
+                "killSwitch": "सभी कंप्यूटर रोक दिए गए हैं",
+                "noAccess": "आपका कंप्यूटर नहीं है"
+            },
+            "checkout": {
+                "label": "चेकआउट",
+                "worktree": "{path} का नया worktree, {branch} पर",
+                "worktreeNoBranch": "{path} का नया worktree",
+                "existing": "सीधे {path}",
+                "clone": "{repository} का नया क्लोन",
+                "noMatching": "{node} पर {repository} का अभी कोई चेकआउट नहीं है। नया क्लोन एक बना देता है।",
+                "noRepository": "इस टास्क के Work की कोई रिपॉज़िटरी नहीं है: कंप्यूटर के किसी चेकआउट में या होम फ़ोल्डर में शुरू करें।",
+                "none": "कोई नहीं (होम फ़ोल्डर)"
+            },
+            "cost": "{node} पर {agent} के मॉडल ({model}) के साथ सत्र शुरू करता है। लागत सत्र में और {slug} पर दिखती है।",
+            "costNoModel": "{node} पर {agent} के मॉडल के साथ सत्र शुरू करता है। लागत सत्र में और {slug} पर दिखती है।",
+            "block": {
+                "title": "कंप्यूटर",
+                "empty": "किसी कंप्यूटर पर अभी कोई सत्र नहीं",
+                "unknownNode": "एक कंप्यूटर",
+                "unknownAgent": "एजेंट",
+                "endedAgo": "{ago} पहले समाप्त",
+                "ended": "समाप्त",
+                "open": "खोलें",
+                "end": "समाप्त करें",
+                "offlineAgo": "{node} ऑफ़लाइन है, अंतिम बार {ago} पहले देखा गया",
+                "offline": "{node} ऑफ़लाइन है",
+                "noPr": "अभी कोई PR नहीं"
+            },
+            "chip": {
+                "title": "टास्क {slug}: {title}"
+            },
+            "pr": {
+                "head": "पुल रिक्वेस्ट #{number} · इसकी ब्रांच {branch} चेकआउट होती है",
+                "forkReadOnly": "फ़ोर्क से: {agent} समीक्षा और टिप्पणी कर सकता है, पुश नहीं कर सकता"
+            }
+        },
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "किसी चेकआउट में नहीं",
@@ -12918,6 +13039,147 @@
                 "delete": "हटाएँ",
                 "forget": "सूची से निकालें",
                 "failed": "इसे हटाया नहीं जा सका।"
+            }
+        },
+        "history": {
+            "heading": "इतिहास",
+            "regionLabel": "{name} के स्वास्थ्य का इतिहास",
+            "rangeLabel": "अवधि",
+            "metricsLabel": "रेखाएँ",
+            "ranges": {
+                "1h": "1 घं॰",
+                "24h": "24 घं॰",
+                "7d": "7 दिन",
+                "90d": "90 दिन"
+            },
+            "rangeWords": {
+                "1h": "पिछले एक घंटे",
+                "24h": "पिछले 24 घंटों",
+                "7d": "पिछले 7 दिनों",
+                "90d": "पिछले 90 दिनों"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "मेमोरी",
+                "disk": "डिस्क"
+            },
+            "off": "इस डिप्लॉयमेंट पर इतिहास बंद है।",
+            "empty": "अभी कोई माप नहीं: पहला माप कंप्यूटर के अगले संपर्क पर आएगा।",
+            "loading": "इतिहास लोड हो रहा है…",
+            "error": "इतिहास लोड नहीं हो सका।",
+            "tryAgain": "पुनः प्रयास",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: {range} में औसत {mean}%, अधिकतम {peak}% ({time})।",
+            "summaryNoPeak": "{metric}: {range} में औसत {mean}%।",
+            "summaryNone": "{metric}: {range} में कोई माप नहीं।",
+            "gapNote": "रेखा में खाली जगह वह समय है जब कंप्यूटर संपर्क में नहीं था।",
+            "sparklineLabel": "पिछले एक घंटे का CPU"
+        },
+        "commands": {
+            "title": "कमांड चलाएँ",
+            "sandbox": "ये असली मशीनें हैं, सैंडबॉक्स नहीं। कमांड आपके नाम से, आपके लॉगिन शेल में चलता है।",
+            "costNote": "कमांड चलाने में मॉडल के टोकन या क्रेडिट खर्च नहीं होते।",
+            "stop": "रोकें",
+            "composer": {
+                "label": "कमांड",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "समय सीमा",
+                "timeoutMinutes": "{minutes} मिनट",
+                "folder": "फ़ोल्डर",
+                "folderPlaceholder": "होम फ़ोल्डर (~)",
+                "run": "{count} पर चलाएँ",
+                "runNone": "चलाएँ",
+                "scheduleThis": "इसे शेड्यूल करें…"
+            },
+            "picker": {
+                "label": "कहाँ",
+                "none": "अभी कोई कंप्यूटर कमांड नहीं ले सकता",
+                "reasons": {
+                    "offline": "ऑफ़लाइन · अंतिम बार {time} पहले देखा गया",
+                    "offlineNever": "ऑफ़लाइन",
+                    "manageOff": "प्रबंधन बंद है: नोड को --manage के साथ चलाएँ",
+                    "notAllowed": "{name} के मालिक ने आपको इस पर कमांड चलाने की अनुमति नहीं दी है",
+                    "paused": "रुका हुआ",
+                    "disabled": "अक्षम",
+                    "enrolling": "अभी एनरोल हो रहा है",
+                    "cluster": "क्लस्टर नोड",
+                    "linkDown": "अभी कनेक्ट नहीं है"
+                }
+            },
+            "confirm": {
+                "title": "{count} कंप्यूटरों पर चलाएँ?",
+                "titleOne": "{name} पर चलाएँ?",
+                "description": "कमांड और उसके चलने की जगह जाँच लें।",
+                "line": "{name} · {os} · {shell}, मशीन के मालिक के रूप में, {folder} में",
+                "lineNoOs": "{name} · {shell}, मशीन के मालिक के रूप में, {folder} में",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "समय सीमा {minutes} मिनट · कुछ टाइप नहीं किया जा सकता (पुष्टि के सवाल विफल होते हैं: -y जोड़ें)",
+                "nothingRunnable": "इनमें से कोई कंप्यूटर इसे नहीं चला सकता।",
+                "cancel": "रद्द करें",
+                "run": "{count} पर चलाएँ",
+                "running": "शुरू हो रहा है…"
+            },
+            "card": {
+                "running": "चल रहा है · {duration}",
+                "linkDown": "{name} से कनेक्शन टूट गया: हो सकता है कि कमांड वहाँ अब भी चल रहा हो",
+                "done": "✓ {duration}",
+                "exit": "एग्ज़िट कोड {code} · {duration}",
+                "timedOut": "{clock} के बाद समय समाप्त",
+                "killSwitch": "Fleet स्टॉप से रोका गया",
+                "drain": "रोका गया: Fleet ड्रेन हो रहा है",
+                "linkLost": "{name} से कनेक्शन टूट गया: पूरा आउटपुट कंप्यूटर पर ही है",
+                "nodeRestart": "कमांड चलने के दौरान {name} रीस्टार्ट हुआ",
+                "cancelled": "रोका गया",
+                "shellFailed": "शेल शुरू नहीं हो सका: {hint}",
+                "refused": "{hint}",
+                "failed": "विफल · {duration}",
+                "truncated": "पहले 64 KiB और आखिरी 64 KiB दिखाए गए हैं",
+                "capped": "आउटपुट 10 MiB तक सीमित किया गया",
+                "noOutput": "कोई आउटपुट नहीं",
+                "removed": "हटाया गया कंप्यूटर",
+                "expand": "विस्तार करें",
+                "collapse": "संक्षिप्त करें",
+                "copy": "कॉपी करें",
+                "copied": "कॉपी हो गया",
+                "fullOutput": "पूरा आउटपुट खोलें",
+                "fullOutputOffline": "पूरा आउटपुट {name} पर है, जो ऑफ़लाइन है",
+                "fullOutputNone": "कंप्यूटर ने इस बार का पूरा आउटपुट नहीं रखा",
+                "fullOutputLoading": "पढ़ा जा रहा है…",
+                "fullOutputFailed": "पूरा आउटपुट पढ़ा नहीं जा सका।"
+            },
+            "summary": {
+                "running": "{total} में से {running} चल रहे हैं",
+                "allDone": "सभी पूरे हुए · {duration}",
+                "someFailed": "{total} में से {failed} विफल · {duration}"
+            },
+            "recent": {
+                "title": "हाल के",
+                "empty": "अभी कोई कमांड नहीं",
+                "loading": "हाल के कमांड लोड हो रहे हैं"
+            },
+            "empty": {
+                "title": "अभी कोई कंप्यूटर नहीं",
+                "body": "कमांड चलाने के लिए एक कंप्यूटर जोड़ें।"
+            },
+            "errors": {
+                "generic": "कमांड भेजा नहीं जा सका।",
+                "withHint": "{hint}",
+                "network": "Ever Works तक पहुँचा नहीं जा सका। फिर से प्रयास करें।"
+            },
+            "menu": {
+                "runCommand": "कमांड चलाएँ…",
+                "notAllowed": "{name} के मालिक ने आपको इस पर कमांड चलाने की अनुमति नहीं दी है"
+            },
+            "last": {
+                "label": "पिछला कमांड:",
+                "ago": "{time} पहले",
+                "open": "कमांड"
+            },
+            "rerun": {
+                "action": "फिर से चलाएँ",
+                "label": "{command} फिर से चलाएँ",
+                "redacted": "सहेजे गए कमांड का एक हिस्सा छिपाया गया था: चलाने के लिए उसे फिर से टाइप करें।",
+                "none": "इनमें से कोई कंप्यूटर अभी कमांड नहीं ले सकता।"
             }
         },
         "sessions": {
