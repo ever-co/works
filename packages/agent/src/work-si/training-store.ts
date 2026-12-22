@@ -4,10 +4,17 @@ import type { DataSource } from 'typeorm';
 import { WorkSiTraining } from '../entities/work-si-training.entity';
 import { signature, verified } from './evidence';
 
+export interface TrainingGeneration {
+    ownerScopeDigest: string;
+    ownershipEpoch: number;
+    policyEpoch: number;
+}
+
 interface Decision {
     actor: string;
     recordedAt: number;
     digest: string;
+    generation?: TrainingGeneration;
     approval?: WorkSiTrainingView['approval'];
 }
 
@@ -34,7 +41,12 @@ export class TrainingStore {
         return { revision, decision };
     }
 
-    async append(workId: string, key: string, previous: number, decision: Decision) {
+    async append(
+        workId: string,
+        key: string,
+        previous: number,
+        decision: Decision & { generation: TrainingGeneration },
+    ) {
         const revision = previous + 1;
         const mac = signature(key, material(workId, revision, decision));
         const repo = this.db.getRepository(WorkSiTraining);

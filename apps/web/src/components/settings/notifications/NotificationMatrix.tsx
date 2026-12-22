@@ -9,6 +9,7 @@ import {
     type NotificationMatrixEventDto,
 } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import {
     loadNotificationMatrix,
@@ -85,6 +86,7 @@ const UNKNOWN_CHANNEL = /unknown or unauthorized notification channel/i;
  */
 export function NotificationMatrix({ initialMatrix }: { initialMatrix: NotificationMatrixDto }) {
     const t = useTranslations('notifications-v2.preferences');
+    const dateTimeText = useDateTimeText();
 
     const [matrix, setMatrix] = useState<NotificationMatrixDto>(initialMatrix);
     const [selections, setSelections] = useState<Record<string, string[]>>(() =>
@@ -375,18 +377,7 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
         }
     };
 
-    const formatTime = (iso: string) => {
-        try {
-            return new Intl.DateTimeFormat(undefined, {
-                month: 'short',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-            }).format(new Date(iso));
-        } catch {
-            return iso;
-        }
-    };
+    const formatTime = (iso: string) => dateTimeText(iso, DAY_AND_TIME);
 
     const changing = rowsChangedByReset(matrix.events, selections);
 

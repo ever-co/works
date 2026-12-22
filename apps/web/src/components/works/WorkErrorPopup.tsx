@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react';
 import { AlertCircle, AlertTriangle, ArrowRight, Check, Clipboard } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 
 /** Map a known error message to the most relevant settings page. */
@@ -54,20 +55,6 @@ export function getSettingsLink(
     return null;
 }
 
-/** Returns a compact relative time string, e.g. "3h ago", "2d ago". */
-function relativeTime(dateStr: string): string {
-    const diff = Date.now() - new Date(dateStr).getTime();
-    const s = Math.floor(diff / 1000);
-    if (s < 60) return 'just now';
-    const m = Math.floor(s / 60);
-    if (m < 60) return `${m}m ago`;
-    const h = Math.floor(m / 60);
-    if (h < 24) return `${h}h ago`;
-    const d = Math.floor(h / 24);
-    if (d < 30) return `${d}d ago`;
-    return new Date(dateStr).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
-
 interface WorkErrorPopupProps {
     workId: string;
     /** Error message (generation error or config-sync error) */
@@ -92,6 +79,7 @@ export function WorkErrorPopup({
     updatedAt,
 }: WorkErrorPopupProps) {
     const t = useTranslations('dashboard.workCard');
+    const relativeTimeText = useRelativeTimeText();
     const [copied, setCopied] = useState(false);
     const settingsLink = message ? getSettingsLink(message, workId) : null;
     const activityHref = ROUTES.DASHBOARD_WORK_ACTIVITY(workId);
@@ -132,7 +120,7 @@ export function WorkErrorPopup({
                 </div>
                 {updatedAt && (
                     <span className="text-[10px] text-text-muted dark:text-zinc-500 shrink-0">
-                        {relativeTime(updatedAt)}
+                        {relativeTimeText(updatedAt)}
                     </span>
                 )}
             </div>

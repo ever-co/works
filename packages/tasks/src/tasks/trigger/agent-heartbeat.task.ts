@@ -41,6 +41,39 @@ interface HeartbeatAgent {
     heartbeatCadence?: string | null;
 }
 
+interface ReleaseSchedule {
+    agent: HeartbeatAgent;
+    nextSlot: Date | null;
+}
+
+/**
+ * The Agent's schedule when this run releases it. A cadence saved while the
+ * Agent was running reaches the row without a slot, because only an active
+ * Agent gets one there: computed from the cadence read when the run started,
+ * the release left a newly scheduled Agent with no next heartbeat, shown as
+ * scheduled and never run. So the Agent is read again just before the
+ * release; when that read fails, the Agent from the start is used, as before.
+ */
+async function scheduleAtRelease(
+    agents: AgentRepository,
+    agent: HeartbeatAgent,
+): Promise<ReleaseSchedule> {
+    const current = await currentHeartbeatAgent(agents, agent);
+    return { agent: current, nextSlot: computeNextHeartbeat(current.heartbeatCadence ?? null) };
+}
+
+async function currentHeartbeatAgent(
+    agents: AgentRepository,
+    agent: HeartbeatAgent,
+): Promise<HeartbeatAgent> {
+    try {
+        const fresh = await agents.findById(agent.id);
+        return fresh ?? agent;
+    } catch {
+        return agent;
+    }
+}
+
 /**
  * True when a scheduled cadence produced no next slot. A manual cadence
  * answers null by design and is released as before.
@@ -173,10 +206,11 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 };
             }
             if (run && run.status === 'cancelled') {
-                const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
+                const schedule = await scheduleAtRelease(agents, agent);
+                const nextSlot = schedule.nextSlot;
                 await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
-                if (scheduleLost(agent.heartbeatCadence, nextSlot)) {
-                    await pauseForLostSchedule(appContext, agent, run.id);
+                if (scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
+                    await pauseForLostSchedule(appContext, schedule.agent, run.id);
                 }
                 return {
                     status: 'skipped',
@@ -187,10 +221,11 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 };
             }
             if (run && run.status !== 'queued' && run.status !== 'running') {
-                const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
+                const schedule = await scheduleAtRelease(agents, agent);
+                const nextSlot = schedule.nextSlot;
                 await agents.releaseAfterRun(agent.id, nextSlot, run.status);
-                if (scheduleLost(agent.heartbeatCadence, nextSlot)) {
-                    await pauseForLostSchedule(appContext, agent, run.id);
+                if (scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
+                    await pauseForLostSchedule(appContext, schedule.agent, run.id);
                 }
                 return {
                     status: 'skipped',
@@ -259,7 +294,8 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 );
             }
 
-            const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
+            const schedule = await scheduleAtRelease(agents, agent);
+            const nextSlot = schedule.nextSlot;
             const completed = result.status === 'assembled' || result.status === 'dispatched';
             const cancelled = result.status === 'cancelled';
             const uncounted = UNCOUNTED_HEARTBEAT_RESULTS.has(result.status);
@@ -279,8 +315,8 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 const failure = await agents.incrementErrorCount(agent.id, nextSlot);
                 pausedByFailures = failure.paused;
             }
-            if (!pausedByFailures && scheduleLost(agent.heartbeatCadence, nextSlot)) {
-                await pauseForLostSchedule(appContext, agent, run.id);
+            if (!pausedByFailures && scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
+                await pauseForLostSchedule(appContext, schedule.agent, run.id);
             }
 
             return {

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CalendarClock } from 'lucide-react';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { Task } from '@/lib/api/tasks';
 
@@ -13,6 +14,7 @@ import type { Task } from '@/lib/api/tasks';
  */
 export function TaskDueChip({ task }: { task: Pick<Task, 'dueAt' | 'status'> }) {
     const t = useTranslations('dashboard.tasksPage.planning');
+    const dateTimeText = useDateTimeText();
     // The clock is read on mount and again the moment the deadline passes, never
     // in the render body (`react-hooks/purity`), so a card that becomes overdue
     // while the board is open turns red without a reload.
@@ -28,14 +30,13 @@ export function TaskDueChip({ task }: { task: Pick<Task, 'dueAt' | 'status'> }) 
         return () => clearTimeout(timer);
     }, [dueMs, closed]);
     if (!task.dueAt || Number.isNaN(dueMs)) return null;
-    const due = new Date(dueMs);
     const overdue = !closed && dueMs < now;
-    const date = due.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const date = dateTimeText(dueMs, { month: 'short', day: 'numeric' });
     return (
         <span
             data-testid="task-due-chip"
             data-overdue={overdue ? 'true' : 'false'}
-            title={due.toLocaleString()}
+            title={dateTimeText(dueMs)}
             className={cn(
                 'inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded',
                 overdue
