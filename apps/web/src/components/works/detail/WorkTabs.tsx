@@ -399,10 +399,14 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
         if (typeof ResizeObserver === 'undefined') {
             return undefined;
         }
-        const observer = new ResizeObserver(() => revealActiveTab(strip));
+        const observer = new ResizeObserver(() => {
+            revealActiveTab(strip);
+        });
         observer.observe(strip);
         observer.observe(row);
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+        };
     }, [activeHref]);
 
     return (
