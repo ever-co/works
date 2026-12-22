@@ -10,7 +10,7 @@ import type { AgentRunRepository } from './agent-run.repository';
 
 /**
  * An active Agent with a schedule and no next heartbeat never ran again:
- * the due scan needs a slot. The sweep gives it one, one full interval from
+ * the due scan needs a slot. The sweep gives it one, at least an hour from
  * now, and leaves every Agent that should not run on its own as it is.
  */
 describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({ options }) => {
@@ -21,7 +21,9 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
     let slugSeq = 0;
 
     const HOURLY = '0 * * * *';
+    const MONTHLY = '0 9 1 * *';
     const NEVER = '0 0 30 2 *';
+    const HOUR_MS = 60 * 60_000;
     const FIRST_ID = '00000000-0000-4000-8000-00000000000a';
     const SECOND_ID = '00000000-0000-4000-8000-00000000000b';
     const LAST_ID = '00000000-0000-4000-8000-00000000000c';
@@ -72,11 +74,10 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
         return row.nextHeartbeatAt;
     }
 
-    function secondSlotAfter(now: Date): Date {
-        const first = computeNextHeartbeat(HOURLY, now);
-        const second = first ? computeNextHeartbeat(HOURLY, first) : null;
-        if (!second) throw new Error('hourly cadence has no second slot');
-        return second;
+    function firstSlotAnHourAfter(cadence: string, now: Date): Date {
+        const slot = computeNextHeartbeat(cadence, new Date(now.getTime() + HOUR_MS - 1));
+        if (!slot) throw new Error(`${cadence} has no upcoming time`);
+        return slot;
     }
 
     it('lists an active, scheduled Agent with no next heartbeat', async () => {
@@ -145,23 +146,28 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
             );
         }
 
-        it('gives the Agent its slot one full interval from now, never the next one', async () => {
-            const agent = await agentWith();
-            const before = new Date();
+        it.each([
+            ['an hourly', HOURLY],
+            ['a monthly', MONTHLY],
+        ])(
+            'gives %s Agent the first upcoming time at least an hour from now',
+            async (_label, cadence) => {
+                const agent = await agentWith({ heartbeatCadence: cadence });
+                const before = new Date();
 
-            await dispatcher().dispatchDue(null);
+                await dispatcher().dispatchDue(null);
 
-            const slot = await slotOf(agent);
-            const after = new Date();
-            expect(slot).toBeInstanceOf(Date);
-            const earliest = secondSlotAfter(before).getTime();
-            const latest = secondSlotAfter(after).getTime();
-            expect((slot as Date).getTime()).toBeGreaterThanOrEqual(earliest);
-            expect((slot as Date).getTime()).toBeLessThanOrEqual(latest);
-            expect((slot as Date).getTime() - after.getTime()).toBeGreaterThan(
-                60 * 60_000 - 60_000,
-            );
-        });
+                const slot = await slotOf(agent);
+                const after = new Date();
+                expect(slot).toBeInstanceOf(Date);
+                const time = (slot as Date).getTime();
+                expect(time).toBeGreaterThanOrEqual(before.getTime() + HOUR_MS);
+                expect(time).toBeGreaterThanOrEqual(
+                    firstSlotAnHourAfter(cadence, before).getTime(),
+                );
+                expect(time).toBeLessThanOrEqual(firstSlotAnHourAfter(cadence, after).getTime());
+            },
+        );
 
         it('gives one slot when two sweeps run at the same moment', async () => {
             const agent = await agentWith();

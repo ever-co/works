@@ -72,16 +72,17 @@ function emptyDispatchSummary(limit: number): AgentDispatchSummary {
     };
 }
 
+const LOST_SCHEDULE_DELAY_MS = 60 * 60_000;
+
 /**
- * The slot a lost schedule gets back: the second upcoming one, so it lies at
- * least one full interval of the cadence from now. Agents the sweep finds
- * all at once, as on the first sweep after a release, never start at once.
+ * The slot a lost schedule gets back: the first upcoming time at least an
+ * hour from now, so the Agents the first sweep after a release finds do not
+ * start the moment it runs.
  */
-function slotOneIntervalAway(cadence: string, now: Date): Date | null {
-    const nextSlot = computeNextHeartbeat(cadence, now);
-    if (!nextSlot) return null;
-    const secondSlot = computeNextHeartbeat(cadence, nextSlot);
-    return secondSlot ?? nextSlot;
+function slotAnHourAway(cadence: string, now: Date): Date | null {
+    // One millisecond back so a time that falls exactly an hour from now counts.
+    const from = new Date(now.getTime() + LOST_SCHEDULE_DELAY_MS - 1);
+    return computeNextHeartbeat(cadence, from);
 }
 
 function canEnqueue(
@@ -624,10 +625,10 @@ export class AgentScheduleDispatcherService {
 
     /**
      * Give a slot back to active, scheduled Agents that have none (see
-     * `AgentRepository.findScheduledWithoutSlot`), one full interval from
-     * now. An Agent whose cadence has no upcoming time is paused with that
-     * reason, as the stuck sweep and the release do, so it leaves the list.
-     * Never throws: a failure here must not stop the dispatch.
+     * `AgentRepository.findScheduledWithoutSlot`), at least an hour from now.
+     * An Agent whose cadence has no upcoming time is paused with that reason,
+     * as the stuck sweep and the release do, so it leaves the list. Never
+     * throws: a failure here must not stop the dispatch.
      */
     private async restoreLostSchedules(limit: number): Promise<number> {
         let lost: Agent[];
@@ -654,7 +655,7 @@ export class AgentScheduleDispatcherService {
     private async restoreLostSchedule(agent: Agent, now: Date): Promise<boolean> {
         const cadence = agent.heartbeatCadence ?? null;
         if (!isScheduledCadence(cadence)) return false;
-        const slot = slotOneIntervalAway(cadence, now);
+        const slot = slotAnHourAway(cadence, now);
         if (!slot) {
             await this.pauseLostSchedule(agent, cadence);
             return false;
