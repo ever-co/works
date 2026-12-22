@@ -36,7 +36,7 @@ const UNCOUNTED_HEARTBEAT_RESULTS: ReadonlySet<AgentRunExecuteResult['status']> 
 ]);
 
 const LATER_CLAIM_SKIP_MESSAGE =
-    'superseded: a later heartbeat or "Run now" of this Agent is already queued or running, so this run did not start';
+    'superseded: a later heartbeat or "Run now" of this Agent claimed it after this run, so this run did not start';
 
 const heartbeatLogger = new Logger('AgentHeartbeat');
 
@@ -96,17 +96,33 @@ async function pauseForLostSchedule(
 }
 
 /**
- * True when a later heartbeat or "Run now" claimed the Agent of this run.
- * That happens once the dispatcher's stuck sweep gave up on this run and it
- * still reached its end, or starts only now. Releasing the Agent then ended the later claim
- * early: the Agent read `active` while that run worked, and its next slot
- * started another run beside it. An API older than this worker cannot answer
- * the question; the release then goes ahead as it always did.
+ * True when a later heartbeat or "Run now" claimed the Agent of this run and
+ * is still queued or running. That happens once the dispatcher's stuck sweep
+ * gave up on this run and it still reached its end. Releasing the Agent then
+ * ended the later claim early: the Agent read `active` while that run worked,
+ * and its next slot started another run beside it. An API older than this
+ * worker cannot answer the question; the release then goes ahead as it
+ * always did.
  */
 async function claimedAgain(runs: AgentRunRepository, runId: string | undefined): Promise<boolean> {
     if (!runId) return false;
+    return laterClaimAnswer(runId, () => runs.hasLaterClaimInFlight(runId));
+}
+
+/**
+ * True when a later heartbeat or "Run now" claimed the Agent of this run,
+ * however that claim ended. Asked when the run starts: the run no longer
+ * holds its Agent then, and calling a model would pay for a second heartbeat
+ * beside, or after, the later one. An API older than this worker cannot
+ * answer; the run then starts as it always did.
+ */
+async function claimedSince(runs: AgentRunRepository, runId: string): Promise<boolean> {
+    return laterClaimAnswer(runId, () => runs.hasLaterClaim(runId));
+}
+
+async function laterClaimAnswer(runId: string, question: () => Promise<boolean>): Promise<boolean> {
     try {
-        return await runs.hasLaterClaimInFlight(runId);
+        return await question();
     } catch (err) {
         heartbeatLogger.warn(
             `Could not tell whether the Agent of run ${runId} was claimed again; going on as before: ${err}`,
@@ -277,14 +293,14 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             }
 
             // A run that starts after its Agent was claimed again would run a
-            // second heartbeat beside the later one: it ends here instead,
-            // before any model call, and leaves the Agent to that claim.
-            const startedLate = await claimedAgain(runs, run.id);
+            // second heartbeat beside, or after, the later one: it ends here
+            // instead, before any model call, and leaves the Agent to that claim.
+            const startedLate = await claimedSince(runs, run.id);
             if (startedLate) {
                 await runs.markFailed(run.id, LATER_CLAIM_SKIP_MESSAGE);
                 return {
                     status: 'skipped',
-                    reason: 'later-claim-running',
+                    reason: 'later-claim',
                     agentId: agent.id,
                     runId: run.id,
                 };

@@ -110,6 +110,7 @@ describe('agentHeartbeatTask — a cadence with no upcoming time', () => {
         runs = {
             findById: vi.fn().mockResolvedValue(null),
             findInFlightForAgent: vi.fn().mockResolvedValue(null),
+            hasLaterClaim: vi.fn().mockResolvedValue(false),
             hasLaterClaimInFlight: vi.fn().mockResolvedValue(false),
             createQueued: vi.fn().mockResolvedValue({ id: 'run-1', status: 'queued' }),
             markStarted: vi.fn().mockResolvedValue(true),
