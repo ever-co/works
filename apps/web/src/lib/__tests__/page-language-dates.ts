@@ -7,10 +7,12 @@ const SOURCE_DIR = resolve(process.cwd(), 'src');
 /**
  * What makes a page show a date in another language than its own: a formatter that is not told the
  * page's language follows the browser's, and date-fns writes English. `Intl.DateTimeFormat('en-US')`
- * is left out: it is how the app reads the parts of a date in another time zone.
+ * is left out: it is how the app reads the parts of a date in another time zone. So is
+ * `toLocaleString('en-US')`: here it writes numbers.
  */
 const NOT_THE_PAGE_LANGUAGE: readonly RegExp[] = [
-    /\.toLocale(?:Date|Time)?String\(\s*(?:\)|undefined|\[\]|['"]en)/g,
+    /\.toLocale(?:Date|Time)?String\(\s*(?:\)|undefined|\[\])/g,
+    /\.toLocale(?:Date|Time)String\(\s*['"]en/g,
     /new Intl\.(?:DateTimeFormat|RelativeTimeFormat)\(\s*(?:\)|undefined|\[\])/g,
     /\b(?:formatDistance|formatDistanceStrict|formatDistanceToNow|formatDistanceToNowStrict|formatRelative)\(/g,
 ];
