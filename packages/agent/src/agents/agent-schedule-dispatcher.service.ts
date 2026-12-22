@@ -72,6 +72,17 @@ function emptyDispatchSummary(limit: number): AgentDispatchSummary {
     };
 }
 
+/**
+ * The slot a lost schedule gets back: the second upcoming one, so it lies at
+ * least one full interval of the cadence from now. Agents the sweep finds
+ * all at once, as on the first sweep after a release, never start at once.
+ */
+function slotOneIntervalAway(cadence: string, now: Date): Date | null {
+    const nextSlot = computeNextHeartbeat(cadence, now);
+    if (!nextSlot) return null;
+    return computeNextHeartbeat(cadence, nextSlot);
+}
+
 function canEnqueue(
     trigger: AgentHeartbeatTrigger | null | undefined,
 ): trigger is AgentHeartbeatTrigger {
@@ -281,6 +292,7 @@ export class AgentScheduleDispatcherService {
         }
 
         const recoveredStuck = await this.recoverStuckRunning();
+        await this.restoreLostSchedules(limit);
 
         const heartbeatTrigger = this.resolveTrigger(trigger);
         if (!heartbeatTrigger) {
@@ -607,6 +619,47 @@ export class AgentScheduleDispatcherService {
             this.logger.warn(`Recovered ${count} stuck-running Agent(s)`);
         }
         return count;
+    }
+
+    /**
+     * Give a slot back to active, scheduled Agents that have none (see
+     * `AgentRepository.findScheduledWithoutSlot`), one full interval from
+     * now. A cadence with no upcoming time is left as it is. Never throws: a
+     * failure here must not stop the dispatch.
+     */
+    private async restoreLostSchedules(limit: number): Promise<number> {
+        let lost: Agent[];
+        try {
+            lost = await this.agentRepository.findScheduledWithoutSlot(limit);
+        } catch (err) {
+            this.logger.warn(`Could not list scheduled Agents without a next heartbeat: ${err}`);
+            return 0;
+        }
+        const now = new Date();
+        let count = 0;
+        for (const agent of lost) {
+            const restored = await this.restoreLostSchedule(agent, now);
+            if (restored) count += 1;
+        }
+        if (count > 0) {
+            this.logger.warn(
+                `Gave a next heartbeat back to ${count} scheduled Agent(s) that had none`,
+            );
+        }
+        return count;
+    }
+
+    private async restoreLostSchedule(agent: Agent, now: Date): Promise<boolean> {
+        const cadence = agent.heartbeatCadence ?? null;
+        if (!isScheduledCadence(cadence)) return false;
+        const slot = slotOneIntervalAway(cadence, now);
+        if (!slot) return false;
+        try {
+            return await this.agentRepository.restoreLostSlot(agent.id, cadence, slot);
+        } catch (err) {
+            this.logger.warn(`Could not give Agent ${agent.id} its next heartbeat back: ${err}`);
+            return false;
+        }
     }
 
     private entry(

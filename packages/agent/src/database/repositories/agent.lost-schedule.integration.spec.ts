@@ -2,7 +2,10 @@ import { DataSource, type Repository } from 'typeorm';
 import { agentTestDatabaseEngines } from '../__tests__/agent-database-engines.test-helpers';
 import { AgentHaltReason, Agent, AgentScope, AgentStatus } from '../../entities/agent.entity';
 import { User } from '../../entities/user.entity';
+import { AgentScheduleDispatcherService } from '../../agents/agent-schedule-dispatcher.service';
+import { computeNextHeartbeat } from '../../agents/heartbeat-cron';
 import { AgentRepository } from './agent.repository';
+import type { AgentRunRepository } from './agent-run.repository';
 
 /**
  * An active Agent with a schedule and no next heartbeat never ran again:
@@ -64,6 +67,13 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
         return row.nextHeartbeatAt;
     }
 
+    function secondSlotAfter(now: Date): Date {
+        const first = computeNextHeartbeat(HOURLY, now);
+        const second = first ? computeNextHeartbeat(HOURLY, first) : null;
+        if (!second) throw new Error('hourly cadence has no second slot');
+        return second;
+    }
+
     it('lists an active, scheduled Agent with no next heartbeat', async () => {
         const lost = await agentWith();
 
@@ -118,5 +128,49 @@ describe.each(agentTestDatabaseEngines())('lost heartbeat schedules ($name)', ({
 
         expect(results.filter(Boolean)).toHaveLength(1);
         await expect(slotOf(agent)).resolves.toEqual(slot);
+    });
+
+    describe('through the dispatcher sweep', () => {
+        function dispatcher(): AgentScheduleDispatcherService {
+            return new AgentScheduleDispatcherService(repository, {} as AgentRunRepository);
+        }
+
+        it('gives the Agent its slot one full interval from now, never the next one', async () => {
+            const agent = await agentWith();
+            const before = new Date();
+
+            await dispatcher().dispatchDue(null);
+
+            const slot = await slotOf(agent);
+            const after = new Date();
+            expect(slot).toBeInstanceOf(Date);
+            const earliest = secondSlotAfter(before).getTime();
+            const latest = secondSlotAfter(after).getTime();
+            expect((slot as Date).getTime()).toBeGreaterThanOrEqual(earliest);
+            expect((slot as Date).getTime()).toBeLessThanOrEqual(latest);
+            expect((slot as Date).getTime() - after.getTime()).toBeGreaterThan(
+                60 * 60_000 - 60_000,
+            );
+        });
+
+        it('gives one slot when two sweeps run at the same moment', async () => {
+            const agent = await agentWith();
+
+            await Promise.all([dispatcher().dispatchDue(null), dispatcher().dispatchDue(null)]);
+
+            const row = await agents.findOneByOrFail({ id: agent.id });
+            expect(row.nextHeartbeatAt).toBeInstanceOf(Date);
+            expect(row.status).toBe(AgentStatus.ACTIVE);
+        });
+
+        it('leaves an Agent whose cadence has no upcoming time as it is', async () => {
+            const agent = await agentWith({ heartbeatCadence: '0 0 30 2 *' });
+
+            await dispatcher().dispatchDue(null);
+
+            const row = await agents.findOneByOrFail({ id: agent.id });
+            expect(row.status).toBe(AgentStatus.ACTIVE);
+            expect(row.nextHeartbeatAt).toBeNull();
+        });
     });
 });
