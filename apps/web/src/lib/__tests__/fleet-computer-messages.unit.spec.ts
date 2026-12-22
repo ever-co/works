@@ -4,26 +4,71 @@ import { localeMessages, localeNames, readLocaleBundle } from './locale-messages
 
 /**
  * The computer half of the Fleet pages (the top-level `fleet` object) existed only in en.json,
- * so every translated page showed it in English: the Actions runners and jobs. Every leaf the
- * pages render must exist in each bundle with its own text, keep the English placeholders and
- * format.
+ * so every translated page showed it in English: the live link, its consents, the node upgrade,
+ * the desktop view and the Actions runners and jobs. Every leaf the pages render must exist in
+ * each bundle with its own text, keep the English placeholders and format.
  */
 const ROOT = 'fleet';
-const GROUPS = ['runners'];
-const ENGLISH_LEAF_COUNT = 176;
+const GROUPS = [
+    'fixCommands',
+    'os',
+    'settingsLink',
+    'link',
+    'consents',
+    'upgrade',
+    'desktop',
+    'runners',
+];
+const ENGLISH_LEAF_COUNT = 386;
 
 /** Leaves of these groups that no component reads: they stay in en.json only. */
 const NOT_RENDERED = new Set([
     'runners.install.permissionMissing',
     'runners.install.grantAccess',
     'runners.install.checkAgain',
+    'link.noConsent',
+    'link.channels',
+    'fixCommands.wake',
 ]);
 
 /** Example values, bare placeholders and names, the same in every language. */
-const SAME_IN_EVERY_LOCALE = new Set(['runners.install.labelsPlaceholder', 'runners.jobs.run']);
+const SAME_IN_EVERY_LOCALE = new Set([
+    'fixCommands.resetTooltip',
+    'os.darwin',
+    'os.linux',
+    'os.other',
+    'os.win32',
+    'runners.install.labelsPlaceholder',
+    'runners.jobs.run',
+]);
 
 /** Locales whose own word is spelled like the English one. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'desktop.displays.virtual': ['es', 'id', 'pt'],
+    'desktop.live': ['de', 'nl'],
+    'desktop.paste.shortcut': [
+        'ar',
+        'bg',
+        'he',
+        'hi',
+        'id',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'desktop.recordings.back1': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
+    'desktop.recordings.back10': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
+    'desktop.recordings.forward1': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
+    'desktop.recordings.forward10': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
+    'desktop.unavailable.offline.title': ['nl'],
     'runners.install.labels': ['nl'],
     'runners.install.organisations': ['fr'],
     'runners.install.repositories': ['de', 'nl'],

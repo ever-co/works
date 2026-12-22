@@ -12552,6 +12552,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Hapus batas sekarang",
+            "clearLimitsNow": "Hapus semua batas sekarang",
+            "clearing": "Menghapus…",
+            "cleared": "Batas dihapus. Komputer akan menerima lagi pekerjaan itu mulai laporan berikutnya.",
+            "clearFailed": "Batas tidak dapat dihapus. Coba lagi.",
+            "changeLimits": "Ubah batas",
+            "copy": "Salin perintah",
+            "copied": "Disalin",
+            "copyFailed": "Tidak dapat menyalin. Pilih perintahnya dan salin sendiri.",
+            "clearQuarantine": "Di {name}, setelah memastikan tidak ada job sebelumnya yang masih berjalan di sana, jalankan:",
+            "upgrade": "Di {name}, jalankan ini untuk memperbarui node:",
+            "startWithConsent": "Di {name}, mulai node dengan persetujuan yang diperlukan, misalnya:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "OS tidak diketahui"
+        },
+        "settingsLink": {
+            "title": "Komputer ada di Fleet",
+            "body": "Pendaftaran, daftar mesin, dan halaman setiap komputer telah dipindahkan ke hub Fleet. Kebijakan tetap di sini.",
+            "cta": "Buka Fleet"
+        },
+        "link": {
+            "label": "Koneksi",
+            "regionLabel": "Koneksi ke {name}",
+            "states": {
+                "connected": "tersambung",
+                "reconnecting": "menyambung ulang…",
+                "reconnectingSince": "menyambung ulang… (terakhir tersambung {time})",
+                "notOpen": "tidak tersambung",
+                "notOpenNoConsent": "tidak tersambung. Komputer ini hanya melaporkan kesehatan",
+                "refused": "tidak diterima oleh penerapan ini",
+                "unsupportedKind": "belum tersedia untuk jenis komputer ini"
+            },
+            "bytes": "{bytes} pada koneksi ini",
+            "missing": "{flags} nonaktif",
+            "missingTooltip": "Untuk mengaktifkannya, jalankan ini di {name}: {command}",
+            "since": "Tersambung sejak {time}"
+        },
+        "consents": {
+            "title": "Yang diizinkan {name} untuk dilakukan Ever Works",
+            "work": "Pelaksanaan pekerjaan",
+            "attend": "Tampilan langsung",
+            "manage": "Pengelolaan",
+            "short": {
+                "work": "pekerjaan",
+                "attend": "tampilan langsung",
+                "manage": "pengelolaan"
+            },
+            "granted": "diizinkan",
+            "notGranted": "tidak diizinkan",
+            "missingHint": "{consent} nonaktif. Jalankan ini di {name} untuk mengaktifkannya:",
+            "missingHintShared": "{consent} nonaktif. Minta pemilik {name} untuk memulai node dengan {flag}.",
+            "allGranted": "Semua yang dapat diizinkan komputer ini sudah aktif.",
+            "inferred": "{name} menjalankan node yang belum melaporkan persetujuannya; persetujuan di sini dibaca dari kemampuan yang diumumkan node. Perbarui node agar melaporkannya.",
+            "kindCannot": "{consent} belum tersedia untuk jenis komputer ini.",
+            "copy": "Salin",
+            "copied": "Disalin",
+            "copyFailed": "Tidak dapat menyalin. Pilih perintahnya dan salin sendiri.",
+            "copyLabel": "Salin perintah untuk mengaktifkan {consent}",
+            "trayHint": "{consent} nonaktif. Aktifkan dari ikon Ever Works Desktop Node di baki sistem pada {name}."
+        },
+        "upgrade": {
+            "heading": "Versi node",
+            "required": "Perlu pembaruan",
+            "runs": "{name} menjalankan ever-works-node {version}.",
+            "runsUnknown": "{name} belum melaporkan versi node-nya.",
+            "needs": "Penerapan ini memerlukan {floor} atau yang lebih baru.",
+            "body": "Node tetap melaporkan kesehatan tetapi tidak menerima pekerjaan sampai diperbarui.",
+            "current": "Node memenuhi versi minimum penerapan ini ({floor}).",
+            "runThis": "Jalankan ini di {name}:",
+            "thenRestart": "Lalu mulai ulang layanan node di {name}.",
+            "copyLabel": "Salin perintah pembaruan",
+            "selfUpdateOff": "Pembaruan otomatis: nonaktif di komputer ini. Mulai node dengan --auto-update agar node memperbarui dirinya sendiri saat platform memintanya.",
+            "selfUpdateOn": "Pembaruan otomatis: aktif. Node memperbarui dirinya sendiri saat platform memintanya.",
+            "selfUpdateUnknown": "Pembaruan otomatis: tidak dilaporkan oleh versi node ini.",
+            "selfUpdateFailed": "Pembaruan otomatis gagal di {name} pada {time}. Jalankan sendiri perintahnya.",
+            "selfUpdateFailedReason": "Alasan: {error}",
+            "updated": "Pembaruan otomatis terakhir: dari {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Izinkan penempelan ke desktop ini",
+                "open": "Tempel teks…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Ambil kendali terlebih dahulu",
+                "switchOnFirst": "Aktifkan penempelan untuk desktop ini terlebih dahulu",
+                "pasted": "{size} ditempelkan di {node}.",
+                "title": "Tempel teks ke {node}",
+                "body": "Teks masuk ke bagian yang sedang mendapat fokus di layar {node}. Tidak ada yang dibaca balik dari komputer itu.",
+                "textLabel": "Teks yang akan ditempel",
+                "size": "{size} dari {cap}",
+                "reread": "Baca lagi clipboard saya",
+                "secret": "Teks ini tampaknya berisi rahasia. Teks hanya dikirim ke {node} dan tidak pernah disimpan.",
+                "tooLarge": "Sekali tempel memuat paling banyak 256 KB teks",
+                "clipboardDenied": "Browser tidak membagikan clipboard Anda. Tempelkan teks ke dalam kotak sebagai gantinya.",
+                "cancel": "Batal",
+                "paste": "Tempel",
+                "failed": "Penempelan gagal"
+            },
+            "checking": "Memeriksa desktop {name}…",
+            "watch": "Lihat desktop",
+            "opening": "Membuka…",
+            "watchHint": "Menampilkan seluruh layar {name}: setiap jendela, bilah sistem, dan penunjuk. Melihat tidak menjeda apa pun di {name} dan tidak memakai kredit.",
+            "connecting": "Membangunkan tampilan… Meminta gambar dari {name}.",
+            "stalled": "Stream tersendat, menunggu gambar baru",
+            "ended": "Stream berhenti. Komputer mungkin sibuk atau dalam mode tidur.",
+            "reconnect": "Hubungkan ulang",
+            "refresh": "Muat ulang gambar",
+            "end": "Akhiri tampilan",
+            "live": "LANGSUNG",
+            "strip": "{name} · Desktop · Layar {index} dari {count} · {quality}",
+            "noCredits": "Tampilan ini tidak memakai kredit.",
+            "bandwidth": "Bandwidth terpakai: {amount}",
+            "status": {
+                "watching": "Sedang melihat. Tidak ada yang dijeda di {name}."
+            },
+            "quality": {
+                "label": "Kualitas",
+                "sharp": "Tajam",
+                "smooth": "Lancar",
+                "steady": "Stabil"
+            },
+            "displays": {
+                "label": "Layar",
+                "option": "Layar {index} · {name} · {size}",
+                "primary": "utama",
+                "virtual": "virtual",
+                "remembered": "Pilihan Anda untuk {name} diingat.",
+                "fellBack": "Layar yang Anda pilih sudah tidak ada; menampilkan {current}."
+            },
+            "helper": {
+                "reducedTrust": "Tingkat kepercayaan berkurang. Pembantu layar di {name} dikunci dengan hash, tidak ditandatangani.",
+                "fingerprint": "Sidik jari {prefix}…",
+                "unpublished": "Ini adalah build yang disetujui sendiri oleh pemilik komputer.",
+                "signedAvailable": "Tersedia pembantu yang ditandatangani. Di komputer itu, jalankan:"
+            },
+            "stage": {
+                "label": "Desktop {name}, sedang dilihat"
+            },
+            "errors": {
+                "generic": "Desktop tidak dapat ditampilkan. Coba lagi sebentar lagi."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Semua komputer dihentikan",
+                    "body": "Penghentian seluruh Fleet sedang aktif. Cabut di Pengaturan → Fleet untuk menampilkan desktop lagi."
+                },
+                "kindUnsupported": {
+                    "title": "Belum tersedia untuk jenis komputer ini",
+                    "body": "Aplikasi desktop belum dapat menampilkan layarnya di sini."
+                },
+                "offline": {
+                    "title": "{name} terputus",
+                    "body": "Terakhir terlihat: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Tampilan langsung dinonaktifkan di {name}",
+                    "body": "Mulai node dengan --attend di {name}. Jalankan ini di {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Hanya pemilik {name} yang dapat melihat layarnya",
+                    "body": "Minta pemiliknya untuk mengizinkan “Desktop” bagi anggota organisasi."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} menggunakan Wayland",
+                    "body": "Tampilan desktop memerlukan sesi X11; Wayland belum didukung."
+                },
+                "helperMissing": {
+                    "title": "{name} belum dapat menampilkan desktopnya",
+                    "body": "Pembantu layar belum terinstal di komputer ini. Jalankan ini di {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "Pembantu layar menunggu persetujuan Anda di {name}",
+                    "body": "Setujui langsung di {name}. Jalankan ini di sana:"
+                },
+                "helperUntrusted": {
+                    "title": "Pembantu layar di {name} telah berubah sejak Anda menyetujuinya",
+                    "body": "Tidak ada yang dimulai sampai Anda menyetujuinya lagi. Periksa di {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Tidak ada yang masuk di {name}",
+                    "body": "Masuk di komputer itu untuk menampilkan desktopnya."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} belum mengizinkan perekaman layar",
+                    "body": "Izin harus diberikan langsung di {name}. Pembantu yang dikunci dengan hash meminta izin lagi setelah setiap pembaruan."
+                },
+                "linkUnavailable": {
+                    "title": "{name} sedang tidak tersambung",
+                    "body": "Komputer akan tersambung ulang dengan sendirinya; coba lagi sebentar lagi."
+                },
+                "settingsOn": "Di {name}: {path} → izinkan ever-works-screen.",
+                "browserStill": "Anda tetap dapat melihat browser agen di komputer ini.",
+                "copy": "Salin",
+                "copied": "Disalin",
+                "tryAgain": "Coba lagi",
+                "never": "belum pernah"
+            },
+            "control": {
+                "you": "ANDA",
+                "status": {
+                    "watching": "Sedang melihat. Tidak ada yang dijeda di {name}.",
+                    "controlling": "Anda memegang kendali atas {name}.",
+                    "other": "Orang lain memegang kendali atas {name}."
+                },
+                "take": "Ambil kendali",
+                "request": "Minta kendali",
+                "requestWaiting": "Sudah diminta, menunggu {countdown}",
+                "giveBack": "Kembalikan kendali",
+                "extend": "Perpanjang",
+                "keepControl": "Pertahankan kendali",
+                "handOver": "Serahkan",
+                "idleIn": "Kendali dikembalikan dalam {countdown} jika tidak ada input",
+                "idleWarning": "Kendali akan dikembalikan dalam {countdown}: tidak ada yang diketik atau diklik.",
+                "incoming": "Seseorang meminta kendali atas {name}.",
+                "autoDeclines": "Ditolak secara otomatis dalam {countdown}.",
+                "notInAudience": "Anda dapat melihat {name}, tetapi pemiliknya belum mengizinkan Anda mengendalikannya.",
+                "blocked": "Tidak dikirim ke komputer: {list}",
+                "confirm": {
+                    "title": "Ambil kendali atas {name}?",
+                    "body": "Mouse dan keyboard Anda akan mengendalikan {name}. Semua orang yang sedang melihat dapat menyaksikannya, dan {name} menampilkan siapa yang mengendalikannya. Kendali dikembalikan setelah 10 menit tanpa input, atau saat Anda menekan Escape dua kali.",
+                    "yes": "Ambil kendali",
+                    "no": "Batal"
+                },
+                "refused": {
+                    "blockedShortcut": "Pintasan itu tidak pernah dikirim ke komputer.",
+                    "notControlling": "Tampilan ini tidak lagi memegang kendali.",
+                    "controlNotAllowed": "Kendali dinonaktifkan di komputer.",
+                    "permissionAccessibility": "macOS belum mengizinkan pembantu layar menggunakan mouse dan keyboard.",
+                    "inputUnavailable": "Komputer tidak menerima input dalam sesi ini.",
+                    "injectFailed": "Komputer tidak menerima input tersebut."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Rekaman desktop",
+                    "body": "Tampilan Desktop komputer ini selalu direkam selama ada yang mengendalikannya.",
+                    "watch": "Rekam sesi melihat",
+                    "watchHint": "Rekam juga tampilan yang hanya melihat. Nonaktif secara default.",
+                    "retention": "Simpan rekaman selama",
+                    "days": "{count, plural, other {# hari}}",
+                    "retentionHint": "Nilai baru berlaku untuk rekaman yang berhenti mulai sekarang.",
+                    "saved": "Disimpan.",
+                    "failed": "Pengaturan rekaman tidak dapat disimpan."
+                },
+                "title": "Rekaman {name}",
+                "none": "Belum ada yang direkam. Tampilan direkam setiap kali ada yang memegang kendali.",
+                "error": "Rekaman tidak dapat dibaca.",
+                "on": "MEREKAM",
+                "failed": "Tampilan ini tidak sedang direkam: rekaman tidak dapat disimpan.",
+                "expires": "Akan dihapus pada {date}",
+                "watch": "Tonton",
+                "close": "Tutup",
+                "loading": "Memuat rekaman…",
+                "player": "Rekaman {name}",
+                "watermark": "EVER WORKS · REKAMAN · DESKTOP · {name}",
+                "play": "Putar",
+                "pause": "Jeda",
+                "back10": "−10 dtk",
+                "back1": "−1 dtk",
+                "forward1": "+1 dtk",
+                "forward10": "+10 dtk",
+                "scrubber": "Posisi dalam rekaman",
+                "facts": "Layar {display} · {quality} · disimpan di {storage} · {size} · tanggal penghapusan: {date}",
+                "primary": "utama",
+                "never": "tidak ada",
+                "spans": "Warna kuning tua menandai rentang waktu saat ada yang memegang kendali.",
+                "delete": "Hapus sekarang",
+                "deleteTitle": "Hapus rekaman {name} ini?",
+                "deleteBody": "Rekaman langsung dihapus dari penyimpanan dan tidak dapat dikembalikan.",
+                "deleteYes": "Hapus",
+                "deleteNo": "Batal"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Runner Actions",

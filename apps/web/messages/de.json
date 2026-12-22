@@ -12551,6 +12551,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Limit jetzt aufheben",
+            "clearLimitsNow": "Limits jetzt aufheben",
+            "clearing": "Wird aufgehoben…",
+            "cleared": "Limit aufgehoben: Der Computer übernimmt diese Arbeit ab seiner nächsten Meldung wieder.",
+            "clearFailed": "Das Limit konnte nicht aufgehoben werden. Versuchen Sie es erneut.",
+            "changeLimits": "Limits ändern",
+            "copy": "Befehl kopieren",
+            "copied": "Kopiert",
+            "copyFailed": "Kopieren nicht möglich. Markieren Sie den Befehl und kopieren Sie ihn selbst.",
+            "clearQuarantine": "Prüfen Sie auf {name}, dass dort kein früherer Job mehr läuft, und führen Sie dann aus:",
+            "upgrade": "Führen Sie auf {name} diesen Befehl aus, um den Node zu aktualisieren:",
+            "startWithConsent": "Starten Sie den Node auf {name} mit der Einwilligung, die er benötigt, zum Beispiel:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Unbekanntes Betriebssystem"
+        },
+        "settingsLink": {
+            "title": "Computer finden Sie unter Fleet",
+            "body": "Die Registrierung, die Geräteliste und die Seite jedes Computers sind in den Fleet-Hub umgezogen. Die Richtlinien bleiben hier.",
+            "cta": "Fleet öffnen"
+        },
+        "link": {
+            "label": "Verbindung",
+            "regionLabel": "Verbindung zu {name}",
+            "states": {
+                "connected": "verbunden",
+                "reconnecting": "wird wiederhergestellt…",
+                "reconnectingSince": "wird wiederhergestellt… (zuletzt verbunden {time})",
+                "notOpen": "nicht offen",
+                "notOpenNoConsent": "nicht offen: Dieser Computer meldet nur seinen Zustand",
+                "refused": "von dieser Umgebung nicht akzeptiert",
+                "unsupportedKind": "für diese Art von Computer noch nicht verfügbar"
+            },
+            "bytes": "{bytes} über diese Verbindung",
+            "missing": "{flags} aus",
+            "missingTooltip": "Zum Aktivieren auf {name} ausführen: {command}",
+            "since": "Verbunden seit {time}"
+        },
+        "consents": {
+            "title": "Was {name} Ever Works erlaubt",
+            "work": "Arbeitsausführung",
+            "attend": "Live-Ansicht",
+            "manage": "Verwaltung",
+            "short": {
+                "work": "Arbeit",
+                "attend": "Live-Ansicht",
+                "manage": "Verwaltung"
+            },
+            "granted": "erlaubt",
+            "notGranted": "nicht erlaubt",
+            "missingHint": "{consent} ist deaktiviert. Führen Sie zum Aktivieren auf {name} diesen Befehl aus:",
+            "missingHintShared": "{consent} ist deaktiviert. Bitten Sie den Besitzer von {name}, den Node mit {flag} zu starten.",
+            "allGranted": "Alles, was dieser Computer erlauben kann, ist aktiviert.",
+            "inferred": "Der Node auf {name} meldet seine Einwilligungen noch nicht; sie werden aus dem abgeleitet, was er anbietet. Aktualisieren Sie den Node, damit er sie meldet.",
+            "kindCannot": "{consent} ist für diese Art von Computer noch nicht verfügbar.",
+            "copy": "Kopieren",
+            "copied": "Kopiert",
+            "copyFailed": "Kopieren nicht möglich. Markieren Sie den Befehl und kopieren Sie ihn selbst.",
+            "copyLabel": "Befehl zum Aktivieren kopieren: {consent}",
+            "trayHint": "{consent} ist deaktiviert. Aktivieren Sie diese Einwilligung auf {name} über das Tray-Symbol von Ever Works Desktop Node."
+        },
+        "upgrade": {
+            "heading": "Node-Version",
+            "required": "Upgrade erforderlich",
+            "runs": "Auf {name} läuft ever-works-node {version}.",
+            "runsUnknown": "{name} hat seine Node-Version nicht gemeldet.",
+            "needs": "Diese Umgebung benötigt {floor} oder neuer.",
+            "body": "Der Computer meldet weiterhin seinen Zustand, übernimmt aber keine Arbeit, bis er aktualisiert wird.",
+            "current": "Die Mindestversion dieser Umgebung ({floor}) ist erfüllt.",
+            "runThis": "Führen Sie auf {name} diesen Befehl aus:",
+            "thenRestart": "Starten Sie danach den Node-Dienst auf {name} neu.",
+            "copyLabel": "Upgrade-Befehl kopieren",
+            "selfUpdateOff": "Automatische Aktualisierung: auf diesem Computer aus. Starten Sie den Node mit --auto-update, damit er sich selbst aktualisiert, wenn die Plattform es verlangt.",
+            "selfUpdateOn": "Automatische Aktualisierung: an. Der Node aktualisiert sich selbst, wenn die Plattform es verlangt.",
+            "selfUpdateUnknown": "Automatische Aktualisierung: von dieser Node-Version nicht gemeldet.",
+            "selfUpdateFailed": "Automatische Aktualisierung auf {name} fehlgeschlagen ({time}). Führen Sie den Befehl selbst aus.",
+            "selfUpdateFailedReason": "Grund: {error}",
+            "updated": "Letzte automatische Aktualisierung: von {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Einfügen in diesen Desktop erlauben",
+                "open": "Text einfügen…",
+                "shortcut": "Ctrl/⌘+Umschalt+V",
+                "takeControlFirst": "Übernehmen Sie zuerst die Steuerung",
+                "switchOnFirst": "Aktivieren Sie zuerst das Einfügen für diesen Desktop",
+                "pasted": "{size} auf {node} eingefügt.",
+                "title": "Text auf {node} einfügen",
+                "body": "Der Text geht an das Element, das auf dem Bildschirm von {node} den Fokus hat. Von diesem Computer wird nichts zurückgelesen.",
+                "textLabel": "Einzufügender Text",
+                "size": "{size} von {cap}",
+                "reread": "Meine Zwischenablage erneut lesen",
+                "secret": "Der Text scheint ein Geheimnis zu enthalten. Er wird nur an {node} gesendet und nie gespeichert.",
+                "tooLarge": "Pro Einfügevorgang sind höchstens 256 KB Text möglich",
+                "clipboardDenied": "Der Browser hat Ihre Zwischenablage nicht freigegeben. Fügen Sie den Text stattdessen in das Feld ein.",
+                "cancel": "Abbrechen",
+                "paste": "Einfügen",
+                "failed": "Das Einfügen ist fehlgeschlagen"
+            },
+            "checking": "Desktop von {name} wird geprüft…",
+            "watch": "Desktop ansehen",
+            "opening": "Wird geöffnet…",
+            "watchHint": "Zeigt den gesamten Bildschirm von {name}: alle Fenster, die Systemleisten und den Mauszeiger. Das Zusehen pausiert nichts auf {name} und verbraucht keine Credits.",
+            "connecting": "Ansicht wird aktiviert… {name} wird um ein Bild gebeten.",
+            "stalled": "Übertragung stockt, neues Bild wird erwartet",
+            "ended": "Die Übertragung ist gestoppt. Der Computer ist möglicherweise beschäftigt oder im Ruhezustand.",
+            "reconnect": "Erneut verbinden",
+            "refresh": "Bild aktualisieren",
+            "end": "Ansicht beenden",
+            "live": "LIVE",
+            "strip": "{name} · Desktop · Bildschirm {index} von {count} · {quality}",
+            "noCredits": "Diese Ansicht verbraucht keine Credits.",
+            "bandwidth": "Genutzte Bandbreite: {amount}",
+            "status": {
+                "watching": "Sie sehen zu: Auf {name} ist nichts pausiert."
+            },
+            "quality": {
+                "label": "Qualität",
+                "sharp": "Scharf",
+                "smooth": "Flüssig",
+                "steady": "Stabil"
+            },
+            "displays": {
+                "label": "Bildschirm",
+                "option": "Bildschirm {index} · {name} · {size}",
+                "primary": "primär",
+                "virtual": "virtuell",
+                "remembered": "Ihre Auswahl wird für {name} gemerkt.",
+                "fellBack": "Der gewählte Bildschirm ist nicht mehr verfügbar. Angezeigt wird {current}."
+            },
+            "helper": {
+                "reducedTrust": "Eingeschränktes Vertrauen: Das Bildschirm-Hilfsprogramm auf {name} ist per Hash fixiert, nicht signiert.",
+                "fingerprint": "Fingerabdruck {prefix}…",
+                "unpublished": "Es ist ein Build, den der Besitzer selbst genehmigt hat.",
+                "signedAvailable": "Dafür ist ein signiertes Hilfsprogramm verfügbar. Führen Sie auf diesem Computer aus:"
+            },
+            "stage": {
+                "label": "Desktop von {name}, Sie sehen zu"
+            },
+            "errors": {
+                "generic": "Der Desktop konnte nicht angezeigt werden. Versuchen Sie es gleich noch einmal."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Alle Computer sind gestoppt",
+                    "body": "Der Fleet-Stopp ist aktiv. Heben Sie ihn unter Einstellungen → Fleet auf, um wieder Desktops anzuzeigen."
+                },
+                "kindUnsupported": {
+                    "title": "Für diese Art von Computer noch nicht verfügbar",
+                    "body": "Die Desktop-App kann ihren Bildschirm hier noch nicht anzeigen."
+                },
+                "offline": {
+                    "title": "{name} ist offline",
+                    "body": "Letzte Meldung: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Die Live-Ansicht ist auf {name} deaktiviert",
+                    "body": "Starten Sie den Node auf {name} mit --attend. Führen Sie auf {name} diesen Befehl aus:"
+                },
+                "permissionDenied": {
+                    "title": "Nur der Besitzer von {name} kann den Bildschirm sehen",
+                    "body": "Bitten Sie den Besitzer, den Desktop für Organisationsmitglieder zu erlauben."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} verwendet Wayland",
+                    "body": "Die Desktop-Ansicht benötigt eine X11-Sitzung; Wayland wird noch nicht unterstützt."
+                },
+                "helperMissing": {
+                    "title": "{name} kann seinen Desktop noch nicht anzeigen",
+                    "body": "Das Bildschirm-Hilfsprogramm ist dort nicht installiert. Führen Sie auf {name} diesen Befehl aus:"
+                },
+                "helperUnadmitted": {
+                    "title": "Das Bildschirm-Hilfsprogramm auf {name} wartet auf Ihre Genehmigung",
+                    "body": "Genehmigen Sie es direkt auf {name}. Führen Sie dort diesen Befehl aus:"
+                },
+                "helperUntrusted": {
+                    "title": "Das Bildschirm-Hilfsprogramm auf {name} hat sich seit Ihrer Genehmigung geändert",
+                    "body": "Nichts wird gestartet, bis Sie es erneut genehmigen. Prüfen Sie es auf {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Auf {name} ist niemand angemeldet",
+                    "body": "Melden Sie sich dort an, um den Desktop anzuzeigen."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} hat die Bildschirmaufnahme nicht erlaubt",
+                    "body": "Sie muss direkt auf {name} erlaubt werden. Ein per Hash fixiertes Hilfsprogramm fragt nach jeder Aktualisierung erneut."
+                },
+                "linkUnavailable": {
+                    "title": "{name} ist gerade nicht verbunden",
+                    "body": "Die Verbindung wird automatisch wiederhergestellt; versuchen Sie es gleich noch einmal."
+                },
+                "settingsOn": "Auf {name}: {path} → ever-works-screen erlauben.",
+                "browserStill": "Den Browser des Agenten auf diesem Computer können Sie weiterhin ansehen.",
+                "copy": "Kopieren",
+                "copied": "Kopiert",
+                "tryAgain": "Erneut versuchen",
+                "never": "nie"
+            },
+            "control": {
+                "you": "SIE",
+                "status": {
+                    "watching": "Sie sehen zu: Auf {name} ist nichts pausiert.",
+                    "controlling": "Sie steuern {name}.",
+                    "other": "Jemand anderes steuert {name}."
+                },
+                "take": "Steuerung übernehmen",
+                "request": "Steuerung anfragen",
+                "requestWaiting": "Angefragt, noch {countdown}",
+                "giveBack": "Steuerung zurückgeben",
+                "extend": "Verlängern",
+                "keepControl": "Steuerung behalten",
+                "handOver": "Übergeben",
+                "idleIn": "Wird ohne Eingabe in {countdown} zurückgegeben",
+                "idleWarning": "Die Steuerung wird in {countdown} zurückgegeben: Es wurde nichts getippt oder angeklickt.",
+                "incoming": "Jemand bittet um die Steuerung von {name}.",
+                "autoDeclines": "Wird in {countdown} automatisch abgelehnt.",
+                "notInAudience": "Sie können {name} ansehen, aber der Besitzer hat Ihnen die Steuerung nicht erlaubt.",
+                "blocked": "Nicht an den Computer gesendet: {list}",
+                "confirm": {
+                    "title": "Steuerung von {name} übernehmen?",
+                    "body": "Ihre Maus und Ihre Tastatur steuern dann {name}. Alle, die zusehen, sehen das, und {name} zeigt an, wer die Steuerung hat. Die Steuerung wird nach 10 Minuten ohne Eingabe zurückgegeben oder wenn Sie zweimal Escape drücken.",
+                    "yes": "Steuerung übernehmen",
+                    "no": "Abbrechen"
+                },
+                "refused": {
+                    "blockedShortcut": "Diese Tastenkombination wird nie an den Computer gesendet.",
+                    "notControlling": "Diese Ansicht hat die Steuerung nicht mehr.",
+                    "controlNotAllowed": "Die Steuerung wurde am Computer deaktiviert.",
+                    "permissionAccessibility": "macOS hat dem Bildschirm-Hilfsprogramm nicht erlaubt, Maus und Tastatur zu verwenden.",
+                    "inputUnavailable": "Der Computer nimmt in dieser Sitzung keine Eingaben an.",
+                    "injectFailed": "Der Computer hat diese Eingabe nicht angenommen."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Desktop-Aufzeichnungen",
+                    "body": "Eine Desktop-Ansicht dieses Computers wird immer aufgezeichnet, solange ihn jemand steuert.",
+                    "watch": "Reine Ansichtssitzungen aufzeichnen",
+                    "watchHint": "Auch Ansichten aufzeichnen, in denen nur zugesehen wird. Standardmäßig aus.",
+                    "retention": "Aufzeichnungen aufbewahren für",
+                    "days": "{count, plural, one {# Tag} other {# Tage}}",
+                    "retentionHint": "Ein neuer Wert gilt für Aufzeichnungen, die ab jetzt enden.",
+                    "saved": "Gespeichert.",
+                    "failed": "Die Aufzeichnungseinstellungen konnten nicht gespeichert werden."
+                },
+                "title": "Aufzeichnungen von {name}",
+                "none": "Noch nichts aufgezeichnet. Eine Ansicht wird immer dann aufgezeichnet, wenn jemand die Steuerung hat.",
+                "error": "Die Aufzeichnungen konnten nicht gelesen werden.",
+                "on": "AUFZEICHNUNG",
+                "failed": "Diese Ansicht wird nicht aufgezeichnet: Die Aufzeichnung konnte nicht gespeichert werden.",
+                "expires": "Wird am {date} gelöscht",
+                "watch": "Ansehen",
+                "close": "Schließen",
+                "loading": "Aufzeichnung wird geladen…",
+                "player": "Aufzeichnung von {name}",
+                "watermark": "EVER WORKS · AUFZEICHNUNG · DESKTOP · {name}",
+                "play": "Abspielen",
+                "pause": "Pausieren",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Position in der Aufzeichnung",
+                "facts": "Bildschirm: {display} · {quality} · gespeichert in {storage} · {size} · Löschung: {date}",
+                "primary": "primär",
+                "never": "nie",
+                "spans": "Bernsteinfarben markiert sind die Abschnitte, in denen jemand die Steuerung hatte.",
+                "delete": "Jetzt löschen",
+                "deleteTitle": "Diese Aufzeichnung von {name} löschen?",
+                "deleteBody": "Sie wird sofort aus dem Speicher entfernt und kann nicht wiederhergestellt werden.",
+                "deleteYes": "Löschen",
+                "deleteNo": "Abbrechen"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Actions-Runner",

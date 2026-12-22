@@ -12551,6 +12551,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Lever la limite maintenant",
+            "clearLimitsNow": "Lever les limites maintenant",
+            "clearing": "Levée en cours…",
+            "cleared": "Limite levée : l’ordinateur accepte de nouveau ce travail dès son prochain signal.",
+            "clearFailed": "Impossible de lever la limite. Réessayez.",
+            "changeLimits": "Modifier les limites",
+            "copy": "Copier la commande",
+            "copied": "Copié",
+            "copyFailed": "Copie impossible. Sélectionnez la commande et copiez-la vous-même.",
+            "clearQuarantine": "Sur {name}, après avoir vérifié qu’aucun job antérieur n’y est encore en cours, exécutez :",
+            "upgrade": "Sur {name}, exécutez ceci pour mettre le nœud à niveau :",
+            "startWithConsent": "Sur {name}, démarrez le nœud avec l’autorisation dont il a besoin, par exemple :",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Système d’exploitation inconnu"
+        },
+        "settingsLink": {
+            "title": "Les ordinateurs se trouvent dans Fleet",
+            "body": "L’inscription, la liste des machines et la page de chaque ordinateur ont été déplacées dans le hub Fleet. Les politiques restent ici.",
+            "cta": "Ouvrir Fleet"
+        },
+        "link": {
+            "label": "Liaison",
+            "regionLabel": "Liaison avec {name}",
+            "states": {
+                "connected": "connectée",
+                "reconnecting": "reconnexion…",
+                "reconnectingSince": "reconnexion… (dernière connexion {time})",
+                "notOpen": "non ouverte",
+                "notOpenNoConsent": "non ouverte : cet ordinateur ne transmet que son état de santé",
+                "refused": "non acceptée par ce déploiement",
+                "unsupportedKind": "pas encore disponible sur ce type d’ordinateur"
+            },
+            "bytes": "{bytes} sur cette liaison",
+            "missing": "désactivé : {flags}",
+            "missingTooltip": "Pour l’activer, exécutez ceci sur {name} : {command}",
+            "since": "Connectée depuis {time}"
+        },
+        "consents": {
+            "title": "Ce que {name} autorise Ever Works à faire",
+            "work": "Exécution du travail",
+            "attend": "Visionnage en direct",
+            "manage": "Gestion",
+            "short": {
+                "work": "travail",
+                "attend": "visionnage",
+                "manage": "gestion"
+            },
+            "granted": "autorisé",
+            "notGranted": "non autorisé",
+            "missingHint": "Autorisation désactivée : {consent}. Pour l’activer, exécutez ceci sur {name} :",
+            "missingHintShared": "Autorisation désactivée : {consent}. Demandez au propriétaire de {name} de démarrer le nœud avec {flag}.",
+            "allGranted": "Tout ce que cet ordinateur peut autoriser est activé.",
+            "inferred": "Le nœud de {name} ne déclare pas encore ses autorisations ; elles sont déduites de ce qu’il annonce. Mettez le nœud à niveau pour qu’il les déclare.",
+            "kindCannot": "Pas encore disponible sur ce type d’ordinateur : {consent}.",
+            "copy": "Copier",
+            "copied": "Copié",
+            "copyFailed": "Copie impossible. Sélectionnez la commande et copiez-la vous-même.",
+            "copyLabel": "Copier la commande d’activation : {consent}",
+            "trayHint": "Autorisation désactivée : {consent}. Activez-la depuis l’icône d’Ever Works Desktop Node dans la zone de notification de {name}."
+        },
+        "upgrade": {
+            "heading": "Version du nœud",
+            "required": "Mise à niveau requise",
+            "runs": "{name} exécute ever-works-node {version}.",
+            "runsUnknown": "{name} n’a pas indiqué la version de son nœud.",
+            "needs": "Ce déploiement nécessite {floor} ou une version plus récente.",
+            "body": "L’ordinateur continue de transmettre son état de santé, mais n’accepte aucun travail tant qu’il n’est pas mis à niveau.",
+            "current": "La version minimale de ce déploiement ({floor}) est respectée.",
+            "runThis": "Exécutez ceci sur {name} :",
+            "thenRestart": "Redémarrez ensuite le service du nœud sur {name}.",
+            "copyLabel": "Copier la commande de mise à niveau",
+            "selfUpdateOff": "Mise à niveau automatique : désactivée sur cet ordinateur. Démarrez le nœud avec --auto-update pour qu’il se mette à niveau lui-même quand la plateforme le demande.",
+            "selfUpdateOn": "Mise à niveau automatique : activée. Le nœud se met à niveau lui-même quand la plateforme le demande.",
+            "selfUpdateUnknown": "Mise à niveau automatique : non indiquée par cette version du nœud.",
+            "selfUpdateFailed": "La mise à niveau automatique a échoué sur {name} ({time}). Exécutez la commande vous-même.",
+            "selfUpdateFailedReason": "Raison : {error}",
+            "updated": "Dernière mise à niveau automatique : depuis {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Autoriser le collage dans ce bureau",
+                "open": "Coller du texte…",
+                "shortcut": "Ctrl/⌘+Maj+V",
+                "takeControlFirst": "Prenez d’abord le contrôle",
+                "switchOnFirst": "Activez d’abord le collage pour ce bureau",
+                "pasted": "{size} collés sur {node}.",
+                "title": "Coller du texte sur {node}",
+                "body": "Le texte est envoyé à l’élément actif sur l’écran de {node}. Rien n’est lu en retour depuis cet ordinateur.",
+                "textLabel": "Texte à coller",
+                "size": "{size} sur {cap}",
+                "reread": "Relire mon presse-papiers",
+                "secret": "Ce texte semble contenir un secret. Il est envoyé uniquement à {node} et n’est jamais stocké.",
+                "tooLarge": "Un collage contient au maximum 256 Ko de texte",
+                "clipboardDenied": "Le navigateur n’a pas partagé votre presse-papiers. Collez plutôt le texte dans le champ.",
+                "cancel": "Annuler",
+                "paste": "Coller",
+                "failed": "Le collage a échoué"
+            },
+            "checking": "Vérification du bureau de {name}…",
+            "watch": "Regarder le bureau",
+            "opening": "Ouverture…",
+            "watchHint": "Affiche tout l’écran de {name} : chaque fenêtre, les barres système et le pointeur. Regarder ne met rien en pause sur {name} et ne consomme aucun crédit.",
+            "connecting": "Activation de la vue… Demande d’une image à {name}.",
+            "stalled": "Flux bloqué, en attente d’une nouvelle image",
+            "ended": "Le flux s’est arrêté. L’ordinateur est peut-être occupé ou en veille.",
+            "reconnect": "Reconnecter",
+            "refresh": "Actualiser l’image",
+            "end": "Fermer la vue",
+            "live": "EN DIRECT",
+            "strip": "{name} · Bureau · Écran {index} sur {count} · {quality}",
+            "noCredits": "Cette vue ne consomme aucun crédit.",
+            "bandwidth": "Bande passante utilisée : {amount}",
+            "status": {
+                "watching": "Vous regardez : rien n’est en pause sur {name}."
+            },
+            "quality": {
+                "label": "Qualité",
+                "sharp": "Nette",
+                "smooth": "Fluide",
+                "steady": "Stable"
+            },
+            "displays": {
+                "label": "Écran",
+                "option": "Écran {index} · {name} · {size}",
+                "primary": "principal",
+                "virtual": "virtuel",
+                "remembered": "Votre choix est mémorisé pour {name}.",
+                "fellBack": "L’écran choisi n’est plus disponible. Affichage de {current}."
+            },
+            "helper": {
+                "reducedTrust": "Confiance réduite : l’utilitaire d’écran de {name} est épinglé par son hash, pas signé.",
+                "fingerprint": "Empreinte {prefix}…",
+                "unpublished": "C’est un build que le propriétaire a approuvé lui-même.",
+                "signedAvailable": "Un utilitaire signé est disponible pour cet ordinateur. Exécutez-y :"
+            },
+            "stage": {
+                "label": "Bureau de {name}, vous regardez"
+            },
+            "errors": {
+                "generic": "Impossible d’afficher le bureau. Réessayez dans un instant."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Tous les ordinateurs sont arrêtés",
+                    "body": "L’arrêt de Fleet est actif. Levez-le dans Paramètres → Fleet pour afficher de nouveau les bureaux."
+                },
+                "kindUnsupported": {
+                    "title": "Pas encore disponible sur ce type d’ordinateur",
+                    "body": "L’application de bureau ne peut pas encore afficher son écran ici."
+                },
+                "offline": {
+                    "title": "{name} est hors ligne",
+                    "body": "Dernier signal : {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Le visionnage en direct est désactivé sur {name}",
+                    "body": "Démarrez le nœud avec --attend sur {name}. Exécutez ceci sur {name} :"
+                },
+                "permissionDenied": {
+                    "title": "Seul le propriétaire de {name} peut voir son écran",
+                    "body": "Demandez-lui d’autoriser le bureau pour les membres de l’organisation."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} utilise Wayland",
+                    "body": "L’affichage du bureau nécessite une session X11 ; Wayland n’est pas encore pris en charge."
+                },
+                "helperMissing": {
+                    "title": "{name} ne peut pas encore afficher son bureau",
+                    "body": "L’utilitaire d’écran n’y est pas installé. Exécutez ceci sur {name} :"
+                },
+                "helperUnadmitted": {
+                    "title": "L’utilitaire d’écran attend votre approbation sur {name}",
+                    "body": "Approuvez-le directement sur {name}. Exécutez-y ceci :"
+                },
+                "helperUntrusted": {
+                    "title": "L’utilitaire d’écran de {name} a changé depuis que vous l’avez approuvé",
+                    "body": "Rien ne démarre tant que vous ne l’avez pas approuvé de nouveau. Vérifiez-le sur {name} :"
+                },
+                "noDisplaySession": {
+                    "title": "Personne n’est connecté sur {name}",
+                    "body": "Connectez-vous-y pour afficher son bureau."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} n’a pas autorisé l’enregistrement de l’écran",
+                    "body": "Il doit être autorisé directement sur {name}. Un utilitaire épinglé par son hash redemande l’autorisation après chaque mise à jour."
+                },
+                "linkUnavailable": {
+                    "title": "{name} n’est pas connecté pour le moment",
+                    "body": "La connexion se rétablit d’elle-même ; réessayez dans un instant."
+                },
+                "settingsOn": "Sur {name} : {path} → autoriser ever-works-screen.",
+                "browserStill": "Vous pouvez toujours regarder le navigateur de l’agent sur cet ordinateur.",
+                "copy": "Copier",
+                "copied": "Copié",
+                "tryAgain": "Réessayer",
+                "never": "jamais"
+            },
+            "control": {
+                "you": "VOUS",
+                "status": {
+                    "watching": "Vous regardez : rien n’est en pause sur {name}.",
+                    "controlling": "Vous contrôlez {name}.",
+                    "other": "Quelqu’un d’autre contrôle {name}."
+                },
+                "take": "Prendre le contrôle",
+                "request": "Demander le contrôle",
+                "requestWaiting": "Demandé, encore {countdown}",
+                "giveBack": "Rendre le contrôle",
+                "extend": "Prolonger",
+                "keepControl": "Garder le contrôle",
+                "handOver": "Céder le contrôle",
+                "idleIn": "Contrôle rendu dans {countdown} sans interaction",
+                "idleWarning": "Le contrôle sera rendu dans {countdown} : rien n’a été saisi ni cliqué.",
+                "incoming": "Quelqu’un demande le contrôle de {name}.",
+                "autoDeclines": "Refus automatique dans {countdown}.",
+                "notInAudience": "Vous pouvez regarder {name}, mais son propriétaire ne vous a pas autorisé à en prendre le contrôle.",
+                "blocked": "Non envoyés à l’ordinateur : {list}",
+                "confirm": {
+                    "title": "Prendre le contrôle de {name} ?",
+                    "body": "Votre souris et votre clavier piloteront {name}. Toutes les personnes qui regardent le voient, et {name} indique qui a le contrôle. Le contrôle est rendu après 10 minutes sans interaction, ou lorsque vous appuyez deux fois sur Échap.",
+                    "yes": "Prendre le contrôle",
+                    "no": "Annuler"
+                },
+                "refused": {
+                    "blockedShortcut": "Ce raccourci n’est jamais envoyé à l’ordinateur.",
+                    "notControlling": "Cette vue n’a plus le contrôle.",
+                    "controlNotAllowed": "Le contrôle a été désactivé sur l’ordinateur.",
+                    "permissionAccessibility": "macOS n’a pas autorisé l’utilitaire d’écran à utiliser la souris et le clavier.",
+                    "inputUnavailable": "L’ordinateur n’accepte ni souris ni clavier dans cette session.",
+                    "injectFailed": "L’ordinateur n’a pas accepté cette action."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Enregistrements du bureau",
+                    "body": "Une vue du bureau de cet ordinateur est toujours enregistrée tant que quelqu’un le contrôle.",
+                    "watch": "Enregistrer les sessions de visionnage",
+                    "watchHint": "Enregistrer aussi les vues où l’on ne fait que regarder. Désactivé par défaut.",
+                    "retention": "Conserver les enregistrements pendant",
+                    "days": "{count, plural, one {# jour} other {# jours}}",
+                    "retentionHint": "Une nouvelle valeur s’applique aux enregistrements qui se terminent à partir de maintenant.",
+                    "saved": "Enregistré.",
+                    "failed": "Impossible de sauvegarder les paramètres d’enregistrement."
+                },
+                "title": "Enregistrements de {name}",
+                "none": "Rien n’a encore été enregistré. Une vue est enregistrée dès que quelqu’un a le contrôle.",
+                "error": "Impossible de lire les enregistrements.",
+                "on": "ENREGISTREMENT",
+                "failed": "Cette vue n’est pas enregistrée : l’enregistrement n’a pas pu être stocké.",
+                "expires": "Suppression le {date}",
+                "watch": "Regarder",
+                "close": "Fermer",
+                "loading": "Chargement de l’enregistrement…",
+                "player": "Enregistrement de {name}",
+                "watermark": "EVER WORKS · ENREGISTREMENT · BUREAU · {name}",
+                "play": "Lire",
+                "pause": "Mettre en pause",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Position dans l’enregistrement",
+                "facts": "Écran {display} · {quality} · stocké dans {storage} · {size} · suppression : {date}",
+                "primary": "principal",
+                "never": "jamais",
+                "spans": "Les passages où quelqu’un avait le contrôle sont marqués en ambre.",
+                "delete": "Supprimer maintenant",
+                "deleteTitle": "Supprimer cet enregistrement de {name} ?",
+                "deleteBody": "Il est immédiatement retiré du stockage et ne peut pas être récupéré.",
+                "deleteYes": "Supprimer",
+                "deleteNo": "Annuler"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Runners Actions",

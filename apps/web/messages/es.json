@@ -12608,6 +12608,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Quitar el límite ahora",
+            "clearLimitsNow": "Quitar los límites ahora",
+            "clearing": "Quitando…",
+            "cleared": "Límite quitado: la computadora vuelve a aceptar ese trabajo desde su siguiente señal.",
+            "clearFailed": "No se pudo quitar el límite. Inténtalo de nuevo.",
+            "changeLimits": "Cambiar los límites",
+            "copy": "Copiar comando",
+            "copied": "Copiado",
+            "copyFailed": "No se pudo copiar. Selecciona el comando y cópialo tú.",
+            "clearQuarantine": "En {name}, después de comprobar que ningún job anterior siga en ejecución allí, ejecuta:",
+            "upgrade": "En {name}, ejecuta esto para actualizar el nodo:",
+            "startWithConsent": "En {name}, inicia el nodo con el consentimiento que necesita, por ejemplo:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Sistema operativo desconocido"
+        },
+        "settingsLink": {
+            "title": "Las computadoras están en Fleet",
+            "body": "La inscripción, la lista de máquinas y la página de cada computadora se trasladaron al centro de Fleet. Las políticas siguen aquí.",
+            "cta": "Abrir Fleet"
+        },
+        "link": {
+            "label": "Conexión",
+            "regionLabel": "Conexión con {name}",
+            "states": {
+                "connected": "conectada",
+                "reconnecting": "reconectando…",
+                "reconnectingSince": "reconectando… (última conexión {time})",
+                "notOpen": "no abierta",
+                "notOpenNoConsent": "no abierta: esta computadora solo informa de su estado de salud",
+                "refused": "no aceptada por este despliegue",
+                "unsupportedKind": "aún no disponible en este tipo de computadora"
+            },
+            "bytes": "{bytes} en esta conexión",
+            "missing": "desactivado: {flags}",
+            "missingTooltip": "Para activarlo, ejecuta esto en {name}: {command}",
+            "since": "Conectada desde {time}"
+        },
+        "consents": {
+            "title": "Lo que {name} permite hacer a Ever Works",
+            "work": "Ejecución de trabajo",
+            "attend": "Visualización en vivo",
+            "manage": "Gestión",
+            "short": {
+                "work": "trabajo",
+                "attend": "visualización",
+                "manage": "gestión"
+            },
+            "granted": "permitido",
+            "notGranted": "no permitido",
+            "missingHint": "Consentimiento desactivado: {consent}. Para activarlo, ejecuta esto en {name}:",
+            "missingHintShared": "Consentimiento desactivado: {consent}. Pide al propietario de {name} que inicie el nodo con {flag}.",
+            "allGranted": "Todo lo que esta computadora puede permitir está activado.",
+            "inferred": "El nodo de {name} aún no informa de sus consentimientos; se deducen de lo que anuncia. Actualiza el nodo para que informe de ellos.",
+            "kindCannot": "Aún no disponible en este tipo de computadora: {consent}.",
+            "copy": "Copiar",
+            "copied": "Copiado",
+            "copyFailed": "No se pudo copiar. Selecciona el comando y cópialo tú.",
+            "copyLabel": "Copiar el comando de activación: {consent}",
+            "trayHint": "Consentimiento desactivado: {consent}. Actívalo desde el icono de Ever Works Desktop Node en la bandeja del sistema de {name}."
+        },
+        "upgrade": {
+            "heading": "Versión del nodo",
+            "required": "Actualización necesaria",
+            "runs": "{name} ejecuta ever-works-node {version}.",
+            "runsUnknown": "{name} no ha informado de la versión de su nodo.",
+            "needs": "Este despliegue necesita {floor} o una versión más reciente.",
+            "body": "La computadora sigue informando de su estado de salud, pero no acepta trabajo hasta que se actualice.",
+            "current": "Se cumple la versión mínima de este despliegue ({floor}).",
+            "runThis": "Ejecuta esto en {name}:",
+            "thenRestart": "Después, reinicia el servicio del nodo en {name}.",
+            "copyLabel": "Copiar el comando de actualización",
+            "selfUpdateOff": "Actualización automática: desactivada en esta computadora. Inicia el nodo con --auto-update para que se actualice solo cuando la plataforma lo pida.",
+            "selfUpdateOn": "Actualización automática: activada. El nodo se actualiza solo cuando la plataforma se lo pide.",
+            "selfUpdateUnknown": "Actualización automática: esta versión del nodo no informa de ella.",
+            "selfUpdateFailed": "La actualización automática falló en {name} ({time}). Ejecuta el comando tú.",
+            "selfUpdateFailedReason": "Motivo: {error}",
+            "updated": "Última actualización automática: desde {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Permitir pegar en este escritorio",
+                "open": "Pegar texto…",
+                "shortcut": "Ctrl/⌘+Mayús+V",
+                "takeControlFirst": "Primero toma el control",
+                "switchOnFirst": "Primero activa el pegado para este escritorio",
+                "pasted": "Se pegaron {size} en {node}.",
+                "title": "Pegar texto en {node}",
+                "body": "El texto va al elemento que tiene el foco en la pantalla de {node}. No se lee nada de vuelta desde esa computadora.",
+                "textLabel": "Texto para pegar",
+                "size": "{size} de {cap}",
+                "reread": "Volver a leer mi portapapeles",
+                "secret": "El texto parece contener un secreto. Se envía únicamente a {node} y nunca se almacena.",
+                "tooLarge": "Se pueden pegar como máximo 256 KB de texto cada vez",
+                "clipboardDenied": "El navegador no compartió tu portapapeles. En su lugar, pega el texto en el cuadro.",
+                "cancel": "Cancelar",
+                "paste": "Pegar",
+                "failed": "No se pudo pegar"
+            },
+            "checking": "Comprobando el escritorio de {name}…",
+            "watch": "Ver el escritorio",
+            "opening": "Abriendo…",
+            "watchHint": "Muestra toda la pantalla de {name}: todas las ventanas, las barras del sistema y el puntero. Mirar no pausa nada en {name} ni gasta créditos.",
+            "connecting": "Activando la vista… Pidiendo una imagen a {name}.",
+            "stalled": "Transmisión bloqueada, a la espera de una imagen nueva",
+            "ended": "La transmisión se detuvo. Puede que la computadora esté ocupada o en suspensión.",
+            "reconnect": "Reconectar",
+            "refresh": "Actualizar la imagen",
+            "end": "Terminar la vista",
+            "live": "EN VIVO",
+            "strip": "{name} · Escritorio · Pantalla {index} de {count} · {quality}",
+            "noCredits": "Esta vista no gasta créditos.",
+            "bandwidth": "Ancho de banda usado: {amount}",
+            "status": {
+                "watching": "Estás mirando: no hay nada en pausa en {name}."
+            },
+            "quality": {
+                "label": "Calidad",
+                "sharp": "Nítida",
+                "smooth": "Fluida",
+                "steady": "Estable"
+            },
+            "displays": {
+                "label": "Pantalla",
+                "option": "Pantalla {index} · {name} · {size}",
+                "primary": "principal",
+                "virtual": "virtual",
+                "remembered": "Tu elección se recuerda para {name}.",
+                "fellBack": "La pantalla que elegiste ya no está disponible. Ahora se muestra {current}."
+            },
+            "helper": {
+                "reducedTrust": "Confianza reducida: el auxiliar de pantalla de {name} está fijado por hash, no firmado.",
+                "fingerprint": "Huella {prefix}…",
+                "unpublished": "Es una compilación que el propietario aprobó por su cuenta.",
+                "signedAvailable": "Hay un auxiliar firmado disponible para esta computadora. En esa computadora, ejecuta:"
+            },
+            "stage": {
+                "label": "Escritorio de {name}, estás mirando"
+            },
+            "errors": {
+                "generic": "No se pudo mostrar el escritorio. Inténtalo de nuevo en un momento."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Todas las computadoras están detenidas",
+                    "body": "La parada de Fleet está activa. Quítala en Configuración → Fleet para volver a mostrar escritorios."
+                },
+                "kindUnsupported": {
+                    "title": "Aún no disponible en este tipo de computadora",
+                    "body": "La app de escritorio todavía no puede mostrar su pantalla aquí."
+                },
+                "offline": {
+                    "title": "{name} está sin conexión",
+                    "body": "Última señal: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "La visualización en vivo está desactivada en {name}",
+                    "body": "Inicia el nodo con --attend en {name}. Ejecuta esto en {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Solo el propietario de {name} puede ver su pantalla",
+                    "body": "Pídele que permita el escritorio a los miembros de la organización."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} usa Wayland",
+                    "body": "La vista de escritorio necesita una sesión X11; Wayland aún no es compatible."
+                },
+                "helperMissing": {
+                    "title": "{name} todavía no puede mostrar su escritorio",
+                    "body": "El auxiliar de pantalla no está instalado allí. Ejecuta esto en {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "El auxiliar de pantalla espera tu aprobación en {name}",
+                    "body": "Apruébalo directamente en {name}. Ejecuta esto allí:"
+                },
+                "helperUntrusted": {
+                    "title": "El auxiliar de pantalla de {name} ha cambiado desde que lo aprobaste",
+                    "body": "No se inicia nada hasta que lo apruebes de nuevo. Compruébalo en {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Nadie ha iniciado sesión en {name}",
+                    "body": "Inicia sesión allí para mostrar su escritorio."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} no ha permitido la grabación de pantalla",
+                    "body": "Debe permitirse directamente en {name}. Un auxiliar fijado por hash vuelve a pedirla después de cada actualización."
+                },
+                "linkUnavailable": {
+                    "title": "{name} no está conectada en este momento",
+                    "body": "La conexión se restablece sola; inténtalo de nuevo en un momento."
+                },
+                "settingsOn": "En {name}: {path} → permitir ever-works-screen.",
+                "browserStill": "Aún puedes ver el navegador del agente en esta computadora.",
+                "copy": "Copiar",
+                "copied": "Copiado",
+                "tryAgain": "Reintentar",
+                "never": "nunca"
+            },
+            "control": {
+                "you": "TÚ",
+                "status": {
+                    "watching": "Estás mirando: no hay nada en pausa en {name}.",
+                    "controlling": "Tienes el control de {name}.",
+                    "other": "Otra persona tiene el control de {name}."
+                },
+                "take": "Tomar el control",
+                "request": "Solicitar el control",
+                "requestWaiting": "Solicitado, quedan {countdown}",
+                "giveBack": "Devolver el control",
+                "extend": "Prolongar",
+                "keepControl": "Mantener el control",
+                "handOver": "Ceder el control",
+                "idleIn": "Se devuelve en {countdown} sin actividad",
+                "idleWarning": "El control se devuelve en {countdown}: no se ha escrito nada ni se ha hecho clic.",
+                "incoming": "Alguien solicita el control de {name}.",
+                "autoDeclines": "Se rechaza automáticamente en {countdown}.",
+                "notInAudience": "Puedes ver {name}, pero su propietario no te ha permitido controlarla.",
+                "blocked": "No se envían a la computadora: {list}",
+                "confirm": {
+                    "title": "¿Tomar el control de {name}?",
+                    "body": "Tu ratón y tu teclado manejarán {name}. Todas las personas que miran lo ven, y {name} muestra quién tiene el control. El control se devuelve tras 10 minutos sin actividad o cuando pulsas Escape dos veces.",
+                    "yes": "Tomar el control",
+                    "no": "Cancelar"
+                },
+                "refused": {
+                    "blockedShortcut": "Ese atajo nunca se envía a la computadora.",
+                    "notControlling": "Esta vista ya no tiene el control.",
+                    "controlNotAllowed": "El control se desactivó en la computadora.",
+                    "permissionAccessibility": "macOS no ha permitido que el auxiliar de pantalla use el ratón y el teclado.",
+                    "inputUnavailable": "La computadora no acepta ratón ni teclado en esta sesión.",
+                    "injectFailed": "La computadora no aceptó esa acción."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Grabaciones del escritorio",
+                    "body": "Una vista del escritorio de esta computadora siempre se graba mientras alguien la controla.",
+                    "watch": "Grabar las sesiones de solo visualización",
+                    "watchHint": "Graba también las vistas en las que solo se mira. Desactivado por defecto.",
+                    "retention": "Conservar las grabaciones durante",
+                    "days": "{count, plural, one {# día} other {# días}}",
+                    "retentionHint": "Un valor nuevo se aplica a las grabaciones que terminen a partir de ahora.",
+                    "saved": "Guardado.",
+                    "failed": "No se pudo guardar la configuración de grabación."
+                },
+                "title": "Grabaciones de {name}",
+                "none": "Aún no hay nada grabado. Una vista se graba siempre que alguien tiene el control.",
+                "error": "No se pudieron leer las grabaciones.",
+                "on": "GRABANDO",
+                "failed": "Esta vista no se está grabando: no se pudo almacenar la grabación.",
+                "expires": "Se elimina el {date}",
+                "watch": "Ver",
+                "close": "Cerrar",
+                "loading": "Cargando la grabación…",
+                "player": "Grabación de {name}",
+                "watermark": "EVER WORKS · GRABACIÓN · ESCRITORIO · {name}",
+                "play": "Reproducir",
+                "pause": "Pausar",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Posición en la grabación",
+                "facts": "Pantalla {display} · {quality} · almacenada en {storage} · {size} · eliminación: {date}",
+                "primary": "principal",
+                "never": "nunca",
+                "spans": "En ámbar se marcan los tramos en los que alguien tenía el control.",
+                "delete": "Eliminar ahora",
+                "deleteTitle": "¿Eliminar esta grabación de {name}?",
+                "deleteBody": "Se quita del almacenamiento de inmediato y no se puede recuperar.",
+                "deleteYes": "Eliminar",
+                "deleteNo": "Cancelar"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Runners de Actions",

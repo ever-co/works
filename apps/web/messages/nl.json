@@ -12552,6 +12552,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Limiet nu wissen",
+            "clearLimitsNow": "Limieten nu wissen",
+            "clearing": "Wissen…",
+            "cleared": "Limiet gewist: de computer neemt dat werk weer aan vanaf zijn volgende melding.",
+            "clearFailed": "Kan de limiet niet wissen. Probeer het opnieuw.",
+            "changeLimits": "Limieten wijzigen",
+            "copy": "Opdracht kopiëren",
+            "copied": "Gekopieerd",
+            "copyFailed": "Kopiëren is niet gelukt. Selecteer de opdracht en kopieer die zelf.",
+            "clearQuarantine": "Controleer op {name} of er geen eerdere job meer actief is en voer daar dan uit:",
+            "upgrade": "Voer dit uit op {name} om de node bij te werken:",
+            "startWithConsent": "Start de node op {name} met de toestemming die nodig is, bijvoorbeeld:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Onbekend besturingssysteem"
+        },
+        "settingsLink": {
+            "title": "Computers vind je onder Fleet",
+            "body": "De registratie, de machinelijst en de pagina van elke computer zijn verhuisd naar de Fleet-hub. Het beleid blijft hier.",
+            "cta": "Fleet openen"
+        },
+        "link": {
+            "label": "Verbinding",
+            "regionLabel": "Verbinding met {name}",
+            "states": {
+                "connected": "verbonden",
+                "reconnecting": "opnieuw verbinden…",
+                "reconnectingSince": "opnieuw verbinden… (laatst verbonden {time})",
+                "notOpen": "niet open",
+                "notOpenNoConsent": "niet open: deze computer meldt alleen zijn gezondheid",
+                "refused": "niet geaccepteerd door deze omgeving",
+                "unsupportedKind": "nog niet beschikbaar voor dit soort computer"
+            },
+            "bytes": "{bytes} via deze verbinding",
+            "missing": "{flags} uit",
+            "missingTooltip": "Voer dit uit op {name} om dit in te schakelen: {command}",
+            "since": "Verbonden sinds {time}"
+        },
+        "consents": {
+            "title": "Wat {name} Ever Works laat doen",
+            "work": "Werk uitvoeren",
+            "attend": "Live meekijken",
+            "manage": "Beheer",
+            "short": {
+                "work": "werk",
+                "attend": "meekijken",
+                "manage": "beheer"
+            },
+            "granted": "toegestaan",
+            "notGranted": "niet toegestaan",
+            "missingHint": "{consent} staat uit. Voer dit uit op {name} om het in te schakelen:",
+            "missingHintShared": "{consent} staat uit. Vraag de eigenaar van {name} om de node te starten met {flag}.",
+            "allGranted": "Alles wat deze computer kan toestaan, staat aan.",
+            "inferred": "Op {name} draait een node die zijn toestemmingen nog niet meldt; ze zijn afgeleid uit wat hij aanbiedt. Werk de node bij zodat hij ze meldt.",
+            "kindCannot": "{consent} is nog niet beschikbaar voor dit soort computer.",
+            "copy": "Kopiëren",
+            "copied": "Gekopieerd",
+            "copyFailed": "Kopiëren is niet gelukt. Selecteer de opdracht en kopieer die zelf.",
+            "copyLabel": "Opdracht om in te schakelen kopiëren: {consent}",
+            "trayHint": "{consent} staat uit. Schakel het in via het systeemvakpictogram van Ever Works Desktop Node op {name}."
+        },
+        "upgrade": {
+            "heading": "Nodeversie",
+            "required": "Upgrade vereist",
+            "runs": "Op {name} draait ever-works-node {version}.",
+            "runsUnknown": "{name} heeft zijn nodeversie niet gemeld.",
+            "needs": "Deze omgeving vereist {floor} of nieuwer.",
+            "body": "De computer blijft zijn gezondheid melden, maar neemt geen werk aan tot hij is bijgewerkt.",
+            "current": "Dit voldoet aan de minimumversie van deze omgeving ({floor}).",
+            "runThis": "Voer dit uit op {name}:",
+            "thenRestart": "Start daarna de nodeservice op {name} opnieuw.",
+            "copyLabel": "Upgradeopdracht kopiëren",
+            "selfUpdateOff": "Automatisch bijwerken: uit op deze computer. Start de node met --auto-update zodat hij zichzelf bijwerkt wanneer het platform daarom vraagt.",
+            "selfUpdateOn": "Automatisch bijwerken: aan. De node werkt zichzelf bij wanneer het platform daarom vraagt.",
+            "selfUpdateUnknown": "Automatisch bijwerken: niet gemeld door deze nodeversie.",
+            "selfUpdateFailed": "Automatisch bijwerken is mislukt op {name} ({time}). Voer de opdracht zelf uit.",
+            "selfUpdateFailedReason": "Reden: {error}",
+            "updated": "Laatst automatisch bijgewerkt: vanaf {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Plakken in dit bureaublad toestaan",
+                "open": "Tekst plakken…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Neem eerst de besturing over",
+                "switchOnFirst": "Schakel eerst plakken in voor dit bureaublad",
+                "pasted": "{size} geplakt op {node}.",
+                "title": "Tekst plakken op {node}",
+                "body": "De tekst gaat naar het element dat de focus heeft op het scherm van {node}. Er wordt niets teruggelezen van die computer.",
+                "textLabel": "Te plakken tekst",
+                "size": "{size} van {cap}",
+                "reread": "Mijn klembord opnieuw lezen",
+                "secret": "Deze tekst lijkt een geheim te bevatten. De tekst wordt alleen naar {node} gestuurd en nooit opgeslagen.",
+                "tooLarge": "Je kunt per keer maximaal 256 KB tekst plakken",
+                "clipboardDenied": "De browser heeft je klembord niet gedeeld. Plak de tekst in plaats daarvan in het vak.",
+                "cancel": "Annuleren",
+                "paste": "Plakken",
+                "failed": "Het plakken is mislukt"
+            },
+            "checking": "Bureaublad van {name} controleren…",
+            "watch": "Bureaublad bekijken",
+            "opening": "Openen…",
+            "watchHint": "Toont het hele scherm van {name}: elk venster, de systeembalken en de aanwijzer. Meekijken pauzeert niets op {name} en kost geen credits.",
+            "connecting": "Weergave activeren… {name} wordt om een beeld gevraagd.",
+            "stalled": "Stream hapert, wachten op een nieuw beeld",
+            "ended": "De stream is gestopt. De computer is mogelijk bezet of in slaapstand.",
+            "reconnect": "Opnieuw verbinden",
+            "refresh": "Beeld vernieuwen",
+            "end": "Weergave beëindigen",
+            "live": "LIVE",
+            "strip": "{name} · Bureaublad · Beeldscherm {index} van {count} · {quality}",
+            "noCredits": "Deze weergave kost geen credits.",
+            "bandwidth": "Gebruikte bandbreedte: {amount}",
+            "status": {
+                "watching": "Je kijkt mee: op {name} is niets gepauzeerd."
+            },
+            "quality": {
+                "label": "Kwaliteit",
+                "sharp": "Scherp",
+                "smooth": "Vloeiend",
+                "steady": "Stabiel"
+            },
+            "displays": {
+                "label": "Beeldscherm",
+                "option": "Beeldscherm {index} · {name} · {size}",
+                "primary": "primair",
+                "virtual": "virtueel",
+                "remembered": "Je keuze wordt onthouden voor {name}.",
+                "fellBack": "Het gekozen beeldscherm is niet meer beschikbaar. Nu wordt {current} getoond."
+            },
+            "helper": {
+                "reducedTrust": "Beperkt vertrouwen: het schermhulpprogramma op {name} is met een hash vastgezet, niet ondertekend.",
+                "fingerprint": "Vingerafdruk {prefix}…",
+                "unpublished": "Het is een build die de eigenaar zelf heeft goedgekeurd.",
+                "signedAvailable": "Er is een ondertekend hulpprogramma voor beschikbaar. Voer op die computer uit:"
+            },
+            "stage": {
+                "label": "Bureaublad van {name}, je kijkt mee"
+            },
+            "errors": {
+                "generic": "Het bureaublad kon niet worden getoond. Probeer het zo meteen opnieuw."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Alle computers zijn gestopt",
+                    "body": "De Fleet-stop is actief. Hef die op via Instellingen → Fleet om weer bureaubladen te tonen."
+                },
+                "kindUnsupported": {
+                    "title": "Nog niet beschikbaar voor dit soort computer",
+                    "body": "De desktop-app kan zijn scherm hier nog niet tonen."
+                },
+                "offline": {
+                    "title": "{name} is offline",
+                    "body": "Laatste melding: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Live meekijken is uitgeschakeld op {name}",
+                    "body": "Start de node op {name} met --attend. Voer dit uit op {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Alleen de eigenaar van {name} kan het scherm zien",
+                    "body": "Vraag de eigenaar om het bureaublad toe te staan voor organisatieleden."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} gebruikt Wayland",
+                    "body": "De bureaubladweergave vereist een X11-sessie; Wayland wordt nog niet ondersteund."
+                },
+                "helperMissing": {
+                    "title": "{name} kan zijn bureaublad nog niet tonen",
+                    "body": "Het schermhulpprogramma is er niet op geïnstalleerd. Voer dit uit op {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "Het schermhulpprogramma wacht op je goedkeuring op {name}",
+                    "body": "Keur het goed op {name} zelf. Voer dit daar uit:"
+                },
+                "helperUntrusted": {
+                    "title": "Het schermhulpprogramma op {name} is gewijzigd sinds je het hebt goedgekeurd",
+                    "body": "Er start niets tot je het opnieuw goedkeurt. Controleer het op {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Er is niemand aangemeld op {name}",
+                    "body": "Meld je daar aan om het bureaublad te tonen."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} heeft schermopname niet toegestaan",
+                    "body": "Dit moet op {name} zelf worden toegestaan. Een met een hash vastgezet hulpprogramma vraagt het na elke update opnieuw."
+                },
+                "linkUnavailable": {
+                    "title": "{name} is nu niet verbonden",
+                    "body": "De verbinding wordt vanzelf hersteld; probeer het zo meteen opnieuw."
+                },
+                "settingsOn": "Op {name}: {path} → sta ever-works-screen toe.",
+                "browserStill": "Je kunt de browser van de agent op deze computer nog wel bekijken.",
+                "copy": "Kopiëren",
+                "copied": "Gekopieerd",
+                "tryAgain": "Opnieuw",
+                "never": "nooit"
+            },
+            "control": {
+                "you": "JIJ",
+                "status": {
+                    "watching": "Je kijkt mee: op {name} is niets gepauzeerd.",
+                    "controlling": "Je bestuurt {name}.",
+                    "other": "Iemand anders bestuurt {name}."
+                },
+                "take": "Besturing overnemen",
+                "request": "Besturing aanvragen",
+                "requestWaiting": "Aangevraagd, nog {countdown}",
+                "giveBack": "Besturing teruggeven",
+                "extend": "Verlengen",
+                "keepControl": "Besturing houden",
+                "handOver": "Overdragen",
+                "idleIn": "Wordt zonder invoer over {countdown} teruggegeven",
+                "idleWarning": "De besturing wordt over {countdown} teruggegeven: er is niets getypt of aangeklikt.",
+                "incoming": "Iemand vraagt om de besturing van {name}.",
+                "autoDeclines": "Wordt over {countdown} automatisch geweigerd.",
+                "notInAudience": "Je kunt meekijken op {name}, maar de eigenaar heeft je niet toegestaan de computer te besturen.",
+                "blocked": "Niet naar de computer gestuurd: {list}",
+                "confirm": {
+                    "title": "De besturing van {name} overnemen?",
+                    "body": "Je muis en toetsenbord besturen dan {name}. Iedereen die meekijkt, ziet dat, en {name} toont wie de besturing heeft. De besturing wordt teruggegeven na 10 minuten zonder invoer of wanneer je twee keer op Escape drukt.",
+                    "yes": "Besturing overnemen",
+                    "no": "Annuleren"
+                },
+                "refused": {
+                    "blockedShortcut": "Die sneltoets wordt nooit naar de computer gestuurd.",
+                    "notControlling": "Deze weergave heeft de besturing niet meer.",
+                    "controlNotAllowed": "De besturing is op de computer uitgeschakeld.",
+                    "permissionAccessibility": "macOS heeft het schermhulpprogramma niet toegestaan de muis en het toetsenbord te gebruiken.",
+                    "inputUnavailable": "De computer accepteert geen invoer in deze sessie.",
+                    "injectFailed": "De computer heeft die invoer niet geaccepteerd."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Bureaubladopnamen",
+                    "body": "Een bureaubladweergave van deze computer wordt altijd opgenomen zolang iemand de computer bestuurt.",
+                    "watch": "Meekijksessies opnemen",
+                    "watchHint": "Neem ook weergaven op waarin alleen wordt meegekeken. Standaard uit.",
+                    "retention": "Opnamen bewaren gedurende",
+                    "days": "{count, plural, one {# dag} other {# dagen}}",
+                    "retentionHint": "Een nieuwe waarde geldt voor opnamen die vanaf nu stoppen.",
+                    "saved": "Opgeslagen.",
+                    "failed": "Kan de opname-instellingen niet opslaan."
+                },
+                "title": "Opnamen van {name}",
+                "none": "Nog niets opgenomen. Een weergave wordt opgenomen zodra iemand de besturing heeft.",
+                "error": "De opnamen konden niet worden gelezen.",
+                "on": "OPNAME",
+                "failed": "Deze weergave wordt niet opgenomen: de opname kon niet worden opgeslagen.",
+                "expires": "Wordt verwijderd op {date}",
+                "watch": "Bekijken",
+                "close": "Sluiten",
+                "loading": "Opname laden…",
+                "player": "Opname van {name}",
+                "watermark": "EVER WORKS · OPNAME · BUREAUBLAD · {name}",
+                "play": "Afspelen",
+                "pause": "Pauzeren",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Positie in de opname",
+                "facts": "Beeldscherm: {display} · {quality} · opgeslagen in {storage} · {size} · verwijdering: {date}",
+                "primary": "primair",
+                "never": "nooit",
+                "spans": "Amberkleurig gemarkeerd zijn de stukken waarin iemand de besturing had.",
+                "delete": "Nu verwijderen",
+                "deleteTitle": "Deze opname van {name} verwijderen?",
+                "deleteBody": "De opname wordt meteen uit de opslag verwijderd en kan niet worden teruggehaald.",
+                "deleteYes": "Verwijderen",
+                "deleteNo": "Annuleren"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Actions-runners",

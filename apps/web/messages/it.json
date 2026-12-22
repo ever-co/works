@@ -12552,6 +12552,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Rimuovi il limite ora",
+            "clearLimitsNow": "Rimuovi i limiti ora",
+            "clearing": "Rimozione in corso…",
+            "cleared": "Limite rimosso: il computer accetta di nuovo quel lavoro dal suo prossimo segnale.",
+            "clearFailed": "Impossibile rimuovere il limite. Riprova.",
+            "changeLimits": "Modifica i limiti",
+            "copy": "Copia comando",
+            "copied": "Copiato",
+            "copyFailed": "Impossibile copiare. Seleziona il comando e copialo tu.",
+            "clearQuarantine": "Su {name}, dopo aver verificato che nessun job precedente sia ancora in esecuzione, esegui:",
+            "upgrade": "Su {name}, esegui questo comando per aggiornare il nodo:",
+            "startWithConsent": "Su {name}, avvia il nodo con il consenso necessario, ad esempio:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Sistema operativo sconosciuto"
+        },
+        "settingsLink": {
+            "title": "I computer si trovano in Fleet",
+            "body": "La registrazione, l’elenco delle macchine e la pagina di ogni computer sono stati spostati nell’hub Fleet. Le policy restano qui.",
+            "cta": "Apri Fleet"
+        },
+        "link": {
+            "label": "Collegamento",
+            "regionLabel": "Collegamento con {name}",
+            "states": {
+                "connected": "connesso",
+                "reconnecting": "riconnessione…",
+                "reconnectingSince": "riconnessione… (ultima connessione {time})",
+                "notOpen": "non aperto",
+                "notOpenNoConsent": "non aperto: questo computer segnala solo il suo stato di salute",
+                "refused": "non accettato da questo deployment",
+                "unsupportedKind": "non ancora disponibile per questo tipo di computer"
+            },
+            "bytes": "{bytes} su questo collegamento",
+            "missing": "disattivato: {flags}",
+            "missingTooltip": "Per attivarlo, esegui questo comando su {name}: {command}",
+            "since": "Connesso dal {time}"
+        },
+        "consents": {
+            "title": "Cosa {name} consente di fare a Ever Works",
+            "work": "Esecuzione del lavoro",
+            "attend": "Visione in diretta",
+            "manage": "Gestione",
+            "short": {
+                "work": "lavoro",
+                "attend": "visione",
+                "manage": "gestione"
+            },
+            "granted": "consentito",
+            "notGranted": "non consentito",
+            "missingHint": "Consenso disattivato: {consent}. Per attivarlo, esegui questo comando su {name}:",
+            "missingHintShared": "Consenso disattivato: {consent}. Chiedi al proprietario di {name} di avviare il nodo con {flag}.",
+            "allGranted": "Tutto ciò che questo computer può consentire è attivo.",
+            "inferred": "Il nodo di {name} non segnala ancora i suoi consensi; sono ricavati da ciò che dichiara. Aggiorna il nodo perché li segnali.",
+            "kindCannot": "Non ancora disponibile per questo tipo di computer: {consent}.",
+            "copy": "Copia",
+            "copied": "Copiato",
+            "copyFailed": "Impossibile copiare. Seleziona il comando e copialo tu.",
+            "copyLabel": "Copia il comando di attivazione: {consent}",
+            "trayHint": "Consenso disattivato: {consent}. Attivalo dall’icona di Ever Works Desktop Node nell’area di notifica di {name}."
+        },
+        "upgrade": {
+            "heading": "Versione del nodo",
+            "required": "Aggiornamento richiesto",
+            "runs": "{name} esegue ever-works-node {version}.",
+            "runsUnknown": "{name} non ha segnalato la versione del suo nodo.",
+            "needs": "Questo deployment richiede {floor} o una versione più recente.",
+            "body": "Il computer continua a segnalare il suo stato di salute, ma non accetta lavoro finché non viene aggiornato.",
+            "current": "La versione minima di questo deployment ({floor}) è rispettata.",
+            "runThis": "Esegui questo comando su {name}:",
+            "thenRestart": "Poi riavvia il servizio del nodo su {name}.",
+            "copyLabel": "Copia il comando di aggiornamento",
+            "selfUpdateOff": "Aggiornamento automatico: disattivato su questo computer. Avvia il nodo con --auto-update perché si aggiorni da solo quando la piattaforma lo chiede.",
+            "selfUpdateOn": "Aggiornamento automatico: attivo. Il nodo si aggiorna da solo quando la piattaforma lo chiede.",
+            "selfUpdateUnknown": "Aggiornamento automatico: non segnalato da questa versione del nodo.",
+            "selfUpdateFailed": "L’aggiornamento automatico su {name} non è riuscito ({time}). Esegui tu il comando.",
+            "selfUpdateFailedReason": "Motivo: {error}",
+            "updated": "Ultimo aggiornamento automatico: da {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Consenti di incollare in questo desktop",
+                "open": "Incolla testo…",
+                "shortcut": "Ctrl/⌘+Maiusc+V",
+                "takeControlFirst": "Prima prendi il controllo",
+                "switchOnFirst": "Prima attiva la funzione Incolla per questo desktop",
+                "pasted": "Incollati {size} su {node}.",
+                "title": "Incolla testo su {node}",
+                "body": "Il testo va all’elemento attivo sullo schermo di {node}. Da quel computer non viene riletto nulla.",
+                "textLabel": "Testo da incollare",
+                "size": "{size} di {cap}",
+                "reread": "Rileggi i miei appunti",
+                "secret": "Il testo sembra contenere un segreto. Viene inviato solo a {node} e non viene mai memorizzato.",
+                "tooLarge": "Puoi incollare al massimo 256 KB di testo alla volta",
+                "clipboardDenied": "Il browser non ha condiviso i tuoi appunti. Incolla invece il testo nel riquadro.",
+                "cancel": "Annulla",
+                "paste": "Incolla",
+                "failed": "Impossibile incollare"
+            },
+            "checking": "Verifica del desktop di {name}…",
+            "watch": "Guarda il desktop",
+            "opening": "Apertura…",
+            "watchHint": "Mostra l’intero schermo di {name}: ogni finestra, le barre di sistema e il puntatore. Guardare non mette in pausa nulla su {name} e non consuma crediti.",
+            "connecting": "Attivazione della vista… Richiesta di un’immagine a {name}.",
+            "stalled": "Flusso bloccato, in attesa di una nuova immagine",
+            "ended": "Il flusso si è interrotto. Il computer potrebbe essere occupato o in sospensione.",
+            "reconnect": "Riconnetti",
+            "refresh": "Aggiorna l’immagine",
+            "end": "Termina la vista",
+            "live": "IN DIRETTA",
+            "strip": "{name} · Desktop · Schermo {index} di {count} · {quality}",
+            "noCredits": "Questa vista non consuma crediti.",
+            "bandwidth": "Banda utilizzata: {amount}",
+            "status": {
+                "watching": "Stai guardando: nulla è in pausa su {name}."
+            },
+            "quality": {
+                "label": "Qualità",
+                "sharp": "Nitida",
+                "smooth": "Fluida",
+                "steady": "Stabile"
+            },
+            "displays": {
+                "label": "Schermo",
+                "option": "Schermo {index} · {name} · {size}",
+                "primary": "principale",
+                "virtual": "virtuale",
+                "remembered": "La tua scelta viene ricordata per {name}.",
+                "fellBack": "Lo schermo scelto non è più disponibile. Ora viene mostrato {current}."
+            },
+            "helper": {
+                "reducedTrust": "Attendibilità ridotta: l’helper dello schermo su {name} è fissato tramite hash, non firmato.",
+                "fingerprint": "Impronta {prefix}…",
+                "unpublished": "È una build che il proprietario ha approvato personalmente.",
+                "signedAvailable": "È disponibile un helper firmato per questo computer. Esegui su quel computer:"
+            },
+            "stage": {
+                "label": "Desktop di {name}, stai guardando"
+            },
+            "errors": {
+                "generic": "Impossibile mostrare il desktop. Riprova tra un momento."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Tutti i computer sono fermi",
+                    "body": "L’arresto di Fleet è attivo. Rimuovilo in Impostazioni → Fleet per mostrare di nuovo i desktop."
+                },
+                "kindUnsupported": {
+                    "title": "Non ancora disponibile per questo tipo di computer",
+                    "body": "L’app desktop non può ancora mostrare qui il suo schermo."
+                },
+                "offline": {
+                    "title": "{name} è offline",
+                    "body": "Ultimo segnale: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "La visione in diretta è disattivata su {name}",
+                    "body": "Avvia il nodo con --attend su {name}. Esegui questo comando su {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Solo il proprietario di {name} può vederne lo schermo",
+                    "body": "Chiedi al proprietario di consentire il desktop ai membri dell’organizzazione."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} usa Wayland",
+                    "body": "La vista desktop richiede una sessione X11; Wayland non è ancora supportato."
+                },
+                "helperMissing": {
+                    "title": "{name} non può ancora mostrare il suo desktop",
+                    "body": "L’helper dello schermo non è installato. Esegui questo comando su {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "L’helper dello schermo attende la tua approvazione su {name}",
+                    "body": "Approvalo direttamente su {name}. Esegui lì questo comando:"
+                },
+                "helperUntrusted": {
+                    "title": "L’helper dello schermo su {name} è cambiato da quando l’hai approvato",
+                    "body": "Non si avvia nulla finché non lo approvi di nuovo. Controllalo su {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Nessuno ha effettuato l’accesso su {name}",
+                    "body": "Accedi da lì per mostrarne il desktop."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} non ha consentito la registrazione dello schermo",
+                    "body": "Va consentita direttamente su {name}. Un helper fissato tramite hash la richiede di nuovo dopo ogni aggiornamento."
+                },
+                "linkUnavailable": {
+                    "title": "{name} non è connesso in questo momento",
+                    "body": "La connessione si ripristina da sola; riprova tra un momento."
+                },
+                "settingsOn": "Su {name}: {path} → consenti ever-works-screen.",
+                "browserStill": "Puoi comunque guardare il browser dell’agente su questo computer.",
+                "copy": "Copia",
+                "copied": "Copiato",
+                "tryAgain": "Riprova",
+                "never": "mai"
+            },
+            "control": {
+                "you": "TU",
+                "status": {
+                    "watching": "Stai guardando: nulla è in pausa su {name}.",
+                    "controlling": "Hai il controllo di {name}.",
+                    "other": "Qualcun altro ha il controllo di {name}."
+                },
+                "take": "Prendi il controllo",
+                "request": "Richiedi il controllo",
+                "requestWaiting": "Richiesto, ancora {countdown}",
+                "giveBack": "Restituisci il controllo",
+                "extend": "Prolunga",
+                "keepControl": "Mantieni il controllo",
+                "handOver": "Cedi il controllo",
+                "idleIn": "Restituito tra {countdown} senza input",
+                "idleWarning": "Il controllo viene restituito tra {countdown}: non è stato digitato né cliccato nulla.",
+                "incoming": "Qualcuno chiede il controllo di {name}.",
+                "autoDeclines": "Rifiuto automatico tra {countdown}.",
+                "notInAudience": "Puoi guardare {name}, ma il proprietario non ti ha autorizzato a controllarlo.",
+                "blocked": "Non inviate al computer: {list}",
+                "confirm": {
+                    "title": "Prendere il controllo di {name}?",
+                    "body": "Il tuo mouse e la tua tastiera piloteranno {name}. Tutti quelli che guardano lo vedono e {name} mostra chi ha il controllo. Il controllo viene restituito dopo 10 minuti senza input o quando premi due volte Esc.",
+                    "yes": "Prendi il controllo",
+                    "no": "Annulla"
+                },
+                "refused": {
+                    "blockedShortcut": "Quella scorciatoia non viene mai inviata al computer.",
+                    "notControlling": "Questa vista non ha più il controllo.",
+                    "controlNotAllowed": "Il controllo è stato disattivato sul computer.",
+                    "permissionAccessibility": "macOS non ha consentito all’helper dello schermo di usare mouse e tastiera.",
+                    "inputUnavailable": "Il computer non accetta input in questa sessione.",
+                    "injectFailed": "Il computer non ha accettato quell’input."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Registrazioni del desktop",
+                    "body": "Una vista desktop di questo computer viene sempre registrata mentre qualcuno lo controlla.",
+                    "watch": "Registra le sessioni di sola visione",
+                    "watchHint": "Registra anche le viste in cui si guarda soltanto. Disattivato per impostazione predefinita.",
+                    "retention": "Conserva le registrazioni per",
+                    "days": "{count, plural, one {# giorno} other {# giorni}}",
+                    "retentionHint": "Un nuovo valore si applica alle registrazioni che terminano da ora in poi.",
+                    "saved": "Salvato.",
+                    "failed": "Impossibile salvare le impostazioni di registrazione."
+                },
+                "title": "Registrazioni di {name}",
+                "none": "Ancora nulla di registrato. Una vista viene registrata ogni volta che qualcuno ha il controllo.",
+                "error": "Impossibile leggere le registrazioni.",
+                "on": "REGISTRAZIONE",
+                "failed": "Questa vista non viene registrata: non è stato possibile memorizzare la registrazione.",
+                "expires": "Eliminazione il {date}",
+                "watch": "Guarda",
+                "close": "Chiudi",
+                "loading": "Caricamento della registrazione…",
+                "player": "Registrazione di {name}",
+                "watermark": "EVER WORKS · REGISTRAZIONE · DESKTOP · {name}",
+                "play": "Riproduci",
+                "pause": "Pausa",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Posizione nella registrazione",
+                "facts": "Schermo {display} · {quality} · memorizzata in {storage} · {size} · eliminazione: {date}",
+                "primary": "principale",
+                "never": "mai",
+                "spans": "In ambra sono evidenziati i tratti in cui qualcuno aveva il controllo.",
+                "delete": "Elimina ora",
+                "deleteTitle": "Eliminare questa registrazione di {name}?",
+                "deleteBody": "Viene rimossa subito dallo spazio di archiviazione e non può essere recuperata.",
+                "deleteYes": "Elimina",
+                "deleteNo": "Annulla"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Runner Actions",

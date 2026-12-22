@@ -12552,6 +12552,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Gỡ giới hạn ngay",
+            "clearLimitsNow": "Gỡ tất cả giới hạn ngay",
+            "clearing": "Đang gỡ…",
+            "cleared": "Đã gỡ giới hạn. Máy tính sẽ nhận lại loại việc đó từ lần báo cáo tiếp theo.",
+            "clearFailed": "Không thể gỡ giới hạn. Hãy thử lại.",
+            "changeLimits": "Thay đổi giới hạn",
+            "copy": "Sao chép lệnh",
+            "copied": "Đã sao chép",
+            "copyFailed": "Không thể sao chép. Hãy chọn lệnh và tự sao chép.",
+            "clearQuarantine": "Trên {name}, sau khi kiểm tra rằng không còn tác vụ nào trước đó đang chạy, hãy chạy:",
+            "upgrade": "Trên {name}, hãy chạy lệnh này để nâng cấp node:",
+            "startWithConsent": "Trên {name}, hãy khởi động node với sự cho phép cần thiết, ví dụ:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Không rõ hệ điều hành"
+        },
+        "settingsLink": {
+            "title": "Máy tính nằm trong Fleet",
+            "body": "Phần đăng ký, danh sách máy và trang của từng máy tính đã chuyển sang trung tâm Fleet. Các chính sách vẫn ở đây.",
+            "cta": "Mở Fleet"
+        },
+        "link": {
+            "label": "Kết nối",
+            "regionLabel": "Kết nối tới {name}",
+            "states": {
+                "connected": "đã kết nối",
+                "reconnecting": "đang kết nối lại…",
+                "reconnectingSince": "đang kết nối lại… (kết nối lần cuối {time})",
+                "notOpen": "chưa kết nối",
+                "notOpenNoConsent": "chưa kết nối. Máy tính này chỉ báo cáo tình trạng hoạt động",
+                "refused": "không được bản triển khai này chấp nhận",
+                "unsupportedKind": "chưa khả dụng trên loại máy tính này"
+            },
+            "bytes": "{bytes} trong kết nối này",
+            "missing": "{flags} đang tắt",
+            "missingTooltip": "Để bật, hãy chạy lệnh này trên {name}: {command}",
+            "since": "Đã kết nối từ {time}"
+        },
+        "consents": {
+            "title": "Những gì {name} cho phép Ever Works làm",
+            "work": "Chạy công việc",
+            "attend": "Xem trực tiếp",
+            "manage": "Quản lý",
+            "short": {
+                "work": "công việc",
+                "attend": "xem trực tiếp",
+                "manage": "quản lý"
+            },
+            "granted": "được phép",
+            "notGranted": "không được phép",
+            "missingHint": "{consent} đang tắt. Hãy chạy lệnh này trên {name} để bật:",
+            "missingHintShared": "{consent} đang tắt. Hãy nhờ chủ sở hữu của {name} khởi động node với {flag}.",
+            "allGranted": "Mọi mục mà máy tính này có thể cho phép đều đã bật.",
+            "inferred": "{name} đang chạy một node chưa báo cáo những gì được cho phép; các mục này được đọc từ những gì node công bố. Hãy nâng cấp node để node báo cáo chúng.",
+            "kindCannot": "{consent} chưa khả dụng trên loại máy tính này.",
+            "copy": "Sao chép",
+            "copied": "Đã sao chép",
+            "copyFailed": "Không thể sao chép. Hãy chọn lệnh và tự sao chép.",
+            "copyLabel": "Sao chép lệnh để bật {consent}",
+            "trayHint": "{consent} đang tắt. Hãy bật từ biểu tượng Ever Works Desktop Node trong khay hệ thống trên {name}."
+        },
+        "upgrade": {
+            "heading": "Phiên bản node",
+            "required": "Cần nâng cấp",
+            "runs": "{name} đang chạy ever-works-node {version}.",
+            "runsUnknown": "{name} chưa báo cáo phiên bản node.",
+            "needs": "Bản triển khai này cần {floor} trở lên.",
+            "body": "Node vẫn báo cáo tình trạng hoạt động nhưng không nhận việc cho đến khi được nâng cấp.",
+            "current": "Node đáp ứng mức tối thiểu của bản triển khai này ({floor}).",
+            "runThis": "Hãy chạy lệnh này trên {name}:",
+            "thenRestart": "Sau đó khởi động lại dịch vụ node trên {name}.",
+            "copyLabel": "Sao chép lệnh nâng cấp",
+            "selfUpdateOff": "Tự động cập nhật: đang tắt trên máy tính này. Hãy khởi động node với --auto-update để node tự nâng cấp khi nền tảng yêu cầu.",
+            "selfUpdateOn": "Tự động cập nhật: đang bật. Node tự nâng cấp khi nền tảng yêu cầu.",
+            "selfUpdateUnknown": "Tự động cập nhật: phiên bản node này không báo cáo.",
+            "selfUpdateFailed": "Tự động cập nhật thất bại trên {name} lúc {time}. Hãy tự chạy lệnh.",
+            "selfUpdateFailedReason": "Lý do: {error}",
+            "updated": "Lần tự động cập nhật gần nhất: từ {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Cho phép dán vào màn hình desktop này",
+                "open": "Dán văn bản…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Hãy lấy quyền điều khiển trước",
+                "switchOnFirst": "Hãy bật tính năng dán cho màn hình desktop này trước",
+                "pasted": "Đã dán {size} trên {node}.",
+                "title": "Dán văn bản vào {node}",
+                "body": "Văn bản được dán vào vị trí đang có tiêu điểm trên màn hình của {node}. Không có gì được đọc ngược lại từ máy tính đó.",
+                "textLabel": "Văn bản cần dán",
+                "size": "{size} / {cap}",
+                "reread": "Đọc lại bảng tạm của tôi",
+                "secret": "Nội dung này có vẻ chứa thông tin bí mật. Nội dung chỉ được gửi đến {node} và không bao giờ được lưu trữ.",
+                "tooLarge": "Mỗi lần dán được tối đa 256 KB văn bản",
+                "clipboardDenied": "Trình duyệt không chia sẻ bảng tạm của bạn. Thay vào đó, hãy dán văn bản vào ô này.",
+                "cancel": "Hủy",
+                "paste": "Dán",
+                "failed": "Dán không thành công"
+            },
+            "checking": "Đang kiểm tra màn hình desktop của {name}…",
+            "watch": "Xem màn hình desktop",
+            "opening": "Đang mở…",
+            "watchHint": "Hiển thị toàn bộ màn hình của {name}: mọi cửa sổ, các thanh hệ thống và con trỏ. Việc xem không tạm dừng bất cứ thứ gì trên {name} và không tốn tín dụng.",
+            "connecting": "Đang đánh thức chế độ xem… Đang yêu cầu {name} gửi hình ảnh.",
+            "stalled": "Luồng hình ảnh bị đứng, đang chờ hình ảnh mới",
+            "ended": "Luồng hình ảnh đã dừng. Máy tính có thể đang bận hoặc đang ngủ.",
+            "reconnect": "Kết nối lại",
+            "refresh": "Làm mới hình ảnh",
+            "end": "Kết thúc xem",
+            "live": "TRỰC TIẾP",
+            "strip": "{name} · Màn hình desktop · Màn hình {index}/{count} · {quality}",
+            "noCredits": "Lần xem này không tốn tín dụng.",
+            "bandwidth": "Băng thông đã dùng: {amount}",
+            "status": {
+                "watching": "Đang xem. Không có gì trên {name} bị tạm dừng."
+            },
+            "quality": {
+                "label": "Chất lượng",
+                "sharp": "Sắc nét",
+                "smooth": "Mượt mà",
+                "steady": "Ổn định"
+            },
+            "displays": {
+                "label": "Màn hình",
+                "option": "Màn hình {index} · {name} · {size}",
+                "primary": "chính",
+                "virtual": "ảo",
+                "remembered": "Đã ghi nhớ lựa chọn của bạn trên {name}.",
+                "fellBack": "Màn hình bạn chọn không còn nữa; đang hiển thị {current}."
+            },
+            "helper": {
+                "reducedTrust": "Độ tin cậy giảm. Trình trợ giúp màn hình trên {name} chỉ được ghim bằng mã băm, chưa được ký.",
+                "fingerprint": "Dấu vân tay {prefix}…",
+                "unpublished": "Đây là bản dựng do chính chủ sở hữu máy tính phê duyệt.",
+                "signedAvailable": "Có sẵn trình trợ giúp đã ký. Trên máy tính đó, hãy chạy:"
+            },
+            "stage": {
+                "label": "Màn hình desktop của {name}, đang xem"
+            },
+            "errors": {
+                "generic": "Không thể hiển thị màn hình desktop. Hãy thử lại sau giây lát."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Mọi máy tính đã bị dừng",
+                    "body": "Lệnh dừng toàn bộ Fleet đang bật. Hãy gỡ lệnh này trong Cài đặt → Fleet để hiển thị lại các màn hình desktop."
+                },
+                "kindUnsupported": {
+                    "title": "Chưa khả dụng trên loại máy tính này",
+                    "body": "Ứng dụng desktop chưa thể hiển thị màn hình của nó ở đây."
+                },
+                "offline": {
+                    "title": "{name} đang ngoại tuyến",
+                    "body": "Hoạt động lần cuối: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Xem trực tiếp đang tắt trên {name}",
+                    "body": "Hãy khởi động node với --attend trên {name}. Chạy lệnh này trên {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Chỉ chủ sở hữu của {name} mới xem được màn hình của máy",
+                    "body": "Hãy nhờ chủ sở hữu mở mục “Màn hình desktop” cho thành viên tổ chức."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} đang dùng Wayland",
+                    "body": "Chế độ xem màn hình desktop cần phiên X11; Wayland chưa được hỗ trợ."
+                },
+                "helperMissing": {
+                    "title": "{name} chưa thể hiển thị màn hình desktop",
+                    "body": "Trình trợ giúp màn hình chưa được cài đặt trên máy này. Hãy chạy lệnh này trên {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "Trình trợ giúp màn hình đang chờ bạn phê duyệt trên {name}",
+                    "body": "Hãy phê duyệt ngay trên {name}. Chạy lệnh này tại đó:"
+                },
+                "helperUntrusted": {
+                    "title": "Trình trợ giúp màn hình trên {name} đã thay đổi kể từ khi bạn phê duyệt",
+                    "body": "Không có gì khởi động cho đến khi bạn phê duyệt lại. Hãy kiểm tra trên {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Không có ai đăng nhập trên {name}",
+                    "body": "Hãy đăng nhập tại đó để hiển thị màn hình desktop."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} chưa cho phép ghi màn hình",
+                    "body": "Phải cho phép ngay trên {name}. Trình trợ giúp được ghim bằng mã băm sẽ hỏi lại sau mỗi lần cập nhật."
+                },
+                "linkUnavailable": {
+                    "title": "{name} hiện chưa kết nối",
+                    "body": "Máy sẽ tự kết nối lại; hãy thử lại sau giây lát."
+                },
+                "settingsOn": "Trên {name}: {path} → cho phép ever-works-screen.",
+                "browserStill": "Bạn vẫn có thể xem trình duyệt của Agent trên máy tính này.",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép",
+                "tryAgain": "Thử lại",
+                "never": "chưa từng"
+            },
+            "control": {
+                "you": "BẠN",
+                "status": {
+                    "watching": "Đang xem. Không có gì trên {name} bị tạm dừng.",
+                    "controlling": "Bạn có quyền điều khiển {name}.",
+                    "other": "Người khác đang có quyền điều khiển {name}."
+                },
+                "take": "Lấy quyền điều khiển",
+                "request": "Yêu cầu quyền điều khiển",
+                "requestWaiting": "Đã yêu cầu, đang chờ {countdown}",
+                "giveBack": "Trả lại quyền điều khiển",
+                "extend": "Gia hạn",
+                "keepControl": "Giữ quyền điều khiển",
+                "handOver": "Chuyển giao",
+                "idleIn": "Trả lại quyền sau {countdown} nếu không có thao tác nhập",
+                "idleWarning": "Quyền điều khiển sẽ được trả lại sau {countdown}: không có thao tác gõ hay nhấp nào.",
+                "incoming": "Có người đang yêu cầu quyền điều khiển {name}.",
+                "autoDeclines": "Tự động từ chối sau {countdown}.",
+                "notInAudience": "Bạn có thể xem {name}, nhưng chủ sở hữu chưa cho phép bạn điều khiển.",
+                "blocked": "Không gửi đến máy tính: {list}",
+                "confirm": {
+                    "title": "Lấy quyền điều khiển {name}?",
+                    "body": "Chuột và bàn phím của bạn sẽ điều khiển {name}. Mọi người đang xem đều thấy điều đó, và {name} hiển thị ai đang điều khiển. Quyền điều khiển được trả lại sau 10 phút không có thao tác nhập, hoặc khi bạn nhấn phím Escape hai lần.",
+                    "yes": "Lấy quyền điều khiển",
+                    "no": "Hủy"
+                },
+                "refused": {
+                    "blockedShortcut": "Phím tắt đó không bao giờ được gửi đến máy tính.",
+                    "notControlling": "Chế độ xem này không còn quyền điều khiển.",
+                    "controlNotAllowed": "Quyền điều khiển đã bị tắt trên máy tính.",
+                    "permissionAccessibility": "macOS chưa cho phép trình trợ giúp màn hình sử dụng chuột và bàn phím.",
+                    "inputUnavailable": "Máy tính không nhận thao tác nhập trong phiên này.",
+                    "injectFailed": "Máy tính đã không nhận thao tác nhập đó."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Bản ghi hình màn hình desktop",
+                    "body": "Chế độ xem màn hình desktop của máy tính này luôn được ghi hình khi có người điều khiển.",
+                    "watch": "Ghi hình các phiên xem",
+                    "watchHint": "Ghi hình cả những lượt chỉ xem. Mặc định là tắt.",
+                    "retention": "Giữ bản ghi hình trong",
+                    "days": "{count, plural, other {# ngày}}",
+                    "retentionHint": "Giá trị mới áp dụng cho các bản ghi hình dừng từ bây giờ trở đi.",
+                    "saved": "Đã lưu.",
+                    "failed": "Không thể lưu cài đặt ghi hình."
+                },
+                "title": "Bản ghi hình của {name}",
+                "none": "Chưa có bản ghi hình nào. Lượt xem được ghi hình bất cứ khi nào có người giữ quyền điều khiển.",
+                "error": "Không thể đọc các bản ghi hình.",
+                "on": "ĐANG GHI HÌNH",
+                "failed": "Lượt xem này không được ghi hình: không thể lưu trữ bản ghi hình.",
+                "expires": "Sẽ bị xóa vào {date}",
+                "watch": "Xem",
+                "close": "Đóng",
+                "loading": "Đang tải bản ghi hình…",
+                "player": "Bản ghi hình của {name}",
+                "watermark": "EVER WORKS · BẢN GHI HÌNH · MÀN HÌNH DESKTOP · {name}",
+                "play": "Phát",
+                "pause": "Tạm dừng",
+                "back10": "−10 giây",
+                "back1": "−1 giây",
+                "forward1": "+1 giây",
+                "forward10": "+10 giây",
+                "scrubber": "Vị trí trong bản ghi hình",
+                "facts": "Màn hình {display} · {quality} · lưu trữ tại {storage} · {size} · ngày xóa: {date}",
+                "primary": "chính",
+                "never": "không có",
+                "spans": "Màu hổ phách đánh dấu những đoạn có người giữ quyền điều khiển.",
+                "delete": "Xóa ngay",
+                "deleteTitle": "Xóa bản ghi hình này của {name}?",
+                "deleteBody": "Bản ghi hình bị xóa khỏi bộ lưu trữ ngay lập tức và không thể khôi phục.",
+                "deleteYes": "Xóa",
+                "deleteNo": "Hủy"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Runner Actions",

@@ -12552,6 +12552,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Wyczyść limit teraz",
+            "clearLimitsNow": "Wyczyść limity teraz",
+            "clearing": "Czyszczenie…",
+            "cleared": "Limit wyczyszczony: komputer znów będzie przyjmować tę pracę od następnego zgłoszenia.",
+            "clearFailed": "Nie udało się wyczyścić limitu. Spróbuj ponownie.",
+            "changeLimits": "Zmień limity",
+            "copy": "Kopiuj polecenie",
+            "copied": "Skopiowano",
+            "copyFailed": "Nie udało się skopiować. Zaznacz polecenie i skopiuj je samodzielnie.",
+            "clearQuarantine": "Sprawdź, czy na komputerze {name} nie działa już żadne wcześniejsze zlecenie, a potem uruchom tam:",
+            "upgrade": "Aby zaktualizować węzeł, uruchom na komputerze {name}:",
+            "startWithConsent": "Na komputerze {name} uruchom węzeł z wymaganą zgodą, na przykład:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Nieznany system"
+        },
+        "settingsLink": {
+            "title": "Komputery są w sekcji Fleet",
+            "body": "Rejestrowanie, lista maszyn i strony poszczególnych komputerów są teraz w centrum Fleet. Zasady zostają tutaj.",
+            "cta": "Otwórz Fleet"
+        },
+        "link": {
+            "label": "Połączenie",
+            "regionLabel": "Połączenie z komputerem {name}",
+            "states": {
+                "connected": "aktywne",
+                "reconnecting": "wznawianie…",
+                "reconnectingSince": "wznawianie… (ostatnio połączono: {time})",
+                "notOpen": "nieotwarte",
+                "notOpenNoConsent": "nieotwarte: ten komputer zgłasza tylko swoją kondycję",
+                "refused": "nieprzyjęte przez to wdrożenie",
+                "unsupportedKind": "jeszcze niedostępne na komputerach tego typu"
+            },
+            "bytes": "{bytes} w tym połączeniu",
+            "missing": "{flags}: wyłączone",
+            "missingTooltip": "Aby włączyć, uruchom na komputerze {name}: {command}",
+            "since": "Połączono od {time}"
+        },
+        "consents": {
+            "title": "Na co komputer {name} pozwala Ever Works",
+            "work": "Wykonywanie pracy",
+            "attend": "Podgląd na żywo",
+            "manage": "Zarządzanie maszyną",
+            "short": {
+                "work": "praca",
+                "attend": "podgląd",
+                "manage": "zarządzanie"
+            },
+            "granted": "dozwolone",
+            "notGranted": "niedozwolone",
+            "missingHint": "{consent}: wyłączone. Aby włączyć, uruchom na komputerze {name}:",
+            "missingHintShared": "{consent}: wyłączone. Poproś właściciela komputera {name} o uruchomienie węzła z {flag}.",
+            "allGranted": "Wszystko, na co ten komputer może pozwolić, jest włączone.",
+            "inferred": "Na komputerze {name} działa węzeł, który nie zgłasza jeszcze swoich zgód; tutaj odczytano je z możliwości, które ogłasza. Zaktualizuj węzeł, aby sam je zgłaszał.",
+            "kindCannot": "{consent}: jeszcze niedostępne na komputerach tego typu.",
+            "copy": "Kopiuj",
+            "copied": "Skopiowano",
+            "copyFailed": "Nie udało się skopiować. Zaznacz polecenie i skopiuj je samodzielnie.",
+            "copyLabel": "Kopiuj polecenie, które włącza: {consent}",
+            "trayHint": "{consent}: wyłączone. Włącz tę zgodę z ikony Ever Works Desktop Node w zasobniku na komputerze {name}."
+        },
+        "upgrade": {
+            "heading": "Wersja węzła",
+            "required": "Wymagana aktualizacja",
+            "runs": "Na komputerze {name} działa ever-works-node {version}.",
+            "runsUnknown": "Komputer {name} nie zgłosił wersji swojego węzła.",
+            "needs": "To wdrożenie wymaga wersji {floor} lub nowszej.",
+            "body": "Węzeł nadal zgłasza kondycję, ale nie przyjmuje pracy, dopóki nie zostanie zaktualizowany.",
+            "current": "Wersja spełnia minimum tego wdrożenia ({floor}).",
+            "runThis": "Uruchom na komputerze {name}:",
+            "thenRestart": "Następnie uruchom ponownie usługę węzła na komputerze {name}.",
+            "copyLabel": "Kopiuj polecenie aktualizacji",
+            "selfUpdateOff": "Samodzielna aktualizacja: wyłączona na tym komputerze. Uruchom węzeł z --auto-update, aby aktualizował się sam, gdy platforma o to poprosi.",
+            "selfUpdateOn": "Samodzielna aktualizacja: włączona. Węzeł aktualizuje się sam, gdy platforma o to poprosi.",
+            "selfUpdateUnknown": "Samodzielna aktualizacja: ta wersja węzła jej nie zgłasza.",
+            "selfUpdateFailed": "Samodzielna aktualizacja na komputerze {name} nie powiodła się ({time}). Uruchom polecenie samodzielnie.",
+            "selfUpdateFailedReason": "Powód: {error}",
+            "updated": "Ostatnia samodzielna aktualizacja: z wersji {from}, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Zezwól na wklejanie na tym pulpicie",
+                "open": "Wklej tekst…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Najpierw przejmij sterowanie",
+                "switchOnFirst": "Najpierw włącz wklejanie na tym pulpicie",
+                "pasted": "Wklejono {size} na komputerze {node}.",
+                "title": "Wklej tekst na komputerze {node}",
+                "body": "Tekst trafi tam, gdzie jest fokus na ekranie komputera {node}. Z tego komputera nic nie jest odczytywane.",
+                "textLabel": "Tekst do wklejenia",
+                "size": "{size} z {cap}",
+                "reread": "Odczytaj mój schowek ponownie",
+                "secret": "Wygląda na to, że jest tu poufna wartość. Zostanie wysłana tylko do komputera {node} i nigdy nie jest zapisywana.",
+                "tooLarge": "Jedno wklejenie mieści najwyżej 256 KB tekstu",
+                "clipboardDenied": "Przeglądarka nie udostępniła schowka. Wklej tekst w pole samodzielnie.",
+                "cancel": "Anuluj",
+                "paste": "Wklej",
+                "failed": "Nie udało się wkleić tekstu"
+            },
+            "checking": "Sprawdzanie pulpitu komputera {name}…",
+            "watch": "Oglądaj pulpit",
+            "opening": "Otwieranie…",
+            "watchHint": "Pokazuje cały ekran komputera {name}: wszystkie okna, paski systemowe i wskaźnik. Oglądanie niczego nie wstrzymuje na komputerze {name} i nie zużywa kredytów.",
+            "connecting": "Uruchamianie podglądu… Prosimy komputer {name} o obraz.",
+            "stalled": "Transmisja się zacięła: oczekiwanie na nowy obraz",
+            "ended": "Transmisja się zatrzymała. Komputer może być zajęty lub uśpiony.",
+            "reconnect": "Połącz ponownie",
+            "refresh": "Odśwież obraz",
+            "end": "Zakończ podgląd",
+            "live": "NA ŻYWO",
+            "strip": "{name} · Pulpit · Wyświetlacz {index} z {count} · {quality}",
+            "noCredits": "Ten podgląd nie zużywa kredytów.",
+            "bandwidth": "Wykorzystany transfer: {amount}",
+            "status": {
+                "watching": "Oglądanie: na komputerze {name} nic nie jest wstrzymane."
+            },
+            "quality": {
+                "label": "Jakość",
+                "sharp": "Ostry obraz",
+                "smooth": "Płynny obraz",
+                "steady": "Stabilny obraz"
+            },
+            "displays": {
+                "label": "Wyświetlacz",
+                "option": "Wyświetlacz {index} · {name} · {size}",
+                "primary": "główny",
+                "virtual": "wirtualny",
+                "remembered": "Twój wybór został zapamiętany dla komputera {name}.",
+                "fellBack": "Wybrany przez Ciebie wyświetlacz zniknął. Teraz widać {current}."
+            },
+            "helper": {
+                "reducedTrust": "Ograniczone zaufanie: program pomocniczy ekranu na komputerze {name} jest przypięty przez skrót (hash), a nie podpisany.",
+                "fingerprint": "Odcisk {prefix}…",
+                "unpublished": "To kompilacja, którą właściciel komputera zatwierdził sam.",
+                "signedAvailable": "Dla tego komputera jest dostępny podpisany program pomocniczy. Uruchom na nim"
+            },
+            "stage": {
+                "label": "Pulpit komputera {name}, oglądanie"
+            },
+            "errors": {
+                "generic": "Nie udało się pokazać pulpitu. Spróbuj ponownie za chwilę."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Wszystkie komputery są zatrzymane",
+                    "body": "Zatrzymanie całego Fleet jest włączone. Zdejmij je w sekcji „Ustawienia → Fleet”, aby znów pokazywać pulpity."
+                },
+                "kindUnsupported": {
+                    "title": "Jeszcze niedostępne na komputerach tego typu",
+                    "body": "Aplikacja desktopowa nie może jeszcze pokazywać tutaj swojego ekranu."
+                },
+                "offline": {
+                    "title": "Komputer {name} jest rozłączony",
+                    "body": "Ostatnio widziany: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "Podgląd na żywo jest wyłączony na komputerze {name}",
+                    "body": "Uruchom węzeł z --attend na komputerze {name}. Uruchom na komputerze {name}:"
+                },
+                "permissionDenied": {
+                    "title": "Tylko właściciel komputera {name} może widzieć jego ekran",
+                    "body": "Poproś właściciela, aby zezwolił członkom organizacji na „Pulpit”."
+                },
+                "waylandUnsupported": {
+                    "title": "Komputer {name} używa Wayland",
+                    "body": "Podgląd pulpitu wymaga sesji X11; Wayland nie jest jeszcze obsługiwany."
+                },
+                "helperMissing": {
+                    "title": "Komputer {name} nie może jeszcze pokazać swojego pulpitu",
+                    "body": "Nie ma na nim zainstalowanego programu pomocniczego ekranu. Uruchom na komputerze {name}:"
+                },
+                "helperUnadmitted": {
+                    "title": "Program pomocniczy ekranu czeka na Twoje zatwierdzenie na komputerze {name}",
+                    "body": "Zatwierdź go na samym komputerze {name}. Uruchom tam:"
+                },
+                "helperUntrusted": {
+                    "title": "Program pomocniczy ekranu na komputerze {name} zmienił się od czasu, gdy został przez Ciebie zatwierdzony",
+                    "body": "Nic się nie uruchomi, dopóki nie zatwierdzisz go ponownie. Sprawdź go na komputerze {name}:"
+                },
+                "noDisplaySession": {
+                    "title": "Nikt nie jest zalogowany na komputerze {name}",
+                    "body": "Zaloguj się tam, aby pokazać pulpit."
+                },
+                "permissionScreenRecording": {
+                    "title": "Na komputerze {name} nie zezwolono na nagrywanie ekranu",
+                    "body": "Trzeba na to zezwolić na samym komputerze {name}. Program pomocniczy przypięty przez skrót (hash) pyta ponownie po każdej aktualizacji."
+                },
+                "linkUnavailable": {
+                    "title": "Komputer {name} nie ma teraz połączenia",
+                    "body": "Połączy się ponownie sam; spróbuj ponownie za chwilę."
+                },
+                "settingsOn": "Na komputerze {name}: {path} → zezwól na ever-works-screen.",
+                "browserStill": "Nadal możesz oglądać przeglądarkę agenta na tym komputerze.",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano",
+                "tryAgain": "Ponów",
+                "never": "nigdy"
+            },
+            "control": {
+                "you": "TY",
+                "status": {
+                    "watching": "Oglądanie: na komputerze {name} nic nie jest wstrzymane.",
+                    "controlling": "Sterujesz komputerem {name}.",
+                    "other": "Komputerem {name} steruje ktoś inny."
+                },
+                "take": "Przejmij sterowanie",
+                "request": "Poproś o sterowanie",
+                "requestWaiting": "Wysłano prośbę, oczekiwanie {countdown}",
+                "giveBack": "Oddaj sterowanie",
+                "extend": "Przedłuż",
+                "keepControl": "Zachowaj sterowanie",
+                "handOver": "Przekaż",
+                "idleIn": "Bez aktywności sterowanie zostanie oddane za {countdown}",
+                "idleWarning": "Sterowanie zostanie oddane za {countdown}: nic nie wpisano ani nie kliknięto.",
+                "incoming": "Ktoś prosi o sterowanie komputerem {name}.",
+                "autoDeclines": "Prośba zostanie odrzucona automatycznie za {countdown}.",
+                "notInAudience": "Możesz oglądać ekran komputera {name}, ale właściciel nie zezwolił Ci na sterowanie nim.",
+                "blocked": "Nie są wysyłane do komputera: {list}",
+                "confirm": {
+                    "title": "Przejąć sterowanie komputerem {name}?",
+                    "body": "Twoja mysz i klawiatura będą sterować komputerem {name}. Widzą to wszyscy oglądający, a na ekranie {name} widać, kto nim steruje. Sterowanie jest oddawane po 10 minutach bez aktywności lub gdy dwukrotnie naciśniesz Escape.",
+                    "yes": "Przejmij sterowanie",
+                    "no": "Anuluj"
+                },
+                "refused": {
+                    "blockedShortcut": "Ten skrót nigdy nie jest wysyłany do komputera.",
+                    "notControlling": "Ten podgląd nie ma już sterowania.",
+                    "controlNotAllowed": "Sterowanie zostało wyłączone na samym komputerze.",
+                    "permissionAccessibility": "macOS nie zezwolił programowi pomocniczemu ekranu na używanie myszy i klawiatury.",
+                    "inputUnavailable": "W tej sesji komputer nie przyjmuje danych z myszy ani klawiatury.",
+                    "injectFailed": "Komputer nie przyjął tej czynności."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Nagrania pulpitu",
+                    "body": "Podgląd pulpitu tego komputera jest zawsze nagrywany, gdy ktoś nim steruje.",
+                    "watch": "Nagrywaj sesje oglądania",
+                    "watchHint": "Nagrywaj też podglądy, w których ktoś tylko ogląda. Domyślnie wyłączone.",
+                    "retention": "Czas przechowywania nagrań",
+                    "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+                    "retentionHint": "Nowa wartość dotyczy nagrań, które zakończą się od teraz.",
+                    "saved": "Zapisano.",
+                    "failed": "Nie udało się zapisać ustawień nagrywania."
+                },
+                "title": "Nagrania komputera {name}",
+                "none": "Nie ma jeszcze żadnych nagrań. Podgląd jest nagrywany zawsze, gdy ktoś steruje komputerem.",
+                "error": "Nie udało się odczytać nagrań.",
+                "on": "NAGRYWANIE",
+                "failed": "Ten podgląd nie jest nagrywany: nie udało się zapisać nagrania.",
+                "expires": "Data usunięcia: {date}",
+                "watch": "Oglądaj",
+                "close": "Zamknij",
+                "loading": "Wczytywanie nagrania…",
+                "player": "Nagranie komputera {name}",
+                "watermark": "EVER WORKS · NAGRANIE · PULPIT · {name}",
+                "play": "Odtwórz",
+                "pause": "Wstrzymaj",
+                "back10": "−10 s",
+                "back1": "−1 s",
+                "forward1": "+1 s",
+                "forward10": "+10 s",
+                "scrubber": "Pozycja w nagraniu",
+                "facts": "Wyświetlacz {display} · {quality} · magazyn: {storage} · {size} · data usunięcia: {date}",
+                "primary": "główny",
+                "never": "nigdy",
+                "spans": "Kolor bursztynowy oznacza odcinki, w których ktoś sterował komputerem.",
+                "delete": "Usuń teraz",
+                "deleteTitle": "Usunąć to nagranie komputera {name}?",
+                "deleteBody": "Zostanie od razu usunięte z magazynu i nie da się go przywrócić.",
+                "deleteYes": "Usuń",
+                "deleteNo": "Anuluj"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Runnery Actions",

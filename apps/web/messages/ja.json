@@ -12552,6 +12552,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "上限を今すぐ解除",
+            "clearLimitsNow": "すべての上限を今すぐ解除",
+            "clearing": "解除中…",
+            "cleared": "上限を解除しました。このコンピューターは、次回の報告時からその作業を再び受け付けます。",
+            "clearFailed": "上限を解除できませんでした。もう一度お試しください。",
+            "changeLimits": "上限を変更",
+            "copy": "コマンドをコピー",
+            "copied": "コピーしました",
+            "copyFailed": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
+            "clearQuarantine": "以前のジョブがまだ実行中でないことを確認してから、{name} で次を実行してください:",
+            "upgrade": "{name} で次を実行して、ノードをアップグレードしてください:",
+            "startWithConsent": "{name} で、必要な許可を付けてノードを起動してください。例:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "不明な OS"
+        },
+        "settingsLink": {
+            "title": "コンピューターは Fleet にあります",
+            "body": "登録、マシンの一覧、各コンピューターのページは Fleet ハブに移動しました。ポリシーは引き続きここにあります。",
+            "cta": "Fleet を開く"
+        },
+        "link": {
+            "label": "接続",
+            "regionLabel": "{name} への接続",
+            "states": {
+                "connected": "接続済み",
+                "reconnecting": "再接続中…",
+                "reconnectingSince": "再接続中…（最終接続 {time}）",
+                "notOpen": "未接続",
+                "notOpenNoConsent": "未接続。このコンピューターはヘルスのみを報告します",
+                "refused": "このデプロイでは受け付けられていません",
+                "unsupportedKind": "この種類のコンピューターではまだ利用できません"
+            },
+            "bytes": "この接続で {bytes}",
+            "missing": "{flags} がオフ",
+            "missingTooltip": "オンにするには、{name} で次を実行してください: {command}",
+            "since": "{time} から接続中"
+        },
+        "consents": {
+            "title": "{name} が Ever Works に許可していること",
+            "work": "作業の実行",
+            "attend": "ライブ閲覧",
+            "manage": "管理",
+            "short": {
+                "work": "作業",
+                "attend": "ライブ閲覧",
+                "manage": "管理"
+            },
+            "granted": "許可済み",
+            "notGranted": "許可されていません",
+            "missingHint": "{consent}はオフです。オンにするには、{name} で次を実行してください:",
+            "missingHintShared": "{consent}はオフです。{flag} を付けて起動するよう、{name} の所有者に依頼してください。",
+            "allGranted": "このコンピューターで許可できる項目はすべてオンです。",
+            "inferred": "{name} のノードは、許可の状態の報告にまだ対応していません。ここに表示しているのは、ノードが公開している機能から読み取った内容です。報告できるようにするには、ノードをアップグレードしてください。",
+            "kindCannot": "{consent}は、この種類のコンピューターではまだ利用できません。",
+            "copy": "コピー",
+            "copied": "コピーしました",
+            "copyFailed": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
+            "copyLabel": "{consent}をオンにするコマンドをコピー",
+            "trayHint": "{consent}はオフです。{name} で Ever Works Desktop Node のトレイからオンにしてください。"
+        },
+        "upgrade": {
+            "heading": "ノードのバージョン",
+            "required": "アップグレードが必要",
+            "runs": "{name} では ever-works-node {version} が動作しています。",
+            "runsUnknown": "{name} はノードのバージョンを報告していません。",
+            "needs": "このデプロイには {floor} 以降が必要です。",
+            "body": "アップグレードするまで、ヘルスの報告は続けますが、作業は受け付けません。",
+            "current": "このデプロイの最小バージョン（{floor}）を満たしています。",
+            "runThis": "{name} で次を実行してください:",
+            "thenRestart": "その後、{name} でノードのサービスを再起動してください。",
+            "copyLabel": "アップグレードコマンドをコピー",
+            "selfUpdateOff": "自動更新: このコンピューターではオフです。--auto-update を付けて起動すると、プラットフォームから求められたときにノードが自動でアップグレードします。",
+            "selfUpdateOn": "自動更新: オンです。プラットフォームから求められると、ノードが自動でアップグレードします。",
+            "selfUpdateUnknown": "自動更新: このバージョンのノードは報告していません。",
+            "selfUpdateFailed": "{name} での自動更新が {time} に失敗しました。コマンドを手動で実行してください。",
+            "selfUpdateFailedReason": "理由: {error}",
+            "updated": "前回の自動更新: {from} から更新、{time}。"
+        },
+        "desktop": {
+            "paste": {
+                "allow": "このデスクトップへの貼り付けを許可",
+                "open": "テキストを貼り付け…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "先に操作権を取得してください",
+                "switchOnFirst": "先にこのデスクトップへの貼り付けをオンにしてください",
+                "pasted": "{node} に {size} を貼り付けました。",
+                "title": "{node} にテキストを貼り付け",
+                "body": "{node} の画面でフォーカスのある場所に貼り付けられます。そのコンピューターからは何も読み取りません。",
+                "textLabel": "貼り付けるテキスト",
+                "size": "{size} / {cap}",
+                "reread": "クリップボードを再度読み取る",
+                "secret": "シークレットが含まれているようです。{node} にのみ送信され、保存されることはありません。",
+                "tooLarge": "1 回に貼り付けられるテキストは最大 256 KB です",
+                "clipboardDenied": "ブラウザーがクリップボードを共有しませんでした。代わりに、テキストを入力欄に貼り付けてください。",
+                "cancel": "キャンセル",
+                "paste": "貼り付け",
+                "failed": "貼り付けに失敗しました"
+            },
+            "checking": "{name} のデスクトップを確認中…",
+            "watch": "デスクトップを閲覧",
+            "opening": "開いています…",
+            "watchHint": "{name} の画面全体（すべてのウィンドウ、システムバー、ポインター）を表示します。閲覧しても {name} では何も一時停止されず、クレジットも消費しません。",
+            "connecting": "表示を準備中… {name} に画像を要求しています。",
+            "stalled": "ストリームが停滞しています。新しい画像を待っています",
+            "ended": "ストリームが停止しました。コンピューターがビジー状態かスリープ中の可能性があります。",
+            "reconnect": "再接続",
+            "refresh": "画像を更新",
+            "end": "閲覧を終了",
+            "live": "ライブ",
+            "strip": "{name} · デスクトップ · ディスプレイ {index} / {count} · {quality}",
+            "noCredits": "この閲覧でクレジットは消費しません。",
+            "bandwidth": "通信量: {amount}",
+            "status": {
+                "watching": "閲覧中です。{name} では何も一時停止されていません。"
+            },
+            "quality": {
+                "label": "画質",
+                "sharp": "鮮明",
+                "smooth": "なめらか",
+                "steady": "安定"
+            },
+            "displays": {
+                "label": "ディスプレイ",
+                "option": "ディスプレイ {index} · {name} · {size}",
+                "primary": "メイン",
+                "virtual": "仮想",
+                "remembered": "{name} での選択を記憶しています。",
+                "fellBack": "選択したディスプレイがなくなったため、{current} を表示しています。"
+            },
+            "helper": {
+                "reducedTrust": "信頼レベルが低い状態です。{name} の画面ヘルパーはハッシュで固定されているだけで、署名されていません。",
+                "fingerprint": "フィンガープリント {prefix}…",
+                "unpublished": "所有者が自ら承認したビルドです。",
+                "signedAvailable": "署名済みのヘルパーを利用できます。そのコンピューターで次を実行してください:"
+            },
+            "stage": {
+                "label": "{name} のデスクトップ、閲覧中"
+            },
+            "errors": {
+                "generic": "デスクトップを表示できませんでした。しばらくしてからもう一度お試しください。"
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "すべてのコンピューターが停止されています",
+                    "body": "Fleet 全体の停止がオンになっています。デスクトップを再び表示するには、設定 → Fleet で解除してください。"
+                },
+                "kindUnsupported": {
+                    "title": "この種類のコンピューターではまだ利用できません",
+                    "body": "デスクトップアプリは、ここではまだ画面を表示できません。"
+                },
+                "offline": {
+                    "title": "{name} はオフラインです",
+                    "body": "最終確認: {lastSeen}。"
+                },
+                "consentMissing": {
+                    "title": "{name} ではライブ閲覧がオフになっています",
+                    "body": "{name} でノードを --attend を付けて起動してください。{name} で次を実行します:"
+                },
+                "permissionDenied": {
+                    "title": "{name} の画面を見られるのは所有者だけです",
+                    "body": "組織のメンバーに「デスクトップ」を許可するよう、所有者に依頼してください。"
+                },
+                "waylandUnsupported": {
+                    "title": "{name} は Wayland を使用しています",
+                    "body": "デスクトップの表示には X11 セッションが必要です。Wayland にはまだ対応していません。"
+                },
+                "helperMissing": {
+                    "title": "{name} はまだデスクトップを表示できません",
+                    "body": "画面ヘルパーがインストールされていません。{name} で次を実行してください:"
+                },
+                "helperUnadmitted": {
+                    "title": "{name} の画面ヘルパーが承認を待っています",
+                    "body": "{name} 本体で承認してください。そのコンピューターで次を実行します:"
+                },
+                "helperUntrusted": {
+                    "title": "{name} の画面ヘルパーが、承認後に変更されています",
+                    "body": "もう一度承認するまで何も開始されません。{name} で確認してください:"
+                },
+                "noDisplaySession": {
+                    "title": "{name} には誰もサインインしていません",
+                    "body": "デスクトップを表示するには、そのコンピューターでサインインしてください。"
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} で画面収録が許可されていません",
+                    "body": "{name} 本体で許可する必要があります。ハッシュで固定されたヘルパーは、更新のたびに再度許可を求めます。"
+                },
+                "linkUnavailable": {
+                    "title": "{name} は現在接続されていません",
+                    "body": "自動的に再接続します。しばらくしてからもう一度お試しください。"
+                },
+                "settingsOn": "{name} で: {path} → ever-works-screen を許可してください。",
+                "browserStill": "このコンピューターでのエージェントのブラウザーは引き続き閲覧できます。",
+                "copy": "コピー",
+                "copied": "コピーしました",
+                "tryAgain": "再試行",
+                "never": "なし"
+            },
+            "control": {
+                "you": "あなた",
+                "status": {
+                    "watching": "閲覧中です。{name} では何も一時停止されていません。",
+                    "controlling": "{name} の操作権はあなたにあります。",
+                    "other": "{name} の操作権は他の人にあります。"
+                },
+                "take": "操作権を取得",
+                "request": "操作権をリクエスト",
+                "requestWaiting": "リクエスト済み、待機中 {countdown}",
+                "giveBack": "操作権を返す",
+                "extend": "延長",
+                "keepControl": "操作権を維持",
+                "handOver": "引き渡す",
+                "idleIn": "入力がなければ {countdown} 後に操作権を返します",
+                "idleWarning": "{countdown} 後に操作権が返されます。入力もクリックもありませんでした。",
+                "incoming": "{name} の操作権がリクエストされています。",
+                "autoDeclines": "{countdown} 後に自動的に拒否されます。",
+                "notInAudience": "{name} を閲覧できますが、所有者はあなたによる操作を許可していません。",
+                "blocked": "コンピューターに送信されないもの: {list}",
+                "confirm": {
+                    "title": "{name} の操作権を取得しますか？",
+                    "body": "あなたのマウスとキーボードで {name} を操作します。閲覧中の全員にその様子が見え、{name} には誰が操作しているかが表示されます。操作権は、10 分間入力がないとき、または Escape を 2 回押したときに返されます。",
+                    "yes": "操作権を取得",
+                    "no": "キャンセル"
+                },
+                "refused": {
+                    "blockedShortcut": "そのショートカットがコンピューターに送信されることはありません。",
+                    "notControlling": "この画面にはもう操作権がありません。",
+                    "controlNotAllowed": "コンピューター側で操作がオフにされました。",
+                    "permissionAccessibility": "macOS で、画面ヘルパーによるマウスとキーボードの使用が許可されていません。",
+                    "inputUnavailable": "このセッションでは、コンピューターは入力を受け付けません。",
+                    "injectFailed": "コンピューターがその入力を受け付けませんでした。"
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "デスクトップの録画",
+                    "body": "誰かがこのコンピューターを操作している間、デスクトップの表示は常に録画されます。",
+                    "watch": "閲覧セッションを録画",
+                    "watchHint": "閲覧だけの表示も録画します。デフォルトではオフです。",
+                    "retention": "録画の保存期間",
+                    "days": "{count, plural, other {# 日}}",
+                    "retentionHint": "新しい値は、今後停止する録画に適用されます。",
+                    "saved": "保存しました。",
+                    "failed": "録画の設定を保存できませんでした。"
+                },
+                "title": "{name} の録画",
+                "none": "録画はまだありません。誰かが操作権を持っている間、表示は必ず録画されます。",
+                "error": "録画を読み取れませんでした。",
+                "on": "録画中",
+                "failed": "この表示は録画されていません。録画を保存できませんでした。",
+                "expires": "{date} に削除予定",
+                "watch": "視聴",
+                "close": "閉じる",
+                "loading": "録画を読み込み中…",
+                "player": "{name} の録画",
+                "watermark": "EVER WORKS · 録画 · デスクトップ · {name}",
+                "play": "再生",
+                "pause": "一時停止",
+                "back10": "−10 秒",
+                "back1": "−1 秒",
+                "forward1": "+1 秒",
+                "forward10": "+10 秒",
+                "scrubber": "録画内の再生位置",
+                "facts": "ディスプレイ: {display} · {quality} · 保存先: {storage} · {size} · 削除日: {date}",
+                "primary": "メイン",
+                "never": "なし",
+                "spans": "琥珀色の部分は、誰かが操作権を持っていた区間です。",
+                "delete": "今すぐ削除",
+                "deleteTitle": "{name} のこの録画を削除しますか？",
+                "deleteBody": "ストレージから直ちに削除され、元に戻すことはできません。",
+                "deleteYes": "削除",
+                "deleteNo": "キャンセル"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Actions ランナー",

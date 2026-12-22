@@ -12552,6 +12552,286 @@
         }
     },
     "fleet": {
+        "fixCommands": {
+            "clearLimitNow": "Sınırı şimdi temizle",
+            "clearLimitsNow": "Sınırları şimdi temizle",
+            "clearing": "Temizleniyor…",
+            "cleared": "Sınır temizlendi: bilgisayar bir sonraki bildiriminden itibaren bu işi yeniden alır.",
+            "clearFailed": "Sınır temizlenemedi. Yeniden deneyin.",
+            "changeLimits": "Sınırları değiştir",
+            "copy": "Komutu kopyala",
+            "copied": "Kopyalandı",
+            "copyFailed": "Kopyalanamadı. Komutu seçip kendiniz kopyalayın.",
+            "clearQuarantine": "{name} bilgisayarında, önceki bir işin hâlâ çalışmadığını kontrol ettikten sonra şunu çalıştırın:",
+            "upgrade": "Düğümü yükseltmek için {name} bilgisayarında şunu çalıştırın:",
+            "startWithConsent": "{name} bilgisayarında düğümü gereken onayla başlatın, örneğin:",
+            "resetTooltip": "{time} UTC"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "Bilinmeyen işletim sistemi"
+        },
+        "settingsLink": {
+            "title": "Bilgisayarlar Fleet altında",
+            "body": "Kayıt, makine listesi ve her bilgisayarın sayfası Fleet merkezine taşındı. Politikalar burada kalıyor.",
+            "cta": "Fleet'i aç"
+        },
+        "link": {
+            "label": "Bağlantı",
+            "regionLabel": "{name} bilgisayarıyla bağlantı",
+            "states": {
+                "connected": "bağlı",
+                "reconnecting": "yeniden bağlanıyor…",
+                "reconnectingSince": "yeniden bağlanıyor… (son bağlantı {time})",
+                "notOpen": "açık değil",
+                "notOpenNoConsent": "açık değil: bu bilgisayar yalnızca sağlık durumunu bildiriyor",
+                "refused": "bu dağıtım tarafından kabul edilmiyor",
+                "unsupportedKind": "bu tür bilgisayarlarda henüz kullanılamıyor"
+            },
+            "bytes": "bu bağlantıda {bytes}",
+            "missing": "{flags} kapalı",
+            "missingTooltip": "Açmak için {name} bilgisayarında şunu çalıştırın: {command}",
+            "since": "Şu zamandan beri bağlı: {time}"
+        },
+        "consents": {
+            "title": "{name} bilgisayarının Ever Works'e izin verdikleri",
+            "work": "İş çalıştırma",
+            "attend": "Canlı izleme",
+            "manage": "Yönetim",
+            "short": {
+                "work": "iş",
+                "attend": "izleme",
+                "manage": "yönetim"
+            },
+            "granted": "izin verildi",
+            "notGranted": "izin verilmedi",
+            "missingHint": "{consent} kapalı. Açmak için {name} bilgisayarında şunu çalıştırın:",
+            "missingHintShared": "{consent} kapalı. {name} bilgisayarının sahibinden onu {flag} ile başlatmasını isteyin.",
+            "allGranted": "Bu bilgisayarın izin verebileceği her şey açık.",
+            "inferred": "{name} bilgisayarındaki düğüm, onaylarını henüz bildirmiyor; bunlar düğümün duyurduğu bilgilerden okundu. Bildirmesi için düğümü yükseltin.",
+            "kindCannot": "{consent} bu tür bilgisayarlarda henüz kullanılamıyor.",
+            "copy": "Kopyala",
+            "copied": "Kopyalandı",
+            "copyFailed": "Kopyalanamadı. Komutu seçip kendiniz kopyalayın.",
+            "copyLabel": "{consent} seçeneğini açan komutu kopyala",
+            "trayHint": "{consent} kapalı. {name} bilgisayarının sistem tepsisindeki Ever Works Desktop Node simgesinden açın."
+        },
+        "upgrade": {
+            "heading": "Düğüm sürümü",
+            "required": "Yükseltme gerekli",
+            "runs": "{name} bilgisayarında ever-works-node {version} çalışıyor.",
+            "runsUnknown": "{name} düğüm sürümünü bildirmedi.",
+            "needs": "Bu dağıtım için {floor} veya daha yeni bir sürüm gerekiyor.",
+            "body": "Sağlık durumunu bildirmeye devam eder, ancak yükseltilene kadar iş almaz.",
+            "current": "Bu dağıtımın en düşük sürüm gereksinimini ({floor}) karşılıyor.",
+            "runThis": "{name} bilgisayarında şunu çalıştırın:",
+            "thenRestart": "Ardından {name} bilgisayarında düğüm hizmetini yeniden başlatın.",
+            "copyLabel": "Yükseltme komutunu kopyala",
+            "selfUpdateOff": "Kendini güncelleme: bu bilgisayarda kapalı. Platform istediğinde kendini yükseltebilmesi için düğümü --auto-update ile başlatın.",
+            "selfUpdateOn": "Kendini güncelleme: açık. Platform istediğinde düğüm kendini yükseltir.",
+            "selfUpdateUnknown": "Kendini güncelleme: bu düğüm sürümü tarafından bildirilmiyor.",
+            "selfUpdateFailed": "{name} bilgisayarında kendini güncelleme başarısız oldu ({time}). Komutu kendiniz çalıştırın.",
+            "selfUpdateFailedReason": "Neden: {error}",
+            "updated": "Son kendini güncelleme: {from} sürümünden, {time}."
+        },
+        "desktop": {
+            "paste": {
+                "allow": "Bu masaüstüne yapıştırmaya izin ver",
+                "open": "Metin yapıştır…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "Önce kontrolü alın",
+                "switchOnFirst": "Önce bu masaüstü için yapıştırmayı açın",
+                "pasted": "{node} bilgisayarına {size} yapıştırıldı.",
+                "title": "{node} bilgisayarına metin yapıştır",
+                "body": "Metin, {node} ekranında odak neredeyse oraya gider. O bilgisayardan hiçbir şey geri okunmaz.",
+                "textLabel": "Yapıştırılacak metin",
+                "size": "{size} / {cap}",
+                "reread": "Panomu yeniden oku",
+                "secret": "Bu metin gizli bir bilgi içeriyor gibi görünüyor. Yalnızca {node} bilgisayarına gönderilir ve asla saklanmaz.",
+                "tooLarge": "Tek seferde en fazla 256 KB metin yapıştırılabilir",
+                "clipboardDenied": "Tarayıcı panonuzu paylaşmadı. Bunun yerine metni kutuya yapıştırın.",
+                "cancel": "İptal",
+                "paste": "Yapıştır",
+                "failed": "Yapıştırma başarısız oldu"
+            },
+            "checking": "{name} masaüstüne bakılıyor…",
+            "watch": "Masaüstünü izle",
+            "opening": "Açılıyor…",
+            "watchHint": "{name} bilgisayarının tüm ekranını gösterir: her pencere, sistem çubukları ve işaretçi. İzlemek {name} bilgisayarında hiçbir şeyi duraklatmaz ve kredi harcamaz.",
+            "connecting": "Görünüm uyandırılıyor… {name} bilgisayarından görüntü isteniyor.",
+            "stalled": "Yayın takıldı: yeni bir görüntü bekleniyor",
+            "ended": "Yayın durdu. Bilgisayar meşgul veya uyku modunda olabilir.",
+            "reconnect": "Yeniden bağlan",
+            "refresh": "Görüntüyü yenile",
+            "end": "Görünümü sonlandır",
+            "live": "CANLI",
+            "strip": "{name} · Masaüstü · Ekran {index} / {count} · {quality}",
+            "noCredits": "Bu görünüm kredi harcamaz.",
+            "bandwidth": "Kullanılan bant genişliği: {amount}",
+            "status": {
+                "watching": "İzleniyor: {name} bilgisayarında hiçbir şey duraklatılmadı."
+            },
+            "quality": {
+                "label": "Kalite",
+                "sharp": "Keskin",
+                "smooth": "Akıcı",
+                "steady": "Kararlı"
+            },
+            "displays": {
+                "label": "Ekran",
+                "option": "Ekran {index} · {name} · {size}",
+                "primary": "birincil",
+                "virtual": "sanal",
+                "remembered": "{name} için seçiminiz hatırlanır.",
+                "fellBack": "Seçtiğiniz ekran artık yok: {current} gösteriliyor."
+            },
+            "helper": {
+                "reducedTrust": "Azaltılmış güven: {name} bilgisayarındaki ekran yardımcısı karma değeriyle sabitlenmiş, imzalı değil.",
+                "fingerprint": "Parmak izi {prefix}…",
+                "unpublished": "Bu, bilgisayar sahibinin kendisinin onayladığı bir derleme.",
+                "signedAvailable": "Onun için imzalı bir yardımcı mevcut. O bilgisayarda şunu çalıştırın:"
+            },
+            "stage": {
+                "label": "{name} masaüstü, izleniyor"
+            },
+            "errors": {
+                "generic": "Masaüstü gösterilemedi. Birazdan yeniden deneyin."
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "Tüm bilgisayarlar durduruldu",
+                    "body": "Fleet durdurması açık. Masaüstlerini yeniden göstermek için Ayarlar → Fleet bölümünden kaldırın."
+                },
+                "kindUnsupported": {
+                    "title": "Bu tür bilgisayarlarda henüz kullanılamıyor",
+                    "body": "Masaüstü uygulaması ekranını burada henüz gösteremiyor."
+                },
+                "offline": {
+                    "title": "{name} çevrimdışı",
+                    "body": "Son iletişim: {lastSeen}."
+                },
+                "consentMissing": {
+                    "title": "{name} bilgisayarında canlı izleme kapalı",
+                    "body": "{name} bilgisayarında düğümü --attend ile başlatın. {name} bilgisayarında şunu çalıştırın:"
+                },
+                "permissionDenied": {
+                    "title": "{name} ekranını yalnızca bilgisayarın sahibi görebilir",
+                    "body": "Sahibinden kuruluş üyelerine masaüstü için izin vermesini isteyin."
+                },
+                "waylandUnsupported": {
+                    "title": "{name} Wayland kullanıyor",
+                    "body": "Masaüstü görünümü için X11 oturumu gerekir; Wayland henüz desteklenmiyor."
+                },
+                "helperMissing": {
+                    "title": "{name} masaüstünü henüz gösteremiyor",
+                    "body": "Ekran yardımcısı bu bilgisayarda kurulu değil. {name} bilgisayarında şunu çalıştırın:"
+                },
+                "helperUnadmitted": {
+                    "title": "Ekran yardımcısı {name} bilgisayarında onayınızı bekliyor",
+                    "body": "Onu doğrudan {name} bilgisayarında onaylayın. Orada şunu çalıştırın:"
+                },
+                "helperUntrusted": {
+                    "title": "{name} bilgisayarındaki ekran yardımcısı, siz onayladıktan sonra değişti",
+                    "body": "Siz yeniden onaylayana kadar hiçbir şey başlamaz. {name} bilgisayarında kontrol edin:"
+                },
+                "noDisplaySession": {
+                    "title": "{name} bilgisayarında kimse oturum açmadı",
+                    "body": "Masaüstünü göstermek için orada oturum açın."
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} ekran kaydına izin vermedi",
+                    "body": "İzin doğrudan {name} bilgisayarında verilmelidir. Karma değeriyle sabitlenmiş bir yardımcı, her güncellemeden sonra yeniden izin ister."
+                },
+                "linkUnavailable": {
+                    "title": "{name} şu anda bağlı değil",
+                    "body": "Kendiliğinden yeniden bağlanır; birazdan yeniden deneyin."
+                },
+                "settingsOn": "{name} bilgisayarında: {path} → ever-works-screen için izin verin.",
+                "browserStill": "Bu bilgisayarda ajanın tarayıcısını izlemeye devam edebilirsiniz.",
+                "copy": "Kopyala",
+                "copied": "Kopyalandı",
+                "tryAgain": "Yeniden dene",
+                "never": "hiçbir zaman"
+            },
+            "control": {
+                "you": "SİZ",
+                "status": {
+                    "watching": "İzleniyor: {name} bilgisayarında hiçbir şey duraklatılmadı.",
+                    "controlling": "{name} bilgisayarının kontrolü sizde.",
+                    "other": "{name} bilgisayarının kontrolü başka birinde."
+                },
+                "take": "Kontrolü al",
+                "request": "Kontrol iste",
+                "requestWaiting": "İstendi: bekleniyor {countdown}",
+                "giveBack": "Kontrolü geri ver",
+                "extend": "Süreyi uzat",
+                "keepControl": "Kontrolü koru",
+                "handOver": "Kontrolü devret",
+                "idleIn": "Giriş olmazsa kontrol {countdown} içinde geri verilir",
+                "idleWarning": "Kontrol {countdown} içinde geri verilecek: hiçbir şey yazılmadı veya tıklanmadı.",
+                "incoming": "Birisi {name} bilgisayarının kontrolünü istiyor.",
+                "autoDeclines": "İstek {countdown} içinde kendiliğinden reddedilir.",
+                "notInAudience": "{name} bilgisayarını izleyebilirsiniz, ancak sahibi onu kontrol etmenize izin vermedi.",
+                "blocked": "Bilgisayara gönderilmez: {list}",
+                "confirm": {
+                    "title": "{name} bilgisayarının kontrolü alınsın mı?",
+                    "body": "Fareniz ve klavyeniz {name} bilgisayarını yönetecek. İzleyen herkes bunu görür ve {name} onu kimin kontrol ettiğini gösterir. 10 dakika boyunca giriş olmazsa veya Escape tuşuna iki kez basarsanız kontrol geri verilir.",
+                    "yes": "Kontrolü al",
+                    "no": "İptal"
+                },
+                "refused": {
+                    "blockedShortcut": "Bu kısayol bilgisayara asla gönderilmez.",
+                    "notControlling": "Kontrol artık bu görünümde değil.",
+                    "controlNotAllowed": "Kontrol, bilgisayarda kapatıldı.",
+                    "permissionAccessibility": "macOS, ekran yardımcısının fareyi ve klavyeyi kullanmasına izin vermedi.",
+                    "inputUnavailable": "Bilgisayar bu oturumda giriş kabul etmiyor.",
+                    "injectFailed": "Bilgisayar bu girişi kabul etmedi."
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "Masaüstü kayıtları",
+                    "body": "Birisi kontrol ettiği sürece bu bilgisayarın masaüstü görünümü her zaman kaydedilir.",
+                    "watch": "İzleme oturumlarını kaydet",
+                    "watchHint": "Yalnızca izlenen görünümleri de kaydeder. Varsayılan olarak kapalıdır.",
+                    "retention": "Kayıtların saklanma süresi",
+                    "days": "{count, plural, one {# gün} other {# gün}}",
+                    "retentionHint": "Yeni değer, bundan sonra duran kayıtlar için geçerlidir.",
+                    "saved": "Kaydedildi.",
+                    "failed": "Kayıt ayarları kaydedilemedi."
+                },
+                "title": "{name} kayıtları",
+                "none": "Henüz hiçbir şey kaydedilmedi. Kontrol birinde olduğu her zaman görünüm kaydedilir.",
+                "error": "Kayıtlar okunamadı.",
+                "on": "KAYDEDİLİYOR",
+                "failed": "Bu görünüm kaydedilmiyor: kayıt depolanamadı.",
+                "expires": "Silinme tarihi: {date}",
+                "watch": "İzle",
+                "close": "Kapat",
+                "loading": "Kayıt yükleniyor…",
+                "player": "{name} kaydı",
+                "watermark": "EVER WORKS · KAYIT · MASAÜSTÜ · {name}",
+                "play": "Oynat",
+                "pause": "Duraklat",
+                "back10": "−10 sn",
+                "back1": "−1 sn",
+                "forward1": "+1 sn",
+                "forward10": "+10 sn",
+                "scrubber": "Kayıttaki konum",
+                "facts": "Ekran {display} · {quality} · depolandığı yer: {storage} · {size} · silinme tarihi: {date}",
+                "primary": "birincil",
+                "never": "hiçbir zaman",
+                "spans": "Kehribar rengi, kontrolün birinde olduğu bölümleri gösterir.",
+                "delete": "Şimdi sil",
+                "deleteTitle": "Bu {name} kaydı silinsin mi?",
+                "deleteBody": "Depolama alanından hemen kaldırılır ve geri getirilemez.",
+                "deleteYes": "Sil",
+                "deleteNo": "İptal"
+            }
+        },
         "runners": {
             "block": {
                 "title": "Actions çalıştırıcıları",
