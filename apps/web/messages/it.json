@@ -4151,9 +4151,9 @@
                 "title": "Impostazioni profilo",
                 "subtitle": "Aggiorna le informazioni del tuo profilo e l'avatar",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "Email di avviso sul budget",
                     "description": "Ricevi un'email quando la spesa mensile di un lavoro supera il 75%, il 90% o il 100%, oppure va in eccedenza. La notifica nell'app viene sempre inviata, indipendentemente da questa impostazione.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Inviami email di avviso sul budget"
                 },
                 "fields": {
                     "name": "Nome",
@@ -4186,6 +4186,15 @@
                     "description": "Sovrascrivi nome ed email usati nei commit git. Lascia vuoto per usare il nome ({defaultName}) ed email ({defaultEmail}) dell'account.",
                     "nameLabel": "Nome committer",
                     "emailLabel": "Email committer"
+                },
+                "timeZone": {
+                    "title": "Fuso orario",
+                    "description": "Il fuso orario in cui vengono mostrati gli orari: la dashboard, il registro delle esecuzioni e gli orari delle tue ore di silenzio. Scegli la tua ora locale, oppure UTC per un orologio che non cambia mai ora.",
+                    "local": "La mia ora locale",
+                    "utc": "UTC",
+                    "current": "Gli orari sono mostrati nel fuso orario {zone}.",
+                    "unset": "Nessun fuso orario ancora scelto: gli orari sono mostrati in UTC.",
+                    "saveFailed": "Impossibile salvare il tuo fuso orario."
                 }
             },
             "security": {

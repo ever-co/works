@@ -4151,9 +4151,9 @@
                 "title": "Ustawienia profilu",
                 "subtitle": "Zaktualizuj informacje profilu i awatar",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "E-maile z alertami budżetowymi",
                     "description": "Otrzymuj e-mail, gdy miesięczne wydatki pracy przekroczą 75%, 90%, 100% lub wejdą w przekroczenie limitu. Powiadomienie w aplikacji jest wysyłane zawsze, niezależnie od tego ustawienia.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Wysyłaj mi alerty budżetowe e-mailem"
                 },
                 "fields": {
                     "name": "Nazwa",
@@ -4186,6 +4186,15 @@
                     "description": "Nadpisz nazwę i e-mail używane w zatwierdzeniach git. Pozostaw puste, aby użyć nazwy konta ({defaultName}) i e-maila ({defaultEmail}).",
                     "nameLabel": "Nazwa autora",
                     "emailLabel": "E-mail autora"
+                },
+                "timeZone": {
+                    "title": "Strefa czasowa",
+                    "description": "W jakiej strefie czasowej są pokazywane godziny: na Pulpicie, w rejestrze uruchomień oraz przy odczytywaniu godzin Twojego okna ciszy. Wybierz swój czas lokalny albo UTC, jeśli zegar ma się nigdy nie przesuwać.",
+                    "local": "Mój czas lokalny",
+                    "utc": "UTC",
+                    "current": "Godziny są pokazywane w strefie {zone}.",
+                    "unset": "Nie wybrano jeszcze strefy czasowej: godziny są pokazywane w UTC.",
+                    "saveFailed": "Nie udało się zapisać strefy czasowej."
                 }
             },
             "security": {

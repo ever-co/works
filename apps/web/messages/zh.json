@@ -4151,9 +4151,9 @@
                 "title": "个人资料设置",
                 "subtitle": "更新您的个人资料信息和头像",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "预算提醒邮件",
                     "description": "当某个作品的月度支出超过 75%、90%、100% 或进入超额时接收电子邮件。无论此设置如何，应用内通知始终会发送。",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "通过邮件接收预算提醒"
                 },
                 "fields": {
                     "name": "名称",
@@ -4186,6 +4186,15 @@
                     "description": "覆盖 git 提交中使用的名称和电子邮件。留空以使用您的帐户名称 ({defaultName}) 和电子邮件 ({defaultEmail})。",
                     "nameLabel": "提交者名称",
                     "emailLabel": "提交者电子邮件"
+                },
+                "timeZone": {
+                    "title": "时区",
+                    "description": "显示时间所用的时区，适用于仪表板、运行记录，以及解读免打扰时段所用的时间。请选择您的本地时间，或选择始终不变的 UTC。",
+                    "local": "我的本地时间",
+                    "utc": "UTC",
+                    "current": "时间以 {zone} 显示。",
+                    "unset": "尚未选择时区，时间以 UTC 显示。",
+                    "saveFailed": "无法保存您的时区。"
                 }
             },
             "security": {

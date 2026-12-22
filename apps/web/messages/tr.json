@@ -4151,9 +4151,9 @@
                 "title": "Profil Ayarları",
                 "subtitle": "Profil bilgilerinizi ve avatarınızı güncelleyin",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "Bütçe uyarısı e-postaları",
                     "description": "Bir işin aylık harcaması %75, %90, %100'ü geçtiğinde veya limiti aştığında e-posta alın. Uygulama içi bildirim bu ayardan bağımsız olarak her zaman gönderilir.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Bütçe uyarılarını bana e-postayla gönder"
                 },
                 "fields": {
                     "name": "Ad",
@@ -4186,6 +4186,15 @@
                     "description": "Git commit'lerinde kullanılan adı ve e-postayı geçersiz kılın. Hesap adınızı ({defaultName}) ve e-postanızı ({defaultEmail}) kullanmak için boş bırakın.",
                     "nameLabel": "İşleyen Adı",
                     "emailLabel": "İşleyen E-postası"
+                },
+                "timeZone": {
+                    "title": "Saat dilimi",
+                    "description": "Saatlerin hangi saat diliminde gösterileceği: Pano, çalıştırma defteri ve sessiz saat aralığınızın yorumlandığı saatler. Yerel saatinizi ya da hiç kaymayan bir saat için UTC'yi seçin.",
+                    "local": "Yerel saatim",
+                    "utc": "UTC",
+                    "current": "Saatler {zone} saat dilimine göre gösteriliyor.",
+                    "unset": "Henüz saat dilimi seçilmedi: saatler UTC'ye göre gösteriliyor.",
+                    "saveFailed": "Saat diliminiz kaydedilemedi."
                 }
             },
             "security": {

@@ -4151,9 +4151,9 @@
                 "title": "Pengaturan Profil",
                 "subtitle": "Perbarui informasi profil dan avatar Anda",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "Email peringatan anggaran",
                     "description": "Terima email saat pengeluaran bulanan sebuah karya melewati 75%, 90%, 100%, atau melampaui batas. Notifikasi di dalam aplikasi selalu dikirim, apa pun pengaturan ini.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Kirimi saya email peringatan anggaran"
                 },
                 "fields": {
                     "name": "Nama",
@@ -4186,6 +4186,15 @@
                     "description": "Timpa nama dan email yang digunakan dalam commit git. Kosongkan untuk menggunakan nama akun ({defaultName}) dan email ({defaultEmail}) Anda.",
                     "nameLabel": "Nama Kommitter",
                     "emailLabel": "Email Kommitter"
+                },
+                "timeZone": {
+                    "title": "Zona waktu",
+                    "description": "Zona waktu yang digunakan untuk menampilkan waktu: di Dasbor, buku besar eksekusi, dan jam yang menjadi acuan jendela waktu tenang Anda. Pilih waktu setempat Anda, atau UTC untuk jam yang tidak pernah bergeser.",
+                    "local": "Waktu setempat saya",
+                    "utc": "UTC",
+                    "current": "Waktu ditampilkan dalam {zone}.",
+                    "unset": "Belum ada zona waktu yang dipilih: waktu ditampilkan dalam UTC.",
+                    "saveFailed": "Tidak dapat menyimpan zona waktu Anda."
                 }
             },
             "security": {

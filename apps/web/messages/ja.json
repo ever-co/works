@@ -4151,9 +4151,9 @@
                 "title": "プロフィール設定",
                 "subtitle": "プロフィール情報とアバターを更新",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "予算アラートのメール",
                     "description": "ワークの月間支出が 75%、90%、100% を超えたとき、または超過に入ったときにメールを受け取ります。アプリ内通知はこの設定に関係なく常に送信されます。",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "予算アラートをメールで受け取る"
                 },
                 "fields": {
                     "name": "名前",
@@ -4186,6 +4186,15 @@
                     "description": "git コミットで使用する名前とメールを上書きします。アカウント名 ({defaultName}) とメール ({defaultEmail}) を使用する場合は空にしてください。",
                     "nameLabel": "コミッター名",
                     "emailLabel": "コミッター メール"
+                },
+                "timeZone": {
+                    "title": "タイムゾーン",
+                    "description": "時刻を表示するタイムゾーンです。ダッシュボード、実行履歴、通知オフの時間帯の解釈に使われます。現地時刻を選ぶか、ずれることのない UTC を選んでください。",
+                    "local": "自分の現地時刻",
+                    "utc": "UTC",
+                    "current": "時刻は {zone} で表示されます。",
+                    "unset": "タイムゾーンが未選択のため、時刻は UTC で表示されます。",
+                    "saveFailed": "タイムゾーンを保存できませんでした。"
                 }
             },
             "security": {
