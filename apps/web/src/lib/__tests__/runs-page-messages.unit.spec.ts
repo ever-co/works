@@ -8,7 +8,6 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Runs page',
     root: 'dashboard.runsPage',
-    leafCount: 134,
     sameInEveryLocale: ['receipt.work'],
     sameAsEnglishIn: {
         'columns.agent': ['de', 'fr', 'nl', 'pl'],

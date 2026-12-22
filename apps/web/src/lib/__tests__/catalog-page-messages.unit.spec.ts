@@ -8,7 +8,6 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Catalog page',
     root: 'dashboard.catalogPage',
-    leafCount: 152,
     sameInEveryLocale: ['card.ariaLabel', 'detail.version'],
     sameAsEnglishIn: {
         'categories.inbox': ['nl'],

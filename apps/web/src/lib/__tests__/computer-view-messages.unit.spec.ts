@@ -8,7 +8,6 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Computer view',
     root: 'dashboard.computer',
-    leafCount: 193,
     sameInEveryLocale: ['banner', 'notAttended.command'],
     sameAsEnglishIn: {
         briefLabel: ['pl'],

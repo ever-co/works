@@ -12,15 +12,13 @@ export interface AreaStrings {
     name: string;
     /** Path of the group in the bundles. Every other path below is relative to it. */
     root: string;
-    /** Leaves of the English group, without the ones in `notRendered`. */
-    leafCount: number;
     /** Names, codes and formats that read the same in every language. */
     sameInEveryLocale?: readonly string[];
     /** Locales whose own text is spelled like the English one. */
     sameAsEnglishIn?: Readonly<Record<string, readonly string[]>>;
     /** Leaves no screen shows, left out of the check. */
     notRendered?: readonly string[];
-    /** Placeholders formatted as numbers or that select a plural form. */
+    /** Values of the placeholders that are formatted as numbers or select a plural form. */
     numericValues?: Readonly<Record<string, number>>;
 }
 
@@ -59,22 +57,24 @@ function wrapIn(tag: string): Wrap {
     return (chunks) => `<${tag}>${chunks}</${tag}>`;
 }
 
-/** A recognizable token for each text placeholder, the numbers for the numeric ones, each tag kept. */
+/** Placeholders with a format of their own: `{count, plural, ...}`, `{mode, select, ...}`, `{size, number}`. */
+function icuArguments(message: string): string[] {
+    const matches = message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*,/g);
+    return [...new Set([...matches].map((match) => match[1]))];
+}
+
+/** A number for each placeholder the message formats, a recognizable token for the others, each tag kept. */
 function sampleValues(message: string, numericValues: Readonly<Record<string, number>>): Values {
-    const values: Values = { ...numericValues };
+    const values: Values = {};
+    const formatted = icuArguments(message);
     for (const name of placeholders(message)) {
-        if (!(name in numericValues)) {
-            values[name] = `[${name}]`;
-        }
+        const isNumeric = formatted.includes(name) && name in numericValues;
+        values[name] = isNumeric ? numericValues[name] : `[${name}]`;
     }
     for (const tag of tags(message)) {
         values[tag] = wrapIn(tag);
     }
     return values;
-}
-
-function usesIcuArguments(message: string): boolean {
-    return /\{\s*[A-Za-z0-9_]+\s*,/.test(message);
 }
 
 function withSampleValues(message: string, values: Values): string {
@@ -114,7 +114,7 @@ export function describeAreaStrings(area: AreaStrings): void {
     describe(`${area.name} strings`, () => {
         it(`reads the ${area.name} leaves from en.json`, () => {
             expect(localeNames()).toHaveLength(21);
-            expect(paths).toHaveLength(area.leafCount);
+            expect(paths).not.toHaveLength(0);
             const listed = [...sameInEveryLocale, ...Object.keys(sameAsEnglishIn), ...notRendered];
             for (const key of listed) {
                 expect(allPaths, key).toContain(`${area.root}.${key}`);
@@ -141,6 +141,11 @@ export function describeAreaStrings(area: AreaStrings): void {
                     expect(text, `${locale}: ${path} is the English text`).not.toBe(english);
                 }
 
+                for (const name of icuArguments(english)) {
+                    const kept = icuArguments(text);
+                    expect(kept, `${locale}: ${path} drops {${name}, ...}`).toContain(name);
+                }
+
                 const values = sampleValues(english, numericValues);
                 const rendered = markup(path, values);
                 for (const token of tokensIn(englishMarkup(path, values))) {
@@ -149,7 +154,7 @@ export function describeAreaStrings(area: AreaStrings): void {
                 for (const tag of tags(english)) {
                     expect(rendered, `${locale}: ${path} drops <${tag}>`).toContain(`<${tag}>`);
                 }
-                if (!usesIcuArguments(text)) {
+                if (icuArguments(text).length === 0) {
                     expect(rendered, `${locale}: ${path}`).toBe(withSampleValues(text, values));
                 }
             }

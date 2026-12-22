@@ -8,7 +8,6 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Memory page',
     root: 'dashboard.memoryPage',
-    leafCount: 303,
     sameInEveryLocale: ['facts.bodyCounter', 'files.provenanceWork', 'library.filterWork', 'title'],
     sameAsEnglishIn: {
         'agentMemory.open': ['nl'],

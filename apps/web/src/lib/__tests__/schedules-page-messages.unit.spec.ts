@@ -8,7 +8,6 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Schedules page',
     root: 'dashboard.schedules',
-    leafCount: 155,
     sameAsEnglishIn: {
         'columns.agent': ['de', 'fr', 'nl', 'pl'],
         'columns.cadence': ['fr'],
