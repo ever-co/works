@@ -2,6 +2,8 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 
+import { DESKTOP_MEDIA_QUERY } from '@/lib/media-queries';
+
 /**
  * Whether a CSS media query matches, kept current. `false` on the server and
  * during hydration (no window to ask), then the real answer.
@@ -25,8 +27,7 @@ export function useMediaQuery(query: string): boolean {
     return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }
 
-/** Tailwind's `lg` breakpoint: where the dashboard sidebar stops being a drawer. */
-export const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)';
+export { DESKTOP_MEDIA_QUERY };
 
 /** True from the `lg` breakpoint up. */
 export function useIsDesktop(): boolean {

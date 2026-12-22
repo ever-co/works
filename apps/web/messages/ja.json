@@ -316,6 +316,92 @@
                 "retry": "もう一度試す"
             },
             "pendingExpired": "時間がかかりすぎました。最初からやり直してください。"
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "アカウントの削除",
+                "subtitle": "確認用のリンクをメールでお送りします。リンクを開いて確定するまで、何も削除されません。",
+                "whatHappensTitle": "手続きの流れ",
+                "whatHappens": [
+                    "アカウントのメールアドレスを入力します。",
+                    "お送りするリンクを開きます。リンクは 1 回だけ使用でき、30 分で有効期限が切れます。",
+                    "削除される内容を確認し、削除を確定します。"
+                ],
+                "form": {
+                    "email": {
+                        "label": "メールアドレス",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "削除用リンクをメールで受け取る",
+                    "submitting": "送信中..."
+                },
+                "signedInHint": "サインイン中の場合は、設定 → 危険ゾーンからもアカウントを削除できます。",
+                "backToLogin": "サインインに戻る",
+                "successTitle": "受信トレイをご確認ください",
+                "successSubtitle": "メール内のリンクを開いて、手続きを完了してください。",
+                "successMessage": "{email} のアカウントが存在する場合は、アカウントを削除するためのリンクをそのアドレスに送信しました。",
+                "successExpiry": "リンクは 1 回だけ使用でき、30 分で有効期限が切れます。もう一度リクエストすると、以前のリンクは新しいリンクに置き換わります。",
+                "checkSpam": "メールが届きませんか？迷惑メールフォルダを確認するか、数分後にもう一度リクエストしてください。",
+                "errors": {
+                    "invalidEmail": "有効なメールアドレスを入力してください。",
+                    "tooManyRequests": "リクエストが多すぎます。1 分ほど待ってから、もう一度お試しください。",
+                    "failed": "リクエストを送信できませんでした。もう一度お試しください。"
+                }
+            },
+            "confirm": {
+                "title": "アカウントの削除",
+                "subtitle": "アカウント: {email}。削除される内容を確認し、削除を確定してください。",
+                "loading": "リンクを確認中...",
+                "invalidTitle": "このリンクは使用できなくなりました",
+                "invalidSubtitle": "削除用リンクは 1 回だけ使用でき、30 分後に有効期限が切れます。",
+                "requestNewLink": "新しいリンクをリクエスト",
+                "deletedTitle": "アカウントが削除されました",
+                "deletedSubtitle": "Ever Works をご利用いただき、ありがとうございました。",
+                "deletedMessage": "アカウントとその個人データが削除され、すべてのセッションがサインアウトされました。確認のメールをお使いのメールアドレスに送信しました。",
+                "deletedKept": "保持が必要なものだけを残します。決済代行会社にある請求書と、名前やメールアドレスを平文で含まない、この削除の記録です。",
+                "goodbyeLink": "新しいアカウントを作成",
+                "expiresAt": "このリンクの有効期限は {time} です。",
+                "typeToConfirm": "確認のため {word} と入力してください",
+                "confirmButton": "アカウントを完全に削除",
+                "deleting": "削除中...",
+                "keepAccount": "アカウントを残す",
+                "errors": {
+                    "missingToken": "このリンクは不完全です。メールのリンクをもう一度開くか、新しいリンクをリクエストしてください。",
+                    "linkInvalid": "このリンクは無効か、有効期限が切れています。新しいリンクをリクエストしてください。",
+                    "tooManyRequests": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
+                    "billingCancelFailed": "決済代行会社でサブスクリプションをキャンセルできなかったため、何も削除されていません。数分後にもう一度お試しください。",
+                    "failed": "アカウントを削除できませんでした。もう一度お試しいただくか、サポートにお問い合わせください。"
+                }
+            },
+            "summary": {
+                "deletedTitle": "完全に削除されるもの",
+                "profile": "アカウント、プロフィール、サインイン方法、設定",
+                "works": "{count, plural, =0 {Work なし} other {Work # 件とその中のすべて}}",
+                "apiKeys": "{count, plural, =0 {API キーなし} other {API キー # 件}}、およびすべてのセッション（すべてのデバイスでサインアウトされます）",
+                "subscription": "サブスクリプションはキャンセルされ、以後の請求はありません",
+                "files": "アップロードしたファイル、通知、環境設定、アクティビティ履歴",
+                "workspaceTitle": "{name}: あなたは{role}です",
+                "roles": {
+                    "OWNER": "オーナー",
+                    "ADMIN": "管理者",
+                    "MEMBER": "メンバー"
+                },
+                "organizations": "組織: {names}",
+                "outcome": {
+                    "workspaceDeleted": "メンバーはあなただけです。ワークスペース、その組織、それらのすべてのコンテンツが削除されます。",
+                    "workspaceTransferred": "{count, plural, other {ほかに # 人がここで作業しています}}。ワークスペースとそのコンテンツは残り、{newOwner} がオーナーになります。削除されるのは、あなた自身のアカウントと個人データだけです。",
+                    "accountRemoved": "あなたはこのワークスペースから退出します。そこで作成したものはワークスペースに残り、オーナーに引き継がれます。あなたのメンバーシップと個人データは削除されます。"
+                },
+                "soleOwnerWarning": "オーナーはあなただけです。所有権と、それに伴う請求およびメンバーの管理権限は {newOwner} に移ります。別の人を選びたい場合は、アカウントを削除する前に変更してください。",
+                "worksKept": "{count, plural, other {あなたが作成した Work # 件}}は、削除されないワークスペースに残ります。",
+                "keptTitle": "保持されるもの",
+                "kept": {
+                    "invoices": "請求書と支払い記録（法律の定めに従い、決済代行会社が保管します）",
+                    "audit": "この削除の記録: メールアドレスの一方向ハッシュ、日付、件数（名前やメールアドレスは含みません）",
+                    "backups": "暗号化されたバックアップ（順次新しいものに置き換わるまで）",
+                    "repositories": "あなた自身の GitHub アカウントにある Git リポジトリ（GitHub 上にあり、あなたのものです）"
+                }
+            }
         }
     },
     "onboarding": {
@@ -361,7 +447,7 @@
             "noSettings": "このプラグインには設定不要です。",
             "getTokenPrompt": "まずトークンを作成し、以下に貼り付けて保存して接続を検証してください。",
             "loadingStatus": "接続状態を読み込み中...",
-            "setupGuide": "Setup guide"
+            "setupGuide": "セットアップガイド"
         },
         "plugins": {
             "byokDescription": "独自のキーを接続して完全な設定をアンロックします。",
@@ -551,114 +637,189 @@
                 }
             }
         },
+        "rosterStep": {
+            "title": "あなたのエージェント",
+            "subtitle": "教えていただいた内容をもとに、最初のチームをご用意しました。名前を変えたり、不要なものを外したり、足りないものを加えたりできます。",
+            "loading": "必要なエージェントを検討しています…",
+            "loadFailed": "最初のチーム編成を読み込めませんでした。エージェントは後から「エージェント」でセットアップできます。",
+            "coordinatorChip": "コーディネーター",
+            "addLane": "担当分野を追加",
+            "addLaneFull": "一度にセットアップできるエージェントは最大 8 件です。追加は「エージェント」からいつでもできます。",
+            "remove": "外す",
+            "guardrailNotice": "どのエージェントも、何かを送信、支出、公開する前に必ずあなたに確認します。この制限は後からエージェントごとに緩められます。",
+            "primary": "エージェントを作成",
+            "nameRequired": "このエージェントに名前を付けてください",
+            "nameTooLong": "名前は 60 文字以内で入力してください",
+            "noRolesNotice": "出発点となる構成をこちらで選びました。自由に変更してください。",
+            "readOnlyNotice": "この操作は、エージェントを追加する権限のある人が行う必要があります。",
+            "provisionFailed": "エージェントのセットアップを開始できませんでした。もう一度お試しください。",
+            "lanes": {
+                "coordination": "全体調整",
+                "research": "リサーチ",
+                "content": "コンテンツ",
+                "outreach": "アウトリーチ",
+                "visibility": "検索での見つけやすさ",
+                "social": "SNS",
+                "marketWatch": "市場ウォッチ"
+            },
+            "blurbs": {
+                "coordination": "任されたことをすべて受け取り、どのエージェントが担当すべきかを判断し、はっきりしないときはあなたに確認します。",
+                "research": "疑問を深く掘り下げ、わかったことを文章にまとめます。",
+                "content": "コピーや長文コンテンツの下書きを作成します。常に下書きで、公開することはありません。",
+                "outreach": "最初のメッセージとフォローアップを書きます。送信するのはあなたです。",
+                "visibility": "ページがどれだけ見つけやすいかを確認し、修正案を提案します。",
+                "social": "あなたが承認したカレンダーに沿って、投稿を計画し、下書きします。",
+                "marketWatch": "業界の動きを見守り、変化があれば知らせます。"
+            }
+        },
+        "provisioning": {
+            "working": "エージェントをセットアップしています…",
+            "readyTitle": "エージェントの準備ができました",
+            "progress": "{done} / {total} 件",
+            "hint": "1 分ほどかかります。このまま先に進んでもかまいません。残りはバックグラウンドで完了します。",
+            "meetThem": "エージェントを見てみる",
+            "renamed": "{finalName} という名前にしました。{requestedName} はすでに存在します",
+            "partialTitle": "エージェント {total} 件中 {done} 件をセットアップしました",
+            "partialBody": "ご利用のプランでは、あと {remaining} 件のエージェントを追加できます。作成済みのエージェントはすぐに働けます。",
+            "finishNow": "セットアップを完了する",
+            "failedTitle": "エージェントをセットアップできませんでした",
+            "failedBody": "何も作成されていないため、作りかけのものもありません。もう一度試すか、このまま進んで後から「エージェント」でセットアップしてください。",
+            "retry": "再試行",
+            "stalledTitle": "通常より時間がかかっています",
+            "stalledBody": "これまでに {total} 件中 {done} 件をセットアップしました。失われたものはありません。再試行すると、中断したところから再開します。",
+            "keepWaiting": "このまま待つ",
+            "outcomes": {
+                "created": "作成済み",
+                "reused": "再利用：すでに存在していました",
+                "skippedNoSeat": "プランのシート数が足りません",
+                "pending": "未試行",
+                "working": "セットアップ中…",
+                "binding": "スキルを割り当てています…"
+            },
+            "failures": {
+                "nameUnavailable": "使用できる名前が見つかりませんでした",
+                "noSeat": "プランのシート数が足りません",
+                "permissionDenied": "エージェントを追加する権限がありません",
+                "timedOut": "時間がかかりすぎました。もう一度お試しください",
+                "unknown": "こちら側で問題が発生しました"
+            }
+        },
+        "introduction": {
+            "title": "エージェントのご紹介",
+            "reportsTo": "報告先：{name}",
+            "everyoneReportsTo": "以下のエージェントはすべて {name} に報告します。",
+            "skills": "スキル：{list}",
+            "guardrailNotice": "自分の判断だけで動くエージェントはありません。エージェントが提案し、あなたが承認します。",
+            "gotIt": "了解"
+        },
         "communicationStep": {
-            "title": "Communication",
-            "description": "Connect the chat workspaces your team lives in. Mention the Ever Works bot to chat, build, and follow your Works without leaving the conversation.",
+            "title": "コミュニケーション",
+            "description": "チームが普段使っているチャットのワークスペースを接続します。Ever Works のボットをメンションすると、会話から離れることなく、チャットしたり、構築したり、Works の動きを追ったりできます。",
             "slack": {
                 "name": "Slack",
-                "description": "Install the Ever Works app for Slack: mention the bot to chat with the platform, ingest channel activity into Memory and Activities, and get replies in-thread.",
-                "action": "Connect Slack",
-                "close": "Close",
-                "enable": "Enable Slack",
-                "enabled": "Slack is connected",
-                "enabledToast": "Slack connected",
-                "enableFailed": "Could not enable Slack. Please try again.",
-                "advancedSettings": "Advanced settings"
+                "description": "Slack 用の Ever Works アプリをインストールします。ボットをメンションしてプラットフォームとチャットし、チャンネルでのやり取りをメモリとアクティビティに取り込み、スレッド内で返信を受け取れます。",
+                "action": "Slack を接続",
+                "close": "閉じる",
+                "enable": "Slack を有効化",
+                "enabled": "Slack は接続済みです",
+                "enabledToast": "Slack を接続しました",
+                "enableFailed": "Slack を有効化できませんでした。もう一度お試しください。",
+                "advancedSettings": "詳細設定"
             },
             "discord": {
                 "name": "Discord",
-                "description": "The Ever Works app for Discord is on the way.",
-                "comingSoon": "Coming soon"
+                "description": "Discord 用の Ever Works アプリは現在準備中です。",
+                "comingSoon": "近日公開"
             },
-            "skipHint": "You can connect these anytime from Settings → Plugins."
+            "skipHint": "設定 → プラグイン からいつでも接続できます。"
         },
         "profileStep": {
-            "title": "What do you do",
-            "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
-            "rolesLabel": "Your roles",
-            "teamSizeLabel": "Team size",
+            "title": "どのようなお仕事をされていますか？",
+            "description": "役割とチームについて教えてください。より適した出発点をご提案します。当てはまる役割はいくつでも選べます。回答によって何かが非表示になることはありません。",
+            "rolesLabel": "あなたの役割",
+            "teamSizeLabel": "チームの規模",
             "roles": {
                 "founder-ceo": {
-                    "label": "Founder / CEO",
-                    "description": "I run the company and wear many hats"
+                    "label": "創業者 / CEO",
+                    "description": "会社を経営し、何役もこなしています"
                 },
                 "engineering": {
-                    "label": "Engineering",
-                    "description": "I build and ship software"
+                    "label": "エンジニアリング",
+                    "description": "ソフトウェアを開発し、リリースしています"
                 },
                 "product": {
-                    "label": "Product",
-                    "description": "I define what we build and why"
+                    "label": "プロダクト",
+                    "description": "何を、なぜ作るのかを決めています"
                 },
                 "marketing": {
-                    "label": "Marketing",
-                    "description": "I grow awareness, content, and campaigns"
+                    "label": "マーケティング",
+                    "description": "認知度、コンテンツ、キャンペーンを伸ばしています"
                 },
                 "sales": {
-                    "label": "Sales",
-                    "description": "I find, pitch, and close customers"
+                    "label": "営業",
+                    "description": "顧客を見つけ、提案し、成約につなげています"
                 },
                 "consultant": {
-                    "label": "Consultant",
-                    "description": "I deliver projects and advice for clients"
+                    "label": "コンサルタント",
+                    "description": "クライアントにプロジェクトの成果と助言を提供しています"
                 },
                 "research": {
-                    "label": "Research",
-                    "description": "I investigate, analyze, and synthesize"
+                    "label": "リサーチ",
+                    "description": "調査、分析し、結果をまとめています"
                 },
                 "operations": {
-                    "label": "Operations",
-                    "description": "I keep the business running smoothly"
+                    "label": "業務運営",
+                    "description": "事業が円滑に回るようにしています"
                 },
                 "support": {
-                    "label": "Support",
-                    "description": "I help customers succeed and resolve issues"
+                    "label": "カスタマーサポート",
+                    "description": "お客様の成功を支え、問題を解決しています"
                 },
                 "finance": {
-                    "label": "Finance",
-                    "description": "I manage budgets, billing, and reporting"
+                    "label": "財務",
+                    "description": "予算、請求、レポートを管理しています"
                 },
                 "hr": {
-                    "label": "HR",
-                    "description": "I hire, onboard, and support our people"
+                    "label": "人事",
+                    "description": "採用、オンボーディング、社員のサポートを担当しています"
                 },
                 "legal": {
-                    "label": "Legal",
-                    "description": "I handle contracts, compliance, and policy"
+                    "label": "法務",
+                    "description": "契約、コンプライアンス、ポリシーを担当しています"
                 },
                 "education": {
-                    "label": "Education",
-                    "description": "I teach, train, or create learning content"
+                    "label": "教育",
+                    "description": "授業や研修を行ったり、学習コンテンツを作ったりしています"
                 },
                 "other": {
-                    "label": "Other",
-                    "description": "Something else — tell us more later"
+                    "label": "その他",
+                    "description": "上記以外。詳しくは後で教えてください"
                 }
             },
             "teamSizes": {
-                "solo": "Solo",
-                "small-2-10": "Small (2–10)",
-                "mid-11-50": "Mid (11–50)",
-                "large-51-200": "Large (51–200)",
-                "enterprise-200-plus": "Enterprise (200+)"
+                "solo": "1 人",
+                "small-2-10": "小規模 (2–10 人)",
+                "mid-11-50": "中規模 (11–50 人)",
+                "large-51-200": "大規模 (51–200 人)",
+                "enterprise-200-plus": "エンタープライズ (200 人以上)"
             },
             "suggestions": {
-                "title": "Suggested agents for you",
-                "description": "Based on your roles — create one now, customize it later from Agents.",
-                "create": "Create agent",
-                "creating": "Creating…",
-                "created": "Created",
-                "createdToast": "Agent created — find it under Agents.",
-                "createFailed": "Failed to create the agent. Try again.",
-                "skillsTitle": "Skills that pair with these",
-                "seedAll": "Set up my starter agents",
-                "seeding": "Setting up…",
-                "seedDone": "Set up {count} starter agents — find them under Agents.",
-                "seedAlreadyDone": "Your starter agents are already set up.",
-                "seedPartial": "Set up {created} agents; {failed} could not be created.",
-                "seedFailed": "Could not set up your starter agents. Try again."
+                "title": "あなたへのおすすめエージェント",
+                "description": "選んだ役割に基づくおすすめです。今すぐ作成し、後から「エージェント」でカスタマイズできます。",
+                "create": "エージェントを作成",
+                "creating": "作成中…",
+                "created": "作成済み",
+                "createdToast": "エージェントを作成しました。「エージェント」で確認できます。",
+                "createFailed": "エージェントを作成できませんでした。もう一度お試しください。",
+                "skillsTitle": "これらと相性のよいスキル",
+                "seedAll": "スターターエージェントをセットアップ",
+                "seeding": "セットアップ中…",
+                "seedDone": "スターターエージェントを {count} 件セットアップしました。「エージェント」で確認できます。",
+                "seedAlreadyDone": "スターターエージェントはすでにセットアップ済みです。",
+                "seedPartial": "エージェントを {created} 件セットアップしました。{failed} 件は作成できませんでした。",
+                "seedFailed": "スターターエージェントをセットアップできませんでした。もう一度お試しください。"
             },
-            "skipHint": "Optional — skip if you'd rather not say. Your answers only improve suggestions and can be changed later."
+            "skipHint": "任意です。答えたくない場合はスキップしてください。回答は提案の改善にのみ使用され、後から変更できます。"
         }
     },
     "dashboard": {
@@ -1535,6 +1696,13 @@
                 "resetSuccess": "ガードレールをデフォルトに戻しました"
             },
             "budgets": {
+                "title": "予算",
+                "refresh": "更新",
+                "spentThisPeriod": "今期の支出",
+                "capOf": "上限 {cap} のうち",
+                "noCap": "このエージェントには上限が設定されていません",
+                "percentUsed": "上限の {percent} を使用済み",
+                "window": "期間: {start} → {end}",
                 "capLabel": "{interval, select, hour {1時間あたりの上限} day {1日あたりの上限} week {週あたりの上限} other {月あたりの上限}} ({currency})",
                 "capHint": "このエージェントの支出が上限に達した後に開始された実行は、次の期間が始まるまで停止されます。",
                 "saveCap": "上限を保存",
@@ -13002,16 +13170,21 @@
             "comparisons": "比較",
             "plugins": "プラグイン",
             "templates": "テンプレート",
+            "catalog": "カタログ",
+            "catalogWorkflows": "ワークフロー",
             "profile": "プロフィール",
             "security": "セキュリティ",
             "apiKeys": "APIキー",
             "dangerZone": "危険ゾーン",
             "pluginSettings": "プラグイン設定",
             "discover": "Discover",
-            "billing": "Billing",
-            "usage": "Usage & Credits",
+            "billing": "請求",
+            "usage": "使用量とクレジット",
             "jobRuntime": "Job Runtime",
-            "resendVerification": "Resend Verification Email"
+            "resendVerification": "確認メールを再送信",
+            "help": "ヘルプ",
+            "deleteAccount": "アカウントの削除",
+            "about": "概要"
         }
     },
     "api": {
@@ -13060,8 +13233,10 @@
             "updateFailed": "ワークの更新に失敗しました",
             "invalidGeneratedData": "有効なワークデータを生成できませんでした",
             "aiGenerationStarted": "ワークの作成が開始されました！AIがコンテンツを生成中です...",
+            "generationNotStarted": "Work は作成されましたが、生成は開始されませんでした：{reason}。Work を開いてもう一度お試しください。",
             "invalidId": "無効なワークIDです",
             "deleteSuccess": "ワークが正常に削除されました",
+            "deletePending": "削除しています… アプリを実行環境から取り除いています。完了すると、この Work は表示されなくなります。",
             "deleteFailed": "ワークの削除に失敗しました",
             "fetchFailed": "ワークの取得に失敗しました",
             "organization": {
@@ -13203,14 +13378,15 @@
             "public": "公開"
         },
         "footer": {
-            "build": "Build",
-            "web": "Web",
-            "api": "API"
+            "build": "ビルド",
+            "web": "ウェブ",
+            "api": "API",
+            "about": "概要"
         },
         "markdown": {
-            "showMore": "Show more",
-            "showLess": "Show less",
-            "hint": "Markdown: **bold**, _italic_, lists, `code`, tables and links.",
+            "showMore": "もっと見る",
+            "showLess": "表示を減らす",
+            "hint": "Markdown: **太字**、_斜体_、リスト、`コード`、表、リンク。",
             "counter": "{count} / {max}",
             "modeLabel": "{field}: エディター",
             "modeRich": "リッチテキスト",
@@ -13237,7 +13413,7 @@
                 "codeBlock": "コードブロック",
                 "link": "リンク"
             },
-            "plainTextFallback": "Shown as plain text: this text is too long or too complex to format safely."
+            "plainTextFallback": "プレーンテキストで表示しています: このテキストは長すぎるか複雑すぎるため、安全に書式を適用できません。"
         },
         "promptComposer": {
             "status": {
@@ -13329,70 +13505,127 @@
             "empty": "このファイルは空です。"
         },
         "recordEdit": {
-            "titleLabel": "Title",
-            "descriptionLabel": "Description",
-            "descriptionPlaceholder": "Describe it in Markdown: ## sections, - lists, `code`, [links](https://…)",
-            "save": "Save changes",
-            "saving": "Saving…",
-            "cancel": "Cancel",
-            "titleRequired": "Enter a title.",
-            "titleTooLong": "Keep the title to {max} characters or fewer.",
-            "descriptionRequired": "Enter a description.",
-            "descriptionTooLong": "Keep the description to {max} characters or fewer.",
-            "saveError": "The changes could not be saved. Try again.",
-            "discardConfirm": "Discard your unsaved changes?"
+            "titleLabel": "タイトル",
+            "descriptionLabel": "説明",
+            "descriptionPlaceholder": "Markdown で説明を入力: ## セクション、- リスト、`コード`、[リンク](https://…)",
+            "save": "変更を保存",
+            "saving": "保存中…",
+            "cancel": "キャンセル",
+            "titleRequired": "タイトルを入力してください。",
+            "titleTooLong": "タイトルは {max} 文字以内で入力してください。",
+            "descriptionRequired": "説明を入力してください。",
+            "descriptionTooLong": "説明は {max} 文字以内で入力してください。",
+            "saveError": "変更を保存できませんでした。もう一度お試しください。",
+            "discardConfirm": "保存されていない変更を破棄しますか？"
         }
     },
     "organizations": {
         "settings": {
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "組織",
+            "subtitle": "組織の共有コンテキストを管理します。",
+            "companySi": {
+                "title": "Company SI",
+                "clear": "質問と回答をクリア",
+                "expired": "この回答は利用できなくなりました。現在のアクセス権を確認するには、もう一度質問してください。",
+                "connection": {
+                    "title": "ディレクトリの接続",
+                    "manage": "アクセスを管理",
+                    "refresh": "ステータスを更新",
+                    "review": "エントリと権限を確認",
+                    "none": "接続されているディレクトリはありません",
+                    "pending": "Company SI を待っています",
+                    "connected": "接続は登録済みです",
+                    "read": "承認済みのエントリ 1 件を読み取る",
+                    "ideas": "エントリ 1 件を読み取り、レビュー用のアイデアを提案する",
+                    "access": "Company SI は、この公開エントリのリリースと権限が最新である間、エントリを読み取れます。",
+                    "option": "Company SI が承認待ちのアイデアを提案することを許可します。提案ごとに個別の承認が必要です。",
+                    "create": "ワンタイムコードを作成",
+                    "copy": "ワンタイムコードをコピー",
+                    "help": "15 分以内に、このコードを信頼できる Company SI のセットアップに貼り付けてください。チャットやメッセージには書き込まないでください。",
+                    "copied": "コードをコピーしました",
+                    "manual": "ワンタイムコードを選択してコピーしてください",
+                    "expired": "コードの有効期限が切れました。ステータスを更新して、接続を確認してください。",
+                    "resume": "セットアップ後にステータスを更新してください。コードを紛失した場合は、セットアップをキャンセルして最初からやり直してください。",
+                    "cancel": "セットアップをキャンセル",
+                    "disconnect": "ディレクトリを切断",
+                    "confirm": "この接続を停止しますか？Company SI はこのエントリにアクセスできなくなります。既存のアイデアは Ever Works に残ります。",
+                    "keep": "戻る",
+                    "error": "アクセスを確認できませんでした。組織の管理者にステータスの更新を依頼してください。"
+                },
+                "catalog": "ディレクトリの根拠",
+                "reviewShare": "公開エントリを確認",
+                "reviewWithdrawal": "取り下げの内容を確認",
+                "record": "Work {work} のアイテム {slug}",
+                "audience": "承認済みのロール · {roles}",
+                "shareHelp": "Company SI はこのテキストを 1 時間使用できます。このコピーはウェブサイトとは別のものです。ソースが変更された場合は、ここで取り下げてください。",
+                "withdrawHelp": "このエントリを Company SI から取り下げます。ディレクトリは変更されません。",
+                "share": "1 時間共有する",
+                "withdraw": "Company SI から取り下げる",
+                "shared": "エントリを Company SI と共有しました。",
+                "withdrawn": "エントリを Company SI から取り下げました。",
+                "feedError": "エントリまたはその配信を確認できませんでした。現在のソースを確認して、もう一度お試しください。",
+                "description": "Company SI に送信されるのはこの質問だけです。回答は最大 5 分間ここに残り、この画面を離れると消去されます。",
+                "question": "この組織への質問",
+                "ask": "Company SI に質問",
+                "manage": "組織のモデルを管理",
+                "refresh": "モデルプロファイルを更新",
+                "noEvidence": "回答の根拠となる承認済みの記録はまだありません。",
+                "sources": "ソース",
+                "profile": "Qwen4 35B · 承認済みのインフラストラクチャ",
+                "off": "Ever Works を切断",
+                "approve": "組織用にこのモデルプロファイルを承認します。接続されている他のアプリに影響し、コンピュート料金が発生する場合があります。",
+                "disconnect": "Ever Works を Company SI から切断します。接続されている他のアプリのアクセスは維持されます。",
+                "save": "変更を適用",
+                "saved": "組織のモデル設定を保存しました。",
+                "askError": "回答が返されませんでした。組織のメンバーシップと Company SI の接続を確認してください。",
+                "managementError": "モデル設定を読み込みまたは更新できませんでした。組織の管理者が承認済みのプロファイルを更新して、もう一度試すことができます。"
+            },
+            "loading": "読み込み中…",
+            "selectLabel": "組織",
+            "visionLabel": "ビジョン",
+            "visionPlaceholder": "例: 小さなチームが AI で運営するビジネスを立ち上げ、成長させるための定番プラットフォームになる。",
+            "visionHelp": "この組織で働くすべての AI エージェントと共有されます。アイデアの生成、ミッションの実行、エージェントのタスクのすべてにコンテキストとして渡されます。",
+            "lastUpdated": "ビジョンの最終更新",
+            "save": "保存",
+            "saved": "保存しました",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "組織がまだありません",
+                "description": "ワークスペースの切り替えメニューから組織を作成すると、会社のビジョンを設定できます。"
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "保存できませんでした。もう一度お試しください。"
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "マージポリシー",
+                "subtitle": "この組織で、エージェントが自分の作成したプルリクエストをマージできるかどうかを指定します。配下の Work とエージェントでは、個々の項目を引き続き上書きできます。"
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "メンバー",
+                "subtitle": "この組織にメンバーを招待し、アクセスできる人を管理します。",
+                "emailLabel": "メールアドレス",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "招待を送信",
+                "inviteSent": "{email} に招待を送信しました。",
+                "addedDirectly": "{email} はすでにここにアカウントを持っていたため、すぐに追加されました。",
+                "tenantWideNote": "招待した人は、この組織だけでなく、このワークスペースのすべての組織を閲覧できます。",
+                "membersHeading": "メンバー",
+                "pendingHeading": "保留中の招待",
+                "loading": "読み込み中…",
+                "noMembers": "メンバーはまだいません。",
+                "you": "あなた",
+                "owner": "オーナー",
+                "remove": "削除",
+                "revoke": "取り消す",
+                "memberRemoved": "メンバーを削除しました。",
+                "invitationRevoked": "招待を取り消しました。",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "そのアドレスにはすでに保留中の招待があります。新しい招待を送るには、先にその招待を取り消してください。",
+                    "user_already_a_member": "その人はすでにこの組織のメンバーです。",
+                    "invalid_email": "有効なメールアドレスではないようです。",
+                    "organization_has_no_tenant": "この組織はまだ設定が完了していないため、メンバーを受け入れられません。",
+                    "unknown": "招待を送信できませんでした。もう一度お試しください。",
+                    "removeFailed": "そのメンバーを削除できませんでした。もう一度お試しください。",
+                    "revokeFailed": "その招待を取り消せませんでした。もう一度お試しください。"
                 }
             }
         },
@@ -13409,26 +13642,26 @@
             "lostAccess": "その組織にはアクセスできなくなりました。"
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "会社のビジョンを追加（任意）",
+            "visionLabel": "ビジョン",
+            "visionPlaceholder": "例: 小さなチームが AI で運営するビジネスを立ち上げ、成長させるための定番プラットフォームになる。",
+            "visionHelp": "任意です。この組織で働くすべてのエージェントの指針になります。アイデアの生成、ミッションの実行、エージェントのタスクにコンテキストとして渡されます。後から設定で追加や編集ができます。",
+            "title": "組織を作成",
+            "description": "組織に名前を付けてください。URL に使う一意のスラッグを割り当てます。",
+            "nameLabel": "名前",
             "namePlaceholder": "Acme Inc.",
-            "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugPreview": "スラッグ:",
+            "slugChecking": "利用できるか確認しています…",
+            "slugAvailable": "利用できます",
+            "slugTaken": "使用されています。こちらをお試しください: {suggestion}",
+            "slugTakenNoSuggestion": "そのスラッグは使用されています",
+            "slugCheckError": "利用できるか確認できませんでした。このまま送信することもできます",
+            "submit": "作成",
+            "cancel": "キャンセル",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "名前は必須です",
+                "nameTooLong": "名前は 200 文字以内で入力してください",
+                "generic": "組織を作成できませんでした"
             },
             "templates": {
                 "label": "開始方法",
@@ -13440,40 +13673,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "既存の項目を移動しますか？",
+            "description": "これまでの作業内容をこの組織に移すことも、空の状態で始めることもできます。",
+            "upgradeOption": "既存の項目を移動",
+            "upgradeHelp": "おすすめです。ミッション、アイデア、Work がこの組織に移動します。",
+            "emptyOption": "空の状態で始める",
+            "emptyHelp": "既存の項目は個人アカウントに残ります。この組織は新規の状態で始まります。",
+            "confirm": "続ける",
+            "cancel": "キャンセル",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "この組織では移動を利用できません。既存の項目は個人アカウントに残ります。",
+                "generic": "既存の項目を移動できませんでした"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "会社を登録",
+            "description": "新しい法人を登録します。アカウントに組織を作成するので、その下でミッション、アイデア、Work を運用できます。",
+            "nameLabel": "会社名",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "国（ISO 3166-1）",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "v1 では手動で登録します。Stripe Atlas との連携は近日対応予定です。提供が始まると、組織は自動的にリンクされます。",
+            "submit": "登録",
+            "cancel": "キャンセル",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "会社名は必須です",
+                "nameTooLong": "会社名は 200 文字以内で入力してください",
+                "countryCodeInvalid": "国コードは 2 文字の ISO 3166-1 コードで入力してください（例: US、DE）",
+                "generic": "会社を登録できませんでした"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "最初の組織を作成しましょう",
+            "description": "作業を整理し、チームメイトと共有して、チームで共同作業できます。",
+            "cta": "組織を作成"
         }
     },
     "notifications-v2": {
@@ -13585,24 +13818,94 @@
             }
         },
         "preferences": {
-            "title": "Notification Preferences",
+            "title": "通知設定",
             "subtitle": "Pick which channels deliver each event. In-app delivery is always on.",
             "empty": "No event types registered yet. Producers will populate the registry on first emission.",
             "columns": {
-                "event": "Event",
-                "inApp": "In-app"
+                "event": "イベント",
+                "inApp": "アプリ内",
+                "email": "メール",
+                "overflow": "他 {count} 件",
+                "emailUnverified": "未確認",
+                "verifyEmail": "今すぐ確認 →",
+                "emailNotConfigured": "このワークスペースでは未設定",
+                "channelDisabled": "無効：配信はスキップされます"
             },
             "quietHours": {
                 "title": "Quiet hours",
-                "start": "Start",
-                "end": "End",
-                "timezone": "Timezone"
+                "start": "開始",
+                "end": "終了",
+                "timezone": "Timezone",
+                "empty": "通知オフの時間帯：未設定",
+                "preset": "22:00 – 07:00 に設定",
+                "set": "通知オフの時間帯：{start} – {end} ({timezone})",
+                "change": "変更",
+                "clear": "解除",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "urgentBypass": "通知オフの時間帯でも緊急のイベントはすべて通知する",
+                "urgentBypassHint": "オフの場合：通知オフの時間帯に届くのは、これまでも常に届いていたアラートだけです。その他のメールとチャットメッセージはすべて、時間帯が終わるまで保留されます。"
             },
             "mute": {
                 "title": "Mute category",
                 "until": "Mute until",
-                "muted": "Muted",
-                "unmute": "Unmute"
+                "muted": "ミュート中",
+                "unmute": "ミュート解除"
+            },
+            "intro": "通知でお知らせするのは、あなたにしか進められない用件だけです。それ以外はすべて、引き続きライブフィードとダイジェストで確認できます。",
+            "retry": "再試行",
+            "switchLabel": "{event} → {column}",
+            "groups": {
+                "needsYou": "対応が必要",
+                "needsYouHint": "作業中でもお知らせします",
+                "signals": "シグナル",
+                "signalsHint": "知っておきたいが、メールで割り込むほどではないもの",
+                "routine": "ルーティン",
+                "routineHint": "製品内の別の場所ですでに確認できるもの",
+                "digest": "ダイジェスト"
+            },
+            "rowState": {
+                "saving": "保存中…",
+                "saved": "保存しました",
+                "failed": "保存できませんでした",
+                "retry": "再試行",
+                "locked": "アプリには常に表示されます",
+                "emailProfile": "予算アラートのメールはプロフィールの設定に従います",
+                "muted": "{time} までミュート中"
+            },
+            "alternativeSurface": {
+                "liveFeedRunsHome": "ライブフィード、実行ページ、ホームで確認できます。",
+                "liveFeedWorkActivity": "ライブフィードと Work のアクティビティで確認できます。"
+            },
+            "reset": {
+                "button": "推奨設定に戻す",
+                "dialogTitle": "推奨設定に戻しますか？",
+                "dialogBody": "{total} 行中 {count} 行が推奨設定に戻ります。通知オフの時間帯と接続済みのチャンネルには影響しません。",
+                "confirm": "リセット",
+                "cancel": "キャンセル"
+            },
+            "overflow": {
+                "title": "{event} の他のチャンネル",
+                "used": "送信先 {max} 件中 {used} 件を使用中",
+                "done": "完了"
+            },
+            "links": {
+                "connectChannel": "チャットチャンネルでも受け取りますか？ 接続する →",
+                "changeCadence": "配信頻度を変更 →"
+            },
+            "errors": {
+                "load": "通知設定を読み込めませんでした。何も変更されていません。",
+                "tooManyTargets": "1 つのイベントの送信先は最大 {max} か所です。先にどれか 1 つをオフにしてください。",
+                "channelRemoved": "存在しなくなったチャンネルがあります。その列は削除されました。他の選択内容は変わっていません。"
+            },
+            "emptyState": {
+                "title": "まだ設定する項目はありません",
+                "body": "このワークスペースにはイベントが登録されていないため、振り分ける通知がありません。エージェントの活動は引き続きすべてライブフィードで確認できます。",
+                "openFeed": "ライブフィードを開く →"
+            },
+            "announce": {
+                "saved": "保存しました",
+                "failed": "{event} を保存できませんでした"
             }
         },
         "inbox": {
@@ -13645,6 +13948,3321 @@
                 "bodyRequired": "Message body is required.",
                 "sendFailed": "Send failed."
             }
+        }
+    },
+    "recordVisibility": {
+        "tabs": {
+            "label": "表示",
+            "mine": "自分のもの",
+            "shared": "自分に共有されたもの",
+            "organization": "組織"
+        },
+        "control": {
+            "label": "公開範囲",
+            "automatic": "自動",
+            "automaticWith": "自動 ({value})",
+            "private": "非公開",
+            "team": "チーム",
+            "organization": "組織",
+            "automaticHint": "チームに属している間はチームに、それ以外の場合は組織全体に公開されます。",
+            "privateHint": "あなたと参加者だけが閲覧できます。",
+            "teamHint": "属しているチームと Work のメンバーも閲覧できます。",
+            "organizationHint": "組織の全員が閲覧できます。",
+            "saving": "保存中…",
+            "error": "公開範囲を変更できませんでした。",
+            "loadError": "公開範囲を読み込めませんでした。"
+        },
+        "teams": {
+            "label": "チーム",
+            "none": "この組織にはまだチームがありません。",
+            "noneSet": "どのチームにも属していません。",
+            "count": "{count, plural, other {# チーム}}に属しています。",
+            "save": "チームを保存",
+            "saved": "チームを保存しました。",
+            "error": "チームを保存できませんでした。"
+        }
+    },
+    "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: 自分に関するもの",
+                "created": "トリガーを作成しました。レビュー依頼、割り当て、ご自身のプルリクエストが、バックログのタスクになります。",
+                "failed": "GitHub トリガーを作成できませんでした。"
+            },
+            "aboutMe": {
+                "title": "自分に関するもの",
+                "reviewRequested": "自分へのレビュー依頼",
+                "assigned": "自分に割り当て",
+                "authored": "自分のプルリクエスト",
+                "hint": "連携している GitHub アカウントと照合します。すべてのチェックを外すと、あらゆるイベントが対象になります。"
+            },
+            "badge": "自分向け"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "このエージェントの Fleet ツール"
+            },
+            "capabilities": {
+                "title": "Fleet ツール",
+                "description": "{agent} はツールを使ってあなたのコンピューターにアクセスできます。{agent} が実行できることは、付与されたツール、信頼レベル、各コンピューターの所有者が許可している内容の 3 つで決まります。",
+                "noCredential": "ツールが認証情報を持つことはありません。{agent} はプラットフォームを通じて操作し、プラットフォームがコンピューターに依頼します。",
+                "error": "{agent} の Fleet 権限を読み取れませんでした。",
+                "retry": "再試行",
+                "empty": "コンピューターはまだありません。",
+                "addComputer": "コンピューターを追加",
+                "stopped": "すべてのコンピューターが停止されています。設定 → Fleet で停止を解除するまで、操作はすべて拒否されます。読み取りは引き続き利用できます。",
+                "comingSoon": "近日公開",
+                "change": "変更",
+                "computerRefuses": "このコンピューターが拒否しています",
+                "yes": "はい",
+                "no": "いいえ",
+                "columns": {
+                    "family": "分類",
+                    "read": "読み取り",
+                    "act": "操作",
+                    "whyNot": "できない理由"
+                },
+                "rungs": {
+                    "auto": "自動",
+                    "ask": "確認",
+                    "draft": "ドラフト"
+                },
+                "gates": {
+                    "killSwitch": "停止",
+                    "workspacePause": "ワークスペース一時停止中",
+                    "agentPause": "エージェント一時停止中",
+                    "grants": "拒否",
+                    "ladder": "オフ",
+                    "caps": "上限に到達",
+                    "audience": "所有者",
+                    "consent": "同意"
+                },
+                "families": {
+                    "status": "ステータス",
+                    "nodes": "コンピューター",
+                    "sessions": "セッション",
+                    "desktop": "デスクトップ",
+                    "logs": "ログ",
+                    "services": "サービス",
+                    "processes": "プロセス",
+                    "docker": "Docker",
+                    "ports": "ポート",
+                    "files": "ファイル",
+                    "commands": "コマンド",
+                    "schedules": "スケジュール",
+                    "checkouts": "チェックアウト",
+                    "tasks": "タスク",
+                    "virtual": "仮想コンピューター",
+                    "cloud": "クラウドコンピューター",
+                    "runners": "Actions ランナー",
+                    "usage": "使用量",
+                    "operations": "操作"
+                }
+            },
+            "decision": {
+                "expiresIn": "期限まで {hours} 時間 {minutes} 分",
+                "expired": "24 時間以上経過しています。承認しても何も実行されません。エージェントがもう一度依頼する必要があります。",
+                "details": "呼び出す内容（{tool}）",
+                "rungs": {
+                    "ask": "確認",
+                    "draft": "ドラフト"
+                },
+                "categories": {
+                    "machineAdmin": "コンピューターを変更",
+                    "machineRun": "コンピューターでコマンドを実行",
+                    "writeDestructive": "削除を実行",
+                    "writeInternal": "ワークスペース内を変更",
+                    "agentFanout": "エージェントの雇用とスケジュールの設定",
+                    "publishExternal": "ワークスペースの外部に公開",
+                    "spendMetered": "クレジットを消費",
+                    "other": "コンピューターを操作"
+                },
+                "reasons": {
+                    "blastRadius": "この操作により Ever Works との接続が切れる可能性があると、コンピューターが警告しています。",
+                    "kill": "プロセスの強制終了は人が判断します。",
+                    "destructive": "この操作は何かを削除し、元に戻せません。",
+                    "run": "コンテナの起動は人が判断します。",
+                    "other": "この操作は人の判断を待っています。"
+                }
+            }
+        },
+        "gitIdentity": {
+            "card": {
+                "title": "{node} の Git",
+                "refresh": "再読み取り",
+                "loading": "git の設定を読み取り中…",
+                "name": "名前",
+                "email": "メール",
+                "helper": "ヘルパー",
+                "set": "設定済み",
+                "notSet": "未設定",
+                "none": "なし",
+                "canPushYes": "Ever Works によるエージェントの代理プッシュ: 可能（{repositories}）",
+                "canPushNo": "Ever Works によるエージェントの代理プッシュ: 不可（{reason}）",
+                "useMine": "自分の Ever Works のユーザー情報を使用",
+                "fixHint": "このコンピューターのグローバル Git 設定に名前とメールを設定します。ほかの設定は変わりません。",
+                "fixHintIncomplete": "名前またはメールが設定されていません。この操作で、このコンピューターのグローバル Git 設定に両方を設定します。ほかの設定は変わりません。"
+            },
+            "confirm": {
+                "name": "名前",
+                "email": "メール",
+                "nothingElse": "変更されるのは user.name と user.email のみです。認証情報、トークン、ヘルパーは書き込まれません。",
+                "cancel": "キャンセル",
+                "set": "ユーザー情報を設定"
+            },
+            "warnings": {
+                "accountEmail": "アカウントのメールアドレスが公開コミットに表示されます。"
+            },
+            "errors": {
+                "failed": "git のユーザー情報を設定できませんでした。",
+                "readFailed": "git の設定を読み取れませんでした。",
+                "needsManage": "git の設定を読み取るには、{node} でノードを --manage 付きで起動してください。"
+            },
+            "line": {
+                "loading": "{node} の git を読み取り中…",
+                "needsManage": "{node} の Git: 確認するには --manage が必要です",
+                "unknown": "{node} の Git: 確認できませんでした",
+                "summary": "Git: {node}   名前 {name} · メール {email} · Ever Works によるエージェントの代理プッシュ {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "このコンピューターのエージェントで修正",
+            "dialog": {
+                "title": "このコンピューターのエージェントで修正",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "すべてのコンピューターが停止されています。セッションを開始するには、設定 → Fleet で停止を解除してください。",
+                "loadFailed": "コンピューターを読み取れませんでした。",
+                "computer": "コンピューター",
+                "agent": "エージェント",
+                "checkout": "チェックアウト",
+                "firstMessage": "最初のメッセージ",
+                "firstMessageHint": "セッションの開始前に編集できます。これがセッションの最初のやり取りになります。",
+                "noComputer": "現在 {agent} を実行できるコンピューターはありません。",
+                "runWithAgentHint": "代わりに「エージェントで実行」を使うと、このタスクをクラウドで実行できます。",
+                "noAgent": "このタスクにはエージェントが割り当てられておらず、その Work にもデフォルトのエージェントがありません。",
+                "online": "オンライン",
+                "offlineShort": "オフライン",
+                "pinned": "固定済み",
+                "pinNote": "{agent} は {node} に固定されています。{agent} の「機能」タブで変更できます。",
+                "creatingCheckout": "{node} でチェックアウトを準備中…",
+                "checkoutFailed": "チェックアウトを作成できませんでした。",
+                "checkoutNotReady": "チェックアウトの状態は {state} で、準備が完了していません。コンピューターの「チェックアウト」タブで確認してください。",
+                "waiting": "{node} がセッションを開始するのを待っています…",
+                "notStartedYet": "{node} はまだセッションを開始していません。",
+                "keepWaiting": "待機を続ける",
+                "openSession": "セッションを開く",
+                "started": "{agent} が {node} で作業中です。",
+                "busy": "{agent} はすでにこのタスクで作業中です。",
+                "alreadyWorking": "{agent} はすでにセッションでこのタスクの作業を進めています。",
+                "failed": "セッションを開始できませんでした。",
+                "close": "閉じる",
+                "cancel": "キャンセル",
+                "start": "セッションを開始",
+                "starting": "開始中…"
+            },
+            "sources": {
+                "assignee": "割り当て済み",
+                "task": "タスクのエージェント",
+                "workDefault": "Work のデフォルト"
+            },
+            "reasons": {
+                "offline": "オフライン",
+                "needsWork": "{node} で --work が必要です",
+                "missingCli": "{agent} には {cli} が必要です",
+                "noSlot": "エージェントの空きがありません",
+                "notPinned": "{agent} の固定先ではありません",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "noAccess": "ご自身のコンピューターではありません"
+            },
+            "checkout": {
+                "label": "チェックアウト",
+                "worktree": "{path} の新しいワークツリー（{branch}）",
+                "worktreeNoBranch": "{path} の新しいワークツリー",
+                "existing": "{path} をそのまま使用",
+                "clone": "{repository} の新規クローン",
+                "noMatching": "{node} には {repository} のチェックアウトがまだありません。新規クローンを選ぶと作成されます。",
+                "noRepository": "このタスクの Work にはリポジトリがありません。コンピューター上のチェックアウトまたはホームフォルダーで開始してください。",
+                "none": "なし（ホームフォルダー）"
+            },
+            "cost": "{agent} のモデル（{model}）を使って {node} でセッションを開始します。コストはセッションと {slug} に表示されます。",
+            "costNoModel": "{agent} のモデルを使って {node} でセッションを開始します。コストはセッションと {slug} に表示されます。",
+            "block": {
+                "title": "コンピューター",
+                "empty": "コンピューター上のセッションはまだありません",
+                "unknownNode": "コンピューター",
+                "unknownAgent": "エージェント",
+                "endedAgo": "{ago} 前に終了",
+                "ended": "終了",
+                "open": "開く",
+                "end": "終了",
+                "offlineAgo": "{node} はオフラインです（最終確認 {ago} 前）",
+                "offline": "{node} はオフラインです",
+                "noPr": "PR はまだありません"
+            },
+            "chip": {
+                "title": "タスク {slug}: {title}"
+            },
+            "pr": {
+                "head": "プルリクエスト #{number} · そのブランチ {branch} をチェックアウトします",
+                "forkReadOnly": "フォークからのプルリクエスト: {agent} はレビューとコメントができますが、プッシュはできません"
+            }
+        },
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "チェックアウト外",
+                "worktreeOf": "{folder} のワークツリー",
+                "folderGone": "フォルダーがなくなっています",
+                "worktreeRemoved": "ワークツリーを削除済み · ブランチ {branch} は保持"
+            },
+            "instructions": {
+                "title": "Fleet のアクション",
+                "intro": "お使いのコンピューター上のセッションで、{agent} がコミット、プルリクエストの作成、要約の作成をどのように行うかを設定します。空欄の項目には Ever Works のデフォルトが使われます。",
+                "blockError": "agent.yml の fleet ブロックを読み取れませんでした（{error}）。修正されるまでデフォルトが適用されます。",
+                "prefix": "ブランチのプレフィックス",
+                "prefixDefault": "デフォルト: {prefix}。新しいワークツリーのブランチは {prefix}/fix-login のようになります",
+                "usesDefault": "デフォルトを使用",
+                "default": "デフォルト",
+                "unknownPlaceholders": "{names} は置き換えられず、そのまま入力されます",
+                "placeholders": "{branch}、{base}、{pull}、{task} は、アクションの送信時に実際の値に置き換えられます。",
+                "save": "Fleet のアクションを保存",
+                "saving": "保存中…",
+                "saved": "agent.yml に保存しました",
+                "failed": "保存できませんでした"
+            },
+            "cleanUp": {
+                "button": "クリーンアップ",
+                "title": "プルリクエストが完了したため、このワークツリーを削除します。ブランチ {branch} は保持されます",
+                "confirm": "{node} にある {branch} のワークツリーを削除しますか？ブランチは保持されます。",
+                "typeName": "確認のため {name} と入力してください",
+                "remove": "ワークツリーを削除",
+                "cancel": "キャンセル",
+                "done": "ワークツリーを削除しました · ブランチ {branch} は保持"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "オープン",
+                    "draft": "ドラフト",
+                    "merged": "マージ済み",
+                    "closed": "クローズ済み"
+                },
+                "checks": {
+                    "passing": "チェック成功",
+                    "failing": "チェック失敗",
+                    "pending": "チェック実行中",
+                    "none": "チェックの報告なし"
+                },
+                "unknown": "PR: 不明（GitHub に {minutes} 分間接続できません）",
+                "stale": "GitHub に {minutes} 分間接続できません"
+            },
+            "detail": {
+                "changes": "変更内容",
+                "refreshTitle": "コンピューター上の git の状態を今すぐ再取得",
+                "offline": "{node} はオフラインです（最終確認 {age}）"
+            },
+            "changes": {
+                "title": "変更内容",
+                "refresh": "更新",
+                "close": "閉じる",
+                "loading": "コンピューター上の変更内容を読み取り中…",
+                "clean": "未コミットの変更はありません。",
+                "summary": "{files, plural, other {# 件のファイルを変更}}、未コミット",
+                "binary": "バイナリ",
+                "noPatch": "このファイルの差分は表示されません。",
+                "fileCut": "… 64 KiB で打ち切り",
+                "refreshesWhile": "{who} の作業中は 10 秒ごとに更新",
+                "refreshesWhileSession": "セッションの作業中は 10 秒ごとに更新",
+                "refreshOnDemand": "↻ で更新できます",
+                "omitted": "{files, plural, other {# 件のファイル}}を省略（{size}）",
+                "seePullRequest": "プルリクエストを参照",
+                "status": {
+                    "modified": "変更",
+                    "added": "追加",
+                    "deleted": "削除",
+                    "renamed": "名前変更",
+                    "copied": "コピー",
+                    "untracked": "新規",
+                    "conflicted": "競合",
+                    "typeChanged": "種類の変更"
+                }
+            },
+            "where": {
+                "checkoutLabel": "{node} のチェックアウト",
+                "noCheckout": "なし: 下のフォルダーを使用",
+                "modeLabel": "セッションの作業場所",
+                "existing": "既存のチェックアウト",
+                "worktree": "新しいワークツリー",
+                "clone": "新規クローン",
+                "existingNote": "セッションはこのチェックアウトをそのまま使って作業します。",
+                "existingAgentNote": "エージェントはこのチェックアウトをそのまま使って作業します。別のエージェントがここで作業すると、変更が上書きされます。",
+                "worktreeNote": "このチェックアウトの新しいワークツリーを、専用のブランチで作成します。数秒で準備でき、履歴を共有します。",
+                "cloneNote": "同じリポジトリの新規クローンを、専用のブランチとフォルダーで作成します。"
+            },
+            "branch": {
+                "label": "ブランチ",
+                "checking": "ブランチを確認中…",
+                "neverUsed": "{repository} では未使用の名前です",
+                "suffixed": "{base} はすでに存在するため、{branch} を使用します",
+                "taskBranch": "タスク専用のブランチ",
+                "edited": "指定したブランチです。ワークツリーの作成時にもう一度確認されます",
+                "invalid": "git で使用できないブランチ名です",
+                "remoteUnchecked": "リモートに確認できませんでした",
+                "failed": "ブランチ名を提案できませんでした"
+            },
+            "errorTitles": {
+                "notFound": "見つかりません",
+                "invalid": "実行できません",
+                "unreachable": "接続されていません",
+                "consentMissing": "このコンピューターでは許可されていません",
+                "permissionDenied": "許可されていません",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "limitExceeded": "同時に実行できる数を超えています",
+                "busy": "ビジー",
+                "operationFailed": "完了しませんでした",
+                "internal": "予期せぬエラーが発生しました"
+            },
+            "actions": {
+                "button": "アクション",
+                "loading": "このセッションで実行できることを確認中…",
+                "theAgent": "エージェント",
+                "shellNote": "シェルセッションには指示を送れるエージェントがいません。「変更内容」と「クリーンアップ」を使用してください。",
+                "notInCheckout": "このセッションはチェックアウト内にありません",
+                "none": "現在実行できるアクションはありません。",
+                "unresolved": "{count, plural, other {未解決 # 件}}",
+                "protectedShort": "保護されたブランチにプッシュします",
+                "hidden": "「{action}」は利用できません: {reason}",
+                "labels": {
+                    "commit": "コミット",
+                    "commitPush": "コミットしてプッシュ",
+                    "pullRequest": "プルリクエストを作成",
+                    "update": "プルリクエスト #{number} を更新",
+                    "review": "変更内容をレビュー",
+                    "fixComments": "レビューコメントに対応",
+                    "resolveConflicts": "競合を解決",
+                    "recap": "要約を作成"
+                },
+                "reasons": {
+                    "shellSession": "シェルセッションには指示を送れるエージェントがいません",
+                    "ended": "セッションは終了しています。再起動してください",
+                    "notInCheckout": "このセッションはチェックアウト内にありません",
+                    "noBranch": "チェックアウトがブランチ上にありません",
+                    "defaultBranch": "{branch} では実行できません",
+                    "protectedBranch": "{branch} は保護されています",
+                    "noOpenPullRequest": "オープンなプルリクエストがありません",
+                    "noUnresolvedComments": "未解決のレビューコメントはありません",
+                    "mergeable": "プルリクエストは競合なくマージできます"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {node} の {who}",
+                "yourSession": "あなたのセッション",
+                "theAgent": "エージェント",
+                "promptLabel": "セッションに入力されるプロンプト",
+                "ownTemplate": "{who} 専用のテンプレート",
+                "defaultTemplate": "Ever Works のテンプレート",
+                "stillAsks": "許可していない操作を実行する前に、{who} は引き続き確認を求めます。",
+                "stillAsksOwner": "許可していない操作を実行する前に、CLI は引き続き確認を求めます。",
+                "costAgent": "{who} のモデルを使用します。コストとともに「これまでのアクション」に表示されます。",
+                "costOwner": "ご自身のログインで実行されます。セッションの合計コストは「これまでのアクション」に表示されます。",
+                "pushesProtected": "{branch} に直接プッシュします。",
+                "readAsAnswer": "{who} は回答を待っています。このアクションは回答として読み取られます。",
+                "cancel": "キャンセル",
+                "send": "送信",
+                "sending": "送信中…",
+                "sent": "送信しました: {action}",
+                "notDelivered": "届きませんでした。{node} からの確認がありません。「これまでのアクション」からもう一度送信してください。"
+            },
+            "pullRequestDialog": {
+                "titleOpen": "プルリクエストを作成",
+                "titleUpdate": "プルリクエスト #{number} を更新",
+                "branchLine": "{branch} を {base} へ",
+                "notPushed": "ブランチがまだプッシュされていません。プルリクエストを作成するには、先にプッシュしてください。",
+                "titleLabel": "タイトル",
+                "bodyLabel": "説明",
+                "draft": "ドラフト",
+                "byPlatform": "Ever Works が GitHub App を通じて、あなたの名義で作成します。",
+                "cancel": "キャンセル",
+                "submitOpen": "プルリクエストを作成",
+                "submitUpdate": "更新する",
+                "working": "処理中…",
+                "opened": "プルリクエスト #{number} を作成しました",
+                "updated": "プルリクエスト #{number} を更新しました"
+            },
+            "ledger": {
+                "title": "これまでのアクション",
+                "costUnknown": "コスト不明",
+                "sessionTotalOnly": "セッションの合計のみ",
+                "cost": "約 {tokens} トークン · {cost}",
+                "notDelivered": "未達",
+                "pending": "送信中…",
+                "resend": "もう一度送信",
+                "stillNotDelivered": "まだ届いていません。コンピューターからの確認がありません。"
+            }
+        },
+        "checkouts": {
+            "hub": {
+                "title": "すべてのコンピューターのチェックアウト",
+                "computerFilter": "コンピューター",
+                "allComputers": "すべてのコンピューター"
+            },
+            "tab": {
+                "title": "このコンピューターのチェックアウト"
+            },
+            "actions": {
+                "scan": "今すぐスキャン",
+                "scanAll": "コンピューターをスキャン",
+                "scanning": "スキャン中…",
+                "fetch": "フェッチ",
+                "refresh": "更新",
+                "archive": "アーカイブ",
+                "restore": "復元",
+                "archiveConfirm": "ゴミ箱に移動",
+                "cancel": "キャンセル",
+                "new": "新しいチェックアウト",
+                "pull": "プル",
+                "push": "プッシュ",
+                "delete": "削除",
+                "forget": "記録を削除",
+                "pullConfirm": "プル",
+                "pushConfirm": "プッシュ"
+            },
+            "bin": {
+                "toggle": "ゴミ箱 ({count})",
+                "title": "ゴミ箱",
+                "empty": "ゴミ箱は空です。"
+            },
+            "errorTitles": {
+                "notFound": "見つかりません",
+                "invalid": "実行できません",
+                "unreachable": "接続されていません",
+                "consentMissing": "このコンピューターでは許可されていません",
+                "permissionDenied": "許可されていません",
+                "confirmationRequired": "確認が必要です",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "limitExceeded": "同時に実行できる数を超えています",
+                "unsupportedOnNode": "このコンピューターではまだ実行できません",
+                "busy": "ビジー",
+                "operationFailed": "完了しませんでした",
+                "internal": "予期せぬエラーが発生しました"
+            },
+            "states": {
+                "consentMissing": "チェックアウトを管理するには、{name} で --manage が必要です。{name} で次を実行してください:",
+                "offline": "{name} はオフラインです。{count, plural, other {# 件のチェックアウト}}を、最後に確認された状態（{age}）で表示しています。",
+                "lastKnown": "最後に確認された状態で表示しています: {hint}",
+                "empty": "チェックアウトはまだありません。コンピューターでコードフォルダーを登録し、スキャンしてください。",
+                "loading": "読み込み中…"
+            },
+            "group": {
+                "unlinked": "リポジトリなし",
+                "work": "Work「{name}」",
+                "noWork": "関連付けられた Work なし",
+                "count": "{computers, plural, other {# 台のコンピューター}}に{count, plural, other {# 件のチェックアウト}}"
+            },
+            "age": {
+                "unknown": "しばらく前",
+                "m": "{value} 分前",
+                "h": "{value} 時間前",
+                "d": "{value} 日前"
+            },
+            "codeFolders": {
+                "title": "コードフォルダー",
+                "total": "チェックアウトのディスク使用量: {size}",
+                "lastScan": "最終スキャン {age}",
+                "neverScanned": "未スキャン",
+                "ofCap": "{count} / {cap}",
+                "unknown": "{name} をスキャンすると、登録されているフォルダーが表示されます。",
+                "none": "{name} にはコードフォルダーがまだ登録されていないため、タスクのワークツリーのみを表示しています。",
+                "truncated": "{cap} 件以上あります。{name} のコードフォルダーを絞り込んでください。",
+                "setOnMachine": "コードフォルダーはマシン本体でのみ設定でき、ここからは設定できません:"
+            },
+            "row": {
+                "missing": "{name} からフォルダーがなくなっています",
+                "creating": "作成中…",
+                "folderRemoved": "フォルダーを削除済み",
+                "archived": "{age}にゴミ箱へ移動",
+                "taskRunning": "タスクの実行がここで作業中です",
+                "sessionRunning": "セッションがここで作業中です",
+                "lastKnown": "{age}の状態",
+                "found": "{age}に検出",
+                "seen": "{age}に確認",
+                "unknownComputer": "不明なコンピューター",
+                "taskBadge": "タスク",
+                "containerBadge": "コンテナ",
+                "credentialStripped": "リモートに認証情報が埋め込まれていたため、取り除きました",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "{name} をゴミ箱に移動しますか？フォルダーには影響しません。",
+            "disabled": {
+                "scan": "スキャンするには、コンピューターが --manage 付きでオンラインになっている必要があります",
+                "offline": "{name} はオフラインです",
+                "consentMissing": "{name} で --manage が必要です",
+                "notAllowed": "{name} のチェックアウトを管理できるのは所有者のみです",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "missing": "フォルダーがなくなっています",
+                "archived": "ゴミ箱にあります",
+                "creating": "まだ作成中です",
+                "busy": "このチェックアウトで作業が行われています",
+                "folderRemoved": "フォルダーが削除されたため、復元できません",
+                "taskWorktree": "タスクのワークツリーは、その実行によって同期されます",
+                "discovered": "このコンピューターで検出されたチェックアウトは、記録のみを削除でき、本体は削除されません"
+            },
+            "notices": {
+                "running": "コンピューターで実行中…",
+                "fetchFailed": "フェッチに失敗しました（終了コード {code}）: {line}",
+                "fetched": "フェッチしました",
+                "refreshed": "更新しました",
+                "syncFailed": "{op} に失敗しました（終了コード {code}）: {line}",
+                "pulled": "プルしました",
+                "pushed": "プッシュしました"
+            },
+            "gitLine": {
+                "detached": "デタッチ状態",
+                "worktree": "ワークツリー",
+                "changes": "+{added} −{removed} · {files, plural, other {# 件のファイル}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "リモートにまだない{count, plural, other {コミット # 件}}",
+                "behind": "↓{count}",
+                "behindTitle": "リモートにあり、ここにはない{count, plural, other {コミット # 件}}",
+                "uncommitted": "● 未コミット {count} 件",
+                "clean": "✓ 変更なし",
+                "pr": "PR #{number}（{state}）",
+                "notRead": "git の状態は未取得です"
+            },
+            "confirmPull": "{name} で {branch} をプルしますか？fast-forward のみ行います。",
+            "confirmPush": "{branch} を {remote} にプッシュしますか？",
+            "newDialog": {
+                "title": "新しいチェックアウト",
+                "where": "コンピューター",
+                "offline": "オフライン",
+                "needsManage": "--manage が必要",
+                "how": "作成方法",
+                "clone": "新規クローン",
+                "worktree": "ここにあるチェックアウトのワークツリー",
+                "repoUrl": "リポジトリの URL",
+                "credentialNote": "GitHub App のインストール対象に含まれるリポジトリは、この操作専用の短期間のみ有効な認証情報でクローンされます。公開リポジトリは認証情報なしでクローンされます。",
+                "parent": "ワークツリーの元",
+                "chooseParent": "チェックアウトを選択…",
+                "branch": "ブランチ",
+                "branchPlaceholder": "自動で提案されます",
+                "branchNote": "リモートまたは別のチェックアウトですでに使われている名前には、-2、-3、… が付きます",
+                "branchPlaceholderClone": "リポジトリのデフォルトブランチ",
+                "branchNoteClone": "空欄のままにすると、リポジトリのデフォルトブランチを使用します。",
+                "container": "セッションをコンテナ内で実行（フォルダーは /workspace にマウント）",
+                "containerWindows": "Windows コンピューターでは利用できません",
+                "containerNoDocker": "{name} に Docker が必要です",
+                "sharedFolders": "共有フォルダー（コピーではなくリンク）",
+                "sharedFoldersNote": "元のチェックアウトで git が無視するフォルダー（例: node_modules）を、新しいワークツリーにリンクします。",
+                "cost": "{name} のディスクを使用します。トークンやクレジットは使用しません。",
+                "costWithSize": "{name} のディスクを使用します（約 {size}）。トークンやクレジットは使用しません。",
+                "cancel": "キャンセル",
+                "create": "作成",
+                "creating": "作成中…",
+                "failed": "チェックアウトを作成できませんでした。"
+            },
+            "deleteDialog": {
+                "title": "チェックアウトを削除",
+                "forgetTitle": "チェックアウトの記録を削除",
+                "wouldLose": "{what}が失われます。",
+                "lostFiles": "{count, plural, other {未コミットのファイル # 件}}",
+                "lostCommits": "{count, plural, other {どのリモートにもないコミット # 件}}",
+                "and": "と、",
+                "cleanSummary": "{path} を削除しますか？失われるものはありません。",
+                "forgetSummary": "{path} の記録を削除しますか？フォルダーには影響しません。",
+                "typeName": "確認のため {name} と入力してください。",
+                "cancel": "キャンセル",
+                "delete": "削除",
+                "forget": "記録を削除",
+                "failed": "削除できませんでした。"
+            }
+        },
+        "palette": {
+            "goToComputer": "コンピューター {name} に移動",
+            "servicesOn": "{name} のサービス",
+            "dockerOn": "{name} の Docker",
+            "processesOn": "{name} のプロセス",
+            "portsOn": "{name} のポート",
+            "filesOn": "{name} のファイル"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Ever Works を実行しているコンピューター: 稼働中のものと、確認が必要なものがわかります。",
+            "addComputer": "コンピューターを追加",
+            "addComputerMenuLabel": "コンピューターを追加: 種類を選択",
+            "addKinds": {
+                "node": "コンピューター（コマンドラインノード）",
+                "desktopNode": "デスクトップアプリ"
+            },
+            "settings": "Fleet の設定",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "概要",
+                "computers": "コンピューター",
+                "sessions": "セッション",
+                "checkouts": "チェックアウト",
+                "commands": "コマンド",
+                "usage": "使用量"
+            },
+            "killSwitchNote": "コンピューターの名前の変更、お気に入り、一時停止、ドレイン、削除は引き続き利用できます。停止が解除されるまで、コンピューターに対するライブ操作は拒否されます。"
+        },
+        "placeholder": {
+            "tracker": "プログラムの進捗トラッカー",
+            "sessions": {
+                "title": "セッションは {epic} で利用できるようになります。",
+                "body": "コンピューター上のセッションです。エージェントやシェルを開始し、どこからでも戻ってこられます。",
+                "switchedOff": "このデプロイではセッションがオフになっています。"
+            },
+            "checkouts": {
+                "title": "チェックアウトは {epic} で利用できるようになります。",
+                "body": "コンピューター上のクローンとワークツリー、それぞれの変更内容、整理できるものを表示します。",
+                "switchedOff": "このデプロイではチェックアウトがオフになっています。"
+            },
+            "commands": {
+                "title": "コマンドは {epic} で利用できるようになります。",
+                "body": "1 つのコマンドを 1 台または複数のコンピューターで実行し、すべてのコンピューターの出力を並べて確認できます。",
+                "switchedOff": "このデプロイではコマンドがオフになっています。"
+            },
+            "usage": {
+                "title": "使用量は {epic} で利用できるようになります。",
+                "body": "コンピューターの消費内容（セッション別、コンピューター別のトークンとコスト）がここに表示されます。Fleet ハブ自体はトークンもクレジットも消費しません。",
+                "switchedOff": "このデプロイでは使用量がオフになっています。"
+            },
+            "session": {
+                "title": "セッションページは {epic} で利用できるようになります。",
+                "body": "1 台のコンピューター上の 1 つのセッションをライブで表示します。ターミナル、状態、あなたの対応が必要なことを確認できます。"
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "要確認",
+                "regionLabel": "要確認: {count, plural, =0 {なし} other {# 件}}",
+                "regionLabelPartial": "要確認: {count, plural, =0 {見つかりませんでした} other {# 件見つかりました}}。ただし、一部のチェックを実行できませんでした",
+                "commandFailed": "うまくいきませんでした。しばらくしてからもう一度お試しください。",
+                "empty": "確認が必要なものはありません。",
+                "failed": "確認が必要なものを読み込めませんでした。",
+                "tryAgain": "再試行",
+                "partial": "一部のチェックを実行できなかったため、このリストは不完全な可能性があります。",
+                "unknownComputer": "コンピューター",
+                "severities": {
+                    "critical": "重大",
+                    "warn": "警告",
+                    "info": "参考"
+                },
+                "since": "{time}から"
+            },
+            "computers": {
+                "heading": "コンピューター",
+                "count": "コンピューター {total, plural, other {# 台}} · オンライン {online} 台",
+                "spendsNothing": "トークンもクレジットも消費しません",
+                "checked": "確認 {time}",
+                "lastSeen": "最終確認 {time}",
+                "neverChecked": "チェックインなし",
+                "nestedVm": "{host} 上の VM",
+                "nestedContainer": "{host} 上のコンテナ",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "disk": "ディスク",
+                "noValue": "—",
+                "healthUnavailable": "ヘルスの測定値はまだありません",
+                "staleHealth": "{time}の測定値: 最新の確認より古いデータです",
+                "sharedWithYou": "あなたと共有",
+                "favourite": "お気に入り",
+                "listLabel": "コンピューター",
+                "loadFailed": "コンピューターを読み込めませんでした。"
+            },
+            "blockLoading": "読み込み中…",
+            "blockFailed": "ページのこの部分を表示できませんでした。"
+        },
+        "empty": {
+            "title": "コンピューターはまだありません",
+            "body": "コンピューターを登録すると、Ever Works がそこでエージェントを実行し、画面を表示し、ヘルスを見守ることができます。",
+            "add": "コンピューターを追加",
+            "howItWorks": "仕組み"
+        },
+        "states": {
+            "online": "オンライン",
+            "busy": "ビジー",
+            "offline": "オフライン",
+            "offlineSince": "オフライン · 最終確認 {time}",
+            "enrolling": "登録中",
+            "paused": "一時停止中",
+            "disabled": "無効",
+            "draining": "ドレイン中",
+            "quarantined": "隔離中",
+            "throttled": "制限中",
+            "limited": "上限に到達",
+            "upgradeRequired": "アップグレードが必要です",
+            "unknown": "不明"
+        },
+        "stateSentences": {
+            "online": "オンライン",
+            "busy": "ビジー · {jobs, plural, other {ジョブ # 件}}",
+            "busyNoCount": "ビジー",
+            "offline": "オフライン · 最終確認 {lastSeen}",
+            "offlineNever": "オフライン",
+            "enrolling": "最初のチェックインを待っています",
+            "paused": "あなたが一時停止しました",
+            "disabled": "無効",
+            "draining": "現在のジョブを完了中、新しいジョブは受け付けません",
+            "quarantined": "自ら停止しました: {reason}",
+            "quarantinedNoReason": "自ら停止しました",
+            "throttledCpu": "新しい作業を一時停止中: CPU が上限を超えています（{value}% / {limit}%）",
+            "throttledMemory": "新しい作業を一時停止中: メモリが上限を超えています（{value} MB / {limit} MB）",
+            "throttledDisk": "新しい作業を一時停止中: ディスクの空き容量が下限を下回っています（{value} / {limit}）",
+            "throttled": "新しい作業を一時停止中: {reason}",
+            "throttledNoReason": "新しい作業を一時停止中",
+            "limited": "{cli} の上限が {time} にリセットされるのを待っています",
+            "limitedMany": "モデルの上限のリセットを待っています: 最初は {cli}、{time}",
+            "upgradeRequired": "アップグレードが必要です: 更新するまで作業を受け付けません"
+        },
+        "fixCommands": {
+            "clearLimitNow": "上限を今すぐ解除",
+            "clearLimitsNow": "すべての上限を今すぐ解除",
+            "clearing": "解除中…",
+            "cleared": "上限を解除しました。このコンピューターは、次回の報告時からその作業を再び受け付けます。",
+            "clearFailed": "上限を解除できませんでした。もう一度お試しください。",
+            "changeLimits": "上限を変更",
+            "copy": "コマンドをコピー",
+            "copied": "コピーしました",
+            "copyFailed": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
+            "clearQuarantine": "以前のジョブがまだ実行中でないことを確認してから、{name} で次を実行してください:",
+            "upgrade": "{name} で次を実行して、ノードをアップグレードしてください:",
+            "startWithConsent": "{name} で、必要な許可を付けてノードを起動してください。例:",
+            "resetTooltip": "{time} UTC"
+        },
+        "health": {
+            "regionLabel": "{name} のヘルス",
+            "cpu": "CPU",
+            "memory": "メモリ",
+            "disk": "ディスク",
+            "gpu": "GPU",
+            "load": "負荷",
+            "services": "サービス",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} / {total}",
+            "diskFree": "空き {free}",
+            "diskFloor": "ノードの下限 {floor}",
+            "diskNoFloor": "ディスクの下限は未設定",
+            "gpuNone": "GPU なし",
+            "gpuUsage": "使用率 {util}%",
+            "gpuMemory": "{used} / {total}",
+            "gpuMore": "他 {count} 件",
+            "loadCores": "{count, plural, other {# コア}}",
+            "servicesFailed": "{count, plural, =0 {失敗なし} other {# 件失敗}}",
+            "notReported": "—",
+            "notReportedHint": "このコンピューターからの報告なし",
+            "pendingReboot": "再起動待ち: {answer}",
+            "yes": "はい",
+            "no": "いいえ",
+            "checked": "{time} に確認（{relative}）",
+            "stale": "最終確認: {relative}。値は最新ではありません",
+            "noSnapshot": "このノードのバージョンはヘルスを報告しません。CPU やメモリなどを表示するには、ノードをアップグレードしてください。",
+            "loading": "ヘルスを読み込み中…",
+            "error": "ヘルスを読み込めませんでした。",
+            "tryAgain": "再試行",
+            "footprint": "履歴は、1 分ごとのデータを 7 日間、1 時間ごとのデータを 90 日間保持します。コンピューター 1 台につき、1 週間で約 10,000 サンプルになります。",
+            "historyOff": "このデプロイでは履歴がオフになっています。",
+            "refreshNow": "今すぐ更新",
+            "refreshUnavailable": "「今すぐ更新」は、ノード接続とともに利用できるようになります。次の自動確認は 1 分以内に行われます。",
+            "refreshOffline": "{name} はオフラインです",
+            "uptime": "稼働時間 {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "メモリ {value}",
+            "cellDisk": "ディスク {value}",
+            "cellsNotReported": "このノードのバージョンはヘルスを報告しません",
+            "relative": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分前",
+                "hour": "{value} 時間前",
+                "day": "{value, plural, other {# 日}}前"
+            },
+            "duration": {
+                "days": "{days} 日 {hours} 時間",
+                "hours": "{hours} 時間 {minutes} 分",
+                "minutes": "{minutes} 分"
+            },
+            "checkedAgo": "{relative}に確認",
+            "refreshing": "更新中…",
+            "refreshDone": "たった今確認しました",
+            "refreshFailed": "更新できませんでした: {hint}",
+            "refreshTryAgain": "再試行",
+            "refreshShortcut": "ショートカット: R",
+            "refreshNoLink": "更新には接続が必要です。{name} でノードを --work、--attend、--manage のいずれかを付けて起動してください · 次の自動確認まで {seconds} 秒",
+            "refreshNoLinkSoon": "更新には接続が必要です。{name} でノードを --work、--attend、--manage のいずれかを付けて起動してください · 次の自動確認はまもなく",
+            "refreshNotConnected": "{name} は現在接続されていません · 次の自動確認まで {seconds} 秒",
+            "refreshNotConnectedSoon": "{name} は現在接続されていません · 次の自動確認はまもなく",
+            "refreshKillSwitch": "すべてのコンピューターが停止されている間、ライブ操作は一時停止中です",
+            "refreshLinkDisabled": "このデプロイはまだノード接続を受け付けていません。次の自動確認は 1 分以内に行われます。",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} をウェイクアップ",
+            "button": "ウェイクアップ",
+            "canWakeFrom": "{via} からウェイクアップできます（同じネットワーク）",
+            "canWake": "同じネットワーク上の別のコンピューターからウェイクアップできます",
+            "cardCanWake": "{via} からウェイクアップ可能",
+            "waking": "ウェイクアップ中… {via} 経由で送信済み · {name} の応答を待っています",
+            "back": "{name} が復帰しました · たった今確認しました",
+            "notYet": "{name} からまだ応答がありません",
+            "noAnswer": "{name} から応答がありません。電源が切れているか、別のネットワークに接続されている可能性があります",
+            "tryAgain": "再試行",
+            "failed": "ウェイクアップ信号を送信できませんでした: {hint}",
+            "lastAttempt": "前回のウェイクアップ試行: {relative}",
+            "reasons": {
+                "noSibling": "{name} のネットワークに、ウェイクアップを実行できるオンラインのコンピューターがありません",
+                "noHardwareAddress": "{name} はまだハードウェアアドレスを報告していません。--manage を付けて一度起動してください",
+                "rateLimited": "すでに 3 回試行しました。1 分ほど待ってください",
+                "notAllowed": "「ライフサイクル」を許可してもらえるよう、{name} の所有者に依頼してください",
+                "killSwitch": "すべてのコンピューターが停止されている間、ライブ操作は一時停止中です"
+            }
+        },
+        "history": {
+            "heading": "履歴",
+            "regionLabel": "{name} のヘルス履歴",
+            "rangeLabel": "期間",
+            "metricsLabel": "グラフの線",
+            "ranges": {
+                "1h": "1 時間",
+                "24h": "24 時間",
+                "7d": "7 日",
+                "90d": "90 日"
+            },
+            "rangeWords": {
+                "1h": "過去 1 時間",
+                "24h": "過去 24 時間",
+                "7d": "過去 7 日間",
+                "90d": "過去 90 日間"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "メモリ",
+                "disk": "ディスク"
+            },
+            "off": "このデプロイでは履歴がオフになっています。",
+            "empty": "測定値はまだありません。最初の値は次回のチェックイン時に届きます。",
+            "loading": "履歴を読み込み中…",
+            "error": "履歴を読み込めませんでした。",
+            "tryAgain": "再試行",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: {range}の平均は {mean}%、ピークは {peak}%（{time}）でした。",
+            "summaryNoPeak": "{metric}: {range}の平均は {mean}% でした。",
+            "summaryNone": "{metric}: {range}の測定値はありません。",
+            "gapNote": "線が途切れている箇所は、コンピューターがチェックインしていなかった時間帯です。",
+            "sparklineLabel": "過去 1 時間の CPU"
+        },
+        "os": {
+            "linux": "Linux",
+            "darwin": "macOS",
+            "win32": "Windows",
+            "other": "{platform}",
+            "unknown": "不明な OS"
+        },
+        "computers": {
+            "favourite": "お気に入り",
+            "addFavourite": "{name} をお気に入りに追加",
+            "removeFavourite": "{name} をお気に入りから削除",
+            "favouriteFailed": "お気に入りを変更できませんでした。",
+            "openPage": "ページを開く",
+            "openPageFor": "{name} のページを開く"
+        },
+        "settingsLink": {
+            "title": "コンピューターは Fleet にあります",
+            "body": "登録、マシンの一覧、各コンピューターのページは Fleet ハブに移動しました。ポリシーは引き続きここにあります。",
+            "cta": "Fleet を開く"
+        },
+        "link": {
+            "label": "接続",
+            "regionLabel": "{name} への接続",
+            "states": {
+                "connected": "接続済み",
+                "reconnecting": "再接続中…",
+                "reconnectingSince": "再接続中…（最終接続 {time}）",
+                "notOpen": "未接続",
+                "notOpenNoConsent": "未接続。このコンピューターはヘルスのみを報告します",
+                "refused": "このデプロイでは受け付けられていません",
+                "unsupportedKind": "この種類のコンピューターではまだ利用できません"
+            },
+            "bytes": "この接続で {bytes}",
+            "missing": "{flags} がオフ",
+            "missingTooltip": "オンにするには、{name} で次を実行してください: {command}",
+            "since": "{time} から接続中"
+        },
+        "consents": {
+            "title": "{name} が Ever Works に許可していること",
+            "work": "作業の実行",
+            "attend": "ライブ閲覧",
+            "manage": "管理",
+            "short": {
+                "work": "作業",
+                "attend": "ライブ閲覧",
+                "manage": "管理"
+            },
+            "granted": "許可済み",
+            "notGranted": "許可されていません",
+            "missingHint": "{consent}はオフです。オンにするには、{name} で次を実行してください:",
+            "missingHintShared": "{consent}はオフです。{flag} を付けて起動するよう、{name} の所有者に依頼してください。",
+            "allGranted": "このコンピューターで許可できる項目はすべてオンです。",
+            "inferred": "{name} のノードは、許可の状態の報告にまだ対応していません。ここに表示しているのは、ノードが公開している機能から読み取った内容です。報告できるようにするには、ノードをアップグレードしてください。",
+            "kindCannot": "{consent}は、この種類のコンピューターではまだ利用できません。",
+            "copy": "コピー",
+            "copied": "コピーしました",
+            "copyFailed": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
+            "copyLabel": "{consent}をオンにするコマンドをコピー",
+            "trayHint": "{consent}はオフです。{name} で Ever Works Desktop Node のトレイからオンにしてください。"
+        },
+        "upgrade": {
+            "heading": "ノードのバージョン",
+            "required": "アップグレードが必要です",
+            "runs": "{name} では ever-works-node {version} が動作しています。",
+            "runsUnknown": "{name} はノードのバージョンを報告していません。",
+            "needs": "このデプロイには {floor} 以降が必要です。",
+            "body": "アップグレードするまで、ヘルスの報告は続けますが、作業は受け付けません。",
+            "current": "このデプロイの最小バージョン（{floor}）を満たしています。",
+            "runThis": "{name} で次を実行してください:",
+            "thenRestart": "その後、{name} でノードのサービスを再起動してください。",
+            "copyLabel": "アップグレードコマンドをコピー",
+            "selfUpdateOff": "自動更新: このコンピューターではオフです。--auto-update を付けて起動すると、プラットフォームから求められたときにノードが自動でアップグレードします。",
+            "selfUpdateOn": "自動更新: オンです。プラットフォームから求められると、ノードが自動でアップグレードします。",
+            "selfUpdateUnknown": "自動更新: このバージョンのノードは報告していません。",
+            "selfUpdateFailed": "{name} での自動更新が {time} に失敗しました。コマンドを手動で実行してください。",
+            "selfUpdateFailedReason": "理由: {error}",
+            "updated": "前回の自動更新: {from} から更新、{time}。"
+        },
+        "computer": {
+            "tabsLabel": "コンピューター",
+            "shortcuts": {
+                "title": "キーボードショートカット",
+                "description": "コンピューターのページで、入力欄に入力していないときに使えます。",
+                "keys": {
+                    "favourite": "お気に入りに追加、またはお気に入りから削除",
+                    "tabs": "タブ間を移動（タブバー内）",
+                    "firstLastTab": "最初または最後のタブ（タブバー内）",
+                    "sheet": "このショートカット一覧を表示"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name} のその他の操作",
+                "rename": "名前を変更…",
+                "renameLabel": "{name} の新しい名前",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "renamed": "名前を {name} に変更しました。",
+                "renameFailed": "{name} の名前を変更できませんでした。",
+                "addFavourite": "お気に入りに追加",
+                "removeFavourite": "お気に入りから削除",
+                "favouriteFailed": "お気に入りを変更できませんでした。",
+                "favouriteAdded": "{name} をお気に入りに追加しました。",
+                "favouriteRemoved": "{name} をお気に入りから削除しました。",
+                "pause": "一時停止",
+                "resume": "再開",
+                "paused": "{name} を一時停止しました。新しい作業は停止し、処理中のジョブは完了します。",
+                "resumed": "{name} を再開しました。",
+                "pauseFailed": "{name} を変更できませんでした。",
+                "pauseNeedsReturn": "先に Fleet に戻してください。",
+                "drain": "ドレイン",
+                "returnToFleet": "Fleet に戻す",
+                "drainTitle": "{name} をドレインしますか？",
+                "drainBody": "{count, plural, =0 {処理中のジョブはありません。} other {処理中のジョブ # 件は解放され、キューに戻ります。}}コンピューターは登録されたままです。",
+                "drainBodyUnknown": "処理中のジョブがある場合は解放され、キューに戻ります。コンピューターは登録されたままです。",
+                "drainCounting": "処理中のジョブを数えています…",
+                "drainConfirm": "ドレイン",
+                "drained": "{name} をドレインしました。{count, plural, =0 {解放されたジョブはありません。} other {# 件のジョブが解放され、キューに戻りました。}}",
+                "returned": "{name} は Fleet に戻りました。",
+                "drainFailed": "{name} をドレインできませんでした。",
+                "copyLink": "リンクをコピー",
+                "linkCopied": "リンクをコピーしました。",
+                "linkCopyFailed": "リンクをコピーできませんでした。",
+                "remove": "Fleet から削除…",
+                "removeTitle": "{name} を Fleet から削除しますか？",
+                "removeBody": "登録は削除されますが、マシン上のものには一切手を加えません。確認のため、コンピューターの名前を入力してください。",
+                "removeNameLabel": "コンピューター名",
+                "removeConfirm": "削除",
+                "removed": "{name} を Fleet から削除しました。",
+                "removeFailed": "{name} を削除できませんでした。",
+                "deniedOwnerOnly": "この操作を行えるのは {name} の所有者だけです。",
+                "deniedAskAdmins": "組織の管理者に「ライフサイクル」を許可するよう、{name} の所有者に依頼してください。",
+                "deniedAskMembers": "組織のメンバーに「ライフサイクル」を許可するよう、{name} の所有者に依頼してください。"
+            },
+            "tabs": {
+                "overview": "概要",
+                "sessions": "セッション",
+                "desktop": "デスクトップ",
+                "logs": "ログ",
+                "services": "サービス",
+                "docker": "Docker",
+                "processes": "プロセス",
+                "ports": "ポート",
+                "files": "ファイル",
+                "schedules": "スケジュール",
+                "checkouts": "チェックアウト",
+                "settings": "設定"
+            },
+            "header": {
+                "newSession": "新しいセッション",
+                "newSessionArrives": "新しいセッションは {epic} で利用できるようになります",
+                "desktop": "デスクトップ",
+                "desktopArrives": "デスクトップは {epic} で利用できるようになります",
+                "uptime": "稼働時間 {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}は} docker {{tab} は} other {{tab}は}} {epic} で利用できるようになります。",
+                "switchedOff": "{tabId, select, desktop {{tab}は} docker {{tab} は} other {{tab}は}}このデプロイではオフになっています。",
+                "consentMissing": "「{tab}」を使用するには、{node} でノードを {flag} を付けて起動してください。",
+                "kindCannot": "この種類のコンピューターではまだ利用できません。",
+                "copy": "コピー",
+                "copied": "コピーしました",
+                "copyCommand": "コマンドをコピー",
+                "tracker": "プログラムの進捗トラッカー"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "このコンピューターについて",
+                    "kind": "種類",
+                    "platform": "プラットフォーム",
+                    "version": "ノードのバージョン",
+                    "cli": "エージェント CLI",
+                    "diskFree": "ディスク空き容量",
+                    "capabilities": "機能",
+                    "enrolled": "登録日時",
+                    "unknown": "—",
+                    "none": "なし"
+                },
+                "kinds": {
+                    "desktopNode": "デスクトップアプリ",
+                    "node": "コマンドラインノード",
+                    "k8s": "クラスターノード"
+                }
+            },
+            "settings": {
+                "moreSettings": "機能タグ、制限、コスト上限、認証情報のローテーションの設定場所:",
+                "moreSettingsLink": "コンピューター → 詳細",
+                "machine": {
+                    "title": "マシン設定",
+                    "body": "機能タグ、リソース制限、1 日のコスト上限、ノードのライフサイクルと認証情報。「コンピューター」タブの「詳細」と同じパネルです。",
+                    "open": "マシン設定を開く"
+                },
+                "policy": {
+                    "heading": "{name} で誰が何をできるか",
+                    "intro": "{name} はご自身のコンピューターです。ここで許可しない操作は、ご自身だけが行えます。",
+                    "introShared": "{name} は組織内の別の人のコンピューターです。誰が何をできるかを変更できるのは、所有者だけです。",
+                    "agentsNote": "エージェントがある区分の操作を行えるのは、エージェント自身の権限でそのツールが許可され、かつ区分の対象にエージェントの所有者が含まれている場合だけです。",
+                    "save": "保存",
+                    "reset": "変更を破棄",
+                    "saved": "保存しました。",
+                    "failed": "誰が何をできるかを変更できませんでした。",
+                    "audiences": {
+                        "owner": "自分のみ",
+                        "orgAdmins": "組織の管理者",
+                        "orgMembers": "組織のメンバー"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "表示",
+                            "hint": "このコンピューターをハブで表示し、ページを開く"
+                        },
+                        "sessions": {
+                            "label": "セッション",
+                            "hint": "このコンピューターでセッションを開始、閲覧、終了する"
+                        },
+                        "desktop": {
+                            "label": "デスクトップ",
+                            "hint": "画面を閲覧し、操作権を取得する"
+                        },
+                        "logs": {
+                            "label": "ログ",
+                            "hint": "ログを読む"
+                        },
+                        "services": {
+                            "label": "サービス",
+                            "hint": "サービスを起動、停止、再起動する"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "コンテナ、イメージ、Compose プロジェクトを管理する"
+                        },
+                        "processes": {
+                            "label": "プロセス",
+                            "hint": "プロセスを表示し、シグナルを送信する"
+                        },
+                        "ports": {
+                            "label": "ポート",
+                            "hint": "実行中の Web サーバーを開く"
+                        },
+                        "files": {
+                            "label": "ファイル",
+                            "hint": "許可されたフォルダー内のファイルを閲覧、移動する"
+                        },
+                        "commands": {
+                            "label": "コマンド",
+                            "hint": "このコンピューターでコマンドを実行する"
+                        },
+                        "schedules": {
+                            "label": "スケジュール",
+                            "hint": "このコンピューターでスケジュールを作成、実行する"
+                        },
+                        "checkouts": {
+                            "label": "チェックアウト",
+                            "hint": "チェックアウトをクローン、同期、クリーンアップする"
+                        },
+                        "machines": {
+                            "label": "ライフサイクル",
+                            "hint": "名前の変更、一時停止、ドレイン、削除、ウェイクアップ、VM、クラウドコンピューター、Actions ランナー"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "このコンピューターは見つかりません",
+                "body": "Fleet から削除されたか、あなたと共有されていません。",
+                "back": "Fleet に戻る"
+            }
+        },
+        "schedules": {
+            "unattendedCredentialNote": "実行は {computer} 上で行われ、そのコンピューターに設定されている Claude Code または Codex のサインイン、もしくは API キーを使用します。Ever Works がそのコピーを保持することはありません。サインインの有効期限が切れると次の実行は失敗し、誰かが {computer} でもう一度サインインするまで、このスケジュールは「要確認」に表示されます。",
+            "agentSessions": {
+                "title": "エージェントのセッション",
+                "row": "{agent} · {cadence}",
+                "next": "次回 {when}",
+                "paused": "一時停止中",
+                "openTask": "タスクを開く",
+                "costNote": "各実行は、ほかの実行と同じように「実行」にコストとともに表示されます。"
+            },
+            "breaker": {
+                "pauseAll": "すべて一時停止",
+                "confirm": "{computer} の{count, plural, other {スケジュール # 件}}を一時停止しますか？{running, plural, =0 {実行中のものはありません。} other {処理中の実行 # 件は最後まで続き、新しい実行は開始されません。}}何も削除されません。",
+                "done": "{computer} の{count, plural, other {スケジュール # 件}}を一時停止しました。",
+                "undo": "元に戻す",
+                "undone": "{count, plural, other {スケジュール # 件}}を再開しました。",
+                "failed": "このコンピューターのスケジュールを一時停止できませんでした。"
+            },
+            "tab": {
+                "zones": "{computer} のタイムゾーン: {zone} · あなたのタイムゾーン: {viewerZone}",
+                "zonesUnknown": "{computer} はまだタイムゾーンを報告していないため、時刻は UTC で表示されます · あなたのタイムゾーン: {viewerZone}",
+                "new": "新しいスケジュール",
+                "needsManage": "スケジュールを使うには、管理を有効にする必要があります。{computer} で `ever-works-node start --manage` を実行してください。",
+                "unsupportedKind": "この種類のノードでは、スケジュールはまだ利用できません。",
+                "emptyTitle": "{computer} には何もスケジュールされていません",
+                "emptyExample": "例: 平日の 02:00 にテストを実行する、または 30 分ごとにすべてのチェックアウトをプルする。",
+                "noCredits": "コマンドのスケジュールはお使いのコンピューターで実行されるため、モデルのトークンもクレジットもかかりません。"
+            },
+            "glyphs": {
+                "active": "アクティブ",
+                "running": "実行中",
+                "paused": "一時停止中",
+                "neverRuns": "実行されません"
+            },
+            "row": {
+                "next": "次回 {computer}",
+                "nextTwoZones": "次回 {computer}（あなたの時刻では {viewer}）",
+                "noNext": "次回の予定なし",
+                "running": "実行中",
+                "paused": "あなたが一時停止しました",
+                "pausedFailures": "5 回連続で失敗したため一時停止中",
+                "last": "前回 {status}"
+            },
+            "statuses": {
+                "running": "実行中",
+                "done": "✓",
+                "failed": "✗ 失敗",
+                "timeout": "✗ タイムアウト",
+                "skippedOverlap": "⊘ スキップ",
+                "skippedOffline": "⊘ スキップ"
+            },
+            "sync": {
+                "synced": "{computer} に同期済み",
+                "pending": "{computer} の復帰後に同期されます",
+                "unsupported": "実行されません · {computer} のノードを更新してください",
+                "refused": "コンピューターがこのスケジュールを拒否しました"
+            },
+            "reasons": {
+                "offline": "{computer} はオフラインです。「今すぐ実行」にはオンラインである必要があります"
+            },
+            "actions": {
+                "runNow": "今すぐ実行",
+                "pause": "一時停止",
+                "resume": "再開",
+                "edit": "編集",
+                "duplicate": "複製",
+                "delete": "削除"
+            },
+            "confirmRun": "{computer} で「{name}」を今すぐ実行しますか？これらはサンドボックスではなく実際のマシンです。",
+            "runStarted": "「{name}」を実行中です。次回の予定は変わりません。",
+            "confirmDelete": "{computer} の「{name}」を削除しますか？コンピューター上で停止します。{runs, plural, other {これまでの実行 # 件}}は 30 日間閲覧できます。",
+            "errors": {
+                "load": "このコンピューターのスケジュールを読み取れませんでした。",
+                "run": "このスケジュールを実行できませんでした。",
+                "pause": "このスケジュールを一時停止できませんでした。何も変更されていません。",
+                "resume": "このスケジュールを再開できませんでした。何も変更されていません。",
+                "delete": "このスケジュールを削除できませんでした。何も変更されていません。"
+            },
+            "dialog": {
+                "runs": "実行内容",
+                "kindCommand": "コマンド",
+                "kindAgent": "エージェントのセッション",
+                "agent": "エージェント",
+                "agentReasons": {
+                    "pinnedElsewhere": "別のコンピューターに固定済み",
+                    "notPinned": "このコンピューターに固定されていません。エージェントの「機能」タブで固定してください",
+                    "needsOrganization": "固定するには組織が必要です"
+                },
+                "noPinnedAgent": "{computer} に固定されているエージェントはありません。先にエージェントの「機能」タブで固定してください。",
+                "prompt": "プロンプト",
+                "promptPlaceholder": "acme/api の新しい Issue を振り分けてラベルを付ける",
+                "provider": "エージェント CLI",
+                "checkout": "チェックアウト",
+                "checkoutHome": "ホーム (~)",
+                "credentialTitle": "コンピューターでのサインイン",
+                "title": "{computer} の新しいスケジュール",
+                "editTitle": "{computer} のスケジュールを編集",
+                "copyOf": "{name}（コピー）",
+                "name": "名前",
+                "namePlaceholder": "夜間テスト",
+                "computer": "コンピューター",
+                "notThisKind": "この種類のノードでは利用できません",
+                "keepsTime": "タイムゾーン: {zone}",
+                "keepsUtc": "タイムゾーンが報告されていないため、時刻は UTC で表示されます",
+                "command": "コマンド",
+                "folder": "フォルダー",
+                "folderPlaceholder": "ホーム (~)、チェックアウト、またはパス",
+                "when": "日時",
+                "next": "次回:",
+                "twoZones": "{computer}（あなたの時刻では {viewer}）",
+                "runsAs": "マシンの所有者として、そのログインシェルで実行されます。入力はできません。",
+                "noCredits": "モデルのトークンもクレジットもかかりません。",
+                "sandbox": "これらはサンドボックスではなく実際のマシンです。",
+                "cancel": "キャンセル",
+                "create": "作成",
+                "save": "保存",
+                "back": "戻る",
+                "createConfirmed": "作成する",
+                "saveConfirmed": "保存する",
+                "failed": "このスケジュールを保存できませんでした。何も変更されていません。",
+                "confirmRunsAs": "マシンの所有者として {shell} で実行されます。開始フォルダーは {folder} で、入力はできません。",
+                "confirmWhen": "日時: {cadence}。コンピューターの時計に従います。",
+                "confirm": {
+                    "create": "{computer} に「{name}」をスケジュールしますか？",
+                    "update": "{computer} で「{name}」が実行する内容を変更しますか？",
+                    "move": "「{name}」を {computer} に移動しますか？",
+                    "delete": "{computer} の「{name}」を削除しますか？",
+                    "run": "{computer} で「{name}」を今すぐ実行しますか？"
+                }
+            },
+            "cadence": {
+                "forms": {
+                    "every": "N 分ごと",
+                    "hourly": "1 時間ごと",
+                    "daily": "毎日",
+                    "weekdays": "平日",
+                    "days": "特定の曜日",
+                    "cron": "Cron（詳細設定）"
+                },
+                "minutes": "分",
+                "at": "時刻",
+                "cronLabel": "Cron 式（分 時 日 月 曜日）",
+                "daysLabel": "曜日",
+                "days": {
+                    "sun": "日",
+                    "mon": "月",
+                    "tue": "火",
+                    "wed": "水",
+                    "thu": "木",
+                    "fri": "金",
+                    "sat": "土"
+                }
+            },
+            "history": {
+                "title": "{computer} での実行、新しい順（直近 30 件がコンピューターに保存されます）",
+                "loading": "実行を読み取り中…",
+                "empty": "まだ実行はありません。",
+                "failed": "実行を読み取れませんでした。",
+                "removedComputer": "削除されたコンピューター",
+                "twoZones": "{computer}（あなたの時刻では {viewer}）",
+                "runNow": "今すぐ実行",
+                "running": "実行中",
+                "timeout": "6 時間で終了（タイムアウト）",
+                "failedReason": "失敗（{reason}）",
+                "exit": "終了コード {code}",
+                "output": "出力",
+                "fullOutput": "出力全体を開く",
+                "truncated": "中間部分はコンピューターに保存されています"
+            }
+        },
+        "commands": {
+            "title": "コマンドを実行",
+            "sandbox": "これらはサンドボックスではなく実際のマシンです。コマンドはあなたの権限で、あなたのログインシェルで実行されます。",
+            "costNote": "コマンドの実行には、モデルのトークンもクレジットもかかりません。",
+            "stop": "停止",
+            "composer": {
+                "label": "コマンド",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "タイムアウト",
+                "timeoutMinutes": "{minutes} 分",
+                "folder": "フォルダー",
+                "folderPlaceholder": "ホーム (~)",
+                "run": "{count} 台で実行",
+                "runNone": "実行",
+                "scheduleThis": "スケジュールを設定…"
+            },
+            "picker": {
+                "label": "実行先",
+                "none": "現在コマンドを受け付けられるコンピューターはありません",
+                "reasons": {
+                    "offline": "オフライン · 最終確認 {time} 前",
+                    "offlineNever": "オフライン",
+                    "manageOff": "管理がオフです。ノードを --manage 付きで起動してください",
+                    "notAllowed": "{name} の所有者が、あなたによるコマンドの実行を許可していません",
+                    "paused": "一時停止中",
+                    "disabled": "無効",
+                    "enrolling": "まだ登録中",
+                    "cluster": "クラスターノード",
+                    "linkDown": "現在接続されていません"
+                }
+            },
+            "confirm": {
+                "title": "{count} 台のコンピューターで実行しますか？",
+                "titleOne": "{name} で実行しますか？",
+                "description": "コマンドと実行先を確認してください。",
+                "line": "{name} · {os} · マシンの所有者として {shell} を使用、開始フォルダー {folder}",
+                "lineNoOs": "{name} · マシンの所有者として {shell} を使用、開始フォルダー {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "タイムアウト {minutes} 分 · 入力はできません（入力を求められると失敗するため、-y を付けてください）",
+                "nothingRunnable": "これらのコンピューターでは実行できません。",
+                "cancel": "キャンセル",
+                "run": "{count} 台で実行",
+                "running": "開始中…"
+            },
+            "card": {
+                "running": "実行中 · {duration}",
+                "linkDown": "{name} との接続が切れました。コマンドは引き続き実行されている可能性があります",
+                "done": "✓ {duration}",
+                "exit": "終了コード {code} · {duration}",
+                "timedOut": "{clock} でタイムアウト",
+                "killSwitch": "Fleet の停止により停止",
+                "drain": "停止: Fleet はドレイン中です",
+                "linkLost": "{name} との接続が切れました。出力全体はコンピューターに残っています",
+                "nodeRestart": "実行中に {name} が再起動しました",
+                "cancelled": "停止",
+                "shellFailed": "シェルを起動できませんでした: {hint}",
+                "refused": "{hint}",
+                "failed": "失敗 · {duration}",
+                "truncated": "最初の 64 KiB と最後の 64 KiB を表示",
+                "capped": "出力は 10 MiB で打ち切られました",
+                "noOutput": "出力なし",
+                "removed": "削除されたコンピューター",
+                "expand": "展開",
+                "collapse": "折りたたむ",
+                "copy": "コピー",
+                "copied": "コピーしました",
+                "fullOutput": "出力全体を開く",
+                "fullOutputOffline": "出力全体は {name} にありますが、現在オフラインです",
+                "fullOutputNone": "コンピューターにこの実行の出力全体は残っていません",
+                "fullOutputLoading": "読み取り中…",
+                "fullOutputFailed": "出力全体を読み取れませんでした。"
+            },
+            "summary": {
+                "running": "{total} 台中 {running} 台で実行中",
+                "allDone": "すべて完了 · {duration}",
+                "someFailed": "{total} 台中 {failed} 台で失敗 · {duration}"
+            },
+            "recent": {
+                "title": "最近使用",
+                "empty": "コマンドはまだありません",
+                "loading": "最近のコマンドを読み込み中"
+            },
+            "empty": {
+                "title": "コンピューターはまだありません",
+                "body": "コマンドを実行するには、コンピューターを追加してください。"
+            },
+            "errors": {
+                "generic": "コマンドを送信できませんでした。",
+                "withHint": "{hint}",
+                "network": "Ever Works に接続できませんでした。もう一度お試しください。"
+            },
+            "menu": {
+                "runCommand": "コマンドを実行…",
+                "notAllowed": "{name} の所有者が、あなたによるコマンドの実行を許可していません"
+            },
+            "last": {
+                "label": "最後のコマンド:",
+                "ago": "{time} 前",
+                "open": "コマンド"
+            },
+            "rerun": {
+                "action": "もう一度実行",
+                "label": "{command} をもう一度実行",
+                "redacted": "保存されたコマンドは一部が伏せられています。実行するには、もう一度入力してください。",
+                "none": "これらのコンピューターは現在コマンドを受け付けられません。"
+            }
+        },
+        "sessions": {
+            "providers": {
+                "shell": "シェル",
+                "claudeCode": "Claude Code",
+                "codex": "Codex",
+                "other": "その他の CLI"
+            },
+            "kinds": {
+                "owner": "自分",
+                "agent": "エージェント"
+            },
+            "states": {
+                "starting": "開始中",
+                "working": "作業中",
+                "needsYou": "要対応",
+                "done": "完了",
+                "idle": "アイドル",
+                "ended": "終了",
+                "consentManage": "所有者セッションを使うには、このコンピューターで管理を有効にする必要があります。",
+                "consentCommand": "{node} で次のコマンドを実行してください:",
+                "consentWork": "エージェントを使うには、このコンピューターで作業の受け付けを有効にする必要があります: ever-works-node start --work",
+                "daemonDown": "{node} でセッションデーモンが動作していません: {reason}",
+                "daemonDownNoReason": "{node} でセッションデーモンが動作していません。",
+                "daemonDownBody": "ノードが --manage または --work 付きで動作している間は自動的に起動します。失敗が続く場合は、{node} で ever-works-node doctor を実行すると原因がわかります。",
+                "offline": "{node} はオフラインです（最終確認 {relative}）。このコンピューターにあったセッションは、最後の画面とともに下に表示されています。",
+                "offlineNever": "{node} はオフラインです。このコンピューターにあったセッションは、最後の画面とともに下に表示されています。",
+                "retry": "再試行",
+                "copy": "コピー",
+                "copied": "コピーしました",
+                "withQualifier": "{state} · {qualifier}",
+                "reasonPermission": "許可待ち",
+                "reasonQuestion": "質問",
+                "reasonBlocked": "続行不可",
+                "reasonFailed": "失敗",
+                "outcomeSuccess": "成功",
+                "outcomeFailure": "失敗",
+                "outcomeCancelled": "キャンセル",
+                "outcomeInterrupted": "停止",
+                "outcomeUnconfirmed": "結果なし"
+            },
+            "tab": {
+                "live": "稼働中",
+                "ended": "終了",
+                "empty": "{node} にはまだセッションがありません。",
+                "emptyBody": "ここでシェルやエージェントを開始すると、タブを閉じても動作し続けます。",
+                "newSession": "新しいセッション",
+                "loadFailed": "セッションを読み込めませんでした。",
+                "retry": "再試行",
+                "startedByYou": "あなたが開始",
+                "startedByOther": "ほかの人が開始",
+                "startedByAgent": "エージェントが開始",
+                "noLive": "現在 {node} で動作中のものはありません。"
+            },
+            "start": {
+                "title": "新しいセッション",
+                "who": "誰が",
+                "you": "あなた: ご自身のログインで、あなたとして実行",
+                "agent": "エージェント: 分離された環境で、専用の実行として動作",
+                "what": "何を",
+                "where": "どこで",
+                "folderLabel": "{node} のフォルダー",
+                "folderPlaceholder": "~/code/app",
+                "recent": "最近使用",
+                "inFolder": "このフォルダーで",
+                "worktreeLater": "新しいワークツリーはチェックアウトで利用できます",
+                "checkoutNotReady": "新しいチェックアウトの状態は {state} です。準備が完了しませんでした",
+                "creatingCheckout": "{node} にチェックアウトを作成中…",
+                "notInstalled": "{node} に未インストール",
+                "firstMessage": "最初のメッセージ",
+                "firstMessageHint": "開始時に {provider} へ入力されます。ご自身のセッションでは省略できます。",
+                "sessionTitle": "タイトル",
+                "sessionTitlePlaceholder": "空欄の場合はフォルダー名になります",
+                "submit": "セッションを開始",
+                "starting": "開始中…",
+                "cancel": "キャンセル",
+                "costOwner": "このセッションは {node} にあるご自身の {provider} ログインを使用します。Ever Works がトークン料金を請求することはありません。",
+                "costShell": "{node} でご自身のログインを使って動作するシェルです。料金は発生しません。",
+                "costAgent": "{agent} は {node} の分離された環境で動作し、ご自身の設定ではなく専用の設定を使います。実行は「アクティビティ → 実行」にコストとともに表示されます。",
+                "noConsent": "所有者セッションを使うには、{node} で --manage が必要です。",
+                "failed": "セッションを開始できませんでした。",
+                "agentPick": "エージェント",
+                "noAgents": "エージェントがまだありません。先に「エージェント」ページで作成してください。",
+                "agentShellNot": "エージェントが操作するのは CLI で、シェルではありません",
+                "firstMessageRequired": "エージェントのセッションでは必須です: エージェントに任せる内容（3～4,000 文字）。",
+                "queuedHint": "{node} に空きができ次第、セッションが始まります。それまでは待機します。"
+            },
+            "detail": {
+                "back": "セッション",
+                "loading": "セッションを読み込み中…",
+                "notFound": "このセッションはもうここにはありません。",
+                "driving": "あなたが操作中",
+                "watching": "閲覧中",
+                "watchingDriven": "閲覧中 · {others, plural, other {ほかの # 人が操作中}}",
+                "nobodyDriving": "誰も操作していません",
+                "watchers": "{count, plural, =0 {ほかには誰もいません} other {ほかに # 人がいます}}",
+                "isolated": "分離環境: {node} にある {agent} 専用の設定",
+                "takeKeyboard": "キーボードを使う",
+                "watchOnly": "閲覧のみ",
+                "starting": "{node} に接続中…",
+                "reconnecting": "{node} に再接続中…",
+                "heldInput": "オフライン中に {count, plural, other {# 行}}入力されました。",
+                "sendHeld": "送信する",
+                "discardHeld": "破棄",
+                "endedExit": "{time} に終了 · 終了コード {code}",
+                "endedUser": "{time} に終了 · ユーザーが終了",
+                "endedAgent": "{time} に終了 · エージェントが終了",
+                "endedNodeRestart": "{time} に終了 · {node} が再起動しました。上は最後に保存された画面です",
+                "endedDrain": "{time} に終了 · Fleet のドレイン",
+                "endedKillSwitch": "{time} に終了 · Fleet の停止",
+                "endedLost": "{time} に終了 · プロセスが失われました（終了コード不明）",
+                "endedTimeout": "{time} に終了 · 開始が確認されませんでした",
+                "killSwitch": "Fleet の停止により一時停止中: {reason}",
+                "killSwitchNoReason": "Fleet の停止により一時停止中です。入力はブロックされますが、セッションは動作し続けます。",
+                "drainWarning": "このセッションはあと {countdown} で終了します（Fleet のドレイン）",
+                "slowViewer": "このタブの表示が追いつかなかったため、再接続しました。",
+                "notRecording": "録画していません: ストレージを利用できません",
+                "sendTo": "{who} に送信",
+                "send": "送信",
+                "composerPlaceholder": "{provider} へのメッセージ…",
+                "size": "{cols}×{rows}",
+                "bandwidth": "{rate}/s",
+                "lastScreen": "{node} が最後に保存した画面",
+                "noLastScreen": "このセッションの画面は保存されていません。",
+                "refusedGeneric": "現在、このセッションには接続できません。",
+                "inputRefused": "送信されませんでした: {hint}",
+                "startedBy": "開始者: {who}",
+                "startedByYou": "あなた",
+                "startedByOther": "ほかの人",
+                "startedByAgent": "エージェント",
+                "runningFor": "実行中 {elapsed}",
+                "ranFor": "実行時間 {elapsed}",
+                "releaseKeyboard": "ターミナルから離れるには Esc を 2 回押します。",
+                "reconnect": "再接続",
+                "rename": "名前を変更",
+                "end": "終了…",
+                "restart": "再起動",
+                "copyLink": "リンクをコピー",
+                "shortcuts": "キーボードショートカット",
+                "waiting": "{node} の空きを待っています…",
+                "openRun": "実行を開く",
+                "recording": "録画中",
+                "recordOn": "録画する",
+                "recordOff": "録画を停止",
+                "notRecordingNow": "録画していません",
+                "rewatch": "リプレイ"
+            },
+            "shortcuts": {
+                "title": "セッションのショートカット",
+                "takeKeyboard": "キーボードを使う",
+                "watchOnly": "閲覧のみ",
+                "rename": "名前を変更",
+                "end": "セッションを終了",
+                "newSession": "このコンピューターで新しいセッション",
+                "help": "この一覧を表示",
+                "release": "ターミナルから離れる（操作中にこのページが受け取る唯一のキー）",
+                "close": "閉じる"
+            },
+            "actions": {
+                "menu": "セッションの操作",
+                "open": "開く",
+                "rename": "名前を変更",
+                "copyLink": "リンクをコピー",
+                "linkCopied": "リンクをコピーしました",
+                "end": "終了…",
+                "restart": "再起動",
+                "renameTitle": "セッション名を変更",
+                "renameLabel": "タイトル",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "restarted": "再起動しました",
+                "renamed": "名前を変更しました",
+                "ended": "終了しました",
+                "failed": "実行できませんでした: {hint}",
+                "failedGeneric": "実行できませんでした。"
+            },
+            "confirm": {
+                "endTitle": "{node} の「{title}」を終了しますか？",
+                "endBody": "プロセスは停止します。画面は保存され、後で再起動できます。",
+                "endRun": "{agent} の実行も同時に終了します。",
+                "end": "終了",
+                "ending": "終了中…",
+                "cancel": "キャンセル"
+            },
+            "limits": {
+                "sessions": "{node} にはすでに {count} 件のセッションがあります。新しく開始するには、どれかを終了してください。"
+            },
+            "a11y": {
+                "pane": "{node} の {title} のターミナル。{role}。",
+                "newSessionMenu": "{node} で新しいセッション",
+                "cardFull": "{who}、{title}、{state}、{node} 上"
+            },
+            "agentBlock": {
+                "title": "セッション",
+                "empty": "{agent} のセッションは、まだお使いのコンピューターにありません。",
+                "loadFailed": "セッションを読み込めませんでした。"
+            },
+            "replay": {
+                "title": "リプレイ · {title} · {node} · {date}",
+                "loading": "録画を読み込み中…",
+                "notRecorded": "このセッションは録画されていません。",
+                "expired": "録画は {days} 日後に削除されました。",
+                "nothingYet": "まだ何も録画されていません。",
+                "driverSpan": "{name}: {from}–{to} に操作",
+                "someone": "誰か",
+                "anAgent": "エージェント",
+                "play": "再生",
+                "pause": "一時停止",
+                "restart": "最初から",
+                "back10": "10 秒戻る",
+                "forward10": "10 秒進む",
+                "speed": "速度",
+                "position": "位置 {at} / {total}",
+                "failed": "録画を読み込めませんでした。"
+            },
+            "card": {
+                "you": "あなた: {text}",
+                "agent": "{who}: {text}",
+                "agentFallback": "エージェント",
+                "exited": "終了コード {code} で終了",
+                "unconfirmed": "完了する前に {node} が再起動しました",
+                "needsYouNoPrompt": "対応を待っています。セッションを開いて内容を確認してください",
+                "waiting": "待機 {span}",
+                "doneAgo": "{span} 前に完了",
+                "workingFor": "作業中 {span}",
+                "idleFor": "アイドル {span}",
+                "endedAgo": "{span} 前に終了",
+                "startingFor": "開始中 {span}",
+                "fromScreen": "画面から判定",
+                "openRun": "実行を開く"
+            },
+            "statusSource": {
+                "hooks": "ステータスは {provider} のフックから取得",
+                "partial": "許可の確認については画面からステータスを判定しています。正確に表示するには、{node} の {provider} を更新してください",
+                "codex": "ステータスは画面から判定（Codex はターンの終了時にのみ通知します）",
+                "screen": "ステータスは画面から判定",
+                "fromScreen": "画面から判定",
+                "shell": "シェル: エージェントのステータスなし",
+                "notifyReplaced": "ご自身の Codex の notify コマンドは、このセッションでは実行されません",
+                "noTokens": "ステータスの取得にモデルのトークンは消費しません"
+            },
+            "hookHealth": {
+                "badToken": "{node} 上の何かが、不正なトークンでフックのエンドポイントに送信しています（直近 1 分間に {count} 件）",
+                "spooled": "{count} 件のフックイベントが {node} に保留されており、ノードが復帰すると適用されます"
+            },
+            "attention": {
+                "asks": "確認: {prompt}",
+                "fallbackLabel": "回答を待っています",
+                "escDeny": "Esc = 拒否",
+                "escKeep": "Esc を押しても質問は残ります",
+                "orType": "または回答を入力",
+                "send": "送信",
+                "killSwitch": "Fleet の停止により一時停止中のため、回答は送信されません",
+                "alreadyAnswered": "ターミナルですでに回答済みです",
+                "unreachable": "{node} に到達できないため、回答は送信されません",
+                "failed": "回答は送信されませんでした",
+                "retry": "再試行"
+            },
+            "board": {
+                "heading": "セッション",
+                "needsYou": "要対応",
+                "working": "作業中",
+                "done": "完了",
+                "idle": "アイドル",
+                "emptyNeedsYou": "対応が必要なものはありません",
+                "emptyWorking": "作業中のものはありません",
+                "emptyDone": "今日完了したものはありません",
+                "emptyIdle": "アイドル状態のものはありません",
+                "empty": "セッションはまだありません。コンピューターで開始すると、必要な対応とともにここに表示されます。",
+                "newSession": "コンピューターでセッションを開始",
+                "toggleBoard": "ボード",
+                "toggleList": "リスト",
+                "filterAgent": "エージェント",
+                "filterComputer": "コンピューター",
+                "filterKind": "種類",
+                "filterState": "状態",
+                "allAgents": "すべてのエージェント",
+                "allComputers": "すべてのコンピューター",
+                "allKinds": "すべての種類",
+                "allStates": "すべての状態",
+                "loadFailed": "セッションを読み込めませんでした。",
+                "moved": "{title} が「{column}」に移動しました。"
+            },
+            "list": {
+                "day": "日",
+                "week": "週",
+                "you": "あなた",
+                "shells": "シェル",
+                "anAgent": "エージェント",
+                "dayHeading": "{period} · {who} ({count})",
+                "weekHeading": "{period} の週 · {who} ({count})",
+                "answer": "回答する",
+                "reasons": {
+                    "exit": "終了コード {code}",
+                    "user": "ユーザーが終了",
+                    "agent": "担当エージェントが終了",
+                    "nodeRestart": "コンピューターが再起動",
+                    "timeout": "タイムアウト",
+                    "killSwitch": "Fleet の停止",
+                    "drain": "ドレイン"
+                }
+            },
+            "byComputer": {
+                "online": "オンライン",
+                "offline": "オフライン",
+                "sessions": "{count, plural, other {# 件のセッション}}",
+                "manageOnly": "エージェントを使うには、ここで作業の受け付けを有効にする必要があります",
+                "newSession": "新しいセッション",
+                "noComputers": "コンピューターはまだありません。「Fleet → コンピューター」で追加してください。"
+            },
+            "palette": {
+                "needsYou": "要対応",
+                "recent": "最近のセッション"
+            }
+        },
+        "actions": {
+            "cancel": "キャンセル",
+            "anyway": "それでも{action}",
+            "typeNameToConfirm": "確認のため {name} と入力してください:",
+            "rootRequired": {
+                "title": "{name} でこの操作を行うにはパスワードが必要です",
+                "body": "Ever Works がパスワードを尋ねることはありません。{name} で次のコマンドを実行してください:",
+                "help": "または、ノードのユーザーがパスワードなしで実行できるように許可してください。Fleet ドキュメントの「Root actions」を参照してください。",
+                "windowsTitle": "{name} でこの操作を行うには管理者権限が必要です",
+                "windowsBody": "{name} で管理者として開いた PowerShell で実行してください:",
+                "windowsHelp": "または、ノードを管理者として実行してください。Fleet ドキュメントの「Root actions」を参照してください。",
+                "copy": "コマンドをコピー",
+                "close": "閉じる"
+            },
+            "states": {
+                "asking": "{name} に問い合わせ中…",
+                "slow": "{name} からまだ応答がありません。ビジー状態の可能性があります。",
+                "offline": "{name} はオフラインです。オンラインに戻ったらもう一度お試しください。",
+                "consentMissing": "{name} のマシン管理はオフになっているため、{family}を表示できません。そのコンピューターで次のコマンドを実行してください:",
+                "permissionDenied": "{name} の{family}を表示または変更できるのは所有者のみです。",
+                "killSwitch": "すべてのコンピューターが停止されています。設定 → Fleet で停止が解除されるまで、ライブ操作は一時停止されます。",
+                "killSwitchLastKnown": "すべてのコンピューターが停止されています。最後の応答を表示しています。操作は一時停止中です。",
+                "lastKnown": "{name} が前回の更新に応答しなかったため、最後の応答を表示しています。",
+                "unsupported": "{name} ではまだこの操作を行えません。",
+                "notFound": "このコンピューターはもうここにはありません。",
+                "failed": "{name} の{family}を読み取れませんでした。",
+                "tryAgain": "再試行"
+            }
+        },
+        "services": {
+            "title": "サービス",
+            "family": "サービス",
+            "heading": "{count, plural, other {サービス（#）}}",
+            "find": "サービスを検索…",
+            "order": "失敗を先頭に表示 · システム + ユーザー",
+            "refresh": "今すぐ更新",
+            "every30s": "30 秒ごと",
+            "ownerOnly": "{name} のサービスを変更できるのは所有者だけです。",
+            "noManager": "{name} には、Ever Works が対応しているサービスマネージャーがありません。「プロセス」タブと「Docker」タブは引き続き利用できます。",
+            "empty": "{name} には、Ever Works が一覧表示できるサービスがありません。",
+            "noMatch": "一致するサービスはありません。",
+            "listError": "{name} の {manager} サービスを一覧表示できませんでした: 「{message}」",
+            "userScope": "（ユーザー）",
+            "working": "処理中…",
+            "exited": "終了コード {code}",
+            "atBoot": "起動時",
+            "atLogin": "ログイン時",
+            "manual": "手動",
+            "more": "{name} のその他の操作",
+            "enableAtBoot": "コンピューターの起動時に開始",
+            "disableAtBoot": "コンピューターの起動時に開始しない",
+            "log": "ログ",
+            "copyName": "ユニット名をコピー",
+            "copied": "{name} をコピーしました。",
+            "copyFailed": "コピーできませんでした。",
+            "thisNodeTooltip": "これは Ever Works のノードそのものです。Ever Works がここから停止することはありません。",
+            "riskTooltip": "これを停止すると、{name} と Ever Works の接続が切れる可能性があります。",
+            "stillWorking": "{name} はまだ変更中です。完了すると一覧に反映されます。",
+            "done": "{action}: {name} の現在の状態: {state}。",
+            "actionFailed": "コンピューターで実行できませんでした。",
+            "actionFailedWith": "実行できませんでした: {hint}",
+            "act": {
+                "start": "起動",
+                "stop": "停止",
+                "restart": "再起動",
+                "enable": "コンピューターの起動時に開始",
+                "disable": "コンピューターの起動時に開始しない"
+            },
+            "risk": {
+                "node": "このノード",
+                "network": "ネットワーク",
+                "ssh": "リモートアクセス",
+                "vpn": "プライベートネットワーク",
+                "docker": "Docker"
+            },
+            "states": {
+                "running": "実行中",
+                "failed": "失敗",
+                "inactive": "非アクティブ",
+                "activating": "起動中…",
+                "deactivating": "停止中…",
+                "unknown": "不明"
+            },
+            "columns": {
+                "name": "名前",
+                "state": "状態",
+                "since": "継続時間 · 自動起動",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "actions": "アクション"
+            },
+            "dialog": {
+                "title": "{machine} で {name} を{action}しますか？",
+                "enableTitle": "{machine} の起動時に {name} を開始しますか？",
+                "disableTitle": "{machine} の起動時に {name} を開始しないようにしますか？",
+                "restartBody": "{name} は少しの間、利用できなくなります。",
+                "stopBody": "誰かが再び起動するまで、{name} は停止します。"
+            }
+        },
+        "processes": {
+            "title": "プロセス",
+            "family": "プロセス",
+            "busiest": "プロセス · CPU 使用率が高い順（全 {count} 件中）",
+            "largest": "プロセス · メモリ使用量が多い順（全 {count} 件中）",
+            "find": "プロセスを検索…",
+            "sortBy": "並べ替え",
+            "every5s": "5 秒ごと",
+            "ownerOnly": "{name} のプロセスを停止できるのは所有者だけです。",
+            "stop": "停止",
+            "kill": "強制終了",
+            "stopping": "停止中…",
+            "stillRunning": "まだ実行中です。強制終了しますか？",
+            "stillRunningHint": "「停止」から {seconds} 秒たってもまだ実行中のプロセスには、「強制終了」が表示されます。",
+            "gone": "{name}（{pid}）は停止しました。",
+            "signalFailed": "シグナルを送信できませんでした。",
+            "signalFailedWith": "シグナルを送信できませんでした: {hint}",
+            "protectedNode": "このノード",
+            "protectedInit": "ここからは操作できません",
+            "columns": {
+                "pid": "PID",
+                "name": "名前",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "owner": "所有者",
+                "runtime": "実行時間",
+                "command": "コマンド",
+                "actions": "アクション"
+            },
+            "gpu": {
+                "title": "GPU",
+                "label": "GPU",
+                "numbered": "GPU {index}",
+                "shared": "共有 {memory}",
+                "utilizationUnavailable": "使用率は取得できません"
+            },
+            "dialog": {
+                "stopTitle": "{machine} の {name}（{pid}）に SIGTERM を送信しますか？",
+                "killTitle": "{machine} の {name}（{pid}）に SIGKILL を送信しますか？",
+                "killBody": "プロセスは作業内容を保存できません。"
+            }
+        },
+        "ports": {
+            "title": "{name} のサーバー",
+            "live": "ライブ（{seconds} 秒）",
+            "openAPort": "ポートを開く…",
+            "openAPortLabel": "監視するポート",
+            "openAPortAdd": "監視",
+            "openAPortInvalid": "ポートは 1 から 65535 までの数字です。",
+            "waiting": "サーバーを待機中…",
+            "watchLive": "監視中です。サーバーが起動すると、この行がライブになります。",
+            "removeWatch": ":{port} の監視をやめる",
+            "stopped": "停止済み",
+            "localOnly": "{name} 本体からのみ",
+            "noTitle": "（タイトルなし）",
+            "https": "https",
+            "noHttpAnswer": "HTTP 応答なし",
+            "otherPorts": "{count, plural, other {その他のポート # 個}}",
+            "systemPorts": "{count, plural, other {システムポート # 個（非表示）}}",
+            "show": "表示",
+            "hide": "非表示",
+            "open": "開く",
+            "openMenu": ":{port} を開く方法",
+            "rowMenu": ":{port} のその他の操作",
+            "openOnDesktop": "デスクトップで開く",
+            "openInPreview": "プレビュー用ブラウザーで開く",
+            "copyAddress": "アドレスをコピー",
+            "copied": "アドレスをコピーしました",
+            "showInProcesses": "「プロセス」で表示",
+            "showInDocker": "「Docker」で表示",
+            "openedDesktop": "{name} のデフォルトのブラウザーで {url} を開きました。",
+            "watchDesktop": "デスクトップを閲覧",
+            "openFailed": ":{port} を開けませんでした",
+            "noOpen": "{name} のサーバーを開けるのは所有者だけです",
+            "reasons": {
+                "attendMissing": "ライブ閲覧がオフになっています。そのコンピューターで {command} を実行してください",
+                "desktopFamily": "{name} のデスクトップを操作する権限がありません",
+                "noDesktop": "{name} には、ノードがブラウザーを開けるデスクトップがありません",
+                "previewOff": "{name} ではプレビュー用ブラウザーがオフになっています。「設定」でオンにしてください",
+                "noBrowser": "{name} にブラウザーが見つかりません。Chrome、Edge、Chromium のいずれかをインストールするか、使用するブラウザーの場所をノードに指定してください。",
+                "portsFamily": "{name} のサーバーを開けるのは所有者だけです"
+            },
+            "states": {
+                "loading": "{name} に、待ち受け中のポートを問い合わせています…",
+                "slow": "{name} からまだ応答がありません。",
+                "empty": "{name} で待ち受けているものはありません。サーバーを起動するか、サーバーの起動を監視するポートを入力してください。",
+                "error": "{name} のポートを一覧表示できませんでした",
+                "offline": "{name} は接続されていません",
+                "consentMissing": "ポートを表示するには、{name} でマシン管理を有効にする必要があります",
+                "permissionDenied": "{name} のポートを表示する権限がありません",
+                "unsupported": "{name} ではまだポートを一覧表示できません",
+                "killSwitch": "Fleet が停止されています。解除されるまで何も開けません",
+                "lastKnown": "最後に読み取った一覧を表示しています。",
+                "tryAgain": "再試行"
+            },
+            "preview": {
+                "title": "プレビュー · {name} · :{port} · プレビュー用プロファイル",
+                "live": "ライブ",
+                "refresh": "画像を更新",
+                "close": "プレビューを閉じる",
+                "connecting": "{name} でプレビュー用ブラウザーを起動中…",
+                "driving": "あなたが {name} のプレビュー用ブラウザーを操作中です。これはあなた専用で、このプロファイルを使用するエージェントはありません。",
+                "endsIn": "画面を離れたとき、または {time} 後に終了します。",
+                "ended": "このプレビューは終了しました。一覧からもう一度開いてください。",
+                "a11y": "{name} の :{port} のプレビュー"
+            },
+            "servers": {
+                "title": "サーバー",
+                "otherPorts": "{count, plural, other {その他のポート # 個}}",
+                "open": "「ポート」タブを開く"
+            },
+            "settings": {
+                "title": "プレビュー用ブラウザー",
+                "body": "「開く」で、どのエージェントも使用しないこのコンピューターのブラウザープロファイルにページを表示できるようにします。",
+                "saved": "保存しました。",
+                "failed": "プレビュー用ブラウザーのオンとオフを切り替えられませんでした。"
+            },
+            "tunnel": {
+                "button": "自分のブラウザーでプレビュー",
+                "previewing": "プレビュー中",
+                "timeLeft": "残り {time}",
+                "requests": "{count, plural, other {# リクエスト}}",
+                "reopen": "開く",
+                "close": "プレビューを閉じる",
+                "copyLink": "リンクをコピー",
+                "copied": "リンクをコピーしました。このブラウザーでのみ開けます",
+                "limit": "すでに 4 件のプレビューを開いています。1 件閉じてください。",
+                "limitRow": ":{port}（残り {left}）",
+                "failed": "プレビューを開けませんでした",
+                "openedByAgent": "エージェントがあなたのために開きました"
+            },
+            "watch": "監視",
+            "watchStopped": "{name} の :{port} のサーバーが停止しました",
+            "dismiss": "閉じる"
+        },
+        "logs": {
+            "palette": "{name} のログ",
+            "groups": {
+                "system": "システム",
+                "files": "ファイル",
+                "containers": "コンテナ",
+                "services": "サービス",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "システムログ",
+                "file": "ファイル",
+                "container": "コンテナ",
+                "service": "サービス",
+                "runner": "Actions ランナー"
+            },
+            "sources": {
+                "title": "ソース",
+                "refresh": "ログの一覧を更新",
+                "every": "{seconds} 秒",
+                "loading": "{node} にログを問い合わせ中…",
+                "rootOnly": "root のみ",
+                "needsAdmin": "管理者権限が必要",
+                "gone": "消失",
+                "failed": "失敗",
+                "openFile": "ファイルを開く…",
+                "openFilePlaceholder": "ファイルを開く… 例: /var/log/nginx/error.log",
+                "openFileNotAbsolute": "/ またはドライブ文字で始まるフルパスを入力してください。"
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "左側でログを選択すると、内容を確認できます。",
+                "live": "● ライブ",
+                "reconnecting": "○ 再接続中",
+                "pause": "一時停止",
+                "resume": "再開",
+                "follow": "追従",
+                "following": "追従中",
+                "notFollowing": "追従していません。一番下までスクロールすると追従を再開します。",
+                "filterPlaceholder": "絞り込み…",
+                "copySelection": "選択範囲をコピー",
+                "copyAllShown": "表示中の内容をすべてコピー",
+                "copied": "コピーしました",
+                "download": "表示中の行をダウンロード",
+                "jumpToLatest": "↓ 新しい行 {count} 件: 最新へ移動",
+                "reopen": "開き直す",
+                "loadEarlier": "以前の 500 行を読み込む",
+                "loadingEarlier": "以前の行を読み込み中…",
+                "noEarlier": "これより前の行はありません",
+                "noEarlierContainer": "コンテナログの以前の行はここには残りません。保持量は Docker のログドライバーによって制限されます",
+                "levelError": "✖ エラー",
+                "levelWarning": "⚠ 警告",
+                "footerFollowing": "追従中",
+                "footerPaused": "一時停止中 · 新しい行 {count} 件",
+                "footerFiltered": "{held} 行中 {shown} 行を表示 · フィルター: {filter}",
+                "footerHeld": "{count} 行を保持",
+                "footerBytes": "{bytes} を読み取り",
+                "footerRedactions": "{count, plural, other {伏せ字 # 件}}",
+                "footerDropped": "{count} 行をスキップしました。ログの速度が回線を上回っています",
+                "footerDiscarded": "古い {count} 行を破棄しました（保持は最大 5,000 行）",
+                "mergedTitle": "{title} · ソース {count} 件 · {node}",
+                "mergedTitleNoName": "{count} 件のログを統合 · {node}",
+                "mergedHint": "Ctrl または ⌘ を押しながらソースをクリックすると、この表示に追加できます（最大 12 件）。"
+            },
+            "notices": {
+                "groupMembership": "このユーザーのエントリのみを表示しています。システムログ全体を表示するには、{node} で次を実行し:",
+                "groupMembershipAfter": "もう一度サインインしてください。",
+                "gone": "{source} はなくなりました",
+                "stopped": "{source} は停止しました"
+            },
+            "states": {
+                "loading": "{node} に最新の 500 行を問い合わせ中…",
+                "loadingSlow": "{node} からまだ応答がありません。ビジー状態の可能性があります。",
+                "loadingAbandoned": "{node} から応答がありませんでした",
+                "error": "{node} の {source} を読み取れませんでした",
+                "listError": "{node} のログの一覧を取得できませんでした。",
+                "tryAgain": "再試行",
+                "empty": "{node} にはまだ読み取れるログがありません",
+                "emptyBody": "このコンピューターの共有フォルダーにログファイルがなく、コンテナもありません。また、ノードのユーザーはシステムログを読み取れません。--files-root でフォルダーを共有するか、Docker をインストールしてから、もう一度開いてください。",
+                "offline": "{node} はオフラインです（最終確認 {relative}）。",
+                "offlineNever": "{node} はオフラインです。",
+                "unreachable": "{node} は現在接続されていません。",
+                "consentMissing": "ログを表示するには、このコンピューターでマシン管理を有効にする必要があります。",
+                "consentCommand": "{node} で次のコマンドを実行してください:",
+                "permissionDenied": "{node} のログを読めるのは所有者のみです。",
+                "desktopNode": "この種類のノードではまだ利用できません。",
+                "killSwitch": "追従を停止しました: すべてのコンピューターが停止されています。",
+                "killSwitchTab": "すべてのコンピューターが停止されています。停止が解除されると、ログを再び開けます。",
+                "lost": "ライブ接続が切れました。続けるには開き直してください。"
+            },
+            "a11y": {
+                "sources": "ログのソース",
+                "region": "ログ: {source}",
+                "following": "追従中",
+                "paused": "一時停止中、新しい行 {count} 件"
+            }
+        },
+        "operations": {
+            "cancelled": "{title}: 停止済み",
+            "interrupted": "{title}: 完了前にコンピューターとの接続が切れました",
+            "failed": "{title}: 失敗しました。{hint}",
+            "reconnecting": "再接続中…",
+            "stop": "停止",
+            "retry": "再試行",
+            "dismiss": "閉じる"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "コンテナ ({count})",
+                "images": "イメージ ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "コンテナを実行",
+            "run": "実行",
+            "pull": "プル",
+            "pullLabel": "プルするイメージ",
+            "removeUnused": "未使用を削除",
+            "removeUnusedCount": "未使用を削除（{count} · {size}）",
+            "logs": "ログ",
+            "working": "処理中…",
+            "ownerOnly": "{name} のコンテナとイメージを変更できるのは所有者だけです。",
+            "notInstalled": "{name} には Docker がインストールされていません。",
+            "installLink": "Docker のインストール方法",
+            "daemonDown": "{name} には Docker がインストールされていますが、実行されていません。",
+            "startDocker": "「サービス」タブから Docker を起動",
+            "noContainers": "{name} にはまだコンテナがありません。",
+            "done": "{action}: {name}。",
+            "actionFailed": "コンピューターで実行できませんでした。",
+            "actionFailedWith": "実行できませんでした: {hint}",
+            "running": "{name} で {image} を実行中",
+            "ran": "{image} を実行しました",
+            "pulling": "{name} で {ref} をプル中",
+            "pulled": "{ref} をプルしました",
+            "pruning": "{name} の未使用イメージを削除中",
+            "pruned": "未使用イメージを削除しました",
+            "nothingToRemove": "削除するものはありません。{name} のイメージはすべて使用中です。",
+            "imageRemoved": "{name} を削除しました。",
+            "act": {
+                "start": "起動",
+                "stop": "停止",
+                "restart": "再起動",
+                "remove": "削除"
+            },
+            "columns": {
+                "name": "名前",
+                "image": "イメージ",
+                "state": "状態",
+                "ports": "ポート",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "project": "Compose",
+                "actions": "アクション"
+            },
+            "images": {
+                "empty": "{name} にはイメージがありません。",
+                "usedBy": "コンテナ {count} 個が使用中",
+                "unused": "未使用",
+                "inUseHint": "コンテナがこのイメージを使用しています。先にコンテナを削除してください。",
+                "columns": {
+                    "tag": "イメージ",
+                    "id": "ID",
+                    "size": "サイズ",
+                    "age": "経過時間",
+                    "used": "使用状況"
+                }
+            },
+            "dialog": {
+                "title": "{machine} で {name} を{action}しますか？",
+                "removeBody": "コンテナが削除されます。匿名ボリュームは保持されます。名前付きボリュームがここから削除されることはありません。",
+                "pullTitle": "{machine} で {ref} をプルしますか？",
+                "removeImageTitle": "{machine} から {name} を削除しますか？",
+                "pruneTitle": "{machine} から未使用のイメージをすべて削除しますか？",
+                "pruneBody": "どのコンテナも使用していない {count} 個のイメージ（{size}）が削除されます。"
+            },
+            "runDialog": {
+                "title": "{name} でコンテナを実行",
+                "pullsNote": "イメージがまだ {name} にない場合はプルします。",
+                "image": "イメージ",
+                "name": "名前",
+                "ports": "ポート（ホスト → コンテナ）",
+                "hostPort": "ホストのポート",
+                "containerPort": "コンテナのポート",
+                "addPort": "ポートを追加",
+                "env": "環境変数",
+                "envNote": "値は保存されず、再表示されることもありません。",
+                "envName": "名前",
+                "envValue": "値",
+                "addEnv": "変数を追加",
+                "volumes": "ボリューム",
+                "volumesNote": "名前付きボリューム、または {name} の共有フォルダー内のフォルダー。",
+                "volumeSource": "ボリュームまたはフォルダー",
+                "volumeTarget": "コンテナ内のパス",
+                "readOnly": "読み取り専用",
+                "addVolume": "ボリュームを追加",
+                "restart": "再起動ポリシー",
+                "command": "コマンド",
+                "preview": "実行内容",
+                "removeRow": "この行を削除",
+                "cancel": "キャンセル",
+                "run": "実行"
+            },
+            "compose": {
+                "loading": "Compose プロジェクトを読み込み中…",
+                "empty": "{name} には Compose プロジェクトがありません。",
+                "projects": "Compose プロジェクト",
+                "pick": "プロジェクトを選択すると、サービスが表示されます。",
+                "filesMissing": "ファイルなし",
+                "filesMissingHint": "このプロジェクトの Compose ファイルがなくなっています。実行できるのは「停止して削除」だけです。",
+                "picture": "図",
+                "list": "リスト",
+                "logs": "ログ",
+                "pictureLabel": "{count} 個のサービスとその依存関係の図",
+                "act": {
+                    "up": "起動",
+                    "down": "停止して削除",
+                    "restart": "再起動",
+                    "pull": "プル"
+                },
+                "dialog": {
+                    "up": "{machine} で {name} を起動しますか？",
+                    "down": "{machine} で {name} を停止して削除しますか？",
+                    "restart": "{machine} で {name} を再起動しますか？",
+                    "pull": "{machine} で {name} のイメージをプルしますか？",
+                    "downKeeps": "{count} 個のコンテナとネットワークが削除されます。名前付きボリューム（{volumes}）は保持されます。",
+                    "downKeepsNone": "{count} 個のコンテナとネットワークが削除されます。名前付きボリュームがここから削除されることはありません。"
+                },
+                "running": {
+                    "up": "{machine} で {name} を起動中",
+                    "down": "{machine} で {name} を停止して削除中",
+                    "restart": "{machine} で {name} を再起動中",
+                    "pull": "{machine} で {name} のイメージをプル中"
+                },
+                "done": {
+                    "up": "{name} を起動しました",
+                    "down": "{name} を停止して削除しました",
+                    "restart": "{name} を再起動しました",
+                    "pull": "{name} のイメージをプルしました"
+                },
+                "edge": {
+                    "grey": "{from} は {to} に依存しています",
+                    "amber": "{from} は {to} が正常になるのを待っています",
+                    "red": "{from} は、停止中の {to} に依存しています"
+                },
+                "state": {
+                    "absent": "未作成",
+                    "stopped": "停止済み"
+                },
+                "columns": {
+                    "service": "サービス",
+                    "image": "イメージ",
+                    "state": "状態",
+                    "health": "ヘルス",
+                    "ports": "ポート",
+                    "volumes": "ボリューム",
+                    "networks": "ネットワーク"
+                }
+            },
+            "runsHere": {
+                "title": "ここで実行",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "コンテナ内のシェル",
+                "failed": "シェルを起動できませんでした。",
+                "failedWith": "シェルを起動できませんでした: {hint}"
+            }
+        },
+        "virtual": {
+            "menu": {
+                "addItem": "新しい仮想コンピューター…",
+                "newOnHost": "新しい仮想コンピューター…",
+                "noHost": "仮想コンピューターをホストできるコンピューターが Fleet にまだありません。Docker が入っていて、--manage 付きで起動した Linux または macOS コンピューターが必要です"
+            },
+            "create": {
+                "title": "新しい仮想コンピューター",
+                "description": "コンテナはホストのカーネルを共有し、約 1 分で使えるようになります。独立したコンピューターとして自動的に登録されます。",
+                "name": "名前",
+                "nameHint": "小文字の英字、数字、ハイフンで 2～39 文字",
+                "system": "システム",
+                "groupVm": "VM",
+                "groupContainer": "コンテナ",
+                "host": "ホスト",
+                "chooseForMe": "自動で選択",
+                "chooseForMeNamed": "自動で選択: {name}",
+                "hostLine": "{name}: メモリの空き {memory}、ディスクの空き {disk}",
+                "cpus": "CPU",
+                "memory": "メモリ",
+                "disk": "ディスク",
+                "theHost": "ホスト",
+                "noteContainer": "コンテナは {host} のカーネルを共有し、systemd はありません。{host} の CPU、メモリ、ディスクを使用します。料金は発生せず、クレジットも消費しません。約 1 分で使えるようになります。独立したコンピューターとして自動的に登録されます。",
+                "noteVm": "Windows は約 6 GB をダウンロードし、15～30 分で自動的にインストールされます。Windows 内でプロダクトキーを追加するまで、ライセンス認証されていない状態のままです。アカウントのパスワードは {host} で生成され、{host} にのみ保管されます。",
+                "cancel": "キャンセル",
+                "createContainer": "コンテナを作成",
+                "createVm": "VM を作成",
+                "created": "{host} に {name} を作成中です",
+                "failed": "仮想コンピューターを作成できませんでした。",
+                "loadFailed": "ホストにできるコンピューターを読み取れませんでした。"
+            },
+            "reasons": {
+                "offline": "{name} はオフラインです",
+                "consentMissing": "管理がオフです。{name} でノードを --manage 付きで起動してください",
+                "noDocker": "{name} に Docker が見つかりませんでした",
+                "noKvm": "Windows VM には、Linux x86-64 ホストの /dev/kvm が必要です",
+                "windowsHost": "{name} は仮想コンピューターをホストできません",
+                "isVirtual": "{name} はホストにできません。それ自体が仮想コンピューターです",
+                "limit": "{name} はすでに {limit} 台の仮想コンピューターをホストしています",
+                "unsupportedArch": "{name} のプロセッサーでは利用できません",
+                "desktopNode": "この種類のノードではまだ利用できません",
+                "permissionDenied": "{name} にコンピューターを作成できるのは所有者だけです",
+                "notUpgraded": "{name} に仮想コンピューターを作成するには、{name} の Ever Works ノードを更新してください",
+                "noWindowsImage": "{name} に Windows のインストーラーイメージが設定されていません"
+            },
+            "progress": {
+                "label": "進捗",
+                "queued": "ホストを待機中",
+                "pullingImage": "イメージをプル中",
+                "downloadingWindows": "Windows をダウンロード中",
+                "installing": "インストール中",
+                "firstBoot": "初回起動",
+                "starting": "起動中",
+                "installingRuntime": "ノードランタイムをインストール中",
+                "enrolling": "登録中",
+                "online": "オンライン"
+            },
+            "state": {
+                "creating": "作成中",
+                "installing": "インストール中",
+                "enrolling": "登録中",
+                "starting": "起動中",
+                "running": "オンライン",
+                "stopping": "停止中",
+                "stopped": "停止済み",
+                "failed": "失敗",
+                "notEnrolled": "インストール済み、未登録",
+                "gone": "消失",
+                "destroying": "破棄中"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "ライセンス未認証",
+                "failed": "失敗: {reason}",
+                "gone": "オフライン。コンテナが {host} からなくなっています",
+                "notEnrolled": "作成されましたが、登録されていません。登録を再試行するか、破棄してください。"
+            },
+            "runsHere": {
+                "freeMemory": "メモリの空き {free}（{reserved} は仮想コンピューター用に予約済み）"
+            },
+            "power": {
+                "start": "起動",
+                "stop": "停止",
+                "starting": "{name} を起動中",
+                "stopping": "{name} を停止中",
+                "stoppingVm": "{name} を停止中。Windows には最大 2 分の猶予があります",
+                "stopTitle": "{name} を停止しますか？",
+                "stopBody": "コンテナは 10 秒以内に停止します。コンテナ上のセッションは終了します。",
+                "stopBodyVm": "Windows にシャットダウンを要求し、最大 2 分待ちます。VM 上のセッションは終了します。",
+                "retryEnrollment": "登録を再試行",
+                "retrying": "{name} に新しい登録トークンを渡しています",
+                "failed": "実行できませんでした。",
+                "notAllowed": "{name} 上のコンピューターを変更できるのは所有者だけです"
+            },
+            "destroy": {
+                "button": "破棄…",
+                "title": "{name} を破棄しますか？",
+                "body": "コンテナと、{host} のノードデータフォルダーにあるそのディスクを削除します。この操作は元に戻せません。ジョブ履歴は保持されます。",
+                "bodyVm": "VM と、{host} のノードデータフォルダーにあるそのディスクを削除します。この操作は元に戻せません。ジョブ履歴は保持されます。",
+                "confirm": "破棄",
+                "started": "{name} を破棄中です"
+            },
+            "password": {
+                "button": "パスワードをコピー",
+                "title": "{name} のパスワード",
+                "description": "VM の作成時に {host} で生成され、{host} にのみ保管されています。パスワードを表示すると、監査ログに記録されます。",
+                "reveal": "1 回だけ表示",
+                "show": "表示",
+                "hide": "非表示",
+                "copy": "コピー",
+                "copied": "パスワードをコピーしました",
+                "copyFailed": "パスワードをコピーできませんでした。",
+                "hidesIn": "{seconds} 秒後に非表示になります",
+                "close": "閉じる",
+                "failed": "パスワードを表示できませんでした。"
+            },
+            "resize": {
+                "button": "サイズを変更…",
+                "title": "{name} のサイズを変更",
+                "description": "新しいサイズは次回の起動時から適用されます。",
+                "cpus": "CPU",
+                "memory": "メモリ",
+                "cancel": "キャンセル",
+                "apply": "サイズを変更",
+                "started": "{name} のサイズを変更中",
+                "failed": "サイズを変更できませんでした。"
+            },
+            "rebuild": {
+                "button": "再構築…",
+                "title": "{name} を再構築しますか？",
+                "body": "現在のイメージからコンテナを作り直します。ホームフォルダーと Fleet への登録は保持されます。コンテナ上のセッションは終了します。",
+                "confirm": "再構築",
+                "started": "{name} を再構築中"
+            },
+            "watch": {
+                "button": "インストールを見る",
+                "opened": "{host} でインストーラーの画面を開きました",
+                "failed": "インストーラーの画面を開けませんでした。"
+            },
+            "activation": {
+                "note": "Windows 内でプロダクトキーを追加するまで、Windows はライセンス認証されていない状態のままです。Ever Works はプロダクトキーを提供しません。"
+            },
+            "palette": {
+                "newVirtual": "新しい仮想コンピューター",
+                "start": "{name} を起動",
+                "stop": "{name} を停止"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "ルート",
+                "checkout": "{name}（チェックアウト）",
+                "workspace": "ワークスペースのルート",
+                "loading": "{node} のフォルダーを読み取り中…"
+            },
+            "breadcrumb": {
+                "label": "フォルダー",
+                "top": "{root} の最上位"
+            },
+            "hidden": "隠しファイル",
+            "refresh": "更新",
+            "loading": "{folder} の一覧を取得中…",
+            "grid": {
+                "label": "{folder} のファイル",
+                "name": "名前",
+                "size": "サイズ",
+                "modified": "更新日時",
+                "kind": "種類",
+                "select": "{name} を選択",
+                "selectAll": "すべて選択",
+                "parent": "1 つ上のフォルダーへ",
+                "empty": "このフォルダーは空です。",
+                "truncated": "{total} 件中、最初の {shown} 件を表示しています。一度に選択できるのは 5,000 件未満です。",
+                "open": "{name} を開く",
+                "kinds": {
+                    "file": "ファイル",
+                    "folder": "フォルダー",
+                    "link": "リンク",
+                    "other": "その他"
+                },
+                "flags": {
+                    "credential": "認証情報の可能性",
+                    "linkInside": "リンク（ルート内）",
+                    "linkOutside": "ルートの外を参照",
+                    "linkBroken": "リンク切れ"
+                },
+                "keyboardHint": "矢印キーで移動、Space で選択、Enter で開く、Backspace で上の階層へ。"
+            },
+            "actions": {
+                "selected": "{count, plural, other {# 件を選択中}} · {size}",
+                "download": "ダウンロード",
+                "upload": "ファイルをアップロード",
+                "uploadFolder": "フォルダーをアップロード",
+                "copy": "別のコンピューターにコピー…",
+                "delete": "削除",
+                "tooMany": "選択を 5,000 件未満にしてください",
+                "checking": "確認中…",
+                "dropHint": "ここにファイルをドロップすると {folder} にアップロードします"
+            },
+            "conflicts": {
+                "title": "{total} 件中 {count} 件が {folder} にすでに存在します",
+                "line": "{size} · {node} での更新日時: {when}",
+                "replace": "置き換える",
+                "skip": "スキップ",
+                "others": "{count, plural, =0 {} other {ほかの # 件は新規です。}}",
+                "cancel": "キャンセル",
+                "skipAll": "すべてスキップ",
+                "replaceAll": "すべて置き換える",
+                "upload": "アップロード",
+                "tooManyChoices": "個別の選択が多すぎます。「すべて置き換える」または「すべてスキップ」を使用してください。"
+            },
+            "delete": {
+                "titleOne": "{node} から {name} を削除しますか？",
+                "titleMany": "{node} の {folder} から {count} 件の項目を削除しますか？",
+                "body": "この操作は元に戻せません。",
+                "typeOne": "確認のため名前を入力してください:",
+                "typeMany": "確認のためフォルダー名（{name}）を入力してください:",
+                "cancel": "キャンセル",
+                "confirm": "削除",
+                "working": "削除中…",
+                "done": "{count, plural, other {# 件の項目を削除しました。}}"
+            },
+            "credential": {
+                "title": "認証情報ファイルの可能性があります（{name}）。それでもダウンロードしますか？",
+                "titleMany": "{count, plural, other {# 件のファイルが認証情報ファイルの可能性があります}}（{name}…）。それでもダウンロードしますか？",
+                "body": "送信先はお使いのブラウザーのみです。",
+                "cancel": "キャンセル",
+                "confirm": "ダウンロード",
+                "titleCopy": "認証情報ファイルの可能性があります（{name}）。それでもコピーしますか？"
+            },
+            "operations": {
+                "title": "操作",
+                "download": "⬇ {label} → お使いのブラウザー",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "キャンセル",
+                "done": "完了: {size}、{seconds} 秒",
+                "cancelled": "キャンセル済み: {moved} を転送しました。{node} に不完全なファイルは残っていません。",
+                "interrupted": "中断: {moved} を転送した後、{node} がオフラインになりました。",
+                "failed": "失敗: {hint}",
+                "starting": "開始中…",
+                "uploaded": "{count, plural, other {# 件の項目をアップロードしました}}: 置き換え {replaced} 件、スキップ {skipped} 件。"
+            },
+            "footer": {
+                "roots": "{node} で表示できるのは次のルートのみです: {list}。",
+                "checkouts": "{count, plural, other {# 件のチェックアウト}}",
+                "workspace": "ワークスペースのルート",
+                "howRoots": "ルートの仕組み",
+                "cost": "転送にクレジットはかかりません。今回は Ever Works 経由で {current} を転送しました。今日の合計: {today}。",
+                "costIdle": "転送にクレジットはかかりません。今日の Ever Works 経由の転送量: {today}。"
+            },
+            "states": {
+                "offline": "{node} はオフラインです（最終確認 {relative}）",
+                "offlineNever": "{node} はオフラインです",
+                "consentMissing": "{node} のマシン管理はオフになっています",
+                "consentCommand": "{node} で次のコマンドを実行してください:",
+                "noRoots": "{node} には Ever Works が表示できるフォルダーがありません",
+                "noRootsCommand": "{node} で次を実行して追加してください:",
+                "permissionDenied": "{node} のファイルを閲覧できるのは所有者のみです",
+                "desktopNode": "この種類のコンピューターではまだ利用できません",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "unreachable": "{node} に接続できませんでした",
+                "listError": "{node} でこのフォルダーの一覧を取得できませんでした",
+                "tryAgain": "再試行"
+            },
+            "errors": {
+                "entries": "選択を 5,000 件未満にしてください",
+                "bytes": "1 回の転送は最大 2 GB です。選択を減らしてください",
+                "name": "{name} の名前はこのコンピューターでは使用できません",
+                "generic": "予期せぬエラーが発生しました: {hint}"
+            },
+            "a11y": {
+                "notices": "ファイルに関する通知"
+            },
+            "copy": {
+                "title": "{node} から{count, plural, other { # 件の項目}}（{size}）をコピー",
+                "through": "Ever Works を経由します。{from} と {to} が直接通信することはありません。",
+                "another": "もう一方のコンピューター",
+                "computer": "コピー先のコンピューター",
+                "loading": "コンピューターを読み取り中…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "この種類のコンピューターではまだ利用不可",
+                    "offline": "オフライン",
+                    "unmanaged": "管理オフ",
+                    "noFolders": "共有フォルダーなし"
+                },
+                "root": "ルート",
+                "folder": "フォルダー",
+                "badFolder": "このパスはルートの外に出ています",
+                "browse": "フォルダー",
+                "cancel": "キャンセル",
+                "submit": "確認してコピー",
+                "unreachable": "そのコンピューターに接続できませんでした",
+                "started": "{node} に{count, plural, other { # 件の項目}}をコピー中…"
+            }
+        },
+        "desktop": {
+            "paste": {
+                "allow": "このデスクトップへの貼り付けを許可",
+                "open": "テキストを貼り付け…",
+                "shortcut": "Ctrl/⌘+Shift+V",
+                "takeControlFirst": "先に操作権を取得してください",
+                "switchOnFirst": "先にこのデスクトップへの貼り付けをオンにしてください",
+                "pasted": "{node} に {size} を貼り付けました。",
+                "title": "{node} にテキストを貼り付け",
+                "body": "{node} の画面でフォーカスのある場所に貼り付けられます。そのコンピューターからは何も読み取りません。",
+                "textLabel": "貼り付けるテキスト",
+                "size": "{size} / {cap}",
+                "reread": "クリップボードを再度読み取る",
+                "secret": "シークレットが含まれているようです。{node} にのみ送信され、保存されることはありません。",
+                "tooLarge": "1 回に貼り付けられるテキストは最大 256 KB です",
+                "clipboardDenied": "ブラウザーがクリップボードを共有しませんでした。代わりに、テキストを入力欄に貼り付けてください。",
+                "cancel": "キャンセル",
+                "paste": "貼り付け",
+                "failed": "貼り付けに失敗しました"
+            },
+            "checking": "{name} のデスクトップを確認中…",
+            "watch": "デスクトップを閲覧",
+            "opening": "開いています…",
+            "watchHint": "{name} の画面全体（すべてのウィンドウ、システムバー、ポインター）を表示します。閲覧しても {name} では何も一時停止されず、クレジットも消費しません。",
+            "connecting": "表示を準備中… {name} に画像を要求しています。",
+            "stalled": "ストリームが停滞しています。新しい画像を待っています",
+            "ended": "ストリームが停止しました。コンピューターがビジー状態かスリープ中の可能性があります。",
+            "reconnect": "再接続",
+            "refresh": "画像を更新",
+            "end": "閲覧を終了",
+            "live": "ライブ",
+            "strip": "{name} · デスクトップ · ディスプレイ {index} / {count} · {quality}",
+            "noCredits": "この閲覧でクレジットは消費しません。",
+            "bandwidth": "通信量: {amount}",
+            "status": {
+                "watching": "閲覧中です。{name} では何も一時停止されていません。"
+            },
+            "quality": {
+                "label": "画質",
+                "sharp": "鮮明",
+                "smooth": "なめらか",
+                "steady": "安定"
+            },
+            "displays": {
+                "label": "ディスプレイ",
+                "option": "ディスプレイ {index} · {name} · {size}",
+                "primary": "メイン",
+                "virtual": "仮想",
+                "remembered": "{name} での選択を記憶しています。",
+                "fellBack": "選択したディスプレイがなくなったため、{current} を表示しています。"
+            },
+            "helper": {
+                "reducedTrust": "信頼レベルが低い状態です。{name} の画面ヘルパーはハッシュで固定されているだけで、署名されていません。",
+                "fingerprint": "フィンガープリント {prefix}…",
+                "unpublished": "所有者が自ら承認したビルドです。",
+                "signedAvailable": "署名済みのヘルパーを利用できます。そのコンピューターで次を実行してください:"
+            },
+            "stage": {
+                "label": "{name} のデスクトップ、閲覧中"
+            },
+            "errors": {
+                "generic": "デスクトップを表示できませんでした。しばらくしてからもう一度お試しください。"
+            },
+            "unavailable": {
+                "killSwitch": {
+                    "title": "すべてのコンピューターが停止されています",
+                    "body": "Fleet 全体の停止がオンになっています。デスクトップを再び表示するには、設定 → Fleet で解除してください。"
+                },
+                "kindUnsupported": {
+                    "title": "この種類のコンピューターではまだ利用できません",
+                    "body": "デスクトップアプリは、ここではまだ画面を表示できません。"
+                },
+                "offline": {
+                    "title": "{name} はオフラインです",
+                    "body": "最終確認: {lastSeen}。"
+                },
+                "consentMissing": {
+                    "title": "{name} ではライブ閲覧がオフになっています",
+                    "body": "{name} でノードを --attend を付けて起動してください。{name} で次を実行します:"
+                },
+                "permissionDenied": {
+                    "title": "{name} の画面を見られるのは所有者だけです",
+                    "body": "組織のメンバーに「デスクトップ」を許可するよう、所有者に依頼してください。"
+                },
+                "waylandUnsupported": {
+                    "title": "{name} は Wayland を使用しています",
+                    "body": "デスクトップの表示には X11 セッションが必要です。Wayland にはまだ対応していません。"
+                },
+                "helperMissing": {
+                    "title": "{name} はまだデスクトップを表示できません",
+                    "body": "画面ヘルパーがインストールされていません。{name} で次を実行してください:"
+                },
+                "helperUnadmitted": {
+                    "title": "{name} の画面ヘルパーが承認を待っています",
+                    "body": "{name} 本体で承認してください。そのコンピューターで次を実行します:"
+                },
+                "helperUntrusted": {
+                    "title": "{name} の画面ヘルパーが、承認後に変更されています",
+                    "body": "もう一度承認するまで何も開始されません。{name} で確認してください:"
+                },
+                "noDisplaySession": {
+                    "title": "{name} には誰もサインインしていません",
+                    "body": "デスクトップを表示するには、そのコンピューターでサインインしてください。"
+                },
+                "permissionScreenRecording": {
+                    "title": "{name} で画面収録が許可されていません",
+                    "body": "{name} 本体で許可する必要があります。ハッシュで固定されたヘルパーは、更新のたびに再度許可を求めます。"
+                },
+                "linkUnavailable": {
+                    "title": "{name} は現在接続されていません",
+                    "body": "自動的に再接続します。しばらくしてからもう一度お試しください。"
+                },
+                "settingsOn": "{name} で: {path} → ever-works-screen を許可してください。",
+                "browserStill": "このコンピューターでのエージェントのブラウザーは引き続き閲覧できます。",
+                "copy": "コピー",
+                "copied": "コピーしました",
+                "tryAgain": "再試行",
+                "never": "なし"
+            },
+            "control": {
+                "you": "あなた",
+                "status": {
+                    "watching": "閲覧中です。{name} では何も一時停止されていません。",
+                    "controlling": "{name} の操作権はあなたにあります。",
+                    "other": "{name} の操作権は他の人にあります。"
+                },
+                "take": "操作権を取得",
+                "request": "操作権をリクエスト",
+                "requestWaiting": "リクエスト済み、待機中 {countdown}",
+                "giveBack": "操作権を返す",
+                "extend": "延長",
+                "keepControl": "操作権を維持",
+                "handOver": "引き渡す",
+                "idleIn": "入力がなければ {countdown} 後に操作権を返します",
+                "idleWarning": "{countdown} 後に操作権が返されます。入力もクリックもありませんでした。",
+                "incoming": "{name} の操作権がリクエストされています。",
+                "autoDeclines": "{countdown} 後に自動的に拒否されます。",
+                "notInAudience": "{name} を閲覧できますが、所有者はあなたによる操作を許可していません。",
+                "blocked": "コンピューターに送信されないもの: {list}",
+                "confirm": {
+                    "title": "{name} の操作権を取得しますか？",
+                    "body": "あなたのマウスとキーボードで {name} を操作します。閲覧中の全員にその様子が見え、{name} には誰が操作しているかが表示されます。操作権は、10 分間入力がないとき、または Escape を 2 回押したときに返されます。",
+                    "yes": "操作権を取得",
+                    "no": "キャンセル"
+                },
+                "refused": {
+                    "blockedShortcut": "そのショートカットがコンピューターに送信されることはありません。",
+                    "notControlling": "この画面にはもう操作権がありません。",
+                    "controlNotAllowed": "コンピューター側で操作がオフにされました。",
+                    "permissionAccessibility": "macOS で、画面ヘルパーによるマウスとキーボードの使用が許可されていません。",
+                    "inputUnavailable": "このセッションでは、コンピューターは入力を受け付けません。",
+                    "injectFailed": "コンピューターがその入力を受け付けませんでした。"
+                }
+            },
+            "recordings": {
+                "settings": {
+                    "title": "デスクトップの録画",
+                    "body": "誰かがこのコンピューターを操作している間、デスクトップの表示は常に録画されます。",
+                    "watch": "閲覧セッションを録画",
+                    "watchHint": "閲覧だけの表示も録画します。デフォルトではオフです。",
+                    "retention": "録画の保存期間",
+                    "days": "{count, plural, other {# 日}}",
+                    "retentionHint": "新しい値は、今後停止する録画に適用されます。",
+                    "saved": "保存しました。",
+                    "failed": "録画の設定を保存できませんでした。"
+                },
+                "title": "{name} の録画",
+                "none": "録画はまだありません。誰かが操作権を持っている間、表示は必ず録画されます。",
+                "error": "録画を読み取れませんでした。",
+                "on": "録画中",
+                "failed": "この表示は録画されていません。録画を保存できませんでした。",
+                "expires": "{date} に削除予定",
+                "watch": "視聴",
+                "close": "閉じる",
+                "loading": "録画を読み込み中…",
+                "player": "{name} の録画",
+                "watermark": "EVER WORKS · 録画 · デスクトップ · {name}",
+                "play": "再生",
+                "pause": "一時停止",
+                "back10": "−10 秒",
+                "back1": "−1 秒",
+                "forward1": "+1 秒",
+                "forward10": "+10 秒",
+                "scrubber": "録画内の再生位置",
+                "facts": "ディスプレイ: {display} · {quality} · 保存先: {storage} · {size} · 削除日: {date}",
+                "primary": "メイン",
+                "never": "なし",
+                "spans": "琥珀色の部分は、誰かが操作権を持っていた区間です。",
+                "delete": "今すぐ削除",
+                "deleteTitle": "{name} のこの録画を削除しますか？",
+                "deleteBody": "ストレージから直ちに削除され、元に戻すことはできません。",
+                "deleteYes": "削除",
+                "deleteNo": "キャンセル"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "新しいクラウドコンピューター…"
+            },
+            "create": {
+                "title": "新しいクラウドコンピューター",
+                "description": "Ever Works が、クラウドプロバイダーにあるご自身のアカウントでマシンを作成します。マシンは自動的にノードをインストールし、Fleet に参加します。",
+                "provider": "プロバイダー",
+                "connectedAs": "{account} として接続済み",
+                "name": "名前",
+                "nameHint": "小文字の英字、数字、ハイフンで 2～39 文字。先頭は英字または数字にしてください。",
+                "region": "リージョン",
+                "size": "サイズ",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/月（{hour}/時間）",
+                "software": "ソフトウェア",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "オーバーレイ VPN クライアント"
+                },
+                "loading": "リージョンと料金を読み込み中…",
+                "loadFailed": "プロバイダーの情報を読み取れませんでした。「プラグイン」でトークンを確認してください。",
+                "empty": "先にクラウドプロバイダーを接続してください。「プラグイン」でプロバイダーを有効にし、トークンを保存するかサインインします。",
+                "openPlugins": "プラグインを開く",
+                "disclaimer": "{provider} の定価に基づく見積もりです。実際の請求額とは異なる場合があります。",
+                "limit": "クラウドコンピューター {used} / {max} 台。",
+                "priceChanged": "料金が変わりました。現在は {price}/月です。確認してから、もう一度作成してください。",
+                "failed": "クラウドコンピューターを作成できませんでした。",
+                "cancel": "キャンセル",
+                "create": "作成",
+                "createWithPrice": "作成 · {price}/月",
+                "created": "{provider} で {name} を作成中…",
+                "signIn": "{provider} でサインイン",
+                "signInFailed": "サインインを開始できませんでした。代わりに、プラグイン設定でトークンを保存してください。",
+                "vpnKey": "オーバーレイ VPN の認証キー（任意）",
+                "vpnKeyHint": "初回起動スクリプトがご自身のネットワークに参加するために 1 回だけ使用します。Ever Works がこのキーを保存したり、再表示したりすることはありません。"
+            },
+            "progress": {
+                "label": "作成の進捗",
+                "askingProvider": "{provider} に要求中",
+                "booting": "起動中",
+                "installing": "インストール中",
+                "enrolling": "登録中",
+                "online": "オンライン",
+                "failed": "失敗"
+            },
+            "block": {
+                "title": "クラウド",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "稼働中 {duration}",
+                "off": "電源オフ {duration}",
+                "offBills": "電源オフ {duration} · 電源オフの間も、このサイズの料金が引き続き発生します",
+                "creating": "作成中: {phase}",
+                "failed": "失敗: {error}",
+                "gone": "{provider} から消失して {duration} · 現在は課金されていません",
+                "unenrolled": "要確認: {duration} 前に作成、オンラインではありません · {rate}/時間",
+                "pending": {
+                    "poweringOff": "電源を切っています…",
+                    "starting": "起動中…",
+                    "destroying": "破棄中…"
+                },
+                "costs": "{hour}/時間 · 今月 {month} · 作成以降 {since} · 今月の予測 {projected}",
+                "providerMtd": "{provider} の報告によると、今月の利用額はアカウント全体で {amount} です。",
+                "disclaimer": "{provider} の定価に基づく見積もりです。実際の請求額とは異なる場合があります。",
+                "idlePolicy": "アイドルポリシー: {policy}",
+                "idleNothing": "何もしない",
+                "idleTellMe": "{hours} 時間後に通知",
+                "idlePowerOff": "{hours} 時間後に電源を切る",
+                "address": "パブリックアドレス {ip}（Ever Works 側からこのマシンに接続することはありません。マシン側から外部に接続します）。",
+                "idleFor": "アイドル {duration}",
+                "keepRunning": "稼働を続ける",
+                "keptRunning": "{name} は稼働を続けます。アイドルポリシーは、設定された時間を最初から待ち直します。",
+                "poweredOffByPolicy": "アイドル状態が {hours} 時間続いたため、{duration} 前にアイドルポリシーによって電源が切られました。",
+                "changeIdlePolicy": "変更",
+                "unclaimed": "所有者不明: {duration} 前に、この Ever Works のタグが付いた状態で {provider} に見つかりました。ここには、これを作成したコンピューターがありません。課金を止めるには、破棄してください。"
+            },
+            "power": {
+                "off": "電源を切る",
+                "on": "電源を入れる",
+                "offTitle": "{name} の電源を切りますか？",
+                "onTitle": "{name} の電源を入れますか？",
+                "offBody": "電源オフの間も、{provider} はこのサイズの料金を引き続き請求します。このコンピューター上のセッションは終了します。",
+                "offBodyFree": "このコンピューター上のセッションは終了します。",
+                "onBody": "稼働中は約 {rate}/時間の料金が発生します。",
+                "poweringOff": "{name} の電源を切っています…",
+                "starting": "{name} を起動中…",
+                "failed": "電源の状態を変更できませんでした。",
+                "notAllowed": "{name} の電源操作や破棄を行えるのは所有者だけです"
+            },
+            "destroy": {
+                "button": "破棄…",
+                "title": "{name} を破棄しますか？",
+                "body": "{date} 以降の費用は {cost} です。{provider} にあるマシンとそのディスクが削除されます。この操作は元に戻せません。",
+                "confirm": "破棄",
+                "done": "{name} を破棄しました。費用は {cost} でした。",
+                "failed": "破棄に失敗しました。"
+            },
+            "removeUnavailable": {
+                "line": "クラウドコンピューターは「削除」ではなく「破棄」されます。そのため、料金を支払っているマシンが残ったままになることはありません。"
+            },
+            "card": {
+                "line": "クラウドコンピューター · {provider} · {region} · {month}/月 · {cost}",
+                "failed": "失敗",
+                "gone": "{provider} から消失",
+                "unenrolled": "一度もオンラインになっていません",
+                "off": "電源オフ"
+            },
+            "palette": {
+                "newCloud": "新しいクラウドコンピューター",
+                "powerOff": "{name} の電源を切る",
+                "powerOn": "{name} の電源を入れる"
+            },
+            "idlePolicy": {
+                "title": "アイドルポリシー",
+                "modes": {
+                    "nothing": "何もしない",
+                    "tellMe": "次の時間が経過したら通知",
+                    "powerOff": "次の時間が経過したら電源を切る"
+                },
+                "hours": "時間",
+                "hoursLabel": "「{mode}」に適用するアイドル時間（時間単位）",
+                "range": "{min} から {max} までの整数で時間数を入力してください。",
+                "meaning": "アイドルとは、その時間中ずっと、作業中のセッションがなく、実行中のジョブもなく、CPU が 5% 未満の状態を指します。",
+                "neverDestroys": "Ever Works がクラウドコンピューターを自動的に破棄することはありません。",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "saved": "{name} のアイドルポリシーを保存しました。時間は今から数え始めます。",
+                "failed": "アイドルポリシーを保存できませんでした。"
+            },
+            "usage": {
+                "title": "クラウドコンピューター",
+                "totals": "現在 {hour}/時間 · 今月 {month} · 予測 {projected}（定価）",
+                "providerMtd": "{provider} の報告によると、今月の利用額はご自身のアカウント全体で {amount} です。",
+                "caption": "各クラウドコンピューターの今月の費用",
+                "columns": {
+                    "name": "コンピューター",
+                    "where": "プロバイダー · リージョン · サイズ",
+                    "hourly": "1 時間あたり",
+                    "month": "今月",
+                    "state": "状態"
+                },
+                "destroyedName": "{name}（{date} に破棄）",
+                "states": {
+                    "provisioning": "作成中",
+                    "running": "稼働中",
+                    "off": "電源オフ",
+                    "gone": "消失",
+                    "unknown": "不明",
+                    "destroyed": "破棄済み（今月分には引き続き含まれます）"
+                },
+                "disclaimer": "プロバイダーの定価に基づく見積もりです。実際の請求額とは異なる場合があります。マシンの費用は、モデル支出の予算には含まれません。",
+                "failed": "クラウドコンピューターの費用を読み込めませんでした。"
+            }
+        },
+        "usage": {
+            "payerNote": "定価: 従量課金のキーを使った場合にかかる金額です。支払いにはマシン自身のサインインが使われ、Ever Works からの請求はありません。",
+            "chip": {
+                "cost": "{cost} · 定価",
+                "tokensOnly": "トークンのみ · {tokens}",
+                "tokensOnlyModel": "トークンのみ · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "{computer} でのモデル作業 · 定価で {cost}（v{version}）· 入力 {in} · 出力 {out} · キャッシュ {cache}",
+                "lineTokensOnly": "{computer} でのモデル作業 · トークンのみ · 入力 {in} · 出力 {out} · キャッシュ {cache}",
+                "unknownModels": "価格表にないモデル（トークンのみ、金額なし）: {models}"
+            },
+            "overview": {
+                "title": "使用量",
+                "loading": "使用量を読み込み中…",
+                "line": "使用量 7 日間 · {cost} · スキャンオン · 最終スキャン {age} 前",
+                "lineNoScan": "使用量 7 日間 · {cost} · スキャンオン · 未スキャン",
+                "tokensOnly": "トークンのみ",
+                "offline": "オフライン",
+                "catchingUp": "過去分を処理中 · {pct}% スキャン済み",
+                "open": "使用量を開く",
+                "off": "使用量スキャンはオフです。{computer} で `ever-works-node start --usage-scan` を実行してください",
+                "unsupported": "使用量を報告するには、{computer} のノードを更新してください",
+                "error": "使用量を読み込めませんでした: {hint}"
+            },
+            "tab": {
+                "periodLabel": "期間",
+                "periods": {
+                    "today": "今日",
+                    "d7": "7 日間",
+                    "d30": "30 日間",
+                    "d90": "90 日間"
+                },
+                "totals": "定価で {cost} · {tokens} トークン · {requests} リクエスト",
+                "topModel": "最多使用モデル {model}",
+                "tokensOnly": "トークンのみ",
+                "unknownModels": "不明なモデル（{models}）の {count} リクエストを除く: トークンのみ",
+                "excludedNodes": "非表示: 閲覧権限のないコンピューター {count} 台",
+                "otherHidden": "非表示: 所有していないコンピューター上の、Ever Works 以外で開始されたセッション",
+                "priceList": "モデルの定価 v{version} で計算しています。",
+                "priceListMixed": "モデルの定価 {versions} で計算しています。v{version} は {since} から適用されています。",
+                "catchingUp": "過去分を処理中 · {computer} で {pct}% スキャン済み",
+                "byModel": "モデル別",
+                "nothingYet": "この期間の集計はまだありません。",
+                "unknownModel": "（不明）{model}",
+                "requests": "{count} リクエスト",
+                "byComputer": "コンピューター別",
+                "offline": "オフライン",
+                "scannedAgo": "{age} 前にスキャン",
+                "noScanYet": "未スキャン",
+                "scanOff": "使用量スキャンはオフです",
+                "rescan": "今すぐスキャン",
+                "rescanQueued": "スキャンを依頼済み",
+                "busiestCheckouts": "使用量の多いチェックアウト",
+                "otherFolders": "その他のフォルダー",
+                "onComputer": "{computer} 上",
+                "sessions": "セッション",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "エージェント",
+                "ownerSessions": "所有者のセッション {count}",
+                "otherSessions": "その他（Ever Works 以外で開始）{count}",
+                "otherNotShown": "その他: 非表示",
+                "filterComputer": "コンピューター: {computer}",
+                "filterModel": "モデル: {model}",
+                "clearFilter": "フィルターをクリア",
+                "failed": "使用量を読み込めませんでした",
+                "empty": {
+                    "title": "使用量を報告しているコンピューターはまだありません",
+                    "command": "コンピューターで次を実行して有効にします:",
+                    "promise": "スキャンで読み取る内容: {sentence}。"
+                },
+                "exportCsv": "CSV をエクスポート"
+            },
+            "agent": {
+                "title": "コンピューター別の Fleet 作業: 過去 30 日間、定価",
+                "row": "{cost} · {requests} リクエスト",
+                "tokensOnly": "トークンのみ",
+                "none": "過去 30 日間に集計された、このエージェントの Fleet 作業はありません。",
+                "error": "Fleet の使用量を読み込めませんでした: {hint}"
+            },
+            "schedule": {
+                "cost": "前回の実行 {last} · 30 日間 {month} · 定価",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet の使用量",
+                "usageOn": "{name} の使用量"
+            },
+            "prices": {
+                "title": "価格表 v{version}: {since} から適用",
+                "loading": "価格表を読み込み中…",
+                "history": "バージョン: {versions}。金額には、計算時のバージョンの価格がそのまま使われます。",
+                "model": "モデル",
+                "in": "入力",
+                "out": "出力",
+                "cacheRead": "キャッシュ読み取り",
+                "cacheWrite": "キャッシュ書き込み",
+                "perMillion": "100 万トークンあたりの米ドル価格です。各プロバイダーが公開している従量課金の料金に基づきます。"
+            }
+        },
+        "runners": {
+            "block": {
+                "title": "Actions ランナー",
+                "titleCount": "Actions ランナー ({count})",
+                "listLabel": "{name} の Actions ランナー",
+                "loading": "ランナーを読み込み中…",
+                "loadFailed": "ランナーを読み取れませんでした。",
+                "lastKnown": "最後に確認できた状態: {reason}",
+                "checked": "{time} に確認",
+                "notChecked": "未確認",
+                "rateLimited": "GitHub のレート制限中: 次の確認は {time}",
+                "rateLimitedWait": "GitHub のレート制限中: 許可されるまで次の確認を待ちます",
+                "killSwitch": "すべてのコンピューターが停止されています。ランナーは引き続き動作しますが、インストールと操作は一時停止中です。",
+                "cannotInstall": "現在、{name} にランナーをインストールできません。",
+                "empty": "{name} に Actions ランナーはありません",
+                "emptyHint": "ランナーをインストールすると、GitHub App の対象になっているリポジトリまたは組織の GitHub Actions ジョブを {name} で実行できます。Ever Works ではランナーに費用はかかりません。"
+            },
+            "row": {
+                "states": {
+                    "installing": "インストール中",
+                    "idle": "アイドル",
+                    "working": "作業中",
+                    "offline": "オフライン",
+                    "stopped": "停止済み",
+                    "stoppedByYou": "停止済み（あなたが停止）",
+                    "failed": "失敗",
+                    "removed": "削除済み",
+                    "unknown": "不明",
+                    "removing": "削除中…"
+                },
+                "phases": {
+                    "queued": "待機中",
+                    "downloading": "ダウンロード中",
+                    "verifying": "検証中",
+                    "awaitingToken": "登録待ち",
+                    "registering": "登録中",
+                    "installingService": "サービスをインストール中",
+                    "starting": "起動中",
+                    "done": "完了",
+                    "removing": "削除中"
+                },
+                "modes": {
+                    "service": "サービス",
+                    "docker": "コンテナ分離"
+                },
+                "sourceGithub": "GitHub が報告した状態",
+                "acceptPermission": "Ever Works GitHub App には、ここで必要な「{permission}」がありません。GitHub で App の更新された権限を承認してから（インストール設定 → 「Review request」 → 「Accept new permissions」）、再インストールしてください。",
+                "sourceNode": "{name} が報告した状態",
+                "job": "「{job}」",
+                "jobRun": "「{job}」実行 #{run}",
+                "labels": "ラベル",
+                "version": "ランナー {version}",
+                "checked": "{time} に確認",
+                "logs": "ログ",
+                "logsOf": "{name} のログ",
+                "openJob": "GitHub でジョブを開く",
+                "openOnGitHub": "GitHub で開く",
+                "updateAvailable": "更新があります: {version}"
+            },
+            "actions": {
+                "start": "起動",
+                "stop": "停止",
+                "restart": "再起動",
+                "more": "{name} のその他の操作",
+                "notAllowed": "{computer} の変更を許可されている人だけが、そのランナーを操作できます",
+                "paused": "すべてのコンピューターが停止されている間は一時停止中です",
+                "starting": "{name} を起動しています…",
+                "stopping": "{name} を停止しています…",
+                "restarting": "{name} を再起動しています…",
+                "failed": "ランナーを変更できませんでした。"
+            },
+            "remove": {
+                "button": "ランナーを削除…",
+                "confirm": "削除",
+                "removing": "{name} を削除しています…",
+                "failed": "ランナーを削除できませんでした。"
+            },
+            "install": {
+                "button": "ランナーをインストール",
+                "title": "{name} に Actions ランナーをインストール",
+                "description": "このコンピューターは、選択したリポジトリまたは組織の GitHub Actions ジョブを実行します。",
+                "loading": "リポジトリと組織を読み込み中…",
+                "loadFailed": "インストールのオプションを読み取れませんでした。",
+                "cannotHost": "現在、{name} にランナーをインストールできません。",
+                "noApp": "先に Ever Works GitHub App をリポジトリまたは組織にインストールしてください。",
+                "noTargets": "GitHub App の対象になっているリポジトリまたは組織はまだありません。",
+                "openAppSettings": "GitHub App の設定を開く",
+                "target": "登録先",
+                "targetHint": "GitHub App の対象になっているリポジトリと組織",
+                "repositories": "リポジトリ",
+                "organisations": "組織",
+                "count": "個数",
+                "countHint": "最大 {max}",
+                "names": "名前",
+                "nameLabel": "ランナー {n} の名前",
+                "nameInvalid": "名前は 64 文字以内で、英字、数字、ドット、ハイフン、アンダースコアを使用でき、英字または数字で始める必要があります。",
+                "nameDuplicate": "ランナーごとに異なる名前が必要です。",
+                "labels": "追加のラベル",
+                "labelsPlaceholder": "gpu, large",
+                "labelsAdded": "GitHub が追加するラベル:",
+                "labelInvalid": "「{label}」はラベルとして使えません: 英字、数字、. _ : / + - を使用し、スペースは入れないでください。",
+                "labelsTooMany": "追加のラベルは最大 {max} 個です。",
+                "mode": "実行方法",
+                "modes": {
+                    "service": "サービス: コンピューターの起動時に開始し、失敗時に再起動します",
+                    "serviceWindows": "Windows サービス: Windows で使える唯一のモードです",
+                    "docker": "コンテナ分離: 各ランナーがそれぞれ専用のコンテナで動作します"
+                },
+                "noModes": "このコンピューターには、ランナーをサービスとして実行する方法がありません。",
+                "assurance": "ランナーは GitHub からダウンロードされ、チェックサムが検証されます。登録は GitHub App を通じて行われ、トークンを扱うことは一切ありません。Ever Works ではランナーに費用はかかりません。",
+                "rootRequired": "{name} にサービスをインストールするには、ノードのユーザーに昇格した権限が必要です。{name} で次のコマンドを一度実行してください:",
+                "copy": "コマンドをコピー",
+                "copied": "コピーしました",
+                "cancel": "キャンセル",
+                "submit": "{count, plural, other {# 個のランナーをインストール}}",
+                "started": "{count, plural, other {# 個のランナーをインストールしています…}}",
+                "failed": "ランナーをインストールできませんでした。",
+                "choose": "リポジトリまたは組織を選択",
+                "checkingPermission": "{target} に対する GitHub App の権限を確認しています…",
+                "repoPermissionHint": "リポジトリのランナーを使うには、Ever Works GitHub App にそのリポジトリに対する「Administration: Read and write」が必要です。この権限が追加される前にインストールした場合は、先に GitHub で App の更新された権限を承認してください: インストール設定 → 「Review request」 → 「Accept new permissions」。",
+                "shareWarning": "チェックを入れると、これらのランナーは {name} 上のすべてのコンテナを制御でき、そこで root として何でも実行できます。ジョブに必要な場合を除き、チェックを入れないでください。"
+            },
+            "palette": {
+                "install": "{name} に Actions ランナーをインストール",
+                "jobs": "Actions ジョブ"
+            },
+            "jobs": {
+                "title": "Actions ジョブ",
+                "counts": "待機中 {queued} · 実行中 {running}",
+                "busy": "{total, plural, other {ランナー # 個}}中 {busy} 個がビジー",
+                "listLabel": "待機中と実行中の Actions ジョブ",
+                "loading": "Actions ジョブを読み込み中…",
+                "loadFailed": "Actions ジョブを読み取れませんでした。",
+                "lastKnown": "最後に確認できたジョブ: {reason}",
+                "checked": "{time} に確認",
+                "notChecked": "未確認",
+                "rateLimited": "GitHub のレート制限中: 次の確認は {time}",
+                "rateLimitedWait": "GitHub のレート制限中: 許可されるまで次の確認を待ちます",
+                "killSwitch": "すべてのコンピューターが停止されています。ランナーは引き続き動作しますが、インストールとキャンセルは一時停止中です。",
+                "empty": "お使いのランナーに待機中または実行中のジョブはありません",
+                "watching": "{targets} を監視中",
+                "watchingNone": "監視しているリポジトリや組織はまだありません",
+                "watchingDefault": "（デフォルト: ランナーが登録されているすべてのリポジトリと組織）",
+                "change": "変更",
+                "unreadable": "{target} を読み取れませんでした: {reason}",
+                "grantAccess": "アクセスを許可",
+                "highlightGone": "そのワークフロー実行は、もう待機中でも実行中でもありません。",
+                "run": "#{number}",
+                "queued": "待機中 {duration}",
+                "queuedNow": "待機中",
+                "running": "実行中 {duration}",
+                "runningNow": "実行中",
+                "noRunner": "引き受けられるランナーがありません",
+                "openJob": "GitHub でジョブを開く",
+                "cancel": "ワークフロー実行をキャンセル…",
+                "cancelConfirm": "ワークフロー実行をキャンセル",
+                "cancelPaused": "すべてのコンピューターが停止されている間は一時停止中です",
+                "cancelling": "{repository} のワークフロー実行 #{number} をキャンセルしています…",
+                "cancellingNoNumber": "{repository} のワークフロー実行をキャンセルしています…",
+                "cancelFailed": "ワークフロー実行をキャンセルできませんでした。",
+                "watched": {
+                    "title": "監視対象のリポジトリと組織",
+                    "description": "Actions ジョブのパネルには、これらのリポジトリと組織の待機中および実行中のジョブのうち、お使いのセルフホストランナーを対象とするものが表示されます。",
+                    "defaultNote": "まだ何も保存されていません。パネルは、ランナーが登録されているすべてのリポジトリと組織を監視します。",
+                    "empty": "リストには何もありません。",
+                    "add": "追加",
+                    "addLabel": "リポジトリまたは組織を追加",
+                    "choose": "選択…",
+                    "repository": "リポジトリ",
+                    "organisation": "組織",
+                    "remove": "{target} の監視をやめる",
+                    "limit": "リポジトリと組織は最大 {max} 件です。",
+                    "noneAvailable": "GitHub App の対象になっているリポジトリまたは組織はまだありません。",
+                    "openAppSettings": "GitHub App の設定を開く",
+                    "save": "保存",
+                    "useDefault": "デフォルトを使用",
+                    "cancel": "キャンセル",
+                    "saved": "監視リストを保存しました。",
+                    "failed": "監視リストを保存できませんでした。"
+                }
+            },
+            "diagnosis": {
+                "offline": "条件に合う唯一のランナーがオフラインです",
+                "missingLabel": "ラベル {label} を持つランナーがありません",
+                "missingLabelUnnamed": "要求されたラベルをすべて持つランナーがありません",
+                "wrongScope": "{target} に登録されているランナーがありません",
+                "waitingFor": "{runner} を待っています",
+                "waitingForAny": "ビジー状態のランナーを待っています"
+            },
+            "grantAccess": {
+                "title": "組織のランナーには権限がもう 1 つ必要です",
+                "body": "{account} の Ever Works GitHub App には「{permission}」が必要です。GitHub で許可してから、ここに戻って「再確認」を押してください。",
+                "bodyUnnamed": "{account} の Ever Works GitHub App には権限がもう 1 つ必要です。GitHub で許可してから、ここに戻って「再確認」を押してください。",
+                "grant": "アクセスを許可",
+                "checkAgain": "再確認",
+                "checking": "確認中…",
+                "useRepository": "代わりにリポジトリを使用",
+                "accept": "承認する内容: GitHub にある Ever Works GitHub App のインストール設定で「Review request」を押し、「{permission}」が表示されていることを確認してから、「Accept new permissions」を押します。リクエストが見つからない場合、App はまだその権限を求めていません。App の管理者が先に「Permissions & events」でその権限を追加する必要があります。",
+                "acceptUnnamed": "承認する内容: GitHub にある Ever Works GitHub App のインストール設定で「Review request」を押し、続いて「Accept new permissions」を押します。リクエストが見つからない場合、App はまだその権限を求めていません。App の管理者が先に「Permissions & events」でその権限を追加する必要があります。"
+            },
+            "reinstall": {
+                "button": "再インストール…",
+                "retry": "再試行",
+                "confirm": "再インストール",
+                "reinstalling": "{name} を再インストールしています…",
+                "failed": "ランナーを再インストールできませんでした。"
+            }
+        },
+        "agents": {
+            "title": "エージェント",
+            "noneReady": "オンラインですが、現在このコンピューターで作業できるエージェントはありません。",
+            "noneInstalledOnline": "オンラインですが、このコンピューターにはエージェント CLI がインストールされていません。",
+            "noneInstalled": "このコンピューターにはエージェント CLI がインストールされていません。",
+            "unknown": "エージェントのステータスは不明です。表示するには、このコンピューターのノードを更新してください。",
+            "status": {
+                "ready": "準備完了",
+                "not_signed_in": "未サインイン",
+                "access_denied": "アクセス拒否",
+                "limit_reached": "上限に到達",
+                "not_installed": "未インストール",
+                "unsupported": "非対応",
+                "unknown": "不明"
+            },
+            "authMethod": {
+                "subscription": "サブスクリプション",
+                "api_key": "API キー",
+                "access_token": "アクセストークン",
+                "cloud_provider": "クラウドプロバイダー",
+                "none": "未サインイン",
+                "unknown": "サインイン方法は不明"
+            },
+            "resetsIn": {
+                "soon": "まもなくリセット",
+                "minute": "{value} 分後にリセット",
+                "hour": "{value} 時間後にリセット",
+                "day": "{value} 日後にリセット"
+            },
+            "window": {
+                "five_hour": "5 時間の上限",
+                "weekly": "週間の上限",
+                "weekly_opus": "週間の上限（Opus）",
+                "weekly_sonnet": "週間の上限（Sonnet）",
+                "overage": "追加使用量",
+                "primary": "主要な上限",
+                "secondary": "副次的な上限",
+                "usage": "使用量上限"
+            },
+            "usage": "{window}: {percent}% 使用済み",
+            "usageLimited": "{window}: 到達",
+            "lastSuccess": "最後に成功した実行: {when}",
+            "lastSuccessNever": "成功した実行の記録はまだありません",
+            "ago": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分前",
+                "hour": "{value} 時間前",
+                "day": "{value} 日前"
+            },
+            "runs": {
+                "last24h": "実行、過去 24 時間",
+                "last7d": "実行、過去 7 日間",
+                "counts": "完了 {runs} 件、失敗 {failed} 件",
+                "cost": "コスト {amount}",
+                "countsFloor": "完了 {runs} 件以上、失敗 {failed} 件以上"
+            },
+            "undetermined": "このコンピューターでエージェントが作業できるかどうかを判定できませんでした。",
+            "reason": {
+                "org_access_disabled": "組織がこの CLI のサブスクリプションアクセスを無効にしています。API キーを使用するか、管理者にアクセスの有効化を依頼してください。",
+                "permission_denied": "API がこのアカウントを拒否しました（403）。この CLI またはモデルを使用できない可能性があります。",
+                "not_logged_in": "CLI がサインインしていません。このコンピューターでサインインしてください。",
+                "session_expired": "サインインセッションの有効期限が切れたか、取り消されました。このコンピューターでもう一度サインインしてください。",
+                "invalid_api_key": "API キーが拒否されました。このコンピューターでキーを置き換えてください。",
+                "unauthorized": "API が認証情報を拒否しました（401）。このコンピューターでもう一度サインインしてください。",
+                "usage_limit": "{window}に達しました。",
+                "out_of_credit": "クレジット残高または割り当て量を使い切りました。クレジットを追加するか、別のシートを使用してください。",
+                "status_signed_out": "このコンピューターで CLI がサインインしていません。",
+                "status_unconfirmed": "CLI はサインインなしと報告していますが、実行にどの認証情報が渡されるかをノードはまだ把握していません。",
+                "status_unanswered": "CLI がステータスコマンドに応答しませんでした。",
+                "status_unavailable": "このバージョンの CLI はサインイン状態を報告できません。CLI を更新してください。",
+                "probe_timed_out": "この CLI の起動時の検索がタイムアウトしました。コンピューターの負荷が下がってからノードを再起動してください。",
+                "cli_too_old": "この CLI のバージョンは、このノードには古すぎます。CLI を更新してください。",
+                "no_executor": "このバージョンのノードでは、この CLI でエージェントの作業を実行できません。",
+                "verdict_stale": "最後の実行は拒否され、その後の実行がないため、現在の状態は不明です。"
+            },
+            "limitWindow": {
+                "weekly": "週間の上限",
+                "session": "5 時間の上限",
+                "daily": "1 日の上限",
+                "rate": "レート制限",
+                "usage": "使用量上限"
+            },
+            "lastSeen": "実行での最終確認: {when}",
+            "lastSeenBeforeCheck": "実行での最終確認: {when}（最新のサインイン確認より前）",
+            "lastFailure": "最後に拒否された実行（{when}）: {what}",
+            "usageAsOf": "{when}時点の使用量"
         }
     },
     "everConnect": {
@@ -13774,6 +17392,44 @@
             "save": "アカウントを保存",
             "confirm": "それでもサインアウト",
             "cancel": "キャンセル"
+        }
+    },
+    "demo": {
+        "login": {
+            "title": "サインアップ不要で Ever Works を試す",
+            "start": "デモを開始",
+            "starting": "デモを開始しています…",
+            "note": "あなた専用のデモワークスペースは {hours} 時間後に削除されます。AI は無料モデルで動作し、遅くなることがあります。",
+            "sample": "Ever Works が生成したサイトを見る",
+            "expired": "デモワークスペースの有効期限が切れました。新しいデモを開始してください",
+            "operatorLogin": "運営者用サインイン",
+            "errors": {
+                "full": "現在、デモは満員です。数分後にもう一度お試しください。",
+                "throttled": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+                "captcha": "ブラウザーを確認できませんでした。もう一度お試しください。",
+                "generic": "デモを開始できませんでした。もう一度お試しください。"
+            }
+        },
+        "strip": {
+            "message": "デモアカウントをご利用中です。このソフトウェアはお役に立ちそうですか？",
+            "signUp": "こちらからサインアップ",
+            "afterSignUp": "して、無料で使い始めましょう！",
+            "expires": "デモワークスペースの有効期限まで残り {hours} 時間",
+            "expiresSoon": "デモワークスペースの有効期限まで残り 1 時間未満",
+            "quotaExhausted": "本日分のライブ AI は使い切りました。記録済みの例をご覧ください"
+        },
+        "errors": {
+            "disabled": "デモでは利用できません。利用するにはサインアップしてください",
+            "aiQuota": "本日分の無料デモ AI の利用枠を使い切りました。続けるには {signUpHost} でサインアップしてください",
+            "aiQuotaSandbox": "このデモワークスペースは無料の AI リクエストをすべて使い切りました。続けるには {signUpHost} でサインアップしてください",
+            "aiBusy": "デモの AI が混み合っています。数秒後にもう一度お試しください",
+            "modelUnavailable": "デモの AI モデルは一時的に利用できません。後でもう一度お試しください"
+        },
+        "register": {
+            "title": "アカウントを作成",
+            "body": "アカウントは Ever Works のメインアプリで作成します。このデモはアカウントなしでお試しいただけます。",
+            "signUp": "Ever Works でサインアップ",
+            "orTry": "または、まずは見て回る"
         }
     },
     "claim": {
