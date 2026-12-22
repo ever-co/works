@@ -101,9 +101,11 @@ function tokensIn(rendered: string): string[] {
 
 const en = readLocaleBundle('en') as Tree;
 const paths = leaves(at(en, ROOT) as Tree, ROOT);
+const englishErrors: string[] = [];
 const translateEnglish = createTranslator({
     locale: 'en',
     messages: localeMessages('en'),
+    onError: (error) => englishErrors.push(error.message),
 }) as unknown as (key: string, values: Values) => string;
 const translatedLocales = localeNames().filter((locale) => locale !== 'en');
 
@@ -114,6 +116,14 @@ describe('Billing settings strings', () => {
         for (const key of Object.keys(SAME_AS_ENGLISH_IN)) {
             expect(paths, key).toContain(`${ROOT}.${key}`);
         }
+    });
+
+    it('formats every English leaf with the sample values', () => {
+        for (const path of paths) {
+            const english = at(en, path) as string;
+            translateEnglish(path, sampleValues(placeholders(english)));
+        }
+        expect(englishErrors).toEqual([]);
     });
 
     it.each(translatedLocales)('is translated in %s', (locale) => {
@@ -132,6 +142,9 @@ describe('Billing settings strings', () => {
             const text = message as string;
             if (!mayMatchEnglish(path, locale)) {
                 expect(text, `${locale}: ${path} is the English text`).not.toBe(english);
+            }
+            for (const name of placeholders(english)) {
+                expect(placeholders(text), `${locale}: ${path} drops {${name}}`).toContain(name);
             }
 
             const values = sampleValues(placeholders(english));
