@@ -389,7 +389,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {container.composeProject ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex justify-end gap-1">
+                                                <div className="flex min-w-[16rem] flex-wrap justify-end gap-1 md:min-w-0">
                                                     {container.actions.map((action) => (
                                                         <Button
                                                             key={action}
@@ -528,7 +528,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     : t('images.unused')}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex justify-end gap-1">
+                                                <div className="flex min-w-[16rem] flex-wrap justify-end gap-1 md:min-w-0">
                                                     <Button
                                                         type="button"
                                                         size="sm"

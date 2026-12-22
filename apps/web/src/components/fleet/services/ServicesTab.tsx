@@ -323,10 +323,10 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                             {formatBytes(service.memBytes)}
                                         </td>
                                         <td className="px-3 py-2">
-                                            <div className="flex items-center justify-end gap-1">
+                                            <div className="flex min-w-[16rem] flex-wrap items-center justify-end gap-1 md:min-w-0">
                                                 {marker ? (
                                                     <span
-                                                        className="inline-flex items-center gap-1 text-xs text-warning"
+                                                        className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-warning"
                                                         title={
                                                             marker === 'node'
                                                                 ? t('thisNodeTooltip')
@@ -368,58 +368,64 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                                         {actionLabel(action)}
                                                     </Button>
                                                 ))}
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild>
-                                                        <Button
-                                                            type="button"
-                                                            variant="ghost"
-                                                            size="sm"
-                                                            aria-label={t('more', {
-                                                                name: service.name,
-                                                            })}
-                                                        >
-                                                            <MoreHorizontal
-                                                                className="h-4 w-4"
-                                                                aria-hidden
-                                                            />
-                                                        </Button>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent align="end">
-                                                        {boot ? (
-                                                            <DropdownMenuItem
-                                                                disabled={!allowed || busy}
-                                                                onClick={() => act(service, boot)}
+                                                <div className="shrink-0">
+                                                    <DropdownMenu>
+                                                        <DropdownMenuTrigger asChild>
+                                                            <Button
+                                                                type="button"
+                                                                variant="ghost"
+                                                                size="sm"
+                                                                aria-label={t('more', {
+                                                                    name: service.name,
+                                                                })}
                                                             >
-                                                                {boot === 'enable'
-                                                                    ? t('enableAtBoot')
-                                                                    : t('disableAtBoot')}
+                                                                <MoreHorizontal
+                                                                    className="h-4 w-4"
+                                                                    aria-hidden
+                                                                />
+                                                            </Button>
+                                                        </DropdownMenuTrigger>
+                                                        <DropdownMenuContent align="end">
+                                                            {boot ? (
+                                                                <DropdownMenuItem
+                                                                    disabled={!allowed || busy}
+                                                                    onClick={() =>
+                                                                        act(service, boot)
+                                                                    }
+                                                                >
+                                                                    {boot === 'enable'
+                                                                        ? t('enableAtBoot')
+                                                                        : t('disableAtBoot')}
+                                                                </DropdownMenuItem>
+                                                            ) : null}
+                                                            <DropdownMenuItem asChild>
+                                                                <Link
+                                                                    href={
+                                                                        // FL-08 P3 (FR-39): a failed service opens its log at the failure time.
+                                                                        service.state === 'failed'
+                                                                            ? openLogsForSource(
+                                                                                  node.id,
+                                                                                  `service:${service.name}`,
+                                                                                  {
+                                                                                      at: service.since,
+                                                                                  },
+                                                                              )
+                                                                            : `${ROUTES.DASHBOARD_FLEET_COMPUTER(node.id, 'logs')}&source=service&unit=${encodeURIComponent(service.name)}`
+                                                                    }
+                                                                >
+                                                                    {t('log')}
+                                                                </Link>
                                                             </DropdownMenuItem>
-                                                        ) : null}
-                                                        <DropdownMenuItem asChild>
-                                                            <Link
-                                                                href={
-                                                                    // FL-08 P3 (FR-39): a failed service opens its log at the failure time.
-                                                                    service.state === 'failed'
-                                                                        ? openLogsForSource(
-                                                                              node.id,
-                                                                              `service:${service.name}`,
-                                                                              { at: service.since },
-                                                                          )
-                                                                        : `${ROUTES.DASHBOARD_FLEET_COMPUTER(node.id, 'logs')}&source=service&unit=${encodeURIComponent(service.name)}`
+                                                            <DropdownMenuItem
+                                                                onClick={() =>
+                                                                    void copyName(service.name)
                                                                 }
                                                             >
-                                                                {t('log')}
-                                                            </Link>
-                                                        </DropdownMenuItem>
-                                                        <DropdownMenuItem
-                                                            onClick={() =>
-                                                                void copyName(service.name)
-                                                            }
-                                                        >
-                                                            {t('copyName')}
-                                                        </DropdownMenuItem>
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
+                                                                {t('copyName')}
+                                                            </DropdownMenuItem>
+                                                        </DropdownMenuContent>
+                                                    </DropdownMenu>
+                                                </div>
                                             </div>
                                         </td>
                                     </tr>

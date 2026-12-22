@@ -109,6 +109,7 @@ vi.mock('../schedules/schedules.client', () => ({
 
 import { ComputerHeader } from '../computer/ComputerHeader';
 import { SchedulesPanel } from '../schedules/SchedulesPanel';
+import ServicesTab from '../services/ServicesTab';
 import { SessionCard } from '../sessions/SessionCard';
 import { SessionHeader } from '../sessions/SessionHeader';
 
@@ -179,5 +180,15 @@ describe('Fleet rows with long labels', () => {
 
         const name = await screen.findByText('Nightly backup of the garden guides');
         expect(name.closest('button')).toHaveClass('flex-[1_1_14rem]');
+    });
+
+    it('keeps every action of a service in reach and its warning on one line', async () => {
+        render(<ServicesTab node={node} flags={{}} />);
+
+        const stop = await screen.findByTestId('fleet-service-stop');
+        expect(stop.parentElement).toHaveClass('flex-wrap', 'min-w-[16rem]', 'md:min-w-0');
+        expect(screen.getByTestId('fleet-service-risk')).toHaveClass('whitespace-nowrap');
+        const menu = screen.getByRole('button', { name: 'more' });
+        expect(menu.closest('.shrink-0')?.parentElement).toBe(stop.parentElement);
     });
 });
