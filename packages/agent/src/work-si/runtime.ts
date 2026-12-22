@@ -86,6 +86,7 @@ export class WorkSiRuntime {
         private readonly store: Pick<ReleaseStore, 'read' | 'publish' | 'reserve' | 'knowledge'>,
         private readonly gateway: ModelGateway,
         private readonly load: DirectoryLoader,
+        private readonly loadManager: (workId: string, actor: string) => Promise<Directory>,
         private readonly routing: WorkSiRouter = { planWorkSi },
     ) {}
 
@@ -105,6 +106,12 @@ export class WorkSiRuntime {
         const binding = this.registry.resolve(work);
         if (!binding || work.pausedAt) throw missing();
         return binding;
+    }
+
+    // A membership can change during a knowledge read without changing the Work's owner or epoch.
+    async checkManager(binding: Binding, actor: string) {
+        const work = await this.loadManager(binding.workId, actor);
+        if (this.binding(work).scope !== binding.scope) throw missing();
     }
 
     private head(binding: Binding) {
@@ -169,10 +176,11 @@ export class WorkSiRuntime {
         request: WorkSiActivation,
         loadItems: () => Promise<unknown[]>,
         selected: Set<string>,
+        actor: string,
     ) {
         const fresh = await this.preview(binding, await loadItems());
         if (fresh.digest !== request.digest) throw stale();
-        await this.current(binding);
+        await this.checkManager(binding, actor);
         const active = fresh.knowledge.filter((row) => selected.has(row.slug));
         return active.length ? { knowledgeDigest: digest(active) } : {};
     }
@@ -197,18 +205,29 @@ export class WorkSiRuntime {
             [...request.slugs].sort(),
         ]);
         const current = await this.head(binding);
-        if (current.release?.operation === operation)
+        if (current.release?.operation === operation) {
+            await this.checkManager(binding, actor);
             return { status: 'ready' as const, id: current.release.id };
+        }
         if (request.revision !== current.revision) throw stale();
         const preview = await this.preview(binding, await loadItems());
         if (preview.digest !== request.digest) throw stale();
         const selected = new Set(request.slugs);
         const sources = preview.sources.filter((source) => selected.has(source.slug));
         if (sources.length !== selected.size) throw bad();
-        await this.current(binding);
+        await this.checkManager(binding, actor);
         const deployment = await this.readyDeployment(binding, profile, operation);
-        if (!deployment) return { status: 'pending' as const };
-        const knowledge = await this.revalidatePublication(binding, request, loadItems, selected);
+        if (!deployment) {
+            await this.checkManager(binding, actor);
+            return { status: 'pending' as const };
+        }
+        const knowledge = await this.revalidatePublication(
+            binding,
+            request,
+            loadItems,
+            selected,
+            actor,
+        );
         const id = randomUUID();
         await this.store.publish(binding, this.registry.signingKey!, current.revision, {
             id,
@@ -224,12 +243,15 @@ export class WorkSiRuntime {
         return { status: 'ready' as const, id };
     }
 
-    async revoke(work: Directory, input: unknown) {
+    async revoke(work: Directory, actor: string, input: unknown) {
         const { revision } = record(input, ['revision']);
         const binding = this.registry.resolve(work);
         if (!binding) throw missing();
         const head = await this.head(binding);
         if (head.revision !== revision || !head.release) throw stale();
+        // A manager can still withdraw a paused Work's release.
+        const current = await this.loadManager(binding.workId, actor);
+        if (this.registry.resolve(current)?.scope !== binding.scope) throw missing();
         await this.store.publish(binding, this.registry.signingKey!, head.revision);
         return { status: 'revoked' as const };
     }
