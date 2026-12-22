@@ -3948,6 +3948,13 @@
         "activity": {
             "title": "Nhật ký Hoạt động",
             "subtitle": "Theo dõi tất cả các hoạt động trên các công việc của bạn",
+            "viewToggle": {
+                "log": "Nhật ký",
+                "schedules": "Lịch trình",
+                "feed": "Bảng tin trực tiếp",
+                "runs": "Lượt chạy",
+                "sessions": "Phiên"
+            },
             "loading": "Đang tải...",
             "fetchFailed": "Không tải được hoạt động",
             "exportFailed": "Không xuất được nhật ký hoạt động",
@@ -4253,9 +4260,12 @@
                     "cancelled": "Đã hủy"
                 }
             },
-            "viewToggle": {
-                "log": "Nhật ký",
-                "schedules": "Lịch trình"
+            "shortcuts": {
+                "switchView": "Chuyển chế độ xem"
+            },
+            "logHeading": {
+                "title": "Nhật ký Hoạt động",
+                "subtitle": "Mọi thứ nền tảng đã ghi lại, mới nhất trước."
             }
         },
         "feed": {
@@ -13078,93 +13088,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Cuộc họp",
+            "subtitle": "Mọi cuộc họp nền tảng đã ghi nhận, mới nhất trước. Khi bạn đính kèm bản ghi, nội dung sẽ được tóm tắt, ghi nhớ và đăng lên bảng tin hoạt động của bạn.",
+            "newMeeting": "Cuộc họp mới",
+            "connectHint": "Bản ghi hình Zoom và bản ghi Google Meet tự động đồng bộ khi trình kết nối tương ứng được bật.",
+            "connectHintLink": "Quản lý trình kết nối",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Thủ công",
+                "import": "Nhập",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Bản ghi",
+                "noTranscript": "Không có bản ghi"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Nguồn",
+                "anySource": "Bất kỳ nguồn nào",
+                "work": "Công việc",
+                "anyWork": "Bất kỳ Công việc nào",
+                "apply": "Áp dụng",
+                "reset": "Đặt lại"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Không thể tải các cuộc họp."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Chưa có cuộc họp nào.",
+                "subtitle": "Ghi nhận cuộc họp theo cách thủ công rồi dán bản ghi, hoặc bật trình kết nối cuộc họp để bản ghi hình tự đồng bộ."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Hiển thị {from}-{to}",
+                "noResults": "Không có kết quả nào trên trang này",
+                "previous": "Trước",
+                "next": "Tiếp theo"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Không có người tham dự} other {# người tham dự}}",
+                "durationPrefix": "Thời lượng:",
+                "durationUnknown": "Vẫn đang diễn ra"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Cuộc họp mới",
+            "subtitle": "Ghi nhận cuộc họp mà nền tảng chưa đồng bộ cho bạn. Dán bản ghi ngay bây giờ để tóm tắt, lưu vào Memory và đăng lên bảng tin hoạt động của bạn trong một bước.",
+            "backToMeetings": "Quay lại Cuộc họp",
+            "created": "Đã ghi nhận cuộc họp",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Nguồn gốc cuộc họp",
+                "participants": "Người tham dự",
+                "transcript": "Bản ghi"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Thủ công",
+                "import": "Nhập",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Tiêu đề",
+                "titlePlaceholder": "ví dụ: Đánh giá lộ trình hằng tuần",
+                "startedAt": "Bắt đầu",
+                "startedAtHint": "Để trống để dùng thời gian hiện tại.",
+                "endedAt": "Kết thúc (tùy chọn)",
+                "source": "Nguồn",
+                "work": "Công việc",
+                "workNone": "Toàn tổ chức (không có Công việc)",
+                "workHint": "Chuyển cuộc họp đến một Công việc, hoặc để ở phạm vi toàn tổ chức.",
+                "sourceUrl": "Liên kết bản ghi hình (tùy chọn)",
+                "externalId": "ID cuộc họp của nhà cung cấp (tùy chọn)",
+                "externalIdHint": "Dùng để tránh trùng lặp khi trình kết nối đồng bộ cùng cuộc họp này về sau.",
+                "participants": "Người tham dự",
+                "transcript": "Bản ghi (tùy chọn)",
+                "transcriptPlaceholder": "Ada: đang phát hành cổng kiểm tra.\nGrace: đang xem xét nhánh.",
+                "transcriptHint": "Khi bạn thêm bản ghi, hệ thống sẽ tóm tắt, lưu vào Memory và đăng lên bảng tin hoạt động. Bạn cũng có thể đính kèm sau từ trang cuộc họp."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Tiêu đề là bắt buộc.",
+                "startedAtInvalid": "Thời gian bắt đầu không phải là ngày hợp lệ.",
+                "endedAtInvalid": "Thời gian kết thúc không phải là ngày hợp lệ.",
+                "endedBeforeStarted": "Thời gian kết thúc không thể trước thời gian bắt đầu.",
                 "participantEmailInvalid": "Nhập địa chỉ email hợp lệ, hoặc để trống.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Không thể ghi nhận cuộc họp. Vui lòng thử lại."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Ghi nhận cuộc họp",
+                "cancel": "Hủy"
             }
         },
         "meetingDetail": {

@@ -3948,6 +3948,13 @@
         "activity": {
             "title": "Activiteitenlogboek",
             "subtitle": "Volg alle bewerkingen in je werken",
+            "viewToggle": {
+                "log": "Logboek",
+                "schedules": "Planningen",
+                "feed": "Livefeed",
+                "runs": "Runs",
+                "sessions": "Sessies"
+            },
             "loading": "Laden...",
             "fetchFailed": "Kon activiteiten niet laden",
             "exportFailed": "Kon activiteitenlogboek niet exporteren",
@@ -4253,9 +4260,12 @@
                     "cancelled": "Geannuleerd"
                 }
             },
-            "viewToggle": {
-                "log": "Logboek",
-                "schedules": "Planningen"
+            "shortcuts": {
+                "switchView": "Weergave wisselen"
+            },
+            "logHeading": {
+                "title": "Activiteitenlogboek",
+                "subtitle": "Alles wat het platform heeft vastgelegd, nieuwste eerst."
             }
         },
         "feed": {
@@ -13078,93 +13088,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Vergaderingen",
+            "subtitle": "Alle vergaderingen die het platform heeft vastgelegd, nieuwste eerst. Voeg een transcript toe en het wordt samengevat, onthouden en in je activiteitenfeed geplaatst.",
+            "newMeeting": "Nieuwe vergadering",
+            "connectHint": "Zoom-opnamen en transcripten van Google Meet worden automatisch gesynchroniseerd zodra de bijbehorende koppeling is ingeschakeld.",
+            "connectHintLink": "Koppelingen beheren",
             "sources": {
-                "manual": "Manual",
+                "manual": "Handmatig",
                 "import": "Import",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
                 "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "noTranscript": "Geen transcript"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Bron",
+                "anySource": "Elke bron",
+                "work": "Werk",
+                "anyWork": "Elk Werk",
+                "apply": "Toepassen",
+                "reset": "Resetten"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "De vergaderingen konden niet worden geladen."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Nog geen vergaderingen.",
+                "subtitle": "Leg een vergadering handmatig vast en plak het transcript, of schakel een koppeling voor vergaderingen in zodat opnamen vanzelf worden gesynchroniseerd."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} weergegeven",
+                "noResults": "Geen resultaten op deze pagina",
+                "previous": "Vorige",
+                "next": "Volgende"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Geen deelnemers} one {# deelnemer} other {# deelnemers}}",
+                "durationPrefix": "Duur:",
+                "durationUnknown": "Nog bezig"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Nieuwe vergadering",
+            "subtitle": "Leg een vergadering vast die het platform niet voor je heeft gesynchroniseerd. Plak het transcript nu en het wordt in één stap samengevat, opgeslagen in Memory en in je activiteitenfeed geplaatst.",
+            "backToMeetings": "Terug naar Vergaderingen",
+            "created": "Vergadering vastgelegd",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Herkomst",
+                "participants": "Deelnemers",
+                "transcript": "Transcript"
             },
             "sources": {
-                "manual": "Manual",
+                "manual": "Handmatig",
                 "import": "Import",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Titel",
+                "titlePlaceholder": "bijv. Wekelijkse roadmapbespreking",
+                "startedAt": "Begin",
+                "startedAtHint": "Laat leeg om de huidige tijd te gebruiken.",
+                "endedAt": "Einde (optioneel)",
+                "source": "Bron",
+                "work": "Werk",
+                "workNone": "Organisatiebreed (geen Werk)",
+                "workHint": "Wijs de vergadering toe aan één Werk of laat haar organisatiebreed.",
+                "sourceUrl": "Link naar opname (optioneel)",
+                "externalId": "Vergader-ID bij de provider (optioneel)",
+                "externalIdHint": "Voorkomt dubbele vergaderingen als een koppeling dezelfde vergadering later synchroniseert.",
+                "participants": "Deelnemers",
+                "transcript": "Transcript (optioneel)",
+                "transcriptPlaceholder": "Ada: ik zet de poort live.\nGrace: ik controleer de branch.",
+                "transcriptHint": "Als je een transcript toevoegt, wordt het samengevat, opgeslagen in Memory en in je activiteitenfeed geplaatst. Je kunt het ook later toevoegen op de pagina van de vergadering."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Een titel is verplicht.",
+                "startedAtInvalid": "De starttijd is geen geldige datum.",
+                "endedAtInvalid": "De eindtijd is geen geldige datum.",
+                "endedBeforeStarted": "De eindtijd kan niet vóór de starttijd liggen.",
                 "participantEmailInvalid": "Voer een geldig e-mailadres in of laat het leeg.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "De vergadering kon niet worden vastgelegd. Probeer het opnieuw."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Vergadering vastleggen",
+                "cancel": "Annuleren"
             }
         },
         "meetingDetail": {

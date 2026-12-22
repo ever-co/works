@@ -4172,12 +4172,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "Protokoll",
-                "schedules": "Zeitpläne"
-            },
             "title": "Aktivität",
             "subtitle": "Verfolgen Sie alle Vorgänge in Ihren Werken",
+            "viewToggle": {
+                "log": "Protokoll",
+                "schedules": "Zeitpläne",
+                "feed": "Live-Feed",
+                "runs": "Ausführungen",
+                "sessions": "Sitzungen"
+            },
             "loading": "Laden…",
             "fetchFailed": "Aktivitäten konnten nicht geladen werden",
             "exportFailed": "Export des Aktivitätsprotokolls fehlgeschlagen",
@@ -4482,6 +4485,13 @@
                     "failed": "Fehlgeschlagen",
                     "cancelled": "Abgebrochen"
                 }
+            },
+            "shortcuts": {
+                "switchView": "Ansicht wechseln"
+            },
+            "logHeading": {
+                "title": "Aktivitätsprotokoll",
+                "subtitle": "Alles, was die Plattform aufgezeichnet hat, das Neueste zuerst."
             }
         },
         "feed": {
@@ -13109,92 +13119,92 @@
         },
         "meetingsPage": {
             "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "subtitle": "Alle Meetings, die die Plattform erfasst hat, das neueste zuerst. Hängen Sie ein Transkript an, und es wird zusammengefasst, gemerkt und in Ihrem Aktivitäts-Feed veröffentlicht.",
+            "newMeeting": "Neues Meeting",
+            "connectHint": "Zoom-Aufzeichnungen und Google-Meet-Transkripte werden automatisch synchronisiert, sobald der jeweilige Konnektor aktiviert ist.",
+            "connectHintLink": "Konnektoren verwalten",
             "sources": {
-                "manual": "Manual",
+                "manual": "Manuell",
                 "import": "Import",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Transkript",
+                "noTranscript": "Kein Transkript"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Quelle",
+                "anySource": "Beliebige Quelle",
+                "work": "Werk",
+                "anyWork": "Beliebiges Werk",
+                "apply": "Übernehmen",
+                "reset": "Zurücksetzen"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Meetings konnten nicht geladen werden."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Noch keine Meetings.",
+                "subtitle": "Erfassen Sie ein Meeting von Hand und fügen Sie das Transkript ein, oder aktivieren Sie einen Meeting-Konnektor, damit Aufzeichnungen von selbst synchronisiert werden."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}–{to} angezeigt",
+                "noResults": "Keine Ergebnisse auf dieser Seite",
+                "previous": "Zurück",
+                "next": "Weiter"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Keine Teilnehmenden} one {# Teilnehmer} other {# Teilnehmende}}",
+                "durationPrefix": "Dauer:",
+                "durationUnknown": "Noch offen"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Neues Meeting",
+            "subtitle": "Erfassen Sie ein Meeting, das die Plattform nicht für Sie synchronisiert hat. Fügen Sie das Transkript jetzt ein, und es wird in einem Schritt zusammengefasst, in Memory gespeichert und in Ihrem Aktivitäts-Feed veröffentlicht.",
+            "backToMeetings": "Zurück zu Meetings",
+            "created": "Meeting erfasst",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Herkunft",
+                "participants": "Teilnehmende",
+                "transcript": "Transkript"
             },
             "sources": {
-                "manual": "Manual",
+                "manual": "Manuell",
                 "import": "Import",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Titel",
+                "titlePlaceholder": "z. B. Wöchentliches Roadmap-Review",
+                "startedAt": "Beginn",
+                "startedAtHint": "Leer lassen, um die aktuelle Uhrzeit zu verwenden.",
+                "endedAt": "Ende (optional)",
+                "source": "Quelle",
+                "work": "Werk",
+                "workNone": "Organisationsweit (kein Werk)",
+                "workHint": "Ordnen Sie das Meeting einem Werk zu oder lassen Sie es organisationsweit.",
+                "sourceUrl": "Aufzeichnungslink (optional)",
+                "externalId": "Meeting-ID des Anbieters (optional)",
+                "externalIdHint": "Verhindert ein Duplikat, wenn ein Konnektor dasselbe Meeting später synchronisiert.",
+                "participants": "Teilnehmende",
+                "transcript": "Transkript (optional)",
+                "transcriptPlaceholder": "Ada: Ich liefere das Gate aus.\nGrace: Ich prüfe den Branch.",
+                "transcriptHint": "Ein Transkript wird zusammengefasst, in Memory gespeichert und im Aktivitäts-Feed veröffentlicht. Sie können es auch später auf der Seite des Meetings anhängen."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Ein Titel ist erforderlich.",
+                "startedAtInvalid": "Die Startzeit ist kein gültiges Datum.",
+                "endedAtInvalid": "Die Endzeit ist kein gültiges Datum.",
+                "endedBeforeStarted": "Die Endzeit darf nicht vor der Startzeit liegen.",
                 "participantEmailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Das Meeting konnte nicht erfasst werden. Bitte versuchen Sie es erneut."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Meeting erfassen",
+                "cancel": "Abbrechen"
             }
         },
         "meetingDetail": {

@@ -3948,6 +3948,13 @@
         "activity": {
             "title": "Журнал активності",
             "subtitle": "Відстежуйте всі операції у ваших роботах",
+            "viewToggle": {
+                "log": "Журнал",
+                "schedules": "Розклади",
+                "feed": "Жива стрічка",
+                "runs": "Запуски",
+                "sessions": "Сеанси"
+            },
             "loading": "Завантаження...",
             "fetchFailed": "Не вдалося завантажити активності",
             "exportFailed": "Не вдалося експортувати журнал активності",
@@ -4253,9 +4260,12 @@
                     "cancelled": "Скасовано"
                 }
             },
-            "viewToggle": {
-                "log": "Журнал",
-                "schedules": "Розклади"
+            "shortcuts": {
+                "switchView": "Перемкнути вигляд"
+            },
+            "logHeading": {
+                "title": "Журнал активності",
+                "subtitle": "Усе, що зафіксувала платформа, від найновішого."
             }
         },
         "feed": {
@@ -13078,93 +13088,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Зустрічі",
+            "subtitle": "Усі зустрічі, зафіксовані платформою, від найновіших. Прикріпіть транскрипцію, і платформа стисло перекаже її, запам’ятає та опублікує у вашій стрічці активності.",
+            "newMeeting": "Нова зустріч",
+            "connectHint": "Записи Zoom і транскрипції Google Meet синхронізуються автоматично, щойно ввімкнено відповідний конектор.",
+            "connectHintLink": "Керувати конекторами",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Вручну",
+                "import": "Імпорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Транскрипція",
+                "noTranscript": "Немає транскрипції"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Джерело",
+                "anySource": "Будь-яке джерело",
+                "work": "Робота",
+                "anyWork": "Будь-яка Робота",
+                "apply": "Застосувати",
+                "reset": "Скинути"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Не вдалося завантажити зустрічі."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Зустрічей поки немає.",
+                "subtitle": "Зафіксуйте зустріч вручну та вставте її транскрипцію або ввімкніть конектор зустрічей, щоб записи синхронізувалися самі."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Показано {from}–{to}",
+                "noResults": "На цій сторінці немає результатів",
+                "previous": "Попередня",
+                "next": "Наступна"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Немає учасників} one {# учасник} few {# учасники} many {# учасників} other {# учасника}}",
+                "durationPrefix": "Тривалість:",
+                "durationUnknown": "Ще триває"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Нова зустріч",
+            "subtitle": "Зафіксуйте зустріч, яку платформа не синхронізувала за вас. Вставте транскрипцію зараз, і платформа за один крок стисло перекаже її, збереже в Memory та опублікує у вашій стрічці активності.",
+            "backToMeetings": "Назад до зустрічей",
+            "created": "Зустріч зафіксовано",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Звідки ця зустріч",
+                "participants": "Учасники",
+                "transcript": "Транскрипція"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Вручну",
+                "import": "Імпорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Назва",
+                "titlePlaceholder": "напр. Щотижневий огляд дорожньої карти",
+                "startedAt": "Початок",
+                "startedAtHint": "Залиште порожнім, щоб використати поточний час.",
+                "endedAt": "Завершення (необов’язково)",
+                "source": "Джерело",
+                "work": "Робота",
+                "workNone": "Уся організація (без Роботи)",
+                "workHint": "Прив’яжіть зустріч до однієї Роботи або залиште її для всієї організації.",
+                "sourceUrl": "Посилання на запис (необов’язково)",
+                "externalId": "ID зустрічі у постачальника (необов’язково)",
+                "externalIdHint": "Допомагає уникнути дубліката, якщо конектор пізніше синхронізує ту саму зустріч.",
+                "participants": "Учасники",
+                "transcript": "Транскрипція (необов’язково)",
+                "transcriptPlaceholder": "Ada: випускаю шлюз.\nGrace: перевіряю гілку.",
+                "transcriptHint": "Після додавання транскрипції створюється стислий виклад, а зустріч потрапляє до Memory та стрічки активності. Транскрипцію можна прикріпити й пізніше, на сторінці зустрічі."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Назва обов’язкова.",
+                "startedAtInvalid": "Час початку не є дійсною датою.",
+                "endedAtInvalid": "Час завершення не є дійсною датою.",
+                "endedBeforeStarted": "Час завершення не може бути раніше за час початку.",
                 "participantEmailInvalid": "Введіть коректну адресу ел. пошти або залиште поле порожнім.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Не вдалося зафіксувати зустріч. Спробуйте ще раз."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Зафіксувати зустріч",
+                "cancel": "Скасувати"
             }
         },
         "meetingDetail": {

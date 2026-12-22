@@ -4172,12 +4172,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "יומן",
-                "schedules": "תזמונים"
-            },
             "title": "פעילות",
             "subtitle": "עקוב אחר כל הפעולות בעבודות שלך",
+            "viewToggle": {
+                "log": "יומן",
+                "schedules": "תזמונים",
+                "feed": "פיד חי",
+                "runs": "הרצות",
+                "sessions": "הפעלות"
+            },
             "loading": "טוען...",
             "fetchFailed": "נכשל בטעינת הפעילויות",
             "exportFailed": "נכשל ביצוא יומן הפעילות",
@@ -4482,6 +4485,13 @@
                     "failed": "נכשל",
                     "cancelled": "בוטל"
                 }
+            },
+            "shortcuts": {
+                "switchView": "החלפת תצוגה"
+            },
+            "logHeading": {
+                "title": "יומן פעילות",
+                "subtitle": "כל מה שהפלטפורמה תיעדה, מהחדש לישן."
             }
         },
         "feed": {
@@ -13108,93 +13118,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "פגישות",
+            "subtitle": "כל הפגישות שהפלטפורמה קלטה, מהחדשה לישנה. צרפו תמליל והוא יסוכם, יישמר בזיכרון ויפורסם בפיד הפעילות שלכם.",
+            "newMeeting": "פגישה חדשה",
+            "connectHint": "הקלטות של Zoom ותמלילים של Google Meet מסתנכרנים אוטומטית לאחר הפעלת המחבר שלהם.",
+            "connectHintLink": "ניהול מחברים",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "ידני",
+                "import": "ייבוא",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "תמליל",
+                "noTranscript": "ללא תמליל"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "מקור",
+                "anySource": "כל מקור",
+                "work": "עבודה",
+                "anyWork": "כל עבודה",
+                "apply": "החל",
+                "reset": "אפס"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "לא ניתן היה לטעון את הפגישות."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "אין עדיין פגישות.",
+                "subtitle": "קלטו פגישה ידנית והדביקו את התמליל שלה, או הפעילו מחבר פגישות כדי שההקלטות יסתנכרנו מעצמן."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "מוצגות {from}-{to}",
+                "noResults": "אין תוצאות בדף זה",
+                "previous": "הקודם",
+                "next": "הבא"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {אין משתתפים} one {משתתף אחד} two {שני משתתפים} other {# משתתפים}}",
+                "durationPrefix": "משך:",
+                "durationUnknown": "עדיין פתוחה"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "פגישה חדשה",
+            "subtitle": "קלטו פגישה שהפלטפורמה לא סנכרנה עבורכם. הדביקו את התמליל עכשיו והוא יסוכם, יישמר בזיכרון ויפורסם בפיד הפעילות שלכם בפעולה אחת.",
+            "backToMeetings": "חזרה לפגישות",
+            "created": "הפגישה נקלטה",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "מאיפה הגיעה הפגישה",
+                "participants": "משתתפים",
+                "transcript": "תמליל"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "ידני",
+                "import": "ייבוא",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "כותרת",
+                "titlePlaceholder": "לדוגמה: סקירה שבועית של מפת הדרכים",
+                "startedAt": "שעת התחלה",
+                "startedAtHint": "השאירו ריק כדי להשתמש בשעה הנוכחית.",
+                "endedAt": "שעת סיום (אופציונלי)",
+                "source": "מקור",
+                "work": "עבודה",
+                "workNone": "כלל־ארגוני (ללא עבודה)",
+                "workHint": "נתבו את הפגישה לעבודה אחת, או השאירו אותה כלל־ארגונית.",
+                "sourceUrl": "קישור להקלטה (אופציונלי)",
+                "externalId": "מזהה הפגישה אצל הספק (אופציונלי)",
+                "externalIdHint": "משמש למניעת כפילות אם מחבר יסנכרן בהמשך את אותה פגישה.",
+                "participants": "משתתפים",
+                "transcript": "תמליל (אופציונלי)",
+                "transcriptPlaceholder": "Ada: השער יוצא לאוויר.\nGrace: הענף בסקירה.",
+                "transcriptHint": "הוספת תמליל מפעילה את תהליך הסיכום, הזיכרון והפעילות. אפשר גם לצרף אותו מאוחר יותר מדף הפגישה."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "חובה להזין כותרת.",
+                "startedAtInvalid": "שעת ההתחלה אינה תאריך תקין.",
+                "endedAtInvalid": "שעת הסיום אינה תאריך תקין.",
+                "endedBeforeStarted": "שעת הסיום לא יכולה להקדים את שעת ההתחלה.",
                 "participantEmailInvalid": "הזינו כתובת אימייל תקינה או השאירו ריק.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "לא ניתן היה לקלוט את הפגישה. נסו שוב."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "קליטת הפגישה",
+                "cancel": "ביטול"
             }
         },
         "meetingDetail": {

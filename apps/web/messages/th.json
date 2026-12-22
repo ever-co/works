@@ -3948,6 +3948,13 @@
         "activity": {
             "title": "บันทึกกิจกรรม",
             "subtitle": "ติดตามการดำเนินการทั้งหมดในงานของคุณ",
+            "viewToggle": {
+                "log": "บันทึก",
+                "schedules": "กำหนดการ",
+                "feed": "ฟีดสด",
+                "runs": "การรัน",
+                "sessions": "เซสชัน"
+            },
             "loading": "กำลังโหลด...",
             "fetchFailed": "โหลดกิจกรรมล้มเหลว",
             "exportFailed": "ส่งออกบันทึกกิจกรรมล้มเหลว",
@@ -4253,9 +4260,12 @@
                     "cancelled": "ยกเลิก"
                 }
             },
-            "viewToggle": {
-                "log": "บันทึก",
-                "schedules": "กำหนดการ"
+            "shortcuts": {
+                "switchView": "สลับมุมมอง"
+            },
+            "logHeading": {
+                "title": "บันทึกกิจกรรม",
+                "subtitle": "ทุกสิ่งที่แพลตฟอร์มบันทึกไว้ เรียงจากใหม่ไปเก่า"
             }
         },
         "feed": {
@@ -13078,93 +13088,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "การประชุม",
+            "subtitle": "การประชุมทั้งหมดที่แพลตฟอร์มบันทึกไว้ เรียงจากใหม่ไปเก่า เมื่อแนบข้อความถอดเสียง ระบบจะสรุป จดจำ และโพสต์ลงในฟีดกิจกรรมของคุณ",
+            "newMeeting": "การประชุมใหม่",
+            "connectHint": "ไฟล์บันทึกจาก Zoom และข้อความถอดเสียงจาก Google Meet จะซิงค์โดยอัตโนมัติเมื่อเปิดใช้งานตัวเชื่อมต่อแล้ว",
+            "connectHintLink": "จัดการตัวเชื่อมต่อ",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "ด้วยตนเอง",
+                "import": "นำเข้า",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "ข้อความถอดเสียง",
+                "noTranscript": "ไม่มีข้อความถอดเสียง"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "แหล่งที่มา",
+                "anySource": "แหล่งที่มาใดก็ได้",
+                "work": "งาน",
+                "anyWork": "งานใดก็ได้",
+                "apply": "นำไปใช้",
+                "reset": "รีเซ็ต"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "ไม่สามารถโหลดการประชุมได้"
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "ยังไม่มีการประชุม",
+                "subtitle": "บันทึกการประชุมด้วยตนเองแล้ววางข้อความถอดเสียง หรือเปิดใช้งานตัวเชื่อมต่อการประชุมเพื่อให้ไฟล์บันทึกซิงค์เอง"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "แสดง {from}-{to}",
+                "noResults": "ไม่มีผลลัพธ์ในหน้านี้",
+                "previous": "ก่อนหน้า",
+                "next": "ถัดไป"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {ไม่มีผู้เข้าร่วม} other {ผู้เข้าร่วม # คน}}",
+                "durationPrefix": "ระยะเวลา:",
+                "durationUnknown": "ยังดำเนินอยู่"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "การประชุมใหม่",
+            "subtitle": "บันทึกการประชุมที่แพลตฟอร์มไม่ได้ซิงค์ให้คุณ วางข้อความถอดเสียงตอนนี้ แล้วระบบจะสรุป บันทึกลงใน Memory และโพสต์ลงในฟีดกิจกรรมของคุณในขั้นตอนเดียว",
+            "backToMeetings": "กลับไปที่การประชุม",
+            "created": "บันทึกการประชุมแล้ว",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "ที่มาของการประชุม",
+                "participants": "ผู้เข้าร่วม",
+                "transcript": "ข้อความถอดเสียง"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "ด้วยตนเอง",
+                "import": "นำเข้า",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "ชื่อเรื่อง",
+                "titlePlaceholder": "เช่น ทบทวนโรดแมปประจำสัปดาห์",
+                "startedAt": "เวลาเริ่ม",
+                "startedAtHint": "เว้นว่างไว้เพื่อใช้เวลาปัจจุบัน",
+                "endedAt": "เวลาสิ้นสุด (ไม่บังคับ)",
+                "source": "แหล่งที่มา",
+                "work": "งาน",
+                "workNone": "ทั้งองค์กร (ไม่มีงาน)",
+                "workHint": "กำหนดการประชุมให้กับงานเดียว หรือปล่อยไว้เป็นทั้งองค์กร",
+                "sourceUrl": "ลิงก์ไฟล์บันทึก (ไม่บังคับ)",
+                "externalId": "รหัสการประชุมจากผู้ให้บริการ (ไม่บังคับ)",
+                "externalIdHint": "ใช้ป้องกันรายการซ้ำเมื่อตัวเชื่อมต่อซิงค์การประชุมเดียวกันในภายหลัง",
+                "participants": "ผู้เข้าร่วม",
+                "transcript": "ข้อความถอดเสียง (ไม่บังคับ)",
+                "transcriptPlaceholder": "Ada: กำลังปล่อยเกตขึ้นใช้งาน\nGrace: กำลังรีวิวแบรนช์",
+                "transcriptHint": "เมื่อเพิ่มข้อความถอดเสียง ระบบจะสรุป บันทึกลงใน Memory และโพสต์ลงในฟีดกิจกรรม คุณแนบภายหลังจากหน้าการประชุมได้เช่นกัน"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "ต้องระบุชื่อเรื่อง",
+                "startedAtInvalid": "เวลาเริ่มไม่ใช่วันที่ที่ถูกต้อง",
+                "endedAtInvalid": "เวลาสิ้นสุดไม่ใช่วันที่ที่ถูกต้อง",
+                "endedBeforeStarted": "เวลาสิ้นสุดต้องไม่อยู่ก่อนเวลาเริ่ม",
                 "participantEmailInvalid": "กรอกอีเมลที่ถูกต้อง หรือเว้นว่างไว้",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "ไม่สามารถบันทึกการประชุมได้ กรุณาลองอีกครั้ง"
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "บันทึกการประชุม",
+                "cancel": "ยกเลิก"
             }
         },
         "meetingDetail": {

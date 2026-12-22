@@ -4172,12 +4172,15 @@
             }
         },
         "activity": {
-            "viewToggle": {
-                "log": "السجل",
-                "schedules": "الجداول الزمنية"
-            },
             "title": "النشاط",
             "subtitle": "تتبع جميع العمليات عبر أعمالك",
+            "viewToggle": {
+                "log": "السجل",
+                "schedules": "الجداول الزمنية",
+                "feed": "التحديثات المباشرة",
+                "runs": "التشغيلات",
+                "sessions": "الجلسات"
+            },
             "loading": "جار التحميل...",
             "fetchFailed": "فشل في تحميل الأنشطة",
             "exportFailed": "فشل في تصدير سجل النشاط",
@@ -4482,6 +4485,13 @@
                     "failed": "فشل",
                     "cancelled": "ملغي"
                 }
+            },
+            "shortcuts": {
+                "switchView": "تبديل العرض"
+            },
+            "logHeading": {
+                "title": "سجل النشاط",
+                "subtitle": "كل ما سجّلته المنصة، الأحدث أولًا."
             }
         },
         "feed": {
@@ -13108,93 +13118,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "الاجتماعات",
+            "subtitle": "كل اجتماع التقطته المنصة، الأحدث أولًا. أرفق نصًا مدوّنًا ليُلخَّص ويُخزَّن في الذاكرة ويُنشر في سجل نشاطك.",
+            "newMeeting": "اجتماع جديد",
+            "connectHint": "تتم مزامنة تسجيلات Zoom ونصوص Google Meet المدوّنة تلقائيًا بمجرد تفعيل الموصل الخاص بكل منهما.",
+            "connectHintLink": "إدارة الموصلات",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "يدوي",
+                "import": "استيراد",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "نص مدوّن",
+                "noTranscript": "بدون نص مدوّن"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "المصدر",
+                "anySource": "أي مصدر",
+                "work": "العمل",
+                "anyWork": "أي عمل",
+                "apply": "تطبيق",
+                "reset": "إعادة تعيين"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "تعذّر تحميل الاجتماعات."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "لا توجد اجتماعات بعد.",
+                "subtitle": "التقط اجتماعًا يدويًا والصق نصه المدوّن، أو فعّل موصل اجتماعات لتتم مزامنة التسجيلات تلقائيًا."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "عرض {from}-{to}",
+                "noResults": "لا توجد نتائج في هذه الصفحة",
+                "previous": "السابق",
+                "next": "التالي"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {لا يوجد مشاركون} zero {لا يوجد مشاركون} one {مشارك واحد} two {مشاركان} few {# مشاركين} many {# مشاركًا} other {# مشارك}}",
+                "durationPrefix": "المدة:",
+                "durationUnknown": "ما زال مفتوحًا"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "اجتماع جديد",
+            "subtitle": "التقط اجتماعًا لم تُزامنه المنصة لك. الصق النص المدوّن الآن ليُلخَّص ويُحفَظ في الذاكرة ويُنشر في سجل نشاطك في خطوة واحدة.",
+            "backToMeetings": "العودة إلى الاجتماعات",
+            "created": "تم التقاط الاجتماع",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "من أين جاء الاجتماع",
+                "participants": "المشاركون",
+                "transcript": "النص المدوّن"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "يدوي",
+                "import": "استيراد",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "العنوان",
+                "titlePlaceholder": "مثال: المراجعة الأسبوعية لخارطة الطريق",
+                "startedAt": "وقت البدء",
+                "startedAtHint": "اتركه فارغًا لاستخدام الوقت الحالي.",
+                "endedAt": "وقت الانتهاء (اختياري)",
+                "source": "المصدر",
+                "work": "العمل",
+                "workNone": "على مستوى المؤسسة (بدون عمل)",
+                "workHint": "وجّه الاجتماع إلى عمل واحد، أو اتركه على مستوى المؤسسة.",
+                "sourceUrl": "رابط التسجيل (اختياري)",
+                "externalId": "معرّف الاجتماع لدى المزوّد (اختياري)",
+                "externalIdHint": "يُستخدم لتجنّب التكرار إذا زامن أحد الموصلات الاجتماع نفسه لاحقًا.",
+                "participants": "المشاركون",
+                "transcript": "النص المدوّن (اختياري)",
+                "transcriptPlaceholder": "Ada: أعمل على إطلاق البوابة.\nGrace: أراجع الفرع.",
+                "transcriptHint": "تؤدي إضافة النص المدوّن إلى تشغيل مسار الملخص والذاكرة والنشاط. يمكنك أيضًا إرفاقه لاحقًا من صفحة الاجتماع."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "العنوان مطلوب.",
+                "startedAtInvalid": "وقت البدء ليس تاريخًا صالحًا.",
+                "endedAtInvalid": "وقت الانتهاء ليس تاريخًا صالحًا.",
+                "endedBeforeStarted": "لا يمكن أن يسبق وقت الانتهاء وقت البدء.",
                 "participantEmailInvalid": "أدخل بريدًا إلكترونيًا صالحًا أو اتركه فارغًا.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "تعذّر التقاط الاجتماع. يرجى المحاولة مرة أخرى."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "التقاط الاجتماع",
+                "cancel": "إلغاء"
             }
         },
         "meetingDetail": {

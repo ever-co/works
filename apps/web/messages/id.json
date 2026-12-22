@@ -3948,6 +3948,13 @@
         "activity": {
             "title": "Log Aktivitas",
             "subtitle": "Lacak semua operasi di seluruh karya Anda",
+            "viewToggle": {
+                "log": "Log",
+                "schedules": "Jadwal",
+                "feed": "Feed Langsung",
+                "runs": "Eksekusi",
+                "sessions": "Sesi"
+            },
             "loading": "Memuat...",
             "fetchFailed": "Gagal memuat aktivitas",
             "exportFailed": "Gagal mengekspor log aktivitas",
@@ -4253,9 +4260,12 @@
                     "cancelled": "Dibatalkan"
                 }
             },
-            "viewToggle": {
-                "log": "Log",
-                "schedules": "Jadwal"
+            "shortcuts": {
+                "switchView": "Ganti tampilan"
+            },
+            "logHeading": {
+                "title": "Log aktivitas",
+                "subtitle": "Semua yang dicatat platform, dari yang paling baru."
             }
         },
         "feed": {
@@ -13078,93 +13088,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Rapat",
+            "subtitle": "Semua rapat yang dicatat platform, dari yang paling baru. Lampirkan transkrip agar diringkas, diingat, dan diposting ke umpan aktivitas Anda.",
+            "newMeeting": "Rapat baru",
+            "connectHint": "Rekaman Zoom dan transkrip Google Meet disinkronkan secara otomatis setelah konektornya diaktifkan.",
+            "connectHintLink": "Kelola konektor",
             "sources": {
                 "manual": "Manual",
-                "import": "Import",
+                "import": "Impor",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Transkrip",
+                "noTranscript": "Tanpa transkrip"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Sumber",
+                "anySource": "Semua sumber",
+                "work": "Karya",
+                "anyWork": "Semua Karya",
+                "apply": "Terapkan",
+                "reset": "Atur ulang"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Tidak dapat memuat rapat."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Belum ada rapat.",
+                "subtitle": "Catat rapat secara manual dan tempelkan transkripnya, atau aktifkan konektor rapat agar rekaman tersinkron dengan sendirinya."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Menampilkan {from}-{to}",
+                "noResults": "Tidak ada hasil di halaman ini",
+                "previous": "Sebelumnya",
+                "next": "Berikutnya"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Tidak ada peserta} other {# peserta}}",
+                "durationPrefix": "Durasi:",
+                "durationUnknown": "Masih berlangsung"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Rapat baru",
+            "subtitle": "Catat rapat yang tidak disinkronkan platform untuk Anda. Tempelkan transkripnya sekarang agar diringkas, disimpan ke Memory, dan diposting ke umpan aktivitas Anda dalam satu langkah.",
+            "backToMeetings": "Kembali ke Rapat",
+            "created": "Rapat dicatat",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Asal rapat",
+                "participants": "Peserta",
+                "transcript": "Transkrip"
             },
             "sources": {
                 "manual": "Manual",
-                "import": "Import",
+                "import": "Impor",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Judul",
+                "titlePlaceholder": "mis. Tinjauan peta jalan mingguan",
+                "startedAt": "Mulai",
+                "startedAtHint": "Kosongkan untuk menggunakan waktu saat ini.",
+                "endedAt": "Selesai (opsional)",
+                "source": "Sumber",
+                "work": "Karya",
+                "workNone": "Seluruh organisasi (tanpa Karya)",
+                "workHint": "Arahkan rapat ke satu Karya, atau biarkan berlaku untuk seluruh organisasi.",
+                "sourceUrl": "Tautan rekaman (opsional)",
+                "externalId": "ID rapat dari penyedia (opsional)",
+                "externalIdHint": "Digunakan untuk mencegah duplikat jika rapat yang sama nanti disinkronkan oleh konektor.",
+                "participants": "Peserta",
+                "transcript": "Transkrip (opsional)",
+                "transcriptPlaceholder": "Ada: sedang merilis gerbangnya.\nGrace: sedang meninjau cabangnya.",
+                "transcriptHint": "Menambahkan transkrip akan menjalankan alur ringkasan, Memory, dan aktivitas. Anda juga dapat melampirkannya nanti dari halaman rapat."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Judul wajib diisi.",
+                "startedAtInvalid": "Waktu mulai bukan tanggal yang valid.",
+                "endedAtInvalid": "Waktu selesai bukan tanggal yang valid.",
+                "endedBeforeStarted": "Waktu selesai tidak boleh sebelum waktu mulai.",
                 "participantEmailInvalid": "Masukkan alamat email yang valid, atau biarkan kosong.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Rapat tidak dapat dicatat. Silakan coba lagi."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Catat rapat",
+                "cancel": "Batal"
             }
         },
         "meetingDetail": {

@@ -3948,6 +3948,13 @@
         "activity": {
             "title": "活动日志",
             "subtitle": "跟踪您的作品中的所有操作",
+            "viewToggle": {
+                "log": "日志",
+                "schedules": "计划任务",
+                "feed": "实时动态",
+                "runs": "运行记录",
+                "sessions": "会话"
+            },
             "loading": "加载中...",
             "fetchFailed": "加载活动失败",
             "exportFailed": "导出活动日志失败",
@@ -4253,9 +4260,12 @@
                     "cancelled": "已取消"
                 }
             },
-            "viewToggle": {
-                "log": "日志",
-                "schedules": "计划任务"
+            "shortcuts": {
+                "switchView": "切换视图"
+            },
+            "logHeading": {
+                "title": "活动日志",
+                "subtitle": "平台记录的所有内容，最新的在前。"
             }
         },
         "feed": {
@@ -13078,93 +13088,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "会议",
+            "subtitle": "平台记录的所有会议，最新的在前。附加转录内容后，系统会生成摘要、写入记忆并发布到你的动态信息流。",
+            "newMeeting": "新建会议",
+            "connectHint": "启用相应的连接器后，Zoom 录制文件和 Google Meet 转录内容会自动同步。",
+            "connectHintLink": "管理连接器",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手动",
+                "import": "导入",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "转录内容",
+                "noTranscript": "无转录内容"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "来源",
+                "anySource": "任意来源",
+                "work": "作品",
+                "anyWork": "任意作品",
+                "apply": "应用",
+                "reset": "重置"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "无法加载会议。"
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "还没有会议。",
+                "subtitle": "手动记录会议并粘贴转录内容，或启用会议连接器，让录制文件自动同步。"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "显示第 {from}-{to} 条",
+                "noResults": "此页没有结果",
+                "previous": "上一页",
+                "next": "下一页"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {无参与者} other {# 位参与者}}",
+                "durationPrefix": "时长：",
+                "durationUnknown": "仍在进行"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "新建会议",
+            "subtitle": "记录平台未自动同步的会议。现在粘贴转录内容，即可一步完成生成摘要、保存到 Memory 并发布到你的动态信息流。",
+            "backToMeetings": "返回会议列表",
+            "created": "已记录会议",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "会议来自哪里",
+                "participants": "参与者",
+                "transcript": "转录内容"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手动",
+                "import": "导入",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "标题",
+                "titlePlaceholder": "例如：每周路线图评审",
+                "startedAt": "开始时间",
+                "startedAtHint": "留空则使用当前时间。",
+                "endedAt": "结束时间（可选）",
+                "source": "来源",
+                "work": "作品",
+                "workNone": "全组织（不关联作品）",
+                "workHint": "将会议指向某个作品，或保留为全组织。",
+                "sourceUrl": "录制文件链接（可选）",
+                "externalId": "提供方会议 ID（可选）",
+                "externalIdHint": "用于在连接器日后同步同一会议时避免重复。",
+                "participants": "参与者",
+                "transcript": "转录内容（可选）",
+                "transcriptPlaceholder": "Ada：正在上线门禁。\nGrace：正在审查分支。",
+                "transcriptHint": "添加转录内容后，系统会生成摘要、保存到 Memory 并发布到动态信息流。你也可以稍后在会议页面附加。"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "标题为必填项。",
+                "startedAtInvalid": "开始时间不是有效日期。",
+                "endedAtInvalid": "结束时间不是有效日期。",
+                "endedBeforeStarted": "结束时间不能早于开始时间。",
                 "participantEmailInvalid": "请输入有效的邮箱地址，或留空。",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "无法记录会议，请重试。"
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "记录会议",
+                "cancel": "取消"
             }
         },
         "meetingDetail": {
