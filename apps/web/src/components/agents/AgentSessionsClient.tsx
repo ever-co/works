@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { useTranslations } from 'next-intl';
 import { Loader2, SquareTerminal } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { Select } from '@/components/ui/select';
@@ -77,6 +78,7 @@ function SessionRow({
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const durationText = useRunDurationText();
+    const dateTimeText = useDateTimeText();
     const tone = STATUS_TONES[session.status] ?? STATUS_TONES.cancelled;
     const dot = STATUS_DOTS[session.status] ?? STATUS_DOTS.cancelled;
     const statusLabel = STATUS_TONES[session.status]
@@ -190,7 +192,7 @@ function SessionRow({
                     {/* Started + duration */}
                     <span className="text-[10px] text-text-muted shrink-0 tabular-nums">
                         {session.startedAt
-                            ? new Date(session.startedAt).toLocaleString(undefined, {
+                            ? dateTimeText(session.startedAt, {
                                   month: 'short',
                                   day: 'numeric',
                                   hour: '2-digit',

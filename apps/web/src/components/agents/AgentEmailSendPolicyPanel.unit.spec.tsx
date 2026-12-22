@@ -11,6 +11,7 @@ const { saveMock, assignMock, removeMock } = vi.hoisted(() => ({
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: React.ReactNode; href: string }) => (

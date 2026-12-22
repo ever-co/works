@@ -114,21 +114,6 @@ interface FleetSettingsProps {
 
 const ENROLLABLE_KINDS: Exclude<FleetNodeKind, 'k8s'>[] = ['desktop-node', 'node'];
 
-function formatLastSeen(value: string | null): string {
-    if (!value) return '-';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
-}
-
 /**
  * Fleet — settings UI for the node registry:
  *   - Enrolled-nodes table (name, kind badge, status dot, platform,

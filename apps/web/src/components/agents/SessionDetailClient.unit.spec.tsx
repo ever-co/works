@@ -12,6 +12,7 @@ vi.mock('next-intl', async (importOriginal) => {
         useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
             vars ? `${key}:${JSON.stringify(vars)}` : key,
         useFormatter: () => format,
+        useLocale: () => 'en',
     };
 });
 vi.mock('@/i18n/navigation', () => ({

@@ -211,6 +211,7 @@ describe('named Conversations — repository integration (better-sqlite3)', () =
         for (const change of [
             { content: 'withheld', parts: [{ handling: marker }] },
             { content: 'withheld', parts: [{ receipt }] },
+            { content: 'withheld', parts: [{ result: JSON.stringify(receipt, null, 2) }] },
             { content: 'x'.repeat(200) + marker, parts: [] },
             { content: 'x'.repeat(200) + JSON.stringify(receipt), parts: [] },
         ]) {
@@ -790,5 +791,58 @@ ${'x'.repeat(400)}`,
             authorId: agentId,
             replyToMessageId: question.id,
         });
+    });
+
+    it('filters marked older titles before projection, counts and pagination in both lists', async () => {
+        const users = dataSource.getRepository(User);
+        const owner = await users.save(
+            users.create({
+                username: 'list-owner',
+                email: 'list-owner@example.com',
+                password: 'x',
+            } as Partial<User>),
+        );
+        const scope = { tenantId: TENANT, organizationId: ORG };
+        const repository = dataSource.getRepository(Conversation);
+        const handling = 'urn:ever:conversation:display-only:v1';
+        const receipt = { run: 'one', expiresAt: 1, proof: 'a'.repeat(64), digest: 'b'.repeat(64) };
+        // Simulate records that predate write guards. Newer protected records must not
+        // consume the only slot on this page or appear in either total.
+        const ordinary = await repository.save(
+            repository.create({
+                ...scope,
+                userId: owner.id,
+                title: 'Visible',
+                metadata: {
+                    note: 'internal',
+                    run: 'a',
+                    expiresAt: 1,
+                    proof: 'short',
+                    digest: 'short',
+                },
+                updatedAt: new Date('2020-01-01'),
+            }),
+        );
+        for (const fields of [
+            { metadata: { result: { handling } } },
+            { metadata: { receipt } },
+            { metadata: { result: JSON.stringify(receipt) } },
+            { title: handling },
+            { providerId: handling },
+            { model: handling },
+        ]) {
+            await repository.save(
+                repository.create({ ...scope, userId: owner.id, title: 'Temporary', ...fields }),
+            );
+        }
+        for (const list of [
+            await conversations.findByUser(owner.id, { limit: 1 }),
+            await conversations.findSummariesByUser(owner.id, { limit: 1 }, scope),
+        ]) {
+            expect(list.total).toBe(1);
+            expect(list.conversations).toHaveLength(1);
+            expect(list.conversations[0]).toMatchObject({ id: ordinary.id, title: 'Visible' });
+            expect(list.conversations[0].metadata).toBeUndefined();
+        }
     });
 });

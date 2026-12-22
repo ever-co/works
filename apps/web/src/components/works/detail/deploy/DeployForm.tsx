@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import type { Work, WebsiteTemplateOption } from '@/lib/api';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
@@ -22,7 +23,6 @@ import { pageIntervalRefresh } from '@/lib/utils';
 import { TeamSelectionDialog, type DeployTeam } from './TeamSelectionDialog';
 import { DeployConfigDialog, type DeployConfigData } from './DeployConfigDialog';
 import { updateWebsiteSettings } from '@/app/actions/dashboard/works';
-import { formatDistanceToNow } from 'date-fns';
 import { WebsiteTemplateSelector } from '@/components/works/shared/WebsiteTemplateSelector';
 import { resolveWebsiteTemplateSelection } from '@/components/works/shared/WebsiteTemplateSelector';
 import {
@@ -389,6 +389,7 @@ function WebsiteTemplateSettings({
     canRedeployAfterTemplateUpdates = false,
 }: Pick<DeployFormProps, 'work' | 'websiteTemplates' | 'canRedeployAfterTemplateUpdates'>) {
     const t = useTranslations('dashboard.workDetail.deploy');
+    const relativeTimeText = useRelativeTimeText();
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const [autoUpdate, setAutoUpdate] = useState(work.websiteTemplateAutoUpdate ?? false);
@@ -471,11 +472,7 @@ function WebsiteTemplateSettings({
 
     const formatDate = (dateString: string | null | undefined) => {
         if (!dateString) return null;
-        try {
-            return formatDistanceToNow(new Date(dateString), { addSuffix: true });
-        } catch {
-            return null;
-        }
+        return relativeTimeText(dateString);
     };
 
     const lastUpdated = formatDate(work.websiteTemplateLastUpdatedAt);

@@ -14,7 +14,10 @@ const mocks = vi.hoisted(() => ({
     ],
 }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+}));
 vi.mock('@/lib/hooks/use-chat-panel', () => ({ useChatPanelVisible: () => mocks.visible }));
 vi.mock('@/lib/hooks/use-workspace-scope', () => ({
     useWorkspaceScope: () =>

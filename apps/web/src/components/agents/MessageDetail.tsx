@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
+import { ShowDateTime } from '@/components/ui/show-datetime';
 
 interface Props {
     agentId: string;
@@ -32,7 +33,7 @@ export function MessageDetail({ agentId, message }: Props) {
                             ? `↓ ${t('inbound')}`
                             : `↑ ${t('outbound')}`}
                     </span>{' '}
-                    · {new Date(when).toLocaleString()} · {t('via', { provider: message.pluginId })}
+                    · <ShowDateTime value={when} /> · {t('via', { provider: message.pluginId })}
                     {message.deliveryStatus ? ` · ${message.deliveryStatus}` : ''}
                 </div>
                 <div className="text-sm">

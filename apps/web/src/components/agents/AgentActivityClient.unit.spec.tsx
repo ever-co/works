@@ -55,10 +55,10 @@ function renderIn(locale: string, feed: ReactElement) {
 }
 
 /** `total` runs exist; the server-rendered page holds the newest 25. */
-function renderFeed(total: number, focusRunId: string | null) {
+function renderFeed(total: number, focusRunId: string | null, locale = 'en') {
     const all = Array.from({ length: total }, (_, i) => makeRun(i));
     return renderIn(
-        'en',
+        locale,
         <AgentActivityClient
             agentId={AGENT_ID}
             initial={{
@@ -77,6 +77,13 @@ beforeEach(() => {
     vi.clearAllMocks();
     // jsdom implements neither; both are called on deep-link arrival.
     Element.prototype.scrollIntoView = vi.fn();
+});
+
+describe('AgentActivityClient dates', () => {
+    it('shows when a run started in the language of the page', () => {
+        renderFeed(1, null, 'de');
+        expect(runRow('run-0')).toHaveTextContent('01.01.2026');
+    });
 });
 
 describe('AgentActivityClient deep links', () => {

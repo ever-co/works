@@ -13,6 +13,7 @@ import {
     Wrench,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
@@ -155,6 +156,7 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
 
 function MessageBubble({ entry }: { entry: AgentRunTimelineEntry }) {
     const t = useTranslations('dashboard.agentsPage.sessions.detail');
+    const dateTimeText = useDateTimeText();
     const isUser = entry.kind === 'user-message';
     return (
         <div
@@ -172,10 +174,7 @@ function MessageBubble({ entry }: { entry: AgentRunTimelineEntry }) {
                 <p className="text-[10px] uppercase tracking-wide text-text-muted mb-1">
                     {isUser ? t('roleUser') : t('roleAgent')}
                     <span className="ml-2 normal-case tracking-normal tabular-nums">
-                        {new Date(entry.createdAt).toLocaleTimeString(undefined, {
-                            hour: '2-digit',
-                            minute: '2-digit',
-                        })}
+                        {dateTimeText(entry.createdAt, CLOCK_TIME)}
                     </span>
                 </p>
                 {entry.text}
@@ -198,6 +197,7 @@ export function SessionDetailClient({
     taskTitle: string | null;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
+    const dateTimeText = useDateTimeText();
     const td = useTranslations('dashboard.agentsPage.sessions.detail');
     const durationText = useRunDurationText();
 
@@ -388,7 +388,7 @@ export function SessionDetailClient({
                 )}
                 <span className="text-[11px] text-text-muted tabular-nums">
                     {run.startedAt
-                        ? new Date(run.startedAt).toLocaleString(undefined, {
+                        ? dateTimeText(run.startedAt, {
                               month: 'short',
                               day: 'numeric',
                               hour: '2-digit',

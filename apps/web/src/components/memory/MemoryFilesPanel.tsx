@@ -17,6 +17,7 @@ import {
     Upload,
     X,
 } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { memoryFileDownloadUrl } from '@/lib/api/memory-files-url';
 import { cn } from '@/lib/utils/cn';
@@ -68,14 +69,9 @@ function formatSize(bytes: number | null): string {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function formatDate(iso: string): string {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 export function MemoryFilesPanel() {
     const t = useTranslations('dashboard.memoryPage.files');
+    const dateTimeText = useDateTimeText();
     // Download is a navigation, so the tab's workspace rides on the href.
     const workspace = useWorkspaceScope();
 
@@ -660,7 +656,7 @@ export function MemoryFilesPanel() {
                                             —
                                         </td>
                                         <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
-                                            {formatDate(folder.updatedAt)}
+                                            {dateTimeText(folder.updatedAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2">
                                             <div className="flex items-center justify-end gap-1.5">
@@ -761,7 +757,7 @@ export function MemoryFilesPanel() {
                                             {formatSize(row.size)}
                                         </td>
                                         <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
-                                            {formatDate(row.updatedAt)}
+                                            {dateTimeText(row.updatedAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2">
                                             <div className="flex items-center justify-end gap-1.5">

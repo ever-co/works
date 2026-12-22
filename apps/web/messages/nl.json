@@ -1562,14 +1562,14 @@
         },
         "agentsPage": {
             "title": "Agenten",
-            "subtitle": "Je AI-collega's. Elke agent heeft een ziel (wie ze zijn), instructies, en een budget — en handelt op Missies, Works, of je hele tenant.",
+            "subtitle": "Je AI-collega's. Elke agent heeft een ziel (wie hij is), instructies en een budget, en handelt voor missies, Works of je hele werkruimte.",
             "newAgent": "+ Nieuwe Agent",
             "empty": {
                 "title": "Nog geen Agenten.",
-                "subtitle": "Maak je eerste Agent aan om terugkerend werk te delegeren. Tenant-scope Agenten handelen over je hele account; Mission- of Work-scoped Agenten blijven gefocust op één doel."
+                "subtitle": "Maak je eerste agent aan om terugkerend werk te delegeren. Agents met de scope Werkruimte handelen in je hele account; agents met de scope Missie of Work blijven gericht op één doel."
             },
             "card": {
-                "scopeTenant": "Tenant",
+                "scopeTenant": "Werkruimte",
                 "scopeMission": "Missie",
                 "scopeWork": "Work",
                 "scopeIdea": "Idee",
@@ -1582,16 +1582,16 @@
                 "noTitle": "(geen titel)",
                 "noCadence": "Geen hartslag",
                 "cadencePrefix": "Hartslag:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown",
+                "runsOnSchedule": "Draait volgens schema",
+                "runsOnScheduleNext": "Draait volgens schema · volgende run {time}",
+                "runsWhenAssigned": "Draait bij toewijzing",
+                "lastRun": "Laatste run {time} · {status}",
+                "lastRunCompleted": "voltooid",
+                "lastRunFailed": "mislukt",
+                "lastRunCancelled": "geannuleerd",
+                "lastRunDispatchFailed": "kon niet starten",
+                "lastRunRecoveredStuck": "hersteld na vastlopen",
+                "lastRunUnknown": "onbekend",
                 "lastRunBudgetBlocked": "gestopt door het budget",
                 "lastRunInterrupted": "onderbroken"
             },
@@ -1609,16 +1609,113 @@
                 "computer": "Computer",
                 "inbox": "Inbox"
             },
+            "email": {
+                "policy": {
+                    "title": "Verzendbeleid",
+                    "description": "Bepaalt of de e-mail van deze agent op jou wacht en hoeveel hij mag verzenden. De limieten worden gecontroleerd wanneer een bericht wordt verzonden: niets wat de agent schrijft, kan ze verhogen.",
+                    "modeLabel": "Goedkeuring",
+                    "modeDraftReview": "Concept ter beoordeling: er wordt niets verzonden totdat jij het goedkeurt",
+                    "modeAutoSend": "Automatisch verzenden: de agent verzendt zelfstandig, binnen de limieten hieronder",
+                    "modeSource": {
+                        "platform": "Momenteel de standaard van het platform",
+                        "organization": "Momenteel de standaard van je organisatie",
+                        "inbox": "Ingesteld voor deze agent"
+                    },
+                    "autoSendConfirm": "De goedkeuringsstap uitschakelen? Deze agent verzendt dan e-mail zonder die eerst aan jou te laten zien. De verzendlimieten blijven gelden.",
+                    "keepGate": "Goedkeuringsstap behouden",
+                    "turnItOff": "Uitschakelen",
+                    "limitsTitle": "Verzendlimieten",
+                    "limitsHint": "Laat een veld leeg om de waarde over te erven. Zodra deze agent eigen instellingen heeft, geldt voor een limiet die nergens anders is ingesteld het aanbevolen aantal. 0 betekent geen limiet voor deze agent.",
+                    "enforcedOff": "De verzendlimieten zijn uitgeschakeld voor deze installatie.",
+                    "pausedUntil": "Gepauzeerd: de daglimiet is bereikt. Het verzenden wordt om {time} vanzelf hervat.",
+                    "usage": "{used} van {cap}",
+                    "usageUnlimited": "{used} · geen limiet",
+                    "sourceLabel": "Bron: {source}",
+                    "source": {
+                        "platform": "het platform",
+                        "organization": "je organisatie",
+                        "inbox": "deze agent",
+                        "recommended": "de aanbevolen limieten",
+                        "unconfigured": "niets geconfigureerd"
+                    },
+                    "noLimitsTitle": "Er zijn geen verzendlimieten geconfigureerd voor deze agent",
+                    "noLimitsConfigured": "Niets stelt een limiet in voor deze agent: niet zijn eigen instellingen, niet zijn organisatie en niet deze installatie. Hij blijft dus precies zo verzenden als voorheen, zonder eigen limiet. Pas de aanbevolen limieten toe om hem te beschermen. Verzonden e-mails per 24 uur: {daily}, per minuut: {perMinute}; ontvangers per 5 minuten: {recipients}, per bericht: {perMessage}.",
+                    "applyRecommended": "Aanbevolen limieten toepassen",
+                    "recommendedApplied": "Aanbevolen limieten toegepast",
+                    "notConfigured": "Geen limiet: niet geconfigureerd",
+                    "usageNotConfigured": "{used} · geen limiet: niet geconfigureerd",
+                    "windows": {
+                        "recipientsPerMessage": "Ontvangers per bericht",
+                        "inboxBurst": "Verzonden e-mails in de laatste minuut",
+                        "inboxRecipients": "Ontvangers in de laatste 5 minuten",
+                        "inboxDaily": "Verzonden e-mails in de laatste 24 uur",
+                        "workspaceDaily": "Verzonden e-mails van het account in de laatste 24 uur",
+                        "workspaceMonthly": "Verzonden e-mails van het account in de laatste 30 dagen"
+                    },
+                    "fields": {
+                        "dailySendCap": "Verzonden e-mails per 24 uur",
+                        "burstSendCap": "Verzonden e-mails per minuut",
+                        "recipientBurstCap": "Ontvangers per 5 minuten",
+                        "recipientsPerMessageCap": "Ontvangers per bericht"
+                    },
+                    "inheritPlaceholder": "Overgeërfd",
+                    "invalidNumber": "Voer een geheel getal van 0 of meer in, of laat het veld leeg.",
+                    "save": "Opslaan",
+                    "saving": "Opslaan…",
+                    "saved": "Verzendbeleid opgeslagen",
+                    "saveFailed": "Kon het verzendbeleid niet opslaan."
+                },
+                "addresses": {
+                    "title": "Adressen",
+                    "description": "Vanaf welke van je e-mailadressen deze agent verzendt en op welke hij ontvangt.",
+                    "empty": "Er is nog geen adres toegewezen aan deze agent.",
+                    "noAddresses": "Je hebt nog geen e-mailadressen.",
+                    "manage": "E-mailadressen beheren",
+                    "usedFor": "Gebruikt voor",
+                    "sending": "Verzenden",
+                    "receiving": "Ontvangen",
+                    "choose": "Kies een adres",
+                    "add": "Toewijzen",
+                    "remove": "Verwijderen",
+                    "duplicate": "Dat adres is al toegewezen voor dat gebruik.",
+                    "failed": "Kon de adressen van deze agent niet bijwerken."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Ontvangen",
+                        "draft": "Concept",
+                        "revising": "Wordt herzien",
+                        "scheduled": "Gepland",
+                        "sending": "Wordt verzonden",
+                        "sent": "Verzonden",
+                        "failed": "Mislukt",
+                        "escalated": "Overgedragen aan een persoon",
+                        "discarded": "Verworpen",
+                        "blocked": "Geblokkeerd"
+                    },
+                    "waiting": "{count, plural, one {# concept wacht} other {# concepten wachten}} op je goedkeuring.",
+                    "approve": "Goedkeuren en verzenden",
+                    "discard": "Verwerpen",
+                    "approved": "Goedgekeurd: het bericht is verzonden.",
+                    "discarded": "Concept verworpen. Er is niets verzonden.",
+                    "alreadyDecided": "Over dit concept is al beslist.",
+                    "sendLimit": "Niet verzonden: {used} van {cap} ({limit}). Over ongeveer {minutes} min is er weer ruimte.",
+                    "sendLimitRecipients": "Niet verzonden: dit bericht heeft {used} ontvangers en de limiet is {cap}.",
+                    "approvalRequired": "Dit bericht moet door een persoon worden goedgekeurd voordat het kan worden verzonden.",
+                    "kept": "Het concept blijft bewaard.",
+                    "failed": "Kon dit concept niet verzenden."
+                }
+            },
             "newDialog": {
                 "title": "Nieuwe Agent",
                 "step1Title": "Kies een scope",
                 "step2Title": "Geef je Agent een naam",
                 "nameLabel": "Naam",
                 "namePlaceholder": "bijv. CEO, Reviewer, Contentontwerper",
-                "scopeTenantDesc": "Handelt over je hele tenant",
-                "scopeMissionDesc": "Vergrendeld op één Missie",
-                "scopeWorkDesc": "Vergrendeld op één Work",
-                "scopeIdeaDesc": "Vergrendeld op één Idee",
+                "scopeTenantDesc": "Handelt in je hele werkruimte",
+                "scopeMissionDesc": "Beperkt tot één missie",
+                "scopeWorkDesc": "Beperkt tot één Work",
+                "scopeIdeaDesc": "Beperkt tot één idee",
                 "cancel": "Annuleren",
                 "back": "Terug",
                 "next": "Volgende",
@@ -1627,16 +1724,16 @@
                 "teamNone": "Geen team",
                 "reportsToLabel": "Rapporteert aan",
                 "reportsToNone": "Geen manager",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "Kies: {scope}",
+                "parentPlaceholder": "Selecteren…",
+                "parentRequired": "Kies waar de agent bij hoort om door te gaan.",
+                "noMissions": "Je hebt nog geen missies: maak er een aan om er een agent aan te koppelen.",
+                "noWorks": "Je hebt nog geen Works: maak er een aan om er een agent aan te koppelen.",
+                "noIdeas": "Je hebt nog geen ideeën: voeg er een toe om er een agent aan te koppelen.",
+                "templateStepTitle": "Begin met een sjabloon (optioneel)",
+                "startFromScratch": "Vanaf nul beginnen",
+                "pickParentHint": "Maak hierboven een keuze om door te gaan ({scope}), of kies de scope Tenant.",
+                "nextDisabledReason": "Kies waar de agent bij hoort of kies de scope Tenant om door te gaan."
             },
             "settings": {
                 "identity": {
@@ -1768,44 +1865,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Scorekaart",
+                "empty": "Nog geen indicatoren. Voeg doelen in cijfers toe, zodat het resultaat van deze agent meetbaar is.",
+                "addMetric": "Indicator toevoegen",
+                "edit": "Bewerken",
+                "cancel": "Annuleren",
+                "save": "Scorekaart opslaan",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Overtroffen",
+                    "onTrack": "Op schema",
+                    "behind": "Loopt achter",
+                    "critical": "Kritiek"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "Indicator",
+                    "target": "Streefwaarde",
+                    "current": "Huidig",
+                    "floor": "Ondergrens",
+                    "stretch": "Ambitieus doel",
+                    "period": "Periode"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Wekelijks",
+                    "monthly": "Maandelijks",
+                    "quarterly": "Per kwartaal"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Scorekaart opgeslagen",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "Elke indicator heeft een naam nodig",
+                    "numbersRequired": "Streefwaarden en waarden moeten getallen zijn",
+                    "saveFailed": "Kon de scorekaart niet opslaan"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "Of",
+            "createManually": "Agent handmatig aanmaken",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "Beschrijf de agent die je wilt",
+                "minLength": "Beschrijf je agent in een paar woorden meer.",
+                "submitTitle": "Deze agent bouwen",
                 "examples": {
                     "researchAssistant": "bijv. \"Onderzoeksassistent die artikelen over AI-veiligheid verzamelt en elke week samenvat\"",
                     "contentEditor": "bijv. \"Contentredacteur die de beschrijvingen in onze gids in een consistente toon herschrijft\"",
@@ -1814,77 +1911,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "Alles bekijken",
+                "ariaLabel": "Kies een agentsjabloon"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "Alle sjablonen",
+                "yourTemplates": "Je sjablonen",
+                "yourTemplatesEmpty": "Agents die je aanmaakt, verschijnen hier als herbruikbare sjablonen.",
+                "openInWizard": "Openen in wizard",
+                "browsePage": "Volledig sjablonenoverzicht openen"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Agenten",
+                "sessions": "Sessies",
                 "archived": "Gearchiveerd",
                 "teams": "Teams"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Sessies",
+                "subtitle": "Elke agentrun van al je agents en Works: live activiteit, tokens, kosten en kwaliteitspoorten op één plek.",
+                "openInRuns": "Openen in Runs",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "In wachtrij",
+                    "running": "Bezig",
+                    "completed": "Voltooid",
+                    "failed": "Mislukt",
+                    "cancelled": "Geannuleerd"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Wacht op invoer",
+                "queuedConcurrency": "Wacht op een vrije uitvoeringsplek",
+                "tokens": "Tokens: {count}",
+                "attach": "Deelnemen aan terminal",
+                "notStarted": "Niet gestart",
+                "filterStatusAll": "Alle statussen",
+                "filterWorkAll": "Alle Works",
+                "groupByWork": "Groeperen op Work",
+                "noWork": "Geen Work",
+                "emptyTitle": "Nog geen sessies",
+                "emptyBody": "Runs verschijnen hier zodra een agent begint te werken. Sessies in de wachtrij wachten op een vrije uitvoeringsplek, actieve sessies zijn aan het werk en sessies die op invoer wachten, hebben een antwoord nodig voordat ze verdergaan.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
+                    "title": "Sessiedetails",
+                    "backToSessions": "Terug naar sessies",
+                    "refresh": "Vernieuwen",
+                    "openTerminal": "Terminal openen",
+                    "viewTask": "Taak bekijken",
+                    "viewTaskNamed": "Taak: {title}",
+                    "messagesChip": "Berichten: {count}",
+                    "toolCallsChip": "Toolaanroepen: {count}",
+                    "filesChip": "Bestanden: {count}",
+                    "filesTouched": "Betrokken bestanden",
+                    "filesCountOnly": "Gewijzigde bestanden: {count} (de paden zijn voor deze run niet vastgelegd)",
+                    "timeline": "Tijdlijn",
+                    "emptyTimeline": "Er zijn nog geen tijdlijnitems vastgelegd voor deze run.",
+                    "loadMore": "Meer items laden",
+                    "captureTruncated": "Oudere items zijn weggelaten: de vastleglimiet voor deze run is bereikt.",
+                    "roleUser": "Jij",
                     "roleAgent": "Agent",
                     "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "toolError": "fout",
+                    "toolArgs": "Argumenten",
+                    "toolResult": "Resultaat",
+                    "noPreview": "Er is geen voorbeeld vastgelegd voor deze aanroep.",
+                    "previewTruncated": "Voorbeeld ingekort",
+                    "callId": "Aanroep-ID",
+                    "chatMessage": "Chatbericht",
+                    "memorySession": "Memory-sessie",
+                    "steerPlaceholder": "Stuur een bericht naar deze run…",
+                    "steerSend": "Verzenden",
+                    "steerQueued": "Bericht in de wachtrij: het wordt in de lopende run ingevoegd.",
+                    "steerNewRun": "Deze run is al afgelopen: start een nieuwe run om door te gaan.",
+                    "interrupt": "Onderbreken",
+                    "cancel": "Annuleren",
+                    "runBy": "Uitgevoerd door {agent}",
+                    "receiptHeading": "Bon"
+                },
+                "viewToggle": {
+                    "sessions": "Sessies",
+                    "ledger": "Register"
                 }
             },
             "archived": {
@@ -1920,24 +2023,24 @@
                 "error": "Kan de agent niet verwijderen"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Agents als medewerkers",
+                "description": "Selecteer welke agents deze agent als medewerkers voor subtaken kan starten. Delegaties aan agents die hier niet zijn ingeschakeld, worden geweigerd.",
+                "empty": "Nog geen andere agents. Maak nog een agent aan om die als medewerker in te schakelen.",
+                "enabledCount": "Ingeschakeld: {count}",
+                "noTitle": "Geen rol ingesteld",
+                "toggleFailed": "Kon medewerker niet bijwerken",
+                "reset": "Regel wissen",
+                "legacyNote": "Zonder ingeschakelde medewerkers kan deze agent subtaken alleen aan zichzelf delegeren."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP-servers",
+                "subtitle": "Kies welke MCP-verbindingen deze agent kan gebruiken. Tenantbrede verbindingen worden overgeërfd, tenzij je ze hier overschrijft.",
+                "activeCount": "Actief: {count}",
+                "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Connections.",
+                "inherited": "Overgeërfd",
+                "overridden": "Overschreven",
+                "connectionDisabled": "Verbinding uitgeschakeld",
+                "revert": "Terugzetten"
             },
             "capabilities": {
                 "title": "Mogelijkheden",
@@ -1969,32 +2072,32 @@
                     "empty": "Nog geen vaardigheden gekoppeld."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP-verbindingen",
+                    "description": "Welke MCP-verbindingen deze agent kan gebruiken. Tenantbrede verbindingen worden overgeërfd, tenzij deze agent ze overschrijft.",
+                    "inherited": "Overgeërfd van tenant",
+                    "overridden": "Overschreven",
+                    "connectionDisabled": "Verbinding uitgeschakeld",
+                    "revert": "Terugzetten naar overgeërfd",
+                    "manage": "MCP-servers beheren",
+                    "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Connections."
                 },
                 "repositories": {
                     "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "description": "Repositories uit je register waarin deze agent kan werken. Repositories die van een Work afkomstig zijn, worden bij dat Work beheerd en hier alleen-lezen getoond.",
+                    "source": "Bron: {source}",
+                    "attached": "Gekoppeld",
+                    "notAttached": "Niet gekoppeld",
+                    "manage": "Repositories beheren",
+                    "empty": "Nog geen repositories in je register.",
+                    "toggleError": "Kon de koppeling van de repository niet bijwerken"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Omgeving",
+                    "description": "Het runtimerecept waarmee deze agent draait. Alleen gepubliceerde omgevingen kunnen worden toegewezen.",
+                    "none": "Geen (standaard)",
+                    "manage": "Omgevingen beheren",
+                    "empty": "Nog geen gepubliceerde omgevingen. Maak er een aan via Instellingen → Environments.",
+                    "saved": "Omgeving bijgewerkt"
                 },
                 "initScript": {
                     "title": "Initialisatiescript",
@@ -2006,34 +2109,64 @@
                     "tooLong": "Het initialisatiescript is groter dan 16 KB."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Uitvoeringslocatie",
+                    "description": "Waar het werk van deze agent draait als er machines in je Fleet zijn geregistreerd: zet de agent vast op een van je nodes en bekijk welke routeringsregel voor je account geldt.",
+                    "manage": "Fleet beheren",
+                    "nodeLabel": "Voorkeursnode",
+                    "nodeHelper": "Als je een node kiest, pakt alleen die machine de jobs van deze agent op. Kies de machine met de checkout, de inloggegevens of de hardware die het werk nodig heeft. Met ‘Willekeurige node’ kan elke machine van jou die vrij is ze oppakken.",
+                    "anyNode": "Willekeurige node",
+                    "missingNode": "Een node die niet meer is geregistreerd",
+                    "hintOffline": "{name} is offline. Jobs voor deze agent wachten totdat de node zich weer meldt.",
+                    "hintDraining": "{name} is leeggemaakt (gepauzeerd of uitgeschakeld). Jobs voor deze agent wachten totdat de node weer in gebruik is.",
+                    "hintMissing": "De voorkeursnode is uit je Fleet verwijderd. Jobs voor deze agent zouden wachten op een machine die niet meer bestaat. Kies een andere node, of ‘Willekeurige node’.",
+                    "noNodes": "Er zijn nog geen machines geregistreerd in je Fleet, dus er is niets waarop je deze agent kunt vastzetten.",
+                    "noNodesLink": "Een machine registreren via Instellingen → Fleet",
+                    "affinityPersonalScope": "Een voorkeursnode kan alleen worden ingesteld voor agents van een organisatie. Schakel over naar de werkruimte van een organisatie om deze agent op een machine vast te zetten.",
+                    "affinityUnavailable": "De voorkeursnode kon nu niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                    "saved": "Voorkeursnode opgeslagen",
+                    "cleared": "Voorkeursnode gewist: elk van je nodes kan het werk van deze agent oppakken",
+                    "routingLabel": "Uitvoeringsroutering",
+                    "routingAccountDefault": "De standaard van je account.",
+                    "routingPlatformDefault": "Standaard van het platform: voor je account is nog niets geconfigureerd.",
+                    "routingOverrides": "{count, plural, one {# overschrijving door een Work of doel heeft} other {# overschrijvingen door Works of doelen hebben}} voorrang voor runs binnen het eigen bereik.",
+                    "routingUnavailable": "De uitvoeringsroutering kon nu niet worden geladen.",
+                    "routingChange": "Wijzigen via Instellingen → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Toegangsniveaus",
+                    "description": "Kies wat deze agent mag doen via elke aanbieder die toegangsniveaus biedt. Begin beperkt: je kunt het later verruimen zonder opnieuw te verbinden.",
+                    "pickerLabel": "Toegangsniveau voor {provider}",
+                    "levels": {
+                        "read": "Alleen lezen",
+                        "write": "Lezen en schrijven"
+                    },
+                    "levelHints": {
+                        "read": "Informatie opzoeken. Wijzigt nooit iets.",
+                        "write": "Informatie opzoeken en wijzigingen aanbrengen."
+                    },
+                    "narrowed": "Van kracht: ‘{level}’, beperkt door de instelling op dit niveau: {scope}.",
+                    "none": "Geen toegang",
+                    "scopes": {
+                        "default": "platform",
+                        "tenant": "tenant",
+                        "organization": "organisatie",
+                        "work": "Work",
+                        "agent": "agent"
+                    },
+                    "unavailable": "Het huidige toegangsniveau kon niet worden geladen.",
+                    "reapproval": "{provider} heeft nog één goedkeuring nodig voordat agents er wijzigingen mee kunnen aanbrengen.",
+                    "reapprovalLink": "Opnieuw verbinden in Plug-ins",
+                    "saved": "Toegangsniveau voor {provider} opgeslagen",
+                    "appliesNext": "Wijzigingen gelden vanaf de volgende toolaanroep van deze agent. Er wordt niets opnieuw gestart.",
+                    "blockedByExistingRule": "Geblokkeerd door een bestaande regel: {rules}. Toegangsniveaus verwijderen nooit een regel die voor deze agent is toegevoegd. Schakel de tool weer in om dit niveau te gebruiken."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "{agent} een bericht sturen",
+            "subTabsLabel": "Onderdelen van Agenten",
+            "agentsChartCta": "Agentenorganogram",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Vaardigheden",
+                "subtitle": "Vaardigheden die je agents kunnen gebruiken: geïnstalleerd, beschikbaar in de catalogus en aangepaste die je zelf hebt geschreven."
             },
             "overview": {
                 "noTitle": "Geen functie ingesteld",
@@ -2618,6 +2751,48 @@
                 "p3": "Normaal",
                 "p4": "Laag"
             },
+            "board": {
+                "viewCards": "Kaarten",
+                "viewTable": "Tabel",
+                "columnLabel": "{column}, {count, plural, one {# Taak} other {# Taken}}",
+                "sortTooltip": "{sort, select, updated {Laatst bijgewerkte eerst.} other {Urgente eerst, daarna de oudste.}}",
+                "sortLabel": "Sorteren",
+                "sortPriority": "Prioriteit",
+                "sortUpdated": "Laatst bijgewerkt",
+                "terminalWindow": "{days, plural, one {Afgelopen dag} other {Afgelopen # dagen}}",
+                "terminalWindowAll": "Hele periode",
+                "doneWindowLabel": "Voltooid",
+                "doneWindowDays": "{days, plural, one {# dag} other {# dagen}}",
+                "moveTo": "Verplaatsen →",
+                "runAll": "Alles uitvoeren",
+                "runAllTitle": "{count, plural, one {# Taak} other {# Taken}} in de kolom {column} uitvoeren",
+                "runAllSummary": "{started}/{total} gestart",
+                "showMore": "Nog {count} tonen",
+                "showingOf": "{shown} van {total} weergegeven",
+                "loadMoreFailed": "Meer laden is mislukt. Probeer het opnieuw.",
+                "diffTooltip": "Bekijk een voorbeeld van de wijzigingen op de branch van deze Taak",
+                "diffFiles": "± {count, plural, one {# bestand} other {# bestanden}}",
+                "diffUnknown": "± diff",
+                "priorityTooltip": "Prioriteit: {label}",
+                "emptyBoardTitle": "Nog geen Taken.",
+                "emptyBoardBody": "Een Taak is een stuk werk dat je aan een Agent geeft of zelf oppakt. Maak er een aan en hij komt in Backlog te staan, klaar om uit te voeren.",
+                "emptyBacklog": "Niets in de backlog.",
+                "emptyTodo": "Niets in de wachtrij.",
+                "emptyInProgress": "Er wordt niets uitgevoerd.",
+                "emptyInReview": "Niets te beoordelen.",
+                "emptyBlocked": "Niets geblokkeerd.",
+                "emptyDone": "Niets afgerond in de afgelopen {days, plural, one {dag} other {# dagen}}.",
+                "emptyCancelled": "Niets geannuleerd in de afgelopen {days, plural, one {dag} other {# dagen}}.",
+                "emptyDoneAll": "Niets afgerond.",
+                "emptyCancelledAll": "Niets geannuleerd.",
+                "errorTitle": "Kon het bord niet laden.",
+                "errorBody": "Je Taken zijn veilig: dit is alleen een weergaveprobleem.",
+                "errorRetry": "Opnieuw proberen",
+                "errorOpenTable": "Open in plaats daarvan de tabelweergave",
+                "columnErrorTitle": "Kon deze kolom niet laden.",
+                "transitionFailed": "Kon deze Taak niet verplaatsen.",
+                "dropRefusedCancelled": "Een geannuleerde Taak kan alleen worden heropend in “Backlog” of “Te doen”."
+            },
             "runChip": {
                 "queued": "Queued",
                 "running": "Running",
@@ -2717,6 +2892,20 @@
                     "typecheck": "Type check",
                     "custom": "Custom"
                 }
+            },
+            "planning": {
+                "section": "Planning",
+                "hint": "Wanneer de Taak klaar moet zijn en hoelang hij zou moeten duren. Alleen voor de planning: op deze tijden wordt niets uitgevoerd.",
+                "dueAt": "Deadline",
+                "startAt": "Begin",
+                "estimateMinutes": "Schatting (minuten)",
+                "save": "Opslaan",
+                "saved": "Planning opgeslagen",
+                "saveError": "Kon de planning niet opslaan",
+                "errorStartAfterDue": "De begindatum mag niet na de deadline liggen.",
+                "errorEstimate": "De schatting moet een geheel aantal minuten tussen 0 en 525600 zijn.",
+                "due": "Deadline: {date}",
+                "overdue": "Te laat · {date}"
             },
             "schedule": {
                 "section": "Schedule",
@@ -2895,6 +3084,26 @@
                 "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
                 "allowOnThisMachine": "Allow on this machine"
             },
+            "runMenu": {
+                "run": "Uitvoeren",
+                "runLabel": "Deze Taak uitvoeren",
+                "runTitle": "Deze Taak uitvoeren (r)",
+                "pickerLabel": "Kies een Agent om deze Taak uit te voeren",
+                "runWith": "Uitvoeren met",
+                "loading": "Laden…",
+                "noAgentAvailable": "Geen Agent beschikbaar. Wijs er eerst een toe aan deze Taak (of aan het Work ervan).",
+                "sourceAssignee": "Toegewezen",
+                "sourceTask": "Agent van de Taak",
+                "sourceWorkDefault": "Standaard van het Work",
+                "runStarted": "Uitvoering gestart.",
+                "queued": "In de wachtrij: wacht op capaciteit ({reason}).",
+                "queuedDefaultReason": "in wachtrij",
+                "noAgentAssigned": "Er is geen Agent aan deze Taak toegewezen en het Work ervan heeft geen standaardagent.",
+                "pickAgent": "Kies welke Agent deze Taak moet uitvoeren.",
+                "alreadyInFlight": "Er loopt al een uitvoering voor deze Agent.",
+                "runFailed": "Uitvoering mislukt.",
+                "refusedFallback": "De uitvoering is niet gestart."
+            },
             "deliveryPosts": {
                 "runStarted": "Run started.",
                 "prOpened": "Opened pull request #{number}.",
@@ -2929,7 +3138,7 @@
             "subtitle": "Herbruikbare, versiebeheerde instructies die Agenten kunnen gebruiken wanneer relevant.",
             "empty": {
                 "title": "Nog geen Vaardigheden.",
-                "subtitle": "Vaardigheden komen in een latere fase van de Agents/Skills/Tasks uitrol. De pagina is gereserveerd zodat de zijbalk navigatie route werkt."
+                "subtitle": "Installeer er een uit de catalogus of maak een aangepaste vaardigheid voor je werkruimte."
             },
             "list": {
                 "newSkill": "Nieuwe Vaardigheid",
@@ -2937,12 +3146,12 @@
                     "scope": "Scope",
                     "all": "Alle"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Blader door sjablonen"
             },
             "detail": {
                 "instructions": "Instructies",
-                "bindings": "Bindings",
-                "bindingHelper": "Bind deze Vaardigheid aan een Agent, Missie, Idee, of Work. Prioriteit 1 = hoogste voorrang.",
+                "bindings": "Bindingen",
+                "bindingHelper": "Bind deze vaardigheid aan een agent, missie, idee of Work. Prioriteit 1 = hoogste voorrang.",
                 "addBinding": "+ Binding toevoegen",
                 "removeBinding": "Verwijderen",
                 "targetType": "Bind aan",
@@ -2951,88 +3160,88 @@
                 "mission": "Missie",
                 "idea": "Idee",
                 "work": "Work",
-                "tenant": "Tenant",
-                "backToSkills": "Back to Skills",
+                "tenant": "Werkruimte",
+                "backToSkills": "Terug naar vaardigheden",
                 "body": {
-                    "write": "Write",
-                    "preview": "Preview",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "saveFailed": "Save failed",
-                    "placeholder": "# What this Skill does\n\nDescribe the steps, conventions, and examples the Agent should follow when this Skill is pulled into a run.",
-                    "emptyPreview": "Nothing to preview yet — click here to start writing.",
-                    "clickToEdit": "Click to edit",
-                    "markdownHint": "Markdown supported, including tables and task lists (GFM).",
-                    "words": "{count, plural, =1 {1 word} other {# words}}",
-                    "characters": "{count, plural, =1 {1 character} other {# characters}}"
+                    "write": "Schrijven",
+                    "preview": "Voorbeeld",
+                    "saving": "Opslaan…",
+                    "saved": "Opgeslagen",
+                    "saveFailed": "Opslaan mislukt",
+                    "placeholder": "# Wat deze vaardigheid doet\n\nBeschrijf de stappen, conventies en voorbeelden die de agent moet volgen wanneer deze vaardigheid in een run wordt gebruikt.",
+                    "emptyPreview": "Er is nog geen voorbeeld: klik hier om te beginnen met schrijven.",
+                    "clickToEdit": "Klik om te bewerken",
+                    "markdownHint": "Markdown wordt ondersteund, inclusief tabellen en takenlijsten (GFM).",
+                    "words": "{count, plural, one {1 woord} other {# woorden}}",
+                    "characters": "{count, plural, one {1 teken} other {# tekens}}"
                 },
-                "addBindingTitle": "Add binding",
-                "noBindings": "No bindings yet — attach this Skill to a target below.",
-                "target": "Target",
+                "addBindingTitle": "Binding toevoegen",
+                "noBindings": "Nog geen bindingen: koppel deze vaardigheid hieronder aan een doel.",
+                "target": "Doel",
                 "picker": {
-                    "searchPlaceholder": "Search by name…",
-                    "workspaceWide": "Applies to the entire workspace",
-                    "pasteUuid": "Options unavailable — paste a UUID",
-                    "noOptionsPasteUuid": "Nothing to pick yet — paste a UUID",
-                    "loading": "Loading…",
-                    "noMatches": "No matches"
+                    "searchPlaceholder": "Zoeken op naam…",
+                    "workspaceWide": "Geldt voor de hele werkruimte",
+                    "pasteUuid": "Opties niet beschikbaar: plak een UUID",
+                    "noOptionsPasteUuid": "Nog niets om te kiezen: plak een UUID",
+                    "loading": "Laden…",
+                    "noMatches": "Geen resultaten"
                 },
-                "agentOff": "Agent: off",
-                "generatorOn": "Generator: on",
-                "add": "Add",
-                "adding": "Adding…",
+                "agentOff": "Agent: uit",
+                "generatorOn": "Generator: aan",
+                "add": "Toevoegen",
+                "adding": "Toevoegen…",
                 "invocation": {
-                    "title": "Invocation Slug",
-                    "helper": "Give this skill a slash command. Typing it at the start of a chat message injects the skill's full instructions into that turn.",
+                    "title": "Aanroep-slug",
+                    "helper": "Geef deze vaardigheid een slash-opdracht. Als je die aan het begin van een chatbericht typt, worden de volledige instructies van de vaardigheid aan die beurt toegevoegd.",
                     "placeholder": "plan",
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "savedNote": "Saved",
-                    "saveFailed": "Save failed"
+                    "save": "Opslaan",
+                    "saving": "Opslaan…",
+                    "savedNote": "Opgeslagen",
+                    "saveFailed": "Opslaan mislukt"
                 },
                 "files": {
-                    "title": "Files",
-                    "helper": "Companion files the model can read on demand — scripts, reference docs, and configs. Scripts are read-only: they are never executed.",
-                    "empty": "No files yet — upload scripts, references, or configs below.",
-                    "upload": "Upload file",
-                    "uploading": "Uploading…",
-                    "uploadFailed": "Upload failed",
-                    "deleteFailed": "Remove failed",
-                    "remove": "Remove file",
-                    "kindLabel": "Kind",
-                    "kindAuto": "Auto (by extension)",
-                    "limits": "Max 2 MB per file, 20 files per skill",
+                    "title": "Bestanden",
+                    "helper": "Begeleidende bestanden die het model kan lezen wanneer dat nodig is: scripts, referentiedocumenten en configuraties. Scripts zijn alleen-lezen: ze worden nooit uitgevoerd.",
+                    "empty": "Nog geen bestanden: upload hieronder scripts, referenties of configuraties.",
+                    "upload": "Bestand uploaden",
+                    "uploading": "Uploaden…",
+                    "uploadFailed": "Uploaden mislukt",
+                    "deleteFailed": "Verwijderen mislukt",
+                    "remove": "Bestand verwijderen",
+                    "kindLabel": "Soort",
+                    "kindAuto": "Automatisch (op extensie)",
+                    "limits": "Max. 2 MB per bestand, 20 bestanden per vaardigheid",
                     "kind": {
                         "script": "Script",
-                        "reference": "Reference",
-                        "config": "Config",
-                        "asset": "Asset"
+                        "reference": "Referentie",
+                        "config": "Configuratie",
+                        "asset": "Hulpbestand"
                     }
                 }
             },
             "tabs": {
-                "label": "Skill sections",
-                "installed": "Installed",
-                "available": "Available",
-                "custom": "Custom"
+                "label": "Onderdelen van vaardigheden",
+                "installed": "Geïnstalleerd",
+                "available": "Beschikbaar",
+                "custom": "Aangepast"
             },
             "search": {
-                "label": "Search skills",
-                "placeholder": "Search skills by title, slug, or description",
-                "submit": "Search",
-                "clear": "Clear"
+                "label": "Vaardigheden zoeken",
+                "placeholder": "Zoek vaardigheden op titel, slug of beschrijving",
+                "submit": "Zoeken",
+                "clear": "Wissen"
             },
             "errors": {
-                "installed": "Installed skills could not be loaded. Try refreshing the page.",
-                "catalog": "The skills catalog could not be loaded. Installed and custom skills are still available."
+                "installed": "De geïnstalleerde vaardigheden konden niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.",
+                "catalog": "De catalogus met vaardigheden kon niet worden geladen. Geïnstalleerde en aangepaste vaardigheden zijn nog steeds beschikbaar."
             },
             "catalog": {
-                "emptyTitle": "No catalog Skills available.",
-                "emptySubtitle": "Enable a skills-provider plugin or adjust the search.",
-                "install": "Install",
-                "installing": "Installing...",
-                "installed": "Installed",
-                "installFailed": "Install failed"
+                "emptyTitle": "Geen vaardigheden uit de catalogus beschikbaar.",
+                "emptySubtitle": "Schakel een plug-in in die vaardigheden levert, of pas de zoekopdracht aan.",
+                "install": "Installeren",
+                "installing": "Installeren...",
+                "installed": "Geïnstalleerd",
+                "installFailed": "Installeren mislukt"
             },
             "custom": {
                 "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
@@ -3049,53 +3258,155 @@
                 "createFailed": "Failed to create Skill"
             },
             "card": {
-                "fromCatalog": "from catalog"
+                "fromCatalog": "uit de catalogus"
             },
             "pagination": {
-                "showing": "Showing {start}-{end} of {total}",
-                "emptyPage": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{start}-{end} van {total} weergegeven",
+                "emptyPage": "Geen resultaten op deze pagina",
+                "previous": "Vorige",
+                "next": "Volgende"
             },
             "newPage": {
-                "title": "New Skill",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "scopeStepTitle": "Where should this Skill live?",
-                "scopeTenantLabel": "Workspace",
-                "scopeTenantDesc": "Available across your whole workspace.",
-                "scopeMissionDesc": "Scoped to a single Mission.",
-                "scopeWorkDesc": "Scoped to a single Work.",
-                "scopeIdeaDesc": "Scoped to a single Idea.",
-                "scopeAgentDesc": "Owned by a single Agent.",
-                "noMissions": "No Missions yet — create one first, or pick another scope.",
-                "noWorks": "No Works yet — create one first, or pick another scope.",
-                "noIdeas": "No Ideas yet — create one first, or pick another scope.",
-                "noAgents": "No Agents yet — create one first, or pick another scope.",
-                "parentLabel": "Which {scope}?",
-                "parentPlaceholder": "Select…",
-                "pickParentHint": "Pick a {scope} to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Select a parent to continue",
-                "scopeSuffix": "scope —",
-                "detailsStepTitle": "Describe the Skill",
-                "titleLabel": "Title",
-                "titlePlaceholder": "e.g. Code review checklist",
-                "descriptionLabel": "Description (optional)",
-                "descriptionPlaceholder": "One-line summary Agents see when deciding to load this Skill.",
-                "instructionsLabel": "Instructions (Markdown, optional)",
-                "instructionsPlaceholder": "# My Skill\n\nWhat should the Agent know or do?",
-                "instructionsHint": "You can refine the body later on the Skill detail page.",
-                "back": "Back",
-                "next": "Next",
-                "cancel": "Cancel",
-                "create": "Create Skill",
-                "creating": "Creating...",
-                "titleRequired": "Title is required.",
-                "parentRequired": "Pick a parent for this scope.",
-                "createFailed": "Failed to create Skill",
-                "invocationLabel": "Invocation Slug (optional)",
+                "title": "Nieuwe vaardigheid",
+                "templateStepTitle": "Begin met een sjabloon (optioneel)",
+                "startFromScratch": "Helemaal opnieuw beginnen",
+                "scopeStepTitle": "Waar hoort deze vaardigheid thuis?",
+                "scopeTenantLabel": "Werkruimte",
+                "scopeTenantDesc": "Beschikbaar in je hele werkruimte.",
+                "scopeMissionDesc": "Beperkt tot één missie.",
+                "scopeWorkDesc": "Beperkt tot één Work.",
+                "scopeIdeaDesc": "Beperkt tot één idee.",
+                "scopeAgentDesc": "Hoort bij één agent.",
+                "noMissions": "Nog geen missies: maak er eerst een, of kies een andere scope.",
+                "noWorks": "Nog geen Works: maak er eerst een, of kies een andere scope.",
+                "noIdeas": "Nog geen ideeën: maak er eerst een, of kies een andere scope.",
+                "noAgents": "Nog geen agents: maak er eerst een, of kies een andere scope.",
+                "parentLabel": "Kies: {scope}",
+                "parentPlaceholder": "Selecteren…",
+                "pickParentHint": "Maak een keuze om door te gaan ({scope}), of kies de scope Werkruimte.",
+                "nextDisabledReason": "Selecteer een bovenliggend item om door te gaan",
+                "scopeSuffix": "scope:",
+                "detailsStepTitle": "Beschrijf de vaardigheid",
+                "titleLabel": "Titel",
+                "titlePlaceholder": "bijv. Checklist voor codereview",
+                "descriptionLabel": "Beschrijving (optioneel)",
+                "descriptionPlaceholder": "Samenvatting van één regel die agents zien wanneer ze beslissen of ze deze vaardigheid laden.",
+                "instructionsLabel": "Instructies (Markdown, optioneel)",
+                "instructionsPlaceholder": "# Mijn vaardigheid\n\nWat moet de agent weten of doen?",
+                "instructionsHint": "Je kunt de inhoud later verfijnen op de detailpagina van de vaardigheid.",
+                "back": "Terug",
+                "next": "Volgende",
+                "cancel": "Annuleren",
+                "create": "Vaardigheid maken",
+                "creating": "Maken...",
+                "titleRequired": "Titel is verplicht.",
+                "parentRequired": "Kies een bovenliggend item voor deze scope.",
+                "createFailed": "Vaardigheid maken mislukt",
+                "invocationLabel": "Aanroep-slug (optioneel)",
                 "invocationPlaceholder": "plan",
-                "invocationHint": "A slash command like /plan that injects this skill into a chat message."
+                "invocationHint": "Een slash-opdracht zoals /plan die deze vaardigheid aan een chatbericht toevoegt."
+            },
+            "shelf": {
+                "filtersLabel": "Vaardigheden filteren",
+                "sortLabel": "Sorteren",
+                "sortUpdated": "Onlangs bijgewerkt",
+                "sortName": "Naam (A–Z)",
+                "sortAttention": "Eerst wat aandacht vereist",
+                "readinessLabel": "Toestand",
+                "readinessAny": "Elke toestand",
+                "tagsLabel": "Tags:",
+                "tagsMore": "+{count} meer",
+                "tagsSearchPlaceholder": "Tag zoeken",
+                "tagsSearchLabel": "Tag zoeken",
+                "tagsNoMatch": "Geen overeenkomende tags.",
+                "tagsLimitTooltip": "Een filter kan maximaal zes tags bevatten.",
+                "tagsClear": "Wissen",
+                "tagCount": "{tag}, {count, plural, one {1 vaardigheid} other {# vaardigheden}}",
+                "attentionSummary": "Jij bent aan zet: {count} van {total} vaardigheden.",
+                "attentionAllReady": "Alle vaardigheden zijn klaar ({total}).",
+                "attentionNoneNotChecked": "Je hoeft niets te doen. {count, plural, one {1 van {total} vaardigheden is} other {# van {total} vaardigheden zijn}} nog niet gecontroleerd.",
+                "attentionNoneSwitchedOff": "Je hoeft niets te doen. {count, plural, one {1 van {total} vaardigheden is} other {# van {total} vaardigheden zijn}} uitgeschakeld.",
+                "attentionFilterOn": "Alleen deze tonen",
+                "attentionFilterOff": "Alles tonen",
+                "reach": "{count, plural, =0 {Nergens aan gekoppeld} one {Gekoppeld op 1 plek} other {Gekoppeld op # plekken}}",
+                "toggleLabel": "“{title}” gebruiken",
+                "toggleHint": "Geldt vanaf de volgende run.",
+                "toggleFailed": "Dat is niet opgeslagen. Probeer het opnieuw.",
+                "emptyTitle": "Nog geen vaardigheden.",
+                "emptyBody": "Met vaardigheden wordt één goede run iets wat je agents kunnen herhalen. Installeer er een uit de catalogus, schrijf er een, of rond een run af en sla die op.",
+                "emptyBrowse": "Catalogus bekijken",
+                "emptyNew": "Nieuwe vaardigheid",
+                "emptyFromRun": "Opslaan vanuit een run",
+                "emptyFromRunTooltip": "Beschikbaar zodra een run is voltooid.",
+                "noResultsTagged": "Geen vaardigheden gevonden voor “{query}” in “{tags}”.",
+                "noResultsTagsOnly": "Geen enkele vaardigheid heeft alle tags in “{tags}”.",
+                "noResultsPlain": "Geen vaardigheden gevonden voor “{query}”.",
+                "noResultsFilters": "Geen vaardigheden gevonden met deze filters.",
+                "clearFilters": "Filters wissen",
+                "activeFiltersLabel": "Ook gefilterd op:",
+                "filterProvenance": "Bron: {source}",
+                "filterEnabledOn": "Ingeschakeld",
+                "filterEnabledOff": "Uitgeschakeld",
+                "removeFilter": "Filter verwijderen: {filter}",
+                "pastEnd": "Geen resultaten op deze pagina.",
+                "backToFirstPage": "Terug naar de eerste pagina"
+            },
+            "readiness": {
+                "checkedAgo": "Gecontroleerd: {ago}",
+                "neverChecked": "Nog niet gecontroleerd",
+                "recheck": "Opnieuw controleren",
+                "rechecking": "Controleren…",
+                "recheckFailed": "De nieuwe controle is niet gelukt. Probeer het opnieuw.",
+                "staleNote": "Die controle duurde te lang. Het laatste resultaat wordt getoond.",
+                "panelTitle": "Gereedheid",
+                "requirementsTitle": "Vereisten",
+                "requirementsEmpty": "Deze vaardigheid geeft geen tools of inloggegevens op.",
+                "provenanceTitle": "Herkomst",
+                "readyTitle": "Klaar",
+                "readyBody": "Deze wordt bij de volgende passende run gebruikt.",
+                "needsSetupTitle": "Bereikt geen enkele agent",
+                "needsSetupBody": "Deze heeft geen binding, dus geen enkele run gebruikt deze.",
+                "needsSetupMuted": "Alle bindingen ervan zijn uitgeschakeld voor agentruns.",
+                "missingTitle": "{count, plural, one {1 vereiste ontbreekt} other {# vereisten ontbreken}}",
+                "missingBody": "Deze vaardigheid kan het werk pas afmaken als de verbinding is gemaakt.",
+                "blockedTitle": "Geblokkeerd door je toegangsregels",
+                "blockedBody": "Alle tools die deze vaardigheid gebruikt, worden geweigerd voor de agents die deze vaardigheid bereikt.",
+                "reviewTitle": "Vereist jouw beoordeling",
+                "reviewBody": "Opgesteld op basis van een run. Deze wordt pas gebruikt als je deze accepteert.",
+                "disabledTitle": "Uitgeschakeld",
+                "disabledBody": "Uit. Verder is er niets veranderd: je kunt deze altijd weer inschakelen.",
+                "unknownTitle": "Kon niet worden gecontroleerd",
+                "unknownBody": "We konden niet vaststellen of deze vaardigheid klaar is.",
+                "notCheckedTitle": "Nog niet gecontroleerd",
+                "notCheckedBody": "Deze vaardigheid is nog niet gecontroleerd. Dat gebeurt binnen korte tijd vanzelf, of je kunt deze nu opnieuw controleren.",
+                "kindTool": "Tool",
+                "kindCredential": "Inloggegevens",
+                "kindConnection": "Verbinding",
+                "kindPluginSetting": "Plug-in-instelling",
+                "columnKind": "Soort",
+                "columnName": "Naam",
+                "columnStatus": "Status",
+                "statusMet": "beschikbaar",
+                "statusMissing": "ontbreekt",
+                "statusNotSet": "niet ingesteld",
+                "statusNotConnected": "niet verbonden",
+                "statusDisabled": "uitgeschakeld",
+                "statusRefused": "geweigerd door je toegangsregels",
+                "statusUnknown": "kon niet worden gecontroleerd",
+                "truncated": "…en nog {count}",
+                "fixAttach": "Koppelen",
+                "fixSwitchOn": "Weer inschakelen",
+                "fixConnect": "Verbinden",
+                "fixReviewAccess": "Toegang bekijken",
+                "fixCredentialHint": "Een operator stelt deze inloggegevens in voor de werkruimte.",
+                "provenanceFirstParty": "Van Ever Works",
+                "provenancePlugin": "Uit een plug-in",
+                "provenancePackage": "Uit een pakket",
+                "provenanceAuthored": "Van jou",
+                "provenanceAuthoredLong": "Geschreven in deze werkruimte.",
+                "provenanceCatalogLong": "Geïnstalleerd uit de catalogus als “{slug}”, versie {version}.",
+                "provenanceCapturedLong": "Opgesteld op basis van een run.",
+                "openRun": "Deze run openen"
             }
         },
         "templatesPage": {
@@ -3851,6 +4162,13 @@
         "activity": {
             "title": "Activiteitenlogboek",
             "subtitle": "Volg alle bewerkingen in je werken",
+            "viewToggle": {
+                "log": "Logboek",
+                "schedules": "Planningen",
+                "feed": "Livefeed",
+                "runs": "Runs",
+                "sessions": "Sessies"
+            },
             "loading": "Laden...",
             "fetchFailed": "Kon activiteiten niet laden",
             "exportFailed": "Kon activiteitenlogboek niet exporteren",
@@ -4156,19 +4474,149 @@
                     "cancelled": "Geannuleerd"
                 }
             },
-            "viewToggle": {
-                "log": "Logboek",
-                "schedules": "Planningen"
+            "shortcuts": {
+                "switchView": "Weergave wisselen"
+            },
+            "logHeading": {
+                "title": "Activiteitenlogboek",
+                "subtitle": "Alles wat het platform heeft vastgelegd, nieuwste eerst."
             }
         },
         "feed": {
+            "title": "Livefeed",
+            "subtitle": "Alles wat je agents doen, terwijl het gebeurt.",
+            "refreshNote": "Wordt elke 10 seconden vernieuwd",
+            "listLabel": "Items in de Livefeed",
+            "loadOlder": "Oudere laden",
+            "loadingOlder": "Oudere activiteit laden…",
+            "loadOlderFailed": "Oudere activiteit kon niet worden geladen.",
+            "retryOlder": "Opnieuw proberen",
+            "filters": {
+                "agentsLabel": "Agenten:",
+                "kindsLabel": "Soorten:",
+                "allAgents": "Alle",
+                "moreAgents": "+{count} meer",
+                "onlyFailed": "Alleen mislukte",
+                "failedInView": "{count, plural, one {# mislukking} other {# mislukkingen}} geladen",
+                "clearFilters": "Filters wissen",
+                "agentLimit": "Je kunt maximaal 20 agents tegelijk volgen. Deselecteer er een om een andere toe te voegen.",
+                "agentsGroup": "Filteren op agent",
+                "kindsGroup": "Filteren op soort"
+            },
+            "agentPicker": {
+                "title": "Agents volgen",
+                "search": "Agents zoeken",
+                "selectedCount": "{selected} van 20 geselecteerd",
+                "clearAll": "Alles deselecteren",
+                "done": "Klaar",
+                "noMatches": "Geen agents gevonden voor je zoekopdracht.",
+                "entryCount": "{count, plural, one {# item} other {# items}}"
+            },
+            "kinds": {
+                "work": "werk",
+                "decision": "beslissing",
+                "delivery": "oplevering",
+                "problem": "probleem",
+                "system": "systeem"
+            },
+            "actors": {
+                "you": "Jij",
+                "unknownAgent": "Een verwijderde agent",
+                "external": "Een externe bron",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "Er is nog niets gebeurd",
+                "body": "Als je agents werk oppakken, een run afronden, een document publiceren of een beslissing van je nodig hebben, verschijnt dat hier: live.",
+                "createAgent": "Een agent aanmaken",
+                "startMission": "Een missie starten"
+            },
+            "emptyFiltered": {
+                "title": "Geen activiteit van de agents die je hebt gekozen",
+                "titleGeneric": "Niets komt overeen met deze filters",
+                "body": "Er was de afgelopen 90 dagen niets dat overeenkwam. Nieuwe activiteit verschijnt hier nog steeds zodra die plaatsvindt."
+            },
+            "error": {
+                "title": "We konden de feed niet laden",
+                "body": "Er is niets verloren gegaan: alle items staan nog in je Activiteitenlogboek.",
+                "retry": "Opnieuw proberen",
+                "openActivityLog": "Activiteitenlogboek openen"
+            },
+            "end": {
+                "title": "Dat waren de afgelopen 90 dagen",
+                "pageCapTitle": "Verder terug gaat het tijdens dit bezoek niet",
+                "body": "Oudere items vind je in je Activiteitenlogboek.",
+                "openActivityLog": "Activiteitenlogboek openen"
+            },
+            "time": {
+                "justNow": "zojuist",
+                "minutesAgo": "{count} min geleden",
+                "hoursAgo": "{count} u geleden",
+                "yesterdayAt": "Gisteren {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
-                "agentArchived": "<b>{actor}</b> is gearchiveerd",
-                "agentDeleted": "<b>{actor}</b> is verwijderd",
-                "missionNothingToFile": "<b>{actor}</b> vond vandaag niets nieuws om aan te maken op de App Works of Repository Works van een Missie",
-                "taskBlockerAdded": "<b>{actor}</b> heeft een blokkade aan een taak toegevoegd",
-                "taskBlockerRemoved": "<b>{actor}</b> heeft een blokkade van een taak verwijderd",
-                "appSpecNewerAccepted": "<b>{actor}</b> heeft {hasVersion, select, yes {een App spec-bestand van versie {version}} other {een nieuwer App spec-bestand}} geaccepteerd zoals het wordt gelezen{hasWork, select, yes { voor “{work}”} other {}}"
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b>: run gestart",
+                "agentRunCompleted": "<b>{actor}</b>: run voltooid",
+                "agentRunFailed": "<b>{actor}</b>: run mislukt",
+                "agentRunCancelled": "<b>{actor}</b>: run geannuleerd",
+                "agentRunTriggered": "<b>{actor}</b>: verzoek ontvangen om nu te draaien",
+                "agentHeartbeatStarted": "<b>{actor}</b>: heartbeat-run gestart",
+                "agentHeartbeatCompleted": "<b>{actor}</b>: heartbeat-run voltooid",
+                "agentHeartbeatFailed": "<b>{actor}</b>: heartbeat-run mislukt",
+                "agentCreated": "<b>{actor}</b>: deze agent is gemaakt",
+                "agentArchived": "<b>{actor}</b>: deze agent is gearchiveerd",
+                "agentDeleted": "<b>{actor}</b>: deze agent is verwijderd",
+                "agentPaused": "<b>{actor}</b>: deze agent is gepauzeerd",
+                "agentResumed": "<b>{actor}</b>: deze agent is hervat",
+                "agentBudgetExceeded": "<b>{actor}</b>: eigen budgetlimiet bereikt",
+                "agentFileEdited": "<b>{actor}</b>: {hasSubject, select, yes {agentbestand “{subject}”} other {agentbestand}} bewerkt",
+                "agentFileEditRejected": "<b>{actor}</b>: {hasSubject, select, yes {agentbestand “{subject}”} other {agentbestand}} kon niet worden opgeslagen omdat het elders is gewijzigd",
+                "agentTaskAssigned": "<b>{actor}</b>: taak toegewezen aan deze agent",
+                "missionCreated": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} gemaakt",
+                "missionCompleted": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} voltooid",
+                "missionFailed": "<b>{actor}</b>: missie kon niet worden uitgevoerd",
+                "missionPaused": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} gepauzeerd",
+                "missionResumed": "<b>{actor}</b>: {hasSubject, select, yes {missie “{subject}”} other {missie}} hervat",
+                "missionTick": "<b>{actor}</b>: missiecyclus uitgevoerd{hasCount, select, yes { en {count, plural, =0 {geen ideeën} one {# idee} other {# ideeën}} gemaakt} other {}}",
+                "missionTickCapped": "<b>{actor}</b>: missiecyclus tegengehouden bij de limiet",
+                "missionNothingToFile": "<b>{actor}</b>: vandaag niets nieuws gevonden om aan te maken op de App Works of Repository Works van een missie",
+                "taskCreated": "<b>{actor}</b>: {hasSubject, select, yes {taak “{subject}”} other {taak}} gemaakt",
+                "taskAssigned": "<b>{actor}</b>: taak toegewezen",
+                "taskBlockerAdded": "<b>{actor}</b>: blokkade toegevoegd aan een taak",
+                "taskBlockerRemoved": "<b>{actor}</b>: blokkade verwijderd van een taak",
+                "taskTransitioned": "<b>{actor}</b>: taak verplaatst naar {to, select, backlog {“Backlog”} todo {“Te doen”} in_progress {“In uitvoering”} in_review {“In review”} blocked {“Geblokkeerd”} done {“Klaar”} cancelled {“Geannuleerd”} other {een nieuwe status}}",
+                "taskCommented": "<b>{actor}</b>: opmerking toegevoegd aan een taak",
+                "taskCompleted": "<b>{actor}</b>: taak voltooid",
+                "taskMerged": "<b>{actor}</b>: {hasPrNumber, select, yes {pull request #{prNumber}} other {pull request}} samengevoegd voor een taak",
+                "taskMergeRefused": "<b>{actor}</b>: samenvoegen van {hasPrNumber, select, yes {pull request #{prNumber}} other {een pull request}} niet toegestaan",
+                "taskRecurrenceFired": "<b>{actor}</b>: volgende herhaling van een terugkerende taak gemaakt",
+                "goalLoopStarted": "<b>{actor}</b>: werk aan een doel gestart",
+                "goalLoopCompleted": "<b>{actor}</b>: doel bereikt",
+                "goalIterationDispatched": "<b>{actor}</b>: {hasIteration, select, yes {iteratie {iteration}} other {volgende iteratie}} van een doel opgepakt",
+                "goalLimitTripped": "<b>{actor}</b>: doel gestopt bij de limiet",
+                "ideaGenerated": "<b>{actor}</b>: {hasCount, select, yes {{count, plural, =0 {geen ideeën} one {# idee} other {# ideeën}}} other {nieuwe ideeën}} gegenereerd",
+                "ideaAccepted": "<b>{actor}</b>: idee geaccepteerd",
+                "ideaFailed": "<b>{actor}</b>: idee kon niet worden gebouwd",
+                "skillInvoked": "<b>{actor}</b>: {hasSubject, select, yes {vaardigheid “{subject}”} other {vaardigheid}} gebruikt",
+                "skillInstalled": "<b>{actor}</b>: vaardigheid geïnstalleerd",
+                "skillAttachedToAgent": "<b>{actor}</b>: vaardigheid aan een agent gegeven",
+                "inboxItemCreated": "<b>{actor}</b>: beslissing van jou nodig",
+                "inboxItemAnswered": "<b>{actor}</b>: beslissing genomen",
+                "kbDocumentCreated": "<b>{actor}</b>: {hasSubject, select, yes {“{subject}”} other {document}} toegevoegd aan de kennisbank",
+                "kbDocumentUpdated": "<b>{actor}</b>: {hasSubject, select, yes {“{subject}”} other {document}} bijgewerkt in de kennisbank",
+                "kbReembedCompleted": "<b>{actor}</b>: zoekindex van de kennisbank vernieuwd",
+                "gitPushed": "<b>{actor}</b>: push naar {hasSubject, select, yes {{subject}} other {een repository}}",
+                "gitCommitted": "<b>{actor}</b>: commit in {hasSubject, select, yes {{subject}} other {een repository}}",
+                "gitMerged": "<b>{actor}</b>: pull request samengevoegd in {hasSubject, select, yes {{subject}} other {een repository}}",
+                "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {gebeurtenis “{subject}”} other {gebeurtenis}} verzonden",
+                "scheduleExecuted": "<b>{actor}</b>: geplande update uitgevoerd{hasWork, select, yes { voor “{work}”} other {}}",
+                "deploymentCompleted": "<b>{actor}</b>: implementatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
+                "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
+                "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
+                "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-spec-bestand van versie {version}} other {nieuwer App-spec-bestand}}{hasWork, select, yes { voor “{work}”} other {}} geaccepteerd zoals het wordt gelezen"
             }
         },
         "works": {
@@ -4234,7 +4682,7 @@
             "tabs": {
                 "profile": "Profiel",
                 "preferences": "Voorkeuren",
-                "organization": "Organization",
+                "organization": "Organisatie",
                 "security": "Beveiliging",
                 "apiKeys": "API-sleutels",
                 "data": "Gegevens",
@@ -4242,18 +4690,19 @@
                 "workAgent": "Work Agent",
                 "gitProviders": "Git-providers",
                 "dangerZone": "Gevaarzone",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits",
+                "billing": "Facturering",
+                "usageCredits": "Gebruik & credits",
                 "fleet": "Fleet",
-                "jobRuntime": "Job Runtime",
-                "digest": "Digest",
-                "notifications": "Notifications",
+                "jobRuntime": "Job-runtime",
+                "digest": "Activiteitenoverzicht",
+                "notifications": "Meldingen",
                 "appLauncher": "App-launcher",
-                "channels": "Channels",
-                "emails": "Email Addresses",
+                "channels": "Kanalen",
+                "emails": "E-mailadressen",
                 "webhooks": "Webhooks",
-                "environments": "Environments",
-                "connections": "Connections",
+                "everGauzy": "Ever Gauzy",
+                "environments": "Omgevingen",
+                "connections": "Verbindingen",
                 "repositories": "Repositories",
                 "agentPlugins": "Agent-plug-ins",
                 "everPlatform": "Ever Platform"
@@ -4315,96 +4764,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Planning van Work Agent",
+                        "description": "Stel Work-plannen op die klaar zijn voor goedkeuring, op basis van algemene bouwverzoeken. Live uitvoering blijft geblokkeerd tot er een uitvoerder is gekoppeld."
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "Vangrails",
+                        "description": "Stel harde limieten in die toekomstige live uitvoering moet volgen voordat er Works worden gemaakt, items worden toegevoegd of budget wordt uitgegeven."
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "Bouwverzoek in de wachtrij zetten",
+                        "description": "Geef de agent een algemene instructie. Die maakt binnen je vangrails een plan dat klaar is voor goedkeuring."
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "Live-run",
+                        "description": "Huidige status en recente activiteit van de agent."
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "Recente bouwverzoeken",
+                        "description": "Openstaande, lopende en voltooide instructies voor Work Agent."
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "Ideeën automatisch genereren",
+                        "description": "Hoe vaak het platform nieuwe Ideeën voorstelt voor je hele account, en hoeveel per cyclus. Geldt zowel voor losse Ideeën als voor Ideeën die je Missies voortbrengen."
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Works automatisch bouwen",
+                        "description": "Hoe actief het platform zonder te vragen Works bouwt uit je Ideeën. De daglimiet bepaalt hoeveel Works het automatisch bouwen binnen 24 uur mag maken; de Missielimiet bepaalt hoeveel openstaande Ideeën elke Missie tegelijk in de wachtrij mag zetten."
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "Beleid voor automatisch opnieuw proberen",
+                        "description": "Als het bouwen van een Idee mislukt door een tijdelijke fout (netwerkstoring, snelheidslimiet, 5xx-fout bij een externe dienst), probeert het platform het automatisch opnieuw tot aan de limiet, met exponentieel toenemende wachttijd. Bij blijvende fouten (ongeldige invoer, onbekend) wordt het nooit opnieuw geprobeerd."
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "Budgetten voor het hele account",
+                        "description": "Optioneel plafond voor de totale uitgaven aan alle Works, Ideeën en Missies in je account per kalendermaand. Als dit is ingeschakeld en bereikt, pauzeert het platform het genereren van Ideeën en het automatisch bouwen tot de volgende cyclus (of gaat het in overschrijding als dat is toegestaan)."
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Work Agent inschakelen",
+                    "autoApproveLowImpact": "Wijzigingen met weinig impact automatisch goedkeuren",
+                    "dailySuggestions": "Dagelijkse suggesties",
+                    "dryRunByDefault": "Standaard een proefrun",
+                    "maxWorksPerRun": "Max. Works per run",
+                    "maxItemsPerWork": "Max. items per Work",
+                    "maxBudgetPerRun": "Max. budget per run",
+                    "approvalThreshold": "Goedkeuringsdrempel",
+                    "confirmBeforeCreate": "Bevestigen voordat Works worden gemaakt",
+                    "confirmBeforeDelete": "Bevestigen voordat items worden verwijderd",
+                    "dryRunThisGoal": "Proefrun voor dit bouwverzoek",
+                    "autoGenerateCadenceMinutes": "Elke N minuten uitvoeren",
+                    "autoGenerateBatchSize": "Ideeën per cyclus",
+                    "autoBuildThrottlePerDay": "Daglimiet voor automatisch bouwen",
+                    "missionDefaultOutstandingCap": "Standaardlimiet voor openstaande Ideeën per Missie (-1 = onbeperkt)",
+                    "maxAutoRetries": "Max. aantal nieuwe pogingen (0–5)",
+                    "backoffSeconds": "Eerste wachttijd (seconden, 10–3600)",
+                    "exponentialBackoffFactor": "Wachttijdfactor (1.0–4.0)",
+                    "accountWideCapEnabled": "Een maandlimiet instellen",
+                    "accountWideMonthlyCap": "Maandelijkse uitgavenlimiet (USD)",
+                    "accountWideAllowOverage": "Overschrijding van de limiet toestaan (met waarschuwing)"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "Instellingen opslaan",
+                    "saveSection": "Opslaan",
+                    "useDefault": "Gebruik standaard",
+                    "queueGoal": "Bouwverzoek in de wachtrij zetten",
+                    "preparePlan": "Plan opstellen",
+                    "stop": "Stoppen"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "Maak een Work met de 50 beste AI-startups in de zorg"
                 },
                 "metrics": {
                     "works": "Works",
                     "items": "Items"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "Proefrun",
+                    "liveRun": "Live-run"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "Geen actieve run van Work Agent.",
+                    "noGoals": "Nog geen bouwverzoeken voor Work Agent.",
+                    "waitingForUpdate": "Wachten op de eerste update van de run."
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Instellingen van Work Agent opgeslagen",
+                    "settingsError": "Kon instellingen niet opslaan",
+                    "goalQueued": "Plan van Work Agent opgesteld",
+                    "goalError": "Kon bouwverzoek niet in de wachtrij zetten",
+                    "goalCanceled": "Bouwverzoek van Work Agent geannuleerd",
+                    "cancelError": "Kon bouwverzoek niet annuleren"
                 }
             },
             "data": {
@@ -4533,9 +4982,9 @@
                 "title": "Profielinstellingen",
                 "subtitle": "Werk je profielinformatie en avatar bij",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "E-mails met budgetmeldingen",
                     "description": "Ontvang een e-mail wanneer de maandelijkse uitgaven van een werk 75%, 90% of 100% overschrijden of in overschrijding gaan. De melding in de app wordt altijd verstuurd, ongeacht deze instelling.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Stuur me budgetmeldingen per e-mail"
                 },
                 "fields": {
                     "name": "Naam",
@@ -4568,6 +5017,15 @@
                     "description": "Overschrijf de naam en e-mail die worden gebruikt in git-commits. Laat leeg om je accountnaam ({defaultName}) en e-mail ({defaultEmail}) te gebruiken.",
                     "nameLabel": "Committer-naam",
                     "emailLabel": "Committer-e-mail"
+                },
+                "timeZone": {
+                    "title": "Tijdzone",
+                    "description": "In welke tijdzone tijden worden getoond: op het Dashboard, in de runhistorie en voor de uren van je stille periode. Kies je lokale tijd, of UTC voor een klok die nooit verspringt.",
+                    "local": "Mijn lokale tijd",
+                    "utc": "UTC",
+                    "current": "Tijden worden getoond in {zone}.",
+                    "unset": "Nog geen tijdzone gekozen: tijden worden getoond in UTC.",
+                    "saveFailed": "Je tijdzone kon niet worden opgeslagen."
                 }
             },
             "security": {
@@ -4782,6 +5240,43 @@
                         "revokeError": "Kon de integratiesleutel niet intrekken",
                         "copyError": "Kon niet kopiëren naar klembord"
                     }
+                }
+            },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Verbind deze workspace met Ever Gauzy, zodat taken, teams, doelen en meer in beide richtingen gesynchroniseerd blijven.",
+                "howTitle": "Zo maak je verbinding",
+                "steps": {
+                    "one": "Maak een integratiesleutel met de voorinstelling Ever Gauzy en koppel die aan de organisaties die je wilt synchroniseren.",
+                    "two": "Kopieer de sleutel. Die begint met ew_int_ en wordt één keer getoond.",
+                    "three": "Open in Ever Gauzy Integraties → Ever Works → Verbinden en plak de sleutel samen met deze API-URL."
+                },
+                "apiUrlLabel": "API-URL van Ever Works",
+                "apiUrlMissing": "niet gepubliceerd door deze installatie. Vraag de beheerder ervan om NEXT_PUBLIC_API_URL in te stellen op het openbare adres van de API.",
+                "createKey": "Een Ever Gauzy-sleutel maken",
+                "keysTitle": "Actieve Ever Gauzy-sleutels",
+                "noKeys": "Nog geen Ever Gauzy-sleutel. Ever Gauzy is niet verbonden.",
+                "manageKeys": "Sleutels beheren",
+                "revoke": "Intrekken",
+                "revokeHint": "Als je een sleutel intrekt, wordt Ever Gauzy direct losgekoppeld.",
+                "lastUsed": "Laatst gebruikt op {date}",
+                "neverUsed": "Nooit gebruikt",
+                "revokeSuccess": "Ever Gauzy-sleutel ingetrokken",
+                "revokeError": "De sleutel kon niet worden ingetrokken",
+                "revokeHintWithWebhooks": "Als je een sleutel intrekt, wordt Ever Gauzy direct losgekoppeld en {count, plural, one {wordt het webhookabonnement van die sleutel} other {worden de # webhookabonnementen van die sleutel}} uitgeschakeld.",
+                "revokeSuccessWithWebhooks": "Ever Gauzy-sleutel ingetrokken; {count, plural, one {het bijbehorende webhookabonnement is} other {de # bijbehorende webhookabonnementen zijn}} uitgeschakeld",
+                "webhooksTitle": "{count, plural, one {Webhookabonnement} other {# webhookabonnementen}}",
+                "manageWebhooks": "Webhooks beheren",
+                "noWebhooks": "Nog geen webhookabonnement. Ever Gauzy maakt er zelf een aan zodra het verbonden is.",
+                "webhooksUnavailable": "Webhookabonnementen konden niet worden geladen.",
+                "webhookEvents": "{count, plural, one {# gebeurtenisfilter} other {# gebeurtenisfilters}}",
+                "webhookLastDelivery": "laatste levering {date}",
+                "webhookNoDelivery": "nog geen levering",
+                "webhookStatus": {
+                    "active": "Actief",
+                    "paused": "Gepauzeerd",
+                    "failed": "Faalt",
+                    "disabled": "Uitgeschakeld"
                 }
             },
             "billing": {
@@ -5000,47 +5495,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "Gebruik & credits",
+                "subtitle": "Waar je credits en uitgaven naartoe gingen: per dag, model, agent en Work.",
+                "loadError": "Een deel van de gebruiksgegevens kon niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "Creditsaldo",
+                    "consumed": "Gebruikte credits",
+                    "added": "Toegevoegde credits",
+                    "spend": "Uitgaven in de maand",
+                    "tasksCompleted": "Voltooide taken",
+                    "worksActive": "Actieve Works",
+                    "agentRuns": "Agent-runs",
+                    "periodNote": "Getoonde periode: {period}",
+                    "expired": "Verlopen credits",
+                    "pricingNote": "{perDollar} credits = $1 aan gebruik dat via het platform wordt gefactureerd.",
+                    "pricingNoteWithMargin": "{perDollar} credits = $1 aan gebruik dat via het platform wordt gefactureerd. Het platformtarief bevat een servicemarge van {margin}% bovenop de catalogusprijzen van de providers."
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "Gebruik per dag",
+                    "byModel": "Gebruik per model",
+                    "byAgent": "Gebruik per agent",
+                    "byWork": "Gebruik per Work",
+                    "range7d": "7 d",
+                    "range30d": "30 d",
+                    "empty": "Geen gebruik in deze periode.",
+                    "loading": "Laden…",
+                    "error": "Grafiekgegevens konden niet worden geladen.",
+                    "unattributed": "Niet toegewezen"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "Rapportageperiode",
+                    "monthLabel": "Kalendermaand",
+                    "monthPlaceholder": "Kies een maand"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "CSV exporteren",
+                    "csvHint": "Download alle gebruiksgebeurtenissen in {period} als CSV-bestand"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "Gebruiksweergaven",
+                    "overview": "Overzicht",
+                    "costs": "Kosten"
                 }
             },
             "fleet": {
@@ -5400,352 +5895,377 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "Job-runtime",
+                "subtitle": "Overschrijf de standaardprovider van het platform voor de job-runtime met je eigen referenties. Overerven valt terug op de platformstandaard; BYO behoudt dezelfde provider met referenties van de tenant; Overschrijven wijzigt zowel de provider als de referenties.",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "Overerven (platformstandaard)",
+                    "byo": "Eigen referenties gebruiken",
+                    "override": "Provider en referenties overschrijven"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "Actieve modus",
+                    "provider": "Actieve provider",
+                    "providerNone": "Platformstandaard",
+                    "credentialVersion": "Referentieversie",
+                    "credentialsRef": "Referentieverwijzing",
+                    "noCredentials": "Geen",
+                    "noOverlay": "Geen eigen configuratie",
+                    "updatedAt": "Laatst bijgewerkt",
+                    "enabled": "Ingeschakeld",
+                    "yes": "Ja",
+                    "no": "Nee"
                 },
                 "fields": {
                     "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerHelper": "Kiest de worker-runtime waarmee achtergrondjobs voor deze tenant worden verzonden.",
+                    "modeLabel": "Modus",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "Gebruik de standaardreferenties van het platform. De dispatcher koppelt deze tenant aan dezelfde runtime als alle anderen.",
+                        "byo": "Behoud dezelfde provider als de platformstandaard, maar gebruik je eigen referenties.",
+                        "override": "Stap over op een andere provider en geef je eigen referenties op."
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "Ingeschakeld",
+                    "enabledHelper": "Tijdelijk uitschakelen zonder de referentieverwijzing te verwijderen. Als dit uit staat, behandelt de dispatcher deze tenant als Overerven, zodat operators snel kunnen terugvallen."
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "Referenties",
+                    "subtitle": "Geef een ondoorzichtige verwijzing naar de versleutelde geheimenopslag op. Referenties in platte tekst gaan nooit heen en terug via deze interface. Plak de JSON-blob om vast te leggen wat is ingericht; de dispatcher lost de geheimverwijzing op.",
+                    "secretRefLabel": "Geheimverwijzing",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "Referenties als JSON (alleen ter informatie)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Formulieren per provider op basis van een schema komen in een vervolgstap. Plak voorlopig de JSON-structuur uit providers.md als vrije referentie."
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "Het gedeelde Trigger.dev-project van het platform wordt gebruikt. Er zijn geen tenantreferenties nodig: jobs worden verzonden via het standaardproject van de operator.",
+                        "byo": "Gebruik je eigen Trigger.dev-account en -project. Plak de PAT, de geheime projectsleutel en de projectref uit je Trigger.dev-dashboard.",
+                        "override": "Vervang de platformstandaard door je eigen Trigger.dev-project. De referenties hebben dezelfde structuur als bij BYO. Kies dit als je bewust afziet van de platformstandaard in plaats van die aan te vullen."
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "Persoonlijk toegangstoken (PAT)",
+                        "accessTokenHelper": "Beheer-PAT van Trigger.dev (tr_pat_…) uit je Trigger.dev-account. Vereist voor BYO / Overschrijven; niet gebruikt in de modus Overerven.",
+                        "secretKeyLabel": "Geheime projectsleutel",
+                        "secretKeyHelper": "Servergeheim van het project (tr_dev_… of tr_prod_…) waarmee de SDK tasks.trigger-aanroepen authenticeert. Vereist voor BYO / Overschrijven.",
+                        "projectRefLabel": "Projectref",
+                        "projectRefHelper": "Projectreferentie van Trigger.dev (bijv. proj_abc123). Vereist voor BYO / Overschrijven.",
+                        "apiUrlLabel": "API-URL (alleen zelf gehost)",
+                        "apiUrlHelper": "Overschrijf het API-eindpunt van Trigger.dev voor een zelf gehoste instantie. Laat leeg om https://api.trigger.dev te gebruiken."
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "Opslaan",
+                    "rotate": "Referentie roteren",
+                    "forceInvalidate": "Geforceerd ongeldig maken",
+                    "revert": "Terug naar Overerven"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "Referentie geforceerd ongeldig maken",
+                    "description": "Verhoogt de referentieversie en schrijft een auditregel weg. Beperkt tot één keer per minuut. Lopende uitvoeringen behouden hun vastgelegde versie en worden netjes afgerond; nieuwe jobs in de wachtrij krijgen de verhoogde versie.",
+                    "cancel": "Annuleren",
+                    "confirm": "Geforceerd ongeldig maken"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "Terugzetten naar Overerven",
+                    "description": "Wist de referentieverwijzing, verhoogt de referentieversie en stuurt toekomstige jobs via de platformstandaard. Idempotent: een tenant die al in de modus Overerven staat, blijft ongewijzigd.",
+                    "cancel": "Annuleren",
+                    "confirm": "Terug naar Overerven"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "Job-runtimeconfiguratie opgeslagen",
+                    "saveError": "Opslaan van de job-runtimeconfiguratie mislukt",
+                    "rotateSuccess": "Referentie geroteerd (nu v{version})",
+                    "rotateError": "Roteren van de referentie mislukt",
+                    "invalidateSuccess": "Referentie ongeldig gemaakt (nu v{version})",
+                    "invalidateError": "Geforceerd ongeldig maken van de referentie mislukt",
+                    "revertSuccess": "Teruggezet naar Overerven",
+                    "revertError": "Terugzetten naar Overerven mislukt",
+                    "invalidJson": "De referenties zijn geen geldige JSON",
+                    "secretRefRequired": "Een geheimverwijzing is vereist als de modus niet Overerven is",
+                    "requiredFieldsMissing": "Verplichte referentievelden zijn leeg: {fields}",
+                    "providerNoLongerAllowed": "Provider {provider} is niet langer ingeschakeld door de operator. Zet terug naar Overerven of kies een toegestane provider voordat je opslaat.",
+                    "noProvidersAvailable": "De operator heeft geen job-runtimeproviders ingeschakeld voor eigen tenantconfiguraties. Schakel over naar de modus Overerven of neem contact op met je operator."
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "Activiteitenoverzicht",
+                "subtitle": "Geplande overzichten van je activiteit: runs van agents, beweging in taken, pull requests, gebeurtenissen uit gekoppelde bronnen en voortgang van doelen, verzonden met de frequentie die je kiest. Je persoonlijke overzicht en het overzicht van je organisatie zijn aparte instellingen: als je het ene inschakelt, verandert het andere nooit.",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "Persoonlijk",
+                    "organization": "Organisatie"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "Dagelijks",
+                    "weekly": "Wekelijks"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "Bereik",
+                    "scopeHelper": "Het persoonlijke overzicht omvat alleen je eigen activiteit. Het organisatieoverzicht omvat alles wat er in je hele organisatie gebeurt. Beide kunnen tegelijk aanstaan.",
+                    "orgContext": "Je bewerkt het overzicht voor {name}.",
+                    "enabledLabel": "Stuur me een persoonlijk overzicht",
+                    "enabledHelper": "Wordt bezorgd in de app en via elk meldingskanaal dat je hebt gekoppeld. Stille periodes worden overgeslagen in plaats van een leeg overzicht te versturen.",
+                    "orgEnabledLabel": "Stuur een organisatieoverzicht",
+                    "orgEnabledHelper": "Eén gedeeld overzicht van de hele organisatie, bezorgd bij de eigenaar van de organisatie. Leden blijven hun eigen persoonlijke overzichten ontvangen.",
+                    "cadenceLabel": "Frequentie",
+                    "cadenceHelper": "Dagelijks omvat de afgelopen 24 uur; wekelijks omvat de afgelopen 7 dagen.",
+                    "narrativeLabel": "Een AI-samenvatting toevoegen",
+                    "narrativeHelper": "Voegt boven de aantallen een korte geschreven samenvatting toe. De aantallen worden altijd exact berekend; als er geen AI-provider beschikbaar is, wordt de samenvatting overgeslagen en staat dat in het overzicht.",
+                    "lastRunAt": "Laatst verzonden: {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "Opslaan",
+                    "saving": "Opslaan..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "Instellingen van het overzicht opgeslagen",
+                    "saveError": "Kon de instellingen van het overzicht niet opslaan",
+                    "noOrg": "Er is geen actieve organisatie voor deze sessie, dus er is geen organisatieoverzicht om in te stellen. Maak eerst een organisatie aan of schakel over naar een organisatie.",
+                    "noAiProvider": "Er is geen AI-provider ingesteld, dus overzichten komen binnen zonder de geschreven samenvatting. Alle aantallen worden nog steeds berekend en bezorgd."
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "Omgevingen",
+                "subtitle": "Benoemde, herbruikbare runtime-omgevingen (pakketten en netwerktoegang) die je aan je agents kunt toewijzen.",
+                "empty": "Nog geen omgevingen. Maak er een aan om te bepalen met welke pakketten en netwerktoegang je agents draaien.",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "Nieuwe omgeving",
+                    "editTitle": "Omgeving bewerken"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
+                    "name": "Naam",
+                    "networking": "Netwerktoegang",
                     "status": "Status",
-                    "updated": "Updated"
+                    "updated": "Bijgewerkt"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "Concept",
+                    "published": "Gepubliceerd"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "Onbeperkt",
+                    "limited": "Beperkt ({count} hosts)"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "Onbeperkt: de runtime kan elke host bereiken",
+                    "limited": "Beperkt: alleen de toegestane hosts hieronder zijn bereikbaar"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "Naam",
+                    "description": "Beschrijving",
+                    "availableInAllProjects": "Beschikbaar in alle projecten",
+                    "availableInAllProjectsHelper": "Bied deze omgeving overal aan waar agents een omgeving toegewezen krijgen.",
+                    "pipPackages": "Python-pakketten (pip)",
+                    "pipPackagesHelper": "Eén pip-requirementspecificatie per regel, bijv. pandas>=2.0,<3.0 (een specificatie kan zelf een komma bevatten).",
+                    "npmPackages": "Node-pakketten (npm)",
+                    "npmPackagesHelper": "Eén npm-pakketspecificatie per regel, bijv. @scope/pkg@^1.2.0.",
+                    "networking": "Netwerktoegang",
+                    "allowedHosts": "Toegestane hosts",
+                    "allowedHostsHelper": "Eén host per regel (of gescheiden door komma's). Eén wildcard *. aan het begin is toegestaan, bijv. *.example.com.",
+                    "allowPackageManagers": "Pakketbeheerders toestaan",
+                    "allowPackageManagersHelper": "Houd de registries van pakketbeheerders bereikbaar, ook bij beperkte netwerktoegang."
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "Nieuwe omgeving",
+                    "edit": "Bewerken",
+                    "delete": "Verwijderen",
+                    "save": "Concept opslaan",
+                    "publish": "Publiceren",
+                    "savePublish": "Opslaan en publiceren",
+                    "cancel": "Annuleren"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "Geef de omgeving eerst een naam.",
+                    "saveSuccess": "Omgeving opgeslagen",
+                    "publishSuccess": "Omgeving gepubliceerd",
+                    "deleteSuccess": "Omgeving verwijderd",
+                    "error": "Er is iets misgegaan. Probeer het opnieuw."
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "Omgeving verwijderen",
+                    "description": "\"{name}\" verwijderen? Ontkoppel eerst alle agents van deze omgeving: verwijderen wordt geweigerd zolang een agent er nog gebruik van maakt.",
+                    "cancel": "Annuleren",
+                    "confirm": "Verwijderen"
                 }
             },
             "connections": {
-                "title": "Connections",
-                "subtitle": "External MCP servers your agents can use as tools. Auth header values are encrypted and never shown again.",
-                "addConnection": "Add Connection",
-                "empty": "No connections yet. Add an MCP server URL to give your agents external tools.",
-                "authHeaders": "Auth headers",
-                "lastConnected": "Connected {date}",
-                "test": "Test",
-                "testOk": "OK — {count} tools ({tools})",
-                "testFailed": "Connection test failed.",
-                "delete": "Delete",
+                "title": "Verbindingen",
+                "subtitle": "Externe MCP-servers die je agents als tools kunnen gebruiken. Waarden van auth-headers worden versleuteld en nooit meer getoond.",
+                "addConnection": "Verbinding toevoegen",
+                "empty": "Nog geen verbindingen. Voeg een MCP-server-URL toe om je agents externe tools te geven.",
+                "authHeaders": "Auth-headers",
+                "lastConnected": "Verbonden op {date}",
+                "test": "Testen",
+                "testOk": "Gelukt: {count} tools ({tools})",
+                "testFailed": "Verbindingstest mislukt.",
+                "delete": "Verwijderen",
                 "form": {
-                    "name": "Name",
-                    "nameHelp": "Lowercase letters, digits, hyphens. Becomes the mcp__<name>__<tool> prefix.",
-                    "transport": "Transport",
+                    "provider": "Type verbinding",
+                    "accessToken": "Toegangstoken",
+                    "customServer": "Eigen MCP-server",
+                    "ever-pinler": "Ever Pinler",
+                    "external-seo": "Extern SEO-onderzoek",
+                    "providerHelp": "Schakel de bijbehorende plug-in voor je Work in en voer daarna het MCP-eindpunt en de bearer-referentie van de server in.",
+                    "name": "Naam",
+                    "nameHelp": "Kleine letters, cijfers en koppeltekens. Wordt het voorvoegsel mcp__'<'name>__'<'tool>.",
+                    "transport": "Transportprotocol",
                     "streamableHttp": "Streamable HTTP",
-                    "sse": "SSE (legacy)",
-                    "url": "Server URL",
-                    "headerName": "Auth header name",
-                    "headerValue": "Auth header value",
-                    "headerValueHelp": "Stored encrypted. Never shown again.",
-                    "cancel": "Cancel",
-                    "save": "Save"
+                    "sse": "SSE (verouderd)",
+                    "url": "Server-URL",
+                    "headerName": "Naam van de auth-header",
+                    "headerValue": "Waarde van de auth-header",
+                    "headerValueHelp": "Versleuteld opgeslagen. Wordt nooit meer getoond.",
+                    "cancel": "Annuleren",
+                    "save": "Opslaan",
+                    "urlHelp": "Gebruik een https://-adres zodat auth-headers versleuteld zijn. Verwijzingen naar referenties werken alleen met https://."
+                },
+                "banner": {
+                    "needsAttention": "{count, plural, one {# verbinding vraagt aandacht.} other {# verbindingen vragen aandacht.}}",
+                    "insecureTransport": "{count, plural, one {# verbinding verzendt referenties onversleuteld.} other {# verbindingen verzenden referenties onversleuteld.}}"
+                },
+                "health": {
+                    "unknown": "Nog niet gecontroleerd",
+                    "healthy": "Gezond",
+                    "degraded": "Heeft problemen",
+                    "expired": "Verlopen",
+                    "unreachable": "Onbereikbaar",
+                    "credentialMissingHint": "Deze verbinding verwijst naar een referentie die niet beschikbaar is. Maak de referentie beschikbaar of vervang de auth-header en test daarna opnieuw.",
+                    "insecureTransportHint": "Wijzig de server-URL in https:// om ze te versleutelen.",
+                    "credentialRejectedHint": "De server heeft deze referentie geweigerd. Vervang de auth-header en test daarna opnieuw.",
+                    "insecureTransport": "Onversleuteld",
+                    "insecureTransportWarning": "Referenties worden onversleuteld verzonden via http://.",
+                    "httpsRequiredHint": "Deze referenties worden alleen naar een https://-adres verzonden (altijd bij verwijzingen naar referenties, en bij elke referentie als je organisatie https vereist). Wijzig de server-URL in https://."
                 }
             },
             "repositories": {
                 "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "subtitle": "Een globaal register van repositories waartoe je agents toegang kunnen krijgen, los van Works.",
+                "addRepo": "Repository toevoegen",
+                "editRepo": "{name} bewerken",
+                "emptyTitle": "Nog geen repositories",
+                "emptyDescription": "Voeg handmatig een repository toe of importeer er een uit een GitHub App-installatie, zodat je die aan je agents kunt koppelen.",
                 "columns": {
-                    "name": "Name",
+                    "name": "Naam",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "Referentie",
+                    "source": "Bron",
+                    "updated": "Bijgewerkt"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "Handmatig",
                     "work": "Work",
                     "github-app": "GitHub App"
                 },
                 "credential": {
-                    "inherit": "Inherited",
+                    "inherit": "Overgeërfd",
                     "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "secret-ref": "Verwijzing naar geheim"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "Algemeen",
+                    "environment": "Omgeving"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "Repository-URL",
+                    "name": "Naam",
+                    "mountPath": "Mountpad",
+                    "mountPathHint": "Gemount op /workspace/{path}",
+                    "defaultBranch": "Standaardbranch",
+                    "credentialKey": "Referentiesleutel",
+                    "credentialInstallation": "Selecteer een installatie",
+                    "description": "Beschrijving",
+                    "availableInAllProjects": "Beschikbaar in alle projecten",
+                    "availableInAllProjectsHint": "Bied deze repository overal aan zonder expliciete koppeling."
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "edit": "Bewerken",
+                "delete": "Verwijderen",
+                "created": "Repository toegevoegd",
+                "updated": "Repository bijgewerkt",
+                "deleted": "Repository verwijderd",
+                "saveError": "Kon repository niet opslaan",
+                "deleteError": "Kon repository niet verwijderen",
+                "importTitle": "Importeren uit GitHub App",
+                "importSubtitle": "Repositories die via je GitHub App-installaties beschikbaar zijn, kun je met één klik importeren.",
+                "import": "Importeren",
+                "imported": "Repository geïmporteerd",
+                "importError": "Kon repository niet importeren",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "Opgeslagen env-bestanden: {count}. De inhoud blijft verborgen tot je die laat zien.",
+                    "reveal": "Tonen",
+                    "revealError": "Kon env-bestanden niet laden",
+                    "add": ".env-bestand toevoegen",
+                    "remove": "Bestand verwijderen",
+                    "saveAll": "Alles opslaan",
+                    "saved": "Env-bestanden opgeslagen",
+                    "saveError": "Kon env-bestanden niet opslaan",
+                    "savedWithRepo": "Env-bestanden worden samen met de repository opgeslagen."
                 },
                 "agentCard": {
                     "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "subtitle": "Geef deze agent toegang tot repositories uit je register.",
+                    "fleetHint": "Gekoppelde repositories worden bij Fleet-runs naast de repository van de Taak gemount en krijgen hun eigen pull request als ze veranderen.",
+                    "empty": "Nog geen repositories in je register.",
+                    "manageLink": "Repositories beheren",
+                    "toggleError": "Kon de koppeling van de repository niet bijwerken"
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "Kosten",
+                "subtitle": "De totale AI-uitgaven in de gekozen periode en waar ze naartoe gingen: per dag, agent, model en run.",
+                "loadError": "Een deel van de kostengegevens kon niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.",
+                "loading": "Laden…",
+                "empty": "Geen uitgaven in deze periode.",
+                "cacheHitNote": "Het cache-hitpercentage wordt niet getoond: de meting registreert nog geen tokens die uit de cache zijn gelezen.",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "Rapportageperiode",
+                    "days": "{days} d"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "Totale uitgaven",
+                    "runs": "Agent-runs",
+                    "avgPerRun": "Gemiddeld per run"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "Uitgaven per dag, per agent",
+                    "byAgent": "Per agent",
+                    "byModel": "Per model",
+                    "topRuns": "Duurste runs"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "Andere agents",
+                    "unattributed": "Niet toegewezen",
+                    "unknownAgent": "Verwijderde agent",
+                    "noModel": "Geen model"
                 },
                 "byAgent": {
                     "colAgent": "Agent",
-                    "colCost": "Cost",
+                    "colCost": "Kosten",
                     "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAvg": "Gem. / run"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
+                    "colCost": "Kosten",
                     "colAgent": "Agent",
-                    "colTask": "Task",
+                    "colTask": "Taak",
                     "colModel": "Model",
-                    "colStarted": "Started",
+                    "colStarted": "Gestart",
                     "colStatus": "Status",
-                    "noTask": "{trigger} run",
+                    "noTask": "Run: {trigger}",
                     "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "openReceipt": "Bon van deze run openen",
+                    "empty": "Geen runs met definitieve kosten in deze periode.",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "In wachtrij",
+                        "running": "Bezig",
+                        "completed": "Voltooid",
+                        "failed": "Mislukt",
+                        "cancelled": "Geannuleerd"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} eenheden",
+                    "total": "{total} over alle modellen in deze periode"
                 }
             },
             "agentPlugins": {
@@ -6199,6 +6719,81 @@
                     "linked": "De organisatie is gekoppeld.",
                     "whatIsSent": "Bij het koppelen worden de code, de ID van dit account en de korte naam van de organisatie (de slug) verstuurd. Er wordt geen andere naam, geen e-mailadres en geen inhoud verstuurd."
                 }
+            },
+            "webhooksPage": {
+                "title": "Webhooks",
+                "intro": "Ondertekende HTTPS-callbacks. Webhooks voor domeingebeurtenissen (v2) bevatten de envelop van de gebeurtenis en worden ondertekend met de header X-Ever-Works-Signature (t=…,v1=…).",
+                "newWebhook": "Nieuwe webhook",
+                "secretTitle": "Ondertekeningsgeheim: wordt maar één keer getoond",
+                "secretHint": "Sla het nu op: het kan niet opnieuw worden gelezen. Roteer het om een nieuw geheim te krijgen.",
+                "copy": "Kopiëren",
+                "done": "Klaar",
+                "loadFailed": "Je webhooks konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                "empty": "Nog geen webhooks.",
+                "colEndpoint": "Eindpunt",
+                "colEvents": "Gebeurtenissen",
+                "colStatus": "Status",
+                "colActions": "Acties",
+                "legacyEvents": "Work en implementatie (v1)",
+                "failedInARow": "{count} keer achter elkaar mislukt",
+                "lastDelivery": "Laatste levering: {when}",
+                "neverDelivered": "Nog nooit afgeleverd",
+                "status": {
+                    "active": "actief",
+                    "paused": "gepauzeerd",
+                    "failed": "mislukt",
+                    "disabled": "uitgeschakeld"
+                },
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "test": "Testen",
+                "rotate": "Geheim roteren",
+                "deliveries": "Leveringen",
+                "hideDeliveries": "Leveringen verbergen",
+                "delete": "Verwijderen",
+                "resumed": "Hervat",
+                "pausedNotice": "Gepauzeerd",
+                "updateFailed": "Bijwerken mislukt",
+                "testDelivered": "Afgeleverd: {outcome}",
+                "testFailedOutcome": "Mislukt: {outcome}",
+                "httpStatus": "(HTTP {status})",
+                "testFailed": "Test mislukt",
+                "rotatedV2": "Geheim geroteerd. Het vorige blijft ondertekenen tijdens de overgangsperiode van de rotatie",
+                "rotated": "Geheim geroteerd",
+                "rotateFailed": "Roteren mislukt",
+                "deleteFailed": "Verwijderen mislukt",
+                "deliveriesLoadFailed": "Leveringen konden niet worden geladen",
+                "loading": "Laden…",
+                "noDeliveries": "Nog geen leveringen.",
+                "dEvent": "Gebeurtenis",
+                "dStatus": "Status",
+                "dAttempts": "Pogingen",
+                "dResponse": "Antwoord",
+                "dCreated": "Aangemaakt",
+                "redeliver": "Opnieuw leveren",
+                "redelivering": "Verzenden…",
+                "resent": "Opnieuw verzonden",
+                "redeliverFailed": "Opnieuw leveren mislukt: {error}",
+                "dialogTitle": "Nieuwe webhook",
+                "endpointUrl": "Eindpunt-URL",
+                "description": "Beschrijving",
+                "organizations": "Organisaties",
+                "noOrganizations": "Je hebt nog geen organisaties.",
+                "events": "Gebeurtenissen",
+                "runtimeHint": "(status van PR / CI / uitvoering: veel gebeurtenissen)",
+                "skipOrigins": "Gebeurtenissen van deze bronnen overslaan (komma-gescheiden, optioneel)",
+                "errUrl": "Voer de https://-URL van je eindpunt in.",
+                "errOrg": "Kies minstens één organisatie.",
+                "errEvents": "Kies minstens één groep gebeurtenissen.",
+                "createFailed": "De webhook kon niet worden aangemaakt",
+                "creating": "Aanmaken…",
+                "create": "Aanmaken",
+                "cancel": "Annuleren",
+                "confirmRotate": "Het ondertekeningsgeheim van {url} roteren?",
+                "confirmRotateV1": "Dit is een v1-abonnement: het vorige geheim werkt meteen niet meer, dus werk de ontvanger direct bij.",
+                "confirmDelete": "De webhook naar {url} verwijderen? Dit kan niet ongedaan worden gemaakt.",
+                "confirmIntegrationOwned": "Een integratie (zoals Ever Gauzy) heeft dit abonnement aangemaakt: die ontvangt deze gebeurtenissen dan niet meer.",
+                "secretFor": "Voor {url}"
             },
             "preferences": {
                 "themeTitle": "Thema",
@@ -7064,7 +7659,7 @@
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Bewerk de uitgebreide Markdown-tekst van dit item. Wordt geschreven naar '<slug>'.md in de data-repository.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",
@@ -12334,6 +12929,20 @@
                 "nodeSchedule": "Computer",
                 "appUpstreamSync": "Upstream-synchronisatie"
             },
+            "cadence": {
+                "manual": "Handmatig",
+                "onEvent": "Bij een gebeurtenis",
+                "minutes": "{count, plural, one {Elke minuut} other {Elke # minuten}}",
+                "hours": "{count, plural, one {Elk uur} other {Elke # uur}}",
+                "days": "{count, plural, one {Elke dag} other {Elke # dagen}}",
+                "weeks": "{count, plural, one {Elke week} other {Elke # weken}}",
+                "months": "{count, plural, one {Elke maand} other {Elke # maanden}}",
+                "weekdays": "Maandag tot en met vrijdag",
+                "weekday": "{day, select, sun {Elke zondag} mon {Elke maandag} tue {Elke dinsdag} wed {Elke woensdag} thu {Elke donderdag} fri {Elke vrijdag} other {Elke zaterdag}}",
+                "weeksOn": "{weeks}: {days}",
+                "monthDay": "Elke maand op dag {day}",
+                "whenAt": "{when} om {time}"
+            },
             "statuses": {
                 "active": "Actief",
                 "paused": "Gepauzeerd",
@@ -12538,154 +13147,154 @@
             "confirmDelete": "Deze trigger verwijderen? De webhook-URL werkt onmiddellijk niet meer en dit kan niet ongedaan worden gemaakt."
         },
         "taskTriggers": {
-            "title": "Task Triggers",
-            "subtitle": "Rules that fire on webhooks or platform events and create Tasks.",
-            "lead": "Triggers create Tasks automatically when a signed webhook arrives or an ingested platform event matches.",
-            "new": "New Trigger",
-            "empty": "No triggers yet. Create one to spawn Tasks from webhooks or platform events.",
-            "neverFired": "Never",
-            "confirmDelete": "Delete this trigger? Its webhook URL stops working immediately and this can't be undone.",
-            "createTitle": "New Trigger",
-            "createDescription": "Choose what fires the trigger and what Task it creates.",
-            "editTitle": "Edit Trigger",
-            "editDescription": "Update the trigger's rule and the Task it creates.",
+            "title": "Taaktriggers",
+            "subtitle": "Regels die bij webhooks of platformgebeurtenissen worden geactiveerd en Taken aanmaken.",
+            "lead": "Triggers maken automatisch Taken aan wanneer een ondertekende webhook binnenkomt of een ontvangen platformgebeurtenis overeenkomt.",
+            "new": "Nieuwe trigger",
+            "empty": "Nog geen triggers. Maak er een om Taken aan te maken op basis van webhooks of platformgebeurtenissen.",
+            "neverFired": "Nooit",
+            "confirmDelete": "Deze trigger verwijderen? De webhook-URL werkt onmiddellijk niet meer en dit kan niet ongedaan worden gemaakt.",
+            "createTitle": "Nieuwe trigger",
+            "createDescription": "Kies wat de trigger activeert en welke Taak hij aanmaakt.",
+            "editTitle": "Trigger bewerken",
+            "editDescription": "Werk de regel van de trigger bij en de Taak die hij aanmaakt.",
             "tabs": {
-                "tasks": "Tasks",
+                "tasks": "Taken",
                 "triggers": "Triggers"
             },
             "columns": {
-                "name": "Name",
-                "mode": "Mode",
-                "target": "Target",
-                "status": "Enabled",
-                "lastFired": "Last Fired",
-                "fires": "Fires"
+                "name": "Naam",
+                "mode": "Modus",
+                "target": "Doeltaak",
+                "status": "Ingeschakeld",
+                "lastFired": "Laatst geactiveerd",
+                "fires": "Activeringen"
             },
             "mode": {
-                "template": "Template",
-                "task": "Task"
+                "template": "Sjabloon",
+                "task": "Taak"
             },
             "target": {
-                "default": "Default task title"
+                "default": "Standaardtitel van de taak"
             },
             "source": {
-                "webhook": "Webhook (signed URL)",
-                "event": "Platform event"
+                "webhook": "Webhook (ondertekende URL)",
+                "event": "Platformgebeurtenis"
             },
             "form": {
-                "name": "Name",
-                "namePlaceholder": "Deploy notifications",
-                "description": "Description",
-                "descriptionPlaceholder": "What fires this trigger?",
-                "source": "Source",
-                "sourceImmutable": "The source can't be changed after creation.",
-                "webhookHint": "You'll get a signed webhook URL and secret after creating.",
-                "matcherTitle": "Event matcher (at least one field)",
-                "matcherSourcePlaceholder": "Source, e.g. slack-connector or github*",
-                "matcherKindPlaceholder": "Kind, e.g. github.push or github.*",
-                "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
-                "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
-                "taskTitle": "Task title template",
-                "taskTitlePlaceholder": "Trigger: {name}",
-                "templateHint": "Placeholders: {{trigger.name}}, {{event.kind}}, {{event.title}}, {{event.payload.<key>}} …",
-                "taskDescription": "Task description template",
-                "taskDescriptionPlaceholder": "Optional. Same placeholders as the title; empty keeps the payload dump.",
-                "templateSlug": "Task template slug",
-                "templateSlugPlaceholder": "e.g. bug-triage (optional)",
-                "templateSlugHint": "Links a task template by slug once templates are available; resolved when the trigger fires.",
-                "agent": "Assign agent",
-                "agentNone": "No agent",
-                "agentUnknown": "This agent is not in your current list — it may have been removed.",
-                "enabled": "Enabled",
-                "enabledHint": "Disabled triggers ignore events and reject webhook calls.",
-                "mode": "Mode",
-                "modeImmutable": "The mode can't be changed after creation.",
-                "agentPrompt": "Agent instructions",
-                "agentPromptPlaceholder": "What should the agent do with each delivery?",
-                "agentPromptHint": "Instructions for the agent. The webhook body is appended in <webhook_body> tags.",
-                "variables": "Expected variables",
-                "variablesPlaceholder": "repo*\nbranch | Branch name",
-                "variablesHint": "One per line: key, or key* when required. A delivery missing a required key is refused. Add a label after |.",
-                "variablesInvalidKey": "A key may use only letters, digits, _ and - (up to 64 characters, no dots or spaces). Fix: {keys}",
-                "variablesDuplicateKey": "Each key may appear only once. Remove the repeated: {keys}",
-                "variablesLabelTooLong": "A label can be at most {max} characters. Shorten the label of: {keys}",
-                "variablesTooMany": "A trigger can declare at most {max} variables.",
-                "autoStart": "First task",
-                "replayWindow": "Replay window (seconds)",
-                "replayWindowHint": "Repeat deliveries inside this window are ignored.",
-                "replayWindowInvalid": "Enter a whole number of seconds from {min} to {max}.",
-                "showOnBoard": "Show on task board",
-                "showOnBoardHint": "The first task of each fire appears on the Kanban board."
+                "name": "Naam",
+                "namePlaceholder": "Deploy-meldingen",
+                "description": "Beschrijving",
+                "descriptionPlaceholder": "Wat activeert deze trigger?",
+                "source": "Bron",
+                "sourceImmutable": "De bron kan na het aanmaken niet meer worden gewijzigd.",
+                "webhookHint": "Na het aanmaken krijg je een ondertekende webhook-URL en een geheim.",
+                "matcherTitle": "Gebeurtenisfilter (minstens één veld)",
+                "matcherSourcePlaceholder": "Bron, bijv. slack-connector of github*",
+                "matcherKindPlaceholder": "Soort, bijv. github.push of github.*",
+                "matcherWorkIdPlaceholder": "Work-ID (optioneel, exacte overeenkomst)",
+                "matcherHint": "Bron en soort mogen eindigen op een * als jokerteken; alle ingevulde velden moeten overeenkomen.",
+                "taskTitle": "Sjabloon voor taaktitel",
+                "taskTitlePlaceholder": "Trigger: '{name}'",
+                "templateHint": "Tijdelijke aanduidingen: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
+                "taskDescription": "Sjabloon voor taakbeschrijving",
+                "taskDescriptionPlaceholder": "Optioneel. Dezelfde tijdelijke aanduidingen als in de titel; laat je dit leeg, dan bevat de taak de volledige inhoud van de gebeurtenis.",
+                "templateSlug": "Slug van het taaksjabloon",
+                "templateSlugPlaceholder": "bijv. bug-triage (optioneel)",
+                "templateSlugHint": "Koppelt een taaksjabloon via de slug zodra er sjablonen beschikbaar zijn; het sjabloon wordt opgezocht wanneer de trigger wordt geactiveerd.",
+                "agent": "Agent toewijzen",
+                "agentNone": "Geen agent",
+                "agentUnknown": "Deze agent staat niet in je huidige lijst. Mogelijk is hij verwijderd.",
+                "enabled": "Ingeschakeld",
+                "enabledHint": "Uitgeschakelde triggers negeren gebeurtenissen en weigeren webhookaanroepen.",
+                "mode": "Modus",
+                "modeImmutable": "De modus kan na het aanmaken niet meer worden gewijzigd.",
+                "agentPrompt": "Instructies voor de agent",
+                "agentPromptPlaceholder": "Wat moet de agent met elke bezorging doen?",
+                "agentPromptHint": "Instructies voor de agent. De inhoud van de webhook wordt toegevoegd tussen '<webhook_body>'-tags.",
+                "variables": "Verwachte variabelen",
+                "variablesPlaceholder": "repo*\nbranch | Naam van de branch",
+                "variablesHint": "Eén per regel: sleutel, of sleutel* als die verplicht is. Een bezorging waarin een verplichte sleutel ontbreekt, wordt geweigerd. Een label kun je na | toevoegen.",
+                "variablesInvalidKey": "Een sleutel mag alleen letters, cijfers, _ en - bevatten (maximaal 64 tekens, geen punten of spaties). Corrigeer: {keys}",
+                "variablesDuplicateKey": "Elke sleutel mag maar één keer voorkomen. Verwijder de herhaling: {keys}",
+                "variablesLabelTooLong": "Een label mag maximaal {max} tekens lang zijn. Kort het label in van: {keys}",
+                "variablesTooMany": "Een trigger kan maximaal {max} variabelen opgeven.",
+                "autoStart": "Eerste taak",
+                "replayWindow": "Herhalingsvenster (seconden)",
+                "replayWindowHint": "Herhaalde bezorgingen binnen dit venster worden genegeerd.",
+                "replayWindowInvalid": "Voer een geheel aantal seconden in van {min} tot {max}.",
+                "showOnBoard": "Op het takenbord tonen",
+                "showOnBoardHint": "De eerste taak van elke activering verschijnt op het kanbanbord."
             },
             "actions": {
-                "menu": "Trigger actions",
-                "testFire": "Test fire",
-                "edit": "Edit",
-                "rotate": "Rotate secret",
-                "delete": "Delete",
-                "cancel": "Cancel",
-                "create": "Create",
-                "save": "Save",
-                "fireNow": "Fire now"
+                "menu": "Acties voor de trigger",
+                "testFire": "Activeren als test",
+                "edit": "Bewerken",
+                "rotate": "Geheim roteren",
+                "delete": "Verwijderen",
+                "cancel": "Annuleren",
+                "create": "Aanmaken",
+                "save": "Opslaan",
+                "fireNow": "Nu activeren"
             },
             "reveal": {
-                "title": "Trigger secret",
-                "warning": "Copy the secret now — you won't be able to see it again.",
-                "url": "Webhook URL",
-                "secret": "Signing secret",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "done": "Done"
+                "title": "Triggergeheim",
+                "warning": "Kopieer het geheim nu: je kunt het later niet meer zien.",
+                "url": "Webhook-URL",
+                "secret": "Ondertekeningsgeheim",
+                "copy": "Kopiëren",
+                "copyFailed": "Kon niet naar klembord kopiëren",
+                "done": "Klaar"
             },
             "toast": {
-                "created": "Trigger created",
-                "createFailed": "Could not create the trigger",
-                "updated": "Trigger updated",
-                "updateFailed": "Could not update the trigger",
-                "toggleFailed": "Could not update the trigger",
-                "deleted": "Trigger deleted",
-                "deleteFailed": "Could not delete the trigger",
-                "rotated": "Secret rotated",
-                "rotateFailed": "Could not rotate the secret",
-                "testFired": "Test task created: {title}",
-                "testFireFailed": "Could not test-fire the trigger",
-                "fired": "Trigger fired: {title}",
-                "fireFailed": "Could not fire the trigger"
+                "created": "Trigger aangemaakt",
+                "createFailed": "Kon de trigger niet aanmaken",
+                "updated": "Trigger bijgewerkt",
+                "updateFailed": "Kon de trigger niet bijwerken",
+                "toggleFailed": "Kon de trigger niet bijwerken",
+                "deleted": "Trigger verwijderd",
+                "deleteFailed": "Kon de trigger niet verwijderen",
+                "rotated": "Geheim geroteerd",
+                "rotateFailed": "Kon het geheim niet roteren",
+                "testFired": "Testtaak aangemaakt: {title}",
+                "testFireFailed": "Kon de trigger niet als test activeren",
+                "fired": "Trigger geactiveerd: {title}",
+                "fireFailed": "Kon de trigger niet activeren"
             },
             "autoStart": {
-                "always": "Start automatically",
-                "manual": "Leave in backlog"
+                "always": "Automatisch starten",
+                "manual": "In de backlog laten"
             },
             "detail": {
                 "title": "Trigger",
-                "fireNow": "Fire now",
-                "pause": "Pause",
-                "resume": "Resume",
-                "fireSummary": "{count} fires · {mode} mode",
+                "fireNow": "Nu activeren",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "fireSummary": "Activeringen: {count} · Modus: {mode}",
                 "webhookTitle": "Webhook",
-                "webhookUrl": "Webhook URL",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "curlTitle": "Signed curl example",
-                "copyCurl": "Copy example",
-                "curlHint": "The signed timestamp must be within {window} seconds.",
-                "rotate": "Rotate secret",
-                "rotateHint": "The current secret stops working after a 24-hour grace period.",
-                "rotateConfirm": "Rotate the signing secret? The old one keeps working for 24 hours, then stops.",
-                "secretWarning": "Copy the new secret now — you won't be able to see it again.",
-                "recentFires": "Recent fires",
-                "noFires": "This trigger hasn't fired yet.",
+                "webhookUrl": "Webhook-URL",
+                "copy": "Kopiëren",
+                "copyFailed": "Kon niet naar klembord kopiëren",
+                "curlTitle": "Voorbeeld van een ondertekende curl-aanroep",
+                "copyCurl": "Voorbeeld kopiëren",
+                "curlHint": "De ondertekende tijdstempel mag maximaal {window} seconden afwijken van de huidige tijd.",
+                "rotate": "Geheim roteren",
+                "rotateHint": "Het huidige geheim werkt na een overgangsperiode van 24 uur niet meer.",
+                "rotateConfirm": "Het ondertekeningsgeheim roteren? Het oude blijft nog 24 uur werken en daarna niet meer.",
+                "secretWarning": "Kopieer het nieuwe geheim nu: je kunt het later niet meer zien.",
+                "recentFires": "Recente activeringen",
+                "noFires": "Deze trigger is nog niet geactiveerd.",
                 "viewTask": "Taak bekijken",
                 "fireStatus": {
-                    "running": "Running",
-                    "done": "Done",
-                    "failed": "Failed",
-                    "refused": "Refused"
+                    "running": "Bezig",
+                    "done": "Voltooid",
+                    "failed": "Mislukt",
+                    "refused": "Geweigerd"
                 },
                 "fireOrigin": {
                     "webhook": "Webhook",
-                    "event": "Platform event",
-                    "manual": "Manual",
+                    "event": "Platformgebeurtenis",
+                    "manual": "Handmatig",
                     "test": "Test"
                 }
             }
@@ -12707,93 +13316,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Vergaderingen",
+            "subtitle": "Alle vergaderingen die het platform heeft vastgelegd, nieuwste eerst. Voeg een transcript toe en het wordt samengevat, onthouden en in je activiteitenfeed geplaatst.",
+            "newMeeting": "Nieuwe vergadering",
+            "connectHint": "Zoom-opnamen en transcripten van Google Meet worden automatisch gesynchroniseerd zodra de bijbehorende koppeling is ingeschakeld.",
+            "connectHintLink": "Koppelingen beheren",
             "sources": {
-                "manual": "Manual",
+                "manual": "Handmatig",
                 "import": "Import",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
                 "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "noTranscript": "Geen transcript"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Bron",
+                "anySource": "Elke bron",
+                "work": "Werk",
+                "anyWork": "Elk Werk",
+                "apply": "Toepassen",
+                "reset": "Resetten"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "De vergaderingen konden niet worden geladen."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Nog geen vergaderingen.",
+                "subtitle": "Leg een vergadering handmatig vast en plak het transcript, of schakel een koppeling voor vergaderingen in zodat opnamen vanzelf worden gesynchroniseerd."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} weergegeven",
+                "noResults": "Geen resultaten op deze pagina",
+                "previous": "Vorige",
+                "next": "Volgende"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Geen deelnemers} one {# deelnemer} other {# deelnemers}}",
+                "durationPrefix": "Duur:",
+                "durationUnknown": "Nog bezig"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Nieuwe vergadering",
+            "subtitle": "Leg een vergadering vast die het platform niet voor je heeft gesynchroniseerd. Plak het transcript nu en het wordt in één stap samengevat, opgeslagen in Memory en in je activiteitenfeed geplaatst.",
+            "backToMeetings": "Terug naar Vergaderingen",
+            "created": "Vergadering vastgelegd",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Herkomst",
+                "participants": "Deelnemers",
+                "transcript": "Transcript"
             },
             "sources": {
-                "manual": "Manual",
+                "manual": "Handmatig",
                 "import": "Import",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Titel",
+                "titlePlaceholder": "bijv. Wekelijkse roadmapbespreking",
+                "startedAt": "Begin",
+                "startedAtHint": "Laat leeg om de huidige tijd te gebruiken.",
+                "endedAt": "Einde (optioneel)",
+                "source": "Bron",
+                "work": "Werk",
+                "workNone": "Organisatiebreed (geen Werk)",
+                "workHint": "Wijs de vergadering toe aan één Werk of laat haar organisatiebreed.",
+                "sourceUrl": "Link naar opname (optioneel)",
+                "externalId": "Vergader-ID bij de provider (optioneel)",
+                "externalIdHint": "Voorkomt dubbele vergaderingen als een koppeling dezelfde vergadering later synchroniseert.",
+                "participants": "Deelnemers",
+                "transcript": "Transcript (optioneel)",
+                "transcriptPlaceholder": "Ada: ik zet de poort live.\nGrace: ik controleer de branch.",
+                "transcriptHint": "Als je een transcript toevoegt, wordt het samengevat, opgeslagen in Memory en in je activiteitenfeed geplaatst. Je kunt het ook later toevoegen op de pagina van de vergadering."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Een titel is verplicht.",
+                "startedAtInvalid": "De starttijd is geen geldige datum.",
+                "endedAtInvalid": "De eindtijd is geen geldige datum.",
+                "endedBeforeStarted": "De eindtijd kan niet vóór de starttijd liggen.",
                 "participantEmailInvalid": "Voer een geldig e-mailadres in of laat het leeg.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "De vergadering kon niet worden vastgelegd. Probeer het opnieuw."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Vergadering vastleggen",
+                "cancel": "Annuleren"
             }
         },
         "meetingDetail": {
@@ -12956,10 +13565,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "De job-runtime voor achtergrondjobs is niet geconfigureerd.",
+            "message": "Runs van agents kunnen op deze installatie pas worden uitgevoerd als er een job-runtime is ingesteld (bijv. Trigger.dev-inloggegevens).",
+            "docsLink": "Configuratiehandleiding",
+            "dismiss": "Sluiten"
         },
         "runner": {
             "label": "Runner",
@@ -13232,12 +13841,110 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "Geef je agents iets te doen",
+                "send": "Verzenden"
+            },
+            "needsYou": {
+                "title": "Jij bent aan zet",
+                "overdue": "langer dan 3 dagen wachtend: {count}",
+                "openAll": "Alles openen ({count})",
+                "moreWaiting": "Ook nog wachtend: {count}",
+                "kinds": {
+                    "approval": "Goedkeuring",
+                    "question": "Vraag",
+                    "escalation": "Escalatie"
+                },
+                "waitingMinutes": "wacht al {count} min",
+                "waitingHours": "wacht al {count} u",
+                "waitingDays": "wacht al {count} d",
+                "blocking": "houdt werk tegen",
+                "open": "Openen",
+                "emptyTitle": "Er wacht nu niets op je.",
+                "emptyBody": "Je agents leggen je alles voor wat ze niet zelf kunnen beslissen."
+            },
+            "glance": {
+                "needsYou": "wachtend op jou",
+                "workingNow": "nu aan het werk",
+                "doneToday": "vandaag voltooid",
+                "failedToday": "vandaag mislukt"
+            },
+            "thisWeek": {
+                "title": "Deze week",
+                "window": "afgelopen 7 dagen in {scope}",
+                "personalScope": "je persoonlijke account",
+                "organizationScope": "deze organisatie",
+                "runs": "{count, plural, one {# run} other {# runs}} · gemiddeld {avg} per run",
+                "noAverage": "—",
+                "capBar": "{percent}% van de limiet voor je hele account in deze factureringsperiode",
+                "capScopeNote": "De limiet geldt voor al je organisaties samen.",
+                "manageDescription": "Opent de uitgaven van je hele account",
+                "blocked": "Nieuwe runs zijn geblokkeerd.",
+                "overage": "Overschrijding is toegestaan.",
+                "noCap": "Geen uitgavenlimiet ingesteld.",
+                "setCap": "Limiet instellen",
+                "manage": "Uitgaven beheren"
+            },
+            "workingNow": {
+                "title": "Nu aan het werk ({count})",
+                "heading": "Nu aan het werk",
+                "fallback": "Bezig…",
+                "elapsedMinutes": "{minutes} min",
+                "elapsedHours": "{hours} u {minutes} min",
+                "longRun": "lange run",
+                "stillGoing": "nog steeds bezig",
+                "seeAll": "Alle runs bekijken",
+                "seeAllCount": "Alle runs bekijken ({count})",
+                "empty": "Er is nu niemand aan het werk.",
+                "emptyAction": "Werk uitdelen",
+                "unknownAgent": "Een agent"
+            },
+            "recentActivity": {
+                "title": "Recente activiteit",
+                "openFeed": "Feed openen",
+                "empty": "Er is nog niets gebeurd."
+            },
+            "block": {
+                "errorTitle": "Kon {block} niet laden.",
+                "retry": "Opnieuw",
+                "loading": "Laden",
+                "names": {
+                    "needsYou": "wat op je wacht",
+                    "glance": "het overzicht van vandaag",
+                    "today": "de planning van vandaag",
+                    "thisWeek": "de uitgaven van deze week",
+                    "workingNow": "wie er nu aan het werk is",
+                    "recentActivity": "de recente activiteit"
+                }
+            },
+            "summaryError": {
+                "title": "We konden je ochtendrapport niet laden.",
+                "body": "Alles draait gewoon door: alleen dit scherm kan het nu niet weergeven.",
+                "action": "Opnieuw proberen"
+            },
+            "firstRun": {
+                "title": "Nog niets.",
+                "body": "Zodra je agents aan het werk gaan, verschijnt hier het ochtendrapport: wat op je wacht, wat er is uitgevoerd, wat het heeft gekost.",
+                "action": "Je eerste agent instellen"
+            },
+            "workspace": {
+                "title": "Je werkruimte",
+                "today": "Vandaag",
+                "all": "Alles"
+            },
+            "more": {
+                "title": "Meer",
+                "show": "Meer tonen",
+                "hide": "Minder tonen"
+            }
+        },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Agentenorganogram",
+            "subtitle": "Zo zijn je agents georganiseerd: teams en rapportagelijnen, zonder menselijke leden.",
+            "backToAgents": "Terug naar Agenten",
+            "empty": "Nog geen agents. Maak een agent aan en hij verschijnt hier.",
+            "noOrg": "Maak eerst een organisatie aan: het agentenorganogram wordt per organisatie getekend."
         },
         "appLauncher": {
             "controlLabel": "App-launcher",
@@ -13291,16 +13998,111 @@
             "confirm": "Afmelden"
         },
         "commandPalette": {
+            "trigger": "Zoeken…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "Zoeken en opdrachten",
+            "placeholder": "Zoek of typ een opdracht…",
+            "clearQuery": "Zoekopdracht wissen",
+            "removeFilter": "Filter “{group}” verwijderen",
+            "groups": {
+                "recent": "Recent",
+                "suggested": "Suggesties",
+                "commands": "Opdrachten",
+                "screens": "Pagina's",
+                "missions": "Missies",
+                "tasks": "Taken",
+                "agents": "Agenten",
+                "works": "Werken",
+                "ideas": "Ideeën",
+                "skills": "Vaardigheden",
+                "teams": "Teams",
+                "knowledge": "Kennis",
+                "runs": "Runs",
+                "decisions": "Mijn beslissingen",
+                "memory": "Memory",
+                "goals": "Doelen",
+                "meetings": "Vergaderingen",
+                "computers": "Computers",
+                "connections": "Verbindingen"
+            },
+            "showAll": "Alle {count} tonen",
+            "filteredHeader": "{group} · {shown} van {total} getoond",
+            "openFullList": "Pagina “{group}” openen voor de volledige lijst",
+            "loading": "Zoeken…",
+            "tooShort": "Typ verder: minimaal 2 tekens.",
+            "announceResults": "{count, plural, one {# resultaat} other {# resultaten}}",
             "commands": {
+                "newMission": "Nieuwe missie",
+                "newIdea": "Nieuw idee",
+                "newWork": "Nieuw werk",
+                "newTask": "Nieuwe taak",
+                "newAgent": "Nieuwe agent",
+                "newTeam": "Nieuw team",
+                "newSkill": "Nieuwe vaardigheid",
+                "newGoal": "Nieuw doel",
+                "newMeeting": "Nieuwe vergadering",
+                "openHelp": "Hulp openen",
+                "keyboardShortcuts": "Sneltoetsen",
+                "toggleTheme": "Donkere modus in- of uitschakelen",
+                "collapseSidebar": "Zijbalk inklappen",
+                "expandSidebar": "Zijbalk uitklappen",
                 "openChat": "Ever SI openen",
-                "closeChat": "Ever SI sluiten"
+                "closeChat": "Ever SI sluiten",
+                "copyPageLink": "Link naar deze pagina kopiëren",
+                "switchWorkspace": "Van werkruimte wisselen → {name}",
+                "switchWork": "Van Work wisselen → {name}",
+                "signOut": "Afmelden",
+                "openAppLauncher": "App-launcher"
             },
             "commandAliases": {
+                "newMission": "missie maken, missie starten, missie toevoegen",
+                "newIdea": "idee maken, idee toevoegen, idee voorstellen",
+                "newWork": "werk maken, werk toevoegen, nieuw work, work maken",
+                "newTask": "taak maken, taak toevoegen, taak toewijzen",
+                "newAgent": "agent maken, agent toevoegen, agent inhuren",
+                "newTeam": "team maken, team toevoegen",
+                "newSkill": "vaardigheid maken, vaardigheid toevoegen, skill maken",
+                "newGoal": "doel maken, doel toevoegen, doel stellen",
+                "newMeeting": "vergadering maken, vergadering plannen, meeting plannen, afspraak maken",
+                "searchWorks": "works zoeken, werken zoeken, lijst met werken, werken filteren",
+                "openHelp": "help, documentatie, docs, ondersteuning, support",
+                "keyboardShortcuts": "shortcuts, hotkeys, toetsencombinaties, snelkoppelingen",
+                "toggleTheme": "dark mode, donker thema, lichte modus, thema",
+                "collapseSidebar": "zijbalk verbergen, zijbalk minimaliseren, zijbalk, sidebar",
+                "expandSidebar": "zijbalk tonen, zijbalk openen, zijbalk, sidebar",
                 "openChat": "ever si, si, chat, assistent, chat, assistant, ask ai",
-                "closeChat": "ever si, si, chat verbergen, hide chat, chat, assistant"
+                "closeChat": "ever si, si, chat verbergen, hide chat, chat, assistant",
+                "copyPageLink": "url kopiëren, link delen, adres kopiëren",
+                "switchWorkspace": "andere werkruimte, workspace wisselen, van organisatie wisselen, andere organisatie",
+                "switchWork": "van werk wisselen, naar work gaan, work openen, werk openen",
+                "signOut": "uitloggen, logout, log uit",
+                "openAppLauncher": "launcher, apps, app wisselen, app openen"
             },
             "noResults": {
-                "askChat": "Vraag Ever SI naar ‘{query}’"
+                "title": "Geen resultaten voor “{query}”",
+                "hint": "Probeer een korter woord of een van deze opties:",
+                "askChat": "Vraag Ever SI naar ‘{query}’",
+                "createTask": "Taak maken van “{query}”",
+                "openHelp": "Hulp openen"
+            },
+            "banner": {
+                "partial": "Sommige resultaten konden niet worden geladen. We tonen wat we hebben.",
+                "timeout": "Zoeken duurde te lang. Druk op Enter om het opnieuw te proberen.",
+                "error": "Zoeken is nu niet beschikbaar. Druk op Enter om het opnieuw te proberen.",
+                "offline": "Je bent offline. Alleen recente items worden getoond.",
+                "throttled": "Te veel zoekopdrachten. Probeer het over een ogenblik opnieuw."
+            },
+            "linkCopied": "Link gekopieerd",
+            "linkCopyFailed": "Kon de link niet kopiëren",
+            "switchWorkspaceFailed": "Kon niet van werkruimte wisselen. Probeer het opnieuw.",
+            "footer": {
+                "navigate": "Navigeren",
+                "open": "Openen",
+                "newTab": "Nieuw tabblad",
+                "filterGroup": "Groep filteren",
+                "removeFilter": "Filter verwijderen",
+                "close": "Sluiten"
             }
         }
     },
@@ -17481,41 +18283,41 @@
     },
     "everConnect": {
         "provision": {
-            "title": "Create your company in Ever Works",
-            "confirmPageTitle": "Confirm your company",
-            "checking": "One moment, checking your request…",
+            "title": "Maak je bedrijf aan in Ever Works",
+            "confirmPageTitle": "Bevestig je bedrijf",
+            "checking": "Een ogenblik, je aanvraag wordt gecontroleerd…",
             "forHandle": "{name} · ever.co/{handle}",
-            "body": "Sign in with Ever ID to confirm. Nothing is created until you confirm.",
-            "continueEverId": "Continue with Ever ID",
-            "continue": "Continue",
-            "createHere": "Create a company in Ever Works",
-            "confirmTitle": "Create company {name}?",
-            "confirmSubtitle": "For ever.co/{handle}, in Ever Works.",
-            "existsTitle": "Your company is ready",
-            "name": "Company name",
-            "legalName": "Legal name",
-            "staffing": "Starter staff",
-            "staffingNone": "None",
-            "staffingHelp": "Agents arrive paused; you turn them on.",
-            "missionTitle": "First Mission",
-            "missionGoal": "Goal",
-            "create": "Create company",
-            "decline": "Not now",
-            "connectEverId": "Connect Ever ID in Settings",
+            "body": "Log in met Ever ID om te bevestigen. Er wordt niets aangemaakt totdat je bevestigt.",
+            "continueEverId": "Doorgaan met Ever ID",
+            "continue": "Doorgaan",
+            "createHere": "Een bedrijf aanmaken in Ever Works",
+            "confirmTitle": "Bedrijf {name} aanmaken?",
+            "confirmSubtitle": "Voor ever.co/{handle}, in Ever Works.",
+            "existsTitle": "Je bedrijf is klaar",
+            "name": "Bedrijfsnaam",
+            "legalName": "Juridische naam",
+            "staffing": "Startteam",
+            "staffingNone": "Geen",
+            "staffingHelp": "Agents zijn eerst gepauzeerd; jij zet ze aan.",
+            "missionTitle": "Eerste Missie",
+            "missionGoal": "Doel",
+            "create": "Bedrijf aanmaken",
+            "decline": "Niet nu",
+            "connectEverId": "Ever ID verbinden in Instellingen",
             "failure": {
-                "incomplete": "This link is not complete. Start again from Ever.",
-                "invalid": "This link is not valid any more. Start again from Ever.",
-                "expired": "This request has expired. Start again from Ever.",
-                "used": "This link was already used. Start again from Ever.",
-                "unavailable": "Creating a company from Ever is not available on this installation.",
-                "rateLimited": "Too many attempts. Wait a minute, then try again.",
-                "mismatch": "Sign in with the same Ever ID you used on app.ever.co.",
-                "tenantLinked": "Your account already has a company linked to Ever.",
-                "organizationLinked": "This Ever organization already has a company here.",
-                "inProgress": "This company is being created. Try again in a moment.",
-                "invalidValue": "One of these values cannot be used. Check them and try again.",
-                "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
-                "failed": "The company could not be created. Try again."
+                "incomplete": "Deze link is niet compleet. Begin opnieuw vanuit Ever.",
+                "invalid": "Deze link is niet meer geldig. Begin opnieuw vanuit Ever.",
+                "expired": "Deze aanvraag is verlopen. Begin opnieuw vanuit Ever.",
+                "used": "Deze link is al gebruikt. Begin opnieuw vanuit Ever.",
+                "unavailable": "Op deze installatie kun je geen bedrijf aanmaken vanuit Ever.",
+                "rateLimited": "Te veel pogingen. Wacht een minuut en probeer het dan opnieuw.",
+                "mismatch": "Log in met dezelfde Ever ID die je op app.ever.co hebt gebruikt.",
+                "tenantLinked": "Je account heeft al een bedrijf dat aan Ever is gekoppeld.",
+                "organizationLinked": "Deze Ever-organisatie heeft hier al een bedrijf.",
+                "inProgress": "Dit bedrijf wordt op dit moment aangemaakt. Probeer het zo opnieuw.",
+                "invalidValue": "Een van deze waarden kan niet worden gebruikt. Controleer ze en probeer het opnieuw.",
+                "unreachable": "Ever Platform is op dit moment niet bereikbaar. Probeer het over een minuut opnieuw.",
+                "failed": "Het bedrijf kon niet worden aangemaakt. Probeer het opnieuw."
             }
         }
     },

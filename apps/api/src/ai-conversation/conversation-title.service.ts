@@ -3,6 +3,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { AiFacadeService, type FacadeOptions } from '@ever-works/agent/facades';
 import { ConversationRepository } from '@ever-works/agent/database';
 import { WorkRepository } from '@ever-works/agent/database';
+import { DisplayOnlyContextException, ordinaryChatError } from './ordinary-chat.guard';
 
 @Injectable()
 export class ConversationTitleService {
@@ -74,6 +75,8 @@ export class ConversationTitleService {
                 facadeOptions,
             );
 
+            // Projection and truncation can discard the mark without removing the text.
+            if (hasDisplayOnlyContext(response)) return;
             const title = response.choices[0]?.message?.content;
             if (title && typeof title === 'string' && title.trim().length > 0) {
                 // The `titleSource` check above was read BEFORE the model
@@ -95,8 +98,13 @@ export class ConversationTitleService {
                     );
                 }
             }
-        } catch (err) {
-            this.logger.debug('AI title generation failed', err);
+        } catch (cause) {
+            const error = ordinaryChatError(cause);
+            if (error instanceof DisplayOnlyContextException) {
+                this.logger.debug('AI title generation failed');
+                return;
+            }
+            this.logger.debug('AI title generation failed', error);
         }
     }
 

@@ -15,6 +15,7 @@ import {
     testWebhook,
     updateWebhook,
 } from '@/app/actions/webhooks';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface Props {
     initialSubscriptions: WebhookSubscription[];
@@ -297,6 +298,7 @@ function WebhookRow({
     /** Another subscription's new secret is still on screen (Done first). */
     rotateLocked?: boolean;
 }) {
+    const dateTimeText = useDateTimeText();
     const canResume = sub.status === 'paused' || sub.status === 'failed';
     return (
         <>
@@ -329,7 +331,7 @@ function WebhookRow({
                     <div className="text-xs text-muted-foreground">
                         {sub.lastDeliveryAt
                             ? t('lastDelivery', {
-                                  when: new Date(sub.lastDeliveryAt).toLocaleString(),
+                                  when: dateTimeText(sub.lastDeliveryAt),
                               })
                             : t('neverDelivered')}
                     </div>
@@ -414,6 +416,7 @@ function DeliveriesPanel({
     subscriptionId: string;
     refreshKey: number;
 }) {
+    const dateTimeText = useDateTimeText();
     const [deliveries, setDeliveries] = useState<WebhookDelivery[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     /** Per delivery: a redelivery in flight, or the outcome of the last one. */
@@ -480,7 +483,7 @@ function DeliveriesPanel({
                                 {d.lastResponseStatus ?? d.lastOutcome ?? '—'}
                                 {d.lastError ? ` · ${d.lastError}` : ''}
                             </td>
-                            <td className="py-1">{new Date(d.createdAt).toLocaleString()}</td>
+                            <td className="py-1">{dateTimeText(d.createdAt)}</td>
                             <td className="py-1 text-right">
                                 {state?.state === 'sent' ? (
                                     t('resent')

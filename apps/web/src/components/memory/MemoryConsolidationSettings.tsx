@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CalendarClock, Loader2 } from 'lucide-react';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { browserApiFetch } from '@/lib/api/browser-api';
 
@@ -42,6 +43,7 @@ const MODES = ['dry-run', 'propose'] as const;
 
 export function MemoryConsolidationSettings() {
     const t = useTranslations('dashboard.memoryPage.schedule');
+    const dateTimeText = useDateTimeText();
     const [settings, setSettings] = useState<Settings | null>(null);
     const [saving, setSaving] = useState(false);
     const [saveFailed, setSaveFailed] = useState(false);
@@ -195,7 +197,7 @@ export function MemoryConsolidationSettings() {
 
             {settings.lastRunAt && (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {t('lastRun', { when: new Date(settings.lastRunAt).toLocaleString() })}
+                    {t('lastRun', { when: dateTimeText(settings.lastRunAt) })}
                 </p>
             )}
         </div>
