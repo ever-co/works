@@ -14132,7 +14132,7 @@
                 "heading": "컴퓨터",
                 "count": "컴퓨터 {total, plural, other {#대}} · 온라인 {online}대",
                 "spendsNothing": "토큰이나 크레딧을 사용하지 않음",
-                "checked": "확인 {time}",
+                "checked": "{time} 확인함",
                 "lastSeen": "마지막 확인 {time}",
                 "neverChecked": "체크인한 적 없음",
                 "nestedVm": "{host}의 VM",
