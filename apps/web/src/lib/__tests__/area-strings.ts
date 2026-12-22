@@ -12,6 +12,8 @@ export interface AreaStrings {
     name: string;
     /** Path of the group in the bundles. Every other path below is relative to it. */
     root: string;
+    /** Groups of the root to check. Left out, the whole root is checked. */
+    groups?: readonly string[];
     /** Names, codes and formats that read the same in every language. */
     sameInEveryLocale?: readonly string[];
     /** Locales whose own text is spelled like the English one. */
@@ -97,7 +99,8 @@ export function describeAreaStrings(area: AreaStrings): void {
     const notRendered = area.notRendered ?? [];
 
     const en = readLocaleBundle('en') as Tree;
-    const allPaths = leaves(at(en, area.root) as Tree, area.root);
+    const roots = area.groups?.map((group) => `${area.root}.${group}`) ?? [area.root];
+    const allPaths = roots.flatMap((root) => leaves(at(en, root) as Tree, root));
     const relative = (path: string) => path.slice(area.root.length + 1);
     const paths = allPaths.filter((path) => !notRendered.includes(relative(path)));
     const englishMarkup = createTranslator({ locale: 'en', messages: localeMessages('en') })
