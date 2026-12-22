@@ -188,6 +188,39 @@ export class AgentScheduleDispatcherService {
      * Never throws: a broken valve must not stop the sweep, so a
      * counting failure admits.
      */
+    /**
+     * The slot a refused dispatch gives back to an Agent that was active. A
+     * cadence saved while the claim was held reached the row without a slot,
+     * because only an active Agent gets one there: when the cadence changed
+     * since the claim, the slot comes from the cadence the Agent has now,
+     * otherwise it stays the one from before the claim. A failed read keeps
+     * that slot, as before.
+     */
+    private async slotAfterRefusedClaim(
+        agent: Agent,
+        priorStatus: AgentStatus,
+        claimedSlot: Date | null,
+    ): Promise<Date | null> {
+        if (priorStatus !== AgentStatus.ACTIVE) return claimedSlot;
+        const claimedCadence = agent.heartbeatCadence ?? null;
+        const cadence = await this.currentCadence(agent.id, claimedCadence);
+        if (cadence === claimedCadence) return claimedSlot;
+        return computeNextHeartbeat(cadence);
+    }
+
+    private async currentCadence(
+        agentId: string,
+        claimedCadence: string | null,
+    ): Promise<string | null> {
+        try {
+            const fresh = await this.agentRepository.findById(agentId);
+            if (!fresh) return claimedCadence;
+            return fresh.heartbeatCadence ?? null;
+        } catch {
+            return claimedCadence;
+        }
+    }
+
     private async admitHeartbeat(agent: Agent): Promise<boolean> {
         if (!this.dispatchGate) return true;
         try {
@@ -417,9 +450,14 @@ export class AgentScheduleDispatcherService {
                 // stuck-recovery sweep.
                 if (originalNext && !enqueueSucceeded) {
                     try {
+                        const releasedSlot = await this.slotAfterRefusedClaim(
+                            agent,
+                            AgentStatus.ACTIVE,
+                            originalNext,
+                        );
                         await this.agentRepository.releaseAfterRun(
                             agent.id,
-                            originalNext,
+                            releasedSlot,
                             'dispatch-failed',
                         );
                     } catch (releaseErr) {
@@ -540,9 +578,14 @@ export class AgentScheduleDispatcherService {
             }
             if (priorClaim && !enqueueSucceeded) {
                 try {
+                    const priorNextHeartbeatAt = await this.slotAfterRefusedClaim(
+                        agent,
+                        priorClaim.priorStatus,
+                        priorClaim.priorNextHeartbeatAt,
+                    );
                     await this.agentRepository.releaseAfterManualRunFailure(
                         agent.id,
-                        priorClaim,
+                        { ...priorClaim, priorNextHeartbeatAt },
                         'dispatch-failed',
                     );
                 } catch (releaseErr) {
