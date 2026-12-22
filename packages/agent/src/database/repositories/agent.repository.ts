@@ -1050,6 +1050,33 @@ export class AgentRepository {
     }
 
     /**
+     * Put an Agent found by {@link findStuckRunning} back to `active` with its
+     * next slot, in one write that applies only while it is still stuck: an
+     * Agent archived meanwhile, released by its late worker, or claimed again
+     * since is left as it is. `true` when this call recovered it.
+     */
+    async recoverStuckRun(
+        agentId: string,
+        olderThan: Date,
+        nextHeartbeatAt: Date | null,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({
+                status: AgentStatus.ACTIVE,
+                nextHeartbeatAt,
+                lastRunStatus: 'recovered-stuck',
+                updatedAt: new Date(),
+            })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :running', { running: AgentStatus.RUNNING })
+            .andWhere('lastRunAt <= :olderThan', { olderThan })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * Bulk-find by scope + a set of mission/idea/work ids. Used by the
      * per-target tabs (`/works/:id/agents` etc.).
      */

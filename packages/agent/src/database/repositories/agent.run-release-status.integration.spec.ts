@@ -21,6 +21,8 @@ describe.each(agentTestDatabaseEngines())(
 
         const DUE_AT = new Date('2026-12-21T09:00:00.000Z');
         const NEXT_SLOT = new Date('2026-12-21T10:00:00.000Z');
+        const STUCK_SINCE = new Date('2026-12-21T07:00:00.000Z');
+        const STUCK_CUTOFF = new Date('2026-12-21T08:30:00.000Z');
 
         beforeAll(async () => {
             dataSource = new DataSource(options);
@@ -198,6 +200,56 @@ describe.each(agentTestDatabaseEngines())(
                 const row = await reload(agent);
                 expect(row.status).toBe(AgentStatus.ERROR);
                 expect(row.nextHeartbeatAt?.toISOString()).toBe(DUE_AT.toISOString());
+            });
+        });
+
+        describe('recoverStuckRun', () => {
+            async function stuckAgent(over: Partial<Agent> = {}): Promise<Agent> {
+                return scheduledAgent({
+                    status: AgentStatus.RUNNING,
+                    lastRunAt: STUCK_SINCE,
+                    nextHeartbeatAt: null,
+                    ...over,
+                });
+            }
+
+            it('puts an Agent still stuck back to active with its next slot', async () => {
+                const agent = await stuckAgent();
+
+                await expect(
+                    repository.recoverStuckRun(agent.id, STUCK_CUTOFF, NEXT_SLOT),
+                ).resolves.toBe(true);
+
+                const row = await reload(agent);
+                expect(row.status).toBe(AgentStatus.ACTIVE);
+                expect(row.nextHeartbeatAt?.toISOString()).toBe(NEXT_SLOT.toISOString());
+                expect(row.lastRunStatus).toBe('recovered-stuck');
+            });
+
+            it('leaves an Agent archived since it was found stuck as it is', async () => {
+                const agent = await stuckAgent();
+                await repository.archiveById(agent.id);
+
+                await expect(
+                    repository.recoverStuckRun(agent.id, STUCK_CUTOFF, NEXT_SLOT),
+                ).resolves.toBe(false);
+
+                const row = await reload(agent);
+                expect(row.status).toBe(AgentStatus.ARCHIVED);
+                expect(row.nextHeartbeatAt).toBeNull();
+            });
+
+            it('leaves an Agent claimed again since it was found stuck to its new run', async () => {
+                const freshClaim = new Date('2026-12-21T09:00:05.000Z');
+                const agent = await stuckAgent({ lastRunAt: freshClaim });
+
+                await expect(
+                    repository.recoverStuckRun(agent.id, STUCK_CUTOFF, NEXT_SLOT),
+                ).resolves.toBe(false);
+
+                const row = await reload(agent);
+                expect(row.status).toBe(AgentStatus.RUNNING);
+                expect(row.lastRunStatus).not.toBe('recovered-stuck');
             });
         });
     },
