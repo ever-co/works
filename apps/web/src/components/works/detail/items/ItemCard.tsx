@@ -2,6 +2,7 @@
 
 import { memo } from 'react';
 import { ItemData, ItemBadges } from '@/lib/api/types-only';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -257,6 +258,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
 
 function ItemHealthBadge({ item }: { item: ItemData }) {
     const t = useTranslations('dashboard.workDetail.items.sourceValidation');
+    const dateTimeText = useDateTimeText();
 
     if (!item.health || item.health.status === 'healthy' || item.health.status === 'unchecked') {
         return null;
@@ -265,12 +267,7 @@ function ItemHealthBadge({ item }: { item: ItemData }) {
     const isBroken = item.health.status === 'broken';
     const label = isBroken ? t('brokenLink') : t('needsReview');
     const detail = item.health.message || label;
-    const checkedAt = item.health.checked_at
-        ? new Date(item.health.checked_at).toLocaleString(undefined, {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-          })
-        : null;
+    const checkedAt = item.health.checked_at ? dateTimeText(item.health.checked_at) : null;
 
     return (
         <HoverPopup
