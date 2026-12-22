@@ -33,6 +33,7 @@ import { useSessionDetailPolling } from '@/lib/hooks/use-session-detail-polling'
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { GateChip } from '@/components/tasks/GateChip';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
+import { useRunDurationText } from './use-run-duration-text';
 
 /**
  * Session detail (Feature K) — the drill-in behind each /agents/sessions
@@ -64,28 +65,6 @@ const STATUS_TONES: Record<AgentRunSessionStatus, string> = {
     cancelled: 'bg-slate-100 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400',
 };
 
-function formatDuration(ms: number): string {
-    if (!Number.isFinite(ms) || ms < 0) return '—';
-    const seconds = Math.floor(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
-    const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes}m ${seconds % 60}s`;
-    const hours = Math.floor(minutes / 60);
-    return `${hours}h ${minutes % 60}m`;
-}
-
-/**
- * Tool-call scale. `formatDuration` is the RUN-scale formatter (its
- * smallest unit is a whole second), and most tool calls finish in tens of
- * milliseconds — rendering them through it collapses every fast call to
- * "0s" and throws away the entire point of capturing `durationMs`.
- */
-function formatToolDuration(ms: number): string {
-    if (!Number.isFinite(ms) || ms < 0) return '—';
-    if (ms < 1000) return `${Math.round(ms)}ms`;
-    return formatDuration(ms);
-}
-
 function runDurationMs(run: AgentRunSessionDetail['run']): number | null {
     if (run.durationMs != null) return run.durationMs;
     if (!run.startedAt) return null;
@@ -102,6 +81,7 @@ function isOpen(status: AgentRunSessionStatus): boolean {
 /** `> toolName · args → result` expandable row (monospace). */
 function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
     const t = useTranslations('dashboard.agentsPage.sessions.detail');
+    const durationText = useRunDurationText();
     const summaryPreview = entry.argsPreview ?? '';
     return (
         <details
@@ -134,7 +114,7 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
                 <span className="truncate flex-1 min-w-0 opacity-70">{summaryPreview}</span>
                 {entry.durationMs != null && (
                     <span className="shrink-0 tabular-nums text-text-muted">
-                        {formatToolDuration(entry.durationMs)}
+                        {durationText.toolCall(entry.durationMs)}
                     </span>
                 )}
             </summary>
@@ -219,6 +199,7 @@ export function SessionDetailClient({
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const td = useTranslations('dashboard.agentsPage.sessions.detail');
+    const durationText = useRunDurationText();
 
     const [run, setRun] = useState(initialDetail.run);
     const [counts, setCounts] = useState(initialDetail.counts);
@@ -414,7 +395,7 @@ export function SessionDetailClient({
                               minute: '2-digit',
                           })
                         : t('notStarted')}
-                    {durationMs != null && ` · ${formatDuration(durationMs)}`}
+                    {durationMs != null && ` · ${durationText.run(durationMs)}`}
                 </span>
                 <span className="flex-1" />
                 {run.taskId && (
