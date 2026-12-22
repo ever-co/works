@@ -12523,93 +12523,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Срещи",
+            "subtitle": "Всички срещи, записани от платформата, от най-новите. Прикачете стенограма и тя ще бъде обобщена, запомнена и публикувана в потока ви с дейности.",
+            "newMeeting": "Нова среща",
+            "connectHint": "Записите от Zoom и стенограмите от Google Meet се синхронизират автоматично, щом съответният конектор бъде активиран.",
+            "connectHintLink": "Управление на конекторите",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Ръчно",
+                "import": "Импорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Стенограма",
+                "noTranscript": "Няма стенограма"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Източник",
+                "anySource": "Всеки източник",
+                "work": "Работа",
+                "anyWork": "Всяка Работа",
+                "apply": "Приложи",
+                "reset": "Нулирай"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Срещите не можаха да бъдат заредени."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Все още няма срещи.",
+                "subtitle": "Добавете среща ръчно и поставете стенограмата ѝ или активирайте конектор за срещи, за да се синхронизират записите автоматично."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Показване на {from}-{to}",
+                "noResults": "Няма резултати на тази страница",
+                "previous": "Предишна",
+                "next": "Следваща"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Няма участници} one {# участник} other {# участници}}",
+                "durationPrefix": "Продължителност:",
+                "durationUnknown": "Все още отворена"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Нова среща",
+            "subtitle": "Добавете среща, която платформата не е синхронизирала вместо вас. Поставете стенограмата сега и тя наведнъж ще бъде обобщена, запазена в Memory и публикувана в потока ви с дейности.",
+            "backToMeetings": "Обратно към срещите",
+            "created": "Срещата е добавена",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Откъде е срещата",
+                "participants": "Участници",
+                "transcript": "Стенограма"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Ръчно",
+                "import": "Импорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Заглавие",
+                "titlePlaceholder": "напр. Седмичен преглед на пътната карта",
+                "startedAt": "Начало",
+                "startedAtHint": "Оставете празно, за да се използва текущият час.",
+                "endedAt": "Край (по избор)",
+                "source": "Източник",
+                "work": "Работа",
+                "workNone": "За цялата организация (без Работа)",
+                "workHint": "Насочете срещата към една Работа или я оставете за цялата организация.",
+                "sourceUrl": "Връзка към записа (по избор)",
+                "externalId": "ID на срещата при доставчика (по избор)",
+                "externalIdHint": "Предотвратява дублиране, ако по-късно конектор синхронизира същата среща.",
+                "participants": "Участници",
+                "transcript": "Стенограма (по избор)",
+                "transcriptPlaceholder": "Ada: пускам контролната точка.\nGrace: преглеждам клона.",
+                "transcriptHint": "Добавянето на стенограма стартира обобщаването, запазването в Memory и публикуването в потока ви с дейности. Можете да я прикачите и по-късно от страницата на срещата."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Заглавието е задължително.",
+                "startedAtInvalid": "Началният час не е валидна дата.",
+                "endedAtInvalid": "Крайният час не е валидна дата.",
+                "endedBeforeStarted": "Крайният час не може да е преди началния.",
                 "participantEmailInvalid": "Въведете валиден имейл адрес или оставете полето празно.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Срещата не можа да бъде добавена. Опитайте отново."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Добавяне на срещата",
+                "cancel": "Отказ"
             }
         },
         "meetingDetail": {

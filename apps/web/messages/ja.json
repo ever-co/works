@@ -12493,93 +12493,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "ミーティング",
+            "subtitle": "プラットフォームが記録したすべてのミーティングを新しい順に表示します。文字起こしを添付すると、要約・記憶され、アクティビティフィードに投稿されます。",
+            "newMeeting": "新しいミーティング",
+            "connectHint": "コネクターを有効にすると、Zoom の録画と Google Meet の文字起こしが自動的に同期されます。",
+            "connectHintLink": "コネクターを管理",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手動",
+                "import": "インポート",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "文字起こし",
+                "noTranscript": "文字起こしなし"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "ソース",
+                "anySource": "すべてのソース",
+                "work": "ワーク",
+                "anyWork": "すべてのワーク",
+                "apply": "適用",
+                "reset": "リセット"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "ミーティングを読み込めませんでした。"
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "ミーティングはまだありません。",
+                "subtitle": "ミーティングを手動で記録して文字起こしを貼り付けるか、ミーティング用のコネクターを有効にして録画を自動的に同期してください。"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}〜{to} 件目を表示",
+                "noResults": "このページに結果はありません",
+                "previous": "前へ",
+                "next": "次へ"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {参加者なし} other {参加者 # 人}}",
+                "durationPrefix": "所要時間:",
+                "durationUnknown": "進行中"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "新しいミーティング",
+            "subtitle": "プラットフォームが自動で同期しなかったミーティングを記録します。ここで文字起こしを貼り付けると、要約、Memory への保存、アクティビティフィードへの投稿が一度に行われます。",
+            "backToMeetings": "ミーティング一覧に戻る",
+            "created": "ミーティングを記録しました",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "ミーティングの取得元",
+                "participants": "参加者",
+                "transcript": "文字起こし"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手動",
+                "import": "インポート",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "タイトル",
+                "titlePlaceholder": "例: 週次ロードマップレビュー",
+                "startedAt": "開始日時",
+                "startedAtHint": "空欄のままにすると、現在の日時が使用されます。",
+                "endedAt": "終了日時（任意）",
+                "source": "ソース",
+                "work": "ワーク",
+                "workNone": "組織全体（ワークなし）",
+                "workHint": "ミーティングを 1 つのワークに割り当てるか、組織全体のままにします。",
+                "sourceUrl": "録画のリンク（任意）",
+                "externalId": "プロバイダーのミーティング ID（任意）",
+                "externalIdHint": "後でコネクターが同じミーティングを同期したときに、重複を防ぐために使用されます。",
+                "participants": "参加者",
+                "transcript": "文字起こし（任意）",
+                "transcriptPlaceholder": "Ada: ゲートをリリースしています。\nGrace: ブランチをレビューしています。",
+                "transcriptHint": "文字起こしを追加すると、要約、Memory への保存、アクティビティフィードへの投稿が実行されます。後でミーティングのページから添付することもできます。"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "タイトルは必須です。",
+                "startedAtInvalid": "開始日時が有効な日付ではありません。",
+                "endedAtInvalid": "終了日時が有効な日付ではありません。",
+                "endedBeforeStarted": "終了日時を開始日時より前にすることはできません。",
                 "participantEmailInvalid": "有効なメールアドレスを入力するか、空欄のままにしてください。",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "ミーティングを記録できませんでした。もう一度お試しください。"
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "ミーティングを記録",
+                "cancel": "キャンセル"
             }
         },
         "meetingDetail": {

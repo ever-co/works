@@ -12493,93 +12493,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Встречи",
+            "subtitle": "Все встречи, зафиксированные платформой, сначала новые. Прикрепите расшифровку, и платформа кратко перескажет её, запомнит и опубликует в вашей ленте активности.",
+            "newMeeting": "Новая встреча",
+            "connectHint": "Записи Zoom и расшифровки Google Meet синхронизируются автоматически, как только включён соответствующий коннектор.",
+            "connectHintLink": "Управление коннекторами",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Вручную",
+                "import": "Импорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Расшифровка",
+                "noTranscript": "Нет расшифровки"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Источник",
+                "anySource": "Любой источник",
+                "work": "Работа",
+                "anyWork": "Любая Работа",
+                "apply": "Применить",
+                "reset": "Сбросить"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Не удалось загрузить встречи."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Встреч пока нет.",
+                "subtitle": "Зафиксируйте встречу вручную и вставьте её расшифровку или включите коннектор встреч, чтобы записи синхронизировались сами."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Показано {from}–{to}",
+                "noResults": "На этой странице нет результатов",
+                "previous": "Предыдущая",
+                "next": "Следующая"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Нет участников} one {# участник} few {# участника} many {# участников} other {# участника}}",
+                "durationPrefix": "Длительность:",
+                "durationUnknown": "Ещё идёт"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Новая встреча",
+            "subtitle": "Зафиксируйте встречу, которую платформа не синхронизировала за вас. Вставьте расшифровку сейчас, и платформа за один шаг кратко перескажет её, сохранит в Memory и опубликует в вашей ленте активности.",
+            "backToMeetings": "Назад к встречам",
+            "created": "Встреча зафиксирована",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Откуда эта встреча",
+                "participants": "Участники",
+                "transcript": "Расшифровка"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Вручную",
+                "import": "Импорт",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Название",
+                "titlePlaceholder": "например, Еженедельный обзор дорожной карты",
+                "startedAt": "Начало",
+                "startedAtHint": "Оставьте пустым, чтобы использовать текущее время.",
+                "endedAt": "Окончание (необязательно)",
+                "source": "Источник",
+                "work": "Работа",
+                "workNone": "Вся организация (без Работы)",
+                "workHint": "Привяжите встречу к одной Работе или оставьте её для всей организации.",
+                "sourceUrl": "Ссылка на запись (необязательно)",
+                "externalId": "ID встречи у провайдера (необязательно)",
+                "externalIdHint": "Помогает избежать дубликата, если коннектор позже синхронизирует ту же встречу.",
+                "participants": "Участники",
+                "transcript": "Расшифровка (необязательно)",
+                "transcriptPlaceholder": "Ada: выпускаю шлюз.\nGrace: проверяю ветку.",
+                "transcriptHint": "После добавления расшифровки создаётся краткое содержание, а встреча попадает в Memory и ленту активности. Расшифровку можно прикрепить и позже, на странице встречи."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Название обязательно.",
+                "startedAtInvalid": "Время начала не является допустимой датой.",
+                "endedAtInvalid": "Время окончания не является допустимой датой.",
+                "endedBeforeStarted": "Время окончания не может быть раньше времени начала.",
                 "participantEmailInvalid": "Введите корректный адрес эл. почты или оставьте поле пустым.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Не удалось зафиксировать встречу. Попробуйте ещё раз."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Зафиксировать встречу",
+                "cancel": "Отмена"
             }
         },
         "meetingDetail": {

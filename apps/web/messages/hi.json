@@ -12493,93 +12493,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "मीटिंग",
+            "subtitle": "प्लेटफ़ॉर्म द्वारा दर्ज की गई हर मीटिंग, सबसे नई पहले। ट्रांसक्रिप्ट जोड़ें: उसका सारांश बनता है, उसे याद रखा जाता है और आपकी गतिविधि फ़ीड में पोस्ट किया जाता है।",
+            "newMeeting": "नई मीटिंग",
+            "connectHint": "संबंधित कनेक्टर सक्षम होते ही Zoom रिकॉर्डिंग और Google Meet ट्रांसक्रिप्ट अपने आप सिंक होने लगते हैं।",
+            "connectHintLink": "कनेक्टर प्रबंधित करें",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "मैन्युअल",
+                "import": "आयात",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "ट्रांसक्रिप्ट",
+                "noTranscript": "कोई ट्रांसक्रिप्ट नहीं"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "स्रोत",
+                "anySource": "कोई भी स्रोत",
+                "work": "कार्य",
+                "anyWork": "कोई भी कार्य",
+                "apply": "लागू करें",
+                "reset": "रीसेट करें"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "मीटिंग लोड नहीं हो सकीं।"
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "अभी तक कोई मीटिंग नहीं।",
+                "subtitle": "कोई मीटिंग मैन्युअल रूप से दर्ज करें और उसका ट्रांसक्रिप्ट चिपकाएँ, या कोई मीटिंग कनेक्टर सक्षम करें ताकि रिकॉर्डिंग अपने आप सिंक हों।"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} दिखाई जा रही हैं",
+                "noResults": "इस पेज पर कोई परिणाम नहीं",
+                "previous": "पिछला",
+                "next": "अगला"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {कोई प्रतिभागी नहीं} one {# प्रतिभागी} other {# प्रतिभागी}}",
+                "durationPrefix": "अवधि:",
+                "durationUnknown": "अभी भी चल रही है"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "नई मीटिंग",
+            "subtitle": "ऐसी मीटिंग दर्ज करें जिसे प्लेटफ़ॉर्म ने आपके लिए सिंक नहीं किया। ट्रांसक्रिप्ट अभी चिपकाएँ: एक ही चरण में उसका सारांश बनता है, उसे मेमोरी में सहेजा जाता है और आपकी गतिविधि फ़ीड में पोस्ट किया जाता है।",
+            "backToMeetings": "मीटिंग पर वापस जाएँ",
+            "created": "मीटिंग दर्ज की गई",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "मीटिंग कहाँ से आई",
+                "participants": "प्रतिभागी",
+                "transcript": "ट्रांसक्रिप्ट"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "मैन्युअल",
+                "import": "आयात",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "शीर्षक",
+                "titlePlaceholder": "उदा. साप्ताहिक रोडमैप समीक्षा",
+                "startedAt": "प्रारंभ समय",
+                "startedAtHint": "वर्तमान समय का उपयोग करने के लिए खाली छोड़ें।",
+                "endedAt": "समाप्ति समय (वैकल्पिक)",
+                "source": "स्रोत",
+                "work": "कार्य",
+                "workNone": "पूरे संगठन में (कोई कार्य नहीं)",
+                "workHint": "मीटिंग को किसी एक कार्य से जोड़ें, या इसे पूरे संगठन के लिए रहने दें।",
+                "sourceUrl": "रिकॉर्डिंग लिंक (वैकल्पिक)",
+                "externalId": "प्रदाता की मीटिंग आईडी (वैकल्पिक)",
+                "externalIdHint": "बाद में किसी कनेक्टर से यही मीटिंग सिंक होने पर डुप्लिकेट से बचने के लिए उपयोग की जाती है।",
+                "participants": "प्रतिभागी",
+                "transcript": "ट्रांसक्रिप्ट (वैकल्पिक)",
+                "transcriptPlaceholder": "Ada: गेट शिप हो रहा है।\nGrace: ब्रांच की समीक्षा चल रही है।",
+                "transcriptHint": "ट्रांसक्रिप्ट जोड़ने पर सारांश, मेमोरी और गतिविधि की प्रक्रिया चलती है। आप इसे बाद में मीटिंग के पेज से भी जोड़ सकते हैं।"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "शीर्षक आवश्यक है।",
+                "startedAtInvalid": "प्रारंभ समय एक मान्य दिनांक नहीं है।",
+                "endedAtInvalid": "समाप्ति समय एक मान्य दिनांक नहीं है।",
+                "endedBeforeStarted": "समाप्ति समय प्रारंभ समय से पहले नहीं हो सकता।",
                 "participantEmailInvalid": "मान्य ईमेल पता दर्ज करें, या इसे खाली छोड़ें।",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "मीटिंग दर्ज नहीं हो सकी। कृपया पुनः प्रयास करें।"
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "मीटिंग दर्ज करें",
+                "cancel": "रद्द करें"
             }
         },
         "meetingDetail": {

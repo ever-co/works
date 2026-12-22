@@ -12493,93 +12493,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "회의",
+            "subtitle": "플랫폼이 기록한 모든 회의를 최신순으로 표시합니다. 대화록을 첨부하면 요약하고 기억하며 활동 피드에 게시합니다.",
+            "newMeeting": "새 회의",
+            "connectHint": "커넥터를 활성화하면 Zoom 녹화와 Google Meet 대화록이 자동으로 동기화됩니다.",
+            "connectHintLink": "커넥터 관리",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "수동",
+                "import": "가져오기",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "대화록",
+                "noTranscript": "대화록 없음"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "출처",
+                "anySource": "모든 출처",
+                "work": "워크",
+                "anyWork": "모든 워크",
+                "apply": "적용",
+                "reset": "초기화"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "회의를 불러오지 못했습니다."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "아직 회의가 없습니다.",
+                "subtitle": "회의를 직접 기록하고 대화록을 붙여넣거나, 회의 커넥터를 활성화해 녹화가 자동으로 동기화되도록 하세요."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} 표시",
+                "noResults": "이 페이지에 결과가 없습니다",
+                "previous": "이전",
+                "next": "다음"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {참석자 없음} other {참석자 #명}}",
+                "durationPrefix": "소요 시간:",
+                "durationUnknown": "아직 진행 중"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "새 회의",
+            "subtitle": "플랫폼이 자동으로 동기화하지 않은 회의를 기록합니다. 지금 대화록을 붙여넣으면 요약, Memory 저장, 활동 피드 게시가 한 번에 처리됩니다.",
+            "backToMeetings": "회의 목록으로 돌아가기",
+            "created": "회의를 기록했습니다",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "회의를 가져온 곳",
+                "participants": "참석자",
+                "transcript": "대화록"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "수동",
+                "import": "가져오기",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "제목",
+                "titlePlaceholder": "예: 주간 로드맵 검토",
+                "startedAt": "시작 시각",
+                "startedAtHint": "비워 두면 현재 시각이 사용됩니다.",
+                "endedAt": "종료 시각(선택)",
+                "source": "출처",
+                "work": "워크",
+                "workNone": "조직 전체(워크 없음)",
+                "workHint": "회의를 워크 하나에 연결하거나 조직 전체로 두세요.",
+                "sourceUrl": "녹화 링크(선택)",
+                "externalId": "제공자 회의 ID(선택)",
+                "externalIdHint": "나중에 커넥터가 같은 회의를 동기화할 때 중복을 방지하는 데 사용됩니다.",
+                "participants": "참석자",
+                "transcript": "대화록(선택)",
+                "transcriptPlaceholder": "Ada: 게이트를 배포하고 있습니다.\nGrace: 브랜치를 검토하고 있습니다.",
+                "transcriptHint": "대화록을 추가하면 요약, Memory 저장, 활동 피드 게시가 실행됩니다. 나중에 회의 페이지에서 첨부할 수도 있습니다."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "제목을 입력해야 합니다.",
+                "startedAtInvalid": "시작 시각이 올바른 날짜가 아닙니다.",
+                "endedAtInvalid": "종료 시각이 올바른 날짜가 아닙니다.",
+                "endedBeforeStarted": "종료 시각은 시작 시각보다 앞설 수 없습니다.",
                 "participantEmailInvalid": "유효한 이메일 주소를 입력하거나 비워 두세요.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "회의를 기록하지 못했습니다. 다시 시도해 주세요."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "회의 기록",
+                "cancel": "취소"
             }
         },
         "meetingDetail": {

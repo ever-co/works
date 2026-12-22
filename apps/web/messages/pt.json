@@ -12493,93 +12493,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Reuniões",
+            "subtitle": "Todas as reuniões que a plataforma registrou, da mais recente para a mais antiga. Anexe uma transcrição e ela será resumida, memorizada e publicada no seu feed de atividades.",
+            "newMeeting": "Nova reunião",
+            "connectHint": "As gravações do Zoom e as transcrições do Google Meet são sincronizadas automaticamente assim que o respectivo conector é ativado.",
+            "connectHintLink": "Gerenciar conectores",
             "sources": {
                 "manual": "Manual",
-                "import": "Import",
+                "import": "Importação",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Transcrição",
+                "noTranscript": "Sem transcrição"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Origem",
+                "anySource": "Qualquer origem",
+                "work": "Trabalho",
+                "anyWork": "Qualquer Trabalho",
+                "apply": "Aplicar",
+                "reset": "Redefinir"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Não foi possível carregar as reuniões."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Nenhuma reunião ainda.",
+                "subtitle": "Registre uma reunião manualmente e cole a transcrição, ou ative um conector de reuniões para que as gravações sejam sincronizadas sozinhas."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Mostrando {from}-{to}",
+                "noResults": "Nenhum resultado nesta página",
+                "previous": "Anterior",
+                "next": "Próxima"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Nenhum participante} one {# participante} other {# participantes}}",
+                "durationPrefix": "Duração:",
+                "durationUnknown": "Ainda em aberto"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Nova reunião",
+            "subtitle": "Registre uma reunião que a plataforma não sincronizou para você. Cole a transcrição agora e, em uma única etapa, ela será resumida, salva na Memory e publicada no seu feed de atividades.",
+            "backToMeetings": "Voltar para Reuniões",
+            "created": "Reunião registrada",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Procedência",
+                "participants": "Participantes",
+                "transcript": "Transcrição"
             },
             "sources": {
                 "manual": "Manual",
-                "import": "Import",
+                "import": "Importação",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Título",
+                "titlePlaceholder": "ex.: Revisão semanal do roadmap",
+                "startedAt": "Início",
+                "startedAtHint": "Deixe em branco para usar a hora atual.",
+                "endedAt": "Fim (opcional)",
+                "source": "Origem",
+                "work": "Trabalho",
+                "workNone": "Toda a organização (sem Trabalho)",
+                "workHint": "Direcione a reunião para um Trabalho ou deixe-a para toda a organização.",
+                "sourceUrl": "Link da gravação (opcional)",
+                "externalId": "ID da reunião no provedor (opcional)",
+                "externalIdHint": "Evita uma duplicata se um conector sincronizar a mesma reunião mais tarde.",
+                "participants": "Participantes",
+                "transcript": "Transcrição (opcional)",
+                "transcriptPlaceholder": "Ada: estou publicando o controle de qualidade.\nGrace: estou revisando o branch.",
+                "transcriptHint": "Ao ser adicionada, a transcrição é resumida, salva na Memory e publicada no feed de atividades. Você também pode anexá-la mais tarde, na página da reunião."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "O título é obrigatório.",
+                "startedAtInvalid": "A hora de início não é uma data válida.",
+                "endedAtInvalid": "A hora de término não é uma data válida.",
+                "endedBeforeStarted": "A hora de término não pode ser anterior à de início.",
                 "participantEmailInvalid": "Informe um e-mail válido ou deixe em branco.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Não foi possível registrar a reunião. Tente novamente."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Registrar reunião",
+                "cancel": "Cancelar"
             }
         },
         "meetingDetail": {

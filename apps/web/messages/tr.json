@@ -12493,93 +12493,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "Toplantılar",
+            "subtitle": "Platformun kaydettiği tüm toplantılar, en yeniden eskiye. Bir döküm ekleyin: özetlenir, hatırlanır ve etkinlik akışınızda paylaşılır.",
+            "newMeeting": "Yeni toplantı",
+            "connectHint": "Zoom kayıtları ve Google Meet dökümleri, bağlayıcıları etkinleştirildiğinde otomatik olarak eşitlenir.",
+            "connectHintLink": "Bağlayıcıları yönet",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Manuel",
+                "import": "İçe aktarma",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "Döküm",
+                "noTranscript": "Döküm yok"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "Kaynak",
+                "anySource": "Herhangi bir kaynak",
+                "work": "İş",
+                "anyWork": "Herhangi bir İş",
+                "apply": "Uygula",
+                "reset": "Sıfırla"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "Toplantılar yüklenemedi."
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "Henüz toplantı yok.",
+                "subtitle": "Bir toplantıyı elle kaydedip dökümünü yapıştırın veya kayıtların kendiliğinden eşitlenmesi için bir toplantı bağlayıcısını etkinleştirin."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} gösteriliyor",
+                "noResults": "Bu sayfada sonuç yok",
+                "previous": "Önceki",
+                "next": "Sonraki"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {Katılımcı yok} one {# katılımcı} other {# katılımcı}}",
+                "durationPrefix": "Süre:",
+                "durationUnknown": "Hâlâ sürüyor"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "Yeni toplantı",
+            "subtitle": "Platformun sizin için eşitlemediği bir toplantıyı kaydedin. Dökümü şimdi yapıştırın: tek adımda özetlenir, Memory’ye kaydedilir ve etkinlik akışınızda paylaşılır.",
+            "backToMeetings": "Toplantılara dön",
+            "created": "Toplantı kaydedildi",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "Toplantı nereden geldi",
+                "participants": "Katılımcılar",
+                "transcript": "Döküm"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "Manuel",
+                "import": "İçe aktarma",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "Başlık",
+                "titlePlaceholder": "örn. Haftalık yol haritası değerlendirmesi",
+                "startedAt": "Başlangıç",
+                "startedAtHint": "Şu anki saati kullanmak için boş bırakın.",
+                "endedAt": "Bitiş (isteğe bağlı)",
+                "source": "Kaynak",
+                "work": "İş",
+                "workNone": "Kuruluş genelinde (İş yok)",
+                "workHint": "Toplantıyı tek bir İşe yönlendirin veya kuruluş genelinde bırakın.",
+                "sourceUrl": "Kayıt bağlantısı (isteğe bağlı)",
+                "externalId": "Sağlayıcıdaki toplantı kimliği (isteğe bağlı)",
+                "externalIdHint": "Aynı toplantı daha sonra bir bağlayıcıyla eşitlenirse yinelenmesini önlemek için kullanılır.",
+                "participants": "Katılımcılar",
+                "transcript": "Döküm (isteğe bağlı)",
+                "transcriptPlaceholder": "Ada: geçidi yayına alıyorum.\nGrace: dalı inceliyorum.",
+                "transcriptHint": "Döküm eklemek özet, Memory ve etkinlik sürecini başlatır. Dökümü daha sonra toplantı sayfasından da ekleyebilirsiniz."
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "Başlık zorunludur.",
+                "startedAtInvalid": "Başlangıç saati geçerli bir tarih değil.",
+                "endedAtInvalid": "Bitiş saati geçerli bir tarih değil.",
+                "endedBeforeStarted": "Bitiş saati başlangıç saatinden önce olamaz.",
                 "participantEmailInvalid": "Geçerli bir e-posta adresi girin veya boş bırakın.",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "Toplantı kaydedilemedi. Lütfen tekrar deneyin."
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "Toplantıyı kaydet",
+                "cancel": "İptal"
             }
         },
         "meetingDetail": {
