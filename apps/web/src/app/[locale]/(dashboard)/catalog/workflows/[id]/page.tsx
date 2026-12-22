@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getFormatter, getTranslations } from 'next-intl/server';
+import { getFormatter, getNow, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
@@ -46,6 +46,7 @@ export default async function CatalogWorkflowPage({
     const runsOffset = parseCatalogOffset(query.runsOffset);
     const t = await getTranslations('dashboard.catalogPage.workflows');
     const format = await getFormatter();
+    const now = await getNow();
 
     const [workflowResult, runsResult] = await Promise.all([
         workflowsAPI.get(id),
@@ -139,7 +140,7 @@ export default async function CatalogWorkflowPage({
                                         <span className="block text-xs text-text-muted">
                                             {t(`runStatus.${run.status}`)} ·{' '}
                                             {t('stepCount', { count: run.stepCount })} ·{' '}
-                                            {format.relativeTime(new Date(run.createdAt))}
+                                            {format.relativeTime(new Date(run.createdAt), now)}
                                         </span>
                                     </Link>
                                 </li>

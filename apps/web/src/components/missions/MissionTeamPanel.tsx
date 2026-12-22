@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { Users } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { MissionTeamAgentDto, MissionTeamView } from '@/lib/api/missions';
@@ -38,7 +39,7 @@ const STATUS_KEYS = {
 export function MissionTeamPanel({ missionId }: { missionId: string }) {
     const t = useTranslations('dashboard.missionDetail.team');
     const card = useTranslations('dashboard.agentsPage.card');
-    const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
     const [load, setLoad] = useState<Load>({ kind: 'loading' });
 
     useEffect(() => {
@@ -65,7 +66,7 @@ export function MissionTeamPanel({ missionId }: { missionId: string }) {
         if (!run || !at || Number.isNaN(at.getTime())) return t('neverRan');
         const key = agentLastRunStatusKey(run.status);
         return card('lastRun', {
-            time: format.relativeTime(at),
+            time: relativeTimeText(at),
             status: key ? card(key) : (run.status ?? card('lastRunUnknown')),
         });
     };
