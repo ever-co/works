@@ -4914,7 +4914,7 @@
                 "fields": {
                     "name": "Nom",
                     "username": "Nom d’utilisateur",
-                    "email": "Email",
+                    "email": "E-mail",
                     "emailHelperText": "L’email ne peut pas être modifié"
                 },
                 "placeholders": {
@@ -4942,6 +4942,15 @@
                     "description": "Remplacer le nom et l’email utilisés dans les commits git. Laissez vide pour utiliser le nom de votre compte ({defaultName}) et email ({defaultEmail}).",
                     "nameLabel": "Nom du commiteur",
                     "emailLabel": "Email du commiteur"
+                },
+                "timeZone": {
+                    "title": "Fuseau horaire",
+                    "description": "Le fuseau horaire dans lequel les heures sont affichées : le tableau de bord, le registre des exécutions et les horaires de vos heures de calme. Choisissez votre heure locale, ou UTC pour une horloge qui ne change jamais d’heure.",
+                    "local": "Mon heure locale",
+                    "utc": "UTC",
+                    "current": "Les heures sont affichées dans le fuseau {zone}.",
+                    "unset": "Aucun fuseau horaire choisi pour l’instant : les heures sont affichées en UTC.",
+                    "saveFailed": "Impossible d’enregistrer votre fuseau horaire."
                 }
             },
             "security": {

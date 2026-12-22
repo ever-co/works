@@ -4681,9 +4681,9 @@
                 "title": "프로필 설정",
                 "subtitle": "프로필 정보 및 아바타 업데이트",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "예산 알림 이메일",
                     "description": "워크의 월간 지출이 75%, 90%, 100%를 넘거나 초과 사용에 들어가면 이메일을 받습니다. 앱 내 알림은 이 설정과 관계없이 항상 전송됩니다.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "예산 알림을 이메일로 받기"
                 },
                 "fields": {
                     "name": "이름",
@@ -4716,6 +4716,15 @@
                     "description": "git 커밋에 사용되는 이름과 이메일을 재정의하세요. 계정 이름({defaultName})과 이메일({defaultEmail}) 사용을 위해 비워 두세요.",
                     "nameLabel": "커미터 이름",
                     "emailLabel": "커미터 이메일"
+                },
+                "timeZone": {
+                    "title": "시간대",
+                    "description": "시간을 표시할 시간대입니다. 대시보드, 실행 기록, 방해 금지 시간을 해석하는 기준이 됩니다. 현지 시간을 선택하거나, 바뀌지 않는 시계를 원하면 UTC를 선택하세요.",
+                    "local": "내 현지 시간",
+                    "utc": "UTC",
+                    "current": "{zone} 기준으로 시간을 표시합니다.",
+                    "unset": "아직 시간대를 선택하지 않아 시간이 UTC로 표시됩니다.",
+                    "saveFailed": "시간대를 저장하지 못했습니다."
                 }
             },
             "security": {

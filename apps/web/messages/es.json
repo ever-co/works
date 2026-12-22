@@ -4942,6 +4942,15 @@
                     "description": "Anula el nombre y correo usados en commits de git. Déjalo vacío para usar el nombre ({defaultName}) y correo ({defaultEmail}) de tu cuenta.",
                     "nameLabel": "Nombre del autor",
                     "emailLabel": "Correo del autor"
+                },
+                "timeZone": {
+                    "title": "Zona horaria",
+                    "description": "La zona horaria en la que se muestran las horas: el panel, el registro de ejecuciones y el horario de tus horas de silencio. Elige tu hora local, o UTC para un reloj que nunca cambia de hora.",
+                    "local": "Mi hora local",
+                    "utc": "UTC",
+                    "current": "Las horas se muestran en la zona horaria {zone}.",
+                    "unset": "Aún no has elegido una zona horaria: las horas se muestran en UTC.",
+                    "saveFailed": "No se pudo guardar tu zona horaria."
                 }
             },
             "security": {

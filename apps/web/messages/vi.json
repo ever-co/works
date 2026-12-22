@@ -4681,9 +4681,9 @@
                 "title": "Cài đặt hồ sơ",
                 "subtitle": "Cập nhật thông tin hồ sơ và ảnh đại diện",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "Email cảnh báo ngân sách",
                     "description": "Nhận email khi chi tiêu hàng tháng của một công việc vượt quá 75%, 90%, 100% hoặc vượt hạn mức. Thông báo trong ứng dụng luôn được gửi bất kể cài đặt này.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Gửi email cảnh báo ngân sách cho tôi"
                 },
                 "fields": {
                     "name": "Tên",
@@ -4716,6 +4716,15 @@
                     "description": "Ghi đè tên và email được sử dụng trong các commit git. Để trống để sử dụng tên tài khoản ({defaultName}) và email ({defaultEmail}) của bạn.",
                     "nameLabel": "Tên người thực hiện",
                     "emailLabel": "Email người thực hiện"
+                },
+                "timeZone": {
+                    "title": "Múi giờ",
+                    "description": "Múi giờ dùng để hiển thị thời gian: trên Bảng điều khiển, trong sổ lượt chạy và cho các giờ của khung giờ yên tĩnh. Chọn giờ địa phương của bạn, hoặc UTC để có đồng hồ không bao giờ thay đổi.",
+                    "local": "Giờ địa phương của tôi",
+                    "utc": "UTC",
+                    "current": "Thời gian được hiển thị theo {zone}.",
+                    "unset": "Chưa chọn múi giờ: thời gian được hiển thị theo UTC.",
+                    "saveFailed": "Không thể lưu múi giờ của bạn."
                 }
             },
             "security": {

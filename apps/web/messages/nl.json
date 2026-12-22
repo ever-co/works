@@ -4681,9 +4681,9 @@
                 "title": "Profielinstellingen",
                 "subtitle": "Werk je profielinformatie en avatar bij",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "E-mails met budgetmeldingen",
                     "description": "Ontvang een e-mail wanneer de maandelijkse uitgaven van een werk 75%, 90% of 100% overschrijden of in overschrijding gaan. De melding in de app wordt altijd verstuurd, ongeacht deze instelling.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Stuur me budgetmeldingen per e-mail"
                 },
                 "fields": {
                     "name": "Naam",
@@ -4716,6 +4716,15 @@
                     "description": "Overschrijf de naam en e-mail die worden gebruikt in git-commits. Laat leeg om je accountnaam ({defaultName}) en e-mail ({defaultEmail}) te gebruiken.",
                     "nameLabel": "Committer-naam",
                     "emailLabel": "Committer-e-mail"
+                },
+                "timeZone": {
+                    "title": "Tijdzone",
+                    "description": "In welke tijdzone tijden worden getoond: op het Dashboard, in de runhistorie en voor de uren van je stille periode. Kies je lokale tijd, of UTC voor een klok die nooit verspringt.",
+                    "local": "Mijn lokale tijd",
+                    "utc": "UTC",
+                    "current": "Tijden worden getoond in {zone}.",
+                    "unset": "Nog geen tijdzone gekozen: tijden worden getoond in UTC.",
+                    "saveFailed": "Je tijdzone kon niet worden opgeslagen."
                 }
             },
             "security": {

@@ -4942,6 +4942,15 @@
                     "description": "Überschreiben Sie den Namen und die E-Mail, die in Git-Commits verwendet werden. Leer lassen, um den Kontonamen ({defaultName}) und die E-Mail ({defaultEmail}) zu verwenden.",
                     "nameLabel": "Committer-Name",
                     "emailLabel": "Committer-E-Mail"
+                },
+                "timeZone": {
+                    "title": "Zeitzone",
+                    "description": "In welcher Zeitzone Zeiten angezeigt werden: im Dashboard, in der Liste der Ausführungen und für die Uhrzeiten Ihrer stillen Stunden. Wählen Sie Ihre Ortszeit oder UTC für eine Uhr, die nie umgestellt wird.",
+                    "local": "Meine Ortszeit",
+                    "utc": "UTC",
+                    "current": "Zeiten werden in der Zeitzone {zone} angezeigt.",
+                    "unset": "Noch keine Zeitzone gewählt: Zeiten werden in UTC angezeigt.",
+                    "saveFailed": "Ihre Zeitzone konnte nicht gespeichert werden."
                 }
             },
             "security": {

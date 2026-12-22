@@ -4681,9 +4681,9 @@
                 "title": "Configurações de Perfil",
                 "subtitle": "Atualize suas informações de perfil e avatar",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "E-mails de alerta de orçamento",
                     "description": "Receba um e-mail quando o gasto mensal de um trabalho ultrapassar 75%, 90%, 100% ou entrar em excedente. A notificação no aplicativo é sempre enviada, independentemente desta configuração.",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "Envie-me alertas de orçamento por e-mail"
                 },
                 "fields": {
                     "name": "Nome",
@@ -4716,6 +4716,15 @@
                     "description": "Substitua o nome e e-mail usados nos commits git. Deixe vazio para usar o nome ({defaultName}) e e-mail ({defaultEmail}) da sua conta.",
                     "nameLabel": "Nome do Autor",
                     "emailLabel": "E-mail do Autor"
+                },
+                "timeZone": {
+                    "title": "Fuso horário",
+                    "description": "O fuso horário em que os horários são exibidos: o painel, o registro de execuções e os horários do seu período de silêncio. Escolha seu horário local, ou UTC para um relógio que nunca muda de horário.",
+                    "local": "Meu horário local",
+                    "utc": "UTC",
+                    "current": "Os horários são exibidos no fuso horário {zone}.",
+                    "unset": "Nenhum fuso horário escolhido ainda: os horários são exibidos em UTC.",
+                    "saveFailed": "Não foi possível salvar seu fuso horário."
                 }
             },
             "security": {
