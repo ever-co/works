@@ -489,13 +489,13 @@ export function CheckoutsPanel({ mode, nodes, initial }: CheckoutsPanelProps) {
                 groups.map((group) => (
                     <div key={group.key} className="space-y-1" data-testid="fleet-checkouts-group">
                         <h3 className="flex flex-wrap items-baseline gap-2 text-sm font-medium">
-                            <span>
+                            <bdi>
                                 {group.kind === 'unlinked'
                                     ? t('group.unlinked')
                                     : group.kind === 'work'
                                       ? t('group.work', { name: group.label ?? '' })
                                       : group.label}
-                            </span>
+                            </bdi>
                             {group.kind === 'work' && group.repository ? (
                                 <span
                                     dir="ltr"

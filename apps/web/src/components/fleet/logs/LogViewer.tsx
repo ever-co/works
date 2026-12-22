@@ -299,7 +299,7 @@ export function LogViewer({
             </p>
             {state.error.hint && (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark font-mono">
-                    {state.error.hint}
+                    <bdi>{state.error.hint}</bdi>
                 </p>
             )}
             <Button size="sm" variant="secondary" onClick={reopen} data-testid="fleet-logs-retry">

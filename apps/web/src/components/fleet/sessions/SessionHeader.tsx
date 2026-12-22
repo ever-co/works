@@ -101,6 +101,7 @@ export function SessionHeader({
                             <span
                                 className="truncate"
                                 title={session.title}
+                                dir="auto"
                                 data-testid="fleet-session-title"
                             >
                                 {session.title}

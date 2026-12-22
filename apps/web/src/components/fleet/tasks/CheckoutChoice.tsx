@@ -55,7 +55,9 @@ export function CheckoutChoice({
             )}
             data-testid={testId}
         >
-            <span className="font-mono text-xs break-all">{label}</span>
+            <span className="font-mono text-xs break-all">
+                <bdi>{label}</bdi>
+            </span>
         </button>
     );
 

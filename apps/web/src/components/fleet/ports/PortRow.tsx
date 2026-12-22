@@ -119,7 +119,7 @@ export function PortRow({
                 :{port.port}
             </span>
             {port.kind === 'web' && (
-                <span className="min-w-0 max-w-[24rem] truncate">
+                <span dir="auto" className="min-w-0 max-w-[24rem] truncate">
                     {port.web?.title ? `"${port.web.title}"` : t('noTitle')}
                 </span>
             )}

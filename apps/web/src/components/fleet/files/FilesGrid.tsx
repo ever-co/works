@@ -241,14 +241,14 @@ export function FilesGrid({
                                     aria-label={t('open', { name: entry.name })}
                                 >
                                     {icon}
-                                    <span className="truncate" title={entry.name}>
+                                    <span dir="auto" className="truncate" title={entry.name}>
                                         {entry.name}
                                     </span>
                                 </button>
                             ) : (
                                 <span className="inline-flex max-w-full items-center gap-2 min-w-0 text-text dark:text-text-dark">
                                     {icon}
-                                    <span className="truncate" title={entry.name}>
+                                    <span dir="auto" className="truncate" title={entry.name}>
                                         {entry.name}
                                     </span>
                                 </span>

@@ -163,6 +163,7 @@ export function SessionCard({
                             'min-w-0 truncate text-sm text-text dark:text-text-dark hover:underline',
                             unread ? 'font-semibold' : 'font-medium',
                         )}
+                        dir="auto"
                         data-testid="fleet-session-card-title"
                     >
                         {session.title}

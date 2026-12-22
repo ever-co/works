@@ -375,9 +375,11 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 <bdi dir="ltr">{container.image}</bdi>
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                {busy
-                                                    ? t('working')
-                                                    : container.status || container.state}
+                                                <bdi>
+                                                    {busy
+                                                        ? t('working')
+                                                        : container.status || container.state}
+                                                </bdi>
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 <bdi dir="ltr">{portsText(container.ports)}</bdi>

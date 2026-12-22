@@ -221,11 +221,11 @@ export function NeedsALookList({
                                         <span className="mx-1.5 text-text-muted dark:text-text-muted-dark">
                                             ·
                                         </span>
-                                        {item.title}
+                                        <bdi>{item.title}</bdi>
                                     </p>
                                     {(item.detail || item.since) && (
                                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                            {item.detail}
+                                            <bdi>{item.detail}</bdi>
                                             {item.detail && ' · '}
                                             <span
                                                 title={
