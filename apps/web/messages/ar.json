@@ -2481,10 +2481,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "نجحت البوابة",
+                "red": "فشلت البوابة",
+                "skipped": "تم تخطي البوابة",
+                "none": "لا توجد فحوصات"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",

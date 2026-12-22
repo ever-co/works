@@ -2450,10 +2450,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "ผ่านเกต",
+                "red": "ไม่ผ่านเกต",
+                "skipped": "ข้ามเกต",
+                "none": "ไม่มีการตรวจสอบ"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",

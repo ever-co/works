@@ -2481,10 +2481,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Контролната точка е премината",
+                "red": "Контролната точка не е премината",
+                "skipped": "Контролната точка е пропусната",
+                "none": "Няма проверки"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",

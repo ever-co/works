@@ -2450,10 +2450,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Portão aprovado",
+                "red": "Portão reprovado",
+                "skipped": "Portão ignorado",
+                "none": "Sem verificações"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
