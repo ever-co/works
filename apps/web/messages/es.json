@@ -12391,54 +12391,54 @@
                 "askError": "No se obtuvo una respuesta. Comprueba tu pertenencia a la organización y la conexión a Company SI.",
                 "managementError": "No se pudieron cargar o actualizar los ajustes. Un administrador puede actualizar los perfiles y volver a intentarlo."
             },
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "Organización",
+            "subtitle": "Gestiona el contexto compartido de tu organización.",
+            "loading": "Cargando…",
+            "selectLabel": "Organización",
+            "visionLabel": "Visión",
+            "visionPlaceholder": "p. ej. Convertirnos en la plataforma de referencia donde equipos pequeños lanzan y hacen crecer empresas gestionadas por IA.",
+            "visionHelp": "Se comparte con todos los agentes de IA que trabajan en esta organización: la generación de ideas, las ejecuciones de misiones y las tareas de los agentes la reciben como contexto.",
+            "lastUpdated": "Última actualización de la visión",
+            "save": "Guardar",
+            "saved": "Guardado",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "Aún no hay ninguna organización",
+                "description": "Crea una organización desde el selector de espacio de trabajo para definir una visión de empresa."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "No se pudo guardar. Inténtalo de nuevo."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "Política de fusión",
+                "subtitle": "Define si los agentes pueden fusionar los pull requests que abren en esta organización. Los Works y agentes que dependen de ella pueden seguir anulando cualquier campo por separado."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "Miembros",
+                "subtitle": "Invita a personas a esta organización y gestiona quién tiene acceso.",
+                "emailLabel": "Dirección de email",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "Enviar invitación",
+                "inviteSent": "Invitación enviada a {email}.",
+                "addedDirectly": "{email} ya tenía una cuenta aquí, así que se ha añadido directamente.",
+                "tenantWideNote": "Las personas que invites pueden ver todas las organizaciones de este espacio de trabajo, no solo esta.",
+                "membersHeading": "Miembros",
+                "pendingHeading": "Invitaciones pendientes",
+                "loading": "Cargando…",
+                "noMembers": "Aún no hay miembros.",
+                "you": "Tú",
+                "owner": "Propietario",
+                "remove": "Eliminar",
+                "revoke": "Revocar",
+                "memberRemoved": "Miembro eliminado.",
+                "invitationRevoked": "Invitación revocada.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "Esa dirección ya tiene una invitación pendiente. Revócala primero para enviar una nueva.",
+                    "user_already_a_member": "Esa persona ya es miembro de esta organización.",
+                    "invalid_email": "Esa dirección de email no parece válida.",
+                    "organization_has_no_tenant": "Esta organización aún no está configurada del todo, por lo que no puede aceptar miembros.",
+                    "unknown": "No se pudo enviar la invitación. Inténtalo de nuevo.",
+                    "removeFailed": "No se pudo eliminar a ese miembro. Inténtalo de nuevo.",
+                    "revokeFailed": "No se pudo revocar esa invitación. Inténtalo de nuevo."
                 }
             }
         },
@@ -12455,26 +12455,26 @@
             "lostAccess": "Ya no tienes acceso a esa organización."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "Añadir visión de empresa (opcional)",
+            "visionLabel": "Visión",
+            "visionPlaceholder": "p. ej. Convertirnos en la plataforma de referencia donde equipos pequeños lanzan y hacen crecer empresas gestionadas por IA.",
+            "visionHelp": "Opcional. Guía a todos los agentes que trabajan en esta organización: la generación de ideas, las ejecuciones de misiones y las tareas de los agentes la reciben como contexto. Puedes añadirla o editarla más tarde en Configuración.",
+            "title": "Crear organización",
+            "description": "Ponle un nombre a tu organización. Asignaremos un slug único para su URL.",
+            "nameLabel": "Nombre",
             "namePlaceholder": "Acme Inc.",
             "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugChecking": "Comprobando disponibilidad…",
+            "slugAvailable": "Disponible",
+            "slugTaken": "Ya está en uso, prueba con: {suggestion}",
+            "slugTakenNoSuggestion": "Ese slug ya está en uso",
+            "slugCheckError": "No se pudo comprobar la disponibilidad. Aun así, puedes enviar el formulario",
+            "submit": "Crear",
+            "cancel": "Cancelar",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "El nombre es obligatorio",
+                "nameTooLong": "El nombre debe tener 200 caracteres como máximo",
+                "generic": "No se pudo crear la organización"
             },
             "templates": {
                 "label": "Empezar desde",
@@ -12486,40 +12486,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "¿Mover tus elementos existentes?",
+            "description": "Puedes traer tu trabajo actual a esta organización o empezar con ella vacía.",
+            "upgradeOption": "Mover los elementos existentes",
+            "upgradeHelp": "Recomendado. Tus misiones, ideas y Works se mueven a esta organización.",
+            "emptyOption": "Empezar con la organización vacía",
+            "emptyHelp": "Conserva tus elementos existentes en tu cuenta personal. Esta organización empieza desde cero.",
+            "confirm": "Continuar",
+            "cancel": "Cancelar",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "No es posible mover elementos a esta organización. Tus elementos existentes se quedarán en tu cuenta personal.",
+                "generic": "No se pudieron mover tus elementos existentes"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "Registrar empresa",
+            "description": "Registra una nueva entidad jurídica. Crearemos una organización en tu cuenta para que puedas gestionar en ella misiones, ideas y Works.",
+            "nameLabel": "Nombre de la empresa",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "País (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "En la v1, el registro es manual. La integración con Stripe Atlas está en camino: tu organización se vinculará automáticamente en cuanto esté disponible.",
+            "submit": "Registrar",
+            "cancel": "Cancelar",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "El nombre de la empresa es obligatorio",
+                "nameTooLong": "El nombre de la empresa debe tener 200 caracteres como máximo",
+                "countryCodeInvalid": "El código de país debe ser un código ISO 3166-1 de 2 letras (p. ej., US, DE)",
+                "generic": "No se pudo registrar la empresa"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "Crea tu primera organización",
+            "description": "Organiza tu trabajo, compártelo con tus compañeros y colabora en equipo.",
+            "cta": "Crear organización"
         }
     },
     "notifications-v2": {

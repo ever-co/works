@@ -12391,54 +12391,54 @@
                 "askError": "لم تصل إجابة. تحقق من عضويتك في المؤسسة واتصالها بخدمة Company SI.",
                 "managementError": "تعذر تحميل الإعدادات أو تحديثها. يستطيع مسؤول المؤسسة تحديث ملفات التعريف المعتمدة والمحاولة مجددًا."
             },
-            "title": "Organization",
-            "subtitle": "Manage your Organization's shared context.",
-            "loading": "Loading…",
-            "selectLabel": "Organization",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Shared with every AI agent working in this Organization — Idea generation, Mission runs, and agent tasks all receive it as context.",
-            "lastUpdated": "Vision last updated",
-            "save": "Save",
-            "saved": "Saved",
+            "title": "المؤسسة",
+            "subtitle": "إدارة السياق المشترك لمؤسستك.",
+            "loading": "جارٍ التحميل…",
+            "selectLabel": "المؤسسة",
+            "visionLabel": "الرؤية",
+            "visionPlaceholder": "مثال: أن نصبح المنصة الأولى التي تطلق فيها الفرق الصغيرة شركات يديرها الذكاء الاصطناعي وتنمّيها.",
+            "visionHelp": "تُشارَك مع كل وكيل ذكاء اصطناعي يعمل في هذه المؤسسة: إنشاء الأفكار وتشغيلات الـ Missions ومهام الوكلاء تتلقاها كلها كسياق.",
+            "lastUpdated": "آخر تحديث للرؤية",
+            "save": "حفظ",
+            "saved": "تم الحفظ",
             "empty": {
-                "title": "No Organization yet",
-                "description": "Create an Organization from the workspace switcher to set a company vision."
+                "title": "لا توجد مؤسسة بعد",
+                "description": "أنشئ مؤسسة من قائمة تبديل مساحات العمل لتحديد رؤية الشركة."
             },
             "errors": {
-                "generic": "Failed to save. Please try again."
+                "generic": "فشل الحفظ. يرجى المحاولة مرة أخرى."
             },
             "mergePolicy": {
-                "title": "Merge policy",
-                "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
+                "title": "سياسة الدمج",
+                "subtitle": "تحدد ما إذا كان يجوز للوكلاء دمج طلبات السحب التي يفتحونها في هذه المؤسسة. ويظل بإمكان الـ Works والوكلاء ضمنها تجاوز أي حقل على حدة."
             },
             "members": {
-                "title": "Members",
-                "subtitle": "Invite people to this organization and manage who has access.",
-                "emailLabel": "Email address",
+                "title": "الأعضاء",
+                "subtitle": "ادعُ أشخاصًا إلى هذه المؤسسة وتحكّم في من يمكنه الوصول إليها.",
+                "emailLabel": "عنوان البريد الإلكتروني",
                 "emailPlaceholder": "colleague@company.com",
-                "inviteCta": "Send invitation",
-                "inviteSent": "Invitation sent to {email}.",
-                "addedDirectly": "{email} already had an account here, so they were added straight away.",
-                "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
-                "pendingHeading": "Pending invitations",
-                "loading": "Loading…",
-                "noMembers": "No members yet.",
-                "you": "You",
-                "owner": "Owner",
-                "remove": "Remove",
-                "revoke": "Revoke",
-                "memberRemoved": "Member removed.",
-                "invitationRevoked": "Invitation revoked.",
+                "inviteCta": "إرسال الدعوة",
+                "inviteSent": "تم إرسال الدعوة إلى {email}.",
+                "addedDirectly": "كان لدى {email} حساب هنا بالفعل، لذلك تمت الإضافة مباشرةً.",
+                "tenantWideNote": "يمكن للأشخاص الذين تدعوهم رؤية جميع المؤسسات في مساحة العمل هذه، وليس هذه المؤسسة فقط.",
+                "membersHeading": "الأعضاء",
+                "pendingHeading": "الدعوات المعلقة",
+                "loading": "جارٍ التحميل…",
+                "noMembers": "لا يوجد أعضاء بعد.",
+                "you": "أنت",
+                "owner": "مالك",
+                "remove": "إزالة",
+                "revoke": "إبطال",
+                "memberRemoved": "تمت إزالة العضو.",
+                "invitationRevoked": "تم إبطال الدعوة.",
                 "errors": {
-                    "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
-                    "user_already_a_member": "That person is already a member of this organization.",
-                    "invalid_email": "That does not look like a valid email address.",
-                    "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "unknown": "Could not send the invitation. Please try again.",
-                    "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "invitation_already_pending": "توجد بالفعل دعوة معلقة لهذا العنوان. أبطلها أولًا لإرسال دعوة جديدة.",
+                    "user_already_a_member": "هذا الشخص عضو بالفعل في هذه المؤسسة.",
+                    "invalid_email": "لا يبدو أن هذا عنوان بريد إلكتروني صالح.",
+                    "organization_has_no_tenant": "لم يكتمل إعداد هذه المؤسسة بعد، لذلك لا يمكنها قبول أعضاء.",
+                    "unknown": "تعذّر إرسال الدعوة. يرجى المحاولة مرة أخرى.",
+                    "removeFailed": "تعذّرت إزالة هذا العضو. يرجى المحاولة مرة أخرى.",
+                    "revokeFailed": "تعذّر إبطال هذه الدعوة. يرجى المحاولة مرة أخرى."
                 }
             }
         },
@@ -12455,26 +12455,26 @@
             "lostAccess": "لم تعد لديك صلاحية الوصول إلى تلك المؤسسة."
         },
         "create": {
-            "visionToggle": "Add company vision (optional)",
-            "visionLabel": "Vision",
-            "visionPlaceholder": "e.g. Become the go-to platform where small teams launch and grow AI-run businesses.",
-            "visionHelp": "Optional. Guides all agents working in this Organization — Idea generation, Mission runs, and agent tasks receive it as context. You can add or edit it later in Settings.",
-            "title": "Create Organization",
-            "description": "Give your Organization a name. We'll allocate a unique slug for its URL.",
-            "nameLabel": "Name",
+            "visionToggle": "إضافة رؤية الشركة (اختياري)",
+            "visionLabel": "الرؤية",
+            "visionPlaceholder": "مثال: أن نصبح المنصة الأولى التي تطلق فيها الفرق الصغيرة شركات يديرها الذكاء الاصطناعي وتنمّيها.",
+            "visionHelp": "اختياري. توجّه الرؤية جميع الوكلاء العاملين في هذه المؤسسة: إنشاء الأفكار وتشغيلات الـ Missions ومهام الوكلاء تتلقاها كسياق. يمكنك إضافتها أو تعديلها لاحقًا في الإعدادات.",
+            "title": "إنشاء مؤسسة",
+            "description": "امنح مؤسستك اسمًا. سنخصّص معرّفًا مختصرًا (slug) فريدًا لعنوان URL الخاص بها.",
+            "nameLabel": "الاسم",
             "namePlaceholder": "Acme Inc.",
-            "slugPreview": "Slug:",
-            "slugChecking": "Checking availability…",
-            "slugAvailable": "Available",
-            "slugTaken": "Taken, try: {suggestion}",
-            "slugTakenNoSuggestion": "That slug is taken",
-            "slugCheckError": "Couldn't check availability — you can still submit",
-            "submit": "Create",
-            "cancel": "Cancel",
+            "slugPreview": "المعرّف المختصر (slug):",
+            "slugChecking": "جارٍ التحقق من التوفر…",
+            "slugAvailable": "متاح",
+            "slugTaken": "مستخدَم بالفعل، جرّب: {suggestion}",
+            "slugTakenNoSuggestion": "هذا المعرّف المختصر مستخدَم بالفعل",
+            "slugCheckError": "تعذّر التحقق من التوفر، ولا يزال بإمكانك الإرسال",
+            "submit": "إنشاء",
+            "cancel": "إلغاء",
             "errors": {
-                "nameRequired": "Name is required",
-                "nameTooLong": "Name must be 200 characters or fewer",
-                "generic": "Failed to create Organization"
+                "nameRequired": "الاسم مطلوب",
+                "nameTooLong": "يجب ألا يتجاوز الاسم 200 حرف",
+                "generic": "فشل إنشاء المؤسسة"
             },
             "templates": {
                 "label": "البدء من",
@@ -12486,40 +12486,40 @@
             }
         },
         "upgrade": {
-            "title": "Move your existing items?",
-            "description": "You can pull your existing work into this Organization, or start it empty.",
-            "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
-            "emptyOption": "Start empty",
-            "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
-            "confirm": "Continue",
-            "cancel": "Cancel",
+            "title": "هل تريد نقل عناصرك الحالية؟",
+            "description": "يمكنك نقل ما أنجزته حتى الآن إلى هذه المؤسسة، أو البدء بها فارغة.",
+            "upgradeOption": "نقل العناصر الحالية",
+            "upgradeHelp": "موصى به. تنتقل الـ Missions والأفكار والـ Works الخاصة بك إلى هذه المؤسسة.",
+            "emptyOption": "البدء بمؤسسة فارغة",
+            "emptyHelp": "احتفظ بعناصرك الحالية في حسابك الشخصي. تبدأ هذه المؤسسة من الصفر.",
+            "confirm": "متابعة",
+            "cancel": "إلغاء",
             "errors": {
-                "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "notAvailable": "النقل غير متاح لهذه المؤسسة. ستبقى عناصرك الحالية في حسابك الشخصي.",
+                "generic": "فشل نقل عناصرك الحالية"
             }
         },
         "registerCompany": {
-            "title": "Register Company",
-            "description": "Register a new legal entity. We'll create an Organization in your account so you can run Missions, Ideas, and Works under it.",
-            "nameLabel": "Company name",
+            "title": "تسجيل شركة",
+            "description": "سجّل كيانًا قانونيًا جديدًا. سننشئ مؤسسة في حسابك لتتمكن من تشغيل الـ Missions والأفكار والـ Works ضمنها.",
+            "nameLabel": "اسم الشركة",
             "namePlaceholder": "Acme Inc.",
-            "countryCodeLabel": "Country (ISO 3166-1)",
+            "countryCodeLabel": "البلد (ISO 3166-1)",
             "countryCodePlaceholder": "US",
-            "helpProviderManual": "Manual registration for v1. Stripe Atlas integration is coming — your Organization will be linked automatically once it ships.",
-            "submit": "Register",
-            "cancel": "Cancel",
+            "helpProviderManual": "التسجيل يدوي في الإصدار v1. التكامل مع Stripe Atlas قادم، وستُربط مؤسستك به تلقائيًا فور إطلاقه.",
+            "submit": "تسجيل",
+            "cancel": "إلغاء",
             "errors": {
-                "nameRequired": "Company name is required",
-                "nameTooLong": "Company name must be 200 characters or fewer",
-                "countryCodeInvalid": "Country code must be a 2-letter ISO 3166-1 code (e.g. US, DE)",
-                "generic": "Failed to register company"
+                "nameRequired": "اسم الشركة مطلوب",
+                "nameTooLong": "يجب ألا يتجاوز اسم الشركة 200 حرف",
+                "countryCodeInvalid": "يجب أن يكون رمز البلد من حرفين وفق معيار ISO 3166-1 (مثل US أو DE)",
+                "generic": "فشل تسجيل الشركة"
             }
         },
         "banner": {
-            "title": "Create your first Organization",
-            "description": "Organize your work, share with teammates, and collaborate as a team.",
-            "cta": "Create Organization"
+            "title": "أنشئ مؤسستك الأولى",
+            "description": "نظّم عملك، وشاركه مع زملائك، وتعاونوا كفريق واحد.",
+            "cta": "إنشاء مؤسسة"
         }
     },
     "notifications-v2": {
