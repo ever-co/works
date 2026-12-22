@@ -4402,6 +4402,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Kết nối không gian làm việc này với Ever Gauzy để Task, nhóm, mục tiêu và nhiều thứ khác luôn được đồng bộ theo cả hai chiều.",
+                "howTitle": "Cách kết nối",
+                "steps": {
+                    "one": "Tạo một khóa tích hợp với cấu hình sẵn Ever Gauzy và gắn khóa với các tổ chức cần đồng bộ.",
+                    "two": "Sao chép khóa. Khóa bắt đầu bằng ew_int_ và chỉ hiển thị một lần.",
+                    "three": "Trong Ever Gauzy, mở Integrations → Ever Works → Connect rồi dán khóa cùng với URL API này."
+                },
+                "apiUrlLabel": "URL API của Ever Works",
+                "apiUrlMissing": "chưa được bản cài đặt này công bố. Hãy nhờ người vận hành đặt NEXT_PUBLIC_API_URL thành địa chỉ công khai của API.",
+                "createKey": "Tạo khóa Ever Gauzy",
+                "keysTitle": "Khóa Ever Gauzy đang hoạt động",
+                "noKeys": "Chưa có khóa Ever Gauzy nào. Ever Gauzy chưa được kết nối.",
+                "manageKeys": "Quản lý khóa",
+                "revoke": "Thu hồi",
+                "revokeHint": "Thu hồi khóa sẽ ngắt kết nối Ever Gauzy ngay lập tức.",
+                "lastUsed": "Dùng lần cuối {date}",
+                "neverUsed": "Chưa từng dùng",
+                "revokeSuccess": "Đã thu hồi khóa Ever Gauzy",
+                "revokeError": "Không thể thu hồi khóa",
+                "revokeHintWithWebhooks": "Thu hồi khóa sẽ ngắt kết nối Ever Gauzy ngay lập tức và tắt {count, plural, other {# đăng ký webhook}} thuộc khóa này.",
+                "revokeSuccessWithWebhooks": "Đã thu hồi khóa Ever Gauzy; {count, plural, other {# đăng ký webhook của khóa này}} đã bị tắt",
+                "webhooksTitle": "{count, plural, other {# đăng ký webhook}}",
+                "manageWebhooks": "Quản lý webhook",
+                "noWebhooks": "Chưa có đăng ký webhook nào. Ever Gauzy sẽ tự tạo sau khi được kết nối.",
+                "webhooksUnavailable": "Không thể tải các đăng ký webhook.",
+                "webhookEvents": "{count, plural, other {# bộ lọc sự kiện}}",
+                "webhookLastDelivery": "lần gửi gần nhất {date}",
+                "webhookNoDelivery": "chưa gửi lần nào",
+                "webhookStatus": {
+                    "active": "Đang hoạt động",
+                    "paused": "Đã tạm dừng",
+                    "failed": "Đang lỗi",
+                    "disabled": "Đã tắt"
+                }
+            },
             "billing": {
                 "title": "Thanh toán",
                 "subtitle": "Quản lý gói, tín dụng, phương thức thanh toán và hóa đơn của bạn.",

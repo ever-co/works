@@ -4402,6 +4402,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "将此工作区连接到 Ever Gauzy，让任务、团队、目标等内容双向保持同步。",
+                "howTitle": "连接方法",
+                "steps": {
+                    "one": "使用 Ever Gauzy 预设创建一个集成密钥，并将其绑定到要同步的组织。",
+                    "two": "复制密钥。密钥以 ew_int_ 开头，只显示一次。",
+                    "three": "在 Ever Gauzy 中打开 Integrations → Ever Works → Connect，粘贴密钥以及此 API URL。"
+                },
+                "apiUrlLabel": "Ever Works API 地址",
+                "apiUrlMissing": "此安装未公开。请让其运维人员将 NEXT_PUBLIC_API_URL 设置为 API 的公开地址。",
+                "createKey": "创建 Ever Gauzy 密钥",
+                "keysTitle": "有效的 Ever Gauzy 密钥",
+                "noKeys": "还没有 Ever Gauzy 密钥。Ever Gauzy 尚未连接。",
+                "manageKeys": "管理密钥",
+                "revoke": "撤销",
+                "revokeHint": "撤销密钥会立即断开与 Ever Gauzy 的连接。",
+                "lastUsed": "最后使用于 {date}",
+                "neverUsed": "从未使用",
+                "revokeSuccess": "Ever Gauzy 密钥已撤销",
+                "revokeError": "撤销密钥失败",
+                "revokeHintWithWebhooks": "撤销密钥会立即断开与 Ever Gauzy 的连接，并停用它拥有的 {count, plural, other {# 个 Webhook 订阅}}。",
+                "revokeSuccessWithWebhooks": "Ever Gauzy 密钥已撤销；它拥有的 {count, plural, other {# 个 Webhook 订阅}}已停用",
+                "webhooksTitle": "{count, plural, other {# 个 Webhook 订阅}}",
+                "manageWebhooks": "管理 Webhook",
+                "noWebhooks": "还没有 Webhook 订阅。连接后，Ever Gauzy 会自行创建。",
+                "webhooksUnavailable": "无法加载 Webhook 订阅。",
+                "webhookEvents": "{count, plural, other {# 个事件筛选器}}",
+                "webhookLastDelivery": "上次投递：{date}",
+                "webhookNoDelivery": "尚未投递",
+                "webhookStatus": {
+                    "active": "已启用",
+                    "paused": "已暂停",
+                    "failed": "投递失败",
+                    "disabled": "已禁用"
+                }
+            },
             "billing": {
                 "title": "账单",
                 "subtitle": "管理您的套餐、积分、支付方式和发票。",

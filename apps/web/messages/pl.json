@@ -4402,6 +4402,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Połącz ten obszar roboczy z Ever Gauzy, aby zadania, zespoły, cele i inne dane były synchronizowane w obu kierunkach.",
+                "howTitle": "Jak połączyć",
+                "steps": {
+                    "one": "Utwórz klucz integracji z ustawieniem wstępnym Ever Gauzy i przypisz go do organizacji, które mają być synchronizowane.",
+                    "two": "Skopiuj klucz. Zaczyna się od ew_int_ i jest wyświetlany tylko raz.",
+                    "three": "W Ever Gauzy otwórz Integracje → Ever Works → Połącz i wklej klucz razem z tym adresem URL API."
+                },
+                "apiUrlLabel": "Adres URL API Ever Works",
+                "apiUrlMissing": "nie jest publikowany przez tę instalację. Poproś jej operatora o ustawienie NEXT_PUBLIC_API_URL na publiczny adres API.",
+                "createKey": "Utwórz klucz Ever Gauzy",
+                "keysTitle": "Aktywne klucze Ever Gauzy",
+                "noKeys": "Brak klucza Ever Gauzy. Ever Gauzy nie jest połączony.",
+                "manageKeys": "Zarządzaj kluczami",
+                "revoke": "Unieważnij",
+                "revokeHint": "Unieważnienie klucza natychmiast odłącza Ever Gauzy.",
+                "lastUsed": "Ostatnio użyty {date}",
+                "neverUsed": "Nigdy nieużywany",
+                "revokeSuccess": "Klucz Ever Gauzy unieważniony",
+                "revokeError": "Nie udało się unieważnić klucza",
+                "revokeHintWithWebhooks": "Unieważnienie klucza natychmiast odłącza Ever Gauzy i wyłącza {count, plural, one {należącą do niego subskrypcję webhooka} few {# należące do niego subskrypcje webhooków} many {# należących do niego subskrypcji webhooków} other {# należącej do niego subskrypcji webhooków}}.",
+                "revokeSuccessWithWebhooks": "Klucz Ever Gauzy unieważniony; {count, plural, one {jego subskrypcja webhooka jest wyłączona} few {jego # subskrypcje webhooków są wyłączone} many {jego # subskrypcji webhooków jest wyłączonych} other {jego # subskrypcji webhooków jest wyłączone}}",
+                "webhooksTitle": "{count, plural, one {Subskrypcja webhooka} few {# subskrypcje webhooków} many {# subskrypcji webhooków} other {# subskrypcji webhooków}}",
+                "manageWebhooks": "Zarządzaj webhookami",
+                "noWebhooks": "Brak subskrypcji webhooków. Ever Gauzy utworzy własną, gdy zostanie połączony.",
+                "webhooksUnavailable": "Nie udało się wczytać subskrypcji webhooków.",
+                "webhookEvents": "{count, plural, one {# filtr zdarzeń} few {# filtry zdarzeń} many {# filtrów zdarzeń} other {# filtra zdarzeń}}",
+                "webhookLastDelivery": "ostatnie dostarczenie {date}",
+                "webhookNoDelivery": "jeszcze nic nie dostarczono",
+                "webhookStatus": {
+                    "active": "Aktywna",
+                    "paused": "Wstrzymana",
+                    "failed": "Z błędami",
+                    "disabled": "Wyłączona"
+                }
+            },
             "billing": {
                 "title": "Rozliczenia",
                 "subtitle": "Zarządzaj planem, kredytami, metodą płatności i fakturami.",

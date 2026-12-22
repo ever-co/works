@@ -4402,6 +4402,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "เชื่อมต่อเวิร์กสเปซนี้กับ Ever Gauzy เพื่อให้งาน ทีม เป้าหมาย และอื่น ๆ ซิงค์กันทั้งสองทาง",
+                "howTitle": "วิธีเชื่อมต่อ",
+                "steps": {
+                    "one": "สร้างคีย์การผสานรวมด้วยค่าที่ตั้งไว้ล่วงหน้า Ever Gauzy แล้วผูกคีย์กับองค์กรที่จะซิงค์",
+                    "two": "คัดลอกคีย์ คีย์ขึ้นต้นด้วย ew_int_ และแสดงเพียงครั้งเดียว",
+                    "three": "ใน Ever Gauzy ให้เปิด Integrations → Ever Works → Connect แล้ววางคีย์พร้อมกับ URL ของ API นี้"
+                },
+                "apiUrlLabel": "URL ของ API Ever Works",
+                "apiUrlMissing": "การติดตั้งนี้ไม่ได้เผยแพร่ไว้ ขอให้ผู้ดูแลระบบตั้งค่า NEXT_PUBLIC_API_URL เป็นที่อยู่สาธารณะของ API",
+                "createKey": "สร้างคีย์ Ever Gauzy",
+                "keysTitle": "คีย์ Ever Gauzy ที่ใช้งานอยู่",
+                "noKeys": "ยังไม่มีคีย์ Ever Gauzy จึงยังไม่ได้เชื่อมต่อ Ever Gauzy",
+                "manageKeys": "จัดการคีย์",
+                "revoke": "เพิกถอน",
+                "revokeHint": "การเพิกถอนคีย์จะตัดการเชื่อมต่อ Ever Gauzy ทันที",
+                "lastUsed": "ใช้งานล่าสุด {date}",
+                "neverUsed": "ยังไม่เคยใช้",
+                "revokeSuccess": "เพิกถอนคีย์ Ever Gauzy แล้ว",
+                "revokeError": "เพิกถอนคีย์ไม่สำเร็จ",
+                "revokeHintWithWebhooks": "การเพิกถอนคีย์จะตัดการเชื่อมต่อ Ever Gauzy ทันที และปิดใช้งาน{count, plural, other {การสมัครรับเว็บฮุก # รายการ}}ที่คีย์นี้เป็นเจ้าของ",
+                "revokeSuccessWithWebhooks": "เพิกถอนคีย์ Ever Gauzy แล้ว และปิดใช้งาน{count, plural, other {การสมัครรับเว็บฮุก # รายการ}}ของคีย์นี้แล้ว",
+                "webhooksTitle": "{count, plural, other {การสมัครรับเว็บฮุก # รายการ}}",
+                "manageWebhooks": "จัดการเว็บฮุก",
+                "noWebhooks": "ยังไม่มีการสมัครรับเว็บฮุก Ever Gauzy จะสร้างขึ้นเองเมื่อเชื่อมต่อแล้ว",
+                "webhooksUnavailable": "โหลดการสมัครรับเว็บฮุกไม่ได้",
+                "webhookEvents": "{count, plural, other {ตัวกรองเหตุการณ์ # รายการ}}",
+                "webhookLastDelivery": "ส่งล่าสุด {date}",
+                "webhookNoDelivery": "ยังไม่เคยส่ง",
+                "webhookStatus": {
+                    "active": "ใช้งานอยู่",
+                    "paused": "หยุดชั่วคราว",
+                    "failed": "ส่งไม่สำเร็จ",
+                    "disabled": "ปิดใช้งาน"
+                }
+            },
             "billing": {
                 "title": "การเรียกเก็บเงิน",
                 "subtitle": "จัดการแพ็กเกจ เครดิต วิธีการชำระเงิน และใบแจ้งหนี้ของคุณ",

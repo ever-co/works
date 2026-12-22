@@ -4402,6 +4402,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Hubungkan ruang kerja ini ke Ever Gauzy agar tugas, tim, sasaran, dan lainnya tetap tersinkron di kedua arah.",
+                "howTitle": "Cara menghubungkan",
+                "steps": {
+                    "one": "Buat kunci integrasi dengan prasetel Ever Gauzy dan ikat ke organisasi yang akan disinkronkan.",
+                    "two": "Salin kuncinya. Kunci diawali ew_int_ dan hanya ditampilkan sekali.",
+                    "three": "Di Ever Gauzy, buka Integrasi → Ever Works → Hubungkan, lalu tempel kunci bersama URL API ini."
+                },
+                "apiUrlLabel": "URL API Ever Works",
+                "apiUrlMissing": "tidak dipublikasikan oleh instalasi ini. Minta operatornya mengatur NEXT_PUBLIC_API_URL ke alamat publik API.",
+                "createKey": "Buat kunci Ever Gauzy",
+                "keysTitle": "Kunci Ever Gauzy aktif",
+                "noKeys": "Belum ada kunci Ever Gauzy. Ever Gauzy belum terhubung.",
+                "manageKeys": "Kelola kunci",
+                "revoke": "Cabut",
+                "revokeHint": "Mencabut kunci langsung memutus koneksi Ever Gauzy.",
+                "lastUsed": "Terakhir digunakan {date}",
+                "neverUsed": "Belum pernah digunakan",
+                "revokeSuccess": "Kunci Ever Gauzy dicabut",
+                "revokeError": "Gagal mencabut kunci",
+                "revokeHintWithWebhooks": "Mencabut kunci langsung memutus koneksi Ever Gauzy dan menonaktifkan {count, plural, other {# langganan webhook}} miliknya.",
+                "revokeSuccessWithWebhooks": "Kunci Ever Gauzy dicabut; {count, plural, other {# langganan webhook miliknya dinonaktifkan}}",
+                "webhooksTitle": "{count, plural, other {# langganan webhook}}",
+                "manageWebhooks": "Kelola webhook",
+                "noWebhooks": "Belum ada langganan webhook. Ever Gauzy membuat langganannya sendiri setelah terhubung.",
+                "webhooksUnavailable": "Langganan webhook tidak dapat dimuat.",
+                "webhookEvents": "{count, plural, other {# filter peristiwa}}",
+                "webhookLastDelivery": "pengiriman terakhir {date}",
+                "webhookNoDelivery": "belum ada pengiriman",
+                "webhookStatus": {
+                    "active": "Aktif",
+                    "paused": "Dijeda",
+                    "failed": "Gagal",
+                    "disabled": "Dinonaktifkan"
+                }
+            },
             "billing": {
                 "title": "Penagihan",
                 "subtitle": "Kelola paket, kredit, metode pembayaran, dan faktur Anda.",

@@ -4402,6 +4402,43 @@
                     }
                 }
             },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "Verbind deze workspace met Ever Gauzy, zodat taken, teams, doelen en meer in beide richtingen gesynchroniseerd blijven.",
+                "howTitle": "Zo maak je verbinding",
+                "steps": {
+                    "one": "Maak een integratiesleutel met de voorinstelling Ever Gauzy en koppel die aan de organisaties die je wilt synchroniseren.",
+                    "two": "Kopieer de sleutel. Die begint met ew_int_ en wordt één keer getoond.",
+                    "three": "Open in Ever Gauzy Integraties → Ever Works → Verbinden en plak de sleutel samen met deze API-URL."
+                },
+                "apiUrlLabel": "API-URL van Ever Works",
+                "apiUrlMissing": "niet gepubliceerd door deze installatie. Vraag de beheerder ervan om NEXT_PUBLIC_API_URL in te stellen op het openbare adres van de API.",
+                "createKey": "Een Ever Gauzy-sleutel maken",
+                "keysTitle": "Actieve Ever Gauzy-sleutels",
+                "noKeys": "Nog geen Ever Gauzy-sleutel. Ever Gauzy is niet verbonden.",
+                "manageKeys": "Sleutels beheren",
+                "revoke": "Intrekken",
+                "revokeHint": "Als je een sleutel intrekt, wordt Ever Gauzy direct losgekoppeld.",
+                "lastUsed": "Laatst gebruikt op {date}",
+                "neverUsed": "Nooit gebruikt",
+                "revokeSuccess": "Ever Gauzy-sleutel ingetrokken",
+                "revokeError": "De sleutel kon niet worden ingetrokken",
+                "revokeHintWithWebhooks": "Als je een sleutel intrekt, wordt Ever Gauzy direct losgekoppeld en {count, plural, one {wordt het webhookabonnement van die sleutel} other {worden de # webhookabonnementen van die sleutel}} uitgeschakeld.",
+                "revokeSuccessWithWebhooks": "Ever Gauzy-sleutel ingetrokken; {count, plural, one {het bijbehorende webhookabonnement is} other {de # bijbehorende webhookabonnementen zijn}} uitgeschakeld",
+                "webhooksTitle": "{count, plural, one {Webhookabonnement} other {# webhookabonnementen}}",
+                "manageWebhooks": "Webhooks beheren",
+                "noWebhooks": "Nog geen webhookabonnement. Ever Gauzy maakt er zelf een aan zodra het verbonden is.",
+                "webhooksUnavailable": "Webhookabonnementen konden niet worden geladen.",
+                "webhookEvents": "{count, plural, one {# gebeurtenisfilter} other {# gebeurtenisfilters}}",
+                "webhookLastDelivery": "laatste levering {date}",
+                "webhookNoDelivery": "nog geen levering",
+                "webhookStatus": {
+                    "active": "Actief",
+                    "paused": "Gepauzeerd",
+                    "failed": "Faalt",
+                    "disabled": "Uitgeschakeld"
+                }
+            },
             "billing": {
                 "title": "Facturering",
                 "subtitle": "Beheer je abonnement, credits, betaalmethode en facturen.",
