@@ -8,6 +8,7 @@ import {
     AgentScheduleDispatcherService,
     computeNextHeartbeat,
     isScheduledCadence,
+    type AgentRunExecuteResult,
 } from '@ever-works/agent/agents';
 import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-internal.module';
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
@@ -21,6 +22,18 @@ export interface AgentHeartbeatPayload {
     /** ISO string — Date doesn't serialize cleanly across Trigger.dev. */
     scheduledFor: string;
 }
+
+/**
+ * Results that are neither a success nor a failure of the Agent. A run its
+ * spending cap refused never started: counted as a failure, it stopped a
+ * capped Agent for good after `pauseAfterFailures` ticks, while its Budgets
+ * tab promises runs come back when the next period begins. A run a person
+ * interrupted says nothing about whether the Agent works either.
+ */
+const UNCOUNTED_HEARTBEAT_RESULTS: ReadonlySet<AgentRunExecuteResult['status']> = new Set([
+    'budget-blocked',
+    'interrupted',
+]);
 
 interface HeartbeatAgent {
     id: string;
@@ -249,6 +262,7 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             const nextSlot = computeNextHeartbeat(agent.heartbeatCadence);
             const completed = result.status === 'assembled' || result.status === 'dispatched';
             const cancelled = result.status === 'cancelled';
+            const uncounted = UNCOUNTED_HEARTBEAT_RESULTS.has(result.status);
             let pausedByFailures = false;
             if (cancelled) {
                 // A user cancel is not an agent failure. Without this arm the
@@ -259,6 +273,8 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
             } else if (completed) {
                 await agents.releaseAfterRun(agent.id, nextSlot, 'completed');
+            } else if (uncounted) {
+                await agents.releaseAfterUncountedRun(agent.id, nextSlot, result.status);
             } else {
                 const failure = await agents.incrementErrorCount(agent.id, nextSlot);
                 pausedByFailures = failure.paused;

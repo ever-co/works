@@ -111,10 +111,11 @@ Model work an Agent does on **your own computers** (Claude Code and Codex on a F
 | Account-wide usage | `GET /api/me/usage/account-wide`        |
 | Per-Mission budget | `GET /api/me/missions/:id/budget`       |
 | Per-Idea budget    | `GET /api/me/work-proposals/:id/budget` |
+| Per-Agent budget   | `GET` and `PUT /api/agents/:id/budget`  |
 | Per-Work budgets   | `GET /api/works/:workId/budgets`        |
 | Per-Work usage     | `GET /api/works/:workId/usage/summary`  |
 
-Same routes are exposed as MCP tools (`get_account_usage`, `get_mission_budget`, `get_idea_budget`) — see the [MCP Server](./mcp-server.md) docs.
+Same routes are exposed as MCP tools (`get_account_usage`, `get_mission_budget`, `get_idea_budget`, and `get_agent_budget` for the Agent read; setting an Agent's cap has no tool) — see the [MCP Server](./mcp-server.md) docs.
 
 ## Where to go next
 

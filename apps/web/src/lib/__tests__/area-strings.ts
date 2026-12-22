@@ -18,6 +18,13 @@ export interface AreaStrings {
     sameAsEnglishIn?: Readonly<Record<string, readonly string[]>>;
     /** Leaves no screen shows, left out of the check. */
     notRendered?: readonly string[];
+    /**
+     * Parts of the group that belong to another area, left out of the check: a group leaves out every
+     * leaf under it, and a name ending in `*` every leaf whose name starts with the rest.
+     */
+    leftOut?: readonly string[];
+    /** How many leaves the check reads, so a leaf that moves out of the group fails it. */
+    leafCount?: number;
     /** Values of the placeholders that are formatted as numbers or select a plural form. */
     numericValues?: Readonly<Record<string, number>>;
 }
@@ -46,6 +53,22 @@ function leaves(node: Tree, prefix: string): string[] {
 function placeholders(message: string): string[] {
     const matches = message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*[,}]/g);
     return [...new Set([...matches].map((match) => match[1]))];
+}
+
+/**
+ * The placeholders a message names. The pattern above also matches the text of a plural or select
+ * option such as `one {run}`, so a match right after an option name is left out.
+ */
+function argumentNames(message: string): string[] {
+    const names: string[] = [];
+    for (const match of message.matchAll(/\{\s*([A-Za-z0-9_]+)\s*[,}]/g)) {
+        const before = message.slice(0, match.index);
+        const isOptionText = /[,}]\s*[^\s{}]+\s*$/.test(before);
+        if (!isOptionText) {
+            names.push(match[1]);
+        }
+    }
+    return [...new Set(names)];
 }
 
 function tags(message: string): string[] {
@@ -86,20 +109,35 @@ function tokensIn(rendered: string): string[] {
     return rendered.match(/\[[A-Za-z0-9_]+\]/g) ?? [];
 }
 
+function isLeftOut(key: string, entry: string): boolean {
+    if (entry.endsWith('*')) {
+        return key.startsWith(entry.slice(0, -1));
+    }
+    return key === entry || key.startsWith(`${entry}.`);
+}
+
 /**
  * Every leaf of the area must exist in each bundle with its own text, keep the English
- * placeholders, plurals and rich-text tags, and format without an error.
+ * placeholders, plurals and rich-text tags, and format without an error, in English as in every
+ * translation.
  */
 export function describeAreaStrings(area: AreaStrings): void {
     const numericValues = area.numericValues ?? { count: 3 };
     const sameInEveryLocale = area.sameInEveryLocale ?? [];
     const sameAsEnglishIn = area.sameAsEnglishIn ?? {};
     const notRendered = area.notRendered ?? [];
+    const leftOut = area.leftOut ?? [];
 
     const en = readLocaleBundle('en') as Tree;
     const allPaths = leaves(at(en, area.root) as Tree, area.root);
     const relative = (path: string) => path.slice(area.root.length + 1);
-    const paths = allPaths.filter((path) => !notRendered.includes(relative(path)));
+    const isChecked = (path: string): boolean => {
+        const key = relative(path);
+        const isShown = !notRendered.includes(key);
+        const isInArea = !leftOut.some((entry) => isLeftOut(key, entry));
+        return isShown && isInArea;
+    };
+    const paths = allPaths.filter(isChecked);
     const englishMarkup = createTranslator({ locale: 'en', messages: localeMessages('en') })
         .markup as unknown as Markup;
 
@@ -119,6 +157,37 @@ export function describeAreaStrings(area: AreaStrings): void {
             for (const key of listed) {
                 expect(allPaths, key).toContain(`${area.root}.${key}`);
             }
+            for (const entry of leftOut) {
+                const matchesLeaves = allPaths.some((path) => isLeftOut(relative(path), entry));
+                expect(matchesLeaves, entry).toBe(true);
+            }
+            if (area.leafCount !== undefined) {
+                expect(paths).toHaveLength(area.leafCount);
+            }
+        });
+
+        it('gives no tag the name of a placeholder, so a rich render can fill both', () => {
+            for (const path of paths) {
+                const english = at(en, path) as string;
+                const shared = tags(english).filter((tag) => placeholders(english).includes(tag));
+                expect(shared, path).toEqual([]);
+            }
+        });
+
+        it('formats every English leaf with the sample values', () => {
+            const errors: string[] = [];
+            const markup = createTranslator({
+                locale: 'en',
+                messages: localeMessages('en'),
+                onError: (error) => errors.push(error.message),
+            }).markup as unknown as Markup;
+
+            for (const path of paths) {
+                const english = at(en, path) as string;
+                markup(path, sampleValues(english, numericValues));
+            }
+
+            expect(errors).toEqual([]);
         });
 
         const translatedLocales = localeNames().filter((locale) => locale !== 'en');
@@ -137,6 +206,9 @@ export function describeAreaStrings(area: AreaStrings): void {
                 const message = at(bundle, path);
                 expect(typeof message, `${locale}: ${path} is missing`).toBe('string');
                 const text = message as string;
+                if (english.trim() !== '') {
+                    expect(text.trim(), `${locale}: ${path} is blank`).not.toBe('');
+                }
                 if (!mayMatchEnglish(path, locale)) {
                     expect(text, `${locale}: ${path} is the English text`).not.toBe(english);
                 }
@@ -144,6 +216,11 @@ export function describeAreaStrings(area: AreaStrings): void {
                 for (const name of icuArguments(english)) {
                     const kept = icuArguments(text);
                     expect(kept, `${locale}: ${path} drops {${name}, ...}`).toContain(name);
+                }
+                for (const name of argumentNames(english)) {
+                    expect(placeholders(text), `${locale}: ${path} drops {${name}}`).toContain(
+                        name,
+                    );
                 }
 
                 const values = sampleValues(english, numericValues);

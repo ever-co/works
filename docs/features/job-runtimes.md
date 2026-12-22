@@ -87,7 +87,7 @@ The API validates the value at boot and tells you what it resolved:
 
 - Unset, or `trigger`, logs `Active job-runtime provider: 'trigger' (default).`
 - Any other recognised id logs the same line marked **experimental** — a deliberate warning that stays until the provider is green on the shared conformance suite.
-- A typo logs a warning and falls back to `trigger` rather than refusing to boot, so a bad deploy manifest degrades to the default instead of taking the API down. That warning names the five queue-backed ids — `trigger | temporal | bullmq | pgboss | inngest` — because the log line predates the `node` runtime and does not list it.
+- A typo logs a warning and falls back to `trigger` rather than refusing to boot, so a bad deploy manifest degrades to the default instead of taking the API down. That warning names every valid id: `trigger | temporal | bullmq | pgboss | inngest | node`.
 
 Each provider reads its own credentials from the standard plugin settings schema, which means environment variables work as the operator-facing form of every field:
 

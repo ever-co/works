@@ -85,6 +85,33 @@ describe('validateSettingsConstraints', () => {
 		expect(errors[0].message).toBe('Format must be one of: png, jpg, webp');
 	});
 
+	it('names the allowed choices with the namer it is given', () => {
+		const properties: Record<string, PluginSettingsSchemaProperty> = {
+			authMode: { type: 'string', title: 'Billing Mode', enum: ['subscription', 'api-key'] }
+		};
+		const labels: Record<string, string> = { subscription: 'Claude subscription', 'api-key': 'Anthropic API key' };
+		const nameChoice = (_property: PluginSettingsSchemaProperty, choice: unknown): string => labels[String(choice)];
+
+		const errors = validateSettingsConstraints({ authMode: 'oauth' }, properties, { nameChoice });
+
+		expect(errors).toEqual([
+			{ field: 'authMode', message: 'Billing Mode must be one of: Claude subscription, Anthropic API key' }
+		]);
+	});
+
+	it('hands the namer the field whose choices it names', () => {
+		const format: PluginSettingsSchemaProperty = { type: 'string', title: 'Format', enum: ['png', 'jpg'] };
+		const seen: PluginSettingsSchemaProperty[] = [];
+		const nameChoice = (property: PluginSettingsSchemaProperty, choice: unknown): string => {
+			seen.push(property);
+			return String(choice);
+		};
+
+		validateSettingsConstraints({ format: 'bmp' }, { format }, { nameChoice });
+
+		expect(seen).toEqual([format, format]);
+	});
+
 	it('should collect multiple errors', () => {
 		const properties: Record<string, PluginSettingsSchemaProperty> = {
 			width: { type: 'number', minimum: 100, maximum: 2000 },

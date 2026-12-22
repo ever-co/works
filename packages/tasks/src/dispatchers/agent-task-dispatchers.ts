@@ -48,15 +48,33 @@ export const agentHeartbeatTriggerAdapter: AgentHeartbeatTrigger = {
     async enqueue(payload) {
         const handle = await tasks.trigger<
             typeof import('../tasks/trigger/agent-heartbeat.task').agentHeartbeatTask
-        >('agent-heartbeat', {
-            agentId: payload.agentId,
-            userId: payload.userId,
-            runId: payload.runId,
-            scheduledFor: payload.scheduledFor.toISOString(),
-        } satisfies AgentHeartbeatPayload);
+        >(
+            'agent-heartbeat',
+            {
+                agentId: payload.agentId,
+                userId: payload.userId,
+                runId: payload.runId,
+                scheduledFor: payload.scheduledFor.toISOString(),
+            } satisfies AgentHeartbeatPayload,
+            heartbeatTriggerOptions(payload.runId),
+        );
         return { runId: handle.id };
     },
 };
+
+/**
+ * Key the heartbeat on its run row, like the task and chat adapters below.
+ * The SDK sends the trigger again after a lost connection or a 5xx, and the
+ * heartbeat task starts a run row that is already `running` (so a worker
+ * retry can re-claim it): a second Trigger run for one tick executed it
+ * twice. An enqueue without a run row keeps today's unkeyed trigger.
+ */
+function heartbeatTriggerOptions(runId: string | undefined): { idempotencyKey?: string } {
+    if (!runId) {
+        return {};
+    }
+    return { idempotencyKey: `agent-heartbeat:${runId}` };
+}
 
 export const agentTaskExecuteTriggerAdapter: AgentTaskExecuteDispatcher = {
     async enqueue(payload: AgentTaskExecuteDispatchPayload) {
