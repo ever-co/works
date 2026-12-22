@@ -60,4 +60,19 @@ describe('ClaimPage expiry', () => {
         expect(expiry.textContent).toContain('ديسمبر');
         expect(expiry.textContent).not.toContain('December');
     });
+
+    it('falls back to the default language for a malformed locale instead of failing', async () => {
+        pageLocale.current = 'en';
+        previewMock.mockResolvedValue({
+            workName: 'Trail Gear Guide',
+            role: 'editor',
+            expiresAt: '2026-12-31T23:30:00.000Z',
+        });
+        const page = await ClaimPage({
+            params: Promise.resolve({ token: 'tok-1', locale: 'not a locale!' }),
+        });
+        render(page);
+
+        expect(screen.getByText(/UTC/).textContent).toMatch(/^Expires December 31, 2026/);
+    });
 });
