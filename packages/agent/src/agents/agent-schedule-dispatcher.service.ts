@@ -175,20 +175,6 @@ export class AgentScheduleDispatcherService {
     }
 
     /**
-     * Heartbeat admission.
-     *
-     * Heartbeat runs DEFER instead of parking: `drainForWork` promotes
-     * concurrency-parked rows through the Task-keyed dispatch paths, and
-     * a heartbeat run has no Task — a parked one would sit in `queued`
-     * forever with nothing able to drain it (the drain says so out loud:
-     * "parked run has no taskId — cannot drain"). Skipping is both
-     * correct and self-healing: the cron re-offers the Agent on its next
-     * tick, and run-now tells the caller to try again.
-     *
-     * Never throws: a broken valve must not stop the sweep, so a
-     * counting failure admits.
-     */
-    /**
      * The slot a refused dispatch gives back to an Agent that was active. A
      * cadence saved while the claim was held reached the row without a slot,
      * because only an active Agent gets one there: when the cadence changed
@@ -221,6 +207,20 @@ export class AgentScheduleDispatcherService {
         }
     }
 
+    /**
+     * Heartbeat admission.
+     *
+     * Heartbeat runs DEFER instead of parking: `drainForWork` promotes
+     * concurrency-parked rows through the Task-keyed dispatch paths, and
+     * a heartbeat run has no Task — a parked one would sit in `queued`
+     * forever with nothing able to drain it (the drain says so out loud:
+     * "parked run has no taskId — cannot drain"). Skipping is both
+     * correct and self-healing: the cron re-offers the Agent on its next
+     * tick, and run-now tells the caller to try again.
+     *
+     * Never throws: a broken valve must not stop the sweep, so a
+     * counting failure admits.
+     */
     private async admitHeartbeat(agent: Agent): Promise<boolean> {
         if (!this.dispatchGate) return true;
         try {
