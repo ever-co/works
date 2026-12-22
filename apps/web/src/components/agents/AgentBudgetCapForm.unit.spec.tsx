@@ -123,6 +123,18 @@ describe('AgentBudgetCapForm', () => {
         expect(fireEvent.keyDown(input, { key: '.' })).toBe(true);
     });
 
+    it('refuses a paste with a sign, which the browser would show as "5+" on an Arabic page', () => {
+        renderForm(snapshot());
+        const input = screen.getByTestId('agent-budget-cap-input');
+
+        const pasteWith = (text: string) =>
+            fireEvent.paste(input, { clipboardData: { getData: () => text } });
+
+        expect(pasteWith('+5')).toBe(false);
+        expect(pasteWith('-5')).toBe(false);
+        expect(pasteWith('12.50')).toBe(true);
+    });
+
     it('leaves the field as it was when a negative amount is pasted in', () => {
         renderForm(capped(5000));
 

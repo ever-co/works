@@ -7,7 +7,13 @@ import { setAgentBudgetCapAction } from '@/app/actions/agents';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
-import { capCentsToInput, capInputToCents, isNegativeInput, isSignKey } from './agent-budget-cap';
+import {
+    capCentsToInput,
+    capInputToCents,
+    hasSign,
+    isNegativeInput,
+    isSignKey,
+} from './agent-budget-cap';
 
 interface Props {
     agentId: string;
@@ -74,6 +80,11 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
                         value={capInput}
                         onKeyDown={(event) => {
                             if (isSignKey(event.key)) {
+                                event.preventDefault();
+                            }
+                        }}
+                        onPaste={(event) => {
+                            if (hasSign(event.clipboardData.getData('text'))) {
                                 event.preventDefault();
                             }
                         }}
