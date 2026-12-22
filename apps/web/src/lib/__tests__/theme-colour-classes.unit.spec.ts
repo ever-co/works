@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { compile } from 'tailwindcss';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 // Tailwind draws nothing for a colour class whose colour the theme does not define
@@ -19,12 +20,23 @@ const GLOBALS_CSS = resolve(SOURCE_ROOT, 'app/[locale]/globals.css');
 const COLOUR_UTILITY =
     /^-?(?:bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|divide|fill|stroke|from|via|to|accent|caret|decoration|placeholder|shadow|inset-shadow|inset-ring)-[a-z][a-z0-9-]*(?:\/[0-9]+)?$/;
 
-const STRING_LITERAL = /'([^'\n]*)'|"([^"\n]*)"|`([^`]*)`/g;
 const EDGE_PUNCTUATION = /^[`'"{}(),?]+|[`'"{}(),?]+$/g;
+
+// Helpers that join class names: every string passed to them is a class list, one class too.
+const CLASS_HELPERS = new Set(['cn', 'clsx', 'cva', 'twMerge', 'twJoin']);
+// A prop or binding whose name says it holds classes: `className`, `trackClass`, `BADGE_CLASSES`.
+const CLASS_HOLDER_NAME = /class(?:_?(?:es|names?))?$/i;
+// Marker classes that variants read and that build no CSS of their own.
+const MARKER_CLASSES = new Set(['group', 'peer']);
+
+interface ClassString {
+    tokens: string[];
+    where: string;
+    inClassContext: boolean;
+}
 
 interface ClassUse {
     token: string;
-    utility: string;
     where: string;
 }
 
@@ -55,50 +67,184 @@ function utilityOf(token: string): string {
     return parts[parts.length - 1];
 }
 
+function isColourUtility(token: string): boolean {
+    return COLOUR_UTILITY.test(utilityOf(token));
+}
+
 function hasVariantOrModifier(token: string): boolean {
     return token.includes(':') || token.includes('/');
 }
 
-function followsClassName(text: string, index: number): boolean {
-    const before = text.slice(Math.max(0, index - 14), index);
-    return /className=\{?\s*$/.test(before);
+/**
+ * The words of a string or template part. Next to a `${...}` a word is only a piece
+ * (`bg-${tone}-500`), so a word that touches an expression is left out.
+ */
+function wordsOf(text: string, followsExpression: boolean, precedesExpression: boolean): string[] {
+    const words = text.split(/\s+/);
+    const startsInsideWord = followsExpression && !/^\s/.test(text);
+    if (startsInsideWord) {
+        words.shift();
+    }
+    const endsInsideWord = precedesExpression && !/\s$/.test(text);
+    if (endsInsideWord) {
+        words.pop();
+    }
+    return words
+        .map((word) => word.replace(EDGE_PUNCTUATION, ''))
+        .filter((word) => word.length > 0 && !word.includes('$'));
+}
+
+function literalWords(node: ts.Node): string[] | undefined {
+    const isWholeString = ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node);
+    if (isWholeString) {
+        return wordsOf(node.text, false, false);
+    }
+    if (ts.isTemplateHead(node)) {
+        return wordsOf(node.text, false, true);
+    }
+    if (ts.isTemplateMiddle(node)) {
+        return wordsOf(node.text, true, true);
+    }
+    if (ts.isTemplateTail(node)) {
+        return wordsOf(node.text, true, false);
+    }
+    return undefined;
+}
+
+function namesClasses(name: ts.Node): boolean {
+    const hasText = ts.isIdentifier(name) || ts.isStringLiteral(name);
+    if (!hasText) {
+        return false;
+    }
+    return CLASS_HOLDER_NAME.test(name.text);
+}
+
+function callsClassHelper(call: ts.CallExpression): boolean {
+    const callee = call.expression;
+    return ts.isIdentifier(callee) && CLASS_HELPERS.has(callee.text);
+}
+
+function isArgumentOf(call: ts.CallExpression, node: ts.Node): boolean {
+    return call.arguments.some((argument) => argument === node);
+}
+
+function isNamedBinding(
+    node: ts.Node,
+): node is ts.VariableDeclaration | ts.PropertyAssignment | ts.PropertyDeclaration {
+    return (
+        ts.isVariableDeclaration(node) ||
+        ts.isPropertyAssignment(node) ||
+        ts.isPropertyDeclaration(node)
+    );
 }
 
 /**
- * A lone word outside `className` (`'text-only'`, `'from-source'`) is usually an id, not a
- * class, so it is only read when it carries a variant or an opacity, or sits in a list.
+ * Whether a string sits where only classes go: a `className`-like prop, an argument of
+ * `cn()` and its kin, or the value of a binding named for classes. The search stops at the
+ * first call or statement block, so `t('key')` or a function body says nothing.
  */
-function readsAsClassList(tokens: string[], text: string, index: number): boolean {
-    const isList = tokens.length > 1;
-    const isMarked = tokens.some(hasVariantOrModifier);
-    return isList || isMarked || followsClassName(text, index);
+function isClassContext(node: ts.Node): boolean {
+    let child = node;
+    for (let current = node.parent; current !== undefined; current = current.parent) {
+        if (ts.isJsxAttribute(current)) {
+            return namesClasses(current.name);
+        }
+        if (ts.isCallExpression(current) && isArgumentOf(current, child)) {
+            return callsClassHelper(current);
+        }
+        if (isNamedBinding(current) && namesClasses(current.name)) {
+            return true;
+        }
+        if (ts.isBlock(current) || ts.isSourceFile(current)) {
+            return false;
+        }
+        child = current;
+    }
+    return false;
 }
 
-function colourClassUses(): ClassUse[] {
-    const uses: ClassUse[] = [];
-    for (const file of sourceFiles(SOURCE_ROOT)) {
-        const text = readFileSync(file, 'utf8');
-        const where = relative(WEB_ROOT, file).replace(/\\/g, '/');
-        for (const match of text.matchAll(STRING_LITERAL)) {
-            const body = match[1] ?? match[2] ?? match[3] ?? '';
-            const tokens = body
-                .split(/\s+/)
-                .map((token) => token.replace(EDGE_PUNCTUATION, ''))
-                .filter((token) => token.length > 0 && !token.includes('$'));
-            const index = match.index ?? 0;
-            if (!readsAsClassList(tokens, text, index)) {
-                continue;
-            }
-            const line = text.slice(0, index).split('\n').length;
-            for (const token of tokens) {
-                const utility = utilityOf(token);
-                if (COLOUR_UTILITY.test(utility)) {
-                    uses.push({ token, utility, where: `${where}:${line}` });
-                }
-            }
-        }
+function scriptKindOf(fileName: string): ts.ScriptKind {
+    if (fileName.endsWith('.tsx')) {
+        return ts.ScriptKind.TSX;
     }
-    return uses;
+    return ts.ScriptKind.TS;
+}
+
+/** Every string and template part of a source file, comments left out. */
+function classStringsIn(source: string, fileName: string): ClassString[] {
+    const file = ts.createSourceFile(
+        fileName,
+        source,
+        ts.ScriptTarget.Latest,
+        true,
+        scriptKindOf(fileName),
+    );
+    const strings: ClassString[] = [];
+    const visit = (node: ts.Node): void => {
+        const tokens = literalWords(node);
+        if (tokens !== undefined && tokens.length > 0) {
+            const line = file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
+            strings.push({
+                tokens,
+                where: `${fileName}:${line}`,
+                inClassContext: isClassContext(node),
+            });
+        }
+        ts.forEachChild(node, visit);
+    };
+    visit(file);
+    return strings;
+}
+
+function appClassStrings(): ClassString[] {
+    return sourceFiles(SOURCE_ROOT).flatMap((file) => {
+        const where = relative(WEB_ROOT, file).replace(/\\/g, '/');
+        return classStringsIn(readFileSync(file, 'utf8'), where);
+    });
+}
+
+/**
+ * A string worth building: one with a colour-shaped word that sits in a class position,
+ * carries a variant, or stands in a list of words.
+ */
+function mayBeClassList(string: ClassString): boolean {
+    const hasColour = string.tokens.some(isColourUtility);
+    const isMarked = string.tokens.some(hasVariantOrModifier);
+    const isPlaced = string.inClassContext || isMarked || string.tokens.length > 1;
+    return hasColour && isPlaced;
+}
+
+/**
+ * Prose ("Paste a text-only version") has words Tailwind does not know around its
+ * colour-shaped ones; a class list is mostly classes.
+ */
+function isMostlyClasses(tokens: string[], built: Set<string>): boolean {
+    const others = tokens.filter((token) => !isColourUtility(token));
+    const known = others.filter((token) => built.has(token) || MARKER_CLASSES.has(token));
+    return known.length * 2 >= others.length;
+}
+
+/**
+ * A lone word outside a class position (`'text-only'`, `'from-source'`) is usually an id,
+ * not a class, so it is only read when it carries a variant or an opacity.
+ */
+function readsAsClassList(string: ClassString, built: Set<string>): boolean {
+    const isMarked = string.tokens.some(hasVariantOrModifier);
+    if (string.inClassContext || isMarked) {
+        return true;
+    }
+    if (string.tokens.length < 2) {
+        return false;
+    }
+    return isMostlyClasses(string.tokens, built);
+}
+
+function colourUsesIn(strings: ClassString[], built: Set<string>): ClassUse[] {
+    return strings
+        .filter((string) => readsAsClassList(string, built))
+        .flatMap((string) =>
+            string.tokens.filter(isColourUtility).map((token) => ({ token, where: string.where })),
+        );
 }
 
 function packageJsonPath(packageName: string, fromDir: string): string {
@@ -182,17 +328,65 @@ async function buildClasses(tokens: string[]): Promise<string> {
     return compiler.build(tokens);
 }
 
+async function builtClassNames(strings: ClassString[]): Promise<Set<string>> {
+    const tokens = new Set(strings.filter(mayBeClassList).flatMap((string) => string.tokens));
+    return classNamesIn(await buildClasses([...tokens]));
+}
+
 describe('theme colour classes', () => {
-    it('finds the class strings it checks', () => {
-        const utilities = new Set(colourClassUses().map((use) => use.utility));
-        expect(utilities).toContain('bg-surface-secondary');
-        expect(utilities).toContain('text-danger');
+    it('reads one class inside cn() and in a binding named for classes', () => {
+        const source = [
+            "const TONE_CLASSES = { failed: 'text-warning' };",
+            "const trackClass = on ? 'bg-primary' : 'bg-gray-300';",
+            "const line = cn('text-xs', failed ? 'text-danger' : 'text-text-muted');",
+            'const tile = <p className="text-error" />;',
+        ].join('\n');
+        const tokens = classStringsIn(source, 'example.tsx')
+            .filter((string) => string.inClassContext)
+            .flatMap((string) => string.tokens);
+        expect(tokens).toEqual([
+            'text-warning',
+            'bg-primary',
+            'bg-gray-300',
+            'text-xs',
+            'text-danger',
+            'text-text-muted',
+            'text-error',
+        ]);
+    });
+
+    it('leaves ids, translation keys, comments and prose alone', async () => {
+        const source = [
+            "// it's 'text-only' and that's 'from-scratch'",
+            "const id = 'text-preview';",
+            "const label = t('text-node');",
+            "const hint = 'Paste a text-only version, or start from-scratch';",
+            "const note = 'up-to-date, then move it to-do';",
+        ].join('\n');
+        const strings = classStringsIn(source, 'example.tsx');
+        const built = await builtClassNames(strings);
+        expect(colourUsesIn(strings, built)).toEqual([]);
+    });
+
+    it('reads a class list wherever it is written', async () => {
+        const source = [
+            "const base = 'bg-surface-secondary rounded-md px-2';",
+            "const row = 'group text-danger';",
+            "const tint = 'dark:bg-danger/10';",
+        ].join('\n');
+        const strings = classStringsIn(source, 'example.ts');
+        const built = await builtClassNames(strings);
+        const tokens = colourUsesIn(strings, built).map((use) => use.token);
+        expect(tokens).toEqual(['bg-surface-secondary', 'text-danger', 'dark:bg-danger/10']);
     });
 
     it('builds every colour class a component uses from a colour the theme defines', async () => {
-        const uses = colourClassUses();
-        const tokens = [...new Set(uses.map((use) => use.token))];
-        const built = classNamesIn(await buildClasses(tokens));
+        const strings = appClassStrings();
+        const built = await builtClassNames(strings);
+        const uses = colourUsesIn(strings, built);
+        const utilities = new Set(uses.map((use) => utilityOf(use.token)));
+        expect(utilities).toContain('bg-surface-secondary');
+        expect(utilities).toContain('text-danger');
         const undefinedColours = uses
             .filter((use) => !built.has(use.token))
             .map((use) => `${use.token}  ${use.where}`);
