@@ -75,7 +75,7 @@
     --color-card-border-dark: #232f43;
 
     /* Primary for links and icons on dark surfaces: #2563eb is 2.8:1 to 3.8:1 there,
-       #7094ef is 4.9:1 to 6.7:1. Fills under white text keep `primary`. */
+       #7094ef is 5.0:1 to 6.8:1. Fills under white text keep `primary`. */
     --color-primary-dark: var(--color-primary-400);
 
     --color-text-dark: #e2e8f0;
