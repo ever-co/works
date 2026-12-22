@@ -1481,6 +1481,13 @@
                 "resetSuccess": "Garde-fous réinitialisés par défaut"
             },
             "budgets": {
+                "title": "Budget",
+                "refresh": "Actualiser",
+                "spentThisPeriod": "Dépensé sur cette période",
+                "capOf": "sur un plafond de {cap}",
+                "noCap": "aucun plafond défini pour cet agent",
+                "percentUsed": "{percent} du plafond utilisé",
+                "window": "Période : {start} → {end}",
                 "capLabel": "{interval, select, hour {Plafond horaire} day {Plafond quotidien} week {Plafond hebdomadaire} other {Plafond mensuel}} ({currency})",
                 "capHint": "Les exécutions qui démarrent une fois que les dépenses de cet agent ont atteint le plafond sont arrêtées jusqu'au début de la période suivante.",
                 "saveCap": "Enregistrer le plafond",

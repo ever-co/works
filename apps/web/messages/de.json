@@ -1481,6 +1481,13 @@
                 "resetSuccess": "Guardrails auf Standard zurückgesetzt"
             },
             "budgets": {
+                "title": "Budget",
+                "refresh": "Aktualisieren",
+                "spentThisPeriod": "In diesem Zeitraum ausgegeben",
+                "capOf": "von {cap} Limit",
+                "noCap": "kein Limit für diesen Agenten festgelegt",
+                "percentUsed": "{percent} des Limits verbraucht",
+                "window": "Zeitraum: {start} → {end}",
                 "capLabel": "{interval, select, hour {Stündliches Limit} day {Tägliches Limit} week {Wöchentliches Limit} other {Monatliches Limit}} ({currency})",
                 "capHint": "Läufe, die starten, nachdem die Ausgaben dieses Agenten das Limit erreicht haben, werden bis zum Beginn des nächsten Zeitraums gestoppt.",
                 "saveCap": "Limit speichern",

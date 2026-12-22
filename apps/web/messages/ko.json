@@ -1426,6 +1426,13 @@
                 "resetSuccess": "가드레일이 기본값으로 재설정되었습니다"
             },
             "budgets": {
+                "title": "예산",
+                "refresh": "새로 고침",
+                "spentThisPeriod": "이번 기간 지출",
+                "capOf": "한도 {cap} 중",
+                "noCap": "이 에이전트에 설정된 한도가 없습니다",
+                "percentUsed": "한도의 {percent} 사용",
+                "window": "기간: {start} → {end}",
                 "capLabel": "{interval, select, hour {시간당 한도} day {일일 한도} week {주간 한도} other {월간 한도}} ({currency})",
                 "capHint": "이 에이전트의 지출이 한도에 도달한 후 시작되는 실행은 다음 기간이 시작될 때까지 중지됩니다.",
                 "saveCap": "한도 저장",

@@ -1426,6 +1426,13 @@
                 "resetSuccess": "Guardrail ripristinati ai valori predefiniti"
             },
             "budgets": {
+                "title": "Budget",
+                "refresh": "Aggiorna",
+                "spentThisPeriod": "Speso in questo periodo",
+                "capOf": "su un limite di {cap}",
+                "noCap": "nessun limite impostato per questo agente",
+                "percentUsed": "{percent} del limite utilizzato",
+                "window": "Periodo: {start} → {end}",
                 "capLabel": "{interval, select, hour {Limite orario} day {Limite giornaliero} week {Limite settimanale} other {Limite mensile}} ({currency})",
                 "capHint": "Le esecuzioni avviate dopo che la spesa di questo agente ha raggiunto il limite vengono fermate fino all'inizio del periodo successivo.",
                 "saveCap": "Salva limite",

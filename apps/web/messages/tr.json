@@ -1426,6 +1426,13 @@
                 "resetSuccess": "Korkuluklar varsayılana sıfırlandı"
             },
             "budgets": {
+                "title": "Bütçe",
+                "refresh": "Yenile",
+                "spentThisPeriod": "Bu dönem harcanan",
+                "capOf": "{cap} limitten",
+                "noCap": "bu ajan için limit belirlenmedi",
+                "percentUsed": "Limitin {percent} kadarı kullanıldı",
+                "window": "Dönem: {start} → {end}",
                 "capLabel": "{interval, select, hour {Saatlik limit} day {Günlük limit} week {Haftalık limit} other {Aylık limit}} ({currency})",
                 "capHint": "Bu ajanın harcaması limite ulaştıktan sonra başlayan çalıştırmalar bir sonraki dönem başlayana kadar durdurulur.",
                 "saveCap": "Limiti kaydet",

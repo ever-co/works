@@ -1426,6 +1426,13 @@
                 "resetSuccess": "护栏已重置为默认"
             },
             "budgets": {
+                "title": "预算",
+                "refresh": "刷新",
+                "spentThisPeriod": "本期支出",
+                "capOf": "上限 {cap}",
+                "noCap": "此代理未设置上限",
+                "percentUsed": "已使用上限的 {percent}",
+                "window": "周期：{start} → {end}",
                 "capLabel": "{interval, select, hour {每小时上限} day {每日上限} week {每周上限} other {每月上限}} ({currency})",
                 "capHint": "此代理的支出达到上限后开始的运行将被停止，直到下一个周期开始。",
                 "saveCap": "保存上限",
