@@ -11,6 +11,12 @@ import { ActivityStatus } from '../../entities/activity-log.types';
 import { GenerateStatusType } from '../../entities/types';
 import type { Work } from '../../entities/work.entity';
 import type { User } from '../../entities/user.entity';
+import type { ActivityLogService } from '../../activity-log/activity-log.service';
+import type { DistributedTaskLockService } from '../../cache/distributed-task-lock.service';
+import type { AiFacadeService } from '../../facades/ai.facade';
+import type { ContentExtractorFacadeService } from '../../facades/content-extractor.facade';
+import type { GitFacadeService } from '../../facades/git.facade';
+import type { WorkOwnershipService } from '../work-ownership.service';
 import {
     ItemRelationsFillService,
     RELATIONS_FILL_BATCH_SIZE,
@@ -88,12 +94,12 @@ describe('ItemRelationsFillService', () => {
             log = activityLog;
         }
         return new ItemRelationsFillService(
-            ownershipService as any,
-            gitFacade as any,
-            aiFacade as any,
-            contentExtractorFacade as any,
-            taskLock as any,
-            log as any,
+            ownershipService as unknown as WorkOwnershipService,
+            gitFacade as unknown as GitFacadeService,
+            aiFacade as unknown as AiFacadeService,
+            contentExtractorFacade as unknown as ContentExtractorFacadeService,
+            taskLock as unknown as DistributedTaskLockService,
+            log as unknown as ActivityLogService,
         );
     }
 
