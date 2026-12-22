@@ -3,6 +3,7 @@
 import { useRouter } from '@/i18n/navigation';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { NOTIFICATION_TYPE_STYLES } from '@/lib/utils/notification-styles';
 import { Notification } from '@/lib/api/notifications';
@@ -14,7 +15,6 @@ import {
     dismissNotification,
 } from '@/app/actions/notifications';
 import { toast } from 'sonner';
-import { formatDistanceToNow } from 'date-fns';
 import { Bell, X } from 'lucide-react';
 import { Tooltip } from '@/components/ui/tooltip';
 import { HeaderCountBadge } from './HeaderCountBadge';
@@ -58,6 +58,7 @@ function NotificationItem({
     dismissLabel: string;
 }) {
     const styles = NOTIFICATION_TYPE_STYLES[notification.type];
+    const relativeTimeText = useRelativeTimeText();
     const TypeIcon = styles.icon;
 
     const handleClick = () => {
@@ -115,9 +116,7 @@ function NotificationItem({
                     </p>
                     <div className="flex items-center justify-between mt-2">
                         <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {formatDistanceToNow(new Date(notification.createdAt), {
-                                addSuffix: true,
-                            })}
+                            {relativeTimeText(notification.createdAt)}
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
                             <span className="text-xs font-medium text-primary dark:text-primary-light">
