@@ -20,6 +20,7 @@ vi.mock('@/app/actions/tasks', () => ({}));
 
 const NOON = '2026-08-01T12:00:00.000Z';
 const GERMAN_DATE_AND_TIME = /\d{2}\.0[78]\.2026, \d{2}:\d{2}/;
+const EACH_GERMAN_DATE_AND_TIME = /\d{2}\.0[78]\.2026, \d{2}:\d{2}/g;
 
 const RECURRING_TASK = {
     id: 'task-1',
@@ -67,7 +68,7 @@ describe('the dates on a German Task', () => {
 
     it('shows when it runs next, when it ends and when it was skipped', () => {
         const { container } = renderInGerman(<TaskRecurringSection task={RECURRING_TASK} />);
-        const dates = container.textContent?.match(new RegExp(GERMAN_DATE_AND_TIME, 'g'));
+        const dates = container.textContent.match(EACH_GERMAN_DATE_AND_TIME);
         expect(dates).toHaveLength(2);
         expect(container).toHaveTextContent('1. Aug. 2026');
     });
