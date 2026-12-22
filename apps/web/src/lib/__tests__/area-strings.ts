@@ -18,6 +18,11 @@ export interface AreaStrings {
     sameAsEnglishIn?: Readonly<Record<string, readonly string[]>>;
     /** Leaves no screen shows, left out of the check. */
     notRendered?: readonly string[];
+    /**
+     * Parts of the group that belong to another area, left out of the check: a group leaves out every
+     * leaf under it, and a name ending in `*` every leaf whose name starts with the rest.
+     */
+    leftOut?: readonly string[];
     /** How many leaves the check reads, so a leaf that moves out of the group fails it. */
     leafCount?: number;
     /** Values of the placeholders that are formatted as numbers or select a plural form. */
@@ -104,6 +109,13 @@ function tokensIn(rendered: string): string[] {
     return rendered.match(/\[[A-Za-z0-9_]+\]/g) ?? [];
 }
 
+function isLeftOut(key: string, entry: string): boolean {
+    if (entry.endsWith('*')) {
+        return key.startsWith(entry.slice(0, -1));
+    }
+    return key === entry || key.startsWith(`${entry}.`);
+}
+
 /**
  * Every leaf of the area must exist in each bundle with its own text, keep the English
  * placeholders, plurals and rich-text tags, and format without an error, in English as in every
@@ -114,11 +126,18 @@ export function describeAreaStrings(area: AreaStrings): void {
     const sameInEveryLocale = area.sameInEveryLocale ?? [];
     const sameAsEnglishIn = area.sameAsEnglishIn ?? {};
     const notRendered = area.notRendered ?? [];
+    const leftOut = area.leftOut ?? [];
 
     const en = readLocaleBundle('en') as Tree;
     const allPaths = leaves(at(en, area.root) as Tree, area.root);
     const relative = (path: string) => path.slice(area.root.length + 1);
-    const paths = allPaths.filter((path) => !notRendered.includes(relative(path)));
+    const isChecked = (path: string): boolean => {
+        const key = relative(path);
+        const isShown = !notRendered.includes(key);
+        const isInArea = !leftOut.some((entry) => isLeftOut(key, entry));
+        return isShown && isInArea;
+    };
+    const paths = allPaths.filter(isChecked);
     const englishMarkup = createTranslator({ locale: 'en', messages: localeMessages('en') })
         .markup as unknown as Markup;
 
@@ -137,6 +156,10 @@ export function describeAreaStrings(area: AreaStrings): void {
             const listed = [...sameInEveryLocale, ...Object.keys(sameAsEnglishIn), ...notRendered];
             for (const key of listed) {
                 expect(allPaths, key).toContain(`${area.root}.${key}`);
+            }
+            for (const entry of leftOut) {
+                const matchesLeaves = allPaths.some((path) => isLeftOut(relative(path), entry));
+                expect(matchesLeaves, entry).toBe(true);
             }
             if (area.leafCount !== undefined) {
                 expect(paths).toHaveLength(area.leafCount);
