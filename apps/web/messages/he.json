@@ -2430,7 +2430,7 @@
                 "post": "פרסם",
                 "draftPlaceholder": "כתוב מסר. השתמש ב@agent-slug כדי להזכיר סוכן.",
                 "attachments": "קבצים מצורפים",
-                "fileCount": "{count, plural, one {קובץ #} other {# קבצים}}",
+                "fileCount": "{count, plural, one {קובץ #} two {שני קבצים} other {# קבצים}}",
                 "dropFiles": "גרור ושחרר קובץ כאן או",
                 "browse": "עיין",
                 "uploading": "מעלה...",
@@ -2785,7 +2785,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "כבר יש לך {count, plural, one {בקשת משיכה פתוחה אחת} two {שתי בקשות משיכה פתוחות} other {# בקשות משיכה פתוחות}} ב-{upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -2982,7 +2982,7 @@
                 "installFailed": "ההתקנה נכשלה"
             },
             "custom": {
-                "summary": "{count, plural, =0 {אין כישורים שנכתבו ידנית עדיין.} =1 {כישור אחד שנכתב ידנית.} other {# כישורים שנכתבו ידנית.}}",
+                "summary": "{count, plural, =0 {אין עדיין מיומנויות שנכתבו ידנית.} one {מיומנות אחת שנכתבה ידנית.} two {שתי מיומנויות שנכתבו ידנית.} other {# מיומנויות שנכתבו ידנית.}}",
                 "new": "כישור חדש",
                 "formTitle": "כישור התאמה אישית חדש",
                 "title": "כותרת",
@@ -5667,7 +5667,7 @@
                     "expiresAt": "תוקף עד",
                     "expired": "פג תוקף",
                     "revoke": "ביטול",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "הוחלף",
                     "revoked": "אסימון ההרשמה בוטל.",
                     "revokeTitle": "לבטל את אסימון ההרשמה הזה?",
                     "revokeDescription": "האסימון יפסיק לעבוד מיד. המכונה שעבורה הונפק לא תוכל להירשם עד שתנפיקו אסימון חדש.",
@@ -7351,9 +7351,9 @@
                 },
                 "progress": {
                     "generating": "מייצר השוואות: {completed}/{total} הושלמו",
-                    "error": "{count, plural, one {# שגיאה} other {# שגיאות}}",
-                    "stopped": "הופסק. יוצרו {count, plural, one {# השוואה} other {# השוואות}} עם {errors, plural, one {# שגיאה} other {# שגיאות}}.",
-                    "done": "הושלם! יוצרו {count, plural, one {# השוואה} other {# השוואות}}.",
+                    "error": "{count, plural, one {שגיאה אחת} two {שתי שגיאות} other {# שגיאות}}",
+                    "stopped": "הופסק. {count, plural, one {נוצרה השוואה אחת} two {נוצרו שתי השוואות} other {נוצרו # השוואות}} עם {errors, plural, one {שגיאה אחת} two {שתי שגיאות} other {# שגיאות}}.",
+                    "done": "הושלם! {count, plural, one {נוצרה השוואה אחת} two {נוצרו שתי השוואות} other {נוצרו # השוואות}}.",
                     "stages": {
                         "researching": "חוקר {itemA} מול {itemB}...",
                         "analyzing": "מנתח נתוני השוואה...",
@@ -7375,7 +7375,7 @@
                 },
                 "generateAllDialog": {
                     "title": "ייצר את כל ההשוואות",
-                    "confirmation": "לייצר {count} {count, plural, one {השוואה} other {השוואות}} שנותרו? זה עלול לקחת מספר דקות. ניתן לעצור בכל עת."
+                    "confirmation": "לייצר {count, plural, one {השוואה אחת שנותרה} two {שתי השוואות שנותרו} other {# השוואות שנותרו}}? זה עלול לקחת מספר דקות. ניתן לעצור בכל עת."
                 },
                 "toast": {
                     "selectTwo": "נא בחר שני פריטים להשוואה",
@@ -7592,7 +7592,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {אחד נוסף} two {שניים נוספו} other {# נוספו}} {updated, plural, =0 {} one {אחד עודכן} two {שניים עודכנו} other {# עודכנו}}"
                 }
             },
             "items": {
@@ -8057,7 +8057,7 @@
                     "processing": "מעבד..."
                 },
                 "progress": "התקדמות",
-                "itemsGenerated": "{count, plural, one {נוצר פריט אחד} other {נוצרו # פריטים}}",
+                "itemsGenerated": "{count, plural, one {נוצר פריט אחד} two {נוצרו שני פריטים} other {נוצרו # פריטים}}",
                 "closeNote": "זה עשוי לקחת מספר דקות. ניתן לסגור את הדף ולחזור מאוחר יותר.",
                 "showLogs": "הצג יומני שלבים",
                 "hideLogs": "הסתר יומני שלבים",
@@ -8077,7 +8077,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "אפשר לפתוח {count, plural, one {בקשת משיכה אחת} two {שתי בקשות משיכה} other {# בקשות משיכה}} ביום ב-{upstream}. הבאה תתאפשר ב-{time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -8088,7 +8088,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "הצעה למאגר המקור דורשת קומיט אחד בלבד, ובשינוי הזה יש {count, plural, one {קומיט אחד} two {שני קומיטים} other {# קומיטים}}.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -8096,7 +8096,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "המגבלה היומית של Ever Works ב-{upstream} מוצתה: {count, plural, one {בקשת משיכה אחת} two {שתי בקשות משיכה} other {# בקשות משיכה}}. הבאה תתאפשר ב-{time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -8136,16 +8136,16 @@
                 "syncLimitReached": "סינכרנת 6 פעמים בשעה זו. נסה שוב ב-{time}.",
                 "alreadyRunning": "סנכרון כבר פועל.",
                 "upToDate": "מעודכן ביחס למאגר המקור",
-                "behind": "{count, plural, =1 {קומיט אחד אחרי מאגר המקור} other {# קומיטים אחרי מאגר המקור}}",
+                "behind": "{count, plural, =1 {קומיט אחד אחרי מאגר המקור} two {שני קומיטים אחרי מאגר המקור} other {# קומיטים אחרי מאגר המקור}}",
                 "aheadAndBehind": "{ahead} לפני, {behind} אחרי מאגר המקור",
-                "ahead": "{count, plural, =1 {קומיט אחד לפני מאגר המקור} other {# קומיטים לפני מאגר המקור}}",
+                "ahead": "{count, plural, =1 {קומיט אחד לפני מאגר המקור} two {שני קומיטים לפני מאגר המקור} other {# קומיטים לפני מאגר המקור}}",
                 "unknown": "הפער אינו ידוע",
                 "checkedAgo": "נבדק {ago}",
                 "lastSynced": "סונכרן לאחרונה {ago}",
                 "notSyncedYet": "עדיין לא סונכרן",
                 "nextSync": "הסנכרון הבא {when}",
                 "resultUpToDate": "כבר מעודכן",
-                "resultFastForwarded": "{count, plural, =1 {קומיט אחד סונכרן ממאגר המקור} other {# קומיטים סונכרנו ממאגר המקור}}",
+                "resultFastForwarded": "{count, plural, =1 {קומיט אחד סונכרן ממאגר המקור} two {שני קומיטים סונכרנו ממאגר המקור} other {# קומיטים סונכרנו ממאגר המקור}}",
                 "resultPullRequestOpened": "נפתחה בקשת משיכה לסנכרון {count} קומיטים",
                 "resultPullRequestUpdated": "בקשת המשיכה לסנכרון עודכנה ({count} קומיטים)",
                 "resultLicenseChanged": "מאגר המקור שינה את הרישיון ל-{spdx}. עיין בבקשת המשיכה לפני מיזוג.",
@@ -8154,7 +8154,7 @@
                 "openTheTask": "פתח את המשימה",
                 "resultFailed": "הסנכרון נכשל: {reason}",
                 "openPullRequest": "פתח בקשת משיכה",
-                "workflowsDisabled": "{count, plural, =1 {תהליך עבודה אחד שעבר בירושה הושבת} other {# תהליכי עבודה שעברו בירושה הושבתו}}",
+                "workflowsDisabled": "{count, plural, =1 {תהליך עבודה אחד שעבר בירושה הושבת} two {שני תהליכי עבודה שעברו בירושה הושבתו} other {# תהליכי עבודה שעברו בירושה הושבתו}}",
                 "workflowsShow": "הצג",
                 "workflowsHide": "הסתר",
                 "workflowsNote": "תהליכי עבודה שנוספו מאוחר יותר — בסנכרון ממאגר המקור או בבקשת משיכה — מושבתים לאחר כל סנכרון. הפעל אחד מהם ב-GitHub רק אם אתה סומך עליו.",
@@ -8185,9 +8185,9 @@
                     "enableBuildWorkflow": "הפעל את תהליך העבודה של הבנייה"
                 },
                 "editAccessRequired": "דרושה לך הרשאת עריכה לעבודת ה-App הזו כדי לעשות זאת.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "בקשת המשיכה לסנכרון מוזגה ({count, plural, one {קומיט אחד} two {שני קומיטים} other {# קומיטים}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "מאגר המקור שינה {count, plural, one {קובץ תהליך עבודה אחד} two {שני קובצי תהליך עבודה} other {# קובצי תהליך עבודה}}. שום דבר לא סונכרן.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -8214,8 +8214,8 @@
                 "appSpec": {
                     "statusValid": "מפרט האפליקציה תקין.",
                     "statusMeta": "Commit {sha} · נבדק {ago}",
-                    "statusWarnings": "מפרט האפליקציה תקין, עם {count, plural, =1 {אזהרה אחת} other {# אזהרות}}.",
-                    "statusInvalid": "מפרט האפליקציה ב-{branch} מכיל {count, plural, =1 {שגיאה אחת} other {# שגיאות}}.",
+                    "statusWarnings": "מפרט האפליקציה תקין, עם {count, plural, =1 {אזהרה אחת} two {שתי אזהרות} other {# אזהרות}}.",
+                    "statusInvalid": "מפרט האפליקציה ב-{branch} מכיל {count, plural, =1 {שגיאה אחת} two {שתי שגיאות} other {# שגיאות}}.",
                     "statusInvalidRunning": "עדיין מריץ את המפרט התקין האחרון מ-Commit {sha}. לא ייבנו או ייפרסו דברים חדשים עד לתיקון השגיאות.",
                     "statusInvalidNothing": "לא ניתן לבנות או לפרוס דבר עד לתיקון השגיאות.",
                     "statusMissing": "אין מפרט אפליקציה עדיין.",
@@ -8365,7 +8365,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, one {התנגשות אחת: הערך שלך נשמר.} two {שתי התנגשויות: הערכים שלך נשמרו.} other {# התנגשויות: הערכים שלך נשמרו.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9619,7 +9619,7 @@
                         "renameLinkedFromLocked": "מסמכים נעולים מקשרים למסמך הזה. בטל קודם את הנעילה שלהם כדי שאפשר יהיה לעדכן את הקישורים שבהם.",
                         "renameOrgDocumentPath": "הנתיב הזה שייך למסמך שה-Work הזה יורש מהארגון שלו. אין תמיכה בשינוי שם אליו או ממנו.",
                         "renamePathNesting": "לא ניתן לשמור מסמך בתוך הנתיב של מסמך אחר (או להכיל מסמכים אחרים תחת הנתיב שלו).",
-                        "renameLinksSkipped": "השם שונה. {count, plural, one {מסמך אחד עדיין מקשר} other {# מסמכים עדיין מקשרים}} לנתיב הישן: {paths}",
+                        "renameLinksSkipped": "השם שונה. {count, plural, one {מסמך אחד עדיין מקשר} two {שני מסמכים עדיין מקשרים} other {# מסמכים עדיין מקשרים}} לנתיב הישן: {paths}",
                         "renameForbidden": "אי אפשר לשנות את שם המסמך הזה: הוא נעול, או שאין לך הרשאה לערוך את ה-Work הזה.",
                         "renameNotFound": "המסמך הזה כבר לא קיים. טען מחדש את הדף.",
                         "renameFailed": "לא ניתן לשנות את שם המסמך. נסה שוב.",
@@ -9871,7 +9871,7 @@
                         "pending": "בבדיקה",
                         "unknown": "עדיין לא נבדק"
                     },
-                    "appSpecIssues": "{errors, plural, =0 {אין שגיאות} =1 {שגיאה אחת} other {# שגיאות}} · {warnings, plural, =0 {אין אזהרות} =1 {אזהרה אחת} other {# אזהרות}}",
+                    "appSpecIssues": "{errors, plural, =0 {אין שגיאות} =1 {שגיאה אחת} two {שתי שגיאות} other {# שגיאות}} · {warnings, plural, =0 {אין אזהרות} =1 {אזהרה אחת} two {שתי אזהרות} other {# אזהרות}}",
                     "openAppSpec": "פתח מפרט App",
                     "blueprint": "Blueprint: {id}",
                     "unavailable": "לא ניתן היה לטעון את פרטי ה-App כרגע.",
@@ -9933,7 +9933,7 @@
                     "workflowEditedByHand": "ה-workflow של הבנייה נערך ידנית.",
                     "workflowWriteFailed": "Ever Works לא הצליח לכתוב את ה-workflow של הבנייה למאגר. כלל במאגר זה דוחה את השינוי.",
                     "actionsDisabled": "GitHub Actions כבוי עבור מאגר זה.",
-                    "missingBuildValues": "ממתין ל{count, plural, =1 {ערך בנייה אחד} other {-# ערכי בנייה}}: {names}",
+                    "missingBuildValues": "ממתין ל{count, plural, =1 {ערך בנייה אחד} two {שני ערכי בנייה} other {-# ערכי בנייה}}: {names}",
                     "runnerTooSmall": "בנייה זו צריכה {needed}, אבל ה-runner למאגרים {visibility} מאפשר {max}.",
                     "tooManyBuildValues": "בנייה זו משתמשת ב-{count} ערכי בנייה; מותרים 50 לכל היותר.",
                     "buildValueTooLarge": "{name} גדול מדי להעברה לבנייה (מקסימום 48 KB).",
@@ -10038,7 +10038,7 @@
                     "deployable": "ניתן לפריסה",
                     "yes": "כן",
                     "buildValues": "ערכי בנייה",
-                    "buildValuesValue": "{count, plural, =1 {אחד סונכרן} other {# סונכרנו}}: {names}",
+                    "buildValuesValue": "{count, plural, =1 {אחד סונכרן} two {שניים סונכרנו} other {# סונכרנו}}: {names}",
                     "noBuildValues": "אין",
                     "receipt": "קבלה",
                     "verification": "אימות",
@@ -10069,7 +10069,7 @@
                 },
                 "errors": {
                     "loadFailed": "לא ניתן היה לטעון את הבניות. נסה לרענן את הדף.",
-                    "rebuildRateLimited": "הפעלת יותר מדי בניות בשעה זו. נסה שוב בעוד {minutes, plural, =1 {דקה אחת} other {# דקות}}.",
+                    "rebuildRateLimited": "הפעלת יותר מדי בניות בשעה זו. נסה שוב בעוד {minutes, plural, =1 {דקה אחת} two {שתי דקות} other {# דקות}}.",
                     "commitNotReachable": "ה-commit הזה אינו נמצא בענף שבמעקב.",
                     "nothingToBuild": "עבודת App זו מריצה אימג' שפורסם, כך שאין מה לבנות.",
                     "notCancellable": "בנייה זו כבר הסתיימה, ולכן לא ניתן לבטל אותה.",
@@ -10164,7 +10164,7 @@
                 "source": "מקור",
                 "buildsLink": "ראה בניות",
                 "buildsHint": "בניות ממשיכות לרוץ בלי קשר ליעד.",
-                "stale": "נבדק לאחרונה לפני {minutes, plural, =1 {דקה אחת} other {# דקות}}",
+                "stale": "נבדק לאחרונה לפני {minutes, plural, =1 {דקה אחת} two {שתי דקות} other {# דקות}}",
                 "status": {
                     "notDeployed": "לא נפרס",
                     "live": "פעיל",
@@ -10394,7 +10394,7 @@
                     "title": "סביבה",
                     "description": "הערכים שאיתם האפליקציה הזו רצה. ערכים סודיים לעולם אינם מוצגים — רק האם הם מוגדרים.",
                     "summary": "{set} מתוך {total} מוגדרים",
-                    "missingRequired": "{count, plural, one {חסר ערך חובה אחד} other {חסרים # ערכי חובה}}",
+                    "missingRequired": "{count, plural, one {חסר ערך חובה אחד} two {חסרים שני ערכי חובה} other {חסרים # ערכי חובה}}",
                     "loading": "קורא את הסביבה…",
                     "unavailable": "עדיין לא ניתן לערוך ערכי סביבה במופע הזה.",
                     "error": "לא ניתן היה לקרוא את הסביבה. טען מחדש את הדף כדי לנסות שוב.",
@@ -10453,9 +10453,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {אין מה לייבא} one {ייבא שינוי אחד} two {ייבא שני שינויים} other {ייבא # שינויים}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {לא השתנה דבר} one {יובא ערך אחד} two {יובאו שני ערכים} other {יובאו # ערכים}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -10508,7 +10508,7 @@
                     "empty": "מפרט האפליקציה הזו אינו מצהיר על תלויות.",
                     "provider": "ספק: {label}",
                     "size": "{size} GiB",
-                    "attempts": "{count, plural, one {ניסיון אחד} other {# ניסיונות}}",
+                    "attempts": "{count, plural, one {ניסיון אחד} two {שני ניסיונות} other {# ניסיונות}}",
                     "noReason": "לא נרשמה סיבה.",
                     "deployRetries": "פריסה חוזרת מנסה שוב באופן אוטומטי — או לחצו עכשיו על ״נסה שוב״.",
                     "retry": "נסה שוב",
@@ -11336,7 +11336,7 @@
                 "tabPaste": "הדבק כתובת URL",
                 "tabCatalog": "עיין בקטלוג ה-Apps",
                 "catalogComingSoon": "קטלוג ה-Apps ייפתח כאן בקרוב. בינתיים, הדבק כתובת URL של מאגר.",
-                "stars": "{count, plural, =1 {כוכב אחד} other {# כוכבים}}",
+                "stars": "{count, plural, =1 {כוכב אחד} two {שני כוכבים} other {# כוכבים}}",
                 "defaultBranch": "ענף ברירת מחדל: {branch}",
                 "largeRepository": "מאגר גדול ({size})",
                 "moved": "הועבר אל {fullName}",
@@ -11502,7 +11502,7 @@
             "settings": {
                 "title": "חיבורי ספקי Git",
                 "subtitle": "חבר את חשבונות ספקי ה-git שלך לייבוא מאגרים, יצירת עבודות וניהול הפרויקטים שלך.",
-                "connectedCount": "{count, plural, =0 {אין ספקים מחוברים} =1 {1 ספק מחובר} other {# ספקים מחוברים}}",
+                "connectedCount": "{count, plural, =0 {אין ספקים מחוברים} =1 {1 ספק מחובר} two {שני ספקים מחוברים} other {# ספקים מחוברים}}",
                 "noProvidersConnected": "אין ספקים מחוברים",
                 "canImport": "ניתן לייבא ולנהל מאגרים",
                 "connectToStart": "חבר ספק כדי להתחיל",
@@ -12730,7 +12730,7 @@
             "featuredBadge": "מומלץ",
             "defaultBadge": "ברירת מחדל",
             "empty": "אין תבניות התואמות לחיפוש שלך.",
-            "resultCount": "{count, plural, =0 {אין תבניות} one {# תבנית} other {# תבניות}}",
+            "resultCount": "{count, plural, =0 {אין תבניות} one {# תבנית} two {שתי תבניות} other {# תבניות}}",
             "origin": {
                 "standard": "תקן",
                 "forked": "מפוצל",
@@ -14218,9 +14218,9 @@
         },
         "promptComposer": {
             "status": {
-                "uploading": "{count, plural, one {מעלה קובץ אחד} other {מעלה # קבצים}}",
-                "failed": "{count, plural, one {העלאה אחת נכשלה} other {# העלאות נכשלו}}",
-                "attached": "{count, plural, one {צורף קובץ אחד} other {צורפו # קבצים}}"
+                "uploading": "{count, plural, one {מעלה קובץ אחד} two {מעלה שני קבצים} other {מעלה # קבצים}}",
+                "failed": "{count, plural, one {העלאה אחת נכשלה} two {שתי העלאות נכשלו} other {# העלאות נכשלו}}",
+                "attached": "{count, plural, one {צורף קובץ אחד} two {צורפו שני קבצים} other {צורפו # קבצים}}"
             },
             "uploadingPercent": "מעלה: {progress} אחוז",
             "uploadFailed": "ההעלאה נכשלה",
@@ -14277,8 +14277,8 @@
                 "collapseTitle": "{name} — יש ללחוץ לכיווץ",
                 "remove": "הסרת התיקייה {name}",
                 "failed": "נכשלו: {failed} מתוך {count}",
-                "uploading": "{progress}% · {count, plural, one {קובץ אחד} other {# קבצים}}",
-                "ready": "{count, plural, one {קובץ אחד} other {# קבצים}} · {size}"
+                "uploading": "{progress}% · {count, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}}",
+                "ready": "{count, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}} · {size}"
             },
             "preview": {
                 "dialog": "תצוגה מקדימה של קובץ מצורף: {name}",

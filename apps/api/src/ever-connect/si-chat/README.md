@@ -1,0 +1,41 @@
+# Protected answer storage
+
+This directory contains a server-side storage adapter and a removal job. Nothing imports them at startup. There is no chat route, event subscription, timer, display component or model call here. The switch alone cannot enable a live feature.
+
+## Schema rollout
+
+The migration is independent of the runtime switch. Normal API boot with migrations enabled and schema synchronization off discovers the compiled migration, even when chat is off. It creates the result table, its primary key, three indexes and a cascading foreign key. It requires the existing conversation message table and its ID column. Missing either stops migration-enabled startup. The migration does not rewrite existing messages. Reverting it drops the table while it is empty and refuses once it holds a row, so stored answers and removal notices are never lost.
+
+A synchronization-only installation skips this migration. It has no result entity to synchronize. Verify that the table exists and the migration completed before connecting any runtime entry point.
+
+## Storage boundary
+
+Use the existing member's private conversation. Only a sent, system-authored assistant message containing exactly `DISPLAY_ONLY_CONTEXT` can anchor an answer. The conversation and message must both match the tenant and organization. The conversation must belong to this user and have no other participants, agent or work context. A normal message, an attachment, a reply or a shared thread cannot serve as a placeholder.
+
+The marker on the ordinary message replaces a separate `usedEverSi` column. The additive table stores a single encrypted bundle per message, including the answer, request IDs, result kinds, result data types and result bodies. This avoids separate result and answer writes. A bundle stores at most 32 results and 46,000 bytes of encoded plaintext. The current encryption envelope uses at most 61,381 bytes for that input. A separate 64,000-byte limit rejects oversized envelopes. A withdrawal affecting any result retires the whole answer and all of its evidence together, including otherwise permitted results in that answer. Separate messages retain their own grants.
+
+The database can examine the scope, timestamps and grant history without decrypting an answer. The encrypted copy binds the answer to that same message, scope, creation time and grant history. Removal clears the ciphertext, grant history and next check time in one update. The row retains only its keys, creation time and a fixed removal code. A retired message cannot be reused. Deleting the parent message also removes its associated storage through the foreign key.
+
+## Host contract
+
+- Only construct `ProtectedResults` in a trusted server module. The exact opt-in is `EVER_WORKS_SI_CHAT_ENABLED=true`. The host must supply the existing encryption service with a key. Plaintext fallback is refused.
+- Authorize the session and derive tenant, organization and member IDs on the server for every request. Load the placeholder through the protected chat path. Keep ordinary history, exports, tools, agent runs and model inputs separate from the decrypted view.
+- Supply current membership, active tie and individual data-type grants through `CurrentAuthority`. Each must have a positive, durable epoch that changes on withdrawal and reinstatement. A send-choices version alone cannot prove continuity. Return `null` only for confirmed loss of access. Throw on uncertainty or outage. Reads then fail closed and the job can retry. If the private conversation or message has independently lost its scope, the job can retire that bundle even when the former authority is unavailable.
+- Call `begin` before generation. Supply only authorized, organization-filtered results and their complete data types from a verified server response to the returned save function. Never accept user-specified grant epochs, result labels or payloads. Treat any failed save as unavailable and reconcile the existing message before retrying. Duplicate and missing-parent conflicts report unavailability. `ProtectedResultStorageError` indicates another insert failure for operational monitoring. Never expose driver errors or retry a generation on this signal.
+- Treat `read` as a potentially mutating operation. It can retire a withdrawn answer or corrupt grant history. Never cache or replay decrypted content. Render only to the authenticated owner. It returns a display-only envelope. A data-type removal code is intended for the localized line `Removed: it used <data type>, which Ever SI no longer sends to Ever Works`. Use a generic access notice for `access`. Never insert previous answer text, request IDs or exception details into a notice.
+
+## Removal and outstanding integration
+
+Call `sendChoicesChanged`, `tieEnded` and `memberLeft` after the corresponding change commits. The first two hooks keep distinct event names and share one organization-wide check. Events only request a recheck. The current authority decides which results are retired. Run `catchUp` for every organization with retained rows, including ended ties and organizations whose parent scope was cleared. A list of only active organizations would miss retained rows. Schedule it at most halfway through the configured removal window, allowing time for the scan to finish. The window defaults to 60 minutes and accepts 5 through 60 minutes via `EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN`. Each successful check makes the row due again at the half-window. Each call checks at most 100 records. Persist a returned `next` checkpoint in private job state and pass it to the same hook and scope until no checkpoint remains. Never take a checkpoint from an event or request. Never publish or log one. If it is lost, restart the full check. Start a fresh scan for a new event. Treat hook rejections as job failures and retry pending checks from the beginning. Monitor completion and backlog without content.
+
+The stored grant history must match the canonical text bound inside the encrypted answer. A format change requires an explicit migration. Missing or malformed history retires the bundle with a generic notice. A lost update is a safe no-op only after confirming another check cleared the payload. Any inconsistent outcome remains unavailable.
+
+The production authority, durable epochs, protected placeholder writer, API guards, event handlers, scheduler, export checks and localized notices still need integration. The current Company SI response carries only a source, record ID and observation time per evidence item. Neither that list nor a receipt proves continuous membership, source availability or grant history. Keep its existing live authorization probe. Do not persist these responses through this adapter. Before integrating any source with independently retractable records, require an authoritative recheck for each record, including edits and expiry.
+
+## Driver checks
+
+Run the API Jest suites under `ever-connect/si-chat`. SQLite runs in memory. The database test uses minimal parent tables on SQLite and creates the three PostgreSQL parent tables from the registered Works entity metadata. It replays the migration on a populated table, checks the three indexes and the foreign key, and covers competing writes and removals.
+
+PostgreSQL is optional. Only run it on a fresh isolated loopback cluster with synthetic data. Provision an unprivileged login named `works_result_` followed by 16 random lowercase hexadecimal characters. Create a database and an empty schema of that name, give the login ownership of just the schema and set its search path to that schema. The role needs LOGIN and NOINHERIT with no elevated privileges. Supply `WORKS_RESULT_TEST_PORT`, `WORKS_RESULT_TEST_USER` and `WORKS_RESULT_TEST_PASSWORD` (64 random lowercase hexadecimal characters). The test has no host or connection URL setting. It creates fixtures in that empty schema and leaves them in the disposable cluster. It makes no changes to a shared database.
+
+The tests cover SQLite and a disposable PostgreSQL 19 server. MySQL and the operational removal deadline remain unverified.

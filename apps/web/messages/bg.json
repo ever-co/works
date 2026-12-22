@@ -2785,7 +2785,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "Вече имате {count, plural, one {# отворена заявка} other {# отворени заявки}} към {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -5667,7 +5667,7 @@
                     "expiresAt": "Изтича",
                     "expired": "Изтекъл",
                     "revoke": "Анулирай",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Сменен",
                     "revoked": "Токенът за регистрация е анулиран.",
                     "revokeTitle": "Да се анулира ли този токен за регистрация?",
                     "revokeDescription": "Токенът спира да работи веднага. Машината, за която е издаден, няма да може да се регистрира, докато не издадете нов.",
@@ -7592,7 +7592,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# добавен} other {# добавени}} {updated, plural, =0 {} one {# обновен} other {# обновени}}"
                 }
             },
             "items": {
@@ -8077,7 +8077,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "Можете да отваряте по {count, plural, one {# заявка} other {# заявки}} на ден към {upstream}. Следваща възможна заявка: {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -8088,7 +8088,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "Предложението към изходното хранилище трябва да е от един комит, а тази промяна има {count, plural, one {# комит} other {# комита}}.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -8096,7 +8096,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works достигна дневния си лимит от {count, plural, one {# заявка} other {# заявки}} към {upstream}. Следваща възможна заявка: {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -8185,9 +8185,9 @@
                     "enableBuildWorkflow": "Включи работния поток за компилация"
                 },
                 "editAccessRequired": "Нужен ви е достъп за редактиране на тази App Работа, за да направите това.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "Заявката за синхронизиране е слята ({count, plural, one {# комит} other {# комита}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "Изходното хранилище промени {count, plural, one {# файл с работен поток} other {# файла с работни потоци}}. Нищо не е синхронизирано.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -8365,7 +8365,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, one {# конфликт: вашата стойност е запазена.} other {# конфликта: вашите стойности са запазени.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10453,9 +10453,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Няма какво да се импортира} one {Импортирай # промяна} other {Импортирай # промени}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Нищо не е променено} one {# стойност е импортирана} other {# стойности са импортирани}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",

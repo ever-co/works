@@ -2754,7 +2754,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "คุณมีพูลรีเควสต์ที่เปิดอยู่ {count, plural, other {# รายการ}}บน {upstream} แล้ว",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3030,7 +3030,7 @@
                 "installFailed": "ติดตั้งไม่สำเร็จ"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {ยังไม่มีทักษะที่เขียนเอง} other {ทักษะที่เขียนเอง # รายการ}}",
                 "new": "New Skill",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5427,7 +5427,7 @@
                     "expiresAt": "หมดอายุ",
                     "expired": "หมดอายุแล้ว",
                     "revoke": "เพิกถอน",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "หมุนเวียนแล้ว",
                     "revoked": "เพิกถอนโทเค็นลงทะเบียนแล้ว",
                     "revokeTitle": "เพิกถอนโทเค็นลงทะเบียนนี้หรือไม่?",
                     "revokeDescription": "โทเค็นจะหยุดทำงานทันที เครื่องที่โทเค็นนี้สร้างขึ้นมาให้จะลงทะเบียนไม่ได้จนกว่าคุณจะออกโทเค็นใหม่",
@@ -7352,7 +7352,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} other {เพิ่ม # รายการ}} {updated, plural, =0 {} other {อัปเดต # รายการ}}"
                 }
             },
             "items": {
@@ -7837,7 +7837,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "คุณเปิดพูลรีเควสต์บน {upstream} ได้ {count, plural, other {# รายการ}}ต่อวัน รายการถัดไปเปิดได้เมื่อ {time}",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -7848,7 +7848,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "การเสนอไปยังที่เก็บต้นทางต้องมีเพียงคอมมิตเดียว แต่การเปลี่ยนแปลงนี้มี {count, plural, other {# คอมมิต}}",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -7856,7 +7856,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works เปิดพูลรีเควสต์บน {upstream} ครบขีดจำกัดรายวัน {count, plural, other {# รายการ}}แล้ว รายการถัดไปเปิดได้เมื่อ {time}",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7945,9 +7945,9 @@
                     "enableBuildWorkflow": "เปิดใช้งานเวิร์กโฟลว์การสร้าง"
                 },
                 "editAccessRequired": "คุณต้องมีสิทธิ์แก้ไข App Work นี้จึงจะทำสิ่งนั้นได้",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "ผสานพูลรีเควสต์การซิงค์แล้ว ({count, plural, other {# คอมมิต}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "ที่เก็บต้นทางเปลี่ยนไฟล์เวิร์กโฟลว์ {count, plural, other {# ไฟล์}} ยังไม่มีการซิงค์ใดๆ",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -8125,7 +8125,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {ความขัดแย้ง # รายการ: เก็บค่าของคุณไว้แล้ว}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10213,9 +10213,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {ไม่มีอะไรให้นำเข้า} other {นำเข้าการเปลี่ยนแปลง # รายการ}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {ไม่มีการเปลี่ยนแปลง} other {นำเข้าค่าแล้ว # รายการ}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
