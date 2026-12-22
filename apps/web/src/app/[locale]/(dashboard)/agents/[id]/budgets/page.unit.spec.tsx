@@ -47,6 +47,7 @@ async function renderPage() {
         params: Promise.resolve({ id: 'agent-1', locale: 'en' }),
     });
     render(page);
+    expect(budgetsClient).toHaveBeenCalledTimes(1);
     return budgetsClient.mock.calls[0][0];
 }
 

@@ -78,11 +78,11 @@ describe('AgentBudgetsClient', () => {
 
         await click('readError.retry');
 
+        expect(await screen.findByTestId('agent-budget-cap-input')).toBeInTheDocument();
         expect(getBudget).toHaveBeenCalledTimes(2);
         expect(getBudget).toHaveBeenLastCalledWith('agent-1');
         expect(screen.queryByRole('alert')).toBeNull();
         expect(screen.getByText('Spent this period')).toBeInTheDocument();
-        expect(screen.getByTestId('agent-budget-cap-input')).toBeInTheDocument();
     });
 
     it('says the budget could not be loaded when a refresh fails', async () => {
@@ -91,7 +91,7 @@ describe('AgentBudgetsClient', () => {
 
         await click('Refresh');
 
-        expect(screen.getByRole('alert')).toHaveTextContent('readError.title');
+        expect(await screen.findByRole('alert')).toHaveTextContent('readError.title');
         expect(screen.queryByTestId('agent-budget-cap-input')).toBeNull();
     });
 });
