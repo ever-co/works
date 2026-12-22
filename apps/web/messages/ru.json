@@ -3357,6 +3357,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Что нового",
+            "controlLabel": "Что нового",
+            "controlLabelUnread": "Что нового, непрочитанных: {count}",
+            "close": "Закрыть «Что нового»",
+            "subtitleUnread": "Непрочитанных обновлений: {count}",
+            "subtitleUnreadOne": "1 непрочитанное обновление",
+            "subtitleCaughtUp": "Всё прочитано",
+            "markAllRead": "Отметить все как прочитанные",
+            "markedAllRead": "Всё прочитано",
+            "unread": "Не прочитано",
+            "pinned": "Закреплено",
+            "filters": {
+                "label": "Фильтр обновлений по разделам",
+                "all": "Все",
+                "agents": "Агенты и миссии",
+                "decisions": "Решения и безопасность",
+                "knowledge": "Знания и Memory",
+                "connections": "Подключения и компьютеры",
+                "costs": "Запуски и расходы",
+                "platform": "Платформа",
+                "emptyTooltip": "В этом разделе пока нет обновлений"
+            },
+            "kinds": {
+                "new": "Новое",
+                "improved": "Улучшено",
+                "fixed": "Исправлено",
+                "security": "Безопасность"
+            },
+            "empty": {
+                "title": "Обновлений пока нет",
+                "description": "Новые релизы появятся здесь."
+            },
+            "emptyFiltered": {
+                "title": "Здесь пока ничего нет",
+                "description": "В разделе «{category}» нет обновлений.",
+                "action": "Показать все обновления"
+            },
+            "error": {
+                "title": "Не удалось загрузить обновления.",
+                "retry": "Повторить"
+            }
+        },
+        "helpCenter": {
+            "title": "Справка",
+            "tabLabel": "Руководство",
+            "openTooltip": "Справка: нажмите ?",
+            "close": "Закрыть справку",
+            "searchLabel": "Поиск по руководству",
+            "searchPlaceholder": "Поиск по руководству…",
+            "clearSearch": "Очистить поиск",
+            "onThisScreen": "На этом экране",
+            "browse": "Обзор",
+            "articleCount": "{count, plural, one {# статья} few {# статьи} many {# статей} other {# статьи}}",
+            "resultCount": "{count, plural, one {# результат} few {# результата} many {# результатов} other {# результата}}",
+            "noResults": "По запросу «{query}» ничего не найдено.",
+            "back": "Назад к справке",
+            "reviewedOn": "Проверено: {date}",
+            "onThisPage": "На этой странице",
+            "related": "Связанные статьи",
+            "openScreen": "Открыть «{screen}»",
+            "buildStamp": "Руководство для сборки {version} · {commit}",
+            "openFullPage": "Открыть полную страницу",
+            "pageSubtitle": "Руководство для сборки, которой вы пользуетесь.",
+            "englishOnly": "Эта статья доступна только на английском языке.",
+            "headingMoved": "Этот раздел перемещён. Вот вся статья целиком.",
+            "dismiss": "Закрыть",
+            "externalLink": "Откроется вне приложения",
+            "loadingArticle": "Загрузка статьи…",
+            "bodyUnavailable": "Полный текст этой статьи сейчас недоступен.",
+            "readOnDocsSite": "Прочитать на сайте документации",
+            "retry": "Повторить",
+            "sections": {
+                "startHere": "Начните отсюда",
+                "runningTheLoop": "Ежедневный рабочий цикл",
+                "yourAgents": "Ваши агенты",
+                "setupAndConnections": "Настройка и подключения",
+                "moneyAndLimits": "Деньги и лимиты",
+                "whenSomethingGoesWrong": "Когда что-то идёт не так"
+            },
+            "notInBuild": {
+                "title": "В этой сборке такой статьи нет.",
+                "body": "Это развертывание работает на версии {version}. Статью, на которую вела ссылка, могли добавить позже или удалить.",
+                "bodyUnknownVersion": "Статью, на которую вела ссылка, могли добавить позже или удалить.",
+                "suggestions": "Возможно, вы искали:",
+                "browseAll": "Просмотреть все статьи"
+            },
+            "link": {
+                "howThisWorks": "Как это работает",
+                "whyAmISeeingThis": "Почему я это вижу?"
+            }
+        },
         "activity": {
             "title": "Журнал активности",
             "subtitle": "Отслеживайте все операции по работам",
@@ -5846,9 +5938,25 @@
             "more": "+{n} ещё",
             "source": {
                 "work": "Работа",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "mission": "Миссия",
+                "recurringTask": "повторяющаяся задача",
+                "agentHeartbeat": "сигнал агента",
+                "workSchedule": "расписание Work",
+                "missionTick": "цикл миссии",
+                "sourceValidation": "проверка источников",
+                "dataSync": "синхронизация данных",
+                "inboundTrigger": "триггер",
+                "nodeSchedule": "расписание компьютера",
+                "appUpstreamSync": "синхронизация с оригиналом"
+            },
+            "todayTitle": "Сегодня",
+            "ranAt": "выполнено в {time}",
+            "emptyTitle": "На сегодня ничего не запланировано.",
+            "emptyAction": "Запланировать что-нибудь",
+            "nothingElse": "На сегодня больше ничего не запланировано.",
+            "statusPaused": "приостановлено",
+            "statusError": "ошибка",
+            "ranLabel": "Уже выполнено сегодня"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12964,6 +13072,61 @@
             "alsoSignOutEverId": "Также выйти из Ever ID",
             "cancel": "Отмена",
             "confirm": "Выйти"
+        },
+        "about": {
+            "title": "О приложении",
+            "product": {
+                "description": "Мастерская для ИИ: расширяемая агентная среда выполнения с открытым исходным кодом, которая исследует, запускает и поддерживает целые компании, 24/7.",
+                "license": "Открытый исходный код, выпускается по лицензии <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Сведения о версии",
+                "web": "Веб-приложение",
+                "api": "API",
+                "inSync": "Сборки совпадают",
+                "different": "Разные сборки",
+                "apiUnavailable": "API не сообщил свою версию.",
+                "viewCommit": "Посмотреть коммит {sha} на GitHub",
+                "ref": "Из {ref}",
+                "builtAt": "Собрано: {time}"
+            },
+            "environment": {
+                "title": "Среда",
+                "build": "Сборка",
+                "name": "Среда",
+                "apiAddress": "Адрес API",
+                "copyApiAddress": "Копировать адрес API",
+                "copied": "Скопировано",
+                "copyFailed": "Не удалось скопировать. Выделите адрес, чтобы скопировать его.",
+                "notAvailable": "Недоступно",
+                "builds": {
+                    "development": "Разработка",
+                    "production": "Продакшен"
+                },
+                "names": {
+                    "local": "Локальная",
+                    "dev": "Разработка (dev)",
+                    "stage": "Предпродакшен (stage)",
+                    "prod": "Продакшен (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Узнать больше",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "На GitHub",
+                "description": "Ever Works разрабатывается открыто: следите за релизами, сообщайте о проблемах или участвуйте в разработке.",
+                "repository": "Репозиторий",
+                "releases": "Релизы",
+                "issues": "Проблемы",
+                "pullRequests": "Пул-реквесты",
+                "contributors": "Контрибьюторы",
+                "contributingGuide": "Руководство для контрибьюторов"
+            },
+            "opensInNewTab": "(откроется в новой вкладке)"
         },
         "commandPalette": {
             "trigger": "Поиск…",

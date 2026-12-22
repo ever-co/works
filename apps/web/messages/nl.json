@@ -3357,6 +3357,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Wat is er nieuw",
+            "controlLabel": "Wat is er nieuw",
+            "controlLabelUnread": "Wat is er nieuw: {count} ongelezen",
+            "close": "“Wat is er nieuw” sluiten",
+            "subtitleUnread": "{count} ongelezen updates",
+            "subtitleUnreadOne": "1 ongelezen update",
+            "subtitleCaughtUp": "Alles gelezen",
+            "markAllRead": "Alles als gelezen markeren",
+            "markedAllRead": "Alles gelezen",
+            "unread": "Ongelezen",
+            "pinned": "Vastgezet",
+            "filters": {
+                "label": "Updates filteren op onderdeel",
+                "all": "Alle",
+                "agents": "Agenten en missies",
+                "decisions": "Beslissingen en veiligheid",
+                "knowledge": "Kennis en Memory",
+                "connections": "Verbindingen en computers",
+                "costs": "Runs en kosten",
+                "platform": "Platform",
+                "emptyTooltip": "Nog geen updates in dit onderdeel"
+            },
+            "kinds": {
+                "new": "Nieuw",
+                "improved": "Verbeterd",
+                "fixed": "Opgelost",
+                "security": "Beveiliging"
+            },
+            "empty": {
+                "title": "Nog geen updates",
+                "description": "Nieuwe releases verschijnen hier."
+            },
+            "emptyFiltered": {
+                "title": "Hier staat nog niets",
+                "description": "Geen updates in “{category}”.",
+                "action": "Alle updates tonen"
+            },
+            "error": {
+                "title": "De updates konden niet worden geladen.",
+                "retry": "Opnieuw proberen"
+            }
+        },
+        "helpCenter": {
+            "title": "Hulp",
+            "tabLabel": "Handleiding",
+            "openTooltip": "Hulp: druk op ?",
+            "close": "Hulp sluiten",
+            "searchLabel": "Handleiding doorzoeken",
+            "searchPlaceholder": "Handleiding doorzoeken…",
+            "clearSearch": "Zoekopdracht wissen",
+            "onThisScreen": "Op dit scherm",
+            "browse": "Bladeren",
+            "articleCount": "{count, plural, one {1 artikel} other {# artikelen}}",
+            "resultCount": "{count, plural, one {1 resultaat} other {# resultaten}}",
+            "noResults": "Geen resultaten voor “{query}”.",
+            "back": "Terug naar Hulp",
+            "reviewedOn": "Nagekeken op {date}",
+            "onThisPage": "Op deze pagina",
+            "related": "Gerelateerd",
+            "openScreen": "“{screen}” openen",
+            "buildStamp": "Handleiding voor build {version} · {commit}",
+            "openFullPage": "Volledige pagina openen",
+            "pageSubtitle": "De handleiding voor de build die je gebruikt.",
+            "englishOnly": "Dit artikel is alleen in het Engels beschikbaar.",
+            "headingMoved": "Dat gedeelte is verplaatst. Hier is het hele artikel.",
+            "dismiss": "Sluiten",
+            "externalLink": "Opent buiten de app",
+            "loadingArticle": "Artikel laden…",
+            "bodyUnavailable": "De volledige tekst van dit artikel is op dit moment niet beschikbaar.",
+            "readOnDocsSite": "Lezen op de documentatiesite",
+            "retry": "Opnieuw proberen",
+            "sections": {
+                "startHere": "Begin hier",
+                "runningTheLoop": "De dagelijkse cyclus aansturen",
+                "yourAgents": "Je agents",
+                "setupAndConnections": "Configuratie en verbindingen",
+                "moneyAndLimits": "Geld en limieten",
+                "whenSomethingGoesWrong": "Als er iets misgaat"
+            },
+            "notInBuild": {
+                "title": "Dat artikel zit niet in deze build.",
+                "body": "Deze implementatie draait op {version}. Het artikel dat je wilde openen, is misschien later toegevoegd of verwijderd.",
+                "bodyUnknownVersion": "Het artikel dat je wilde openen, is misschien later toegevoegd of verwijderd.",
+                "suggestions": "Bedoelde je?",
+                "browseAll": "Door alle artikelen bladeren"
+            },
+            "link": {
+                "howThisWorks": "Zo werkt dit",
+                "whyAmISeeingThis": "Waarom zie ik dit?"
+            }
+        },
         "activity": {
             "title": "Activiteitenlogboek",
             "subtitle": "Volg alle bewerkingen in je werken",
@@ -5846,9 +5938,25 @@
             "more": "+{n} meer",
             "source": {
                 "work": "Werk",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "mission": "Missie",
+                "recurringTask": "terugkerende taak",
+                "agentHeartbeat": "heartbeat",
+                "workSchedule": "Work-planning",
+                "missionTick": "missiecyclus",
+                "sourceValidation": "broncontrole",
+                "dataSync": "gegevenssynchronisatie",
+                "inboundTrigger": "trigger",
+                "nodeSchedule": "computerplanning",
+                "appUpstreamSync": "upstream-synchronisatie"
+            },
+            "todayTitle": "Vandaag",
+            "ranAt": "uitgevoerd om {time}",
+            "emptyTitle": "Vandaag staat er niets gepland.",
+            "emptyAction": "Iets instellen",
+            "nothingElse": "Vandaag staat er verder niets gepland.",
+            "statusPaused": "gepauzeerd",
+            "statusError": "fout",
+            "ranLabel": "Vandaag al uitgevoerd"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12964,6 +13072,61 @@
             "alsoSignOutEverId": "Ook afmelden bij Ever ID",
             "cancel": "Annuleren",
             "confirm": "Afmelden"
+        },
+        "about": {
+            "title": "Info",
+            "product": {
+                "description": "De werkplaats voor AI: een uitbreidbare, agentgebaseerde open-source-runtime die complete bedrijven onderzoekt, lanceert en onderhoudt, 24/7.",
+                "license": "Open source, uitgebracht onder de <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Versiegegevens",
+                "web": "Web-app",
+                "api": "API",
+                "inSync": "Zelfde build",
+                "different": "Verschillende builds",
+                "apiUnavailable": "De API heeft haar versie niet doorgegeven.",
+                "viewCommit": "Commit {sha} op GitHub bekijken",
+                "ref": "Uit {ref}",
+                "builtAt": "Gebouwd: {time}"
+            },
+            "environment": {
+                "title": "Omgeving",
+                "build": "Build",
+                "name": "Omgeving",
+                "apiAddress": "API-adres",
+                "copyApiAddress": "API-adres kopiëren",
+                "copied": "Gekopieerd",
+                "copyFailed": "Kopiëren is niet gelukt. Selecteer het adres om het te kopiëren.",
+                "notAvailable": "Niet beschikbaar",
+                "builds": {
+                    "development": "Ontwikkeling",
+                    "production": "Productie"
+                },
+                "names": {
+                    "local": "Lokaal",
+                    "dev": "Ontwikkeling (dev)",
+                    "stage": "Preproductie (stage)",
+                    "prod": "Productie (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Meer informatie",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "Op GitHub",
+                "description": "Ever Works wordt openbaar ontwikkeld: volg de releases, meld een probleem of draag bij.",
+                "repository": "Repository",
+                "releases": "Releases",
+                "issues": "Issues",
+                "pullRequests": "Pull requests",
+                "contributors": "Bijdragers",
+                "contributingGuide": "Handleiding voor bijdragers"
+            },
+            "opensInNewTab": "(opent in een nieuw tabblad)"
         },
         "commandPalette": {
             "trigger": "Zoeken…",

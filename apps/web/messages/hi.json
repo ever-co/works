@@ -3357,6 +3357,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "नया क्या है",
+            "controlLabel": "नया क्या है",
+            "controlLabelUnread": "नया क्या है, अपठित: {count}",
+            "close": "“नया क्या है” बंद करें",
+            "subtitleUnread": "आपने {count} अपडेट नहीं पढ़े हैं",
+            "subtitleUnreadOne": "आपने 1 अपडेट नहीं पढ़ा है",
+            "subtitleCaughtUp": "आप सब पढ़ चुके हैं",
+            "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+            "markedAllRead": "आप सब पढ़ चुके हैं",
+            "unread": "अपठित",
+            "pinned": "पिन किया गया",
+            "filters": {
+                "label": "क्षेत्र के अनुसार अपडेट फ़िल्टर करें",
+                "all": "सभी",
+                "agents": "एजेंट और मिशन",
+                "decisions": "निर्णय और सुरक्षा",
+                "knowledge": "ज्ञान और Memory",
+                "connections": "कनेक्शन और कंप्यूटर",
+                "costs": "रन और लागत",
+                "platform": "प्लेटफ़ॉर्म",
+                "emptyTooltip": "इस क्षेत्र में अभी तक कोई अपडेट नहीं"
+            },
+            "kinds": {
+                "new": "नया",
+                "improved": "बेहतर किया गया",
+                "fixed": "ठीक किया गया",
+                "security": "सुरक्षा"
+            },
+            "empty": {
+                "title": "अभी तक कोई अपडेट नहीं",
+                "description": "नई रिलीज़ यहाँ दिखाई देंगी।"
+            },
+            "emptyFiltered": {
+                "title": "यहाँ अभी तक कुछ नहीं है",
+                "description": "“{category}” में कोई अपडेट नहीं।",
+                "action": "सभी अपडेट दिखाएँ"
+            },
+            "error": {
+                "title": "अपडेट लोड नहीं हो सके।",
+                "retry": "पुनः प्रयास करें"
+            }
+        },
+        "helpCenter": {
+            "title": "सहायता",
+            "tabLabel": "मैनुअल",
+            "openTooltip": "सहायता: ? दबाएँ",
+            "close": "सहायता बंद करें",
+            "searchLabel": "मैनुअल में खोजें",
+            "searchPlaceholder": "मैनुअल में खोजें…",
+            "clearSearch": "खोज साफ़ करें",
+            "onThisScreen": "इस स्क्रीन पर",
+            "browse": "ब्राउज़ करें",
+            "articleCount": "{count, plural, one {# लेख} other {# लेख}}",
+            "resultCount": "{count, plural, one {# परिणाम} other {# परिणाम}}",
+            "noResults": "“{query}” के लिए कोई परिणाम नहीं।",
+            "back": "सहायता पर वापस जाएँ",
+            "reviewedOn": "समीक्षा की तारीख: {date}",
+            "onThisPage": "इस पेज पर",
+            "related": "संबंधित लेख",
+            "openScreen": "“{screen}” खोलें",
+            "buildStamp": "बिल्ड {version} · {commit} का मैनुअल",
+            "openFullPage": "पूरा पेज खोलें",
+            "pageSubtitle": "आपके यहाँ चल रहे बिल्ड का मैनुअल।",
+            "englishOnly": "यह लेख केवल अंग्रेज़ी में उपलब्ध है।",
+            "headingMoved": "वह अनुभाग कहीं और चला गया है। यह रहा पूरा लेख।",
+            "dismiss": "बंद करें",
+            "externalLink": "ऐप के बाहर खुलता है",
+            "loadingArticle": "लेख लोड हो रहा है…",
+            "bodyUnavailable": "इस लेख का पूरा पाठ अभी उपलब्ध नहीं है।",
+            "readOnDocsSite": "इसे दस्तावेज़ीकरण साइट पर पढ़ें",
+            "retry": "पुनः प्रयास करें",
+            "sections": {
+                "startHere": "यहाँ से शुरू करें",
+                "runningTheLoop": "रोज़ का चक्र चलाना",
+                "yourAgents": "आपके एजेंट",
+                "setupAndConnections": "सेटअप और कनेक्शन",
+                "moneyAndLimits": "पैसा और सीमाएँ",
+                "whenSomethingGoesWrong": "जब कुछ गड़बड़ हो जाए"
+            },
+            "notInBuild": {
+                "title": "वह लेख इस बिल्ड में नहीं है।",
+                "body": "यह परिनियोजन संस्करण {version} पर चल रहा है। जिस लेख का लिंक आपने खोला, वह शायद बाद में जोड़ा गया हो या हटा दिया गया हो।",
+                "bodyUnknownVersion": "जिस लेख का लिंक आपने खोला, वह शायद बाद में जोड़ा गया हो या हटा दिया गया हो।",
+                "suggestions": "क्या आपका मतलब यह था?",
+                "browseAll": "सभी लेख ब्राउज़ करें"
+            },
+            "link": {
+                "howThisWorks": "यह कैसे काम करता है",
+                "whyAmISeeingThis": "मुझे यह क्यों दिख रहा है?"
+            }
+        },
         "activity": {
             "title": "गतिविधि लॉग",
             "subtitle": "अपने कार्यों में सभी ऑपरेशनों को ट्रैक करें",
@@ -5846,9 +5938,25 @@
             "more": "+{n} और",
             "source": {
                 "work": "कार्य",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "mission": "मिशन",
+                "recurringTask": "आवर्ती टास्क",
+                "agentHeartbeat": "हार्टबीट",
+                "workSchedule": "Work शेड्यूल",
+                "missionTick": "मिशन टिक",
+                "sourceValidation": "स्रोत जाँच",
+                "dataSync": "डेटा सिंक",
+                "inboundTrigger": "ट्रिगर",
+                "nodeSchedule": "कंप्यूटर शेड्यूल",
+                "appUpstreamSync": "अपस्ट्रीम सिंक"
+            },
+            "todayTitle": "आज",
+            "ranAt": "{time} पर चला",
+            "emptyTitle": "आज कुछ भी शेड्यूल नहीं है।",
+            "emptyAction": "कुछ शेड्यूल करें",
+            "nothingElse": "आज और कुछ शेड्यूल नहीं है।",
+            "statusPaused": "रोका गया",
+            "statusError": "त्रुटि",
+            "ranLabel": "आज पहले ही चल चुके"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12964,6 +13072,61 @@
             "alsoSignOutEverId": "Ever ID से भी साइन आउट करें",
             "cancel": "रद्द करें",
             "confirm": "साइन आउट करें"
+        },
+        "about": {
+            "title": "के बारे में",
+            "product": {
+                "description": "AI की कार्यशाला: एक ओपन-सोर्स, विस्तार योग्य एजेंट रनटाइम जो पूरे के पूरे व्यवसायों पर शोध करता है, उन्हें लॉन्च करता है और उनका रखरखाव करता है, 24/7।",
+                "license": "ओपन सोर्स, <license>AGPL-3.0</license> लाइसेंस के तहत जारी"
+            },
+            "version": {
+                "title": "संस्करण का विवरण",
+                "web": "वेब ऐप",
+                "api": "API",
+                "inSync": "सिंक में हैं",
+                "different": "अलग-अलग बिल्ड",
+                "apiUnavailable": "API ने अपना संस्करण नहीं बताया।",
+                "viewCommit": "GitHub पर कमिट {sha} देखें",
+                "ref": "{ref} से",
+                "builtAt": "बिल्ड का समय: {time}"
+            },
+            "environment": {
+                "title": "एनवायरनमेंट",
+                "build": "बिल्ड",
+                "name": "एनवायरनमेंट",
+                "apiAddress": "API पता",
+                "copyApiAddress": "API पता कॉपी करें",
+                "copied": "कॉपी हो गया",
+                "copyFailed": "कॉपी नहीं हो सका। पता कॉपी करने के लिए उसे चुनें।",
+                "notAvailable": "उपलब्ध नहीं",
+                "builds": {
+                    "development": "डेवलपमेंट",
+                    "production": "प्रोडक्शन"
+                },
+                "names": {
+                    "local": "लोकल",
+                    "dev": "डेवलपमेंट (dev)",
+                    "stage": "स्टेजिंग (stage)",
+                    "prod": "प्रोडक्शन (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "और जानें",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "GitHub पर",
+                "description": "Ever Works खुले तौर पर विकसित किया जाता है: रिलीज़ पर नज़र रखें, कोई समस्या बताएँ या योगदान दें।",
+                "repository": "रिपॉज़िटरी",
+                "releases": "रिलीज़",
+                "issues": "समस्याएँ",
+                "pullRequests": "पुल रिक्वेस्ट",
+                "contributors": "योगदानकर्ता",
+                "contributingGuide": "योगदान मार्गदर्शिका"
+            },
+            "opensInNewTab": "(नए टैब में खुलता है)"
         },
         "commandPalette": {
             "trigger": "खोजें…",

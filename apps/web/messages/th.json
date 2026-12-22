@@ -3357,6 +3357,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "มีอะไรใหม่",
+            "controlLabel": "มีอะไรใหม่",
+            "controlLabelUnread": "มีอะไรใหม่: ยังไม่ได้อ่าน {count} รายการ",
+            "close": "ปิด “มีอะไรใหม่”",
+            "subtitleUnread": "มีอัปเดตที่คุณยังไม่ได้อ่าน {count} รายการ",
+            "subtitleUnreadOne": "มีอัปเดตที่คุณยังไม่ได้อ่าน 1 รายการ",
+            "subtitleCaughtUp": "อ่านครบทั้งหมดแล้ว",
+            "markAllRead": "ทำเครื่องหมายว่าอ่านแล้วทั้งหมด",
+            "markedAllRead": "อ่านครบทั้งหมดแล้ว",
+            "unread": "ยังไม่ได้อ่าน",
+            "pinned": "ปักหมุดแล้ว",
+            "filters": {
+                "label": "กรองอัปเดตตามหมวด",
+                "all": "ทั้งหมด",
+                "agents": "เอเจนต์และภารกิจ",
+                "decisions": "การตัดสินใจและความปลอดภัย",
+                "knowledge": "ความรู้และ Memory",
+                "connections": "การเชื่อมต่อและคอมพิวเตอร์",
+                "costs": "การรันและค่าใช้จ่าย",
+                "platform": "แพลตฟอร์ม",
+                "emptyTooltip": "ยังไม่มีอัปเดตในหมวดนี้"
+            },
+            "kinds": {
+                "new": "ใหม่",
+                "improved": "ปรับปรุง",
+                "fixed": "แก้ไขแล้ว",
+                "security": "ความปลอดภัย"
+            },
+            "empty": {
+                "title": "ยังไม่มีอัปเดต",
+                "description": "รุ่นใหม่จะแสดงที่นี่"
+            },
+            "emptyFiltered": {
+                "title": "ยังไม่มีอะไรที่นี่",
+                "description": "ไม่มีอัปเดตในหมวด “{category}”",
+                "action": "แสดงอัปเดตทั้งหมด"
+            },
+            "error": {
+                "title": "โหลดอัปเดตไม่สำเร็จ",
+                "retry": "ลองอีกครั้ง"
+            }
+        },
+        "helpCenter": {
+            "title": "ช่วยเหลือ",
+            "tabLabel": "คู่มือ",
+            "openTooltip": "ช่วยเหลือ: กด ?",
+            "close": "ปิดหน้าช่วยเหลือ",
+            "searchLabel": "ค้นหาในคู่มือ",
+            "searchPlaceholder": "ค้นหาในคู่มือ…",
+            "clearSearch": "ล้างการค้นหา",
+            "onThisScreen": "เกี่ยวกับหน้านี้",
+            "browse": "เรียกดู",
+            "articleCount": "{count, plural, other {# บทความ}}",
+            "resultCount": "{count, plural, other {ผลลัพธ์ # รายการ}}",
+            "noResults": "ไม่พบผลลัพธ์สำหรับ “{query}”",
+            "back": "กลับไปหน้าช่วยเหลือ",
+            "reviewedOn": "ตรวจทานเมื่อ {date}",
+            "onThisPage": "เนื้อหาในหน้านี้",
+            "related": "บทความที่เกี่ยวข้อง",
+            "openScreen": "เปิด “{screen}”",
+            "buildStamp": "คู่มือสำหรับบิลด์ {version} · {commit}",
+            "openFullPage": "เปิดแบบเต็มหน้า",
+            "pageSubtitle": "คู่มือสำหรับบิลด์ที่คุณใช้งานอยู่",
+            "englishOnly": "บทความนี้มีเฉพาะภาษาอังกฤษ",
+            "headingMoved": "ส่วนนั้นถูกย้ายไปแล้ว นี่คือบทความทั้งหมด",
+            "dismiss": "ปิด",
+            "externalLink": "เปิดนอกแอป",
+            "loadingArticle": "กำลังโหลดบทความ…",
+            "bodyUnavailable": "เนื้อหาฉบับเต็มของบทความนี้ไม่พร้อมใช้งานในขณะนี้",
+            "readOnDocsSite": "อ่านบนเว็บไซต์เอกสาร",
+            "retry": "ลองอีกครั้ง",
+            "sections": {
+                "startHere": "เริ่มต้นที่นี่",
+                "runningTheLoop": "เดินรอบการทำงาน",
+                "yourAgents": "เอเจนต์ของคุณ",
+                "setupAndConnections": "การตั้งค่าและการเชื่อมต่อ",
+                "moneyAndLimits": "ค่าใช้จ่ายและขีดจำกัด",
+                "whenSomethingGoesWrong": "เมื่อเกิดปัญหา"
+            },
+            "notInBuild": {
+                "title": "บทความนั้นไม่มีในบิลด์นี้",
+                "body": "การปรับใช้นี้กำลังรัน {version} บทความที่ลิงก์พาคุณมาอาจถูกเพิ่มในภายหลัง หรือถูกนำออกไปแล้ว",
+                "bodyUnknownVersion": "บทความที่ลิงก์พาคุณมาอาจถูกเพิ่มในภายหลัง หรือถูกนำออกไปแล้ว",
+                "suggestions": "คุณหมายถึงบทความเหล่านี้หรือไม่",
+                "browseAll": "เรียกดูบทความทั้งหมด"
+            },
+            "link": {
+                "howThisWorks": "วิธีการทำงาน",
+                "whyAmISeeingThis": "ทำไมฉันถึงเห็นสิ่งนี้"
+            }
+        },
         "activity": {
             "title": "บันทึกกิจกรรม",
             "subtitle": "ติดตามการดำเนินการทั้งหมดในงานของคุณ",
@@ -5846,9 +5938,25 @@
             "more": "+{n} เพิ่มเติม",
             "source": {
                 "work": "งาน",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "mission": "ภารกิจ",
+                "recurringTask": "งานที่ทำซ้ำ",
+                "agentHeartbeat": "เสียงเต้นหัวใจ",
+                "workSchedule": "กำหนดการของ Work",
+                "missionTick": "รอบของภารกิจ",
+                "sourceValidation": "การตรวจสอบแหล่งที่มา",
+                "dataSync": "การซิงค์ข้อมูล",
+                "inboundTrigger": "ทริกเกอร์",
+                "nodeSchedule": "กำหนดการของคอมพิวเตอร์",
+                "appUpstreamSync": "การซิงค์ที่เก็บต้นทาง"
+            },
+            "todayTitle": "วันนี้",
+            "ranAt": "รันแล้วเมื่อ {time}",
+            "emptyTitle": "วันนี้ไม่มีอะไรกำหนดไว้",
+            "emptyAction": "ตั้งค่ากำหนดการ",
+            "nothingElse": "วันนี้ไม่มีอะไรกำหนดไว้อีก",
+            "statusPaused": "หยุดชั่วคราว",
+            "statusError": "ข้อผิดพลาด",
+            "ranLabel": "รันแล้ววันนี้"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12964,6 +13072,61 @@
             "alsoSignOutEverId": "ออกจากระบบ Ever ID ด้วย",
             "cancel": "ยกเลิก",
             "confirm": "ออกจากระบบ"
+        },
+        "about": {
+            "title": "เกี่ยวกับ",
+            "product": {
+                "description": "เวิร์กช็อปสำหรับ AI: รันไทม์แบบเอเจนต์ที่เป็นโอเพนซอร์สและขยายความสามารถได้ ซึ่งค้นคว้า ส่งมอบ และดูแลธุรกิจทั้งธุรกิจตลอด 24/7",
+                "license": "โอเพนซอร์ส เผยแพร่ภายใต้ <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "รายละเอียดเวอร์ชัน",
+                "web": "เว็บแอป",
+                "api": "API",
+                "inSync": "บิลด์ตรงกัน",
+                "different": "บิลด์ต่างกัน",
+                "apiUnavailable": "API ไม่ได้รายงานเวอร์ชันของตน",
+                "viewCommit": "ดูคอมมิต {sha} บน GitHub",
+                "ref": "จาก {ref}",
+                "builtAt": "สร้างบิลด์เมื่อ {time}"
+            },
+            "environment": {
+                "title": "สภาพแวดล้อม",
+                "build": "บิลด์",
+                "name": "สภาพแวดล้อม",
+                "apiAddress": "ที่อยู่ API",
+                "copyApiAddress": "คัดลอกที่อยู่ API",
+                "copied": "คัดลอกแล้ว",
+                "copyFailed": "คัดลอกไม่ได้ เลือกที่อยู่แล้วคัดลอกเอง",
+                "notAvailable": "ไม่มีข้อมูล",
+                "builds": {
+                    "development": "การพัฒนา",
+                    "production": "โปรดักชัน"
+                },
+                "names": {
+                    "local": "ในเครื่อง",
+                    "dev": "การพัฒนา (dev)",
+                    "stage": "สเตจจิง (stage)",
+                    "prod": "โปรดักชัน (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "เรียนรู้เพิ่มเติม",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "บน GitHub",
+                "description": "Ever Works พัฒนาอย่างเปิดเผย: ติดตามรุ่นที่เผยแพร่ รายงานปัญหา หรือมีส่วนร่วม",
+                "repository": "รีโพซิทอรี",
+                "releases": "รุ่นที่เผยแพร่",
+                "issues": "ปัญหาที่รายงาน",
+                "pullRequests": "พูลรีเควสต์",
+                "contributors": "ผู้มีส่วนร่วม",
+                "contributingGuide": "คู่มือการมีส่วนร่วม"
+            },
+            "opensInNewTab": "(เปิดในแท็บใหม่)"
         },
         "commandPalette": {
             "trigger": "ค้นหา…",

@@ -3388,6 +3388,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Какво ново",
+            "controlLabel": "Какво ново",
+            "controlLabelUnread": "Какво ново, непрочетени: {count}",
+            "close": "Затвори „Какво ново“",
+            "subtitleUnread": "Непрочетени актуализации: {count}",
+            "subtitleUnreadOne": "1 непрочетена актуализация",
+            "subtitleCaughtUp": "Всичко е прочетено",
+            "markAllRead": "Маркирай всички като прочетени",
+            "markedAllRead": "Всичко е прочетено",
+            "unread": "Непрочетено",
+            "pinned": "Закрепено",
+            "filters": {
+                "label": "Филтриране на актуализациите по раздел",
+                "all": "Всички",
+                "agents": "Агенти и мисии",
+                "decisions": "Решения и безопасност",
+                "knowledge": "Знания и Memory",
+                "connections": "Връзки и компютри",
+                "costs": "Изпълнения и разходи",
+                "platform": "Платформа",
+                "emptyTooltip": "Все още няма актуализации в този раздел"
+            },
+            "kinds": {
+                "new": "Ново",
+                "improved": "Подобрено",
+                "fixed": "Поправено",
+                "security": "Сигурност"
+            },
+            "empty": {
+                "title": "Все още няма актуализации",
+                "description": "Новите версии ще се появяват тук."
+            },
+            "emptyFiltered": {
+                "title": "Тук все още няма нищо",
+                "description": "Няма актуализации в раздел „{category}“.",
+                "action": "Покажи всички актуализации"
+            },
+            "error": {
+                "title": "Актуализациите не можаха да се заредят.",
+                "retry": "Опитайте отново"
+            }
+        },
+        "helpCenter": {
+            "title": "Помощ",
+            "tabLabel": "Ръководство",
+            "openTooltip": "Помощ: натиснете ?",
+            "close": "Затвори Помощ",
+            "searchLabel": "Търсене в ръководството",
+            "searchPlaceholder": "Търсене в ръководството…",
+            "clearSearch": "Изчисти търсенето",
+            "onThisScreen": "На този екран",
+            "browse": "Преглед",
+            "articleCount": "{count, plural, one {# статия} other {# статии}}",
+            "resultCount": "{count, plural, one {# резултат} other {# резултата}}",
+            "noResults": "Няма резултати за „{query}“.",
+            "back": "Назад към Помощ",
+            "reviewedOn": "Прегледано: {date}",
+            "onThisPage": "На тази страница",
+            "related": "Свързани статии",
+            "openScreen": "Отвори „{screen}“",
+            "buildStamp": "Ръководство за компилация {version} · {commit}",
+            "openFullPage": "Отвори на цяла страница",
+            "pageSubtitle": "Ръководството за компилацията, която използвате.",
+            "englishOnly": "Тази статия е налична само на английски език.",
+            "headingMoved": "Този раздел е преместен. Ето цялата статия.",
+            "dismiss": "Затвори",
+            "externalLink": "Отваря се извън приложението",
+            "loadingArticle": "Зареждане на статията…",
+            "bodyUnavailable": "Пълният текст на тази статия не е достъпен в момента.",
+            "readOnDocsSite": "Прочети на сайта с документацията",
+            "retry": "Опитайте отново",
+            "sections": {
+                "startHere": "Започнете оттук",
+                "runningTheLoop": "Ежедневният работен цикъл",
+                "yourAgents": "Вашите агенти",
+                "setupAndConnections": "Настройка и връзки",
+                "moneyAndLimits": "Пари и лимити",
+                "whenSomethingGoesWrong": "Когато нещо се обърка"
+            },
+            "notInBuild": {
+                "title": "Тази статия липсва в тази компилация.",
+                "body": "Това разполагане работи с версия {version}. Статията, към която водеше връзката, може да е добавена по-късно или да е премахната.",
+                "bodyUnknownVersion": "Статията, към която водеше връзката, може да е добавена по-късно или да е премахната.",
+                "suggestions": "Това ли търсехте?",
+                "browseAll": "Прегледай всички статии"
+            },
+            "link": {
+                "howThisWorks": "Как работи това",
+                "whyAmISeeingThis": "Защо виждам това?"
+            }
+        },
         "schedules": {
             "title": "Графици",
             "subtitle": "Всичко, планирано за изпълнение във вашите работи, агенти, Missions и задачи",
@@ -6072,9 +6164,25 @@
             "more": "+{n} още",
             "source": {
                 "work": "Работа",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "mission": "Мисия",
+                "recurringTask": "повтаряща се задача",
+                "agentHeartbeat": "пулс",
+                "workSchedule": "график на Work",
+                "missionTick": "цикъл на мисия",
+                "sourceValidation": "проверка на източници",
+                "dataSync": "синхронизиране на данни",
+                "inboundTrigger": "тригер",
+                "nodeSchedule": "график на компютър",
+                "appUpstreamSync": "синхронизиране с оригинала"
+            },
+            "todayTitle": "Днес",
+            "ranAt": "изпълнено в {time}",
+            "emptyTitle": "Няма нищо планирано за днес.",
+            "emptyAction": "Планирай нещо",
+            "nothingElse": "Няма нищо друго планирано за днес.",
+            "statusPaused": "на пауза",
+            "statusError": "грешка",
+            "ranLabel": "Вече изпълнено днес"
         },
         "adminUsage": {
             "title": "Използване на платформата",
@@ -12963,6 +13071,61 @@
             "alsoSignOutEverId": "Изход и от Ever ID",
             "cancel": "Отказ",
             "confirm": "Изход"
+        },
+        "about": {
+            "title": "Относно",
+            "product": {
+                "description": "Работилницата за AI: разширяема агентна среда за изпълнение с отворен код, която проучва, пуска и поддържа цели бизнеси, 24/7.",
+                "license": "Отворен код, публикуван под лиценз <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Подробности за версията",
+                "web": "Уеб приложение",
+                "api": "API",
+                "inSync": "Синхронизирани",
+                "different": "Различни компилации",
+                "apiUnavailable": "API не съобщи версията си.",
+                "viewCommit": "Виж комит {sha} в GitHub",
+                "ref": "От {ref}",
+                "builtAt": "Компилирано: {time}"
+            },
+            "environment": {
+                "title": "Среда",
+                "build": "Компилация",
+                "name": "Среда",
+                "apiAddress": "Адрес на API",
+                "copyApiAddress": "Копирай адреса на API",
+                "copied": "Копирано",
+                "copyFailed": "Неуспешно копиране. Маркирайте адреса, за да го копирате.",
+                "notAvailable": "Не е достъпно",
+                "builds": {
+                    "development": "За разработка",
+                    "production": "Продукционна"
+                },
+                "names": {
+                    "local": "Локална",
+                    "dev": "За разработка (dev)",
+                    "stage": "Предпродукционна (stage)",
+                    "prod": "Продукционна (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Научете повече",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "В GitHub",
+                "description": "Ever Works се разработва открито: следете версиите, съобщете за проблем или допринесете.",
+                "repository": "Хранилище",
+                "releases": "Версии",
+                "issues": "Проблеми",
+                "pullRequests": "Заявки за сливане",
+                "contributors": "Сътрудници",
+                "contributingGuide": "Ръководство за сътрудници"
+            },
+            "opensInNewTab": "(отваря се в нов раздел)"
         },
         "commandPalette": {
             "trigger": "Търсене…",

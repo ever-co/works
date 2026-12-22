@@ -3357,6 +3357,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Novità",
+            "controlLabel": "Novità",
+            "controlLabelUnread": "Novità non lette: {count}",
+            "close": "Chiudi le novità",
+            "subtitleUnread": "{count} novità non lette",
+            "subtitleUnreadOne": "1 novità non letta",
+            "subtitleCaughtUp": "Tutto letto",
+            "markAllRead": "Segna tutto come letto",
+            "markedAllRead": "Tutto letto",
+            "unread": "Non letto",
+            "pinned": "Fissato",
+            "filters": {
+                "label": "Filtra le novità per area",
+                "all": "Tutte",
+                "agents": "Agenti e missioni",
+                "decisions": "Decisioni e sicurezza",
+                "knowledge": "Conoscenza e Memory",
+                "connections": "Connessioni e computer",
+                "costs": "Esecuzioni e costi",
+                "platform": "Piattaforma",
+                "emptyTooltip": "Ancora nessuna novità in quest'area"
+            },
+            "kinds": {
+                "new": "Nuovo",
+                "improved": "Migliorato",
+                "fixed": "Corretto",
+                "security": "Sicurezza"
+            },
+            "empty": {
+                "title": "Ancora nessuna novità",
+                "description": "Le nuove release appariranno qui."
+            },
+            "emptyFiltered": {
+                "title": "Qui non c'è ancora nulla",
+                "description": "Nessuna novità in «{category}».",
+                "action": "Mostra tutte le novità"
+            },
+            "error": {
+                "title": "Impossibile caricare le novità.",
+                "retry": "Riprova"
+            }
+        },
+        "helpCenter": {
+            "title": "Aiuto",
+            "tabLabel": "Manuale",
+            "openTooltip": "Aiuto: premi ?",
+            "close": "Chiudi aiuto",
+            "searchLabel": "Cerca nel manuale",
+            "searchPlaceholder": "Cerca nel manuale…",
+            "clearSearch": "Cancella ricerca",
+            "onThisScreen": "In questa schermata",
+            "browse": "Sfoglia",
+            "articleCount": "{count, plural, one {1 articolo} other {# articoli}}",
+            "resultCount": "{count, plural, one {1 risultato} other {# risultati}}",
+            "noResults": "Nessun risultato per «{query}».",
+            "back": "Torna all'aiuto",
+            "reviewedOn": "Revisione del {date}",
+            "onThisPage": "In questa pagina",
+            "related": "Correlati",
+            "openScreen": "Apri «{screen}»",
+            "buildStamp": "Manuale della build {version} · {commit}",
+            "openFullPage": "Apri la pagina intera",
+            "pageSubtitle": "Il manuale della build che stai usando.",
+            "englishOnly": "Questo articolo è disponibile solo in inglese.",
+            "headingMoved": "Quella sezione è stata spostata. Ecco l'articolo intero.",
+            "dismiss": "Chiudi",
+            "externalLink": "Si apre fuori dall'app",
+            "loadingArticle": "Caricamento dell'articolo…",
+            "bodyUnavailable": "Il testo completo di questo articolo non è disponibile al momento.",
+            "readOnDocsSite": "Leggilo sul sito della documentazione",
+            "retry": "Riprova",
+            "sections": {
+                "startHere": "Inizia da qui",
+                "runningTheLoop": "Gestire il ciclo quotidiano",
+                "yourAgents": "I tuoi agenti",
+                "setupAndConnections": "Configurazione e connessioni",
+                "moneyAndLimits": "Denaro e limiti",
+                "whenSomethingGoesWrong": "Quando qualcosa va storto"
+            },
+            "notInBuild": {
+                "title": "Quell'articolo non è in questa build.",
+                "body": "Questa distribuzione esegue {version}. L'articolo che volevi aprire potrebbe essere stato aggiunto in seguito o rimosso.",
+                "bodyUnknownVersion": "L'articolo che volevi aprire potrebbe essere stato aggiunto in seguito o rimosso.",
+                "suggestions": "Forse cercavi?",
+                "browseAll": "Sfoglia tutti gli articoli"
+            },
+            "link": {
+                "howThisWorks": "Come funziona",
+                "whyAmISeeingThis": "Perché vedo questo?"
+            }
+        },
         "activity": {
             "title": "Registro Attività",
             "subtitle": "Monitora tutte le operazioni nei tuoi lavori",
@@ -5846,9 +5938,25 @@
             "more": "+{n} altri",
             "source": {
                 "work": "Lavoro",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "mission": "Missione",
+                "recurringTask": "task ricorrente",
+                "agentHeartbeat": "heartbeat",
+                "workSchedule": "pianificazione del Work",
+                "missionTick": "ciclo della missione",
+                "sourceValidation": "controllo delle fonti",
+                "dataSync": "sincronizzazione dati",
+                "inboundTrigger": "trigger",
+                "nodeSchedule": "pianificazione del computer",
+                "appUpstreamSync": "sincronizzazione con l'upstream"
+            },
+            "todayTitle": "Oggi",
+            "ranAt": "eseguito alle {time}",
+            "emptyTitle": "Niente in programma per oggi.",
+            "emptyAction": "Configura qualcosa",
+            "nothingElse": "Nient'altro in programma per oggi.",
+            "statusPaused": "in pausa",
+            "statusError": "errore",
+            "ranLabel": "Già eseguito oggi"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -12964,6 +13072,61 @@
             "alsoSignOutEverId": "Esci anche da Ever ID",
             "cancel": "Annulla",
             "confirm": "Esci"
+        },
+        "about": {
+            "title": "Informazioni",
+            "product": {
+                "description": "L'officina per l'IA: un runtime agentico, estensibile e open source che studia, lancia e mantiene intere aziende, 24/7.",
+                "license": "Open source, rilasciato con licenza <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Dettagli della versione",
+                "web": "App web",
+                "api": "API",
+                "inSync": "Stessa build",
+                "different": "Build diverse",
+                "apiUnavailable": "L'API non ha comunicato la propria versione.",
+                "viewCommit": "Visualizza il commit {sha} su GitHub",
+                "ref": "Da {ref}",
+                "builtAt": "Data della build: {time}"
+            },
+            "environment": {
+                "title": "Ambiente",
+                "build": "Build",
+                "name": "Ambiente",
+                "apiAddress": "Indirizzo API",
+                "copyApiAddress": "Copia l'indirizzo API",
+                "copied": "Copiato",
+                "copyFailed": "Impossibile copiare. Seleziona l'indirizzo per copiarlo.",
+                "notAvailable": "Non disponibile",
+                "builds": {
+                    "development": "Sviluppo",
+                    "production": "Produzione"
+                },
+                "names": {
+                    "local": "Locale",
+                    "dev": "Sviluppo (dev)",
+                    "stage": "Preproduzione (stage)",
+                    "prod": "Produzione (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Scopri di più",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "Su GitHub",
+                "description": "Ever Works è sviluppato in modo aperto: segui le release, segnala un problema o contribuisci.",
+                "repository": "Repository",
+                "releases": "Release",
+                "issues": "Issue",
+                "pullRequests": "Pull request",
+                "contributors": "Contributori",
+                "contributingGuide": "Guida per contribuire"
+            },
+            "opensInNewTab": "(si apre in una nuova scheda)"
         },
         "commandPalette": {
             "trigger": "Cerca…",
