@@ -316,6 +316,92 @@
                 "retry": "Spróbuj ponownie"
             },
             "pendingExpired": "To trwało zbyt długo. Zacznij od nowa."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Usuń swoje konto",
+                "subtitle": "Wyślemy Ci e-mailem link do potwierdzenia. Nic nie zostanie usunięte, dopóki go nie otworzysz i nie potwierdzisz.",
+                "whatHappensTitle": "Jak to działa",
+                "whatHappens": [
+                    "Wpisz adres e-mail swojego konta.",
+                    "Otwórz link, który Ci wyślemy. Działa tylko raz i wygasa po 30 minutach.",
+                    "Sprawdź, co zostanie usunięte, a następnie potwierdź."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Adres e-mail",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Wyślij mi e-mailem link do usunięcia konta",
+                    "submitting": "Wysyłanie..."
+                },
+                "signedInHint": "Po zalogowaniu możesz też usunąć konto w sekcji Ustawienia → Strefa niebezpieczeństwa.",
+                "backToLogin": "Powrót do logowania",
+                "successTitle": "Sprawdź skrzynkę odbiorczą",
+                "successSubtitle": "Aby dokończyć, otwórz link z wiadomości.",
+                "successMessage": "Jeśli istnieje konto dla adresu {email}, wysłaliśmy na ten adres link do usunięcia konta.",
+                "successExpiry": "Link działa tylko raz i wygasa po 30 minutach. Ponowna prośba zastępuje poprzedni link nowym.",
+                "checkSpam": "Nic nie przyszło? Sprawdź folder spam lub poproś o link ponownie za kilka minut.",
+                "errors": {
+                    "invalidEmail": "Wpisz prawidłowy adres e-mail.",
+                    "tooManyRequests": "Zbyt wiele żądań. Odczekaj minutę i spróbuj ponownie.",
+                    "failed": "Nie udało się wysłać prośby. Spróbuj ponownie."
+                }
+            },
+            "confirm": {
+                "title": "Usuń swoje konto",
+                "subtitle": "Konto {email}. Sprawdź, co zostanie usunięte, a następnie potwierdź.",
+                "loading": "Sprawdzanie linku...",
+                "invalidTitle": "Tego linku nie można już użyć",
+                "invalidSubtitle": "Linki do usunięcia konta działają tylko raz i wygasają po 30 minutach.",
+                "requestNewLink": "Poproś o nowy link",
+                "deletedTitle": "Twoje konto zostało usunięte",
+                "deletedSubtitle": "Dziękujemy za korzystanie z Ever Works.",
+                "deletedMessage": "Twoje konto i powiązane z nim dane osobowe zostały usunięte, a wszystkie sesje zakończone. Wysłaliśmy potwierdzenie na Twój adres e-mail.",
+                "deletedKept": "Zachowujemy tylko to, co musimy: faktury u naszego dostawcy płatności oraz zapis tego usunięcia, który nie zawiera imienia i nazwiska ani adresu e-mail w postaci jawnej.",
+                "goodbyeLink": "Utwórz nowe konto",
+                "expiresAt": "Ten link wygasa o {time}.",
+                "typeToConfirm": "Wpisz {word}, aby potwierdzić",
+                "confirmButton": "Trwale usuń moje konto",
+                "deleting": "Usuwanie...",
+                "keepAccount": "Zachowaj moje konto",
+                "errors": {
+                    "missingToken": "Ten link jest niekompletny. Otwórz ponownie link z wiadomości e-mail lub poproś o nowy.",
+                    "linkInvalid": "Ten link jest nieprawidłowy lub wygasł. Poproś o nowy.",
+                    "tooManyRequests": "Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.",
+                    "billingCancelFailed": "Nie udało się anulować Twojej subskrypcji u dostawcy płatności, więc nic nie zostało usunięte. Spróbuj ponownie za kilka minut.",
+                    "failed": "Nie udało się usunąć konta. Spróbuj ponownie lub skontaktuj się z pomocą techniczną."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Zostanie trwale usunięte",
+                "profile": "Twoje konto, profil, metody logowania i ustawienia",
+                "works": "{count, plural, =0 {Brak Works} one {# Work i cała jego zawartość} few {# Works i cała ich zawartość} many {# Works i cała ich zawartość} other {# Works i cała ich zawartość}}",
+                "apiKeys": "{count, plural, =0 {Brak kluczy API} one {# klucz API} few {# klucze API} many {# kluczy API} other {# klucza API}}, a także wszystkie sesje (wylogujemy Cię wszędzie)",
+                "subscription": "Twoja subskrypcja zostanie anulowana, bez dalszych opłat",
+                "files": "Przesłane przez Ciebie pliki, powiadomienia, preferencje i historia aktywności",
+                "workspaceTitle": "{name} (Twoja rola: {role})",
+                "roles": {
+                    "OWNER": "właściciel",
+                    "ADMIN": "administrator",
+                    "MEMBER": "członek"
+                },
+                "organizations": "Organizacje: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Nie ma tu innych członków poza Tobą: obszar roboczy, jego organizacje i cała ich zawartość zostaną usunięte.",
+                    "workspaceTransferred": "{count, plural, one {Pracuje tu jeszcze # osoba} few {Pracują tu jeszcze # osoby} many {Pracuje tu jeszcze # osób} other {Pracuje tu jeszcze # osoby}}. Obszar roboczy i jego zawartość pozostaną, a nowym właścicielem zostanie {newOwner}. Usunięte zostaną tylko Twoje własne konto i Twoje dane osobowe.",
+                    "accountRemoved": "Opuścisz ten obszar roboczy. To, co zostało w nim utworzone przez Ciebie, pozostanie w nim i przejdzie na jego właściciela; Twoje członkostwo i dane osobowe zostaną usunięte."
+                },
+                "soleOwnerWarning": "Tylko Ty masz rolę właściciela. Własność, a wraz z nią kontrolę nad rozliczeniami i członkami, przejmie {newOwner}. Jeśli wolisz wybrać kogoś innego, zrób to przed usunięciem konta.",
+                "worksKept": "{count, plural, one {# utworzony przez Ciebie Work pozostanie} few {# utworzone przez Ciebie Works pozostaną} many {# utworzonych przez Ciebie Works pozostanie} other {# utworzonych przez Ciebie Works pozostanie}} w obszarze roboczym, który nie zostanie usunięty.",
+                "keptTitle": "Zostanie zachowane",
+                "kept": {
+                    "invoices": "Faktury i dokumentacja płatności, przechowywane przez naszego dostawcę płatności zgodnie z wymogami prawa",
+                    "audit": "Zapis tego usunięcia: jednokierunkowy skrót (hash) Twojego adresu e-mail, data i dane liczbowe, bez imienia i nazwiska oraz bez adresu e-mail",
+                    "backups": "Zaszyfrowane kopie zapasowe, dopóki nie zastąpią ich nowsze",
+                    "repositories": "Repozytoria Git na Twoim własnym koncie GitHub: należą do Ciebie i są w serwisie GitHub"
+                }
+            }
         }
     },
     "onboarding": {

@@ -316,6 +316,92 @@
                 "retry": "Coba lagi"
             },
             "pendingExpired": "Itu terlalu lama. Mulai lagi."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Hapus akun Anda",
+                "subtitle": "Kami akan mengirimkan tautan konfirmasi ke email Anda. Tidak ada yang dihapus sampai Anda membukanya dan mengonfirmasi.",
+                "whatHappensTitle": "Cara kerjanya",
+                "whatHappens": [
+                    "Masukkan alamat email akun Anda.",
+                    "Buka tautan yang kami kirimkan. Tautan ini hanya berfungsi satu kali dan kedaluwarsa dalam 30 menit.",
+                    "Tinjau apa saja yang akan dihapus, lalu konfirmasi."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Alamat email",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Kirim tautan penghapusan ke email saya",
+                    "submitting": "Mengirim..."
+                },
+                "signedInHint": "Sudah masuk? Anda juga dapat menghapus akun Anda dari Pengaturan → Zona Berbahaya.",
+                "backToLogin": "Kembali ke halaman masuk",
+                "successTitle": "Periksa kotak masuk Anda",
+                "successSubtitle": "Buka tautan di email tersebut untuk menyelesaikan prosesnya.",
+                "successMessage": "Jika ada akun untuk {email}, kami telah mengirimkan tautan untuk menghapus akun ke alamat tersebut.",
+                "successExpiry": "Tautan hanya berfungsi satu kali dan kedaluwarsa dalam 30 menit. Jika Anda memintanya lagi, tautan sebelumnya akan digantikan.",
+                "checkSpam": "Tidak ada yang masuk? Periksa folder spam Anda, atau minta lagi dalam beberapa menit.",
+                "errors": {
+                    "invalidEmail": "Masukkan alamat email yang valid.",
+                    "tooManyRequests": "Terlalu banyak permintaan. Harap tunggu satu menit, lalu coba lagi.",
+                    "failed": "Kami tidak dapat mengirim permintaan tersebut. Harap coba lagi."
+                }
+            },
+            "confirm": {
+                "title": "Hapus akun Anda",
+                "subtitle": "Akun {email}. Tinjau apa saja yang akan dihapus, lalu konfirmasi.",
+                "loading": "Memeriksa tautan Anda...",
+                "invalidTitle": "Tautan ini tidak dapat digunakan lagi",
+                "invalidSubtitle": "Tautan penghapusan hanya berfungsi satu kali dan kedaluwarsa setelah 30 menit.",
+                "requestNewLink": "Minta tautan baru",
+                "deletedTitle": "Akun Anda telah dihapus",
+                "deletedSubtitle": "Terima kasih telah menggunakan Ever Works.",
+                "deletedMessage": "Akun Anda beserta data pribadinya telah dihapus, dan semua sesi telah dikeluarkan. Kami telah mengirimkan konfirmasi ke alamat email Anda.",
+                "deletedKept": "Kami hanya menyimpan yang wajib kami simpan: faktur di penyedia pembayaran kami dan catatan penghapusan ini, yang tidak memuat nama atau alamat email dalam teks biasa.",
+                "goodbyeLink": "Buat akun baru",
+                "expiresAt": "Tautan ini kedaluwarsa pada pukul {time}.",
+                "typeToConfirm": "Ketik {word} untuk mengonfirmasi",
+                "confirmButton": "Hapus akun saya secara permanen",
+                "deleting": "Menghapus...",
+                "keepAccount": "Pertahankan akun saya",
+                "errors": {
+                    "missingToken": "Tautan ini tidak lengkap. Buka lagi tautan dari email, atau minta tautan baru.",
+                    "linkInvalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Minta tautan baru.",
+                    "tooManyRequests": "Terlalu banyak percobaan. Harap tunggu satu menit, lalu coba lagi.",
+                    "billingCancelFailed": "Kami tidak dapat membatalkan langganan Anda di penyedia pembayaran, jadi tidak ada yang dihapus. Harap coba lagi dalam beberapa menit.",
+                    "failed": "Akun tidak dapat dihapus. Harap coba lagi, atau hubungi dukungan."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Dihapus secara permanen",
+                "profile": "Akun, profil, metode masuk, dan pengaturan Anda",
+                "works": "{count, plural, =0 {Tidak ada Work} other {# Work beserta semua isinya}}",
+                "apiKeys": "{count, plural, =0 {Tidak ada kunci API} other {# kunci API}}, dan semua sesi (Anda dikeluarkan di semua tempat)",
+                "subscription": "Langganan Anda dibatalkan, tidak ada tagihan lagi",
+                "files": "File yang Anda unggah, pemberitahuan, preferensi, dan riwayat aktivitas",
+                "workspaceTitle": "{name}: Anda adalah {role}",
+                "roles": {
+                    "OWNER": "pemilik",
+                    "ADMIN": "admin",
+                    "MEMBER": "anggota"
+                },
+                "organizations": "Organisasi: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Anda satu-satunya anggota di sini: ruang kerja ini, organisasinya, dan semua isinya akan dihapus.",
+                    "workspaceTransferred": "{count, plural, other {Ada # orang lain yang bekerja di sini}}. Ruang kerja dan isinya tetap ada; {newOwner} menjadi pemiliknya. Hanya akun dan data pribadi Anda sendiri yang dihapus.",
+                    "accountRemoved": "Anda keluar dari ruang kerja ini. Semua yang Anda buat di sana tetap berada di ruang kerja tersebut dan diserahkan kepada pemiliknya; keanggotaan dan data pribadi Anda dihapus."
+                },
+                "soleOwnerWarning": "Anda satu-satunya pemilik. Kepemilikan, beserta kendali atas penagihan dan anggota, beralih ke {newOwner}. Jika Anda lebih suka memilih orang lain, lakukan itu terlebih dahulu.",
+                "worksKept": "{count, plural, other {# Work yang Anda buat tetap berada}} di ruang kerja yang tidak dihapus.",
+                "keptTitle": "Tetap disimpan",
+                "kept": {
+                    "invoices": "Faktur dan catatan pembayaran, yang disimpan oleh penyedia pembayaran kami sesuai ketentuan hukum",
+                    "audit": "Catatan penghapusan ini: hash satu arah dari alamat email Anda, tanggal, dan jumlah item; tanpa nama, tanpa alamat email",
+                    "backups": "Cadangan terenkripsi, sampai digantikan oleh cadangan yang lebih baru",
+                    "repositories": "Repositori Git di akun GitHub Anda sendiri: repositori itu milik Anda, di GitHub"
+                }
+            }
         }
     },
     "onboarding": {

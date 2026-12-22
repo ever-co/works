@@ -316,6 +316,92 @@
                 "retry": "Intentar de nuevo"
             },
             "pendingExpired": "Pasó demasiado tiempo. Empieza de nuevo."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Eliminar tu cuenta",
+                "subtitle": "Te enviaremos un enlace por email para confirmar. No se elimina nada hasta que lo abras y confirmes.",
+                "whatHappensTitle": "Cómo funciona",
+                "whatHappens": [
+                    "Introduce la dirección de email de tu cuenta.",
+                    "Abre el enlace que te enviamos. Funciona una sola vez y caduca a los 30 minutos.",
+                    "Revisa lo que se eliminará y luego confirma."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Dirección de email",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Recibir un enlace de eliminación por email",
+                    "submitting": "Enviando..."
+                },
+                "signedInHint": "¿Has iniciado sesión? También puedes eliminar tu cuenta desde Configuración → Zona de peligro.",
+                "backToLogin": "Volver al inicio de sesión",
+                "successTitle": "Revisa tu bandeja de entrada",
+                "successSubtitle": "Sigue el enlace del email para terminar.",
+                "successMessage": "Si existe una cuenta para {email}, hemos enviado a esa dirección un enlace para eliminar la cuenta.",
+                "successExpiry": "El enlace funciona una sola vez y caduca a los 30 minutos. Si vuelves a pedirlo, el nuevo sustituye al anterior.",
+                "checkSpam": "¿No te ha llegado nada? Revisa tu carpeta de spam o vuelve a pedirlo en unos minutos.",
+                "errors": {
+                    "invalidEmail": "Introduce una dirección de email válida.",
+                    "tooManyRequests": "Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.",
+                    "failed": "No pudimos enviar la solicitud. Inténtalo de nuevo."
+                }
+            },
+            "confirm": {
+                "title": "Eliminar tu cuenta",
+                "subtitle": "Cuenta {email}. Revisa lo que se eliminará y luego confirma.",
+                "loading": "Comprobando tu enlace...",
+                "invalidTitle": "Este enlace ya no se puede usar",
+                "invalidSubtitle": "Los enlaces de eliminación funcionan una sola vez y caducan a los 30 minutos.",
+                "requestNewLink": "Solicitar un nuevo enlace",
+                "deletedTitle": "Tu cuenta se ha eliminado",
+                "deletedSubtitle": "Gracias por usar Ever Works.",
+                "deletedMessage": "Tu cuenta y sus datos personales se han eliminado, y se han cerrado todas las sesiones. Hemos enviado una confirmación a tu dirección de email.",
+                "deletedKept": "Conservamos solo lo que debemos conservar: las facturas en nuestro proveedor de pagos y un registro de esta eliminación que no contiene ningún nombre ni dirección de email en texto claro.",
+                "goodbyeLink": "Crear una cuenta nueva",
+                "expiresAt": "Este enlace caduca a las {time}.",
+                "typeToConfirm": "Escribe {word} para confirmar",
+                "confirmButton": "Eliminar definitivamente mi cuenta",
+                "deleting": "Eliminando...",
+                "keepAccount": "Conservar mi cuenta",
+                "errors": {
+                    "missingToken": "Este enlace está incompleto. Vuelve a abrir el enlace del email o solicita uno nuevo.",
+                    "linkInvalid": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",
+                    "tooManyRequests": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+                    "billingCancelFailed": "No pudimos cancelar tu suscripción con el proveedor de pagos, así que no se ha eliminado nada. Inténtalo de nuevo en unos minutos.",
+                    "failed": "No se pudo eliminar la cuenta. Inténtalo de nuevo o contacta con soporte."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Se elimina definitivamente",
+                "profile": "Tu cuenta, tu perfil, tus métodos de inicio de sesión y tu configuración",
+                "works": "{count, plural, =0 {Ningún Work} one {# Work y todo su contenido} other {# Works y todo su contenido}}",
+                "apiKeys": "{count, plural, =0 {Ninguna clave API} one {# clave API} other {# claves API}}, y todas las sesiones (se cierra tu sesión en todas partes)",
+                "subscription": "Tu suscripción se cancela: no habrá más cargos",
+                "files": "Los archivos que subiste, las notificaciones, las preferencias y el historial de actividad",
+                "workspaceTitle": "{name}: tienes el rol de {role}",
+                "roles": {
+                    "OWNER": "propietario",
+                    "ADMIN": "administrador",
+                    "MEMBER": "miembro"
+                },
+                "organizations": "Organizaciones: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Eres el único miembro: se eliminan el espacio de trabajo, sus organizaciones y todo su contenido.",
+                    "workspaceTransferred": "{count, plural, one {Aquí trabaja # persona más} other {Aquí trabajan # personas más}}. El espacio de trabajo y su contenido se mantienen; la propiedad pasa a {newOwner}. Solo se eliminan tu propia cuenta y tus datos personales.",
+                    "accountRemoved": "Dejas este espacio de trabajo. Lo que creaste allí se queda en él y pasa a su propietario; se eliminan tu membresía y tus datos personales."
+                },
+                "soleOwnerWarning": "Solo tú tienes el rol de propietario. La propiedad, y con ella el control de la facturación y de los miembros, pasa a {newOwner}. Si prefieres elegir a otra persona, hazlo antes.",
+                "worksKept": "{count, plural, one {# Work que creaste se queda} other {# Works que creaste se quedan}} en un espacio de trabajo que no se elimina.",
+                "keptTitle": "Se conserva",
+                "kept": {
+                    "invoices": "Las facturas y los registros de pago, que nuestro proveedor de pagos guarda como exige la ley",
+                    "audit": "Un registro de esta eliminación: un hash unidireccional de tu dirección de email, la fecha y recuentos; sin nombre ni dirección de email",
+                    "backups": "Las copias de seguridad cifradas, hasta que otras más recientes las sustituyan",
+                    "repositories": "Los repositorios Git de tu propia cuenta de GitHub: son tuyos y están en GitHub"
+                }
+            }
         }
     },
     "onboarding": {

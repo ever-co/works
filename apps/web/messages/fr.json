@@ -316,6 +316,92 @@
                 "retry": "Réessayer"
             },
             "pendingExpired": "Cela a pris trop de temps. Recommencez."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Supprimer votre compte",
+                "subtitle": "Nous vous enverrons par e-mail un lien de confirmation. Rien n'est supprimé tant que vous n'avez pas ouvert ce lien et confirmé.",
+                "whatHappensTitle": "Comment ça marche",
+                "whatHappens": [
+                    "Saisissez l'adresse e-mail de votre compte.",
+                    "Ouvrez le lien que nous vous envoyons. Il ne fonctionne qu'une fois et expire au bout de 30 minutes.",
+                    "Vérifiez ce qui sera supprimé, puis confirmez."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Adresse e-mail",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Recevoir un lien de suppression par e-mail",
+                    "submitting": "Envoi en cours..."
+                },
+                "signedInHint": "Session déjà ouverte ? Vous pouvez aussi supprimer votre compte depuis Paramètres → Zone de danger.",
+                "backToLogin": "Retour à la connexion",
+                "successTitle": "Consultez votre boîte de réception",
+                "successSubtitle": "Suivez le lien reçu par e-mail pour terminer.",
+                "successMessage": "Si un compte existe pour {email}, nous avons envoyé à cette adresse un lien pour supprimer le compte.",
+                "successExpiry": "Le lien ne fonctionne qu'une fois et expire au bout de 30 minutes. Toute nouvelle demande remplace le lien précédent.",
+                "checkSpam": "Vous n'avez rien reçu ? Vérifiez votre dossier spam ou refaites une demande dans quelques minutes.",
+                "errors": {
+                    "invalidEmail": "Saisissez une adresse e-mail valide.",
+                    "tooManyRequests": "Trop de demandes. Veuillez patienter une minute, puis réessayer.",
+                    "failed": "Nous n'avons pas pu envoyer la demande. Veuillez réessayer."
+                }
+            },
+            "confirm": {
+                "title": "Supprimer votre compte",
+                "subtitle": "Compte {email}. Vérifiez ce qui sera supprimé, puis confirmez.",
+                "loading": "Vérification de votre lien...",
+                "invalidTitle": "Ce lien n'est plus utilisable",
+                "invalidSubtitle": "Les liens de suppression ne fonctionnent qu'une fois et expirent au bout de 30 minutes.",
+                "requestNewLink": "Demander un nouveau lien",
+                "deletedTitle": "Votre compte a été supprimé",
+                "deletedSubtitle": "Merci d'avoir utilisé Ever Works.",
+                "deletedMessage": "Votre compte et ses données personnelles ont été supprimés, et toutes les sessions ont été déconnectées. Nous avons envoyé une confirmation à votre adresse e-mail.",
+                "deletedKept": "Nous ne conservons que ce que nous devons conserver : les factures chez notre prestataire de paiement et une trace de cette suppression, qui ne contient ni nom ni adresse e-mail en clair.",
+                "goodbyeLink": "Créer un nouveau compte",
+                "expiresAt": "Ce lien expire à {time}.",
+                "typeToConfirm": "Saisissez {word} pour confirmer",
+                "confirmButton": "Supprimer définitivement mon compte",
+                "deleting": "Suppression en cours...",
+                "keepAccount": "Conserver mon compte",
+                "errors": {
+                    "missingToken": "Ce lien est incomplet. Ouvrez de nouveau le lien reçu par e-mail ou demandez-en un nouveau.",
+                    "linkInvalid": "Ce lien n'est pas valide ou a expiré. Demandez-en un nouveau.",
+                    "tooManyRequests": "Trop de tentatives. Veuillez patienter une minute, puis réessayer.",
+                    "billingCancelFailed": "Nous n'avons pas pu résilier votre abonnement auprès du prestataire de paiement ; rien n'a donc été supprimé. Veuillez réessayer dans quelques minutes.",
+                    "failed": "Le compte n'a pas pu être supprimé. Veuillez réessayer ou contacter le support."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Supprimé définitivement",
+                "profile": "Votre compte, votre profil, vos méthodes de connexion et vos paramètres",
+                "works": "{count, plural, =0 {Aucun Work} one {# Work et tout son contenu} other {# Works et tout leur contenu}}",
+                "apiKeys": "{count, plural, =0 {Aucune clé API} one {# clé API} other {# clés API}}, ainsi que toutes les sessions (déconnexion partout)",
+                "subscription": "Votre abonnement est résilié : plus aucun prélèvement",
+                "files": "Les fichiers que vous avez téléversés, les notifications, les préférences et l'historique d'activité",
+                "workspaceTitle": "{name} : vous êtes {role}",
+                "roles": {
+                    "OWNER": "propriétaire",
+                    "ADMIN": "admin",
+                    "MEMBER": "membre"
+                },
+                "organizations": "Organisations : {names}",
+                "outcome": {
+                    "workspaceDeleted": "Vous en êtes le seul membre : l'espace de travail, ses organisations et tout leur contenu sont supprimés.",
+                    "workspaceTransferred": "{count, plural, one {# autre personne travaille ici} other {# autres personnes travaillent ici}}. L'espace de travail et son contenu restent en place ; {newOwner} en devient propriétaire. Seuls votre propre compte et vos données personnelles sont supprimés.",
+                    "accountRemoved": "Vous quittez cet espace de travail. Ce que vous y avez créé y reste et est transmis à son propriétaire ; votre appartenance et vos données personnelles sont supprimées."
+                },
+                "soleOwnerWarning": "Personne d'autre que vous n'est propriétaire. La propriété, et avec elle le contrôle de la facturation et des membres, est transférée à {newOwner}. Si vous préférez choisir quelqu'un d'autre, faites-le d'abord.",
+                "worksKept": "{count, plural, one {# Work que vous avez créé est conservé} other {# Works que vous avez créés sont conservés}} dans un espace de travail qui n'est pas supprimé.",
+                "keptTitle": "Conservé",
+                "kept": {
+                    "invoices": "Les factures et l'historique des paiements, détenus par notre prestataire de paiement comme la loi l'exige",
+                    "audit": "Une trace de cette suppression : un hachage à sens unique de votre adresse e-mail, la date et des décomptes ; ni nom, ni adresse e-mail",
+                    "backups": "Les sauvegardes chiffrées, jusqu'à leur remplacement par de plus récentes",
+                    "repositories": "Les dépôts Git de votre propre compte GitHub : ils vous appartiennent et se trouvent sur GitHub"
+                }
+            }
         }
     },
     "onboarding": {

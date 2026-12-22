@@ -316,6 +316,92 @@
                 "retry": "Tentar novamente"
             },
             "pendingExpired": "Isso demorou demais. Comece de novo."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Excluir sua conta",
+                "subtitle": "Enviaremos um link de confirmação por e-mail. Nada é excluído até que você o abra e confirme.",
+                "whatHappensTitle": "Como funciona",
+                "whatHappens": [
+                    "Digite o endereço de e-mail da sua conta.",
+                    "Abra o link que enviaremos. Ele funciona uma única vez e expira em 30 minutos.",
+                    "Revise o que será excluído e depois confirme."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Endereço de e-mail",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Enviar link de exclusão por e-mail",
+                    "submitting": "Enviando..."
+                },
+                "signedInHint": "Já entrou na sua conta? Você também pode excluí-la em Configurações → Zona de Perigo.",
+                "backToLogin": "Voltar ao login",
+                "successTitle": "Verifique sua caixa de entrada",
+                "successSubtitle": "Abra o link do e-mail para concluir.",
+                "successMessage": "Se existir uma conta para {email}, enviamos a esse endereço um link para excluir a conta.",
+                "successExpiry": "O link funciona uma única vez e expira em 30 minutos. Um novo pedido substitui o link anterior.",
+                "checkSpam": "Não chegou nada? Verifique a pasta de spam ou peça de novo em alguns minutos.",
+                "errors": {
+                    "invalidEmail": "Digite um endereço de e-mail válido.",
+                    "tooManyRequests": "Muitas solicitações. Aguarde um minuto e tente novamente.",
+                    "failed": "Não foi possível enviar a solicitação. Tente novamente."
+                }
+            },
+            "confirm": {
+                "title": "Excluir sua conta",
+                "subtitle": "Conta {email}. Revise o que será excluído e depois confirme.",
+                "loading": "Verificando seu link...",
+                "invalidTitle": "Este link não pode mais ser usado",
+                "invalidSubtitle": "Os links de exclusão funcionam uma única vez e expiram após 30 minutos.",
+                "requestNewLink": "Solicitar um novo link",
+                "deletedTitle": "Sua conta foi excluída",
+                "deletedSubtitle": "Agradecemos por usar o Ever Works.",
+                "deletedMessage": "Sua conta e os dados pessoais dela foram excluídos, e todas as sessões foram encerradas. Enviamos uma confirmação para o seu endereço de e-mail.",
+                "deletedKept": "Guardamos apenas o que somos obrigados a guardar: as faturas no nosso provedor de pagamentos e um registro desta exclusão que não contém nome nem endereço de e-mail em texto simples.",
+                "goodbyeLink": "Criar uma nova conta",
+                "expiresAt": "Este link expira às {time}.",
+                "typeToConfirm": "Digite {word} para confirmar",
+                "confirmButton": "Excluir minha conta permanentemente",
+                "deleting": "Excluindo...",
+                "keepAccount": "Manter minha conta",
+                "errors": {
+                    "missingToken": "Este link está incompleto. Abra novamente o link do e-mail ou solicite um novo.",
+                    "linkInvalid": "Este link é inválido ou expirou. Solicite um novo.",
+                    "tooManyRequests": "Muitas tentativas. Aguarde um minuto e tente novamente.",
+                    "billingCancelFailed": "Não foi possível cancelar sua assinatura no provedor de pagamentos, por isso nada foi excluído. Tente novamente em alguns minutos.",
+                    "failed": "Não foi possível excluir a conta. Tente novamente ou entre em contato com o suporte."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Será excluído permanentemente",
+                "profile": "Sua conta, perfil, métodos de login e configurações",
+                "works": "{count, plural, =0 {Nenhum Work} one {# Work e tudo o que há nele} other {# Works e tudo o que há neles}}",
+                "apiKeys": "{count, plural, =0 {Nenhuma chave de API} one {# chave de API} other {# chaves de API}}, e todas as sessões (sua conta será desconectada em todos os lugares)",
+                "subscription": "Sua assinatura será cancelada, sem novas cobranças",
+                "files": "Arquivos que você enviou, notificações, preferências e histórico de atividades",
+                "workspaceTitle": "{name} (sua função: {role})",
+                "roles": {
+                    "OWNER": "proprietário",
+                    "ADMIN": "administrador",
+                    "MEMBER": "membro"
+                },
+                "organizations": "Organizações: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Você é o único membro: o espaço de trabalho, as organizações dele e todo o conteúdo serão excluídos.",
+                    "workspaceTransferred": "{count, plural, one {Mais # pessoa trabalha aqui} other {Mais # pessoas trabalham aqui}}. O espaço de trabalho e o conteúdo dele permanecem; a propriedade passa para {newOwner}. Somente a sua própria conta e os seus dados pessoais serão excluídos.",
+                    "accountRemoved": "Você sairá deste espaço de trabalho. O que você criou nele permanece lá e passa para o proprietário do espaço; sua participação como membro e seus dados pessoais serão excluídos."
+                },
+                "soleOwnerWarning": "Você é o único proprietário. A propriedade, e com ela o controle da cobrança e dos membros, passa para {newOwner}. Se preferir escolher outra pessoa, faça isso antes de excluir a conta.",
+                "worksKept": "{count, plural, one {# Work criado por você permanece} other {# Works criados por você permanecem}} em um espaço de trabalho que não será excluído.",
+                "keptTitle": "Será mantido",
+                "kept": {
+                    "invoices": "Faturas e registros de pagamento, guardados pelo nosso provedor de pagamentos conforme a lei exige",
+                    "audit": "Um registro desta exclusão: um hash unidirecional do seu endereço de e-mail, a data e contagens, sem nome e sem endereço de e-mail",
+                    "backups": "Backups criptografados, até serem substituídos por outros mais recentes",
+                    "repositories": "Repositórios Git na sua própria conta do GitHub: eles são seus, no GitHub"
+                }
+            }
         }
     },
     "onboarding": {

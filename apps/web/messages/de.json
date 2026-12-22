@@ -316,6 +316,92 @@
                 "retry": "Erneut versuchen"
             },
             "pendingExpired": "Das hat zu lange gedauert. Beginnen Sie von vorn."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Ihr Konto löschen",
+                "subtitle": "Wir senden Ihnen per E-Mail einen Link zur Bestätigung. Es wird nichts gelöscht, bis Sie den Link öffnen und bestätigen.",
+                "whatHappensTitle": "So funktioniert es",
+                "whatHappens": [
+                    "Geben Sie die E-Mail-Adresse Ihres Kontos ein.",
+                    "Öffnen Sie den Link, den wir Ihnen senden. Er funktioniert einmal und läuft nach 30 Minuten ab.",
+                    "Prüfen Sie, was gelöscht wird, und bestätigen Sie dann."
+                ],
+                "form": {
+                    "email": {
+                        "label": "E-Mail-Adresse",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Löschlink per E-Mail anfordern",
+                    "submitting": "Wird gesendet..."
+                },
+                "signedInHint": "Sie sind angemeldet? Sie können Ihr Konto auch unter Einstellungen → Gefahrenzone löschen.",
+                "backToLogin": "Zurück zur Anmeldung",
+                "successTitle": "Prüfen Sie Ihren Posteingang",
+                "successSubtitle": "Folgen Sie dem Link in der E-Mail, um den Vorgang abzuschließen.",
+                "successMessage": "Falls ein Konto für {email} existiert, haben wir einen Link zum Löschen des Kontos an diese Adresse gesendet.",
+                "successExpiry": "Der Link funktioniert einmal und läuft nach 30 Minuten ab. Wenn Sie erneut einen Link anfordern, ersetzt er den vorherigen.",
+                "checkSpam": "Nichts angekommen? Prüfen Sie Ihren Spam-Ordner oder fordern Sie in einigen Minuten erneut einen Link an.",
+                "errors": {
+                    "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+                    "tooManyRequests": "Zu viele Anfragen. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
+                    "failed": "Wir konnten die Anfrage nicht senden. Bitte versuchen Sie es erneut."
+                }
+            },
+            "confirm": {
+                "title": "Ihr Konto löschen",
+                "subtitle": "Konto {email}. Prüfen Sie, was gelöscht wird, und bestätigen Sie dann.",
+                "loading": "Ihr Link wird geprüft...",
+                "invalidTitle": "Dieser Link kann nicht mehr verwendet werden",
+                "invalidSubtitle": "Löschlinks funktionieren einmal und laufen nach 30 Minuten ab.",
+                "requestNewLink": "Neuen Link anfordern",
+                "deletedTitle": "Ihr Konto wurde gelöscht",
+                "deletedSubtitle": "Vielen Dank, dass Sie Ever Works genutzt haben.",
+                "deletedMessage": "Ihr Konto und die zugehörigen personenbezogenen Daten wurden gelöscht, und alle Sitzungen wurden abgemeldet. Wir haben eine Bestätigung an Ihre E-Mail-Adresse gesendet.",
+                "deletedKept": "Wir bewahren nur auf, was wir aufbewahren müssen: Rechnungen bei unserem Zahlungsdienstleister und einen Nachweis dieser Löschung, der weder Namen noch E-Mail-Adresse im Klartext enthält.",
+                "goodbyeLink": "Neues Konto erstellen",
+                "expiresAt": "Dieser Link läuft um {time} ab.",
+                "typeToConfirm": "Geben Sie zur Bestätigung {word} ein",
+                "confirmButton": "Mein Konto endgültig löschen",
+                "deleting": "Wird gelöscht...",
+                "keepAccount": "Mein Konto behalten",
+                "errors": {
+                    "missingToken": "Dieser Link ist unvollständig. Öffnen Sie den Link aus der E-Mail noch einmal oder fordern Sie einen neuen an.",
+                    "linkInvalid": "Dieser Link ist ungültig oder abgelaufen. Fordern Sie einen neuen an.",
+                    "tooManyRequests": "Zu viele Versuche. Bitte warten Sie eine Minute und versuchen Sie es erneut.",
+                    "billingCancelFailed": "Wir konnten Ihr Abonnement beim Zahlungsdienstleister nicht kündigen, daher wurde nichts gelöscht. Bitte versuchen Sie es in einigen Minuten erneut.",
+                    "failed": "Das Konto konnte nicht gelöscht werden. Bitte versuchen Sie es erneut oder wenden Sie sich an den Support."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Wird endgültig gelöscht",
+                "profile": "Ihr Konto, Ihr Profil, Ihre Anmeldemethoden und Ihre Einstellungen",
+                "works": "{count, plural, =0 {Keine Works} one {# Work mit seinem gesamten Inhalt} other {# Works mit ihrem gesamten Inhalt}}",
+                "apiKeys": "{count, plural, =0 {Keine API-Schlüssel} one {# API-Schlüssel} other {# API-Schlüssel}}, außerdem alle Sitzungen (Sie werden überall abgemeldet)",
+                "subscription": "Ihr Abonnement wird gekündigt: keine weiteren Abbuchungen",
+                "files": "Von Ihnen hochgeladene Dateien, Benachrichtigungen, Präferenzen und Aktivitätsverlauf",
+                "workspaceTitle": "{name}: Sie haben die Rolle {role}",
+                "roles": {
+                    "OWNER": "Eigentümer",
+                    "ADMIN": "Administrator",
+                    "MEMBER": "Mitglied"
+                },
+                "organizations": "Organisationen: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Sie sind das einzige Mitglied: Der Arbeitsbereich, seine Organisationen und alle darin enthaltenen Inhalte werden gelöscht.",
+                    "workspaceTransferred": "{count, plural, one {Hier arbeitet # weitere Person} other {Hier arbeiten # weitere Personen}}. Der Arbeitsbereich und seine Inhalte bleiben bestehen; die Eigentümerrolle geht an {newOwner} über. Nur Ihr eigenes Konto und Ihre personenbezogenen Daten werden gelöscht.",
+                    "accountRemoved": "Sie verlassen diesen Arbeitsbereich. Was Sie dort erstellt haben, bleibt im Arbeitsbereich und geht an dessen Eigentümer über; Ihre Mitgliedschaft und Ihre personenbezogenen Daten werden gelöscht."
+                },
+                "soleOwnerWarning": "Nur Sie haben hier die Eigentümerrolle. Sie geht an {newOwner} über, und mit ihr die Kontrolle über Abrechnung und Mitglieder. Wenn Sie lieber eine andere Person bestimmen möchten, tun Sie das vorher.",
+                "worksKept": "{count, plural, one {# von Ihnen erstelltes Work bleibt} other {# von Ihnen erstellte Works bleiben}} in einem Arbeitsbereich erhalten, der nicht gelöscht wird.",
+                "keptTitle": "Bleibt erhalten",
+                "kept": {
+                    "invoices": "Rechnungen und Zahlungsunterlagen, die unser Zahlungsdienstleister aufbewahrt, wie es das Gesetz verlangt",
+                    "audit": "Ein Nachweis dieser Löschung: ein Einweg-Hash Ihrer E-Mail-Adresse, das Datum und Zählwerte; kein Name, keine E-Mail-Adresse",
+                    "backups": "Verschlüsselte Backups, bis sie turnusmäßig durch neuere ersetzt werden",
+                    "repositories": "Git-Repositorys in Ihrem eigenen GitHub-Konto: Diese gehören Ihnen und liegen auf GitHub"
+                }
+            }
         }
     },
     "onboarding": {

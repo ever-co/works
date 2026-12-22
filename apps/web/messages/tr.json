@@ -316,6 +316,92 @@
                 "retry": "Tekrar dene"
             },
             "pendingExpired": "Bu çok uzun sürdü. Baştan başlayın."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Hesabınızı silin",
+                "subtitle": "Onaylamanız için size e-postayla bir bağlantı göndereceğiz. Siz bağlantıyı açıp onaylayana kadar hiçbir şey silinmez.",
+                "whatHappensTitle": "Nasıl çalışır?",
+                "whatHappens": [
+                    "Hesabınızın e-posta adresini girin.",
+                    "Size gönderdiğimiz bağlantıyı açın. Bağlantı yalnızca bir kez çalışır ve süresi 30 dakika sonra dolar.",
+                    "Nelerin silineceğini gözden geçirin, ardından onaylayın."
+                ],
+                "form": {
+                    "email": {
+                        "label": "E-posta adresi",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Silme bağlantısını e-postama gönder",
+                    "submitting": "Gönderiliyor..."
+                },
+                "signedInHint": "Giriş yaptınız mı? Hesabınızı Ayarlar → Tehlike Alanı bölümünden de silebilirsiniz.",
+                "backToLogin": "Girişe dön",
+                "successTitle": "Gelen kutunuzu kontrol edin",
+                "successSubtitle": "İşlemi tamamlamak için e-postadaki bağlantıyı açın.",
+                "successMessage": "{email} için bir hesap varsa bu adrese hesabı silme bağlantısı gönderdik.",
+                "successExpiry": "Bağlantı yalnızca bir kez çalışır ve süresi 30 dakika sonra dolar. Yeniden istediğinizde yeni bağlantı öncekinin yerini alır.",
+                "checkSpam": "Hiçbir şey gelmedi mi? Spam klasörünüzü kontrol edin veya birkaç dakika sonra yeniden isteyin.",
+                "errors": {
+                    "invalidEmail": "Geçerli bir e-posta adresi girin.",
+                    "tooManyRequests": "Çok fazla istek gönderildi. Lütfen bir dakika bekleyip tekrar deneyin.",
+                    "failed": "İsteği gönderemedik. Lütfen tekrar deneyin."
+                }
+            },
+            "confirm": {
+                "title": "Hesabınızı silin",
+                "subtitle": "{email} hesabı. Nelerin silineceğini gözden geçirin, ardından onaylayın.",
+                "loading": "Bağlantınız kontrol ediliyor...",
+                "invalidTitle": "Bu bağlantı artık kullanılamaz",
+                "invalidSubtitle": "Silme bağlantıları yalnızca bir kez çalışır ve süreleri 30 dakika sonra dolar.",
+                "requestNewLink": "Yeni bağlantı iste",
+                "deletedTitle": "Hesabınız silindi",
+                "deletedSubtitle": "Ever Works'ü kullandığınız için teşekkür ederiz.",
+                "deletedMessage": "Hesabınız ve hesaba ait kişisel veriler silindi, tüm oturumlar kapatıldı. E-posta adresinize bir onay gönderdik.",
+                "deletedKept": "Yalnızca saklamak zorunda olduklarımızı saklıyoruz: ödeme sağlayıcımızdaki faturalar ve bu silme işleminin, açık metin olarak ad veya e-posta adresi içermeyen bir kaydı.",
+                "goodbyeLink": "Yeni hesap oluştur",
+                "expiresAt": "Bu bağlantının süresi saat {time} itibarıyla dolar.",
+                "typeToConfirm": "Onaylamak için {word} yazın",
+                "confirmButton": "Hesabımı kalıcı olarak sil",
+                "deleting": "Siliniyor...",
+                "keepAccount": "Hesabımı koru",
+                "errors": {
+                    "missingToken": "Bu bağlantı eksik. E-postadaki bağlantıyı yeniden açın veya yeni bir bağlantı isteyin.",
+                    "linkInvalid": "Bu bağlantı geçersiz veya süresi dolmuş. Yeni bir bağlantı isteyin.",
+                    "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen bir dakika bekleyip tekrar deneyin.",
+                    "billingCancelFailed": "Aboneliğinizi ödeme sağlayıcısında iptal edemedik, bu nedenle hiçbir şey silinmedi. Lütfen birkaç dakika sonra tekrar deneyin.",
+                    "failed": "Hesap silinemedi. Lütfen tekrar deneyin veya destekle iletişime geçin."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Kalıcı olarak silinecekler",
+                "profile": "Hesabınız, profiliniz, giriş yöntemleriniz ve ayarlarınız",
+                "works": "{count, plural, =0 {Work yok} one {# Work ve içindeki her şey} other {# Work ve içlerindeki her şey}}",
+                "apiKeys": "{count, plural, =0 {API anahtarı yok} one {# API anahtarı} other {# API anahtarı}}, ayrıca tüm oturumlar (her yerde oturumunuz kapatılır)",
+                "subscription": "Aboneliğiniz iptal edilir, başka ücret alınmaz",
+                "files": "Yüklediğiniz dosyalar, bildirimler, tercihler ve etkinlik geçmişi",
+                "workspaceTitle": "{name}: bu çalışma alanının {role}",
+                "roles": {
+                    "OWNER": "sahibisiniz",
+                    "ADMIN": "bir yöneticisisiniz",
+                    "MEMBER": "bir üyesisiniz"
+                },
+                "organizations": "Kuruluşlar: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Tek üyesi sizsiniz: çalışma alanı, kuruluşları ve bunların tüm içeriği silinir.",
+                    "workspaceTransferred": "{count, plural, one {Burada # kişi daha çalışıyor} other {Burada # kişi daha çalışıyor}}. Çalışma alanı ve içeriği kalır; yeni sahibi {newOwner} olur. Yalnızca kendi hesabınız ve kişisel verileriniz silinir.",
+                    "accountRemoved": "Bu çalışma alanından ayrılırsınız. Orada oluşturduklarınız çalışma alanında kalır ve sahibine devredilir; üyeliğiniz ve kişisel verileriniz silinir."
+                },
+                "soleOwnerWarning": "Tek sahip sizsiniz. Sahiplik ve onunla birlikte faturalandırma ile üyeler üzerindeki kontrol şu kişiye geçer: {newOwner}. Başka birini seçmek isterseniz önce bunu yapın.",
+                "worksKept": "{count, plural, one {Oluşturduğunuz # Work} other {Oluşturduğunuz # Work}}, silinmeyen bir çalışma alanında kalır.",
+                "keptTitle": "Saklanacaklar",
+                "kept": {
+                    "invoices": "Yasa gereği ödeme sağlayıcımızın sakladığı faturalar ve ödeme kayıtları",
+                    "audit": "Bu silme işleminin kaydı: e-posta adresinizin tek yönlü karması (hash), tarih ve adetler; ad veya e-posta adresi içermez",
+                    "backups": "Şifrelenmiş yedekler, yerlerini yenileri alana kadar",
+                    "repositories": "Kendi GitHub hesabınızdaki Git depoları: bunlar size aittir ve GitHub'dadır"
+                }
+            }
         }
     },
     "onboarding": {

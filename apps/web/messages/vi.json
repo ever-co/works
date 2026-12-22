@@ -316,6 +316,92 @@
                 "retry": "Thử lại"
             },
             "pendingExpired": "Quá trình này mất quá nhiều thời gian. Hãy bắt đầu lại."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Xóa tài khoản của bạn",
+                "subtitle": "Chúng tôi sẽ gửi cho bạn liên kết xác nhận qua email. Không có gì bị xóa cho đến khi bạn mở liên kết và xác nhận.",
+                "whatHappensTitle": "Cách thực hiện",
+                "whatHappens": [
+                    "Nhập địa chỉ email của tài khoản.",
+                    "Mở liên kết chúng tôi gửi cho bạn. Liên kết chỉ dùng được một lần và hết hạn sau 30 phút.",
+                    "Xem lại những gì sẽ bị xóa, rồi xác nhận."
+                ],
+                "form": {
+                    "email": {
+                        "label": "Địa chỉ email",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "Gửi liên kết xóa tài khoản qua email cho tôi",
+                    "submitting": "Đang gửi..."
+                },
+                "signedInHint": "Đã đăng nhập? Bạn cũng có thể xóa tài khoản trong Cài đặt → Vùng nguy hiểm.",
+                "backToLogin": "Quay lại đăng nhập",
+                "successTitle": "Kiểm tra hộp thư đến của bạn",
+                "successSubtitle": "Mở liên kết trong email để hoàn tất.",
+                "successMessage": "Nếu tồn tại tài khoản cho {email}, chúng tôi đã gửi đến địa chỉ này một liên kết để xóa tài khoản.",
+                "successExpiry": "Liên kết chỉ dùng được một lần và hết hạn sau 30 phút. Nếu bạn yêu cầu lại, liên kết mới sẽ thay thế liên kết trước đó.",
+                "checkSpam": "Chưa nhận được email? Hãy kiểm tra thư mục spam hoặc yêu cầu lại sau vài phút.",
+                "errors": {
+                    "invalidEmail": "Nhập một địa chỉ email hợp lệ.",
+                    "tooManyRequests": "Quá nhiều yêu cầu. Vui lòng đợi một phút rồi thử lại.",
+                    "failed": "Chúng tôi không thể gửi yêu cầu. Vui lòng thử lại."
+                }
+            },
+            "confirm": {
+                "title": "Xóa tài khoản của bạn",
+                "subtitle": "Tài khoản {email}. Xem lại những gì sẽ bị xóa, rồi xác nhận.",
+                "loading": "Đang kiểm tra liên kết của bạn...",
+                "invalidTitle": "Liên kết này không còn dùng được nữa",
+                "invalidSubtitle": "Liên kết xóa tài khoản chỉ dùng được một lần và hết hạn sau 30 phút.",
+                "requestNewLink": "Yêu cầu liên kết mới",
+                "deletedTitle": "Tài khoản của bạn đã được xóa",
+                "deletedSubtitle": "Cảm ơn bạn đã sử dụng Ever Works.",
+                "deletedMessage": "Tài khoản và dữ liệu cá nhân của tài khoản đã được xóa, mọi phiên đều đã được đăng xuất. Chúng tôi đã gửi email xác nhận đến địa chỉ email của bạn.",
+                "deletedKept": "Chúng tôi chỉ giữ lại những gì bắt buộc phải giữ: hóa đơn tại nhà cung cấp dịch vụ thanh toán và bản ghi về lần xóa này, trong đó không có tên hay địa chỉ email ở dạng văn bản đọc được.",
+                "goodbyeLink": "Tạo tài khoản mới",
+                "expiresAt": "Liên kết này hết hạn lúc {time}.",
+                "typeToConfirm": "Nhập {word} để xác nhận",
+                "confirmButton": "Xóa vĩnh viễn tài khoản của tôi",
+                "deleting": "Đang xóa...",
+                "keepAccount": "Giữ lại tài khoản của tôi",
+                "errors": {
+                    "missingToken": "Liên kết này không đầy đủ. Hãy mở lại liên kết trong email hoặc yêu cầu liên kết mới.",
+                    "linkInvalid": "Liên kết này không hợp lệ hoặc đã hết hạn. Hãy yêu cầu liên kết mới.",
+                    "tooManyRequests": "Quá nhiều lần thử. Vui lòng đợi một phút rồi thử lại.",
+                    "billingCancelFailed": "Chúng tôi không thể hủy gói đăng ký của bạn với nhà cung cấp dịch vụ thanh toán, nên chưa có gì bị xóa. Vui lòng thử lại sau vài phút.",
+                    "failed": "Không thể xóa tài khoản. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Sẽ bị xóa vĩnh viễn",
+                "profile": "Tài khoản, hồ sơ, phương thức đăng nhập và cài đặt của bạn",
+                "works": "{count, plural, =0 {Không có Work nào} other {# Work và mọi thứ trong đó}}",
+                "apiKeys": "{count, plural, =0 {Không có khóa API nào} other {# khóa API}}, cùng với mọi phiên (bạn sẽ bị đăng xuất ở mọi nơi)",
+                "subscription": "Gói đăng ký của bạn sẽ bị hủy và bạn sẽ không bị tính thêm khoản phí nào",
+                "files": "Tệp bạn đã tải lên, thông báo, tùy chọn và lịch sử hoạt động",
+                "workspaceTitle": "{name}: bạn là {role}",
+                "roles": {
+                    "OWNER": "chủ sở hữu",
+                    "ADMIN": "quản trị viên",
+                    "MEMBER": "thành viên"
+                },
+                "organizations": "Tổ chức: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Bạn là thành viên duy nhất: không gian làm việc, các tổ chức trong đó và toàn bộ nội dung của chúng sẽ bị xóa.",
+                    "workspaceTransferred": "{count, plural, other {# người khác đang làm việc tại đây}}. Không gian làm việc và nội dung trong đó được giữ nguyên; {newOwner} sẽ trở thành chủ sở hữu. Chỉ tài khoản và dữ liệu cá nhân của riêng bạn sẽ bị xóa.",
+                    "accountRemoved": "Bạn sẽ rời khỏi không gian làm việc này. Những gì bạn đã tạo ở đó vẫn ở lại và được bàn giao cho chủ sở hữu của không gian; tư cách thành viên và dữ liệu cá nhân của bạn sẽ bị xóa."
+                },
+                "soleOwnerWarning": "Bạn là chủ sở hữu duy nhất. Quyền sở hữu, cùng với quyền kiểm soát việc thanh toán và thành viên, sẽ được chuyển cho {newOwner}. Nếu bạn muốn chọn người khác, hãy chọn trước khi xóa tài khoản.",
+                "worksKept": "{count, plural, other {# Work do bạn tạo}} sẽ ở lại với không gian làm việc không bị xóa.",
+                "keptTitle": "Được giữ lại",
+                "kept": {
+                    "invoices": "Hóa đơn và hồ sơ thanh toán, do nhà cung cấp dịch vụ thanh toán của chúng tôi lưu giữ theo yêu cầu của pháp luật",
+                    "audit": "Bản ghi về lần xóa này: mã băm một chiều của địa chỉ email của bạn, ngày xóa và số lượng mục; không có tên, không có địa chỉ email",
+                    "backups": "Các bản sao lưu được mã hóa, cho đến khi được thay thế theo chu kỳ",
+                    "repositories": "Các kho mã Git trong tài khoản GitHub của riêng bạn: chúng thuộc về bạn, trên GitHub"
+                }
+            }
         }
     },
     "onboarding": {

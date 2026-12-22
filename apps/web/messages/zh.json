@@ -316,6 +316,92 @@
                 "retry": "重试"
             },
             "pendingExpired": "耗时过长。请重新开始。"
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "删除您的账户",
+                "subtitle": "我们会通过电子邮件向您发送确认链接。在您打开链接并确认之前，不会删除任何内容。",
+                "whatHappensTitle": "操作流程",
+                "whatHappens": [
+                    "输入您账户的电子邮件地址。",
+                    "打开我们发送给您的链接。该链接只能使用一次，并将在 30 分钟后失效。",
+                    "查看将被删除的内容，然后确认。"
+                ],
+                "form": {
+                    "email": {
+                        "label": "电子邮件地址",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "将删除链接发送到我的邮箱",
+                    "submitting": "正在发送..."
+                },
+                "signedInHint": "已经登录？您也可以在设置 → 危险区域中删除账户。",
+                "backToLogin": "返回登录",
+                "successTitle": "请查看您的收件箱",
+                "successSubtitle": "打开邮件中的链接以完成操作。",
+                "successMessage": "如果存在与 {email} 对应的账户，我们已向该地址发送了用于删除账户的链接。",
+                "successExpiry": "该链接只能使用一次，并将在 30 分钟后失效。如果再次请求，新链接将取代之前的链接。",
+                "checkSpam": "没有收到邮件？请检查垃圾邮件文件夹，或在几分钟后再次请求。",
+                "errors": {
+                    "invalidEmail": "请输入有效的电子邮件地址。",
+                    "tooManyRequests": "请求次数过多。请等待一分钟后重试。",
+                    "failed": "无法发送请求。请重试。"
+                }
+            },
+            "confirm": {
+                "title": "删除您的账户",
+                "subtitle": "账户：{email}。请查看将被删除的内容，然后确认。",
+                "loading": "正在检查您的链接...",
+                "invalidTitle": "此链接已无法使用",
+                "invalidSubtitle": "删除链接只能使用一次，并在 30 分钟后失效。",
+                "requestNewLink": "获取新链接",
+                "deletedTitle": "您的账户已删除",
+                "deletedSubtitle": "感谢您使用 Ever Works。",
+                "deletedMessage": "您的账户及其个人数据已删除，所有会话均已退出登录。我们已向您的电子邮件地址发送了确认邮件。",
+                "deletedKept": "我们只保留必须保留的内容：支付服务商处的发票，以及本次删除的记录，该记录不含明文的姓名或电子邮件地址。",
+                "goodbyeLink": "创建新账户",
+                "expiresAt": "此链接将于 {time} 失效。",
+                "typeToConfirm": "输入 {word} 以确认",
+                "confirmButton": "永久删除我的账户",
+                "deleting": "正在删除...",
+                "keepAccount": "保留我的账户",
+                "errors": {
+                    "missingToken": "此链接不完整。请重新打开邮件中的链接，或获取新链接。",
+                    "linkInvalid": "此链接无效或已过期。请获取新链接。",
+                    "tooManyRequests": "尝试次数过多。请等待一分钟后重试。",
+                    "billingCancelFailed": "我们无法在支付服务商处取消您的订阅，因此未删除任何内容。请在几分钟后重试。",
+                    "failed": "无法删除该账户。请重试，或联系支持团队。"
+                }
+            },
+            "summary": {
+                "deletedTitle": "将永久删除",
+                "profile": "您的账户、个人资料、登录方式和设置",
+                "works": "{count, plural, =0 {无 Work} other {# 个 Work 及其中的所有内容}}",
+                "apiKeys": "{count, plural, =0 {无 API 密钥} other {# 个 API 密钥}}，以及所有会话（您将在所有设备上退出登录）",
+                "subscription": "您的订阅将被取消，之后不再收取任何费用",
+                "files": "您上传的文件、通知、偏好设置和活动历史记录",
+                "workspaceTitle": "{name}：您是{role}",
+                "roles": {
+                    "OWNER": "所有者",
+                    "ADMIN": "管理员",
+                    "MEMBER": "成员"
+                },
+                "organizations": "组织：{names}",
+                "outcome": {
+                    "workspaceDeleted": "您是唯一的成员：该工作区、其中的组织及其全部内容都将被删除。",
+                    "workspaceTransferred": "{count, plural, other {还有 # 人在此工作}}。工作区及其内容将会保留，{newOwner} 将成为其所有者。只有您自己的账户和个人数据会被删除。",
+                    "accountRemoved": "您将离开此工作区。您在其中创建的内容会留在工作区，并移交给其所有者；您的成员身份和个人数据将被删除。"
+                },
+                "soleOwnerWarning": "您是唯一的所有者。所有权以及对账单和成员的控制权将转移给 {newOwner}。如果您想另选他人，请在删除账户之前先行更换。",
+                "worksKept": "{count, plural, other {您创建的 # 个 Work}}将随未被删除的工作区一起保留。",
+                "keptTitle": "将会保留",
+                "kept": {
+                    "invoices": "发票和付款记录，由我们的支付服务商依法保存",
+                    "audit": "本次删除的记录：您电子邮件地址的单向哈希值、日期和数量，不含姓名，也不含邮件地址",
+                    "backups": "加密备份，直至被后续备份轮换替代",
+                    "repositories": "您自己的 GitHub 账户中的 Git 仓库：它们归您所有，存放在 GitHub 上"
+                }
+            }
         }
     },
     "onboarding": {

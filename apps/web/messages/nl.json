@@ -316,6 +316,92 @@
                 "retry": "Opnieuw proberen"
             },
             "pendingExpired": "Dat duurde te lang. Begin opnieuw."
+        },
+        "deleteAccount": {
+            "request": {
+                "title": "Je account verwijderen",
+                "subtitle": "We e-mailen je een link om te bevestigen. Er wordt niets verwijderd totdat je de link opent en bevestigt.",
+                "whatHappensTitle": "Zo werkt het",
+                "whatHappens": [
+                    "Vul het e-mailadres van je account in.",
+                    "Open de link die we je sturen. De link werkt één keer en verloopt na 30 minuten.",
+                    "Controleer wat er wordt verwijderd en bevestig daarna."
+                ],
+                "form": {
+                    "email": {
+                        "label": "E-mailadres",
+                        "placeholder": "you@example.com"
+                    },
+                    "submit": "E-mail mij een verwijderlink",
+                    "submitting": "Bezig met verzenden..."
+                },
+                "signedInHint": "Ben je ingelogd? Je kunt je account ook verwijderen via Instellingen → Gevaarzone.",
+                "backToLogin": "Terug naar inloggen",
+                "successTitle": "Controleer je inbox",
+                "successSubtitle": "Volg de link in de e-mail om het verwijderen af te ronden.",
+                "successMessage": "Als er een account bestaat voor {email}, hebben we daar een link naartoe gestuurd om het account te verwijderen.",
+                "successExpiry": "De link werkt één keer en verloopt na 30 minuten. Als je opnieuw een link aanvraagt, vervangt die de vorige.",
+                "checkSpam": "Niets ontvangen? Controleer je spammap of vraag over een paar minuten opnieuw een link aan.",
+                "errors": {
+                    "invalidEmail": "Voer een geldig e-mailadres in.",
+                    "tooManyRequests": "Te veel aanvragen. Wacht een minuut en probeer het opnieuw.",
+                    "failed": "We konden de aanvraag niet versturen. Probeer het opnieuw."
+                }
+            },
+            "confirm": {
+                "title": "Je account verwijderen",
+                "subtitle": "Account {email}. Controleer wat er wordt verwijderd en bevestig daarna.",
+                "loading": "Je link wordt gecontroleerd...",
+                "invalidTitle": "Deze link kan niet meer worden gebruikt",
+                "invalidSubtitle": "Verwijderlinks werken één keer en verlopen na 30 minuten.",
+                "requestNewLink": "Nieuwe link aanvragen",
+                "deletedTitle": "Je account is verwijderd",
+                "deletedSubtitle": "Bedankt dat je Ever Works hebt gebruikt.",
+                "deletedMessage": "Je account en de bijbehorende persoonsgegevens zijn verwijderd en alle sessies zijn uitgelogd. We hebben een bevestiging naar je e-mailadres gestuurd.",
+                "deletedKept": "We bewaren alleen wat we moeten bewaren: facturen bij onze betaalprovider en een registratie van deze verwijdering, zonder naam of e-mailadres in leesbare tekst.",
+                "goodbyeLink": "Nieuw account aanmaken",
+                "expiresAt": "Deze link verloopt om {time}.",
+                "typeToConfirm": "Typ {word} om te bevestigen",
+                "confirmButton": "Mijn account definitief verwijderen",
+                "deleting": "Bezig met verwijderen...",
+                "keepAccount": "Mijn account behouden",
+                "errors": {
+                    "missingToken": "Deze link is onvolledig. Open de link uit de e-mail opnieuw of vraag een nieuwe aan.",
+                    "linkInvalid": "Deze link is ongeldig of verlopen. Vraag een nieuwe aan.",
+                    "tooManyRequests": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+                    "billingCancelFailed": "We konden je abonnement niet opzeggen bij de betaalprovider, dus er is niets verwijderd. Probeer het over een paar minuten opnieuw.",
+                    "failed": "Het account kon niet worden verwijderd. Probeer het opnieuw of neem contact op met support."
+                }
+            },
+            "summary": {
+                "deletedTitle": "Wordt definitief verwijderd",
+                "profile": "Je account, profiel, inlogmethoden en instellingen",
+                "works": "{count, plural, =0 {Geen Works} one {# Work en alles wat erin staat} other {# Works en alles wat erin staat}}",
+                "apiKeys": "{count, plural, =0 {Geen API-sleutels} one {# API-sleutel} other {# API-sleutels}}, en alle sessies (je wordt overal uitgelogd)",
+                "subscription": "Je abonnement wordt opgezegd: er wordt niets meer in rekening gebracht",
+                "files": "Bestanden die je hebt geüpload, meldingen, voorkeuren en activiteitsgeschiedenis",
+                "workspaceTitle": "{name}: je bent {role}",
+                "roles": {
+                    "OWNER": "de eigenaar",
+                    "ADMIN": "beheerder",
+                    "MEMBER": "lid"
+                },
+                "organizations": "Organisaties: {names}",
+                "outcome": {
+                    "workspaceDeleted": "Je bent het enige lid: de werkruimte, de bijbehorende organisaties en alle inhoud daarvan worden verwijderd.",
+                    "workspaceTransferred": "{count, plural, one {Er werkt hier # andere persoon} other {Er werken hier # andere mensen}}. De werkruimte en de inhoud ervan blijven bestaan; {newOwner} wordt de eigenaar. Alleen je eigen account en persoonsgegevens worden verwijderd.",
+                    "accountRemoved": "Je verlaat deze werkruimte. Wat je daar hebt gemaakt, blijft in de werkruimte en gaat over naar de eigenaar ervan; je lidmaatschap en persoonsgegevens worden verwijderd."
+                },
+                "soleOwnerWarning": "Je bent de enige eigenaar. Het eigenaarschap, en daarmee de controle over facturering en leden, gaat over naar {newOwner}. Wil je liever iemand anders kiezen, doe dat dan eerst.",
+                "worksKept": "{count, plural, one {# Work dat je hebt gemaakt, blijft} other {# Works die je hebt gemaakt, blijven}} bestaan in een werkruimte die niet wordt verwijderd.",
+                "keptTitle": "Blijft bewaard",
+                "kept": {
+                    "invoices": "Facturen en betalingsregistraties, die onze betaalprovider bewaart zoals de wet dat vereist",
+                    "audit": "Een registratie van deze verwijdering: een eenrichtingshash van je e-mailadres, de datum en aantallen; geen naam, geen e-mailadres",
+                    "backups": "Versleutelde back-ups, totdat ze door nieuwere worden vervangen",
+                    "repositories": "Git-repositories in je eigen GitHub-account: die zijn van jou en staan op GitHub"
+                }
+            }
         }
     },
     "onboarding": {
