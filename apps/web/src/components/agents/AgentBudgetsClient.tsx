@@ -38,8 +38,14 @@ async function readBudget(agentId: string): Promise<AgentBudgetSnapshot | null> 
     }
 }
 
+function formatShare(percent: number): string {
+    return `${percent.toFixed(1)}%`;
+}
+
 function BudgetHeading() {
-    return <h2 className="text-sm font-medium text-text dark:text-text-dark">Budget</h2>;
+    const t = useTranslations('dashboard.agentsPage.budgets');
+
+    return <h2 className="text-sm font-medium text-text dark:text-text-dark">{t('title')}</h2>;
 }
 
 interface ReadErrorProps {
@@ -107,6 +113,7 @@ function UnreadBudget({ ownerOnly, pending, onRetry }: UnreadBudgetProps) {
 }
 
 export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Props) {
+    const t = useTranslations('dashboard.agentsPage.budgets');
     const [snapshot, setSnapshot] = useState(initial);
     const [pending, startTransition] = useTransition();
 
@@ -127,6 +134,8 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
         snapshot.capCents && snapshot.capCents > 0
             ? Math.min(100, (snapshot.currentSpendCents / snapshot.capCents) * 100)
             : null;
+    const periodStart = new Date(snapshot.periodStart).toLocaleDateString();
+    const periodEnd = new Date(snapshot.periodEnd).toLocaleDateString();
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
@@ -140,7 +149,7 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                     className="gap-1.5"
                 >
                     <RefreshCw className={cn('w-3.5 h-3.5', pending && 'animate-spin')} />
-                    Refresh
+                    {t('refresh')}
                 </Button>
             </header>
             <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5 space-y-4">
@@ -150,18 +159,20 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                     </div>
                     <div className="flex-1">
                         <div className="text-xs text-text-muted dark:text-text-muted-dark">
-                            Spent this period
+                            {t('spentThisPeriod')}
                         </div>
                         <div className="text-2xl font-semibold text-text dark:text-text-dark mt-0.5">
                             {formatMoney(snapshot.currentSpendCents, snapshot.currency)}
                         </div>
                         {snapshot.capCents != null ? (
                             <div className="text-xs text-text-muted dark:text-text-muted-dark">
-                                of {formatMoney(snapshot.capCents, snapshot.currency)} cap
+                                {t('capOf', {
+                                    cap: formatMoney(snapshot.capCents, snapshot.currency),
+                                })}
                             </div>
                         ) : (
                             <div className="text-xs text-text-muted dark:text-text-muted-dark">
-                                no cap configured for this Agent
+                                {t('noCap')}
                             </div>
                         )}
                     </div>
@@ -183,14 +194,13 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                             />
                         </div>
                         <div className="mt-1 text-[11px] text-text-muted dark:text-text-muted-dark">
-                            {percent.toFixed(1)}% of cap used
+                            {t('percentUsed', { percent: formatShare(percent) })}
                         </div>
                     </div>
                 )}
 
                 <div className="text-[11px] text-text-muted dark:text-text-muted-dark">
-                    Window: {new Date(snapshot.periodStart).toLocaleDateString()} →{' '}
-                    {new Date(snapshot.periodEnd).toLocaleDateString()}
+                    {t('window', { start: periodStart, end: periodEnd })}
                 </div>
 
                 {/* Keyed on the cap so a refreshed or saved value resets the field. */}
