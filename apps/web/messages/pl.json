@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Komputery, na których uruchamiasz Ever Works: które działają, a które wymagają uwagi.",
+            "addComputer": "Dodaj komputer",
+            "addComputerMenuLabel": "Dodaj komputer: wybierz rodzaj",
+            "addKinds": {
+                "node": "Komputer (węzeł wiersza poleceń)",
+                "desktopNode": "Aplikacja desktopowa"
+            },
+            "settings": "Ustawienia Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Przegląd",
+                "computers": "Komputery",
+                "sessions": "Sesje",
+                "checkouts": "Checkouty",
+                "commands": "Polecenia",
+                "usage": "Użycie"
+            },
+            "killSwitchNote": "Zmiana nazwy, dodawanie do ulubionych, wstrzymywanie, opróżnianie i usuwanie komputerów nadal działają; działania na żywo na komputerach są odrzucane, dopóki zatrzymanie nie zostanie odwołane."
+        },
         "fixCommands": {
             "clearLimitNow": "Wyczyść limit teraz",
             "clearLimitsNow": "Wyczyść limity teraz",
@@ -13206,6 +13227,99 @@
                 "killBody": "Proces nie będzie mógł zapisać swojej pracy."
             }
         },
+        "ports": {
+            "title": "Serwery na komputerze {name}",
+            "live": "na żywo ({seconds} s)",
+            "openAPort": "Otwórz port…",
+            "openAPortLabel": "Port do obserwowania",
+            "openAPortAdd": "Obserwuj",
+            "openAPortInvalid": "Port to liczba od 1 do 65535.",
+            "waiting": "oczekiwanie na serwer…",
+            "watchLive": "Port jest obserwowany: wiersz stanie się aktywny, gdy uruchomi się serwer.",
+            "removeWatch": "Przestań obserwować :{port}",
+            "stopped": "zatrzymany",
+            "localOnly": "tylko na samym komputerze {name}",
+            "noTitle": "(bez tytułu)",
+            "https": "https",
+            "noHttpAnswer": "brak odpowiedzi HTTP",
+            "otherPorts": "{count, plural, one {# inny port} few {# inne porty} many {# innych portów} other {# innego portu}}",
+            "systemPorts": "{count, plural, one {# port systemowy (ukryty)} few {# porty systemowe (ukryte)} many {# portów systemowych (ukrytych)} other {# portu systemowego (ukryte)}}",
+            "show": "pokaż",
+            "hide": "ukryj",
+            "open": "Otwórz",
+            "openMenu": "Opcje otwierania :{port}",
+            "rowMenu": "Więcej działań dla :{port}",
+            "openOnDesktop": "Otwórz na pulpicie",
+            "openInPreview": "Otwórz w przeglądarce podglądu",
+            "copyAddress": "Kopiuj adres",
+            "copied": "Skopiowano adres",
+            "showInProcesses": "Pokaż na karcie „Procesy”",
+            "showInDocker": "Pokaż na karcie „Docker”",
+            "openedDesktop": "Otwarto {url} w domyślnej przeglądarce na komputerze {name}.",
+            "watchDesktop": "Oglądaj pulpit",
+            "openFailed": "Nie udało się otworzyć :{port}",
+            "noOpen": "Tylko właściciel komputera {name} może otwierać jego serwery",
+            "reasons": {
+                "attendMissing": "podgląd na żywo jest wyłączony: uruchom tam {command}",
+                "desktopFamily": "nie masz uprawnień do sterowania pulpitem komputera {name}",
+                "noDesktop": "Komputer {name} nie ma pulpitu, na którym węzeł mógłby otworzyć przeglądarkę",
+                "previewOff": "Przeglądarka podglądu jest wyłączona na komputerze {name}: włącz ją na karcie „Ustawienia”",
+                "noBrowser": "Na komputerze {name} nie znaleziono przeglądarki. Zainstaluj tam Chrome, Edge lub Chromium albo wskaż węzłowi przeglądarkę.",
+                "portsFamily": "Tylko właściciel komputera {name} może otwierać jego serwery"
+            },
+            "states": {
+                "loading": "Pobieranie listy nasłuchujących portów z komputera {name}…",
+                "slow": "{name} jeszcze nie odpowiada.",
+                "empty": "Na komputerze {name} nic nie nasłuchuje. Uruchom serwer albo wpisz port, na którym chcesz czekać na serwer.",
+                "error": "Nie udało się pobrać listy portów komputera {name}",
+                "offline": "Komputer {name} nie ma połączenia",
+                "consentMissing": "Porty wymagają włączenia zarządzania maszyną na komputerze {name}",
+                "permissionDenied": "Nie masz uprawnień do wyświetlania portów komputera {name}",
+                "unsupported": "Komputer {name} nie potrafi jeszcze wyświetlić listy swoich portów",
+                "killSwitch": "Fleet jest zatrzymany: nic nie można otworzyć, dopóki zatrzymanie nie zostanie odwołane",
+                "lastKnown": "Widoczna jest ostatnia odczytana lista.",
+                "tryAgain": "Ponów"
+            },
+            "preview": {
+                "title": "Podgląd · {name} · :{port} · profil podglądu",
+                "live": "NA ŻYWO",
+                "refresh": "Odśwież obraz",
+                "close": "Zamknij podgląd",
+                "connecting": "Uruchamianie przeglądarki podglądu na komputerze {name}…",
+                "driving": "Sterujesz przeglądarką podglądu na komputerze {name}. Jest tylko Twoja: żaden agent nie używa tego profilu.",
+                "endsIn": "Zakończy się, gdy stąd wyjdziesz, albo za {time}.",
+                "ended": "Ten podgląd się zakończył. Otwórz go ponownie z listy.",
+                "a11y": "Podgląd :{port} na komputerze {name}"
+            },
+            "servers": {
+                "title": "Serwery",
+                "otherPorts": "{count, plural, one {# inny port} few {# inne porty} many {# innych portów} other {# innego portu}}",
+                "open": "Otwórz kartę „Porty”"
+            },
+            "settings": {
+                "title": "Przeglądarka podglądu",
+                "body": "Pozwala przyciskowi „Otwórz” wyświetlić stronę w osobnym profilu przeglądarki na tym komputerze, którego nie używa żaden agent.",
+                "saved": "Zapisano.",
+                "failed": "Nie udało się włączyć ani wyłączyć przeglądarki podglądu."
+            },
+            "tunnel": {
+                "button": "Podgląd w mojej przeglądarce",
+                "previewing": "trwa podgląd",
+                "timeLeft": "pozostało {time}",
+                "requests": "{count, plural, one {# żądanie} few {# żądania} many {# żądań} other {# żądania}}",
+                "reopen": "Otwórz",
+                "close": "Zamknij podgląd",
+                "copyLink": "Kopiuj link",
+                "copied": "Skopiowano link: otwiera się tylko w tej przeglądarce",
+                "limit": "Masz już otwarte 4 podglądy. Zamknij jeden z nich.",
+                "limitRow": ":{port} (pozostało {left})",
+                "failed": "Nie udało się otworzyć podglądu",
+                "openedByAgent": "otwarty przez agenta dla Ciebie"
+            },
+            "watch": "Obserwuj",
+            "watchStopped": "Serwer :{port} na komputerze {name} zatrzymał się",
+            "dismiss": "Zamknij"
+        },
         "operations": {
             "cancelled": "{title}: zatrzymano",
             "interrupted": "{title}: komputer rozłączył się przed zakończeniem",
@@ -13214,6 +13328,169 @@
             "stop": "Zatrzymaj",
             "retry": "Ponów",
             "dismiss": "Zamknij"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Kontenery ({count})",
+                "images": "Obrazy ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Uruchom kontener",
+            "run": "Uruchom",
+            "pull": "Pobierz",
+            "pullLabel": "Obraz do pobrania",
+            "removeUnused": "Usuń nieużywane",
+            "removeUnusedCount": "Usuń nieużywane ({count} · {size})",
+            "logs": "Logi",
+            "working": "przetwarzanie…",
+            "ownerOnly": "Tylko właściciel komputera {name} może zmieniać jego kontenery i obrazy.",
+            "notInstalled": "Docker nie jest zainstalowany na komputerze {name}.",
+            "installLink": "Jak zainstalować Dockera",
+            "daemonDown": "Docker jest zainstalowany na komputerze {name}, ale nie działa.",
+            "startDocker": "Uruchom Dockera na karcie „Usługi”",
+            "noContainers": "Na komputerze {name} nie ma jeszcze kontenerów.",
+            "done": "{action}: {name}.",
+            "actionFailed": "To nie udało się na komputerze.",
+            "actionFailedWith": "Nie udało się: {hint}",
+            "running": "Uruchamianie {image} na komputerze {name}",
+            "ran": "Uruchomiono {image}",
+            "pulling": "Pobieranie {ref} na komputer {name}",
+            "pulled": "Pobrano {ref}",
+            "pruning": "Usuwanie nieużywanych obrazów z komputera {name}",
+            "pruned": "Usunięto nieużywane obrazy",
+            "nothingToRemove": "Nie ma nic do usunięcia: każdy obraz na komputerze {name} jest w użyciu.",
+            "imageRemoved": "Usunięto {name}.",
+            "act": {
+                "start": "Uruchom",
+                "stop": "Zatrzymaj",
+                "restart": "Uruchom ponownie",
+                "remove": "Usuń"
+            },
+            "columns": {
+                "name": "Nazwa",
+                "image": "Obraz",
+                "state": "Stan",
+                "ports": "Porty",
+                "cpu": "CPU",
+                "memory": "Pamięć",
+                "project": "Compose",
+                "actions": "Akcje"
+            },
+            "images": {
+                "empty": "Na komputerze {name} nie ma obrazów.",
+                "usedBy": "używany przez kontenery: {count}",
+                "unused": "nieużywany",
+                "inUseHint": "Ten obraz jest używany przez kontener; najpierw usuń kontener.",
+                "columns": {
+                    "tag": "Obraz",
+                    "id": "ID",
+                    "size": "Rozmiar",
+                    "age": "Wiek",
+                    "used": "W użyciu"
+                }
+            },
+            "dialog": {
+                "title": "{action} {name} na komputerze {machine}?",
+                "removeBody": "Kontener zostanie usunięty. Jego anonimowe woluminy zostaną zachowane; nazwane woluminy nigdy nie są stąd usuwane.",
+                "pullTitle": "Pobrać {ref} na komputer {machine}?",
+                "removeImageTitle": "Usunąć {name} z komputera {machine}?",
+                "pruneTitle": "Usunąć wszystkie nieużywane obrazy z komputera {machine}?",
+                "pruneBody": "Zostaną usunięte obrazy, których nie używa żaden kontener: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "Uruchom kontener na komputerze {name}",
+                "pullsNote": "Pobiera obraz, jeśli nie ma go jeszcze na komputerze {name}.",
+                "image": "Obraz",
+                "name": "Nazwa",
+                "ports": "Porty (host → kontener)",
+                "hostPort": "Port hosta",
+                "containerPort": "Port kontenera",
+                "addPort": "Dodaj port",
+                "env": "Zmienne środowiskowe",
+                "envNote": "Wartości nigdy nie są zapisywane ani ponownie pokazywane.",
+                "envName": "Nazwa",
+                "envValue": "Wartość",
+                "addEnv": "Dodaj zmienną",
+                "volumes": "Woluminy",
+                "volumesNote": "Nazwany wolumin lub folder w udostępnionych folderach komputera {name}.",
+                "volumeSource": "Wolumin lub folder",
+                "volumeTarget": "Ścieżka w kontenerze",
+                "readOnly": "tylko do odczytu",
+                "addVolume": "Dodaj wolumin",
+                "restart": "Zasady ponownego uruchamiania",
+                "command": "Polecenie",
+                "preview": "Zostanie uruchomione",
+                "removeRow": "Usuń ten wiersz",
+                "cancel": "Anuluj",
+                "run": "Uruchom"
+            },
+            "compose": {
+                "loading": "Odczytywanie projektów Compose…",
+                "empty": "Na komputerze {name} nie ma projektów Compose.",
+                "projects": "Projekty Compose",
+                "pick": "Wybierz projekt, aby zobaczyć jego usługi.",
+                "filesMissing": "brak plików",
+                "filesMissingHint": "Plików Compose tego projektu już nie ma; możliwe jest tylko „Zatrzymaj i usuń”.",
+                "picture": "Schemat",
+                "list": "Lista",
+                "logs": "Logi",
+                "pictureLabel": "Schemat usług ({count}) i zależności między nimi",
+                "act": {
+                    "up": "Uruchom",
+                    "down": "Zatrzymaj i usuń",
+                    "restart": "Uruchom ponownie",
+                    "pull": "Pobierz"
+                },
+                "dialog": {
+                    "up": "Uruchomić {name} na komputerze {machine}?",
+                    "down": "Zatrzymać {name} i usunąć jego kontenery na komputerze {machine}?",
+                    "restart": "Uruchomić ponownie {name} na komputerze {machine}?",
+                    "pull": "Pobrać obrazy projektu {name} na komputer {machine}?",
+                    "downKeeps": "Kontenery projektu ({count}) i jego sieć zostaną usunięte. Nazwane woluminy ({volumes}) zostaną zachowane.",
+                    "downKeepsNone": "Kontenery projektu ({count}) i jego sieć zostaną usunięte. Nazwane woluminy nigdy nie są stąd usuwane."
+                },
+                "running": {
+                    "up": "Uruchamianie {name} na komputerze {machine}",
+                    "down": "Zatrzymywanie {name} i usuwanie kontenerów na komputerze {machine}",
+                    "restart": "Ponowne uruchamianie {name} na komputerze {machine}",
+                    "pull": "Pobieranie obrazów projektu {name} na komputer {machine}"
+                },
+                "done": {
+                    "up": "Uruchomiono projekt {name}",
+                    "down": "Zatrzymano projekt {name} i usunięto jego kontenery",
+                    "restart": "Uruchomiono ponownie projekt {name}",
+                    "pull": "Pobrano obrazy projektu {name}"
+                },
+                "edge": {
+                    "grey": "{from} zależy od {to}",
+                    "amber": "{from} czeka, aż usługa {to} będzie sprawna",
+                    "red": "{from} zależy od usługi {to}, która nie działa"
+                },
+                "state": {
+                    "absent": "nieutworzona",
+                    "stopped": "zatrzymana"
+                },
+                "columns": {
+                    "service": "Usługa",
+                    "image": "Obraz",
+                    "state": "Stan",
+                    "health": "Kondycja",
+                    "ports": "Porty",
+                    "volumes": "Woluminy",
+                    "networks": "Sieci"
+                }
+            },
+            "runsHere": {
+                "title": "Działa tutaj",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Powłoka w kontenerze",
+                "failed": "Nie udało się uruchomić powłoki.",
+                "failedWith": "Nie udało się uruchomić powłoki: {hint}"
+            }
         },
         "desktop": {
             "paste": {

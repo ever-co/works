@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Các máy tính bạn dùng để chạy Ever Works: máy nào đang hoạt động và máy nào cần xem qua.",
+            "addComputer": "Thêm máy tính",
+            "addComputerMenuLabel": "Thêm máy tính: chọn loại",
+            "addKinds": {
+                "node": "Máy tính (node dòng lệnh)",
+                "desktopNode": "Ứng dụng desktop"
+            },
+            "settings": "Cài đặt Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Tổng quan",
+                "computers": "Máy tính",
+                "sessions": "Phiên",
+                "checkouts": "Checkout",
+                "commands": "Lệnh",
+                "usage": "Mức sử dụng"
+            },
+            "killSwitchNote": "Bạn vẫn có thể đổi tên, đánh dấu yêu thích, tạm dừng, rút việc và gỡ máy tính; các thao tác trực tiếp trên máy tính bị từ chối cho đến khi lệnh dừng được gỡ bỏ."
+        },
         "fixCommands": {
             "clearLimitNow": "Gỡ giới hạn ngay",
             "clearLimitsNow": "Gỡ tất cả giới hạn ngay",
@@ -13206,6 +13227,99 @@
                 "killBody": "Tiến trình không thể lưu lại công việc của mình."
             }
         },
+        "ports": {
+            "title": "Máy chủ trên {name}",
+            "live": "trực tiếp ({seconds} giây)",
+            "openAPort": "Mở một cổng…",
+            "openAPortLabel": "Cổng cần theo dõi",
+            "openAPortAdd": "Theo dõi",
+            "openAPortInvalid": "Cổng là một số từ 1 đến 65535.",
+            "waiting": "đang chờ máy chủ…",
+            "watchLive": "Đang theo dõi. Hàng này sẽ chuyển sang trực tiếp khi có máy chủ khởi động.",
+            "removeWatch": "Ngừng theo dõi :{port}",
+            "stopped": "đã dừng",
+            "localOnly": "chỉ trên chính {name}",
+            "noTitle": "(không có tiêu đề)",
+            "https": "https",
+            "noHttpAnswer": "không có phản hồi HTTP",
+            "otherPorts": "{count, plural, other {# cổng khác}}",
+            "systemPorts": "{count, plural, other {# cổng hệ thống (đang ẩn)}}",
+            "show": "hiện",
+            "hide": "ẩn",
+            "open": "Mở",
+            "openMenu": "Tùy chọn mở cho :{port}",
+            "rowMenu": "Thao tác khác cho :{port}",
+            "openOnDesktop": "Mở trên màn hình desktop",
+            "openInPreview": "Mở trong trình duyệt xem trước",
+            "copyAddress": "Sao chép địa chỉ",
+            "copied": "Đã sao chép địa chỉ",
+            "showInProcesses": "Hiện trong Tiến trình",
+            "showInDocker": "Hiện trong Docker",
+            "openedDesktop": "Đã mở {url} trong trình duyệt mặc định trên {name}.",
+            "watchDesktop": "Xem màn hình desktop",
+            "openFailed": "Không thể mở :{port}",
+            "noOpen": "Chỉ chủ sở hữu của {name} mới mở được các máy chủ của máy này",
+            "reasons": {
+                "attendMissing": "xem trực tiếp đang tắt, hãy chạy {command} trên máy đó",
+                "desktopFamily": "bạn không được điều khiển màn hình desktop của {name}",
+                "noDesktop": "{name} không có màn hình desktop để node mở trình duyệt",
+                "previewOff": "Trình duyệt xem trước đang tắt cho {name}. Hãy bật trong Cài đặt",
+                "noBrowser": "Không tìm thấy trình duyệt nào trên {name}. Hãy cài đặt Chrome, Edge hoặc Chromium trên máy đó, hoặc chỉ cho node trình duyệt cần dùng.",
+                "portsFamily": "Chỉ chủ sở hữu của {name} mới mở được các máy chủ của máy này"
+            },
+            "states": {
+                "loading": "Đang hỏi {name} xem có gì đang lắng nghe…",
+                "slow": "{name} chưa phản hồi.",
+                "empty": "Không có gì đang lắng nghe trên {name}. Hãy khởi động một máy chủ, hoặc nhập một cổng để theo dõi khi có máy chủ.",
+                "error": "Không thể liệt kê các cổng trên {name}",
+                "offline": "{name} chưa kết nối",
+                "consentMissing": "Để xem các cổng, cần bật quản lý máy cho {name}",
+                "permissionDenied": "Bạn không được xem các cổng của {name}",
+                "unsupported": "{name} chưa thể liệt kê các cổng của máy",
+                "killSwitch": "Fleet đã bị dừng, không thể mở gì cho đến khi lệnh dừng được gỡ bỏ",
+                "lastKnown": "Đang hiển thị danh sách đọc được gần nhất.",
+                "tryAgain": "Thử lại"
+            },
+            "preview": {
+                "title": "Xem trước · {name} · :{port} · hồ sơ xem trước",
+                "live": "TRỰC TIẾP",
+                "refresh": "Làm mới hình ảnh",
+                "close": "Đóng bản xem trước",
+                "connecting": "Đang khởi động trình duyệt xem trước trên {name}…",
+                "driving": "Bạn đang điều khiển trình duyệt xem trước trên {name}. Trình duyệt này là của riêng bạn, không Agent nào dùng hồ sơ này.",
+                "endsIn": "Kết thúc khi bạn rời đi, hoặc sau {time}.",
+                "ended": "Bản xem trước này đã kết thúc. Hãy mở lại từ danh sách.",
+                "a11y": "Bản xem trước của :{port} trên {name}"
+            },
+            "servers": {
+                "title": "Máy chủ",
+                "otherPorts": "{count, plural, other {# cổng khác}}",
+                "open": "Mở tab Cổng"
+            },
+            "settings": {
+                "title": "Trình duyệt xem trước",
+                "body": "Cho phép nút Mở hiển thị trang trong một hồ sơ trình duyệt trên máy tính này mà không Agent nào dùng.",
+                "saved": "Đã lưu.",
+                "failed": "Không thể bật hoặc tắt trình duyệt xem trước."
+            },
+            "tunnel": {
+                "button": "Xem trước trong trình duyệt của tôi",
+                "previewing": "đang xem trước",
+                "timeLeft": "còn {time}",
+                "requests": "{count, plural, other {# yêu cầu}}",
+                "reopen": "Mở",
+                "close": "Đóng bản xem trước",
+                "copyLink": "Sao chép liên kết",
+                "copied": "Đã sao chép liên kết. Liên kết chỉ mở được trong trình duyệt này",
+                "limit": "Bạn đang mở 4 bản xem trước. Hãy đóng bớt một bản.",
+                "limitRow": ":{port} (còn {left})",
+                "failed": "Không thể mở bản xem trước",
+                "openedByAgent": "do một Agent mở cho bạn"
+            },
+            "watch": "Theo dõi",
+            "watchStopped": "Máy chủ tại :{port} trên {name} đã dừng",
+            "dismiss": "Đóng"
+        },
         "operations": {
             "cancelled": "{title}: đã dừng",
             "interrupted": "{title}: máy tính mất kết nối trước khi hoàn tất",
@@ -13214,6 +13328,169 @@
             "stop": "Dừng",
             "retry": "Thử lại",
             "dismiss": "Đóng"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Container ({count})",
+                "images": "Image ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Chạy container",
+            "run": "Chạy",
+            "pull": "Kéo về",
+            "pullLabel": "Image cần kéo về",
+            "removeUnused": "Gỡ image không dùng",
+            "removeUnusedCount": "Gỡ image không dùng ({count} · {size})",
+            "logs": "Nhật ký",
+            "working": "đang xử lý…",
+            "ownerOnly": "Chỉ chủ sở hữu của {name} mới thay đổi được container và image của máy này.",
+            "notInstalled": "Docker chưa được cài đặt trên {name}.",
+            "installLink": "Cách cài đặt Docker",
+            "daemonDown": "Docker đã được cài đặt nhưng không chạy trên {name}.",
+            "startDocker": "Khởi động Docker từ tab Dịch vụ",
+            "noContainers": "Chưa có container nào trên {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Thao tác đó không thực hiện được trên máy tính.",
+            "actionFailedWith": "Không thực hiện được: {hint}",
+            "running": "Đang chạy {image} trên {name}",
+            "ran": "Đã chạy {image}",
+            "pulling": "Đang kéo {ref} về {name}",
+            "pulled": "Đã kéo {ref} về",
+            "pruning": "Đang gỡ các image không dùng trên {name}",
+            "pruned": "Đã gỡ các image không dùng",
+            "nothingToRemove": "Không có gì để gỡ: mọi image trên {name} đều đang được dùng.",
+            "imageRemoved": "Đã gỡ {name}.",
+            "act": {
+                "start": "Khởi động",
+                "stop": "Dừng",
+                "restart": "Khởi động lại",
+                "remove": "Gỡ"
+            },
+            "columns": {
+                "name": "Tên",
+                "image": "Image",
+                "state": "Trạng thái",
+                "ports": "Cổng",
+                "cpu": "CPU",
+                "memory": "Bộ nhớ",
+                "project": "Compose",
+                "actions": "Thao tác"
+            },
+            "images": {
+                "empty": "Không có image nào trên {name}.",
+                "usedBy": "{count} container đang dùng",
+                "unused": "không dùng",
+                "inUseHint": "Có container đang dùng image này; hãy gỡ container đó trước.",
+                "columns": {
+                    "tag": "Image",
+                    "id": "ID",
+                    "size": "Kích thước",
+                    "age": "Tuổi",
+                    "used": "Đang dùng"
+                }
+            },
+            "dialog": {
+                "title": "{action} {name} trên {machine}?",
+                "removeBody": "Container sẽ bị gỡ. Các volume ẩn danh của container được giữ lại; các volume có tên không bao giờ bị gỡ từ đây.",
+                "pullTitle": "Kéo {ref} về {machine}?",
+                "removeImageTitle": "Gỡ {name} khỏi {machine}?",
+                "pruneTitle": "Gỡ mọi image không dùng khỏi {machine}?",
+                "pruneBody": "{count} image không được container nào dùng ({size}) sẽ bị gỡ."
+            },
+            "runDialog": {
+                "title": "Chạy container trên {name}",
+                "pullsNote": "Kéo image về nếu {name} chưa có.",
+                "image": "Image",
+                "name": "Tên",
+                "ports": "Cổng (máy host → container)",
+                "hostPort": "Cổng máy host",
+                "containerPort": "Cổng container",
+                "addPort": "Thêm cổng",
+                "env": "Biến môi trường",
+                "envNote": "Giá trị không bao giờ được lưu trữ hay hiển thị lại.",
+                "envName": "Tên",
+                "envValue": "Giá trị",
+                "addEnv": "Thêm biến",
+                "volumes": "Volume",
+                "volumesNote": "Một volume có tên, hoặc một thư mục nằm trong các thư mục được chia sẻ của {name}.",
+                "volumeSource": "Volume hoặc thư mục",
+                "volumeTarget": "Đường dẫn trong container",
+                "readOnly": "chỉ đọc",
+                "addVolume": "Thêm volume",
+                "restart": "Chính sách khởi động lại",
+                "command": "Lệnh",
+                "preview": "Lệnh sẽ chạy",
+                "removeRow": "Gỡ hàng này",
+                "cancel": "Hủy",
+                "run": "Chạy"
+            },
+            "compose": {
+                "loading": "Đang đọc các dự án Compose…",
+                "empty": "Không có dự án Compose nào trên {name}.",
+                "projects": "Dự án Compose",
+                "pick": "Chọn một dự án để xem các dịch vụ của dự án đó.",
+                "filesMissing": "thiếu tệp",
+                "filesMissingHint": "Các tệp Compose của dự án này không còn nữa; chỉ có thể dùng “Dừng và gỡ”.",
+                "picture": "Sơ đồ",
+                "list": "Danh sách",
+                "logs": "Nhật ký",
+                "pictureLabel": "Sơ đồ gồm {count} dịch vụ và cách chúng phụ thuộc lẫn nhau",
+                "act": {
+                    "up": "Khởi động",
+                    "down": "Dừng và gỡ",
+                    "restart": "Khởi động lại",
+                    "pull": "Kéo về"
+                },
+                "dialog": {
+                    "up": "Khởi động {name} trên {machine}?",
+                    "down": "Dừng và gỡ {name} trên {machine}?",
+                    "restart": "Khởi động lại {name} trên {machine}?",
+                    "pull": "Kéo các image của {name} về {machine}?",
+                    "downKeeps": "{count} container và mạng của dự án sẽ bị gỡ. Các volume có tên ({volumes}) được giữ lại.",
+                    "downKeepsNone": "{count} container và mạng của dự án sẽ bị gỡ. Các volume có tên không bao giờ bị gỡ từ đây."
+                },
+                "running": {
+                    "up": "Đang khởi động {name} trên {machine}",
+                    "down": "Đang dừng và gỡ {name} trên {machine}",
+                    "restart": "Đang khởi động lại {name} trên {machine}",
+                    "pull": "Đang kéo các image của {name} về {machine}"
+                },
+                "done": {
+                    "up": "{name} đã khởi động",
+                    "down": "{name} đã dừng và được gỡ",
+                    "restart": "Đã khởi động lại {name}",
+                    "pull": "Đã kéo các image của {name} về"
+                },
+                "edge": {
+                    "grey": "{from} phụ thuộc vào {to}",
+                    "amber": "{from} đang chờ {to} hoạt động bình thường",
+                    "red": "{from} phụ thuộc vào {to}, hiện không chạy"
+                },
+                "state": {
+                    "absent": "chưa được tạo",
+                    "stopped": "đã dừng"
+                },
+                "columns": {
+                    "service": "Dịch vụ",
+                    "image": "Image",
+                    "state": "Trạng thái",
+                    "health": "Tình trạng hoạt động",
+                    "ports": "Cổng",
+                    "volumes": "Volume",
+                    "networks": "Mạng"
+                }
+            },
+            "runsHere": {
+                "title": "Chạy tại đây",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell bên trong",
+                "failed": "Không thể khởi động shell.",
+                "failedWith": "Không thể khởi động shell: {hint}"
+            }
         },
         "desktop": {
             "paste": {

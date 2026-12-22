@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Ever Works を実行しているコンピューター: 稼働中のものと、確認が必要なものがわかります。",
+            "addComputer": "コンピューターを追加",
+            "addComputerMenuLabel": "コンピューターを追加: 種類を選択",
+            "addKinds": {
+                "node": "コンピューター（コマンドラインノード）",
+                "desktopNode": "デスクトップアプリ"
+            },
+            "settings": "Fleet の設定",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "概要",
+                "computers": "コンピューター",
+                "sessions": "セッション",
+                "checkouts": "チェックアウト",
+                "commands": "コマンド",
+                "usage": "使用量"
+            },
+            "killSwitchNote": "コンピューターの名前の変更、お気に入り、一時停止、ドレイン、削除は引き続き利用できます。停止が解除されるまで、コンピューターに対するライブ操作は拒否されます。"
+        },
         "fixCommands": {
             "clearLimitNow": "上限を今すぐ解除",
             "clearLimitsNow": "すべての上限を今すぐ解除",
@@ -13206,6 +13227,99 @@
                 "killBody": "プロセスは作業内容を保存できません。"
             }
         },
+        "ports": {
+            "title": "{name} のサーバー",
+            "live": "ライブ（{seconds} 秒）",
+            "openAPort": "ポートを開く…",
+            "openAPortLabel": "監視するポート",
+            "openAPortAdd": "監視",
+            "openAPortInvalid": "ポートは 1 から 65535 までの数字です。",
+            "waiting": "サーバーを待機中…",
+            "watchLive": "監視中です。サーバーが起動すると、この行がライブになります。",
+            "removeWatch": ":{port} の監視をやめる",
+            "stopped": "停止済み",
+            "localOnly": "{name} 本体からのみ",
+            "noTitle": "（タイトルなし）",
+            "https": "https",
+            "noHttpAnswer": "HTTP 応答なし",
+            "otherPorts": "{count, plural, other {その他のポート # 個}}",
+            "systemPorts": "{count, plural, other {システムポート # 個（非表示）}}",
+            "show": "表示",
+            "hide": "非表示",
+            "open": "開く",
+            "openMenu": ":{port} を開く方法",
+            "rowMenu": ":{port} のその他の操作",
+            "openOnDesktop": "デスクトップで開く",
+            "openInPreview": "プレビュー用ブラウザーで開く",
+            "copyAddress": "アドレスをコピー",
+            "copied": "アドレスをコピーしました",
+            "showInProcesses": "「プロセス」で表示",
+            "showInDocker": "「Docker」で表示",
+            "openedDesktop": "{name} のデフォルトのブラウザーで {url} を開きました。",
+            "watchDesktop": "デスクトップを閲覧",
+            "openFailed": ":{port} を開けませんでした",
+            "noOpen": "{name} のサーバーを開けるのは所有者だけです",
+            "reasons": {
+                "attendMissing": "ライブ閲覧がオフになっています。そのコンピューターで {command} を実行してください",
+                "desktopFamily": "{name} のデスクトップを操作する権限がありません",
+                "noDesktop": "{name} には、ノードがブラウザーを開けるデスクトップがありません",
+                "previewOff": "{name} ではプレビュー用ブラウザーがオフになっています。「設定」でオンにしてください",
+                "noBrowser": "{name} にブラウザーが見つかりません。Chrome、Edge、Chromium のいずれかをインストールするか、使用するブラウザーの場所をノードに指定してください。",
+                "portsFamily": "{name} のサーバーを開けるのは所有者だけです"
+            },
+            "states": {
+                "loading": "{name} に、待ち受け中のポートを問い合わせています…",
+                "slow": "{name} からまだ応答がありません。",
+                "empty": "{name} で待ち受けているものはありません。サーバーを起動するか、サーバーの起動を監視するポートを入力してください。",
+                "error": "{name} のポートを一覧表示できませんでした",
+                "offline": "{name} は接続されていません",
+                "consentMissing": "ポートを表示するには、{name} でマシン管理を有効にする必要があります",
+                "permissionDenied": "{name} のポートを表示する権限がありません",
+                "unsupported": "{name} ではまだポートを一覧表示できません",
+                "killSwitch": "Fleet が停止されています。解除されるまで何も開けません",
+                "lastKnown": "最後に読み取った一覧を表示しています。",
+                "tryAgain": "再試行"
+            },
+            "preview": {
+                "title": "プレビュー · {name} · :{port} · プレビュー用プロファイル",
+                "live": "ライブ",
+                "refresh": "画像を更新",
+                "close": "プレビューを閉じる",
+                "connecting": "{name} でプレビュー用ブラウザーを起動中…",
+                "driving": "あなたが {name} のプレビュー用ブラウザーを操作中です。これはあなた専用で、このプロファイルを使用するエージェントはありません。",
+                "endsIn": "画面を離れたとき、または {time} 後に終了します。",
+                "ended": "このプレビューは終了しました。一覧からもう一度開いてください。",
+                "a11y": "{name} の :{port} のプレビュー"
+            },
+            "servers": {
+                "title": "サーバー",
+                "otherPorts": "{count, plural, other {その他のポート # 個}}",
+                "open": "「ポート」タブを開く"
+            },
+            "settings": {
+                "title": "プレビュー用ブラウザー",
+                "body": "「開く」で、どのエージェントも使用しないこのコンピューターのブラウザープロファイルにページを表示できるようにします。",
+                "saved": "保存しました。",
+                "failed": "プレビュー用ブラウザーのオンとオフを切り替えられませんでした。"
+            },
+            "tunnel": {
+                "button": "自分のブラウザーでプレビュー",
+                "previewing": "プレビュー中",
+                "timeLeft": "残り {time}",
+                "requests": "{count, plural, other {# リクエスト}}",
+                "reopen": "開く",
+                "close": "プレビューを閉じる",
+                "copyLink": "リンクをコピー",
+                "copied": "リンクをコピーしました。このブラウザーでのみ開けます",
+                "limit": "すでに 4 件のプレビューを開いています。1 件閉じてください。",
+                "limitRow": ":{port}（残り {left}）",
+                "failed": "プレビューを開けませんでした",
+                "openedByAgent": "エージェントがあなたのために開きました"
+            },
+            "watch": "監視",
+            "watchStopped": "{name} の :{port} のサーバーが停止しました",
+            "dismiss": "閉じる"
+        },
         "operations": {
             "cancelled": "{title}: 停止済み",
             "interrupted": "{title}: 完了前にコンピューターとの接続が切れました",
@@ -13214,6 +13328,169 @@
             "stop": "停止",
             "retry": "再試行",
             "dismiss": "閉じる"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "コンテナ ({count})",
+                "images": "イメージ ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "コンテナを実行",
+            "run": "実行",
+            "pull": "プル",
+            "pullLabel": "プルするイメージ",
+            "removeUnused": "未使用を削除",
+            "removeUnusedCount": "未使用を削除（{count} · {size}）",
+            "logs": "ログ",
+            "working": "処理中…",
+            "ownerOnly": "{name} のコンテナとイメージを変更できるのは所有者だけです。",
+            "notInstalled": "{name} には Docker がインストールされていません。",
+            "installLink": "Docker のインストール方法",
+            "daemonDown": "{name} には Docker がインストールされていますが、実行されていません。",
+            "startDocker": "「サービス」タブから Docker を起動",
+            "noContainers": "{name} にはまだコンテナがありません。",
+            "done": "{action}: {name}。",
+            "actionFailed": "コンピューターで実行できませんでした。",
+            "actionFailedWith": "実行できませんでした: {hint}",
+            "running": "{name} で {image} を実行中",
+            "ran": "{image} を実行しました",
+            "pulling": "{name} で {ref} をプル中",
+            "pulled": "{ref} をプルしました",
+            "pruning": "{name} の未使用イメージを削除中",
+            "pruned": "未使用イメージを削除しました",
+            "nothingToRemove": "削除するものはありません。{name} のイメージはすべて使用中です。",
+            "imageRemoved": "{name} を削除しました。",
+            "act": {
+                "start": "起動",
+                "stop": "停止",
+                "restart": "再起動",
+                "remove": "削除"
+            },
+            "columns": {
+                "name": "名前",
+                "image": "イメージ",
+                "state": "状態",
+                "ports": "ポート",
+                "cpu": "CPU",
+                "memory": "メモリ",
+                "project": "Compose",
+                "actions": "アクション"
+            },
+            "images": {
+                "empty": "{name} にはイメージがありません。",
+                "usedBy": "コンテナ {count} 個が使用中",
+                "unused": "未使用",
+                "inUseHint": "コンテナがこのイメージを使用しています。先にコンテナを削除してください。",
+                "columns": {
+                    "tag": "イメージ",
+                    "id": "ID",
+                    "size": "サイズ",
+                    "age": "経過時間",
+                    "used": "使用状況"
+                }
+            },
+            "dialog": {
+                "title": "{machine} で {name} を{action}しますか？",
+                "removeBody": "コンテナが削除されます。匿名ボリュームは保持されます。名前付きボリュームがここから削除されることはありません。",
+                "pullTitle": "{machine} で {ref} をプルしますか？",
+                "removeImageTitle": "{machine} から {name} を削除しますか？",
+                "pruneTitle": "{machine} から未使用のイメージをすべて削除しますか？",
+                "pruneBody": "どのコンテナも使用していない {count} 個のイメージ（{size}）が削除されます。"
+            },
+            "runDialog": {
+                "title": "{name} でコンテナを実行",
+                "pullsNote": "イメージがまだ {name} にない場合はプルします。",
+                "image": "イメージ",
+                "name": "名前",
+                "ports": "ポート（ホスト → コンテナ）",
+                "hostPort": "ホストのポート",
+                "containerPort": "コンテナのポート",
+                "addPort": "ポートを追加",
+                "env": "環境変数",
+                "envNote": "値は保存されず、再表示されることもありません。",
+                "envName": "名前",
+                "envValue": "値",
+                "addEnv": "変数を追加",
+                "volumes": "ボリューム",
+                "volumesNote": "名前付きボリューム、または {name} の共有フォルダー内のフォルダー。",
+                "volumeSource": "ボリュームまたはフォルダー",
+                "volumeTarget": "コンテナ内のパス",
+                "readOnly": "読み取り専用",
+                "addVolume": "ボリュームを追加",
+                "restart": "再起動ポリシー",
+                "command": "コマンド",
+                "preview": "実行内容",
+                "removeRow": "この行を削除",
+                "cancel": "キャンセル",
+                "run": "実行"
+            },
+            "compose": {
+                "loading": "Compose プロジェクトを読み込み中…",
+                "empty": "{name} には Compose プロジェクトがありません。",
+                "projects": "Compose プロジェクト",
+                "pick": "プロジェクトを選択すると、サービスが表示されます。",
+                "filesMissing": "ファイルなし",
+                "filesMissingHint": "このプロジェクトの Compose ファイルがなくなっています。実行できるのは「停止して削除」だけです。",
+                "picture": "図",
+                "list": "リスト",
+                "logs": "ログ",
+                "pictureLabel": "{count} 個のサービスとその依存関係の図",
+                "act": {
+                    "up": "起動",
+                    "down": "停止して削除",
+                    "restart": "再起動",
+                    "pull": "プル"
+                },
+                "dialog": {
+                    "up": "{machine} で {name} を起動しますか？",
+                    "down": "{machine} で {name} を停止して削除しますか？",
+                    "restart": "{machine} で {name} を再起動しますか？",
+                    "pull": "{machine} で {name} のイメージをプルしますか？",
+                    "downKeeps": "{count} 個のコンテナとネットワークが削除されます。名前付きボリューム（{volumes}）は保持されます。",
+                    "downKeepsNone": "{count} 個のコンテナとネットワークが削除されます。名前付きボリュームがここから削除されることはありません。"
+                },
+                "running": {
+                    "up": "{machine} で {name} を起動中",
+                    "down": "{machine} で {name} を停止して削除中",
+                    "restart": "{machine} で {name} を再起動中",
+                    "pull": "{machine} で {name} のイメージをプル中"
+                },
+                "done": {
+                    "up": "{name} を起動しました",
+                    "down": "{name} を停止して削除しました",
+                    "restart": "{name} を再起動しました",
+                    "pull": "{name} のイメージをプルしました"
+                },
+                "edge": {
+                    "grey": "{from} は {to} に依存しています",
+                    "amber": "{from} は {to} が正常になるのを待っています",
+                    "red": "{from} は、停止中の {to} に依存しています"
+                },
+                "state": {
+                    "absent": "未作成",
+                    "stopped": "停止済み"
+                },
+                "columns": {
+                    "service": "サービス",
+                    "image": "イメージ",
+                    "state": "状態",
+                    "health": "ヘルス",
+                    "ports": "ポート",
+                    "volumes": "ボリューム",
+                    "networks": "ネットワーク"
+                }
+            },
+            "runsHere": {
+                "title": "ここで実行",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "コンテナ内のシェル",
+                "failed": "シェルを起動できませんでした。",
+                "failedWith": "シェルを起動できませんでした: {hint}"
+            }
         },
         "desktop": {
             "paste": {

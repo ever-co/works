@@ -12608,6 +12608,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "الحواسيب التي تشغّل عليها Ever Works: ما يعمل منها وما يستدعي الاهتمام.",
+            "addComputer": "إضافة حاسوب",
+            "addComputerMenuLabel": "إضافة حاسوب: اختيار النوع",
+            "addKinds": {
+                "node": "حاسوب (عقدة سطر الأوامر)",
+                "desktopNode": "تطبيق سطح المكتب"
+            },
+            "settings": "إعدادات Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "نظرة عامة",
+                "computers": "الحواسيب",
+                "sessions": "الجلسات",
+                "checkouts": "نسخ العمل",
+                "commands": "الأوامر",
+                "usage": "الاستخدام"
+            },
+            "killSwitchNote": "لا تزال إعادة تسمية الحواسيب وإضافتها إلى المفضلة وإيقافها مؤقتًا وتفريغها وإزالتها متاحة؛ أما الإجراءات المباشرة على الحواسيب فتُرفض حتى يُلغى الإيقاف."
+        },
         "fixCommands": {
             "clearLimitNow": "إزالة الحد الآن",
             "clearLimitsNow": "إزالة الحدود الآن",
@@ -13262,6 +13283,99 @@
                 "killBody": "لن تتمكن من حفظ عملها."
             }
         },
+        "ports": {
+            "title": "الخوادم على {name}",
+            "live": "مباشر ({seconds} ث)",
+            "openAPort": "فتح منفذ…",
+            "openAPortLabel": "منفذ للمتابعة",
+            "openAPortAdd": "متابعة",
+            "openAPortInvalid": "المنفذ رقم من 1 إلى 65535.",
+            "waiting": "بانتظار خادم…",
+            "watchLive": "المتابعة جارية: يصبح الصف مباشرًا عند بدء خادم.",
+            "removeWatch": "إيقاف متابعة ‎:{port}",
+            "stopped": "متوقف",
+            "localOnly": "على {name} نفسه فقط",
+            "noTitle": "(بلا عنوان)",
+            "https": "https",
+            "noHttpAnswer": "لا استجابة HTTP",
+            "otherPorts": "{count, plural, zero {لا منافذ أخرى} one {منفذ واحد آخر} two {منفذان آخران} few {# منافذ أخرى} many {# منفذًا آخر} other {# منفذ آخر}}",
+            "systemPorts": "{count, plural, zero {لا منافذ للنظام (مخفية)} one {منفذ واحد للنظام (مخفي)} two {منفذان للنظام (مخفيان)} few {# منافذ للنظام (مخفية)} many {# منفذًا للنظام (مخفية)} other {# منفذ للنظام (مخفية)}}",
+            "show": "إظهار",
+            "hide": "إخفاء",
+            "open": "فتح",
+            "openMenu": "خيارات فتح ‎:{port}",
+            "rowMenu": "المزيد لـ ‎:{port}",
+            "openOnDesktop": "فتح على سطح المكتب",
+            "openInPreview": "فتح في متصفح المعاينة",
+            "copyAddress": "نسخ العنوان",
+            "copied": "تم نسخ العنوان",
+            "showInProcesses": "عرض في العمليات",
+            "showInDocker": "عرض في Docker",
+            "openedDesktop": "تم فتح {url} في المتصفح الافتراضي على {name}.",
+            "watchDesktop": "مشاهدة سطح المكتب",
+            "openFailed": "تعذّر فتح ‎:{port}",
+            "noOpen": "مالك {name} وحده يمكنه فتح خوادمه",
+            "reasons": {
+                "attendMissing": "المشاهدة المباشرة غير مفعّلة: يُرجى تشغيل ‎{command} هناك",
+                "desktopFamily": "لا يحق لك التحكم بسطح مكتب {name}",
+                "noDesktop": "لا يوجد على {name} سطح مكتب يمكن للعقدة فتح متصفح عليه",
+                "previewOff": "متصفح المعاينة غير مفعّل على {name}: يمكن تفعيله من الإعدادات",
+                "noBrowser": "لم يُعثر على متصفح على {name}. يُرجى تثبيت Chrome أو Edge أو Chromium هناك، أو تحديد متصفح للعقدة.",
+                "portsFamily": "مالك {name} وحده يمكنه فتح خوادمه"
+            },
+            "states": {
+                "loading": "جارٍ سؤال {name} عمّا يستمع على منافذه…",
+                "slow": "لم يستجب {name} بعد.",
+                "empty": "لا شيء يستمع على أي منفذ في {name}. يُرجى بدء خادم، أو كتابة رقم منفذ لمتابعته.",
+                "error": "تعذّر عرض منافذ {name}",
+                "offline": "{name} غير متصل",
+                "consentMissing": "تتطلب المنافذ تفعيل إدارة الجهاز على {name}",
+                "permissionDenied": "لا يحق لك رؤية منافذ {name}",
+                "unsupported": "لا يمكن لـ {name} عرض منافذه بعد",
+                "killSwitch": "تم إيقاف Fleet: لا يمكن فتح أي شيء حتى يُلغى الإيقاف",
+                "lastKnown": "تُعرض آخر قائمة تمت قراءتها.",
+                "tryAgain": "إعادة المحاولة"
+            },
+            "preview": {
+                "title": "معاينة · {name} · ‎:{port} · ملف تعريف المعاينة",
+                "live": "مباشر",
+                "refresh": "تحديث الصورة",
+                "close": "إغلاق المعاينة",
+                "connecting": "جارٍ بدء متصفح المعاينة على {name}…",
+                "driving": "أنت تتحكم بمتصفح المعاينة على {name}. إنه مخصص لك: لا يستخدم أي وكيل ملف التعريف هذا.",
+                "endsIn": "تنتهي عند مغادرتك، أو بعد {time}.",
+                "ended": "انتهت هذه المعاينة. يمكن فتحها من جديد من القائمة.",
+                "a11y": "معاينة ‎:{port} على {name}"
+            },
+            "servers": {
+                "title": "الخوادم",
+                "otherPorts": "{count, plural, zero {لا منافذ أخرى} one {منفذ واحد آخر} two {منفذان آخران} few {# منافذ أخرى} many {# منفذًا آخر} other {# منفذ آخر}}",
+                "open": "فتح علامة تبويب «المنافذ»"
+            },
+            "settings": {
+                "title": "متصفح المعاينة",
+                "body": "يتيح للزر «فتح» عرض صفحة على هذا الحاسوب في ملف تعريف متصفح لا يستخدمه أي وكيل.",
+                "saved": "تم الحفظ.",
+                "failed": "تعذّر تفعيل متصفح المعاينة أو إيقافه."
+            },
+            "tunnel": {
+                "button": "معاينة في متصفحي",
+                "previewing": "قيد المعاينة",
+                "timeLeft": "المتبقي: {time}",
+                "requests": "{count, plural, zero {لا طلبات} one {طلب واحد} two {طلبان} few {# طلبات} many {# طلبًا} other {# طلب}}",
+                "reopen": "فتح",
+                "close": "إغلاق المعاينة",
+                "copyLink": "نسخ الرابط",
+                "copied": "تم نسخ الرابط: يُفتح في هذا المتصفح فقط",
+                "limit": "لديك بالفعل 4 معاينات مفتوحة. يُرجى إغلاق إحداها.",
+                "limitRow": "‎:{port} (المتبقي: {left})",
+                "failed": "تعذّر فتح المعاينة",
+                "openedByAgent": "فتحها وكيل من أجلك"
+            },
+            "watch": "متابعة",
+            "watchStopped": "توقف الخادم على ‎:{port} في {name}",
+            "dismiss": "تجاهل"
+        },
         "operations": {
             "cancelled": "{title}: تم الإيقاف",
             "interrupted": "{title}: انقطع الاتصال بالحاسوب قبل الانتهاء",
@@ -13270,6 +13384,169 @@
             "stop": "إيقاف",
             "retry": "إعادة المحاولة",
             "dismiss": "تجاهل"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "الحاويات ({count})",
+                "images": "الصور ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "تشغيل حاوية",
+            "run": "تشغيل",
+            "pull": "سحب",
+            "pullLabel": "الصورة المراد سحبها",
+            "removeUnused": "إزالة غير المستخدمة",
+            "removeUnusedCount": "إزالة غير المستخدمة ({count} · {size})",
+            "logs": "السجلات",
+            "working": "جارٍ التنفيذ…",
+            "ownerOnly": "مالك {name} وحده يمكنه تغيير حاوياته وصوره.",
+            "notInstalled": "Docker غير مثبّت على {name}.",
+            "installLink": "كيفية تثبيت Docker",
+            "daemonDown": "Docker مثبّت على {name} لكنه لا يعمل.",
+            "startDocker": "بدء Docker من علامة تبويب «الخدمات»",
+            "noContainers": "لا توجد حاويات على {name} بعد.",
+            "done": "{action}: {name}.",
+            "actionFailed": "لم ينجح ذلك على الحاسوب.",
+            "actionFailedWith": "لم ينجح ذلك: {hint}",
+            "running": "جارٍ تشغيل {image} على {name}",
+            "ran": "تم تشغيل {image}",
+            "pulling": "جارٍ سحب {ref} على {name}",
+            "pulled": "تم سحب {ref}",
+            "pruning": "جارٍ إزالة الصور غير المستخدمة على {name}",
+            "pruned": "تمت إزالة الصور غير المستخدمة",
+            "nothingToRemove": "لا يوجد ما يمكن إزالته: كل الصور على {name} قيد الاستخدام.",
+            "imageRemoved": "تمت إزالة {name}.",
+            "act": {
+                "start": "بدء",
+                "stop": "إيقاف",
+                "restart": "إعادة تشغيل",
+                "remove": "إزالة"
+            },
+            "columns": {
+                "name": "الاسم",
+                "image": "الصورة",
+                "state": "الحالة",
+                "ports": "المنافذ",
+                "cpu": "المعالج",
+                "memory": "الذاكرة",
+                "project": "Compose",
+                "actions": "الإجراءات"
+            },
+            "images": {
+                "empty": "لا توجد صور على {name}.",
+                "usedBy": "مستخدمة في {count}",
+                "unused": "غير مستخدمة",
+                "inUseHint": "تستخدم إحدى الحاويات هذه الصورة؛ يُرجى إزالة الحاوية أولًا.",
+                "columns": {
+                    "tag": "الصورة",
+                    "id": "المعرّف",
+                    "size": "الحجم",
+                    "age": "العمر",
+                    "used": "قيد الاستخدام"
+                }
+            },
+            "dialog": {
+                "title": "هل تريد {action} {name} على {machine}؟",
+                "removeBody": "ستُزال الحاوية. تبقى وحدات التخزين غير المسماة الخاصة بها؛ ولا تُزال وحدات التخزين المسماة من هنا أبدًا.",
+                "pullTitle": "هل تريد سحب {ref} على {machine}؟",
+                "removeImageTitle": "هل تريد إزالة {name} من {machine}؟",
+                "pruneTitle": "هل تريد إزالة كل الصور غير المستخدمة من {machine}؟",
+                "pruneBody": "ستُزال الصور التي لا تستخدمها أي حاوية: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "تشغيل حاوية على {name}",
+                "pullsNote": "تُسحب الصورة إذا لم تكن موجودة على {name} بعد.",
+                "image": "الصورة",
+                "name": "الاسم",
+                "ports": "المنافذ (المضيف → الحاوية)",
+                "hostPort": "منفذ المضيف",
+                "containerPort": "منفذ الحاوية",
+                "addPort": "إضافة منفذ",
+                "env": "متغيرات البيئة",
+                "envNote": "لا تُخزَّن القيم ولا تُعرض مرة أخرى أبدًا.",
+                "envName": "الاسم",
+                "envValue": "القيمة",
+                "addEnv": "إضافة متغير",
+                "volumes": "وحدات التخزين",
+                "volumesNote": "وحدة تخزين مسماة، أو مجلد ضمن المجلدات المشتركة على {name}.",
+                "volumeSource": "وحدة تخزين أو مجلد",
+                "volumeTarget": "المسار في الحاوية",
+                "readOnly": "للقراءة فقط",
+                "addVolume": "إضافة وحدة تخزين",
+                "restart": "سياسة إعادة التشغيل",
+                "command": "الأمر",
+                "preview": "الأمر الذي سيُنفَّذ",
+                "removeRow": "إزالة هذا الصف",
+                "cancel": "إلغاء",
+                "run": "تشغيل"
+            },
+            "compose": {
+                "loading": "جارٍ قراءة مشاريع Compose…",
+                "empty": "لا توجد مشاريع Compose على {name}.",
+                "projects": "مشاريع Compose",
+                "pick": "يُرجى اختيار مشروع لعرض خدماته.",
+                "filesMissing": "الملفات مفقودة",
+                "filesMissingHint": "لم تعد ملفات Compose لهذا المشروع موجودة؛ الإجراء الوحيد الممكن هو «إيقاف التشغيل».",
+                "picture": "مخطط",
+                "list": "قائمة",
+                "logs": "السجلات",
+                "pictureLabel": "مخطط للخدمات ({count}) وكيفية اعتماد بعضها على بعض",
+                "act": {
+                    "up": "تشغيل",
+                    "down": "إيقاف التشغيل",
+                    "restart": "إعادة تشغيل",
+                    "pull": "سحب"
+                },
+                "dialog": {
+                    "up": "هل تريد تشغيل {name} على {machine}؟",
+                    "down": "هل تريد إيقاف تشغيل {name} على {machine}؟",
+                    "restart": "هل تريد إعادة تشغيل {name} على {machine}؟",
+                    "pull": "هل تريد سحب صور {name} على {machine}؟",
+                    "downKeeps": "ستُزال حاوياته ({count}) وشبكته. تبقى وحدات التخزين المسماة ({volumes}).",
+                    "downKeepsNone": "ستُزال حاوياته ({count}) وشبكته. لا تُزال وحدات التخزين المسماة من هنا أبدًا."
+                },
+                "running": {
+                    "up": "جارٍ تشغيل {name} على {machine}",
+                    "down": "جارٍ إيقاف تشغيل {name} على {machine}",
+                    "restart": "جارٍ إعادة تشغيل {name} على {machine}",
+                    "pull": "جارٍ سحب صور {name} على {machine}"
+                },
+                "done": {
+                    "up": "{name} قيد التشغيل",
+                    "down": "تم إيقاف تشغيل {name}",
+                    "restart": "تمت إعادة تشغيل {name}",
+                    "pull": "تم سحب صور {name}"
+                },
+                "edge": {
+                    "grey": "تعتمد {from} على {to}",
+                    "amber": "تنتظر {from} أن تصبح {to} سليمة",
+                    "red": "تعتمد {from} على {to}، وهي متوقفة"
+                },
+                "state": {
+                    "absent": "لم تُنشأ",
+                    "stopped": "متوقفة"
+                },
+                "columns": {
+                    "service": "الخدمة",
+                    "image": "الصورة",
+                    "state": "الحالة",
+                    "health": "السلامة",
+                    "ports": "المنافذ",
+                    "volumes": "وحدات التخزين",
+                    "networks": "الشبكات"
+                }
+            },
+            "runsHere": {
+                "title": "يعمل هنا",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "shell داخل الحاوية",
+                "failed": "تعذّر بدء shell.",
+                "failedWith": "تعذّر بدء shell: {hint}"
+            }
         },
         "desktop": {
             "paste": {

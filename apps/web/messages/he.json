@@ -12608,6 +12608,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "המחשבים שעליהם אתם מריצים את Ever Works: אילו פועלים ואילו דורשים בדיקה.",
+            "addComputer": "הוספת מחשב",
+            "addComputerMenuLabel": "הוספת מחשב: בחירת סוג",
+            "addKinds": {
+                "node": "מחשב (צומת בשורת הפקודה)",
+                "desktopNode": "אפליקציה שולחנית"
+            },
+            "settings": "הגדרות Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "סקירה כללית",
+                "computers": "מחשבים",
+                "sessions": "הפעלות",
+                "checkouts": "עותקי עבודה",
+                "commands": "פקודות",
+                "usage": "שימוש"
+            },
+            "killSwitchNote": "שינוי שם, מועדפים, השהיה, ריקון והסרה של מחשבים עדיין פועלים; פעולות חיות במחשבים נדחות עד לביטול העצירה."
+        },
         "fixCommands": {
             "clearLimitNow": "נקה את המגבלה עכשיו",
             "clearLimitsNow": "נקה את המגבלות עכשיו",
@@ -13262,6 +13283,99 @@
                 "killBody": "הוא לא יוכל לשמור את העבודה שלו."
             }
         },
+        "ports": {
+            "title": "שרתים ב-{name}",
+            "live": "חי ({seconds} שנ׳)",
+            "openAPort": "פתח פורט…",
+            "openAPortLabel": "פורט למעקב",
+            "openAPortAdd": "עקוב",
+            "openAPortInvalid": "פורט הוא מספר בין 1 ל-65535.",
+            "waiting": "ממתין לשרת…",
+            "watchLive": "במעקב: השורה תהפוך לחיה כששרת יופעל.",
+            "removeWatch": "הפסק לעקוב אחרי ‎:{port}",
+            "stopped": "נעצר",
+            "localOnly": "רק ב-{name} עצמו",
+            "noTitle": "(ללא כותרת)",
+            "https": "https",
+            "noHttpAnswer": "אין תשובת HTTP",
+            "otherPorts": "{count, plural, one {פורט אחד נוסף} two {שני פורטים נוספים} other {# פורטים נוספים}}",
+            "systemPorts": "{count, plural, one {פורט מערכת אחד (מוסתר)} two {שני פורטים של המערכת (מוסתרים)} other {# פורטים של המערכת (מוסתרים)}}",
+            "show": "הצג",
+            "hide": "הסתר",
+            "open": "פתח",
+            "openMenu": "אפשרויות פתיחה עבור ‎:{port}",
+            "rowMenu": "עוד עבור ‎:{port}",
+            "openOnDesktop": "פתח בשולחן העבודה",
+            "openInPreview": "פתח בדפדפן התצוגה המקדימה",
+            "copyAddress": "העתק כתובת",
+            "copied": "הכתובת הועתקה",
+            "showInProcesses": "הצג בתהליכים",
+            "showInDocker": "הצג ב-Docker",
+            "openedDesktop": "{url} נפתח בדפדפן ברירת המחדל ב-{name}.",
+            "watchDesktop": "צפה בשולחן העבודה",
+            "openFailed": "לא ניתן היה לפתוח את ‎:{port}",
+            "noOpen": "רק הבעלים של {name} יכול לפתוח את השרתים שלו",
+            "reasons": {
+                "attendMissing": "הצפייה החיה כבויה: הריצו שם ‎{command}",
+                "desktopFamily": "אין לכם הרשאה לשלוט בשולחן העבודה של {name}",
+                "noDesktop": "ב-{name} אין שולחן עבודה שהצומת יכול לפתוח בו דפדפן",
+                "previewOff": "דפדפן התצוגה המקדימה כבוי עבור {name}: הפעילו אותו בהגדרות",
+                "noBrowser": "לא נמצא דפדפן ב-{name}. התקינו שם Chrome, Edge או Chromium, או הגדירו לצומת באיזה דפדפן להשתמש.",
+                "portsFamily": "רק הבעלים של {name} יכול לפתוח את השרתים שלו"
+            },
+            "states": {
+                "loading": "שואל את {name} מה מאזין בפורטים…",
+                "slow": "{name} עוד לא ענה.",
+                "empty": "שום דבר אינו מאזין ב-{name}. הפעילו שרת, או הקלידו פורט כדי לעקוב אחריו.",
+                "error": "לא ניתן היה להציג את הפורטים ב-{name}",
+                "offline": "{name} אינו מחובר",
+                "consentMissing": "הפורטים דורשים שניהול המכונה יופעל עבור {name}",
+                "permissionDenied": "אין לכם הרשאה לראות את הפורטים של {name}",
+                "unsupported": "{name} עדיין אינו יכול להציג את הפורטים שלו",
+                "killSwitch": "ה-Fleet נעצר: אי אפשר לפתוח דבר עד לביטול העצירה",
+                "lastKnown": "מוצגת הרשימה האחרונה שנקראה.",
+                "tryAgain": "נסה שוב"
+            },
+            "preview": {
+                "title": "תצוגה מקדימה · {name} · ‎:{port} · פרופיל התצוגה המקדימה",
+                "live": "שידור חי",
+                "refresh": "רענן את התמונה",
+                "close": "סגור את התצוגה המקדימה",
+                "connecting": "מפעיל את דפדפן התצוגה המקדימה ב-{name}…",
+                "driving": "השליטה בדפדפן התצוגה המקדימה ב-{name} אצלכם. הוא שלכם: אף סוכן אינו משתמש בפרופיל הזה.",
+                "endsIn": "מסתיימת כשתצאו, או בעוד {time}.",
+                "ended": "התצוגה המקדימה הזו הסתיימה. פתחו אותה שוב מהרשימה.",
+                "a11y": "תצוגה מקדימה של ‎:{port} ב-{name}"
+            },
+            "servers": {
+                "title": "שרתים",
+                "otherPorts": "{count, plural, one {פורט אחד נוסף} two {שני פורטים נוספים} other {# פורטים נוספים}}",
+                "open": "פתח את הלשונית “פורטים”"
+            },
+            "settings": {
+                "title": "דפדפן התצוגה המקדימה",
+                "body": "מאפשר לכפתור “פתח” להציג דף במחשב הזה בפרופיל דפדפן שאף סוכן אינו משתמש בו.",
+                "saved": "נשמר.",
+                "failed": "לא ניתן היה להפעיל או לכבות את דפדפן התצוגה המקדימה."
+            },
+            "tunnel": {
+                "button": "תצוגה מקדימה בדפדפן שלי",
+                "previewing": "בתצוגה מקדימה",
+                "timeLeft": "נותרו {time}",
+                "requests": "{count, plural, one {בקשה אחת} two {שתי בקשות} other {# בקשות}}",
+                "reopen": "פתח",
+                "close": "סגור את התצוגה המקדימה",
+                "copyLink": "העתקת קישור",
+                "copied": "הקישור הועתק: הוא נפתח רק בדפדפן הזה",
+                "limit": "כבר יש לכם 4 תצוגות מקדימות פתוחות. סגרו אחת מהן.",
+                "limitRow": "‎:{port} (נותרו {left})",
+                "failed": "לא ניתן היה לפתוח את התצוגה המקדימה",
+                "openedByAgent": "נפתחה עבורכם על ידי סוכן"
+            },
+            "watch": "עקוב",
+            "watchStopped": "השרת ב-‎:{port} ב-{name} נעצר",
+            "dismiss": "סגור"
+        },
         "operations": {
             "cancelled": "{title}: הפעולה נעצרה",
             "interrupted": "{title}: המחשב התנתק לפני שהפעולה הסתיימה",
@@ -13270,6 +13384,169 @@
             "stop": "עצור",
             "retry": "נסה שוב",
             "dismiss": "סגור"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "קונטיינרים ({count})",
+                "images": "אימג׳ים ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "הרץ קונטיינר",
+            "run": "הרץ",
+            "pull": "משוך",
+            "pullLabel": "אימג׳ למשיכה",
+            "removeUnused": "הסר אימג׳ים שאינם בשימוש",
+            "removeUnusedCount": "הסר אימג׳ים שאינם בשימוש ({count} · {size})",
+            "logs": "יומנים",
+            "working": "בביצוע…",
+            "ownerOnly": "רק הבעלים של {name} יכול לשנות את הקונטיינרים והאימג׳ים שלו.",
+            "notInstalled": "Docker אינו מותקן ב-{name}.",
+            "installLink": "איך מתקינים את Docker",
+            "daemonDown": "Docker מותקן ב-{name} אבל אינו פועל.",
+            "startDocker": "הפעל את Docker מהלשונית “שירותים”",
+            "noContainers": "אין עדיין קונטיינרים ב-{name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "זה לא הצליח במחשב.",
+            "actionFailedWith": "זה לא הצליח: {hint}",
+            "running": "מריץ את {image} ב-{name}",
+            "ran": "{image} הורץ",
+            "pulling": "מושך את {ref} ב-{name}",
+            "pulled": "המשיכה של {ref} הושלמה",
+            "pruning": "מסיר אימג׳ים שאינם בשימוש ב-{name}",
+            "pruned": "האימג׳ים שלא היו בשימוש הוסרו",
+            "nothingToRemove": "אין מה להסיר: כל האימג׳ים ב-{name} נמצאים בשימוש.",
+            "imageRemoved": "{name} הוסר.",
+            "act": {
+                "start": "הפעל",
+                "stop": "עצור",
+                "restart": "הפעל מחדש",
+                "remove": "הסר"
+            },
+            "columns": {
+                "name": "שם",
+                "image": "אימג׳",
+                "state": "מצב",
+                "ports": "פורטים",
+                "cpu": "CPU",
+                "memory": "זיכרון",
+                "project": "Compose",
+                "actions": "פעולות"
+            },
+            "images": {
+                "empty": "אין אימג׳ים ב-{name}.",
+                "usedBy": "בשימוש של {count}",
+                "unused": "לא בשימוש",
+                "inUseHint": "קונטיינר משתמש באימג׳ הזה; הסירו קודם את הקונטיינר.",
+                "columns": {
+                    "tag": "אימג׳",
+                    "id": "מזהה",
+                    "size": "גודל",
+                    "age": "גיל",
+                    "used": "בשימוש"
+                }
+            },
+            "dialog": {
+                "title": "{action} את {name} ב-{machine}?",
+                "removeBody": "הקונטיינר יוסר. ה-volumes האנונימיים שלו יישמרו; volumes בעלי שם לעולם אינם מוסרים מכאן.",
+                "pullTitle": "למשוך את {ref} ב-{machine}?",
+                "removeImageTitle": "להסיר את {name} מ-{machine}?",
+                "pruneTitle": "להסיר מ-{machine} את כל האימג׳ים שאינם בשימוש?",
+                "pruneBody": "יוסרו האימג׳ים שאף קונטיינר אינו משתמש בהם: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "הרצת קונטיינר ב-{name}",
+                "pullsNote": "האימג׳ יימשך אם הוא עדיין לא נמצא ב-{name}.",
+                "image": "אימג׳",
+                "name": "שם",
+                "ports": "פורטים (מארח → קונטיינר)",
+                "hostPort": "פורט במארח",
+                "containerPort": "פורט בקונטיינר",
+                "addPort": "הוסף פורט",
+                "env": "משתני סביבה",
+                "envNote": "הערכים לעולם אינם נשמרים או מוצגים שוב.",
+                "envName": "שם",
+                "envValue": "ערך",
+                "addEnv": "הוסף משתנה",
+                "volumes": "Volumes",
+                "volumesNote": "volume בעל שם, או תיקייה בתוך התיקיות המשותפות של {name}.",
+                "volumeSource": "volume או תיקייה",
+                "volumeTarget": "נתיב בקונטיינר",
+                "readOnly": "לקריאה בלבד",
+                "addVolume": "הוסף volume",
+                "restart": "מדיניות הפעלה מחדש",
+                "command": "פקודה",
+                "preview": "הפקודה שתרוץ",
+                "removeRow": "הסר את השורה הזו",
+                "cancel": "ביטול",
+                "run": "הרץ"
+            },
+            "compose": {
+                "loading": "קורא את פרויקטי Compose…",
+                "empty": "אין פרויקטי Compose ב-{name}.",
+                "projects": "פרויקטי Compose",
+                "pick": "בחרו פרויקט כדי לראות את השירותים שלו.",
+                "filesMissing": "קבצים חסרים",
+                "filesMissingHint": "קובצי Compose של הפרויקט הזה כבר לא קיימים; אפשר רק “כבה”.",
+                "picture": "תרשים",
+                "list": "רשימה",
+                "logs": "יומנים",
+                "pictureLabel": "תרשים של השירותים ({count}) ושל התלויות ביניהם",
+                "act": {
+                    "up": "הרם",
+                    "down": "כבה",
+                    "restart": "הפעל מחדש",
+                    "pull": "משוך"
+                },
+                "dialog": {
+                    "up": "להרים את {name} ב-{machine}?",
+                    "down": "לכבות את {name} ב-{machine}?",
+                    "restart": "להפעיל מחדש את {name} ב-{machine}?",
+                    "pull": "למשוך את האימג׳ים של {name} ב-{machine}?",
+                    "downKeeps": "הקונטיינרים שלו ({count}) והרשת שלו יוסרו. volumes בעלי שם ({volumes}) יישמרו.",
+                    "downKeepsNone": "הקונטיינרים שלו ({count}) והרשת שלו יוסרו. volumes בעלי שם לעולם אינם מוסרים מכאן."
+                },
+                "running": {
+                    "up": "מרים את {name} ב-{machine}",
+                    "down": "מכבה את {name} ב-{machine}",
+                    "restart": "מפעיל מחדש את {name} ב-{machine}",
+                    "pull": "מושך את האימג׳ים של {name} ב-{machine}"
+                },
+                "done": {
+                    "up": "{name} פועל",
+                    "down": "{name} כובה",
+                    "restart": "{name} הופעל מחדש",
+                    "pull": "המשיכה של האימג׳ים של {name} הושלמה"
+                },
+                "edge": {
+                    "grey": "{from} תלוי ב-{to}",
+                    "amber": "{from} ממתין עד ש-{to} יהיה תקין",
+                    "red": "{from} תלוי ב-{to}, שאינו פועל"
+                },
+                "state": {
+                    "absent": "לא נוצר",
+                    "stopped": "נעצר"
+                },
+                "columns": {
+                    "service": "שירות",
+                    "image": "אימג׳",
+                    "state": "מצב",
+                    "health": "תקינות",
+                    "ports": "פורטים",
+                    "volumes": "Volumes",
+                    "networks": "רשתות"
+                }
+            },
+            "runsHere": {
+                "title": "פועל כאן",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "shell בתוך הקונטיינר",
+                "failed": "לא ניתן היה להפעיל את ה-shell.",
+                "failedWith": "לא ניתן היה להפעיל את ה-shell: {hint}"
+            }
         },
         "desktop": {
             "paste": {

@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Komputer tempat Anda menjalankan Ever Works: mana yang aktif, dan mana yang perlu dilihat.",
+            "addComputer": "Tambahkan komputer",
+            "addComputerMenuLabel": "Tambahkan komputer: pilih jenis",
+            "addKinds": {
+                "node": "Komputer (node baris perintah)",
+                "desktopNode": "Aplikasi desktop"
+            },
+            "settings": "Pengaturan Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Ringkasan",
+                "computers": "Komputer",
+                "sessions": "Sesi",
+                "checkouts": "Checkout",
+                "commands": "Perintah",
+                "usage": "Penggunaan"
+            },
+            "killSwitchNote": "Mengganti nama, memfavoritkan, menjeda, mengosongkan, dan menghapus komputer tetap bisa dilakukan; tindakan langsung pada komputer ditolak sampai penghentian dicabut."
+        },
         "fixCommands": {
             "clearLimitNow": "Hapus batas sekarang",
             "clearLimitsNow": "Hapus semua batas sekarang",
@@ -13206,6 +13227,99 @@
                 "killBody": "Proses itu tidak dapat menyimpan pekerjaannya."
             }
         },
+        "ports": {
+            "title": "Server di {name}",
+            "live": "langsung ({seconds} dtk)",
+            "openAPort": "Buka port…",
+            "openAPortLabel": "Port yang akan dipantau",
+            "openAPortAdd": "Pantau",
+            "openAPortInvalid": "Port adalah angka dari 1 sampai 65535.",
+            "waiting": "menunggu server…",
+            "watchLive": "Sedang dipantau. Baris ini menjadi langsung saat server dimulai.",
+            "removeWatch": "Berhenti memantau :{port}",
+            "stopped": "dihentikan",
+            "localOnly": "hanya di {name} itu sendiri",
+            "noTitle": "(tanpa judul)",
+            "https": "https",
+            "noHttpAnswer": "tidak ada respons HTTP",
+            "otherPorts": "{count, plural, other {# port lain}}",
+            "systemPorts": "{count, plural, other {# port sistem (disembunyikan)}}",
+            "show": "tampilkan",
+            "hide": "sembunyikan",
+            "open": "Buka",
+            "openMenu": "Opsi buka untuk :{port}",
+            "rowMenu": "Tindakan lain untuk :{port}",
+            "openOnDesktop": "Buka di desktop",
+            "openInPreview": "Buka di browser pratinjau",
+            "copyAddress": "Salin alamat",
+            "copied": "Alamat disalin",
+            "showInProcesses": "Tampilkan di Proses",
+            "showInDocker": "Tampilkan di Docker",
+            "openedDesktop": "{url} dibuka di browser default pada {name}.",
+            "watchDesktop": "Lihat desktop",
+            "openFailed": "Tidak dapat membuka :{port}",
+            "noOpen": "Hanya pemilik {name} yang dapat membuka servernya",
+            "reasons": {
+                "attendMissing": "tampilan langsung dinonaktifkan, jalankan {command} di sana",
+                "desktopFamily": "Anda tidak boleh mengendalikan desktop {name}",
+                "noDesktop": "{name} tidak memiliki desktop tempat node dapat membuka browser",
+                "previewOff": "Browser pratinjau dinonaktifkan untuk {name}. Aktifkan di Pengaturan",
+                "noBrowser": "Tidak ada browser yang ditemukan di {name}. Instal Chrome, Edge, atau Chromium di sana, atau tunjukkan kepada node browser yang harus digunakan.",
+                "portsFamily": "Hanya pemilik {name} yang dapat membuka servernya"
+            },
+            "states": {
+                "loading": "Menanyakan ke {name} apa saja yang sedang mendengarkan…",
+                "slow": "{name} belum merespons.",
+                "empty": "Tidak ada yang mendengarkan di {name}. Mulai server, atau ketik port untuk memantau munculnya server.",
+                "error": "Tidak dapat menampilkan daftar port di {name}",
+                "offline": "{name} tidak terhubung",
+                "consentMissing": "Untuk melihat port, pengelolaan mesin harus diaktifkan untuk {name}",
+                "permissionDenied": "Anda tidak boleh melihat port {name}",
+                "unsupported": "{name} belum dapat menampilkan daftar portnya",
+                "killSwitch": "Fleet dihentikan, tidak ada yang dapat dibuka sampai penghentian dicabut",
+                "lastKnown": "Menampilkan daftar terakhir yang dibaca.",
+                "tryAgain": "Coba lagi"
+            },
+            "preview": {
+                "title": "Pratinjau · {name} · :{port} · profil pratinjau",
+                "live": "LANGSUNG",
+                "refresh": "Segarkan gambar",
+                "close": "Tutup pratinjau",
+                "connecting": "Memulai browser pratinjau di {name}…",
+                "driving": "Anda memegang kendali atas browser pratinjau di {name}. Browser ini milik Anda, tidak ada agen yang menggunakan profil ini.",
+                "endsIn": "Berakhir saat Anda keluar, atau dalam {time}.",
+                "ended": "Pratinjau ini telah berakhir. Buka lagi dari daftar.",
+                "a11y": "Pratinjau :{port} di {name}"
+            },
+            "servers": {
+                "title": "Server",
+                "otherPorts": "{count, plural, other {# port lain}}",
+                "open": "Buka tab Port"
+            },
+            "settings": {
+                "title": "Browser pratinjau",
+                "body": "Memungkinkan tombol Buka menampilkan halaman di profil browser pada komputer ini yang tidak digunakan agen mana pun.",
+                "saved": "Disimpan.",
+                "failed": "Tidak dapat mengaktifkan atau menonaktifkan browser pratinjau."
+            },
+            "tunnel": {
+                "button": "Pratinjau di browser saya",
+                "previewing": "sedang dipratinjau",
+                "timeLeft": "sisa {time}",
+                "requests": "{count, plural, other {# permintaan}}",
+                "reopen": "Buka",
+                "close": "Tutup pratinjau",
+                "copyLink": "Salin tautan",
+                "copied": "Tautan disalin. Tautan ini hanya dapat dibuka di browser ini",
+                "limit": "Anda sudah membuka 4 pratinjau. Tutup salah satunya.",
+                "limitRow": ":{port} (sisa {left})",
+                "failed": "Tidak dapat membuka pratinjau",
+                "openedByAgent": "dibuka oleh agen untuk Anda"
+            },
+            "watch": "Pantau",
+            "watchStopped": "Server di :{port} pada {name} berhenti",
+            "dismiss": "Tutup"
+        },
         "operations": {
             "cancelled": "{title}: dihentikan",
             "interrupted": "{title}: komputer terputus sebelum selesai",
@@ -13214,6 +13328,169 @@
             "stop": "Hentikan",
             "retry": "Coba lagi",
             "dismiss": "Tutup"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Kontainer ({count})",
+                "images": "Image ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Jalankan kontainer",
+            "run": "Jalankan",
+            "pull": "Tarik",
+            "pullLabel": "Image yang akan ditarik",
+            "removeUnused": "Hapus yang tidak dipakai",
+            "removeUnusedCount": "Hapus yang tidak dipakai ({count} · {size})",
+            "logs": "Log",
+            "working": "memproses…",
+            "ownerOnly": "Hanya pemilik {name} yang dapat mengubah kontainer dan image di dalamnya.",
+            "notInstalled": "Docker belum terinstal di {name}.",
+            "installLink": "Cara menginstal Docker",
+            "daemonDown": "Docker terinstal tetapi tidak berjalan di {name}.",
+            "startDocker": "Mulai Docker dari tab Layanan",
+            "noContainers": "Belum ada kontainer di {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Tindakan itu tidak berhasil di komputer.",
+            "actionFailedWith": "Tidak berhasil: {hint}",
+            "running": "Menjalankan {image} di {name}",
+            "ran": "{image} telah dijalankan",
+            "pulling": "Menarik {ref} di {name}",
+            "pulled": "{ref} telah ditarik",
+            "pruning": "Menghapus image yang tidak dipakai di {name}",
+            "pruned": "Image yang tidak dipakai telah dihapus",
+            "nothingToRemove": "Tidak ada yang perlu dihapus: semua image di {name} sedang dipakai.",
+            "imageRemoved": "{name} telah dihapus.",
+            "act": {
+                "start": "Mulai",
+                "stop": "Hentikan",
+                "restart": "Mulai ulang",
+                "remove": "Hapus"
+            },
+            "columns": {
+                "name": "Nama",
+                "image": "Image",
+                "state": "Status",
+                "ports": "Port",
+                "cpu": "CPU",
+                "memory": "Memori",
+                "project": "Compose",
+                "actions": "Tindakan"
+            },
+            "images": {
+                "empty": "Tidak ada image di {name}.",
+                "usedBy": "dipakai {count} kontainer",
+                "unused": "tidak dipakai",
+                "inUseHint": "Sebuah kontainer menggunakan image ini; hapus kontainer itu terlebih dahulu.",
+                "columns": {
+                    "tag": "Image",
+                    "id": "ID",
+                    "size": "Ukuran",
+                    "age": "Usia",
+                    "used": "Pemakaian"
+                }
+            },
+            "dialog": {
+                "title": "{action} {name} di {machine}?",
+                "removeBody": "Kontainer akan dihapus. Volume anonimnya dipertahankan; volume bernama tidak pernah dihapus dari sini.",
+                "pullTitle": "Tarik {ref} di {machine}?",
+                "removeImageTitle": "Hapus {name} dari {machine}?",
+                "pruneTitle": "Hapus semua image yang tidak dipakai dari {machine}?",
+                "pruneBody": "{count} image yang tidak digunakan kontainer mana pun ({size}) akan dihapus."
+            },
+            "runDialog": {
+                "title": "Jalankan kontainer di {name}",
+                "pullsNote": "Menarik image jika belum ada di {name}.",
+                "image": "Image",
+                "name": "Nama",
+                "ports": "Port (host → kontainer)",
+                "hostPort": "Port host",
+                "containerPort": "Port kontainer",
+                "addPort": "Tambahkan port",
+                "env": "Variabel lingkungan",
+                "envNote": "Nilai tidak pernah disimpan atau ditampilkan lagi.",
+                "envName": "Nama",
+                "envValue": "Nilai",
+                "addEnv": "Tambahkan variabel",
+                "volumes": "Volume",
+                "volumesNote": "Volume bernama, atau folder di dalam folder yang dibagikan {name}.",
+                "volumeSource": "Volume atau folder",
+                "volumeTarget": "Path di dalam kontainer",
+                "readOnly": "hanya-baca",
+                "addVolume": "Tambahkan volume",
+                "restart": "Kebijakan mulai ulang",
+                "command": "Perintah",
+                "preview": "Yang dijalankan",
+                "removeRow": "Hapus baris ini",
+                "cancel": "Batal",
+                "run": "Jalankan"
+            },
+            "compose": {
+                "loading": "Membaca proyek Compose…",
+                "empty": "Tidak ada proyek Compose di {name}.",
+                "projects": "Proyek Compose",
+                "pick": "Pilih proyek untuk melihat layanannya.",
+                "filesMissing": "file tidak ada",
+                "filesMissingHint": "File Compose proyek ini sudah tidak ada; hanya “Hentikan dan hapus” yang dapat dilakukan.",
+                "picture": "Diagram",
+                "list": "Daftar",
+                "logs": "Log",
+                "pictureLabel": "Diagram {count} layanan dan ketergantungan di antara layanan tersebut",
+                "act": {
+                    "up": "Mulai",
+                    "down": "Hentikan dan hapus",
+                    "restart": "Mulai ulang",
+                    "pull": "Tarik"
+                },
+                "dialog": {
+                    "up": "Mulai {name} di {machine}?",
+                    "down": "Hentikan dan hapus {name} di {machine}?",
+                    "restart": "Mulai ulang {name} di {machine}?",
+                    "pull": "Tarik image {name} di {machine}?",
+                    "downKeeps": "{count} kontainer dan jaringannya akan dihapus. Volume bernama ({volumes}) dipertahankan.",
+                    "downKeepsNone": "{count} kontainer dan jaringannya akan dihapus. Volume bernama tidak pernah dihapus dari sini."
+                },
+                "running": {
+                    "up": "Memulai {name} di {machine}",
+                    "down": "Menghentikan dan menghapus {name} di {machine}",
+                    "restart": "Memulai ulang {name} di {machine}",
+                    "pull": "Menarik image {name} di {machine}"
+                },
+                "done": {
+                    "up": "{name} telah dimulai",
+                    "down": "{name} telah dihentikan dan dihapus",
+                    "restart": "{name} telah dimulai ulang",
+                    "pull": "Image {name} telah ditarik"
+                },
+                "edge": {
+                    "grey": "{from} bergantung pada {to}",
+                    "amber": "{from} menunggu {to} menjadi sehat",
+                    "red": "{from} bergantung pada {to}, yang sedang tidak berjalan"
+                },
+                "state": {
+                    "absent": "belum dibuat",
+                    "stopped": "dihentikan"
+                },
+                "columns": {
+                    "service": "Layanan",
+                    "image": "Image",
+                    "state": "Status",
+                    "health": "Kesehatan",
+                    "ports": "Port",
+                    "volumes": "Volume",
+                    "networks": "Jaringan"
+                }
+            },
+            "runsHere": {
+                "title": "Berjalan di sini",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell di dalam",
+                "failed": "Shell tidak dapat dimulai.",
+                "failedWith": "Shell tidak dapat dimulai: {hint}"
+            }
         },
         "desktop": {
             "paste": {

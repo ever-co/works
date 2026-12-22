@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "您运行 Ever Works 的计算机：哪些在运行，哪些需要查看。",
+            "addComputer": "添加计算机",
+            "addComputerMenuLabel": "添加计算机：选择类型",
+            "addKinds": {
+                "node": "计算机（命令行节点）",
+                "desktopNode": "桌面应用"
+            },
+            "settings": "Fleet 设置",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "概览",
+                "computers": "计算机",
+                "sessions": "会话",
+                "checkouts": "工作副本",
+                "commands": "命令",
+                "usage": "用量"
+            },
+            "killSwitchNote": "计算机的重命名、收藏、暂停、排空和移除仍可使用；在停止解除之前，对计算机的实时操作都会被拒绝。"
+        },
         "fixCommands": {
             "clearLimitNow": "立即解除限额",
             "clearLimitsNow": "立即解除所有限额",
@@ -13206,6 +13227,99 @@
                 "killBody": "该进程将无法保存其工作。"
             }
         },
+        "ports": {
+            "title": "{name} 上的服务器",
+            "live": "实时（{seconds} 秒）",
+            "openAPort": "打开端口…",
+            "openAPortLabel": "要监视的端口",
+            "openAPortAdd": "监视",
+            "openAPortInvalid": "端口是 1 到 65535 之间的数字。",
+            "waiting": "正在等待服务器…",
+            "watchLive": "正在监视。服务器启动后，此行会变为实时状态。",
+            "removeWatch": "停止监视 :{port}",
+            "stopped": "已停止",
+            "localOnly": "仅限 {name} 本机",
+            "noTitle": "（无标题）",
+            "https": "https",
+            "noHttpAnswer": "无 HTTP 响应",
+            "otherPorts": "{count, plural, other {其他 # 个端口}}",
+            "systemPorts": "{count, plural, other {# 个系统端口（已隐藏）}}",
+            "show": "显示",
+            "hide": "隐藏",
+            "open": "打开",
+            "openMenu": ":{port} 的打开选项",
+            "rowMenu": ":{port} 的更多操作",
+            "openOnDesktop": "在桌面上打开",
+            "openInPreview": "在预览浏览器中打开",
+            "copyAddress": "复制地址",
+            "copied": "地址已复制",
+            "showInProcesses": "在“进程”中显示",
+            "showInDocker": "在“Docker”中显示",
+            "openedDesktop": "已在 {name} 的默认浏览器中打开 {url}。",
+            "watchDesktop": "观看桌面",
+            "openFailed": "无法打开 :{port}",
+            "noOpen": "只有 {name} 的所有者才能打开其服务器",
+            "reasons": {
+                "attendMissing": "实时观看已关闭，请在该计算机上运行 {command}",
+                "desktopFamily": "您无权操作 {name} 的桌面",
+                "noDesktop": "{name} 没有可供节点打开浏览器的桌面",
+                "previewOff": "{name} 的预览浏览器已关闭，请在“设置”中开启",
+                "noBrowser": "在 {name} 上未找到浏览器。请在该计算机上安装 Chrome、Edge 或 Chromium，或为节点指定要使用的浏览器。",
+                "portsFamily": "只有 {name} 的所有者才能打开其服务器"
+            },
+            "states": {
+                "loading": "正在询问 {name} 有哪些端口在监听…",
+                "slow": "{name} 尚未响应。",
+                "empty": "{name} 上没有任何端口在监听。请启动服务器，或输入一个端口以监视是否有服务器启动。",
+                "error": "无法列出 {name} 上的端口",
+                "offline": "{name} 未连接",
+                "consentMissing": "要查看端口，需要为 {name} 开启机器管理",
+                "permissionDenied": "您无权查看 {name} 的端口",
+                "unsupported": "{name} 尚不支持列出端口",
+                "killSwitch": "Fleet 已停止，在解除之前无法打开任何内容",
+                "lastKnown": "正在显示上次读取的列表。",
+                "tryAgain": "重试"
+            },
+            "preview": {
+                "title": "预览 · {name} · :{port} · 预览配置文件",
+                "live": "实时",
+                "refresh": "刷新画面",
+                "close": "关闭预览",
+                "connecting": "正在 {name} 上启动预览浏览器…",
+                "driving": "您正在操作 {name} 上的预览浏览器。它归您专用，没有代理使用此配置文件。",
+                "endsIn": "在您离开时或 {time} 后结束。",
+                "ended": "此预览已结束。请从列表中重新打开。",
+                "a11y": "{name} 上 :{port} 的预览"
+            },
+            "servers": {
+                "title": "服务器",
+                "otherPorts": "{count, plural, other {其他 # 个端口}}",
+                "open": "打开“端口”标签页"
+            },
+            "settings": {
+                "title": "预览浏览器",
+                "body": "允许“打开”在此计算机上没有代理使用的浏览器配置文件中显示页面。",
+                "saved": "已保存。",
+                "failed": "无法开启或关闭预览浏览器。"
+            },
+            "tunnel": {
+                "button": "在我的浏览器中预览",
+                "previewing": "正在预览",
+                "timeLeft": "剩余 {time}",
+                "requests": "{count, plural, other {# 次请求}}",
+                "reopen": "打开",
+                "close": "关闭预览",
+                "copyLink": "复制链接",
+                "copied": "链接已复制，仅可在此浏览器中打开",
+                "limit": "您已打开 4 个预览，请关闭一个。",
+                "limitRow": ":{port}（剩余 {left}）",
+                "failed": "无法打开预览",
+                "openedByAgent": "由代理为您打开"
+            },
+            "watch": "监视",
+            "watchStopped": "{name} 上 :{port} 的服务器已停止",
+            "dismiss": "关闭"
+        },
         "operations": {
             "cancelled": "{title}：已停止",
             "interrupted": "{title}：计算机在完成前断开了连接",
@@ -13214,6 +13328,169 @@
             "stop": "停止",
             "retry": "重试",
             "dismiss": "关闭"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "容器 ({count})",
+                "images": "镜像 ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "运行容器",
+            "run": "运行",
+            "pull": "拉取",
+            "pullLabel": "要拉取的镜像",
+            "removeUnused": "移除未使用的镜像",
+            "removeUnusedCount": "移除未使用的镜像（{count} · {size}）",
+            "logs": "日志",
+            "working": "正在处理…",
+            "ownerOnly": "只有 {name} 的所有者才能更改其容器和镜像。",
+            "notInstalled": "{name} 上未安装 Docker。",
+            "installLink": "如何安装 Docker",
+            "daemonDown": "{name} 上已安装 Docker，但未在运行。",
+            "startDocker": "从“服务”标签页启动 Docker",
+            "noContainers": "{name} 上还没有容器。",
+            "done": "{action}：{name}。",
+            "actionFailed": "该操作在计算机上未成功。",
+            "actionFailedWith": "操作未成功：{hint}",
+            "running": "正在 {name} 上运行 {image}",
+            "ran": "已运行 {image}",
+            "pulling": "正在 {name} 上拉取 {ref}",
+            "pulled": "已拉取 {ref}",
+            "pruning": "正在移除 {name} 上未使用的镜像",
+            "pruned": "已移除未使用的镜像",
+            "nothingToRemove": "没有可移除的内容，{name} 上的所有镜像都在使用中。",
+            "imageRemoved": "已移除 {name}。",
+            "act": {
+                "start": "启动",
+                "stop": "停止",
+                "restart": "重新启动",
+                "remove": "移除"
+            },
+            "columns": {
+                "name": "名称",
+                "image": "镜像",
+                "state": "状态",
+                "ports": "端口",
+                "cpu": "CPU",
+                "memory": "内存",
+                "project": "Compose",
+                "actions": "操作"
+            },
+            "images": {
+                "empty": "{name} 上没有镜像。",
+                "usedBy": "{count} 个容器在使用",
+                "unused": "未使用",
+                "inUseHint": "有容器正在使用此镜像，请先移除该容器。",
+                "columns": {
+                    "tag": "镜像",
+                    "id": "ID",
+                    "size": "大小",
+                    "age": "存在时长",
+                    "used": "使用情况"
+                }
+            },
+            "dialog": {
+                "title": "要在 {machine} 上{action} {name} 吗？",
+                "removeBody": "该容器将被移除。其匿名卷会保留；命名卷绝不会从此处移除。",
+                "pullTitle": "要在 {machine} 上拉取 {ref} 吗？",
+                "removeImageTitle": "要从 {machine} 中移除 {name} 吗？",
+                "pruneTitle": "要从 {machine} 中移除所有未使用的镜像吗？",
+                "pruneBody": "将移除 {count} 个没有容器使用的镜像（{size}）。"
+            },
+            "runDialog": {
+                "title": "在 {name} 上运行容器",
+                "pullsNote": "如果 {name} 上还没有该镜像，则会拉取。",
+                "image": "镜像",
+                "name": "名称",
+                "ports": "端口（主机 → 容器）",
+                "hostPort": "主机端口",
+                "containerPort": "容器端口",
+                "addPort": "添加端口",
+                "env": "环境变量",
+                "envNote": "值绝不会被存储，也不会再次显示。",
+                "envName": "名称",
+                "envValue": "值",
+                "addEnv": "添加变量",
+                "volumes": "卷",
+                "volumesNote": "命名卷，或 {name} 的共享文件夹下的文件夹。",
+                "volumeSource": "卷或文件夹",
+                "volumeTarget": "容器中的路径",
+                "readOnly": "只读",
+                "addVolume": "添加卷",
+                "restart": "重启策略",
+                "command": "命令",
+                "preview": "将运行",
+                "removeRow": "移除此行",
+                "cancel": "取消",
+                "run": "运行"
+            },
+            "compose": {
+                "loading": "正在读取 Compose 项目…",
+                "empty": "{name} 上没有 Compose 项目。",
+                "projects": "Compose 项目",
+                "pick": "选择一个项目以查看其服务。",
+                "filesMissing": "文件缺失",
+                "filesMissingHint": "此项目的 Compose 文件已不存在，只能执行“停止并移除”。",
+                "picture": "图示",
+                "list": "列表",
+                "logs": "日志",
+                "pictureLabel": "{count} 个服务及其相互依赖关系的图示",
+                "act": {
+                    "up": "启动",
+                    "down": "停止并移除",
+                    "restart": "重新启动",
+                    "pull": "拉取"
+                },
+                "dialog": {
+                    "up": "要在 {machine} 上启动 {name} 吗？",
+                    "down": "要在 {machine} 上停止并移除 {name} 吗？",
+                    "restart": "要在 {machine} 上重新启动 {name} 吗？",
+                    "pull": "要在 {machine} 上拉取 {name} 的镜像吗？",
+                    "downKeeps": "将移除其 {count} 个容器和网络。命名卷（{volumes}）会保留。",
+                    "downKeepsNone": "将移除其 {count} 个容器和网络。命名卷绝不会从此处移除。"
+                },
+                "running": {
+                    "up": "正在 {machine} 上启动 {name}",
+                    "down": "正在 {machine} 上停止并移除 {name}",
+                    "restart": "正在 {machine} 上重新启动 {name}",
+                    "pull": "正在 {machine} 上拉取 {name} 的镜像"
+                },
+                "done": {
+                    "up": "{name} 已启动",
+                    "down": "{name} 已停止并移除",
+                    "restart": "已重新启动 {name}",
+                    "pull": "已拉取 {name} 的镜像"
+                },
+                "edge": {
+                    "grey": "{from} 依赖于 {to}",
+                    "amber": "{from} 正在等待 {to} 变为健康状态",
+                    "red": "{from} 依赖于已停止运行的 {to}"
+                },
+                "state": {
+                    "absent": "未创建",
+                    "stopped": "已停止"
+                },
+                "columns": {
+                    "service": "服务",
+                    "image": "镜像",
+                    "state": "状态",
+                    "health": "运行状况",
+                    "ports": "端口",
+                    "volumes": "卷",
+                    "networks": "网络"
+                }
+            },
+            "runsHere": {
+                "title": "在此运行",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "容器内 Shell",
+                "failed": "无法启动 Shell。",
+                "failedWith": "无法启动 Shell：{hint}"
+            }
         },
         "desktop": {
             "paste": {

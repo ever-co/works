@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "De computers waarop je Ever Works draait: welke actief zijn en welke je moet controleren.",
+            "addComputer": "Computer toevoegen",
+            "addComputerMenuLabel": "Computer toevoegen: kies een soort",
+            "addKinds": {
+                "node": "Computer (opdrachtregelnode)",
+                "desktopNode": "Desktop-app"
+            },
+            "settings": "Fleet-instellingen",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Overzicht",
+                "computers": "Computers",
+                "sessions": "Sessies",
+                "checkouts": "Checkouts",
+                "commands": "Opdrachten",
+                "usage": "Gebruik"
+            },
+            "killSwitchNote": "Computers hernoemen, als favoriet markeren, pauzeren, leegmaken en verwijderen werkt nog steeds. Live-acties op computers worden geweigerd tot de stop is opgeheven."
+        },
         "fixCommands": {
             "clearLimitNow": "Limiet nu wissen",
             "clearLimitsNow": "Limieten nu wissen",
@@ -13206,6 +13227,99 @@
                 "killBody": "Het proces kan zijn werk niet opslaan."
             }
         },
+        "ports": {
+            "title": "Servers op {name}",
+            "live": "live ({seconds} s)",
+            "openAPort": "Poort openen…",
+            "openAPortLabel": "Poort om te volgen",
+            "openAPortAdd": "Volgen",
+            "openAPortInvalid": "Een poort is een getal van 1 tot en met 65535.",
+            "waiting": "wacht op een server…",
+            "watchLive": "Wordt gevolgd. De rij wordt actief zodra er een server start.",
+            "removeWatch": ":{port} niet meer volgen",
+            "stopped": "gestopt",
+            "localOnly": "alleen op {name} zelf",
+            "noTitle": "(geen titel)",
+            "https": "https",
+            "noHttpAnswer": "geen HTTP-antwoord",
+            "otherPorts": "{count, plural, one {# andere poort} other {# andere poorten}}",
+            "systemPorts": "{count, plural, one {# systeempoort (verborgen)} other {# systeempoorten (verborgen)}}",
+            "show": "tonen",
+            "hide": "verbergen",
+            "open": "Openen",
+            "openMenu": "Opties voor het openen van :{port}",
+            "rowMenu": "Meer acties voor :{port}",
+            "openOnDesktop": "Openen op het bureaublad",
+            "openInPreview": "Openen in de previewbrowser",
+            "copyAddress": "Adres kopiëren",
+            "copied": "Adres gekopieerd",
+            "showInProcesses": "Tonen in Processen",
+            "showInDocker": "Tonen in Docker",
+            "openedDesktop": "{url} geopend in de standaardbrowser op {name}.",
+            "watchDesktop": "Bureaublad bekijken",
+            "openFailed": ":{port} kon niet worden geopend",
+            "noOpen": "Alleen de eigenaar van {name} kan de servers daar openen",
+            "reasons": {
+                "attendMissing": "live meekijken staat uit: voer daar {command} uit",
+                "desktopFamily": "je mag het bureaublad van {name} niet besturen",
+                "noDesktop": "{name} heeft geen bureaublad waarop de node een browser kan openen",
+                "previewOff": "De previewbrowser is uitgeschakeld voor {name}: schakel hem in onder Instellingen",
+                "noBrowser": "Geen browser gevonden op {name}. Installeer daar Chrome, Edge of Chromium, of geef in de node aan welke browser hij moet gebruiken.",
+                "portsFamily": "Alleen de eigenaar van {name} kan de servers daar openen"
+            },
+            "states": {
+                "loading": "Open poorten opvragen bij {name}…",
+                "slow": "{name} heeft nog niet geantwoord.",
+                "empty": "Er staat geen poort open op {name}. Start een server of typ een poort om die te volgen.",
+                "error": "Poorten op {name} konden niet worden opgehaald",
+                "offline": "{name} is niet verbonden",
+                "consentMissing": "Voor poorten moet machinebeheer op {name} zijn ingeschakeld",
+                "permissionDenied": "Je mag de poorten van {name} niet bekijken",
+                "unsupported": "{name} kan zijn poorten nog niet weergeven",
+                "killSwitch": "Fleet is gestopt: er kan niets worden geopend tot de stop is opgeheven",
+                "lastKnown": "De laatst gelezen lijst wordt weergegeven.",
+                "tryAgain": "Opnieuw"
+            },
+            "preview": {
+                "title": "Preview · {name} · :{port} · previewprofiel",
+                "live": "LIVE",
+                "refresh": "Beeld vernieuwen",
+                "close": "Preview sluiten",
+                "connecting": "De previewbrowser wordt gestart op {name}…",
+                "driving": "Je bestuurt de previewbrowser op {name}. Hij is van jou: geen enkele agent gebruikt dit profiel.",
+                "endsIn": "Stopt wanneer je de pagina verlaat, of over {time}.",
+                "ended": "Deze preview is beëindigd. Open hem opnieuw vanuit de lijst.",
+                "a11y": "Preview van :{port} op {name}"
+            },
+            "servers": {
+                "title": "Servers",
+                "otherPorts": "{count, plural, one {# andere poort} other {# andere poorten}}",
+                "open": "Het tabblad Poorten openen"
+            },
+            "settings": {
+                "title": "Previewbrowser",
+                "body": "Hiermee kan “Openen” een pagina tonen in een browserprofiel op deze computer dat geen enkele agent gebruikt.",
+                "saved": "Opgeslagen.",
+                "failed": "De previewbrowser kon niet worden in- of uitgeschakeld."
+            },
+            "tunnel": {
+                "button": "Preview in mijn browser",
+                "previewing": "preview actief",
+                "timeLeft": "nog {time}",
+                "requests": "{count, plural, one {# verzoek} other {# verzoeken}}",
+                "reopen": "Openen",
+                "close": "Preview sluiten",
+                "copyLink": "Link kopiëren",
+                "copied": "Link gekopieerd: hij opent alleen in deze browser",
+                "limit": "Je hebt al 4 previews geopend. Sluit er een.",
+                "limitRow": ":{port} (nog {left})",
+                "failed": "De preview kon niet worden geopend",
+                "openedByAgent": "door een agent voor je geopend"
+            },
+            "watch": "Volgen",
+            "watchStopped": "De server op :{port} op {name} is gestopt",
+            "dismiss": "Sluiten"
+        },
         "operations": {
             "cancelled": "{title}: gestopt",
             "interrupted": "{title}: de computer was niet meer bereikbaar voordat de bewerking klaar was",
@@ -13214,6 +13328,169 @@
             "stop": "Stoppen",
             "retry": "Opnieuw",
             "dismiss": "Sluiten"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Containers ({count})",
+                "images": "Images ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Container uitvoeren",
+            "run": "Uitvoeren",
+            "pull": "Ophalen",
+            "pullLabel": "Op te halen image",
+            "removeUnused": "Ongebruikte verwijderen",
+            "removeUnusedCount": "Ongebruikte verwijderen ({count} · {size})",
+            "logs": "Logs",
+            "working": "bezig…",
+            "ownerOnly": "Alleen de eigenaar van {name} kan de containers en images daar wijzigen.",
+            "notInstalled": "Docker is niet geïnstalleerd op {name}.",
+            "installLink": "Zo installeer je Docker",
+            "daemonDown": "Docker is geïnstalleerd op {name}, maar is niet actief.",
+            "startDocker": "Docker starten via het tabblad Services",
+            "noContainers": "Nog geen containers op {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Dat is niet gelukt op de computer.",
+            "actionFailedWith": "Dat is niet gelukt: {hint}",
+            "running": "{image} wordt uitgevoerd op {name}",
+            "ran": "{image} uitgevoerd",
+            "pulling": "{ref} wordt opgehaald op {name}",
+            "pulled": "{ref} opgehaald",
+            "pruning": "Ongebruikte images op {name} worden verwijderd",
+            "pruned": "Ongebruikte images verwijderd",
+            "nothingToRemove": "Niets te verwijderen: elke image op {name} is in gebruik.",
+            "imageRemoved": "{name} verwijderd.",
+            "act": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "restart": "Opnieuw starten",
+                "remove": "Verwijderen"
+            },
+            "columns": {
+                "name": "Naam",
+                "image": "Image",
+                "state": "Status",
+                "ports": "Poorten",
+                "cpu": "CPU",
+                "memory": "Geheugen",
+                "project": "Compose",
+                "actions": "Acties"
+            },
+            "images": {
+                "empty": "Geen images op {name}.",
+                "usedBy": "gebruikt door {count}",
+                "unused": "ongebruikt",
+                "inUseHint": "Een container gebruikt deze image. Verwijder eerst de container.",
+                "columns": {
+                    "tag": "Image",
+                    "id": "ID",
+                    "size": "Grootte",
+                    "age": "Ouderdom",
+                    "used": "In gebruik"
+                }
+            },
+            "dialog": {
+                "title": "{action}: {name} op {machine}?",
+                "removeBody": "De container wordt verwijderd. De anonieme volumes blijven bewaard. Benoemde volumes worden van hieruit nooit verwijderd.",
+                "pullTitle": "{ref} ophalen op {machine}?",
+                "removeImageTitle": "{name} verwijderen van {machine}?",
+                "pruneTitle": "Alle ongebruikte images verwijderen van {machine}?",
+                "pruneBody": "Images die door geen enkele container worden gebruikt, worden verwijderd: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "Container uitvoeren op {name}",
+                "pullsNote": "Haalt de image op als die nog niet op {name} staat.",
+                "image": "Image",
+                "name": "Naam",
+                "ports": "Poorten (host → container)",
+                "hostPort": "Hostpoort",
+                "containerPort": "Containerpoort",
+                "addPort": "Poort toevoegen",
+                "env": "Omgevingsvariabelen",
+                "envNote": "Waarden worden nooit opgeslagen en nooit meer getoond.",
+                "envName": "Naam",
+                "envValue": "Waarde",
+                "addEnv": "Variabele toevoegen",
+                "volumes": "Volumes",
+                "volumesNote": "Een benoemd volume, of een map in de gedeelde mappen van {name}.",
+                "volumeSource": "Volume of map",
+                "volumeTarget": "Pad in de container",
+                "readOnly": "alleen-lezen",
+                "addVolume": "Volume toevoegen",
+                "restart": "Herstartbeleid",
+                "command": "Opdracht",
+                "preview": "Deze opdracht wordt uitgevoerd",
+                "removeRow": "Deze rij verwijderen",
+                "cancel": "Annuleren",
+                "run": "Uitvoeren"
+            },
+            "compose": {
+                "loading": "De Compose-projecten lezen…",
+                "empty": "Geen Compose-projecten op {name}.",
+                "projects": "Compose-projecten",
+                "pick": "Kies een project om de services ervan te zien.",
+                "filesMissing": "bestanden ontbreken",
+                "filesMissingHint": "De Compose-bestanden van dit project zijn er niet meer. Alleen “Neerhalen” is mogelijk.",
+                "picture": "Diagram",
+                "list": "Lijst",
+                "logs": "Logs",
+                "pictureLabel": "Diagram van de services ({count}) en hoe ze van elkaar afhangen",
+                "act": {
+                    "up": "Opstarten",
+                    "down": "Neerhalen",
+                    "restart": "Opnieuw starten",
+                    "pull": "Ophalen"
+                },
+                "dialog": {
+                    "up": "{name} opstarten op {machine}?",
+                    "down": "{name} neerhalen op {machine}?",
+                    "restart": "{name} opnieuw starten op {machine}?",
+                    "pull": "De images van {name} ophalen op {machine}?",
+                    "downKeeps": "De containers ({count}) en het netwerk van het project worden verwijderd. Benoemde volumes ({volumes}) blijven bewaard.",
+                    "downKeepsNone": "De containers ({count}) en het netwerk van het project worden verwijderd. Benoemde volumes worden van hieruit nooit verwijderd."
+                },
+                "running": {
+                    "up": "{name} wordt opgestart op {machine}",
+                    "down": "{name} wordt neergehaald op {machine}",
+                    "restart": "{name} wordt opnieuw gestart op {machine}",
+                    "pull": "De images van {name} worden opgehaald op {machine}"
+                },
+                "done": {
+                    "up": "{name} is opgestart",
+                    "down": "{name} is neergehaald",
+                    "restart": "{name} opnieuw gestart",
+                    "pull": "De images van {name} zijn opgehaald"
+                },
+                "edge": {
+                    "grey": "{from} is afhankelijk van {to}",
+                    "amber": "{from} wacht tot {to} gezond is",
+                    "red": "{from} is afhankelijk van {to}, en die is niet actief"
+                },
+                "state": {
+                    "absent": "niet aangemaakt",
+                    "stopped": "gestopt"
+                },
+                "columns": {
+                    "service": "Service",
+                    "image": "Image",
+                    "state": "Status",
+                    "health": "Gezondheid",
+                    "ports": "Poorten",
+                    "volumes": "Volumes",
+                    "networks": "Netwerken"
+                }
+            },
+            "runsHere": {
+                "title": "Draait hier",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell in de container",
+                "failed": "De shell kon niet worden gestart.",
+                "failedWith": "De shell kon niet worden gestart: {hint}"
+            }
         },
         "desktop": {
             "paste": {

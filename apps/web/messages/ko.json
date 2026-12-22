@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Ever Works를 실행하는 컴퓨터입니다. 작동 중인 컴퓨터와 확인이 필요한 컴퓨터를 볼 수 있습니다.",
+            "addComputer": "컴퓨터 추가",
+            "addComputerMenuLabel": "컴퓨터 추가: 종류 선택",
+            "addKinds": {
+                "node": "컴퓨터(명령줄 노드)",
+                "desktopNode": "데스크톱 앱"
+            },
+            "settings": "Fleet 설정",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "개요",
+                "computers": "컴퓨터",
+                "sessions": "세션",
+                "checkouts": "체크아웃",
+                "commands": "명령",
+                "usage": "사용량"
+            },
+            "killSwitchNote": "컴퓨터의 이름 변경, 즐겨찾기, 일시 중지, 드레인, 제거는 계속 사용할 수 있습니다. 중지가 해제될 때까지 컴퓨터에 대한 실시간 작업은 거부됩니다."
+        },
         "fixCommands": {
             "clearLimitNow": "지금 한도 해제",
             "clearLimitsNow": "지금 모든 한도 해제",
@@ -13206,6 +13227,99 @@
                 "killBody": "프로세스가 작업 내용을 저장할 수 없습니다."
             }
         },
+        "ports": {
+            "title": "{name}의 서버",
+            "live": "실시간({seconds}초)",
+            "openAPort": "포트 열기…",
+            "openAPortLabel": "감시할 포트",
+            "openAPortAdd": "감시",
+            "openAPortInvalid": "포트는 1에서 65535 사이의 숫자입니다.",
+            "waiting": "서버를 기다리는 중…",
+            "watchLive": "감시 중입니다. 서버가 시작되면 이 행이 실시간으로 바뀝니다.",
+            "removeWatch": ":{port} 감시 중단",
+            "stopped": "중지됨",
+            "localOnly": "{name} 자체에서만",
+            "noTitle": "(제목 없음)",
+            "https": "https",
+            "noHttpAnswer": "HTTP 응답 없음",
+            "otherPorts": "{count, plural, other {기타 포트 #개}}",
+            "systemPorts": "{count, plural, other {시스템 포트 #개(숨김)}}",
+            "show": "표시",
+            "hide": "숨기기",
+            "open": "열기",
+            "openMenu": ":{port} 열기 옵션",
+            "rowMenu": ":{port} 추가 작업",
+            "openOnDesktop": "데스크톱에서 열기",
+            "openInPreview": "미리 보기 브라우저에서 열기",
+            "copyAddress": "주소 복사",
+            "copied": "주소 복사됨",
+            "showInProcesses": "프로세스에서 보기",
+            "showInDocker": "Docker에서 보기",
+            "openedDesktop": "{name}의 기본 브라우저에서 {url}을(를) 열었습니다.",
+            "watchDesktop": "데스크톱 보기",
+            "openFailed": ":{port}을(를) 열 수 없습니다",
+            "noOpen": "{name}의 소유자만 서버를 열 수 있습니다",
+            "reasons": {
+                "attendMissing": "실시간 보기가 꺼져 있습니다. 해당 컴퓨터에서 {command}을(를) 실행하세요",
+                "desktopFamily": "{name}의 데스크톱을 조작할 권한이 없습니다",
+                "noDesktop": "{name}에는 노드가 브라우저를 열 수 있는 데스크톱이 없습니다",
+                "previewOff": "{name}에서 미리 보기 브라우저가 꺼져 있습니다. 설정에서 켜세요",
+                "noBrowser": "{name}에서 브라우저를 찾을 수 없습니다. 해당 컴퓨터에 Chrome, Edge 또는 Chromium을 설치하거나 노드에 사용할 브라우저의 위치를 지정하세요.",
+                "portsFamily": "{name}의 소유자만 서버를 열 수 있습니다"
+            },
+            "states": {
+                "loading": "{name}에 수신 대기 중인 포트를 요청하는 중…",
+                "slow": "{name}이(가) 아직 응답하지 않았습니다.",
+                "empty": "{name}에서 수신 대기 중인 항목이 없습니다. 서버를 시작하거나, 서버가 시작되는지 감시할 포트를 입력하세요.",
+                "error": "{name}의 포트를 나열할 수 없습니다",
+                "offline": "{name}이(가) 연결되어 있지 않습니다",
+                "consentMissing": "포트를 보려면 {name}에서 머신 관리를 켜야 합니다",
+                "permissionDenied": "{name}의 포트를 볼 권한이 없습니다",
+                "unsupported": "{name}에서는 아직 포트를 나열할 수 없습니다",
+                "killSwitch": "Fleet이 중지되었습니다. 해제될 때까지 아무것도 열 수 없습니다",
+                "lastKnown": "마지막으로 읽은 목록을 표시합니다.",
+                "tryAgain": "다시 시도"
+            },
+            "preview": {
+                "title": "미리 보기 · {name} · :{port} · 미리 보기 프로필",
+                "live": "실시간",
+                "refresh": "화면 이미지 새로 고침",
+                "close": "미리 보기 닫기",
+                "connecting": "{name}에서 미리 보기 브라우저를 시작하는 중…",
+                "driving": "{name}의 미리 보기 브라우저를 직접 조작하고 있습니다. 이 브라우저는 본인 전용이며, 이 프로필을 사용하는 에이전트는 없습니다.",
+                "endsIn": "나가거나 {time}이(가) 지나면 종료됩니다.",
+                "ended": "이 미리 보기는 종료되었습니다. 목록에서 다시 여세요.",
+                "a11y": "{name}의 :{port} 미리 보기"
+            },
+            "servers": {
+                "title": "서버",
+                "otherPorts": "{count, plural, other {기타 포트 #개}}",
+                "open": "포트 탭 열기"
+            },
+            "settings": {
+                "title": "미리 보기 브라우저",
+                "body": "“열기”를 누르면 에이전트가 사용하지 않는 이 컴퓨터의 브라우저 프로필에서 페이지를 표시할 수 있게 합니다.",
+                "saved": "저장되었습니다.",
+                "failed": "미리 보기 브라우저를 켜거나 끌 수 없습니다."
+            },
+            "tunnel": {
+                "button": "내 브라우저에서 미리 보기",
+                "previewing": "미리 보는 중",
+                "timeLeft": "{time} 남음",
+                "requests": "{count, plural, other {요청 #개}}",
+                "reopen": "열기",
+                "close": "미리 보기 닫기",
+                "copyLink": "링크 복사",
+                "copied": "링크가 복사되었습니다. 이 브라우저에서만 열립니다",
+                "limit": "이미 미리 보기 4개가 열려 있습니다. 하나를 닫으세요.",
+                "limitRow": ":{port}({left} 남음)",
+                "failed": "미리 보기를 열 수 없습니다",
+                "openedByAgent": "에이전트가 나를 위해 열었음"
+            },
+            "watch": "감시",
+            "watchStopped": "{name}의 :{port} 서버가 중지되었습니다",
+            "dismiss": "닫기"
+        },
         "operations": {
             "cancelled": "{title}: 중지됨",
             "interrupted": "{title}: 완료되기 전에 컴퓨터와의 연결이 끊어졌습니다",
@@ -13214,6 +13328,169 @@
             "stop": "중지",
             "retry": "다시 시도",
             "dismiss": "닫기"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "컨테이너({count})",
+                "images": "이미지({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "컨테이너 실행",
+            "run": "실행",
+            "pull": "가져오기",
+            "pullLabel": "가져올 이미지",
+            "removeUnused": "미사용 항목 제거",
+            "removeUnusedCount": "미사용 항목 제거({count} · {size})",
+            "logs": "로그",
+            "working": "처리 중…",
+            "ownerOnly": "{name}의 소유자만 컨테이너와 이미지를 변경할 수 있습니다.",
+            "notInstalled": "{name}에 Docker가 설치되어 있지 않습니다.",
+            "installLink": "Docker 설치 방법",
+            "daemonDown": "{name}에 Docker가 설치되어 있지만 실행 중이 아닙니다.",
+            "startDocker": "서비스 탭에서 Docker 시작",
+            "noContainers": "{name}에 아직 컨테이너가 없습니다.",
+            "done": "{action}: {name}.",
+            "actionFailed": "컴퓨터에서 실행하지 못했습니다.",
+            "actionFailedWith": "실행하지 못했습니다: {hint}",
+            "running": "{name}에서 {image} 실행 중",
+            "ran": "{image} 실행됨",
+            "pulling": "{name}에서 {ref} 가져오는 중",
+            "pulled": "{ref} 가져옴",
+            "pruning": "{name}에서 미사용 이미지 제거 중",
+            "pruned": "미사용 이미지 제거됨",
+            "nothingToRemove": "제거할 항목이 없습니다. {name}의 모든 이미지가 사용 중입니다.",
+            "imageRemoved": "{name}을(를) 제거했습니다.",
+            "act": {
+                "start": "시작",
+                "stop": "중지",
+                "restart": "다시 시작",
+                "remove": "제거"
+            },
+            "columns": {
+                "name": "이름",
+                "image": "이미지",
+                "state": "상태",
+                "ports": "포트",
+                "cpu": "CPU",
+                "memory": "메모리",
+                "project": "Compose",
+                "actions": "작업"
+            },
+            "images": {
+                "empty": "{name}에 이미지가 없습니다.",
+                "usedBy": "컨테이너 {count}개에서 사용 중",
+                "unused": "미사용",
+                "inUseHint": "컨테이너가 이 이미지를 사용하고 있습니다. 먼저 컨테이너를 제거하세요.",
+                "columns": {
+                    "tag": "이미지",
+                    "id": "ID",
+                    "size": "크기",
+                    "age": "경과 시간",
+                    "used": "사용 여부"
+                }
+            },
+            "dialog": {
+                "title": "{machine}에서 {name}을(를) {action}할까요?",
+                "removeBody": "컨테이너가 제거됩니다. 익명 볼륨은 유지되며, 명명된 볼륨은 여기에서 절대 제거되지 않습니다.",
+                "pullTitle": "{machine}에서 {ref}을(를) 가져올까요?",
+                "removeImageTitle": "{machine}에서 {name}을(를) 제거할까요?",
+                "pruneTitle": "{machine}에서 미사용 이미지를 모두 제거할까요?",
+                "pruneBody": "컨테이너가 사용하지 않는 이미지 {count}개({size})가 제거됩니다."
+            },
+            "runDialog": {
+                "title": "{name}에서 컨테이너 실행",
+                "pullsNote": "이미지가 아직 {name}에 없으면 가져옵니다.",
+                "image": "이미지",
+                "name": "이름",
+                "ports": "포트(호스트 → 컨테이너)",
+                "hostPort": "호스트 포트",
+                "containerPort": "컨테이너 포트",
+                "addPort": "포트 추가",
+                "env": "환경 변수",
+                "envNote": "값은 저장되거나 다시 표시되지 않습니다.",
+                "envName": "이름",
+                "envValue": "값",
+                "addEnv": "변수 추가",
+                "volumes": "볼륨",
+                "volumesNote": "명명된 볼륨 또는 {name}의 공유 폴더 아래에 있는 폴더입니다.",
+                "volumeSource": "볼륨 또는 폴더",
+                "volumeTarget": "컨테이너 내 경로",
+                "readOnly": "읽기 전용",
+                "addVolume": "볼륨 추가",
+                "restart": "다시 시작 정책",
+                "command": "명령",
+                "preview": "실행 내용",
+                "removeRow": "이 행 제거",
+                "cancel": "취소",
+                "run": "실행"
+            },
+            "compose": {
+                "loading": "Compose 프로젝트를 읽는 중…",
+                "empty": "{name}에 Compose 프로젝트가 없습니다.",
+                "projects": "Compose 프로젝트",
+                "pick": "서비스를 보려면 프로젝트를 선택하세요.",
+                "filesMissing": "파일 없음",
+                "filesMissingHint": "이 프로젝트의 Compose 파일이 사라졌습니다. “중지 후 제거”만 할 수 있습니다.",
+                "picture": "다이어그램",
+                "list": "목록",
+                "logs": "로그",
+                "pictureLabel": "서비스 {count}개와 서로의 의존 관계를 보여 주는 다이어그램",
+                "act": {
+                    "up": "시작",
+                    "down": "중지 후 제거",
+                    "restart": "다시 시작",
+                    "pull": "가져오기"
+                },
+                "dialog": {
+                    "up": "{machine}에서 {name}을(를) 시작할까요?",
+                    "down": "{machine}에서 {name}을(를) 중지하고 제거할까요?",
+                    "restart": "{machine}에서 {name}을(를) 다시 시작할까요?",
+                    "pull": "{machine}에서 {name}의 이미지를 가져올까요?",
+                    "downKeeps": "컨테이너 {count}개와 네트워크가 제거됩니다. 명명된 볼륨({volumes})은 유지됩니다.",
+                    "downKeepsNone": "컨테이너 {count}개와 네트워크가 제거됩니다. 명명된 볼륨은 여기에서 절대 제거되지 않습니다."
+                },
+                "running": {
+                    "up": "{machine}에서 {name} 시작 중",
+                    "down": "{machine}에서 {name} 중지 후 제거 중",
+                    "restart": "{machine}에서 {name} 다시 시작 중",
+                    "pull": "{machine}에서 {name}의 이미지 가져오는 중"
+                },
+                "done": {
+                    "up": "{name} 시작됨",
+                    "down": "{name} 중지 후 제거됨",
+                    "restart": "{name} 다시 시작됨",
+                    "pull": "{name}의 이미지 가져옴"
+                },
+                "edge": {
+                    "grey": "{from}은(는) {to}에 의존합니다",
+                    "amber": "{from}은(는) {to}이(가) 정상 상태가 되기를 기다립니다",
+                    "red": "{from}은(는) 중지된 {to}에 의존합니다"
+                },
+                "state": {
+                    "absent": "생성되지 않음",
+                    "stopped": "중지됨"
+                },
+                "columns": {
+                    "service": "서비스",
+                    "image": "이미지",
+                    "state": "상태",
+                    "health": "상태 점검",
+                    "ports": "포트",
+                    "volumes": "볼륨",
+                    "networks": "네트워크"
+                }
+            },
+            "runsHere": {
+                "title": "여기에서 실행",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "컨테이너 내부 셸",
+                "failed": "셸을 시작할 수 없습니다.",
+                "failedWith": "셸을 시작할 수 없습니다: {hint}"
+            }
         },
         "desktop": {
             "paste": {

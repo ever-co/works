@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Ever Works'ü çalıştırdığınız bilgisayarlar: hangileri açık, hangilerine göz atılması gerekiyor.",
+            "addComputer": "Bilgisayar ekle",
+            "addComputerMenuLabel": "Bilgisayar ekle: tür seçin",
+            "addKinds": {
+                "node": "Bilgisayar (komut satırı düğümü)",
+                "desktopNode": "Masaüstü uygulaması"
+            },
+            "settings": "Fleet ayarları",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Genel Bakış",
+                "computers": "Bilgisayarlar",
+                "sessions": "Oturumlar",
+                "checkouts": "Çalışma kopyaları",
+                "commands": "Komutlar",
+                "usage": "Kullanım"
+            },
+            "killSwitchNote": "Bilgisayarları yeniden adlandırma, favorilere ekleme, duraklatma, boşaltma ve kaldırma çalışmaya devam eder; bilgisayarlardaki canlı işlemler durdurma kaldırılana kadar reddedilir."
+        },
         "fixCommands": {
             "clearLimitNow": "Sınırı şimdi temizle",
             "clearLimitsNow": "Sınırları şimdi temizle",
@@ -13206,6 +13227,99 @@
                 "killBody": "Süreç, çalışmasını kaydedemez."
             }
         },
+        "ports": {
+            "title": "{name} üzerindeki sunucular",
+            "live": "canlı ({seconds} sn)",
+            "openAPort": "Port aç…",
+            "openAPortLabel": "İzlenecek port",
+            "openAPortAdd": "İzle",
+            "openAPortInvalid": "Port, 1 ile 65535 arasında bir sayıdır.",
+            "waiting": "sunucu bekleniyor…",
+            "watchLive": "İzleniyor: bir sunucu başladığında satır canlıya döner.",
+            "removeWatch": ":{port} portunu izlemeyi bırak",
+            "stopped": "durdu",
+            "localOnly": "yalnızca {name} bilgisayarının kendisinde",
+            "noTitle": "(başlık yok)",
+            "https": "https",
+            "noHttpAnswer": "HTTP yanıtı yok",
+            "otherPorts": "{count, plural, one {# diğer port} other {# diğer port}}",
+            "systemPorts": "{count, plural, one {# sistem portu (gizli)} other {# sistem portu (gizli)}}",
+            "show": "göster",
+            "hide": "gizle",
+            "open": "Aç",
+            "openMenu": ":{port} için açma seçenekleri",
+            "rowMenu": ":{port} için diğer işlemler",
+            "openOnDesktop": "Masaüstünde aç",
+            "openInPreview": "Önizleme tarayıcısında aç",
+            "copyAddress": "Adresi kopyala",
+            "copied": "Adres kopyalandı",
+            "showInProcesses": "Süreçler'de göster",
+            "showInDocker": "Docker'da göster",
+            "openedDesktop": "{url}, {name} bilgisayarının varsayılan tarayıcısında açıldı.",
+            "watchDesktop": "Masaüstünü izle",
+            "openFailed": ":{port} açılamadı",
+            "noOpen": "{name} bilgisayarının sunucularını yalnızca sahibi açabilir",
+            "reasons": {
+                "attendMissing": "canlı izleme kapalı: orada {command} komutunu çalıştırın",
+                "desktopFamily": "{name} masaüstünü kontrol etme izniniz yok",
+                "noDesktop": "{name} bilgisayarında düğümün tarayıcı açabileceği bir masaüstü yok",
+                "previewOff": "Önizleme tarayıcısı {name} için kapalı: Ayarlar'dan açın",
+                "noBrowser": "{name} bilgisayarında tarayıcı bulunamadı. Oraya Chrome, Edge veya Chromium kurun ya da düğüme hangi tarayıcıyı kullanacağını belirtin.",
+                "portsFamily": "{name} bilgisayarının sunucularını yalnızca sahibi açabilir"
+            },
+            "states": {
+                "loading": "{name} bilgisayarına hangi portların dinlendiği soruluyor…",
+                "slow": "{name} henüz yanıt vermedi.",
+                "empty": "{name} bilgisayarında dinlenen port yok. Bir sunucu başlatın veya izlemek için bir port yazın.",
+                "error": "{name} bilgisayarındaki portlar listelenemedi",
+                "offline": "{name} bağlı değil",
+                "consentMissing": "Portlar için {name} bilgisayarında makine yönetiminin açık olması gerekir",
+                "permissionDenied": "{name} bilgisayarının portlarını görme izniniz yok",
+                "unsupported": "{name} portlarını henüz listeleyemiyor",
+                "killSwitch": "Fleet durduruldu: durdurma kaldırılana kadar hiçbir şey açılamaz",
+                "lastKnown": "Okunan son liste gösteriliyor.",
+                "tryAgain": "Yeniden dene"
+            },
+            "preview": {
+                "title": "Önizleme · {name} · :{port} · önizleme profili",
+                "live": "CANLI",
+                "refresh": "Görüntüyü yenile",
+                "close": "Önizlemeyi kapat",
+                "connecting": "{name} bilgisayarında önizleme tarayıcısı başlatılıyor…",
+                "driving": "{name} bilgisayarındaki önizleme tarayıcısının kontrolü sizde. Bu tarayıcı size ait: hiçbir ajan bu profili kullanmaz.",
+                "endsIn": "Siz ayrıldığınızda veya {time} sonra sona erer.",
+                "ended": "Bu önizleme sona erdi. Listeden yeniden açın.",
+                "a11y": "{name} bilgisayarındaki :{port} önizlemesi"
+            },
+            "servers": {
+                "title": "Sunucular",
+                "otherPorts": "{count, plural, one {# diğer port} other {# diğer port}}",
+                "open": "“Portlar” sekmesini aç"
+            },
+            "settings": {
+                "title": "Önizleme tarayıcısı",
+                "body": "“Aç” düğmesinin, sayfayı bu bilgisayarda hiçbir ajanın kullanmadığı bir tarayıcı profilinde göstermesini sağlar.",
+                "saved": "Kaydedildi.",
+                "failed": "Önizleme tarayıcısı açılamadı veya kapatılamadı."
+            },
+            "tunnel": {
+                "button": "Tarayıcımda önizle",
+                "previewing": "önizleniyor",
+                "timeLeft": "{time} kaldı",
+                "requests": "{count, plural, one {# istek} other {# istek}}",
+                "reopen": "Aç",
+                "close": "Önizlemeyi kapat",
+                "copyLink": "Bağlantıyı kopyala",
+                "copied": "Bağlantı kopyalandı: yalnızca bu tarayıcıda açılır",
+                "limit": "Zaten 4 açık önizlemeniz var. Birini kapatın.",
+                "limitRow": ":{port} ({left} kaldı)",
+                "failed": "Önizleme açılamadı",
+                "openedByAgent": "bir ajan tarafından sizin için açıldı"
+            },
+            "watch": "İzle",
+            "watchStopped": "{name} bilgisayarındaki :{port} sunucusu durdu",
+            "dismiss": "Kapat"
+        },
         "operations": {
             "cancelled": "{title}: durduruldu",
             "interrupted": "{title}: tamamlanmadan bilgisayarın bağlantısı koptu",
@@ -13214,6 +13328,169 @@
             "stop": "Durdur",
             "retry": "Yeniden dene",
             "dismiss": "Kapat"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Container'lar ({count})",
+                "images": "İmajlar ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Container çalıştır",
+            "run": "Çalıştır",
+            "pull": "Çek",
+            "pullLabel": "Çekilecek imaj",
+            "removeUnused": "Kullanılmayanları kaldır",
+            "removeUnusedCount": "Kullanılmayanları kaldır ({count} · {size})",
+            "logs": "Günlükler",
+            "working": "işleniyor…",
+            "ownerOnly": "{name} bilgisayarının container'larını ve imajlarını yalnızca sahibi değiştirebilir.",
+            "notInstalled": "{name} bilgisayarında Docker kurulu değil.",
+            "installLink": "Docker nasıl kurulur",
+            "daemonDown": "{name} bilgisayarında Docker kurulu ama çalışmıyor.",
+            "startDocker": "Docker'ı “Hizmetler” sekmesinden başlat",
+            "noContainers": "{name} bilgisayarında henüz container yok.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Bu işlem bilgisayarda başarısız oldu.",
+            "actionFailedWith": "Bu işlem başarısız oldu: {hint}",
+            "running": "{name} bilgisayarında {image} çalıştırılıyor",
+            "ran": "{image} çalıştırıldı",
+            "pulling": "{ref}, {name} bilgisayarına çekiliyor",
+            "pulled": "{ref} çekildi",
+            "pruning": "{name} bilgisayarındaki kullanılmayan imajlar kaldırılıyor",
+            "pruned": "Kullanılmayan imajlar kaldırıldı",
+            "nothingToRemove": "Kaldırılacak bir şey yok: {name} bilgisayarındaki tüm imajlar kullanımda.",
+            "imageRemoved": "{name} kaldırıldı.",
+            "act": {
+                "start": "Başlat",
+                "stop": "Durdur",
+                "restart": "Yeniden başlat",
+                "remove": "Kaldır"
+            },
+            "columns": {
+                "name": "Ad",
+                "image": "İmaj",
+                "state": "Durum",
+                "ports": "Portlar",
+                "cpu": "CPU",
+                "memory": "Bellek",
+                "project": "Compose",
+                "actions": "İşlemler"
+            },
+            "images": {
+                "empty": "{name} bilgisayarında imaj yok.",
+                "usedBy": "kullanan: {count}",
+                "unused": "kullanılmıyor",
+                "inUseHint": "Bu imajı bir container kullanıyor; önce container'ı kaldırın.",
+                "columns": {
+                    "tag": "İmaj",
+                    "id": "Kimlik",
+                    "size": "Boyut",
+                    "age": "Yaş",
+                    "used": "Kullanımda"
+                }
+            },
+            "dialog": {
+                "title": "{action}: {machine} bilgisayarındaki {name}?",
+                "removeBody": "Container kaldırılır. Anonim birimleri korunur; adlandırılmış birimler buradan asla kaldırılmaz.",
+                "pullTitle": "{ref}, {machine} bilgisayarına çekilsin mi?",
+                "removeImageTitle": "{name}, {machine} bilgisayarından kaldırılsın mı?",
+                "pruneTitle": "Kullanılmayan tüm imajlar {machine} bilgisayarından kaldırılsın mı?",
+                "pruneBody": "Hiçbir container'ın kullanmadığı {count} imaj ({size}) kaldırılır."
+            },
+            "runDialog": {
+                "title": "{name} bilgisayarında container çalıştır",
+                "pullsNote": "İmaj henüz {name} bilgisayarında yoksa çekilir.",
+                "image": "İmaj",
+                "name": "Ad",
+                "ports": "Portlar (ana makine → container)",
+                "hostPort": "Ana makine portu",
+                "containerPort": "Container portu",
+                "addPort": "Port ekle",
+                "env": "Ortam değişkenleri",
+                "envNote": "Değerler asla saklanmaz ve bir daha gösterilmez.",
+                "envName": "Ad",
+                "envValue": "Değer",
+                "addEnv": "Değişken ekle",
+                "volumes": "Birimler",
+                "volumesNote": "Adlandırılmış bir birim veya {name} bilgisayarının paylaşılan klasörlerinin altındaki bir klasör.",
+                "volumeSource": "Birim veya klasör",
+                "volumeTarget": "Container içindeki yol",
+                "readOnly": "salt okunur",
+                "addVolume": "Birim ekle",
+                "restart": "Yeniden başlatma politikası",
+                "command": "Komut",
+                "preview": "Çalıştırılacak komut",
+                "removeRow": "Bu satırı kaldır",
+                "cancel": "İptal",
+                "run": "Çalıştır"
+            },
+            "compose": {
+                "loading": "Compose projeleri okunuyor…",
+                "empty": "{name} bilgisayarında Compose projesi yok.",
+                "projects": "Compose projeleri",
+                "pick": "Hizmetlerini görmek için bir proje seçin.",
+                "filesMissing": "dosyalar eksik",
+                "filesMissingHint": "Bu projenin Compose dosyaları artık yok; yalnızca “Kapat” kullanılabilir.",
+                "picture": "Şema",
+                "list": "Liste",
+                "logs": "Günlükler",
+                "pictureLabel": "{count} hizmetin ve aralarındaki bağımlılıkların şeması",
+                "act": {
+                    "up": "Ayağa kaldır",
+                    "down": "Kapat",
+                    "restart": "Yeniden başlat",
+                    "pull": "Çek"
+                },
+                "dialog": {
+                    "up": "{name}, {machine} bilgisayarında ayağa kaldırılsın mı?",
+                    "down": "{name}, {machine} bilgisayarında kapatılsın mı?",
+                    "restart": "{name}, {machine} bilgisayarında yeniden başlatılsın mı?",
+                    "pull": "{name} imajları {machine} bilgisayarına çekilsin mi?",
+                    "downKeeps": "Projenin {count} container'ı ve ağı kaldırılır. Adlandırılmış birimler ({volumes}) korunur.",
+                    "downKeepsNone": "Projenin {count} container'ı ve ağı kaldırılır. Adlandırılmış birimler buradan asla kaldırılmaz."
+                },
+                "running": {
+                    "up": "{name}, {machine} bilgisayarında ayağa kaldırılıyor",
+                    "down": "{name}, {machine} bilgisayarında kapatılıyor",
+                    "restart": "{name}, {machine} bilgisayarında yeniden başlatılıyor",
+                    "pull": "{name} imajları {machine} bilgisayarına çekiliyor"
+                },
+                "done": {
+                    "up": "{name} çalışıyor",
+                    "down": "{name} kapatıldı",
+                    "restart": "{name} yeniden başlatıldı",
+                    "pull": "{name} imajları çekildi"
+                },
+                "edge": {
+                    "grey": "{from}, {to} hizmetine bağımlı",
+                    "amber": "{from}, {to} hizmetinin sağlıklı olmasını bekliyor",
+                    "red": "{from}, çalışmayan {to} hizmetine bağımlı"
+                },
+                "state": {
+                    "absent": "oluşturulmadı",
+                    "stopped": "durdu"
+                },
+                "columns": {
+                    "service": "Hizmet",
+                    "image": "İmaj",
+                    "state": "Durum",
+                    "health": "Sağlık",
+                    "ports": "Portlar",
+                    "volumes": "Birimler",
+                    "networks": "Ağlar"
+                }
+            },
+            "runsHere": {
+                "title": "Burada çalışanlar",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "İçinde kabuk aç",
+                "failed": "Kabuk başlatılamadı.",
+                "failedWith": "Kabuk başlatılamadı: {hint}"
+            }
         },
         "desktop": {
             "paste": {

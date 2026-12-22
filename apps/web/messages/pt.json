@@ -12552,6 +12552,27 @@
         }
     },
     "fleet": {
+        "hub": {
+            "title": "Fleet",
+            "subtitle": "Os computadores em que você executa o Ever Works: quais estão ativos e quais requerem atenção.",
+            "addComputer": "Adicionar computador",
+            "addComputerMenuLabel": "Adicionar computador: escolha um tipo",
+            "addKinds": {
+                "node": "Computador (nó de linha de comando)",
+                "desktopNode": "App desktop"
+            },
+            "settings": "Configurações do Fleet",
+            "tabsLabel": "Fleet",
+            "tabs": {
+                "overview": "Visão geral",
+                "computers": "Computadores",
+                "sessions": "Sessões",
+                "checkouts": "Checkouts",
+                "commands": "Comandos",
+                "usage": "Uso"
+            },
+            "killSwitchNote": "Renomear, favoritar, pausar, drenar e remover computadores continua funcionando; as ações ao vivo nos computadores são recusadas até a parada ser cancelada."
+        },
         "fixCommands": {
             "clearLimitNow": "Limpar o limite agora",
             "clearLimitsNow": "Limpar os limites agora",
@@ -13206,6 +13227,99 @@
                 "killBody": "Ele não poderá salvar o trabalho dele."
             }
         },
+        "ports": {
+            "title": "Servidores no computador {name}",
+            "live": "ao vivo ({seconds} s)",
+            "openAPort": "Abrir uma porta…",
+            "openAPortLabel": "Uma porta para monitorar",
+            "openAPortAdd": "Monitorar",
+            "openAPortInvalid": "Uma porta é um número de 1 a 65535.",
+            "waiting": "aguardando um servidor…",
+            "watchLive": "Monitorando: a linha fica ativa quando um servidor é iniciado.",
+            "removeWatch": "Parar de monitorar :{port}",
+            "stopped": "parado",
+            "localOnly": "somente no próprio computador {name}",
+            "noTitle": "(sem título)",
+            "https": "https",
+            "noHttpAnswer": "sem resposta HTTP",
+            "otherPorts": "{count, plural, one {# outra porta} other {# outras portas}}",
+            "systemPorts": "{count, plural, one {# porta do sistema (oculta)} other {# portas do sistema (ocultas)}}",
+            "show": "mostrar",
+            "hide": "ocultar",
+            "open": "Abrir",
+            "openMenu": "Opções para abrir :{port}",
+            "rowMenu": "Mais ações para :{port}",
+            "openOnDesktop": "Abrir na área de trabalho",
+            "openInPreview": "Abrir no navegador de pré-visualização",
+            "copyAddress": "Copiar endereço",
+            "copied": "Endereço copiado",
+            "showInProcesses": "Mostrar em “Processos”",
+            "showInDocker": "Mostrar em “Docker”",
+            "openedDesktop": "{url} foi aberto no navegador padrão do computador {name}.",
+            "watchDesktop": "Assistir à área de trabalho",
+            "openFailed": "Não foi possível abrir :{port}",
+            "noOpen": "Só o proprietário de {name} pode abrir os servidores dele",
+            "reasons": {
+                "attendMissing": "a visualização ao vivo está desativada: execute {command} lá",
+                "desktopFamily": "você não tem permissão para controlar a área de trabalho de {name}",
+                "noDesktop": "O computador {name} não tem uma área de trabalho em que o nó possa abrir um navegador",
+                "previewOff": "O navegador de pré-visualização está desativado em {name}: ative-o na aba “Configurações”",
+                "noBrowser": "Nenhum navegador encontrado no computador {name}. Instale o Chrome, o Edge ou o Chromium lá ou indique um navegador ao nó.",
+                "portsFamily": "Só o proprietário de {name} pode abrir os servidores dele"
+            },
+            "states": {
+                "loading": "Consultando em {name} quais portas estão em escuta…",
+                "slow": "{name} ainda não respondeu.",
+                "empty": "Não há nada em escuta no computador {name}. Inicie um servidor ou digite uma porta para aguardar um servidor nela.",
+                "error": "Não foi possível listar as portas em {name}",
+                "offline": "Sem conexão com o computador {name}",
+                "consentMissing": "As portas precisam do gerenciamento da máquina ativado no computador {name}",
+                "permissionDenied": "Você não tem permissão para ver as portas de {name}",
+                "unsupported": "{name} ainda não consegue listar as portas dele",
+                "killSwitch": "O Fleet está parado: nada pode ser aberto até a parada ser cancelada",
+                "lastKnown": "Exibindo a última lista lida.",
+                "tryAgain": "Tentar novamente"
+            },
+            "preview": {
+                "title": "Pré-visualização · {name} · :{port} · perfil de pré-visualização",
+                "live": "AO VIVO",
+                "refresh": "Atualizar a imagem",
+                "close": "Fechar a pré-visualização",
+                "connecting": "Iniciando o navegador de pré-visualização no computador {name}…",
+                "driving": "Você está controlando o navegador de pré-visualização no computador {name}. Ele é só seu: nenhum agente usa este perfil.",
+                "endsIn": "Termina quando você sair ou em {time}.",
+                "ended": "Esta pré-visualização terminou. Abra-a novamente pela lista.",
+                "a11y": "Pré-visualização de :{port} no computador {name}"
+            },
+            "servers": {
+                "title": "Servidores",
+                "otherPorts": "{count, plural, one {# outra porta} other {# outras portas}}",
+                "open": "Abrir a aba “Portas”"
+            },
+            "settings": {
+                "title": "Navegador de pré-visualização",
+                "body": "Permite que “Abrir” mostre uma página em um perfil de navegador deste computador que nenhum agente usa.",
+                "saved": "Salvo.",
+                "failed": "Não foi possível ativar ou desativar o navegador de pré-visualização."
+            },
+            "tunnel": {
+                "button": "Pré-visualizar no meu navegador",
+                "previewing": "em pré-visualização",
+                "timeLeft": "{time} restantes",
+                "requests": "{count, plural, one {# requisição} other {# requisições}}",
+                "reopen": "Abrir",
+                "close": "Fechar pré-visualização",
+                "copyLink": "Copiar link",
+                "copied": "Link copiado: ele só abre neste navegador",
+                "limit": "Você já tem 4 pré-visualizações abertas. Feche uma.",
+                "limitRow": ":{port} ({left} restantes)",
+                "failed": "Não foi possível abrir a pré-visualização",
+                "openedByAgent": "aberta por um agente para você"
+            },
+            "watch": "Monitorar",
+            "watchStopped": "O servidor em :{port} no computador {name} parou",
+            "dismiss": "Dispensar"
+        },
         "operations": {
             "cancelled": "{title}: interrompido",
             "interrupted": "{title}: o computador se desconectou antes do fim",
@@ -13214,6 +13328,169 @@
             "stop": "Parar",
             "retry": "Tentar novamente",
             "dismiss": "Dispensar"
+        },
+        "docker": {
+            "title": "Docker",
+            "family": "Docker",
+            "tabs": {
+                "containers": "Contêineres ({count})",
+                "images": "Imagens ({count})",
+                "compose": "Compose"
+            },
+            "runContainer": "Executar um contêiner",
+            "run": "Executar",
+            "pull": "Baixar",
+            "pullLabel": "Imagem para baixar",
+            "removeUnused": "Remover não usadas",
+            "removeUnusedCount": "Remover não usadas ({count} · {size})",
+            "logs": "Logs",
+            "working": "processando…",
+            "ownerOnly": "Só o proprietário de {name} pode alterar os contêineres e as imagens dele.",
+            "notInstalled": "O Docker não está instalado no computador {name}.",
+            "installLink": "Como instalar o Docker",
+            "daemonDown": "O Docker está instalado no computador {name}, mas não está em execução.",
+            "startDocker": "Iniciar o Docker na aba “Serviços”",
+            "noContainers": "Ainda não há contêineres no computador {name}.",
+            "done": "{action}: {name}.",
+            "actionFailed": "Isso não funcionou no computador.",
+            "actionFailedWith": "Não funcionou: {hint}",
+            "running": "Executando {image} no computador {name}",
+            "ran": "{image} foi executada",
+            "pulling": "Baixando {ref} no computador {name}",
+            "pulled": "{ref} foi baixada",
+            "pruning": "Removendo as imagens não usadas do computador {name}",
+            "pruned": "Imagens não usadas removidas",
+            "nothingToRemove": "Nada para remover: todas as imagens no computador {name} estão em uso.",
+            "imageRemoved": "{name} foi removida.",
+            "act": {
+                "start": "Iniciar",
+                "stop": "Parar",
+                "restart": "Reiniciar",
+                "remove": "Remover"
+            },
+            "columns": {
+                "name": "Nome",
+                "image": "Imagem",
+                "state": "Estado",
+                "ports": "Portas",
+                "cpu": "CPU",
+                "memory": "Memória",
+                "project": "Compose",
+                "actions": "Ações"
+            },
+            "images": {
+                "empty": "Não há imagens no computador {name}.",
+                "usedBy": "usada por contêineres: {count}",
+                "unused": "não usada",
+                "inUseHint": "Um contêiner usa esta imagem; remova o contêiner primeiro.",
+                "columns": {
+                    "tag": "Imagem",
+                    "id": "ID",
+                    "size": "Tamanho",
+                    "age": "Idade",
+                    "used": "Em uso"
+                }
+            },
+            "dialog": {
+                "title": "{action} {name} no computador {machine}?",
+                "removeBody": "O contêiner será removido. Os volumes anônimos dele serão mantidos; volumes nomeados nunca são removidos por aqui.",
+                "pullTitle": "Baixar {ref} no computador {machine}?",
+                "removeImageTitle": "Remover {name} do computador {machine}?",
+                "pruneTitle": "Remover todas as imagens não usadas do computador {machine}?",
+                "pruneBody": "As imagens que nenhum contêiner usa serão removidas: {count} ({size})."
+            },
+            "runDialog": {
+                "title": "Executar um contêiner no computador {name}",
+                "pullsNote": "Baixa a imagem se ela ainda não estiver no computador {name}.",
+                "image": "Imagem",
+                "name": "Nome",
+                "ports": "Portas (host → contêiner)",
+                "hostPort": "Porta do host",
+                "containerPort": "Porta do contêiner",
+                "addPort": "Adicionar uma porta",
+                "env": "Variáveis de ambiente",
+                "envNote": "Os valores nunca são armazenados nem exibidos novamente.",
+                "envName": "Nome",
+                "envValue": "Valor",
+                "addEnv": "Adicionar uma variável",
+                "volumes": "Volumes",
+                "volumesNote": "Um volume nomeado ou uma pasta dentro das pastas compartilhadas de {name}.",
+                "volumeSource": "Volume ou pasta",
+                "volumeTarget": "Caminho no contêiner",
+                "readOnly": "somente leitura",
+                "addVolume": "Adicionar um volume",
+                "restart": "Política de reinício",
+                "command": "Comando",
+                "preview": "Será executado",
+                "removeRow": "Remover esta linha",
+                "cancel": "Cancelar",
+                "run": "Executar"
+            },
+            "compose": {
+                "loading": "Lendo os projetos Compose…",
+                "empty": "Não há projetos Compose no computador {name}.",
+                "projects": "Projetos Compose",
+                "pick": "Escolha um projeto para ver os serviços dele.",
+                "filesMissing": "arquivos ausentes",
+                "filesMissingHint": "Os arquivos Compose deste projeto não existem mais; só é possível “Parar e remover”.",
+                "picture": "Diagrama",
+                "list": "Lista",
+                "logs": "Logs",
+                "pictureLabel": "Diagrama dos serviços ({count}) e de como dependem uns dos outros",
+                "act": {
+                    "up": "Iniciar",
+                    "down": "Parar e remover",
+                    "restart": "Reiniciar",
+                    "pull": "Baixar"
+                },
+                "dialog": {
+                    "up": "Iniciar {name} no computador {machine}?",
+                    "down": "Parar {name} e remover os contêineres dele no computador {machine}?",
+                    "restart": "Reiniciar {name} no computador {machine}?",
+                    "pull": "Baixar as imagens de {name} no computador {machine}?",
+                    "downKeeps": "Os contêineres do projeto ({count}) e a rede dele serão removidos. Os volumes nomeados ({volumes}) serão mantidos.",
+                    "downKeepsNone": "Os contêineres do projeto ({count}) e a rede dele serão removidos. Volumes nomeados nunca são removidos por aqui."
+                },
+                "running": {
+                    "up": "Iniciando {name} no computador {machine}",
+                    "down": "Parando {name} e removendo os contêineres no computador {machine}",
+                    "restart": "Reiniciando {name} no computador {machine}",
+                    "pull": "Baixando as imagens de {name} no computador {machine}"
+                },
+                "done": {
+                    "up": "O projeto {name} foi iniciado",
+                    "down": "O projeto {name} foi parado e os contêineres dele foram removidos",
+                    "restart": "O projeto {name} foi reiniciado",
+                    "pull": "As imagens de {name} foram baixadas"
+                },
+                "edge": {
+                    "grey": "{from} depende de {to}",
+                    "amber": "{from} aguarda {to} ficar saudável",
+                    "red": "{from} depende de {to}, que não está em execução"
+                },
+                "state": {
+                    "absent": "não criado",
+                    "stopped": "parado"
+                },
+                "columns": {
+                    "service": "Serviço",
+                    "image": "Imagem",
+                    "state": "Estado",
+                    "health": "Saúde",
+                    "ports": "Portas",
+                    "volumes": "Volumes",
+                    "networks": "Redes"
+                }
+            },
+            "runsHere": {
+                "title": "Em execução aqui",
+                "open": "Docker"
+            },
+            "shell": {
+                "label": "Shell no contêiner",
+                "failed": "Não foi possível iniciar o shell.",
+                "failedWith": "Não foi possível iniciar o shell: {hint}"
+            }
         },
         "desktop": {
             "paste": {
