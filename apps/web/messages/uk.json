@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Показано 100 найновіших Works - відкрийте сторінку Works, щоб побачити повний список.",
+                "title": "Прикріплені Works",
+                "empty": "До цієї Місії ще не прикріплено жодного Work. Прикріпіть Work нижче.",
+                "attachTitle": "Прикріпити Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Виберіть Work",
+                "relationLabel": "Зв’язок",
+                "attach": "Прикріпити",
+                "detach": "Від'єднати",
                 "detachDialog": {
                     "title": "Від'єднати цю Роботу?",
                     "body": "{title} буде вилучено з цієї Місії. Сама Робота не змінюється — вилучається лише посилання.",
@@ -3118,59 +3118,59 @@
                     "detaching": "Від'єднання…",
                     "error": "Не вдалося від'єднати Роботу"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "У вас ще немає Works для прикріплення.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Створила",
+                    "improves": "Покращує",
+                    "operates": "Обслуговує",
+                    "markets": "Просуває",
+                    "researches": "Досліджує",
+                    "retires": "Виводить з експлуатації"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work прикріплено",
+                    "attachError": "Не вдалося прикріпити Work",
+                    "detached": "Work від'єднано",
+                    "detachError": "Не вдалося від'єднати Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Назад до Місій",
             "tabs": {
                 "overview": "Огляд",
                 "tasks": "Завдання",
                 "agents": "Агенти"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "За розкладом",
+                "oneShot": "Разова",
+                "cloned": "Клоновано",
+                "clonedTooltip": "Ця Місія є повним форком іншої Місії"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Налаштування Місії",
+                "guardrails": "Перевизначення обмежувачів",
+                "liveRuns": "Поточні запуски",
+                "ideas": "Ідеї",
+                "relatedWorks": "Пов’язані Works",
+                "inheritedWorks": "Пов’язані Works (успадковані)",
+                "activity": "Активність",
+                "spend": "Динаміка витрат"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Розклад (cron, UTC)",
+                "autoBuildWorks": "Автоматично збирати Works зі створених Ідей",
+                "capInherit": "Успадковувати ліміт користувача за замовчуванням",
+                "outstandingCap": "Ліміт відкритих Ідей (-1 = без обмежень)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Редагувати",
+                "saveSettings": "Зберегти налаштування",
+                "pause": "Призупинити",
+                "resume": "Відновити",
+                "complete": "Завершити",
+                "delete": "Видалити",
+                "runNow": "Запустити зараз",
+                "clone": "Клонувати"
             },
             "deleteDialog": {
                 "title": "Видалити цю Місію?",
@@ -3181,79 +3181,79 @@
                 "error": "Не вдалося видалити Місію"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Редагувати Місію",
                 "description": "Змініть заголовок і опис. Опис зберігається як Markdown: перемикач «Форматований текст / Markdown» обирає редактор, а перетягування поля змінює його розмір.",
-                "saved": "Mission updated"
+                "saved": "Місію оновлено"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Для цієї Місії діють власні перевизначення обмежувачів.",
+                "inheriting": "Перевизначень не задано: використовуються ваші глобальні обмежувачі для агентів Work."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Немає поточних запусків."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Ця Місія ще не створила жодної Ідеї."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "З Ідей цієї Місії ще не зібрано жодного Work."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Успадковано від",
+                "empty": "Вихідна Місія не має Works для успадкування."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Хронологія активності з’явиться тут, коли почнуть виконуватися тіки Місії."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Графік витрат з’явиться тут, коли буде налаштовано бюджети."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Клонувати цю Місію",
+                "description": "Повний форк: копіює метадані та невідхилені Ідеї (як очікувані). Works НЕ клонуються: вони залишаються прикріпленими до вихідної Місії.",
+                "titleLabel": "Назва нової Місії (необов’язково)",
+                "cancel": "Скасувати",
+                "confirm": "Клонувати Місію"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Завершити цю Місію",
+                "description": "За бажання зафіксуйте підсумковий вердикт для цієї Місії. «Без вердикту» завершує її без фіксації результату.",
+                "outcomeLabel": "Результат (необов’язково)",
+                "noVerdict": "Без вердикту",
+                "cancel": "Скасувати",
+                "confirm": "Завершити Місію"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Виконана успішно",
+                "partially_succeeded": "Виконана частково",
+                "failed": "Провалена",
+                "cancelled": "Скасована",
+                "superseded": "Замінена"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Результат, зафіксований під час завершення цієї Місії",
+            "completedAtLabel": "Завершено",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Налаштування Місії збережено",
+                "settingsError": "Не вдалося зберегти налаштування",
+                "paused": "Місію призупинено",
+                "pauseError": "Не вдалося призупинити",
+                "resumed": "Місію відновлено",
+                "resumeError": "Не вдалося відновити",
+                "completed": "Місію позначено як завершену",
+                "completeError": "Не вдалося завершити",
+                "deleted": "Місію видалено",
+                "deleteError": "Не вдалося видалити",
+                "runNowError": "Не вдалося запустити зараз",
+                "cloned": "Клоновано: перенесено ідей: {ideasCloned}, пропущено відхилених: {ideasSkipped}.",
+                "cloneError": "Не вдалося клонувати Місію",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "«Запустити зараз» поставлено в чергу (заглушка)",
+                    "queued": "Тік поставлено в чергу",
+                    "spawned": "Створено нові Ідеї",
+                    "cap-hit": "Досягнуто ліміту відкритих Ідей; нічого не створено",
+                    "no-ideas": "Тік виконано, але Ідей не створено",
+                    "failed": "Негайний запуск не вдався",
+                    "cron-no-match": "Тік виконано (cron пропущено)",
                     "tasks-filed": "Завдання створено в App Works або Repository Works місії.",
                     "no-tasks": "Нічого нового для створення в App Works або Repository Works місії.",
                     "spawned-and-tasks-filed": "Створено нові ідеї та завдання в App Works або Repository Works місії."
@@ -3313,19 +3313,19 @@
                 "next": "Далі"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Команда й агенти",
+                "loading": "Завантаження…",
+                "unavailable": "Не вдалося завантажити, хто працює над цією Місією.",
+                "empty": "Ця Місія ще не закріплена за жодною Командою, і жоден Агент не прив’язаний до неї чи до прикріплених до неї Works.",
+                "teamNoAgents": "У цій Команді немає агентів, яких ви можете бачити.",
+                "otherAgents": "Інші агенти",
+                "agents": "Агенти",
+                "viaMission": "Прив’язаний до цієї Місії",
+                "viaWork": "Працює над {name}",
+                "viaWorkUnnamed": "Працює над прикріпленим Work",
+                "neverRan": "Жодного разу не запускався",
+                "viaStandingTasks": "Постійні завдання в {name}",
+                "viaStandingTasksUnnamed": "Постійні завдання в прикріпленому Work"
             }
         },
         "ideasPage": {

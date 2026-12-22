@@ -3132,15 +3132,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "يتم عرض أحدث 100 من الـ Works لديك. افتح صفحة Works للاطلاع على القائمة الكاملة.",
+                "title": "الـ Works المرفقة",
+                "empty": "لا توجد Works مرفقة بهذه المبادرة بعد. أرفق واحدًا أدناه.",
+                "attachTitle": "إرفاق Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "اختر Work",
+                "relationLabel": "العلاقة",
+                "attach": "إرفاق",
+                "detach": "فصل",
                 "detachDialog": {
                     "title": "فصل هذا العمل؟",
                     "body": "ستتم إزالة {title} من هذه المهمة. لن يتأثر العمل نفسه إطلاقًا — هذا يزيل المرجع فقط.",
@@ -3149,59 +3149,59 @@
                     "detaching": "جارٍ الفصل…",
                     "error": "فشل فصل العمل"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "ليس لديك Works لإرفاقها بعد.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "أنشأ",
+                    "improves": "يحسّن",
+                    "operates": "يشغّل",
+                    "markets": "يسوّق",
+                    "researches": "يبحث",
+                    "retires": "يُنهي"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "تم إرفاق الـ Work",
+                    "attachError": "تعذّر إرفاق الـ Work",
+                    "detached": "تم فصل الـ Work",
+                    "detachError": "تعذّر فصل الـ Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "العودة إلى المبادرات",
             "tabs": {
                 "overview": "نظرة عامة",
                 "tasks": "المهام",
                 "agents": "الوكلاء"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "مجدولة",
+                "oneShot": "لمرة واحدة",
+                "cloned": "مستنسخة",
+                "clonedTooltip": "هذه المبادرة تفرّع كامل من مبادرة أخرى"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "إعدادات المبادرة",
+                "guardrails": "تجاوز الضوابط الوقائية",
+                "liveRuns": "التشغيلات المباشرة",
+                "ideas": "الأفكار",
+                "relatedWorks": "الـ Works ذات الصلة",
+                "inheritedWorks": "الـ Works ذات الصلة (موروثة)",
+                "activity": "النشاط",
+                "spend": "الإنفاق عبر الزمن"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "الجدولة (cron، UTC)",
+                "autoBuildWorks": "بناء الـ Works تلقائيًا من الأفكار المُنشأة",
+                "capInherit": "وراثة الحد الافتراضي على مستوى المستخدم",
+                "outstandingCap": "حدّ الأفكار المعلّقة (-1 = غير محدود)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "تعديل",
+                "saveSettings": "حفظ الإعدادات",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "complete": "إكمال",
+                "delete": "حذف",
+                "runNow": "تشغيل الآن",
+                "clone": "استنساخ"
             },
             "deleteDialog": {
                 "title": "حذف هذه المهمة؟",
@@ -3212,79 +3212,79 @@
                 "error": "فشل حذف المهمة"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "تعديل المبادرة",
                 "description": "غيّر العنوان والوصف. يُحفظ الوصف بتنسيق Markdown: استخدم مفتاح التبديل نص منسّق / Markdown لاختيار المحرر، واسحب المربع لتغيير حجمه.",
-                "saved": "Mission updated"
+                "saved": "تم تحديث المبادرة"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "تجاوزات مخصّصة للضوابط الوقائية مفعّلة على هذه المبادرة.",
+                "inheriting": "لا توجد تجاوزات: تُستخدم الضوابط الوقائية العامة لوكلاء الـ Work لديك."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "لا توجد تشغيلات نشطة."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "لم تُنشئ هذه المبادرة أي أفكار بعد."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "لم تُبنَ أي Works من أفكار هذه المبادرة بعد."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "موروثة من",
+                "empty": "لا تحتوي المبادرة المصدر على Works لوراثتها."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "سيظهر المخطط الزمني للنشاط هنا بمجرد بدء تشغيل نبضات المبادرة."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "سيظهر مخطط الإنفاق هنا بمجرد إعداد الميزانيات."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "استنساخ هذه المبادرة",
+                "description": "تفرّع كامل: ينسخ البيانات الوصفية والأفكار غير المرفوضة (بحالة معلّقة). لا يتم استنساخ الـ Works: تبقى مرفقة بالمبادرة المصدر.",
+                "titleLabel": "عنوان المبادرة الجديدة (اختياري)",
+                "cancel": "إلغاء",
+                "confirm": "استنساخ المبادرة"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "إكمال هذه المبادرة",
+                "description": "يمكنك تسجيل حكم ختامي لهذه المبادرة إن أردت. يؤدي خيار «بلا حكم» إلى إكمالها دون تسجيل نتيجة.",
+                "outcomeLabel": "النتيجة (اختياري)",
+                "noVerdict": "بلا حكم",
+                "cancel": "إلغاء",
+                "confirm": "إكمال المبادرة"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "ناجحة",
+                "partially_succeeded": "ناجحة جزئيًا",
+                "failed": "فاشلة",
+                "cancelled": "ملغاة",
+                "superseded": "مُستبدَلة"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "النتيجة المسجّلة عند إكمال هذه المبادرة",
+            "completedAtLabel": "اكتملت في",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "تم حفظ إعدادات المبادرة",
+                "settingsError": "تعذّر حفظ الإعدادات",
+                "paused": "تم إيقاف المبادرة مؤقتًا",
+                "pauseError": "تعذّر الإيقاف المؤقت",
+                "resumed": "تم استئناف المبادرة",
+                "resumeError": "تعذّر الاستئناف",
+                "completed": "تم وضع علامة مكتملة على المبادرة",
+                "completeError": "تعذّر الإكمال",
+                "deleted": "تم حذف المبادرة",
+                "deleteError": "تعذّر الحذف",
+                "runNowError": "تعذّر التشغيل الآن",
+                "cloned": "تم الاستنساخ: نُقل {ideasCloned} من الأفكار، وتم تخطي {ideasSkipped} من الأفكار المرفوضة.",
+                "cloneError": "تعذّر استنساخ المبادرة",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "أُضيف التشغيل الفوري إلى قائمة الانتظار (عنصر نائب)",
+                    "queued": "أُضيفت النبضة إلى قائمة الانتظار",
+                    "spawned": "تم إنشاء أفكار جديدة",
+                    "cap-hit": "تم بلوغ حدّ الأفكار المعلّقة، ولم يُنشأ شيء",
+                    "no-ideas": "نُفّذت النبضة لكنها لم تُنشئ أي أفكار",
+                    "failed": "فشل التشغيل الفوري",
+                    "cron-no-match": "نُفّذت النبضة (تم تخطي cron)",
                     "tasks-filed": "تم تسجيل مهام على أعمال التطبيقات أو المستودعات الخاصة بالمهمة.",
                     "no-tasks": "لا جديد لتسجيله على أعمال التطبيقات أو المستودعات الخاصة بالمهمة.",
                     "spawned-and-tasks-filed": "تم إنشاء أفكار جديدة وتسجيل مهام على أعمال التطبيقات أو المستودعات الخاصة بالمهمة."
@@ -3344,19 +3344,19 @@
                 "next": "التالي"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "الفريق والوكلاء",
+                "loading": "جارٍ التحميل…",
+                "unavailable": "تعذّر تحميل من يعمل على هذه المبادرة.",
+                "empty": "لا يتولى أي فريق هذه المبادرة بعد، ولا يرتبط أي وكيل بها أو بالـ Works المرفقة بها.",
+                "teamNoAgents": "لا يوجد في هذا الفريق وكلاء يمكنك رؤيتهم.",
+                "otherAgents": "وكلاء آخرون",
+                "agents": "الوكلاء",
+                "viaMission": "مرتبط بهذه المبادرة",
+                "viaWork": "يعمل على {name}",
+                "viaWorkUnnamed": "يعمل على Work مرفق",
+                "neverRan": "لم يُشغَّل قط",
+                "viaStandingTasks": "مهام دائمة على {name}",
+                "viaStandingTasksUnnamed": "مهام دائمة على Work مرفق"
             }
         },
         "ideasPage": {

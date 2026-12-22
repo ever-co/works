@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "En son 100 Work’ünüz gösteriliyor. Tam liste için Works sayfasını açın.",
+                "title": "Ekli Works",
+                "empty": "Bu Misyona henüz Works eklenmedi. Aşağıdan bir tane ekleyin.",
+                "attachTitle": "Bir Work ekle",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Bir Work seçin",
+                "relationLabel": "İlişki",
+                "attach": "Ekle",
+                "detach": "Ayır",
                 "detachDialog": {
                     "title": "Bu İş ayrılsın mı?",
                     "body": "{title} bu Görevden kaldırılacak. İşin kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
@@ -3118,59 +3118,59 @@
                     "detaching": "Ayrılıyor…",
                     "error": "İş ayrılamadı"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "Henüz ekleyebileceğiniz Works yok.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Oluşturdu",
+                    "improves": "İyileştirir",
+                    "operates": "İşletir",
+                    "markets": "Pazarlar",
+                    "researches": "Araştırır",
+                    "retires": "Kullanımdan kaldırır"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work eklendi",
+                    "attachError": "Work eklenemedi",
+                    "detached": "Work ayrıldı",
+                    "detachError": "Work ayrılamadı"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Misyonlara dön",
             "tabs": {
                 "overview": "Genel Bakış",
                 "tasks": "Görevler",
                 "agents": "Ajanlar"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "Zamanlanmış",
+                "oneShot": "Tek seferlik",
+                "cloned": "Klonlandı",
+                "clonedTooltip": "Bu Misyon, başka bir Misyonun tam çatalıdır"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Misyon ayarları",
+                "guardrails": "Korkuluk geçersiz kılma",
+                "liveRuns": "Canlı çalıştırmalar",
+                "ideas": "Fikirler",
+                "relatedWorks": "İlgili Works",
+                "inheritedWorks": "İlgili Works (devralınan)",
+                "activity": "Aktivite",
+                "spend": "Zaman içindeki harcama"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Zamanlama (cron, UTC)",
+                "autoBuildWorks": "Üretilen Fikirlerden Works’ü otomatik olarak yap",
+                "capInherit": "Kullanıcı düzeyindeki varsayılan sınırı devral",
+                "outstandingCap": "Açık Fikir sınırı (-1 = sınırsız)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Düzenle",
+                "saveSettings": "Ayarları kaydet",
+                "pause": "Duraklat",
+                "resume": "Sürdür",
+                "complete": "Tamamla",
+                "delete": "Sil",
+                "runNow": "Şimdi çalıştır",
+                "clone": "Klonla"
             },
             "deleteDialog": {
                 "title": "Bu Görev silinsin mi?",
@@ -3181,79 +3181,79 @@
                 "error": "Görev silinemedi"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Misyonu düzenle",
                 "description": "Başlığı ve açıklamayı değiştirin. Açıklama Markdown olarak kaydedilir: düzenleyiciyi seçmek için Zengin metin / Markdown anahtarını kullanın, boyutunu değiştirmek için kutuyu sürükleyin.",
-                "saved": "Mission updated"
+                "saved": "Misyon güncellendi"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Bu Misyonda özel korkuluk geçersiz kılmaları etkin.",
+                "inheriting": "Geçersiz kılma ayarlanmadı: genel Work ajanı korkuluklarınız kullanılıyor."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Aktif çalıştırma yok."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Bu Misyon henüz hiç Fikir üretmedi."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Bu Misyonun Fikirlerinden henüz hiç Work oluşturulmadı."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Şuradan devralındı:",
+                "empty": "Kaynak Misyonun devralınacak Works’ü yok."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Misyon tikleri çalışmaya başladığında aktivite zaman çizelgesi burada görünecek."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Bütçeler ayarlandığında harcama grafiği burada görünecek."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Bu Misyonu klonla",
+                "description": "Tam çatal: meta verileri ve reddedilmemiş Fikirleri (Beklemede durumunda) kopyalar. Works klonlanmaz: kaynak Misyona ekli kalır.",
+                "titleLabel": "Yeni Misyonun başlığı (isteğe bağlı)",
+                "cancel": "İptal",
+                "confirm": "Misyonu klonla"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Bu Misyonu tamamla",
+                "description": "İsterseniz bu Misyon için bir sonuç kararı kaydedin. “Karar yok”, bir sonuç kaydetmeden Misyonu tamamlar.",
+                "outcomeLabel": "Sonuç (isteğe bağlı)",
+                "noVerdict": "Karar yok",
+                "cancel": "İptal",
+                "confirm": "Misyonu tamamla"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Başarılı",
+                "partially_succeeded": "Kısmen başarılı",
+                "failed": "Başarısız",
+                "cancelled": "İptal edildi",
+                "superseded": "Değiştirildi"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Bu Misyon tamamlandığında kaydedilen sonuç",
+            "completedAtLabel": "Tamamlandı",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Misyon ayarları kaydedildi",
+                "settingsError": "Ayarlar kaydedilemedi",
+                "paused": "Misyon duraklatıldı",
+                "pauseError": "Duraklatılamadı",
+                "resumed": "Misyon sürdürüldü",
+                "resumeError": "Sürdürülemedi",
+                "completed": "Misyon tamamlandı olarak işaretlendi",
+                "completeError": "Tamamlanamadı",
+                "deleted": "Misyon silindi",
+                "deleteError": "Silinemedi",
+                "runNowError": "Şimdi çalıştırılamadı",
+                "cloned": "Klonlandı: {ideasCloned} Fikir aktarıldı, reddedilen {ideasSkipped} Fikir atlandı.",
+                "cloneError": "Misyon klonlanamadı",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "Şimdi çalıştırma sıraya alındı (yer tutucu)",
+                    "queued": "Tik sıraya alındı",
+                    "spawned": "Yeni Fikirler oluşturuldu",
+                    "cap-hit": "Açık Fikir sınırına ulaşıldı; hiçbir şey oluşturulmadı",
+                    "no-ideas": "Tik çalıştı ancak hiç Fikir üretmedi",
+                    "failed": "Şimdi çalıştırma başarısız oldu",
+                    "cron-no-match": "Tik çalıştı (cron atlandı)",
                     "tasks-filed": "Görevin App Works veya Repository Works’üne işler kaydedildi.",
                     "no-tasks": "Görevin App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
                     "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Görevin App Works veya Repository Works’üne işler kaydedildi."
@@ -3313,19 +3313,19 @@
                 "next": "Sonraki"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Ekip ve ajanlar",
+                "loading": "Yükleniyor…",
+                "unavailable": "Bu Misyonda kimlerin çalıştığı yüklenemedi.",
+                "empty": "Henüz bu Misyonu üstlenen bir Ekip yok ve hiçbir Ajan bu Misyonun ya da ona ekli Works’ün kapsamına alınmamış.",
+                "teamNoAgents": "Bu Ekipte görebileceğiniz ajan yok.",
+                "otherAgents": "Diğer ajanlar",
+                "agents": "Ajanlar",
+                "viaMission": "Bu Misyonun kapsamında",
+                "viaWork": "{name} üzerinde çalışıyor",
+                "viaWorkUnnamed": "Ekli bir Work üzerinde çalışıyor",
+                "neverRan": "Hiç çalışmadı",
+                "viaStandingTasks": "{name} üzerinde kalıcı görevler",
+                "viaStandingTasksUnnamed": "Ekli bir Work üzerinde kalıcı görevler"
             }
         },
         "ideasPage": {

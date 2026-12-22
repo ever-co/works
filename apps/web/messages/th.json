@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "กำลังแสดง Works ล่าสุด 100 รายการของคุณ เปิดหน้า Works เพื่อดูรายการทั้งหมด",
+                "title": "Works ที่แนบไว้",
+                "empty": "ยังไม่มี Work ที่แนบกับภารกิจนี้ แนบได้ที่ด้านล่าง",
+                "attachTitle": "แนบ Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "เลือก Work",
+                "relationLabel": "ความสัมพันธ์",
+                "attach": "แนบ",
+                "detach": "ยกเลิกการแนบ",
                 "detachDialog": {
                     "title": "ยกเลิกการแนบงานนี้?",
                     "body": "{title} จะถูกนำออกจากภารกิจนี้ ตัวงานเองจะไม่ถูกแตะต้อง — การดำเนินการนี้เพียงลบการอ้างอิงเท่านั้น",
@@ -3118,59 +3118,59 @@
                     "detaching": "กำลังยกเลิกการแนบ…",
                     "error": "ไม่สามารถยกเลิกการแนบงานได้"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "คุณยังไม่มี Work ให้แนบ",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "สร้าง",
+                    "improves": "ปรับปรุง",
+                    "operates": "ดูแล",
+                    "markets": "ทำการตลาด",
+                    "researches": "วิจัย",
+                    "retires": "ปลดระวาง"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "แนบ Work แล้ว",
+                    "attachError": "ไม่สามารถแนบ Work ได้",
+                    "detached": "ยกเลิกการแนบ Work แล้ว",
+                    "detachError": "ไม่สามารถยกเลิกการแนบ Work ได้"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "กลับไปที่ภารกิจ",
             "tabs": {
                 "overview": "ภาพรวม",
                 "tasks": "งาน",
                 "agents": "เอเจนต์"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "ตามกำหนดเวลา",
+                "oneShot": "ครั้งเดียว",
+                "cloned": "โคลนแล้ว",
+                "clonedTooltip": "ภารกิจนี้เป็นฟอร์กแบบเต็มของภารกิจอื่น"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "การตั้งค่าภารกิจ",
+                "guardrails": "การแทนที่การ์ดเรล",
+                "liveRuns": "การรันที่กำลังดำเนินอยู่",
+                "ideas": "ไอเดีย",
+                "relatedWorks": "Works ที่เกี่ยวข้อง",
+                "inheritedWorks": "Works ที่เกี่ยวข้อง (สืบทอด)",
+                "activity": "กิจกรรม",
+                "spend": "ค่าใช้จ่ายตามช่วงเวลา"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "กำหนดเวลา (cron, UTC)",
+                "autoBuildWorks": "สร้าง Works อัตโนมัติจากไอเดียที่สร้างขึ้น",
+                "capInherit": "สืบทอดขีดจำกัดเริ่มต้นระดับผู้ใช้",
+                "outstandingCap": "ขีดจำกัดไอเดียที่ค้างอยู่ (-1 = ไม่จำกัด)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "แก้ไข",
+                "saveSettings": "บันทึกการตั้งค่า",
+                "pause": "หยุดชั่วคราว",
+                "resume": "ดำเนินการต่อ",
+                "complete": "เสร็จสิ้น",
+                "delete": "ลบ",
+                "runNow": "รันเลย",
+                "clone": "โคลน"
             },
             "deleteDialog": {
                 "title": "ลบภารกิจนี้?",
@@ -3181,79 +3181,79 @@
                 "error": "ไม่สามารถลบภารกิจได้"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "แก้ไขภารกิจ",
                 "description": "แก้ไขชื่อและคำอธิบาย คำอธิบายจะถูกบันทึกเป็น Markdown: ใช้สวิตช์ ข้อความจัดรูปแบบ / Markdown เพื่อเลือกตัวแก้ไข และลากกล่องเพื่อปรับขนาด",
-                "saved": "Mission updated"
+                "saved": "อัปเดตภารกิจแล้ว"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "ภารกิจนี้มีการแทนที่การ์ดเรลแบบกำหนดเองที่ใช้งานอยู่",
+                "inheriting": "ยังไม่ได้ตั้งค่าการแทนที่ จึงใช้การ์ดเรลของ Work Agent ส่วนกลางของคุณ"
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "ไม่มีการรันที่กำลังดำเนินอยู่"
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "ภารกิจนี้ยังไม่ได้สร้างไอเดียใดๆ"
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "ยังไม่มี Works ที่สร้างจากไอเดียของภารกิจนี้"
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "สืบทอดจาก",
+                "empty": "ภารกิจต้นทางไม่มี Works ให้สืบทอด"
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "ไทม์ไลน์กิจกรรมจะแสดงที่นี่เมื่อทิกของภารกิจเริ่มรัน"
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "แผนภูมิค่าใช้จ่ายจะแสดงที่นี่เมื่อตั้งค่างบประมาณแล้ว"
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "โคลนภารกิจนี้",
+                "description": "ฟอร์กแบบเต็ม: คัดลอกเมทาดาทาและไอเดียที่ไม่ได้ถูกปฏิเสธ (ในสถานะรอดำเนินการ) Works จะไม่ถูกโคลน และยังคงแนบอยู่กับภารกิจต้นทาง",
+                "titleLabel": "ชื่อของภารกิจใหม่ (ไม่บังคับ)",
+                "cancel": "ยกเลิก",
+                "confirm": "โคลนภารกิจ"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "ทำภารกิจนี้ให้เสร็จสิ้น",
+                "description": "บันทึกคำตัดสินสรุปของภารกิจนี้ได้ตามต้องการ “ไม่มีคำตัดสิน” จะทำภารกิจให้เสร็จสิ้นโดยไม่บันทึกผลลัพธ์",
+                "outcomeLabel": "ผลลัพธ์ (ไม่บังคับ)",
+                "noVerdict": "ไม่มีคำตัดสิน",
+                "cancel": "ยกเลิก",
+                "confirm": "ทำภารกิจให้เสร็จสิ้น"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "สำเร็จ",
+                "partially_succeeded": "สำเร็จบางส่วน",
+                "failed": "ล้มเหลว",
+                "cancelled": "ยกเลิกแล้ว",
+                "superseded": "ถูกแทนที่"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "ผลลัพธ์ที่บันทึกไว้เมื่อภารกิจนี้เสร็จสิ้น",
+            "completedAtLabel": "เสร็จสิ้นเมื่อ",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "บันทึกการตั้งค่าภารกิจแล้ว",
+                "settingsError": "ไม่สามารถบันทึกการตั้งค่าได้",
+                "paused": "หยุดภารกิจชั่วคราวแล้ว",
+                "pauseError": "ไม่สามารถหยุดชั่วคราวได้",
+                "resumed": "ดำเนินภารกิจต่อแล้ว",
+                "resumeError": "ไม่สามารถดำเนินการต่อได้",
+                "completed": "ทำเครื่องหมายภารกิจว่าเสร็จสิ้นแล้ว",
+                "completeError": "ไม่สามารถทำให้เสร็จสิ้นได้",
+                "deleted": "ลบภารกิจแล้ว",
+                "deleteError": "ไม่สามารถลบได้",
+                "runNowError": "ไม่สามารถรันเลยได้",
+                "cloned": "โคลนแล้ว: นำไอเดียมา {ideasCloned} รายการ ข้ามไอเดียที่ถูกปฏิเสธ {ideasSkipped} รายการ",
+                "cloneError": "ไม่สามารถโคลนภารกิจได้",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "เพิ่มการรันเลยเข้าคิวแล้ว (ตัวยึดตำแหน่ง)",
+                    "queued": "เพิ่มทิกเข้าคิวแล้ว",
+                    "spawned": "สร้างไอเดียใหม่แล้ว",
+                    "cap-hit": "ถึงขีดจำกัดไอเดียที่ค้างอยู่แล้ว จึงไม่มีการสร้างสิ่งใด",
+                    "no-ideas": "ทิกรันแล้วแต่ไม่ได้สร้างไอเดีย",
+                    "failed": "รันเลยไม่สำเร็จ",
+                    "cron-no-match": "ทิกรันแล้ว (ข้าม cron)",
                     "tasks-filed": "บันทึกงานลงใน App Works หรือ Repository Works ของภารกิจแล้ว",
                     "no-tasks": "ไม่มีอะไรใหม่ให้บันทึกใน App Works หรือ Repository Works ของภารกิจ",
                     "spawned-and-tasks-filed": "สร้างไอเดียใหม่และบันทึกงานลงใน App Works หรือ Repository Works ของภารกิจแล้ว"
@@ -3313,19 +3313,19 @@
                 "next": "ถัดไป"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "ทีมและเอเจนต์",
+                "loading": "กำลังโหลด…",
+                "unavailable": "โหลดข้อมูลผู้ที่ทำงานกับภารกิจนี้ไม่สำเร็จ",
+                "empty": "ยังไม่มีทีมที่รับผิดชอบภารกิจนี้ และไม่มีเอเจนต์ที่ผูกกับภารกิจนี้หรือกับ Works ที่แนบไว้",
+                "teamNoAgents": "ไม่มีเอเจนต์ในทีมนี้ที่คุณมองเห็นได้",
+                "otherAgents": "เอเจนต์อื่น ๆ",
+                "agents": "เอเจนต์",
+                "viaMission": "ผูกกับภารกิจนี้",
+                "viaWork": "ทำงานกับ {name}",
+                "viaWorkUnnamed": "ทำงานกับ Work ที่แนบไว้",
+                "neverRan": "ยังไม่เคยรัน",
+                "viaStandingTasks": "งานที่ทำซ้ำใน {name}",
+                "viaStandingTasksUnnamed": "งานที่ทำซ้ำใน Work ที่แนบไว้"
             }
         },
         "ideasPage": {

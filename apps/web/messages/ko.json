@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "가장 최근 Works 100개를 표시하고 있습니다. 전체 목록은 Works 페이지에서 확인하세요.",
+                "title": "연결된 Works",
+                "empty": "이 미션에 연결된 Work가 아직 없습니다. 아래에서 연결하세요.",
+                "attachTitle": "Work 연결",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Work 선택",
+                "relationLabel": "관계",
+                "attach": "연결",
+                "detach": "분리",
                 "detachDialog": {
                     "title": "이 워크를 분리할까요?",
                     "body": "{title}이(가) 이 미션에서 제거됩니다. 워크 자체는 변경되지 않으며 — 연결만 해제됩니다.",
@@ -3118,59 +3118,59 @@
                     "detaching": "분리하는 중…",
                     "error": "워크를 분리하지 못했습니다"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "연결할 Work가 아직 없습니다.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "생성",
+                    "improves": "개선",
+                    "operates": "운영",
+                    "markets": "마케팅",
+                    "researches": "조사",
+                    "retires": "폐기"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work가 연결되었습니다",
+                    "attachError": "Work를 연결할 수 없습니다",
+                    "detached": "Work가 분리되었습니다",
+                    "detachError": "Work를 분리할 수 없습니다"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "미션으로 돌아가기",
             "tabs": {
                 "overview": "개요",
                 "tasks": "작업",
                 "agents": "에이전트"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "예약",
+                "oneShot": "일회성",
+                "cloned": "복제됨",
+                "clonedTooltip": "이 미션은 다른 미션의 전체 포크입니다"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "미션 설정",
+                "guardrails": "가드레일 재정의",
+                "liveRuns": "진행 중인 실행",
+                "ideas": "아이디어",
+                "relatedWorks": "관련 Works",
+                "inheritedWorks": "관련 Works(상속됨)",
+                "activity": "활동",
+                "spend": "기간별 지출"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "일정(cron, UTC)",
+                "autoBuildWorks": "생성된 아이디어에서 Works 자동 빌드",
+                "capInherit": "사용자 수준 기본 한도 상속",
+                "outstandingCap": "미처리 아이디어 한도(-1 = 무제한)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "편집",
+                "saveSettings": "설정 저장",
+                "pause": "일시중지",
+                "resume": "재개",
+                "complete": "완료",
+                "delete": "삭제",
+                "runNow": "지금 실행",
+                "clone": "복제"
             },
             "deleteDialog": {
                 "title": "이 미션을 삭제할까요?",
@@ -3181,79 +3181,79 @@
                 "error": "미션을 삭제하지 못했습니다"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "미션 편집",
                 "description": "제목과 설명을 변경합니다. 설명은 Markdown으로 저장됩니다. 서식 있는 텍스트 / Markdown 전환으로 편집기를 선택하고, 상자를 드래그해 크기를 조절할 수 있습니다.",
-                "saved": "Mission updated"
+                "saved": "미션이 업데이트되었습니다"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "이 미션에는 사용자 지정 가드레일 재정의가 적용되어 있습니다.",
+                "inheriting": "재정의가 설정되지 않았습니다. 전역 Work 에이전트 가드레일을 사용합니다."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "진행 중인 실행이 없습니다."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "이 미션에서 생성된 아이디어가 아직 없습니다."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "이 미션의 아이디어로 빌드된 Works가 아직 없습니다."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "상속 출처",
+                "empty": "원본 미션에 상속할 Works가 없습니다."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "미션 틱이 실행되기 시작하면 여기에 활동 타임라인이 표시됩니다."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "예산이 설정되면 여기에 지출 차트가 표시됩니다."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "이 미션 복제",
+                "description": "전체 포크: 메타데이터와 거절되지 않은 아이디어(대기 중 상태로)를 복사합니다. Works는 복제되지 않으며 원본에 연결된 상태로 남습니다.",
+                "titleLabel": "새 미션의 제목(선택 사항)",
+                "cancel": "취소",
+                "confirm": "미션 복제"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "이 미션 완료",
+                "description": "필요하면 이 미션의 최종 판정을 기록하세요. “판정 없음”을 선택하면 결과를 기록하지 않고 완료합니다.",
+                "outcomeLabel": "결과(선택 사항)",
+                "noVerdict": "판정 없음",
+                "cancel": "취소",
+                "confirm": "미션 완료"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "성공",
+                "partially_succeeded": "부분 성공",
+                "failed": "실패",
+                "cancelled": "취소됨",
+                "superseded": "대체됨"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "이 미션이 완료될 때 기록된 결과",
+            "completedAtLabel": "완료",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "미션 설정이 저장되었습니다",
+                "settingsError": "설정을 저장할 수 없습니다",
+                "paused": "미션이 일시중지되었습니다",
+                "pauseError": "일시중지할 수 없습니다",
+                "resumed": "미션이 재개되었습니다",
+                "resumeError": "재개할 수 없습니다",
+                "completed": "미션이 완료로 표시되었습니다",
+                "completeError": "완료할 수 없습니다",
+                "deleted": "미션이 삭제되었습니다",
+                "deleteError": "삭제할 수 없습니다",
+                "runNowError": "지금 실행할 수 없습니다",
+                "cloned": "복제했습니다: 아이디어 {ideasCloned}개를 가져오고, 거절된 {ideasSkipped}개는 건너뛰었습니다.",
+                "cloneError": "미션을 복제할 수 없습니다",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "지금 실행이 대기열에 추가되었습니다(자리 표시자)",
+                    "queued": "틱이 대기열에 추가되었습니다",
+                    "spawned": "새 아이디어를 생성했습니다",
+                    "cap-hit": "미처리 아이디어 한도에 도달하여 아무것도 생성되지 않았습니다",
+                    "no-ideas": "틱이 실행되었지만 아이디어가 생성되지 않았습니다",
+                    "failed": "지금 실행에 실패했습니다",
+                    "cron-no-match": "틱이 실행되었습니다(cron 건너뜀)",
                     "tasks-filed": "미션의 App Works 또는 Repository Works에 작업을 등록했습니다.",
                     "no-tasks": "미션의 App Works 또는 Repository Works에 등록할 새 항목이 없습니다.",
                     "spawned-and-tasks-filed": "새 아이디어를 생성하고 미션의 App Works 또는 Repository Works에 작업을 등록했습니다."
@@ -3313,19 +3313,19 @@
                 "next": "다음"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "팀과 에이전트",
+                "loading": "불러오는 중…",
+                "unavailable": "이 미션의 담당자를 불러오지 못했습니다.",
+                "empty": "아직 이 미션을 맡은 팀이 없고, 이 미션이나 연결된 Works로 범위가 지정된 에이전트도 없습니다.",
+                "teamNoAgents": "이 팀에는 볼 수 있는 에이전트가 없습니다.",
+                "otherAgents": "기타 에이전트",
+                "agents": "에이전트",
+                "viaMission": "이 미션으로 범위 지정됨",
+                "viaWork": "{name} 담당",
+                "viaWorkUnnamed": "연결된 Work 담당",
+                "neverRan": "실행한 적 없음",
+                "viaStandingTasks": "{name}의 반복 작업",
+                "viaStandingTasksUnnamed": "연결된 Work의 반복 작업"
             }
         },
         "ideasPage": {

@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Wyświetlanych jest 100 najnowszych Works - otwórz stronę Works, aby zobaczyć pełną listę.",
+                "title": "Dołączone Works",
+                "empty": "Do tej Misji nie dołączono jeszcze żadnych Works. Dołącz Work poniżej.",
+                "attachTitle": "Dołącz Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Wybierz Work",
+                "relationLabel": "Relacja",
+                "attach": "Dołącz",
+                "detach": "Odłącz",
                 "detachDialog": {
                     "title": "Odłączyć tę Pracę?",
                     "body": "{title} zostanie usunięta z tej Misji. Sama Praca nigdy nie jest modyfikowana — usuwane jest wyłącznie powiązanie.",
@@ -3118,59 +3118,59 @@
                     "detaching": "Odłączanie…",
                     "error": "Nie udało się odłączyć Pracy"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "Nie masz jeszcze Works do dołączenia.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Utworzyła",
+                    "improves": "Ulepsza",
+                    "operates": "Obsługuje",
+                    "markets": "Promuje",
+                    "researches": "Bada",
+                    "retires": "Wycofuje"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work dołączony",
+                    "attachError": "Nie udało się dołączyć Work",
+                    "detached": "Work odłączony",
+                    "detachError": "Nie udało się odłączyć Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Powrót do Misji",
             "tabs": {
                 "overview": "Przegląd",
                 "tasks": "Zadania",
                 "agents": "Agenci"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "Zaplanowana",
+                "oneShot": "Jednorazowa",
+                "cloned": "Sklonowana",
+                "clonedTooltip": "Ta Misja jest pełnym forkiem innej Misji"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Ustawienia Misji",
+                "guardrails": "Nadpisanie barier ochronnych",
+                "liveRuns": "Trwające uruchomienia",
+                "ideas": "Pomysły",
+                "relatedWorks": "Powiązane Works",
+                "inheritedWorks": "Powiązane Works (odziedziczone)",
+                "activity": "Aktywność",
+                "spend": "Wydatki w czasie"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Harmonogram (cron, UTC)",
+                "autoBuildWorks": "Automatycznie buduj Works z wygenerowanych Pomysłów",
+                "capInherit": "Dziedzicz domyślny limit użytkownika",
+                "outstandingCap": "Limit oczekujących Pomysłów (-1 = bez limitu)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Edytuj",
+                "saveSettings": "Zapisz ustawienia",
+                "pause": "Wstrzymaj",
+                "resume": "Wznów",
+                "complete": "Zakończ",
+                "delete": "Usuń",
+                "runNow": "Uruchom teraz",
+                "clone": "Sklonuj"
             },
             "deleteDialog": {
                 "title": "Usunąć tę Misję?",
@@ -3181,79 +3181,79 @@
                 "error": "Nie udało się usunąć Misji"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Edytuj Misję",
                 "description": "Zmień tytuł i opis. Opis jest zapisywany jako Markdown: przełącznik Tekst sformatowany / Markdown pozwala wybrać edytor, a przeciągnięcie pola zmienia jego rozmiar.",
-                "saved": "Mission updated"
+                "saved": "Misja zaktualizowana"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "W tej Misji obowiązują niestandardowe nadpisania barier ochronnych.",
+                "inheriting": "Brak nadpisań: używane są Twoje globalne bariery ochronne dla agentów Work."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Brak trwających uruchomień."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Ta Misja nie wygenerowała jeszcze żadnych Pomysłów."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Z Pomysłów tej Misji nie zbudowano jeszcze żadnych Works."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Dziedziczone z",
+                "empty": "Źródłowa Misja nie ma Works do odziedziczenia."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Oś czasu aktywności pojawi się tutaj, gdy takty Misji zaczną się wykonywać."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Wykres wydatków pojawi się tutaj, gdy budżety zostaną skonfigurowane."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Sklonuj tę Misję",
+                "description": "Pełny fork: kopiuje metadane oraz nieodrzucone Pomysły (jako oczekujące). Works NIE są klonowane: pozostają dołączone do źródłowej Misji.",
+                "titleLabel": "Tytuł nowej Misji (opcjonalnie)",
+                "cancel": "Anuluj",
+                "confirm": "Sklonuj Misję"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Zakończ tę Misję",
+                "description": "Opcjonalnie zapisz końcowy werdykt dla tej Misji. „Bez werdyktu” kończy ją bez zapisywania wyniku.",
+                "outcomeLabel": "Wynik (opcjonalnie)",
+                "noVerdict": "Bez werdyktu",
+                "cancel": "Anuluj",
+                "confirm": "Zakończ Misję"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Udana",
+                "partially_succeeded": "Częściowo udana",
+                "failed": "Nieudana",
+                "cancelled": "Anulowana",
+                "superseded": "Zastąpiona"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Wynik zapisany po zakończeniu tej Misji",
+            "completedAtLabel": "Zakończono",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Ustawienia Misji zapisane",
+                "settingsError": "Nie udało się zapisać ustawień",
+                "paused": "Misja wstrzymana",
+                "pauseError": "Nie udało się wstrzymać",
+                "resumed": "Misja wznowiona",
+                "resumeError": "Nie udało się wznowić",
+                "completed": "Misja oznaczona jako zakończona",
+                "completeError": "Nie udało się zakończyć",
+                "deleted": "Misja usunięta",
+                "deleteError": "Nie udało się usunąć",
+                "runNowError": "Nie udało się uruchomić teraz",
+                "cloned": "Sklonowano: przeniesione pomysły: {ideasCloned}, pominięte odrzucone: {ideasSkipped}.",
+                "cloneError": "Nie udało się sklonować Misji",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "„Uruchom teraz” w kolejce (wersja tymczasowa)",
+                    "queued": "Takt w kolejce",
+                    "spawned": "Utworzono nowe Pomysły",
+                    "cap-hit": "Osiągnięto limit oczekujących Pomysłów; nic nie utworzono",
+                    "no-ideas": "Takt wykonany, ale nie wygenerował Pomysłów",
+                    "failed": "Natychmiastowe uruchomienie nie powiodło się",
+                    "cron-no-match": "Takt wykonany (cron pominięty)",
                     "tasks-filed": "Zadania zapisane w App Works lub Repository Works misji.",
                     "no-tasks": "Brak nowych zadań do zapisania w App Works lub Repository Works misji.",
                     "spawned-and-tasks-filed": "Utworzono nowe pomysły i zapisano zadania w App Works lub Repository Works misji."
@@ -3313,19 +3313,19 @@
                 "next": "Następna"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Zespół i agenci",
+                "loading": "Ładowanie…",
+                "unavailable": "Nie udało się wczytać, kto pracuje nad tą Misją.",
+                "empty": "Żaden Zespół nie prowadzi jeszcze tej Misji i żaden Agent nie jest przypisany do niej ani do dołączonych do niej Works.",
+                "teamNoAgents": "W tym Zespole nie ma agentów, których możesz zobaczyć.",
+                "otherAgents": "Inni agenci",
+                "agents": "Agenci",
+                "viaMission": "Przypisany do tej Misji",
+                "viaWork": "Pracuje nad {name}",
+                "viaWorkUnnamed": "Pracuje nad dołączonym Work",
+                "neverRan": "Nigdy nie uruchomiony",
+                "viaStandingTasks": "Stałe zadania w {name}",
+                "viaStandingTasksUnnamed": "Stałe zadania w dołączonym Work"
             }
         },
         "ideasPage": {

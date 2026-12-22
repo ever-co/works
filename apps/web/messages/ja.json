@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "最近の Works 100 件を表示しています。すべて見るには Works ページを開いてください。",
+                "title": "紐付けられた Works",
+                "empty": "このミッションにはまだ Work が紐付けられていません。下から紐付けてください。",
+                "attachTitle": "Work を紐付ける",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Work を選択",
+                "relationLabel": "関係",
+                "attach": "紐付ける",
+                "detach": "切り離す",
                 "detachDialog": {
                     "title": "このワークを切り離しますか？",
                     "body": "{title} はこのミッションから削除されます。ワーク自体には一切影響しません — 参照が解除されるだけです。",
@@ -3118,59 +3118,59 @@
                     "detaching": "切り離しています…",
                     "error": "ワークを切り離せませんでした"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "紐付けられる Work がまだありません。",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "作成",
+                    "improves": "改善",
+                    "operates": "運用",
+                    "markets": "マーケティング",
+                    "researches": "調査",
+                    "retires": "廃止"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work を紐付けました",
+                    "attachError": "Work を紐付けられませんでした",
+                    "detached": "Work を切り離しました",
+                    "detachError": "Work を切り離せませんでした"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "ミッションに戻る",
             "tabs": {
                 "overview": "概要",
                 "tasks": "タスク",
                 "agents": "エージェント"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "スケジュール実行",
+                "oneShot": "単発",
+                "cloned": "複製済み",
+                "clonedTooltip": "このミッションは別のミッションの完全フォークです"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "ミッションの設定",
+                "guardrails": "ガードレールの上書き",
+                "liveRuns": "進行中の実行",
+                "ideas": "アイデア",
+                "relatedWorks": "関連する Works",
+                "inheritedWorks": "関連する Works（継承）",
+                "activity": "アクティビティ",
+                "spend": "支出の推移"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "スケジュール（cron、UTC）",
+                "autoBuildWorks": "生成されたアイデアから Works を自動ビルド",
+                "capInherit": "ユーザーレベルのデフォルト上限を継承",
+                "outstandingCap": "未処理アイデアの上限（-1 = 無制限）"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "編集",
+                "saveSettings": "設定を保存",
+                "pause": "一時停止",
+                "resume": "再開",
+                "complete": "完了にする",
+                "delete": "削除",
+                "runNow": "今すぐ実行",
+                "clone": "複製"
             },
             "deleteDialog": {
                 "title": "このミッションを削除しますか？",
@@ -3181,79 +3181,79 @@
                 "error": "ミッションを削除できませんでした"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "ミッションを編集",
                 "description": "タイトルと説明を変更します。説明は Markdown として保存されます。リッチテキスト / Markdown の切り替えでエディターを選び、ボックスをドラッグしてサイズを変更できます。",
-                "saved": "Mission updated"
+                "saved": "ミッションを更新しました"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "このミッションではカスタムのガードレール上書きが有効です。",
+                "inheriting": "上書きは設定されていません。全体の Work エージェントのガードレールを使用しています。"
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "進行中の実行はありません。"
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "このミッションから生成されたアイデアはまだありません。"
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "このミッションのアイデアからビルドされた Works はまだありません。"
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "継承元",
+                "empty": "継承元のミッションには継承できる Works がありません。"
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "ミッションのティックが実行され始めると、ここにアクティビティのタイムラインが表示されます。"
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "予算が設定されると、ここに支出のグラフが表示されます。"
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "このミッションを複製",
+                "description": "完全フォーク: メタデータと、却下されていないアイデア（保留中として）をコピーします。Works は複製されず、コピー元に紐付けられたままです。",
+                "titleLabel": "新しいミッションのタイトル（任意）",
+                "cancel": "キャンセル",
+                "confirm": "ミッションを複製"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "このミッションを完了",
+                "description": "必要に応じて、このミッションの最終判定を記録します。「判定なし」を選ぶと、結果を記録せずに完了します。",
+                "outcomeLabel": "結果（任意）",
+                "noVerdict": "判定なし",
+                "cancel": "キャンセル",
+                "confirm": "ミッションを完了"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "成功",
+                "partially_succeeded": "一部成功",
+                "failed": "失敗",
+                "cancelled": "キャンセル済み",
+                "superseded": "置き換え済み"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "このミッションの完了時に記録された結果",
+            "completedAtLabel": "完了",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "ミッションの設定を保存しました",
+                "settingsError": "設定を保存できませんでした",
+                "paused": "ミッションを一時停止しました",
+                "pauseError": "一時停止できませんでした",
+                "resumed": "ミッションを再開しました",
+                "resumeError": "再開できませんでした",
+                "completed": "ミッションを完了にしました",
+                "completeError": "完了にできませんでした",
+                "deleted": "ミッションを削除しました",
+                "deleteError": "削除できませんでした",
+                "runNowError": "今すぐ実行できませんでした",
+                "cloned": "複製しました: アイデア {ideasCloned} 件を引き継ぎ、却下済みの {ideasSkipped} 件をスキップしました。",
+                "cloneError": "ミッションを複製できませんでした",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "今すぐ実行をキューに追加しました（プレースホルダー）",
+                    "queued": "ティックをキューに追加しました",
+                    "spawned": "新しいアイデアを生成しました",
+                    "cap-hit": "未処理アイデアの上限に達したため、何も生成されませんでした",
+                    "no-ideas": "ティックは実行されましたが、アイデアは生成されませんでした",
+                    "failed": "今すぐ実行に失敗しました",
+                    "cron-no-match": "ティックを実行しました（cron によりスキップ）",
                     "tasks-filed": "ミッションの App Works または Repository Works にタスクを登録しました。",
                     "no-tasks": "ミッションの App Works または Repository Works に登録する新しいものはありません。",
                     "spawned-and-tasks-filed": "新しいアイデアを生成し、ミッションの App Works または Repository Works にタスクを登録しました。"
@@ -3313,19 +3313,19 @@
                 "next": "次へ"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "チームとエージェント",
+                "loading": "読み込み中…",
+                "unavailable": "このミッションの担当者を読み込めませんでした。",
+                "empty": "このミッションを担当するチームはまだなく、このミッションや紐付けられた Works にスコープされたエージェントもいません。",
+                "teamNoAgents": "このチームには、あなたが閲覧できるエージェントはいません。",
+                "otherAgents": "その他のエージェント",
+                "agents": "エージェント",
+                "viaMission": "このミッションにスコープ",
+                "viaWork": "{name} を担当",
+                "viaWorkUnnamed": "紐付けられた Work を担当",
+                "neverRan": "未実行",
+                "viaStandingTasks": "{name} の定期タスク",
+                "viaStandingTasksUnnamed": "紐付けられた Work の定期タスク"
             }
         },
         "ideasPage": {

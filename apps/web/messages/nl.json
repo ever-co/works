@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Je 100 meest recente Works worden getoond - open de pagina Works voor de volledige lijst.",
+                "title": "Gekoppelde Works",
+                "empty": "Er zijn nog geen Works gekoppeld aan deze Missie. Koppel er hieronder een.",
+                "attachTitle": "Een Work koppelen",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Selecteer een Work",
+                "relationLabel": "Relatie",
+                "attach": "Koppelen",
+                "detach": "Loskoppelen",
                 "detachDialog": {
                     "title": "Dit Werk loskoppelen?",
                     "body": "{title} wordt verwijderd uit deze Missie. Het Werk zelf wordt nooit aangepast — dit verwijdert alleen de verwijzing.",
@@ -3118,59 +3118,59 @@
                     "detaching": "Loskoppelen…",
                     "error": "Loskoppelen van Werk mislukt"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "Je hebt nog geen Works om te koppelen.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Aangemaakt",
+                    "improves": "Verbetert",
+                    "operates": "Beheert",
+                    "markets": "Vermarkt",
+                    "researches": "Onderzoekt",
+                    "retires": "Faseert uit"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work gekoppeld",
+                    "attachError": "Kan Work niet koppelen",
+                    "detached": "Work losgekoppeld",
+                    "detachError": "Kan Work niet loskoppelen"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Terug naar Missies",
             "tabs": {
                 "overview": "Overzicht",
                 "tasks": "Taken",
                 "agents": "Agenten"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "Gepland",
+                "oneShot": "Eenmalig",
+                "cloned": "Gekloond",
+                "clonedTooltip": "Deze Missie is een volledige fork van een andere"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Missie-instellingen",
+                "guardrails": "Overschrijving van vangrails",
+                "liveRuns": "Actieve runs",
+                "ideas": "Ideeën",
+                "relatedWorks": "Gerelateerde Works",
+                "inheritedWorks": "Gerelateerde Works (overgenomen)",
+                "activity": "Activiteit",
+                "spend": "Uitgaven in de tijd"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Schema (cron, UTC)",
+                "autoBuildWorks": "Works automatisch bouwen uit gegenereerde Ideeën",
+                "capInherit": "Standaardlimiet van de gebruiker overnemen",
+                "outstandingCap": "Limiet openstaande Ideeën (-1 = onbeperkt)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Bewerken",
+                "saveSettings": "Instellingen opslaan",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "complete": "Voltooien",
+                "delete": "Verwijderen",
+                "runNow": "Nu uitvoeren",
+                "clone": "Klonen"
             },
             "deleteDialog": {
                 "title": "Deze Missie verwijderen?",
@@ -3181,79 +3181,79 @@
                 "error": "Verwijderen van Missie mislukt"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Missie bewerken",
                 "description": "Wijzig de titel en de beschrijving. De beschrijving wordt opgeslagen als Markdown: kies de editor met de schakelaar Opgemaakte tekst / Markdown en sleep het vak om het formaat te wijzigen.",
-                "saved": "Mission updated"
+                "saved": "Missie bijgewerkt"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Er zijn aangepaste vangrails actief voor deze Missie.",
+                "inheriting": "Geen overschrijvingen ingesteld: je globale vangrails voor Work-agents worden gebruikt."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Geen actieve runs."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Deze Missie heeft nog geen Ideeën gegenereerd."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Er zijn nog geen Works gebouwd uit de Ideeën van deze Missie."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Overgenomen van",
+                "empty": "De oorspronkelijke Missie heeft geen Works om over te nemen."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "De activiteitentijdlijn verschijnt hier zodra de ticks van de Missie beginnen te draaien."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "De uitgavengrafiek verschijnt hier zodra er budgetten zijn ingesteld."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Deze Missie klonen",
+                "description": "Volledige fork: kopieert de metadata en de niet-afgewezen Ideeën (als In afwachting). Works worden NIET gekloond: ze blijven gekoppeld aan de bron.",
+                "titleLabel": "Titel voor de nieuwe Missie (optioneel)",
+                "cancel": "Annuleren",
+                "confirm": "Missie klonen"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Deze Missie voltooien",
+                "description": "Leg eventueel een eindoordeel vast voor deze Missie. ‘Geen oordeel’ voltooit haar zonder een resultaat vast te leggen.",
+                "outcomeLabel": "Resultaat (optioneel)",
+                "noVerdict": "Geen oordeel",
+                "cancel": "Annuleren",
+                "confirm": "Missie voltooien"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Geslaagd",
+                "partially_succeeded": "Gedeeltelijk geslaagd",
+                "failed": "Mislukt",
+                "cancelled": "Geannuleerd",
+                "superseded": "Vervangen"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Resultaat vastgelegd toen deze Missie werd voltooid",
+            "completedAtLabel": "Voltooid op",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Missie-instellingen opgeslagen",
+                "settingsError": "Kan instellingen niet opslaan",
+                "paused": "Missie gepauzeerd",
+                "pauseError": "Kan niet pauzeren",
+                "resumed": "Missie hervat",
+                "resumeError": "Kan niet hervatten",
+                "completed": "Missie gemarkeerd als voltooid",
+                "completeError": "Kan niet voltooien",
+                "deleted": "Missie verwijderd",
+                "deleteError": "Kan niet verwijderen",
+                "runNowError": "Kan nu niet uitvoeren",
+                "cloned": "Gekloond: {ideasCloned} idee(ën) overgenomen, {ideasSkipped} afgewezen overgeslagen.",
+                "cloneError": "Kan Missie niet klonen",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "‘Nu uitvoeren’ in de wachtrij gezet (voorlopig)",
+                    "queued": "Tick in de wachtrij gezet",
+                    "spawned": "Nieuwe Ideeën gegenereerd",
+                    "cap-hit": "Limiet openstaande Ideeën bereikt; niets gegenereerd",
+                    "no-ideas": "Tick uitgevoerd, maar geen Ideeën gegenereerd",
+                    "failed": "Direct uitvoeren mislukt",
+                    "cron-no-match": "Tick uitgevoerd (cron overgeslagen)",
                     "tasks-filed": "Taken aangemaakt op de App Works of Repository Works van de Missie.",
                     "no-tasks": "Niets nieuws om aan te maken op de App Works of Repository Works van de Missie.",
                     "spawned-and-tasks-filed": "Nieuwe Ideeën gegenereerd en Taken aangemaakt op de App Works of Repository Works van de Missie."
@@ -3313,19 +3313,19 @@
                 "next": "Volgende"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Team en agenten",
+                "loading": "Laden…",
+                "unavailable": "Kon niet laden wie aan deze Missie werkt.",
+                "empty": "Er is nog geen Team dat deze Missie beheert, en er is geen Agent aan deze Missie of aan de gekoppelde Works ervan toegewezen.",
+                "teamNoAgents": "Er zijn geen agenten in dit Team die je kunt zien.",
+                "otherAgents": "Andere agenten",
+                "agents": "Agenten",
+                "viaMission": "Toegewezen aan deze Missie",
+                "viaWork": "Werkt aan {name}",
+                "viaWorkUnnamed": "Werkt aan een gekoppeld Work",
+                "neverRan": "Nooit uitgevoerd",
+                "viaStandingTasks": "Doorlopende taken op {name}",
+                "viaStandingTasksUnnamed": "Doorlopende taken op een gekoppeld Work"
             }
         },
         "ideasPage": {

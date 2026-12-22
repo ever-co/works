@@ -3101,15 +3101,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Menampilkan 100 Works terbaru Anda. Buka halaman Works untuk daftar lengkap.",
+                "title": "Works terlampir",
+                "empty": "Belum ada Works yang dilampirkan ke Misi ini. Lampirkan satu di bawah.",
+                "attachTitle": "Lampirkan Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Pilih Work",
+                "relationLabel": "Relasi",
+                "attach": "Lampirkan",
+                "detach": "Lepaskan",
                 "detachDialog": {
                     "title": "Lepaskan Karya ini?",
                     "body": "{title} akan dihapus dari Misi ini. Karya itu sendiri tidak pernah diubah — tindakan ini hanya menghapus referensinya.",
@@ -3118,59 +3118,59 @@
                     "detaching": "Melepaskan…",
                     "error": "Gagal melepaskan Karya"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "Anda belum memiliki Works untuk dilampirkan.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Membuat",
+                    "improves": "Meningkatkan",
+                    "operates": "Mengoperasikan",
+                    "markets": "Memasarkan",
+                    "researches": "Meneliti",
+                    "retires": "Menghentikan"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work dilampirkan",
+                    "attachError": "Tidak dapat melampirkan Work",
+                    "detached": "Work dilepaskan",
+                    "detachError": "Tidak dapat melepaskan Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Kembali ke Misi",
             "tabs": {
                 "overview": "Ringkasan",
                 "tasks": "Tugas",
                 "agents": "Agen"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "Terjadwal",
+                "oneShot": "Sekali jalan",
+                "cloned": "Dikloning",
+                "clonedTooltip": "Misi ini adalah Fork Penuh dari Misi lain"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Pengaturan Misi",
+                "guardrails": "Penggantian pagar pengaman",
+                "liveRuns": "Eksekusi langsung",
+                "ideas": "Ide",
+                "relatedWorks": "Works terkait",
+                "inheritedWorks": "Works terkait (diwarisi)",
+                "activity": "Aktivitas",
+                "spend": "Pengeluaran dari waktu ke waktu"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Jadwal (cron, UTC)",
+                "autoBuildWorks": "Bangun Works otomatis dari Ide yang dihasilkan",
+                "capInherit": "Warisi batas default tingkat pengguna",
+                "outstandingCap": "Batas Ide terbuka (-1 = tanpa batas)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Ubah",
+                "saveSettings": "Simpan pengaturan",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "complete": "Selesaikan",
+                "delete": "Hapus",
+                "runNow": "Jalankan sekarang",
+                "clone": "Kloning"
             },
             "deleteDialog": {
                 "title": "Hapus Misi ini?",
@@ -3181,79 +3181,79 @@
                 "error": "Gagal menghapus Misi"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Ubah Misi",
                 "description": "Ubah judul dan deskripsi. Deskripsi disimpan sebagai Markdown: gunakan sakelar Teks kaya / Markdown untuk memilih editor, dan seret kotak untuk mengubah ukurannya.",
-                "saved": "Mission updated"
+                "saved": "Misi diperbarui"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Penggantian pagar pengaman khusus aktif pada Misi ini.",
+                "inheriting": "Tidak ada penggantian: menggunakan pagar pengaman agen Work global Anda."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Tidak ada eksekusi aktif."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Belum ada Ide yang dihasilkan oleh Misi ini."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Belum ada Works yang dibangun dari Ide Misi ini."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Diwarisi dari",
+                "empty": "Misi sumber tidak memiliki Works untuk diwarisi."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Lini masa aktivitas akan muncul di sini setelah tick Misi mulai berjalan."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Grafik pengeluaran akan muncul di sini setelah anggaran diatur."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Kloning Misi ini",
+                "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Menunggu). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
+                "titleLabel": "Judul untuk Misi baru (opsional)",
+                "cancel": "Batal",
+                "confirm": "Kloning Misi"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Selesaikan Misi ini",
+                "description": "Secara opsional, catat putusan akhir untuk Misi ini. \"Tanpa putusan\" menyelesaikannya tanpa mencatat hasil.",
+                "outcomeLabel": "Hasil (opsional)",
+                "noVerdict": "Tanpa putusan",
+                "cancel": "Batal",
+                "confirm": "Selesaikan Misi"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Berhasil",
+                "partially_succeeded": "Berhasil sebagian",
+                "failed": "Gagal",
+                "cancelled": "Dibatalkan",
+                "superseded": "Digantikan"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Hasil yang dicatat saat Misi ini diselesaikan",
+            "completedAtLabel": "Selesai pada",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Pengaturan Misi disimpan",
+                "settingsError": "Tidak dapat menyimpan pengaturan",
+                "paused": "Misi dijeda",
+                "pauseError": "Tidak dapat menjeda",
+                "resumed": "Misi dilanjutkan",
+                "resumeError": "Tidak dapat melanjutkan",
+                "completed": "Misi ditandai selesai",
+                "completeError": "Tidak dapat menyelesaikan",
+                "deleted": "Misi dihapus",
+                "deleteError": "Tidak dapat menghapus",
+                "runNowError": "Tidak dapat menjalankan sekarang",
+                "cloned": "Dikloning: {ideasCloned} Ide dibawa, {ideasSkipped} Ide yang ditolak dilewati.",
+                "cloneError": "Tidak dapat mengkloning Misi",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "Jalankan sekarang dimasukkan ke antrean (placeholder)",
+                    "queued": "Tick dimasukkan ke antrean",
+                    "spawned": "Ide baru dibuat",
+                    "cap-hit": "Batas Ide terbuka tercapai; tidak ada yang dibuat",
+                    "no-ideas": "Tick berjalan tetapi tidak menghasilkan Ide",
+                    "failed": "Jalankan sekarang gagal",
+                    "cron-no-match": "Tick berjalan (cron dilewati)",
                     "tasks-filed": "Tugas dicatat di App Works atau Repository Works Misi.",
                     "no-tasks": "Tidak ada hal baru untuk dicatat di App Works atau Repository Works Misi.",
                     "spawned-and-tasks-filed": "Ide baru dibuat dan Tugas dicatat di App Works atau Repository Works Misi."
@@ -3313,19 +3313,19 @@
                 "next": "Berikutnya"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Tim dan agen",
+                "loading": "Memuat…",
+                "unavailable": "Tidak dapat memuat siapa saja yang mengerjakan Misi ini.",
+                "empty": "Belum ada Tim yang memegang Misi ini, dan tidak ada Agen yang terikat pada Misi ini atau pada Works yang terlampir padanya.",
+                "teamNoAgents": "Tidak ada agen di Tim ini yang dapat Anda lihat.",
+                "otherAgents": "Agen lainnya",
+                "agents": "Agen",
+                "viaMission": "Terikat pada Misi ini",
+                "viaWork": "Mengerjakan {name}",
+                "viaWorkUnnamed": "Mengerjakan Work yang terlampir",
+                "neverRan": "Belum pernah berjalan",
+                "viaStandingTasks": "Tugas tetap di {name}",
+                "viaStandingTasksUnnamed": "Tugas tetap di Work yang terlampir"
             }
         },
         "ideasPage": {
