@@ -324,8 +324,10 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
 
             {isOpen && (
                 <div
+                    data-testid="notification-panel"
                     className={cn(
-                        'absolute right-0 mt-2 w-96 max-w-[calc(100vw-2rem)] rounded-lg shadow-lg z-50',
+                        'fixed inset-x-4 mt-2 rounded-lg shadow-lg z-50',
+                        'sm:absolute sm:inset-x-auto sm:end-0 sm:w-96',
                         'bg-white dark:bg-surface-dark',
                         'border border-border dark:border-border-dark',
                     )}
