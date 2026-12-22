@@ -156,7 +156,7 @@ describe('verifyDemoIdToken', () => {
         ['no organization claim', { 'urn:zitadel:iam:user:resourceowner:id': undefined }],
         [
             'an organization claim that is not a string',
-            { 'urn:zitadel:iam:user:resourceowner:id': 402521926712427906 },
+            { 'urn:zitadel:iam:user:resourceowner:id': Number(EVER_DEMO) },
         ],
         ['the organization only by name', { 'urn:zitadel:iam:user:resourceowner:id': 'ever-demo' }],
     ])('refuses %s', (_label, change) => {
