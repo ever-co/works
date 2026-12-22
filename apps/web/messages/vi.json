@@ -13647,6 +13647,1640 @@
             }
         }
     },
+    "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub: việc của tôi",
+                "created": "Đã tạo trình kích hoạt: yêu cầu review, việc được giao và pull request của bạn giờ sẽ trở thành nhiệm vụ trong Hàng đợi.",
+                "failed": "Không thể tạo trình kích hoạt GitHub."
+            },
+            "aboutMe": {
+                "title": "Liên quan đến tôi",
+                "reviewRequested": "Yêu cầu tôi review",
+                "assigned": "Được giao cho tôi",
+                "authored": "Pull request của tôi",
+                "hint": "Đối chiếu với tài khoản GitHub được liên kết với bạn. Bỏ chọn tất cả để khớp mọi sự kiện."
+            },
+            "badge": "của tôi"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "Công cụ Fleet cho Agent này"
+            },
+            "capabilities": {
+                "title": "Công cụ Fleet",
+                "description": "{agent} có thể tiếp cận máy tính của bạn thông qua công cụ. {agent} được làm gì phụ thuộc vào ba điều: các công cụ được cấp, bậc tin cậy và những gì chủ sở hữu của từng máy tính cho phép.",
+                "noCredential": "Công cụ không bao giờ mang theo thông tin xác thực. {agent} thao tác qua nền tảng; nền tảng gửi yêu cầu đến máy tính.",
+                "error": "Không thể đọc quyền Fleet của {agent}.",
+                "retry": "Thử lại",
+                "empty": "Bạn chưa có máy tính nào.",
+                "addComputer": "Thêm máy tính",
+                "stopped": "Mọi máy tính đã bị dừng: mọi thao tác đều bị từ chối cho đến khi lệnh dừng được gỡ bỏ trong Cài đặt → Fleet. Việc đọc vẫn hoạt động.",
+                "comingSoon": "Sắp ra mắt",
+                "change": "Thay đổi",
+                "computerRefuses": "máy tính này từ chối",
+                "yes": "Có",
+                "no": "Không",
+                "columns": {
+                    "family": "Nhóm",
+                    "read": "Đọc",
+                    "act": "Thao tác",
+                    "whyNot": "Vì sao không"
+                },
+                "rungs": {
+                    "auto": "Tự động",
+                    "ask": "Hỏi",
+                    "draft": "Bản nháp"
+                },
+                "gates": {
+                    "killSwitch": "Đã dừng",
+                    "workspacePause": "Không gian làm việc đã tạm dừng",
+                    "agentPause": "Agent đã tạm dừng",
+                    "grants": "Bị từ chối",
+                    "ladder": "Tắt",
+                    "caps": "Đã đạt giới hạn",
+                    "audience": "Chủ sở hữu",
+                    "consent": "Sự đồng ý"
+                },
+                "families": {
+                    "status": "Trạng thái",
+                    "nodes": "Máy tính",
+                    "sessions": "Phiên",
+                    "desktop": "Màn hình desktop",
+                    "logs": "Nhật ký",
+                    "services": "Dịch vụ",
+                    "processes": "Tiến trình",
+                    "docker": "Docker",
+                    "ports": "Cổng",
+                    "files": "Tệp",
+                    "commands": "Lệnh",
+                    "schedules": "Lịch chạy",
+                    "checkouts": "Checkout",
+                    "tasks": "Nhiệm vụ",
+                    "virtual": "Máy tính ảo",
+                    "cloud": "Máy tính đám mây",
+                    "runners": "Runner Actions",
+                    "usage": "Mức sử dụng",
+                    "operations": "Thao tác"
+                }
+            },
+            "decision": {
+                "expiresIn": "Hết hạn sau {hours} giờ {minutes} phút",
+                "expired": "Đã quá 24 giờ: phê duyệt sẽ không chạy gì cả, Agent phải yêu cầu lại.",
+                "details": "Nội dung sẽ gọi ({tool})",
+                "rungs": {
+                    "ask": "Hỏi",
+                    "draft": "Bản nháp"
+                },
+                "categories": {
+                    "machineAdmin": "Thay đổi một máy tính",
+                    "machineRun": "Chạy lệnh trên một máy tính",
+                    "writeDestructive": "Xóa nội dung",
+                    "writeInternal": "Thay đổi nội dung trong không gian làm việc",
+                    "agentFanout": "Thuê Agent và đặt lịch chạy",
+                    "publishExternal": "Xuất bản ra ngoài không gian làm việc",
+                    "spendMetered": "Tiêu tín dụng",
+                    "other": "Thao tác trên một máy tính"
+                },
+                "reasons": {
+                    "blastRadius": "Máy tính cảnh báo rằng thao tác này có thể ngắt kết nối của máy với Ever Works.",
+                    "kill": "Việc buộc dừng một tiến trình do con người quyết định.",
+                    "destructive": "Thao tác này xóa một thứ gì đó và không thể hoàn tác.",
+                    "run": "Việc khởi động một container do con người quyết định.",
+                    "other": "Thao tác này đang chờ con người quyết định."
+                }
+            }
+        },
+        "gitIdentity": {
+            "card": {
+                "title": "Git trên {node}",
+                "refresh": "Đọc lại",
+                "loading": "Đang đọc cài đặt git…",
+                "name": "Tên",
+                "email": "Email",
+                "helper": "Trình trợ giúp",
+                "set": "đã đặt",
+                "notSet": "chưa đặt",
+                "none": "không có",
+                "canPushYes": "Ever Works có thể push thay cho Agent: có ({repositories})",
+                "canPushNo": "Ever Works có thể push thay cho Agent: không ({reason})",
+                "useMine": "Dùng danh tính Ever Works của tôi",
+                "fixHint": "Đặt tên và email trong cấu hình Git toàn cục của máy tính này. Không có gì khác thay đổi.",
+                "fixHintIncomplete": "Tên hoặc email chưa được đặt. Thao tác này đặt cả hai trong cấu hình Git toàn cục của máy tính này; không có gì khác thay đổi."
+            },
+            "confirm": {
+                "name": "Tên",
+                "email": "Email",
+                "nothingElse": "Chỉ user.name và user.email thay đổi. Không ghi thông tin xác thực, token hay trình trợ giúp nào.",
+                "cancel": "Hủy",
+                "set": "Đặt danh tính"
+            },
+            "warnings": {
+                "accountEmail": "Email tài khoản của bạn sẽ xuất hiện trong các commit công khai."
+            },
+            "errors": {
+                "failed": "Không thể đặt danh tính git.",
+                "readFailed": "Không thể đọc cài đặt git.",
+                "needsManage": "Hãy khởi động node bằng --manage trên {node} để đọc cài đặt git của máy."
+            },
+            "line": {
+                "loading": "Đang đọc git trên {node}…",
+                "needsManage": "Git trên {node}: cần --manage để kiểm tra",
+                "unknown": "Git trên {node}: không thể kiểm tra",
+                "summary": "Git trên {node}   tên {name} · email {email} · Ever Works có thể push thay cho Agent {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "Sửa bằng Agent trên máy tính này",
+            "dialog": {
+                "title": "Sửa bằng Agent trên máy tính này",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "Mọi máy tính đã bị dừng. Hãy gỡ lệnh dừng trong Cài đặt → Fleet để bắt đầu phiên.",
+                "loadFailed": "Không thể đọc các máy tính của bạn.",
+                "computer": "Máy tính",
+                "agent": "Agent",
+                "checkout": "Checkout",
+                "firstMessage": "Tin nhắn đầu tiên",
+                "firstMessageHint": "Hãy chỉnh sửa trước khi phiên bắt đầu; đây là lượt đầu tiên của phiên.",
+                "noComputer": "Hiện không có máy tính nào chạy được {agent}.",
+                "runWithAgentHint": "Thay vào đó, hãy dùng “Chạy với Agent” để chạy nhiệm vụ này trên đám mây.",
+                "noAgent": "Nhiệm vụ này chưa được gán Agent nào và Work của nó không có Agent mặc định.",
+                "online": "trực tuyến",
+                "offlineShort": "ngoại tuyến",
+                "pinned": "đã ghim",
+                "pinNote": "{agent} được ghim vào {node}. Bạn có thể đổi trong tab Khả năng của {agent}.",
+                "creatingCheckout": "Đang chuẩn bị checkout trên {node}…",
+                "checkoutFailed": "Không thể tạo checkout.",
+                "checkoutNotReady": "Checkout đang ở trạng thái {state}, chưa sẵn sàng. Hãy xem trong tab Checkout của máy tính.",
+                "waiting": "Đang chờ {node} bắt đầu phiên…",
+                "notStartedYet": "{node} chưa bắt đầu phiên.",
+                "keepWaiting": "Tiếp tục chờ",
+                "openSession": "Mở phiên",
+                "started": "{agent} đang làm việc trên {node}.",
+                "busy": "{agent} đang thực hiện nhiệm vụ này rồi.",
+                "alreadyWorking": "{agent} đang thực hiện nhiệm vụ này trong một phiên rồi.",
+                "failed": "Không thể bắt đầu phiên.",
+                "close": "Đóng",
+                "cancel": "Hủy",
+                "start": "Bắt đầu phiên",
+                "starting": "Đang bắt đầu…"
+            },
+            "sources": {
+                "assignee": "Đã gán",
+                "task": "Agent của nhiệm vụ",
+                "workDefault": "Mặc định của Work"
+            },
+            "reasons": {
+                "offline": "Ngoại tuyến",
+                "needsWork": "Cần --work trên {node}",
+                "missingCli": "{agent} cần {cli}",
+                "noSlot": "Không còn chỗ trống cho Agent",
+                "notPinned": "Không phải máy tính được ghim cho {agent}",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "noAccess": "Không phải máy tính của bạn"
+            },
+            "checkout": {
+                "label": "Checkout",
+                "worktree": "Worktree mới của {path} trên {branch}",
+                "worktreeNoBranch": "Worktree mới của {path}",
+                "existing": "Chính {path}",
+                "clone": "Bản clone mới của {repository}",
+                "noMatching": "{node} chưa có checkout nào của {repository}; một bản clone mới sẽ tạo ra checkout.",
+                "noRepository": "Work của nhiệm vụ này không có kho mã: hãy bắt đầu trong một checkout trên máy tính, hoặc trong thư mục chính.",
+                "none": "Không có (thư mục chính)"
+            },
+            "cost": "Bắt đầu một phiên với mô hình của {agent} ({model}) trên {node}; chi phí hiển thị ở phiên và ở {slug}.",
+            "costNoModel": "Bắt đầu một phiên với mô hình của {agent} trên {node}; chi phí hiển thị ở phiên và ở {slug}.",
+            "block": {
+                "title": "Máy tính",
+                "empty": "Chưa có phiên nào trên máy tính",
+                "unknownNode": "một máy tính",
+                "unknownAgent": "một Agent",
+                "endedAgo": "đã kết thúc {ago} trước",
+                "ended": "đã kết thúc",
+                "open": "Mở",
+                "end": "Kết thúc",
+                "offlineAgo": "{node} đang ngoại tuyến (hoạt động lần cuối {ago} trước)",
+                "offline": "{node} đang ngoại tuyến",
+                "noPr": "chưa có PR"
+            },
+            "chip": {
+                "title": "Nhiệm vụ {slug}: {title}"
+            },
+            "pr": {
+                "head": "Pull request #{number} · checkout nhánh {branch} của pull request này",
+                "forkReadOnly": "Từ một bản fork: {agent} có thể review và nhận xét nhưng không thể push"
+            }
+        },
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "Không nằm trong checkout",
+                "worktreeOf": "Worktree của {folder}",
+                "folderGone": "thư mục không còn nữa",
+                "worktreeRemoved": "Đã gỡ worktree · giữ lại nhánh {branch}"
+            },
+            "instructions": {
+                "title": "Thao tác Fleet",
+                "intro": "Cách {agent} commit, mở pull request và viết bản tóm tắt trong các phiên trên máy tính của bạn. Trường để trống sẽ dùng mặc định của Ever Works.",
+                "blockError": "Không đọc được khối fleet trong agent.yml ({error}); mặc định được áp dụng cho đến khi khối này được sửa.",
+                "prefix": "Tiền tố nhánh",
+                "prefixDefault": "Mặc định: {prefix}. Worktree mới có nhánh dạng {prefix}/fix-login",
+                "usesDefault": "Dùng mặc định",
+                "default": "Mặc định",
+                "unknownPlaceholders": "{names} không được thay thế và sẽ được nhập nguyên văn",
+                "placeholders": "{branch}, {base}, {pull} và {task} được điền khi gửi thao tác.",
+                "save": "Lưu thao tác Fleet",
+                "saving": "Đang lưu…",
+                "saved": "Đã lưu vào agent.yml",
+                "failed": "Không thể lưu"
+            },
+            "cleanUp": {
+                "button": "Dọn dẹp",
+                "title": "Gỡ worktree này vì pull request đã xong; nhánh {branch} được giữ lại",
+                "confirm": "Gỡ worktree của {branch} trên {node}? Nhánh được giữ lại.",
+                "typeName": "Nhập {name} để xác nhận",
+                "remove": "Gỡ worktree",
+                "cancel": "Hủy",
+                "done": "Đã gỡ worktree · giữ lại nhánh {branch}"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "đang mở",
+                    "draft": "bản nháp",
+                    "merged": "đã hợp nhất",
+                    "closed": "đã đóng"
+                },
+                "checks": {
+                    "passing": "kiểm tra đạt",
+                    "failing": "kiểm tra thất bại",
+                    "pending": "đang chạy kiểm tra",
+                    "none": "không có kiểm tra nào được báo cáo"
+                },
+                "unknown": "PR: không rõ (không kết nối được GitHub {minutes} phút)",
+                "stale": "không kết nối được GitHub {minutes} phút"
+            },
+            "detail": {
+                "changes": "Thay đổi",
+                "refreshTitle": "Đọc lại trạng thái git trên máy tính ngay bây giờ",
+                "offline": "{node} đang ngoại tuyến (hoạt động lần cuối {age})"
+            },
+            "changes": {
+                "title": "Thay đổi",
+                "refresh": "Làm mới",
+                "close": "Đóng",
+                "loading": "Đang đọc các thay đổi trên máy tính…",
+                "clean": "Không có gì chưa commit.",
+                "summary": "{files, plural, other {# tệp đã thay đổi}}, chưa commit",
+                "binary": "nhị phân",
+                "noPatch": "Không hiển thị nội dung thay đổi của tệp này.",
+                "fileCut": "… cắt ở 64 KiB",
+                "refreshesWhile": "Làm mới mỗi 10 giây khi {who} đang làm việc",
+                "refreshesWhileSession": "Làm mới mỗi 10 giây khi phiên đang làm việc",
+                "refreshOnDemand": "Làm mới bằng ↻",
+                "omitted": "Bỏ qua {files, plural, other {# tệp}} ({size})",
+                "seePullRequest": "xem pull request",
+                "status": {
+                    "modified": "đã sửa",
+                    "added": "đã thêm",
+                    "deleted": "đã xóa",
+                    "renamed": "đã đổi tên",
+                    "copied": "đã sao chép",
+                    "untracked": "mới",
+                    "conflicted": "xung đột",
+                    "typeChanged": "đã đổi loại"
+                }
+            },
+            "where": {
+                "checkoutLabel": "Checkout trên {node}",
+                "noCheckout": "Không có: dùng thư mục bên dưới",
+                "modeLabel": "Nơi phiên làm việc",
+                "existing": "Checkout hiện có",
+                "worktree": "Worktree mới",
+                "clone": "Bản clone mới",
+                "existingNote": "Phiên làm việc trong checkout này theo đúng hiện trạng.",
+                "existingAgentNote": "Agent làm việc trong checkout này theo đúng hiện trạng. Nếu có agent khác cùng làm ở đây, các thay đổi sẽ bị ghi đè.",
+                "worktreeNote": "Một worktree mới của checkout này, trên nhánh riêng: sẵn sàng sau vài giây và dùng chung lịch sử.",
+                "cloneNote": "Một bản clone mới của cùng kho mã, trên nhánh riêng và trong thư mục riêng."
+            },
+            "branch": {
+                "label": "Nhánh",
+                "checking": "Đang kiểm tra nhánh…",
+                "neverUsed": "chưa từng dùng trên {repository}",
+                "suffixed": "{base} đã tồn tại, sẽ dùng {branch}",
+                "taskBranch": "nhánh riêng của nhiệm vụ",
+                "edited": "nhánh do bạn nhập, sẽ được kiểm tra lại khi tạo worktree",
+                "invalid": "git không chấp nhận tên nhánh này",
+                "remoteUnchecked": "không thể kiểm tra với remote",
+                "failed": "Không thể đề xuất nhánh"
+            },
+            "errorTitles": {
+                "notFound": "Không tìm thấy",
+                "invalid": "Không thể thực hiện",
+                "unreachable": "Chưa kết nối",
+                "consentMissing": "Không được phép trên máy tính này",
+                "permissionDenied": "Không được phép",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "limitExceeded": "Quá nhiều cùng một lúc",
+                "busy": "Bận",
+                "operationFailed": "Chưa hoàn tất được",
+                "internal": "Có gì đó không ổn"
+            },
+            "actions": {
+                "button": "Thao tác",
+                "loading": "Đang xem phiên này có thể làm gì…",
+                "theAgent": "Agent",
+                "shellNote": "Phiên shell không có Agent để ra yêu cầu. Hãy dùng Thay đổi và Dọn dẹp.",
+                "notInCheckout": "Phiên này không nằm trong checkout",
+                "none": "Hiện không có thao tác nào.",
+                "unresolved": "{count, plural, other {# chưa giải quyết}}",
+                "protectedShort": "push lên nhánh được bảo vệ",
+                "hidden": "Không thể dùng “{action}”: {reason}",
+                "labels": {
+                    "commit": "Commit",
+                    "commitPush": "Commit và push",
+                    "pullRequest": "Mở pull request mới",
+                    "update": "Cập nhật pull request #{number}",
+                    "review": "Xem xét các thay đổi",
+                    "fixComments": "Sửa theo nhận xét review",
+                    "resolveConflicts": "Giải quyết xung đột",
+                    "recap": "Viết bản tóm tắt"
+                },
+                "reasons": {
+                    "shellSession": "phiên shell không có Agent để ra yêu cầu",
+                    "ended": "phiên đã kết thúc, hãy khởi động lại",
+                    "notInCheckout": "phiên này không nằm trong checkout",
+                    "noBranch": "checkout không ở trên nhánh nào",
+                    "defaultBranch": "không dùng được trên {branch}",
+                    "protectedBranch": "{branch} được bảo vệ",
+                    "noOpenPullRequest": "không có pull request nào đang mở",
+                    "noUnresolvedComments": "không có nhận xét review nào chưa giải quyết",
+                    "mergeable": "pull request hợp nhất được mà không có xung đột"
+                }
+            },
+            "sheet": {
+                "title": "{action}: {who} trên {node}",
+                "yourSession": "phiên của bạn",
+                "theAgent": "Agent",
+                "promptLabel": "Prompt được nhập vào phiên",
+                "ownTemplate": "Mẫu riêng của {who}",
+                "defaultTemplate": "Mẫu của Ever Works",
+                "stillAsks": "{who} vẫn hỏi trước khi chạy bất cứ thứ gì bạn chưa cho phép.",
+                "stillAsksOwner": "CLI vẫn hỏi trước khi chạy bất cứ thứ gì bạn chưa cho phép.",
+                "costAgent": "Dùng mô hình của {who}; hiển thị kèm chi phí trong Thao tác đến nay.",
+                "costOwner": "Chạy bằng tài khoản đăng nhập của chính bạn; tổng chi phí của phiên hiển thị trong Thao tác đến nay.",
+                "pushesProtected": "Thao tác này push thẳng lên {branch}.",
+                "readAsAnswer": "{who} đang chờ câu trả lời, thao tác của bạn sẽ được hiểu là câu trả lời.",
+                "cancel": "Hủy",
+                "send": "Gửi",
+                "sending": "Đang gửi…",
+                "sent": "Đã gửi: {action}",
+                "notDelivered": "Chưa gửi tới nơi: {node} không xác nhận. Hãy gửi lại từ Thao tác đến nay."
+            },
+            "pullRequestDialog": {
+                "titleOpen": "Mở pull request mới",
+                "titleUpdate": "Cập nhật pull request #{number}",
+                "branchLine": "{branch} vào {base}",
+                "notPushed": "Nhánh chưa được push. Hãy push trước, nếu không sẽ không thể mở pull request.",
+                "titleLabel": "Tiêu đề",
+                "bodyLabel": "Mô tả",
+                "draft": "Bản nháp",
+                "byPlatform": "Do Ever Works mở qua GitHub App với tư cách của bạn.",
+                "cancel": "Hủy",
+                "submitOpen": "Mở pull request",
+                "submitUpdate": "Cập nhật",
+                "working": "Đang xử lý…",
+                "opened": "Đã mở pull request #{number}",
+                "updated": "Đã cập nhật pull request #{number}"
+            },
+            "ledger": {
+                "title": "Thao tác đến nay",
+                "costUnknown": "không rõ chi phí",
+                "sessionTotalOnly": "chỉ có tổng của phiên",
+                "cost": "≈ {tokens} token · {cost}",
+                "notDelivered": "chưa gửi tới nơi",
+                "pending": "đang gửi…",
+                "resend": "Gửi lại",
+                "stillNotDelivered": "Vẫn chưa gửi tới nơi: máy tính không xác nhận."
+            }
+        },
+        "checkouts": {
+            "hub": {
+                "title": "Checkout trên mọi máy tính",
+                "computerFilter": "Máy tính",
+                "allComputers": "Tất cả máy tính"
+            },
+            "tab": {
+                "title": "Checkout trên máy tính này"
+            },
+            "actions": {
+                "scan": "Quét ngay",
+                "scanAll": "Quét các máy tính",
+                "scanning": "Đang quét…",
+                "fetch": "Fetch",
+                "refresh": "Làm mới",
+                "archive": "Lưu trữ",
+                "restore": "Khôi phục",
+                "archiveConfirm": "Chuyển vào thùng rác",
+                "cancel": "Hủy",
+                "new": "Checkout mới",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Xóa",
+                "forget": "Quên",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Thùng rác ({count})",
+                "title": "Thùng rác",
+                "empty": "Thùng rác trống."
+            },
+            "errorTitles": {
+                "notFound": "Không tìm thấy",
+                "invalid": "Không thể thực hiện",
+                "unreachable": "Chưa kết nối",
+                "consentMissing": "Không được phép trên máy tính này",
+                "permissionDenied": "Không được phép",
+                "confirmationRequired": "Cần bạn xác nhận",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "limitExceeded": "Quá nhiều cùng một lúc",
+                "unsupportedOnNode": "Máy tính này chưa làm được việc này",
+                "busy": "Bận",
+                "operationFailed": "Chưa hoàn tất được",
+                "internal": "Có gì đó không ổn"
+            },
+            "states": {
+                "consentMissing": "Để quản lý checkout, cần --manage trên {name}. Hãy chạy lệnh này trên {name}:",
+                "offline": "{name} đang ngoại tuyến. {count, plural, other {# checkout}} của máy này được hiển thị theo trạng thái biết được lần cuối ({age}).",
+                "lastKnown": "Hiển thị theo trạng thái biết được lần cuối: {hint}",
+                "empty": "Chưa có checkout nào. Hãy khai báo một thư mục mã trên máy tính rồi quét máy đó.",
+                "loading": "Đang tải…"
+            },
+            "group": {
+                "unlinked": "Không có kho mã",
+                "work": "Work “{name}”",
+                "noWork": "chưa liên kết Work",
+                "count": "{count, plural, other {# checkout}} trên {computers, plural, other {# máy tính}}"
+            },
+            "age": {
+                "unknown": "một thời gian trước",
+                "m": "{value} phút trước",
+                "h": "{value} giờ trước",
+                "d": "{value} ngày trước"
+            },
+            "codeFolders": {
+                "title": "Thư mục mã",
+                "total": "Các checkout chiếm {size} ổ đĩa",
+                "lastScan": "Quét lần cuối {age}",
+                "neverScanned": "Chưa từng quét",
+                "ofCap": "{count} trên {cap}",
+                "unknown": "Quét {name} để xem các thư mục đã khai báo trên máy.",
+                "none": "{name} chưa khai báo thư mục mã nào, nên chỉ hiển thị các worktree của nhiệm vụ.",
+                "truncated": "Có từ {cap} trở lên. Hãy thu hẹp các thư mục mã trên {name}.",
+                "setOnMachine": "Thư mục mã chỉ được đặt trên chính máy đó, không bao giờ từ đây:"
+            },
+            "row": {
+                "missing": "Thư mục không còn trên {name}",
+                "creating": "Đang được tạo…",
+                "folderRemoved": "Đã gỡ thư mục",
+                "archived": "Trong thùng rác từ {age}",
+                "taskRunning": "Một lượt chạy nhiệm vụ đang làm việc ở đây",
+                "sessionRunning": "Một phiên đang làm việc ở đây",
+                "lastKnown": "Trạng thái {age}",
+                "found": "Phát hiện {age}",
+                "seen": "Thấy {age}",
+                "unknownComputer": "Máy tính không xác định",
+                "taskBadge": "Nhiệm vụ",
+                "containerBadge": "Container",
+                "credentialStripped": "Remote có thông tin xác thực nhúng sẵn, đã được loại bỏ",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Chuyển {name} vào thùng rác? Thư mục không bị động đến.",
+            "disabled": {
+                "scan": "Để quét, máy tính cần trực tuyến với --manage",
+                "offline": "{name} đang ngoại tuyến",
+                "consentMissing": "Cần --manage trên {name}",
+                "notAllowed": "Chỉ chủ sở hữu của {name} mới quản lý được các checkout trên máy này",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "missing": "Thư mục không còn nữa",
+                "archived": "Đang ở trong thùng rác",
+                "creating": "Vẫn đang được tạo",
+                "busy": "Đang có hoạt động trong checkout này",
+                "folderRemoved": "Thư mục đã bị gỡ nên không thể khôi phục",
+                "taskWorktree": "Worktree của nhiệm vụ được đồng bộ bởi các lượt chạy của nó",
+                "discovered": "Checkout được phát hiện trên máy tính này chỉ bị quên, không bao giờ bị xóa"
+            },
+            "notices": {
+                "running": "Đang chạy trên máy tính…",
+                "fetchFailed": "Fetch thất bại (mã thoát {code}): {line}",
+                "fetched": "Đã fetch",
+                "refreshed": "Đã làm mới",
+                "syncFailed": "{op} thất bại (mã thoát {code}): {line}",
+                "pulled": "Đã pull",
+                "pushed": "Đã push"
+            },
+            "gitLine": {
+                "detached": "HEAD tách rời",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, other {# tệp}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, other {# commit}} chưa có trên remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, other {# commit}} có trên remote nhưng không có ở đây",
+                "uncommitted": "● {count} chưa commit",
+                "clean": "✓ không có thay đổi",
+                "pr": "PR #{number} ({state})",
+                "notRead": "chưa đọc trạng thái git"
+            },
+            "confirmPull": "Pull {branch} trên {name}? Chỉ fast-forward.",
+            "confirmPush": "Push {branch} lên {remote}?",
+            "newDialog": {
+                "title": "Checkout mới",
+                "where": "Máy tính",
+                "offline": "ngoại tuyến",
+                "needsManage": "cần --manage",
+                "how": "Cách tạo",
+                "clone": "Bản clone mới",
+                "worktree": "Worktree của một checkout ở đây",
+                "repoUrl": "URL kho mã",
+                "credentialNote": "Kho mã nằm trong phạm vi cài đặt GitHub App của bạn được clone bằng thông tin xác thực ngắn hạn, chỉ dùng cho thao tác này; kho mã công khai thì không cần.",
+                "parent": "Worktree của",
+                "chooseParent": "Chọn một checkout…",
+                "branch": "Nhánh",
+                "branchPlaceholder": "được đề xuất cho bạn",
+                "branchNote": "Tên đã có trên remote hoặc ở một checkout khác sẽ được thêm -2, -3, …",
+                "branchPlaceholderClone": "nhánh mặc định của kho mã",
+                "branchNoteClone": "Để trống để ở lại nhánh mặc định của kho mã.",
+                "container": "Chạy phiên trong container (thư mục được gắn tại /workspace)",
+                "containerWindows": "Không khả dụng trên máy tính Windows",
+                "containerNoDocker": "Cần Docker trên {name}",
+                "sharedFolders": "Thư mục dùng chung (liên kết, không sao chép)",
+                "sharedFoldersNote": "Các thư mục của checkout gốc mà git bỏ qua, ví dụ node_modules, được liên kết vào worktree mới.",
+                "cost": "Dùng ổ đĩa trên {name}. Không tốn token hay tín dụng.",
+                "costWithSize": "Dùng ổ đĩa trên {name} (khoảng {size}). Không tốn token hay tín dụng.",
+                "cancel": "Hủy",
+                "create": "Tạo",
+                "creating": "Đang tạo…",
+                "failed": "Không thể tạo checkout."
+            },
+            "deleteDialog": {
+                "title": "Xóa checkout",
+                "forgetTitle": "Quên checkout",
+                "wouldLose": "Sẽ mất {what}.",
+                "lostFiles": "{count, plural, other {# tệp chưa commit}}",
+                "lostCommits": "{count, plural, other {# commit không có trên remote nào}}",
+                "and": " và ",
+                "cleanSummary": "Xóa {path}? Sẽ không mất gì cả.",
+                "forgetSummary": "Quên {path}? Thư mục không bị động đến.",
+                "typeName": "Nhập {name} để xác nhận.",
+                "cancel": "Hủy",
+                "delete": "Xóa",
+                "forget": "Quên",
+                "failed": "Không thể xóa."
+            }
+        },
+        "palette": {
+            "goToComputer": "Đi tới máy tính {name}",
+            "servicesOn": "Dịch vụ trên {name}",
+            "dockerOn": "Docker trên {name}",
+            "processesOn": "Tiến trình trên {name}",
+            "portsOn": "Cổng trên {name}",
+            "filesOn": "Tệp trên {name}"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "Bảng theo dõi chương trình",
+            "sessions": {
+                "title": "Phiên sẽ có cùng với {epic}.",
+                "body": "Các phiên trên máy tính của bạn: bắt đầu một Agent hoặc một shell rồi quay lại từ bất cứ đâu.",
+                "switchedOff": "Phiên đang tắt trên bản triển khai này."
+            },
+            "checkouts": {
+                "title": "Checkout sẽ có cùng với {epic}.",
+                "body": "Các bản clone và worktree trên máy tính của bạn, những gì đã thay đổi trong từng mục và những mục bạn có thể dọn dẹp.",
+                "switchedOff": "Checkout đang tắt trên bản triển khai này."
+            },
+            "commands": {
+                "title": "Lệnh sẽ có cùng với {epic}.",
+                "body": "Chạy một lệnh trên một hoặc nhiều máy tính và đọc đầu ra của từng máy cạnh nhau.",
+                "switchedOff": "Lệnh đang tắt trên bản triển khai này."
+            },
+            "usage": {
+                "title": "Mức sử dụng sẽ có cùng với {epic}.",
+                "body": "Những gì máy tính của bạn tiêu tốn (token và chi phí theo từng phiên và từng máy tính) sẽ hiển thị ở đây. Bản thân trung tâm Fleet không tốn token hay tín dụng.",
+                "switchedOff": "Mức sử dụng đang tắt trên bản triển khai này."
+            },
+            "session": {
+                "title": "Trang phiên sẽ có cùng với {epic}.",
+                "body": "Một phiên trên một máy tính, theo thời gian thực: terminal, trạng thái và những gì phiên cần ở bạn."
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "Cần xem xét",
+                "regionLabel": "Cần xem xét: {count, plural, =0 {không có gì} other {# mục}}",
+                "regionLabelPartial": "Cần xem xét: {count, plural, =0 {không tìm thấy gì} other {tìm thấy # mục}}, nhưng một số kiểm tra không chạy được",
+                "commandFailed": "Không thực hiện được. Hãy thử lại sau giây lát.",
+                "empty": "Không có gì cần xem xét.",
+                "failed": "Không thể tải những mục cần xem xét.",
+                "tryAgain": "Thử lại",
+                "partial": "Một số kiểm tra không chạy được nên danh sách này có thể chưa đầy đủ.",
+                "unknownComputer": "Một máy tính",
+                "severities": {
+                    "critical": "Nghiêm trọng",
+                    "warn": "Cảnh báo",
+                    "info": "Lưu ý"
+                },
+                "since": "từ {time}"
+            },
+            "computers": {
+                "heading": "Máy tính",
+                "count": "{total, plural, other {# máy tính}} · {online} trực tuyến",
+                "spendsNothing": "Không tốn token hay tín dụng",
+                "checked": "đã kiểm tra {time}",
+                "lastSeen": "hoạt động lần cuối {time}",
+                "neverChecked": "chưa từng báo về",
+                "nestedVm": "VM trên {host}",
+                "nestedContainer": "Container trên {host}",
+                "cpu": "cpu",
+                "memory": "bộ nhớ",
+                "disk": "ổ đĩa",
+                "noValue": "—",
+                "healthUnavailable": "Chưa có số liệu tình trạng hoạt động",
+                "staleHealth": "Số liệu từ {time}: cũ hơn lần kiểm tra gần nhất",
+                "sharedWithYou": "Đã chia sẻ với bạn",
+                "favourite": "Yêu thích",
+                "listLabel": "Máy tính",
+                "loadFailed": "Không thể tải các máy tính của bạn."
+            },
+            "blockLoading": "Đang tải…",
+            "blockFailed": "Không thể hiển thị phần này của trang."
+        },
+        "empty": {
+            "title": "Chưa có máy tính nào",
+            "body": "Đăng ký một máy tính để Ever Works có thể chạy Agent trên đó, cho bạn xem màn hình và theo dõi tình trạng hoạt động của máy.",
+            "add": "Thêm máy tính",
+            "howItWorks": "Cách hoạt động"
+        },
+        "states": {
+            "online": "Trực tuyến",
+            "busy": "Bận",
+            "offline": "Ngoại tuyến",
+            "offlineSince": "Ngoại tuyến · hoạt động lần cuối {time}",
+            "enrolling": "Đang đăng ký",
+            "paused": "Đã tạm dừng",
+            "disabled": "Đã tắt",
+            "draining": "Đang rút việc",
+            "quarantined": "Đã cách ly",
+            "throttled": "Bị giới hạn",
+            "limited": "Đã đạt giới hạn",
+            "upgradeRequired": "Cần nâng cấp",
+            "unknown": "Không xác định"
+        },
+        "stateSentences": {
+            "online": "Trực tuyến",
+            "busy": "Bận · {jobs, plural, other {# tác vụ}}",
+            "busyNoCount": "Bận",
+            "offline": "Ngoại tuyến · hoạt động lần cuối {lastSeen}",
+            "offlineNever": "Ngoại tuyến",
+            "enrolling": "Đang chờ lần báo về đầu tiên",
+            "paused": "Do bạn tạm dừng",
+            "disabled": "Đã tắt",
+            "draining": "Đang hoàn tất các tác vụ hiện có, không nhận tác vụ mới",
+            "quarantined": "Đã tự dừng: {reason}",
+            "quarantinedNoReason": "Đã tự dừng",
+            "throttledCpu": "Tạm ngừng nhận việc mới: CPU vượt mức trần ({value}% / {limit}%)",
+            "throttledMemory": "Tạm ngừng nhận việc mới: bộ nhớ vượt mức trần ({value} MB / {limit} MB)",
+            "throttledDisk": "Tạm ngừng nhận việc mới: dung lượng đĩa trống dưới mức sàn ({value} / {limit})",
+            "throttled": "Tạm ngừng nhận việc mới: {reason}",
+            "throttledNoReason": "Tạm ngừng nhận việc mới",
+            "limited": "Đang chờ giới hạn của {cli} được đặt lại lúc {time}",
+            "limitedMany": "Đang chờ các giới hạn mô hình được đặt lại: đầu tiên là {cli}, lúc {time}",
+            "upgradeRequired": "Cần nâng cấp: không nhận việc cho đến khi được cập nhật"
+        },
+        "history": {
+            "heading": "Lịch sử",
+            "regionLabel": "Lịch sử tình trạng hoạt động của {name}",
+            "rangeLabel": "Khoảng thời gian",
+            "metricsLabel": "Các đường",
+            "ranges": {
+                "1h": "1 giờ",
+                "24h": "24 giờ",
+                "7d": "7 ngày",
+                "90d": "90 ngày"
+            },
+            "rangeWords": {
+                "1h": "1 giờ qua",
+                "24h": "24 giờ qua",
+                "7d": "7 ngày qua",
+                "90d": "90 ngày qua"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "Bộ nhớ",
+                "disk": "Ổ đĩa"
+            },
+            "off": "Lịch sử đang tắt trên bản triển khai này.",
+            "empty": "Chưa có mẫu đo nào. Mẫu đầu tiên sẽ có ở lần máy báo về tiếp theo.",
+            "loading": "Đang tải lịch sử…",
+            "error": "Không thể tải lịch sử.",
+            "tryAgain": "Thử lại",
+            "valuePercent": "{value}%",
+            "summary": "{metric}: trung bình {mean}% trong {range}, cao nhất {peak}% vào {time}.",
+            "summaryNoPeak": "{metric}: trung bình {mean}% trong {range}.",
+            "summaryNone": "{metric}: không có số đo nào trong {range}.",
+            "gapNote": "Những chỗ đứt trên đường là lúc máy tính không báo về.",
+            "sparklineLabel": "CPU trong 1 giờ qua"
+        },
+        "commands": {
+            "title": "Chạy một lệnh",
+            "sandbox": "Đây là các máy thật, không phải sandbox. Lệnh chạy với tư cách của bạn, trong shell đăng nhập của bạn.",
+            "costNote": "Chạy lệnh không tốn token mô hình và không tốn tín dụng.",
+            "stop": "Dừng",
+            "composer": {
+                "label": "Lệnh",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "Thời gian chờ",
+                "timeoutMinutes": "{minutes} phút",
+                "folder": "Thư mục",
+                "folderPlaceholder": "thư mục chính (~)",
+                "run": "Chạy trên {count} máy",
+                "runNone": "Chạy",
+                "scheduleThis": "Đặt lịch chạy…"
+            },
+            "picker": {
+                "label": "Chạy trên",
+                "none": "Hiện không có máy tính nào nhận được lệnh",
+                "reasons": {
+                    "offline": "ngoại tuyến · hoạt động lần cuối {time} trước",
+                    "offlineNever": "ngoại tuyến",
+                    "manageOff": "quản lý đang tắt, hãy khởi động node bằng --manage",
+                    "notAllowed": "chủ sở hữu của {name} chưa cho phép bạn chạy lệnh trên máy này",
+                    "paused": "đã tạm dừng",
+                    "disabled": "đã tắt",
+                    "enrolling": "vẫn đang đăng ký",
+                    "cluster": "node của cụm",
+                    "linkDown": "hiện chưa kết nối"
+                }
+            },
+            "confirm": {
+                "title": "Chạy trên {count} máy tính?",
+                "titleOne": "Chạy trên {name}?",
+                "description": "Hãy kiểm tra lệnh và nơi lệnh chạy.",
+                "line": "{name} · {os} · {shell} với tư cách chủ sở hữu máy, từ {folder}",
+                "lineNoOs": "{name} · {shell} với tư cách chủ sở hữu máy, từ {folder}",
+                "refusedLine": "{name}: {hint}",
+                "timeout": "Thời gian chờ {minutes} phút · không thể nhập gì (lệnh hỏi lại sẽ thất bại, hãy thêm -y)",
+                "nothingRunnable": "Không máy tính nào trong số này chạy được lệnh.",
+                "cancel": "Hủy",
+                "run": "Chạy trên {count} máy",
+                "running": "Đang bắt đầu…"
+            },
+            "card": {
+                "running": "Đang chạy · {duration}",
+                "linkDown": "Mất kết nối với {name}. Lệnh có thể vẫn đang chạy ở đó",
+                "done": "✓ {duration}",
+                "exit": "Mã thoát {code} · {duration}",
+                "timedOut": "Hết thời gian chờ sau {clock}",
+                "killSwitch": "Bị dừng bởi lệnh dừng Fleet",
+                "drain": "Đã dừng: Fleet đang được rút việc",
+                "linkLost": "Mất kết nối với {name}. Toàn bộ kết quả vẫn nằm trên máy tính",
+                "nodeRestart": "{name} đã khởi động lại trong khi lệnh đang chạy",
+                "cancelled": "Đã dừng",
+                "shellFailed": "Không thể khởi động shell: {hint}",
+                "refused": "{hint}",
+                "failed": "Thất bại · {duration}",
+                "truncated": "hiển thị 64 KiB đầu và 64 KiB cuối",
+                "capped": "Kết quả bị giới hạn ở 10 MiB",
+                "noOutput": "Không có kết quả",
+                "removed": "một máy tính đã gỡ",
+                "expand": "Mở rộng",
+                "collapse": "Thu gọn",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép",
+                "fullOutput": "Mở toàn bộ kết quả",
+                "fullOutputOffline": "Toàn bộ kết quả nằm trên {name}, máy này đang ngoại tuyến",
+                "fullOutputNone": "Máy tính không giữ lại toàn bộ kết quả của lần chạy này",
+                "fullOutputLoading": "Đang đọc…",
+                "fullOutputFailed": "Không thể đọc toàn bộ kết quả."
+            },
+            "summary": {
+                "running": "{running} trên {total} đang chạy",
+                "allDone": "Tất cả đã xong · {duration}",
+                "someFailed": "{failed} trên {total} thất bại · {duration}"
+            },
+            "recent": {
+                "title": "Gần đây",
+                "empty": "Chưa có lệnh nào",
+                "loading": "Đang tải các lệnh gần đây"
+            },
+            "empty": {
+                "title": "Chưa có máy tính nào",
+                "body": "Hãy thêm một máy tính để chạy lệnh trên đó."
+            },
+            "errors": {
+                "generic": "Không thể gửi lệnh.",
+                "withHint": "{hint}",
+                "network": "Không thể kết nối với Ever Works. Hãy thử lại."
+            },
+            "menu": {
+                "runCommand": "Chạy một lệnh…",
+                "notAllowed": "Chủ sở hữu của {name} chưa cho phép bạn chạy lệnh trên máy này"
+            },
+            "last": {
+                "label": "Lệnh gần nhất:",
+                "ago": "{time} trước",
+                "open": "Lệnh"
+            },
+            "rerun": {
+                "action": "Chạy lại",
+                "label": "Chạy lại {command}",
+                "redacted": "Lệnh đã lưu có phần bị che. Hãy nhập lại để chạy.",
+                "none": "Hiện không máy tính nào trong số này nhận được lệnh."
+            }
+        },
+        "sessions": {
+            "providers": {
+                "shell": "Shell",
+                "claudeCode": "Claude Code",
+                "codex": "Codex",
+                "other": "CLI khác"
+            },
+            "kinds": {
+                "owner": "Của bạn",
+                "agent": "Agent"
+            },
+            "states": {
+                "starting": "Đang bắt đầu",
+                "working": "Đang làm việc",
+                "needsYou": "Cần bạn xử lý",
+                "done": "Xong",
+                "idle": "Nhàn rỗi",
+                "ended": "Đã kết thúc",
+                "consentManage": "Để dùng phiên của chủ sở hữu, cần bật quản lý trên máy tính này.",
+                "consentCommand": "Chạy lệnh này trên {node}:",
+                "consentWork": "Để dùng Agent, cần bật nhận việc trên máy tính này: ever-works-node start --work",
+                "daemonDown": "Daemon quản lý phiên không chạy trên {node}: {reason}",
+                "daemonDownNoReason": "Daemon quản lý phiên không chạy trên {node}.",
+                "daemonDownBody": "Daemon tự khởi động khi node chạy với --manage hoặc --work. Nếu vẫn tiếp tục lỗi, hãy chạy ever-works-node doctor trên {node} để biết nguyên nhân.",
+                "offline": "{node} đang ngoại tuyến (hoạt động lần cuối {relative}). Các phiên trên máy này được liệt kê bên dưới cùng màn hình cuối của chúng.",
+                "offlineNever": "{node} đang ngoại tuyến. Các phiên trên máy này được liệt kê bên dưới cùng màn hình cuối của chúng.",
+                "retry": "Thử lại",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép",
+                "withQualifier": "{state} · {qualifier}",
+                "reasonPermission": "xin quyền",
+                "reasonQuestion": "câu hỏi",
+                "reasonBlocked": "bị chặn",
+                "reasonFailed": "thất bại",
+                "outcomeSuccess": "thành công",
+                "outcomeFailure": "thất bại",
+                "outcomeCancelled": "đã hủy",
+                "outcomeInterrupted": "đã dừng",
+                "outcomeUnconfirmed": "không có kết quả"
+            },
+            "tab": {
+                "live": "Đang chạy",
+                "ended": "Đã kết thúc",
+                "empty": "Chưa có phiên nào trên {node}.",
+                "emptyBody": "Bắt đầu một shell hoặc Agent tại đây, nó sẽ tiếp tục chạy khi bạn đóng tab.",
+                "newSession": "Phiên mới",
+                "loadFailed": "Không thể tải các phiên.",
+                "retry": "Thử lại",
+                "startedByYou": "do bạn bắt đầu",
+                "startedByOther": "do người khác bắt đầu",
+                "startedByAgent": "do một Agent bắt đầu",
+                "noLive": "Hiện không có gì đang chạy trên {node}."
+            },
+            "start": {
+                "title": "Phiên mới",
+                "who": "Ai",
+                "you": "Bạn: chạy với tư cách của bạn, trong tài khoản đăng nhập của bạn",
+                "agent": "Agent: được cô lập, có lượt chạy riêng",
+                "what": "Chạy gì",
+                "where": "Ở đâu",
+                "folderLabel": "Thư mục trên {node}",
+                "folderPlaceholder": "~/code/app",
+                "recent": "Gần đây",
+                "inFolder": "trong thư mục này",
+                "worktreeLater": "Worktree mới có trong phần Checkout",
+                "checkoutNotReady": "Checkout mới đang ở trạng thái {state} và chưa sẵn sàng",
+                "creatingCheckout": "Đang tạo checkout trên {node}…",
+                "notInstalled": "chưa cài đặt trên {node}",
+                "firstMessage": "Tin nhắn đầu tiên",
+                "firstMessageHint": "Được nhập vào {provider} khi khởi động. Không bắt buộc với phiên của chính bạn.",
+                "sessionTitle": "Tiêu đề",
+                "sessionTitlePlaceholder": "Để trống sẽ đặt theo tên thư mục",
+                "submit": "Bắt đầu phiên",
+                "starting": "Đang bắt đầu…",
+                "cancel": "Hủy",
+                "costOwner": "Phiên này dùng tài khoản {provider} của chính bạn trên {node}. Ever Works không tính phí token cho phiên này.",
+                "costShell": "Một shell trên {node}, trong tài khoản đăng nhập của chính bạn. Không tính phí.",
+                "costAgent": "{agent} chạy cô lập trên {node}, dùng cấu hình riêng chứ không bao giờ dùng cấu hình của bạn. Lượt chạy xuất hiện trong Hoạt động → Lượt chạy kèm chi phí.",
+                "noConsent": "Phiên của chủ sở hữu cần --manage trên {node}.",
+                "failed": "Không thể bắt đầu phiên.",
+                "agentPick": "Agent",
+                "noAgents": "Bạn chưa có Agent nào. Hãy tạo một Agent trong trang Agents trước.",
+                "agentShellNot": "Agent điều khiển CLI, không phải shell",
+                "firstMessageRequired": "Bắt buộc với phiên của Agent: việc Agent cần làm (3–4.000 ký tự).",
+                "queuedHint": "Phiên bắt đầu ngay khi {node} có chỗ trống; cho đến lúc đó phiên sẽ chờ."
+            },
+            "detail": {
+                "back": "Phiên",
+                "loading": "Đang tải phiên…",
+                "notFound": "Phiên này không còn ở đây nữa.",
+                "driving": "Bạn đang điều khiển",
+                "watching": "Bạn đang xem",
+                "watchingDriven": "Đang xem · {others, plural, other {# người khác đang điều khiển}}",
+                "nobodyDriving": "Không ai điều khiển",
+                "watchers": "{count, plural, =0 {Không có ai khác ở đây} other {# người khác ở đây}}",
+                "isolated": "Được cô lập: cấu hình riêng của {agent} trên {node}",
+                "takeKeyboard": "Dùng bàn phím",
+                "watchOnly": "Chỉ xem",
+                "starting": "Đang kết nối với {node}…",
+                "reconnecting": "Đang kết nối lại với {node}…",
+                "heldInput": "Bạn đã nhập {count, plural, other {# dòng}} khi ngoại tuyến.",
+                "sendHeld": "Gửi các dòng này",
+                "discardHeld": "Bỏ",
+                "endedExit": "Kết thúc: {time} · thoát với mã {code}",
+                "endedUser": "Kết thúc: {time} · do người dùng kết thúc",
+                "endedAgent": "Kết thúc: {time} · do Agent kết thúc",
+                "endedNodeRestart": "Kết thúc: {time} · {node} đã khởi động lại, màn hình phía trên là màn hình cuối được lưu",
+                "endedDrain": "Kết thúc: {time} · rút việc Fleet",
+                "endedKillSwitch": "Kết thúc: {time} · lệnh dừng Fleet",
+                "endedLost": "Kết thúc: {time} · mất tiến trình, không rõ mã thoát",
+                "endedTimeout": "Kết thúc: {time} · không hề xác nhận đã bắt đầu",
+                "killSwitch": "Tạm dừng do lệnh dừng Fleet: {reason}",
+                "killSwitchNoReason": "Tạm dừng do lệnh dừng Fleet. Không thể nhập liệu, nhưng phiên vẫn tiếp tục chạy.",
+                "drainWarning": "Phiên này kết thúc sau {countdown} (rút việc Fleet)",
+                "slowViewer": "Tab này không theo kịp nên đã được kết nối lại.",
+                "notRecording": "Không ghi: bộ lưu trữ không khả dụng",
+                "sendTo": "Gửi đến {who}",
+                "send": "Gửi",
+                "composerPlaceholder": "Nhắn cho {provider}…",
+                "size": "{cols}×{rows}",
+                "bandwidth": "{rate}/s",
+                "lastScreen": "Màn hình cuối mà {node} đã lưu",
+                "noLastScreen": "Không có màn hình nào được lưu cho phiên này.",
+                "refusedGeneric": "Hiện bạn không thể kết nối với phiên này.",
+                "inputRefused": "Chưa gửi được: {hint}",
+                "startedBy": "Người bắt đầu: {who}",
+                "startedByYou": "bạn",
+                "startedByOther": "người khác",
+                "startedByAgent": "một Agent",
+                "runningFor": "đang chạy {elapsed}",
+                "ranFor": "đã chạy {elapsed}",
+                "releaseKeyboard": "Nhấn Esc hai lần để rời terminal.",
+                "reconnect": "Kết nối lại",
+                "rename": "Đổi tên",
+                "end": "Kết thúc…",
+                "restart": "Khởi động lại",
+                "copyLink": "Sao chép liên kết",
+                "shortcuts": "Phím tắt bàn phím",
+                "waiting": "Đang chờ chỗ trống trên {node}…",
+                "openRun": "Mở lượt chạy",
+                "recording": "Đang ghi",
+                "recordOn": "Ghi lại",
+                "recordOff": "Dừng ghi",
+                "notRecordingNow": "Không ghi",
+                "rewatch": "Xem lại"
+            },
+            "shortcuts": {
+                "title": "Phím tắt của phiên",
+                "takeKeyboard": "Dùng bàn phím",
+                "watchOnly": "Chỉ xem",
+                "rename": "Đổi tên",
+                "end": "Kết thúc phiên",
+                "newSession": "Phiên mới trên máy tính này",
+                "help": "Hiển thị bảng này",
+                "release": "Rời terminal: phím duy nhất trang giữ lại khi bạn điều khiển",
+                "close": "Đóng"
+            },
+            "actions": {
+                "menu": "Thao tác với phiên",
+                "open": "Mở",
+                "rename": "Đổi tên",
+                "copyLink": "Sao chép liên kết",
+                "linkCopied": "Đã sao chép liên kết",
+                "end": "Kết thúc…",
+                "restart": "Khởi động lại",
+                "renameTitle": "Đổi tên phiên",
+                "renameLabel": "Tiêu đề",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "restarted": "Đã khởi động lại",
+                "renamed": "Đã đổi tên",
+                "ended": "Đã kết thúc",
+                "failed": "Không thực hiện được: {hint}",
+                "failedGeneric": "Không thực hiện được."
+            },
+            "confirm": {
+                "endTitle": "Kết thúc “{title}” trên {node}?",
+                "endBody": "Tiến trình sẽ dừng. Màn hình được giữ lại và bạn có thể khởi động lại sau.",
+                "endRun": "Lượt chạy của {agent} cũng kết thúc theo.",
+                "end": "Kết thúc",
+                "ending": "Đang kết thúc…",
+                "cancel": "Hủy"
+            },
+            "limits": {
+                "sessions": "{node} đã có {count} phiên. Hãy kết thúc một phiên để bắt đầu phiên khác."
+            },
+            "a11y": {
+                "pane": "Terminal của {title} trên {node}. {role}.",
+                "newSessionMenu": "Phiên mới trên {node}",
+                "cardFull": "{who}, {title}, {state}, trên {node}"
+            },
+            "agentBlock": {
+                "title": "Phiên",
+                "empty": "{agent} chưa có phiên nào trên các máy tính của bạn.",
+                "loadFailed": "Không thể tải các phiên."
+            },
+            "replay": {
+                "title": "Xem lại · {title} · {node} · {date}",
+                "loading": "Đang tải bản ghi…",
+                "notRecorded": "Phiên này không được ghi lại.",
+                "expired": "Bản ghi đã bị xóa sau {days} ngày.",
+                "nothingYet": "Chưa có gì được ghi lại.",
+                "driverSpan": "{name} điều khiển {from}–{to}",
+                "someone": "Ai đó",
+                "anAgent": "Agent",
+                "play": "Phát",
+                "pause": "Tạm dừng",
+                "restart": "Từ đầu",
+                "back10": "Lùi 10 giây",
+                "forward10": "Tiến 10 giây",
+                "speed": "Tốc độ",
+                "position": "Vị trí {at} trên {total}",
+                "failed": "Không thể tải bản ghi."
+            },
+            "card": {
+                "you": "Bạn: {text}",
+                "agent": "{who}: {text}",
+                "agentFallback": "Agent",
+                "exited": "thoát với mã {code}",
+                "unconfirmed": "{node} đã khởi động lại trước khi phiên này hoàn tất",
+                "needsYouNoPrompt": "Đang chờ bạn. Mở phiên để xem phiên cần gì",
+                "waiting": "chờ {span}",
+                "doneAgo": "xong {span} trước",
+                "workingFor": "làm việc {span}",
+                "idleFor": "nhàn rỗi {span}",
+                "endedAgo": "kết thúc {span} trước",
+                "startingFor": "đang bắt đầu {span}",
+                "fromScreen": "theo màn hình",
+                "openRun": "Mở lượt chạy"
+            },
+            "statusSource": {
+                "hooks": "Trạng thái lấy từ hook của {provider}",
+                "partial": "Trạng thái xin quyền được xác định theo màn hình. Hãy cập nhật {provider} trên {node} để có trạng thái chính xác",
+                "codex": "Trạng thái theo màn hình (Codex chỉ báo khi một lượt trả lời kết thúc)",
+                "screen": "Trạng thái theo màn hình",
+                "fromScreen": "theo màn hình",
+                "shell": "Shell: không có trạng thái Agent",
+                "notifyReplaced": "Lệnh notify Codex của riêng bạn không chạy trong phiên này",
+                "noTokens": "Việc lấy trạng thái không tốn token của mô hình"
+            },
+            "hookHealth": {
+                "badToken": "Có chương trình trên {node} đang gửi đến endpoint hook bằng token không hợp lệ ({count} lần trong phút vừa qua)",
+                "spooled": "{count} sự kiện hook đang được lưu tạm trên {node} và sẽ được áp dụng khi node hoạt động trở lại"
+            },
+            "attention": {
+                "asks": "Hỏi: {prompt}",
+                "fallbackLabel": "Đang chờ bạn trả lời",
+                "escDeny": "Esc = Từ chối",
+                "escKeep": "Nhấn Esc vẫn giữ câu hỏi",
+                "orType": "hoặc nhập câu trả lời",
+                "send": "Gửi",
+                "killSwitch": "Tạm dừng do lệnh dừng Fleet, câu trả lời không được gửi",
+                "alreadyAnswered": "Đã được trả lời trong terminal",
+                "unreachable": "Không thể kết nối với {node}, câu trả lời sẽ không được gửi",
+                "failed": "Câu trả lời chưa được gửi",
+                "retry": "Thử lại"
+            },
+            "board": {
+                "heading": "Phiên",
+                "needsYou": "Cần bạn xử lý",
+                "working": "Đang làm việc",
+                "done": "Xong",
+                "idle": "Nhàn rỗi",
+                "emptyNeedsYou": "Không có gì cần bạn xử lý",
+                "emptyWorking": "Không có phiên nào đang làm việc",
+                "emptyDone": "Hôm nay chưa có phiên nào xong",
+                "emptyIdle": "Không có phiên nào nhàn rỗi",
+                "empty": "Chưa có phiên nào. Bắt đầu một phiên trên máy tính, phiên sẽ xuất hiện ở đây cùng những gì cần bạn xử lý.",
+                "newSession": "Bắt đầu phiên trên máy tính",
+                "toggleBoard": "Bảng Kanban",
+                "toggleList": "Danh sách",
+                "filterAgent": "Agent",
+                "filterComputer": "Máy tính",
+                "filterKind": "Loại",
+                "filterState": "Trạng thái",
+                "allAgents": "Tất cả Agent",
+                "allComputers": "Tất cả máy tính",
+                "allKinds": "Tất cả loại",
+                "allStates": "Tất cả trạng thái",
+                "loadFailed": "Không thể tải các phiên.",
+                "moved": "{title} đã chuyển sang {column}."
+            },
+            "list": {
+                "day": "Ngày",
+                "week": "Tuần",
+                "you": "Bạn",
+                "shells": "Shell",
+                "anAgent": "Một Agent",
+                "dayHeading": "{period} · {who} ({count})",
+                "weekHeading": "Tuần {period} · {who} ({count})",
+                "answer": "Trả lời",
+                "reasons": {
+                    "exit": "mã thoát {code}",
+                    "user": "do người dùng kết thúc",
+                    "agent": "do Agent của phiên kết thúc",
+                    "nodeRestart": "máy tính đã khởi động lại",
+                    "timeout": "hết thời gian",
+                    "killSwitch": "lệnh dừng Fleet",
+                    "drain": "bị rút việc"
+                }
+            },
+            "byComputer": {
+                "online": "trực tuyến",
+                "offline": "ngoại tuyến",
+                "sessions": "{count, plural, other {# phiên}}",
+                "manageOnly": "Để dùng Agent, cần bật nhận việc tại đây",
+                "newSession": "Phiên mới",
+                "noComputers": "Chưa có máy tính nào. Hãy thêm trong Fleet → Máy tính."
+            },
+            "palette": {
+                "needsYou": "Cần bạn xử lý",
+                "recent": "Phiên gần đây"
+            }
+        },
+        "actions": {
+            "cancel": "Hủy",
+            "anyway": "Vẫn {action}",
+            "typeNameToConfirm": "Nhập {name} để xác nhận:",
+            "rootRequired": {
+                "title": "{name} cần mật khẩu của bạn cho thao tác này",
+                "body": "Ever Works không bao giờ hỏi mật khẩu. Chạy lệnh này trên {name}:",
+                "help": "Hoặc cho phép người dùng của node chạy lệnh mà không cần mật khẩu: xem “Root actions” trong tài liệu Fleet.",
+                "windowsTitle": "{name} cần quyền quản trị viên cho thao tác này",
+                "windowsBody": "Chạy trong PowerShell có quyền quản trị viên trên {name}:",
+                "windowsHelp": "Hoặc chạy node với quyền quản trị viên: xem “Root actions” trong tài liệu Fleet.",
+                "copy": "Sao chép lệnh",
+                "close": "Đóng"
+            },
+            "states": {
+                "asking": "Đang hỏi {name}…",
+                "slow": "{name} chưa trả lời. Máy có thể đang bận.",
+                "offline": "{name} đang ngoại tuyến. Hãy thử lại khi máy hoạt động trở lại.",
+                "consentMissing": "Quản lý máy đang tắt trên {name} nên không thể hiển thị {family} của máy này. Chạy lệnh này trên máy đó:",
+                "permissionDenied": "Chỉ chủ sở hữu của {name} mới xem hoặc thay đổi được {family} của máy này.",
+                "killSwitch": "Mọi máy tính đã bị dừng. Các thao tác trực tiếp tạm dừng cho đến khi lệnh dừng được gỡ bỏ trong Cài đặt → Fleet.",
+                "killSwitchLastKnown": "Mọi máy tính đã bị dừng, đang hiển thị câu trả lời gần nhất. Các thao tác đã tạm dừng.",
+                "lastKnown": "{name} không trả lời lần làm mới gần nhất, đang hiển thị câu trả lời trước đó.",
+                "unsupported": "{name} chưa làm được việc này.",
+                "notFound": "Máy tính này không còn ở đây nữa.",
+                "failed": "Không thể đọc {family} trên {name}.",
+                "tryAgain": "Thử lại"
+            }
+        },
+        "logs": {
+            "palette": "Nhật ký trên {name}",
+            "groups": {
+                "system": "Hệ thống",
+                "files": "Tệp",
+                "containers": "Container",
+                "services": "Dịch vụ",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "nhật ký hệ thống",
+                "file": "tệp",
+                "container": "container",
+                "service": "dịch vụ",
+                "runner": "runner Actions"
+            },
+            "sources": {
+                "title": "Nguồn",
+                "refresh": "Làm mới danh sách nhật ký",
+                "every": "{seconds} giây",
+                "loading": "Đang hỏi {node} về các nhật ký…",
+                "rootOnly": "chỉ dành cho root",
+                "needsAdmin": "cần quyền quản trị viên",
+                "gone": "không còn nữa",
+                "failed": "thất bại",
+                "openFile": "Mở tệp…",
+                "openFilePlaceholder": "Mở tệp… ví dụ /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Nhập đường dẫn đầy đủ, bắt đầu bằng / hoặc ký tự ổ đĩa."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Chọn một nhật ký ở bên trái để đọc.",
+                "live": "● TRỰC TIẾP",
+                "reconnecting": "○ ĐANG KẾT NỐI LẠI",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "follow": "Theo dõi",
+                "following": "Đang theo dõi",
+                "notFollowing": "Không theo dõi. Cuộn xuống cuối để theo dõi lại.",
+                "filterPlaceholder": "lọc…",
+                "copySelection": "Sao chép phần đã chọn",
+                "copyAllShown": "Sao chép toàn bộ phần hiển thị",
+                "copied": "Đã sao chép",
+                "download": "Tải xuống các dòng đang hiển thị",
+                "jumpToLatest": "↓ {count} dòng mới: chuyển đến mới nhất",
+                "reopen": "Mở lại",
+                "loadEarlier": "Tải 500 dòng trước đó",
+                "loadingEarlier": "Đang tải các dòng trước đó…",
+                "noEarlier": "Không có dòng nào trước đó",
+                "noEarlierContainer": "Nhật ký container không giữ các dòng trước đó ở đây; log driver của Docker giới hạn chúng",
+                "levelError": "✖ lỗi",
+                "levelWarning": "⚠ cảnh báo",
+                "footerFollowing": "Đang theo dõi",
+                "footerPaused": "Đã tạm dừng · {count} dòng mới",
+                "footerFiltered": "hiển thị {shown} trên {held} dòng · bộ lọc: {filter}",
+                "footerHeld": "đang giữ {count} dòng",
+                "footerBytes": "đã đọc {bytes}",
+                "footerRedactions": "{count, plural, other {# chỗ đã che}}",
+                "footerDropped": "Đã bỏ qua {count} dòng: nhật ký nhanh hơn đường truyền",
+                "footerDiscarded": "Đã bỏ {count} dòng cũ (giữ tối đa 5.000 dòng)",
+                "mergedTitle": "{title} · {count} nguồn · {node}",
+                "mergedTitleNoName": "Đã gộp {count} nhật ký · {node}",
+                "mergedHint": "Giữ Ctrl hoặc ⌘ rồi nhấp vào một nguồn để thêm vào chế độ xem này (tối đa 12)."
+            },
+            "notices": {
+                "groupMembership": "Chỉ có các mục của người dùng này. Để xem toàn bộ nhật ký hệ thống, hãy chạy trên {node}:",
+                "groupMembershipAfter": "rồi đăng nhập lại.",
+                "gone": "{source} không còn nữa",
+                "stopped": "{source} đã dừng"
+            },
+            "states": {
+                "loading": "Đang hỏi {node} 500 dòng cuối…",
+                "loadingSlow": "{node} chưa trả lời. Máy có thể đang bận.",
+                "loadingAbandoned": "{node} không trả lời",
+                "error": "Không thể đọc {source} trên {node}",
+                "listError": "Không thể liệt kê các nhật ký trên {node}.",
+                "tryAgain": "Thử lại",
+                "empty": "Chưa có gì để đọc trên {node}",
+                "emptyBody": "Không có tệp nhật ký nào trong các thư mục được chia sẻ của máy tính này, không có container nào, và người dùng của node không đọc được nhật ký hệ thống. Hãy chia sẻ một thư mục bằng --files-root hoặc cài đặt Docker rồi quay lại.",
+                "offline": "{node} đang ngoại tuyến (hoạt động lần cuối {relative}).",
+                "offlineNever": "{node} đang ngoại tuyến.",
+                "unreachable": "{node} hiện chưa kết nối.",
+                "consentMissing": "Để xem nhật ký, cần bật quản lý máy cho máy tính này.",
+                "consentCommand": "Chạy lệnh này trên {node}:",
+                "permissionDenied": "Chỉ chủ sở hữu của {node} mới đọc được nhật ký của máy này.",
+                "desktopNode": "Chưa khả dụng trên loại node này.",
+                "killSwitch": "Đã ngừng theo dõi: mọi máy tính đã bị dừng.",
+                "killSwitchTab": "Mọi máy tính đã bị dừng. Nhật ký sẽ mở lại được khi lệnh dừng được gỡ bỏ.",
+                "lost": "Đã mất luồng trực tiếp. Hãy mở lại để tiếp tục."
+            },
+            "a11y": {
+                "sources": "Nguồn nhật ký",
+                "region": "Nhật ký: {source}",
+                "following": "Đang theo dõi",
+                "paused": "Đã tạm dừng, {count} dòng mới"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Thư mục gốc",
+                "checkout": "{name} (checkout)",
+                "workspace": "Thư mục gốc của không gian làm việc",
+                "loading": "Đang đọc các thư mục trên {node}…"
+            },
+            "breadcrumb": {
+                "label": "Thư mục",
+                "top": "Cấp trên cùng của {root}"
+            },
+            "hidden": "Tệp ẩn",
+            "refresh": "Làm mới",
+            "loading": "Đang liệt kê {folder}…",
+            "grid": {
+                "label": "Tệp trong {folder}",
+                "name": "Tên",
+                "size": "Kích thước",
+                "modified": "Ngày sửa đổi",
+                "kind": "Loại",
+                "select": "Chọn {name}",
+                "selectAll": "Chọn tất cả",
+                "parent": "Lên một thư mục",
+                "empty": "Thư mục này trống.",
+                "truncated": "Đang hiển thị {shown} mục đầu tiên trong tổng số {total}. Mỗi lần hãy chọn ít hơn 5.000 mục.",
+                "open": "Mở {name}",
+                "kinds": {
+                    "file": "tệp",
+                    "folder": "thư mục",
+                    "link": "liên kết",
+                    "other": "khác"
+                },
+                "flags": {
+                    "credential": "giống thông tin xác thực",
+                    "linkInside": "liên kết (nằm trong thư mục gốc)",
+                    "linkOutside": "trỏ ra ngoài thư mục gốc",
+                    "linkBroken": "liên kết hỏng"
+                },
+                "keyboardHint": "Phím mũi tên để di chuyển, Space để chọn, Enter để mở, Backspace để lên cấp trên."
+            },
+            "actions": {
+                "selected": "{count, plural, other {Đã chọn #}} · {size}",
+                "download": "Tải xuống",
+                "upload": "Tải tệp lên",
+                "uploadFolder": "Tải thư mục lên",
+                "copy": "Sao chép sang máy tính khác…",
+                "delete": "Xóa",
+                "tooMany": "Hãy chọn ít hơn 5.000 mục",
+                "checking": "Đang kiểm tra…",
+                "dropHint": "Thả tệp vào đây để tải lên {folder}"
+            },
+            "conflicts": {
+                "title": "{count} trên {total} mục đã có trong {folder}",
+                "line": "{size} · sửa đổi {when} trên {node}",
+                "replace": "Thay thế",
+                "skip": "Bỏ qua",
+                "others": "{count, plural, =0 {} other {# mục còn lại là mới.}}",
+                "cancel": "Hủy",
+                "skipAll": "Bỏ qua tất cả",
+                "replaceAll": "Thay thế tất cả",
+                "upload": "Tải lên",
+                "tooManyChoices": "Quá nhiều lựa chọn riêng lẻ. Hãy dùng Thay thế tất cả hoặc Bỏ qua tất cả."
+            },
+            "delete": {
+                "titleOne": "Xóa {name} khỏi {node}?",
+                "titleMany": "Xóa {count} mục khỏi {folder} trên {node}?",
+                "body": "Không thể hoàn tác thao tác này.",
+                "typeOne": "Nhập tên của mục này để xác nhận:",
+                "typeMany": "Nhập tên thư mục ({name}) để xác nhận:",
+                "cancel": "Hủy",
+                "confirm": "Xóa",
+                "working": "Đang xóa…",
+                "done": "{count, plural, other {Đã xóa # mục.}}"
+            },
+            "credential": {
+                "title": "Đây có vẻ là tệp thông tin xác thực ({name}). Vẫn tải xuống?",
+                "titleMany": "{count, plural, other {# tệp có vẻ là tệp thông tin xác thực}} ({name}…). Vẫn tải xuống?",
+                "body": "Tệp chỉ được gửi đến trình duyệt của bạn.",
+                "cancel": "Hủy",
+                "confirm": "Tải xuống",
+                "titleCopy": "Đây có vẻ là tệp thông tin xác thực ({name}). Vẫn sao chép?"
+            },
+            "operations": {
+                "title": "Thao tác",
+                "download": "⬇ {label} → trình duyệt của bạn",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Hủy",
+                "done": "Xong: {size} trong {seconds} giây",
+                "cancelled": "Đã hủy: đã chuyển {moved}; không để lại tệp dở dang nào trên {node}.",
+                "interrupted": "Bị gián đoạn: {node} đã ngoại tuyến sau khi chuyển được {moved}.",
+                "failed": "Thất bại: {hint}",
+                "starting": "Đang bắt đầu…",
+                "uploaded": "{count, plural, other {Đã tải lên # mục}}: thay thế {replaced}, bỏ qua {skipped}."
+            },
+            "footer": {
+                "roots": "Chỉ các thư mục gốc này hiển thị trên {node}: {list}.",
+                "checkouts": "{count, plural, other {# checkout}}",
+                "workspace": "thư mục gốc của không gian làm việc",
+                "howRoots": "Cách hoạt động của thư mục gốc",
+                "cost": "Việc chuyển tệp không tốn tín dụng; lần này đã chuyển {current} qua Ever Works. Hôm nay: {today}.",
+                "costIdle": "Việc chuyển tệp không tốn tín dụng. Hôm nay: {today} qua Ever Works."
+            },
+            "states": {
+                "offline": "{node} đang ngoại tuyến (hoạt động lần cuối {relative})",
+                "offlineNever": "{node} đang ngoại tuyến",
+                "consentMissing": "Quản lý máy đang tắt trên {node}",
+                "consentCommand": "Chạy lệnh này trên {node}:",
+                "noRoots": "{node} không có thư mục nào mà Ever Works được phép hiển thị",
+                "noRootsCommand": "Thêm một thư mục trên {node}:",
+                "permissionDenied": "Chỉ chủ sở hữu của {node} mới duyệt được tệp trên máy này",
+                "desktopNode": "Chưa khả dụng trên loại máy tính này",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "unreachable": "Không thể kết nối với {node}",
+                "listError": "{node} không liệt kê được thư mục này",
+                "tryAgain": "Thử lại"
+            },
+            "errors": {
+                "entries": "Hãy chọn ít hơn 5.000 mục",
+                "bytes": "Mỗi lần chuyển tối đa 2 GB. Hãy chọn ít hơn",
+                "name": "Máy tính này không chấp nhận tên {name}",
+                "generic": "Có gì đó không ổn: {hint}"
+            },
+            "a11y": {
+                "notices": "Thông báo về tệp"
+            },
+            "copy": {
+                "title": "Sao chép {count, plural, other {# mục}} ({size}) từ {node}",
+                "through": "Đi qua Ever Works; {from} và {to} không bao giờ liên lạc trực tiếp với nhau.",
+                "another": "máy tính còn lại",
+                "computer": "Đến máy tính",
+                "loading": "Đang đọc các máy tính của bạn…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "chưa khả dụng trên loại máy tính này",
+                    "offline": "ngoại tuyến",
+                    "unmanaged": "quản lý đang tắt",
+                    "noFolders": "không có thư mục được chia sẻ"
+                },
+                "root": "Thư mục gốc",
+                "folder": "Thư mục",
+                "badFolder": "Đường dẫn này ra ngoài thư mục gốc",
+                "browse": "Thư mục",
+                "cancel": "Hủy",
+                "submit": "Kiểm tra và sao chép",
+                "unreachable": "Không thể kết nối với máy tính đó",
+                "started": "Đang sao chép {count, plural, other {# mục}} sang {node}…"
+            }
+        },
+        "usage": {
+            "payerNote": "Giá niêm yết: chi phí nếu dùng khóa trả theo mức sử dụng. Tài khoản đăng nhập của chính máy đã chi trả; Ever Works không tính phí gì.",
+            "chip": {
+                "cost": "{cost} · giá niêm yết",
+                "tokensOnly": "chỉ token · {tokens}",
+                "tokensOnlyModel": "chỉ token · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "Công việc của mô hình trên {computer} · {cost} theo giá niêm yết (v{version}) · {in} đầu vào · {out} đầu ra · {cache} bộ nhớ đệm",
+                "lineTokensOnly": "Công việc của mô hình trên {computer} · chỉ token · {in} đầu vào · {out} đầu ra · {cache} bộ nhớ đệm",
+                "unknownModels": "Không có trong bảng giá (chỉ token, không có số tiền): {models}"
+            },
+            "overview": {
+                "title": "Mức sử dụng",
+                "loading": "Đang tải mức sử dụng…",
+                "line": "Mức sử dụng 7 ngày · {cost} · đang bật quét · lần quét cuối {age} trước",
+                "lineNoScan": "Mức sử dụng 7 ngày · {cost} · đang bật quét · chưa quét lần nào",
+                "tokensOnly": "chỉ token",
+                "offline": "ngoại tuyến",
+                "catchingUp": "đang quét bù · đã quét {pct}%",
+                "open": "Mở mức sử dụng",
+                "off": "Quét mức sử dụng đang tắt, hãy chạy `ever-works-node start --usage-scan` trên {computer}",
+                "unsupported": "Cập nhật node trên {computer} để báo cáo mức sử dụng",
+                "error": "Không thể tải mức sử dụng: {hint}"
+            },
+            "tab": {
+                "periodLabel": "Khoảng thời gian",
+                "periods": {
+                    "today": "Hôm nay",
+                    "d7": "7 ngày",
+                    "d30": "30 ngày",
+                    "d90": "90 ngày"
+                },
+                "totals": "{cost} theo giá niêm yết · {tokens} token · {requests} yêu cầu",
+                "topModel": "mô hình dùng nhiều nhất {model}",
+                "tokensOnly": "chỉ token",
+                "unknownModels": "không gồm {count} yêu cầu trên các mô hình không xác định ({models}): chỉ token",
+                "excludedNodes": "Không hiển thị: {count} máy tính bạn không được xem",
+                "otherHidden": "Không hiển thị: các phiên không bắt đầu từ Ever Works trên những máy tính không thuộc sở hữu của bạn",
+                "priceList": "Tính theo giá niêm yết của mô hình v{version}.",
+                "priceListMixed": "Tính theo giá niêm yết của mô hình {versions}; v{version} có hiệu lực từ {since}.",
+                "catchingUp": "đang quét bù · đã quét {pct}% trên {computer}",
+                "byModel": "Theo mô hình",
+                "nothingYet": "Chưa ghi nhận gì trong khoảng thời gian này.",
+                "unknownModel": "(không xác định) {model}",
+                "requests": "{count} yêu cầu",
+                "byComputer": "Theo máy tính",
+                "offline": "ngoại tuyến",
+                "scannedAgo": "đã quét {age} trước",
+                "noScanYet": "chưa quét lần nào",
+                "scanOff": "Quét mức sử dụng đang tắt",
+                "rescan": "Quét ngay",
+                "rescanQueued": "đã yêu cầu quét",
+                "busiestCheckouts": "Checkout dùng nhiều nhất",
+                "otherFolders": "các thư mục khác",
+                "onComputer": "trên {computer}",
+                "sessions": "Phiên",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "một Agent",
+                "ownerSessions": "phiên của chủ sở hữu {count}",
+                "otherSessions": "khác (không bắt đầu từ Ever Works) {count}",
+                "otherNotShown": "khác: không hiển thị",
+                "filterComputer": "Máy tính: {computer}",
+                "filterModel": "Mô hình: {model}",
+                "clearFilter": "Xóa bộ lọc",
+                "failed": "Không thể tải mức sử dụng",
+                "empty": {
+                    "title": "Chưa có máy tính nào báo cáo mức sử dụng",
+                    "command": "Bật trên một máy tính:",
+                    "promise": "Nội dung được quét: {sentence}."
+                },
+                "exportCsv": "Xuất CSV"
+            },
+            "agent": {
+                "title": "Công việc Fleet theo máy tính: 30 ngày qua, theo giá niêm yết",
+                "row": "{cost} · {requests} yêu cầu",
+                "tokensOnly": "chỉ token",
+                "none": "Không ghi nhận công việc Fleet nào của Agent này trong 30 ngày qua.",
+                "error": "Không thể tải mức sử dụng Fleet: {hint}"
+            },
+            "schedule": {
+                "cost": "lượt chạy cuối {last} · 30 ngày {month} · giá niêm yết",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Mức sử dụng Fleet",
+                "usageOn": "Mức sử dụng trên {name}"
+            },
+            "prices": {
+                "title": "Bảng giá v{version}: có hiệu lực từ {since}",
+                "loading": "Đang tải bảng giá…",
+                "history": "Phiên bản: {versions}. Các số tiền giữ nguyên phiên bản đã dùng để tính giá.",
+                "model": "Mô hình",
+                "in": "Đầu vào",
+                "out": "Đầu ra",
+                "cacheRead": "Đọc bộ nhớ đệm",
+                "cacheWrite": "Ghi bộ nhớ đệm",
+                "perMillion": "Đô la Mỹ cho mỗi triệu token, theo mức giá trả theo mức sử dụng do các nhà cung cấp công bố."
+            }
+        },
+        "agents": {
+            "title": "Agent",
+            "noneReady": "Trực tuyến, nhưng hiện không có Agent nào có thể làm việc trên máy tính này.",
+            "noneInstalledOnline": "Trực tuyến, nhưng chưa có CLI Agent nào được cài đặt trên máy tính này.",
+            "noneInstalled": "Chưa có CLI Agent nào được cài đặt trên máy tính này.",
+            "unknown": "Trạng thái Agent không xác định. Hãy cập nhật node trên máy tính này để xem.",
+            "status": {
+                "ready": "Sẵn sàng",
+                "not_signed_in": "Chưa đăng nhập",
+                "access_denied": "Quyền truy cập bị từ chối",
+                "limit_reached": "Đã đạt giới hạn",
+                "not_installed": "Chưa cài đặt",
+                "unsupported": "Không được hỗ trợ",
+                "unknown": "Không xác định"
+            },
+            "authMethod": {
+                "subscription": "Gói đăng ký",
+                "api_key": "Khóa API",
+                "access_token": "Token truy cập",
+                "cloud_provider": "Nhà cung cấp đám mây",
+                "none": "Chưa đăng nhập",
+                "unknown": "Không xác định được cách đăng nhập"
+            },
+            "resetsIn": {
+                "soon": "sắp được đặt lại",
+                "minute": "đặt lại sau {value} phút",
+                "hour": "đặt lại sau {value} giờ",
+                "day": "đặt lại sau {value} ngày"
+            },
+            "window": {
+                "five_hour": "Giới hạn 5 giờ",
+                "weekly": "Giới hạn hằng tuần",
+                "weekly_opus": "Giới hạn hằng tuần (Opus)",
+                "weekly_sonnet": "Giới hạn hằng tuần (Sonnet)",
+                "overage": "Mức sử dụng thêm",
+                "primary": "Giới hạn chính",
+                "secondary": "Giới hạn phụ",
+                "usage": "Giới hạn sử dụng"
+            },
+            "usage": "{window}: đã dùng {percent}%",
+            "usageLimited": "{window}: đã đạt",
+            "lastSuccess": "Lượt chạy thành công gần nhất: {when}",
+            "lastSuccessNever": "Chưa ghi nhận lượt chạy thành công nào",
+            "ago": {
+                "second": "{value} giây trước",
+                "minute": "{value} phút trước",
+                "hour": "{value} giờ trước",
+                "day": "{value} ngày trước"
+            },
+            "runs": {
+                "last24h": "Lượt chạy, 24 giờ qua",
+                "last7d": "Lượt chạy, 7 ngày qua",
+                "counts": "{runs} hoàn tất, {failed} thất bại",
+                "cost": "đã chi {amount}",
+                "countsFloor": "ít nhất {runs} hoàn tất, ít nhất {failed} thất bại"
+            },
+            "undetermined": "Không thể xác định liệu có Agent nào làm việc được trên máy tính này hay không.",
+            "reason": {
+                "org_access_disabled": "Tổ chức đã tắt quyền truy cập bằng gói đăng ký cho CLI này. Hãy dùng khóa API hoặc nhờ quản trị viên bật quyền truy cập.",
+                "permission_denied": "API đã từ chối tài khoản này (403). Tài khoản có thể không được phép dùng CLI hoặc mô hình này.",
+                "not_logged_in": "CLI chưa đăng nhập. Hãy đăng nhập trên máy tính này.",
+                "session_expired": "Phiên đăng nhập đã hết hạn hoặc bị thu hồi. Hãy đăng nhập lại trên máy tính này.",
+                "invalid_api_key": "Khóa API bị từ chối. Hãy thay khóa trên máy tính này.",
+                "unauthorized": "API đã từ chối thông tin xác thực (401). Hãy đăng nhập lại trên máy tính này.",
+                "usage_limit": "Đã đạt {window}.",
+                "out_of_credit": "Số dư tín dụng hoặc hạn mức đã hết. Hãy thêm tín dụng hoặc dùng chỗ khác.",
+                "status_signed_out": "CLI chưa đăng nhập trên máy tính này.",
+                "status_unconfirmed": "CLI báo chưa đăng nhập, nhưng node chưa biết lượt chạy được cấp thông tin xác thực nào.",
+                "status_unanswered": "CLI không trả lời lệnh trạng thái của nó.",
+                "status_unavailable": "Phiên bản CLI này không thể báo cáo trạng thái đăng nhập. Hãy cập nhật CLI.",
+                "probe_timed_out": "Việc tìm CLI này khi khởi động đã hết thời gian chờ. Hãy khởi động lại node khi máy tính bớt bận.",
+                "cli_too_old": "Phiên bản CLI này quá cũ so với node này. Hãy cập nhật CLI.",
+                "no_executor": "Phiên bản node này không thể chạy công việc của Agent bằng CLI này.",
+                "verdict_stale": "Lượt chạy gần nhất bị từ chối và từ đó chưa có lượt nào khác, nên chưa rõ trạng thái hiện tại."
+            },
+            "limitWindow": {
+                "weekly": "giới hạn hằng tuần",
+                "session": "giới hạn 5 giờ",
+                "daily": "giới hạn hằng ngày",
+                "rate": "giới hạn tốc độ",
+                "usage": "giới hạn sử dụng"
+            },
+            "lastSeen": "Thấy lần cuối trong một lượt chạy: {when}",
+            "lastSeenBeforeCheck": "Thấy lần cuối trong một lượt chạy: {when}, trước lần kiểm tra đăng nhập mới nhất",
+            "lastFailure": "Lượt chạy bị từ chối gần nhất ({when}): {what}",
+            "usageAsOf": "Mức sử dụng tính đến {when}"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

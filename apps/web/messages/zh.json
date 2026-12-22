@@ -13647,6 +13647,1640 @@
             }
         }
     },
+    "fleet": {
+        "githubTrigger": {
+            "preset": {
+                "button": "GitHub：与我相关",
+                "created": "触发器已创建：审查请求、分配给您的事项以及您的拉取请求现在会成为待办中的任务。",
+                "failed": "无法创建 GitHub 触发器。"
+            },
+            "aboutMe": {
+                "title": "与我相关",
+                "reviewRequested": "请求我审查",
+                "assigned": "分配给我",
+                "authored": "我的拉取请求",
+                "hint": "与您关联的 GitHub 账户进行匹配。全部不勾选则匹配所有事件。"
+            },
+            "badge": "与我相关"
+        },
+        "tools": {
+            "palette": {
+                "forThisAgent": "此代理的 Fleet 工具"
+            },
+            "capabilities": {
+                "title": "Fleet 工具",
+                "description": "{agent} 可以通过工具访问您的计算机。{agent} 可以做什么取决于三点：授予它的工具、它的信任等级，以及每台计算机的所有者所允许的操作。",
+                "noCredential": "工具从不携带凭据。{agent} 通过平台执行操作，由平台向计算机发出请求。",
+                "error": "无法读取 {agent} 的 Fleet 权限。",
+                "retry": "重试",
+                "empty": "您还没有计算机。",
+                "addComputer": "添加计算机",
+                "stopped": "所有计算机均已停止：在 设置 → Fleet 中解除停止之前，所有操作都会被拒绝。读取仍可正常使用。",
+                "comingSoon": "即将推出",
+                "change": "更改",
+                "computerRefuses": "此计算机拒绝",
+                "yes": "是",
+                "no": "否",
+                "columns": {
+                    "family": "类别",
+                    "read": "读取",
+                    "act": "操作",
+                    "whyNot": "不可用原因"
+                },
+                "rungs": {
+                    "auto": "自动",
+                    "ask": "询问",
+                    "draft": "草稿"
+                },
+                "gates": {
+                    "killSwitch": "已停止",
+                    "workspacePause": "工作区已暂停",
+                    "agentPause": "代理已暂停",
+                    "grants": "已拒绝",
+                    "ladder": "已关闭",
+                    "caps": "已达限额",
+                    "audience": "所有者",
+                    "consent": "同意"
+                },
+                "families": {
+                    "status": "状态",
+                    "nodes": "计算机",
+                    "sessions": "会话",
+                    "desktop": "桌面",
+                    "logs": "日志",
+                    "services": "服务",
+                    "processes": "进程",
+                    "docker": "Docker",
+                    "ports": "端口",
+                    "files": "文件",
+                    "commands": "命令",
+                    "schedules": "计划",
+                    "checkouts": "工作副本",
+                    "tasks": "任务",
+                    "virtual": "虚拟计算机",
+                    "cloud": "云计算机",
+                    "runners": "Actions 运行器",
+                    "usage": "用量",
+                    "operations": "操作"
+                }
+            },
+            "decision": {
+                "expiresIn": "{hours} 小时 {minutes} 分钟后过期",
+                "expired": "已超过 24 小时：批准后不会运行任何内容，代理必须重新请求。",
+                "details": "将要调用的内容（{tool}）",
+                "rungs": {
+                    "ask": "询问",
+                    "draft": "草稿"
+                },
+                "categories": {
+                    "machineAdmin": "更改计算机",
+                    "machineRun": "在计算机上运行命令",
+                    "writeDestructive": "删除内容",
+                    "writeInternal": "更改工作区内的内容",
+                    "agentFanout": "雇用代理并设置计划",
+                    "publishExternal": "发布到工作区之外",
+                    "spendMetered": "消耗积分",
+                    "other": "在计算机上执行操作"
+                },
+                "reasons": {
+                    "blastRadius": "计算机警告：此操作可能会切断它与 Ever Works 的连接。",
+                    "kill": "强制停止进程须由人来决定。",
+                    "destructive": "此操作会移除某些内容，且无法撤销。",
+                    "run": "启动容器须由人来决定。",
+                    "other": "此操作正在等待人来决定。"
+                }
+            }
+        },
+        "gitIdentity": {
+            "card": {
+                "title": "{node} 上的 Git",
+                "refresh": "重新读取",
+                "loading": "正在读取 git 设置…",
+                "name": "名称",
+                "email": "电子邮件",
+                "helper": "凭据助手",
+                "set": "已设置",
+                "notSet": "未设置",
+                "none": "无",
+                "canPushYes": "Ever Works 可代表代理推送：是（{repositories}）",
+                "canPushNo": "Ever Works 可代表代理推送：否（{reason}）",
+                "useMine": "使用我的 Ever Works 身份",
+                "fixHint": "在此计算机的全局 Git 配置中设置名称和电子邮件，不会更改其他内容。",
+                "fixHintIncomplete": "名称或电子邮件未设置。此操作会在此计算机的全局 Git 配置中设置这两项，不会更改其他内容。"
+            },
+            "confirm": {
+                "name": "名称",
+                "email": "电子邮件",
+                "nothingElse": "只会更改 user.name 和 user.email，不会写入任何凭据、令牌或凭据助手。",
+                "cancel": "取消",
+                "set": "设置身份"
+            },
+            "warnings": {
+                "accountEmail": "您的账户电子邮件会显示在公开的提交中。"
+            },
+            "errors": {
+                "failed": "无法设置 git 身份。",
+                "readFailed": "无法读取 git 设置。",
+                "needsManage": "要读取 git 设置，请在 {node} 上使用 --manage 启动节点。"
+            },
+            "line": {
+                "loading": "正在读取 {node} 上的 git…",
+                "needsManage": "{node} 上的 Git：需要 --manage 才能检查",
+                "unknown": "{node} 上的 Git：无法检查",
+                "summary": "Git：{node}   名称 {name} · 电子邮件 {email} · Ever Works 可代表代理推送 {push}"
+            }
+        },
+        "taskHandoff": {
+            "button": "用此计算机上的代理修复",
+            "dialog": {
+                "title": "用此计算机上的代理修复",
+                "subtitle": "{slug} · {title}",
+                "killSwitch": "所有计算机均已停止。要启动会话，请在 设置 → Fleet 中解除停止。",
+                "loadFailed": "无法读取您的计算机。",
+                "computer": "计算机",
+                "agent": "代理",
+                "checkout": "工作副本",
+                "firstMessage": "第一条消息",
+                "firstMessageHint": "可在会话启动前编辑，它将作为会话的第一轮输入。",
+                "noComputer": "当前没有计算机可以运行 {agent}。",
+                "runWithAgentHint": "可改用“使用代理运行”，在云端运行此任务。",
+                "noAgent": "此任务未分配代理，其 Work 也没有默认代理。",
+                "online": "在线",
+                "offlineShort": "离线",
+                "pinned": "已固定",
+                "pinNote": "{agent} 已固定到 {node}。可在 {agent} 的“能力”标签页中更改。",
+                "creatingCheckout": "正在 {node} 上准备工作副本…",
+                "checkoutFailed": "无法创建工作副本。",
+                "checkoutNotReady": "工作副本的状态为 {state}，尚未就绪。请在该计算机的“工作副本”标签页中查看。",
+                "waiting": "正在等待 {node} 启动会话…",
+                "notStartedYet": "{node} 尚未启动会话。",
+                "keepWaiting": "继续等待",
+                "openSession": "打开会话",
+                "started": "{agent} 正在 {node} 上工作。",
+                "busy": "{agent} 已在处理此任务。",
+                "alreadyWorking": "{agent} 已在一个会话中处理此任务。",
+                "failed": "无法启动会话。",
+                "close": "关闭",
+                "cancel": "取消",
+                "start": "启动会话",
+                "starting": "正在启动…"
+            },
+            "sources": {
+                "assignee": "已分配",
+                "task": "任务代理",
+                "workDefault": "Work 默认"
+            },
+            "reasons": {
+                "offline": "离线",
+                "needsWork": "需要在 {node} 上启用 --work",
+                "missingCli": "{agent} 需要 {cli}",
+                "noSlot": "没有空闲的代理槽位",
+                "notPinned": "不是 {agent} 固定的计算机",
+                "killSwitch": "所有计算机均已停止",
+                "noAccess": "不是您的计算机"
+            },
+            "checkout": {
+                "label": "工作副本",
+                "worktree": "{path} 的新工作树（{branch}）",
+                "worktreeNoBranch": "{path} 的新工作树",
+                "existing": "直接使用 {path}",
+                "clone": "{repository} 的全新克隆",
+                "noMatching": "{node} 上还没有 {repository} 的工作副本，选择全新克隆即可创建。",
+                "noRepository": "此任务的 Work 没有仓库：请在计算机上的某个工作副本或主文件夹中启动。",
+                "none": "无（主文件夹）"
+            },
+            "cost": "在 {node} 上使用 {agent} 的模型（{model}）启动会话，费用显示在会话和 {slug} 上。",
+            "costNoModel": "在 {node} 上使用 {agent} 的模型启动会话，费用显示在会话和 {slug} 上。",
+            "block": {
+                "title": "计算机",
+                "empty": "还没有在计算机上启动会话",
+                "unknownNode": "计算机",
+                "unknownAgent": "代理",
+                "endedAgo": "{ago} 前结束",
+                "ended": "已结束",
+                "open": "打开",
+                "end": "结束",
+                "offlineAgo": "{node} 已离线（最后在线 {ago} 前）",
+                "offline": "{node} 已离线",
+                "noPr": "还没有 PR"
+            },
+            "chip": {
+                "title": "任务 {slug}：{title}"
+            },
+            "pr": {
+                "head": "拉取请求 #{number} · 检出其分支 {branch}",
+                "forkReadOnly": "来自复刻：{agent} 可以审查和评论，但不能推送"
+            }
+        },
+        "sessionGit": {
+            "gitLine": {
+                "noCheckout": "不在工作副本中",
+                "worktreeOf": "{folder} 的工作树",
+                "folderGone": "文件夹已不存在",
+                "worktreeRemoved": "工作树已移除 · 分支 {branch} 已保留"
+            },
+            "instructions": {
+                "title": "Fleet 操作",
+                "intro": "设置 {agent} 在您计算机上的会话中如何提交、创建拉取请求和撰写摘要。留空的字段使用 Ever Works 默认值。",
+                "blockError": "无法读取 agent.yml 中的 fleet 块（{error}）；修复之前将使用默认值。",
+                "prefix": "分支前缀",
+                "prefixDefault": "默认：{prefix}。新工作树的分支形如 {prefix}/fix-login",
+                "usesDefault": "使用默认值",
+                "default": "默认",
+                "unknownPlaceholders": "{names} 不会被替换，将按原样输入",
+                "placeholders": "发送操作时会填入 {branch}、{base}、{pull} 和 {task} 的实际值。",
+                "save": "保存 Fleet 操作",
+                "saving": "正在保存…",
+                "saved": "已保存到 agent.yml",
+                "failed": "无法保存"
+            },
+            "cleanUp": {
+                "button": "清理",
+                "title": "拉取请求已完成，可移除此工作树；分支 {branch} 会保留",
+                "confirm": "要移除 {node} 上 {branch} 的工作树吗？分支会保留。",
+                "typeName": "输入 {name} 以确认",
+                "remove": "移除工作树",
+                "cancel": "取消",
+                "done": "工作树已移除 · 分支 {branch} 已保留"
+            },
+            "prPill": {
+                "label": "PR #{number} {state}",
+                "states": {
+                    "open": "开放",
+                    "draft": "草稿",
+                    "merged": "已合并",
+                    "closed": "已关闭"
+                },
+                "checks": {
+                    "passing": "检查通过",
+                    "failing": "检查失败",
+                    "pending": "检查运行中",
+                    "none": "未报告检查"
+                },
+                "unknown": "PR：未知（无法连接 GitHub 已 {minutes} 分钟）",
+                "stale": "无法连接 GitHub 已 {minutes} 分钟"
+            },
+            "detail": {
+                "changes": "变更",
+                "refreshTitle": "立即在计算机上重新读取 git 状态",
+                "offline": "{node} 已离线（最后在线 {age}）"
+            },
+            "changes": {
+                "title": "变更",
+                "refresh": "刷新",
+                "close": "关闭",
+                "loading": "正在读取计算机上的变更…",
+                "clean": "没有未提交的变更。",
+                "summary": "{files, plural, other {# 个文件有变更}}，尚未提交",
+                "binary": "二进制",
+                "noPatch": "此文件不显示差异。",
+                "fileCut": "… 已在 64 KiB 处截断",
+                "refreshesWhile": "{who} 工作时每 10 秒刷新一次",
+                "refreshesWhileSession": "会话工作时每 10 秒刷新一次",
+                "refreshOnDemand": "点击 ↻ 刷新",
+                "omitted": "已省略 {files, plural, other {# 个文件}}（{size}）",
+                "seePullRequest": "查看拉取请求",
+                "status": {
+                    "modified": "已修改",
+                    "added": "已添加",
+                    "deleted": "已删除",
+                    "renamed": "已重命名",
+                    "copied": "已复制",
+                    "untracked": "新文件",
+                    "conflicted": "冲突",
+                    "typeChanged": "类型已更改"
+                }
+            },
+            "where": {
+                "checkoutLabel": "{node} 上的工作副本",
+                "noCheckout": "无：使用下方的文件夹",
+                "modeLabel": "会话的工作位置",
+                "existing": "现有工作副本",
+                "worktree": "新工作树",
+                "clone": "全新克隆",
+                "existingNote": "会话直接在此工作副本的当前状态上工作。",
+                "existingAgentNote": "代理直接在此工作副本的当前状态上工作。如果另一个代理也在这里工作，会覆盖它的变更。",
+                "worktreeNote": "为此工作副本新建工作树，使用自己的分支：数秒即可就绪，并与其共享历史记录。",
+                "cloneNote": "同一仓库的全新克隆，使用自己的分支和自己的文件夹。"
+            },
+            "branch": {
+                "label": "分支",
+                "checking": "正在检查分支…",
+                "neverUsed": "从未在 {repository} 上使用过",
+                "suffixed": "{base} 已存在，将使用 {branch}",
+                "taskBranch": "任务自己的分支",
+                "edited": "您指定的分支，创建工作树时会再次检查",
+                "invalid": "git 不接受此分支名称",
+                "remoteUnchecked": "无法向远程仓库确认",
+                "failed": "无法建议分支"
+            },
+            "errorTitles": {
+                "notFound": "未找到",
+                "invalid": "无法执行",
+                "unreachable": "未连接",
+                "consentMissing": "此计算机上不允许",
+                "permissionDenied": "不允许",
+                "killSwitch": "所有计算机均已停止",
+                "limitExceeded": "同时进行的过多",
+                "busy": "忙碌",
+                "operationFailed": "未能完成",
+                "internal": "出了点问题"
+            },
+            "actions": {
+                "button": "操作",
+                "loading": "正在读取此会话可执行的操作…",
+                "theAgent": "代理",
+                "shellNote": "Shell 会话没有可接收提示的代理，请使用“变更”和“清理”。",
+                "notInCheckout": "此会话不在工作副本中",
+                "none": "当前没有可用的操作。",
+                "unresolved": "{count, plural, other {# 条未解决}}",
+                "protectedShort": "会推送到受保护的分支",
+                "hidden": "“{action}”不可用：{reason}",
+                "labels": {
+                    "commit": "提交",
+                    "commitPush": "提交并推送",
+                    "pullRequest": "创建拉取请求",
+                    "update": "更新拉取请求 #{number}",
+                    "review": "审查变更",
+                    "fixComments": "处理审查评论",
+                    "resolveConflicts": "解决冲突",
+                    "recap": "撰写摘要"
+                },
+                "reasons": {
+                    "shellSession": "Shell 会话没有可接收提示的代理",
+                    "ended": "会话已结束，请重新启动",
+                    "notInCheckout": "此会话不在工作副本中",
+                    "noBranch": "工作副本不在任何分支上",
+                    "defaultBranch": "不能在 {branch} 上执行",
+                    "protectedBranch": "{branch} 受保护",
+                    "noOpenPullRequest": "没有开放的拉取请求",
+                    "noUnresolvedComments": "没有未解决的审查评论",
+                    "mergeable": "拉取请求可以无冲突合并"
+                }
+            },
+            "sheet": {
+                "title": "{action}：{node} 上的 {who}",
+                "yourSession": "您的会话",
+                "theAgent": "代理",
+                "promptLabel": "输入到会话中的提示",
+                "ownTemplate": "{who} 自己的模板",
+                "defaultTemplate": "Ever Works 模板",
+                "stillAsks": "在运行您尚未允许的任何内容之前，{who} 仍会先询问。",
+                "stillAsksOwner": "在运行您尚未允许的任何内容之前，CLI 仍会先询问。",
+                "costAgent": "使用 {who} 的模型；会连同费用显示在“迄今的操作”中。",
+                "costOwner": "使用您自己的登录运行；会话的总费用显示在“迄今的操作”中。",
+                "pushesProtected": "这会直接推送到 {branch}。",
+                "readAsAnswer": "{who} 正在等待回答，您的操作会被当作回答。",
+                "cancel": "取消",
+                "send": "发送",
+                "sending": "正在发送…",
+                "sent": "已发送：{action}",
+                "notDelivered": "未送达：{node} 未确认。请在“迄今的操作”中重新发送。"
+            },
+            "pullRequestDialog": {
+                "titleOpen": "创建拉取请求",
+                "titleUpdate": "更新拉取请求 #{number}",
+                "branchLine": "{branch} 合并到 {base}",
+                "notPushed": "分支尚未推送。请先推送，否则无法创建拉取请求。",
+                "titleLabel": "标题",
+                "bodyLabel": "描述",
+                "draft": "草稿",
+                "byPlatform": "由 Ever Works 通过 GitHub App 以您的身份创建。",
+                "cancel": "取消",
+                "submitOpen": "创建拉取请求",
+                "submitUpdate": "更新",
+                "working": "正在处理…",
+                "opened": "拉取请求 #{number} 已创建",
+                "updated": "拉取请求 #{number} 已更新"
+            },
+            "ledger": {
+                "title": "迄今的操作",
+                "costUnknown": "费用未知",
+                "sessionTotalOnly": "仅会话总计",
+                "cost": "约 {tokens} token · {cost}",
+                "notDelivered": "未送达",
+                "pending": "正在发送…",
+                "resend": "重新发送",
+                "stillNotDelivered": "仍未送达：计算机未确认。"
+            }
+        },
+        "checkouts": {
+            "hub": {
+                "title": "所有计算机上的工作副本",
+                "computerFilter": "计算机",
+                "allComputers": "所有计算机"
+            },
+            "tab": {
+                "title": "此计算机上的工作副本"
+            },
+            "actions": {
+                "scan": "立即扫描",
+                "scanAll": "扫描计算机",
+                "scanning": "正在扫描…",
+                "fetch": "获取",
+                "refresh": "刷新",
+                "archive": "归档",
+                "restore": "恢复",
+                "archiveConfirm": "移到回收站",
+                "cancel": "取消",
+                "new": "新建工作副本",
+                "pull": "拉取",
+                "push": "推送",
+                "delete": "删除",
+                "forget": "移除记录",
+                "pullConfirm": "拉取",
+                "pushConfirm": "推送"
+            },
+            "bin": {
+                "toggle": "回收站 ({count})",
+                "title": "回收站",
+                "empty": "回收站为空。"
+            },
+            "errorTitles": {
+                "notFound": "未找到",
+                "invalid": "无法执行",
+                "unreachable": "未连接",
+                "consentMissing": "此计算机上不允许",
+                "permissionDenied": "不允许",
+                "confirmationRequired": "需要您确认",
+                "killSwitch": "所有计算机均已停止",
+                "limitExceeded": "同时进行的过多",
+                "unsupportedOnNode": "此计算机暂时无法执行此操作",
+                "busy": "忙碌",
+                "operationFailed": "未能完成",
+                "internal": "出了点问题"
+            },
+            "states": {
+                "consentMissing": "要管理工作副本，需要在 {name} 上启用 --manage。请在 {name} 上运行：",
+                "offline": "{name} 已离线，其 {count, plural, other {# 个工作副本}}按最后已知状态（{age}）显示。",
+                "lastKnown": "按最后已知状态显示：{hint}",
+                "empty": "还没有工作副本。请在计算机上登记代码文件夹，然后扫描。",
+                "loading": "正在加载…"
+            },
+            "group": {
+                "unlinked": "无仓库",
+                "work": "Work“{name}”",
+                "noWork": "未关联 Work",
+                "count": "{computers, plural, other {# 台计算机}}上有 {count, plural, other {# 个工作副本}}"
+            },
+            "age": {
+                "unknown": "一段时间前",
+                "m": "{value} 分钟前",
+                "h": "{value} 小时前",
+                "d": "{value} 天前"
+            },
+            "codeFolders": {
+                "title": "代码文件夹",
+                "total": "工作副本占用磁盘 {size}",
+                "lastScan": "上次扫描：{age}",
+                "neverScanned": "从未扫描",
+                "ofCap": "{count} / {cap}",
+                "unknown": "扫描 {name} 即可查看其登记的文件夹。",
+                "none": "{name} 尚未登记代码文件夹，因此仅显示其任务工作树。",
+                "truncated": "{cap} 个或更多，请缩小 {name} 上代码文件夹的范围。",
+                "setOnMachine": "代码文件夹只能在机器本身上设置，不能在此处设置："
+            },
+            "row": {
+                "missing": "文件夹已不在 {name} 上",
+                "creating": "正在创建…",
+                "folderRemoved": "文件夹已移除",
+                "archived": "{age}移到回收站",
+                "taskRunning": "有任务运行正在此处工作",
+                "sessionRunning": "有会话正在此处工作",
+                "lastKnown": "{age}的状态",
+                "found": "{age}发现",
+                "seen": "{age}确认存在",
+                "unknownComputer": "未知计算机",
+                "taskBadge": "任务",
+                "containerBadge": "容器",
+                "credentialStripped": "远程仓库地址中嵌有凭据，已去除",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "要将 {name} 移到回收站吗？文件夹不受影响。",
+            "disabled": {
+                "scan": "要扫描，需要计算机在线并启用 --manage",
+                "offline": "{name} 已离线",
+                "consentMissing": "需要在 {name} 上启用 --manage",
+                "notAllowed": "只有 {name} 的所有者才能管理其工作副本",
+                "killSwitch": "所有计算机均已停止",
+                "missing": "文件夹已不存在",
+                "archived": "在回收站中",
+                "creating": "仍在创建中",
+                "busy": "此工作副本中有工作正在进行",
+                "folderRemoved": "文件夹已移除，无法恢复",
+                "taskWorktree": "任务工作树由其运行保持同步",
+                "discovered": "在此计算机上发现的工作副本只会移除记录，绝不会被删除"
+            },
+            "notices": {
+                "running": "正在计算机上运行…",
+                "fetchFailed": "获取失败（退出代码 {code}）：{line}",
+                "fetched": "已获取",
+                "refreshed": "已刷新",
+                "syncFailed": "{op} 失败（退出代码 {code}）：{line}",
+                "pulled": "已拉取",
+                "pushed": "已推送"
+            },
+            "gitLine": {
+                "detached": "分离头指针",
+                "worktree": "工作树",
+                "changes": "+{added} −{removed} · {files, plural, other {# 个文件}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, other {# 个提交}}尚未推送到远程仓库",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, other {# 个提交}}在远程仓库中，但不在此处",
+                "uncommitted": "● {count} 个未提交",
+                "clean": "✓ 无变更",
+                "pr": "PR #{number}（{state}）",
+                "notRead": "尚未读取 git 状态"
+            },
+            "confirmPull": "要在 {name} 上拉取 {branch} 吗？仅限快进。",
+            "confirmPush": "要将 {branch} 推送到 {remote} 吗？",
+            "newDialog": {
+                "title": "新建工作副本",
+                "where": "计算机",
+                "offline": "离线",
+                "needsManage": "需要 --manage",
+                "how": "方式",
+                "clone": "全新克隆",
+                "worktree": "此处某个工作副本的工作树",
+                "repoUrl": "仓库 URL",
+                "credentialNote": "您的 GitHub App 安装所涵盖的仓库，会使用仅限本次操作的短期凭据克隆；公开仓库则不使用任何凭据。",
+                "parent": "工作树来源",
+                "chooseParent": "选择工作副本…",
+                "branch": "分支",
+                "branchPlaceholder": "自动为您建议",
+                "branchNote": "如果名称已在远程仓库或其他工作副本中存在，会加上 -2、-3、…",
+                "branchPlaceholderClone": "仓库的默认分支",
+                "branchNoteClone": "留空则使用仓库的默认分支。",
+                "container": "在容器中运行会话（文件夹挂载到 /workspace）",
+                "containerWindows": "在 Windows 计算机上不可用",
+                "containerNoDocker": "需要在 {name} 上安装 Docker",
+                "sharedFolders": "共享文件夹（链接，而非复制）",
+                "sharedFoldersNote": "来源工作副本中被 git 忽略的文件夹（例如 node_modules）会链接到新工作树中。",
+                "cost": "占用 {name} 上的磁盘空间。不消耗 token 或积分。",
+                "costWithSize": "占用 {name} 上的磁盘空间（约 {size}）。不消耗 token 或积分。",
+                "cancel": "取消",
+                "create": "创建",
+                "creating": "正在创建…",
+                "failed": "无法创建工作副本。"
+            },
+            "deleteDialog": {
+                "title": "删除工作副本",
+                "forgetTitle": "移除工作副本记录",
+                "wouldLose": "将丢失 {what}。",
+                "lostFiles": "{count, plural, other {# 个未提交的文件}}",
+                "lostCommits": "{count, plural, other {# 个不在任何远程仓库中的提交}}",
+                "and": "和 ",
+                "cleanSummary": "要删除 {path} 吗？不会丢失任何内容。",
+                "forgetSummary": "要移除 {path} 的记录吗？文件夹不受影响。",
+                "typeName": "输入 {name} 以确认。",
+                "cancel": "取消",
+                "delete": "删除",
+                "forget": "移除记录",
+                "failed": "无法删除。"
+            }
+        },
+        "palette": {
+            "goToComputer": "前往计算机 {name}",
+            "servicesOn": "{name} 上的服务",
+            "dockerOn": "{name} 上的 Docker",
+            "processesOn": "{name} 上的进程",
+            "portsOn": "{name} 上的端口",
+            "filesOn": "{name} 上的文件"
+        },
+        "nav": {
+            "label": "Fleet"
+        },
+        "placeholder": {
+            "tracker": "项目进度跟踪",
+            "sessions": {
+                "title": "会话将随 {epic} 推出。",
+                "body": "您计算机上的会话：启动代理或 Shell，随时随地都能回到其中。",
+                "switchedOff": "此部署已关闭会话。"
+            },
+            "checkouts": {
+                "title": "工作副本将随 {epic} 推出。",
+                "body": "您计算机上的克隆和工作树、各自的更改，以及可以清理的项目。",
+                "switchedOff": "此部署已关闭工作副本。"
+            },
+            "commands": {
+                "title": "命令将随 {epic} 推出。",
+                "body": "在一台或多台计算机上运行同一条命令，并排查看每台计算机的输出。",
+                "switchedOff": "此部署已关闭命令。"
+            },
+            "usage": {
+                "title": "用量将随 {epic} 推出。",
+                "body": "您的计算机的消耗（按会话和按计算机统计的 token 与费用）将显示在这里。Fleet 中心本身不消耗 token 或积分。",
+                "switchedOff": "此部署已关闭用量。"
+            },
+            "session": {
+                "title": "会话页面将随 {epic} 推出。",
+                "body": "实时查看一台计算机上的一个会话：它的终端、状态以及需要您处理的事项。"
+            }
+        },
+        "overview": {
+            "needsALook": {
+                "heading": "需要关注",
+                "regionLabel": "需要关注：{count, plural, =0 {无} other {# 项}}",
+                "regionLabelPartial": "需要关注：{count, plural, =0 {未发现任何项} other {发现 # 项}}，但部分检查无法运行",
+                "commandFailed": "操作未成功。请稍后重试。",
+                "empty": "没有需要关注的事项。",
+                "failed": "无法加载需要关注的事项。",
+                "tryAgain": "重试",
+                "partial": "部分检查无法运行，因此此列表可能不完整。",
+                "unknownComputer": "计算机",
+                "severities": {
+                    "critical": "严重",
+                    "warn": "警告",
+                    "info": "提示"
+                },
+                "since": "{time}开始"
+            },
+            "computers": {
+                "heading": "计算机",
+                "count": "{total, plural, other {# 台计算机}} · {online} 台在线",
+                "spendsNothing": "不消耗 token 或积分",
+                "checked": "检查于 {time}",
+                "lastSeen": "最后在线 {time}",
+                "neverChecked": "从未签到",
+                "nestedVm": "{host} 上的虚拟机",
+                "nestedContainer": "{host} 上的容器",
+                "cpu": "CPU",
+                "memory": "内存",
+                "disk": "磁盘",
+                "noValue": "—",
+                "healthUnavailable": "还没有运行状况数据",
+                "staleHealth": "{time}的数据：早于最近一次检查",
+                "sharedWithYou": "已与您共享",
+                "favourite": "收藏",
+                "listLabel": "计算机",
+                "loadFailed": "无法加载您的计算机。"
+            },
+            "blockLoading": "正在加载…",
+            "blockFailed": "无法显示页面的这一部分。"
+        },
+        "empty": {
+            "title": "还没有计算机",
+            "body": "注册一台计算机后，Ever Works 就可以在上面运行代理、向您显示它的屏幕，并留意它的运行状况。",
+            "add": "添加计算机",
+            "howItWorks": "工作原理"
+        },
+        "states": {
+            "online": "在线",
+            "busy": "忙碌",
+            "offline": "离线",
+            "offlineSince": "离线 · 最后在线 {time}",
+            "enrolling": "注册中",
+            "paused": "已暂停",
+            "disabled": "已禁用",
+            "draining": "正在排空",
+            "quarantined": "已隔离",
+            "throttled": "已限流",
+            "limited": "已达限额",
+            "upgradeRequired": "需要升级",
+            "unknown": "未知"
+        },
+        "stateSentences": {
+            "online": "在线",
+            "busy": "忙碌 · {jobs, plural, other {# 个作业}}",
+            "busyNoCount": "忙碌",
+            "offline": "离线 · 最后在线 {lastSeen}",
+            "offlineNever": "离线",
+            "enrolling": "正在等待首次签到",
+            "paused": "已由您暂停",
+            "disabled": "已禁用",
+            "draining": "正在完成现有作业，不接受新作业",
+            "quarantined": "已自行停止：{reason}",
+            "quarantinedNoReason": "已自行停止",
+            "throttledCpu": "暂停接受新工作：CPU 超过上限（{value}% / {limit}%）",
+            "throttledMemory": "暂停接受新工作：内存超过上限（{value} MB / {limit} MB）",
+            "throttledDisk": "暂停接受新工作：可用磁盘空间低于下限（{value} / {limit}）",
+            "throttled": "暂停接受新工作：{reason}",
+            "throttledNoReason": "暂停接受新工作",
+            "limited": "正在等待 {cli} 的限额于 {time} 重置",
+            "limitedMany": "正在等待模型限额重置：最先重置的是 {cli}，时间为 {time}",
+            "upgradeRequired": "需要升级：更新之前不接受工作"
+        },
+        "history": {
+            "heading": "历史记录",
+            "regionLabel": "{name} 的运行状况历史记录",
+            "rangeLabel": "时间范围",
+            "metricsLabel": "图表曲线",
+            "ranges": {
+                "1h": "1 小时",
+                "24h": "24 小时",
+                "7d": "7 天",
+                "90d": "90 天"
+            },
+            "rangeWords": {
+                "1h": "过去 1 小时",
+                "24h": "过去 24 小时",
+                "7d": "过去 7 天",
+                "90d": "过去 90 天"
+            },
+            "metrics": {
+                "cpu": "CPU",
+                "mem": "内存",
+                "disk": "磁盘"
+            },
+            "off": "此部署已关闭历史记录。",
+            "empty": "还没有采样数据，首个数据会在下次签到时到达。",
+            "loading": "正在加载历史记录…",
+            "error": "无法加载历史记录。",
+            "tryAgain": "重试",
+            "valuePercent": "{value}%",
+            "summary": "{metric}：{range}平均 {mean}%，峰值 {peak}%（{time}）。",
+            "summaryNoPeak": "{metric}：{range}平均 {mean}%。",
+            "summaryNone": "{metric}：{range}没有读数。",
+            "gapNote": "曲线中断处表示计算机未签到的时段。",
+            "sparklineLabel": "过去 1 小时的 CPU"
+        },
+        "commands": {
+            "title": "运行命令",
+            "sandbox": "这些是真实的机器，不是沙盒。命令会以您的身份在您的登录 Shell 中运行。",
+            "costNote": "运行命令不消耗模型 token，也不消耗积分。",
+            "stop": "停止",
+            "composer": {
+                "label": "命令",
+                "placeholder": "git -C ~/code/api status --short",
+                "timeout": "超时时间",
+                "timeoutMinutes": "{minutes} 分钟",
+                "folder": "文件夹",
+                "folderPlaceholder": "主文件夹 (~)",
+                "run": "在 {count} 台上运行",
+                "runNone": "运行",
+                "scheduleThis": "设为计划…"
+            },
+            "picker": {
+                "label": "运行位置",
+                "none": "当前没有计算机可以接收命令",
+                "reasons": {
+                    "offline": "离线 · 最后在线 {time} 前",
+                    "offlineNever": "离线",
+                    "manageOff": "管理已关闭，请使用 --manage 启动节点",
+                    "notAllowed": "{name} 的所有者未允许您在其上运行命令",
+                    "paused": "已暂停",
+                    "disabled": "已禁用",
+                    "enrolling": "仍在注册中",
+                    "cluster": "集群节点",
+                    "linkDown": "当前未连接"
+                }
+            },
+            "confirm": {
+                "title": "要在 {count} 台计算机上运行吗？",
+                "titleOne": "要在 {name} 上运行吗？",
+                "description": "请检查命令及其运行位置。",
+                "line": "{name} · {os} · 以机器所有者身份使用 {shell}，起始文件夹 {folder}",
+                "lineNoOs": "{name} · 以机器所有者身份使用 {shell}，起始文件夹 {folder}",
+                "refusedLine": "{name}：{hint}",
+                "timeout": "超时时间 {minutes} 分钟 · 无法输入（需要输入时会失败，请加上 -y）",
+                "nothingRunnable": "这些计算机都无法运行它。",
+                "cancel": "取消",
+                "run": "在 {count} 台上运行",
+                "running": "正在启动…"
+            },
+            "card": {
+                "running": "运行中 · {duration}",
+                "linkDown": "与 {name} 的连接已断开，命令可能仍在其上运行",
+                "done": "✓ {duration}",
+                "exit": "退出代码 {code} · {duration}",
+                "timedOut": "{clock} 后超时",
+                "killSwitch": "已被 Fleet 停止指令停止",
+                "drain": "已停止：Fleet 正在排空",
+                "linkLost": "与 {name} 的连接已断开，完整输出保留在该计算机上",
+                "nodeRestart": "运行期间 {name} 重新启动",
+                "cancelled": "已停止",
+                "shellFailed": "无法启动 Shell：{hint}",
+                "refused": "{hint}",
+                "failed": "失败 · {duration}",
+                "truncated": "显示前 64 KiB 和后 64 KiB",
+                "capped": "输出已限制为 10 MiB",
+                "noOutput": "没有输出",
+                "removed": "已移除的计算机",
+                "expand": "展开",
+                "collapse": "收起",
+                "copy": "复制",
+                "copied": "已复制",
+                "fullOutput": "打开完整输出",
+                "fullOutputOffline": "完整输出在 {name} 上，但它已离线",
+                "fullOutputNone": "计算机未保留此次运行的完整输出",
+                "fullOutputLoading": "正在读取…",
+                "fullOutputFailed": "无法读取完整输出。"
+            },
+            "summary": {
+                "running": "{total} 台中有 {running} 台正在运行",
+                "allDone": "全部完成 · {duration}",
+                "someFailed": "{total} 台中有 {failed} 台失败 · {duration}"
+            },
+            "recent": {
+                "title": "最近使用",
+                "empty": "还没有命令",
+                "loading": "正在加载最近的命令"
+            },
+            "empty": {
+                "title": "还没有计算机",
+                "body": "添加一台计算机，即可在其上运行命令。"
+            },
+            "errors": {
+                "generic": "无法发送命令。",
+                "withHint": "{hint}",
+                "network": "无法连接到 Ever Works。请重试。"
+            },
+            "menu": {
+                "runCommand": "运行命令…",
+                "notAllowed": "{name} 的所有者未允许您在其上运行命令"
+            },
+            "last": {
+                "label": "上一条命令：",
+                "ago": "{time} 前",
+                "open": "命令"
+            },
+            "rerun": {
+                "action": "再次运行",
+                "label": "再次运行 {command}",
+                "redacted": "已保存的命令有部分内容被遮盖，请重新输入后再运行。",
+                "none": "这些计算机当前都无法接收命令。"
+            }
+        },
+        "sessions": {
+            "providers": {
+                "shell": "Shell",
+                "claudeCode": "Claude Code",
+                "codex": "Codex",
+                "other": "其他 CLI"
+            },
+            "kinds": {
+                "owner": "您的",
+                "agent": "代理"
+            },
+            "states": {
+                "starting": "正在启动",
+                "working": "工作中",
+                "needsYou": "需要您处理",
+                "done": "已完成",
+                "idle": "空闲",
+                "ended": "已结束",
+                "consentManage": "要使用所有者会话，需要在此计算机上启用管理。",
+                "consentCommand": "在 {node} 上运行以下命令：",
+                "consentWork": "要使用代理，需要在此计算机上启用接收工作：ever-works-node start --work",
+                "daemonDown": "{node} 上的会话守护进程未运行：{reason}",
+                "daemonDownNoReason": "{node} 上的会话守护进程未运行。",
+                "daemonDownBody": "节点以 --manage 或 --work 运行时，它会自动启动。如果一直失败，请在 {node} 上运行 ever-works-node doctor 查看原因。",
+                "offline": "{node} 已离线（最后在线 {relative}）。其原有会话及最后的屏幕内容列在下方。",
+                "offlineNever": "{node} 已离线。其原有会话及最后的屏幕内容列在下方。",
+                "retry": "重试",
+                "copy": "复制",
+                "copied": "已复制",
+                "withQualifier": "{state} · {qualifier}",
+                "reasonPermission": "请求权限",
+                "reasonQuestion": "提问",
+                "reasonBlocked": "受阻",
+                "reasonFailed": "失败",
+                "outcomeSuccess": "成功",
+                "outcomeFailure": "失败",
+                "outcomeCancelled": "已取消",
+                "outcomeInterrupted": "已停止",
+                "outcomeUnconfirmed": "无结果"
+            },
+            "tab": {
+                "live": "运行中",
+                "ended": "已结束",
+                "empty": "{node} 上还没有会话。",
+                "emptyBody": "在此启动 Shell 或代理，关闭标签页后它仍会继续运行。",
+                "newSession": "新建会话",
+                "loadFailed": "无法加载会话。",
+                "retry": "重试",
+                "startedByYou": "由您启动",
+                "startedByOther": "由其他人启动",
+                "startedByAgent": "由代理启动",
+                "noLive": "{node} 上当前没有正在运行的会话。"
+            },
+            "start": {
+                "title": "新建会话",
+                "who": "由谁运行",
+                "you": "您：以您的身份，使用您的登录运行",
+                "agent": "代理：隔离运行，拥有自己的运行记录",
+                "what": "运行什么",
+                "where": "在哪里运行",
+                "folderLabel": "{node} 上的文件夹",
+                "folderPlaceholder": "~/code/app",
+                "recent": "最近使用",
+                "inFolder": "在此文件夹中",
+                "worktreeLater": "新工作树可通过工作副本使用",
+                "checkoutNotReady": "新工作副本的状态为 {state}，未能就绪",
+                "creatingCheckout": "正在 {node} 上创建工作副本…",
+                "notInstalled": "{node} 上未安装",
+                "firstMessage": "第一条消息",
+                "firstMessageHint": "{provider} 启动时会输入此消息。对于您自己的会话，此项可选。",
+                "sessionTitle": "标题",
+                "sessionTitlePlaceholder": "留空则使用文件夹名称",
+                "submit": "启动会话",
+                "starting": "正在启动…",
+                "cancel": "取消",
+                "costOwner": "此会话使用您在 {node} 上自己的 {provider} 登录。Ever Works 不会为此收取 token 费用。",
+                "costShell": "{node} 上的 Shell，使用您自己的登录。不收取任何费用。",
+                "costAgent": "{agent} 在 {node} 上隔离运行，使用自己的配置，绝不使用您的配置。本次运行及其费用会显示在“活动 → 运行”中。",
+                "noConsent": "要使用所有者会话，{node} 需要 --manage。",
+                "failed": "无法启动会话。",
+                "agentPick": "代理",
+                "noAgents": "您还没有代理。请先在“代理”页面创建一个。",
+                "agentShellNot": "代理操作的是 CLI，而不是 Shell",
+                "firstMessageRequired": "代理会话必填：代理应该做什么（3–4000 个字符）。",
+                "queuedHint": "{node} 一有空闲槽位，会话就会启动；在此之前会一直等待。"
+            },
+            "detail": {
+                "back": "会话",
+                "loading": "正在加载会话…",
+                "notFound": "此会话已不在这里。",
+                "driving": "您正在操作",
+                "watching": "您正在观看",
+                "watchingDriven": "观看中 · {others, plural, other {另有 # 人正在操作}}",
+                "nobodyDriving": "无人操作",
+                "watchers": "{count, plural, =0 {没有其他人在此} other {另有 # 人在此}}",
+                "isolated": "已隔离：使用 {agent} 在 {node} 上自己的配置",
+                "takeKeyboard": "接管键盘",
+                "watchOnly": "仅观看",
+                "starting": "正在连接到 {node}…",
+                "reconnecting": "正在重新连接到 {node}…",
+                "heldInput": "您在离线期间输入了 {count, plural, other {# 行}}。",
+                "sendHeld": "发送这些内容",
+                "discardHeld": "放弃",
+                "endedExit": "{time} 结束 · 退出代码 {code}",
+                "endedUser": "{time} 结束 · 由用户结束",
+                "endedAgent": "{time} 结束 · 由代理结束",
+                "endedNodeRestart": "{time} 结束 · {node} 已重启，上方是其保留的最后屏幕内容",
+                "endedDrain": "{time} 结束 · Fleet 排空",
+                "endedKillSwitch": "{time} 结束 · Fleet 停止指令",
+                "endedLost": "{time} 结束 · 进程已丢失，退出代码未知",
+                "endedTimeout": "{time} 结束 · 始终未确认已启动",
+                "killSwitch": "因 Fleet 停止指令而暂停：{reason}",
+                "killSwitchNoReason": "因 Fleet 停止指令而暂停。输入已被阻止，会话仍在继续运行。",
+                "drainWarning": "此会话将在 {countdown} 后结束（Fleet 排空）",
+                "slowViewer": "此标签页跟不上输出速度，已重新连接。",
+                "notRecording": "未录制：存储不可用",
+                "sendTo": "发送给 {who}",
+                "send": "发送",
+                "composerPlaceholder": "给 {provider} 发消息…",
+                "size": "{cols}×{rows}",
+                "bandwidth": "{rate}/s",
+                "lastScreen": "{node} 保留的最后屏幕内容",
+                "noLastScreen": "此会话没有保留屏幕内容。",
+                "refusedGeneric": "您当前无法连接到此会话。",
+                "inputRefused": "未发送：{hint}",
+                "startedBy": "启动者：{who}",
+                "startedByYou": "您",
+                "startedByOther": "其他人",
+                "startedByAgent": "代理",
+                "runningFor": "已运行 {elapsed}",
+                "ranFor": "运行了 {elapsed}",
+                "releaseKeyboard": "按两次 Esc 可离开终端。",
+                "reconnect": "重新连接",
+                "rename": "重命名",
+                "end": "结束…",
+                "restart": "重新启动",
+                "copyLink": "复制链接",
+                "shortcuts": "键盘快捷键",
+                "waiting": "正在等待 {node} 上的空闲槽位…",
+                "openRun": "打开运行",
+                "recording": "录制中",
+                "recordOn": "录制",
+                "recordOff": "停止录制",
+                "notRecordingNow": "未录制",
+                "rewatch": "回放"
+            },
+            "shortcuts": {
+                "title": "会话快捷键",
+                "takeKeyboard": "接管键盘",
+                "watchOnly": "仅观看",
+                "rename": "重命名",
+                "end": "结束会话",
+                "newSession": "在此计算机上新建会话",
+                "help": "显示此列表",
+                "release": "离开终端（您操作时，页面唯一保留的按键）",
+                "close": "关闭"
+            },
+            "actions": {
+                "menu": "会话操作",
+                "open": "打开",
+                "rename": "重命名",
+                "copyLink": "复制链接",
+                "linkCopied": "链接已复制",
+                "end": "结束…",
+                "restart": "重新启动",
+                "renameTitle": "重命名会话",
+                "renameLabel": "标题",
+                "save": "保存",
+                "cancel": "取消",
+                "restarted": "已重新启动",
+                "renamed": "已重命名",
+                "ended": "已结束",
+                "failed": "操作未成功：{hint}",
+                "failedGeneric": "操作未成功。"
+            },
+            "confirm": {
+                "endTitle": "要结束 {node} 上的“{title}”吗？",
+                "endBody": "进程将停止。其屏幕内容会保留，您可以稍后重新启动。",
+                "endRun": "{agent} 的运行会随之结束。",
+                "end": "结束",
+                "ending": "正在结束…",
+                "cancel": "取消"
+            },
+            "limits": {
+                "sessions": "{node} 已有 {count} 个会话。请先结束一个，再启动新的会话。"
+            },
+            "a11y": {
+                "pane": "{node} 上 {title} 的终端。{role}。",
+                "newSessionMenu": "在 {node} 上新建会话",
+                "cardFull": "{who}，{title}，{state}，位于 {node}"
+            },
+            "agentBlock": {
+                "title": "会话",
+                "empty": "{agent} 在您的计算机上还没有会话。",
+                "loadFailed": "无法加载会话。"
+            },
+            "replay": {
+                "title": "回放 · {title} · {node} · {date}",
+                "loading": "正在加载录制内容…",
+                "notRecorded": "此会话未录制。",
+                "expired": "录制内容已在 {days} 天后移除。",
+                "nothingYet": "尚未录制任何内容。",
+                "driverSpan": "{name}：{from}–{to} 操作",
+                "someone": "某人",
+                "anAgent": "代理",
+                "play": "播放",
+                "pause": "暂停",
+                "restart": "从头开始",
+                "back10": "后退 10 秒",
+                "forward10": "前进 10 秒",
+                "speed": "速度",
+                "position": "位置 {at}，共 {total}",
+                "failed": "无法加载录制内容。"
+            },
+            "card": {
+                "you": "您：{text}",
+                "agent": "{who}：{text}",
+                "agentFallback": "代理",
+                "exited": "已退出，退出代码 {code}",
+                "unconfirmed": "{node} 在完成之前重启了",
+                "needsYouNoPrompt": "正在等待您处理。打开会话查看它在询问什么",
+                "waiting": "已等待 {span}",
+                "doneAgo": "{span} 前完成",
+                "workingFor": "已工作 {span}",
+                "idleFor": "已空闲 {span}",
+                "endedAgo": "{span} 前结束",
+                "startingFor": "正在启动 {span}",
+                "fromScreen": "根据屏幕内容",
+                "openRun": "打开运行"
+            },
+            "statusSource": {
+                "hooks": "状态来自 {provider} 的钩子",
+                "partial": "权限请求的状态根据屏幕内容判断。要获得准确状态，请更新 {node} 上的 {provider}",
+                "codex": "状态根据屏幕内容判断（Codex 仅在一轮结束时上报）",
+                "screen": "状态根据屏幕内容判断",
+                "fromScreen": "根据屏幕内容",
+                "shell": "Shell：无代理状态",
+                "notifyReplaced": "您自己的 Codex notify 命令不会在此会话中运行",
+                "noTokens": "获取状态不消耗模型 token"
+            },
+            "hookHealth": {
+                "badToken": "{node} 上有程序正在使用无效令牌向钩子端点发送请求（最近一分钟 {count} 次）",
+                "spooled": "{node} 上暂存了 {count} 个钩子事件，节点恢复运行后将应用"
+            },
+            "attention": {
+                "asks": "询问：{prompt}",
+                "fallbackLabel": "正在等待您的回答",
+                "escDeny": "Esc = 拒绝",
+                "escKeep": "按 Esc 会保留该提问",
+                "orType": "或输入回答",
+                "send": "发送",
+                "killSwitch": "因 Fleet 停止指令而暂停，回答不会发送",
+                "alreadyAnswered": "已在终端中回答",
+                "unreachable": "无法连接到 {node}，回答不会发送",
+                "failed": "回答未发送",
+                "retry": "重试"
+            },
+            "board": {
+                "heading": "会话",
+                "needsYou": "需要您处理",
+                "working": "工作中",
+                "done": "已完成",
+                "idle": "空闲",
+                "emptyNeedsYou": "没有需要您处理的会话",
+                "emptyWorking": "没有工作中的会话",
+                "emptyDone": "今天没有完成的会话",
+                "emptyIdle": "没有空闲的会话",
+                "empty": "还没有会话。在计算机上启动一个，它就会显示在这里，并标明需要您做什么。",
+                "newSession": "在计算机上启动会话",
+                "toggleBoard": "看板",
+                "toggleList": "列表",
+                "filterAgent": "代理",
+                "filterComputer": "计算机",
+                "filterKind": "类型",
+                "filterState": "状态",
+                "allAgents": "所有代理",
+                "allComputers": "所有计算机",
+                "allKinds": "所有类型",
+                "allStates": "所有状态",
+                "loadFailed": "无法加载会话。",
+                "moved": "{title} 已移至“{column}”。"
+            },
+            "list": {
+                "day": "日",
+                "week": "周",
+                "you": "您",
+                "shells": "Shell",
+                "anAgent": "代理",
+                "dayHeading": "{period} · {who} ({count})",
+                "weekHeading": "{period} 当周 · {who} ({count})",
+                "answer": "回答",
+                "reasons": {
+                    "exit": "退出代码 {code}",
+                    "user": "由用户结束",
+                    "agent": "由其代理结束",
+                    "nodeRestart": "计算机已重启",
+                    "timeout": "已超时",
+                    "killSwitch": "Fleet 停止指令",
+                    "drain": "已排空"
+                }
+            },
+            "byComputer": {
+                "online": "在线",
+                "offline": "离线",
+                "sessions": "{count, plural, other {# 个会话}}",
+                "manageOnly": "要使用代理，需要在此启用接收工作",
+                "newSession": "新建会话",
+                "noComputers": "还没有计算机。请在“Fleet → 计算机”中添加。"
+            },
+            "palette": {
+                "needsYou": "需要您处理",
+                "recent": "最近的会话"
+            }
+        },
+        "actions": {
+            "cancel": "取消",
+            "anyway": "仍要{action}",
+            "typeNameToConfirm": "输入 {name} 以确认：",
+            "rootRequired": {
+                "title": "在 {name} 上执行此操作需要您的密码",
+                "body": "Ever Works 从不索要密码。在 {name} 上运行以下命令：",
+                "help": "或者允许节点的用户无需密码即可运行，请参阅 Fleet 文档中的“Root actions”。",
+                "windowsTitle": "在 {name} 上执行此操作需要管理员权限",
+                "windowsBody": "在 {name} 上以管理员身份打开的 PowerShell 中运行：",
+                "windowsHelp": "或者以管理员身份运行节点，请参阅 Fleet 文档中的“Root actions”。",
+                "copy": "复制命令",
+                "close": "关闭"
+            },
+            "states": {
+                "asking": "正在询问 {name}…",
+                "slow": "{name} 尚未响应，可能正忙。",
+                "offline": "{name} 已离线。请在它恢复在线后重试。",
+                "consentMissing": "{name} 上的机器管理已关闭，因此无法显示其{family}。请在该计算机上运行以下命令：",
+                "permissionDenied": "只有 {name} 的所有者才能查看或更改其{family}。",
+                "killSwitch": "所有计算机均已停止。在 设置 → Fleet 中解除停止之前，实时操作将暂停。",
+                "killSwitchLastKnown": "所有计算机均已停止，正在显示上次的响应。操作已暂停。",
+                "lastKnown": "{name} 未响应上次刷新，正在显示上次的响应。",
+                "unsupported": "{name} 尚不支持此操作。",
+                "notFound": "此计算机已不在这里。",
+                "failed": "无法读取 {name} 上的{family}。",
+                "tryAgain": "重试"
+            }
+        },
+        "logs": {
+            "palette": "{name} 上的日志",
+            "groups": {
+                "system": "系统",
+                "files": "文件",
+                "containers": "容器",
+                "services": "服务",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "系统日志",
+                "file": "文件",
+                "container": "容器",
+                "service": "服务",
+                "runner": "Actions 运行器"
+            },
+            "sources": {
+                "title": "来源",
+                "refresh": "刷新日志列表",
+                "every": "{seconds} 秒",
+                "loading": "正在向 {node} 请求日志…",
+                "rootOnly": "仅限 root",
+                "needsAdmin": "需要管理员权限",
+                "gone": "已不存在",
+                "failed": "失败",
+                "openFile": "打开文件…",
+                "openFilePlaceholder": "打开文件… 例如 /var/log/nginx/error.log",
+                "openFileNotAbsolute": "请输入完整路径，以 / 或盘符开头。"
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "在左侧选择一个日志即可查看。",
+                "live": "● 实时",
+                "reconnecting": "○ 正在重新连接",
+                "pause": "暂停",
+                "resume": "恢复",
+                "follow": "跟随",
+                "following": "跟随中",
+                "notFollowing": "未在跟随。滚动到底部即可继续跟随。",
+                "filterPlaceholder": "筛选…",
+                "copySelection": "复制所选内容",
+                "copyAllShown": "复制全部显示内容",
+                "copied": "已复制",
+                "download": "下载显示的行",
+                "jumpToLatest": "↓ {count} 行新内容：跳到最新",
+                "reopen": "重新打开",
+                "loadEarlier": "加载更早的 500 行",
+                "loadingEarlier": "正在加载更早的行…",
+                "noEarlier": "没有更早的行",
+                "noEarlierContainer": "容器日志不会在此保留更早的行，保留量由 Docker 日志驱动限制",
+                "levelError": "✖ 错误",
+                "levelWarning": "⚠ 警告",
+                "footerFollowing": "跟随中",
+                "footerPaused": "已暂停 · {count} 行新内容",
+                "footerFiltered": "显示 {held} 行中的 {shown} 行 · 筛选：{filter}",
+                "footerHeld": "已保留 {count} 行",
+                "footerBytes": "已读取 {bytes}",
+                "footerRedactions": "{count, plural, other {# 处已遮盖}}",
+                "footerDropped": "已跳过 {count} 行：日志产生速度超过了连接速度",
+                "footerDiscarded": "已丢弃较早的 {count} 行（最多保留 5,000 行）",
+                "mergedTitle": "{title} · {count} 个来源 · {node}",
+                "mergedTitleNoName": "已合并 {count} 个日志 · {node}",
+                "mergedHint": "按住 Ctrl 或 ⌘ 并点击来源，可将其添加到此视图（最多 12 个）。"
+            },
+            "notices": {
+                "groupMembership": "仅显示此用户的条目。要查看完整的系统日志，请在 {node} 上运行：",
+                "groupMembershipAfter": "然后重新登录。",
+                "gone": "{source} 已不存在",
+                "stopped": "{source} 已停止"
+            },
+            "states": {
+                "loading": "正在向 {node} 请求最后 500 行…",
+                "loadingSlow": "{node} 尚未响应，可能正忙。",
+                "loadingAbandoned": "{node} 没有响应",
+                "error": "无法读取 {node} 上的 {source}",
+                "listError": "无法列出 {node} 上的日志。",
+                "tryAgain": "重试",
+                "empty": "{node} 上还没有可读取的日志",
+                "emptyBody": "此计算机的共享文件夹中没有日志文件，也没有容器，并且节点的用户无法读取系统日志。请使用 --files-root 共享文件夹，或安装 Docker，然后再回来查看。",
+                "offline": "{node} 已离线（最后在线 {relative}）。",
+                "offlineNever": "{node} 已离线。",
+                "unreachable": "{node} 当前未连接。",
+                "consentMissing": "要查看日志，需要为此计算机开启机器管理。",
+                "consentCommand": "在 {node} 上运行以下命令：",
+                "permissionDenied": "只有 {node} 的所有者才能读取其日志。",
+                "desktopNode": "此类节点暂不支持。",
+                "killSwitch": "已停止跟随：所有计算机均已停止。",
+                "killSwitchTab": "所有计算机均已停止。停止解除后即可重新打开日志。",
+                "lost": "实时连接已断开。请重新打开以继续。"
+            },
+            "a11y": {
+                "sources": "日志来源",
+                "region": "日志：{source}",
+                "following": "跟随中",
+                "paused": "已暂停，{count} 行新内容"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "根目录",
+                "checkout": "{name}（工作副本）",
+                "workspace": "工作区根目录",
+                "loading": "正在读取 {node} 上的文件夹…"
+            },
+            "breadcrumb": {
+                "label": "文件夹",
+                "top": "{root} 的顶层"
+            },
+            "hidden": "隐藏文件",
+            "refresh": "刷新",
+            "loading": "正在列出 {folder}…",
+            "grid": {
+                "label": "{folder} 中的文件",
+                "name": "名称",
+                "size": "大小",
+                "modified": "修改时间",
+                "kind": "类型",
+                "select": "选择 {name}",
+                "selectAll": "全选",
+                "parent": "上一级文件夹",
+                "empty": "此文件夹为空。",
+                "truncated": "正在显示 {total} 个项目中的前 {shown} 个。每次请选择少于 5,000 个项目。",
+                "open": "打开 {name}",
+                "kinds": {
+                    "file": "文件",
+                    "folder": "文件夹",
+                    "link": "链接",
+                    "other": "其他"
+                },
+                "flags": {
+                    "credential": "疑似凭据",
+                    "linkInside": "链接（在根目录内）",
+                    "linkOutside": "指向根目录之外",
+                    "linkBroken": "失效链接"
+                },
+                "keyboardHint": "方向键移动，Space 选择，Enter 打开，Backspace 返回上一级。"
+            },
+            "actions": {
+                "selected": "{count, plural, other {已选择 # 项}} · {size}",
+                "download": "下载",
+                "upload": "上传文件",
+                "uploadFolder": "上传文件夹",
+                "copy": "复制到另一台计算机…",
+                "delete": "删除",
+                "tooMany": "请选择少于 5,000 个项目",
+                "checking": "正在检查…",
+                "dropHint": "将文件拖放到此处，即可上传到 {folder}"
+            },
+            "conflicts": {
+                "title": "{total} 个项目中有 {count} 个已存在于 {folder}",
+                "line": "{size} · 在 {node} 上的修改时间：{when}",
+                "replace": "替换",
+                "skip": "跳过",
+                "others": "{count, plural, =0 {} other {其余 # 个项目是新的。}}",
+                "cancel": "取消",
+                "skipAll": "全部跳过",
+                "replaceAll": "全部替换",
+                "upload": "上传",
+                "tooManyChoices": "单独选择的项目过多，请使用“全部替换”或“全部跳过”。"
+            },
+            "delete": {
+                "titleOne": "要从 {node} 删除 {name} 吗？",
+                "titleMany": "要从 {node} 上的 {folder} 删除 {count} 个项目吗？",
+                "body": "此操作无法撤销。",
+                "typeOne": "输入其名称以确认：",
+                "typeMany": "输入文件夹名称（{name}）以确认：",
+                "cancel": "取消",
+                "confirm": "删除",
+                "working": "正在删除…",
+                "done": "{count, plural, other {已删除 # 个项目。}}"
+            },
+            "credential": {
+                "title": "这看起来像是凭据文件（{name}）。仍要下载吗？",
+                "titleMany": "{count, plural, other {# 个文件看起来像是凭据文件}}（{name}…）。仍要下载吗？",
+                "body": "它只会发送到您的浏览器。",
+                "cancel": "取消",
+                "confirm": "下载",
+                "titleCopy": "这看起来像是凭据文件（{name}）。仍要复制吗？"
+            },
+            "operations": {
+                "title": "操作",
+                "download": "⬇ {label} → 您的浏览器",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "取消",
+                "done": "已完成：{size}，用时 {seconds} 秒",
+                "cancelled": "已取消：已传输 {moved}；{node} 上没有留下不完整的文件。",
+                "interrupted": "已中断：传输 {moved} 后 {node} 离线。",
+                "failed": "失败：{hint}",
+                "starting": "正在启动…",
+                "uploaded": "{count, plural, other {已上传 # 个项目}}：替换 {replaced} 个，跳过 {skipped} 个。"
+            },
+            "footer": {
+                "roots": "{node} 上仅可看到以下根目录：{list}。",
+                "checkouts": "{count, plural, other {# 个工作副本}}",
+                "workspace": "工作区根目录",
+                "howRoots": "根目录的工作方式",
+                "cost": "传输不消耗积分；本次已通过 Ever Works 传输 {current}。今天：{today}。",
+                "costIdle": "传输不消耗积分。今天通过 Ever Works 传输：{today}。"
+            },
+            "states": {
+                "offline": "{node} 已离线（最后在线 {relative}）",
+                "offlineNever": "{node} 已离线",
+                "consentMissing": "{node} 上的机器管理已关闭",
+                "consentCommand": "在 {node} 上运行以下命令：",
+                "noRoots": "{node} 上没有 Ever Works 可以显示的文件夹",
+                "noRootsCommand": "在 {node} 上添加一个：",
+                "permissionDenied": "只有 {node} 的所有者才能浏览其文件",
+                "desktopNode": "此类计算机暂不支持",
+                "killSwitch": "所有计算机均已停止",
+                "unreachable": "无法连接到 {node}",
+                "listError": "{node} 无法列出此文件夹",
+                "tryAgain": "重试"
+            },
+            "errors": {
+                "entries": "请选择少于 5,000 个项目",
+                "bytes": "单次传输最多 2 GB，请减少所选内容",
+                "name": "此计算机不接受 {name} 这个名称",
+                "generic": "出了点问题：{hint}"
+            },
+            "a11y": {
+                "notices": "文件通知"
+            },
+            "copy": {
+                "title": "从 {node} 复制 {count, plural, other {# 个项目}}（{size}）",
+                "through": "通过 Ever Works 中转；{from} 和 {to} 之间不会直接通信。",
+                "another": "另一台计算机",
+                "computer": "目标计算机",
+                "loading": "正在读取您的计算机…",
+                "nodeUnavailable": "{name}：{reason}",
+                "reasons": {
+                    "desktopNode": "此类计算机暂不支持",
+                    "offline": "离线",
+                    "unmanaged": "管理已关闭",
+                    "noFolders": "没有共享文件夹"
+                },
+                "root": "根目录",
+                "folder": "文件夹",
+                "badFolder": "该路径超出了其根目录",
+                "browse": "文件夹",
+                "cancel": "取消",
+                "submit": "检查并复制",
+                "unreachable": "无法连接到该计算机",
+                "started": "正在将 {count, plural, other {# 个项目}}复制到 {node}…"
+            }
+        },
+        "usage": {
+            "payerNote": "标价：使用按量付费密钥时的费用。实际由机器自身的登录账户支付，Ever Works 未收取任何费用。",
+            "chip": {
+                "cost": "{cost} · 标价",
+                "tokensOnly": "仅 token · {tokens}",
+                "tokensOnlyModel": "仅 token · {model} · {tokens}"
+            },
+            "receipt": {
+                "line": "{computer} 上的模型工作 · 按标价 {cost}（v{version}）· 输入 {in} · 输出 {out} · 缓存 {cache}",
+                "lineTokensOnly": "{computer} 上的模型工作 · 仅 token · 输入 {in} · 输出 {out} · 缓存 {cache}",
+                "unknownModels": "不在价目表中（仅 token，无金额）：{models}"
+            },
+            "overview": {
+                "title": "用量",
+                "loading": "正在加载用量…",
+                "line": "7 天用量 · {cost} · 扫描已开启 · 上次扫描 {age} 前",
+                "lineNoScan": "7 天用量 · {cost} · 扫描已开启 · 尚未扫描",
+                "tokensOnly": "仅 token",
+                "offline": "离线",
+                "catchingUp": "正在补扫 · 已扫描 {pct}%",
+                "open": "打开用量",
+                "off": "用量扫描已关闭，请在 {computer} 上运行 `ever-works-node start --usage-scan`",
+                "unsupported": "请更新 {computer} 上的节点以报告用量",
+                "error": "无法加载用量：{hint}"
+            },
+            "tab": {
+                "periodLabel": "时间段",
+                "periods": {
+                    "today": "今天",
+                    "d7": "7 天",
+                    "d30": "30 天",
+                    "d90": "90 天"
+                },
+                "totals": "按标价 {cost} · {tokens} 个 token · {requests} 次请求",
+                "topModel": "使用最多的模型 {model}",
+                "tokensOnly": "仅 token",
+                "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅 token",
+                "excludedNodes": "未显示：您无权查看的 {count} 台计算机",
+                "otherHidden": "未显示：在不属于您的计算机上、并非从 Ever Works 启动的会话",
+                "priceList": "按模型标价 v{version} 计价。",
+                "priceListMixed": "按模型标价 {versions} 计价；v{version} 自 {since} 起生效。",
+                "catchingUp": "正在补扫 · {computer} 上已扫描 {pct}%",
+                "byModel": "按模型",
+                "nothingYet": "此时间段内还没有统计数据。",
+                "unknownModel": "（未知）{model}",
+                "requests": "{count} 次请求",
+                "byComputer": "按计算机",
+                "offline": "离线",
+                "scannedAgo": "{age} 前扫描",
+                "noScanYet": "尚未扫描",
+                "scanOff": "用量扫描已关闭",
+                "rescan": "立即扫描",
+                "rescanQueued": "已请求扫描",
+                "busiestCheckouts": "用量最高的工作副本",
+                "otherFolders": "其他文件夹",
+                "onComputer": "在 {computer} 上",
+                "sessions": "会话",
+                "agentSessions": "{name} {count}",
+                "unknownAgent": "代理",
+                "ownerSessions": "所有者会话 {count}",
+                "otherSessions": "其他（并非从 Ever Works 启动）{count}",
+                "otherNotShown": "其他：未显示",
+                "filterComputer": "计算机：{computer}",
+                "filterModel": "模型：{model}",
+                "clearFilter": "清除筛选",
+                "failed": "无法加载用量",
+                "empty": {
+                    "title": "还没有计算机报告用量",
+                    "command": "在计算机上开启：",
+                    "promise": "扫描读取的内容：{sentence}。"
+                },
+                "exportCsv": "导出 CSV"
+            },
+            "agent": {
+                "title": "按计算机统计的 Fleet 工作：过去 30 天，按标价",
+                "row": "{cost} · {requests} 次请求",
+                "tokensOnly": "仅 token",
+                "none": "过去 30 天内没有统计到此代理的 Fleet 工作。",
+                "error": "无法加载 Fleet 用量：{hint}"
+            },
+            "schedule": {
+                "cost": "上次运行 {last} · 30 天 {month} · 标价",
+                "none": "—"
+            },
+            "palette": {
+                "usage": "Fleet 用量",
+                "usageOn": "{name} 上的用量"
+            },
+            "prices": {
+                "title": "价目表 v{version}：自 {since} 起生效",
+                "loading": "正在加载价目表…",
+                "history": "版本：{versions}。各项金额保留计价时所用的版本。",
+                "model": "模型",
+                "in": "输入",
+                "out": "输出",
+                "cacheRead": "缓存读取",
+                "cacheWrite": "缓存写入",
+                "perMillion": "每百万 token 的美元价格，按各提供商公布的按量付费费率计算。"
+            }
+        },
+        "agents": {
+            "title": "代理",
+            "noneReady": "在线，但目前没有代理可以在此计算机上工作。",
+            "noneInstalledOnline": "在线，但此计算机上未安装代理 CLI。",
+            "noneInstalled": "此计算机上未安装代理 CLI。",
+            "unknown": "代理状态未知。请更新此计算机上的节点以查看状态。",
+            "status": {
+                "ready": "就绪",
+                "not_signed_in": "未登录",
+                "access_denied": "访问被拒绝",
+                "limit_reached": "已达限额",
+                "not_installed": "未安装",
+                "unsupported": "不支持",
+                "unknown": "未知"
+            },
+            "authMethod": {
+                "subscription": "订阅",
+                "api_key": "API 密钥",
+                "access_token": "访问令牌",
+                "cloud_provider": "云提供商",
+                "none": "未登录",
+                "unknown": "登录方式未知"
+            },
+            "resetsIn": {
+                "soon": "即将重置",
+                "minute": "{value} 分钟后重置",
+                "hour": "{value} 小时后重置",
+                "day": "{value} 天后重置"
+            },
+            "window": {
+                "five_hour": "五小时限额",
+                "weekly": "每周限额",
+                "weekly_opus": "每周限额（Opus）",
+                "weekly_sonnet": "每周限额（Sonnet）",
+                "overage": "额外用量",
+                "primary": "主要限额",
+                "secondary": "次要限额",
+                "usage": "使用限额"
+            },
+            "usage": "{window}：已使用 {percent}%",
+            "usageLimited": "{window}：已达到",
+            "lastSuccess": "上次成功运行：{when}",
+            "lastSuccessNever": "还没有成功运行的记录",
+            "ago": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分钟前",
+                "hour": "{value} 小时前",
+                "day": "{value} 天前"
+            },
+            "runs": {
+                "last24h": "运行，过去 24 小时",
+                "last7d": "运行，过去 7 天",
+                "counts": "完成 {runs} 次，失败 {failed} 次",
+                "cost": "花费 {amount}",
+                "countsFloor": "完成至少 {runs} 次，失败至少 {failed} 次"
+            },
+            "undetermined": "无法确定代理能否在此计算机上工作。",
+            "reason": {
+                "org_access_disabled": "该组织已禁用此 CLI 的订阅访问。请使用 API 密钥，或请管理员启用访问。",
+                "permission_denied": "API 拒绝了此账户（403）。它可能无权使用此 CLI 或模型。",
+                "not_logged_in": "CLI 未登录。请在此计算机上登录。",
+                "session_expired": "登录会话已过期或被撤销。请在此计算机上重新登录。",
+                "invalid_api_key": "API 密钥被拒绝。请在此计算机上更换密钥。",
+                "unauthorized": "API 拒绝了凭据（401）。请在此计算机上重新登录。",
+                "usage_limit": "已达到{window}。",
+                "out_of_credit": "积分余额或配额已用尽。请添加积分，或使用其他席位。",
+                "status_signed_out": "CLI 在此计算机上未登录。",
+                "status_unconfirmed": "CLI 报告未登录，但节点尚不清楚运行时会获得哪些凭据。",
+                "status_unanswered": "CLI 没有响应其状态命令。",
+                "status_unavailable": "此版本的 CLI 无法报告登录状态。请更新 CLI。",
+                "probe_timed_out": "启动时查找此 CLI 超时。请在计算机不太繁忙时重新启动节点。",
+                "cli_too_old": "此 CLI 版本对该节点来说过旧。请更新 CLI。",
+                "no_executor": "此节点版本无法使用此 CLI 运行代理工作。",
+                "verdict_stale": "上次运行被拒绝，此后没有再运行，因此当前状态未知。"
+            },
+            "limitWindow": {
+                "weekly": "每周限额",
+                "session": "五小时限额",
+                "daily": "每日限额",
+                "rate": "速率限制",
+                "usage": "使用限额"
+            },
+            "lastSeen": "上次在运行中出现：{when}",
+            "lastSeenBeforeCheck": "上次在运行中出现：{when}，早于最近一次登录检查",
+            "lastFailure": "上次被拒绝的运行（{when}）：{what}",
+            "usageAsOf": "截至 {when} 的用量"
+        }
+    },
     "everConnect": {
         "provision": {
             "title": "Create your company in Ever Works",

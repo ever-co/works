@@ -12,6 +12,8 @@ export interface AreaStrings {
     name: string;
     /** Path of the group in the bundles. Every other path below is relative to it. */
     root: string;
+    /** Groups of the root to check. Left out, the whole root is checked. */
+    groups?: readonly string[];
     /** Names, codes and formats that read the same in every language. */
     sameInEveryLocale?: readonly string[];
     /** Locales whose own text is spelled like the English one. */
@@ -27,6 +29,8 @@ export interface AreaStrings {
     leafCount?: number;
     /** Values of the placeholders that are formatted as numbers or select a plural form. */
     numericValues?: Readonly<Record<string, number>>;
+    /** Also require each plural form the language uses. Off by default: some older texts lack forms. */
+    requirePluralForms?: boolean;
 }
 
 function at(root: Tree, path: string): string | Tree | undefined {
@@ -86,6 +90,50 @@ function icuArguments(message: string): string[] {
     return [...new Set([...matches].map((match) => match[1]))];
 }
 
+/** The option names of the plural whose options start at `from`: `=0`, `one`, `other`. */
+function optionNames(message: string, from: number): string[] {
+    const names: string[] = [];
+    let depth = 0;
+    let name = '';
+    for (const character of message.slice(from)) {
+        if (character === '{') {
+            if (depth === 0) {
+                names.push(name.trim());
+                name = '';
+            }
+            depth += 1;
+        } else if (character === '}') {
+            depth -= 1;
+        } else if (depth === 0) {
+            name += character;
+        }
+        if (depth < 0) {
+            break;
+        }
+    }
+    return names;
+}
+
+/** They select every plural form the supported languages use for whole numbers below one million. */
+const PLURAL_SAMPLES = [0, 1, 2, 3, 5, 11, 21, 100];
+
+/** The plural forms `locale` uses that a plural of the message leaves out. */
+function missingPluralForms(message: string, locale: string): string[] {
+    const rules = new Intl.PluralRules(locale);
+    const missing = new Set<string>();
+    for (const start of message.matchAll(/\{\s*[A-Za-z0-9_]+\s*,\s*plural\s*,/g)) {
+        const names = optionNames(message, start.index + start[0].length);
+        for (const sample of PLURAL_SAMPLES) {
+            const form = rules.select(sample);
+            const isWritten = names.includes(form) || names.includes(`=${sample}`);
+            if (!isWritten) {
+                missing.add(form);
+            }
+        }
+    }
+    return [...missing];
+}
+
 /** A number for each placeholder the message formats, a recognizable token for the others, each tag kept. */
 function sampleValues(message: string, numericValues: Readonly<Record<string, number>>): Values {
     const values: Values = {};
@@ -129,7 +177,8 @@ export function describeAreaStrings(area: AreaStrings): void {
     const leftOut = area.leftOut ?? [];
 
     const en = readLocaleBundle('en') as Tree;
-    const allPaths = leaves(at(en, area.root) as Tree, area.root);
+    const roots = area.groups?.map((group) => `${area.root}.${group}`) ?? [area.root];
+    const allPaths = roots.flatMap((root) => leaves(at(en, root) as Tree, root));
     const relative = (path: string) => path.slice(area.root.length + 1);
     const isChecked = (path: string): boolean => {
         const key = relative(path);
@@ -221,6 +270,11 @@ export function describeAreaStrings(area: AreaStrings): void {
                     expect(placeholders(text), `${locale}: ${path} drops {${name}}`).toContain(
                         name,
                     );
+                }
+
+                if (area.requirePluralForms) {
+                    const missing = missingPluralForms(text, locale);
+                    expect(missing, `${locale}: ${path} lacks plural forms`).toEqual([]);
                 }
 
                 const values = sampleValues(english, numericValues);
