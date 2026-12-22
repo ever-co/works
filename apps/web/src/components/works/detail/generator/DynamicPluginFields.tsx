@@ -308,7 +308,7 @@ export function DynamicPluginFields({
                         >
                             <AccordionTrigger className="px-5 py-3.5 hover:no-underline hover:bg-surface/50 dark:hover:bg-surface-dark/50">
                                 <div>
-                                    <h3 className="text-md font-semibold text-text dark:text-text-dark">
+                                    <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                                         {group.title}
                                     </h3>
                                     {group.description && (
@@ -332,7 +332,7 @@ export function DynamicPluginFields({
                             )}
                         >
                             <div className="px-5 py-3.5 border-b border-card-border dark:border-border-secondary-dark">
-                                <h3 className="text-md font-semibold text-text dark:text-text-dark">
+                                <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                                     {group.title}
                                 </h3>
                                 {group.description && (
