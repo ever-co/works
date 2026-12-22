@@ -6,9 +6,9 @@ import { localeMessages, localeNames, readLocaleBundle } from './locale-messages
  * The computer half of the Fleet pages (the top-level `fleet` object) existed only in en.json,
  * so every translated page showed it in English: its health and history, waking it, the live
  * link, its consents, the node upgrade, the computer page and its settings, schedules, services,
- * processes, ports, Docker, the desktop view and the Actions runners and jobs. Every leaf the
- * pages render must exist in each bundle with its own text, keep the English placeholders and
- * format.
+ * processes, ports, Docker, virtual computers, the desktop view, cloud computers and the Actions
+ * runners and jobs. Every leaf the pages render must exist in each bundle with its own text,
+ * keep the English placeholders and format.
  */
 const ROOT = 'fleet';
 const GROUPS = [
@@ -29,10 +29,12 @@ const GROUPS = [
     'ports',
     'operations',
     'docker',
+    'virtual',
     'desktop',
+    'cloud',
     'runners',
 ];
-const ENGLISH_LEAF_COUNT = 1055;
+const ENGLISH_LEAF_COUNT = 1295;
 
 /** Leaves of these groups that no component reads: they stay in en.json only. */
 const NOT_RENDERED = new Set([
@@ -44,6 +46,7 @@ const NOT_RENDERED = new Set([
     'health.justNow',
     'ports.tunnel.egressBilled',
     'docker.compose.arrives',
+    'cloud.block.pluginDisabled',
     'fixCommands.wake',
     'wake.heading',
     'wake.shortcut',
@@ -52,6 +55,12 @@ const NOT_RENDERED = new Set([
 
 /** Example values, bare placeholders and names, the same in every language. */
 const SAME_IN_EVERY_LOCALE = new Set([
+    'cloud.block.line',
+    'cloud.create.sizeSpec',
+    'cloud.create.softwareNames.claudeCode',
+    'cloud.create.softwareNames.codex',
+    'cloud.create.softwareNames.docker',
+    'cloud.create.softwareNames.node',
     'computer.settings.policy.families.docker.label',
     'computer.tabs.docker',
     'docker.columns.project',
@@ -74,10 +83,19 @@ const SAME_IN_EVERY_LOCALE = new Set([
     'schedules.agentSessions.row',
     'schedules.statuses.done',
     'services.risk.docker',
+    'virtual.row.size',
+    'virtual.row.sizeWithDisk',
 ]);
 
 /** Locales whose own word is spelled like the English one. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'cloud.block.title': ['de', 'fr', 'id', 'it', 'nl'],
+    'cloud.create.name': ['de'],
+    'cloud.create.provider': ['it', 'nl'],
+    'cloud.create.region': ['de', 'pl'],
+    'cloud.create.software': ['de', 'es', 'it', 'nl', 'pt'],
+    'cloud.progress.online': ['de', 'it', 'nl'],
+    'cloud.usage.columns.name': ['de', 'it', 'nl'],
     'computer.header.desktop': ['de', 'id', 'it'],
     'computer.overview.facts.platform': ['id', 'nl', 'tr'],
     'computer.settings.moreSettingsLink': ['nl'],
@@ -403,6 +421,17 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'services.log': ['id', 'it', 'nl', 'pl', 'pt'],
     'services.manual': ['es', 'id', 'pt'],
     'services.title': ['fr', 'nl'],
+    'virtual.create.cpus': ['de', 'pt'],
+    'virtual.create.disk': ['id', 'tr'],
+    'virtual.create.groupContainer': ['de', 'it', 'nl', 'tr', 'vi'],
+    'virtual.create.groupVm': ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'nl', 'pt', 'vi'],
+    'virtual.create.host': ['de', 'es', 'id', 'it', 'nl', 'pl', 'pt'],
+    'virtual.create.name': ['de'],
+    'virtual.create.system': ['de', 'pl'],
+    'virtual.progress.online': ['de', 'it', 'nl'],
+    'virtual.reasons.offline': ['nl'],
+    'virtual.resize.cpus': ['de', 'pt'],
+    'virtual.state.running': ['de', 'it', 'nl'],
 };
 
 /** Placeholders that select a plural form. */

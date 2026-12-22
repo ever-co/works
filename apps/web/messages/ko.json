@@ -13492,6 +13492,155 @@
                 "failedWith": "셸을 시작할 수 없습니다: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "새 가상 컴퓨터…",
+                "newOnHost": "새 가상 컴퓨터…",
+                "noHost": "아직 Fleet에 가상 컴퓨터를 호스팅할 수 있는 컴퓨터가 없습니다. Docker가 있고 --manage로 시작한 Linux 또는 macOS 컴퓨터가 필요합니다"
+            },
+            "create": {
+                "title": "새 가상 컴퓨터",
+                "description": "컨테이너는 호스트의 커널을 공유하며 약 1분이면 준비됩니다. 별도의 컴퓨터로 스스로 등록됩니다.",
+                "name": "이름",
+                "nameHint": "영문 소문자, 숫자, 하이픈으로 2–39자",
+                "system": "시스템",
+                "groupVm": "VM",
+                "groupContainer": "컨테이너",
+                "host": "호스트",
+                "chooseForMe": "자동으로 선택",
+                "chooseForMeNamed": "자동으로 선택: {name}",
+                "hostLine": "{name}: 메모리 여유 {memory}, 디스크 여유 {disk}",
+                "cpus": "CPU",
+                "memory": "메모리",
+                "disk": "디스크",
+                "theHost": "호스트",
+                "noteContainer": "컨테이너는 {host}의 커널을 공유하며 systemd가 없습니다. {host}의 CPU, 메모리, 디스크를 사용합니다. 비용이 청구되지 않으며 크레딧도 사용되지 않습니다. 약 1분이면 준비됩니다. 별도의 컴퓨터로 스스로 등록됩니다.",
+                "noteVm": "Windows는 약 6 GB를 다운로드하고 15–30분 동안 스스로 설치됩니다. Windows에서 제품 키를 추가할 때까지 정품 인증되지 않은 상태로 유지됩니다. 계정 비밀번호는 {host}에서 생성되며 그곳에만 보관됩니다.",
+                "cancel": "취소",
+                "createContainer": "컨테이너 만들기",
+                "createVm": "VM 만들기",
+                "created": "{host}에서 {name}을(를) 만드는 중입니다",
+                "failed": "가상 컴퓨터를 만들 수 없습니다.",
+                "loadFailed": "호스트로 사용할 수 있는 컴퓨터를 읽을 수 없습니다."
+            },
+            "reasons": {
+                "offline": "{name}은(는) 오프라인입니다",
+                "consentMissing": "관리가 꺼져 있습니다. {name}에서 노드를 --manage로 시작하세요",
+                "noDocker": "{name}에서 Docker를 찾을 수 없습니다",
+                "noKvm": "Windows VM에는 Linux x86-64 호스트의 /dev/kvm이 필요합니다",
+                "windowsHost": "{name}은(는) 가상 컴퓨터를 호스팅할 수 없습니다",
+                "isVirtual": "{name}은(는) 호스트가 될 수 없습니다. 그 자체가 가상 컴퓨터입니다",
+                "limit": "{name}은(는) 이미 가상 컴퓨터 {limit}대를 호스팅하고 있습니다",
+                "unsupportedArch": "{name}의 프로세서에서는 사용할 수 없습니다",
+                "desktopNode": "이 종류의 노드에서는 아직 사용할 수 없습니다",
+                "permissionDenied": "{name}의 소유자만 여기에 컴퓨터를 만들 수 있습니다",
+                "notUpgraded": "{name}에 가상 컴퓨터를 만들려면 {name}의 Ever Works 노드를 업데이트하세요",
+                "noWindowsImage": "{name}에 Windows 설치 프로그램 이미지가 설정되어 있지 않습니다"
+            },
+            "progress": {
+                "label": "진행 상황",
+                "queued": "호스트 대기 중",
+                "pullingImage": "이미지 가져오는 중",
+                "downloadingWindows": "Windows 다운로드 중",
+                "installing": "설치 중",
+                "firstBoot": "첫 부팅",
+                "starting": "시작 중",
+                "installingRuntime": "노드 런타임 설치 중",
+                "enrolling": "등록 중",
+                "online": "온라인"
+            },
+            "state": {
+                "creating": "만드는 중",
+                "installing": "설치 중",
+                "enrolling": "등록 중",
+                "starting": "시작 중",
+                "running": "온라인",
+                "stopping": "중지 중",
+                "stopped": "중지됨",
+                "failed": "실패",
+                "notEnrolled": "설치되었지만 등록되지 않음",
+                "gone": "없어짐",
+                "destroying": "폐기 중"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "정품 인증되지 않음",
+                "failed": "실패: {reason}",
+                "gone": "오프라인. {host}에서 컨테이너가 없어졌습니다",
+                "notEnrolled": "만들어졌지만 등록되지 않았습니다. 등록을 다시 시도하거나 폐기하세요."
+            },
+            "runsHere": {
+                "freeMemory": "메모리 여유 {free}(가상 컴퓨터용으로 {reserved} 예약됨)"
+            },
+            "power": {
+                "start": "시작",
+                "stop": "중지",
+                "starting": "{name} 시작 중",
+                "stopping": "{name} 중지 중",
+                "stoppingVm": "{name} 중지 중. Windows에는 최대 2분이 주어집니다",
+                "stopTitle": "{name}을(를) 중지할까요?",
+                "stopBody": "컨테이너는 10초 이내에 중지됩니다. 컨테이너의 세션은 종료됩니다.",
+                "stopBodyVm": "Windows에 종료를 요청하고 최대 2분을 기다립니다. VM의 세션은 종료됩니다.",
+                "retryEnrollment": "등록 다시 시도",
+                "retrying": "{name}에 새 등록 토큰을 전달하는 중",
+                "failed": "실행하지 못했습니다.",
+                "notAllowed": "{name}의 소유자만 여기에 있는 컴퓨터를 변경할 수 있습니다"
+            },
+            "destroy": {
+                "button": "폐기…",
+                "title": "{name}을(를) 폐기할까요?",
+                "body": "컨테이너와 {host}의 노드 데이터 폴더에 있는 해당 디스크를 삭제합니다. 이 작업은 되돌릴 수 없습니다. 작업 기록은 유지됩니다.",
+                "bodyVm": "VM과 {host}의 노드 데이터 폴더에 있는 해당 디스크를 삭제합니다. 이 작업은 되돌릴 수 없습니다. 작업 기록은 유지됩니다.",
+                "confirm": "폐기",
+                "started": "{name}을(를) 폐기하는 중입니다"
+            },
+            "password": {
+                "button": "비밀번호 복사",
+                "title": "{name}의 비밀번호",
+                "description": "VM을 만들 때 {host}에서 생성되었으며 그곳에만 보관됩니다. 비밀번호를 표시하면 감사 로그에 기록됩니다.",
+                "reveal": "한 번만 표시",
+                "show": "표시",
+                "hide": "숨기기",
+                "copy": "복사",
+                "copied": "비밀번호가 복사됨",
+                "copyFailed": "비밀번호를 복사할 수 없습니다.",
+                "hidesIn": "{seconds}초 후 숨김",
+                "close": "닫기",
+                "failed": "비밀번호를 표시할 수 없습니다."
+            },
+            "resize": {
+                "button": "크기 조정…",
+                "title": "{name} 크기 조정",
+                "description": "새 크기는 다음에 시작할 때부터 적용됩니다.",
+                "cpus": "CPU",
+                "memory": "메모리",
+                "cancel": "취소",
+                "apply": "크기 조정",
+                "started": "{name} 크기 조정 중",
+                "failed": "크기를 조정할 수 없습니다."
+            },
+            "rebuild": {
+                "button": "다시 빌드…",
+                "title": "{name}을(를) 다시 빌드할까요?",
+                "body": "현재 이미지로 컨테이너를 다시 만듭니다. 홈 폴더와 Fleet 등록은 유지되며, 컨테이너의 세션은 종료됩니다.",
+                "confirm": "다시 빌드",
+                "started": "{name} 다시 빌드 중"
+            },
+            "watch": {
+                "button": "설치 과정 보기",
+                "opened": "{host}에서 설치 프로그램 화면을 열었습니다",
+                "failed": "설치 프로그램 화면을 열 수 없습니다."
+            },
+            "activation": {
+                "note": "Windows에서 제품 키를 추가할 때까지 Windows는 정품 인증되지 않은 상태로 유지됩니다. Ever Works는 제품 키를 제공하지 않습니다."
+            },
+            "palette": {
+                "newVirtual": "새 가상 컴퓨터",
+                "start": "{name} 시작",
+                "stop": "{name} 중지"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "이 데스크톱에 붙여넣기 허용",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "스토리지에서 즉시 삭제되며 되돌릴 수 없습니다.",
                 "deleteYes": "삭제",
                 "deleteNo": "취소"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "새 클라우드 컴퓨터…"
+            },
+            "create": {
+                "title": "새 클라우드 컴퓨터",
+                "description": "Ever Works가 클라우드 제공자에 있는 내 계정으로 머신을 만듭니다. 머신은 스스로 노드를 설치하고 Fleet에 참여합니다.",
+                "provider": "제공자",
+                "connectedAs": "{account} 계정으로 연결됨",
+                "name": "이름",
+                "nameHint": "영문 소문자, 숫자, 하이픈으로 2–39자이며, 영문자나 숫자로 시작해야 합니다.",
+                "region": "리전",
+                "size": "크기",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/월({hour}/시간)",
+                "software": "소프트웨어",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "오버레이 VPN 클라이언트"
+                },
+                "loading": "리전과 가격을 불러오는 중…",
+                "loadFailed": "제공자 정보를 읽을 수 없습니다. 플러그인에서 토큰을 확인하세요.",
+                "empty": "먼저 클라우드 제공자를 연결하세요. 플러그인에서 제공자를 활성화하고 토큰을 저장하거나 로그인하세요.",
+                "openPlugins": "플러그인 열기",
+                "disclaimer": "{provider}의 정가를 기준으로 한 추정치이며, 실제 청구 금액은 다를 수 있습니다.",
+                "limit": "클라우드 컴퓨터 {used} / {max}대.",
+                "priceChanged": "가격이 변경되었습니다. 현재 {price}/월입니다. 확인한 후 다시 만드세요.",
+                "failed": "클라우드 컴퓨터를 만들 수 없습니다.",
+                "cancel": "취소",
+                "create": "만들기",
+                "createWithPrice": "만들기 · {price}/월",
+                "created": "{provider}에서 {name}을(를) 만드는 중…",
+                "signIn": "{provider} 계정으로 로그인",
+                "signInFailed": "로그인을 시작할 수 없습니다. 대신 플러그인 설정에 토큰을 저장하세요.",
+                "vpnKey": "오버레이 VPN 인증 키(선택 사항)",
+                "vpnKeyHint": "첫 부팅 스크립트가 내 네트워크에 참여할 때 한 번만 사용합니다. Ever Works는 이 키를 저장하거나 다시 표시하지 않습니다."
+            },
+            "progress": {
+                "label": "만들기 진행 상황",
+                "askingProvider": "{provider}에 요청 중",
+                "booting": "부팅 중",
+                "installing": "설치 중",
+                "enrolling": "등록 중",
+                "online": "온라인",
+                "failed": "실패"
+            },
+            "block": {
+                "title": "클라우드",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "실행 중 {duration}",
+                "off": "전원 꺼짐 {duration}",
+                "offBills": "전원 꺼짐 {duration} · 꺼져 있는 동안에도 이 크기의 요금이 계속 청구됩니다",
+                "creating": "만드는 중: {phase}",
+                "failed": "실패: {error}",
+                "gone": "{provider}에서 없어진 지 {duration} · 더 이상 요금이 청구되지 않음",
+                "unenrolled": "확인 필요: {duration} 전에 만들어졌으며 온라인 상태가 아님 · {rate}/시간",
+                "pending": {
+                    "poweringOff": "전원 끄는 중…",
+                    "starting": "시작 중…",
+                    "destroying": "폐기 중…"
+                },
+                "costs": "{hour}/시간 · 이번 달 {month} · 만든 이후 {since} · 이번 달 예상 {projected}",
+                "providerMtd": "{provider}의 보고에 따르면 이번 달 계정 전체 금액은 {amount}입니다.",
+                "disclaimer": "{provider}의 정가를 기준으로 한 추정치이며, 실제 청구 금액은 다를 수 있습니다.",
+                "idlePolicy": "유휴 정책: {policy}",
+                "idleNothing": "아무것도 안 함",
+                "idleTellMe": "{hours}시간 후 알림",
+                "idlePowerOff": "{hours}시간 후 전원 끄기",
+                "address": "공인 주소 {ip}(Ever Works는 이 머신으로 접속하지 않으며, 머신이 외부로 연결합니다).",
+                "idleFor": "유휴 {duration}",
+                "keepRunning": "계속 실행",
+                "keptRunning": "{name}은(는) 계속 실행됩니다. 유휴 정책은 설정된 시간을 처음부터 다시 기다립니다.",
+                "poweredOffByPolicy": "{hours}시간 동안 유휴 상태여서 {duration} 전에 유휴 정책에 따라 전원이 꺼졌습니다.",
+                "changeIdlePolicy": "변경",
+                "unclaimed": "소유자 미확인: {duration} 전에 이 Ever Works의 태그가 붙은 상태로 {provider}에서 발견되었습니다. 여기에는 이 머신을 만든 컴퓨터가 없습니다. 요금 청구를 멈추려면 폐기하세요."
+            },
+            "power": {
+                "off": "전원 끄기",
+                "on": "전원 켜기",
+                "offTitle": "{name}의 전원을 끌까요?",
+                "onTitle": "{name}의 전원을 켤까요?",
+                "offBody": "꺼져 있는 동안에도 {provider}에서 이 크기의 요금을 계속 청구합니다. 이 컴퓨터의 세션은 종료됩니다.",
+                "offBodyFree": "이 컴퓨터의 세션은 종료됩니다.",
+                "onBody": "실행되는 동안 약 {rate}/시간의 요금이 청구됩니다.",
+                "poweringOff": "{name}의 전원을 끄는 중…",
+                "starting": "{name} 시작 중…",
+                "failed": "전원 상태를 변경하지 못했습니다.",
+                "notAllowed": "{name}의 소유자만 전원을 켜고 끄거나 폐기할 수 있습니다"
+            },
+            "destroy": {
+                "button": "폐기…",
+                "title": "{name}을(를) 폐기할까요?",
+                "body": "{date}부터 {cost}의 비용이 들었습니다. {provider}에 있는 머신과 해당 디스크가 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+                "confirm": "폐기",
+                "done": "{name}을(를) 폐기했습니다. 비용은 {cost}였습니다.",
+                "failed": "폐기하지 못했습니다."
+            },
+            "removeUnavailable": {
+                "line": "클라우드 컴퓨터는 제거되지 않고 폐기되므로, 비용을 지불하는 머신이 남겨지는 일이 없습니다."
+            },
+            "card": {
+                "line": "클라우드 컴퓨터 · {provider} · {region} · {month}/월 · {cost}",
+                "failed": "실패",
+                "gone": "{provider}에서 없어짐",
+                "unenrolled": "한 번도 온라인 상태가 되지 않음",
+                "off": "전원 꺼짐"
+            },
+            "palette": {
+                "newCloud": "새 클라우드 컴퓨터",
+                "powerOff": "{name} 전원 끄기",
+                "powerOn": "{name} 전원 켜기"
+            },
+            "idlePolicy": {
+                "title": "유휴 정책",
+                "modes": {
+                    "nothing": "아무것도 안 함",
+                    "tellMe": "다음 시간이 지나면 알림",
+                    "powerOff": "다음 시간이 지나면 전원 끄기"
+                },
+                "hours": "시간",
+                "hoursLabel": "“{mode}”에 적용할 유휴 시간(시간 단위)",
+                "range": "{min}부터 {max}까지의 정수로 시간을 입력하세요.",
+                "meaning": "유휴 상태란 해당 시간 내내 작업 중인 세션과 실행 중인 작업이 없고 CPU가 5% 미만인 상태를 말합니다.",
+                "neverDestroys": "Ever Works는 클라우드 컴퓨터를 스스로 폐기하지 않습니다.",
+                "save": "저장",
+                "cancel": "취소",
+                "saved": "{name}의 유휴 정책이 저장되었습니다. 시간은 지금부터 계산됩니다.",
+                "failed": "유휴 정책을 저장할 수 없습니다."
+            },
+            "usage": {
+                "title": "클라우드 컴퓨터",
+                "totals": "현재 {hour}/시간 · 이번 달 {month} · 예상 {projected}(정가)",
+                "providerMtd": "{provider}의 보고에 따르면 이번 달 내 계정 전체 금액은 {amount}입니다.",
+                "caption": "이번 달 각 클라우드 컴퓨터의 비용",
+                "columns": {
+                    "name": "컴퓨터",
+                    "where": "제공자 · 리전 · 크기",
+                    "hourly": "시간당",
+                    "month": "이번 달",
+                    "state": "상태"
+                },
+                "destroyedName": "{name}({date} 폐기됨)",
+                "states": {
+                    "provisioning": "만드는 중",
+                    "running": "실행 중",
+                    "off": "전원 꺼짐",
+                    "gone": "없어짐",
+                    "unknown": "알 수 없음",
+                    "destroyed": "폐기됨(이번 달 비용에는 계속 포함)"
+                },
+                "disclaimer": "제공자의 정가를 기준으로 한 추정치이며, 실제 청구 금액은 다를 수 있습니다. 머신 비용은 모델 지출 예산에 포함되지 않습니다.",
+                "failed": "클라우드 컴퓨터 비용을 불러올 수 없습니다."
             }
         },
         "runners": {

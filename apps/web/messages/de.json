@@ -13491,6 +13491,155 @@
                 "failedWith": "Die Shell konnte nicht gestartet werden: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "Neuer virtueller Computer…",
+                "newOnHost": "Neuer virtueller Computer…",
+                "noHost": "In Ihrer Fleet kann noch kein Computer virtuelle Computer hosten: Nötig ist ein Linux- oder macOS-Computer mit Docker, dessen Node mit --manage gestartet wurde"
+            },
+            "create": {
+                "title": "Neuer virtueller Computer",
+                "description": "Ein Container teilt sich den Kernel mit seinem Host und ist in etwa einer Minute bereit. Er registriert sich selbst als eigener Computer.",
+                "name": "Name",
+                "nameHint": "2–39 Kleinbuchstaben, Ziffern und Bindestriche",
+                "system": "System",
+                "groupVm": "VM",
+                "groupContainer": "Container",
+                "host": "Host",
+                "chooseForMe": "Für mich auswählen",
+                "chooseForMeNamed": "Für mich auswählen: {name}",
+                "hostLine": "{name}: {memory} freier Arbeitsspeicher, {disk} freier Festplattenspeicher",
+                "cpus": "CPUs",
+                "memory": "Arbeitsspeicher",
+                "disk": "Festplatte",
+                "theHost": "dem Host",
+                "noteContainer": "Ein Container teilt sich den Kernel mit {host} und hat kein systemd. Er nutzt CPU, Arbeitsspeicher und Festplatte von {host}; es wird nichts berechnet und es werden keine Credits verbraucht. In etwa einer Minute bereit. Er registriert sich selbst als eigener Computer.",
+                "noteVm": "Windows lädt etwa 6 GB herunter und installiert sich in 15–30 Minuten selbst. Es bleibt nicht aktiviert, bis Sie in Windows einen Product Key eingeben. Das Passwort des Kontos wird auf {host} generiert und nur dort aufbewahrt.",
+                "cancel": "Abbrechen",
+                "createContainer": "Container erstellen",
+                "createVm": "VM erstellen",
+                "created": "{name} wird auf {host} erstellt",
+                "failed": "Der virtuelle Computer konnte nicht erstellt werden.",
+                "loadFailed": "Die Computer, die als Host infrage kommen, konnten nicht gelesen werden."
+            },
+            "reasons": {
+                "offline": "{name} ist offline",
+                "consentMissing": "Die Verwaltung ist deaktiviert: Starten Sie den Node auf {name} mit --manage",
+                "noDocker": "Docker wurde auf {name} nicht gefunden",
+                "noKvm": "Windows-VMs benötigen /dev/kvm auf einem Linux-Host mit x86-64",
+                "windowsHost": "{name} kann keine virtuellen Computer hosten",
+                "isVirtual": "{name} kann nicht als Host dienen: Dieser Computer ist selbst ein virtueller Computer",
+                "limit": "{name} hostet bereits {limit} virtuelle Computer",
+                "unsupportedArch": "Für den Prozessor von {name} nicht verfügbar",
+                "desktopNode": "Für diese Art von Node noch nicht verfügbar",
+                "permissionDenied": "Nur der Besitzer von {name} kann dort Computer erstellen",
+                "notUpgraded": "Aktualisieren Sie den Ever Works-Node auf {name}, um dort virtuelle Computer zu erstellen",
+                "noWindowsImage": "Auf {name} ist kein Windows-Installationsabbild konfiguriert"
+            },
+            "progress": {
+                "label": "Fortschritt",
+                "queued": "Warten auf den Host",
+                "pullingImage": "Herunterladen des Images",
+                "downloadingWindows": "Herunterladen von Windows",
+                "installing": "Installation",
+                "firstBoot": "erstes Hochfahren",
+                "starting": "Start",
+                "installingRuntime": "Installation der Node-Laufzeitumgebung",
+                "enrolling": "Registrierung",
+                "online": "online"
+            },
+            "state": {
+                "creating": "wird erstellt",
+                "installing": "wird installiert",
+                "enrolling": "wird registriert",
+                "starting": "wird gestartet",
+                "running": "online",
+                "stopping": "wird gestoppt",
+                "stopped": "gestoppt",
+                "failed": "fehlgeschlagen",
+                "notEnrolled": "installiert, aber nicht registriert",
+                "gone": "nicht mehr da",
+                "destroying": "wird vernichtet"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "nicht aktiviert",
+                "failed": "Fehlgeschlagen: {reason}",
+                "gone": "Offline: Der Container ist auf {host} nicht mehr vorhanden",
+                "notEnrolled": "Der Computer wurde erstellt, aber nie registriert. Versuchen Sie die Registrierung erneut oder vernichten Sie ihn."
+            },
+            "runsHere": {
+                "freeMemory": "Freier Arbeitsspeicher: {free} ({reserved} von virtuellen Computern reserviert)"
+            },
+            "power": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "starting": "{name} wird gestartet",
+                "stopping": "{name} wird gestoppt",
+                "stoppingVm": "{name} wird gestoppt: Windows hat dafür bis zu 2 Minuten",
+                "stopTitle": "{name} stoppen?",
+                "stopBody": "Der Container stoppt innerhalb von 10 Sekunden. Sitzungen darauf werden beendet.",
+                "stopBodyVm": "Windows wird zum Herunterfahren aufgefordert und hat dafür bis zu 2 Minuten. Sitzungen darauf werden beendet.",
+                "retryEnrollment": "Registrierung erneut versuchen",
+                "retrying": "{name} erhält ein neues Registrierungstoken",
+                "failed": "Das hat nicht funktioniert.",
+                "notAllowed": "Nur der Besitzer von {name} kann die Computer dort ändern"
+            },
+            "destroy": {
+                "button": "Vernichten…",
+                "title": "{name} vernichten?",
+                "body": "Löscht den Container und seine Festplatte im Node-Datenordner auf {host}. Dies kann nicht rückgängig gemacht werden. Der Job-Verlauf bleibt erhalten.",
+                "bodyVm": "Löscht die VM und ihre Festplatte im Node-Datenordner auf {host}. Dies kann nicht rückgängig gemacht werden. Der Job-Verlauf bleibt erhalten.",
+                "confirm": "Vernichten",
+                "started": "{name} wird vernichtet"
+            },
+            "password": {
+                "button": "Passwort kopieren",
+                "title": "Passwort für {name}",
+                "description": "Beim Erstellen der VM auf {host} generiert und nur dort aufbewahrt. Das Anzeigen wird im Audit-Protokoll aufgezeichnet.",
+                "reveal": "Einmal anzeigen",
+                "show": "Anzeigen",
+                "hide": "Ausblenden",
+                "copy": "Kopieren",
+                "copied": "Passwort kopiert",
+                "copyFailed": "Das Passwort konnte nicht kopiert werden.",
+                "hidesIn": "Wird in {seconds} s ausgeblendet",
+                "close": "Schließen",
+                "failed": "Das Passwort konnte nicht angezeigt werden."
+            },
+            "resize": {
+                "button": "Größe ändern…",
+                "title": "Größe von {name} ändern",
+                "description": "Die neue Größe gilt ab dem nächsten Start.",
+                "cpus": "CPUs",
+                "memory": "Arbeitsspeicher",
+                "cancel": "Abbrechen",
+                "apply": "Größe ändern",
+                "started": "Größe von {name} wird geändert",
+                "failed": "Die Größe konnte nicht geändert werden."
+            },
+            "rebuild": {
+                "button": "Neu erstellen…",
+                "title": "{name} neu erstellen?",
+                "body": "Erstellt den Container aus dem aktuellen Image neu. Sein Home-Ordner und seine Registrierung in Fleet bleiben erhalten; Sitzungen darauf werden beendet.",
+                "confirm": "Neu erstellen",
+                "started": "{name} wird neu erstellt"
+            },
+            "watch": {
+                "button": "Installation ansehen",
+                "opened": "Der Bildschirm des Installationsprogramms wurde auf {host} geöffnet",
+                "failed": "Der Bildschirm des Installationsprogramms konnte nicht geöffnet werden."
+            },
+            "activation": {
+                "note": "Windows bleibt nicht aktiviert, bis Sie in Windows einen Product Key eingeben. Ever Works liefert keinen Key mit."
+            },
+            "palette": {
+                "newVirtual": "Neuer virtueller Computer",
+                "start": "{name} starten",
+                "stop": "{name} stoppen"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "Einfügen in diesen Desktop erlauben",
@@ -13684,6 +13833,163 @@
                 "deleteBody": "Sie wird sofort aus dem Speicher entfernt und kann nicht wiederhergestellt werden.",
                 "deleteYes": "Löschen",
                 "deleteNo": "Abbrechen"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Neuer Cloud-Computer…"
+            },
+            "create": {
+                "title": "Neuer Cloud-Computer",
+                "description": "Ever Works erstellt ein Gerät bei Ihrem Cloud-Anbieter, über Ihr Konto. Es installiert den Node und tritt Ihrer Fleet von selbst bei.",
+                "provider": "Anbieter",
+                "connectedAs": "verbunden als {account}",
+                "name": "Name",
+                "nameHint": "2–39 Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit einem Buchstaben oder einer Ziffer.",
+                "region": "Region",
+                "size": "Größe",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/Monat ({hour}/h)",
+                "software": "Software",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Overlay-VPN-Client"
+                },
+                "loading": "Regionen und Preise werden geladen…",
+                "loadFailed": "Der Anbieter konnte nicht gelesen werden. Prüfen Sie sein Token unter Plugins.",
+                "empty": "Verbinden Sie zuerst einen Cloud-Anbieter. Aktivieren Sie unter Plugins einen Anbieter und speichern Sie sein Token oder melden Sie sich an.",
+                "openPlugins": "Plugins öffnen",
+                "disclaimer": "Schätzungen anhand der Listenpreise von {provider}; Ihre Rechnung kann abweichen.",
+                "limit": "{used} von {max} Cloud-Computern.",
+                "priceChanged": "Die Preise haben sich geändert: jetzt {price}/Monat. Prüfen Sie den Preis und erstellen Sie den Computer erneut.",
+                "failed": "Der Cloud-Computer konnte nicht erstellt werden.",
+                "cancel": "Abbrechen",
+                "create": "Erstellen",
+                "createWithPrice": "Erstellen · {price}/Monat",
+                "created": "{name} wird bei {provider} erstellt…",
+                "signIn": "Mit {provider} anmelden",
+                "signInFailed": "Die Anmeldung konnte nicht gestartet werden; speichern Sie stattdessen ein Token in den Plugin-Einstellungen.",
+                "vpnKey": "Overlay-VPN-Authentifizierungsschlüssel (optional)",
+                "vpnKeyHint": "Wird einmal vom Skript für das erste Hochfahren verwendet, um Ihrem Netzwerk beizutreten. Ever Works speichert ihn nie und zeigt ihn nie wieder an."
+            },
+            "progress": {
+                "label": "Fortschritt der Erstellung",
+                "askingProvider": "Anfrage an {provider}",
+                "booting": "Hochfahren",
+                "installing": "Installation",
+                "enrolling": "Registrierung",
+                "online": "online",
+                "failed": "fehlgeschlagen"
+            },
+            "block": {
+                "title": "Cloud",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "läuft seit {duration}",
+                "off": "seit {duration} ausgeschaltet",
+                "offBills": "seit {duration} ausgeschaltet · wird auch ausgeschaltet weiter nach dieser Größe berechnet",
+                "creating": "wird erstellt: {phase}",
+                "failed": "fehlgeschlagen: {error}",
+                "gone": "seit {duration} bei {provider} nicht mehr vorhanden · wird nicht mehr berechnet",
+                "unenrolled": "zu prüfen: vor {duration} erstellt, nicht online · {rate}/h",
+                "pending": {
+                    "poweringOff": "wird ausgeschaltet…",
+                    "starting": "wird gestartet…",
+                    "destroying": "wird vernichtet…"
+                },
+                "costs": "{hour}/Stunde · diesen Monat {month} · seit der Erstellung {since} · Prognose für den Monat {projected}",
+                "providerMtd": "{provider} meldet für diesen Monat {amount} für das gesamte Konto.",
+                "disclaimer": "Schätzungen anhand der Listenpreise von {provider}; Ihre Rechnung kann abweichen.",
+                "idlePolicy": "Leerlauf-Richtlinie: {policy}",
+                "idleNothing": "Nichts tun",
+                "idleTellMe": "Benachrichtigen nach {hours} h",
+                "idlePowerOff": "Ausschalten nach {hours} h",
+                "address": "Öffentliche Adresse {ip} (Ever Works baut nie eine Verbindung zum Gerät auf; das Gerät verbindet sich nach außen).",
+                "idleFor": "seit {duration} im Leerlauf",
+                "keepRunning": "Weiterlaufen lassen",
+                "keptRunning": "{name} läuft weiter; die Leerlauf-Richtlinie wartet ihre Stunden erneut ab.",
+                "poweredOffByPolicy": "Vor {duration} durch die Leerlauf-Richtlinie ausgeschaltet, nach {hours} h im Leerlauf.",
+                "changeIdlePolicy": "Ändern",
+                "unclaimed": "Nicht zugeordnet: vor {duration} bei {provider} mit den Tags dieser Ever Works-Umgebung gefunden; kein Computer hier hat das Gerät erstellt. Vernichten Sie es, damit keine Kosten mehr anfallen."
+            },
+            "power": {
+                "off": "Ausschalten",
+                "on": "Einschalten",
+                "offTitle": "{name} ausschalten?",
+                "onTitle": "{name} einschalten?",
+                "offBody": "{provider} berechnet diese Größe auch weiter, während der Computer ausgeschaltet ist. Sitzungen darauf werden beendet.",
+                "offBodyFree": "Sitzungen darauf werden beendet.",
+                "onBody": "Solange der Computer läuft, werden etwa {rate}/Stunde berechnet.",
+                "poweringOff": "{name} wird ausgeschaltet…",
+                "starting": "{name} wird gestartet…",
+                "failed": "Das Ein- oder Ausschalten ist fehlgeschlagen.",
+                "notAllowed": "Nur der Besitzer von {name} kann den Computer ein- und ausschalten oder vernichten"
+            },
+            "destroy": {
+                "button": "Vernichten…",
+                "title": "{name} vernichten?",
+                "body": "Dieser Computer hat seit {date} {cost} gekostet. Das Gerät und seine Festplatte werden bei {provider} gelöscht. Dies kann nicht rückgängig gemacht werden.",
+                "confirm": "Vernichten",
+                "done": "{name} wurde vernichtet. Kosten: {cost}.",
+                "failed": "Das Vernichten ist fehlgeschlagen."
+            },
+            "removeUnavailable": {
+                "line": "Cloud-Computer werden vernichtet, nicht entfernt, damit nie ein Gerät zurückbleibt, für das Sie bezahlen."
+            },
+            "card": {
+                "line": "Cloud-Computer · {provider} · {region} · {month}/Monat · {cost}",
+                "failed": "fehlgeschlagen",
+                "gone": "bei {provider} nicht mehr vorhanden",
+                "unenrolled": "nie online gegangen",
+                "off": "ausgeschaltet"
+            },
+            "palette": {
+                "newCloud": "Neuer Cloud-Computer",
+                "powerOff": "{name} ausschalten",
+                "powerOn": "{name} einschalten"
+            },
+            "idlePolicy": {
+                "title": "Leerlauf-Richtlinie",
+                "modes": {
+                    "nothing": "Nichts tun",
+                    "tellMe": "Benachrichtigen nach",
+                    "powerOff": "Ausschalten nach"
+                },
+                "hours": "Stunden",
+                "hoursLabel": "Stunden im Leerlauf für „{mode}“",
+                "range": "Geben Sie eine ganze Zahl von {min} bis {max} Stunden ein.",
+                "meaning": "Leerlauf bedeutet: Keine Sitzung arbeitet, kein Job läuft und die CPU liegt die ganze Zeit unter 5 %.",
+                "neverDestroys": "Ever Works vernichtet einen Cloud-Computer nie von sich aus.",
+                "save": "Speichern",
+                "cancel": "Abbrechen",
+                "saved": "Die Leerlauf-Richtlinie von {name} ist gespeichert; sie zählt ab jetzt.",
+                "failed": "Die Leerlauf-Richtlinie konnte nicht gespeichert werden."
+            },
+            "usage": {
+                "title": "Cloud-Computer",
+                "totals": "jetzt {hour}/h · diesen Monat {month} · Prognose {projected} (Listenpreise)",
+                "providerMtd": "{provider} meldet für diesen Monat {amount} für Ihr gesamtes Konto.",
+                "caption": "Was jeder Cloud-Computer diesen Monat kostet",
+                "columns": {
+                    "name": "Computer",
+                    "where": "Anbieter · Region · Größe",
+                    "hourly": "Pro Stunde",
+                    "month": "Diesen Monat",
+                    "state": "Status"
+                },
+                "destroyedName": "{name} (vernichtet am {date})",
+                "states": {
+                    "provisioning": "wird erstellt",
+                    "running": "läuft",
+                    "off": "ausgeschaltet",
+                    "gone": "nicht mehr da",
+                    "unknown": "unbekannt",
+                    "destroyed": "vernichtet, zählt diesen Monat noch mit"
+                },
+                "disclaimer": "Schätzungen anhand der Listenpreise der Anbieter; Ihre Rechnung kann abweichen. Gerätekosten werden in den Budgets für Modellausgaben nicht mitgezählt.",
+                "failed": "Die Kosten der Cloud-Computer konnten nicht geladen werden."
             }
         },
         "runners": {

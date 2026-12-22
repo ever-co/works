@@ -13492,6 +13492,155 @@
                 "failedWith": "シェルを起動できませんでした: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "新しい仮想コンピューター…",
+                "newOnHost": "新しい仮想コンピューター…",
+                "noHost": "仮想コンピューターをホストできるコンピューターが Fleet にまだありません。Docker が入っていて、--manage 付きで起動した Linux または macOS コンピューターが必要です"
+            },
+            "create": {
+                "title": "新しい仮想コンピューター",
+                "description": "コンテナはホストのカーネルを共有し、約 1 分で使えるようになります。独立したコンピューターとして自動的に登録されます。",
+                "name": "名前",
+                "nameHint": "小文字の英字、数字、ハイフンで 2～39 文字",
+                "system": "システム",
+                "groupVm": "VM",
+                "groupContainer": "コンテナ",
+                "host": "ホスト",
+                "chooseForMe": "自動で選択",
+                "chooseForMeNamed": "自動で選択: {name}",
+                "hostLine": "{name}: メモリの空き {memory}、ディスクの空き {disk}",
+                "cpus": "CPU",
+                "memory": "メモリ",
+                "disk": "ディスク",
+                "theHost": "ホスト",
+                "noteContainer": "コンテナは {host} のカーネルを共有し、systemd はありません。{host} の CPU、メモリ、ディスクを使用します。料金は発生せず、クレジットも消費しません。約 1 分で使えるようになります。独立したコンピューターとして自動的に登録されます。",
+                "noteVm": "Windows は約 6 GB をダウンロードし、15～30 分で自動的にインストールされます。Windows 内でプロダクトキーを追加するまで、ライセンス認証されていない状態のままです。アカウントのパスワードは {host} で生成され、{host} にのみ保管されます。",
+                "cancel": "キャンセル",
+                "createContainer": "コンテナを作成",
+                "createVm": "VM を作成",
+                "created": "{host} に {name} を作成中です",
+                "failed": "仮想コンピューターを作成できませんでした。",
+                "loadFailed": "ホストにできるコンピューターを読み取れませんでした。"
+            },
+            "reasons": {
+                "offline": "{name} はオフラインです",
+                "consentMissing": "管理がオフです。{name} でノードを --manage 付きで起動してください",
+                "noDocker": "{name} に Docker が見つかりませんでした",
+                "noKvm": "Windows VM には、Linux x86-64 ホストの /dev/kvm が必要です",
+                "windowsHost": "{name} は仮想コンピューターをホストできません",
+                "isVirtual": "{name} はホストにできません。それ自体が仮想コンピューターです",
+                "limit": "{name} はすでに {limit} 台の仮想コンピューターをホストしています",
+                "unsupportedArch": "{name} のプロセッサーでは利用できません",
+                "desktopNode": "この種類のノードではまだ利用できません",
+                "permissionDenied": "{name} にコンピューターを作成できるのは所有者だけです",
+                "notUpgraded": "{name} に仮想コンピューターを作成するには、{name} の Ever Works ノードを更新してください",
+                "noWindowsImage": "{name} に Windows のインストーラーイメージが設定されていません"
+            },
+            "progress": {
+                "label": "進捗",
+                "queued": "ホストを待機中",
+                "pullingImage": "イメージをプル中",
+                "downloadingWindows": "Windows をダウンロード中",
+                "installing": "インストール中",
+                "firstBoot": "初回起動",
+                "starting": "起動中",
+                "installingRuntime": "ノードランタイムをインストール中",
+                "enrolling": "登録中",
+                "online": "オンライン"
+            },
+            "state": {
+                "creating": "作成中",
+                "installing": "インストール中",
+                "enrolling": "登録中",
+                "starting": "起動中",
+                "running": "オンライン",
+                "stopping": "停止中",
+                "stopped": "停止済み",
+                "failed": "失敗",
+                "notEnrolled": "インストール済み、未登録",
+                "gone": "消失",
+                "destroying": "破棄中"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "ライセンス未認証",
+                "failed": "失敗: {reason}",
+                "gone": "オフライン。コンテナが {host} からなくなっています",
+                "notEnrolled": "作成されましたが、登録されていません。登録を再試行するか、破棄してください。"
+            },
+            "runsHere": {
+                "freeMemory": "メモリの空き {free}（{reserved} は仮想コンピューター用に予約済み）"
+            },
+            "power": {
+                "start": "起動",
+                "stop": "停止",
+                "starting": "{name} を起動中",
+                "stopping": "{name} を停止中",
+                "stoppingVm": "{name} を停止中。Windows には最大 2 分の猶予があります",
+                "stopTitle": "{name} を停止しますか？",
+                "stopBody": "コンテナは 10 秒以内に停止します。コンテナ上のセッションは終了します。",
+                "stopBodyVm": "Windows にシャットダウンを要求し、最大 2 分待ちます。VM 上のセッションは終了します。",
+                "retryEnrollment": "登録を再試行",
+                "retrying": "{name} に新しい登録トークンを渡しています",
+                "failed": "実行できませんでした。",
+                "notAllowed": "{name} 上のコンピューターを変更できるのは所有者だけです"
+            },
+            "destroy": {
+                "button": "破棄…",
+                "title": "{name} を破棄しますか？",
+                "body": "コンテナと、{host} のノードデータフォルダーにあるそのディスクを削除します。この操作は元に戻せません。ジョブ履歴は保持されます。",
+                "bodyVm": "VM と、{host} のノードデータフォルダーにあるそのディスクを削除します。この操作は元に戻せません。ジョブ履歴は保持されます。",
+                "confirm": "破棄",
+                "started": "{name} を破棄中です"
+            },
+            "password": {
+                "button": "パスワードをコピー",
+                "title": "{name} のパスワード",
+                "description": "VM の作成時に {host} で生成され、{host} にのみ保管されています。パスワードを表示すると、監査ログに記録されます。",
+                "reveal": "1 回だけ表示",
+                "show": "表示",
+                "hide": "非表示",
+                "copy": "コピー",
+                "copied": "パスワードをコピーしました",
+                "copyFailed": "パスワードをコピーできませんでした。",
+                "hidesIn": "{seconds} 秒後に非表示になります",
+                "close": "閉じる",
+                "failed": "パスワードを表示できませんでした。"
+            },
+            "resize": {
+                "button": "サイズを変更…",
+                "title": "{name} のサイズを変更",
+                "description": "新しいサイズは次回の起動時から適用されます。",
+                "cpus": "CPU",
+                "memory": "メモリ",
+                "cancel": "キャンセル",
+                "apply": "サイズを変更",
+                "started": "{name} のサイズを変更中",
+                "failed": "サイズを変更できませんでした。"
+            },
+            "rebuild": {
+                "button": "再構築…",
+                "title": "{name} を再構築しますか？",
+                "body": "現在のイメージからコンテナを作り直します。ホームフォルダーと Fleet への登録は保持されます。コンテナ上のセッションは終了します。",
+                "confirm": "再構築",
+                "started": "{name} を再構築中"
+            },
+            "watch": {
+                "button": "インストールを見る",
+                "opened": "{host} でインストーラーの画面を開きました",
+                "failed": "インストーラーの画面を開けませんでした。"
+            },
+            "activation": {
+                "note": "Windows 内でプロダクトキーを追加するまで、Windows はライセンス認証されていない状態のままです。Ever Works はプロダクトキーを提供しません。"
+            },
+            "palette": {
+                "newVirtual": "新しい仮想コンピューター",
+                "start": "{name} を起動",
+                "stop": "{name} を停止"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "このデスクトップへの貼り付けを許可",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "ストレージから直ちに削除され、元に戻すことはできません。",
                 "deleteYes": "削除",
                 "deleteNo": "キャンセル"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "新しいクラウドコンピューター…"
+            },
+            "create": {
+                "title": "新しいクラウドコンピューター",
+                "description": "Ever Works が、クラウドプロバイダーにあるご自身のアカウントでマシンを作成します。マシンは自動的にノードをインストールし、Fleet に参加します。",
+                "provider": "プロバイダー",
+                "connectedAs": "{account} として接続済み",
+                "name": "名前",
+                "nameHint": "小文字の英字、数字、ハイフンで 2～39 文字。先頭は英字または数字にしてください。",
+                "region": "リージョン",
+                "size": "サイズ",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/月（{hour}/時間）",
+                "software": "ソフトウェア",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "オーバーレイ VPN クライアント"
+                },
+                "loading": "リージョンと料金を読み込み中…",
+                "loadFailed": "プロバイダーの情報を読み取れませんでした。「プラグイン」でトークンを確認してください。",
+                "empty": "先にクラウドプロバイダーを接続してください。「プラグイン」でプロバイダーを有効にし、トークンを保存するかサインインします。",
+                "openPlugins": "プラグインを開く",
+                "disclaimer": "{provider} の定価に基づく見積もりです。実際の請求額とは異なる場合があります。",
+                "limit": "クラウドコンピューター {used} / {max} 台。",
+                "priceChanged": "料金が変わりました。現在は {price}/月です。確認してから、もう一度作成してください。",
+                "failed": "クラウドコンピューターを作成できませんでした。",
+                "cancel": "キャンセル",
+                "create": "作成",
+                "createWithPrice": "作成 · {price}/月",
+                "created": "{provider} で {name} を作成中…",
+                "signIn": "{provider} でサインイン",
+                "signInFailed": "サインインを開始できませんでした。代わりに、プラグイン設定でトークンを保存してください。",
+                "vpnKey": "オーバーレイ VPN の認証キー（任意）",
+                "vpnKeyHint": "初回起動スクリプトがご自身のネットワークに参加するために 1 回だけ使用します。Ever Works がこのキーを保存したり、再表示したりすることはありません。"
+            },
+            "progress": {
+                "label": "作成の進捗",
+                "askingProvider": "{provider} に要求中",
+                "booting": "起動中",
+                "installing": "インストール中",
+                "enrolling": "登録中",
+                "online": "オンライン",
+                "failed": "失敗"
+            },
+            "block": {
+                "title": "クラウド",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "稼働中 {duration}",
+                "off": "電源オフ {duration}",
+                "offBills": "電源オフ {duration} · 電源オフの間も、このサイズの料金が引き続き発生します",
+                "creating": "作成中: {phase}",
+                "failed": "失敗: {error}",
+                "gone": "{provider} から消失して {duration} · 現在は課金されていません",
+                "unenrolled": "要確認: {duration} 前に作成、オンラインではありません · {rate}/時間",
+                "pending": {
+                    "poweringOff": "電源を切っています…",
+                    "starting": "起動中…",
+                    "destroying": "破棄中…"
+                },
+                "costs": "{hour}/時間 · 今月 {month} · 作成以降 {since} · 今月の予測 {projected}",
+                "providerMtd": "{provider} の報告によると、今月の利用額はアカウント全体で {amount} です。",
+                "disclaimer": "{provider} の定価に基づく見積もりです。実際の請求額とは異なる場合があります。",
+                "idlePolicy": "アイドルポリシー: {policy}",
+                "idleNothing": "何もしない",
+                "idleTellMe": "{hours} 時間後に通知",
+                "idlePowerOff": "{hours} 時間後に電源を切る",
+                "address": "パブリックアドレス {ip}（Ever Works 側からこのマシンに接続することはありません。マシン側から外部に接続します）。",
+                "idleFor": "アイドル {duration}",
+                "keepRunning": "稼働を続ける",
+                "keptRunning": "{name} は稼働を続けます。アイドルポリシーは、設定された時間を最初から待ち直します。",
+                "poweredOffByPolicy": "アイドル状態が {hours} 時間続いたため、{duration} 前にアイドルポリシーによって電源が切られました。",
+                "changeIdlePolicy": "変更",
+                "unclaimed": "所有者不明: {duration} 前に、この Ever Works のタグが付いた状態で {provider} に見つかりました。ここには、これを作成したコンピューターがありません。課金を止めるには、破棄してください。"
+            },
+            "power": {
+                "off": "電源を切る",
+                "on": "電源を入れる",
+                "offTitle": "{name} の電源を切りますか？",
+                "onTitle": "{name} の電源を入れますか？",
+                "offBody": "電源オフの間も、{provider} はこのサイズの料金を引き続き請求します。このコンピューター上のセッションは終了します。",
+                "offBodyFree": "このコンピューター上のセッションは終了します。",
+                "onBody": "稼働中は約 {rate}/時間の料金が発生します。",
+                "poweringOff": "{name} の電源を切っています…",
+                "starting": "{name} を起動中…",
+                "failed": "電源の状態を変更できませんでした。",
+                "notAllowed": "{name} の電源操作や破棄を行えるのは所有者だけです"
+            },
+            "destroy": {
+                "button": "破棄…",
+                "title": "{name} を破棄しますか？",
+                "body": "{date} 以降の費用は {cost} です。{provider} にあるマシンとそのディスクが削除されます。この操作は元に戻せません。",
+                "confirm": "破棄",
+                "done": "{name} を破棄しました。費用は {cost} でした。",
+                "failed": "破棄に失敗しました。"
+            },
+            "removeUnavailable": {
+                "line": "クラウドコンピューターは「削除」ではなく「破棄」されます。そのため、料金を支払っているマシンが残ったままになることはありません。"
+            },
+            "card": {
+                "line": "クラウドコンピューター · {provider} · {region} · {month}/月 · {cost}",
+                "failed": "失敗",
+                "gone": "{provider} から消失",
+                "unenrolled": "一度もオンラインになっていません",
+                "off": "電源オフ"
+            },
+            "palette": {
+                "newCloud": "新しいクラウドコンピューター",
+                "powerOff": "{name} の電源を切る",
+                "powerOn": "{name} の電源を入れる"
+            },
+            "idlePolicy": {
+                "title": "アイドルポリシー",
+                "modes": {
+                    "nothing": "何もしない",
+                    "tellMe": "次の時間が経過したら通知",
+                    "powerOff": "次の時間が経過したら電源を切る"
+                },
+                "hours": "時間",
+                "hoursLabel": "「{mode}」に適用するアイドル時間（時間単位）",
+                "range": "{min} から {max} までの整数で時間数を入力してください。",
+                "meaning": "アイドルとは、その時間中ずっと、作業中のセッションがなく、実行中のジョブもなく、CPU が 5% 未満の状態を指します。",
+                "neverDestroys": "Ever Works がクラウドコンピューターを自動的に破棄することはありません。",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "saved": "{name} のアイドルポリシーを保存しました。時間は今から数え始めます。",
+                "failed": "アイドルポリシーを保存できませんでした。"
+            },
+            "usage": {
+                "title": "クラウドコンピューター",
+                "totals": "現在 {hour}/時間 · 今月 {month} · 予測 {projected}（定価）",
+                "providerMtd": "{provider} の報告によると、今月の利用額はご自身のアカウント全体で {amount} です。",
+                "caption": "各クラウドコンピューターの今月の費用",
+                "columns": {
+                    "name": "コンピューター",
+                    "where": "プロバイダー · リージョン · サイズ",
+                    "hourly": "1 時間あたり",
+                    "month": "今月",
+                    "state": "状態"
+                },
+                "destroyedName": "{name}（{date} に破棄）",
+                "states": {
+                    "provisioning": "作成中",
+                    "running": "稼働中",
+                    "off": "電源オフ",
+                    "gone": "消失",
+                    "unknown": "不明",
+                    "destroyed": "破棄済み（今月分には引き続き含まれます）"
+                },
+                "disclaimer": "プロバイダーの定価に基づく見積もりです。実際の請求額とは異なる場合があります。マシンの費用は、モデル支出の予算には含まれません。",
+                "failed": "クラウドコンピューターの費用を読み込めませんでした。"
             }
         },
         "runners": {

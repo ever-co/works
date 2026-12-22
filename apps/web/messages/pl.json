@@ -13492,6 +13492,155 @@
                 "failedWith": "Nie udało się uruchomić powłoki: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "Nowy komputer wirtualny…",
+                "newOnHost": "Nowy komputer wirtualny…",
+                "noHost": "Żaden komputer w Twoim Fleet nie może jeszcze być hostem komputerów wirtualnych: potrzebny jest komputer z systemem Linux lub macOS i Dockerem, z węzłem uruchomionym z --manage"
+            },
+            "create": {
+                "title": "Nowy komputer wirtualny",
+                "description": "Kontener korzysta z jądra swojego hosta i jest gotowy po około minucie. Sam rejestruje się jako osobny komputer.",
+                "name": "Nazwa",
+                "nameHint": "2–39 małych liter, cyfr i myślników",
+                "system": "System",
+                "groupVm": "Maszyna wirtualna",
+                "groupContainer": "Kontener",
+                "host": "Host",
+                "chooseForMe": "Wybierz za mnie",
+                "chooseForMeNamed": "Wybierz za mnie: {name}",
+                "hostLine": "{name}: wolne {memory} pamięci, {disk} na dysku",
+                "cpus": "CPU",
+                "memory": "Pamięć",
+                "disk": "Dysk",
+                "theHost": "hosta",
+                "noteContainer": "Kontener korzysta z jądra komputera {host} i nie ma systemd. Używa CPU, pamięci i dysku komputera {host}; nic nie jest naliczane i nie zużywa kredytów. Będzie gotowy po około minucie. Sam zarejestruje się jako osobny komputer.",
+                "noteVm": "Windows pobiera około 6 GB i instaluje się sam w ciągu 15–30 minut. Pozostaje nieaktywowany, dopóki nie wpiszesz klucza produktu w samym systemie Windows. Hasło do konta jest generowane na komputerze {host} i przechowywane tylko tam.",
+                "cancel": "Anuluj",
+                "createContainer": "Utwórz kontener",
+                "createVm": "Utwórz maszynę wirtualną",
+                "created": "Komputer {name} jest tworzony na komputerze {host}",
+                "failed": "Nie udało się utworzyć komputera wirtualnego.",
+                "loadFailed": "Nie udało się odczytać listy komputerów, które mogłyby być hostem."
+            },
+            "reasons": {
+                "offline": "Komputer {name} jest rozłączony",
+                "consentMissing": "Zarządzanie maszyną jest wyłączone: uruchom węzeł z --manage na komputerze {name}",
+                "noDocker": "Na komputerze {name} nie znaleziono Dockera",
+                "noKvm": "Maszyny wirtualne z Windows wymagają /dev/kvm na hoście z systemem Linux x86-64",
+                "windowsHost": "Komputer {name} nie może być hostem komputerów wirtualnych",
+                "isVirtual": "Komputer {name} nie może być hostem: sam jest komputerem wirtualnym",
+                "limit": "Liczba komputerów wirtualnych na komputerze {name} wynosi już {limit}",
+                "unsupportedArch": "Niedostępne na procesorze komputera {name}",
+                "desktopNode": "Jeszcze niedostępne na tym rodzaju węzła",
+                "permissionDenied": "Tylko właściciel komputera {name} może tworzyć na nim komputery",
+                "notUpgraded": "Zaktualizuj węzeł Ever Works na komputerze {name}, aby tworzyć na nim komputery wirtualne",
+                "noWindowsImage": "Na komputerze {name} nie skonfigurowano obrazu instalatora Windows"
+            },
+            "progress": {
+                "label": "Postęp",
+                "queued": "oczekiwanie na hosta",
+                "pullingImage": "pobieranie obrazu",
+                "downloadingWindows": "pobieranie Windows",
+                "installing": "instalowanie",
+                "firstBoot": "pierwszy start systemu",
+                "starting": "uruchamianie",
+                "installingRuntime": "instalowanie środowiska uruchomieniowego węzła",
+                "enrolling": "rejestrowanie",
+                "online": "połączony"
+            },
+            "state": {
+                "creating": "tworzenie",
+                "installing": "instalowanie",
+                "enrolling": "rejestruje się",
+                "starting": "uruchamia się",
+                "running": "połączony",
+                "stopping": "zatrzymuje się",
+                "stopped": "zatrzymany",
+                "failed": "błąd",
+                "notEnrolled": "zainstalowany, ale niezarejestrowany",
+                "gone": "zniknął",
+                "destroying": "niszczenie"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "nieaktywowany",
+                "failed": "Błąd: {reason}",
+                "gone": "Rozłączony: jego kontener zniknął z komputera {host}",
+                "notEnrolled": "Został utworzony, ale nigdy się nie zarejestrował. Ponów rejestrację albo go zniszcz."
+            },
+            "runsHere": {
+                "freeMemory": "Wolna pamięć: {free} ({reserved} zarezerwowane przez komputery wirtualne)"
+            },
+            "power": {
+                "start": "Uruchom",
+                "stop": "Zatrzymaj",
+                "starting": "Uruchamianie komputera {name}",
+                "stopping": "Zatrzymywanie komputera {name}",
+                "stoppingVm": "Zatrzymywanie komputera {name}: Windows ma na to do 2 minut",
+                "stopTitle": "Zatrzymać komputer {name}?",
+                "stopBody": "Kontener zatrzyma się w ciągu 10 sekund. Sesje na nim się zakończą.",
+                "stopBodyVm": "Windows dostanie polecenie zamknięcia systemu i do 2 minut na jego wykonanie. Sesje na tym komputerze się zakończą.",
+                "retryEnrollment": "Ponów rejestrację",
+                "retrying": "Przekazywanie nowego tokena rejestracji komputerowi {name}",
+                "failed": "Nie udało się.",
+                "notAllowed": "Tylko właściciel komputera {name} może zmieniać komputery, które na nim działają"
+            },
+            "destroy": {
+                "button": "Zniszcz…",
+                "title": "Zniszczyć komputer {name}?",
+                "body": "Usuwa kontener i jego dysk z folderu danych węzła na komputerze {host}. Tej operacji nie można cofnąć. Historia zleceń zostaje zachowana.",
+                "bodyVm": "Usuwa maszynę wirtualną i jej dysk z folderu danych węzła na komputerze {host}. Tej operacji nie można cofnąć. Historia zleceń zostaje zachowana.",
+                "confirm": "Zniszcz",
+                "started": "Komputer {name} jest niszczony"
+            },
+            "password": {
+                "button": "Kopiuj hasło",
+                "title": "Hasło do komputera {name}",
+                "description": "Wygenerowane na komputerze {host} podczas tworzenia maszyny wirtualnej i przechowywane tylko tam. Pokazanie hasła jest zapisywane w dzienniku audytu.",
+                "reveal": "Pokaż jeden raz",
+                "show": "Pokaż",
+                "hide": "Ukryj",
+                "copy": "Kopiuj",
+                "copied": "Hasło skopiowane",
+                "copyFailed": "Nie udało się skopiować hasła.",
+                "hidesIn": "Zniknie za {seconds} s",
+                "close": "Zamknij",
+                "failed": "Nie udało się pokazać hasła."
+            },
+            "resize": {
+                "button": "Zmień rozmiar…",
+                "title": "Zmień rozmiar komputera {name}",
+                "description": "Nowy rozmiar zacznie obowiązywać od następnego uruchomienia.",
+                "cpus": "CPU",
+                "memory": "Pamięć",
+                "cancel": "Anuluj",
+                "apply": "Zmień rozmiar",
+                "started": "Zmienianie rozmiaru komputera {name}",
+                "failed": "Nie udało się zmienić rozmiaru."
+            },
+            "rebuild": {
+                "button": "Zbuduj ponownie…",
+                "title": "Zbudować ponownie komputer {name}?",
+                "body": "Tworzy kontener od nowa z bieżącego obrazu. Jego folder domowy i rejestracja we Fleet zostają zachowane; sesje na nim się zakończą.",
+                "confirm": "Zbuduj ponownie",
+                "started": "Komputer {name} jest budowany ponownie"
+            },
+            "watch": {
+                "button": "Oglądaj instalację",
+                "opened": "Ekran instalatora otwarto na komputerze {host}",
+                "failed": "Nie udało się otworzyć ekranu instalatora."
+            },
+            "activation": {
+                "note": "Windows pozostaje nieaktywowany, dopóki nie wpiszesz klucza produktu w samym systemie Windows. Ever Works nie dostarcza klucza."
+            },
+            "palette": {
+                "newVirtual": "Nowy komputer wirtualny",
+                "start": "Uruchom komputer {name}",
+                "stop": "Zatrzymaj komputer {name}"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "Zezwól na wklejanie na tym pulpicie",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "Zostanie od razu usunięte z magazynu i nie da się go przywrócić.",
                 "deleteYes": "Usuń",
                 "deleteNo": "Anuluj"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Nowy komputer w chmurze…"
+            },
+            "create": {
+                "title": "Nowy komputer w chmurze",
+                "description": "Ever Works tworzy maszynę u Twojego dostawcy chmury, na Twoim koncie. Maszyna sama instaluje węzeł i dołącza do Twojego Fleet.",
+                "provider": "Dostawca",
+                "connectedAs": "połączono jako {account}",
+                "name": "Nazwa",
+                "nameHint": "2–39 małych liter, cyfr i myślników; na początku litera lub cyfra.",
+                "region": "Region",
+                "size": "Rozmiar",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/mies. ({hour}/h)",
+                "software": "Oprogramowanie",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Klient sieci VPN typu overlay"
+                },
+                "loading": "Wczytywanie regionów i cen…",
+                "loadFailed": "Nie udało się odczytać danych dostawcy. Sprawdź jego token w sekcji „Wtyczki”.",
+                "empty": "Najpierw połącz dostawcę chmury. Włącz dostawcę w sekcji „Wtyczki” i zapisz jego token albo zaloguj się.",
+                "openPlugins": "Otwórz „Wtyczki”",
+                "disclaimer": "Szacunek według cennika dostawcy {provider}; Twój rachunek może się różnić.",
+                "limit": "Komputery w chmurze: {used} z {max}.",
+                "priceChanged": "Ceny się zmieniły: teraz {price}/mies. Sprawdź i utwórz ponownie.",
+                "failed": "Nie udało się utworzyć komputera w chmurze.",
+                "cancel": "Anuluj",
+                "create": "Utwórz",
+                "createWithPrice": "Utwórz · {price} miesięcznie",
+                "created": "Tworzenie komputera {name} u dostawcy {provider}…",
+                "signIn": "Zaloguj się za pomocą {provider}",
+                "signInFailed": "Nie udało się rozpocząć logowania; zamiast tego zapisz token w ustawieniach wtyczki.",
+                "vpnKey": "Klucz uwierzytelniania sieci VPN typu overlay (opcjonalnie)",
+                "vpnKeyHint": "Używany jeden raz przez skrypt pierwszego startu, aby dołączyć do Twojej sieci. Ever Works go nie przechowuje i nigdy więcej nie pokazuje."
+            },
+            "progress": {
+                "label": "Postęp tworzenia",
+                "askingProvider": "zapytanie do dostawcy {provider}",
+                "booting": "start systemu",
+                "installing": "instalowanie",
+                "enrolling": "rejestrowanie",
+                "online": "połączony",
+                "failed": "błąd"
+            },
+            "block": {
+                "title": "Chmura",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "działa od {duration}",
+                "off": "wyłączony od {duration}",
+                "offBills": "wyłączony od {duration} · opłata za ten rozmiar jest nadal naliczana mimo wyłączenia",
+                "creating": "tworzenie: {phase}",
+                "failed": "błąd: {error}",
+                "gone": "zniknął u dostawcy {provider} {duration} temu · opłaty nie są już naliczane",
+                "unenrolled": "wymaga uwagi: utworzony {duration} temu, niepołączony · {rate}/h",
+                "pending": {
+                    "poweringOff": "wyłącza się…",
+                    "starting": "uruchamia się…",
+                    "destroying": "niszczenie…"
+                },
+                "costs": "{hour} za godzinę · w tym miesiącu {month} · od utworzenia {since} · prognoza na miesiąc {projected}",
+                "providerMtd": "Według danych dostawcy {provider} w tym miesiącu za całe konto: {amount}.",
+                "disclaimer": "Szacunek według cennika dostawcy {provider}; Twój rachunek może się różnić.",
+                "idlePolicy": "Zasady bezczynności: {policy}",
+                "idleNothing": "Nic nie rób",
+                "idleTellMe": "Powiadom mnie po {hours} h",
+                "idlePowerOff": "Wyłącz po {hours} h",
+                "address": "Adres publiczny {ip} (Ever Works nigdy nie łączy się z maszyną z zewnątrz: to maszyna nawiązuje połączenie wychodzące).",
+                "idleFor": "bezczynny od {duration}",
+                "keepRunning": "Pozostaw włączony",
+                "keptRunning": "Komputer {name} działa dalej; zasady bezczynności odliczają swoje godziny od nowa.",
+                "poweredOffByPolicy": "Wyłączony przez zasady bezczynności {duration} temu, po {hours} h bezczynności.",
+                "changeIdlePolicy": "Zmień",
+                "unclaimed": "Niczyj: znaleziony u dostawcy {provider} z tagami tego Ever Works {duration} temu; żaden komputer tutaj go nie utworzył. Zniszcz go, aby zatrzymać naliczanie opłat."
+            },
+            "power": {
+                "off": "Wyłącz",
+                "on": "Włącz",
+                "offTitle": "Wyłączyć komputer {name}?",
+                "onTitle": "Włączyć komputer {name}?",
+                "offBody": "Dostawca {provider} nadal nalicza opłaty za ten rozmiar, gdy komputer jest wyłączony. Sesje na nim się zakończą.",
+                "offBodyFree": "Sesje na nim się zakończą.",
+                "onBody": "Gdy działa, naliczane jest około {rate} za godzinę.",
+                "poweringOff": "Wyłączanie komputera {name}…",
+                "starting": "Uruchamianie komputera {name}…",
+                "failed": "Nie udało się zmienić stanu zasilania.",
+                "notAllowed": "Tylko właściciel komputera {name} może go włączać, wyłączać i niszczyć"
+            },
+            "destroy": {
+                "button": "Zniszcz…",
+                "title": "Zniszczyć komputer {name}?",
+                "body": "Od {date} kosztował {cost}. Maszyna i jej dysk zostaną usunięte u dostawcy {provider}. Tej operacji nie można cofnąć.",
+                "confirm": "Zniszcz",
+                "done": "Komputer {name} został zniszczony. Kosztował {cost}.",
+                "failed": "Nie udało się zniszczyć komputera."
+            },
+            "removeUnavailable": {
+                "line": "Komputery w chmurze są niszczone, a nie usuwane z Fleet, dzięki czemu maszyna, za którą płacisz, nigdy nie zostaje porzucona."
+            },
+            "card": {
+                "line": "Komputer w chmurze · {provider} · {region} · {month}/mies. · {cost}",
+                "failed": "błąd",
+                "gone": "zniknął u dostawcy {provider}",
+                "unenrolled": "nigdy się nie połączył",
+                "off": "wyłączony"
+            },
+            "palette": {
+                "newCloud": "Nowy komputer w chmurze",
+                "powerOff": "Wyłącz komputer {name}",
+                "powerOn": "Włącz komputer {name}"
+            },
+            "idlePolicy": {
+                "title": "Zasady bezczynności",
+                "modes": {
+                    "nothing": "Nic nie rób",
+                    "tellMe": "Powiadom mnie po",
+                    "powerOff": "Wyłącz po"
+                },
+                "hours": "h",
+                "hoursLabel": "Godziny bezczynności dla „{mode}”",
+                "range": "Wpisz pełną liczbę godzin od {min} do {max}.",
+                "meaning": "Bezczynność oznacza: żadna sesja nie pracuje, żadne zlecenie nie jest w toku, CPU poniżej 5 % przez cały ten czas.",
+                "neverDestroys": "Ever Works nigdy nie niszczy komputera w chmurze samodzielnie.",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "saved": "Zasady bezczynności komputera {name} zostały zapisane; odliczanie zaczyna się teraz.",
+                "failed": "Nie udało się zapisać zasad bezczynności."
+            },
+            "usage": {
+                "title": "Komputery w chmurze",
+                "totals": "teraz {hour}/h · w tym miesiącu {month} · prognoza {projected} (według cennika)",
+                "providerMtd": "Według danych dostawcy {provider} w tym miesiącu za całe Twoje konto: {amount}.",
+                "caption": "Ile kosztuje każdy komputer w chmurze w tym miesiącu",
+                "columns": {
+                    "name": "Komputer",
+                    "where": "Dostawca · region · rozmiar",
+                    "hourly": "Za godzinę",
+                    "month": "W tym miesiącu",
+                    "state": "Stan"
+                },
+                "destroyedName": "{name} (zniszczony {date})",
+                "states": {
+                    "provisioning": "tworzenie",
+                    "running": "działa",
+                    "off": "wyłączony",
+                    "gone": "zniknął",
+                    "unknown": "nieznany",
+                    "destroyed": "zniszczony, ale nadal liczony w tym miesiącu"
+                },
+                "disclaimer": "Szacunki według cenników dostawców; Twój rachunek może się różnić. Koszty maszyn nie są wliczane do budżetów wydatków na modele.",
+                "failed": "Nie udało się wczytać kosztów komputerów w chmurze."
             }
         },
         "runners": {

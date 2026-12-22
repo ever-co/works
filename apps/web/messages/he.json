@@ -13548,6 +13548,155 @@
                 "failedWith": "לא ניתן היה להפעיל את ה-shell: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "מחשב וירטואלי חדש…",
+                "newOnHost": "מחשב וירטואלי חדש…",
+                "noHost": "עדיין אין ב-Fleet שלכם מחשב שיכול לארח מחשבים וירטואליים: נדרש מחשב Linux או macOS עם Docker, שהצומת בו הופעל עם --manage"
+            },
+            "create": {
+                "title": "מחשב וירטואלי חדש",
+                "description": "קונטיינר חולק את הליבה של המארח שלו ומוכן תוך כדקה. הוא נרשם בעצמו כמחשב נפרד.",
+                "name": "שם",
+                "nameHint": "2 עד 39 אותיות קטנות, ספרות ומקפים",
+                "system": "מערכת",
+                "groupVm": "מכונה וירטואלית (VM)",
+                "groupContainer": "קונטיינר",
+                "host": "מארח",
+                "chooseForMe": "בחר בשבילי",
+                "chooseForMeNamed": "בחר בשבילי: {name}",
+                "hostLine": "{name}: {memory} זיכרון פנוי, {disk} פנויים בדיסק",
+                "cpus": "מעבדים (CPU)",
+                "memory": "זיכרון",
+                "disk": "דיסק",
+                "theHost": "המארח",
+                "noteContainer": "קונטיינר חולק את הליבה של {host} ואין בו systemd. הוא משתמש ב-CPU, בזיכרון ובדיסק של {host}; אין שום חיוב ולא נצרכים קרדיטים. הוא מוכן תוך כדקה. הוא יירשם בעצמו כמחשב נפרד.",
+                "noteVm": "Windows מוריד כ-6 GB ומתקין את עצמו תוך 15 עד 30 דקות. הרישיון שלו לא מופעל עד שתוסיפו מפתח מוצר בתוך Windows. סיסמת החשבון נוצרת במחשב {host} ונשמרת רק שם.",
+                "cancel": "ביטול",
+                "createContainer": "צור קונטיינר",
+                "createVm": "צור מכונה וירטואלית",
+                "created": "{name} בתהליך יצירה ב-{host}",
+                "failed": "לא ניתן היה ליצור את המחשב הווירטואלי.",
+                "loadFailed": "לא ניתן היה לקרוא את המחשבים שיכולים לארח אותו."
+            },
+            "reasons": {
+                "offline": "{name} מנותק",
+                "consentMissing": "האפשרות ניהול כבויה: הפעילו את הצומת עם --manage ב-{name}",
+                "noDocker": "Docker לא נמצא ב-{name}",
+                "noKvm": "מכונות Windows וירטואליות דורשות /dev/kvm במארח Linux x86-64",
+                "windowsHost": "{name} לא יכול לארח מחשבים וירטואליים",
+                "isVirtual": "{name} לא יכול לארח: הוא עצמו מחשב וירטואלי",
+                "limit": "{name} כבר מארח {limit} מחשבים וירטואליים",
+                "unsupportedArch": "לא זמין במעבד של {name}",
+                "desktopNode": "עדיין לא זמין בסוג הצומת הזה",
+                "permissionDenied": "רק הבעלים של {name} יכולים ליצור בו מחשבים",
+                "notUpgraded": "עדכנו את הצומת של Ever Works ב-{name} כדי ליצור בו מחשבים וירטואליים",
+                "noWindowsImage": "לא הוגדר ב-{name} אימג׳ של תוכנית ההתקנה של Windows"
+            },
+            "progress": {
+                "label": "התקדמות",
+                "queued": "ממתין למארח",
+                "pullingImage": "מושך אימג׳",
+                "downloadingWindows": "מוריד את Windows",
+                "installing": "בהתקנה",
+                "firstBoot": "עליית מערכת ראשונה",
+                "starting": "בהפעלה",
+                "installingRuntime": "מתקין את סביבת הריצה של הצומת",
+                "enrolling": "בהרשמה",
+                "online": "מחובר"
+            },
+            "state": {
+                "creating": "ביצירה",
+                "installing": "בהתקנה",
+                "enrolling": "בהרשמה",
+                "starting": "בהפעלה",
+                "running": "מחובר",
+                "stopping": "בעצירה",
+                "stopped": "נעצר",
+                "failed": "נכשל",
+                "notEnrolled": "מותקן אך לא רשום",
+                "gone": "כבר לא קיים",
+                "destroying": "בהשמדה"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "הרישיון לא הופעל",
+                "failed": "נכשל: {reason}",
+                "gone": "מנותק: הקונטיינר שלו כבר לא קיים ב-{host}",
+                "notEnrolled": "הוא נבנה אבל מעולם לא נרשם. נסו שוב את ההרשמה, או השמידו אותו."
+            },
+            "runsHere": {
+                "freeMemory": "זיכרון פנוי {free} ({reserved} שמורים למחשבים וירטואליים)"
+            },
+            "power": {
+                "start": "הפעל",
+                "stop": "עצור",
+                "starting": "מפעיל את {name}",
+                "stopping": "עוצר את {name}",
+                "stoppingVm": "עוצר את {name}: ל-Windows יש עד 2 דקות",
+                "stopTitle": "לעצור את {name}?",
+                "stopBody": "הקונטיינר ייעצר בתוך 10 שניות. ההפעלות בו יסתיימו.",
+                "stopBodyVm": "Windows יתבקש להיכבות ויקבל עד 2 דקות. ההפעלות בו יסתיימו.",
+                "retryEnrollment": "נסה שוב את ההרשמה",
+                "retrying": "מעביר ל-{name} אסימון הרשמה חדש",
+                "failed": "זה לא הצליח.",
+                "notAllowed": "רק הבעלים של {name} יכולים לשנות את המחשבים שבו"
+            },
+            "destroy": {
+                "button": "השמד…",
+                "title": "להשמיד את {name}?",
+                "body": "הפעולה מוחקת את הקונטיינר ואת הדיסק שלו מתיקיית הנתונים של הצומת במחשב {host}. לא ניתן לבטל פעולה זו. היסטוריית ה-Jobs נשמרת.",
+                "bodyVm": "הפעולה מוחקת את המכונה הווירטואלית ואת הדיסק שלה מתיקיית הנתונים של הצומת במחשב {host}. לא ניתן לבטל פעולה זו. היסטוריית ה-Jobs נשמרת.",
+                "confirm": "השמד",
+                "started": "{name} בתהליך השמדה"
+            },
+            "password": {
+                "button": "העתק סיסמה",
+                "title": "הסיסמה של {name}",
+                "description": "נוצרה במחשב {host} בעת יצירת המכונה הווירטואלית ונשמרת רק שם. חשיפת הסיסמה נרשמת ביומן הביקורת.",
+                "reveal": "חשוף פעם אחת",
+                "show": "הצג",
+                "hide": "הסתר",
+                "copy": "העתק",
+                "copied": "הסיסמה הועתקה",
+                "copyFailed": "לא ניתן היה להעתיק את הסיסמה.",
+                "hidesIn": "תוסתר בעוד {seconds} שנ׳",
+                "close": "סגור",
+                "failed": "לא ניתן היה לחשוף את הסיסמה."
+            },
+            "resize": {
+                "button": "שנה גודל…",
+                "title": "שינוי הגודל של {name}",
+                "description": "הגודל החדש ייכנס לשימוש בהפעלה הבאה שלו.",
+                "cpus": "מעבדים (CPU)",
+                "memory": "זיכרון",
+                "cancel": "ביטול",
+                "apply": "שנה גודל",
+                "started": "משנה את הגודל של {name}",
+                "failed": "לא ניתן היה לשנות את הגודל."
+            },
+            "rebuild": {
+                "button": "בנה מחדש…",
+                "title": "לבנות מחדש את {name}?",
+                "body": "הפעולה יוצרת את הקונטיינר מחדש מהאימג׳ הנוכחי. תיקיית הבית שלו והרישום שלו ב-Fleet נשמרים; ההפעלות בו יסתיימו.",
+                "confirm": "בנה מחדש",
+                "started": "בונה מחדש את {name}"
+            },
+            "watch": {
+                "button": "צפה בהתקנה",
+                "opened": "המסך של תוכנית ההתקנה נפתח במחשב {host}",
+                "failed": "לא ניתן היה לפתוח את המסך של תוכנית ההתקנה."
+            },
+            "activation": {
+                "note": "הרישיון של Windows לא מופעל עד שתוסיפו מפתח מוצר בתוך Windows. Ever Works לא מספקת מפתח."
+            },
+            "palette": {
+                "newVirtual": "מחשב וירטואלי חדש",
+                "start": "הפעל את {name}",
+                "stop": "עצור את {name}"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "אפשר הדבקה בשולחן העבודה הזה",
@@ -13741,6 +13890,163 @@
                 "deleteBody": "היא מוסרת מהאחסון מיד ולא ניתן לשחזר אותה.",
                 "deleteYes": "מחק",
                 "deleteNo": "ביטול"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "מחשב ענן חדש…"
+            },
+            "create": {
+                "title": "מחשב ענן חדש",
+                "description": "Ever Works יוצרת מכונה אצל ספק הענן שלכם, בחשבון שלכם. המכונה מתקינה את הצומת ומצטרפת ל-Fleet שלכם בעצמה.",
+                "provider": "ספק",
+                "connectedAs": "מחובר בתור {account}",
+                "name": "שם",
+                "nameHint": "2 עד 39 אותיות קטנות, ספרות ומקפים, עם אות או ספרה בהתחלה.",
+                "region": "אזור",
+                "size": "גודל",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month} לחודש ({hour} לשעה)",
+                "software": "תוכנות",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "לקוח Overlay VPN"
+                },
+                "loading": "טוען אזורים ומחירים…",
+                "loadFailed": "לא ניתן היה לקרוא את נתוני הספק. בדקו את האסימון שלו תחת “תוספים”.",
+                "empty": "חברו קודם ספק ענן. הפעילו ספק תחת “תוספים” ושמרו את האסימון שלו או התחברו.",
+                "openPlugins": "פתח את התוספים",
+                "disclaimer": "הערכות לפי המחירון של {provider}; החיוב שלכם בפועל עשוי להיות שונה.",
+                "limit": "{used} מתוך {max} מחשבי ענן.",
+                "priceChanged": "המחירים השתנו: עכשיו {price} לחודש. בדקו וצרו שוב.",
+                "failed": "לא ניתן היה ליצור את מחשב הענן.",
+                "cancel": "ביטול",
+                "create": "צור",
+                "createWithPrice": "צור · {price} לחודש",
+                "created": "יוצר את {name} אצל {provider}…",
+                "signIn": "התחבר עם {provider}",
+                "signInFailed": "לא ניתן היה להתחיל את ההתחברות; שמרו אסימון בהגדרות התוסף במקום זאת.",
+                "vpnKey": "מפתח אימות של Overlay VPN (אופציונלי)",
+                "vpnKeyHint": "משמש פעם אחת את הסקריפט של עליית המערכת הראשונה כדי להצטרף לרשת שלכם. Ever Works לעולם לא שומרת אותו ולא מציגה אותו שוב."
+            },
+            "progress": {
+                "label": "התקדמות היצירה",
+                "askingProvider": "פונה אל {provider}",
+                "booting": "המערכת עולה",
+                "installing": "בהתקנה",
+                "enrolling": "בהרשמה",
+                "online": "מחובר",
+                "failed": "נכשל"
+            },
+            "block": {
+                "title": "ענן",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "פועל כבר {duration}",
+                "off": "כבוי כבר {duration}",
+                "offBills": "כבוי כבר {duration} · עדיין יש חיוב על הגודל הזה גם כשהוא כבוי",
+                "creating": "ביצירה: {phase}",
+                "failed": "נכשל: {error}",
+                "gone": "לא קיים אצל {provider} כבר {duration} · אין עליו יותר חיוב",
+                "unenrolled": "דורש בדיקה: נוצר לפני {duration}, לא מחובר · {rate} לשעה",
+                "pending": {
+                    "poweringOff": "בכיבוי…",
+                    "starting": "בהפעלה…",
+                    "destroying": "בהשמדה…"
+                },
+                "costs": "{hour} לשעה · החודש {month} · מאז היצירה {since} · צפי לחודש {projected}",
+                "providerMtd": "{provider} מדווח על {amount} החודש עבור החשבון כולו.",
+                "disclaimer": "הערכות לפי המחירון של {provider}; החיוב שלכם בפועל עשוי להיות שונה.",
+                "idlePolicy": "מדיניות אי-פעילות: {policy}",
+                "idleNothing": "לא לעשות דבר",
+                "idleTellMe": "עדכן אותי אחרי {hours} שע׳",
+                "idlePowerOff": "כבה אחרי {hours} שע׳",
+                "address": "כתובת ציבורית {ip} (Ever Works לעולם לא מתחברת אל המכונה מבחוץ; המכונה היא שמתחברת החוצה).",
+                "idleFor": "לא פעיל כבר {duration}",
+                "keepRunning": "השאר פועל",
+                "keptRunning": "{name} ממשיך לפעול; מדיניות אי-הפעילות סופרת שוב את השעות מההתחלה.",
+                "poweredOffByPolicy": "כובה לפי מדיניות אי-הפעילות לפני {duration}, אחרי {hours} שע׳ ללא פעילות.",
+                "changeIdlePolicy": "שינוי",
+                "unclaimed": "לא משויך: נמצא אצל {provider} לפני {duration} עם התגיות של מופע Ever Works הזה; אף מחשב כאן לא יצר אותו. השמידו אותו כדי לעצור את החיוב."
+            },
+            "power": {
+                "off": "כבה",
+                "on": "הדלק",
+                "offTitle": "לכבות את {name}?",
+                "onTitle": "להדליק את {name}?",
+                "offBody": "{provider} ממשיך לחייב על הגודל הזה גם כשהמחשב כבוי. ההפעלות בו יסתיימו.",
+                "offBodyFree": "ההפעלות בו יסתיימו.",
+                "onBody": "החיוב הוא כ-{rate} לשעה כל עוד הוא פועל.",
+                "poweringOff": "מכבה את {name}…",
+                "starting": "מפעיל את {name}…",
+                "failed": "שינוי מצב ההפעלה נכשל.",
+                "notAllowed": "רק הבעלים של {name} יכולים להדליק, לכבות או להשמיד אותו"
+            },
+            "destroy": {
+                "button": "השמד…",
+                "title": "להשמיד את {name}?",
+                "body": "העלות שלו מאז {date} היא {cost}. המכונה והדיסק שלה יימחקו אצל {provider}. לא ניתן לבטל פעולה זו.",
+                "confirm": "השמד",
+                "done": "{name} הושמד. העלות שלו הייתה {cost}.",
+                "failed": "ההשמדה נכשלה."
+            },
+            "removeUnavailable": {
+                "line": "מחשבי ענן מושמדים ולא מוסרים, כדי שלעולם לא תישאר מאחור מכונה שאתם משלמים עליה."
+            },
+            "card": {
+                "line": "מחשב ענן · {provider} · {region} · {month} לחודש · {cost}",
+                "failed": "נכשל",
+                "gone": "כבר לא קיים אצל {provider}",
+                "unenrolled": "מעולם לא התחבר",
+                "off": "כבוי"
+            },
+            "palette": {
+                "newCloud": "מחשב ענן חדש",
+                "powerOff": "כבה את {name}",
+                "powerOn": "הדלק את {name}"
+            },
+            "idlePolicy": {
+                "title": "מדיניות אי-פעילות",
+                "modes": {
+                    "nothing": "לא לעשות דבר",
+                    "tellMe": "עדכן אותי אחרי",
+                    "powerOff": "כבה אחרי"
+                },
+                "hours": "שעות",
+                "hoursLabel": "שעות אי-פעילות עבור “{mode}”",
+                "range": "הזינו מספר שלם של שעות, מ-{min} עד {max}.",
+                "meaning": "לא פעיל פירושו: אף הפעלה לא עובדת, אף Job לא רץ, וה-CPU מתחת ל-5 % לאורך כל הזמן.",
+                "neverDestroys": "Ever Works לעולם לא משמידה מחשב ענן מיוזמתה.",
+                "save": "שמור",
+                "cancel": "ביטול",
+                "saved": "מדיניות אי-הפעילות של {name} נשמרה; הספירה מתחילה מעכשיו.",
+                "failed": "לא ניתן היה לשמור את מדיניות אי-הפעילות."
+            },
+            "usage": {
+                "title": "מחשבי ענן",
+                "totals": "עכשיו {hour} לשעה · החודש {month} · צפי {projected} (לפי מחירון)",
+                "providerMtd": "{provider} מדווח על {amount} החודש עבור כל החשבון שלכם.",
+                "caption": "כמה עולה כל מחשב ענן החודש",
+                "columns": {
+                    "name": "מחשב",
+                    "where": "ספק · אזור · גודל",
+                    "hourly": "לשעה",
+                    "month": "החודש",
+                    "state": "מצב"
+                },
+                "destroyedName": "{name} (הושמד ב-{date})",
+                "states": {
+                    "provisioning": "ביצירה",
+                    "running": "פועל",
+                    "off": "כבוי",
+                    "gone": "כבר לא קיים",
+                    "unknown": "לא ידוע",
+                    "destroyed": "הושמד: עדיין נספר החודש"
+                },
+                "disclaimer": "הערכות לפי המחירונים של הספקים; החיוב שלכם בפועל עשוי להיות שונה. עלויות המכונות לא נספרות בתקציבים של הוצאות המודלים.",
+                "failed": "לא ניתן היה לטעון את העלויות של מחשבי הענן."
             }
         },
         "runners": {

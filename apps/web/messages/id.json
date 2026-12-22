@@ -13492,6 +13492,155 @@
                 "failedWith": "Shell tidak dapat dimulai: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "Komputer virtual baru…",
+                "newOnHost": "Komputer virtual baru…",
+                "noHost": "Belum ada komputer di Fleet Anda yang dapat menjadi host komputer virtual. Diperlukan komputer Linux atau macOS dengan Docker, yang dimulai dengan --manage"
+            },
+            "create": {
+                "title": "Komputer virtual baru",
+                "description": "Kontainer berbagi kernel dengan host-nya dan siap dalam waktu sekitar satu menit. Kontainer mendaftarkan dirinya sebagai komputer tersendiri.",
+                "name": "Nama",
+                "nameHint": "2–39 huruf kecil, angka, dan tanda hubung",
+                "system": "Sistem",
+                "groupVm": "VM",
+                "groupContainer": "Kontainer",
+                "host": "Host",
+                "chooseForMe": "Pilihkan untuk saya",
+                "chooseForMeNamed": "Pilihkan untuk saya: {name}",
+                "hostLine": "{name}: memori kosong {memory}, disk kosong {disk}",
+                "cpus": "CPU",
+                "memory": "Memori",
+                "disk": "Disk",
+                "theHost": "host",
+                "noteContainer": "Kontainer berbagi kernel dengan {host} dan tidak memiliki systemd. Kontainer memakai CPU, memori, dan disk milik {host}; tidak ada biaya yang ditagih dan tidak ada kredit yang dipakai. Siap dalam waktu sekitar satu menit. Kontainer akan mendaftarkan dirinya sebagai komputer tersendiri.",
+                "noteVm": "Windows mengunduh sekitar 6 GB dan menginstal dirinya dalam 15–30 menit. Windows tetap belum diaktivasi sampai Anda menambahkan kunci produk di dalam Windows. Kata sandi akun dibuat di {host} dan hanya disimpan di sana.",
+                "cancel": "Batal",
+                "createContainer": "Buat kontainer",
+                "createVm": "Buat VM",
+                "created": "{name} sedang dibuat di {host}",
+                "failed": "Komputer virtual tidak dapat dibuat.",
+                "loadFailed": "Komputer yang dapat menjadi host tidak dapat dibaca."
+            },
+            "reasons": {
+                "offline": "{name} terputus",
+                "consentMissing": "Pengelolaan nonaktif, mulai node dengan --manage di {name}",
+                "noDocker": "Docker tidak ditemukan di {name}",
+                "noKvm": "VM Windows memerlukan /dev/kvm di host Linux x86-64",
+                "windowsHost": "{name} tidak dapat menjadi host komputer virtual",
+                "isVirtual": "{name} tidak dapat menjadi host karena merupakan komputer virtual",
+                "limit": "{name} sudah menjadi host bagi {limit} komputer virtual",
+                "unsupportedArch": "Tidak tersedia untuk prosesor {name}",
+                "desktopNode": "Belum tersedia untuk jenis node ini",
+                "permissionDenied": "Hanya pemilik {name} yang dapat membuat komputer di dalamnya",
+                "notUpgraded": "Perbarui node Ever Works di {name} untuk membuat komputer virtual di dalamnya",
+                "noWindowsImage": "Tidak ada image penginstal Windows yang dikonfigurasi di {name}"
+            },
+            "progress": {
+                "label": "Kemajuan",
+                "queued": "menunggu host",
+                "pullingImage": "menarik image",
+                "downloadingWindows": "mengunduh Windows",
+                "installing": "menginstal",
+                "firstBoot": "boot pertama",
+                "starting": "memulai",
+                "installingRuntime": "menginstal runtime node",
+                "enrolling": "mendaftar",
+                "online": "terhubung"
+            },
+            "state": {
+                "creating": "membuat",
+                "installing": "menginstal",
+                "enrolling": "mendaftar",
+                "starting": "memulai",
+                "running": "terhubung",
+                "stopping": "menghentikan",
+                "stopped": "dihentikan",
+                "failed": "gagal",
+                "notEnrolled": "terinstal tetapi belum terdaftar",
+                "gone": "sudah tidak ada",
+                "destroying": "menghancurkan"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "belum diaktivasi",
+                "failed": "Gagal: {reason}",
+                "gone": "Terputus. Kontainernya sudah tidak ada di {host}",
+                "notEnrolled": "Komputer ini sudah dibuat tetapi tidak pernah terdaftar. Coba daftarkan lagi, atau hancurkan komputer ini."
+            },
+            "runsHere": {
+                "freeMemory": "Memori kosong {free} ({reserved} dicadangkan oleh komputer virtual)"
+            },
+            "power": {
+                "start": "Mulai",
+                "stop": "Hentikan",
+                "starting": "Memulai {name}",
+                "stopping": "Menghentikan {name}",
+                "stoppingVm": "Menghentikan {name}. Windows memiliki waktu hingga 2 menit",
+                "stopTitle": "Hentikan {name}?",
+                "stopBody": "Kontainer berhenti dalam 10 detik. Sesi di dalamnya berakhir.",
+                "stopBodyVm": "Windows diminta untuk mematikan diri dan diberi waktu hingga 2 menit. Sesi di dalamnya berakhir.",
+                "retryEnrollment": "Coba daftarkan lagi",
+                "retrying": "Memberikan token pendaftaran baru kepada {name}",
+                "failed": "Tidak berhasil.",
+                "notAllowed": "Hanya pemilik {name} yang dapat mengubah komputer di dalamnya"
+            },
+            "destroy": {
+                "button": "Hancurkan…",
+                "title": "Hancurkan {name}?",
+                "body": "Menghapus kontainer dan disk-nya di folder data node milik {host}. Tindakan ini tidak dapat dibatalkan. Riwayat job dipertahankan.",
+                "bodyVm": "Menghapus VM dan disk-nya di folder data node milik {host}. Tindakan ini tidak dapat dibatalkan. Riwayat job dipertahankan.",
+                "confirm": "Hancurkan",
+                "started": "{name} sedang dihancurkan"
+            },
+            "password": {
+                "button": "Salin kata sandi",
+                "title": "Kata sandi untuk {name}",
+                "description": "Dibuat di {host} saat VM dibuat dan hanya disimpan di sana. Penampilan kata sandi dicatat di log audit.",
+                "reveal": "Tampilkan sekali",
+                "show": "Tampilkan",
+                "hide": "Sembunyikan",
+                "copy": "Salin",
+                "copied": "Kata sandi disalin",
+                "copyFailed": "Kata sandi tidak dapat disalin.",
+                "hidesIn": "Disembunyikan dalam {seconds} dtk",
+                "close": "Tutup",
+                "failed": "Kata sandi tidak dapat ditampilkan."
+            },
+            "resize": {
+                "button": "Ubah ukuran…",
+                "title": "Ubah ukuran {name}",
+                "description": "Ukuran baru berlaku saat komputer dimulai berikutnya.",
+                "cpus": "CPU",
+                "memory": "Memori",
+                "cancel": "Batal",
+                "apply": "Ubah ukuran",
+                "started": "Mengubah ukuran {name}",
+                "failed": "Ukuran tidak dapat diubah."
+            },
+            "rebuild": {
+                "button": "Bangun ulang…",
+                "title": "Bangun ulang {name}?",
+                "body": "Membuat ulang kontainer dari image saat ini. Folder beranda dan pendaftaran Fleet-nya dipertahankan; sesi di dalamnya berakhir.",
+                "confirm": "Bangun ulang",
+                "started": "Membangun ulang {name}"
+            },
+            "watch": {
+                "button": "Lihat penginstalan",
+                "opened": "Layar penginstal dibuka di {host}",
+                "failed": "Layar penginstal tidak dapat dibuka."
+            },
+            "activation": {
+                "note": "Windows tetap belum diaktivasi sampai Anda menambahkan kunci produk di dalam Windows. Ever Works tidak menyediakan kunci."
+            },
+            "palette": {
+                "newVirtual": "Komputer virtual baru",
+                "start": "Mulai {name}",
+                "stop": "Hentikan {name}"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "Izinkan penempelan ke desktop ini",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "Rekaman langsung dihapus dari penyimpanan dan tidak dapat dikembalikan.",
                 "deleteYes": "Hapus",
                 "deleteNo": "Batal"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Komputer cloud baru…"
+            },
+            "create": {
+                "title": "Komputer cloud baru",
+                "description": "Ever Works membuat mesin di penyedia cloud Anda, pada akun Anda. Mesin itu menginstal node dan bergabung ke Fleet Anda dengan sendirinya.",
+                "provider": "Penyedia",
+                "connectedAs": "tersambung sebagai {account}",
+                "name": "Nama",
+                "nameHint": "2–39 huruf kecil, angka, dan tanda hubung, diawali dengan huruf atau angka.",
+                "region": "Wilayah",
+                "size": "Ukuran",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/bln ({hour}/jam)",
+                "software": "Perangkat lunak",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Klien VPN overlay"
+                },
+                "loading": "Memuat wilayah dan harga…",
+                "loadFailed": "Penyedia tidak dapat dibaca. Periksa tokennya di bagian Plugin.",
+                "empty": "Sambungkan penyedia cloud terlebih dahulu. Aktifkan penyedia di bagian Plugin, lalu simpan tokennya atau masuk.",
+                "openPlugins": "Buka Plugin",
+                "disclaimer": "Perkiraan dari harga resmi {provider}; tagihan Anda mungkin berbeda.",
+                "limit": "{used} dari {max} komputer cloud.",
+                "priceChanged": "Harga berubah, sekarang {price}/bln. Periksa dan buat lagi.",
+                "failed": "Komputer cloud tidak dapat dibuat.",
+                "cancel": "Batal",
+                "create": "Buat",
+                "createWithPrice": "Buat · {price}/bln",
+                "created": "Membuat {name} di {provider}…",
+                "signIn": "Masuk dengan {provider}",
+                "signInFailed": "Proses masuk tidak dapat dimulai; sebagai gantinya, simpan token di pengaturan plugin.",
+                "vpnKey": "Kunci autentikasi VPN overlay (opsional)",
+                "vpnKeyHint": "Dipakai satu kali oleh skrip boot pertama untuk bergabung ke jaringan Anda. Ever Works tidak pernah menyimpan atau menampilkannya lagi."
+            },
+            "progress": {
+                "label": "Kemajuan pembuatan",
+                "askingProvider": "meminta ke {provider}",
+                "booting": "melakukan boot",
+                "installing": "menginstal",
+                "enrolling": "mendaftar",
+                "online": "terhubung",
+                "failed": "gagal"
+            },
+            "block": {
+                "title": "Cloud",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "berjalan {duration}",
+                "off": "mati {duration}",
+                "offBills": "mati {duration} · tetap ditagih sesuai ukuran ini selama mati",
+                "creating": "membuat: {phase}",
+                "failed": "gagal: {error}",
+                "gone": "sudah tidak ada di {provider} selama {duration} · tidak lagi ditagih",
+                "unenrolled": "perlu dilihat: dibuat {duration} lalu, tidak terhubung · {rate}/jam",
+                "pending": {
+                    "poweringOff": "mematikan…",
+                    "starting": "memulai…",
+                    "destroying": "menghancurkan…"
+                },
+                "costs": "{hour}/jam · bulan ini {month} · sejak dibuat {since} · proyeksi bulan ini {projected}",
+                "providerMtd": "{provider} melaporkan {amount} bulan ini untuk seluruh akun.",
+                "disclaimer": "Perkiraan dari harga resmi {provider}; tagihan Anda mungkin berbeda.",
+                "idlePolicy": "Kebijakan saat senggang: {policy}",
+                "idleNothing": "Tidak melakukan apa pun",
+                "idleTellMe": "Beri tahu saya setelah {hours} jam",
+                "idlePowerOff": "Matikan setelah {hours} jam",
+                "address": "Alamat publik {ip} (Ever Works tidak pernah menyambung masuk; mesin yang menyambung keluar).",
+                "idleFor": "senggang {duration}",
+                "keepRunning": "Biarkan berjalan",
+                "keptRunning": "{name} tetap berjalan; kebijakan saat senggang menunggu jumlah jamnya lagi dari awal.",
+                "poweredOffByPolicy": "Dimatikan oleh kebijakan saat senggang {duration} lalu, setelah {hours} jam senggang.",
+                "changeIdlePolicy": "Ubah",
+                "unclaimed": "Belum diklaim: ditemukan di {provider} dengan tag Ever Works ini {duration} lalu; tidak ada komputer di sini yang membuatnya. Hancurkan untuk menghentikan tagihannya."
+            },
+            "power": {
+                "off": "Matikan",
+                "on": "Nyalakan",
+                "offTitle": "Matikan {name}?",
+                "onTitle": "Nyalakan {name}?",
+                "offBody": "{provider} tetap menagih ukuran ini selama komputer mati. Sesi di dalamnya berakhir.",
+                "offBodyFree": "Sesi di dalamnya berakhir.",
+                "onBody": "Tagihannya sekitar {rate}/jam selama berjalan.",
+                "poweringOff": "Mematikan {name}…",
+                "starting": "Memulai {name}…",
+                "failed": "Perubahan daya gagal.",
+                "notAllowed": "Hanya pemilik {name} yang dapat menyalakan, mematikan, atau menghancurkannya"
+            },
+            "destroy": {
+                "button": "Hancurkan…",
+                "title": "Hancurkan {name}?",
+                "body": "Biayanya sudah {cost} sejak {date}. Mesin dan disk-nya akan dihapus di {provider}. Tindakan ini tidak dapat dibatalkan.",
+                "confirm": "Hancurkan",
+                "done": "{name} telah dihancurkan. Biayanya {cost}.",
+                "failed": "Penghancuran gagal."
+            },
+            "removeUnavailable": {
+                "line": "Komputer cloud dihancurkan, bukan sekadar dihapus dari daftar, sehingga mesin yang Anda bayar tidak pernah tertinggal."
+            },
+            "card": {
+                "line": "Komputer cloud · {provider} · {region} · {month}/bln · {cost}",
+                "failed": "gagal",
+                "gone": "sudah tidak ada di {provider}",
+                "unenrolled": "tidak pernah terhubung",
+                "off": "mati"
+            },
+            "palette": {
+                "newCloud": "Komputer cloud baru",
+                "powerOff": "Matikan {name}",
+                "powerOn": "Nyalakan {name}"
+            },
+            "idlePolicy": {
+                "title": "Kebijakan saat senggang",
+                "modes": {
+                    "nothing": "Tidak melakukan apa pun",
+                    "tellMe": "Beri tahu saya setelah",
+                    "powerOff": "Matikan setelah"
+                },
+                "hours": "jam",
+                "hoursLabel": "Jumlah jam senggang untuk “{mode}”",
+                "range": "Masukkan jumlah jam berupa bilangan bulat dari {min} sampai {max}.",
+                "meaning": "Senggang berarti: tidak ada sesi yang bekerja, tidak ada job yang berjalan, dan CPU di bawah 5% sepanjang waktu itu.",
+                "neverDestroys": "Ever Works tidak pernah menghancurkan komputer cloud dengan sendirinya.",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "saved": "Kebijakan saat senggang untuk {name} disimpan; penghitungan dimulai dari sekarang.",
+                "failed": "Kebijakan saat senggang tidak dapat disimpan."
+            },
+            "usage": {
+                "title": "Komputer cloud",
+                "totals": "sekarang {hour}/jam · bulan ini {month} · proyeksi {projected} (harga resmi)",
+                "providerMtd": "{provider} melaporkan {amount} bulan ini untuk seluruh akun Anda.",
+                "caption": "Biaya setiap komputer cloud bulan ini",
+                "columns": {
+                    "name": "Komputer",
+                    "where": "Penyedia · wilayah · ukuran",
+                    "hourly": "Per jam",
+                    "month": "Bulan ini",
+                    "state": "Status"
+                },
+                "destroyedName": "{name} (dihancurkan {date})",
+                "states": {
+                    "provisioning": "membuat",
+                    "running": "berjalan",
+                    "off": "mati",
+                    "gone": "sudah tidak ada",
+                    "unknown": "tidak diketahui",
+                    "destroyed": "dihancurkan, masih dihitung bulan ini"
+                },
+                "disclaimer": "Perkiraan dari harga resmi penyedia; tagihan Anda mungkin berbeda. Biaya mesin tidak dihitung dalam Anggaran pengeluaran model.",
+                "failed": "Biaya komputer cloud tidak dapat dimuat."
             }
         },
         "runners": {

@@ -13492,6 +13492,155 @@
                 "failedWith": "De shell kon niet worden gestart: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "Nieuwe virtuele computer…",
+                "newOnHost": "Nieuwe virtuele computer…",
+                "noHost": "Nog geen enkele computer in je Fleet kan virtuele computers hosten: daarvoor is een Linux- of macOS-computer met Docker nodig, gestart met --manage"
+            },
+            "create": {
+                "title": "Nieuwe virtuele computer",
+                "description": "Een container deelt de kernel van zijn host en is in ongeveer een minuut klaar. Hij registreert zichzelf als een eigen computer.",
+                "name": "Naam",
+                "nameHint": "2–39 kleine letters, cijfers en koppeltekens",
+                "system": "Systeem",
+                "groupVm": "VM",
+                "groupContainer": "Container",
+                "host": "Host",
+                "chooseForMe": "Voor mij kiezen",
+                "chooseForMeNamed": "Voor mij kiezen: {name}",
+                "hostLine": "{name}: {memory} geheugen vrij, {disk} schijfruimte vrij",
+                "cpus": "CPU's",
+                "memory": "Geheugen",
+                "disk": "Schijf",
+                "theHost": "de host",
+                "noteContainer": "Een container deelt de kernel van {host} en heeft geen systemd. Hij gebruikt de CPU, het geheugen en de schijf van {host}; er wordt niets in rekening gebracht en er worden geen credits verbruikt. In ongeveer een minuut klaar. Hij registreert zichzelf als een eigen computer.",
+                "noteVm": "Windows downloadt ongeveer 6 GB en installeert zichzelf in 15–30 minuten. Het blijft niet geactiveerd totdat je in Windows een productcode invoert. Het wachtwoord van het account wordt gegenereerd op {host} en alleen daar bewaard.",
+                "cancel": "Annuleren",
+                "createContainer": "Container aanmaken",
+                "createVm": "VM aanmaken",
+                "created": "{name} wordt aangemaakt op {host}",
+                "failed": "De virtuele computer kon niet worden aangemaakt.",
+                "loadFailed": "De computers die als host kunnen dienen, konden niet worden gelezen."
+            },
+            "reasons": {
+                "offline": "{name} is offline",
+                "consentMissing": "Beheer staat uit: start de node op {name} met --manage",
+                "noDocker": "Docker is niet gevonden op {name}",
+                "noKvm": "Windows-VM's hebben /dev/kvm nodig op een Linux-host met x86-64",
+                "windowsHost": "{name} kan geen virtuele computers hosten",
+                "isVirtual": "{name} kan geen host zijn: het is zelf een virtuele computer",
+                "limit": "{name} host al {limit} virtuele computers",
+                "unsupportedArch": "Niet beschikbaar voor de processor van {name}",
+                "desktopNode": "Nog niet beschikbaar op dit soort node",
+                "permissionDenied": "Alleen de eigenaar van {name} kan daar computers aanmaken",
+                "notUpgraded": "Werk de Ever Works-node op {name} bij om daar virtuele computers aan te maken",
+                "noWindowsImage": "Er is geen Windows-installatie-image ingesteld op {name}"
+            },
+            "progress": {
+                "label": "Voortgang",
+                "queued": "wachten op de host",
+                "pullingImage": "image ophalen",
+                "downloadingWindows": "Windows downloaden",
+                "installing": "installeren",
+                "firstBoot": "eerste keer opstarten",
+                "starting": "starten",
+                "installingRuntime": "noderuntime installeren",
+                "enrolling": "registreren",
+                "online": "online"
+            },
+            "state": {
+                "creating": "wordt aangemaakt",
+                "installing": "wordt geïnstalleerd",
+                "enrolling": "wordt geregistreerd",
+                "starting": "wordt gestart",
+                "running": "online",
+                "stopping": "wordt gestopt",
+                "stopped": "gestopt",
+                "failed": "mislukt",
+                "notEnrolled": "geïnstalleerd maar niet geregistreerd",
+                "gone": "verdwenen",
+                "destroying": "wordt vernietigd"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "niet geactiveerd",
+                "failed": "Mislukt: {reason}",
+                "gone": "Offline: de container bestaat niet meer op {host}",
+                "notEnrolled": "De computer is aangemaakt maar nooit geregistreerd. Probeer de registratie opnieuw of vernietig de computer."
+            },
+            "runsHere": {
+                "freeMemory": "Vrij geheugen: {free} ({reserved} gereserveerd door virtuele computers)"
+            },
+            "power": {
+                "start": "Starten",
+                "stop": "Stoppen",
+                "starting": "{name} wordt gestart",
+                "stopping": "{name} wordt gestopt",
+                "stoppingVm": "{name} wordt gestopt: Windows heeft daar maximaal 2 minuten voor",
+                "stopTitle": "{name} stoppen?",
+                "stopBody": "De container stopt binnen 10 seconden. Sessies erop worden beëindigd.",
+                "stopBodyVm": "Windows wordt gevraagd om af te sluiten en krijgt daar maximaal 2 minuten voor. Sessies erop worden beëindigd.",
+                "retryEnrollment": "Registratie opnieuw proberen",
+                "retrying": "{name} krijgt een nieuw registratietoken",
+                "failed": "Dat is niet gelukt.",
+                "notAllowed": "Alleen de eigenaar van {name} kan de computers daar wijzigen"
+            },
+            "destroy": {
+                "button": "Vernietigen…",
+                "title": "{name} vernietigen?",
+                "body": "Verwijdert de container en de bijbehorende schijf uit de gegevensmap van de node op {host}. Dit kan niet ongedaan worden gemaakt. De jobgeschiedenis blijft behouden.",
+                "bodyVm": "Verwijdert de VM en de bijbehorende schijf uit de gegevensmap van de node op {host}. Dit kan niet ongedaan worden gemaakt. De jobgeschiedenis blijft behouden.",
+                "confirm": "Vernietigen",
+                "started": "{name} wordt vernietigd"
+            },
+            "password": {
+                "button": "Wachtwoord kopiëren",
+                "title": "Wachtwoord voor {name}",
+                "description": "Gegenereerd op {host} toen de VM werd aangemaakt en alleen daar bewaard. Het tonen ervan wordt vastgelegd in het auditlog.",
+                "reveal": "Eén keer tonen",
+                "show": "Tonen",
+                "hide": "Verbergen",
+                "copy": "Kopiëren",
+                "copied": "Wachtwoord gekopieerd",
+                "copyFailed": "Het wachtwoord kon niet worden gekopieerd.",
+                "hidesIn": "Wordt over {seconds} s verborgen",
+                "close": "Sluiten",
+                "failed": "Het wachtwoord kon niet worden getoond."
+            },
+            "resize": {
+                "button": "Grootte wijzigen…",
+                "title": "Grootte van {name} wijzigen",
+                "description": "De nieuwe grootte geldt vanaf de volgende start.",
+                "cpus": "CPU's",
+                "memory": "Geheugen",
+                "cancel": "Annuleren",
+                "apply": "Grootte wijzigen",
+                "started": "Grootte van {name} wordt gewijzigd",
+                "failed": "De grootte kon niet worden gewijzigd."
+            },
+            "rebuild": {
+                "button": "Opnieuw bouwen…",
+                "title": "{name} opnieuw bouwen?",
+                "body": "Maakt de container opnieuw aan op basis van de huidige image. De thuismap en de registratie in Fleet blijven behouden; sessies erop worden beëindigd.",
+                "confirm": "Opnieuw bouwen",
+                "started": "{name} wordt opnieuw gebouwd"
+            },
+            "watch": {
+                "button": "Installatie bekijken",
+                "opened": "Het scherm van het installatieprogramma is geopend op {host}",
+                "failed": "Het scherm van het installatieprogramma kon niet worden geopend."
+            },
+            "activation": {
+                "note": "Windows blijft niet geactiveerd totdat je in Windows een productcode invoert. Ever Works levert geen code mee."
+            },
+            "palette": {
+                "newVirtual": "Nieuwe virtuele computer",
+                "start": "{name} starten",
+                "stop": "{name} stoppen"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "Plakken in dit bureaublad toestaan",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "De opname wordt meteen uit de opslag verwijderd en kan niet worden teruggehaald.",
                 "deleteYes": "Verwijderen",
                 "deleteNo": "Annuleren"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Nieuwe cloudcomputer…"
+            },
+            "create": {
+                "title": "Nieuwe cloudcomputer",
+                "description": "Ever Works maakt een machine aan bij je cloudprovider, op jouw account. De machine installeert de node en sluit zich vanzelf aan bij je Fleet.",
+                "provider": "Provider",
+                "connectedAs": "verbonden als {account}",
+                "name": "Naam",
+                "nameHint": "2–39 kleine letters, cijfers en koppeltekens, beginnend met een letter of cijfer.",
+                "region": "Regio",
+                "size": "Grootte",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/mnd ({hour}/u)",
+                "software": "Software",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Overlay-VPN-client"
+                },
+                "loading": "Regio's en prijzen laden…",
+                "loadFailed": "De provider kon niet worden gelezen. Controleer het token onder Plugins.",
+                "empty": "Koppel eerst een cloudprovider. Schakel onder Plugins een provider in en sla het token op of meld je aan.",
+                "openPlugins": "Plugins openen",
+                "disclaimer": "Schattingen op basis van de lijstprijzen van {provider}; je factuur kan afwijken.",
+                "limit": "{used} van {max} cloudcomputers.",
+                "priceChanged": "De prijzen zijn gewijzigd: nu {price}/mnd. Controleer de prijs en maak de computer opnieuw aan.",
+                "failed": "De cloudcomputer kon niet worden aangemaakt.",
+                "cancel": "Annuleren",
+                "create": "Aanmaken",
+                "createWithPrice": "Aanmaken · {price}/mnd",
+                "created": "{name} wordt aangemaakt bij {provider}…",
+                "signIn": "Aanmelden met {provider}",
+                "signInFailed": "Het aanmelden kon niet worden gestart; sla in plaats daarvan een token op in de plugin-instellingen.",
+                "vpnKey": "Overlay-VPN-authenticatiesleutel (optioneel)",
+                "vpnKeyHint": "Wordt één keer gebruikt door het script voor de eerste start om lid te worden van je netwerk. Ever Works slaat de sleutel nooit op en toont hem nooit meer."
+            },
+            "progress": {
+                "label": "Voortgang van het aanmaken",
+                "askingProvider": "aanvraag bij {provider}",
+                "booting": "opstarten",
+                "installing": "installeren",
+                "enrolling": "registreren",
+                "online": "online",
+                "failed": "mislukt"
+            },
+            "block": {
+                "title": "Cloud",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "{duration} actief",
+                "off": "al {duration} uitgeschakeld",
+                "offBills": "al {duration} uitgeschakeld · wordt ook uitgeschakeld nog voor deze grootte in rekening gebracht",
+                "creating": "wordt aangemaakt: {phase}",
+                "failed": "mislukt: {error}",
+                "gone": "bestaat al {duration} niet meer bij {provider} · wordt niet meer in rekening gebracht",
+                "unenrolled": "te controleren: {duration} geleden aangemaakt, niet online · {rate}/u",
+                "pending": {
+                    "poweringOff": "wordt uitgeschakeld…",
+                    "starting": "wordt gestart…",
+                    "destroying": "wordt vernietigd…"
+                },
+                "costs": "{hour}/uur · deze maand {month} · sinds het aanmaken {since} · prognose voor de maand {projected}",
+                "providerMtd": "{provider} meldt deze maand {amount} voor het hele account.",
+                "disclaimer": "Schattingen op basis van de lijstprijzen van {provider}; je factuur kan afwijken.",
+                "idlePolicy": "Inactiviteitsbeleid: {policy}",
+                "idleNothing": "Niets doen",
+                "idleTellMe": "Melden na {hours} u",
+                "idlePowerOff": "Uitschakelen na {hours} u",
+                "address": "Openbaar adres {ip} (Ever Works maakt nooit van buitenaf verbinding; de machine maakt zelf verbinding naar buiten).",
+                "idleFor": "al {duration} inactief",
+                "keepRunning": "Laten draaien",
+                "keptRunning": "{name} blijft draaien; het inactiviteitsbeleid wacht de uren opnieuw af.",
+                "poweredOffByPolicy": "{duration} geleden uitgeschakeld door het inactiviteitsbeleid, na {hours} u inactiviteit.",
+                "changeIdlePolicy": "Wijzigen",
+                "unclaimed": "Niet toegewezen: {duration} geleden gevonden bij {provider} met de tags van deze Ever Works-omgeving; geen computer hier heeft de machine aangemaakt. Vernietig de machine om de kosten te stoppen."
+            },
+            "power": {
+                "off": "Uitschakelen",
+                "on": "Inschakelen",
+                "offTitle": "{name} uitschakelen?",
+                "onTitle": "{name} inschakelen?",
+                "offBody": "{provider} blijft deze grootte in rekening brengen terwijl de computer is uitgeschakeld. Sessies erop worden beëindigd.",
+                "offBodyFree": "Sessies erop worden beëindigd.",
+                "onBody": "Zolang de computer draait, wordt ongeveer {rate}/uur in rekening gebracht.",
+                "poweringOff": "{name} wordt uitgeschakeld…",
+                "starting": "{name} wordt gestart…",
+                "failed": "Het in- of uitschakelen is mislukt.",
+                "notAllowed": "Alleen de eigenaar van {name} kan de computer in- en uitschakelen of vernietigen"
+            },
+            "destroy": {
+                "button": "Vernietigen…",
+                "title": "{name} vernietigen?",
+                "body": "Deze computer heeft sinds {date} {cost} gekost. De machine en de bijbehorende schijf worden verwijderd bij {provider}. Dit kan niet ongedaan worden gemaakt.",
+                "confirm": "Vernietigen",
+                "done": "{name} is vernietigd. Kosten: {cost}.",
+                "failed": "Het vernietigen is mislukt."
+            },
+            "removeUnavailable": {
+                "line": "Cloudcomputers worden vernietigd, niet verwijderd, zodat er nooit een machine achterblijft waarvoor je betaalt."
+            },
+            "card": {
+                "line": "Cloudcomputer · {provider} · {region} · {month}/mnd · {cost}",
+                "failed": "mislukt",
+                "gone": "bestaat niet meer bij {provider}",
+                "unenrolled": "nooit online gekomen",
+                "off": "uitgeschakeld"
+            },
+            "palette": {
+                "newCloud": "Nieuwe cloudcomputer",
+                "powerOff": "{name} uitschakelen",
+                "powerOn": "{name} inschakelen"
+            },
+            "idlePolicy": {
+                "title": "Inactiviteitsbeleid",
+                "modes": {
+                    "nothing": "Niets doen",
+                    "tellMe": "Melden na",
+                    "powerOff": "Uitschakelen na"
+                },
+                "hours": "uur",
+                "hoursLabel": "Uren inactiviteit voor “{mode}”",
+                "range": "Voer een geheel aantal uren in van {min} tot en met {max}.",
+                "meaning": "Inactief betekent: geen sessie aan het werk, geen job actief en de CPU de hele tijd onder 5%.",
+                "neverDestroys": "Ever Works vernietigt een cloudcomputer nooit uit zichzelf.",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "saved": "Het inactiviteitsbeleid van {name} is opgeslagen; het telt vanaf nu.",
+                "failed": "Het inactiviteitsbeleid kon niet worden opgeslagen."
+            },
+            "usage": {
+                "title": "Cloudcomputers",
+                "totals": "nu {hour}/u · deze maand {month} · prognose {projected} (lijstprijzen)",
+                "providerMtd": "{provider} meldt deze maand {amount} voor je hele account.",
+                "caption": "Wat elke cloudcomputer deze maand kost",
+                "columns": {
+                    "name": "Computer",
+                    "where": "Provider · regio · grootte",
+                    "hourly": "Per uur",
+                    "month": "Deze maand",
+                    "state": "Status"
+                },
+                "destroyedName": "{name} (vernietigd op {date})",
+                "states": {
+                    "provisioning": "wordt aangemaakt",
+                    "running": "actief",
+                    "off": "uitgeschakeld",
+                    "gone": "verdwenen",
+                    "unknown": "onbekend",
+                    "destroyed": "vernietigd, telt deze maand nog mee"
+                },
+                "disclaimer": "Schattingen op basis van de lijstprijzen van de providers; je factuur kan afwijken. Machinekosten worden niet meegeteld in de budgetten voor modeluitgaven.",
+                "failed": "De kosten van de cloudcomputers konden niet worden geladen."
             }
         },
         "runners": {

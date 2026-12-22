@@ -13492,6 +13492,155 @@
                 "failedWith": "Không thể khởi động shell: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "Máy tính ảo mới…",
+                "newOnHost": "Máy tính ảo mới…",
+                "noHost": "Chưa có máy tính nào trong Fleet của bạn có thể làm máy host cho máy tính ảo. Cần một máy tính Linux hoặc macOS có Docker, được khởi động bằng --manage"
+            },
+            "create": {
+                "title": "Máy tính ảo mới",
+                "description": "Container dùng chung kernel với máy host và sẵn sàng sau khoảng một phút. Nó tự đăng ký thành một máy tính riêng.",
+                "name": "Tên",
+                "nameHint": "2–39 chữ cái thường, chữ số và dấu gạch nối",
+                "system": "Hệ thống",
+                "groupVm": "VM",
+                "groupContainer": "Container",
+                "host": "Máy host",
+                "chooseForMe": "Chọn giúp tôi",
+                "chooseForMeNamed": "Chọn giúp tôi: {name}",
+                "hostLine": "{name}: bộ nhớ trống {memory}, ổ đĩa trống {disk}",
+                "cpus": "CPU",
+                "memory": "Bộ nhớ",
+                "disk": "Ổ đĩa",
+                "theHost": "máy host",
+                "noteContainer": "Container dùng chung kernel của {host} và không có systemd. Container dùng CPU, bộ nhớ và ổ đĩa của {host}; không tính phí và không tốn tín dụng. Sẵn sàng sau khoảng một phút. Container sẽ tự đăng ký thành một máy tính riêng.",
+                "noteVm": "Windows tải xuống khoảng 6 GB và tự cài đặt trong 15–30 phút. Windows ở trạng thái chưa kích hoạt cho đến khi bạn thêm khóa sản phẩm trong Windows. Mật khẩu tài khoản được tạo trên {host} và chỉ được giữ ở đó.",
+                "cancel": "Hủy",
+                "createContainer": "Tạo container",
+                "createVm": "Tạo VM",
+                "created": "Đang tạo {name} trên {host}",
+                "failed": "Không thể tạo máy tính ảo.",
+                "loadFailed": "Không thể đọc các máy tính có thể làm máy host."
+            },
+            "reasons": {
+                "offline": "{name} đang ngoại tuyến",
+                "consentMissing": "Quản lý đang tắt, hãy khởi động node bằng --manage trên {name}",
+                "noDocker": "Không tìm thấy Docker trên {name}",
+                "noKvm": "VM Windows cần /dev/kvm trên máy host Linux x86-64",
+                "windowsHost": "{name} không thể làm máy host cho máy tính ảo",
+                "isVirtual": "{name} không thể làm máy host vì bản thân nó là một máy tính ảo",
+                "limit": "{name} đã là máy host của {limit} máy tính ảo",
+                "unsupportedArch": "Không khả dụng trên bộ xử lý của {name}",
+                "desktopNode": "Chưa khả dụng trên loại node này",
+                "permissionDenied": "Chỉ chủ sở hữu của {name} mới tạo được máy tính trên máy này",
+                "notUpgraded": "Cập nhật node Ever Works trên {name} để tạo máy tính ảo trên máy này",
+                "noWindowsImage": "Chưa cấu hình image trình cài đặt Windows trên {name}"
+            },
+            "progress": {
+                "label": "Tiến độ",
+                "queued": "đang chờ máy host",
+                "pullingImage": "đang kéo image",
+                "downloadingWindows": "đang tải xuống Windows",
+                "installing": "đang cài đặt",
+                "firstBoot": "khởi động lần đầu",
+                "starting": "đang khởi động",
+                "installingRuntime": "đang cài đặt môi trường chạy của node",
+                "enrolling": "đang đăng ký",
+                "online": "trực tuyến"
+            },
+            "state": {
+                "creating": "đang tạo",
+                "installing": "đang cài đặt",
+                "enrolling": "đang đăng ký",
+                "starting": "đang khởi động",
+                "running": "trực tuyến",
+                "stopping": "đang dừng",
+                "stopped": "đã dừng",
+                "failed": "thất bại",
+                "notEnrolled": "đã cài đặt nhưng chưa đăng ký",
+                "gone": "không còn nữa",
+                "destroying": "đang xóa vĩnh viễn"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "chưa kích hoạt",
+                "failed": "Thất bại: {reason}",
+                "gone": "Ngoại tuyến. Container của máy này không còn trên {host}",
+                "notEnrolled": "Máy này đã được dựng nhưng chưa bao giờ đăng ký. Hãy thử đăng ký lại, hoặc xóa vĩnh viễn máy này."
+            },
+            "runsHere": {
+                "freeMemory": "Bộ nhớ trống {free} (máy tính ảo đã giữ trước {reserved})"
+            },
+            "power": {
+                "start": "Khởi động",
+                "stop": "Dừng",
+                "starting": "Đang khởi động {name}",
+                "stopping": "Đang dừng {name}",
+                "stoppingVm": "Đang dừng {name}. Windows có tối đa 2 phút",
+                "stopTitle": "Dừng {name}?",
+                "stopBody": "Container dừng trong vòng 10 giây. Các phiên trên đó sẽ kết thúc.",
+                "stopBodyVm": "Windows được yêu cầu tắt và có tối đa 2 phút. Các phiên trên đó sẽ kết thúc.",
+                "retryEnrollment": "Thử đăng ký lại",
+                "retrying": "Đang cấp token đăng ký mới cho {name}",
+                "failed": "Không thực hiện được.",
+                "notAllowed": "Chỉ chủ sở hữu của {name} mới thay đổi được các máy tính trên máy này"
+            },
+            "destroy": {
+                "button": "Xóa vĩnh viễn…",
+                "title": "Xóa vĩnh viễn {name}?",
+                "body": "Xóa container và ổ đĩa của nó trong thư mục dữ liệu node của {host}. Không thể hoàn tác thao tác này. Lịch sử tác vụ được giữ lại.",
+                "bodyVm": "Xóa VM và ổ đĩa của nó trong thư mục dữ liệu node của {host}. Không thể hoàn tác thao tác này. Lịch sử tác vụ được giữ lại.",
+                "confirm": "Xóa vĩnh viễn",
+                "started": "Đang xóa vĩnh viễn {name}"
+            },
+            "password": {
+                "button": "Sao chép mật khẩu",
+                "title": "Mật khẩu của {name}",
+                "description": "Được tạo trên {host} khi tạo VM và chỉ được giữ ở đó. Việc hiện mật khẩu được ghi vào nhật ký kiểm tra.",
+                "reveal": "Hiện một lần",
+                "show": "Hiện",
+                "hide": "Ẩn",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép mật khẩu",
+                "copyFailed": "Không thể sao chép mật khẩu.",
+                "hidesIn": "Ẩn sau {seconds} giây",
+                "close": "Đóng",
+                "failed": "Không thể hiện mật khẩu."
+            },
+            "resize": {
+                "button": "Đổi kích thước…",
+                "title": "Đổi kích thước {name}",
+                "description": "Kích thước mới được áp dụng từ lần khởi động tiếp theo.",
+                "cpus": "CPU",
+                "memory": "Bộ nhớ",
+                "cancel": "Hủy",
+                "apply": "Đổi kích thước",
+                "started": "Đang đổi kích thước {name}",
+                "failed": "Không thể đổi kích thước."
+            },
+            "rebuild": {
+                "button": "Dựng lại…",
+                "title": "Dựng lại {name}?",
+                "body": "Tạo lại container từ image hiện tại. Thư mục chính và đăng ký Fleet của nó được giữ lại; các phiên trên đó sẽ kết thúc.",
+                "confirm": "Dựng lại",
+                "started": "Đang dựng lại {name}"
+            },
+            "watch": {
+                "button": "Xem quá trình cài đặt",
+                "opened": "Đã mở màn hình của trình cài đặt trên {host}",
+                "failed": "Không thể mở màn hình của trình cài đặt."
+            },
+            "activation": {
+                "note": "Windows ở trạng thái chưa kích hoạt cho đến khi bạn thêm khóa sản phẩm trong Windows. Ever Works không cung cấp khóa nào."
+            },
+            "palette": {
+                "newVirtual": "Máy tính ảo mới",
+                "start": "Khởi động {name}",
+                "stop": "Dừng {name}"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "Cho phép dán vào màn hình desktop này",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "Bản ghi hình bị xóa khỏi bộ lưu trữ ngay lập tức và không thể khôi phục.",
                 "deleteYes": "Xóa",
                 "deleteNo": "Hủy"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Máy tính đám mây mới…"
+            },
+            "create": {
+                "title": "Máy tính đám mây mới",
+                "description": "Ever Works tạo một máy tại nhà cung cấp đám mây của bạn, trên tài khoản của bạn. Máy tự cài đặt node và tự tham gia Fleet của bạn.",
+                "provider": "Nhà cung cấp",
+                "connectedAs": "đã kết nối với tài khoản {account}",
+                "name": "Tên",
+                "nameHint": "2–39 chữ cái thường, chữ số và dấu gạch nối, bắt đầu bằng chữ cái hoặc chữ số.",
+                "region": "Khu vực",
+                "size": "Kích thước",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/tháng ({hour}/giờ)",
+                "software": "Phần mềm",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Ứng dụng khách VPN lớp phủ"
+                },
+                "loading": "Đang tải khu vực và giá…",
+                "loadFailed": "Không thể đọc nhà cung cấp. Hãy kiểm tra token của nhà cung cấp trong mục Plugin.",
+                "empty": "Trước tiên hãy kết nối một nhà cung cấp đám mây. Bật một nhà cung cấp trong mục Plugin rồi lưu token của họ hoặc đăng nhập.",
+                "openPlugins": "Mở Plugin",
+                "disclaimer": "Ước tính theo giá niêm yết của {provider}; hóa đơn thực tế của bạn có thể khác.",
+                "limit": "{used} trên {max} máy tính đám mây.",
+                "priceChanged": "Giá đã thay đổi, hiện là {price}/tháng. Hãy kiểm tra rồi tạo lại.",
+                "failed": "Không thể tạo máy tính đám mây.",
+                "cancel": "Hủy",
+                "create": "Tạo",
+                "createWithPrice": "Tạo · {price}/tháng",
+                "created": "Đang tạo {name} tại {provider}…",
+                "signIn": "Đăng nhập bằng {provider}",
+                "signInFailed": "Không thể bắt đầu đăng nhập; thay vào đó, hãy lưu token trong cài đặt plugin.",
+                "vpnKey": "Khóa xác thực VPN lớp phủ (tùy chọn)",
+                "vpnKeyHint": "Tập lệnh khởi động lần đầu dùng khóa này một lần để tham gia mạng của bạn. Ever Works không bao giờ lưu trữ hay hiển thị lại khóa."
+            },
+            "progress": {
+                "label": "Tiến độ tạo",
+                "askingProvider": "đang yêu cầu {provider}",
+                "booting": "đang khởi động",
+                "installing": "đang cài đặt",
+                "enrolling": "đang đăng ký",
+                "online": "trực tuyến",
+                "failed": "thất bại"
+            },
+            "block": {
+                "title": "Đám mây",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "đã chạy {duration}",
+                "off": "đã tắt nguồn {duration}",
+                "offBills": "đã tắt nguồn {duration} · vẫn bị tính phí theo kích thước này khi tắt",
+                "creating": "đang tạo: {phase}",
+                "failed": "thất bại: {error}",
+                "gone": "không còn tại {provider} từ {duration} trước · không còn bị tính phí",
+                "unenrolled": "cần xem qua: đã tạo {duration} trước, không trực tuyến · {rate}/giờ",
+                "pending": {
+                    "poweringOff": "đang tắt nguồn…",
+                    "starting": "đang khởi động…",
+                    "destroying": "đang xóa vĩnh viễn…"
+                },
+                "costs": "{hour}/giờ · tháng này {month} · từ khi tạo {since} · dự kiến cả tháng {projected}",
+                "providerMtd": "{provider} báo cáo {amount} trong tháng này cho toàn bộ tài khoản.",
+                "disclaimer": "Ước tính theo giá niêm yết của {provider}; hóa đơn thực tế của bạn có thể khác.",
+                "idlePolicy": "Chính sách khi nhàn rỗi: {policy}",
+                "idleNothing": "Không làm gì",
+                "idleTellMe": "Báo cho tôi sau {hours} giờ",
+                "idlePowerOff": "Tắt nguồn sau {hours} giờ",
+                "address": "Địa chỉ công khai {ip} (Ever Works không bao giờ kết nối vào; máy tự kết nối ra ngoài).",
+                "idleFor": "nhàn rỗi {duration}",
+                "keepRunning": "Tiếp tục chạy",
+                "keptRunning": "{name} tiếp tục chạy; chính sách khi nhàn rỗi sẽ chờ lại từ đầu đủ số giờ đã đặt.",
+                "poweredOffByPolicy": "Chính sách khi nhàn rỗi đã tắt nguồn {duration} trước, sau {hours} giờ nhàn rỗi.",
+                "changeIdlePolicy": "Thay đổi",
+                "unclaimed": "Chưa có ai nhận: được tìm thấy tại {provider} với thẻ của Ever Works này {duration} trước; không máy tính nào ở đây đã tạo ra nó. Hãy xóa vĩnh viễn máy này để ngừng bị tính phí."
+            },
+            "power": {
+                "off": "Tắt nguồn",
+                "on": "Bật nguồn",
+                "offTitle": "Tắt nguồn {name}?",
+                "onTitle": "Bật nguồn {name}?",
+                "offBody": "{provider} vẫn tính phí theo kích thước này khi máy tắt. Các phiên trên đó sẽ kết thúc.",
+                "offBodyFree": "Các phiên trên đó sẽ kết thúc.",
+                "onBody": "Máy này tốn khoảng {rate}/giờ khi đang chạy.",
+                "poweringOff": "Đang tắt nguồn {name}…",
+                "starting": "Đang khởi động {name}…",
+                "failed": "Không thể thay đổi trạng thái nguồn.",
+                "notAllowed": "Chỉ chủ sở hữu của {name} mới bật, tắt nguồn hoặc xóa vĩnh viễn được máy này"
+            },
+            "destroy": {
+                "button": "Xóa vĩnh viễn…",
+                "title": "Xóa vĩnh viễn {name}?",
+                "body": "Máy này đã tốn {cost} kể từ {date}. Máy và ổ đĩa của máy sẽ bị xóa tại {provider}. Không thể hoàn tác thao tác này.",
+                "confirm": "Xóa vĩnh viễn",
+                "done": "Đã xóa vĩnh viễn {name}. Máy này đã tốn {cost}.",
+                "failed": "Xóa vĩnh viễn thất bại."
+            },
+            "removeUnavailable": {
+                "line": "Máy tính đám mây bị xóa vĩnh viễn chứ không chỉ được gỡ, nên không bao giờ sót lại máy nào mà bạn vẫn phải trả tiền."
+            },
+            "card": {
+                "line": "Máy tính đám mây · {provider} · {region} · {month}/tháng · {cost}",
+                "failed": "thất bại",
+                "gone": "không còn tại {provider}",
+                "unenrolled": "chưa bao giờ trực tuyến",
+                "off": "đã tắt nguồn"
+            },
+            "palette": {
+                "newCloud": "Máy tính đám mây mới",
+                "powerOff": "Tắt nguồn {name}",
+                "powerOn": "Bật nguồn {name}"
+            },
+            "idlePolicy": {
+                "title": "Chính sách khi nhàn rỗi",
+                "modes": {
+                    "nothing": "Không làm gì",
+                    "tellMe": "Báo cho tôi sau",
+                    "powerOff": "Tắt nguồn sau"
+                },
+                "hours": "giờ",
+                "hoursLabel": "Số giờ nhàn rỗi cho “{mode}”",
+                "range": "Nhập một số giờ nguyên từ {min} đến {max}.",
+                "meaning": "Nhàn rỗi nghĩa là: không có phiên nào làm việc, không có tác vụ nào chạy, CPU dưới 5% trong suốt thời gian đó.",
+                "neverDestroys": "Ever Works không bao giờ tự xóa vĩnh viễn một máy tính đám mây.",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "saved": "Đã lưu chính sách khi nhàn rỗi của {name}; thời gian được tính từ bây giờ.",
+                "failed": "Không thể lưu chính sách khi nhàn rỗi."
+            },
+            "usage": {
+                "title": "Máy tính đám mây",
+                "totals": "hiện tại {hour}/giờ · tháng này {month} · dự kiến {projected} (giá niêm yết)",
+                "providerMtd": "{provider} báo cáo {amount} trong tháng này cho toàn bộ tài khoản của bạn.",
+                "caption": "Chi phí tháng này của từng máy tính đám mây",
+                "columns": {
+                    "name": "Máy tính",
+                    "where": "Nhà cung cấp · khu vực · kích thước",
+                    "hourly": "Mỗi giờ",
+                    "month": "Tháng này",
+                    "state": "Trạng thái"
+                },
+                "destroyedName": "{name} (đã xóa vĩnh viễn {date})",
+                "states": {
+                    "provisioning": "đang tạo",
+                    "running": "đang chạy",
+                    "off": "đã tắt nguồn",
+                    "gone": "không còn nữa",
+                    "unknown": "không rõ",
+                    "destroyed": "đã xóa vĩnh viễn, vẫn tính vào tháng này"
+                },
+                "disclaimer": "Ước tính theo giá niêm yết của các nhà cung cấp; hóa đơn thực tế của bạn có thể khác. Chi phí máy không được tính vào Ngân sách chi tiêu mô hình.",
+                "failed": "Không thể tải chi phí máy tính đám mây."
             }
         },
         "runners": {

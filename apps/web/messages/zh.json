@@ -13492,6 +13492,155 @@
                 "failedWith": "无法启动 Shell：{hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "新建虚拟计算机…",
+                "newOnHost": "新建虚拟计算机…",
+                "noHost": "您的 Fleet 中还没有可以托管虚拟计算机的计算机。需要一台装有 Docker 并使用 --manage 启动的 Linux 或 macOS 计算机"
+            },
+            "create": {
+                "title": "新建虚拟计算机",
+                "description": "容器共享其主机的内核，大约一分钟即可就绪。它会自行注册为一台独立的计算机。",
+                "name": "名称",
+                "nameHint": "2–39 个小写字母、数字和连字符",
+                "system": "系统",
+                "groupVm": "虚拟机",
+                "groupContainer": "容器",
+                "host": "主机",
+                "chooseForMe": "为我选择",
+                "chooseForMeNamed": "为我选择：{name}",
+                "hostLine": "{name}：可用内存 {memory}，可用磁盘空间 {disk}",
+                "cpus": "CPU",
+                "memory": "内存",
+                "disk": "磁盘",
+                "theHost": "主机",
+                "noteContainer": "容器共享 {host} 的内核，且没有 systemd。它使用 {host} 的 CPU、内存和磁盘；不收取任何费用，也不消耗积分。大约一分钟即可就绪。它会自行注册为一台独立的计算机。",
+                "noteVm": "Windows 会下载约 6 GB，并在 15–30 分钟内自行完成安装。在您于 Windows 中添加产品密钥之前，它会保持未激活状态。账户密码在 {host} 上生成，并且仅保存在那里。",
+                "cancel": "取消",
+                "createContainer": "创建容器",
+                "createVm": "创建虚拟机",
+                "created": "正在 {host} 上创建 {name}",
+                "failed": "无法创建虚拟计算机。",
+                "loadFailed": "无法读取可以托管它的计算机。"
+            },
+            "reasons": {
+                "offline": "{name} 已离线",
+                "consentMissing": "管理已关闭，请在 {name} 上使用 --manage 启动节点",
+                "noDocker": "在 {name} 上未找到 Docker",
+                "noKvm": "Windows 虚拟机需要 Linux x86-64 主机上的 /dev/kvm",
+                "windowsHost": "{name} 无法托管虚拟计算机",
+                "isVirtual": "{name} 无法作为主机，因为它本身就是一台虚拟计算机",
+                "limit": "{name} 已托管 {limit} 台虚拟计算机",
+                "unsupportedArch": "{name} 的处理器不支持",
+                "desktopNode": "暂不支持此类节点",
+                "permissionDenied": "只有 {name} 的所有者才能在其上创建计算机",
+                "notUpgraded": "请更新 {name} 上的 Ever Works 节点，以便在其上创建虚拟计算机",
+                "noWindowsImage": "{name} 上未配置 Windows 安装程序镜像"
+            },
+            "progress": {
+                "label": "进度",
+                "queued": "正在等待主机",
+                "pullingImage": "正在拉取镜像",
+                "downloadingWindows": "正在下载 Windows",
+                "installing": "正在安装",
+                "firstBoot": "首次启动",
+                "starting": "正在启动",
+                "installingRuntime": "正在安装节点运行时",
+                "enrolling": "注册中",
+                "online": "在线"
+            },
+            "state": {
+                "creating": "正在创建",
+                "installing": "正在安装",
+                "enrolling": "注册中",
+                "starting": "正在启动",
+                "running": "在线",
+                "stopping": "正在停止",
+                "stopped": "已停止",
+                "failed": "失败",
+                "notEnrolled": "已安装但未注册",
+                "gone": "已不存在",
+                "destroying": "正在销毁"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "未激活",
+                "failed": "失败：{reason}",
+                "gone": "离线。它的容器已不在 {host} 上",
+                "notEnrolled": "它已构建完成，但从未注册。请重试注册，或将其销毁。"
+            },
+            "runsHere": {
+                "freeMemory": "可用内存 {free}（虚拟计算机已预留 {reserved}）"
+            },
+            "power": {
+                "start": "启动",
+                "stop": "停止",
+                "starting": "正在启动 {name}",
+                "stopping": "正在停止 {name}",
+                "stoppingVm": "正在停止 {name}。Windows 最多有 2 分钟时间",
+                "stopTitle": "要停止 {name} 吗？",
+                "stopBody": "容器会在 10 秒内停止，其上的会话会结束。",
+                "stopBodyVm": "系统会请求 Windows 关机，并最多给它 2 分钟时间。其上的会话会结束。",
+                "retryEnrollment": "重试注册",
+                "retrying": "正在为 {name} 提供新的注册令牌",
+                "failed": "操作未成功。",
+                "notAllowed": "只有 {name} 的所有者才能更改其上的计算机"
+            },
+            "destroy": {
+                "button": "销毁…",
+                "title": "要销毁 {name} 吗？",
+                "body": "将删除容器及其位于 {host} 的节点数据文件夹中的磁盘。此操作无法撤销。作业历史会保留。",
+                "bodyVm": "将删除虚拟机及其位于 {host} 的节点数据文件夹中的磁盘。此操作无法撤销。作业历史会保留。",
+                "confirm": "销毁",
+                "started": "正在销毁 {name}"
+            },
+            "password": {
+                "button": "复制密码",
+                "title": "{name} 的密码",
+                "description": "创建虚拟机时在 {host} 上生成，并且仅保存在那里。显示密码的操作会记录在审计日志中。",
+                "reveal": "仅显示一次",
+                "show": "显示",
+                "hide": "隐藏",
+                "copy": "复制",
+                "copied": "密码已复制",
+                "copyFailed": "无法复制密码。",
+                "hidesIn": "{seconds} 秒后隐藏",
+                "close": "关闭",
+                "failed": "无法显示密码。"
+            },
+            "resize": {
+                "button": "调整大小…",
+                "title": "调整 {name} 的大小",
+                "description": "新的大小会在下次启动时生效。",
+                "cpus": "CPU",
+                "memory": "内存",
+                "cancel": "取消",
+                "apply": "调整大小",
+                "started": "正在调整 {name} 的大小",
+                "failed": "无法调整大小。"
+            },
+            "rebuild": {
+                "button": "重建…",
+                "title": "要重建 {name} 吗？",
+                "body": "使用当前镜像重新创建容器。其主文件夹和 Fleet 注册会保留；其上的会话会结束。",
+                "confirm": "重建",
+                "started": "正在重建 {name}"
+            },
+            "watch": {
+                "button": "观看安装过程",
+                "opened": "已在 {host} 上打开安装程序的屏幕",
+                "failed": "无法打开安装程序的屏幕。"
+            },
+            "activation": {
+                "note": "在您于 Windows 中添加产品密钥之前，Windows 会保持未激活状态。Ever Works 不提供密钥。"
+            },
+            "palette": {
+                "newVirtual": "新建虚拟计算机",
+                "start": "启动 {name}",
+                "stop": "停止 {name}"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "允许粘贴到此桌面",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "它会立即从存储中移除，且无法恢复。",
                 "deleteYes": "删除",
                 "deleteNo": "取消"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "新建云计算机…"
+            },
+            "create": {
+                "title": "新建云计算机",
+                "description": "Ever Works 会使用您的账户在您的云提供商处创建一台机器。它会自行安装节点并加入您的 Fleet。",
+                "provider": "提供商",
+                "connectedAs": "已连接为 {account}",
+                "name": "名称",
+                "nameHint": "2–39 个小写字母、数字和连字符，以字母或数字开头。",
+                "region": "区域",
+                "size": "大小",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/月（{hour}/小时）",
+                "software": "软件",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Overlay VPN 客户端"
+                },
+                "loading": "正在加载区域和价格…",
+                "loadFailed": "无法读取提供商信息。请在“插件”中检查其令牌。",
+                "empty": "请先连接云提供商。在“插件”中启用一个提供商，然后保存其令牌或登录。",
+                "openPlugins": "打开插件",
+                "disclaimer": "根据 {provider} 标价估算；您的实际账单可能不同。",
+                "limit": "云计算机 {used} / {max} 台。",
+                "priceChanged": "价格已变更，现为 {price}/月。请核对后重新创建。",
+                "failed": "无法创建云计算机。",
+                "cancel": "取消",
+                "create": "创建",
+                "createWithPrice": "创建 · {price}/月",
+                "created": "正在 {provider} 创建 {name}…",
+                "signIn": "使用 {provider} 登录",
+                "signInFailed": "无法开始登录；请改为在插件设置中保存令牌。",
+                "vpnKey": "Overlay VPN 身份验证密钥（可选）",
+                "vpnKeyHint": "首次启动脚本仅使用它一次来加入您的网络。Ever Works 绝不会存储它，也不会再次显示。"
+            },
+            "progress": {
+                "label": "创建进度",
+                "askingProvider": "正在请求 {provider}",
+                "booting": "正在开机",
+                "installing": "正在安装",
+                "enrolling": "注册中",
+                "online": "在线",
+                "failed": "失败"
+            },
+            "block": {
+                "title": "云端",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "已运行 {duration}",
+                "off": "已关机 {duration}",
+                "offBills": "已关机 {duration} · 关机期间仍按此大小计费",
+                "creating": "正在创建：{phase}",
+                "failed": "失败：{error}",
+                "gone": "已从 {provider} 消失 {duration} · 不再计费",
+                "unenrolled": "需要查看：创建于 {duration} 前，未在线 · {rate}/小时",
+                "pending": {
+                    "poweringOff": "正在关机…",
+                    "starting": "正在启动…",
+                    "destroying": "正在销毁…"
+                },
+                "costs": "{hour}/小时 · 本月 {month} · 自创建以来 {since} · 本月预计 {projected}",
+                "providerMtd": "{provider} 报告整个账户本月的费用为 {amount}。",
+                "disclaimer": "根据 {provider} 标价估算；您的实际账单可能不同。",
+                "idlePolicy": "空闲策略：{policy}",
+                "idleNothing": "不执行任何操作",
+                "idleTellMe": "{hours} 小时后通知我",
+                "idlePowerOff": "{hours} 小时后关机",
+                "address": "公网地址 {ip}（Ever Works 绝不会主动连入；由机器向外连接）。",
+                "idleFor": "已空闲 {duration}",
+                "keepRunning": "保持运行",
+                "keptRunning": "{name} 会继续运行；空闲策略会重新等待其设定的小时数。",
+                "poweredOffByPolicy": "{duration} 前，在空闲 {hours} 小时后由空闲策略关机。",
+                "changeIdlePolicy": "更改",
+                "unclaimed": "无人认领：{duration} 前在 {provider} 发现，带有此 Ever Works 的标签；此处没有任何计算机创建过它。请将其销毁以停止计费。"
+            },
+            "power": {
+                "off": "关机",
+                "on": "开机",
+                "offTitle": "要将 {name} 关机吗？",
+                "onTitle": "要将 {name} 开机吗？",
+                "offBody": "关机期间，{provider} 仍会按此大小计费。其上的会话会结束。",
+                "offBodyFree": "其上的会话会结束。",
+                "onBody": "运行期间的费用约为 {rate}/小时。",
+                "poweringOff": "正在将 {name} 关机…",
+                "starting": "正在启动 {name}…",
+                "failed": "更改电源状态失败。",
+                "notAllowed": "只有 {name} 的所有者才能将其开机、关机或销毁"
+            },
+            "destroy": {
+                "button": "销毁…",
+                "title": "要销毁 {name} 吗？",
+                "body": "自 {date} 以来，它已花费 {cost}。该机器及其磁盘将在 {provider} 被删除。此操作无法撤销。",
+                "confirm": "销毁",
+                "done": "已销毁 {name}。它共花费 {cost}。",
+                "failed": "销毁失败。"
+            },
+            "removeUnavailable": {
+                "line": "云计算机会被销毁，而不是移除，因此绝不会遗留您仍在付费的机器。"
+            },
+            "card": {
+                "line": "云计算机 · {provider} · {region} · {month}/月 · {cost}",
+                "failed": "失败",
+                "gone": "已从 {provider} 消失",
+                "unenrolled": "从未上线",
+                "off": "已关机"
+            },
+            "palette": {
+                "newCloud": "新建云计算机",
+                "powerOff": "将 {name} 关机",
+                "powerOn": "将 {name} 开机"
+            },
+            "idlePolicy": {
+                "title": "空闲策略",
+                "modes": {
+                    "nothing": "不执行任何操作",
+                    "tellMe": "达到以下时长后通知我",
+                    "powerOff": "达到以下时长后关机"
+                },
+                "hours": "小时",
+                "hoursLabel": "“{mode}”的空闲小时数",
+                "range": "请输入 {min} 到 {max} 之间的整数小时数。",
+                "meaning": "空闲是指：在整段时间内，没有会话在工作，没有作业在运行，且 CPU 使用率低于 5%。",
+                "neverDestroys": "Ever Works 绝不会自行销毁云计算机。",
+                "save": "保存",
+                "cancel": "取消",
+                "saved": "{name} 的空闲策略已保存；从现在开始计时。",
+                "failed": "无法保存空闲策略。"
+            },
+            "usage": {
+                "title": "云计算机",
+                "totals": "当前 {hour}/小时 · 本月 {month} · 预计 {projected}（标价）",
+                "providerMtd": "{provider} 报告您的整个账户本月的费用为 {amount}。",
+                "caption": "每台云计算机本月的费用",
+                "columns": {
+                    "name": "计算机",
+                    "where": "提供商 · 区域 · 大小",
+                    "hourly": "每小时",
+                    "month": "本月",
+                    "state": "状态"
+                },
+                "destroyedName": "{name}（已于 {date} 销毁）",
+                "states": {
+                    "provisioning": "正在创建",
+                    "running": "运行中",
+                    "off": "已关机",
+                    "gone": "已不存在",
+                    "unknown": "未知",
+                    "destroyed": "已销毁，仍计入本月"
+                },
+                "disclaimer": "根据提供商的标价估算；您的实际账单可能不同。机器费用不计入模型支出的预算。",
+                "failed": "无法加载云计算机的费用。"
             }
         },
         "runners": {

@@ -13548,6 +13548,155 @@
                 "failedWith": "No se pudo iniciar la shell: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "Nueva computadora virtual…",
+                "newOnHost": "Nueva computadora virtual…",
+                "noHost": "Ninguna computadora de tu Fleet puede alojar aún computadoras virtuales: hace falta una computadora Linux o macOS con Docker, iniciada con --manage"
+            },
+            "create": {
+                "title": "Nueva computadora virtual",
+                "description": "Un contenedor comparte el kernel de su host y está listo en aproximadamente un minuto. Se inscribe solo como una computadora independiente.",
+                "name": "Nombre",
+                "nameHint": "2–39 letras minúsculas, dígitos y guiones",
+                "system": "Sistema",
+                "groupVm": "VM",
+                "groupContainer": "Contenedor",
+                "host": "Host",
+                "chooseForMe": "Elegir por mí",
+                "chooseForMeNamed": "Elegir por mí: {name}",
+                "hostLine": "{name}: {memory} de memoria libre, {disk} de disco libre",
+                "cpus": "CPU",
+                "memory": "Memoria",
+                "disk": "Disco",
+                "theHost": "el host",
+                "noteContainer": "Un contenedor comparte el kernel con {host} y no tiene systemd. La CPU, la memoria y el disco los aporta {host}; no se cobra nada ni se gastan créditos. Listo en aproximadamente un minuto. Se inscribirá solo como una computadora independiente.",
+                "noteVm": "Windows descarga unos 6 GB y se instala solo en 15–30 minutos. Permanece sin activar hasta que introduzcas una clave de producto en Windows. La contraseña de la cuenta se genera en {host} y se guarda únicamente allí.",
+                "cancel": "Cancelar",
+                "createContainer": "Crear contenedor",
+                "createVm": "Crear VM",
+                "created": "{name} se está creando en {host}",
+                "failed": "No se pudo crear la computadora virtual.",
+                "loadFailed": "No se pudieron leer las computadoras que podrían alojarla."
+            },
+            "reasons": {
+                "offline": "{name} está sin conexión",
+                "consentMissing": "La gestión está desactivada: inicia el nodo con --manage en {name}",
+                "noDocker": "No se encontró Docker en {name}",
+                "noKvm": "Las VM de Windows necesitan /dev/kvm en un host Linux x86-64",
+                "windowsHost": "{name} no puede alojar computadoras virtuales",
+                "isVirtual": "{name} no puede ser host: es a su vez una computadora virtual",
+                "limit": "{name} ya aloja {limit} computadoras virtuales",
+                "unsupportedArch": "No disponible en el procesador de {name}",
+                "desktopNode": "Aún no disponible en este tipo de nodo",
+                "permissionDenied": "Solo el propietario de {name} puede crear computadoras en ella",
+                "notUpgraded": "Actualiza el nodo de Ever Works en {name} para crear computadoras virtuales en ella",
+                "noWindowsImage": "No hay ninguna imagen de instalación de Windows configurada en {name}"
+            },
+            "progress": {
+                "label": "Progreso",
+                "queued": "esperando al host",
+                "pullingImage": "descargando la imagen",
+                "downloadingWindows": "descargando Windows",
+                "installing": "instalando",
+                "firstBoot": "primer arranque",
+                "starting": "iniciando",
+                "installingRuntime": "instalando el entorno de ejecución del nodo",
+                "enrolling": "inscribiéndose",
+                "online": "en línea"
+            },
+            "state": {
+                "creating": "creando",
+                "installing": "instalando",
+                "enrolling": "inscribiéndose",
+                "starting": "iniciando",
+                "running": "en línea",
+                "stopping": "deteniendo",
+                "stopped": "detenida",
+                "failed": "con error",
+                "notEnrolled": "instalada pero sin inscribir",
+                "gone": "ya no existe",
+                "destroying": "destruyendo"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "sin activar",
+                "failed": "Error: {reason}",
+                "gone": "Sin conexión: su contenedor ya no existe en {host}",
+                "notEnrolled": "La computadora se creó, pero nunca se inscribió. Reintenta la inscripción o destrúyela."
+            },
+            "runsHere": {
+                "freeMemory": "Memoria libre: {free} ({reserved} reservados por computadoras virtuales)"
+            },
+            "power": {
+                "start": "Iniciar",
+                "stop": "Detener",
+                "starting": "Iniciando {name}",
+                "stopping": "Deteniendo {name}",
+                "stoppingVm": "Deteniendo {name}: Windows dispone de hasta 2 minutos",
+                "stopTitle": "¿Detener {name}?",
+                "stopBody": "El contenedor se detiene en un máximo de 10 segundos. Las sesiones que tenga en curso terminan.",
+                "stopBodyVm": "Se le pide a Windows que se apague y dispone de hasta 2 minutos. Las sesiones que tenga en curso terminan.",
+                "retryEnrollment": "Reintentar la inscripción",
+                "retrying": "Entregando a {name} un nuevo token de inscripción",
+                "failed": "No funcionó.",
+                "notAllowed": "En {name}, solo el propietario puede cambiar las computadoras"
+            },
+            "destroy": {
+                "button": "Destruir…",
+                "title": "¿Destruir {name}?",
+                "body": "Elimina el contenedor y su disco de la carpeta de datos del nodo en {host}. Esto no se puede deshacer. El historial de jobs se conserva.",
+                "bodyVm": "Elimina la VM y su disco de la carpeta de datos del nodo en {host}. Esto no se puede deshacer. El historial de jobs se conserva.",
+                "confirm": "Destruir",
+                "started": "{name} se está destruyendo"
+            },
+            "password": {
+                "button": "Copiar contraseña",
+                "title": "Contraseña de {name}",
+                "description": "Se generó en {host} al crear la VM y se guarda únicamente allí. Al mostrarla, queda constancia en el registro de auditoría.",
+                "reveal": "Mostrar una vez",
+                "show": "Mostrar",
+                "hide": "Ocultar",
+                "copy": "Copiar",
+                "copied": "Contraseña copiada",
+                "copyFailed": "No se pudo copiar la contraseña.",
+                "hidesIn": "Se oculta en {seconds} s",
+                "close": "Cerrar",
+                "failed": "No se pudo mostrar la contraseña."
+            },
+            "resize": {
+                "button": "Cambiar tamaño…",
+                "title": "Cambiar el tamaño de {name}",
+                "description": "El nuevo tamaño se aplica a partir del próximo inicio.",
+                "cpus": "CPU",
+                "memory": "Memoria",
+                "cancel": "Cancelar",
+                "apply": "Cambiar tamaño",
+                "started": "Cambiando el tamaño de {name}",
+                "failed": "No se pudo cambiar el tamaño."
+            },
+            "rebuild": {
+                "button": "Reconstruir…",
+                "title": "¿Reconstruir {name}?",
+                "body": "Vuelve a crear el contenedor a partir de la imagen actual. Su carpeta personal y su inscripción en Fleet se conservan; las sesiones que tenga en curso terminan.",
+                "confirm": "Reconstruir",
+                "started": "Reconstruyendo {name}"
+            },
+            "watch": {
+                "button": "Ver la instalación",
+                "opened": "La pantalla del instalador se abrió en {host}",
+                "failed": "No se pudo abrir la pantalla del instalador."
+            },
+            "activation": {
+                "note": "Windows permanece sin activar hasta que introduzcas una clave de producto en Windows. Ever Works no incluye ninguna clave."
+            },
+            "palette": {
+                "newVirtual": "Nueva computadora virtual",
+                "start": "Iniciar {name}",
+                "stop": "Detener {name}"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "Permitir pegar en este escritorio",
@@ -13741,6 +13890,163 @@
                 "deleteBody": "Se quita del almacenamiento de inmediato y no se puede recuperar.",
                 "deleteYes": "Eliminar",
                 "deleteNo": "Cancelar"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Nueva computadora en la nube…"
+            },
+            "create": {
+                "title": "Nueva computadora en la nube",
+                "description": "Ever Works crea una máquina en tu proveedor de nube, en tu cuenta. La máquina instala el nodo y se une sola a tu Fleet.",
+                "provider": "Proveedor",
+                "connectedAs": "conectado como {account}",
+                "name": "Nombre",
+                "nameHint": "2–39 letras minúsculas, dígitos y guiones, empezando por una letra o un dígito.",
+                "region": "Región",
+                "size": "Tamaño",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/mes ({hour}/h)",
+                "software": "Software",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Cliente de VPN overlay"
+                },
+                "loading": "Cargando regiones y precios…",
+                "loadFailed": "No se pudo leer el proveedor. Revisa su token en Plugins.",
+                "empty": "Primero conecta un proveedor de nube. Activa un proveedor en Plugins y guarda su token o inicia sesión.",
+                "openPlugins": "Abrir Plugins",
+                "disclaimer": "Estimaciones según los precios de lista de {provider}; tu factura puede ser distinta.",
+                "limit": "{used} de {max} computadoras en la nube.",
+                "priceChanged": "Los precios cambiaron: ahora {price}/mes. Revísalos y vuelve a crearla.",
+                "failed": "No se pudo crear la computadora en la nube.",
+                "cancel": "Cancelar",
+                "create": "Crear",
+                "createWithPrice": "Crear · {price}/mes",
+                "created": "Creando {name} en {provider}…",
+                "signIn": "Iniciar sesión con {provider}",
+                "signInFailed": "No se pudo empezar el inicio de sesión; guarda en su lugar un token en la configuración del plugin.",
+                "vpnKey": "Clave de autenticación de la VPN overlay (opcional)",
+                "vpnKeyHint": "El script del primer arranque la usa una sola vez para unirse a tu red. Ever Works nunca la almacena ni la vuelve a mostrar."
+            },
+            "progress": {
+                "label": "Progreso de la creación",
+                "askingProvider": "solicitud a {provider}",
+                "booting": "arrancando",
+                "installing": "instalando",
+                "enrolling": "inscribiéndose",
+                "online": "en línea",
+                "failed": "con error"
+            },
+            "block": {
+                "title": "Nube",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "en ejecución desde hace {duration}",
+                "off": "apagada desde hace {duration}",
+                "offBills": "apagada desde hace {duration} · se sigue cobrando por este tamaño aunque esté apagada",
+                "creating": "creando: {phase}",
+                "failed": "con error: {error}",
+                "gone": "ya no existe en {provider} desde hace {duration} · ya no se cobra",
+                "unenrolled": "por revisar: creada hace {duration}, no está en línea · {rate}/h",
+                "pending": {
+                    "poweringOff": "apagando…",
+                    "starting": "iniciando…",
+                    "destroying": "destruyendo…"
+                },
+                "costs": "{hour}/hora · este mes {month} · desde la creación {since} · previsión para el mes {projected}",
+                "providerMtd": "{provider} informa de {amount} este mes para toda la cuenta.",
+                "disclaimer": "Estimaciones según los precios de lista de {provider}; tu factura puede ser distinta.",
+                "idlePolicy": "Política de inactividad: {policy}",
+                "idleNothing": "No hacer nada",
+                "idleTellMe": "Avisarme después de {hours} h",
+                "idlePowerOff": "Apagar después de {hours} h",
+                "address": "Dirección pública {ip} (Ever Works nunca se conecta desde fuera; es la máquina la que se conecta hacia fuera).",
+                "idleFor": "inactiva desde hace {duration}",
+                "keepRunning": "Mantener en ejecución",
+                "keptRunning": "{name} sigue en ejecución; la política de inactividad vuelve a esperar todas sus horas.",
+                "poweredOffByPolicy": "Apagada por la política de inactividad hace {duration}, después de {hours} h de inactividad.",
+                "changeIdlePolicy": "Cambiar",
+                "unclaimed": "Sin asignar: encontrada en {provider} con las etiquetas de esta instancia de Ever Works hace {duration}; ninguna computadora de aquí la creó. Destrúyela para detener los cobros."
+            },
+            "power": {
+                "off": "Apagar",
+                "on": "Encender",
+                "offTitle": "¿Apagar {name}?",
+                "onTitle": "¿Encender {name}?",
+                "offBody": "{provider} sigue cobrando por este tamaño mientras la computadora está apagada. Las sesiones que tenga en curso terminan.",
+                "offBodyFree": "Las sesiones que tenga en curso terminan.",
+                "onBody": "Se cobran unos {rate}/hora mientras está en ejecución.",
+                "poweringOff": "Apagando {name}…",
+                "starting": "Iniciando {name}…",
+                "failed": "No se pudo encender o apagar.",
+                "notAllowed": "Solo el propietario de {name} puede encenderla, apagarla o destruirla"
+            },
+            "destroy": {
+                "button": "Destruir…",
+                "title": "¿Destruir {name}?",
+                "body": "Ha costado {cost} desde el {date}. La máquina y su disco se eliminan en {provider}. Esto no se puede deshacer.",
+                "confirm": "Destruir",
+                "done": "Se destruyó {name}. Costó {cost}.",
+                "failed": "No se pudo destruir."
+            },
+            "removeUnavailable": {
+                "line": "Las computadoras en la nube se destruyen, no se quitan, para que nunca quede atrás una máquina por la que pagas."
+            },
+            "card": {
+                "line": "Computadora en la nube · {provider} · {region} · {month}/mes · {cost}",
+                "failed": "con error",
+                "gone": "ya no existe en {provider}",
+                "unenrolled": "nunca estuvo en línea",
+                "off": "apagada"
+            },
+            "palette": {
+                "newCloud": "Nueva computadora en la nube",
+                "powerOff": "Apagar {name}",
+                "powerOn": "Encender {name}"
+            },
+            "idlePolicy": {
+                "title": "Política de inactividad",
+                "modes": {
+                    "nothing": "No hacer nada",
+                    "tellMe": "Avisarme después de",
+                    "powerOff": "Apagar después de"
+                },
+                "hours": "horas",
+                "hoursLabel": "Horas de inactividad para «{mode}»",
+                "range": "Introduce un número entero de horas de {min} a {max}.",
+                "meaning": "Inactiva significa: ninguna sesión trabajando, ningún job en ejecución y la CPU por debajo del 5% durante todo ese tiempo.",
+                "neverDestroys": "Ever Works nunca destruye una computadora en la nube por su cuenta.",
+                "save": "Guardar",
+                "cancel": "Cancelar",
+                "saved": "La política de inactividad de {name} está guardada; cuenta desde ahora.",
+                "failed": "No se pudo guardar la política de inactividad."
+            },
+            "usage": {
+                "title": "Computadoras en la nube",
+                "totals": "ahora {hour}/h · este mes {month} · previsión {projected} (precios de lista)",
+                "providerMtd": "{provider} informa de {amount} este mes para toda tu cuenta.",
+                "caption": "Lo que cuesta este mes cada computadora en la nube",
+                "columns": {
+                    "name": "Computadora",
+                    "where": "Proveedor · región · tamaño",
+                    "hourly": "Por hora",
+                    "month": "Este mes",
+                    "state": "Estado"
+                },
+                "destroyedName": "{name} (destruida el {date})",
+                "states": {
+                    "provisioning": "creando",
+                    "running": "en ejecución",
+                    "off": "apagada",
+                    "gone": "ya no existe",
+                    "unknown": "desconocido",
+                    "destroyed": "destruida, aún cuenta este mes"
+                },
+                "disclaimer": "Estimaciones según los precios de lista de los proveedores; tu factura puede ser distinta. Los costos de las máquinas no se cuentan en los presupuestos de gasto en modelos.",
+                "failed": "No se pudieron cargar los costos de las computadoras en la nube."
             }
         },
         "runners": {

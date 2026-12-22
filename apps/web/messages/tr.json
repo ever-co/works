@@ -13492,6 +13492,155 @@
                 "failedWith": "Kabuk başlatılamadı: {hint}"
             }
         },
+        "virtual": {
+            "menu": {
+                "addItem": "Yeni sanal bilgisayar…",
+                "newOnHost": "Yeni sanal bilgisayar…",
+                "noHost": "Fleet'inizde henüz sanal bilgisayar barındırabilecek bir bilgisayar yok: Docker bulunan ve düğümü --manage ile başlatılmış bir Linux veya macOS bilgisayarı gerekir"
+            },
+            "create": {
+                "title": "Yeni sanal bilgisayar",
+                "description": "Container, ana makinesinin çekirdeğini paylaşır ve yaklaşık bir dakikada hazır olur. Kendisini ayrı bir bilgisayar olarak kaydeder.",
+                "name": "Ad",
+                "nameHint": "2–39 karakter: küçük harf, rakam ve kısa çizgi",
+                "system": "Sistem",
+                "groupVm": "Sanal makine (VM)",
+                "groupContainer": "Container",
+                "host": "Ana makine",
+                "chooseForMe": "Benim için seç",
+                "chooseForMeNamed": "Benim için seç: {name}",
+                "hostLine": "{name}: {memory} boş bellek, {disk} boş disk alanı",
+                "cpus": "CPU sayısı",
+                "memory": "Bellek",
+                "disk": "Disk",
+                "theHost": "ana makine",
+                "noteContainer": "Container, {host} ile aynı çekirdeği paylaşır ve içinde systemd yoktur. CPU, bellek ve disk için {host} kaynaklarını kullanır; ücret alınmaz ve kredi harcanmaz. Yaklaşık bir dakikada hazır olur. Kendisini ayrı bir bilgisayar olarak kaydedecektir.",
+                "noteVm": "Windows yaklaşık 6 GB indirir ve 15–30 dakikada kendini kurar. Windows içinde bir ürün anahtarı ekleyene kadar etkinleştirilmemiş olarak kalır. Hesap parolası {host} üzerinde oluşturulur ve yalnızca orada saklanır.",
+                "cancel": "İptal",
+                "createContainer": "Container oluştur",
+                "createVm": "Sanal makine oluştur",
+                "created": "{name}, {host} üzerinde oluşturuluyor",
+                "failed": "Sanal bilgisayar oluşturulamadı.",
+                "loadFailed": "Onu barındırabilecek bilgisayarlar okunamadı."
+            },
+            "reasons": {
+                "offline": "{name} çevrimdışı",
+                "consentMissing": "Yönetim kapalı: {name} bilgisayarında düğümü --manage ile başlatın",
+                "noDocker": "{name} bilgisayarında Docker bulunamadı",
+                "noKvm": "Windows sanal makineleri için Linux x86-64 ana makinede /dev/kvm gerekir",
+                "windowsHost": "{name} sanal bilgisayar barındıramaz",
+                "isVirtual": "{name} barındıramaz: kendisi bir sanal bilgisayar",
+                "limit": "{name} zaten {limit} sanal bilgisayar barındırıyor",
+                "unsupportedArch": "{name} bilgisayarının işlemcisinde kullanılamaz",
+                "desktopNode": "Bu tür düğümlerde henüz kullanılamıyor",
+                "permissionDenied": "Yalnızca {name} sahibi, üzerinde bilgisayar oluşturabilir",
+                "notUpgraded": "{name} üzerinde sanal bilgisayar oluşturmak için oradaki Ever Works düğümünü güncelleyin",
+                "noWindowsImage": "{name} bilgisayarında yapılandırılmış bir Windows kurulum imajı yok"
+            },
+            "progress": {
+                "label": "İlerleme",
+                "queued": "ana makine bekleniyor",
+                "pullingImage": "imaj çekiliyor",
+                "downloadingWindows": "Windows indiriliyor",
+                "installing": "kuruluyor",
+                "firstBoot": "ilk açılış",
+                "starting": "başlatılıyor",
+                "installingRuntime": "düğümün çalışma ortamı kuruluyor",
+                "enrolling": "kaydediliyor",
+                "online": "çevrimiçi"
+            },
+            "state": {
+                "creating": "oluşturuluyor",
+                "installing": "kuruluyor",
+                "enrolling": "kaydediliyor",
+                "starting": "başlatılıyor",
+                "running": "çevrimiçi",
+                "stopping": "durduruluyor",
+                "stopped": "durduruldu",
+                "failed": "başarısız",
+                "notEnrolled": "kuruldu ama kaydedilmedi",
+                "gone": "artık yok",
+                "destroying": "yok ediliyor"
+            },
+            "row": {
+                "size": "{cpus} CPU · {memory} GB",
+                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "notActivated": "etkinleştirilmedi",
+                "failed": "Başarısız: {reason}",
+                "gone": "Çevrimdışı: container'ı {host} üzerinde artık yok",
+                "notEnrolled": "Oluşturuldu ama hiç kaydedilmedi. Kaydı yeniden deneyin veya bilgisayarı yok edin."
+            },
+            "runsHere": {
+                "freeMemory": "Boş bellek {free} ({reserved} sanal bilgisayarlara ayrılmış)"
+            },
+            "power": {
+                "start": "Başlat",
+                "stop": "Durdur",
+                "starting": "{name} başlatılıyor",
+                "stopping": "{name} durduruluyor",
+                "stoppingVm": "{name} durduruluyor: Windows'un en fazla 2 dakikası var",
+                "stopTitle": "{name} durdurulsun mu?",
+                "stopBody": "Container 10 saniye içinde durur. Üzerindeki oturumlar sona erer.",
+                "stopBodyVm": "Windows'tan kapanması istenir ve en fazla 2 dakika süre verilir. Üzerindeki oturumlar sona erer.",
+                "retryEnrollment": "Kaydı yeniden dene",
+                "retrying": "{name} için yeni bir kayıt jetonu veriliyor",
+                "failed": "Bu işlem başarısız oldu.",
+                "notAllowed": "Yalnızca {name} sahibi, üzerindeki bilgisayarları değiştirebilir"
+            },
+            "destroy": {
+                "button": "Yok et…",
+                "title": "{name} yok edilsin mi?",
+                "body": "Container ve diski, {host} üzerindeki düğümün veri klasöründen silinir. Bu işlem geri alınamaz. İş geçmişi saklanır.",
+                "bodyVm": "Sanal makine ve diski, {host} üzerindeki düğümün veri klasöründen silinir. Bu işlem geri alınamaz. İş geçmişi saklanır.",
+                "confirm": "Yok et",
+                "started": "{name} yok ediliyor"
+            },
+            "password": {
+                "button": "Parolayı kopyala",
+                "title": "{name} için parola",
+                "description": "Sanal makine oluşturulurken {host} üzerinde üretildi ve yalnızca orada saklanıyor. Parolanın gösterilmesi denetim günlüğüne kaydedilir.",
+                "reveal": "Bir kez göster",
+                "show": "Göster",
+                "hide": "Gizle",
+                "copy": "Kopyala",
+                "copied": "Parola kopyalandı",
+                "copyFailed": "Parola kopyalanamadı.",
+                "hidesIn": "{seconds} sn içinde gizlenecek",
+                "close": "Kapat",
+                "failed": "Parola gösterilemedi."
+            },
+            "resize": {
+                "button": "Yeniden boyutlandır…",
+                "title": "{name} bilgisayarını yeniden boyutlandır",
+                "description": "Yeni boyut, bir sonraki başlatılışında geçerli olur.",
+                "cpus": "CPU sayısı",
+                "memory": "Bellek",
+                "cancel": "İptal",
+                "apply": "Yeniden boyutlandır",
+                "started": "{name} yeniden boyutlandırılıyor",
+                "failed": "Yeniden boyutlandırılamadı."
+            },
+            "rebuild": {
+                "button": "Yeniden oluştur…",
+                "title": "{name} yeniden oluşturulsun mu?",
+                "body": "Container, güncel imajdan yeniden oluşturulur. Ana klasörü ve Fleet kaydı korunur; üzerindeki oturumlar sona erer.",
+                "confirm": "Yeniden oluştur",
+                "started": "{name} yeniden oluşturuluyor"
+            },
+            "watch": {
+                "button": "Kurulumu izle",
+                "opened": "Kurulum programının ekranı {host} üzerinde açıldı",
+                "failed": "Kurulum programının ekranı açılamadı."
+            },
+            "activation": {
+                "note": "Windows içinde bir ürün anahtarı ekleyene kadar Windows etkinleştirilmemiş olarak kalır. Ever Works anahtar sağlamaz."
+            },
+            "palette": {
+                "newVirtual": "Yeni sanal bilgisayar",
+                "start": "{name} bilgisayarını başlat",
+                "stop": "{name} bilgisayarını durdur"
+            }
+        },
         "desktop": {
             "paste": {
                 "allow": "Bu masaüstüne yapıştırmaya izin ver",
@@ -13685,6 +13834,163 @@
                 "deleteBody": "Depolama alanından hemen kaldırılır ve geri getirilemez.",
                 "deleteYes": "Sil",
                 "deleteNo": "İptal"
+            }
+        },
+        "cloud": {
+            "menu": {
+                "addItem": "Yeni bulut bilgisayarı…"
+            },
+            "create": {
+                "title": "Yeni bulut bilgisayarı",
+                "description": "Ever Works, bulut sağlayıcınızda ve sizin hesabınızda bir makine oluşturur. Makine düğümü kurar ve Fleet'inize kendiliğinden katılır.",
+                "provider": "Sağlayıcı",
+                "connectedAs": "{account} olarak bağlı",
+                "name": "Ad",
+                "nameHint": "2–39 karakter: küçük harf, rakam ve kısa çizgi; bir harf veya rakamla başlar.",
+                "region": "Bölge",
+                "size": "Boyut",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizePrice": "{month}/ay ({hour}/saat)",
+                "software": "Yazılım",
+                "softwareNames": {
+                    "docker": "Docker",
+                    "node": "Node.js",
+                    "claudeCode": "Claude Code",
+                    "codex": "Codex",
+                    "overlayVpn": "Overlay VPN istemcisi"
+                },
+                "loading": "Bölgeler ve fiyatlar yükleniyor…",
+                "loadFailed": "Sağlayıcı bilgileri okunamadı. “Eklentiler” altında sağlayıcının jetonunu kontrol edin.",
+                "empty": "Önce bir bulut sağlayıcısı bağlayın. “Eklentiler” altında bir sağlayıcıyı etkinleştirin ve jetonunu kaydedin ya da oturum açın.",
+                "openPlugins": "Eklentileri aç",
+                "disclaimer": "{provider} liste fiyatlarına dayalı tahminler; faturanız farklı olabilir.",
+                "limit": "Bulut bilgisayarları: {used} / {max}.",
+                "priceChanged": "Fiyatlar değişti: şimdi {price}/ay. Kontrol edip yeniden oluşturun.",
+                "failed": "Bulut bilgisayarı oluşturulamadı.",
+                "cancel": "İptal",
+                "create": "Oluştur",
+                "createWithPrice": "Oluştur · {price}/ay",
+                "created": "{name}, {provider} üzerinde oluşturuluyor…",
+                "signIn": "{provider} ile oturum aç",
+                "signInFailed": "Oturum açma başlatılamadı; bunun yerine eklenti ayarlarında bir jeton kaydedin.",
+                "vpnKey": "Overlay VPN kimlik doğrulama anahtarı (isteğe bağlı)",
+                "vpnKeyHint": "İlk açılış betiği, ağınıza katılmak için bunu bir kez kullanır. Ever Works bunu asla saklamaz ve bir daha göstermez."
+            },
+            "progress": {
+                "label": "Oluşturma ilerlemesi",
+                "askingProvider": "{provider} sağlayıcısına istek gönderiliyor",
+                "booting": "sistem açılıyor",
+                "installing": "kuruluyor",
+                "enrolling": "kaydediliyor",
+                "online": "çevrimiçi",
+                "failed": "başarısız"
+            },
+            "block": {
+                "title": "Bulut",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "running": "{duration} süredir çalışıyor",
+                "off": "{duration} süredir kapalı",
+                "offBills": "{duration} süredir kapalı · kapalıyken de bu boyut için ücret alınıyor",
+                "creating": "oluşturuluyor: {phase}",
+                "failed": "başarısız: {error}",
+                "gone": "{duration} süredir {provider} üzerinde yok · artık ücret alınmıyor",
+                "unenrolled": "göz atılması gerekiyor: {duration} önce oluşturuldu, çevrimiçi değil · {rate}/saat",
+                "pending": {
+                    "poweringOff": "kapatılıyor…",
+                    "starting": "başlatılıyor…",
+                    "destroying": "yok ediliyor…"
+                },
+                "costs": "{hour}/saat · bu ay {month} · oluşturulduğundan beri {since} · ayın tamamı için tahmin {projected}",
+                "providerMtd": "{provider}, bu ay hesabın tamamı için {amount} bildiriyor.",
+                "disclaimer": "{provider} liste fiyatlarına dayalı tahminler; faturanız farklı olabilir.",
+                "idlePolicy": "Boşta kalma politikası: {policy}",
+                "idleNothing": "Hiçbir şey yapma",
+                "idleTellMe": "{hours} saat sonra bana haber ver",
+                "idlePowerOff": "{hours} saat sonra gücü kapat",
+                "address": "Genel adres {ip} (Ever Works makineye hiçbir zaman dışarıdan bağlanmaz; makine dışarıya bağlanır).",
+                "idleFor": "{duration} süredir boşta",
+                "keepRunning": "Çalışmaya devam etsin",
+                "keptRunning": "{name} çalışmaya devam ediyor; boşta kalma politikası saatlerini yeniden saymaya başlıyor.",
+                "poweredOffByPolicy": "{hours} saat boşta kaldıktan sonra, {duration} önce boşta kalma politikası tarafından kapatıldı.",
+                "changeIdlePolicy": "Değiştir",
+                "unclaimed": "Sahipsiz: {duration} önce {provider} üzerinde bu Ever Works kurulumunun etiketleriyle bulundu; buradaki hiçbir bilgisayar onu oluşturmadı. Faturayı durdurmak için yok edin."
+            },
+            "power": {
+                "off": "Gücü kapat",
+                "on": "Gücü aç",
+                "offTitle": "{name} bilgisayarının gücü kapatılsın mı?",
+                "onTitle": "{name} bilgisayarının gücü açılsın mı?",
+                "offBody": "{provider}, bilgisayar kapalıyken de bu boyut için ücret alır. Üzerindeki oturumlar sona erer.",
+                "offBodyFree": "Üzerindeki oturumlar sona erer.",
+                "onBody": "Çalıştığı sürece saatte yaklaşık {rate} ücret alınır.",
+                "poweringOff": "{name} kapatılıyor…",
+                "starting": "{name} başlatılıyor…",
+                "failed": "Güç durumu değiştirilemedi.",
+                "notAllowed": "Yalnızca {name} sahibi, bilgisayarın gücünü açıp kapatabilir veya onu yok edebilir"
+            },
+            "destroy": {
+                "button": "Yok et…",
+                "title": "{name} yok edilsin mi?",
+                "body": "{date} tarihinden bu yana maliyeti {cost}. Makine ve diski {provider} üzerinde silinir. Bu işlem geri alınamaz.",
+                "confirm": "Yok et",
+                "done": "{name} yok edildi. Maliyeti {cost} oldu.",
+                "failed": "Yok etme işlemi başarısız oldu."
+            },
+            "removeUnavailable": {
+                "line": "Bulut bilgisayarları kaldırılmaz, yok edilir; böylece ücretini ödediğiniz bir makine asla geride kalmaz."
+            },
+            "card": {
+                "line": "Bulut bilgisayarı · {provider} · {region} · {month}/ay · {cost}",
+                "failed": "başarısız",
+                "gone": "{provider} üzerinde artık yok",
+                "unenrolled": "hiç çevrimiçi olmadı",
+                "off": "kapalı"
+            },
+            "palette": {
+                "newCloud": "Yeni bulut bilgisayarı",
+                "powerOff": "{name} bilgisayarının gücünü kapat",
+                "powerOn": "{name} bilgisayarının gücünü aç"
+            },
+            "idlePolicy": {
+                "title": "Boşta kalma politikası",
+                "modes": {
+                    "nothing": "Hiçbir şey yapma",
+                    "tellMe": "Bana haber ver",
+                    "powerOff": "Gücü kapat"
+                },
+                "hours": "saat sonra",
+                "hoursLabel": "“{mode}” için boşta kalma süresi (saat)",
+                "range": "{min} ile {max} arasında tam sayı olarak saat girin.",
+                "meaning": "Boşta demek: tüm süre boyunca çalışan oturum yok, çalışan iş yok ve CPU %5'in altında.",
+                "neverDestroys": "Ever Works hiçbir zaman kendiliğinden bir bulut bilgisayarını yok etmez.",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "saved": "{name} için boşta kalma politikası kaydedildi; süre şu andan itibaren sayılıyor.",
+                "failed": "Boşta kalma politikası kaydedilemedi."
+            },
+            "usage": {
+                "title": "Bulut bilgisayarları",
+                "totals": "şimdi {hour}/saat · bu ay {month} · tahmini {projected} (liste fiyatları)",
+                "providerMtd": "{provider}, bu ay hesabınızın tamamı için {amount} bildiriyor.",
+                "caption": "Her bulut bilgisayarının bu ayki maliyeti",
+                "columns": {
+                    "name": "Bilgisayar",
+                    "where": "Sağlayıcı · bölge · boyut",
+                    "hourly": "Saatlik",
+                    "month": "Bu ay",
+                    "state": "Durum"
+                },
+                "destroyedName": "{name} ({date} tarihinde yok edildi)",
+                "states": {
+                    "provisioning": "oluşturuluyor",
+                    "running": "çalışıyor",
+                    "off": "kapalı",
+                    "gone": "artık yok",
+                    "unknown": "bilinmiyor",
+                    "destroyed": "yok edildi: bu ay hâlâ hesaba katılıyor"
+                },
+                "disclaimer": "Sağlayıcıların liste fiyatlarına dayalı tahminler; faturanız farklı olabilir. Makine maliyetleri, model harcaması bütçelerine dahil edilmez.",
+                "failed": "Bulut bilgisayarlarının maliyetleri yüklenemedi."
             }
         },
         "runners": {
