@@ -13233,6 +13233,254 @@
                 "needsYou": "Cần bạn xử lý",
                 "recent": "Phiên gần đây"
             }
+        },
+        "logs": {
+            "palette": "Nhật ký trên {name}",
+            "groups": {
+                "system": "Hệ thống",
+                "files": "Tệp",
+                "containers": "Container",
+                "services": "Dịch vụ",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "nhật ký hệ thống",
+                "file": "tệp",
+                "container": "container",
+                "service": "dịch vụ",
+                "runner": "runner Actions"
+            },
+            "sources": {
+                "title": "Nguồn",
+                "refresh": "Làm mới danh sách nhật ký",
+                "every": "{seconds} giây",
+                "loading": "Đang hỏi {node} về các nhật ký…",
+                "rootOnly": "chỉ dành cho root",
+                "needsAdmin": "cần quyền quản trị viên",
+                "gone": "không còn nữa",
+                "failed": "thất bại",
+                "openFile": "Mở tệp…",
+                "openFilePlaceholder": "Mở tệp… ví dụ /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Nhập đường dẫn đầy đủ, bắt đầu bằng / hoặc ký tự ổ đĩa."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Chọn một nhật ký ở bên trái để đọc.",
+                "live": "● TRỰC TIẾP",
+                "reconnecting": "○ ĐANG KẾT NỐI LẠI",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "follow": "Theo dõi",
+                "following": "Đang theo dõi",
+                "notFollowing": "Không theo dõi. Cuộn xuống cuối để theo dõi lại.",
+                "filterPlaceholder": "lọc…",
+                "copySelection": "Sao chép phần đã chọn",
+                "copyAllShown": "Sao chép toàn bộ phần hiển thị",
+                "copied": "Đã sao chép",
+                "download": "Tải xuống các dòng đang hiển thị",
+                "jumpToLatest": "↓ {count} dòng mới: chuyển đến mới nhất",
+                "reopen": "Mở lại",
+                "loadEarlier": "Tải 500 dòng trước đó",
+                "loadingEarlier": "Đang tải các dòng trước đó…",
+                "noEarlier": "Không có dòng nào trước đó",
+                "noEarlierContainer": "Nhật ký container không giữ các dòng trước đó ở đây; log driver của Docker giới hạn chúng",
+                "levelError": "✖ lỗi",
+                "levelWarning": "⚠ cảnh báo",
+                "footerFollowing": "Đang theo dõi",
+                "footerPaused": "Đã tạm dừng · {count} dòng mới",
+                "footerFiltered": "hiển thị {shown} trên {held} dòng · bộ lọc: {filter}",
+                "footerHeld": "đang giữ {count} dòng",
+                "footerBytes": "đã đọc {bytes}",
+                "footerRedactions": "{count, plural, other {# chỗ đã che}}",
+                "footerDropped": "Đã bỏ qua {count} dòng: nhật ký nhanh hơn đường truyền",
+                "footerDiscarded": "Đã bỏ {count} dòng cũ (giữ tối đa 5.000 dòng)",
+                "mergedTitle": "{title} · {count} nguồn · {node}",
+                "mergedTitleNoName": "Đã gộp {count} nhật ký · {node}",
+                "mergedHint": "Giữ Ctrl hoặc ⌘ rồi nhấp vào một nguồn để thêm vào chế độ xem này (tối đa 12)."
+            },
+            "notices": {
+                "groupMembership": "Chỉ có các mục của người dùng này. Để xem toàn bộ nhật ký hệ thống, hãy chạy trên {node}:",
+                "groupMembershipAfter": "rồi đăng nhập lại.",
+                "gone": "{source} không còn nữa",
+                "stopped": "{source} đã dừng"
+            },
+            "states": {
+                "loading": "Đang hỏi {node} 500 dòng cuối…",
+                "loadingSlow": "{node} chưa trả lời. Máy có thể đang bận.",
+                "loadingAbandoned": "{node} không trả lời",
+                "error": "Không thể đọc {source} trên {node}",
+                "listError": "Không thể liệt kê các nhật ký trên {node}.",
+                "tryAgain": "Thử lại",
+                "empty": "Chưa có gì để đọc trên {node}",
+                "emptyBody": "Không có tệp nhật ký nào trong các thư mục được chia sẻ của máy tính này, không có container nào, và người dùng của node không đọc được nhật ký hệ thống. Hãy chia sẻ một thư mục bằng --files-root hoặc cài đặt Docker rồi quay lại.",
+                "offline": "{node} đang ngoại tuyến (hoạt động lần cuối {relative}).",
+                "offlineNever": "{node} đang ngoại tuyến.",
+                "unreachable": "{node} hiện chưa kết nối.",
+                "consentMissing": "Để xem nhật ký, cần bật quản lý máy cho máy tính này.",
+                "consentCommand": "Chạy lệnh này trên {node}:",
+                "permissionDenied": "Chỉ chủ sở hữu của {node} mới đọc được nhật ký của máy này.",
+                "desktopNode": "Chưa khả dụng trên loại node này.",
+                "killSwitch": "Đã ngừng theo dõi: mọi máy tính đã bị dừng.",
+                "killSwitchTab": "Mọi máy tính đã bị dừng. Nhật ký sẽ mở lại được khi lệnh dừng được gỡ bỏ.",
+                "lost": "Đã mất luồng trực tiếp. Hãy mở lại để tiếp tục."
+            },
+            "a11y": {
+                "sources": "Nguồn nhật ký",
+                "region": "Nhật ký: {source}",
+                "following": "Đang theo dõi",
+                "paused": "Đã tạm dừng, {count} dòng mới"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Thư mục gốc",
+                "checkout": "{name} (checkout)",
+                "workspace": "Thư mục gốc của không gian làm việc",
+                "loading": "Đang đọc các thư mục trên {node}…"
+            },
+            "breadcrumb": {
+                "label": "Thư mục",
+                "top": "Cấp trên cùng của {root}"
+            },
+            "hidden": "Tệp ẩn",
+            "refresh": "Làm mới",
+            "loading": "Đang liệt kê {folder}…",
+            "grid": {
+                "label": "Tệp trong {folder}",
+                "name": "Tên",
+                "size": "Kích thước",
+                "modified": "Ngày sửa đổi",
+                "kind": "Loại",
+                "select": "Chọn {name}",
+                "selectAll": "Chọn tất cả",
+                "parent": "Lên một thư mục",
+                "empty": "Thư mục này trống.",
+                "truncated": "Đang hiển thị {shown} mục đầu tiên trong tổng số {total}. Mỗi lần hãy chọn ít hơn 5.000 mục.",
+                "open": "Mở {name}",
+                "kinds": {
+                    "file": "tệp",
+                    "folder": "thư mục",
+                    "link": "liên kết",
+                    "other": "khác"
+                },
+                "flags": {
+                    "credential": "giống thông tin xác thực",
+                    "linkInside": "liên kết (nằm trong thư mục gốc)",
+                    "linkOutside": "trỏ ra ngoài thư mục gốc",
+                    "linkBroken": "liên kết hỏng"
+                },
+                "keyboardHint": "Phím mũi tên để di chuyển, Space để chọn, Enter để mở, Backspace để lên cấp trên."
+            },
+            "actions": {
+                "selected": "{count, plural, other {Đã chọn #}} · {size}",
+                "download": "Tải xuống",
+                "upload": "Tải tệp lên",
+                "uploadFolder": "Tải thư mục lên",
+                "copy": "Sao chép sang máy tính khác…",
+                "delete": "Xóa",
+                "tooMany": "Hãy chọn ít hơn 5.000 mục",
+                "checking": "Đang kiểm tra…",
+                "dropHint": "Thả tệp vào đây để tải lên {folder}"
+            },
+            "conflicts": {
+                "title": "{count} trên {total} mục đã có trong {folder}",
+                "line": "{size} · sửa đổi {when} trên {node}",
+                "replace": "Thay thế",
+                "skip": "Bỏ qua",
+                "others": "{count, plural, =0 {} other {# mục còn lại là mới.}}",
+                "cancel": "Hủy",
+                "skipAll": "Bỏ qua tất cả",
+                "replaceAll": "Thay thế tất cả",
+                "upload": "Tải lên",
+                "tooManyChoices": "Quá nhiều lựa chọn riêng lẻ. Hãy dùng Thay thế tất cả hoặc Bỏ qua tất cả."
+            },
+            "delete": {
+                "titleOne": "Xóa {name} khỏi {node}?",
+                "titleMany": "Xóa {count} mục khỏi {folder} trên {node}?",
+                "body": "Không thể hoàn tác thao tác này.",
+                "typeOne": "Nhập tên của mục này để xác nhận:",
+                "typeMany": "Nhập tên thư mục ({name}) để xác nhận:",
+                "cancel": "Hủy",
+                "confirm": "Xóa",
+                "working": "Đang xóa…",
+                "done": "{count, plural, other {Đã xóa # mục.}}"
+            },
+            "credential": {
+                "title": "Đây có vẻ là tệp thông tin xác thực ({name}). Vẫn tải xuống?",
+                "titleMany": "{count, plural, other {# tệp có vẻ là tệp thông tin xác thực}} ({name}…). Vẫn tải xuống?",
+                "body": "Tệp chỉ được gửi đến trình duyệt của bạn.",
+                "cancel": "Hủy",
+                "confirm": "Tải xuống",
+                "titleCopy": "Đây có vẻ là tệp thông tin xác thực ({name}). Vẫn sao chép?"
+            },
+            "operations": {
+                "title": "Thao tác",
+                "download": "⬇ {label} → trình duyệt của bạn",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Hủy",
+                "done": "Xong: {size} trong {seconds} giây",
+                "cancelled": "Đã hủy: đã chuyển {moved}; không để lại tệp dở dang nào trên {node}.",
+                "interrupted": "Bị gián đoạn: {node} đã ngoại tuyến sau khi chuyển được {moved}.",
+                "failed": "Thất bại: {hint}",
+                "starting": "Đang bắt đầu…",
+                "uploaded": "{count, plural, other {Đã tải lên # mục}}: thay thế {replaced}, bỏ qua {skipped}."
+            },
+            "footer": {
+                "roots": "Chỉ các thư mục gốc này hiển thị trên {node}: {list}.",
+                "checkouts": "{count, plural, other {# checkout}}",
+                "workspace": "thư mục gốc của không gian làm việc",
+                "howRoots": "Cách hoạt động của thư mục gốc",
+                "cost": "Việc chuyển tệp không tốn tín dụng; lần này đã chuyển {current} qua Ever Works. Hôm nay: {today}.",
+                "costIdle": "Việc chuyển tệp không tốn tín dụng. Hôm nay: {today} qua Ever Works."
+            },
+            "states": {
+                "offline": "{node} đang ngoại tuyến (hoạt động lần cuối {relative})",
+                "offlineNever": "{node} đang ngoại tuyến",
+                "consentMissing": "Quản lý máy đang tắt trên {node}",
+                "consentCommand": "Chạy lệnh này trên {node}:",
+                "noRoots": "{node} không có thư mục nào mà Ever Works được phép hiển thị",
+                "noRootsCommand": "Thêm một thư mục trên {node}:",
+                "permissionDenied": "Chỉ chủ sở hữu của {node} mới duyệt được tệp trên máy này",
+                "desktopNode": "Chưa khả dụng trên loại máy tính này",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "unreachable": "Không thể kết nối với {node}",
+                "listError": "{node} không liệt kê được thư mục này",
+                "tryAgain": "Thử lại"
+            },
+            "errors": {
+                "entries": "Hãy chọn ít hơn 5.000 mục",
+                "bytes": "Mỗi lần chuyển tối đa 2 GB. Hãy chọn ít hơn",
+                "name": "Máy tính này không chấp nhận tên {name}",
+                "generic": "Có gì đó không ổn: {hint}"
+            },
+            "a11y": {
+                "notices": "Thông báo về tệp"
+            },
+            "copy": {
+                "title": "Sao chép {count, plural, other {# mục}} ({size}) từ {node}",
+                "through": "Đi qua Ever Works; {from} và {to} không bao giờ liên lạc trực tiếp với nhau.",
+                "another": "máy tính còn lại",
+                "computer": "Đến máy tính",
+                "loading": "Đang đọc các máy tính của bạn…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "chưa khả dụng trên loại máy tính này",
+                    "offline": "ngoại tuyến",
+                    "unmanaged": "quản lý đang tắt",
+                    "noFolders": "không có thư mục được chia sẻ"
+                },
+                "root": "Thư mục gốc",
+                "folder": "Thư mục",
+                "badFolder": "Đường dẫn này ra ngoài thư mục gốc",
+                "browse": "Thư mục",
+                "cancel": "Hủy",
+                "submit": "Kiểm tra và sao chép",
+                "unreachable": "Không thể kết nối với máy tính đó",
+                "started": "Đang sao chép {count, plural, other {# mục}} sang {node}…"
+            }
         }
     },
     "everConnect": {

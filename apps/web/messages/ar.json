@@ -13289,6 +13289,254 @@
                 "needsYou": "تحتاج إليك",
                 "recent": "الجلسات الأخيرة"
             }
+        },
+        "logs": {
+            "palette": "السجلات على {name}",
+            "groups": {
+                "system": "النظام",
+                "files": "الملفات",
+                "containers": "الحاويات",
+                "services": "الخدمات",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "سجل النظام",
+                "file": "ملف",
+                "container": "حاوية",
+                "service": "خدمة",
+                "runner": "مشغّل Actions"
+            },
+            "sources": {
+                "title": "المصادر",
+                "refresh": "تحديث قائمة السجلات",
+                "every": "{seconds} ث",
+                "loading": "جارٍ طلب السجلات من {node}…",
+                "rootOnly": "root فقط",
+                "needsAdmin": "يتطلب صلاحيات المسؤول",
+                "gone": "لم يعد موجودًا",
+                "failed": "فشل",
+                "openFile": "فتح ملف…",
+                "openFilePlaceholder": "فتح ملف… مثل /var/log/nginx/error.log",
+                "openFileNotAbsolute": "اكتب مسارًا كاملًا يبدأ بـ / أو بحرف محرك الأقراص."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "اختر سجلًا من القائمة لقراءته.",
+                "live": "● مباشر",
+                "reconnecting": "○ جارٍ إعادة الاتصال",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "follow": "متابعة",
+                "following": "قيد المتابعة",
+                "notFollowing": "المتابعة متوقفة: مرّر إلى الأسفل لاستئنافها.",
+                "filterPlaceholder": "تصفية…",
+                "copySelection": "نسخ التحديد",
+                "copyAllShown": "نسخ كل المعروض",
+                "copied": "تم النسخ",
+                "download": "تنزيل الأسطر المعروضة",
+                "jumpToLatest": "↓ أسطر جديدة: {count}، انتقل إلى الأحدث",
+                "reopen": "إعادة الفتح",
+                "loadEarlier": "تحميل 500 سطر أقدم",
+                "loadingEarlier": "جارٍ تحميل الأسطر الأقدم…",
+                "noEarlier": "لا توجد أسطر أقدم",
+                "noEarlierContainer": "لا تتوفر هنا أسطر أقدم لسجلات الحاويات: برنامج تشغيل سجلات Docker يحدّ من حجمها",
+                "levelError": "✖ خطأ",
+                "levelWarning": "⚠ تحذير",
+                "footerFollowing": "قيد المتابعة",
+                "footerPaused": "متوقف مؤقتًا · أسطر جديدة: {count}",
+                "footerFiltered": "الأسطر المعروضة: {shown} من {held} · التصفية: {filter}",
+                "footerHeld": "الأسطر المحفوظة: {count}",
+                "footerBytes": "قُرئ {bytes}",
+                "footerRedactions": "{count, plural, zero {لا قيم محجوبة} one {قيمة محجوبة واحدة} two {قيمتان محجوبتان} few {# قيم محجوبة} many {# قيمة محجوبة} other {# قيمة محجوبة}}",
+                "footerDropped": "الأسطر المتخطاة: {count}، فالسجل أسرع من الاتصال",
+                "footerDiscarded": "الأسطر الأقدم المحذوفة: {count} (يُحفظ 5,000 سطر كحد أقصى)",
+                "mergedTitle": "{title} · المصادر: {count} · {node}",
+                "mergedTitleNoName": "السجلات المدمجة: {count} · {node}",
+                "mergedHint": "انقر على مصدر مع الضغط على Ctrl أو ⌘ لإضافته إلى هذا العرض (12 كحد أقصى)."
+            },
+            "notices": {
+                "groupMembership": "إدخالات هذا المستخدم فقط. لعرض سجل النظام كاملًا، شغّل هذا الأمر على {node}:",
+                "groupMembershipAfter": "ثم سجّل الدخول من جديد.",
+                "gone": "لم يعد {source} موجودًا",
+                "stopped": "توقّف {source}"
+            },
+            "states": {
+                "loading": "جارٍ طلب آخر 500 سطر من {node}…",
+                "loadingSlow": "لم يستجب {node} بعد. قد يكون مشغولًا.",
+                "loadingAbandoned": "لم يستجب {node}",
+                "error": "تعذّرت قراءة {source} على {node}",
+                "listError": "تعذّر سرد السجلات على {node}.",
+                "tryAgain": "إعادة المحاولة",
+                "empty": "لا يوجد ما يُقرأ على {node} بعد",
+                "emptyBody": "لا توجد ملفات سجلات في المجلدات المشتركة لهذا الحاسوب ولا حاويات، ولا يستطيع مستخدم العقدة قراءة سجل النظام. شارك مجلدًا باستخدام --files-root أو ثبّت Docker، ثم عُد إلى هنا.",
+                "offline": "{node} غير متصل، آخر ظهور {relative}.",
+                "offlineNever": "{node} غير متصل.",
+                "unreachable": "لا يوجد اتصال بـ {node} حاليًا.",
+                "consentMissing": "تتطلب السجلات تفعيل إدارة الجهاز على هذا الحاسوب.",
+                "consentCommand": "شغّل هذا الأمر على {node}:",
+                "permissionDenied": "وحده مالك {node} يمكنه قراءة سجلاته.",
+                "desktopNode": "غير متاح لهذا النوع من العُقد بعد.",
+                "killSwitch": "توقفت المتابعة: كل الحواسيب متوقفة.",
+                "killSwitchTab": "كل الحواسيب متوقفة. ستُفتح السجلات من جديد بعد إلغاء الإيقاف.",
+                "lost": "انقطع البث المباشر: أعد الفتح للمتابعة."
+            },
+            "a11y": {
+                "sources": "مصادر السجلات",
+                "region": "السجل: {source}",
+                "following": "قيد المتابعة",
+                "paused": "متوقف مؤقتًا، أسطر جديدة: {count}"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "المجلد الجذر",
+                "checkout": "{name} (نسخة عمل)",
+                "workspace": "جذر مساحة العمل",
+                "loading": "جارٍ قراءة المجلدات على {node}…"
+            },
+            "breadcrumb": {
+                "label": "المجلد",
+                "top": "أعلى {root}"
+            },
+            "hidden": "الملفات المخفية",
+            "refresh": "تحديث",
+            "loading": "جارٍ سرد محتوى {folder}…",
+            "grid": {
+                "label": "الملفات في {folder}",
+                "name": "الاسم",
+                "size": "الحجم",
+                "modified": "تاريخ التعديل",
+                "kind": "النوع",
+                "select": "تحديد {name}",
+                "selectAll": "تحديد الكل",
+                "parent": "إلى المجلد الأعلى",
+                "empty": "هذا المجلد فارغ.",
+                "truncated": "تُعرض أول {shown} من أصل {total} من العناصر. حدّد أقل من 5,000 عنصر في كل مرة.",
+                "open": "فتح {name}",
+                "kinds": {
+                    "file": "ملف",
+                    "folder": "مجلد",
+                    "link": "رابط",
+                    "other": "غير ذلك"
+                },
+                "flags": {
+                    "credential": "يشبه بيانات اعتماد",
+                    "linkInside": "رابط (يبقى داخل الجذر)",
+                    "linkOutside": "يشير إلى خارج الجذر",
+                    "linkBroken": "رابط معطوب"
+                },
+                "keyboardHint": "مفاتيح الأسهم للتنقل، وSpace للتحديد، وEnter للفتح، وBackspace للصعود."
+            },
+            "actions": {
+                "selected": "{count, plural, zero {لا عناصر محددة} one {عنصر واحد محدد} two {عنصران محددان} few {# عناصر محددة} many {# عنصرًا محددًا} other {# عنصر محدد}} · {size}",
+                "download": "تنزيل",
+                "upload": "رفع ملفات",
+                "uploadFolder": "رفع مجلد",
+                "copy": "نسخ إلى حاسوب آخر…",
+                "delete": "حذف",
+                "tooMany": "حدّد أقل من 5,000 عنصر",
+                "checking": "جارٍ التحقق…",
+                "dropHint": "أفلت الملفات هنا لرفعها إلى {folder}"
+            },
+            "conflicts": {
+                "title": "عناصر موجودة بالفعل في {folder}: {count} من {total}",
+                "line": "{size} · عُدّل {when} على {node}",
+                "replace": "استبدال",
+                "skip": "تخطٍّ",
+                "others": "{count, plural, =0 {} zero {العناصر الأخرى جديدة.} one {العنصر الآخر جديد.} two {العنصران الآخران جديدان.} few {العناصر الأخرى (#) جديدة.} many {العناصر الأخرى (#) جديدة.} other {العناصر الأخرى (#) جديدة.}}",
+                "cancel": "إلغاء",
+                "skipAll": "تخطي الكل",
+                "replaceAll": "استبدال الكل",
+                "upload": "رفع",
+                "tooManyChoices": "الخيارات الفردية كثيرة جدًا: استخدم «استبدال الكل» أو «تخطي الكل»."
+            },
+            "delete": {
+                "titleOne": "هل تريد حذف {name} من {node}؟",
+                "titleMany": "هل تريد حذف العناصر المحددة ({count}) من {folder} على {node}؟",
+                "body": "لا يمكن التراجع عن هذا.",
+                "typeOne": "اكتب اسمه للتأكيد:",
+                "typeMany": "اكتب اسم المجلد ({name}) للتأكيد:",
+                "cancel": "إلغاء",
+                "confirm": "حذف",
+                "working": "جارٍ الحذف…",
+                "done": "{count, plural, zero {لم يُحذف أي عنصر.} one {تم حذف عنصر واحد.} two {تم حذف عنصرين.} few {تم حذف # عناصر.} many {تم حذف # عنصرًا.} other {تم حذف # عنصر.}}"
+            },
+            "credential": {
+                "title": "يبدو هذا ملف بيانات اعتماد ({name}). هل تريد تنزيله رغم ذلك؟",
+                "titleMany": "{count, plural, zero {# ملف يبدو ملف بيانات اعتماد} one {ملف واحد يبدو ملف بيانات اعتماد} two {ملفان يبدوان ملفي بيانات اعتماد} few {# ملفات تبدو ملفات بيانات اعتماد} many {# ملفًا تبدو ملفات بيانات اعتماد} other {# ملف تبدو ملفات بيانات اعتماد}} ({name}…). هل تريد التنزيل رغم ذلك؟",
+                "body": "يُرسل إلى متصفحك فقط.",
+                "cancel": "إلغاء",
+                "confirm": "تنزيل",
+                "titleCopy": "يبدو هذا ملف بيانات اعتماد ({name}). هل تريد نسخه رغم ذلك؟"
+            },
+            "operations": {
+                "title": "العمليات",
+                "download": "⬇ {label} → متصفحك",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "إلغاء",
+                "done": "تم: {size} خلال {seconds} ث",
+                "cancelled": "أُلغي: نُقل {moved}، ولم يبقَ أي ملف غير مكتمل على {node}.",
+                "interrupted": "انقطع: فقد {node} الاتصال بعد {moved}.",
+                "failed": "فشل: {hint}",
+                "starting": "جارٍ البدء…",
+                "uploaded": "{count, plural, zero {لم يُرفع أي عنصر} one {تم رفع عنصر واحد} two {تم رفع عنصرين} few {تم رفع # عناصر} many {تم رفع # عنصرًا} other {تم رفع # عنصر}}: استُبدل {replaced} وتُخطّي {skipped}."
+            },
+            "footer": {
+                "roots": "المجلدات الجذر المرئية على {node} هي هذه فقط: {list}.",
+                "checkouts": "{count, plural, zero {لا نسخ عمل} one {نسخة عمل واحدة} two {نسختا عمل} few {# نسخ عمل} many {# نسخة عمل} other {# نسخة عمل}}",
+                "workspace": "جذر مساحة العمل",
+                "howRoots": "كيف تعمل المجلدات الجذر",
+                "cost": "عمليات النقل لا تستهلك أرصدة، وقد نقلت هذه العملية {current} عبر Ever Works. اليوم: {today}.",
+                "costIdle": "عمليات النقل لا تستهلك أرصدة. اليوم: {today} عبر Ever Works."
+            },
+            "states": {
+                "offline": "{node} غير متصل، آخر إشارة منه {relative}",
+                "offlineNever": "{node} غير متصل",
+                "consentMissing": "إدارة الجهاز غير مفعّلة على {node}",
+                "consentCommand": "شغّل هذا الأمر على {node}:",
+                "noRoots": "لا توجد على {node} مجلدات يُسمح لـ Ever Works بعرضها",
+                "noRootsCommand": "أضف مجلدًا على {node}:",
+                "permissionDenied": "وحده مالك {node} يمكنه تصفح ملفاته",
+                "desktopNode": "غير متاح لهذا النوع من الحواسيب بعد",
+                "killSwitch": "كل الحواسيب متوقفة",
+                "unreachable": "تعذّر الوصول إلى {node}",
+                "listError": "تعذّر على {node} سرد محتوى هذا المجلد",
+                "tryAgain": "إعادة المحاولة"
+            },
+            "errors": {
+                "entries": "حدّد أقل من 5,000 عنصر",
+                "bytes": "تنقل العملية الواحدة 2 GB كحد أقصى: حدّد حجمًا أقل",
+                "name": "لا يقبل هذا الحاسوب الاسم {name}",
+                "generic": "حدث خطأ ما: {hint}"
+            },
+            "a11y": {
+                "notices": "إشعارات الملفات"
+            },
+            "copy": {
+                "title": "نسخ {count, plural, zero {# عنصر} one {عنصر واحد} two {عنصرين} few {# عناصر} many {# عنصرًا} other {# عنصر}} ({size}) من {node}",
+                "through": "يمر النقل عبر Ever Works، ولا يتواصل {from} و{to} مباشرةً أبدًا.",
+                "another": "الحاسوب الآخر",
+                "computer": "إلى الحاسوب",
+                "loading": "جارٍ قراءة قائمة حواسيبك…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "غير متاح لهذا النوع من الحواسيب بعد",
+                    "offline": "غير متصل",
+                    "unmanaged": "الإدارة غير مفعّلة",
+                    "noFolders": "لا مجلدات مشتركة"
+                },
+                "root": "المجلد الجذر",
+                "folder": "المجلد",
+                "badFolder": "هذا المسار يخرج عن المجلد الجذر",
+                "browse": "المجلدات",
+                "cancel": "إلغاء",
+                "submit": "تحقق ونسخ",
+                "unreachable": "تعذّر الوصول إلى ذلك الحاسوب",
+                "started": "جارٍ نسخ {count, plural, zero {# عنصر} one {عنصر واحد} two {عنصرين} few {# عناصر} many {# عنصرًا} other {# عنصر}} إلى {node}…"
+            }
         }
     },
     "everConnect": {

@@ -12609,8 +12609,8 @@
                 "refresh": "Actualiser",
                 "close": "Fermer",
                 "loading": "Lecture des modifications sur l’ordinateur…",
-                "clean": "Tout est commité.",
-                "summary": "{files, plural, one {# fichier modifié, pas encore commité} other {# fichiers modifiés, pas encore commités}}",
+                "clean": "Tout est committé.",
+                "summary": "{files, plural, one {# fichier modifié, pas encore committé} other {# fichiers modifiés, pas encore committés}}",
                 "binary": "binaire",
                 "noPatch": "Aucun patch affiché pour ce fichier.",
                 "fileCut": "… coupé à 64 Kio",
@@ -12907,7 +12907,7 @@
                 "title": "Supprimer le checkout",
                 "forgetTitle": "Oublier le checkout",
                 "wouldLose": "Ceci serait perdu : {what}.",
-                "lostFiles": "{count, plural, one {# fichier non commité} other {# fichiers non commités}}",
+                "lostFiles": "{count, plural, one {# fichier non committé} other {# fichiers non committés}}",
                 "lostCommits": "{count, plural, one {# commit absent de tout dépôt distant} other {# commits absents de tout dépôt distant}}",
                 "and": " et ",
                 "cleanSummary": "Supprimer {path} ? Rien ne serait perdu.",
@@ -13231,6 +13231,254 @@
             "palette": {
                 "needsYou": "Vous attend",
                 "recent": "Sessions récentes"
+            }
+        },
+        "logs": {
+            "palette": "Journaux sur {name}",
+            "groups": {
+                "system": "Système",
+                "files": "Fichiers",
+                "containers": "Conteneurs",
+                "services": "Services",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "journal système",
+                "file": "fichier",
+                "container": "conteneur",
+                "service": "service",
+                "runner": "Runner Actions"
+            },
+            "sources": {
+                "title": "Sources",
+                "refresh": "Actualiser la liste des journaux",
+                "every": "{seconds} s",
+                "loading": "Demande des journaux à {node}…",
+                "rootOnly": "root uniquement",
+                "needsAdmin": "administrateur requis",
+                "gone": "disparu",
+                "failed": "en échec",
+                "openFile": "Ouvrir un fichier…",
+                "openFilePlaceholder": "Ouvrir un fichier… par ex. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Saisissez un chemin complet, commençant par / ou une lettre de lecteur."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Choisissez un journal à gauche pour le lire.",
+                "live": "● EN DIRECT",
+                "reconnecting": "○ RECONNEXION",
+                "pause": "Mettre en pause",
+                "resume": "Reprendre",
+                "follow": "Suivre",
+                "following": "Suivi actif",
+                "notFollowing": "Suivi inactif : faites défiler jusqu’en bas pour suivre à nouveau.",
+                "filterPlaceholder": "filtrer…",
+                "copySelection": "Copier la sélection",
+                "copyAllShown": "Copier tout l’affichage",
+                "copied": "Copié",
+                "download": "Télécharger les lignes affichées",
+                "jumpToLatest": "↓ {count} nouvelles lignes : aller aux dernières",
+                "reopen": "Rouvrir",
+                "loadEarlier": "Charger 500 lignes antérieures",
+                "loadingEarlier": "Chargement des lignes antérieures…",
+                "noEarlier": "Aucune ligne antérieure",
+                "noEarlierContainer": "Les journaux de conteneurs ne remontent pas plus loin ici : le pilote de journaux de Docker les limite",
+                "levelError": "✖ erreur",
+                "levelWarning": "⚠ alerte",
+                "footerFollowing": "Suivi actif",
+                "footerPaused": "En pause · {count} nouvelles lignes",
+                "footerFiltered": "{shown} lignes affichées sur {held} · filtre : {filter}",
+                "footerHeld": "{count} lignes en mémoire",
+                "footerBytes": "{bytes} lus",
+                "footerRedactions": "{count, plural, one {# secret masqué} other {# secrets masqués}}",
+                "footerDropped": "{count} lignes ignorées : le journal est plus rapide que la connexion",
+                "footerDiscarded": "{count} lignes plus anciennes supprimées (5 000 au plus en mémoire)",
+                "mergedTitle": "{title} · {count} sources · {node}",
+                "mergedTitleNoName": "{count} journaux fusionnés · {node}",
+                "mergedHint": "Cliquez sur une source avec Ctrl ou ⌘ pour l’ajouter à cette vue (12 au maximum)."
+            },
+            "notices": {
+                "groupMembership": "Uniquement les entrées de cet utilisateur. Pour voir tout le journal système, exécutez sur {node} :",
+                "groupMembershipAfter": "puis reconnectez-vous.",
+                "gone": "{source} n’existe plus",
+                "stopped": "{source} s’est arrêté"
+            },
+            "states": {
+                "loading": "Demande des 500 dernières lignes à {node}…",
+                "loadingSlow": "{node} n’a pas encore répondu. L’ordinateur est peut-être occupé.",
+                "loadingAbandoned": "{node} n’a pas répondu",
+                "error": "Impossible de lire {source} sur {node}",
+                "listError": "Impossible de lister les journaux sur {node}.",
+                "tryAgain": "Réessayer",
+                "empty": "Rien à lire sur {node} pour le moment",
+                "emptyBody": "Aucun fichier journal dans les dossiers partagés de cet ordinateur, aucun conteneur, et l’utilisateur du nœud ne peut pas lire le journal système. Partagez un dossier avec --files-root ou installez Docker, puis revenez.",
+                "offline": "{node} est hors ligne, dernière activité {relative}.",
+                "offlineNever": "{node} est hors ligne.",
+                "unreachable": "{node} n’est pas connecté pour le moment.",
+                "consentMissing": "Pour les journaux, la gestion de la machine doit être activée sur cet ordinateur.",
+                "consentCommand": "Exécutez ceci sur {node} :",
+                "permissionDenied": "Seul le propriétaire de {node} peut lire ses journaux.",
+                "desktopNode": "Pas encore disponible pour ce type de nœud.",
+                "killSwitch": "Suivi arrêté : tous les ordinateurs sont arrêtés.",
+                "killSwitchTab": "Tous les ordinateurs sont arrêtés. Les journaux s’ouvriront à nouveau une fois l’arrêt levé.",
+                "lost": "Flux en direct perdu : rouvrez le journal pour continuer."
+            },
+            "a11y": {
+                "sources": "Sources des journaux",
+                "region": "Journal : {source}",
+                "following": "Suivi actif",
+                "paused": "En pause, {count} nouvelles lignes"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Dossier racine",
+                "checkout": "{name} (checkout)",
+                "workspace": "Racine de l’espace de travail",
+                "loading": "Lecture des dossiers sur {node}…"
+            },
+            "breadcrumb": {
+                "label": "Dossier",
+                "top": "Premier niveau de {root}"
+            },
+            "hidden": "Fichiers cachés",
+            "refresh": "Actualiser",
+            "loading": "Lecture du contenu de {folder}…",
+            "grid": {
+                "label": "Fichiers dans {folder}",
+                "name": "Nom",
+                "size": "Taille",
+                "modified": "Modifié",
+                "kind": "Type",
+                "select": "Sélectionner {name}",
+                "selectAll": "Tout sélectionner",
+                "parent": "Remonter d’un dossier",
+                "empty": "Ce dossier est vide.",
+                "truncated": "Affichage des {shown} premiers éléments sur {total}. Sélectionnez moins de 5 000 éléments à la fois.",
+                "open": "Ouvrir {name}",
+                "kinds": {
+                    "file": "fichier",
+                    "folder": "dossier",
+                    "link": "lien",
+                    "other": "autre"
+                },
+                "flags": {
+                    "credential": "ressemble à un identifiant",
+                    "linkInside": "lien (reste dans le dossier racine)",
+                    "linkOutside": "pointe hors du dossier racine",
+                    "linkBroken": "lien rompu"
+                },
+                "keyboardHint": "Les flèches déplacent, Espace sélectionne, Entrée ouvre, Retour arrière remonte."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# sélectionné} other {# sélectionnés}} · {size}",
+                "download": "Télécharger",
+                "upload": "Téléverser des fichiers",
+                "uploadFolder": "Téléverser un dossier",
+                "copy": "Copier vers un autre ordinateur…",
+                "delete": "Supprimer",
+                "tooMany": "Sélectionnez moins de 5 000 éléments",
+                "checking": "Vérification…",
+                "dropHint": "Déposez des fichiers ici pour les téléverser dans {folder}"
+            },
+            "conflicts": {
+                "title": "{count} éléments sur {total} existent déjà dans {folder}",
+                "line": "{size} · modifié le {when} sur {node}",
+                "replace": "Remplacer",
+                "skip": "Ignorer",
+                "others": "{count, plural, =0 {} one {L’autre élément est nouveau.} other {Les # autres éléments sont nouveaux.}}",
+                "cancel": "Annuler",
+                "skipAll": "Tout ignorer",
+                "replaceAll": "Tout remplacer",
+                "upload": "Téléverser",
+                "tooManyChoices": "Trop de choix individuels : utilisez « Tout remplacer » ou « Tout ignorer »."
+            },
+            "delete": {
+                "titleOne": "Supprimer {name} de {node} ?",
+                "titleMany": "Supprimer {count} éléments de {folder} sur {node} ?",
+                "body": "Cette action est irréversible.",
+                "typeOne": "Saisissez son nom pour confirmer :",
+                "typeMany": "Saisissez le nom du dossier ({name}) pour confirmer :",
+                "cancel": "Annuler",
+                "confirm": "Supprimer",
+                "working": "Suppression…",
+                "done": "{count, plural, one {# élément supprimé.} other {# éléments supprimés.}}"
+            },
+            "credential": {
+                "title": "Ce fichier semble contenir des identifiants ({name}). Le télécharger quand même ?",
+                "titleMany": "{count, plural, one {# fichier semble contenir des identifiants} other {# fichiers semblent contenir des identifiants}} ({name}…). Télécharger quand même ?",
+                "body": "Il est envoyé uniquement à votre navigateur.",
+                "cancel": "Annuler",
+                "confirm": "Télécharger",
+                "titleCopy": "Ce fichier semble contenir des identifiants ({name}). Le copier quand même ?"
+            },
+            "operations": {
+                "title": "Opérations",
+                "download": "⬇ {label} → votre navigateur",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Annuler",
+                "done": "Terminé : {size} en {seconds} s",
+                "cancelled": "Annulé : {moved} transférés ; rien d’incomplet n’est resté sur {node}.",
+                "interrupted": "Interrompu : {node} est passé hors ligne après {moved}.",
+                "failed": "Échec : {hint}",
+                "starting": "Démarrage…",
+                "uploaded": "{count, plural, one {# élément téléversé} other {# éléments téléversés}} : {replaced} remplacés, {skipped} ignorés."
+            },
+            "footer": {
+                "roots": "Seuls ces dossiers racines sont visibles sur {node} : {list}.",
+                "checkouts": "{count, plural, one {# checkout} other {# checkouts}}",
+                "workspace": "la racine de l’espace de travail",
+                "howRoots": "Comment fonctionnent les dossiers racines",
+                "cost": "Les transferts ne consomment aucun crédit ; celui-ci a fait passer {current} par Ever Works. Aujourd’hui : {today}.",
+                "costIdle": "Les transferts ne consomment aucun crédit. Aujourd’hui : {today} via Ever Works."
+            },
+            "states": {
+                "offline": "{node} est hors ligne, dernière activité {relative}",
+                "offlineNever": "{node} est hors ligne",
+                "consentMissing": "La gestion de la machine est désactivée sur {node}",
+                "consentCommand": "Exécutez ceci sur {node} :",
+                "noRoots": "{node} n’a aucun dossier qu’Ever Works puisse afficher",
+                "noRootsCommand": "Ajoutez-en un sur {node} :",
+                "permissionDenied": "Seul le propriétaire de {node} peut parcourir ses fichiers",
+                "desktopNode": "Pas encore disponible pour ce type d’ordinateur",
+                "killSwitch": "Tous les ordinateurs sont arrêtés",
+                "unreachable": "Impossible de joindre {node}",
+                "listError": "{node} n’a pas pu lister ce dossier",
+                "tryAgain": "Réessayer"
+            },
+            "errors": {
+                "entries": "Sélectionnez moins de 5 000 éléments",
+                "bytes": "Un transfert est limité à 2 Go : sélectionnez-en moins",
+                "name": "{name} porte un nom que cet ordinateur n’accepte pas",
+                "generic": "Quelque chose s’est mal passé : {hint}"
+            },
+            "a11y": {
+                "notices": "Notifications sur les fichiers"
+            },
+            "copy": {
+                "title": "Copier {count, plural, one {# élément} other {# éléments}} ({size}) depuis {node}",
+                "through": "Passe par Ever Works ; {from} et {to} ne communiquent jamais directement.",
+                "another": "l’autre ordinateur",
+                "computer": "Vers l’ordinateur",
+                "loading": "Lecture de vos ordinateurs…",
+                "nodeUnavailable": "{name} : {reason}",
+                "reasons": {
+                    "desktopNode": "pas encore disponible pour ce type d’ordinateur",
+                    "offline": "hors ligne",
+                    "unmanaged": "gestion désactivée",
+                    "noFolders": "aucun dossier partagé"
+                },
+                "root": "Dossier racine",
+                "folder": "Dossier",
+                "badFolder": "Ce chemin sort de son dossier racine",
+                "browse": "Dossiers",
+                "cancel": "Annuler",
+                "submit": "Vérifier et copier",
+                "unreachable": "Impossible de joindre cet ordinateur",
+                "started": "Copie de {count, plural, one {# élément} other {# éléments}} vers {node}…"
             }
         }
     },

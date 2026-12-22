@@ -13233,6 +13233,254 @@
                 "needsYou": "आपकी ज़रूरत है",
                 "recent": "हाल के सत्र"
             }
+        },
+        "logs": {
+            "palette": "{name} के लॉग",
+            "groups": {
+                "system": "सिस्टम",
+                "files": "फ़ाइलें",
+                "containers": "कंटेनर",
+                "services": "सेवाएँ",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "सिस्टम लॉग",
+                "file": "फ़ाइल",
+                "container": "कंटेनर",
+                "service": "सेवा",
+                "runner": "Actions रनर"
+            },
+            "sources": {
+                "title": "स्रोत",
+                "refresh": "लॉग की सूची रीफ़्रेश करें",
+                "every": "{seconds} से॰",
+                "loading": "{node} से लॉग माँगे जा रहे हैं…",
+                "rootOnly": "केवल root",
+                "needsAdmin": "व्यवस्थापक ज़रूरी",
+                "gone": "अब मौजूद नहीं",
+                "failed": "विफल",
+                "openFile": "फ़ाइल खोलें…",
+                "openFilePlaceholder": "फ़ाइल खोलें… जैसे /var/log/nginx/error.log",
+                "openFileNotAbsolute": "पूरा पाथ टाइप करें, जो / या ड्राइव अक्षर से शुरू हो।"
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "पढ़ने के लिए बाईं ओर से कोई लॉग चुनें।",
+                "live": "● लाइव",
+                "reconnecting": "○ फिर से कनेक्ट हो रहा है",
+                "pause": "रोकें",
+                "resume": "फिर शुरू करें",
+                "follow": "फ़ॉलो करें",
+                "following": "फ़ॉलो हो रहा है",
+                "notFollowing": "फ़ॉलो नहीं हो रहा: फिर से फ़ॉलो करने के लिए सबसे नीचे स्क्रॉल करें।",
+                "filterPlaceholder": "फ़िल्टर…",
+                "copySelection": "चुना हुआ कॉपी करें",
+                "copyAllShown": "दिख रहा सब कॉपी करें",
+                "copied": "कॉपी हो गया",
+                "download": "दिख रही पंक्तियाँ डाउनलोड करें",
+                "jumpToLatest": "↓ {count} नई पंक्तियाँ: सबसे नई पर जाएँ",
+                "reopen": "फिर से खोलें",
+                "loadEarlier": "500 पुरानी पंक्तियाँ लोड करें",
+                "loadingEarlier": "पुरानी पंक्तियाँ लोड हो रही हैं…",
+                "noEarlier": "इससे पुरानी पंक्तियाँ नहीं हैं",
+                "noEarlierContainer": "कंटेनर लॉग की पुरानी पंक्तियाँ यहाँ नहीं मिलतीं: Docker का लॉग ड्राइवर उन्हें सीमित रखता है",
+                "levelError": "✖ त्रुटि",
+                "levelWarning": "⚠ चेतावनी",
+                "footerFollowing": "फ़ॉलो हो रहा है",
+                "footerPaused": "रुका हुआ · {count} नई पंक्तियाँ",
+                "footerFiltered": "{held} में से {shown} पंक्तियाँ दिख रही हैं · फ़िल्टर: {filter}",
+                "footerHeld": "{count} पंक्तियाँ रखी गई हैं",
+                "footerBytes": "{bytes} पढ़ा गया",
+                "footerRedactions": "{count, plural, one {# मान छिपाया गया} other {# मान छिपाए गए}}",
+                "footerDropped": "{count} पंक्तियाँ छोड़ी गईं: लॉग की गति कनेक्शन से तेज़ है",
+                "footerDiscarded": "{count} पुरानी पंक्तियाँ हटाई गईं (अधिकतम 5,000 रखी जाती हैं)",
+                "mergedTitle": "{title} · {count} स्रोत · {node}",
+                "mergedTitleNoName": "{count} लॉग एक साथ · {node}",
+                "mergedHint": "किसी स्रोत को इस दृश्य में जोड़ने के लिए Ctrl या ⌘ दबाकर उस पर क्लिक करें (अधिकतम 12)।"
+            },
+            "notices": {
+                "groupMembership": "केवल इस उपयोगकर्ता की प्रविष्टियाँ। पूरा सिस्टम लॉग देखने के लिए {node} पर यह चलाएँ:",
+                "groupMembershipAfter": "और फिर से साइन इन करें।",
+                "gone": "{source} अब मौजूद नहीं है",
+                "stopped": "{source} रुक गया"
+            },
+            "states": {
+                "loading": "{node} से पिछली 500 पंक्तियाँ माँगी जा रही हैं…",
+                "loadingSlow": "{node} ने अभी तक जवाब नहीं दिया। हो सकता है कि वह व्यस्त हो।",
+                "loadingAbandoned": "{node} ने जवाब नहीं दिया",
+                "error": "{node} पर {source} पढ़ा नहीं जा सका",
+                "listError": "{node} के लॉग की सूची नहीं मिल सकी।",
+                "tryAgain": "पुनः प्रयास",
+                "empty": "{node} पर अभी पढ़ने के लिए कुछ नहीं है",
+                "emptyBody": "इस कंप्यूटर के साझा फ़ोल्डरों में कोई लॉग फ़ाइल नहीं है, कोई कंटेनर नहीं है, और नोड का उपयोगकर्ता सिस्टम लॉग नहीं पढ़ सकता। --files-root से कोई फ़ोल्डर साझा करें या Docker इंस्टॉल करें, फिर यहाँ लौटें।",
+                "offline": "{node} ऑफ़लाइन है, अंतिम बार देखा गया {relative}।",
+                "offlineNever": "{node} ऑफ़लाइन है।",
+                "unreachable": "{node} अभी कनेक्ट नहीं है।",
+                "consentMissing": "लॉग के लिए इस कंप्यूटर पर मशीन प्रबंधन चालू होना चाहिए।",
+                "consentCommand": "{node} पर यह चलाएँ:",
+                "permissionDenied": "केवल {node} का मालिक ही इसके लॉग पढ़ सकता है।",
+                "desktopNode": "इस तरह के नोड पर अभी उपलब्ध नहीं है।",
+                "killSwitch": "फ़ॉलो करना रुक गया: सभी कंप्यूटर रोक दिए गए हैं।",
+                "killSwitchTab": "सभी कंप्यूटर रोक दिए गए हैं। रोक हटने पर लॉग फिर से खुलेंगे।",
+                "lost": "लाइव फ़ीड टूट गई: जारी रखने के लिए फिर से खोलें।"
+            },
+            "a11y": {
+                "sources": "लॉग स्रोत",
+                "region": "लॉग: {source}",
+                "following": "फ़ॉलो हो रहा है",
+                "paused": "रुका हुआ, {count} नई पंक्तियाँ"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "रूट फ़ोल्डर",
+                "checkout": "{name} (चेकआउट)",
+                "workspace": "वर्कस्पेस रूट",
+                "loading": "{node} के फ़ोल्डर पढ़े जा रहे हैं…"
+            },
+            "breadcrumb": {
+                "label": "फ़ोल्डर",
+                "top": "{root} का सबसे ऊपरी स्तर"
+            },
+            "hidden": "छिपी हुई फ़ाइलें",
+            "refresh": "रीफ़्रेश करें",
+            "loading": "{folder} की सूची बन रही है…",
+            "grid": {
+                "label": "{folder} की फ़ाइलें",
+                "name": "नाम",
+                "size": "आकार",
+                "modified": "बदला गया",
+                "kind": "प्रकार",
+                "select": "{name} चुनें",
+                "selectAll": "सभी चुनें",
+                "parent": "एक फ़ोल्डर ऊपर",
+                "empty": "यह फ़ोल्डर खाली है।",
+                "truncated": "{total} में से पहले {shown} आइटम दिखाए गए हैं। एक बार में 5,000 से कम आइटम चुनें।",
+                "open": "{name} खोलें",
+                "kinds": {
+                    "file": "फ़ाइल",
+                    "folder": "फ़ोल्डर",
+                    "link": "लिंक",
+                    "other": "अन्य"
+                },
+                "flags": {
+                    "credential": "क्रेडेंशियल जैसा",
+                    "linkInside": "लिंक (रूट के अंदर ही)",
+                    "linkOutside": "रूट के बाहर ले जाता है",
+                    "linkBroken": "टूटा हुआ लिंक"
+                },
+                "keyboardHint": "तीर कुंजियों से चलें, Space से चुनें, Enter से खोलें, Backspace से ऊपर जाएँ।"
+            },
+            "actions": {
+                "selected": "{count, plural, one {# चुना गया} other {# चुने गए}} · {size}",
+                "download": "डाउनलोड करें",
+                "upload": "फ़ाइलें अपलोड करें",
+                "uploadFolder": "फ़ोल्डर अपलोड करें",
+                "copy": "दूसरे कंप्यूटर पर कॉपी करें…",
+                "delete": "हटाएँ",
+                "tooMany": "5,000 से कम आइटम चुनें",
+                "checking": "जाँच हो रही है…",
+                "dropHint": "{folder} में अपलोड करने के लिए फ़ाइलें यहाँ छोड़ें"
+            },
+            "conflicts": {
+                "title": "{total} में से {count} आइटम {folder} में पहले से मौजूद हैं",
+                "line": "{size} · {node} पर {when} को बदला गया",
+                "replace": "बदलें",
+                "skip": "छोड़ें",
+                "others": "{count, plural, =0 {} one {बाकी आइटम नया है।} other {बाकी # आइटम नए हैं।}}",
+                "cancel": "रद्द करें",
+                "skipAll": "सभी छोड़ें",
+                "replaceAll": "सभी बदलें",
+                "upload": "अपलोड करें",
+                "tooManyChoices": "अलग-अलग विकल्प बहुत ज़्यादा हैं: \"सभी बदलें\" या \"सभी छोड़ें\" का उपयोग करें।"
+            },
+            "delete": {
+                "titleOne": "{node} से {name} हटाएँ?",
+                "titleMany": "{node} पर {folder} से {count} आइटम हटाएँ?",
+                "body": "इसे पूर्ववत नहीं किया जा सकता।",
+                "typeOne": "पुष्टि के लिए इसका नाम टाइप करें:",
+                "typeMany": "पुष्टि के लिए फ़ोल्डर का नाम ({name}) टाइप करें:",
+                "cancel": "रद्द करें",
+                "confirm": "हटाएँ",
+                "working": "हटाया जा रहा है…",
+                "done": "{count, plural, one {# आइटम हटाया गया।} other {# आइटम हटाए गए।}}"
+            },
+            "credential": {
+                "title": "यह क्रेडेंशियल फ़ाइल लगती है ({name})। फिर भी डाउनलोड करें?",
+                "titleMany": "{count, plural, one {# फ़ाइल क्रेडेंशियल फ़ाइल लगती है} other {# फ़ाइलें क्रेडेंशियल फ़ाइलें लगती हैं}} ({name}…)। फिर भी डाउनलोड करें?",
+                "body": "यह केवल आपके ब्राउज़र को भेजी जाती है।",
+                "cancel": "रद्द करें",
+                "confirm": "डाउनलोड करें",
+                "titleCopy": "यह क्रेडेंशियल फ़ाइल लगती है ({name})। फिर भी कॉपी करें?"
+            },
+            "operations": {
+                "title": "कार्रवाइयाँ",
+                "download": "⬇ {label} → आपका ब्राउज़र",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "रद्द करें",
+                "done": "पूरा हुआ: {seconds} सेकंड में {size}",
+                "cancelled": "रद्द किया गया: {moved} भेजा गया; {node} पर कोई अधूरी फ़ाइल नहीं बची।",
+                "interrupted": "बीच में रुका: {moved} के बाद {node} ऑफ़लाइन हो गया।",
+                "failed": "विफल: {hint}",
+                "starting": "शुरू हो रहा है…",
+                "uploaded": "{count, plural, one {# आइटम अपलोड हुआ} other {# आइटम अपलोड हुए}}: {replaced} बदले गए, {skipped} छोड़े गए।"
+            },
+            "footer": {
+                "roots": "{node} पर केवल ये रूट फ़ोल्डर दिखते हैं: {list}।",
+                "checkouts": "{count, plural, one {# चेकआउट} other {# चेकआउट}}",
+                "workspace": "वर्कस्पेस रूट",
+                "howRoots": "रूट फ़ोल्डर कैसे काम करते हैं",
+                "cost": "ट्रांसफ़र में कोई क्रेडिट खर्च नहीं होता; इस ट्रांसफ़र में Ever Works से होकर {current} गया है। आज: {today}।",
+                "costIdle": "ट्रांसफ़र में कोई क्रेडिट खर्च नहीं होता। आज Ever Works से होकर: {today}।"
+            },
+            "states": {
+                "offline": "{node} ऑफ़लाइन है, इससे अंतिम संपर्क {relative}",
+                "offlineNever": "{node} ऑफ़लाइन है",
+                "consentMissing": "{node} पर मशीन प्रबंधन बंद है",
+                "consentCommand": "{node} पर यह चलाएँ:",
+                "noRoots": "{node} पर ऐसा कोई फ़ोल्डर नहीं है जिसे Ever Works दिखा सके",
+                "noRootsCommand": "{node} पर एक जोड़ें:",
+                "permissionDenied": "केवल {node} का मालिक ही इसकी फ़ाइलें देख सकता है",
+                "desktopNode": "इस तरह के कंप्यूटर पर अभी उपलब्ध नहीं है",
+                "killSwitch": "सभी कंप्यूटर रोक दिए गए हैं",
+                "unreachable": "{node} तक पहुँचा नहीं जा सका",
+                "listError": "{node} इस फ़ोल्डर की सूची नहीं दे सका",
+                "tryAgain": "पुनः प्रयास"
+            },
+            "errors": {
+                "entries": "5,000 से कम आइटम चुनें",
+                "bytes": "एक ट्रांसफ़र में अधिकतम 2 GB जा सकता है: कम चुनें",
+                "name": "यह कंप्यूटर {name} जैसा नाम स्वीकार नहीं कर सकता",
+                "generic": "कुछ गलत हो गया: {hint}"
+            },
+            "a11y": {
+                "notices": "फ़ाइल सूचनाएँ"
+            },
+            "copy": {
+                "title": "{node} से {count, plural, one {# आइटम} other {# आइटम}} ({size}) कॉपी करें",
+                "through": "यह Ever Works से होकर जाता है; {from} और {to} आपस में कभी सीधे बात नहीं करते।",
+                "another": "दूसरा कंप्यूटर",
+                "computer": "किस कंप्यूटर पर",
+                "loading": "आपके कंप्यूटर पढ़े जा रहे हैं…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "इस तरह के कंप्यूटर पर अभी उपलब्ध नहीं है",
+                    "offline": "ऑफ़लाइन",
+                    "unmanaged": "प्रबंधन बंद है",
+                    "noFolders": "कोई साझा फ़ोल्डर नहीं"
+                },
+                "root": "रूट फ़ोल्डर",
+                "folder": "फ़ोल्डर",
+                "badFolder": "यह पाथ अपने रूट फ़ोल्डर से बाहर जाता है",
+                "browse": "फ़ोल्डर",
+                "cancel": "रद्द करें",
+                "submit": "जाँचें और कॉपी करें",
+                "unreachable": "उस कंप्यूटर तक पहुँचा नहीं जा सका",
+                "started": "{node} पर {count, plural, one {# आइटम} other {# आइटम}} की कॉपी जारी है…"
+            }
         }
     },
     "everConnect": {

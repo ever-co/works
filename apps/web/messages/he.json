@@ -13289,6 +13289,254 @@
                 "needsYou": "צריכות אתכם",
                 "recent": "הפעלות אחרונות"
             }
+        },
+        "logs": {
+            "palette": "יומנים ב-{name}",
+            "groups": {
+                "system": "מערכת",
+                "files": "קבצים",
+                "containers": "קונטיינרים",
+                "services": "שירותים",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "יומן מערכת",
+                "file": "קובץ",
+                "container": "קונטיינר",
+                "service": "שירות",
+                "runner": "runner של Actions"
+            },
+            "sources": {
+                "title": "מקורות",
+                "refresh": "רענון רשימת היומנים",
+                "every": "{seconds} שנ׳",
+                "loading": "מבקש את היומנים מ-{node}…",
+                "rootOnly": "root בלבד",
+                "needsAdmin": "דורש מנהל מערכת",
+                "gone": "כבר לא קיים",
+                "failed": "נכשל",
+                "openFile": "פתיחת קובץ…",
+                "openFilePlaceholder": "פתיחת קובץ… למשל /var/log/nginx/error.log",
+                "openFileNotAbsolute": "הקלידו נתיב מלא שמתחיל ב-/ או באות כונן."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "בחרו יומן מהרשימה כדי לקרוא אותו.",
+                "live": "● שידור חי",
+                "reconnecting": "○ מתחבר מחדש",
+                "pause": "השהיה",
+                "resume": "המשך",
+                "follow": "מעקב",
+                "following": "במעקב",
+                "notFollowing": "המעקב מופסק: גללו לתחתית כדי לחדש אותו.",
+                "filterPlaceholder": "סינון…",
+                "copySelection": "העתקת הבחירה",
+                "copyAllShown": "העתקת כל המוצג",
+                "copied": "הועתק",
+                "download": "הורדת השורות המוצגות",
+                "jumpToLatest": "↓ שורות חדשות: {count}, מעבר לאחרונות",
+                "reopen": "פתיחה מחדש",
+                "loadEarlier": "טעינת 500 שורות קודמות",
+                "loadingEarlier": "טוען שורות קודמות…",
+                "noEarlier": "אין שורות קודמות",
+                "noEarlierContainer": "אין כאן שורות קודמות ליומני קונטיינרים: מנהל ההתקן של יומני Docker מגביל אותן",
+                "levelError": "✖ שגיאה",
+                "levelWarning": "⚠ אזהרה",
+                "footerFollowing": "במעקב",
+                "footerPaused": "מושהה · שורות חדשות: {count}",
+                "footerFiltered": "מוצגות {shown} מתוך {held} שורות · סינון: {filter}",
+                "footerHeld": "שורות שמורות: {count}",
+                "footerBytes": "נקראו {bytes}",
+                "footerRedactions": "{count, plural, one {ערך אחד הוסתר} two {שני ערכים הוסתרו} other {# ערכים הוסתרו}}",
+                "footerDropped": "שורות שדולגו: {count}, היומן מהיר מהחיבור",
+                "footerDiscarded": "שורות ישנות שהוסרו: {count} (נשמרות 5,000 לכל היותר)",
+                "mergedTitle": "{title} · {count} מקורות · {node}",
+                "mergedTitleNoName": "{count} יומנים מאוחדים · {node}",
+                "mergedHint": "לחצו על מקור עם Ctrl או ⌘ כדי להוסיף אותו לתצוגה הזו (עד 12)."
+            },
+            "notices": {
+                "groupMembership": "רק הרשומות של המשתמש הזה. כדי לראות את כל יומן המערכת, הריצו ב-{node}:",
+                "groupMembershipAfter": "והתחברו מחדש.",
+                "gone": "{source} כבר לא קיים",
+                "stopped": "{source} נעצר"
+            },
+            "states": {
+                "loading": "מבקש מ-{node} את 500 השורות האחרונות…",
+                "loadingSlow": "{node} עוד לא ענה. ייתכן שהוא עסוק.",
+                "loadingAbandoned": "{node} לא ענה",
+                "error": "לא ניתן היה לקרוא את {source} ב-{node}",
+                "listError": "לא ניתן היה להציג את רשימת היומנים ב-{node}.",
+                "tryAgain": "נסה שוב",
+                "empty": "אין עדיין מה לקרוא ב-{node}",
+                "emptyBody": "אין קובצי יומן בתיקיות המשותפות של המחשב הזה, אין קונטיינרים, ולמשתמש של הצומת אין הרשאה לקרוא את יומן המערכת. שתפו תיקייה עם --files-root או התקינו Docker, וחזרו לכאן.",
+                "offline": "{node} מנותק, נראה לאחרונה {relative}.",
+                "offlineNever": "{node} מנותק.",
+                "unreachable": "אין כרגע חיבור אל {node}.",
+                "consentMissing": "היומנים דורשים שניהול המכונה יופעל במחשב הזה.",
+                "consentCommand": "הריצו את זה ב-{node}:",
+                "permissionDenied": "רק הבעלים של {node} יכולים לקרוא את היומנים שלו.",
+                "desktopNode": "עוד לא זמין לסוג הזה של צומת.",
+                "killSwitch": "המעקב הופסק: כל המחשבים נעצרו.",
+                "killSwitchTab": "כל המחשבים נעצרו. היומנים ייפתחו שוב אחרי ביטול העצירה.",
+                "lost": "השידור החי נקטע: פתחו מחדש כדי להמשיך."
+            },
+            "a11y": {
+                "sources": "מקורות היומנים",
+                "region": "יומן: {source}",
+                "following": "במעקב",
+                "paused": "מושהה, שורות חדשות: {count}"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "תיקיית שורש",
+                "checkout": "{name} (עותק עבודה)",
+                "workspace": "שורש סביבת העבודה",
+                "loading": "קורא את התיקיות ב-{node}…"
+            },
+            "breadcrumb": {
+                "label": "תיקייה",
+                "top": "הרמה העליונה של {root}"
+            },
+            "hidden": "קבצים מוסתרים",
+            "refresh": "רענון",
+            "loading": "קורא את התוכן של {folder}…",
+            "grid": {
+                "label": "קבצים ב-{folder}",
+                "name": "שם",
+                "size": "גודל",
+                "modified": "שונה",
+                "kind": "סוג",
+                "select": "בחירת {name}",
+                "selectAll": "בחירת הכול",
+                "parent": "תיקייה אחת למעלה",
+                "empty": "התיקייה הזו ריקה.",
+                "truncated": "מוצגים {shown} הפריטים הראשונים מתוך {total}. בחרו פחות מ-5,000 פריטים בכל פעם.",
+                "open": "פתיחת {name}",
+                "kinds": {
+                    "file": "קובץ",
+                    "folder": "תיקייה",
+                    "link": "קישור",
+                    "other": "אחר"
+                },
+                "flags": {
+                    "credential": "נראה כמו פרטי גישה",
+                    "linkInside": "קישור (נשאר בתוך השורש)",
+                    "linkOutside": "מצביע אל מחוץ לשורש",
+                    "linkBroken": "קישור שבור"
+                },
+                "keyboardHint": "מקשי החיצים לתנועה, Space לבחירה, Enter לפתיחה, Backspace לעלייה ברמה."
+            },
+            "actions": {
+                "selected": "{count, plural, one {פריט אחד נבחר} two {שני פריטים נבחרו} other {# פריטים נבחרו}} · {size}",
+                "download": "הורדה",
+                "upload": "העלאת קבצים",
+                "uploadFolder": "העלאת תיקייה",
+                "copy": "העתקה למחשב אחר…",
+                "delete": "מחיקה",
+                "tooMany": "בחרו פחות מ-5,000 פריטים",
+                "checking": "בודק…",
+                "dropHint": "גררו קבצים לכאן כדי להעלות אותם אל {folder}"
+            },
+            "conflicts": {
+                "title": "{count} מתוך {total} פריטים כבר קיימים ב-{folder}",
+                "line": "{size} · שונה {when} ב-{node}",
+                "replace": "החלפה",
+                "skip": "דילוג",
+                "others": "{count, plural, =0 {} one {הפריט הנוסף חדש.} two {שני הפריטים האחרים חדשים.} other {# הפריטים האחרים חדשים.}}",
+                "cancel": "ביטול",
+                "skipAll": "דילוג על הכול",
+                "replaceAll": "החלפת הכול",
+                "upload": "העלאה",
+                "tooManyChoices": "יותר מדי בחירות נפרדות: השתמשו ב\"החלפת הכול\" או ב\"דילוג על הכול\"."
+            },
+            "delete": {
+                "titleOne": "למחוק את {name} מ-{node}?",
+                "titleMany": "למחוק {count} פריטים מ-{folder} ב-{node}?",
+                "body": "לא ניתן לבטל פעולה זו.",
+                "typeOne": "הקלידו את השם לאישור:",
+                "typeMany": "הקלידו את שם התיקייה ({name}) לאישור:",
+                "cancel": "ביטול",
+                "confirm": "מחיקה",
+                "working": "מוחק…",
+                "done": "{count, plural, one {פריט אחד נמחק.} two {שני פריטים נמחקו.} other {# פריטים נמחקו.}}"
+            },
+            "credential": {
+                "title": "נראה שזה קובץ פרטי גישה ({name}). להוריד אותו בכל זאת?",
+                "titleMany": "{count, plural, one {קובץ אחד נראה כמו קובץ פרטי גישה} two {שני קבצים נראים כמו קובצי פרטי גישה} other {# קבצים נראים כמו קובצי פרטי גישה}} ({name}…). להוריד בכל זאת?",
+                "body": "הוא נשלח רק לדפדפן שלכם.",
+                "cancel": "ביטול",
+                "confirm": "הורדה",
+                "titleCopy": "נראה שזה קובץ פרטי גישה ({name}). להעתיק אותו בכל זאת?"
+            },
+            "operations": {
+                "title": "פעולות",
+                "download": "⬇ {label} → הדפדפן שלכם",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "ביטול",
+                "done": "הסתיים: {size} ב-{seconds} שנ׳",
+                "cancelled": "בוטל: הועברו {moved}, ולא נשאר קובץ חלקי ב-{node}.",
+                "interrupted": "נקטע: {node} התנתק אחרי {moved}.",
+                "failed": "נכשל: {hint}",
+                "starting": "מתחיל…",
+                "uploaded": "{count, plural, one {פריט אחד הועלה} two {שני פריטים הועלו} other {# פריטים הועלו}}: {replaced} הוחלפו, {skipped} דולגו."
+            },
+            "footer": {
+                "roots": "רק תיקיות השורש האלה גלויות ב-{node}: {list}.",
+                "checkouts": "{count, plural, one {עותק עבודה אחד} two {שני עותקי עבודה} other {# עותקי עבודה}}",
+                "workspace": "שורש סביבת העבודה",
+                "howRoots": "איך תיקיות שורש עובדות",
+                "cost": "העברות לא צורכות קרדיטים. ההעברה הזו העבירה {current} דרך Ever Works. היום: {today}.",
+                "costIdle": "העברות לא צורכות קרדיטים. היום: {today} דרך Ever Works."
+            },
+            "states": {
+                "offline": "{node} מנותק, אות אחרון התקבל {relative}",
+                "offlineNever": "{node} מנותק",
+                "consentMissing": "ניהול המכונה כבוי ב-{node}",
+                "consentCommand": "הריצו את זה ב-{node}:",
+                "noRoots": "אין ב-{node} תיקיות ש-Ever Works רשאית להציג",
+                "noRootsCommand": "הוסיפו תיקייה ב-{node}:",
+                "permissionDenied": "רק הבעלים של {node} יכולים לעיין בקבצים שלו",
+                "desktopNode": "עוד לא זמין לסוג הזה של מחשב",
+                "killSwitch": "כל המחשבים נעצרו",
+                "unreachable": "לא ניתן היה להגיע אל {node}",
+                "listError": "ל-{node} לא הייתה אפשרות להציג את התיקייה הזו",
+                "tryAgain": "נסה שוב"
+            },
+            "errors": {
+                "entries": "בחרו פחות מ-5,000 פריטים",
+                "bytes": "העברה אחת מוגבלת ל-2 GB: בחרו פחות",
+                "name": "המחשב הזה לא יכול לקבל את השם {name}",
+                "generic": "משהו השתבש: {hint}"
+            },
+            "a11y": {
+                "notices": "הודעות על קבצים"
+            },
+            "copy": {
+                "title": "העתקת {count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}} ({size}) מ-{node}",
+                "through": "ההעתקה עוברת דרך Ever Works. {from} ו-{to} אף פעם לא מתקשרים ישירות.",
+                "another": "המחשב השני",
+                "computer": "למחשב",
+                "loading": "קורא את רשימת המחשבים שלכם…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "עוד לא זמין לסוג הזה של מחשב",
+                    "offline": "מנותק",
+                    "unmanaged": "הניהול כבוי",
+                    "noFolders": "אין תיקיות משותפות"
+                },
+                "root": "תיקיית שורש",
+                "folder": "תיקייה",
+                "badFolder": "הנתיב הזה יוצא מתיקיית השורש שלו",
+                "browse": "תיקיות",
+                "cancel": "ביטול",
+                "submit": "בדיקה והעתקה",
+                "unreachable": "לא ניתן היה להגיע אל המחשב הזה",
+                "started": "מעתיק {count, plural, one {פריט אחד} two {שני פריטים} other {# פריטים}} אל {node}…"
+            }
         }
     },
     "everConnect": {

@@ -13233,6 +13233,254 @@
                 "needsYou": "要対応",
                 "recent": "最近のセッション"
             }
+        },
+        "logs": {
+            "palette": "{name} のログ",
+            "groups": {
+                "system": "システム",
+                "files": "ファイル",
+                "containers": "コンテナ",
+                "services": "サービス",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "システムログ",
+                "file": "ファイル",
+                "container": "コンテナ",
+                "service": "サービス",
+                "runner": "Actions ランナー"
+            },
+            "sources": {
+                "title": "ソース",
+                "refresh": "ログの一覧を更新",
+                "every": "{seconds} 秒",
+                "loading": "{node} にログを問い合わせ中…",
+                "rootOnly": "root のみ",
+                "needsAdmin": "管理者権限が必要",
+                "gone": "消失",
+                "failed": "失敗",
+                "openFile": "ファイルを開く…",
+                "openFilePlaceholder": "ファイルを開く… 例: /var/log/nginx/error.log",
+                "openFileNotAbsolute": "/ またはドライブ文字で始まるフルパスを入力してください。"
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "左側でログを選択すると、内容を確認できます。",
+                "live": "● ライブ",
+                "reconnecting": "○ 再接続中",
+                "pause": "一時停止",
+                "resume": "再開",
+                "follow": "追従",
+                "following": "追従中",
+                "notFollowing": "追従していません。一番下までスクロールすると追従を再開します。",
+                "filterPlaceholder": "絞り込み…",
+                "copySelection": "選択範囲をコピー",
+                "copyAllShown": "表示中の内容をすべてコピー",
+                "copied": "コピーしました",
+                "download": "表示中の行をダウンロード",
+                "jumpToLatest": "↓ 新しい行 {count} 件: 最新へ移動",
+                "reopen": "開き直す",
+                "loadEarlier": "以前の 500 行を読み込む",
+                "loadingEarlier": "以前の行を読み込み中…",
+                "noEarlier": "これより前の行はありません",
+                "noEarlierContainer": "コンテナログの以前の行はここには残りません。保持量は Docker のログドライバーによって制限されます",
+                "levelError": "✖ エラー",
+                "levelWarning": "⚠ 警告",
+                "footerFollowing": "追従中",
+                "footerPaused": "一時停止中 · 新しい行 {count} 件",
+                "footerFiltered": "{held} 行中 {shown} 行を表示 · フィルター: {filter}",
+                "footerHeld": "{count} 行を保持",
+                "footerBytes": "{bytes} を読み取り",
+                "footerRedactions": "{count, plural, other {伏せ字 # 件}}",
+                "footerDropped": "{count} 行をスキップしました。ログの速度が回線を上回っています",
+                "footerDiscarded": "古い {count} 行を破棄しました（保持は最大 5,000 行）",
+                "mergedTitle": "{title} · ソース {count} 件 · {node}",
+                "mergedTitleNoName": "{count} 件のログを統合 · {node}",
+                "mergedHint": "Ctrl または ⌘ を押しながらソースをクリックすると、この表示に追加できます（最大 12 件）。"
+            },
+            "notices": {
+                "groupMembership": "このユーザーのエントリのみを表示しています。システムログ全体を表示するには、{node} で次を実行し:",
+                "groupMembershipAfter": "もう一度サインインしてください。",
+                "gone": "{source} はなくなりました",
+                "stopped": "{source} は停止しました"
+            },
+            "states": {
+                "loading": "{node} に最新の 500 行を問い合わせ中…",
+                "loadingSlow": "{node} からまだ応答がありません。ビジー状態の可能性があります。",
+                "loadingAbandoned": "{node} から応答がありませんでした",
+                "error": "{node} の {source} を読み取れませんでした",
+                "listError": "{node} のログの一覧を取得できませんでした。",
+                "tryAgain": "再試行",
+                "empty": "{node} にはまだ読み取れるログがありません",
+                "emptyBody": "このコンピューターの共有フォルダーにログファイルがなく、コンテナもありません。また、ノードのユーザーはシステムログを読み取れません。--files-root でフォルダーを共有するか、Docker をインストールしてから、もう一度開いてください。",
+                "offline": "{node} はオフラインです（最終確認 {relative}）。",
+                "offlineNever": "{node} はオフラインです。",
+                "unreachable": "{node} は現在接続されていません。",
+                "consentMissing": "ログを表示するには、このコンピューターでマシン管理を有効にする必要があります。",
+                "consentCommand": "{node} で次のコマンドを実行してください:",
+                "permissionDenied": "{node} のログを読めるのは所有者のみです。",
+                "desktopNode": "この種類のノードではまだ利用できません。",
+                "killSwitch": "追従を停止しました: すべてのコンピューターが停止されています。",
+                "killSwitchTab": "すべてのコンピューターが停止されています。停止が解除されると、ログを再び開けます。",
+                "lost": "ライブ接続が切れました。続けるには開き直してください。"
+            },
+            "a11y": {
+                "sources": "ログのソース",
+                "region": "ログ: {source}",
+                "following": "追従中",
+                "paused": "一時停止中、新しい行 {count} 件"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "ルート",
+                "checkout": "{name}（チェックアウト）",
+                "workspace": "ワークスペースのルート",
+                "loading": "{node} のフォルダーを読み取り中…"
+            },
+            "breadcrumb": {
+                "label": "フォルダー",
+                "top": "{root} の最上位"
+            },
+            "hidden": "隠しファイル",
+            "refresh": "更新",
+            "loading": "{folder} の一覧を取得中…",
+            "grid": {
+                "label": "{folder} のファイル",
+                "name": "名前",
+                "size": "サイズ",
+                "modified": "更新日時",
+                "kind": "種類",
+                "select": "{name} を選択",
+                "selectAll": "すべて選択",
+                "parent": "1 つ上のフォルダーへ",
+                "empty": "このフォルダーは空です。",
+                "truncated": "{total} 件中、最初の {shown} 件を表示しています。一度に選択できるのは 5,000 件未満です。",
+                "open": "{name} を開く",
+                "kinds": {
+                    "file": "ファイル",
+                    "folder": "フォルダー",
+                    "link": "リンク",
+                    "other": "その他"
+                },
+                "flags": {
+                    "credential": "認証情報の可能性",
+                    "linkInside": "リンク（ルート内）",
+                    "linkOutside": "ルートの外を参照",
+                    "linkBroken": "リンク切れ"
+                },
+                "keyboardHint": "矢印キーで移動、Space で選択、Enter で開く、Backspace で上の階層へ。"
+            },
+            "actions": {
+                "selected": "{count, plural, other {# 件を選択中}} · {size}",
+                "download": "ダウンロード",
+                "upload": "ファイルをアップロード",
+                "uploadFolder": "フォルダーをアップロード",
+                "copy": "別のコンピューターにコピー…",
+                "delete": "削除",
+                "tooMany": "選択を 5,000 件未満にしてください",
+                "checking": "確認中…",
+                "dropHint": "ここにファイルをドロップすると {folder} にアップロードします"
+            },
+            "conflicts": {
+                "title": "{total} 件中 {count} 件が {folder} にすでに存在します",
+                "line": "{size} · {node} での更新日時: {when}",
+                "replace": "置き換える",
+                "skip": "スキップ",
+                "others": "{count, plural, =0 {} other {ほかの # 件は新規です。}}",
+                "cancel": "キャンセル",
+                "skipAll": "すべてスキップ",
+                "replaceAll": "すべて置き換える",
+                "upload": "アップロード",
+                "tooManyChoices": "個別の選択が多すぎます。「すべて置き換える」または「すべてスキップ」を使用してください。"
+            },
+            "delete": {
+                "titleOne": "{node} から {name} を削除しますか？",
+                "titleMany": "{node} の {folder} から {count} 件の項目を削除しますか？",
+                "body": "この操作は元に戻せません。",
+                "typeOne": "確認のため名前を入力してください:",
+                "typeMany": "確認のためフォルダー名（{name}）を入力してください:",
+                "cancel": "キャンセル",
+                "confirm": "削除",
+                "working": "削除中…",
+                "done": "{count, plural, other {# 件の項目を削除しました。}}"
+            },
+            "credential": {
+                "title": "認証情報ファイルの可能性があります（{name}）。それでもダウンロードしますか？",
+                "titleMany": "{count, plural, other {# 件のファイルが認証情報ファイルの可能性があります}}（{name}…）。それでもダウンロードしますか？",
+                "body": "送信先はお使いのブラウザーのみです。",
+                "cancel": "キャンセル",
+                "confirm": "ダウンロード",
+                "titleCopy": "認証情報ファイルの可能性があります（{name}）。それでもコピーしますか？"
+            },
+            "operations": {
+                "title": "操作",
+                "download": "⬇ {label} → お使いのブラウザー",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "キャンセル",
+                "done": "完了: {size}、{seconds} 秒",
+                "cancelled": "キャンセル済み: {moved} を転送しました。{node} に不完全なファイルは残っていません。",
+                "interrupted": "中断: {moved} を転送した後、{node} がオフラインになりました。",
+                "failed": "失敗: {hint}",
+                "starting": "開始中…",
+                "uploaded": "{count, plural, other {# 件の項目をアップロードしました}}: 置き換え {replaced} 件、スキップ {skipped} 件。"
+            },
+            "footer": {
+                "roots": "{node} で表示できるのは次のルートのみです: {list}。",
+                "checkouts": "{count, plural, other {# 件のチェックアウト}}",
+                "workspace": "ワークスペースのルート",
+                "howRoots": "ルートの仕組み",
+                "cost": "転送にクレジットはかかりません。今回は Ever Works 経由で {current} を転送しました。今日の合計: {today}。",
+                "costIdle": "転送にクレジットはかかりません。今日の Ever Works 経由の転送量: {today}。"
+            },
+            "states": {
+                "offline": "{node} はオフラインです（最終確認 {relative}）",
+                "offlineNever": "{node} はオフラインです",
+                "consentMissing": "{node} のマシン管理はオフになっています",
+                "consentCommand": "{node} で次のコマンドを実行してください:",
+                "noRoots": "{node} には Ever Works が表示できるフォルダーがありません",
+                "noRootsCommand": "{node} で次を実行して追加してください:",
+                "permissionDenied": "{node} のファイルを閲覧できるのは所有者のみです",
+                "desktopNode": "この種類のコンピューターではまだ利用できません",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "unreachable": "{node} に接続できませんでした",
+                "listError": "{node} でこのフォルダーの一覧を取得できませんでした",
+                "tryAgain": "再試行"
+            },
+            "errors": {
+                "entries": "選択を 5,000 件未満にしてください",
+                "bytes": "1 回の転送は最大 2 GB です。選択を減らしてください",
+                "name": "{name} の名前はこのコンピューターでは使用できません",
+                "generic": "予期せぬエラーが発生しました: {hint}"
+            },
+            "a11y": {
+                "notices": "ファイルに関する通知"
+            },
+            "copy": {
+                "title": "{node} から{count, plural, other { # 件の項目}}（{size}）をコピー",
+                "through": "Ever Works を経由します。{from} と {to} が直接通信することはありません。",
+                "another": "もう一方のコンピューター",
+                "computer": "コピー先のコンピューター",
+                "loading": "コンピューターを読み取り中…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "この種類のコンピューターではまだ利用不可",
+                    "offline": "オフライン",
+                    "unmanaged": "管理オフ",
+                    "noFolders": "共有フォルダーなし"
+                },
+                "root": "ルート",
+                "folder": "フォルダー",
+                "badFolder": "このパスはルートの外に出ています",
+                "browse": "フォルダー",
+                "cancel": "キャンセル",
+                "submit": "確認してコピー",
+                "unreachable": "そのコンピューターに接続できませんでした",
+                "started": "{node} に{count, plural, other { # 件の項目}}をコピー中…"
+            }
         }
     },
     "everConnect": {

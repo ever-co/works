@@ -13233,6 +13233,254 @@
                 "needsYou": "Sizi bekliyor",
                 "recent": "Son oturumlar"
             }
+        },
+        "logs": {
+            "palette": "{name} üzerindeki günlükler",
+            "groups": {
+                "system": "Sistem",
+                "files": "Dosyalar",
+                "containers": "Container’lar",
+                "services": "Hizmetler",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "sistem günlüğü",
+                "file": "dosya",
+                "container": "container",
+                "service": "hizmet",
+                "runner": "Actions çalıştırıcısı"
+            },
+            "sources": {
+                "title": "Kaynaklar",
+                "refresh": "Günlük listesini yenile",
+                "every": "{seconds} sn",
+                "loading": "{node} bilgisayarından günlükler isteniyor…",
+                "rootOnly": "yalnızca root",
+                "needsAdmin": "yönetici gerekir",
+                "gone": "artık yok",
+                "failed": "başarısız",
+                "openFile": "Dosya aç…",
+                "openFilePlaceholder": "Dosya aç… örneğin /var/log/nginx/error.log",
+                "openFileNotAbsolute": "/ veya sürücü harfiyle başlayan tam bir yol yazın."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Okumak için soldan bir günlük seçin.",
+                "live": "● CANLI",
+                "reconnecting": "○ YENİDEN BAĞLANIYOR",
+                "pause": "Duraklat",
+                "resume": "Sürdür",
+                "follow": "Takip et",
+                "following": "Takip ediliyor",
+                "notFollowing": "Takip edilmiyor: yeniden takip etmek için en alta kaydırın.",
+                "filterPlaceholder": "filtrele…",
+                "copySelection": "Seçimi kopyala",
+                "copyAllShown": "Gösterilenlerin tümünü kopyala",
+                "copied": "Kopyalandı",
+                "download": "Gösterilen satırları indir",
+                "jumpToLatest": "↓ {count} yeni satır: en yeniye git",
+                "reopen": "Yeniden aç",
+                "loadEarlier": "Önceki 500 satırı yükle",
+                "loadingEarlier": "Önceki satırlar yükleniyor…",
+                "noEarlier": "Daha eski satır yok",
+                "noEarlierContainer": "Container günlüklerinin daha eski satırları burada yok: Docker günlük sürücüsü bunları sınırlar",
+                "levelError": "✖ hata",
+                "levelWarning": "⚠ uyarı",
+                "footerFollowing": "Takip ediliyor",
+                "footerPaused": "Duraklatıldı · {count} yeni satır",
+                "footerFiltered": "{held} satırdan {shown} tanesi gösteriliyor · filtre: {filter}",
+                "footerHeld": "{count} satır tutuluyor",
+                "footerBytes": "{bytes} okundu",
+                "footerRedactions": "{count, plural, one {# değer gizlendi} other {# değer gizlendi}}",
+                "footerDropped": "{count} satır atlandı: günlük, bağlantıdan daha hızlı",
+                "footerDiscarded": "{count} eski satır silindi (en fazla 5.000 satır tutulur)",
+                "mergedTitle": "{title} · {count} kaynak · {node}",
+                "mergedTitleNoName": "Birleştirilmiş {count} günlük · {node}",
+                "mergedHint": "Bir kaynağı bu görünüme eklemek için Ctrl veya ⌘ tuşunu basılı tutarak tıklayın (en fazla 12)."
+            },
+            "notices": {
+                "groupMembership": "Yalnızca bu kullanıcının kayıtları. Sistem günlüğünün tamamını görmek için {node} üzerinde şunu çalıştırın:",
+                "groupMembershipAfter": "ve yeniden oturum açın.",
+                "gone": "{source} artık yok",
+                "stopped": "{source} durdu"
+            },
+            "states": {
+                "loading": "{node} bilgisayarından son 500 satır isteniyor…",
+                "loadingSlow": "{node} henüz yanıt vermedi. Meşgul olabilir.",
+                "loadingAbandoned": "{node} yanıt vermedi",
+                "error": "{node} üzerinde {source} okunamadı",
+                "listError": "{node} üzerindeki günlükler listelenemedi.",
+                "tryAgain": "Yeniden dene",
+                "empty": "{node} üzerinde henüz okunacak bir şey yok",
+                "emptyBody": "Bu bilgisayarın paylaşılan klasörlerinde günlük dosyası yok, container yok ve düğümün kullanıcısı sistem günlüğünü okuyamıyor. --files-root ile bir klasör paylaşın veya Docker kurun, sonra buraya dönün.",
+                "offline": "{node} çevrimdışı, son görülme {relative}.",
+                "offlineNever": "{node} çevrimdışı.",
+                "unreachable": "{node} şu anda bağlı değil.",
+                "consentMissing": "Günlükler için bu bilgisayarda makine yönetiminin açık olması gerekir.",
+                "consentCommand": "Bunu {node} üzerinde çalıştırın:",
+                "permissionDenied": "{node} üzerindeki günlükleri yalnızca bilgisayarın sahibi okuyabilir.",
+                "desktopNode": "Bu düğüm türünde henüz kullanılamıyor.",
+                "killSwitch": "Takip durdu: tüm bilgisayarlar durduruldu.",
+                "killSwitchTab": "Tüm bilgisayarlar durduruldu. Durdurma kaldırıldığında günlükler yeniden açılır.",
+                "lost": "Canlı akış koptu: devam etmek için yeniden açın."
+            },
+            "a11y": {
+                "sources": "Günlük kaynakları",
+                "region": "Günlük: {source}",
+                "following": "Takip ediliyor",
+                "paused": "Duraklatıldı, {count} yeni satır"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Kök klasör",
+                "checkout": "{name} (çalışma kopyası)",
+                "workspace": "Çalışma alanı kökü",
+                "loading": "{node} üzerindeki klasörler okunuyor…"
+            },
+            "breadcrumb": {
+                "label": "Klasör",
+                "top": "En üst düzey: {root}"
+            },
+            "hidden": "Gizli dosyalar",
+            "refresh": "Yenile",
+            "loading": "{folder} listeleniyor…",
+            "grid": {
+                "label": "{folder} içindeki dosyalar",
+                "name": "Ad",
+                "size": "Boyut",
+                "modified": "Değiştirilme",
+                "kind": "Tür",
+                "select": "Seç: {name}",
+                "selectAll": "Tümünü seç",
+                "parent": "Bir üst klasör",
+                "empty": "Bu klasör boş.",
+                "truncated": "{total} öğeden ilk {shown} tanesi gösteriliyor. Tek seferde 5.000 öğeden az seçin.",
+                "open": "Aç: {name}",
+                "kinds": {
+                    "file": "dosya",
+                    "folder": "klasör",
+                    "link": "bağlantı",
+                    "other": "diğer"
+                },
+                "flags": {
+                    "credential": "kimlik bilgisine benziyor",
+                    "linkInside": "bağlantı (kök klasörün içinde kalır)",
+                    "linkOutside": "kök klasörün dışını gösteriyor",
+                    "linkBroken": "bozuk bağlantı"
+                },
+                "keyboardHint": "Ok tuşları gezinir, Space seçer, Enter açar, Backspace bir üst klasöre çıkar."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# öğe seçildi} other {# öğe seçildi}} · {size}",
+                "download": "İndir",
+                "upload": "Dosya yükle",
+                "uploadFolder": "Klasör yükle",
+                "copy": "Başka bir bilgisayara kopyala…",
+                "delete": "Sil",
+                "tooMany": "5.000 öğeden az seçin",
+                "checking": "Kontrol ediliyor…",
+                "dropHint": "{folder} klasörüne yüklemek için dosyaları buraya bırakın"
+            },
+            "conflicts": {
+                "title": "{total} öğeden {count} tanesi {folder} içinde zaten var",
+                "line": "{size} · {node} üzerinde değiştirilme: {when}",
+                "replace": "Değiştir",
+                "skip": "Atla",
+                "others": "{count, plural, =0 {} one {Diğer öğe yeni.} other {Diğer # öğe yeni.}}",
+                "cancel": "İptal",
+                "skipAll": "Tümünü atla",
+                "replaceAll": "Tümünü değiştir",
+                "upload": "Yükle",
+                "tooManyChoices": "Çok fazla ayrı seçim var: \"Tümünü değiştir\" veya \"Tümünü atla\" seçeneğini kullanın."
+            },
+            "delete": {
+                "titleOne": "{node} üzerindeki {name} silinsin mi?",
+                "titleMany": "{node} üzerindeki {folder} klasöründen {count} öğe silinsin mi?",
+                "body": "Bu işlem geri alınamaz.",
+                "typeOne": "Onaylamak için adını yazın:",
+                "typeMany": "Onaylamak için klasörün adını ({name}) yazın:",
+                "cancel": "İptal",
+                "confirm": "Sil",
+                "working": "Siliniyor…",
+                "done": "{count, plural, one {# öğe silindi.} other {# öğe silindi.}}"
+            },
+            "credential": {
+                "title": "Bu bir kimlik bilgisi dosyasına benziyor ({name}). Yine de indirilsin mi?",
+                "titleMany": "{count, plural, one {# dosya kimlik bilgisi dosyasına benziyor} other {# dosya kimlik bilgisi dosyasına benziyor}} ({name}…). Yine de indirilsin mi?",
+                "body": "Yalnızca tarayıcınıza gönderilir.",
+                "cancel": "İptal",
+                "confirm": "İndir",
+                "titleCopy": "Bu bir kimlik bilgisi dosyasına benziyor ({name}). Yine de kopyalansın mı?"
+            },
+            "operations": {
+                "title": "İşlemler",
+                "download": "⬇ {label} → tarayıcınız",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "İptal",
+                "done": "Bitti: {seconds} sn içinde {size}",
+                "cancelled": "İptal edildi: {moved} aktarıldı; {node} üzerinde yarım kalmış dosya bırakılmadı.",
+                "interrupted": "Kesildi: {moved} aktarıldıktan sonra {node} çevrimdışı oldu.",
+                "failed": "Başarısız: {hint}",
+                "starting": "Başlatılıyor…",
+                "uploaded": "{count, plural, one {# öğe yüklendi} other {# öğe yüklendi}}: {replaced} değiştirildi, {skipped} atlandı."
+            },
+            "footer": {
+                "roots": "{node} üzerinde yalnızca şu kök klasörler görünür: {list}.",
+                "checkouts": "{count, plural, one {# çalışma kopyası} other {# çalışma kopyası}}",
+                "workspace": "çalışma alanı kökü",
+                "howRoots": "Kök klasörler nasıl çalışır",
+                "cost": "Aktarımlar kredi harcamaz; bu aktarımda Ever Works üzerinden {current} taşındı. Bugün: {today}.",
+                "costIdle": "Aktarımlar kredi harcamaz. Bugün: Ever Works üzerinden {today}."
+            },
+            "states": {
+                "offline": "{node} çevrimdışı, son haber {relative} alındı",
+                "offlineNever": "{node} çevrimdışı",
+                "consentMissing": "{node} üzerinde makine yönetimi kapalı",
+                "consentCommand": "Bunu {node} üzerinde çalıştırın:",
+                "noRoots": "{node} üzerinde Ever Works’ün gösterebileceği bir klasör yok",
+                "noRootsCommand": "{node} üzerinde bir klasör ekleyin:",
+                "permissionDenied": "{node} üzerindeki dosyalara yalnızca bilgisayarın sahibi göz atabilir",
+                "desktopNode": "Bu bilgisayar türünde henüz kullanılamıyor",
+                "killSwitch": "Tüm bilgisayarlar durduruldu",
+                "unreachable": "{node} bilgisayarına ulaşılamadı",
+                "listError": "{node} bu klasörü listeleyemedi",
+                "tryAgain": "Yeniden dene"
+            },
+            "errors": {
+                "entries": "5.000 öğeden az seçin",
+                "bytes": "Tek aktarımda en fazla 2 GB taşınır: daha az seçin",
+                "name": "Bu bilgisayar {name} adını kabul edemez",
+                "generic": "Bir şeyler ters gitti: {hint}"
+            },
+            "a11y": {
+                "notices": "Dosya bildirimleri"
+            },
+            "copy": {
+                "title": "{node} üzerinden {count, plural, one {# öğe} other {# öğe}} ({size}) kopyala",
+                "through": "Ever Works üzerinden geçer; {from} ve {to} birbiriyle asla doğrudan konuşmaz.",
+                "another": "diğer bilgisayar",
+                "computer": "Hedef bilgisayar",
+                "loading": "Bilgisayarlarınız okunuyor…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "bu bilgisayar türünde henüz kullanılamıyor",
+                    "offline": "çevrimdışı",
+                    "unmanaged": "yönetim kapalı",
+                    "noFolders": "paylaşılan klasör yok"
+                },
+                "root": "Kök klasör",
+                "folder": "Klasör",
+                "badFolder": "Bu yol kök klasörünün dışına çıkıyor",
+                "browse": "Klasörler",
+                "cancel": "İptal",
+                "submit": "Kontrol et ve kopyala",
+                "unreachable": "O bilgisayara ulaşılamadı",
+                "started": "{node} bilgisayarına {count, plural, one {# öğe} other {# öğe}} kopyalanıyor…"
+            }
         }
     },
     "everConnect": {

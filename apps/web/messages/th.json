@@ -13233,6 +13233,254 @@
                 "needsYou": "รอคุณ",
                 "recent": "เซสชันล่าสุด"
             }
+        },
+        "logs": {
+            "palette": "บันทึกบน {name}",
+            "groups": {
+                "system": "ระบบ",
+                "files": "ไฟล์",
+                "containers": "คอนเทนเนอร์",
+                "services": "บริการ",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "บันทึกระบบ",
+                "file": "ไฟล์",
+                "container": "คอนเทนเนอร์",
+                "service": "บริการ",
+                "runner": "รันเนอร์ของ Actions"
+            },
+            "sources": {
+                "title": "แหล่งข้อมูล",
+                "refresh": "รีเฟรชรายการบันทึก",
+                "every": "{seconds} วิ",
+                "loading": "กำลังขอรายการบันทึกจาก {node}…",
+                "rootOnly": "เฉพาะ root",
+                "needsAdmin": "ต้องเป็นผู้ดูแลระบบ",
+                "gone": "ไม่มีแล้ว",
+                "failed": "ล้มเหลว",
+                "openFile": "เปิดไฟล์…",
+                "openFilePlaceholder": "เปิดไฟล์… เช่น /var/log/nginx/error.log",
+                "openFileNotAbsolute": "พิมพ์พาธแบบเต็มที่ขึ้นต้นด้วย / หรืออักษรไดรฟ์"
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "เลือกบันทึกทางซ้ายเพื่ออ่าน",
+                "live": "● สด",
+                "reconnecting": "○ กำลังเชื่อมต่อใหม่",
+                "pause": "หยุดชั่วคราว",
+                "resume": "ดำเนินการต่อ",
+                "follow": "ติดตาม",
+                "following": "กำลังติดตาม",
+                "notFollowing": "ไม่ได้ติดตามอยู่: เลื่อนลงล่างสุดเพื่อติดตามอีกครั้ง",
+                "filterPlaceholder": "กรอง…",
+                "copySelection": "คัดลอกส่วนที่เลือก",
+                "copyAllShown": "คัดลอกทั้งหมดที่แสดง",
+                "copied": "คัดลอกแล้ว",
+                "download": "ดาวน์โหลดบรรทัดที่แสดง",
+                "jumpToLatest": "↓ {count} บรรทัดใหม่: ไปยังล่าสุด",
+                "reopen": "เปิดใหม่",
+                "loadEarlier": "โหลดก่อนหน้าอีก 500 บรรทัด",
+                "loadingEarlier": "กำลังโหลดบรรทัดก่อนหน้า…",
+                "noEarlier": "ไม่มีบรรทัดก่อนหน้านี้แล้ว",
+                "noEarlierContainer": "ไม่มีบรรทัดก่อนหน้าของบันทึกคอนเทนเนอร์ที่นี่: ไดรเวอร์บันทึกของ Docker จำกัดจำนวนไว้",
+                "levelError": "✖ ข้อผิดพลาด",
+                "levelWarning": "⚠ คำเตือน",
+                "footerFollowing": "กำลังติดตาม",
+                "footerPaused": "หยุดชั่วคราว · {count} บรรทัดใหม่",
+                "footerFiltered": "แสดง {shown} จาก {held} บรรทัด · ตัวกรอง: {filter}",
+                "footerHeld": "เก็บไว้ {count} บรรทัด",
+                "footerBytes": "อ่านแล้ว {bytes}",
+                "footerRedactions": "{count, plural, other {ปิดบัง # รายการ}}",
+                "footerDropped": "ข้ามไป {count} บรรทัด: บันทึกมาเร็วกว่าการเชื่อมต่อ",
+                "footerDiscarded": "ลบบรรทัดเก่าออก {count} บรรทัด (เก็บได้สูงสุด 5,000)",
+                "mergedTitle": "{title} · {count} แหล่งข้อมูล · {node}",
+                "mergedTitleNoName": "รวม {count} บันทึก · {node}",
+                "mergedHint": "กด Ctrl หรือ ⌘ ค้างไว้แล้วคลิกแหล่งข้อมูลเพื่อเพิ่มลงในมุมมองนี้ (สูงสุด 12)"
+            },
+            "notices": {
+                "groupMembership": "แสดงเฉพาะรายการของผู้ใช้นี้ หากต้องการดูบันทึกระบบทั้งหมด ให้รันบน {node}:",
+                "groupMembershipAfter": "แล้วลงชื่อเข้าใช้อีกครั้ง",
+                "gone": "ไม่มี {source} แล้ว",
+                "stopped": "{source} หยุดทำงานแล้ว"
+            },
+            "states": {
+                "loading": "กำลังขอ 500 บรรทัดล่าสุดจาก {node}…",
+                "loadingSlow": "{node} ยังไม่ตอบกลับ อาจกำลังไม่ว่าง",
+                "loadingAbandoned": "{node} ไม่ตอบกลับ",
+                "error": "อ่าน {source} บน {node} ไม่สำเร็จ",
+                "listError": "แสดงรายการบันทึกบน {node} ไม่สำเร็จ",
+                "tryAgain": "ลองอีกครั้ง",
+                "empty": "ยังไม่มีอะไรให้อ่านบน {node}",
+                "emptyBody": "ไม่มีไฟล์บันทึกในโฟลเดอร์ที่แชร์ของคอมพิวเตอร์นี้ ไม่มีคอนเทนเนอร์ และผู้ใช้ของโหนดอ่านบันทึกระบบไม่ได้ แชร์โฟลเดอร์ด้วย --files-root หรือติดตั้ง Docker แล้วกลับมาใหม่",
+                "offline": "{node} ออฟไลน์ พบล่าสุด {relative}",
+                "offlineNever": "{node} ออฟไลน์",
+                "unreachable": "ตอนนี้ {node} ไม่ได้เชื่อมต่ออยู่",
+                "consentMissing": "การดูบันทึกต้องเปิดการจัดการเครื่องบนคอมพิวเตอร์เครื่องนี้ก่อน",
+                "consentCommand": "รันคำสั่งนี้บน {node}:",
+                "permissionDenied": "เฉพาะเจ้าของ {node} เท่านั้นที่อ่านบันทึกได้",
+                "desktopNode": "ยังใช้กับโหนดประเภทนี้ไม่ได้",
+                "killSwitch": "หยุดติดตามแล้ว: คอมพิวเตอร์ทุกเครื่องถูกหยุดไว้",
+                "killSwitchTab": "คอมพิวเตอร์ทุกเครื่องถูกหยุดไว้ บันทึกจะเปิดได้อีกครั้งเมื่อยกเลิกการหยุด",
+                "lost": "ฟีดสดขาดหายไป: เปิดใหม่เพื่อดูต่อ"
+            },
+            "a11y": {
+                "sources": "แหล่งบันทึก",
+                "region": "บันทึก: {source}",
+                "following": "กำลังติดตาม",
+                "paused": "หยุดชั่วคราว {count} บรรทัดใหม่"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "โฟลเดอร์ราก",
+                "checkout": "{name} (เช็กเอาต์)",
+                "workspace": "โฟลเดอร์รากของเวิร์กสเปซ",
+                "loading": "กำลังอ่านโฟลเดอร์บน {node}…"
+            },
+            "breadcrumb": {
+                "label": "โฟลเดอร์",
+                "top": "ระดับบนสุดของ {root}"
+            },
+            "hidden": "ไฟล์ที่ซ่อนอยู่",
+            "refresh": "รีเฟรช",
+            "loading": "กำลังแสดงรายการใน {folder}…",
+            "grid": {
+                "label": "ไฟล์ใน {folder}",
+                "name": "ชื่อ",
+                "size": "ขนาด",
+                "modified": "แก้ไขเมื่อ",
+                "kind": "ประเภท",
+                "select": "เลือก {name}",
+                "selectAll": "เลือกทั้งหมด",
+                "parent": "ขึ้นไปหนึ่งโฟลเดอร์",
+                "empty": "โฟลเดอร์นี้ว่างเปล่า",
+                "truncated": "แสดง {shown} รายการแรกจาก {total} รายการ เลือกได้น้อยกว่า 5,000 รายการต่อครั้ง",
+                "open": "เปิด {name}",
+                "kinds": {
+                    "file": "ไฟล์",
+                    "folder": "โฟลเดอร์",
+                    "link": "ลิงก์",
+                    "other": "อื่นๆ"
+                },
+                "flags": {
+                    "credential": "คล้ายข้อมูลรับรอง",
+                    "linkInside": "ลิงก์ (อยู่ภายในโฟลเดอร์ราก)",
+                    "linkOutside": "ชี้ออกนอกโฟลเดอร์ราก",
+                    "linkBroken": "ลิงก์เสีย"
+                },
+                "keyboardHint": "ปุ่มลูกศรเพื่อเลื่อน Space เพื่อเลือก Enter เพื่อเปิด Backspace เพื่อขึ้นไปหนึ่งระดับ"
+            },
+            "actions": {
+                "selected": "{count, plural, other {เลือกแล้ว # รายการ}} · {size}",
+                "download": "ดาวน์โหลด",
+                "upload": "อัปโหลดไฟล์",
+                "uploadFolder": "อัปโหลดโฟลเดอร์",
+                "copy": "คัดลอกไปยังคอมพิวเตอร์เครื่องอื่น…",
+                "delete": "ลบ",
+                "tooMany": "เลือกให้น้อยกว่า 5,000 รายการ",
+                "checking": "กำลังตรวจสอบ…",
+                "dropHint": "วางไฟล์ที่นี่เพื่ออัปโหลดไปยัง {folder}"
+            },
+            "conflicts": {
+                "title": "มี {count} จาก {total} รายการอยู่แล้วใน {folder}",
+                "line": "{size} · แก้ไขเมื่อ {when} บน {node}",
+                "replace": "แทนที่",
+                "skip": "ข้าม",
+                "others": "{count, plural, =0 {} other {อีก # รายการเป็นรายการใหม่}}",
+                "cancel": "ยกเลิก",
+                "skipAll": "ข้ามทั้งหมด",
+                "replaceAll": "แทนที่ทั้งหมด",
+                "upload": "อัปโหลด",
+                "tooManyChoices": "เลือกแยกรายการมากเกินไป: ใช้ \"แทนที่ทั้งหมด\" หรือ \"ข้ามทั้งหมด\""
+            },
+            "delete": {
+                "titleOne": "ลบ {name} ออกจาก {node} หรือไม่",
+                "titleMany": "ลบ {count} รายการออกจาก {folder} บน {node} หรือไม่",
+                "body": "การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+                "typeOne": "พิมพ์ชื่อเพื่อยืนยัน:",
+                "typeMany": "พิมพ์ชื่อโฟลเดอร์ ({name}) เพื่อยืนยัน:",
+                "cancel": "ยกเลิก",
+                "confirm": "ลบ",
+                "working": "กำลังลบ…",
+                "done": "{count, plural, other {ลบแล้ว # รายการ}}"
+            },
+            "credential": {
+                "title": "ไฟล์นี้ดูเหมือนไฟล์ข้อมูลรับรอง ({name}) ยังต้องการดาวน์โหลดหรือไม่",
+                "titleMany": "{count, plural, other {มี # ไฟล์ที่ดูเหมือนไฟล์ข้อมูลรับรอง}} ({name}…) ยังต้องการดาวน์โหลดหรือไม่",
+                "body": "ไฟล์จะถูกส่งไปยังเบราว์เซอร์ของคุณเท่านั้น",
+                "cancel": "ยกเลิก",
+                "confirm": "ดาวน์โหลด",
+                "titleCopy": "ไฟล์นี้ดูเหมือนไฟล์ข้อมูลรับรอง ({name}) ยังต้องการคัดลอกหรือไม่"
+            },
+            "operations": {
+                "title": "การดำเนินการ",
+                "download": "⬇ {label} → เบราว์เซอร์ของคุณ",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "ยกเลิก",
+                "done": "เสร็จแล้ว: {size} ใน {seconds} วินาที",
+                "cancelled": "ยกเลิกแล้ว: ย้ายไปแล้ว {moved} และไม่มีไฟล์ที่ไม่สมบูรณ์เหลืออยู่บน {node}",
+                "interrupted": "ถูกขัดจังหวะ: {node} ออฟไลน์หลังจากโอนไป {moved}",
+                "failed": "ล้มเหลว: {hint}",
+                "starting": "กำลังเริ่ม…",
+                "uploaded": "{count, plural, other {อัปโหลดแล้ว # รายการ}}: แทนที่ {replaced} ข้าม {skipped}"
+            },
+            "footer": {
+                "roots": "มองเห็นได้เฉพาะโฟลเดอร์รากเหล่านี้บน {node}: {list}",
+                "checkouts": "{count, plural, other {# เช็กเอาต์}}",
+                "workspace": "โฟลเดอร์รากของเวิร์กสเปซ",
+                "howRoots": "โฟลเดอร์รากทำงานอย่างไร",
+                "cost": "การโอนไม่ใช้เครดิต ครั้งนี้โอนผ่าน Ever Works ไปแล้ว {current} วันนี้: {today}",
+                "costIdle": "การโอนไม่ใช้เครดิต วันนี้: {today} ผ่าน Ever Works"
+            },
+            "states": {
+                "offline": "{node} ออฟไลน์ ติดต่อได้ล่าสุด {relative}",
+                "offlineNever": "{node} ออฟไลน์",
+                "consentMissing": "การจัดการเครื่องบน {node} ปิดอยู่",
+                "consentCommand": "รันคำสั่งนี้บน {node}:",
+                "noRoots": "{node} ไม่มีโฟลเดอร์ที่อนุญาตให้ Ever Works แสดง",
+                "noRootsCommand": "เพิ่มโฟลเดอร์บน {node}:",
+                "permissionDenied": "เฉพาะเจ้าของ {node} เท่านั้นที่เรียกดูไฟล์ได้",
+                "desktopNode": "ยังใช้กับคอมพิวเตอร์ประเภทนี้ไม่ได้",
+                "killSwitch": "คอมพิวเตอร์ทุกเครื่องถูกหยุดไว้",
+                "unreachable": "ติดต่อ {node} ไม่ได้",
+                "listError": "{node} แสดงรายการในโฟลเดอร์นี้ไม่ได้",
+                "tryAgain": "ลองอีกครั้ง"
+            },
+            "errors": {
+                "entries": "เลือกให้น้อยกว่า 5,000 รายการ",
+                "bytes": "โอนได้สูงสุดครั้งละ 2 GB: เลือกให้น้อยลง",
+                "name": "คอมพิวเตอร์นี้รับชื่อ {name} ไม่ได้",
+                "generic": "เกิดข้อผิดพลาด: {hint}"
+            },
+            "a11y": {
+                "notices": "การแจ้งเตือนเกี่ยวกับไฟล์"
+            },
+            "copy": {
+                "title": "คัดลอก {count, plural, other {# รายการ}} ({size}) จาก {node}",
+                "through": "ส่งผ่าน Ever Works โดย {from} และ {to} ไม่ติดต่อกันโดยตรง",
+                "another": "คอมพิวเตอร์อีกเครื่อง",
+                "computer": "ไปยังคอมพิวเตอร์",
+                "loading": "กำลังอ่านรายการคอมพิวเตอร์ของคุณ…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "ยังใช้กับคอมพิวเตอร์ประเภทนี้ไม่ได้",
+                    "offline": "ออฟไลน์",
+                    "unmanaged": "ปิดการจัดการอยู่",
+                    "noFolders": "ไม่มีโฟลเดอร์ที่แชร์"
+                },
+                "root": "โฟลเดอร์ราก",
+                "folder": "โฟลเดอร์",
+                "badFolder": "พาธนี้ออกนอกโฟลเดอร์ราก",
+                "browse": "โฟลเดอร์",
+                "cancel": "ยกเลิก",
+                "submit": "ตรวจสอบและคัดลอก",
+                "unreachable": "ติดต่อคอมพิวเตอร์เครื่องนั้นไม่ได้",
+                "started": "กำลังคัดลอก {count, plural, other {# รายการ}} ไปยัง {node}…"
+            }
         }
     },
     "everConnect": {

@@ -13233,6 +13233,254 @@
                 "needsYou": "Precisa de você",
                 "recent": "Sessões recentes"
             }
+        },
+        "logs": {
+            "palette": "Logs em {name}",
+            "groups": {
+                "system": "Sistema",
+                "files": "Arquivos",
+                "containers": "Contêineres",
+                "services": "Serviços",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "log do sistema",
+                "file": "arquivo",
+                "container": "contêiner",
+                "service": "serviço",
+                "runner": "runner do Actions"
+            },
+            "sources": {
+                "title": "Fontes",
+                "refresh": "Atualizar a lista de logs",
+                "every": "{seconds} s",
+                "loading": "Pedindo os logs a {node}…",
+                "rootOnly": "só root",
+                "needsAdmin": "requer administrador",
+                "gone": "não existe mais",
+                "failed": "falhou",
+                "openFile": "Abrir um arquivo…",
+                "openFilePlaceholder": "Abrir um arquivo… p. ex. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Digite um caminho completo, começando com / ou uma letra de unidade."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Escolha um log à esquerda para ler.",
+                "live": "● AO VIVO",
+                "reconnecting": "○ RECONECTANDO",
+                "pause": "Pausar",
+                "resume": "Retomar",
+                "follow": "Acompanhar",
+                "following": "Acompanhando",
+                "notFollowing": "Sem acompanhar: role até o fim para voltar a acompanhar.",
+                "filterPlaceholder": "filtrar…",
+                "copySelection": "Copiar seleção",
+                "copyAllShown": "Copiar tudo o que é exibido",
+                "copied": "Copiado",
+                "download": "Baixar as linhas exibidas",
+                "jumpToLatest": "↓ {count} novas linhas: ir para a mais recente",
+                "reopen": "Reabrir",
+                "loadEarlier": "Carregar 500 anteriores",
+                "loadingEarlier": "Carregando linhas anteriores…",
+                "noEarlier": "Nenhuma linha anterior",
+                "noEarlierContainer": "Os logs de contêiner não guardam linhas anteriores aqui: o driver de log do Docker os limita",
+                "levelError": "✖ erro",
+                "levelWarning": "⚠ aviso",
+                "footerFollowing": "Acompanhando",
+                "footerPaused": "Pausado · {count} novas linhas",
+                "footerFiltered": "exibindo {shown} de {held} linhas · filtro: {filter}",
+                "footerHeld": "{count} linhas em memória",
+                "footerBytes": "{bytes} lidos",
+                "footerRedactions": "{count, plural, one {# segredo ocultado} other {# segredos ocultados}}",
+                "footerDropped": "{count} linhas puladas: o log é mais rápido que a conexão",
+                "footerDiscarded": "{count} linhas antigas descartadas (no máximo 5.000 em memória)",
+                "mergedTitle": "{title} · {count} fontes · {node}",
+                "mergedTitleNoName": "{count} logs combinados · {node}",
+                "mergedHint": "Clique em uma fonte com Ctrl ou ⌘ para adicioná-la a esta visualização (até 12)."
+            },
+            "notices": {
+                "groupMembership": "Só as entradas deste usuário. Para ver o log do sistema inteiro, execute em {node}:",
+                "groupMembershipAfter": "e entre no sistema novamente.",
+                "gone": "{source} não existe mais",
+                "stopped": "{source} parou"
+            },
+            "states": {
+                "loading": "Pedindo a {node} as últimas 500 linhas…",
+                "loadingSlow": "{node} ainda não respondeu. Talvez esteja ocupado.",
+                "loadingAbandoned": "{node} não respondeu",
+                "error": "Não foi possível ler {source} em {node}",
+                "listError": "Não foi possível listar os logs em {node}.",
+                "tryAgain": "Tentar novamente",
+                "empty": "Ainda não há nada para ler em {node}",
+                "emptyBody": "Não há arquivos de log nas pastas compartilhadas deste computador nem contêineres, e o usuário do nó não pode ler o log do sistema. Compartilhe uma pasta com --files-root ou instale o Docker e volte aqui.",
+                "offline": "{node} está desconectado (visto por último {relative}).",
+                "offlineNever": "{node} está desconectado.",
+                "unreachable": "{node} não está conectado no momento.",
+                "consentMissing": "Os logs precisam do gerenciamento ativado neste computador.",
+                "consentCommand": "Execute isto em {node}:",
+                "permissionDenied": "Só o proprietário de {node} pode ler os logs dele.",
+                "desktopNode": "Ainda não disponível neste tipo de nó.",
+                "killSwitch": "O acompanhamento parou: todos os computadores estão parados.",
+                "killSwitchTab": "Todos os computadores estão parados. Os logs voltam a abrir quando a parada for cancelada.",
+                "lost": "A transmissão ao vivo foi perdida: reabra para continuar."
+            },
+            "a11y": {
+                "sources": "Fontes de log",
+                "region": "Log: {source}",
+                "following": "Acompanhando",
+                "paused": "Pausado, {count} novas linhas"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Raiz",
+                "checkout": "{name} (checkout)",
+                "workspace": "Raiz do espaço de trabalho",
+                "loading": "Lendo as pastas em {node}…"
+            },
+            "breadcrumb": {
+                "label": "Pasta",
+                "top": "Topo de {root}"
+            },
+            "hidden": "Arquivos ocultos",
+            "refresh": "Atualizar",
+            "loading": "Listando {folder}…",
+            "grid": {
+                "label": "Arquivos em {folder}",
+                "name": "Nome",
+                "size": "Tamanho",
+                "modified": "Modificado",
+                "kind": "Tipo",
+                "select": "Selecionar {name}",
+                "selectAll": "Selecionar tudo",
+                "parent": "Subir uma pasta",
+                "empty": "Esta pasta está vazia.",
+                "truncated": "Exibindo os primeiros {shown} de {total} itens. Selecione menos de 5.000 itens por vez.",
+                "open": "Abrir {name}",
+                "kinds": {
+                    "file": "arquivo",
+                    "folder": "pasta",
+                    "link": "link",
+                    "other": "outro"
+                },
+                "flags": {
+                    "credential": "parece uma credencial",
+                    "linkInside": "link (fica dentro da raiz)",
+                    "linkOutside": "aponta para fora da raiz",
+                    "linkBroken": "link quebrado"
+                },
+                "keyboardHint": "As setas movem, Espaço seleciona, Enter abre, Backspace sobe."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# selecionado} other {# selecionados}} · {size}",
+                "download": "Baixar",
+                "upload": "Enviar arquivos",
+                "uploadFolder": "Enviar uma pasta",
+                "copy": "Copiar para outro computador…",
+                "delete": "Excluir",
+                "tooMany": "Selecione menos de 5.000 itens",
+                "checking": "Verificando…",
+                "dropHint": "Solte arquivos aqui para enviá-los para {folder}"
+            },
+            "conflicts": {
+                "title": "{count} de {total} itens já existem em {folder}",
+                "line": "{size} · modificado em {when} ({node})",
+                "replace": "Substituir",
+                "skip": "Pular",
+                "others": "{count, plural, =0 {} one {O outro item é novo.} other {Os outros # itens são novos.}}",
+                "cancel": "Cancelar",
+                "skipAll": "Pular tudo",
+                "replaceAll": "Substituir tudo",
+                "upload": "Enviar",
+                "tooManyChoices": "Escolhas individuais demais: use “Substituir tudo” ou “Pular tudo”."
+            },
+            "delete": {
+                "titleOne": "Excluir {name} de {node}?",
+                "titleMany": "Excluir {count} itens de {folder} em {node}?",
+                "body": "Esta ação não pode ser desfeita.",
+                "typeOne": "Digite o nome do item para confirmar:",
+                "typeMany": "Digite o nome da pasta ({name}) para confirmar:",
+                "cancel": "Cancelar",
+                "confirm": "Excluir",
+                "working": "Excluindo…",
+                "done": "{count, plural, one {# item excluído.} other {# itens excluídos.}}"
+            },
+            "credential": {
+                "title": "Isto parece um arquivo de credenciais ({name}). Baixar mesmo assim?",
+                "titleMany": "{count, plural, one {# arquivo parece um arquivo de credenciais} other {# arquivos parecem arquivos de credenciais}} ({name}…). Baixar mesmo assim?",
+                "body": "O envio é feito só para o seu navegador.",
+                "cancel": "Cancelar",
+                "confirm": "Baixar",
+                "titleCopy": "Isto parece um arquivo de credenciais ({name}). Copiar mesmo assim?"
+            },
+            "operations": {
+                "title": "Operações",
+                "download": "⬇ {label} → seu navegador",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Cancelar",
+                "done": "Concluído: {size} em {seconds} s",
+                "cancelled": "Cancelado: {moved} transferidos; nenhum arquivo parcial ficou em {node}.",
+                "interrupted": "Interrompido: {node} se desconectou após {moved}.",
+                "failed": "Falhou: {hint}",
+                "starting": "Iniciando…",
+                "uploaded": "{count, plural, one {# item enviado} other {# itens enviados}}: {replaced} substituídos, {skipped} pulados."
+            },
+            "footer": {
+                "roots": "Só estas raízes são visíveis em {node}: {list}.",
+                "checkouts": "{count, plural, one {# checkout} other {# checkouts}}",
+                "workspace": "a raiz do espaço de trabalho",
+                "howRoots": "Como funcionam as raízes",
+                "cost": "Transferências não gastam créditos; esta já moveu {current} pelo Ever Works. Hoje: {today}.",
+                "costIdle": "Transferências não gastam créditos. Hoje: {today} pelo Ever Works."
+            },
+            "states": {
+                "offline": "{node} está desconectado (último contato {relative})",
+                "offlineNever": "{node} está desconectado",
+                "consentMissing": "O gerenciamento está desativado em {node}",
+                "consentCommand": "Execute isto em {node}:",
+                "noRoots": "{node} não tem pastas que o Ever Works possa mostrar",
+                "noRootsCommand": "Adicione uma em {node}:",
+                "permissionDenied": "Só o proprietário de {node} pode navegar pelos arquivos dele",
+                "desktopNode": "Ainda não disponível neste tipo de computador",
+                "killSwitch": "Todos os computadores estão parados",
+                "unreachable": "Não foi possível conectar a {node}",
+                "listError": "{node} não conseguiu listar esta pasta",
+                "tryAgain": "Tentar novamente"
+            },
+            "errors": {
+                "entries": "Selecione menos de 5.000 itens",
+                "bytes": "Uma transferência move no máximo 2 GB: selecione menos",
+                "name": "{name} tem um nome que este computador não aceita",
+                "generic": "Algo deu errado: {hint}"
+            },
+            "a11y": {
+                "notices": "Avisos sobre arquivos"
+            },
+            "copy": {
+                "title": "Copiar {count, plural, one {# item} other {# itens}} ({size}) de {node}",
+                "through": "Passa pelo Ever Works; {from} e {to} nunca se comunicam diretamente.",
+                "another": "o outro computador",
+                "computer": "Para o computador",
+                "loading": "Lendo seus computadores…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "ainda não disponível neste tipo de computador",
+                    "offline": "desconectado",
+                    "unmanaged": "gerenciamento desativado",
+                    "noFolders": "nenhuma pasta compartilhada"
+                },
+                "root": "Raiz",
+                "folder": "Pasta",
+                "badFolder": "Esse caminho sai da raiz",
+                "browse": "Pastas",
+                "cancel": "Cancelar",
+                "submit": "Verificar e copiar",
+                "unreachable": "Não foi possível conectar a esse computador",
+                "started": "Copiando {count, plural, one {# item} other {# itens}} para {node}…"
+            }
         }
     },
     "everConnect": {

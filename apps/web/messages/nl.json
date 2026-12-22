@@ -13233,6 +13233,254 @@
                 "needsYou": "Wacht op jou",
                 "recent": "Recente sessies"
             }
+        },
+        "logs": {
+            "palette": "Logs op {name}",
+            "groups": {
+                "system": "Systeem",
+                "files": "Bestanden",
+                "containers": "Containers",
+                "services": "Services",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "systeemlog",
+                "file": "bestand",
+                "container": "container",
+                "service": "service",
+                "runner": "Actions-runner"
+            },
+            "sources": {
+                "title": "Bronnen",
+                "refresh": "De lijst met logs vernieuwen",
+                "every": "{seconds} s",
+                "loading": "Logs opvragen bij {node}…",
+                "rootOnly": "alleen root",
+                "needsAdmin": "vereist beheerder",
+                "gone": "verdwenen",
+                "failed": "mislukt",
+                "openFile": "Een bestand openen…",
+                "openFilePlaceholder": "Een bestand openen… bijv. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Typ een volledig pad dat begint met / of een stationsletter."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Kies links een log om die te lezen.",
+                "live": "● LIVE",
+                "reconnecting": "○ OPNIEUW VERBINDEN",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "follow": "Volgen",
+                "following": "Volgt",
+                "notFollowing": "Volgt niet meer: scrol naar onderen om weer te volgen.",
+                "filterPlaceholder": "filteren…",
+                "copySelection": "Selectie kopiëren",
+                "copyAllShown": "Alles in beeld kopiëren",
+                "copied": "Gekopieerd",
+                "download": "Getoonde regels downloaden",
+                "jumpToLatest": "↓ {count} nieuwe regels: naar de nieuwste",
+                "reopen": "Opnieuw openen",
+                "loadEarlier": "500 eerdere laden",
+                "loadingEarlier": "Eerdere regels laden…",
+                "noEarlier": "Geen eerdere regels",
+                "noEarlierContainer": "Containerlogs gaan hier niet verder terug: de logdriver van Docker begrenst ze",
+                "levelError": "✖ fout",
+                "levelWarning": "⚠ waarschuwing",
+                "footerFollowing": "Volgt",
+                "footerPaused": "Gepauzeerd · {count} nieuwe regels",
+                "footerFiltered": "{shown} van {held} regels getoond · filter: {filter}",
+                "footerHeld": "{count} regels in geheugen",
+                "footerBytes": "{bytes} gelezen",
+                "footerRedactions": "{count, plural, one {# geheim verborgen} other {# geheimen verborgen}}",
+                "footerDropped": "{count} regels overgeslagen: de log is sneller dan de verbinding",
+                "footerDiscarded": "{count} oudere regels weggegooid (maximaal 5.000 in geheugen)",
+                "mergedTitle": "{title} · {count} bronnen · {node}",
+                "mergedTitleNoName": "{count} logs samengevoegd · {node}",
+                "mergedHint": "Klik met Ctrl of ⌘ op een bron om die aan deze weergave toe te voegen (maximaal 12)."
+            },
+            "notices": {
+                "groupMembership": "Alleen de regels van deze gebruiker. Voer dit uit op {node} om de hele systeemlog te zien:",
+                "groupMembershipAfter": "en meld je opnieuw aan.",
+                "gone": "{source} is er niet meer",
+                "stopped": "{source} is gestopt"
+            },
+            "states": {
+                "loading": "De laatste 500 regels opvragen bij {node}…",
+                "loadingSlow": "{node} heeft nog niet geantwoord. Misschien is de computer bezet.",
+                "loadingAbandoned": "{node} heeft niet geantwoord",
+                "error": "{source} op {node} kon niet worden gelezen",
+                "listError": "De logs op {node} konden niet worden opgehaald.",
+                "tryAgain": "Opnieuw",
+                "empty": "Er is nog niets te lezen op {node}",
+                "emptyBody": "Geen logbestanden in de gedeelde mappen van deze computer, geen containers, en de gebruiker van de node kan de systeemlog niet lezen. Deel een map met --files-root of installeer Docker en kom dan terug.",
+                "offline": "{node} is offline, laatst gezien {relative}.",
+                "offlineNever": "{node} is offline.",
+                "unreachable": "{node} is op dit moment niet verbonden.",
+                "consentMissing": "Voor logs moet machinebeheer op deze computer zijn ingeschakeld.",
+                "consentCommand": "Voer dit uit op {node}:",
+                "permissionDenied": "Alleen de eigenaar van {node} kan de logs daar lezen.",
+                "desktopNode": "Nog niet beschikbaar op dit soort node.",
+                "killSwitch": "Volgen gestopt: alle computers zijn gestopt.",
+                "killSwitchTab": "Alle computers zijn gestopt. Logs zijn weer te openen zodra de stop is opgeheven.",
+                "lost": "De livefeed is weggevallen: open de log opnieuw om verder te gaan."
+            },
+            "a11y": {
+                "sources": "Logbronnen",
+                "region": "Log: {source}",
+                "following": "Volgt",
+                "paused": "Gepauzeerd, {count} nieuwe regels"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Hoofdmap",
+                "checkout": "{name} (checkout)",
+                "workspace": "Hoofdmap van de werkruimte",
+                "loading": "Mappen lezen op {node}…"
+            },
+            "breadcrumb": {
+                "label": "Map",
+                "top": "Bovenste niveau van {root}"
+            },
+            "hidden": "Verborgen bestanden",
+            "refresh": "Vernieuwen",
+            "loading": "Inhoud van {folder} ophalen…",
+            "grid": {
+                "label": "Bestanden in {folder}",
+                "name": "Naam",
+                "size": "Grootte",
+                "modified": "Gewijzigd",
+                "kind": "Soort",
+                "select": "{name} selecteren",
+                "selectAll": "Alles selecteren",
+                "parent": "Eén map omhoog",
+                "empty": "Deze map is leeg.",
+                "truncated": "De eerste {shown} van {total} items worden getoond. Selecteer minder dan 5.000 items tegelijk.",
+                "open": "{name} openen",
+                "kinds": {
+                    "file": "bestand",
+                    "folder": "map",
+                    "link": "link",
+                    "other": "overig"
+                },
+                "flags": {
+                    "credential": "lijkt op een referentie",
+                    "linkInside": "link (blijft binnen de hoofdmap)",
+                    "linkOutside": "verwijst buiten de hoofdmap",
+                    "linkBroken": "kapotte link"
+                },
+                "keyboardHint": "Pijltoetsen verplaatsen, Spatie selecteert, Enter opent, Backspace gaat omhoog."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# geselecteerd} other {# geselecteerd}} · {size}",
+                "download": "Downloaden",
+                "upload": "Bestanden uploaden",
+                "uploadFolder": "Een map uploaden",
+                "copy": "Naar een andere computer kopiëren…",
+                "delete": "Verwijderen",
+                "tooMany": "Selecteer minder dan 5.000 items",
+                "checking": "Controleren…",
+                "dropHint": "Zet bestanden hier neer om ze naar {folder} te uploaden"
+            },
+            "conflicts": {
+                "title": "{count} van {total} items bestaan al in {folder}",
+                "line": "{size} · gewijzigd {when} op {node}",
+                "replace": "Vervangen",
+                "skip": "Overslaan",
+                "others": "{count, plural, =0 {} one {Het andere item is nieuw.} other {De andere # items zijn nieuw.}}",
+                "cancel": "Annuleren",
+                "skipAll": "Alles overslaan",
+                "replaceAll": "Alles vervangen",
+                "upload": "Uploaden",
+                "tooManyChoices": "Te veel afzonderlijke keuzes: gebruik \"Alles vervangen\" of \"Alles overslaan\"."
+            },
+            "delete": {
+                "titleOne": "{name} van {node} verwijderen?",
+                "titleMany": "{count} items uit {folder} op {node} verwijderen?",
+                "body": "Dit kan niet ongedaan worden gemaakt.",
+                "typeOne": "Typ de naam om te bevestigen:",
+                "typeMany": "Typ de naam van de map ({name}) om te bevestigen:",
+                "cancel": "Annuleren",
+                "confirm": "Verwijderen",
+                "working": "Verwijderen…",
+                "done": "{count, plural, one {# item verwijderd.} other {# items verwijderd.}}"
+            },
+            "credential": {
+                "title": "Dit lijkt een bestand met referenties ({name}). Toch downloaden?",
+                "titleMany": "{count, plural, one {# bestand lijkt referenties te bevatten} other {# bestanden lijken referenties te bevatten}} ({name}…). Toch downloaden?",
+                "body": "Het wordt alleen naar je browser verzonden.",
+                "cancel": "Annuleren",
+                "confirm": "Downloaden",
+                "titleCopy": "Dit lijkt een bestand met referenties ({name}). Toch kopiëren?"
+            },
+            "operations": {
+                "title": "Bewerkingen",
+                "download": "⬇ {label} → je browser",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Annuleren",
+                "done": "Klaar: {size} in {seconds} s",
+                "cancelled": "Geannuleerd: {moved} overgezet, er is niets onvolledigs op {node} achtergebleven.",
+                "interrupted": "Onderbroken: {node} ging offline na {moved}.",
+                "failed": "Mislukt: {hint}",
+                "starting": "Starten…",
+                "uploaded": "{count, plural, one {# item geüpload} other {# items geüpload}}: {replaced} vervangen, {skipped} overgeslagen."
+            },
+            "footer": {
+                "roots": "Alleen deze hoofdmappen zijn zichtbaar op {node}: {list}.",
+                "checkouts": "{count, plural, one {# checkout} other {# checkouts}}",
+                "workspace": "de hoofdmap van de werkruimte",
+                "howRoots": "Zo werken hoofdmappen",
+                "cost": "Overdrachten kosten geen credits; deze heeft {current} via Ever Works overgezet. Vandaag: {today}.",
+                "costIdle": "Overdrachten kosten geen credits. Vandaag: {today} via Ever Works."
+            },
+            "states": {
+                "offline": "{node} is offline, laatst gezien {relative}",
+                "offlineNever": "{node} is offline",
+                "consentMissing": "Machinebeheer is uitgeschakeld op {node}",
+                "consentCommand": "Voer dit uit op {node}:",
+                "noRoots": "{node} heeft geen mappen die Ever Works mag tonen",
+                "noRootsCommand": "Voeg er een toe op {node}:",
+                "permissionDenied": "Alleen de eigenaar van {node} kan door de bestanden daar bladeren",
+                "desktopNode": "Nog niet beschikbaar op dit soort computer",
+                "killSwitch": "Alle computers zijn gestopt",
+                "unreachable": "{node} kon niet worden bereikt",
+                "listError": "{node} kon de inhoud van deze map niet ophalen",
+                "tryAgain": "Opnieuw"
+            },
+            "errors": {
+                "entries": "Selecteer minder dan 5.000 items",
+                "bytes": "Eén overdracht is maximaal 2 GB: selecteer minder",
+                "name": "{name} heeft een naam die deze computer niet accepteert",
+                "generic": "Er is iets misgegaan: {hint}"
+            },
+            "a11y": {
+                "notices": "Meldingen over bestanden"
+            },
+            "copy": {
+                "title": "{count, plural, one {# item} other {# items}} ({size}) kopiëren van {node}",
+                "through": "Gaat via Ever Works; {from} en {to} communiceren nooit rechtstreeks met elkaar.",
+                "another": "de andere computer",
+                "computer": "Naar computer",
+                "loading": "Je computers worden gelezen…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "nog niet beschikbaar op dit soort computer",
+                    "offline": "offline",
+                    "unmanaged": "beheer uitgeschakeld",
+                    "noFolders": "geen gedeelde mappen"
+                },
+                "root": "Hoofdmap",
+                "folder": "Map",
+                "badFolder": "Dat pad valt buiten de hoofdmap",
+                "browse": "Mappen",
+                "cancel": "Annuleren",
+                "submit": "Controleren en kopiëren",
+                "unreachable": "Die computer kon niet worden bereikt",
+                "started": "{count, plural, one {# item} other {# items}} kopiëren naar {node}…"
+            }
         }
     },
     "everConnect": {

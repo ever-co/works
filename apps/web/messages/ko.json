@@ -13233,6 +13233,254 @@
                 "needsYou": "조치 필요",
                 "recent": "최근 세션"
             }
+        },
+        "logs": {
+            "palette": "{name}의 로그",
+            "groups": {
+                "system": "시스템",
+                "files": "파일",
+                "containers": "컨테이너",
+                "services": "서비스",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "시스템 로그",
+                "file": "파일",
+                "container": "컨테이너",
+                "service": "서비스",
+                "runner": "Actions 러너"
+            },
+            "sources": {
+                "title": "소스",
+                "refresh": "로그 목록 새로 고침",
+                "every": "{seconds}초",
+                "loading": "{node}에 로그를 요청하는 중…",
+                "rootOnly": "root 전용",
+                "needsAdmin": "관리자 권한 필요",
+                "gone": "없어짐",
+                "failed": "실패",
+                "openFile": "파일 열기…",
+                "openFilePlaceholder": "파일 열기… 예: /var/log/nginx/error.log",
+                "openFileNotAbsolute": "/ 또는 드라이브 문자로 시작하는 전체 경로를 입력하세요."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "왼쪽에서 로그를 선택하면 내용을 볼 수 있습니다.",
+                "live": "● 실시간",
+                "reconnecting": "○ 다시 연결 중",
+                "pause": "일시 중지",
+                "resume": "재개",
+                "follow": "따라가기",
+                "following": "따라가는 중",
+                "notFollowing": "따라가지 않는 중입니다. 맨 아래로 스크롤하면 다시 따라갑니다.",
+                "filterPlaceholder": "필터…",
+                "copySelection": "선택 영역 복사",
+                "copyAllShown": "표시된 내용 모두 복사",
+                "copied": "복사됨",
+                "download": "표시된 줄 다운로드",
+                "jumpToLatest": "↓ 새 줄 {count}개: 최신으로 이동",
+                "reopen": "다시 열기",
+                "loadEarlier": "이전 500줄 불러오기",
+                "loadingEarlier": "이전 줄을 불러오는 중…",
+                "noEarlier": "이전 줄 없음",
+                "noEarlierContainer": "컨테이너 로그의 이전 줄은 여기에 보관되지 않습니다. 보관량은 Docker 로그 드라이버가 제한합니다",
+                "levelError": "✖ 오류",
+                "levelWarning": "⚠ 경고",
+                "footerFollowing": "따라가는 중",
+                "footerPaused": "일시 중지됨 · 새 줄 {count}개",
+                "footerFiltered": "{held}줄 중 {shown}줄 표시 · 필터: {filter}",
+                "footerHeld": "{count}줄 보관 중",
+                "footerBytes": "{bytes} 읽음",
+                "footerRedactions": "{count, plural, other {가려진 항목 #개}}",
+                "footerDropped": "{count}줄 건너뜀: 로그가 연결 속도보다 빠릅니다",
+                "footerDiscarded": "오래된 {count}줄 삭제됨(최대 5,000줄 보관)",
+                "mergedTitle": "{title} · 소스 {count}개 · {node}",
+                "mergedTitleNoName": "로그 {count}개 병합됨 · {node}",
+                "mergedHint": "Ctrl 또는 ⌘ 키를 누른 채 소스를 클릭하면 이 보기에 추가됩니다(최대 12개)."
+            },
+            "notices": {
+                "groupMembership": "이 사용자의 항목만 표시됩니다. 전체 시스템 로그를 보려면 {node}에서 다음을 실행하고:",
+                "groupMembershipAfter": "다시 로그인하세요.",
+                "gone": "{source}이(가) 없어졌습니다",
+                "stopped": "{source}이(가) 중지되었습니다"
+            },
+            "states": {
+                "loading": "{node}에 마지막 500줄을 요청하는 중…",
+                "loadingSlow": "{node}이(가) 아직 응답하지 않았습니다. 사용 중일 수 있습니다.",
+                "loadingAbandoned": "{node}이(가) 응답하지 않았습니다",
+                "error": "{node}에서 {source}을(를) 읽을 수 없습니다",
+                "listError": "{node}의 로그 목록을 가져올 수 없습니다.",
+                "tryAgain": "다시 시도",
+                "empty": "{node}에 아직 읽을 로그가 없습니다",
+                "emptyBody": "이 컴퓨터의 공유 폴더에 로그 파일이 없고, 컨테이너도 없으며, 노드의 사용자가 시스템 로그를 읽을 수 없습니다. --files-root로 폴더를 공유하거나 Docker를 설치한 뒤 다시 확인하세요.",
+                "offline": "{node}은(는) 오프라인입니다(마지막 확인 {relative}).",
+                "offlineNever": "{node}은(는) 오프라인입니다.",
+                "unreachable": "{node}은(는) 지금 연결되어 있지 않습니다.",
+                "consentMissing": "로그를 보려면 이 컴퓨터에서 머신 관리를 켜야 합니다.",
+                "consentCommand": "{node}에서 다음 명령을 실행하세요:",
+                "permissionDenied": "{node}의 소유자만 로그를 읽을 수 있습니다.",
+                "desktopNode": "이 종류의 노드에서는 아직 사용할 수 없습니다.",
+                "killSwitch": "따라가기 중지됨: 모든 컴퓨터가 중지되었습니다.",
+                "killSwitchTab": "모든 컴퓨터가 중지되었습니다. 중지가 해제되면 로그를 다시 열 수 있습니다.",
+                "lost": "실시간 연결이 끊어졌습니다. 계속하려면 다시 여세요."
+            },
+            "a11y": {
+                "sources": "로그 소스",
+                "region": "로그: {source}",
+                "following": "따라가는 중",
+                "paused": "일시 중지됨, 새 줄 {count}개"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "루트",
+                "checkout": "{name}(체크아웃)",
+                "workspace": "워크스페이스 루트",
+                "loading": "{node}의 폴더를 읽는 중…"
+            },
+            "breadcrumb": {
+                "label": "폴더",
+                "top": "{root}의 최상위"
+            },
+            "hidden": "숨김 파일",
+            "refresh": "새로 고침",
+            "loading": "{folder}의 목록을 가져오는 중…",
+            "grid": {
+                "label": "{folder}의 파일",
+                "name": "이름",
+                "size": "크기",
+                "modified": "수정한 날짜",
+                "kind": "종류",
+                "select": "{name} 선택",
+                "selectAll": "모두 선택",
+                "parent": "상위 폴더로",
+                "empty": "이 폴더는 비어 있습니다.",
+                "truncated": "항목 {total}개 중 처음 {shown}개를 표시합니다. 한 번에 5,000개 미만으로 선택하세요.",
+                "open": "{name} 열기",
+                "kinds": {
+                    "file": "파일",
+                    "folder": "폴더",
+                    "link": "링크",
+                    "other": "기타"
+                },
+                "flags": {
+                    "credential": "자격 증명으로 보임",
+                    "linkInside": "링크(루트 내부)",
+                    "linkOutside": "루트 외부를 가리킴",
+                    "linkBroken": "끊어진 링크"
+                },
+                "keyboardHint": "화살표 키로 이동, Space로 선택, Enter로 열기, Backspace로 상위 폴더 이동."
+            },
+            "actions": {
+                "selected": "{count, plural, other {#개 선택됨}} · {size}",
+                "download": "다운로드",
+                "upload": "파일 업로드",
+                "uploadFolder": "폴더 업로드",
+                "copy": "다른 컴퓨터로 복사…",
+                "delete": "삭제",
+                "tooMany": "항목을 5,000개 미만으로 선택하세요",
+                "checking": "확인 중…",
+                "dropHint": "여기에 파일을 놓으면 {folder}에 업로드됩니다"
+            },
+            "conflicts": {
+                "title": "항목 {total}개 중 {count}개가 {folder}에 이미 있습니다",
+                "line": "{size} · {node}에서 {when}에 수정됨",
+                "replace": "바꾸기",
+                "skip": "건너뛰기",
+                "others": "{count, plural, =0 {} other {나머지 항목 #개는 새 항목입니다.}}",
+                "cancel": "취소",
+                "skipAll": "모두 건너뛰기",
+                "replaceAll": "모두 바꾸기",
+                "upload": "업로드",
+                "tooManyChoices": "개별 선택이 너무 많습니다. 모두 바꾸기 또는 모두 건너뛰기를 사용하세요."
+            },
+            "delete": {
+                "titleOne": "{node}에서 {name}을(를) 삭제할까요?",
+                "titleMany": "{node}의 {folder}에서 항목 {count}개를 삭제할까요?",
+                "body": "이 작업은 되돌릴 수 없습니다.",
+                "typeOne": "확인하려면 이름을 입력하세요:",
+                "typeMany": "확인하려면 폴더 이름({name})을 입력하세요:",
+                "cancel": "취소",
+                "confirm": "삭제",
+                "working": "삭제 중…",
+                "done": "{count, plural, other {항목 #개를 삭제했습니다.}}"
+            },
+            "credential": {
+                "title": "자격 증명 파일로 보입니다({name}). 그래도 다운로드할까요?",
+                "titleMany": "{count, plural, other {파일 #개가 자격 증명 파일로 보입니다}}({name}…). 그래도 다운로드할까요?",
+                "body": "내 브라우저로만 전송됩니다.",
+                "cancel": "취소",
+                "confirm": "다운로드",
+                "titleCopy": "자격 증명 파일로 보입니다({name}). 그래도 복사할까요?"
+            },
+            "operations": {
+                "title": "작업",
+                "download": "⬇ {label} → 내 브라우저",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "취소",
+                "done": "완료: {size}, {seconds}초",
+                "cancelled": "취소됨: {moved} 전송됨. {node}에 불완전한 파일은 남지 않았습니다.",
+                "interrupted": "중단됨: {moved} 전송 후 {node}이(가) 오프라인이 되었습니다.",
+                "failed": "실패: {hint}",
+                "starting": "시작 중…",
+                "uploaded": "{count, plural, other {항목 #개 업로드됨}}: {replaced}개 바꿈, {skipped}개 건너뜀."
+            },
+            "footer": {
+                "roots": "{node}에서는 다음 루트만 볼 수 있습니다: {list}.",
+                "checkouts": "{count, plural, other {체크아웃 #개}}",
+                "workspace": "워크스페이스 루트",
+                "howRoots": "루트의 작동 방식",
+                "cost": "전송에는 크레딧이 들지 않습니다. 이번 전송으로 {current}이(가) Ever Works를 거쳐 이동했습니다. 오늘: {today}.",
+                "costIdle": "전송에는 크레딧이 들지 않습니다. 오늘 Ever Works를 거친 전송량: {today}."
+            },
+            "states": {
+                "offline": "{node}은(는) 오프라인입니다(마지막 확인 {relative})",
+                "offlineNever": "{node}은(는) 오프라인입니다",
+                "consentMissing": "{node}의 머신 관리가 꺼져 있습니다",
+                "consentCommand": "{node}에서 다음 명령을 실행하세요:",
+                "noRoots": "{node}에 Ever Works가 표시할 수 있는 폴더가 없습니다",
+                "noRootsCommand": "{node}에서 폴더를 추가하세요:",
+                "permissionDenied": "{node}의 소유자만 파일을 탐색할 수 있습니다",
+                "desktopNode": "이 종류의 컴퓨터에서는 아직 사용할 수 없습니다",
+                "killSwitch": "모든 컴퓨터가 중지됨",
+                "unreachable": "{node}에 연결할 수 없습니다",
+                "listError": "{node}에서 이 폴더의 목록을 가져올 수 없습니다",
+                "tryAgain": "다시 시도"
+            },
+            "errors": {
+                "entries": "항목을 5,000개 미만으로 선택하세요",
+                "bytes": "한 번에 최대 2 GB까지 전송할 수 있습니다. 더 적게 선택하세요",
+                "name": "{name}은(는) 이 컴퓨터에서 사용할 수 없는 이름입니다",
+                "generic": "문제가 발생했습니다: {hint}"
+            },
+            "a11y": {
+                "notices": "파일 알림"
+            },
+            "copy": {
+                "title": "{node}에서 항목 {count, plural, other {#개}}({size}) 복사",
+                "through": "Ever Works를 거쳐 전송됩니다. {from}과(와) {to}은(는) 서로 직접 통신하지 않습니다.",
+                "another": "다른 쪽 컴퓨터",
+                "computer": "대상 컴퓨터",
+                "loading": "내 컴퓨터를 읽는 중…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "이 종류의 컴퓨터에서는 아직 사용할 수 없음",
+                    "offline": "오프라인",
+                    "unmanaged": "관리 꺼짐",
+                    "noFolders": "공유 폴더 없음"
+                },
+                "root": "루트",
+                "folder": "폴더",
+                "badFolder": "이 경로는 루트를 벗어납니다",
+                "browse": "폴더",
+                "cancel": "취소",
+                "submit": "확인 후 복사",
+                "unreachable": "해당 컴퓨터에 연결할 수 없습니다",
+                "started": "{node}(으)로 항목 {count, plural, other {#개}} 복사 중…"
+            }
         }
     },
     "everConnect": {

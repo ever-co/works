@@ -14,6 +14,8 @@ const ENGLISH_LEAF_COUNTS = {
     sessionGit: 154,
     checkouts: 144,
     sessions: 282,
+    logs: 88,
+    files: 121,
 };
 
 /** Leaves of these groups that nothing in the app reads: the translated bundles leave them out. */
@@ -32,6 +34,17 @@ const NOT_READ = new Set<string>([
     'sessions.replay.storageFailed',
     'sessions.replay.close',
     'sessions.attention.peopleOnly',
+    'logs.sources.outsideRoots',
+    'logs.notices.fastLog',
+    'logs.shortcuts.filter',
+    'logs.shortcuts.pause',
+    'logs.shortcuts.latest',
+    'logs.shortcuts.clear',
+    'logs.shortcuts.copy',
+    'files.breadcrumb.up',
+    'files.actions.copySoon',
+    'files.operations.copyTo',
+    'files.a11y.operations',
 ]);
 
 /** Product names, code and bare placeholders read the same everywhere. */
@@ -47,6 +60,12 @@ const SAME_IN_EVERY_LOCALE = new Set<string>([
     'sessions.detail.size',
     'sessions.detail.bandwidth',
     'sessions.list.dayHeading',
+    'logs.groups.withCount',
+    'logs.viewer.title',
+    'files.operations.upload',
+    'files.operations.copy',
+    'files.operations.running',
+    'files.operations.runningNoTotal',
 ]);
 
 /** Locales whose own word is spelled like the English one. */
@@ -224,6 +243,29 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'sessions.byComputer.online': ['de', 'it', 'nl'],
     'sessions.byComputer.offline': ['de', 'it', 'nl'],
     'sessions.byComputer.sessions': ['fr'],
+    'logs.groups.system': ['de', 'pl'],
+    'logs.groups.containers': ['nl'],
+    'logs.groups.services': ['fr', 'nl'],
+    'logs.kinds.file': ['id', 'it'],
+    'logs.kinds.container': ['it', 'nl', 'tr', 'vi'],
+    'logs.kinds.service': ['fr', 'nl'],
+    'logs.sources.title': ['fr'],
+    'logs.sources.every': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
+    'logs.viewer.live': ['de', 'nl'],
+    'logs.viewer.levelError': ['es'],
+    'logs.viewer.mergedTitle': ['fr'],
+    'logs.states.offlineNever': ['nl'],
+    'logs.a11y.region': ['id', 'it', 'nl', 'pl', 'pt'],
+    'files.roots.checkout': ['es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
+    'files.breadcrumb.label': ['id', 'pl'],
+    'files.grid.name': ['de'],
+    'files.grid.kinds.file': ['id', 'it'],
+    'files.grid.kinds.folder': ['id', 'pl'],
+    'files.grid.kinds.link': ['nl', 'pt'],
+    'files.footer.checkouts': ['es', 'fr', 'nl', 'pt'],
+    'files.states.offlineNever': ['nl'],
+    'files.copy.reasons.offline': ['de', 'it', 'nl'],
+    'files.copy.folder': ['id', 'pl'],
 };
 
 const SAMPLE_NUMBER = 3;

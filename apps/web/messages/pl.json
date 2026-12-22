@@ -13233,6 +13233,254 @@
                 "needsYou": "Czeka na Ciebie",
                 "recent": "Ostatnie sesje"
             }
+        },
+        "logs": {
+            "palette": "Logi na {name}",
+            "groups": {
+                "system": "System",
+                "files": "Pliki",
+                "containers": "Kontenery",
+                "services": "Usługi",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "log systemowy",
+                "file": "plik",
+                "container": "kontener",
+                "service": "usługa",
+                "runner": "runner Actions"
+            },
+            "sources": {
+                "title": "Źródła",
+                "refresh": "Odśwież listę logów",
+                "every": "{seconds} s",
+                "loading": "Pobieranie listy logów z {node}…",
+                "rootOnly": "tylko root",
+                "needsAdmin": "wymaga administratora",
+                "gone": "już nie istnieje",
+                "failed": "niepowodzenie",
+                "openFile": "Otwórz plik…",
+                "openFilePlaceholder": "Otwórz plik… np. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Wpisz pełną ścieżkę, zaczynającą się od / lub litery dysku."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Wybierz log po lewej, aby go odczytać.",
+                "live": "● NA ŻYWO",
+                "reconnecting": "○ PONOWNE ŁĄCZENIE",
+                "pause": "Wstrzymaj",
+                "resume": "Wznów",
+                "follow": "Śledź",
+                "following": "Śledzenie włączone",
+                "notFollowing": "Śledzenie wyłączone: przewiń na sam dół, aby je wznowić.",
+                "filterPlaceholder": "filtruj…",
+                "copySelection": "Kopiuj zaznaczenie",
+                "copyAllShown": "Kopiuj wszystko, co widać",
+                "copied": "Skopiowano",
+                "download": "Pobierz widoczne wiersze",
+                "jumpToLatest": "↓ nowe wiersze: {count}, przejdź do najnowszych",
+                "reopen": "Otwórz ponownie",
+                "loadEarlier": "Wczytaj 500 wcześniejszych",
+                "loadingEarlier": "Wczytywanie wcześniejszych wierszy…",
+                "noEarlier": "Brak wcześniejszych wierszy",
+                "noEarlierContainer": "Logi kontenerów nie mają tu wcześniejszych wierszy: ogranicza je sterownik logów Dockera",
+                "levelError": "✖ błąd",
+                "levelWarning": "⚠ ostrzeżenie",
+                "footerFollowing": "Śledzenie włączone",
+                "footerPaused": "Wstrzymano · nowe wiersze: {count}",
+                "footerFiltered": "widoczne wiersze: {shown} z {held} · filtr: {filter}",
+                "footerHeld": "wiersze w pamięci: {count}",
+                "footerBytes": "odczytano {bytes}",
+                "footerRedactions": "{count, plural, one {# ukryty sekret} few {# ukryte sekrety} many {# ukrytych sekretów} other {# ukrytego sekretu}}",
+                "footerDropped": "Pominięte wiersze: {count} (log jest szybszy niż łącze)",
+                "footerDiscarded": "Odrzucone starsze wiersze: {count} (w pamięci najwyżej 5000)",
+                "mergedTitle": "{title} · źródła: {count} · {node}",
+                "mergedTitleNoName": "Połączone logi: {count} · {node}",
+                "mergedHint": "Kliknij źródło z klawiszem Ctrl lub ⌘, aby dodać je do tego widoku (do 12)."
+            },
+            "notices": {
+                "groupMembership": "Tylko wpisy tego użytkownika. Aby zobaczyć cały log systemowy, uruchom na {node}:",
+                "groupMembershipAfter": "i zaloguj się ponownie do systemu.",
+                "gone": "{source} już nie istnieje",
+                "stopped": "{source}: zatrzymano"
+            },
+            "states": {
+                "loading": "Pobieranie ostatnich 500 wierszy z {node}…",
+                "loadingSlow": "{node} jeszcze nie odpowiada. Może być zajęty.",
+                "loadingAbandoned": "{node} nie odpowiedział",
+                "error": "Nie udało się odczytać {source} na {node}",
+                "listError": "Nie udało się pobrać listy logów na {node}.",
+                "tryAgain": "Spróbuj ponownie",
+                "empty": "Na {node} nie ma jeszcze nic do odczytania",
+                "emptyBody": "W udostępnionych folderach tego komputera nie ma plików logów, nie ma kontenerów, a użytkownik węzła nie może czytać logu systemowego. Udostępnij folder za pomocą --files-root albo zainstaluj Dockera i wróć tutaj.",
+                "offline": "{node} jest rozłączony (ostatnio widziany {relative}).",
+                "offlineNever": "{node} jest rozłączony.",
+                "unreachable": "{node} nie jest teraz połączony.",
+                "consentMissing": "Logi wymagają włączonego zarządzania na tym komputerze.",
+                "consentCommand": "Uruchom to na {node}:",
+                "permissionDenied": "Tylko właściciel {node} może czytać jego logi.",
+                "desktopNode": "Jeszcze niedostępne na tym rodzaju węzła.",
+                "killSwitch": "Śledzenie zatrzymane: wszystkie komputery są zatrzymane.",
+                "killSwitchTab": "Wszystkie komputery są zatrzymane. Logi znów się otworzą, gdy zatrzymanie zostanie odwołane.",
+                "lost": "Utracono podgląd na żywo: otwórz ponownie, aby kontynuować."
+            },
+            "a11y": {
+                "sources": "Źródła logów",
+                "region": "Log: {source}",
+                "following": "Śledzenie włączone",
+                "paused": "Wstrzymano, nowe wiersze: {count}"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Folder główny",
+                "checkout": "{name} (checkout)",
+                "workspace": "Folder główny obszaru roboczego",
+                "loading": "Odczytywanie folderów na {node}…"
+            },
+            "breadcrumb": {
+                "label": "Folder",
+                "top": "Na samą górę: {root}"
+            },
+            "hidden": "Ukryte pliki",
+            "refresh": "Odśwież",
+            "loading": "Wczytywanie zawartości: {folder}…",
+            "grid": {
+                "label": "Pliki w {folder}",
+                "name": "Nazwa",
+                "size": "Rozmiar",
+                "modified": "Zmodyfikowano",
+                "kind": "Rodzaj",
+                "select": "Zaznacz {name}",
+                "selectAll": "Zaznacz wszystko",
+                "parent": "Folder wyżej",
+                "empty": "Ten folder jest pusty.",
+                "truncated": "Pokazano pierwsze {shown} z {total} elementów. Zaznacz naraz mniej niż 5000 elementów.",
+                "open": "Otwórz {name}",
+                "kinds": {
+                    "file": "plik",
+                    "folder": "folder",
+                    "link": "dowiązanie",
+                    "other": "inne"
+                },
+                "flags": {
+                    "credential": "wygląda na poświadczenie",
+                    "linkInside": "dowiązanie (wewnątrz folderu głównego)",
+                    "linkOutside": "prowadzi poza folder główny",
+                    "linkBroken": "uszkodzone dowiązanie"
+                },
+                "keyboardHint": "Strzałki przesuwają, Spacja zaznacza, Enter otwiera, Backspace przechodzi wyżej."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# zaznaczony} few {# zaznaczone} many {# zaznaczonych} other {# zaznaczonego}} · {size}",
+                "download": "Pobierz",
+                "upload": "Prześlij pliki",
+                "uploadFolder": "Prześlij folder",
+                "copy": "Kopiuj na inny komputer…",
+                "delete": "Usuń",
+                "tooMany": "Zaznacz mniej niż 5000 elementów",
+                "checking": "Sprawdzanie…",
+                "dropHint": "Upuść pliki tutaj, aby przesłać je do {folder}"
+            },
+            "conflicts": {
+                "title": "{count} z {total} elementów już istnieje w {folder}",
+                "line": "{size} · zmodyfikowano {when} ({node})",
+                "replace": "Zastąp",
+                "skip": "Pomiń",
+                "others": "{count, plural, =0 {} one {Pozostały element jest nowy.} few {Pozostałe # elementy są nowe.} many {Pozostałe elementy (#) są nowe.} other {Pozostałe elementy (#) są nowe.}}",
+                "cancel": "Anuluj",
+                "skipAll": "Pomiń wszystkie",
+                "replaceAll": "Zastąp wszystkie",
+                "upload": "Prześlij",
+                "tooManyChoices": "Zbyt wiele pojedynczych wyborów: użyj „Zastąp wszystkie” lub „Pomiń wszystkie”."
+            },
+            "delete": {
+                "titleOne": "Usunąć {name} z {node}?",
+                "titleMany": "Usunąć elementy ({count}) z {folder} na {node}?",
+                "body": "Tej operacji nie można cofnąć.",
+                "typeOne": "Wpisz nazwę elementu, aby potwierdzić:",
+                "typeMany": "Wpisz nazwę folderu ({name}), aby potwierdzić:",
+                "cancel": "Anuluj",
+                "confirm": "Usuń",
+                "working": "Usuwanie…",
+                "done": "{count, plural, one {Usunięto # element.} few {Usunięto # elementy.} many {Usunięto # elementów.} other {Usunięto # elementu.}}"
+            },
+            "credential": {
+                "title": "To wygląda na plik z poświadczeniami ({name}). Pobrać mimo to?",
+                "titleMany": "{count, plural, one {# plik wygląda na plik z poświadczeniami} few {# pliki wyglądają na pliki z poświadczeniami} many {# plików wygląda na pliki z poświadczeniami} other {# pliku wygląda na plik z poświadczeniami}} ({name}…). Pobrać mimo to?",
+                "body": "Trafi tylko do Twojej przeglądarki.",
+                "cancel": "Anuluj",
+                "confirm": "Pobierz",
+                "titleCopy": "To wygląda na plik z poświadczeniami ({name}). Skopiować mimo to?"
+            },
+            "operations": {
+                "title": "Operacje",
+                "download": "⬇ {label} → Twoja przeglądarka",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Anuluj",
+                "done": "Gotowe: {size} w {seconds} s",
+                "cancelled": "Anulowano: przesłano {moved}; na {node} nie zostały żadne niepełne pliki.",
+                "interrupted": "Przerwano: {node} rozłączył się po {moved}.",
+                "failed": "Niepowodzenie: {hint}",
+                "starting": "Uruchamianie…",
+                "uploaded": "{count, plural, one {Przesłano # element} few {Przesłano # elementy} many {Przesłano # elementów} other {Przesłano # elementu}}; zastąpiono: {replaced}, pominięto: {skipped}."
+            },
+            "footer": {
+                "roots": "Na {node} widać tylko te foldery główne: {list}.",
+                "checkouts": "{count, plural, one {# checkout} few {# checkouty} many {# checkoutów} other {# checkoutu}}",
+                "workspace": "folder główny obszaru roboczego",
+                "howRoots": "Jak działają foldery główne",
+                "cost": "Transfery nie zużywają kredytów; ten przesłał już {current} przez Ever Works. Dzisiaj: {today}.",
+                "costIdle": "Transfery nie zużywają kredytów. Dzisiaj: {today} przez Ever Works."
+            },
+            "states": {
+                "offline": "{node} jest rozłączony (ostatni kontakt {relative})",
+                "offlineNever": "{node} jest rozłączony",
+                "consentMissing": "Zarządzanie jest wyłączone na {node}",
+                "consentCommand": "Uruchom to na {node}:",
+                "noRoots": "{node} nie ma folderów, które Ever Works może pokazać",
+                "noRootsCommand": "Dodaj folder na {node}:",
+                "permissionDenied": "Tylko właściciel {node} może przeglądać jego pliki",
+                "desktopNode": "Jeszcze niedostępne na tym rodzaju komputera",
+                "killSwitch": "Wszystkie komputery są zatrzymane",
+                "unreachable": "Nie udało się połączyć z {node}",
+                "listError": "Nie udało się wczytać tego folderu na {node}",
+                "tryAgain": "Spróbuj ponownie"
+            },
+            "errors": {
+                "entries": "Zaznacz mniej niż 5000 elementów",
+                "bytes": "Jeden transfer przenosi najwyżej 2 GB: zaznacz mniej",
+                "name": "{name} ma nazwę, której ten komputer nie przyjmuje",
+                "generic": "Coś poszło nie tak: {hint}"
+            },
+            "a11y": {
+                "notices": "Powiadomienia o plikach"
+            },
+            "copy": {
+                "title": "Kopiuj {count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}} ({size}) z {node}",
+                "through": "Kopia idzie przez Ever Works; {from} i {to} nigdy nie łączą się ze sobą.",
+                "another": "drugi komputer",
+                "computer": "Na komputer",
+                "loading": "Wczytywanie Twoich komputerów…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "jeszcze niedostępne na tym rodzaju komputera",
+                    "offline": "rozłączony",
+                    "unmanaged": "zarządzanie wyłączone",
+                    "noFolders": "brak udostępnionych folderów"
+                },
+                "root": "Folder główny",
+                "folder": "Folder",
+                "badFolder": "Ta ścieżka wychodzi poza folder główny",
+                "browse": "Foldery",
+                "cancel": "Anuluj",
+                "submit": "Sprawdź i skopiuj",
+                "unreachable": "Nie udało się połączyć z tym komputerem",
+                "started": "Kopiowanie na {node}: {count, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}…"
+            }
         }
     },
     "everConnect": {

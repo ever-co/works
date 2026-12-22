@@ -13232,6 +13232,254 @@
                 "needsYou": "Wartet auf Sie",
                 "recent": "Letzte Sitzungen"
             }
+        },
+        "logs": {
+            "palette": "Protokolle auf {name}",
+            "groups": {
+                "system": "System",
+                "files": "Dateien",
+                "containers": "Container",
+                "services": "Dienste",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "Systemprotokoll",
+                "file": "Datei",
+                "container": "Container",
+                "service": "Dienst",
+                "runner": "Actions-Runner"
+            },
+            "sources": {
+                "title": "Quellen",
+                "refresh": "Liste der Protokolle aktualisieren",
+                "every": "{seconds} s",
+                "loading": "Protokolle von {node} werden abgefragt…",
+                "rootOnly": "nur root",
+                "needsAdmin": "erfordert Administrator",
+                "gone": "nicht mehr da",
+                "failed": "fehlgeschlagen",
+                "openFile": "Datei öffnen…",
+                "openFilePlaceholder": "Datei öffnen… z. B. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Geben Sie einen vollständigen Pfad ein, der mit / oder einem Laufwerksbuchstaben beginnt."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Wählen Sie links ein Protokoll aus, um es zu lesen.",
+                "live": "● LIVE",
+                "reconnecting": "○ VERBINDET ERNEUT",
+                "pause": "Pausieren",
+                "resume": "Fortsetzen",
+                "follow": "Folgen",
+                "following": "Folgt",
+                "notFollowing": "Folgt nicht mehr: Scrollen Sie ans Ende, um wieder zu folgen.",
+                "filterPlaceholder": "filtern…",
+                "copySelection": "Auswahl kopieren",
+                "copyAllShown": "Alles Angezeigte kopieren",
+                "copied": "Kopiert",
+                "download": "Angezeigte Zeilen herunterladen",
+                "jumpToLatest": "↓ {count} neue Zeilen: zu den neuesten springen",
+                "reopen": "Erneut öffnen",
+                "loadEarlier": "500 frühere laden",
+                "loadingEarlier": "Frühere Zeilen werden geladen…",
+                "noEarlier": "Keine früheren Zeilen",
+                "noEarlierContainer": "Containerprotokolle reichen hier nicht weiter zurück: Der Log-Treiber von Docker begrenzt sie",
+                "levelError": "✖ Fehler",
+                "levelWarning": "⚠ Warnung",
+                "footerFollowing": "Folgt",
+                "footerPaused": "Pausiert · {count} neue Zeilen",
+                "footerFiltered": "{shown} von {held} Zeilen angezeigt · Filter: {filter}",
+                "footerHeld": "{count} Zeilen im Speicher",
+                "footerBytes": "{bytes} gelesen",
+                "footerRedactions": "{count, plural, one {# Schwärzung} other {# Schwärzungen}}",
+                "footerDropped": "{count} Zeilen übersprungen: Das Protokoll ist schneller als die Verbindung",
+                "footerDiscarded": "{count} ältere Zeilen verworfen (höchstens 5.000 im Speicher)",
+                "mergedTitle": "{title} · {count} Quellen · {node}",
+                "mergedTitleNoName": "{count} Protokolle zusammengeführt · {node}",
+                "mergedHint": "Mit Ctrl- oder ⌘-Klick auf eine Quelle fügen Sie sie dieser Ansicht hinzu (bis zu 12)."
+            },
+            "notices": {
+                "groupMembership": "Nur die Einträge dieses Benutzers. Um das ganze Systemprotokoll zu sehen, führen Sie auf {node} aus:",
+                "groupMembershipAfter": "und melden Sie sich erneut an.",
+                "gone": "{source} ist nicht mehr vorhanden",
+                "stopped": "{source} wurde gestoppt"
+            },
+            "states": {
+                "loading": "Die letzten 500 Zeilen werden von {node} abgefragt…",
+                "loadingSlow": "{node} hat noch nicht geantwortet. Der Computer ist möglicherweise beschäftigt.",
+                "loadingAbandoned": "{node} hat nicht geantwortet",
+                "error": "{source} auf {node} konnte nicht gelesen werden",
+                "listError": "Die Protokolle auf {node} konnten nicht aufgelistet werden.",
+                "tryAgain": "Erneut versuchen",
+                "empty": "Auf {node} gibt es noch nichts zu lesen",
+                "emptyBody": "Keine Protokolldateien in den freigegebenen Ordnern dieses Computers, keine Container, und der Benutzer des Nodes kann das Systemprotokoll nicht lesen. Geben Sie mit --files-root einen Ordner frei oder installieren Sie Docker und kommen Sie dann zurück.",
+                "offline": "{node} ist offline, zuletzt gesehen {relative}.",
+                "offlineNever": "{node} ist offline.",
+                "unreachable": "{node} ist gerade nicht verbunden.",
+                "consentMissing": "Für Protokolle muss die Geräteverwaltung auf diesem Computer aktiviert sein.",
+                "consentCommand": "Führen Sie dies auf {node} aus:",
+                "permissionDenied": "Nur der Besitzer von {node} kann die Protokolle dort lesen.",
+                "desktopNode": "Für diese Art von Node noch nicht verfügbar.",
+                "killSwitch": "Folgen beendet: Alle Computer sind gestoppt.",
+                "killSwitchTab": "Alle Computer sind gestoppt. Protokolle lassen sich wieder öffnen, sobald der Stopp aufgehoben ist.",
+                "lost": "Live-Übertragung verloren: Öffnen Sie das Protokoll erneut, um fortzufahren."
+            },
+            "a11y": {
+                "sources": "Protokollquellen",
+                "region": "Protokoll: {source}",
+                "following": "Folgt",
+                "paused": "Pausiert, {count} neue Zeilen"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Stammordner",
+                "checkout": "{name} (Checkout)",
+                "workspace": "Stammordner des Arbeitsbereichs",
+                "loading": "Ordner auf {node} werden gelesen…"
+            },
+            "breadcrumb": {
+                "label": "Ordner",
+                "top": "Oberste Ebene von {root}"
+            },
+            "hidden": "Versteckte Dateien",
+            "refresh": "Aktualisieren",
+            "loading": "{folder} wird aufgelistet…",
+            "grid": {
+                "label": "Dateien in {folder}",
+                "name": "Name",
+                "size": "Größe",
+                "modified": "Geändert",
+                "kind": "Typ",
+                "select": "{name} auswählen",
+                "selectAll": "Alle auswählen",
+                "parent": "Einen Ordner nach oben",
+                "empty": "Dieser Ordner ist leer.",
+                "truncated": "Die ersten {shown} von {total} Elementen werden angezeigt. Wählen Sie jeweils weniger als 5.000 Elemente aus.",
+                "open": "{name} öffnen",
+                "kinds": {
+                    "file": "Datei",
+                    "folder": "Ordner",
+                    "link": "Verknüpfung",
+                    "other": "Sonstiges"
+                },
+                "flags": {
+                    "credential": "sieht nach Anmeldedaten aus",
+                    "linkInside": "Verknüpfung (bleibt im Stammordner)",
+                    "linkOutside": "zeigt aus dem Stammordner heraus",
+                    "linkBroken": "defekte Verknüpfung"
+                },
+                "keyboardHint": "Pfeiltasten bewegen, Leertaste wählt aus, Eingabetaste öffnet, Rücktaste geht nach oben."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}} · {size}",
+                "download": "Herunterladen",
+                "upload": "Dateien hochladen",
+                "uploadFolder": "Ordner hochladen",
+                "copy": "Auf anderen Computer kopieren…",
+                "delete": "Löschen",
+                "tooMany": "Wählen Sie weniger als 5.000 Elemente aus",
+                "checking": "Wird geprüft…",
+                "dropHint": "Dateien hier ablegen, um sie in {folder} hochzuladen"
+            },
+            "conflicts": {
+                "title": "{count} von {total} Elementen sind in {folder} bereits vorhanden",
+                "line": "{size} · geändert am {when} auf {node}",
+                "replace": "Ersetzen",
+                "skip": "Überspringen",
+                "others": "{count, plural, =0 {} one {Das andere Element ist neu.} other {Die anderen # Elemente sind neu.}}",
+                "cancel": "Abbrechen",
+                "skipAll": "Alle überspringen",
+                "replaceAll": "Alle ersetzen",
+                "upload": "Hochladen",
+                "tooManyChoices": "Zu viele einzelne Entscheidungen: Verwenden Sie „Alle ersetzen“ oder „Alle überspringen“."
+            },
+            "delete": {
+                "titleOne": "{name} von {node} löschen?",
+                "titleMany": "{count} Elemente aus {folder} auf {node} löschen?",
+                "body": "Dies kann nicht rückgängig gemacht werden.",
+                "typeOne": "Geben Sie zur Bestätigung den Namen ein:",
+                "typeMany": "Geben Sie zur Bestätigung den Namen des Ordners ({name}) ein:",
+                "cancel": "Abbrechen",
+                "confirm": "Löschen",
+                "working": "Wird gelöscht…",
+                "done": "{count, plural, one {# Element gelöscht.} other {# Elemente gelöscht.}}"
+            },
+            "credential": {
+                "title": "Dies sieht nach einer Datei mit Anmeldedaten aus ({name}). Trotzdem herunterladen?",
+                "titleMany": "{count, plural, one {# Datei sieht nach einer Datei mit Anmeldedaten aus} other {# Dateien sehen nach Dateien mit Anmeldedaten aus}} ({name}…). Trotzdem herunterladen?",
+                "body": "Sie wird nur an Ihren Browser gesendet.",
+                "cancel": "Abbrechen",
+                "confirm": "Herunterladen",
+                "titleCopy": "Dies sieht nach einer Datei mit Anmeldedaten aus ({name}). Trotzdem kopieren?"
+            },
+            "operations": {
+                "title": "Vorgänge",
+                "download": "⬇ {label} → Ihr Browser",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Abbrechen",
+                "done": "Fertig: {size} in {seconds} s",
+                "cancelled": "Abgebrochen: {moved} übertragen, auf {node} blieb nichts Unvollständiges zurück.",
+                "interrupted": "Unterbrochen: {node} ging nach {moved} offline.",
+                "failed": "Fehlgeschlagen: {hint}",
+                "starting": "Wird gestartet…",
+                "uploaded": "{count, plural, one {# Element hochgeladen} other {# Elemente hochgeladen}}: {replaced} ersetzt, {skipped} übersprungen."
+            },
+            "footer": {
+                "roots": "Auf {node} sind nur diese Stammordner sichtbar: {list}.",
+                "checkouts": "{count, plural, one {# Checkout} other {# Checkouts}}",
+                "workspace": "der Stammordner des Arbeitsbereichs",
+                "howRoots": "So funktionieren Stammordner",
+                "cost": "Übertragungen verbrauchen keine Credits. Diese hat bisher {current} über Ever Works übertragen. Heute: {today}.",
+                "costIdle": "Übertragungen verbrauchen keine Credits. Heute: {today} über Ever Works."
+            },
+            "states": {
+                "offline": "{node} ist offline, zuletzt gesehen {relative}",
+                "offlineNever": "{node} ist offline",
+                "consentMissing": "Die Geräteverwaltung ist auf {node} deaktiviert",
+                "consentCommand": "Führen Sie dies auf {node} aus:",
+                "noRoots": "Auf {node} gibt es keine Ordner, die Ever Works anzeigen darf",
+                "noRootsCommand": "Fügen Sie auf {node} einen hinzu:",
+                "permissionDenied": "Nur der Besitzer von {node} kann die Dateien dort durchsuchen",
+                "desktopNode": "Für diese Art von Computer noch nicht verfügbar",
+                "killSwitch": "Alle Computer sind gestoppt",
+                "unreachable": "{node} konnte nicht erreicht werden",
+                "listError": "{node} konnte diesen Ordner nicht auflisten",
+                "tryAgain": "Erneut versuchen"
+            },
+            "errors": {
+                "entries": "Wählen Sie weniger als 5.000 Elemente aus",
+                "bytes": "Eine Übertragung umfasst höchstens 2 GB: Wählen Sie weniger aus",
+                "name": "{name} hat einen Namen, den dieser Computer nicht annimmt",
+                "generic": "Etwas ist schiefgelaufen: {hint}"
+            },
+            "a11y": {
+                "notices": "Dateimeldungen"
+            },
+            "copy": {
+                "title": "{count, plural, one {# Element} other {# Elemente}} ({size}) von {node} kopieren",
+                "through": "Läuft über Ever Works. {from} und {to} kommunizieren nie direkt miteinander.",
+                "another": "der andere Computer",
+                "computer": "Zielcomputer",
+                "loading": "Ihre Computer werden gelesen…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "für diese Art von Computer noch nicht verfügbar",
+                    "offline": "offline",
+                    "unmanaged": "Verwaltung deaktiviert",
+                    "noFolders": "keine freigegebenen Ordner"
+                },
+                "root": "Stammordner",
+                "folder": "Ordner",
+                "badFolder": "Dieser Pfad führt aus seinem Stammordner heraus",
+                "browse": "Ordner",
+                "cancel": "Abbrechen",
+                "submit": "Prüfen und kopieren",
+                "unreachable": "Dieser Computer konnte nicht erreicht werden",
+                "started": "{count, plural, one {# Element wird} other {# Elemente werden}} auf {node} kopiert…"
+            }
         }
     },
     "everConnect": {

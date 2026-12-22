@@ -13233,6 +13233,254 @@
                 "needsYou": "需要您处理",
                 "recent": "最近的会话"
             }
+        },
+        "logs": {
+            "palette": "{name} 上的日志",
+            "groups": {
+                "system": "系统",
+                "files": "文件",
+                "containers": "容器",
+                "services": "服务",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "系统日志",
+                "file": "文件",
+                "container": "容器",
+                "service": "服务",
+                "runner": "Actions 运行器"
+            },
+            "sources": {
+                "title": "来源",
+                "refresh": "刷新日志列表",
+                "every": "{seconds} 秒",
+                "loading": "正在向 {node} 请求日志…",
+                "rootOnly": "仅限 root",
+                "needsAdmin": "需要管理员权限",
+                "gone": "已不存在",
+                "failed": "失败",
+                "openFile": "打开文件…",
+                "openFilePlaceholder": "打开文件… 例如 /var/log/nginx/error.log",
+                "openFileNotAbsolute": "请输入完整路径，以 / 或盘符开头。"
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "在左侧选择一个日志即可查看。",
+                "live": "● 实时",
+                "reconnecting": "○ 正在重新连接",
+                "pause": "暂停",
+                "resume": "恢复",
+                "follow": "跟随",
+                "following": "跟随中",
+                "notFollowing": "未在跟随。滚动到底部即可继续跟随。",
+                "filterPlaceholder": "筛选…",
+                "copySelection": "复制所选内容",
+                "copyAllShown": "复制全部显示内容",
+                "copied": "已复制",
+                "download": "下载显示的行",
+                "jumpToLatest": "↓ {count} 行新内容：跳到最新",
+                "reopen": "重新打开",
+                "loadEarlier": "加载更早的 500 行",
+                "loadingEarlier": "正在加载更早的行…",
+                "noEarlier": "没有更早的行",
+                "noEarlierContainer": "容器日志不会在此保留更早的行，保留量由 Docker 日志驱动限制",
+                "levelError": "✖ 错误",
+                "levelWarning": "⚠ 警告",
+                "footerFollowing": "跟随中",
+                "footerPaused": "已暂停 · {count} 行新内容",
+                "footerFiltered": "显示 {held} 行中的 {shown} 行 · 筛选：{filter}",
+                "footerHeld": "已保留 {count} 行",
+                "footerBytes": "已读取 {bytes}",
+                "footerRedactions": "{count, plural, other {# 处已遮盖}}",
+                "footerDropped": "已跳过 {count} 行：日志产生速度超过了连接速度",
+                "footerDiscarded": "已丢弃较早的 {count} 行（最多保留 5,000 行）",
+                "mergedTitle": "{title} · {count} 个来源 · {node}",
+                "mergedTitleNoName": "已合并 {count} 个日志 · {node}",
+                "mergedHint": "按住 Ctrl 或 ⌘ 并点击来源，可将其添加到此视图（最多 12 个）。"
+            },
+            "notices": {
+                "groupMembership": "仅显示此用户的条目。要查看完整的系统日志，请在 {node} 上运行：",
+                "groupMembershipAfter": "然后重新登录。",
+                "gone": "{source} 已不存在",
+                "stopped": "{source} 已停止"
+            },
+            "states": {
+                "loading": "正在向 {node} 请求最后 500 行…",
+                "loadingSlow": "{node} 尚未响应，可能正忙。",
+                "loadingAbandoned": "{node} 没有响应",
+                "error": "无法读取 {node} 上的 {source}",
+                "listError": "无法列出 {node} 上的日志。",
+                "tryAgain": "重试",
+                "empty": "{node} 上还没有可读取的日志",
+                "emptyBody": "此计算机的共享文件夹中没有日志文件，也没有容器，并且节点的用户无法读取系统日志。请使用 --files-root 共享文件夹，或安装 Docker，然后再回来查看。",
+                "offline": "{node} 已离线（最后在线 {relative}）。",
+                "offlineNever": "{node} 已离线。",
+                "unreachable": "{node} 当前未连接。",
+                "consentMissing": "要查看日志，需要为此计算机开启机器管理。",
+                "consentCommand": "在 {node} 上运行以下命令：",
+                "permissionDenied": "只有 {node} 的所有者才能读取其日志。",
+                "desktopNode": "此类节点暂不支持。",
+                "killSwitch": "已停止跟随：所有计算机均已停止。",
+                "killSwitchTab": "所有计算机均已停止。停止解除后即可重新打开日志。",
+                "lost": "实时连接已断开。请重新打开以继续。"
+            },
+            "a11y": {
+                "sources": "日志来源",
+                "region": "日志：{source}",
+                "following": "跟随中",
+                "paused": "已暂停，{count} 行新内容"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "根目录",
+                "checkout": "{name}（工作副本）",
+                "workspace": "工作区根目录",
+                "loading": "正在读取 {node} 上的文件夹…"
+            },
+            "breadcrumb": {
+                "label": "文件夹",
+                "top": "{root} 的顶层"
+            },
+            "hidden": "隐藏文件",
+            "refresh": "刷新",
+            "loading": "正在列出 {folder}…",
+            "grid": {
+                "label": "{folder} 中的文件",
+                "name": "名称",
+                "size": "大小",
+                "modified": "修改时间",
+                "kind": "类型",
+                "select": "选择 {name}",
+                "selectAll": "全选",
+                "parent": "上一级文件夹",
+                "empty": "此文件夹为空。",
+                "truncated": "正在显示 {total} 个项目中的前 {shown} 个。每次请选择少于 5,000 个项目。",
+                "open": "打开 {name}",
+                "kinds": {
+                    "file": "文件",
+                    "folder": "文件夹",
+                    "link": "链接",
+                    "other": "其他"
+                },
+                "flags": {
+                    "credential": "疑似凭据",
+                    "linkInside": "链接（在根目录内）",
+                    "linkOutside": "指向根目录之外",
+                    "linkBroken": "失效链接"
+                },
+                "keyboardHint": "方向键移动，Space 选择，Enter 打开，Backspace 返回上一级。"
+            },
+            "actions": {
+                "selected": "{count, plural, other {已选择 # 项}} · {size}",
+                "download": "下载",
+                "upload": "上传文件",
+                "uploadFolder": "上传文件夹",
+                "copy": "复制到另一台计算机…",
+                "delete": "删除",
+                "tooMany": "请选择少于 5,000 个项目",
+                "checking": "正在检查…",
+                "dropHint": "将文件拖放到此处，即可上传到 {folder}"
+            },
+            "conflicts": {
+                "title": "{total} 个项目中有 {count} 个已存在于 {folder}",
+                "line": "{size} · 在 {node} 上的修改时间：{when}",
+                "replace": "替换",
+                "skip": "跳过",
+                "others": "{count, plural, =0 {} other {其余 # 个项目是新的。}}",
+                "cancel": "取消",
+                "skipAll": "全部跳过",
+                "replaceAll": "全部替换",
+                "upload": "上传",
+                "tooManyChoices": "单独选择的项目过多，请使用“全部替换”或“全部跳过”。"
+            },
+            "delete": {
+                "titleOne": "要从 {node} 删除 {name} 吗？",
+                "titleMany": "要从 {node} 上的 {folder} 删除 {count} 个项目吗？",
+                "body": "此操作无法撤销。",
+                "typeOne": "输入其名称以确认：",
+                "typeMany": "输入文件夹名称（{name}）以确认：",
+                "cancel": "取消",
+                "confirm": "删除",
+                "working": "正在删除…",
+                "done": "{count, plural, other {已删除 # 个项目。}}"
+            },
+            "credential": {
+                "title": "这看起来像是凭据文件（{name}）。仍要下载吗？",
+                "titleMany": "{count, plural, other {# 个文件看起来像是凭据文件}}（{name}…）。仍要下载吗？",
+                "body": "它只会发送到您的浏览器。",
+                "cancel": "取消",
+                "confirm": "下载",
+                "titleCopy": "这看起来像是凭据文件（{name}）。仍要复制吗？"
+            },
+            "operations": {
+                "title": "操作",
+                "download": "⬇ {label} → 您的浏览器",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "取消",
+                "done": "已完成：{size}，用时 {seconds} 秒",
+                "cancelled": "已取消：已传输 {moved}；{node} 上没有留下不完整的文件。",
+                "interrupted": "已中断：传输 {moved} 后 {node} 离线。",
+                "failed": "失败：{hint}",
+                "starting": "正在启动…",
+                "uploaded": "{count, plural, other {已上传 # 个项目}}：替换 {replaced} 个，跳过 {skipped} 个。"
+            },
+            "footer": {
+                "roots": "{node} 上仅可看到以下根目录：{list}。",
+                "checkouts": "{count, plural, other {# 个工作副本}}",
+                "workspace": "工作区根目录",
+                "howRoots": "根目录的工作方式",
+                "cost": "传输不消耗积分；本次已通过 Ever Works 传输 {current}。今天：{today}。",
+                "costIdle": "传输不消耗积分。今天通过 Ever Works 传输：{today}。"
+            },
+            "states": {
+                "offline": "{node} 已离线（最后在线 {relative}）",
+                "offlineNever": "{node} 已离线",
+                "consentMissing": "{node} 上的机器管理已关闭",
+                "consentCommand": "在 {node} 上运行以下命令：",
+                "noRoots": "{node} 上没有 Ever Works 可以显示的文件夹",
+                "noRootsCommand": "在 {node} 上添加一个：",
+                "permissionDenied": "只有 {node} 的所有者才能浏览其文件",
+                "desktopNode": "此类计算机暂不支持",
+                "killSwitch": "所有计算机均已停止",
+                "unreachable": "无法连接到 {node}",
+                "listError": "{node} 无法列出此文件夹",
+                "tryAgain": "重试"
+            },
+            "errors": {
+                "entries": "请选择少于 5,000 个项目",
+                "bytes": "单次传输最多 2 GB，请减少所选内容",
+                "name": "此计算机不接受 {name} 这个名称",
+                "generic": "出了点问题：{hint}"
+            },
+            "a11y": {
+                "notices": "文件通知"
+            },
+            "copy": {
+                "title": "从 {node} 复制 {count, plural, other {# 个项目}}（{size}）",
+                "through": "通过 Ever Works 中转；{from} 和 {to} 之间不会直接通信。",
+                "another": "另一台计算机",
+                "computer": "目标计算机",
+                "loading": "正在读取您的计算机…",
+                "nodeUnavailable": "{name}：{reason}",
+                "reasons": {
+                    "desktopNode": "此类计算机暂不支持",
+                    "offline": "离线",
+                    "unmanaged": "管理已关闭",
+                    "noFolders": "没有共享文件夹"
+                },
+                "root": "根目录",
+                "folder": "文件夹",
+                "badFolder": "该路径超出了其根目录",
+                "browse": "文件夹",
+                "cancel": "取消",
+                "submit": "检查并复制",
+                "unreachable": "无法连接到该计算机",
+                "started": "正在将 {count, plural, other {# 个项目}}复制到 {node}…"
+            }
         }
     },
     "everConnect": {

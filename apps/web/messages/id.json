@@ -13233,6 +13233,254 @@
                 "needsYou": "Perlu tindakan",
                 "recent": "Sesi terbaru"
             }
+        },
+        "logs": {
+            "palette": "Log di {name}",
+            "groups": {
+                "system": "Sistem",
+                "files": "File",
+                "containers": "Kontainer",
+                "services": "Layanan",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "log sistem",
+                "file": "file",
+                "container": "kontainer",
+                "service": "layanan",
+                "runner": "runner Actions"
+            },
+            "sources": {
+                "title": "Sumber",
+                "refresh": "Segarkan daftar log",
+                "every": "{seconds} dtk",
+                "loading": "Meminta daftar log dari {node}…",
+                "rootOnly": "hanya root",
+                "needsAdmin": "perlu administrator",
+                "gone": "sudah tidak ada",
+                "failed": "gagal",
+                "openFile": "Buka file…",
+                "openFilePlaceholder": "Buka file… mis. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Ketik jalur lengkap, diawali dengan / atau huruf drive."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Pilih log di sebelah kiri untuk membacanya.",
+                "live": "● LANGSUNG",
+                "reconnecting": "○ MENYAMBUNGKAN ULANG",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "follow": "Ikuti",
+                "following": "Mengikuti",
+                "notFollowing": "Tidak mengikuti. Gulir ke paling bawah untuk mengikuti lagi.",
+                "filterPlaceholder": "saring…",
+                "copySelection": "Salin pilihan",
+                "copyAllShown": "Salin semua yang ditampilkan",
+                "copied": "Disalin",
+                "download": "Unduh baris yang ditampilkan",
+                "jumpToLatest": "↓ {count} baris baru: lompat ke yang terbaru",
+                "reopen": "Buka lagi",
+                "loadEarlier": "Muat 500 baris sebelumnya",
+                "loadingEarlier": "Memuat baris sebelumnya…",
+                "noEarlier": "Tidak ada baris sebelumnya",
+                "noEarlierContainer": "Log kontainer tidak menyimpan baris sebelumnya di sini; driver log Docker membatasinya",
+                "levelError": "✖ kesalahan",
+                "levelWarning": "⚠ peringatan",
+                "footerFollowing": "Mengikuti",
+                "footerPaused": "Dijeda · {count} baris baru",
+                "footerFiltered": "menampilkan {shown} dari {held} baris · filter: {filter}",
+                "footerHeld": "{count} baris disimpan",
+                "footerBytes": "{bytes} dibaca",
+                "footerRedactions": "{count, plural, other {# bagian disamarkan}}",
+                "footerDropped": "{count} baris dilewati: log lebih cepat daripada koneksi",
+                "footerDiscarded": "{count} baris lama dibuang (maksimal 5.000 disimpan)",
+                "mergedTitle": "{title} · {count} sumber · {node}",
+                "mergedTitleNoName": "{count} log digabungkan · {node}",
+                "mergedHint": "Tahan Ctrl atau ⌘ lalu klik sumber untuk menambahkannya ke tampilan ini (hingga 12)."
+            },
+            "notices": {
+                "groupMembership": "Hanya entri pengguna ini. Untuk melihat seluruh log sistem, jalankan di {node}:",
+                "groupMembershipAfter": "lalu masuk lagi.",
+                "gone": "{source} sudah tidak ada",
+                "stopped": "{source} berhenti"
+            },
+            "states": {
+                "loading": "Meminta 500 baris terakhir dari {node}…",
+                "loadingSlow": "{node} belum menjawab. Mungkin sedang sibuk.",
+                "loadingAbandoned": "{node} tidak menjawab",
+                "error": "Tidak dapat membaca {source} di {node}",
+                "listError": "Tidak dapat menampilkan daftar log di {node}.",
+                "tryAgain": "Coba lagi",
+                "empty": "Belum ada yang bisa dibaca di {node}",
+                "emptyBody": "Tidak ada file log di folder yang dibagikan komputer ini, tidak ada kontainer, dan log sistem tidak dapat dibaca oleh pengguna node. Bagikan folder dengan --files-root, atau instal Docker, lalu kembali ke sini.",
+                "offline": "{node} terputus (terakhir terlihat {relative}).",
+                "offlineNever": "{node} terputus.",
+                "unreachable": "{node} sedang tidak terhubung.",
+                "consentMissing": "Untuk melihat log, pengelolaan mesin harus diaktifkan untuk komputer ini.",
+                "consentCommand": "Jalankan ini di {node}:",
+                "permissionDenied": "Hanya pemilik {node} yang dapat membaca log-nya.",
+                "desktopNode": "Belum tersedia di jenis node ini.",
+                "killSwitch": "Berhenti mengikuti: semua komputer dihentikan.",
+                "killSwitchTab": "Semua komputer dihentikan. Log dapat dibuka lagi setelah penghentian dicabut.",
+                "lost": "Aliran langsung terputus. Buka lagi untuk melanjutkan."
+            },
+            "a11y": {
+                "sources": "Sumber log",
+                "region": "Log: {source}",
+                "following": "Mengikuti",
+                "paused": "Dijeda, {count} baris baru"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Folder akar",
+                "checkout": "{name} (checkout)",
+                "workspace": "Akar ruang kerja",
+                "loading": "Membaca folder di {node}…"
+            },
+            "breadcrumb": {
+                "label": "Folder",
+                "top": "Tingkat teratas {root}"
+            },
+            "hidden": "File tersembunyi",
+            "refresh": "Segarkan",
+            "loading": "Membuat daftar isi {folder}…",
+            "grid": {
+                "label": "File di {folder}",
+                "name": "Nama",
+                "size": "Ukuran",
+                "modified": "Tanggal diubah",
+                "kind": "Jenis",
+                "select": "Pilih {name}",
+                "selectAll": "Pilih semua",
+                "parent": "Naik satu folder",
+                "empty": "Folder ini kosong.",
+                "truncated": "Menampilkan {shown} item pertama dari {total}. Pilih kurang dari 5.000 item sekaligus.",
+                "open": "Buka {name}",
+                "kinds": {
+                    "file": "file",
+                    "folder": "folder",
+                    "link": "tautan",
+                    "other": "lainnya"
+                },
+                "flags": {
+                    "credential": "mirip kredensial",
+                    "linkInside": "tautan (tetap di dalam folder akar)",
+                    "linkOutside": "mengarah ke luar folder akar",
+                    "linkBroken": "tautan rusak"
+                },
+                "keyboardHint": "Tombol panah untuk berpindah, Space untuk memilih, Enter untuk membuka, Backspace untuk naik."
+            },
+            "actions": {
+                "selected": "{count, plural, other {# dipilih}} · {size}",
+                "download": "Unduh",
+                "upload": "Unggah file",
+                "uploadFolder": "Unggah folder",
+                "copy": "Salin ke komputer lain…",
+                "delete": "Hapus",
+                "tooMany": "Pilih kurang dari 5.000 item",
+                "checking": "Memeriksa…",
+                "dropHint": "Letakkan file di sini untuk mengunggahnya ke {folder}"
+            },
+            "conflicts": {
+                "title": "{count} dari {total} item sudah ada di {folder}",
+                "line": "{size} · diubah {when} di {node}",
+                "replace": "Ganti",
+                "skip": "Lewati",
+                "others": "{count, plural, =0 {} other {# item lainnya baru.}}",
+                "cancel": "Batal",
+                "skipAll": "Lewati semua",
+                "replaceAll": "Ganti semua",
+                "upload": "Unggah",
+                "tooManyChoices": "Terlalu banyak pilihan satu per satu. Gunakan Ganti semua atau Lewati semua."
+            },
+            "delete": {
+                "titleOne": "Hapus {name} dari {node}?",
+                "titleMany": "Hapus {count} item dari {folder} di {node}?",
+                "body": "Tindakan ini tidak dapat dibatalkan.",
+                "typeOne": "Ketik namanya untuk mengonfirmasi:",
+                "typeMany": "Ketik nama folder ({name}) untuk mengonfirmasi:",
+                "cancel": "Batal",
+                "confirm": "Hapus",
+                "working": "Menghapus…",
+                "done": "{count, plural, other {# item dihapus.}}"
+            },
+            "credential": {
+                "title": "Ini tampaknya file kredensial ({name}). Tetap unduh?",
+                "titleMany": "{count, plural, other {# file tampaknya file kredensial}} ({name}…). Tetap unduh?",
+                "body": "Hanya dikirim ke browser Anda.",
+                "cancel": "Batal",
+                "confirm": "Unduh",
+                "titleCopy": "Ini tampaknya file kredensial ({name}). Tetap salin?"
+            },
+            "operations": {
+                "title": "Operasi",
+                "download": "⬇ {label} → browser Anda",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Batal",
+                "done": "Selesai: {size} dalam {seconds} dtk",
+                "cancelled": "Dibatalkan: {moved} dipindahkan; tidak ada file setengah jadi yang tertinggal di {node}.",
+                "interrupted": "Terhenti: {node} terputus setelah {moved}.",
+                "failed": "Gagal: {hint}",
+                "starting": "Memulai…",
+                "uploaded": "{count, plural, other {# item diunggah}}: {replaced} diganti, {skipped} dilewati."
+            },
+            "footer": {
+                "roots": "Hanya folder akar ini yang terlihat di {node}: {list}.",
+                "checkouts": "{count, plural, other {# checkout}}",
+                "workspace": "akar ruang kerja",
+                "howRoots": "Cara kerja folder akar",
+                "cost": "Transfer tidak memakai kredit; transfer ini telah memindahkan {current} melalui Ever Works. Hari ini: {today}.",
+                "costIdle": "Transfer tidak memakai kredit. Hari ini: {today} melalui Ever Works."
+            },
+            "states": {
+                "offline": "{node} terputus (terakhir terlihat {relative})",
+                "offlineNever": "{node} terputus",
+                "consentMissing": "Pengelolaan mesin dinonaktifkan di {node}",
+                "consentCommand": "Jalankan ini di {node}:",
+                "noRoots": "{node} tidak memiliki folder yang boleh ditampilkan Ever Works",
+                "noRootsCommand": "Tambahkan satu di {node}:",
+                "permissionDenied": "Hanya pemilik {node} yang dapat menelusuri file di dalamnya",
+                "desktopNode": "Belum tersedia di jenis komputer ini",
+                "killSwitch": "Semua komputer dihentikan",
+                "unreachable": "{node} tidak dapat dijangkau",
+                "listError": "{node} tidak dapat menampilkan isi folder ini",
+                "tryAgain": "Coba lagi"
+            },
+            "errors": {
+                "entries": "Pilih kurang dari 5.000 item",
+                "bytes": "Satu transfer memindahkan maksimal 2 GB. Kurangi pilihan Anda",
+                "name": "Nama {name} tidak dapat digunakan di komputer ini",
+                "generic": "Terjadi kesalahan: {hint}"
+            },
+            "a11y": {
+                "notices": "Pemberitahuan file"
+            },
+            "copy": {
+                "title": "Salin {count, plural, other {# item}} ({size}) dari {node}",
+                "through": "Melalui Ever Works; {from} dan {to} tidak pernah berkomunikasi langsung.",
+                "another": "komputer lainnya",
+                "computer": "Ke komputer",
+                "loading": "Membaca komputer Anda…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "belum tersedia di jenis komputer ini",
+                    "offline": "terputus",
+                    "unmanaged": "pengelolaan nonaktif",
+                    "noFolders": "tidak ada folder yang dibagikan"
+                },
+                "root": "Folder akar",
+                "folder": "Folder",
+                "badFolder": "Jalur itu keluar dari folder akarnya",
+                "browse": "Folder",
+                "cancel": "Batal",
+                "submit": "Periksa dan salin",
+                "unreachable": "Komputer itu tidak dapat dijangkau",
+                "started": "Menyalin {count, plural, other {# item}} ke {node}…"
+            }
         }
     },
     "everConnect": {

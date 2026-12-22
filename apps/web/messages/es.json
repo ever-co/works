@@ -13289,6 +13289,254 @@
                 "needsYou": "Te espera",
                 "recent": "Sesiones recientes"
             }
+        },
+        "logs": {
+            "palette": "Registros en {name}",
+            "groups": {
+                "system": "Sistema",
+                "files": "Archivos",
+                "containers": "Contenedores",
+                "services": "Servicios",
+                "withCount": "{group} ({count})"
+            },
+            "kinds": {
+                "system": "registro del sistema",
+                "file": "archivo",
+                "container": "contenedor",
+                "service": "servicio",
+                "runner": "Runner de Actions"
+            },
+            "sources": {
+                "title": "Fuentes",
+                "refresh": "Actualizar la lista de registros",
+                "every": "{seconds} s",
+                "loading": "Pidiendo los registros a {node}…",
+                "rootOnly": "solo root",
+                "needsAdmin": "requiere administrador",
+                "gone": "ya no existe",
+                "failed": "con error",
+                "openFile": "Abrir un archivo…",
+                "openFilePlaceholder": "Abrir un archivo… p. ej. /var/log/nginx/error.log",
+                "openFileNotAbsolute": "Escribe una ruta completa que empiece por / o una letra de unidad."
+            },
+            "viewer": {
+                "title": "{source} · {kind} · {node}",
+                "pick": "Elige un registro a la izquierda para leerlo.",
+                "live": "● EN VIVO",
+                "reconnecting": "○ RECONECTANDO",
+                "pause": "Pausar",
+                "resume": "Reanudar",
+                "follow": "Seguir",
+                "following": "Siguiendo",
+                "notFollowing": "Sin seguimiento: desplázate hasta el final para volver a seguir.",
+                "filterPlaceholder": "filtrar…",
+                "copySelection": "Copiar selección",
+                "copyAllShown": "Copiar todo lo mostrado",
+                "copied": "Copiado",
+                "download": "Descargar las líneas mostradas",
+                "jumpToLatest": "↓ {count} líneas nuevas: ir a las últimas",
+                "reopen": "Volver a abrir",
+                "loadEarlier": "Cargar 500 anteriores",
+                "loadingEarlier": "Cargando líneas anteriores…",
+                "noEarlier": "No hay líneas anteriores",
+                "noEarlierContainer": "Los registros de contenedores no guardan aquí líneas anteriores: el controlador de registros de Docker los limita",
+                "levelError": "✖ error",
+                "levelWarning": "⚠ aviso",
+                "footerFollowing": "Siguiendo",
+                "footerPaused": "En pausa · {count} líneas nuevas",
+                "footerFiltered": "mostrando {shown} de {held} líneas · filtro: {filter}",
+                "footerHeld": "{count} líneas en memoria",
+                "footerBytes": "{bytes} leídos",
+                "footerRedactions": "{count, plural, one {# secreto oculto} other {# secretos ocultos}}",
+                "footerDropped": "{count} líneas omitidas: el registro es más rápido que la conexión",
+                "footerDiscarded": "{count} líneas más antiguas descartadas (5000 como máximo en memoria)",
+                "mergedTitle": "{title} · {count} fuentes · {node}",
+                "mergedTitleNoName": "{count} registros combinados · {node}",
+                "mergedHint": "Haz clic en una fuente con Ctrl o ⌘ para agregarla a esta vista (hasta 12)."
+            },
+            "notices": {
+                "groupMembership": "Solo las entradas de este usuario. Para ver todo el registro del sistema, ejecuta en {node}:",
+                "groupMembershipAfter": "y vuelve a iniciar sesión.",
+                "gone": "{source} ya no existe",
+                "stopped": "{source} se detuvo"
+            },
+            "states": {
+                "loading": "Pidiendo las últimas 500 líneas a {node}…",
+                "loadingSlow": "{node} aún no ha respondido. Puede que la computadora esté ocupada.",
+                "loadingAbandoned": "{node} no respondió",
+                "error": "No se pudo leer {source} en {node}",
+                "listError": "No se pudieron listar los registros en {node}.",
+                "tryAgain": "Reintentar",
+                "empty": "Aún no hay nada que leer en {node}",
+                "emptyBody": "No hay archivos de registro en las carpetas compartidas de esta computadora ni contenedores, y el usuario del nodo no puede leer el registro del sistema. Comparte una carpeta con --files-root o instala Docker, y vuelve aquí.",
+                "offline": "{node} está sin conexión, última actividad {relative}.",
+                "offlineNever": "{node} está sin conexión.",
+                "unreachable": "{node} no está conectado en este momento.",
+                "consentMissing": "Para los registros, la gestión de la máquina debe estar activada en esta computadora.",
+                "consentCommand": "Ejecuta esto en {node}:",
+                "permissionDenied": "Solo el propietario de {node} puede leer sus registros.",
+                "desktopNode": "Aún no disponible en este tipo de nodo.",
+                "killSwitch": "Seguimiento detenido: todas las computadoras están detenidas.",
+                "killSwitchTab": "Todas las computadoras están detenidas. Los registros volverán a abrirse cuando se levante la parada.",
+                "lost": "Se perdió la transmisión en vivo: vuelve a abrir el registro para continuar."
+            },
+            "a11y": {
+                "sources": "Fuentes de registros",
+                "region": "Registro: {source}",
+                "following": "Siguiendo",
+                "paused": "En pausa, {count} líneas nuevas"
+            }
+        },
+        "files": {
+            "roots": {
+                "label": "Carpeta raíz",
+                "checkout": "{name} (checkout)",
+                "workspace": "Raíz del espacio de trabajo",
+                "loading": "Leyendo las carpetas de {node}…"
+            },
+            "breadcrumb": {
+                "label": "Carpeta",
+                "top": "Primer nivel de {root}"
+            },
+            "hidden": "Archivos ocultos",
+            "refresh": "Actualizar",
+            "loading": "Listando {folder}…",
+            "grid": {
+                "label": "Archivos en {folder}",
+                "name": "Nombre",
+                "size": "Tamaño",
+                "modified": "Modificado",
+                "kind": "Tipo",
+                "select": "Seleccionar {name}",
+                "selectAll": "Seleccionar todo",
+                "parent": "Ir a la carpeta superior",
+                "empty": "Esta carpeta está vacía.",
+                "truncated": "Mostrando los primeros {shown} de {total} elementos. Selecciona menos de 5000 elementos a la vez.",
+                "open": "Abrir {name}",
+                "kinds": {
+                    "file": "archivo",
+                    "folder": "carpeta",
+                    "link": "enlace",
+                    "other": "otro"
+                },
+                "flags": {
+                    "credential": "parece una credencial",
+                    "linkInside": "enlace (no sale de la carpeta raíz)",
+                    "linkOutside": "apunta fuera de la carpeta raíz",
+                    "linkBroken": "enlace roto"
+                },
+                "keyboardHint": "Las flechas mueven, Espacio selecciona, Intro abre, Retroceso sube un nivel."
+            },
+            "actions": {
+                "selected": "{count, plural, one {# seleccionado} other {# seleccionados}} · {size}",
+                "download": "Descargar",
+                "upload": "Subir archivos",
+                "uploadFolder": "Subir una carpeta",
+                "copy": "Copiar a otra computadora…",
+                "delete": "Eliminar",
+                "tooMany": "Selecciona menos de 5000 elementos",
+                "checking": "Comprobando…",
+                "dropHint": "Suelta archivos aquí para subirlos a {folder}"
+            },
+            "conflicts": {
+                "title": "{count} de {total} elementos ya existen en {folder}",
+                "line": "{size} · modificado el {when} en {node}",
+                "replace": "Reemplazar",
+                "skip": "Omitir",
+                "others": "{count, plural, =0 {} one {El otro elemento es nuevo.} other {Los otros # elementos son nuevos.}}",
+                "cancel": "Cancelar",
+                "skipAll": "Omitir todo",
+                "replaceAll": "Reemplazar todo",
+                "upload": "Subir",
+                "tooManyChoices": "Demasiadas elecciones individuales: usa «Reemplazar todo» u «Omitir todo»."
+            },
+            "delete": {
+                "titleOne": "¿Eliminar {name} de {node}?",
+                "titleMany": "¿Eliminar {count} elementos de {folder} en {node}?",
+                "body": "Esto no se puede deshacer.",
+                "typeOne": "Escribe su nombre para confirmar:",
+                "typeMany": "Escribe el nombre de la carpeta ({name}) para confirmar:",
+                "cancel": "Cancelar",
+                "confirm": "Eliminar",
+                "working": "Eliminando…",
+                "done": "{count, plural, one {# elemento eliminado.} other {# elementos eliminados.}}"
+            },
+            "credential": {
+                "title": "Esto parece un archivo de credenciales ({name}). ¿Descargarlo de todos modos?",
+                "titleMany": "{count, plural, one {# archivo parece un archivo de credenciales} other {# archivos parecen archivos de credenciales}} ({name}…). ¿Descargar de todos modos?",
+                "body": "Solo se envía a tu navegador.",
+                "cancel": "Cancelar",
+                "confirm": "Descargar",
+                "titleCopy": "Esto parece un archivo de credenciales ({name}). ¿Copiarlo de todos modos?"
+            },
+            "operations": {
+                "title": "Operaciones",
+                "download": "⬇ {label} → tu navegador",
+                "upload": "⬆ {label} → {node}",
+                "copy": "⇄ {label} · {from} → {to}",
+                "running": "{percent}% · {speed}/s",
+                "runningNoTotal": "{moved} · {speed}/s",
+                "cancel": "Cancelar",
+                "done": "Listo: {size} en {seconds} s",
+                "cancelled": "Cancelado: {moved} transferidos; no quedó nada incompleto en {node}.",
+                "interrupted": "Interrumpido: {node} se quedó sin conexión después de {moved}.",
+                "failed": "Error: {hint}",
+                "starting": "Iniciando…",
+                "uploaded": "{count, plural, one {# elemento subido} other {# elementos subidos}}: {replaced} reemplazados, {skipped} omitidos."
+            },
+            "footer": {
+                "roots": "Solo estas carpetas raíz son visibles en {node}: {list}.",
+                "checkouts": "{count, plural, one {# checkout} other {# checkouts}}",
+                "workspace": "la raíz del espacio de trabajo",
+                "howRoots": "Cómo funcionan las carpetas raíz",
+                "cost": "Las transferencias no gastan créditos; esta ha movido {current} a través de Ever Works. Hoy: {today}.",
+                "costIdle": "Las transferencias no gastan créditos. Hoy: {today} a través de Ever Works."
+            },
+            "states": {
+                "offline": "{node} está sin conexión, última actividad {relative}",
+                "offlineNever": "{node} está sin conexión",
+                "consentMissing": "La gestión de la máquina está desactivada en {node}",
+                "consentCommand": "Ejecuta esto en {node}:",
+                "noRoots": "{node} no tiene carpetas que Ever Works pueda mostrar",
+                "noRootsCommand": "Agrega una en {node}:",
+                "permissionDenied": "Solo el propietario de {node} puede explorar sus archivos",
+                "desktopNode": "Aún no disponible en este tipo de computadora",
+                "killSwitch": "Todas las computadoras están detenidas",
+                "unreachable": "No se pudo acceder a {node}",
+                "listError": "{node} no pudo listar esta carpeta",
+                "tryAgain": "Reintentar"
+            },
+            "errors": {
+                "entries": "Selecciona menos de 5000 elementos",
+                "bytes": "Una transferencia mueve como máximo 2 GB: selecciona menos",
+                "name": "{name} tiene un nombre que esta computadora no admite",
+                "generic": "Algo salió mal: {hint}"
+            },
+            "a11y": {
+                "notices": "Avisos sobre archivos"
+            },
+            "copy": {
+                "title": "Copiar {count, plural, one {# elemento} other {# elementos}} ({size}) desde {node}",
+                "through": "Pasa por Ever Works; {from} y {to} nunca se comunican directamente.",
+                "another": "la otra computadora",
+                "computer": "A la computadora",
+                "loading": "Leyendo tus computadoras…",
+                "nodeUnavailable": "{name}: {reason}",
+                "reasons": {
+                    "desktopNode": "aún no disponible en este tipo de computadora",
+                    "offline": "sin conexión",
+                    "unmanaged": "gestión desactivada",
+                    "noFolders": "sin carpetas compartidas"
+                },
+                "root": "Carpeta raíz",
+                "folder": "Carpeta",
+                "badFolder": "Esa ruta sale de su carpeta raíz",
+                "browse": "Carpetas",
+                "cancel": "Cancelar",
+                "submit": "Comprobar y copiar",
+                "unreachable": "No se pudo acceder a esa computadora",
+                "started": "Copiando {count, plural, one {# elemento} other {# elementos}} a {node}…"
+            }
         }
     },
     "everConnect": {
