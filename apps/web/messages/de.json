@@ -4881,7 +4881,7 @@
                     "expiresAt": "Läuft ab",
                     "expired": "Abgelaufen",
                     "revoke": "Widerrufen",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Rotiert",
                     "revoked": "Registrierungstoken widerrufen.",
                     "revokeTitle": "Dieses Registrierungstoken widerrufen?",
                     "revokeDescription": "Das Token funktioniert sofort nicht mehr. Das Gerät, für das es erstellt wurde, kann sich erst registrieren, wenn Sie ein neues ausstellen.",

@@ -4881,7 +4881,7 @@
                     "expiresAt": "תוקף עד",
                     "expired": "פג תוקף",
                     "revoke": "ביטול",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "הוחלף",
                     "revoked": "אסימון ההרשמה בוטל.",
                     "revokeTitle": "לבטל את אסימון ההרשמה הזה?",
                     "revokeDescription": "האסימון יפסיק לעבוד מיד. המכונה שעבורה הונפק לא תוכל להירשם עד שתנפיקו אסימון חדש.",

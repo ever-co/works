@@ -4655,7 +4655,7 @@
                     "expiresAt": "만료",
                     "expired": "만료됨",
                     "revoke": "취소",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "교체됨",
                     "revoked": "등록 토큰이 취소되었습니다.",
                     "revokeTitle": "이 등록 토큰을 취소할까요?",
                     "revokeDescription": "토큰이 즉시 무효화됩니다. 이 토큰이 발급된 머신은 새 토큰을 발급할 때까지 등록할 수 없습니다.",

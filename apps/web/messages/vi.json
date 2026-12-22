@@ -4655,7 +4655,7 @@
                     "expiresAt": "Hết hạn",
                     "expired": "Đã hết hạn",
                     "revoke": "Thu hồi",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Đã xoay vòng",
                     "revoked": "Đã thu hồi token đăng ký.",
                     "revokeTitle": "Thu hồi token đăng ký này?",
                     "revokeDescription": "Token sẽ ngừng hoạt động ngay lập tức. Máy được cấp token này sẽ không thể đăng ký cho đến khi bạn cấp token mới.",

@@ -4655,7 +4655,7 @@
                     "expiresAt": "Sona erme",
                     "expired": "Süresi doldu",
                     "revoke": "İptal et",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Yenilendi",
                     "revoked": "Kayıt jetonu iptal edildi.",
                     "revokeTitle": "Bu kayıt jetonu iptal edilsin mi?",
                     "revokeDescription": "Jeton hemen çalışmayı durdurur. Oluşturulduğu makine, siz yenisini oluşturana kadar kaydolamaz.",

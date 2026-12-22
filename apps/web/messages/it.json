@@ -4655,7 +4655,7 @@
                     "expiresAt": "Scade",
                     "expired": "Scaduto",
                     "revoke": "Revoca",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Ruotato",
                     "revoked": "Token di registrazione revocato.",
                     "revokeTitle": "Revocare questo token di registrazione?",
                     "revokeDescription": "Il token smette subito di funzionare. La macchina per cui è stato creato non potrà registrarsi finché non ne emetti uno nuovo.",

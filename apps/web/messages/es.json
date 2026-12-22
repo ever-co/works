@@ -4881,7 +4881,7 @@
                     "expiresAt": "Expira",
                     "expired": "Expirado",
                     "revoke": "Revocar",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Rotado",
                     "revoked": "Token de inscripción revocado.",
                     "revokeTitle": "¿Revocar este token de inscripción?",
                     "revokeDescription": "El token deja de funcionar de inmediato. La máquina para la que se creó no podrá inscribirse hasta que emitas uno nuevo.",

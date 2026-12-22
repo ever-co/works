@@ -4655,7 +4655,7 @@
                     "expiresAt": "หมดอายุ",
                     "expired": "หมดอายุแล้ว",
                     "revoke": "เพิกถอน",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "หมุนเวียนแล้ว",
                     "revoked": "เพิกถอนโทเค็นลงทะเบียนแล้ว",
                     "revokeTitle": "เพิกถอนโทเค็นลงทะเบียนนี้หรือไม่?",
                     "revokeDescription": "โทเค็นจะหยุดทำงานทันที เครื่องที่โทเค็นนี้สร้างขึ้นมาให้จะลงทะเบียนไม่ได้จนกว่าคุณจะออกโทเค็นใหม่",

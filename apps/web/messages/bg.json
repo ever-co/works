@@ -4881,7 +4881,7 @@
                     "expiresAt": "Изтича",
                     "expired": "Изтекъл",
                     "revoke": "Анулирай",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Сменен",
                     "revoked": "Токенът за регистрация е анулиран.",
                     "revokeTitle": "Да се анулира ли този токен за регистрация?",
                     "revokeDescription": "Токенът спира да работи веднага. Машината, за която е издаден, няма да може да се регистрира, докато не издадете нов.",

@@ -4655,7 +4655,7 @@
                     "expiresAt": "Berakhir",
                     "expired": "Kedaluwarsa",
                     "revoke": "Cabut",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Dirotasi",
                     "revoked": "Token pendaftaran dicabut.",
                     "revokeTitle": "Cabut token pendaftaran ini?",
                     "revokeDescription": "Token langsung berhenti berfungsi. Mesin yang menjadi tujuan token ini tidak akan dapat mendaftar sampai Anda membuat token baru.",

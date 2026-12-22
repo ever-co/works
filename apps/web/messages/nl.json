@@ -4655,7 +4655,7 @@
                     "expiresAt": "Verloopt",
                     "expired": "Verlopen",
                     "revoke": "Intrekken",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Geroteerd",
                     "revoked": "Registratietoken ingetrokken.",
                     "revokeTitle": "Dit registratietoken intrekken?",
                     "revokeDescription": "Het token werkt direct niet meer. De machine waarvoor het is aangemaakt, kan zich pas registreren als je een nieuw token aanmaakt.",

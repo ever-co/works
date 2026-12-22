@@ -4881,7 +4881,7 @@
                     "expiresAt": "Expire",
                     "expired": "Expiré",
                     "revoke": "Révoquer",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Renouvelé",
                     "revoked": "Jeton d’inscription révoqué.",
                     "revokeTitle": "Révoquer ce jeton d’inscription ?",
                     "revokeDescription": "Le jeton cesse immédiatement de fonctionner. La machine pour laquelle il a été créé ne pourra pas s’inscrire tant que vous n’en aurez pas émis un nouveau.",

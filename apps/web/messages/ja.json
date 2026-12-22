@@ -4655,7 +4655,7 @@
                     "expiresAt": "有効期限",
                     "expired": "期限切れ",
                     "revoke": "取り消す",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "ローテーション済み",
                     "revoked": "登録トークンを取り消しました。",
                     "revokeTitle": "この登録トークンを取り消しますか？",
                     "revokeDescription": "トークンはすぐに使えなくなります。このトークンの発行対象だったマシンは、新しいトークンを発行するまで登録できません。",

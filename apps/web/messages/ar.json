@@ -4881,7 +4881,7 @@
                     "expiresAt": "تاريخ الانتهاء",
                     "expired": "منتهي الصلاحية",
                     "revoke": "إبطال",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "تم التدوير",
                     "revoked": "تم إبطال رمز التسجيل.",
                     "revokeTitle": "هل تريد إبطال رمز التسجيل هذا؟",
                     "revokeDescription": "يتوقف الرمز عن العمل فورًا. لن تتمكن الآلة التي أُنشئ لها من التسجيل حتى تصدر رمزًا جديدًا.",

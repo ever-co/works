@@ -4655,7 +4655,7 @@
                     "expiresAt": "Истекает",
                     "expired": "Истёк",
                     "revoke": "Отозвать",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Сменён",
                     "revoked": "Токен регистрации отозван.",
                     "revokeTitle": "Отозвать этот токен регистрации?",
                     "revokeDescription": "Токен сразу перестанет работать. Машина, для которой он был создан, не сможет зарегистрироваться, пока вы не создадите новый.",

@@ -4655,7 +4655,7 @@
                     "expiresAt": "समाप्ति",
                     "expired": "समाप्त",
                     "revoke": "निरस्त करें",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "बदला गया",
                     "revoked": "एनरोलमेंट टोकन निरस्त किया गया।",
                     "revokeTitle": "यह एनरोलमेंट टोकन निरस्त करें?",
                     "revokeDescription": "टोकन तुरंत काम करना बंद कर देता है। जिस मशीन के लिए यह बनाया गया था, वह तब तक एनरोल नहीं हो पाएगी जब तक आप नया टोकन जारी नहीं करते।",

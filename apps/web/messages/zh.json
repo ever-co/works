@@ -4655,7 +4655,7 @@
                     "expiresAt": "过期时间",
                     "expired": "已过期",
                     "revoke": "撤销",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "已轮换",
                     "revoked": "注册令牌已撤销。",
                     "revokeTitle": "要撤销此注册令牌吗？",
                     "revokeDescription": "该令牌会立即失效。在您签发新令牌之前，它所对应的机器将无法注册。",
