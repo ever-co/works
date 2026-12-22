@@ -1,6 +1,6 @@
 import { Formats, hasLocale } from 'next-intl';
 import { routing } from './routing';
-import deepmerge from 'deepmerge';
+import { mergeMessages } from './merge-messages';
 
 import { getRequestConfig } from 'next-intl/server';
 
@@ -37,7 +37,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     const safeLocale = SAFE_LOCALE_RE.test(locale) ? locale : routing.defaultLocale;
     const userMessages = (await import(`../../messages/${safeLocale}.json`)).default;
     const defaultMessages = (await import(`../../messages/en.json`)).default;
-    const messages = deepmerge(defaultMessages, userMessages) as any;
+    const messages = mergeMessages(defaultMessages, userMessages) as any;
 
     return {
         locale,
