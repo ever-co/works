@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Использование платформы",
             "description": "Расходы всех пользователей и всех работ за текущий период. Только для операторов собственных установок.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "Общие расходы: {amount}",
+            "empty": "За этот период использование не зарегистрировано.",
+            "columnUser": "Пользователь",
+            "columnEmail": "Эл. почта",
             "columnWork": "Работа",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Единицы",
+            "columnCost": "Стоимость",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Список разрешённых сред выполнения арендатора",
+            "subtitle": "Собственный список этого арендатора, которым управляет оператор. Он накладывается на глобальный список разрешённых провайдеров среды выполнения заданий. Если список пуст, арендатор наследует глобальный. Изменения вступают в силу при следующем выборе среды диспетчером и записываются в журнал аудита.",
+            "gatingDisabledBanner": "Ограничение по арендаторам выключено. Список ниже сохранён, но не применяется, пока не задано EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Арендатор наследует глобальный список разрешённых (без собственных ограничений).",
+            "restrictedBanner": "Арендатор ограничен провайдерами: {providers}.",
+            "pickerLabel": "Разрешённые провайдеры",
+            "pickerHelper": "Выберите всех провайдеров среды выполнения заданий, которых может использовать этот арендатор. Сохранение заменяет весь список за один шаг. Очистка опустошает собственный список, и арендатор возвращается к глобальному списку разрешённых.",
+            "savedListLabel": "Сейчас сохранено",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Сохранить список разрешённых",
+                "clear": "Очистить (наследовать глобальный)",
+                "removeProvider": "Удалить {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Список разрешённых сред выполнения арендатора сохранён",
+                "saveError": "Не удалось сохранить список разрешённых сред выполнения арендатора",
+                "deleteSuccess": "Провайдер удалён из списка разрешённых для арендатора",
+                "deleteError": "Не удалось удалить провайдера из списка разрешённых для арендатора",
+                "noProviders": "В списке разрешённых для этого арендатора нет провайдеров."
             }
         },
         "terminal": {

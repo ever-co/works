@@ -12705,25 +12705,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Lista de entornos de ejecución permitidos del inquilino",
+            "subtitle": "Overlay por inquilino, gestionado por el operador, sobre la lista de proveedores de ejecución de jobs permitidos. Si está vacío, el inquilino hereda la lista global. Los cambios se aplican en la siguiente resolución del despachador y quedan auditados.",
+            "gatingDisabledBanner": "La restricción por inquilino está desactivada. La lista de abajo se conserva, pero se ignora hasta que se defina EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "El inquilino hereda la lista global (sin restricción propia).",
+            "restrictedBanner": "Inquilino restringido a: {providers}.",
+            "pickerLabel": "Proveedores permitidos",
+            "pickerHelper": "Selecciona todos los proveedores de ejecución de jobs que este inquilino puede elegir. Guardar reemplaza toda la lista de una vez. Vaciar elimina el overlay, y el inquilino vuelve a usar la lista global.",
+            "savedListLabel": "Guardados actualmente",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Guardar la lista",
+                "clear": "Vaciar (heredar la global)",
+                "removeProvider": "Quitar {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Lista de entornos de ejecución permitidos del inquilino guardada",
+                "saveError": "No se pudo guardar la lista de entornos de ejecución permitidos del inquilino",
+                "deleteSuccess": "Proveedor quitado de la lista de permitidos del inquilino",
+                "deleteError": "No se pudo quitar el proveedor de la lista de permitidos del inquilino",
+                "noProviders": "No hay proveedores en la lista de permitidos de este inquilino."
             }
         },
         "terminal": {

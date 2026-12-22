@@ -12705,25 +12705,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Списък с разрешени среди за изпълнение на клиента",
+            "subtitle": "Собствен списък на този клиент, управляван от оператора и прилаган върху глобалния списък с разрешени доставчици на средата за изпълнение на задачи. Ако е празен, клиентът наследява глобалния списък. Промените влизат в сила при следващия избор на среда от диспечера и се записват в одитния журнал.",
+            "gatingDisabledBanner": "Ограничаването по клиенти е изключено. Списъкът по-долу е запазен, но не се прилага, докато не бъде зададено EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Клиентът наследява глобалния списък с разрешени (без собствени ограничения).",
+            "restrictedBanner": "Клиентът е ограничен до: {providers}.",
+            "pickerLabel": "Разрешени доставчици",
+            "pickerHelper": "Изберете всички доставчици на средата за изпълнение на задачи, които този клиент може да използва. Запазването заменя целия списък наведнъж. Изчистването изпразва собствения списък и клиентът се връща към глобалния списък с разрешени.",
+            "savedListLabel": "Запазено в момента",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Запази списъка с разрешени",
+                "clear": "Изчисти (наследи глобалния)",
+                "removeProvider": "Премахни {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Списъкът с разрешени среди за изпълнение на клиента е запазен",
+                "saveError": "Списъкът с разрешени среди за изпълнение на клиента не можа да бъде запазен",
+                "deleteSuccess": "Доставчикът е премахнат от списъка с разрешени на клиента",
+                "deleteError": "Доставчикът не можа да бъде премахнат от списъка с разрешени на клиента",
+                "noProviders": "Няма доставчици в списъка с разрешени на този клиент."
             }
         },
         "terminal": {

@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Mức sử dụng nền tảng",
             "description": "Chi tiêu của mọi người dùng và mọi công việc trong kỳ hiện tại. Chỉ dành cho nhà vận hành tự lưu trữ.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
+            "totalSpend": "Tổng chi tiêu: {amount}",
+            "empty": "Không có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "columnUser": "Người dùng",
             "columnEmail": "Email",
             "columnWork": "Công việc",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Đơn vị",
+            "columnCost": "Chi phí",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Danh sách cho phép môi trường chạy của tenant",
+            "subtitle": "Lớp danh sách riêng cho từng tenant, do người vận hành quản lý, đặt trên danh sách cho phép nhà cung cấp môi trường chạy tác vụ nền. Để trống nghĩa là tenant kế thừa danh sách cho phép toàn cục. Thay đổi có hiệu lực ở lần phân giải tiếp theo của bộ điều phối và được ghi vào nhật ký kiểm tra.",
+            "gatingDisabledBanner": "Giới hạn theo từng tenant đang tắt. Danh sách bên dưới được giữ lại nhưng bị bỏ qua cho đến khi đặt EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Tenant kế thừa danh sách cho phép toàn cục (không có giới hạn riêng cho tenant).",
+            "restrictedBanner": "Tenant chỉ được dùng: {providers}.",
+            "pickerLabel": "Nhà cung cấp được phép",
+            "pickerHelper": "Chọn mọi nhà cung cấp môi trường chạy tác vụ nền mà tenant này được phép chọn. Lưu sẽ thay thế toàn bộ danh sách trong một lần. Xóa sẽ làm trống danh sách riêng để tenant quay về danh sách cho phép toàn cục.",
+            "savedListLabel": "Hiện đã lưu",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Lưu danh sách cho phép",
+                "clear": "Xóa (kế thừa toàn cục)",
+                "removeProvider": "Gỡ {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Đã lưu danh sách cho phép môi trường chạy của tenant",
+                "saveError": "Không thể lưu danh sách cho phép môi trường chạy của tenant",
+                "deleteSuccess": "Đã gỡ nhà cung cấp khỏi danh sách cho phép của tenant",
+                "deleteError": "Không thể gỡ nhà cung cấp khỏi danh sách cho phép của tenant",
+                "noProviders": "Không có nhà cung cấp nào trong danh sách cho phép riêng của tenant."
             }
         },
         "terminal": {

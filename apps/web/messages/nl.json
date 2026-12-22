@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Platformgebruik",
             "description": "Uitgaven van alle gebruikers en alle werken voor de huidige periode. Alleen voor zelf-hostende beheerders.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "Totale uitgaven: {amount}",
+            "empty": "Geen gebruik geregistreerd in deze periode.",
+            "columnUser": "Gebruiker",
+            "columnEmail": "E-mail",
             "columnWork": "Werk",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Eenheden",
+            "columnCost": "Kosten",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Lijst met toegestane runtimes van de tenant",
+            "subtitle": "Eigen lijst per tenant, beheerd door de operator, boven op de lijst met toegestane job-runtimeproviders. Leeg betekent dat de tenant de globale lijst overneemt. Wijzigingen gelten vanaf de volgende keer dat de dispatcher een runtime bepaalt en worden geaudit.",
+            "gatingDisabledBanner": "Beperking per tenant is uitgeschakeld. De lijst hieronder blijft bewaard, maar wordt genegeerd totdat EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true is ingesteld.",
+            "emptyInheritBanner": "De tenant neemt de globale lijst over (geen beperking voor deze tenant).",
+            "restrictedBanner": "Tenant beperkt tot: {providers}.",
+            "pickerLabel": "Toegestane providers",
+            "pickerHelper": "Selecteer alle job-runtimeproviders die deze tenant mag kiezen. Opslaan vervangt de hele lijst in één keer. Wissen maakt de eigen lijst leeg, zodat de tenant terugvalt op de globale lijst.",
+            "savedListLabel": "Nu opgeslagen",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Lijst opslaan",
+                "clear": "Wissen (globale lijst overnemen)",
+                "removeProvider": "{provider} verwijderen"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Lijst met toegestane runtimes van de tenant opgeslagen",
+                "saveError": "De lijst met toegestane runtimes van de tenant kon niet worden opgeslagen",
+                "deleteSuccess": "Provider verwijderd uit de lijst van de tenant",
+                "deleteError": "De provider kon niet uit de lijst van de tenant worden verwijderd",
+                "noProviders": "Geen providers in de lijst van deze tenant."
             }
         },
         "terminal": {

@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Використання платформи",
             "description": "Витрати всіх користувачів і всіх робіт за поточний період. Лише для операторів власних інсталяцій.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "Загальні витрати: {amount}",
+            "empty": "За цей період використання не зафіксовано.",
+            "columnUser": "Користувач",
+            "columnEmail": "Ел. пошта",
             "columnWork": "Робота",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Одиниці",
+            "columnCost": "Вартість",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Список дозволених середовищ виконання орендаря",
+            "subtitle": "Власний список цього орендаря, яким керує оператор. Він накладається на глобальний список дозволених постачальників середовища виконання завдань. Якщо список порожній, орендар успадковує глобальний. Зміни набувають чинності під час наступного вибору середовища диспетчером і записуються в журнал аудиту.",
+            "gatingDisabledBanner": "Обмеження за орендарями вимкнено. Список нижче збережено, але він не застосовується, доки не задано EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Орендар успадковує глобальний список дозволених (без власних обмежень).",
+            "restrictedBanner": "Орендаря обмежено постачальниками: {providers}.",
+            "pickerLabel": "Дозволені постачальники",
+            "pickerHelper": "Виберіть усіх постачальників середовища виконання завдань, яких може використовувати цей орендар. Збереження замінює весь список за один крок. Очищення спорожнює власний список, і орендар повертається до глобального списку дозволених.",
+            "savedListLabel": "Зараз збережено",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Зберегти список дозволених",
+                "clear": "Очистити (успадкувати глобальний)",
+                "removeProvider": "Видалити {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Список дозволених середовищ виконання орендаря збережено",
+                "saveError": "Не вдалося зберегти список дозволених середовищ виконання орендаря",
+                "deleteSuccess": "Постачальника видалено зі списку дозволених для орендаря",
+                "deleteError": "Не вдалося видалити постачальника зі списку дозволених для орендаря",
+                "noProviders": "У списку дозволених для цього орендаря немає постачальників."
             }
         },
         "terminal": {

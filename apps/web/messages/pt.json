@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Uso da plataforma",
             "description": "Gasto de todos os usuários e de todos os trabalhos no período atual. Apenas para operadores auto-hospedados.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "Gasto total: {amount}",
+            "empty": "Nenhum uso registrado neste período.",
+            "columnUser": "Usuário",
+            "columnEmail": "E-mail",
             "columnWork": "Trabalho",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Unidades",
+            "columnCost": "Custo",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Lista de ambientes de execução permitidos do tenant",
+            "subtitle": "Lista própria deste tenant, gerenciada pelo operador e aplicada sobre a lista global de provedores permitidos do ambiente de execução de jobs. Se estiver vazia, o tenant herda a lista global. As alterações passam a valer na próxima resolução do despachador e são registradas na auditoria.",
+            "gatingDisabledBanner": "A restrição por tenant está desativada. A lista abaixo é mantida, mas ignorada até que EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "O tenant herda a lista global de permitidos (sem restrição própria).",
+            "restrictedBanner": "Tenant restrito a: {providers}.",
+            "pickerLabel": "Provedores permitidos",
+            "pickerHelper": "Selecione todos os provedores do ambiente de execução de jobs que este tenant pode escolher. Salvar substitui a lista inteira de uma só vez. Limpar esvazia a lista própria, e o tenant volta a usar a lista global de permitidos.",
+            "savedListLabel": "Salvos atualmente",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Salvar lista de permitidos",
+                "clear": "Limpar (herdar a global)",
+                "removeProvider": "Remover {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Lista de ambientes de execução permitidos do tenant salva",
+                "saveError": "Falha ao salvar a lista de ambientes de execução permitidos do tenant",
+                "deleteSuccess": "Provedor removido da lista de permitidos do tenant",
+                "deleteError": "Falha ao remover o provedor da lista de permitidos do tenant",
+                "noProviders": "Nenhum provedor na lista de permitidos deste tenant."
             }
         },
         "terminal": {

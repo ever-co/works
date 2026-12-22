@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "플랫폼 사용량",
             "description": "현재 기간의 전체 사용자 및 전체 워크 지출입니다. 자체 호스팅 운영자 전용입니다.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "총지출: {amount}",
+            "empty": "이 기간에 기록된 사용량이 없습니다.",
+            "columnUser": "사용자",
+            "columnEmail": "이메일",
             "columnWork": "워크",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "단위",
+            "columnCost": "비용",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "테넌트 런타임 허용 목록",
+            "subtitle": "작업 런타임 제공자 허용 목록 위에 테넌트별로 적용되는 운영자용 오버레이입니다. 비어 있으면 테넌트가 전역 허용 목록을 상속합니다. 변경 사항은 디스패처가 다음에 확인할 때 적용되며 감사 기록에 남습니다.",
+            "gatingDisabledBanner": "테넌트별 제한이 비활성화되어 있습니다. 아래 목록은 유지되지만 EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true로 설정할 때까지 무시됩니다.",
+            "emptyInheritBanner": "테넌트가 전역 허용 목록을 상속합니다(테넌트별 제한 없음).",
+            "restrictedBanner": "테넌트가 사용할 수 있는 항목이 다음으로 제한됩니다: {providers}.",
+            "pickerLabel": "허용된 제공자",
+            "pickerHelper": "이 테넌트가 선택할 수 있는 작업 런타임 제공자를 모두 선택하세요. 저장하면 전체 목록이 한 번에 교체됩니다. 지우면 오버레이가 비워지고 테넌트가 전역 허용 목록으로 돌아갑니다.",
+            "savedListLabel": "현재 저장된 항목",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "허용 목록 저장",
+                "clear": "지우기(전역 상속)",
+                "removeProvider": "{provider} 제거"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "테넌트 런타임 허용 목록이 저장되었습니다",
+                "saveError": "테넌트 런타임 허용 목록을 저장하지 못했습니다",
+                "deleteSuccess": "테넌트 허용 목록에서 제공자를 제거했습니다",
+                "deleteError": "테넌트 허용 목록에서 제공자를 제거하지 못했습니다",
+                "noProviders": "테넌트별 허용 목록에 제공자가 없습니다."
             }
         },
         "terminal": {

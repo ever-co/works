@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Platform kullanımı",
             "description": "Geçerli dönem için tüm kullanıcıların ve tüm işlerin harcaması. Yalnızca kendi sunucusunda barındıran operatörler için.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "Toplam harcama: {amount}",
+            "empty": "Bu dönemde kayıtlı kullanım yok.",
+            "columnUser": "Kullanıcı",
+            "columnEmail": "E-posta",
             "columnWork": "İş",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Birim",
+            "columnCost": "Maliyet",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Kiracı çalıştırma ortamı izin listesi",
+            "subtitle": "İş çalıştırma ortamı sağlayıcılarının izin listesi üzerinde, operatörün yönettiği kiracıya özel katman. Boşsa kiracı genel izin listesini devralır. Değişiklikler, dağıtıcı çalıştırma ortamını bir sonraki belirleyişinde geçerli olur ve denetim kaydına yazılır.",
+            "gatingDisabledBanner": "Kiracıya özel kısıtlama devre dışı. Aşağıdaki liste korunur, ancak EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true ayarlanana kadar yok sayılır.",
+            "emptyInheritBanner": "Kiracı genel izin listesini devralır (kiracıya özel kısıtlama yok).",
+            "restrictedBanner": "Kiracı şunlarla sınırlı: {providers}.",
+            "pickerLabel": "İzin verilen sağlayıcılar",
+            "pickerHelper": "Bu kiracının seçmesine izin verilen tüm iş çalıştırma ortamı sağlayıcılarını seçin. Kaydetmek, listenin tamamını tek seferde değiştirir. Temizlemek, kiracıya özel katmanı boşaltır ve kiracı genel izin listesine döner.",
+            "savedListLabel": "Şu anda kayıtlı",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "İzin listesini kaydet",
+                "clear": "Temizle (genel listeyi devral)",
+                "removeProvider": "{provider} sağlayıcısını kaldır"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Kiracı çalıştırma ortamı izin listesi kaydedildi",
+                "saveError": "Kiracı çalıştırma ortamı izin listesi kaydedilemedi",
+                "deleteSuccess": "Sağlayıcı, kiracının izin listesinden kaldırıldı",
+                "deleteError": "Sağlayıcı, kiracının izin listesinden kaldırılamadı",
+                "noProviders": "Kiracıya özel izin listesinde sağlayıcı yok."
             }
         },
         "terminal": {

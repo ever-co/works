@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "การใช้งานแพลตฟอร์ม",
             "description": "ค่าใช้จ่ายของผู้ใช้ทุกคนและงานทั้งหมดในช่วงเวลาปัจจุบัน สำหรับผู้ดูแลระบบที่โฮสต์เองเท่านั้น",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "ค่าใช้จ่ายรวม: {amount}",
+            "empty": "ไม่มีการใช้งานที่บันทึกไว้ในช่วงนี้",
+            "columnUser": "ผู้ใช้",
+            "columnEmail": "อีเมล",
             "columnWork": "งาน",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "หน่วย",
+            "columnCost": "ค่าใช้จ่าย",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "รายการรันไทม์ที่อนุญาตของผู้เช่า",
+            "subtitle": "รายการรายผู้เช่าสำหรับผู้ดูแลระบบ ซึ่งซ้อนทับบนรายการผู้ให้บริการระบบประมวลผลงานเบื้องหลังที่อนุญาต หากว่าง ผู้เช่าจะสืบทอดรายการที่อนุญาตส่วนกลาง การเปลี่ยนแปลงมีผลเมื่อตัวกระจายงานค้นหาครั้งถัดไป และจะถูกบันทึกในบันทึกการตรวจสอบ",
+            "gatingDisabledBanner": "การจำกัดรายผู้เช่าปิดอยู่ รายการด้านล่างจะยังเก็บไว้แต่ไม่ถูกใช้ จนกว่าจะตั้งค่า EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true",
+            "emptyInheritBanner": "ผู้เช่าสืบทอดรายการที่อนุญาตส่วนกลาง (ไม่มีข้อจำกัดรายผู้เช่า)",
+            "restrictedBanner": "ผู้เช่าใช้ได้เฉพาะ: {providers}",
+            "pickerLabel": "ผู้ให้บริการที่อนุญาต",
+            "pickerHelper": "เลือกผู้ให้บริการระบบประมวลผลงานเบื้องหลังทุกรายที่ผู้เช่านี้เลือกใช้ได้ การบันทึกจะแทนที่ทั้งรายการในคราวเดียว การล้างจะทำให้รายการซ้อนทับว่าง และผู้เช่าจะกลับไปใช้รายการที่อนุญาตส่วนกลาง",
+            "savedListLabel": "ที่บันทึกไว้ในปัจจุบัน",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "บันทึกรายการที่อนุญาต",
+                "clear": "ล้าง (สืบทอดจากส่วนกลาง)",
+                "removeProvider": "นำ {provider} ออก"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "บันทึกรายการรันไทม์ที่อนุญาตของผู้เช่าแล้ว",
+                "saveError": "ไม่สามารถบันทึกรายการรันไทม์ที่อนุญาตของผู้เช่าได้",
+                "deleteSuccess": "นำผู้ให้บริการออกจากรายการที่อนุญาตของผู้เช่าแล้ว",
+                "deleteError": "ไม่สามารถนำผู้ให้บริการออกจากรายการที่อนุญาตของผู้เช่าได้",
+                "noProviders": "ไม่มีผู้ให้บริการในรายการที่อนุญาตรายผู้เช่า"
             }
         },
         "terminal": {

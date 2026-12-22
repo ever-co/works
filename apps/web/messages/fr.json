@@ -12705,25 +12705,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Liste des environnements d’exécution autorisés du client",
+            "subtitle": "Surcouche par client, réservée aux opérateurs, appliquée à la liste des fournisseurs d’exécution des jobs autorisés. Vide, le client hérite de la liste globale. Les changements prennent effet à la prochaine résolution du répartiteur et sont consignés dans l’audit.",
+            "gatingDisabledBanner": "La restriction par client est désactivée. La liste ci-dessous est conservée mais ignorée tant que EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true n’est pas défini.",
+            "emptyInheritBanner": "Le client hérite de la liste globale (aucune restriction propre à ce client).",
+            "restrictedBanner": "Client limité à : {providers}.",
+            "pickerLabel": "Fournisseurs autorisés",
+            "pickerHelper": "Sélectionnez tous les fournisseurs d’exécution des jobs que ce client peut choisir. Enregistrer remplace toute la liste en une seule fois. Vider supprime la surcouche : la liste globale s’applique alors de nouveau au client.",
+            "savedListLabel": "Actuellement enregistrés",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Enregistrer la liste",
+                "clear": "Vider (hériter de la liste globale)",
+                "removeProvider": "Retirer {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Liste des environnements d’exécution autorisés du client enregistrée",
+                "saveError": "Impossible d’enregistrer la liste des environnements d’exécution autorisés du client",
+                "deleteSuccess": "Fournisseur retiré de la liste autorisée du client",
+                "deleteError": "Impossible de retirer le fournisseur de la liste autorisée du client",
+                "noProviders": "Aucun fournisseur dans la liste autorisée de ce client."
             }
         },
         "terminal": {

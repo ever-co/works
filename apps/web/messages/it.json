@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Utilizzo della piattaforma",
             "description": "Spesa di tutti gli utenti e di tutti i lavori per il periodo corrente. Solo per gli operatori self-hosted.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
+            "totalSpend": "Spesa totale: {amount}",
+            "empty": "Nessun utilizzo registrato in questo periodo.",
+            "columnUser": "Utente",
             "columnEmail": "Email",
             "columnWork": "Lavoro",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Unità",
+            "columnCost": "Costo",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Elenco dei runtime consentiti del tenant",
+            "subtitle": "Overlay per singolo tenant, gestito dall’operatore, sull’elenco dei provider di runtime dei job consentiti. Se è vuoto, il tenant eredita l’elenco globale. Le modifiche hanno effetto alla successiva risoluzione del dispatcher e vengono registrate nell’audit.",
+            "gatingDisabledBanner": "La restrizione per singolo tenant è disattivata. L’elenco qui sotto viene conservato ma ignorato finché non si imposta EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Il tenant eredita l’elenco globale (nessuna restrizione specifica).",
+            "restrictedBanner": "Tenant limitato a: {providers}.",
+            "pickerLabel": "Provider consentiti",
+            "pickerHelper": "Seleziona tutti i provider di runtime dei job che questo tenant può scegliere. Salva sostituisce l’intero elenco in una sola volta. Svuota elimina l’overlay, così per il tenant torna a valere l’elenco globale.",
+            "savedListLabel": "Attualmente salvati",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Salva l’elenco",
+                "clear": "Svuota (eredita quello globale)",
+                "removeProvider": "Rimuovi {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Elenco dei runtime consentiti del tenant salvato",
+                "saveError": "Impossibile salvare l’elenco dei runtime consentiti del tenant",
+                "deleteSuccess": "Provider rimosso dall’elenco consentito del tenant",
+                "deleteError": "Impossibile rimuovere il provider dall’elenco consentito del tenant",
+                "noProviders": "Nessun provider nell’elenco consentito di questo tenant."
             }
         },
         "terminal": {

@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Penggunaan platform",
             "description": "Pengeluaran lintas pengguna dan lintas karya untuk periode saat ini. Hanya untuk operator self-hosted.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
+            "totalSpend": "Total pengeluaran: {amount}",
+            "empty": "Tidak ada penggunaan yang tercatat pada periode ini.",
+            "columnUser": "Pengguna",
             "columnEmail": "Email",
             "columnWork": "Karya",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "Unit",
+            "columnCost": "Biaya",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Daftar izin runtime tenant",
+            "subtitle": "Overlay per tenant yang dikelola operator di atas daftar izin penyedia runtime job. Jika kosong, tenant mewarisi daftar izin global. Perubahan berlaku saat dispatcher menentukan runtime berikutnya dan dicatat dalam audit.",
+            "gatingDisabledBanner": "Pembatasan per tenant dinonaktifkan. Daftar di bawah tetap disimpan tetapi diabaikan sampai EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Tenant mewarisi daftar izin global (tidak ada pembatasan per tenant).",
+            "restrictedBanner": "Tenant dibatasi ke: {providers}.",
+            "pickerLabel": "Penyedia yang diizinkan",
+            "pickerHelper": "Pilih semua penyedia runtime job yang boleh dipilih tenant ini. Menyimpan akan mengganti seluruh daftar sekaligus. Mengosongkan akan menghapus isi overlay sehingga tenant kembali ke daftar izin global.",
+            "savedListLabel": "Tersimpan saat ini",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Simpan daftar izin",
+                "clear": "Kosongkan (warisi global)",
+                "removeProvider": "Hapus {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Daftar izin runtime tenant disimpan",
+                "saveError": "Gagal menyimpan daftar izin runtime tenant",
+                "deleteSuccess": "Penyedia dihapus dari daftar izin tenant",
+                "deleteError": "Gagal menghapus penyedia dari daftar izin tenant",
+                "noProviders": "Tidak ada penyedia dalam daftar izin per tenant."
             }
         },
         "terminal": {

@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "プラットフォームの使用量",
             "description": "現在の期間における、全ユーザー・全ワークの支出です。セルフホストの運営者のみ。",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "支出の合計: {amount}",
+            "empty": "この期間の使用記録はありません。",
+            "columnUser": "ユーザー",
+            "columnEmail": "メール",
             "columnWork": "ワーク",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "ユニット数",
+            "columnCost": "コスト",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "テナントのランタイム許可リスト",
+            "subtitle": "運用者が設定する、ジョブ実行環境プロバイダーの許可リストに重ねるテナントごとのリストです。空の場合、テナントはグローバルの許可リストを継承します。変更はディスパッチャーが次に解決するときに有効になり、監査ログに記録されます。",
+            "gatingDisabledBanner": "テナントごとの制限は無効です。以下のリストは保持されますが、EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true になるまで無視されます。",
+            "emptyInheritBanner": "テナントはグローバルの許可リストを継承します (テナントごとの制限なし)。",
+            "restrictedBanner": "テナントが使用できるのは次に限られます: {providers}。",
+            "pickerLabel": "許可するプロバイダー",
+            "pickerHelper": "このテナントが選択できるジョブ実行環境プロバイダーをすべて選択してください。保存すると、リスト全体が一度に置き換わります。クリアするとこのリストが空になり、テナントはグローバルの許可リストに戻ります。",
+            "savedListLabel": "現在保存されている内容",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "許可リストを保存",
+                "clear": "クリア (グローバルを継承)",
+                "removeProvider": "{provider} を削除"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "テナントのランタイム許可リストを保存しました",
+                "saveError": "テナントのランタイム許可リストを保存できませんでした",
+                "deleteSuccess": "プロバイダーをテナントの許可リストから削除しました",
+                "deleteError": "プロバイダーをテナントの許可リストから削除できませんでした",
+                "noProviders": "テナントごとの許可リストにプロバイダーはありません。"
             }
         },
         "terminal": {

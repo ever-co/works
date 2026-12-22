@@ -12705,25 +12705,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Zulassungsliste der Laufzeitumgebungen für den Mandanten",
+            "subtitle": "Vom Betreiber verwaltetes Overlay pro Mandant über der Zulassungsliste der Anbieter für die Job-Laufzeitumgebung. Leer bedeutet, dass der Mandant die globale Zulassungsliste erbt. Änderungen gelten ab der nächsten Auflösung durch den Dispatcher und werden im Audit-Protokoll festgehalten.",
+            "gatingDisabledBanner": "Die Beschränkung pro Mandant ist deaktiviert. Die Liste unten bleibt erhalten, wird aber ignoriert, bis EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true gesetzt ist.",
+            "emptyInheritBanner": "Der Mandant erbt die globale Zulassungsliste (keine Beschränkung pro Mandant).",
+            "restrictedBanner": "Mandant beschränkt auf: {providers}.",
+            "pickerLabel": "Zugelassene Anbieter",
+            "pickerHelper": "Wählen Sie alle Anbieter der Job-Laufzeitumgebung aus, die dieser Mandant verwenden darf. Speichern ersetzt die ganze Liste in einem Schritt. Leeren entfernt das Overlay, sodass für den Mandanten wieder die globale Zulassungsliste gilt.",
+            "savedListLabel": "Derzeit gespeichert",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Zulassungsliste speichern",
+                "clear": "Leeren (globale Liste erben)",
+                "removeProvider": "{provider} entfernen"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Zulassungsliste der Laufzeitumgebungen für den Mandanten gespeichert",
+                "saveError": "Die Zulassungsliste der Laufzeitumgebungen für den Mandanten konnte nicht gespeichert werden",
+                "deleteSuccess": "Anbieter aus der Zulassungsliste des Mandanten entfernt",
+                "deleteError": "Der Anbieter konnte nicht aus der Zulassungsliste des Mandanten entfernt werden",
+                "noProviders": "Keine Anbieter in der Zulassungsliste dieses Mandanten."
             }
         },
         "terminal": {

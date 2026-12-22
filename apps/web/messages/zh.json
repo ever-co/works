@@ -6057,16 +6057,16 @@
             }
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "平台用量",
             "description": "当前周期内所有用户、所有作品的支出。仅限自托管运营者。",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
+            "totalSpend": "总支出：{amount}",
+            "empty": "本周期内没有用量记录。",
+            "columnUser": "用户",
+            "columnEmail": "电子邮件",
             "columnWork": "作品",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnUnits": "单位数",
+            "columnCost": "费用",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
@@ -12706,25 +12706,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "租户运行时允许列表",
+            "subtitle": "由运营人员管理的按租户叠加列表，作用于作业运行时提供商的允许列表之上。为空表示租户继承全局允许列表。更改会在调度器下次解析时生效，并会被记入审计日志。",
+            "gatingDisabledBanner": "按租户限制已禁用。下方列表会保留，但在设置 EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true 之前会被忽略。",
+            "emptyInheritBanner": "租户继承全局允许列表（没有按租户限制）。",
+            "restrictedBanner": "租户仅限使用：{providers}。",
+            "pickerLabel": "允许的提供商",
+            "pickerHelper": "选择此租户可以选用的所有作业运行时提供商。保存会一次性替换整个列表。清除会清空叠加列表，使租户回退到全局允许列表。",
+            "savedListLabel": "当前已保存",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "保存允许列表",
+                "clear": "清除（继承全局）",
+                "removeProvider": "移除 {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "租户运行时允许列表已保存",
+                "saveError": "无法保存租户运行时允许列表",
+                "deleteSuccess": "已从租户允许列表中移除提供商",
+                "deleteError": "无法从租户允许列表中移除提供商",
+                "noProviders": "按租户的允许列表中没有提供商。"
             }
         },
         "terminal": {

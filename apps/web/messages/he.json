@@ -12705,25 +12705,25 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "רשימת סביבות ההרצה המותרות לדייר",
+            "subtitle": "התאמה לכל דייר, בניהול המפעיל, על גבי רשימת הספקים המותרים של סביבת הרצת העבודות. כשהיא ריקה, הדייר יורש את הרשימה הגלובלית. השינויים נכנסים לתוקף בפעם הבאה שמנגנון השיגור קובע סביבת הרצה, והם נרשמים ביומן הביקורת.",
+            "gatingDisabledBanner": "ההגבלה לפי דייר מושבתת. הרשימה שלמטה נשמרת, אבל המערכת מתעלמת ממנה עד שיוגדר EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "הדייר יורש את הרשימה הגלובלית של הספקים המותרים (אין הגבלה לפי דייר).",
+            "restrictedBanner": "הדייר מוגבל אל: {providers}.",
+            "pickerLabel": "ספקים מותרים",
+            "pickerHelper": "בחרו את כל הספקים של סביבת הרצת העבודות שהדייר הזה רשאי לבחור. שמירה מחליפה את כל הרשימה בבת אחת. ניקוי מרוקן את ההתאמה, והדייר חוזר לרשימה הגלובלית.",
+            "savedListLabel": "שמור כעת",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "שמור את הרשימה",
+                "clear": "נקה (ירושה מהרשימה הגלובלית)",
+                "removeProvider": "הסר את {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "רשימת סביבות ההרצה המותרות לדייר נשמרה",
+                "saveError": "שמירת רשימת סביבות ההרצה המותרות לדייר נכשלה",
+                "deleteSuccess": "הספק הוסר מרשימת הספקים המותרים לדייר",
+                "deleteError": "הסרת הספק מרשימת הספקים המותרים לדייר נכשלה",
+                "noProviders": "רשימת הספקים המותרים לדייר ריקה."
             }
         },
         "terminal": {
