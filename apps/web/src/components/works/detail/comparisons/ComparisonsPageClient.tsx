@@ -477,7 +477,7 @@ export function ComparisonsPageClient({
                                         'relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary/20',
                                         extendedAnalysis
                                             ? 'bg-primary'
-                                            : 'bg-surface-hover dark:bg-surface-hover-dark',
+                                            : 'bg-gray-300 dark:bg-gray-600',
                                     )}
                                 >
                                     <span
