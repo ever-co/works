@@ -102,6 +102,20 @@ describe('ConversationTitleService', () => {
         }
     });
 
+    it('logs why an ordinary title request failed', async () => {
+        const debug = jest.spyOn(Logger.prototype, 'debug').mockImplementation(() => undefined);
+        try {
+            const failure = new Error('model overloaded');
+            conversationRepo.findById.mockResolvedValue(conversation() as never);
+            workRepository.findByUser.mockResolvedValue([]);
+            aiFacade.createChatCompletion.mockRejectedValue(failure);
+            await service.maybeGenerateTitle('c-1', 'user-1');
+            expect(debug.mock.calls).toEqual([['AI title generation failed', failure]]);
+        } finally {
+            debug.mockRestore();
+        }
+    });
+
     it('returns silently when conversation is not found', async () => {
         conversationRepo.findById.mockResolvedValue(null as any);
 

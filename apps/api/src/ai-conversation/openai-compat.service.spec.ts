@@ -12,6 +12,7 @@ jest.mock('@ever-works/agent/services', () => ({
     formatKbContext: jest.fn().mockReturnValue('<kb>\n</kb>'),
 }));
 
+import { Logger } from '@nestjs/common';
 import {
     DemoModelNotAllowedError,
     DemoModelUnavailableError,
@@ -23,6 +24,7 @@ import {
     KB_CITATION_INSTRUCTION,
     KB_DATA_PREAMBLE,
 } from './openai-compat.service';
+import { DisplayOnlyContextException } from './ordinary-chat.guard';
 import type { WorkRepository } from '@ever-works/agent/database';
 import type { AiFacadeService } from '@ever-works/agent/facades';
 import {
@@ -188,6 +190,25 @@ describe('OpenAiCompatService', () => {
                 if (headersSent) expect(res.destroy.mock.calls).toEqual([[]]);
                 else expect(res.status).toHaveBeenCalledWith(502);
                 expect(JSON.stringify(res.end.mock.calls)).not.toContain(content);
+            }
+        });
+
+        it('logs why an ordinary stream failed and withholds the reason of a marked one', async () => {
+            const log = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+            try {
+                const ordinary = new Error('model overloaded');
+                const marked = Object.assign(new Error(content), { handling });
+                for (const failure of [ordinary, marked]) {
+                    aiFacade.createStreamingChatCompletion.mockReturnValue(
+                        asyncThrow([], failure) as never,
+                    );
+                    await service.handleStreamingCompletion(input, scope, makeRes());
+                }
+                expect(log.mock.calls[0]).toEqual(['Streaming completion error', ordinary]);
+                expect(log.mock.calls[1][1]).toBeInstanceOf(DisplayOnlyContextException);
+                expect(String(log.mock.calls[1][1])).not.toContain(content);
+            } finally {
+                log.mockRestore();
             }
         });
 
@@ -1171,8 +1192,15 @@ describe('OpenAiCompatService', () => {
                 { raw: '@kb:brand/voice', reference: 'brand/voice', startOffset: 6, endOffset: 21 },
             ]);
             kbMentionResolver.resolveMentions.mockRejectedValue(new Error('kb backend down'));
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
 
             await service.handleCompletion(baseDto, { userId: 'u-1', workId: 'w-1' });
+
+            // The operator can tell which Work lost its knowledge and why.
+            expect(warn).toHaveBeenCalledWith(
+                'KB context injection failed for work=w-1: kb backend down. Continuing without injected KB.',
+            );
+            warn.mockRestore();
 
             // No throw bubbles up; original messages preserved.
             const [opts] = aiFacade.createChatCompletion.mock.calls[0];

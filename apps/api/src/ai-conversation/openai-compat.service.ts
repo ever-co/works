@@ -185,7 +185,7 @@ export class OpenAiCompatService {
                 return;
             }
 
-            this.logger.error('Streaming completion error');
+            this.logger.error('Streaming completion error', error);
 
             const message = this.sanitizeErrorMessage(error);
             if (!res.headersSent) {
@@ -493,7 +493,9 @@ export class OpenAiCompatService {
             // Any unexpected failure → log + carry on with the
             // unmodified options. The user's conversation continues;
             // the LLM just doesn't get the extra KB grounding.
-            this.logger.warn('KB context injection failed. Continuing without injected KB.');
+            this.logger.warn(
+                `KB context injection failed for work=${workId}: ${(error as Error).message}. Continuing without injected KB.`,
+            );
             return options;
         }
     }
