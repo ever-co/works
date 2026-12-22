@@ -4078,7 +4078,7 @@
             "tabs": {
                 "profile": "Perfil",
                 "preferences": "Preferencias",
-                "organization": "Organization",
+                "organization": "Organización",
                 "security": "Seguridad",
                 "apiKeys": "Claves API",
                 "data": "Datos",
@@ -4086,19 +4086,20 @@
                 "workAgent": "Agente de trabajo",
                 "gitProviders": "Proveedores de Git",
                 "dangerZone": "Zona de peligro",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits",
+                "billing": "Facturación",
+                "usageCredits": "Uso y créditos",
                 "fleet": "Fleet",
-                "jobRuntime": "Job Runtime",
-                "digest": "Digest",
-                "notifications": "Notifications",
+                "jobRuntime": "Entorno de ejecución de jobs",
+                "digest": "Resumen",
+                "notifications": "Notificaciones",
                 "appLauncher": "Lanzador de apps",
-                "channels": "Channels",
-                "emails": "Email Addresses",
+                "channels": "Canales",
+                "emails": "Direcciones de correo electrónico",
                 "webhooks": "Webhooks",
-                "environments": "Environments",
-                "connections": "Connections",
-                "repositories": "Repositories",
+                "everGauzy": "Ever Gauzy",
+                "environments": "Entornos",
+                "connections": "Conexiones",
+                "repositories": "Repositorios",
                 "agentPlugins": "Complementos de agente",
                 "everPlatform": "Ever Platform"
             },
@@ -6058,7 +6059,7 @@
                 "organization": "Organización",
                 "product": "Ever Works",
                 "integrations": "Integraciones",
-                "plugins": "Plugins"
+                "plugins": "Complementos"
             }
         },
         "stats": {
