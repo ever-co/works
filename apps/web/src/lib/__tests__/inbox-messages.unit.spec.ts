@@ -119,8 +119,12 @@ function tokensIn(rendered: string): string[] {
 
 const en = readLocaleBundle('en') as Tree;
 const paths = leaves(at(en, ROOT) as Tree, ROOT);
-const englishMarkup = createTranslator({ locale: 'en', messages: localeMessages('en') })
-    .markup as unknown as Markup;
+const englishErrors: string[] = [];
+const englishMarkup = createTranslator({
+    locale: 'en',
+    messages: localeMessages('en'),
+    onError: (error) => englishErrors.push(error.message),
+}).markup as unknown as Markup;
 const translatedLocales = localeNames().filter((locale) => locale !== 'en');
 
 describe('Inbox strings', () => {
@@ -140,6 +144,14 @@ describe('Inbox strings', () => {
         }
     });
 
+    it('formats every English leaf with the sample values', () => {
+        for (const path of paths) {
+            const english = at(en, path) as string;
+            englishMarkup(path, sampleValues(english));
+        }
+        expect(englishErrors).toEqual([]);
+    });
+
     it.each(translatedLocales)('is translated in %s', (locale) => {
         const bundle = readLocaleBundle(locale) as Tree;
         const errors: string[] = [];
@@ -157,6 +169,9 @@ describe('Inbox strings', () => {
             const text = message as string;
             if (!mayMatchEnglish(path, locale)) {
                 expect(text, `${locale}: ${path} is the English text`).not.toBe(english);
+            }
+            for (const name of placeholders(english)) {
+                expect(placeholders(text), `${locale}: ${path} drops {${name}}`).toContain(name);
             }
 
             const values = sampleValues(english);
