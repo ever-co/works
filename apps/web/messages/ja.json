@@ -12567,12 +12567,106 @@
             "startWithConsent": "{name} で、必要な許可を付けてノードを起動してください。例:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "{name} のヘルス",
+            "cpu": "CPU",
+            "memory": "メモリ",
+            "disk": "ディスク",
+            "gpu": "GPU",
+            "load": "負荷",
+            "services": "サービス",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} / {total}",
+            "diskFree": "空き {free}",
+            "diskFloor": "ノードの下限 {floor}",
+            "diskNoFloor": "ディスクの下限は未設定",
+            "gpuNone": "GPU なし",
+            "gpuUsage": "使用率 {util}%",
+            "gpuMemory": "{used} / {total}",
+            "gpuMore": "他 {count} 件",
+            "loadCores": "{count, plural, other {# コア}}",
+            "servicesFailed": "{count, plural, =0 {失敗なし} other {# 件失敗}}",
+            "notReported": "-",
+            "notReportedHint": "このコンピューターからの報告なし",
+            "pendingReboot": "再起動待ち: {answer}",
+            "yes": "はい",
+            "no": "いいえ",
+            "checked": "{time} に確認（{relative}）",
+            "stale": "最終確認: {relative}。値は最新ではありません",
+            "noSnapshot": "このノードのバージョンはヘルスを報告しません。CPU やメモリなどを表示するには、ノードをアップグレードしてください。",
+            "loading": "ヘルスを読み込み中…",
+            "error": "ヘルスを読み込めませんでした。",
+            "tryAgain": "再試行",
+            "footprint": "履歴は、1 分ごとのデータを 7 日間、1 時間ごとのデータを 90 日間保持します。コンピューター 1 台につき、1 週間で約 10,000 サンプルになります。",
+            "historyOff": "このデプロイでは履歴がオフになっています。",
+            "refreshNow": "今すぐ更新",
+            "refreshUnavailable": "「今すぐ更新」は、ノード接続とともに利用できるようになります。次の自動確認は 1 分以内に行われます。",
+            "refreshOffline": "{name} はオフラインです",
+            "uptime": "稼働時間 {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "メモリ {value}",
+            "cellDisk": "ディスク {value}",
+            "cellsNotReported": "このノードのバージョンはヘルスを報告しません",
+            "relative": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分前",
+                "hour": "{value} 時間前",
+                "day": "{value, plural, other {# 日}}前"
+            },
+            "duration": {
+                "days": "{days} 日 {hours} 時間",
+                "hours": "{hours} 時間 {minutes} 分",
+                "minutes": "{minutes} 分"
+            },
+            "checkedAgo": "{relative}に確認",
+            "refreshing": "更新中…",
+            "refreshDone": "たった今確認しました",
+            "refreshFailed": "更新できませんでした: {hint}",
+            "refreshTryAgain": "再試行",
+            "refreshShortcut": "ショートカット: R",
+            "refreshNoLink": "更新には接続が必要です。{name} でノードを --work、--attend、--manage のいずれかを付けて起動してください · 次の自動確認まで {seconds} 秒",
+            "refreshNoLinkSoon": "更新には接続が必要です。{name} でノードを --work、--attend、--manage のいずれかを付けて起動してください · 次の自動確認はまもなく",
+            "refreshNotConnected": "{name} は現在接続されていません · 次の自動確認まで {seconds} 秒",
+            "refreshNotConnectedSoon": "{name} は現在接続されていません · 次の自動確認はまもなく",
+            "refreshKillSwitch": "すべてのコンピューターが停止されている間、ライブ操作は一時停止中です",
+            "refreshLinkDisabled": "このデプロイはまだノード接続を受け付けていません。次の自動確認は 1 分以内に行われます。",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} をウェイクアップ",
+            "button": "ウェイクアップ",
+            "canWakeFrom": "{via} からウェイクアップできます（同じネットワーク）",
+            "canWake": "同じネットワーク上の別のコンピューターからウェイクアップできます",
+            "cardCanWake": "{via} からウェイクアップ可能",
+            "waking": "ウェイクアップ中… {via} 経由で送信済み · {name} の応答を待っています",
+            "back": "{name} が復帰しました · たった今確認しました",
+            "notYet": "{name} からまだ応答がありません",
+            "noAnswer": "{name} から応答がありません。電源が切れているか、別のネットワークに接続されている可能性があります",
+            "tryAgain": "再試行",
+            "failed": "ウェイクアップ信号を送信できませんでした: {hint}",
+            "lastAttempt": "前回のウェイクアップ試行: {relative}",
+            "reasons": {
+                "noSibling": "{name} のネットワークに、ウェイクアップを実行できるオンラインのコンピューターがありません",
+                "noHardwareAddress": "{name} はまだハードウェアアドレスを報告していません。--manage を付けて一度起動してください",
+                "rateLimited": "すでに 3 回試行しました。1 分ほど待ってください",
+                "notAllowed": "「ライフサイクル」を許可してもらえるよう、{name} の所有者に依頼してください",
+                "killSwitch": "すべてのコンピューターが停止されている間、ライブ操作は一時停止中です"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "不明な OS"
+        },
+        "computers": {
+            "favourite": "お気に入り",
+            "addFavourite": "{name} をお気に入りに追加",
+            "removeFavourite": "{name} をお気に入りから削除",
+            "favouriteFailed": "お気に入りを変更できませんでした。",
+            "openPage": "ページを開く",
+            "openPageFor": "{name} のページを開く"
         },
         "settingsLink": {
             "title": "コンピューターは Fleet にあります",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "{name} での自動更新が {time} に失敗しました。コマンドを手動で実行してください。",
             "selfUpdateFailedReason": "理由: {error}",
             "updated": "前回の自動更新: {from} から更新、{time}。"
+        },
+        "computer": {
+            "tabsLabel": "コンピューター",
+            "shortcuts": {
+                "title": "キーボードショートカット",
+                "description": "コンピューターのページで、入力欄に入力していないときに使えます。",
+                "keys": {
+                    "favourite": "お気に入りに追加、またはお気に入りから削除",
+                    "tabs": "タブ間を移動（タブバー内）",
+                    "firstLastTab": "最初または最後のタブ（タブバー内）",
+                    "sheet": "このショートカット一覧を表示"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name} のその他の操作",
+                "rename": "名前を変更…",
+                "renameLabel": "{name} の新しい名前",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "renamed": "名前を {name} に変更しました。",
+                "renameFailed": "{name} の名前を変更できませんでした。",
+                "addFavourite": "お気に入りに追加",
+                "removeFavourite": "お気に入りから削除",
+                "favouriteFailed": "お気に入りを変更できませんでした。",
+                "favouriteAdded": "{name} をお気に入りに追加しました。",
+                "favouriteRemoved": "{name} をお気に入りから削除しました。",
+                "pause": "一時停止",
+                "resume": "再開",
+                "paused": "{name} を一時停止しました。新しい作業は停止し、処理中のジョブは完了します。",
+                "resumed": "{name} を再開しました。",
+                "pauseFailed": "{name} を変更できませんでした。",
+                "pauseNeedsReturn": "先に Fleet に戻してください。",
+                "drain": "ドレイン",
+                "returnToFleet": "Fleet に戻す",
+                "drainTitle": "{name} をドレインしますか？",
+                "drainBody": "{count, plural, =0 {処理中のジョブはありません。} other {処理中のジョブ # 件は解放され、キューに戻ります。}}コンピューターは登録されたままです。",
+                "drainBodyUnknown": "処理中のジョブがある場合は解放され、キューに戻ります。コンピューターは登録されたままです。",
+                "drainCounting": "処理中のジョブを数えています…",
+                "drainConfirm": "ドレイン",
+                "drained": "{name} をドレインしました。{count, plural, =0 {解放されたジョブはありません。} other {# 件のジョブが解放され、キューに戻りました。}}",
+                "returned": "{name} は Fleet に戻りました。",
+                "drainFailed": "{name} をドレインできませんでした。",
+                "copyLink": "リンクをコピー",
+                "linkCopied": "リンクをコピーしました。",
+                "linkCopyFailed": "リンクをコピーできませんでした。",
+                "remove": "Fleet から削除…",
+                "removeTitle": "{name} を Fleet から削除しますか？",
+                "removeBody": "登録は削除されますが、マシン上のものには一切手を加えません。確認のため、コンピューターの名前を入力してください。",
+                "removeNameLabel": "コンピューター名",
+                "removeConfirm": "削除",
+                "removed": "{name} を Fleet から削除しました。",
+                "removeFailed": "{name} を削除できませんでした。",
+                "deniedOwnerOnly": "この操作を行えるのは {name} の所有者だけです。",
+                "deniedAskAdmins": "組織の管理者に「ライフサイクル」を許可するよう、{name} の所有者に依頼してください。",
+                "deniedAskMembers": "組織のメンバーに「ライフサイクル」を許可するよう、{name} の所有者に依頼してください。"
+            },
+            "tabs": {
+                "overview": "概要",
+                "sessions": "セッション",
+                "desktop": "デスクトップ",
+                "logs": "ログ",
+                "services": "サービス",
+                "docker": "Docker",
+                "processes": "プロセス",
+                "ports": "ポート",
+                "files": "ファイル",
+                "schedules": "スケジュール",
+                "checkouts": "チェックアウト",
+                "settings": "設定"
+            },
+            "header": {
+                "newSession": "新しいセッション",
+                "newSessionArrives": "新しいセッションは {epic} で利用できるようになります",
+                "desktop": "デスクトップ",
+                "desktopArrives": "デスクトップは {epic} で利用できるようになります",
+                "uptime": "稼働時間 {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}は} docker {{tab} は} other {{tab}は}} {epic} で利用できるようになります。",
+                "switchedOff": "{tabId, select, desktop {{tab}は} docker {{tab} は} other {{tab}は}}このデプロイではオフになっています。",
+                "consentMissing": "「{tab}」を使用するには、{node} でノードを {flag} を付けて起動してください。",
+                "kindCannot": "この種類のコンピューターではまだ利用できません。",
+                "copy": "コピー",
+                "copied": "コピーしました",
+                "copyCommand": "コマンドをコピー",
+                "tracker": "開発の進捗状況"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "このコンピューターについて",
+                    "kind": "種類",
+                    "platform": "プラットフォーム",
+                    "version": "ノードのバージョン",
+                    "cli": "エージェント CLI",
+                    "diskFree": "ディスク空き容量",
+                    "capabilities": "機能",
+                    "enrolled": "登録日時",
+                    "unknown": "-",
+                    "none": "なし"
+                },
+                "kinds": {
+                    "desktopNode": "デスクトップアプリ",
+                    "node": "コマンドラインノード",
+                    "k8s": "クラスターノード"
+                }
+            },
+            "settings": {
+                "moreSettings": "機能タグ、制限、コスト上限、認証情報のローテーションの設定場所:",
+                "moreSettingsLink": "コンピューター → 詳細",
+                "machine": {
+                    "title": "マシン設定",
+                    "body": "機能タグ、リソース制限、1 日のコスト上限、ノードのライフサイクルと認証情報。「コンピューター」タブの「詳細」と同じパネルです。",
+                    "open": "マシン設定を開く"
+                },
+                "policy": {
+                    "heading": "{name} で誰が何をできるか",
+                    "intro": "{name} はご自身のコンピューターです。ここで許可しない操作は、ご自身だけが行えます。",
+                    "introShared": "{name} は組織内の別の人のコンピューターです。誰が何をできるかを変更できるのは、所有者だけです。",
+                    "agentsNote": "エージェントがある区分の操作を行えるのは、エージェント自身の権限でそのツールが許可され、かつ区分の対象にエージェントの所有者が含まれている場合だけです。",
+                    "save": "保存",
+                    "reset": "変更を破棄",
+                    "saved": "保存しました。",
+                    "failed": "誰が何をできるかを変更できませんでした。",
+                    "audiences": {
+                        "owner": "自分のみ",
+                        "orgAdmins": "組織の管理者",
+                        "orgMembers": "組織のメンバー"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "表示",
+                            "hint": "このコンピューターをハブで表示し、ページを開く"
+                        },
+                        "sessions": {
+                            "label": "セッション",
+                            "hint": "このコンピューターでセッションを開始、閲覧、終了する"
+                        },
+                        "desktop": {
+                            "label": "デスクトップ",
+                            "hint": "画面を閲覧し、操作権を取得する"
+                        },
+                        "logs": {
+                            "label": "ログ",
+                            "hint": "ログを読む"
+                        },
+                        "services": {
+                            "label": "サービス",
+                            "hint": "サービスを起動、停止、再起動する"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "コンテナ、イメージ、Compose プロジェクトを管理する"
+                        },
+                        "processes": {
+                            "label": "プロセス",
+                            "hint": "プロセスを表示し、シグナルを送信する"
+                        },
+                        "ports": {
+                            "label": "ポート",
+                            "hint": "実行中の Web サーバーを開く"
+                        },
+                        "files": {
+                            "label": "ファイル",
+                            "hint": "許可されたフォルダー内のファイルを閲覧、移動する"
+                        },
+                        "commands": {
+                            "label": "コマンド",
+                            "hint": "このコンピューターでコマンドを実行する"
+                        },
+                        "schedules": {
+                            "label": "スケジュール",
+                            "hint": "このコンピューターでスケジュールを作成、実行する"
+                        },
+                        "checkouts": {
+                            "label": "チェックアウト",
+                            "hint": "チェックアウトをクローン、同期、クリーンアップする"
+                        },
+                        "machines": {
+                            "label": "ライフサイクル",
+                            "hint": "名前の変更、一時停止、ドレイン、削除、ウェイクアップ、VM、クラウドコンピューター、Actions ランナー"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "このコンピューターは見つかりません",
+                "body": "Fleet から削除されたか、あなたと共有されていません。",
+                "back": "Fleet に戻る"
+            }
         },
         "desktop": {
             "paste": {

@@ -12567,12 +12567,106 @@
             "startWithConsent": "{name}에서 필요한 허용 항목을 지정해 노드를 시작하세요. 예:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "{name}의 상태",
+            "cpu": "CPU",
+            "memory": "메모리",
+            "disk": "디스크",
+            "gpu": "GPU",
+            "load": "부하",
+            "services": "서비스",
+            "percentValue": "{value}%",
+            "memoryUsed": "{total} 중 {used}",
+            "diskFree": "여유 {free}",
+            "diskFloor": "노드 하한 {floor}",
+            "diskNoFloor": "디스크 하한이 설정되지 않음",
+            "gpuNone": "GPU 없음",
+            "gpuUsage": "사용률 {util}%",
+            "gpuMemory": "{total} 중 {used}",
+            "gpuMore": "외 {count}개",
+            "loadCores": "{count, plural, other {코어 #개}}",
+            "servicesFailed": "{count, plural, =0 {실패 없음} other {#개 실패}}",
+            "notReported": "-",
+            "notReportedHint": "이 컴퓨터에서 보고하지 않음",
+            "pendingReboot": "재부팅 대기 중: {answer}",
+            "yes": "예",
+            "no": "아니오",
+            "checked": "{time}에 확인함({relative})",
+            "stale": "마지막 확인: {relative}. 값이 최신이 아닙니다",
+            "noSnapshot": "이 노드 버전은 상태를 보고하지 않습니다. CPU, 메모리 등을 보려면 노드를 업그레이드하세요.",
+            "loading": "상태를 불러오는 중…",
+            "error": "상태를 불러올 수 없습니다.",
+            "tryAgain": "다시 시도",
+            "footprint": "기록은 1분 단위로 7일, 1시간 단위로 90일 동안 보관됩니다. 컴퓨터 한 대당 일주일에 약 10,000개의 샘플입니다.",
+            "historyOff": "이 배포에서는 기록이 꺼져 있습니다.",
+            "refreshNow": "지금 새로 고침",
+            "refreshUnavailable": "“지금 새로 고침”은 노드 연결과 함께 제공됩니다. 다음 자동 확인은 1분 이내에 이루어집니다.",
+            "refreshOffline": "{name}은(는) 오프라인입니다",
+            "uptime": "가동 시간 {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "메모리 {value}",
+            "cellDisk": "디스크 {value}",
+            "cellsNotReported": "이 노드 버전은 상태를 보고하지 않음",
+            "relative": {
+                "second": "{value}초 전",
+                "minute": "{value}분 전",
+                "hour": "{value}시간 전",
+                "day": "{value, plural, other {#일}} 전"
+            },
+            "duration": {
+                "days": "{days}일 {hours}시간",
+                "hours": "{hours}시간 {minutes}분",
+                "minutes": "{minutes}분"
+            },
+            "checkedAgo": "{relative} 확인함",
+            "refreshing": "새로 고치는 중…",
+            "refreshDone": "방금 확인함",
+            "refreshFailed": "새로 고칠 수 없습니다: {hint}",
+            "refreshTryAgain": "다시 시도",
+            "refreshShortcut": "단축키: R",
+            "refreshNoLink": "새로 고치려면 연결이 필요합니다. {name}에서 --work, --attend 또는 --manage 옵션으로 노드를 시작하세요 · 다음 자동 확인까지 {seconds}초",
+            "refreshNoLinkSoon": "새로 고치려면 연결이 필요합니다. {name}에서 --work, --attend 또는 --manage 옵션으로 노드를 시작하세요 · 곧 다음 자동 확인",
+            "refreshNotConnected": "{name}은(는) 지금 연결되어 있지 않습니다 · 다음 자동 확인까지 {seconds}초",
+            "refreshNotConnectedSoon": "{name}은(는) 지금 연결되어 있지 않습니다 · 곧 다음 자동 확인",
+            "refreshKillSwitch": "모든 컴퓨터가 중지된 동안에는 실시간 작업이 일시 중지됩니다",
+            "refreshLinkDisabled": "이 배포는 아직 노드 연결을 허용하지 않습니다. 다음 자동 확인은 1분 이내에 이루어집니다.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} 깨우기",
+            "button": "깨우기",
+            "canWakeFrom": "{via}에서 깨울 수 있음(같은 네트워크)",
+            "canWake": "같은 네트워크의 다른 컴퓨터에서 깨울 수 있음",
+            "cardCanWake": "{via}에서 깨울 수 있음",
+            "waking": "깨우는 중… {via}을(를) 통해 전송됨 · {name}의 응답을 기다리는 중",
+            "back": "{name}이(가) 다시 온라인 상태입니다 · 방금 확인함",
+            "notYet": "{name}이(가) 아직 응답하지 않았습니다",
+            "noAnswer": "{name}이(가) 응답하지 않았습니다. 전원이 꺼져 있거나 다른 네트워크에 있을 수 있습니다",
+            "tryAgain": "다시 시도",
+            "failed": "깨우기 신호를 보낼 수 없습니다: {hint}",
+            "lastAttempt": "마지막 깨우기 시도: {relative}",
+            "reasons": {
+                "noSibling": "{name}의 네트워크에 이 컴퓨터를 깨울 수 있는 온라인 컴퓨터가 없습니다",
+                "noHardwareAddress": "{name}에서 아직 하드웨어 주소를 보고하지 않았습니다. --manage 옵션으로 한 번 시작하세요",
+                "rateLimited": "이미 3번 시도했습니다. 1분 정도 기다려 주세요",
+                "notAllowed": "{name}의 소유자에게 “수명 주기”를 허용해 달라고 요청하세요",
+                "killSwitch": "모든 컴퓨터가 중지된 동안에는 실시간 작업이 일시 중지됩니다"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "알 수 없는 OS"
+        },
+        "computers": {
+            "favourite": "즐겨찾기",
+            "addFavourite": "{name}을(를) 즐겨찾기에 추가",
+            "removeFavourite": "{name}을(를) 즐겨찾기에서 제거",
+            "favouriteFailed": "즐겨찾기를 변경할 수 없습니다.",
+            "openPage": "페이지 열기",
+            "openPageFor": "{name}의 페이지 열기"
         },
         "settingsLink": {
             "title": "컴퓨터는 Fleet에 있습니다",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "{name}에서 {time}에 자동 업데이트가 실패했습니다. 명령을 직접 실행하세요.",
             "selfUpdateFailedReason": "이유: {error}",
             "updated": "마지막 자동 업데이트: {from}에서 업데이트, {time}."
+        },
+        "computer": {
+            "tabsLabel": "컴퓨터",
+            "shortcuts": {
+                "title": "키보드 단축키",
+                "description": "컴퓨터 페이지에서 입력란에 입력하고 있지 않을 때 언제든지 사용할 수 있습니다.",
+                "keys": {
+                    "favourite": "즐겨찾기에 추가하거나 즐겨찾기에서 제거",
+                    "tabs": "탭 간 이동(탭 표시줄에서)",
+                    "firstLastTab": "첫 번째 또는 마지막 탭(탭 표시줄에서)",
+                    "sheet": "이 단축키 목록 표시"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name}에 대한 추가 작업",
+                "rename": "이름 변경…",
+                "renameLabel": "{name}의 새 이름",
+                "save": "저장",
+                "cancel": "취소",
+                "renamed": "이름을 {name}(으)로 변경했습니다.",
+                "renameFailed": "{name}의 이름을 변경할 수 없습니다.",
+                "addFavourite": "즐겨찾기에 추가",
+                "removeFavourite": "즐겨찾기에서 제거",
+                "favouriteFailed": "즐겨찾기를 변경할 수 없습니다.",
+                "favouriteAdded": "{name}을(를) 즐겨찾기에 추가했습니다.",
+                "favouriteRemoved": "{name}을(를) 즐겨찾기에서 제거했습니다.",
+                "pause": "일시 중지",
+                "resume": "재개",
+                "paused": "{name}을(를) 일시 중지했습니다. 새 작업은 중단되고 처리 중인 작업은 완료됩니다.",
+                "resumed": "{name}을(를) 재개했습니다.",
+                "pauseFailed": "{name}을(를) 변경할 수 없습니다.",
+                "pauseNeedsReturn": "먼저 Fleet로 되돌리세요.",
+                "drain": "드레인",
+                "returnToFleet": "Fleet로 되돌리기",
+                "drainTitle": "{name}을(를) 드레인할까요?",
+                "drainBody": "{count, plural, =0 {처리 중인 작업이 없습니다.} other {처리 중인 작업 #개가 해제되어 대기열로 돌아갑니다.}} 컴퓨터는 등록된 상태로 유지됩니다.",
+                "drainBodyUnknown": "처리 중인 작업이 있으면 해제되어 대기열로 돌아갑니다. 컴퓨터는 등록된 상태로 유지됩니다.",
+                "drainCounting": "처리 중인 작업 수를 세는 중…",
+                "drainConfirm": "드레인",
+                "drained": "{name}을(를) 드레인했습니다. {count, plural, =0 {해제된 작업이 없습니다.} other {작업 #개가 해제되어 대기열로 돌아갔습니다.}}",
+                "returned": "{name}이(가) Fleet로 돌아왔습니다.",
+                "drainFailed": "{name}을(를) 드레인할 수 없습니다.",
+                "copyLink": "링크 복사",
+                "linkCopied": "링크가 복사되었습니다.",
+                "linkCopyFailed": "링크를 복사할 수 없습니다.",
+                "remove": "Fleet에서 제거…",
+                "removeTitle": "{name}을(를) Fleet에서 제거할까요?",
+                "removeBody": "등록 정보가 삭제되며, 머신에 있는 것은 아무것도 변경되지 않습니다. 확인하려면 컴퓨터 이름을 입력하세요.",
+                "removeNameLabel": "컴퓨터 이름",
+                "removeConfirm": "제거",
+                "removed": "{name}을(를) Fleet에서 제거했습니다.",
+                "removeFailed": "{name}을(를) 제거할 수 없습니다.",
+                "deniedOwnerOnly": "{name}의 소유자만 이 작업을 할 수 있습니다.",
+                "deniedAskAdmins": "{name}의 소유자에게 조직 관리자에 대해 “수명 주기”를 허용해 달라고 요청하세요.",
+                "deniedAskMembers": "{name}의 소유자에게 조직 구성원에 대해 “수명 주기”를 허용해 달라고 요청하세요."
+            },
+            "tabs": {
+                "overview": "개요",
+                "sessions": "세션",
+                "desktop": "데스크톱",
+                "logs": "로그",
+                "services": "서비스",
+                "docker": "Docker",
+                "processes": "프로세스",
+                "ports": "포트",
+                "files": "파일",
+                "schedules": "일정",
+                "checkouts": "체크아웃",
+                "settings": "설정"
+            },
+            "header": {
+                "newSession": "새 세션",
+                "newSessionArrives": "새 세션은 {epic}에서 제공될 예정입니다",
+                "desktop": "데스크톱",
+                "desktopArrives": "데스크톱은 {epic}에서 제공될 예정입니다",
+                "uptime": "가동 시간 {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} 기능은} docker {{tab} 기능은} other {{tab} 기능은}} {epic}에서 제공될 예정입니다.",
+                "switchedOff": "{tabId, select, desktop {{tab} 기능이} docker {{tab} 기능이} other {{tab} 기능이}} 이 배포에서 꺼져 있습니다.",
+                "consentMissing": "{tab} 기능을 사용하려면 {node}에서 {flag} 옵션으로 노드를 시작하세요.",
+                "kindCannot": "이 종류의 컴퓨터에서는 아직 사용할 수 없습니다.",
+                "copy": "복사",
+                "copied": "복사됨",
+                "copyCommand": "명령 복사",
+                "tracker": "개발 진행 상황"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "이 컴퓨터 정보",
+                    "kind": "종류",
+                    "platform": "플랫폼",
+                    "version": "노드 버전",
+                    "cli": "에이전트 CLI",
+                    "diskFree": "디스크 여유 공간",
+                    "capabilities": "기능",
+                    "enrolled": "등록 일시",
+                    "unknown": "-",
+                    "none": "없음"
+                },
+                "kinds": {
+                    "desktopNode": "데스크톱 앱",
+                    "node": "명령줄 노드",
+                    "k8s": "클러스터 노드"
+                }
+            },
+            "settings": {
+                "moreSettings": "기능 태그, 제한, 비용 상한 및 자격 증명 교체 위치:",
+                "moreSettingsLink": "컴퓨터 → 세부 정보",
+                "machine": {
+                    "title": "머신 설정",
+                    "body": "기능 태그, 리소스 제한, 일일 비용 상한, 노드의 수명 주기와 자격 증명을 설정합니다. 컴퓨터 탭의 세부 정보와 같은 패널입니다.",
+                    "open": "머신 설정 열기"
+                },
+                "policy": {
+                    "heading": "{name}에서 누가 무엇을 할 수 있는지",
+                    "intro": "{name}은(는) 내 컴퓨터입니다. 여기에서 허용하지 않은 작업은 나만 할 수 있습니다.",
+                    "introShared": "{name}은(는) 조직 내 다른 사람의 컴퓨터입니다. 누가 무엇을 할 수 있는지는 소유자만 변경할 수 있습니다.",
+                    "agentsNote": "에이전트는 자체 권한으로 도구가 허용되고 해당 항목의 허용 대상에 에이전트의 소유자가 포함된 경우에만 그 항목의 작업을 할 수 있습니다.",
+                    "save": "저장",
+                    "reset": "변경 사항 취소",
+                    "saved": "저장되었습니다.",
+                    "failed": "누가 무엇을 할 수 있는지 변경할 수 없습니다.",
+                    "audiences": {
+                        "owner": "나만",
+                        "orgAdmins": "조직 관리자",
+                        "orgMembers": "조직 구성원"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "보기",
+                            "hint": "허브에서 이 컴퓨터를 보고 해당 페이지 열기"
+                        },
+                        "sessions": {
+                            "label": "세션",
+                            "hint": "이 컴퓨터에서 세션 시작, 보기 및 종료"
+                        },
+                        "desktop": {
+                            "label": "데스크톱",
+                            "hint": "화면 보기 및 제어권 가져오기"
+                        },
+                        "logs": {
+                            "label": "로그",
+                            "hint": "로그 읽기"
+                        },
+                        "services": {
+                            "label": "서비스",
+                            "hint": "서비스 시작, 중지 및 다시 시작"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "컨테이너, 이미지 및 Compose 프로젝트 관리"
+                        },
+                        "processes": {
+                            "label": "프로세스",
+                            "hint": "프로세스 보기 및 신호 보내기"
+                        },
+                        "ports": {
+                            "label": "포트",
+                            "hint": "실행 중인 웹 서버 열기"
+                        },
+                        "files": {
+                            "label": "파일",
+                            "hint": "허용된 폴더의 파일 탐색 및 이동"
+                        },
+                        "commands": {
+                            "label": "명령",
+                            "hint": "이 컴퓨터에서 명령 실행"
+                        },
+                        "schedules": {
+                            "label": "일정",
+                            "hint": "이 컴퓨터에서 일정 만들기 및 실행"
+                        },
+                        "checkouts": {
+                            "label": "체크아웃",
+                            "hint": "체크아웃 클론, 동기화 및 정리"
+                        },
+                        "machines": {
+                            "label": "수명 주기",
+                            "hint": "이름 변경, 일시 중지, 드레인, 제거, 깨우기, VM, 클라우드 컴퓨터, Actions 러너"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "이 컴퓨터는 여기에 없습니다",
+                "body": "Fleet에서 제거되었거나 나와 공유되지 않은 컴퓨터입니다.",
+                "back": "Fleet로 돌아가기"
+            }
         },
         "desktop": {
             "paste": {

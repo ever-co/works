@@ -12567,12 +12567,106 @@
             "startWithConsent": "{name} bilgisayarında düğümü gereken onayla başlatın, örneğin:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "{name} bilgisayarının sağlığı",
+            "cpu": "CPU",
+            "memory": "Bellek",
+            "disk": "Disk",
+            "gpu": "GPU",
+            "load": "Yük",
+            "services": "Hizmetler",
+            "percentValue": "%{value}",
+            "memoryUsed": "{used} / {total}",
+            "diskFree": "{free} boş",
+            "diskFloor": "Düğüm alt sınırı: {floor}",
+            "diskNoFloor": "Disk için alt sınır ayarlanmadı",
+            "gpuNone": "GPU yok",
+            "gpuUsage": "%{util} meşgul",
+            "gpuMemory": "{used} / {total}",
+            "gpuMore": "+{count} daha",
+            "loadCores": "{count, plural, one {# çekirdek} other {# çekirdek}}",
+            "servicesFailed": "{count, plural, =0 {Başarısız olan yok} one {# başarısız} other {# başarısız}}",
+            "notReported": "-",
+            "notReportedHint": "Bu bilgisayar tarafından bildirilmedi",
+            "pendingReboot": "Bekleyen yeniden başlatma: {answer}",
+            "yes": "evet",
+            "no": "hayır",
+            "checked": "Kontrol edildi: {time} ({relative})",
+            "stale": "Son kontrol {relative}, değerler güncel değil",
+            "noSnapshot": "Bu düğüm sürümü sağlık bilgisi bildirmiyor. CPU, bellek ve daha fazlasını görmek için sürümü yükseltin.",
+            "loading": "Sağlık bilgileri yükleniyor…",
+            "error": "Sağlık bilgileri yüklenemedi.",
+            "tryAgain": "Yeniden dene",
+            "footprint": "Geçmiş, dakikalık olarak 7 gün, saatlik olarak 90 gün saklanır: bilgisayar başına haftada yaklaşık 10.000 örnek.",
+            "historyOff": "Bu dağıtımda geçmiş kapalı.",
+            "refreshNow": "Şimdi yenile",
+            "refreshUnavailable": "“Şimdi yenile”, düğüm bağlantısıyla birlikte gelecek. Bir sonraki otomatik kontrol bir dakika içinde yapılır.",
+            "refreshOffline": "{name} çevrimdışı",
+            "uptime": "{duration} süredir açık",
+            "cellCpu": "CPU {value}",
+            "cellMem": "bellek {value}",
+            "cellDisk": "disk {value}",
+            "cellsNotReported": "Bu düğüm sürümü sağlık bilgisi bildirmiyor",
+            "relative": {
+                "second": "{value} sn önce",
+                "minute": "{value} dk önce",
+                "hour": "{value} sa önce",
+                "day": "{value, plural, one {# gün} other {# gün}} önce"
+            },
+            "duration": {
+                "days": "{days} gün {hours} sa",
+                "hours": "{hours} sa {minutes} dk",
+                "minutes": "{minutes} dk"
+            },
+            "checkedAgo": "{relative} kontrol edildi",
+            "refreshing": "Yenileniyor…",
+            "refreshDone": "Az önce kontrol edildi",
+            "refreshFailed": "Yenilenemedi: {hint}",
+            "refreshTryAgain": "Yeniden dene",
+            "refreshShortcut": "Kısayol: R",
+            "refreshNoLink": "Yenileme için bağlantı gerekir: {name} bilgisayarını --work, --attend veya --manage ile başlatın · bir sonraki otomatik kontrol {seconds} sn sonra",
+            "refreshNoLinkSoon": "Yenileme için bağlantı gerekir: {name} bilgisayarını --work, --attend veya --manage ile başlatın · bir sonraki otomatik kontrol her an olabilir",
+            "refreshNotConnected": "{name} şu anda bağlı değil · bir sonraki otomatik kontrol {seconds} sn sonra",
+            "refreshNotConnectedSoon": "{name} şu anda bağlı değil · bir sonraki otomatik kontrol her an olabilir",
+            "refreshKillSwitch": "Tüm bilgisayarlar durdurulmuşken canlı işlemler duraklatıldı",
+            "refreshLinkDisabled": "Bu dağıtım henüz düğüm bağlantılarını kabul etmiyor. Bir sonraki otomatik kontrol bir dakika içinde yapılır.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} bilgisayarını uyandır",
+            "button": "Uyandır",
+            "canWakeFrom": "{via} üzerinden uyandırılabilir (aynı ağ)",
+            "canWake": "Ağındaki başka bir bilgisayardan uyandırılabilir",
+            "cardCanWake": "{via} üzerinden uyandırılabilir",
+            "waking": "Uyandırılıyor… {via} üzerinden gönderildi · {name} bilgisayarından yanıt bekleniyor",
+            "back": "{name} geri döndü · az önce kontrol edildi",
+            "notYet": "{name} henüz yanıt vermedi",
+            "noAnswer": "{name} yanıt vermedi: kapalı veya başka bir ağda olabilir",
+            "tryAgain": "Yeniden dene",
+            "failed": "Uyandırma sinyali gönderilemedi: {hint}",
+            "lastAttempt": "Son uyandırma denemesi {relative}",
+            "reasons": {
+                "noSibling": "{name} bilgisayarının ağında onu uyandırabilecek çevrimiçi bir bilgisayar yok",
+                "noHardwareAddress": "{name} henüz bir donanım adresi bildirmedi: bilgisayarı bir kez --manage ile başlatın",
+                "rateLimited": "Zaten 3 kez denendi; bir dakika bekleyin",
+                "notAllowed": "{name} bilgisayarının sahibinden size “Yaşam döngüsü” için izin vermesini isteyin",
+                "killSwitch": "Tüm bilgisayarlar durdurulmuşken canlı işlemler duraklatıldı"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "Bilinmeyen işletim sistemi"
+        },
+        "computers": {
+            "favourite": "Favori",
+            "addFavourite": "{name} bilgisayarını favorilere ekle",
+            "removeFavourite": "{name} bilgisayarını favorilerden kaldır",
+            "favouriteFailed": "Favori değiştirilemedi.",
+            "openPage": "Sayfayı aç",
+            "openPageFor": "{name} bilgisayarının sayfasını aç"
         },
         "settingsLink": {
             "title": "Bilgisayarlar Fleet altında",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "{name} bilgisayarında kendini güncelleme başarısız oldu ({time}). Komutu kendiniz çalıştırın.",
             "selfUpdateFailedReason": "Neden: {error}",
             "updated": "Son kendini güncelleme: {from} sürümünden, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Bilgisayar",
+            "shortcuts": {
+                "title": "Klavye kısayolları",
+                "description": "Bir bilgisayarın sayfasında, bir alana yazmadığınız her an.",
+                "keys": {
+                    "favourite": "Favorilere ekle veya favorilerden kaldır",
+                    "tabs": "Sekmeler arasında geçiş yap (sekme şeridinde)",
+                    "firstLastTab": "İlk veya son sekme (sekme şeridinde)",
+                    "sheet": "Bu kısayolları göster"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name} için diğer işlemler",
+                "rename": "Yeniden adlandır…",
+                "renameLabel": "{name} için yeni ad",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "renamed": "{name} olarak yeniden adlandırıldı.",
+                "renameFailed": "{name} yeniden adlandırılamadı.",
+                "addFavourite": "Favorilere ekle",
+                "removeFavourite": "Favorilerden kaldır",
+                "favouriteFailed": "Favori değiştirilemedi.",
+                "favouriteAdded": "{name} favorilere eklendi.",
+                "favouriteRemoved": "{name} favorilerden kaldırıldı.",
+                "pause": "Duraklat",
+                "resume": "Sürdür",
+                "paused": "{name} duraklatıldı. Yeni iş durur; sürmekte olan işler tamamlanır.",
+                "resumed": "{name} sürdürüldü.",
+                "pauseFailed": "{name} değiştirilemedi.",
+                "pauseNeedsReturn": "Önce Fleet'e geri alın.",
+                "drain": "Boşalt",
+                "returnToFleet": "Fleet'e geri al",
+                "drainTitle": "{name} boşaltılsın mı?",
+                "drainBody": "{count, plural, =0 {Sürmekte olan iş yok.} one {Sürmekte olan # iş kuyruğa geri bırakılacak.} other {Sürmekte olan # iş kuyruğa geri bırakılacak.}} Bilgisayar kayıtlı kalır.",
+                "drainBodyUnknown": "Sürmekte olan tüm işler kuyruğa geri bırakılacak. Bilgisayar kayıtlı kalır.",
+                "drainCounting": "Sürmekte olan işler sayılıyor…",
+                "drainConfirm": "Boşalt",
+                "drained": "{name} boşaltıldı. {count, plural, =0 {Hiçbir iş bırakılmadı.} one {# iş kuyruğa geri bırakıldı.} other {# iş kuyruğa geri bırakıldı.}}",
+                "returned": "{name} yeniden Fleet'te.",
+                "drainFailed": "{name} boşaltılamadı.",
+                "copyLink": "Bağlantıyı kopyala",
+                "linkCopied": "Bağlantı kopyalandı.",
+                "linkCopyFailed": "Bağlantı kopyalanamadı.",
+                "remove": "Fleet'ten kaldır…",
+                "removeTitle": "{name} Fleet'ten kaldırılsın mı?",
+                "removeBody": "Kaydı silinir; makinedeki hiçbir şeye dokunulmaz. Onaylamak için bilgisayarın adını yazın.",
+                "removeNameLabel": "Bilgisayar adı",
+                "removeConfirm": "Kaldır",
+                "removed": "{name} Fleet'ten kaldırıldı.",
+                "removeFailed": "{name} kaldırılamadı.",
+                "deniedOwnerOnly": "Bunu yalnızca {name} bilgisayarının sahibi yapabilir.",
+                "deniedAskAdmins": "{name} bilgisayarının sahibinden kuruluş yöneticilerine “Yaşam döngüsü” için izin vermesini isteyin.",
+                "deniedAskMembers": "{name} bilgisayarının sahibinden kuruluş üyelerine “Yaşam döngüsü” için izin vermesini isteyin."
+            },
+            "tabs": {
+                "overview": "Genel Bakış",
+                "sessions": "Oturumlar",
+                "desktop": "Masaüstü",
+                "logs": "Günlükler",
+                "services": "Hizmetler",
+                "docker": "Docker",
+                "processes": "Süreçler",
+                "ports": "Portlar",
+                "files": "Dosyalar",
+                "schedules": "Zamanlamalar",
+                "checkouts": "Çalışma kopyaları",
+                "settings": "Ayarlar"
+            },
+            "header": {
+                "newSession": "Yeni oturum",
+                "newSessionArrives": "Yeni oturum {epic} ile gelecek",
+                "desktop": "Masaüstü",
+                "desktopArrives": "Masaüstü {epic} ile gelecek",
+                "uptime": "{duration} süredir açık"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}} docker {{tab}} other {{tab}}} {epic} ile gelecek.",
+                "switchedOff": "{tabId, select, desktop {{tab}} docker {{tab}} other {{tab}}} bu dağıtımda kapalı.",
+                "consentMissing": "{tab} sekmesini kullanmak için {node} bilgisayarında düğümü {flag} ile başlatın.",
+                "kindCannot": "Bu tür bilgisayarlarda henüz kullanılamıyor.",
+                "copy": "Kopyala",
+                "copied": "Kopyalandı",
+                "copyCommand": "Komutu kopyala",
+                "tracker": "Program takibi"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Bu bilgisayar hakkında",
+                    "kind": "Tür",
+                    "platform": "Platform",
+                    "version": "Düğüm sürümü",
+                    "cli": "Ajan CLI",
+                    "diskFree": "Boş disk",
+                    "capabilities": "Yetkinlikler",
+                    "enrolled": "Kayıt tarihi",
+                    "unknown": "-",
+                    "none": "Yok"
+                },
+                "kinds": {
+                    "desktopNode": "Masaüstü uygulaması",
+                    "node": "Komut satırı düğümü",
+                    "k8s": "Küme düğümü"
+                }
+            },
+            "settings": {
+                "moreSettings": "Yetkinlik etiketleri, sınırlar, maliyet tavanı ve kimlik bilgisi değiştirme şurada:",
+                "moreSettingsLink": "Bilgisayarlar → Ayrıntılar",
+                "machine": {
+                    "title": "Makine ayarları",
+                    "body": "Yetkinlik etiketleri, kaynak sınırları, günlük maliyet tavanı, düğümün yaşam döngüsü ve kimlik bilgisi: “Bilgisayarlar” sekmesindeki “Ayrıntılar” ile aynı panel.",
+                    "open": "Makine ayarlarını aç"
+                },
+                "policy": {
+                    "heading": "{name} bilgisayarında kim ne yapabilir",
+                    "intro": "{name} size ait. Burada izin vermediğiniz her şey yalnızca size ait kalır.",
+                    "introShared": "{name} kuruluşunuzdaki birine ait. Kimin ne yapabileceğini yalnızca sahibi değiştirebilir.",
+                    "agentsNote": "Ajanlar bir kategoride yalnızca kendi izinleri araca izin verdiğinde ve kategori ajanın sahibini kapsadığında işlem yapar.",
+                    "save": "Kaydet",
+                    "reset": "Değişikliklerden vazgeç",
+                    "saved": "Kaydedildi.",
+                    "failed": "Kimin ne yapabileceği değiştirilemedi.",
+                    "audiences": {
+                        "owner": "Yalnızca ben",
+                        "orgAdmins": "Kuruluş yöneticileri",
+                        "orgMembers": "Kuruluş üyeleri"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Görüntüleme",
+                            "hint": "Bu bilgisayarı Fleet merkezinde görme ve sayfasını açma"
+                        },
+                        "sessions": {
+                            "label": "Oturumlar",
+                            "hint": "Üzerinde oturum başlatma, izleme ve sonlandırma"
+                        },
+                        "desktop": {
+                            "label": "Masaüstü",
+                            "hint": "Ekranını izleme ve kontrolünü alma"
+                        },
+                        "logs": {
+                            "label": "Günlükler",
+                            "hint": "Günlüklerini okuma"
+                        },
+                        "services": {
+                            "label": "Hizmetler",
+                            "hint": "Hizmetlerini başlatma, durdurma ve yeniden başlatma"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Container'larını, imajlarını ve Compose projelerini yönetme"
+                        },
+                        "processes": {
+                            "label": "Süreçler",
+                            "hint": "Süreçlerini görme ve onlara sinyal gönderme"
+                        },
+                        "ports": {
+                            "label": "Portlar",
+                            "hint": "Üzerinde çalışan web sunucularını açma"
+                        },
+                        "files": {
+                            "label": "Dosyalar",
+                            "hint": "İzin verilen klasörlerindeki dosyalara göz atma ve dosyaları taşıma"
+                        },
+                        "commands": {
+                            "label": "Komutlar",
+                            "hint": "Üzerinde komut çalıştırma"
+                        },
+                        "schedules": {
+                            "label": "Zamanlamalar",
+                            "hint": "Üzerinde zamanlama oluşturma ve çalıştırma"
+                        },
+                        "checkouts": {
+                            "label": "Çalışma kopyaları",
+                            "hint": "Çalışma kopyalarını klonlama, eşitleme ve düzenleme"
+                        },
+                        "machines": {
+                            "label": "Yaşam döngüsü",
+                            "hint": "Yeniden adlandırma, duraklatma, boşaltma, kaldırma, uyandırma, sanal bilgisayarlar, bulut bilgisayarları, Actions çalıştırıcıları"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Bu bilgisayar burada değil",
+                "body": "Fleet'ten kaldırıldı veya sizinle paylaşılmıyor.",
+                "back": "Fleet'e geri dön"
+            }
         },
         "desktop": {
             "paste": {

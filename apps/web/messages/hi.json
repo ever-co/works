@@ -12567,12 +12567,106 @@
             "startWithConsent": "{name} पर नोड को उस सहमति के साथ शुरू करें जिसकी उसे ज़रूरत है, उदाहरण के लिए:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "{name} का स्वास्थ्य",
+            "cpu": "CPU",
+            "memory": "मेमोरी",
+            "disk": "डिस्क",
+            "gpu": "GPU",
+            "load": "लोड",
+            "services": "सेवाएँ",
+            "percentValue": "{value}%",
+            "memoryUsed": "{total} में से {used}",
+            "diskFree": "{free} खाली",
+            "diskFloor": "नोड की न्यूनतम सीमा: {floor}",
+            "diskNoFloor": "डिस्क की कोई न्यूनतम सीमा सेट नहीं है",
+            "gpuNone": "कोई GPU नहीं",
+            "gpuUsage": "{util}% व्यस्त",
+            "gpuMemory": "{total} में से {used}",
+            "gpuMore": "+{count} और",
+            "loadCores": "{count, plural, one {# कोर} other {# कोर}}",
+            "servicesFailed": "{count, plural, =0 {कोई विफल नहीं} one {# विफल} other {# विफल}}",
+            "notReported": "-",
+            "notReportedHint": "इस कंप्यूटर ने यह रिपोर्ट नहीं किया है",
+            "pendingReboot": "रीबूट लंबित: {answer}",
+            "yes": "हाँ",
+            "no": "नहीं",
+            "checked": "{time} बजे जाँचा गया ({relative})",
+            "stale": "अंतिम जाँच {relative}, मान पुराने हैं",
+            "noSnapshot": "नोड का यह संस्करण स्वास्थ्य की रिपोर्ट नहीं करता। CPU, मेमोरी और बाकी जानकारी देखने के लिए इसे अपग्रेड करें।",
+            "loading": "स्वास्थ्य की जानकारी लोड हो रही है…",
+            "error": "स्वास्थ्य की जानकारी लोड नहीं हो सकी।",
+            "tryAgain": "पुनः प्रयास करें",
+            "footprint": "इतिहास 7 दिनों तक मिनट के हिसाब से और 90 दिनों तक घंटे के हिसाब से रखा जाता है: हर कंप्यूटर के लिए हर हफ़्ते लगभग 10,000 सैंपल।",
+            "historyOff": "इस डिप्लॉयमेंट पर इतिहास बंद है।",
+            "refreshNow": "अभी रीफ़्रेश करें",
+            "refreshUnavailable": "“अभी रीफ़्रेश करें” नोड लिंक के साथ आएगा। अगली स्वचालित जाँच एक मिनट के भीतर होगी।",
+            "refreshOffline": "{name} ऑफ़लाइन है",
+            "uptime": "{duration} से चालू",
+            "cellCpu": "CPU {value}",
+            "cellMem": "मेमोरी {value}",
+            "cellDisk": "डिस्क {value}",
+            "cellsNotReported": "नोड का यह संस्करण स्वास्थ्य की रिपोर्ट नहीं करता",
+            "relative": {
+                "second": "{value} सेकंड पहले",
+                "minute": "{value} मिनट पहले",
+                "hour": "{value} घंटे पहले",
+                "day": "{value, plural, one {# दिन} other {# दिन}} पहले"
+            },
+            "duration": {
+                "days": "{days} दिन {hours} घंटे",
+                "hours": "{hours} घंटे {minutes} मिनट",
+                "minutes": "{minutes} मिनट"
+            },
+            "checkedAgo": "{relative} जाँचा गया",
+            "refreshing": "रीफ़्रेश हो रहा है…",
+            "refreshDone": "अभी-अभी जाँचा गया",
+            "refreshFailed": "रीफ़्रेश नहीं हो सका: {hint}",
+            "refreshTryAgain": "पुनः प्रयास करें",
+            "refreshShortcut": "शॉर्टकट: R",
+            "refreshNoLink": "रीफ़्रेश के लिए लिंक चाहिए: {name} को --work, --attend या --manage के साथ शुरू करें · अगली स्वचालित जाँच {seconds} सेकंड में",
+            "refreshNoLinkSoon": "रीफ़्रेश के लिए लिंक चाहिए: {name} को --work, --attend या --manage के साथ शुरू करें · अगली स्वचालित जाँच किसी भी पल",
+            "refreshNotConnected": "{name} अभी कनेक्ट नहीं है · अगली स्वचालित जाँच {seconds} सेकंड में",
+            "refreshNotConnectedSoon": "{name} अभी कनेक्ट नहीं है · अगली स्वचालित जाँच किसी भी पल",
+            "refreshKillSwitch": "जब तक सभी कंप्यूटर रोके हुए हैं, लाइव कार्रवाइयाँ रुकी रहेंगी",
+            "refreshLinkDisabled": "यह डिप्लॉयमेंट अभी नोड लिंक स्वीकार नहीं करता। अगली स्वचालित जाँच एक मिनट के भीतर होगी।",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} को जगाएँ",
+            "button": "जगाएँ",
+            "canWakeFrom": "{via} से जगाया जा सकता है (वही नेटवर्क)",
+            "canWake": "इसके नेटवर्क के किसी दूसरे कंप्यूटर से जगाया जा सकता है",
+            "cardCanWake": "{via} से जगाया जा सकता है",
+            "waking": "जगाया जा रहा है… {via} के ज़रिए भेजा गया · {name} के जवाब की प्रतीक्षा है",
+            "back": "{name} वापस आ गया है · अभी-अभी जाँचा गया",
+            "notYet": "{name} ने अभी तक जवाब नहीं दिया है",
+            "noAnswer": "{name} ने जवाब नहीं दिया है: हो सकता है कि यह बंद हो या किसी दूसरे नेटवर्क पर हो",
+            "tryAgain": "पुनः प्रयास करें",
+            "failed": "जगाने का सिग्नल नहीं भेजा जा सका: {hint}",
+            "lastAttempt": "जगाने का अंतिम प्रयास {relative}",
+            "reasons": {
+                "noSibling": "{name} के नेटवर्क पर कोई ऑनलाइन कंप्यूटर इसे जगा नहीं सकता",
+                "noHardwareAddress": "{name} ने अभी तक हार्डवेयर पता रिपोर्ट नहीं किया है: इसे एक बार --manage के साथ शुरू करें",
+                "rateLimited": "3 बार प्रयास हो चुका है; एक मिनट रुकें",
+                "notAllowed": "{name} के मालिक से कहें कि वे आपको “जीवनचक्र” की अनुमति दें",
+                "killSwitch": "जब तक सभी कंप्यूटर रोके हुए हैं, लाइव कार्रवाइयाँ रुकी रहेंगी"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "अज्ञात ऑपरेटिंग सिस्टम"
+        },
+        "computers": {
+            "favourite": "पसंदीदा",
+            "addFavourite": "{name} को पसंदीदा में जोड़ें",
+            "removeFavourite": "{name} को पसंदीदा से हटाएँ",
+            "favouriteFailed": "पसंदीदा को बदला नहीं जा सका।",
+            "openPage": "पेज खोलें",
+            "openPageFor": "{name} का पेज खोलें"
         },
         "settingsLink": {
             "title": "कंप्यूटर Fleet के अंतर्गत हैं",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "{name} पर {time} को सेल्फ़-अपडेट विफल रहा। कमांड को खुद चलाएँ।",
             "selfUpdateFailedReason": "कारण: {error}",
             "updated": "पिछला सेल्फ़-अपडेट: संस्करण {from} से, {time}।"
+        },
+        "computer": {
+            "tabsLabel": "कंप्यूटर",
+            "shortcuts": {
+                "title": "कीबोर्ड शॉर्टकट",
+                "description": "कंप्यूटर के पेज पर, जब भी आप किसी फ़ील्ड में टाइप नहीं कर रहे हों।",
+                "keys": {
+                    "favourite": "पसंदीदा में जोड़ें या उससे हटाएँ",
+                    "tabs": "टैब के बीच जाएँ (टैब पट्टी में)",
+                    "firstLastTab": "पहला या आखिरी टैब (टैब पट्टी में)",
+                    "sheet": "ये शॉर्टकट दिखाएँ"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name} के लिए और कार्रवाइयाँ",
+                "rename": "नाम बदलें…",
+                "renameLabel": "{name} का नया नाम",
+                "save": "सहेजें",
+                "cancel": "रद्द करें",
+                "renamed": "नाम बदलकर {name} कर दिया गया।",
+                "renameFailed": "{name} का नाम नहीं बदला जा सका।",
+                "addFavourite": "पसंदीदा में जोड़ें",
+                "removeFavourite": "पसंदीदा से हटाएँ",
+                "favouriteFailed": "पसंदीदा को बदला नहीं जा सका।",
+                "favouriteAdded": "{name} को पसंदीदा में जोड़ा गया।",
+                "favouriteRemoved": "{name} को पसंदीदा से हटाया गया।",
+                "pause": "रोकें",
+                "resume": "फिर शुरू करें",
+                "paused": "{name} को अस्थायी रूप से रोका गया। नया काम रुक जाएगा; चल रहे जॉब पूरे होंगे।",
+                "resumed": "{name} को फिर शुरू किया गया।",
+                "pauseFailed": "{name} को बदला नहीं जा सका।",
+                "pauseNeedsReturn": "पहले इसे Fleet में वापस लाएँ।",
+                "drain": "ड्रेन करें",
+                "returnToFleet": "Fleet में वापस लाएँ",
+                "drainTitle": "{name} को ड्रेन करें?",
+                "drainBody": "{count, plural, =0 {कोई जॉब नहीं चल रहा है।} one {चल रहा # जॉब वापस कतार में भेज दिया जाएगा।} other {चल रहे # जॉब वापस कतार में भेज दिए जाएँगे।}} कंप्यूटर एनरोल रहेगा।",
+                "drainBodyUnknown": "चल रहे सभी जॉब वापस कतार में भेज दिए जाएँगे। कंप्यूटर एनरोल रहेगा।",
+                "drainCounting": "चल रहे जॉब गिने जा रहे हैं…",
+                "drainConfirm": "ड्रेन करें",
+                "drained": "{name} को ड्रेन किया गया। {count, plural, =0 {कोई जॉब वापस कतार में नहीं भेजा गया।} one {# जॉब वापस कतार में भेजा गया।} other {# जॉब वापस कतार में भेजे गए।}}",
+                "returned": "{name} वापस Fleet में है।",
+                "drainFailed": "{name} को ड्रेन नहीं किया जा सका।",
+                "copyLink": "लिंक कॉपी करें",
+                "linkCopied": "लिंक कॉपी हो गया।",
+                "linkCopyFailed": "लिंक कॉपी नहीं हो सका।",
+                "remove": "Fleet से हटाएँ…",
+                "removeTitle": "{name} को Fleet से हटाएँ?",
+                "removeBody": "इसका रजिस्ट्रेशन मिटा दिया जाएगा; मशीन पर किसी चीज़ को छुआ नहीं जाएगा। पुष्टि के लिए कंप्यूटर का नाम टाइप करें।",
+                "removeNameLabel": "कंप्यूटर का नाम",
+                "removeConfirm": "हटाएँ",
+                "removed": "{name} को Fleet से हटाया गया।",
+                "removeFailed": "{name} को हटाया नहीं जा सका।",
+                "deniedOwnerOnly": "केवल {name} का मालिक ही यह कर सकता है।",
+                "deniedAskAdmins": "{name} के मालिक से कहें कि वे संगठन के एडमिन को “जीवनचक्र” की अनुमति दें।",
+                "deniedAskMembers": "{name} के मालिक से कहें कि वे संगठन के सदस्यों को “जीवनचक्र” की अनुमति दें।"
+            },
+            "tabs": {
+                "overview": "अवलोकन",
+                "sessions": "सत्र",
+                "desktop": "डेस्कटॉप",
+                "logs": "लॉग",
+                "services": "सेवाएँ",
+                "docker": "Docker",
+                "processes": "प्रोसेस",
+                "ports": "पोर्ट",
+                "files": "फ़ाइलें",
+                "schedules": "शेड्यूल",
+                "checkouts": "चेकआउट",
+                "settings": "सेटिंग्स"
+            },
+            "header": {
+                "newSession": "नया सत्र",
+                "newSessionArrives": "नया सत्र {epic} के साथ आएगा",
+                "desktop": "डेस्कटॉप",
+                "desktopArrives": "डेस्कटॉप {epic} के साथ आएगा",
+                "uptime": "{duration} से चालू"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} टैब} docker {{tab} टैब} other {{tab} टैब}} {epic} के साथ आएगा।",
+                "switchedOff": "{tabId, select, desktop {{tab} टैब} docker {{tab} टैब} other {{tab} टैब}} इस डिप्लॉयमेंट पर बंद है।",
+                "consentMissing": "{tab} टैब का उपयोग करने के लिए {node} पर नोड को {flag} के साथ शुरू करें।",
+                "kindCannot": "इस तरह के कंप्यूटर पर अभी उपलब्ध नहीं है।",
+                "copy": "कॉपी करें",
+                "copied": "कॉपी हो गया",
+                "copyCommand": "कमांड कॉपी करें",
+                "tracker": "प्रोग्राम ट्रैकर"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "इस कंप्यूटर के बारे में",
+                    "kind": "प्रकार",
+                    "platform": "प्लेटफ़ॉर्म",
+                    "version": "नोड का संस्करण",
+                    "cli": "एजेंट CLI",
+                    "diskFree": "खाली डिस्क",
+                    "capabilities": "क्षमताएँ",
+                    "enrolled": "एनरोल होने का समय",
+                    "unknown": "-",
+                    "none": "कोई नहीं"
+                },
+                "kinds": {
+                    "desktopNode": "डेस्कटॉप ऐप",
+                    "node": "कमांड-लाइन नोड",
+                    "k8s": "क्लस्टर नोड"
+                }
+            },
+            "settings": {
+                "moreSettings": "क्षमता टैग, सीमाएँ, लागत की अधिकतम सीमा और क्रेडेंशियल बदलने का विकल्प यहाँ हैं:",
+                "moreSettingsLink": "कंप्यूटर → विवरण",
+                "machine": {
+                    "title": "मशीन सेटिंग्स",
+                    "body": "क्षमता टैग, संसाधन सीमाएँ, दैनिक लागत की अधिकतम सीमा, नोड का जीवनचक्र और उसका क्रेडेंशियल: वही पैनल जो “कंप्यूटर” टैब में “विवरण” से खुलता है।",
+                    "open": "मशीन सेटिंग्स खोलें"
+                },
+                "policy": {
+                    "heading": "{name} पर कौन क्या कर सकता है",
+                    "intro": "{name} आपका है। यहाँ आप जिसकी अनुमति नहीं देते, वह केवल आपके पास रहता है।",
+                    "introShared": "{name} आपके संगठन में किसी और का है। कौन क्या कर सकता है, यह केवल इसका मालिक ही बदल सकता है।",
+                    "agentsNote": "एजेंट किसी श्रेणी में तभी काम करते हैं, जब उनकी अपनी अनुमतियाँ टूल की इजाज़त देती हों और उस श्रेणी में एजेंट का मालिक शामिल हो।",
+                    "save": "सहेजें",
+                    "reset": "बदलाव छोड़ें",
+                    "saved": "सहेजा गया।",
+                    "failed": "कौन क्या कर सकता है, यह बदला नहीं जा सका।",
+                    "audiences": {
+                        "owner": "केवल मैं",
+                        "orgAdmins": "संगठन के एडमिन",
+                        "orgMembers": "संगठन के सदस्य"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "देखना",
+                            "hint": "इस कंप्यूटर को Fleet हब में देखना और इसका पेज खोलना"
+                        },
+                        "sessions": {
+                            "label": "सत्र",
+                            "hint": "इस पर सत्र शुरू करना, देखना और समाप्त करना"
+                        },
+                        "desktop": {
+                            "label": "डेस्कटॉप",
+                            "hint": "इसकी स्क्रीन देखना और उसका नियंत्रण लेना"
+                        },
+                        "logs": {
+                            "label": "लॉग",
+                            "hint": "इसके लॉग पढ़ना"
+                        },
+                        "services": {
+                            "label": "सेवाएँ",
+                            "hint": "इसकी सेवाएँ शुरू करना, रोकना और पुनः शुरू करना"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "इसके कंटेनर, इमेज और Compose प्रोजेक्ट प्रबंधित करना"
+                        },
+                        "processes": {
+                            "label": "प्रोसेस",
+                            "hint": "इसके प्रोसेस देखना और उन्हें सिग्नल भेजना"
+                        },
+                        "ports": {
+                            "label": "पोर्ट",
+                            "hint": "इस पर चल रहे वेब सर्वर खोलना"
+                        },
+                        "files": {
+                            "label": "फ़ाइलें",
+                            "hint": "इसके अनुमति वाले फ़ोल्डरों में फ़ाइलें ब्राउज़ करना और स्थानांतरित करना"
+                        },
+                        "commands": {
+                            "label": "कमांड",
+                            "hint": "इस पर कमांड चलाना"
+                        },
+                        "schedules": {
+                            "label": "शेड्यूल",
+                            "hint": "इस पर शेड्यूल बनाना और चलाना"
+                        },
+                        "checkouts": {
+                            "label": "चेकआउट",
+                            "hint": "इसके चेकआउट क्लोन करना, सिंक करना और व्यवस्थित करना"
+                        },
+                        "machines": {
+                            "label": "जीवनचक्र",
+                            "hint": "नाम बदलना, अस्थायी रूप से रोकना, ड्रेन करना, हटाना, जगाना, वर्चुअल कंप्यूटर, क्लाउड कंप्यूटर, Actions रनर"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "यह कंप्यूटर यहाँ नहीं है",
+                "body": "इसे Fleet से हटा दिया गया है, या यह आपके साथ साझा नहीं है।",
+                "back": "Fleet पर वापस जाएँ"
+            }
         },
         "desktop": {
             "paste": {

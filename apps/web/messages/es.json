@@ -12623,12 +12623,106 @@
             "startWithConsent": "En {name}, inicia el nodo con el consentimiento que necesita, por ejemplo:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "Estado de salud de {name}",
+            "cpu": "CPU",
+            "memory": "Memoria",
+            "disk": "Disco",
+            "gpu": "GPU",
+            "load": "Carga",
+            "services": "Servicios",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} de {total}",
+            "diskFree": "{free} libres",
+            "diskFloor": "Mínimo del nodo: {floor}",
+            "diskNoFloor": "Sin mínimo de disco libre definido",
+            "gpuNone": "Sin GPU",
+            "gpuUsage": "{util}% en uso",
+            "gpuMemory": "{used} de {total}",
+            "gpuMore": "+{count} más",
+            "loadCores": "{count, plural, one {# núcleo} other {# núcleos}}",
+            "servicesFailed": "{count, plural, =0 {Ninguno con error} one {# con error} other {# con error}}",
+            "notReported": "-",
+            "notReportedHint": "Esta computadora no informa de este dato",
+            "pendingReboot": "Reinicio pendiente: {answer}",
+            "yes": "sí",
+            "no": "no",
+            "checked": "Comprobado a las {time} ({relative})",
+            "stale": "Última comprobación {relative}: los valores están desactualizados",
+            "noSnapshot": "Esta versión del nodo no informa del estado de salud. Actualiza el nodo para ver la CPU, la memoria y más.",
+            "loading": "Cargando el estado de salud…",
+            "error": "No se pudo cargar el estado de salud.",
+            "tryAgain": "Reintentar",
+            "footprint": "El historial se conserva por minuto durante 7 días y por hora durante 90 días: unas 10 000 mediciones por semana y computadora.",
+            "historyOff": "El historial está desactivado en este despliegue.",
+            "refreshNow": "Actualizar ahora",
+            "refreshUnavailable": "«Actualizar ahora» llega con la conexión del nodo. La próxima comprobación automática será en menos de un minuto.",
+            "refreshOffline": "{name} está sin conexión",
+            "uptime": "Encendida desde hace {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "memoria {value}",
+            "cellDisk": "disco {value}",
+            "cellsNotReported": "Esta versión del nodo no informa del estado de salud",
+            "relative": {
+                "second": "hace {value} s",
+                "minute": "hace {value} min",
+                "hour": "hace {value} h",
+                "day": "hace {value, plural, one {# día} other {# días}}"
+            },
+            "duration": {
+                "days": "{days} d {hours} h",
+                "hours": "{hours} h {minutes} min",
+                "minutes": "{minutes} min"
+            },
+            "checkedAgo": "comprobado {relative}",
+            "refreshing": "Actualizando…",
+            "refreshDone": "Comprobado ahora mismo",
+            "refreshFailed": "No se pudo actualizar: {hint}",
+            "refreshTryAgain": "Reintentar",
+            "refreshShortcut": "Atajo: R",
+            "refreshNoLink": "Para actualizar hace falta una conexión: inicia el nodo en {name} con --work, --attend o --manage · próxima comprobación automática en {seconds} s",
+            "refreshNoLinkSoon": "Para actualizar hace falta una conexión: inicia el nodo en {name} con --work, --attend o --manage · próxima comprobación automática en cualquier momento",
+            "refreshNotConnected": "{name} no está conectada en este momento · próxima comprobación automática en {seconds} s",
+            "refreshNotConnectedSoon": "{name} no está conectada en este momento · próxima comprobación automática en cualquier momento",
+            "refreshKillSwitch": "Las acciones en vivo están en pausa mientras todas las computadoras estén detenidas",
+            "refreshLinkDisabled": "Este despliegue aún no acepta conexiones de nodos. La próxima comprobación automática será en menos de un minuto.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Despertar {name}",
+            "button": "Despertar",
+            "canWakeFrom": "Se puede despertar desde {via} (misma red)",
+            "canWake": "Se puede despertar desde otra computadora de su red",
+            "cardCanWake": "se puede despertar desde {via}",
+            "waking": "Despertando… enviado a través de {via} · esperando respuesta de {name}",
+            "back": "{name} está de vuelta · comprobado ahora mismo",
+            "notYet": "{name} aún no ha respondido",
+            "noAnswer": "{name} no ha respondido: puede que esté apagada o en otra red",
+            "tryAgain": "Reintentar",
+            "failed": "No se pudo enviar la señal para despertarla: {hint}",
+            "lastAttempt": "Último intento de despertarla {relative}",
+            "reasons": {
+                "noSibling": "Ninguna computadora en línea de la red de {name} puede despertarla",
+                "noHardwareAddress": "{name} aún no ha informado de una dirección de hardware: inicia el nodo allí una vez con --manage",
+                "rateLimited": "Ya se intentó 3 veces; espera un minuto",
+                "notAllowed": "Pide al propietario de {name} que te permita el ciclo de vida",
+                "killSwitch": "Las acciones en vivo están en pausa mientras todas las computadoras estén detenidas"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "Sistema operativo desconocido"
+        },
+        "computers": {
+            "favourite": "Favorito",
+            "addFavourite": "Añadir {name} a favoritos",
+            "removeFavourite": "Quitar {name} de favoritos",
+            "favouriteFailed": "No se pudo cambiar el favorito.",
+            "openPage": "Abrir página",
+            "openPageFor": "Abrir la página de {name}"
         },
         "settingsLink": {
             "title": "Las computadoras están en Fleet",
@@ -12692,6 +12786,199 @@
             "selfUpdateFailed": "La actualización automática falló en {name} ({time}). Ejecuta el comando tú.",
             "selfUpdateFailedReason": "Motivo: {error}",
             "updated": "Última actualización automática: desde {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Computadora",
+            "shortcuts": {
+                "title": "Atajos de teclado",
+                "description": "En la página de una computadora, siempre que no estés escribiendo en un campo.",
+                "keys": {
+                    "favourite": "Añadir a favoritos o quitar de favoritos",
+                    "tabs": "Moverse entre las pestañas (en la barra de pestañas)",
+                    "firstLastTab": "Primera o última pestaña (en la barra de pestañas)",
+                    "sheet": "Mostrar estos atajos"
+                },
+                "kbd": {
+                    "home": "Inicio",
+                    "end": "Fin"
+                }
+            },
+            "menu": {
+                "label": "Más acciones para {name}",
+                "rename": "Renombrar…",
+                "renameLabel": "Nuevo nombre para {name}",
+                "save": "Guardar",
+                "cancel": "Cancelar",
+                "renamed": "Nombre cambiado a {name}.",
+                "renameFailed": "No se pudo renombrar {name}.",
+                "addFavourite": "Añadir a favoritos",
+                "removeFavourite": "Quitar de favoritos",
+                "favouriteFailed": "No se pudo cambiar el favorito.",
+                "favouriteAdded": "{name} se añadió a favoritos.",
+                "favouriteRemoved": "{name} se quitó de favoritos.",
+                "pause": "Pausar",
+                "resume": "Reanudar",
+                "paused": "{name} está en pausa. No se acepta trabajo nuevo; los jobs en curso terminan.",
+                "resumed": "{name} se reanudó.",
+                "pauseFailed": "No se pudo cambiar {name}.",
+                "pauseNeedsReturn": "Devuelve primero la computadora a Fleet.",
+                "drain": "Vaciar",
+                "returnToFleet": "Devolver a Fleet",
+                "drainTitle": "¿Vaciar {name}?",
+                "drainBody": "{count, plural, =0 {No hay jobs en curso.} one {# job en curso volverá a la cola.} other {# jobs en curso volverán a la cola.}} La computadora sigue inscrita.",
+                "drainBodyUnknown": "Todos los jobs en curso volverán a la cola. La computadora sigue inscrita.",
+                "drainCounting": "Contando los jobs en curso…",
+                "drainConfirm": "Vaciar",
+                "drained": "{name} se vació. {count, plural, =0 {Ningún job volvió a la cola.} one {# job volvió a la cola.} other {# jobs volvieron a la cola.}}",
+                "returned": "{name} está de vuelta en Fleet.",
+                "drainFailed": "No se pudo vaciar {name}.",
+                "copyLink": "Copiar enlace",
+                "linkCopied": "Enlace copiado.",
+                "linkCopyFailed": "No se pudo copiar el enlace.",
+                "remove": "Quitar de Fleet…",
+                "removeTitle": "¿Quitar {name} de Fleet?",
+                "removeBody": "Se elimina su inscripción; no se toca nada en la máquina. Escribe el nombre de la computadora para confirmar.",
+                "removeNameLabel": "Nombre de la computadora",
+                "removeConfirm": "Quitar",
+                "removed": "{name} se quitó de Fleet.",
+                "removeFailed": "No se pudo quitar {name}.",
+                "deniedOwnerOnly": "Solo el propietario de {name} puede hacer esto.",
+                "deniedAskAdmins": "Pide al propietario de {name} que permita el ciclo de vida a los administradores de la organización.",
+                "deniedAskMembers": "Pide al propietario de {name} que permita el ciclo de vida a los miembros de la organización."
+            },
+            "tabs": {
+                "overview": "Resumen",
+                "sessions": "Sesiones",
+                "desktop": "Escritorio",
+                "logs": "Registros",
+                "services": "Servicios",
+                "docker": "Docker",
+                "processes": "Procesos",
+                "ports": "Puertos",
+                "files": "Archivos",
+                "schedules": "Programaciones",
+                "checkouts": "Checkouts",
+                "settings": "Configuración"
+            },
+            "header": {
+                "newSession": "Nueva sesión",
+                "newSessionArrives": "Nueva sesión: disponible con {epic}",
+                "desktop": "Escritorio",
+                "desktopArrives": "Escritorio: disponible con {epic}",
+                "uptime": "encendida desde hace {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}: disponible} docker {{tab}: disponible} other {{tab}: disponibles}} con {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab}} docker {{tab}} other {{tab}}}: función desactivada en este despliegue.",
+                "consentMissing": "Inicia el nodo con {flag} en {node} para usar la pestaña {tab}.",
+                "kindCannot": "Aún no disponible en este tipo de computadora.",
+                "copy": "Copiar",
+                "copied": "Copiado",
+                "copyCommand": "Copiar comando",
+                "tracker": "Seguimiento del programa"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Acerca de esta computadora",
+                    "kind": "Tipo",
+                    "platform": "Plataforma",
+                    "version": "Versión del nodo",
+                    "cli": "CLI de agente",
+                    "diskFree": "Disco libre",
+                    "capabilities": "Capacidades",
+                    "enrolled": "Inscrita el",
+                    "unknown": "-",
+                    "none": "Ninguna"
+                },
+                "kinds": {
+                    "desktopNode": "App de escritorio",
+                    "node": "Nodo de línea de comandos",
+                    "k8s": "Nodo de clúster"
+                }
+            },
+            "settings": {
+                "moreSettings": "Las etiquetas de capacidades, los límites, el límite de costo y la rotación de la credencial están en",
+                "moreSettingsLink": "Computadoras → Detalles",
+                "machine": {
+                    "title": "Configuración de la máquina",
+                    "body": "Etiquetas de capacidades, límites de recursos, el límite de costo diario, el ciclo de vida del nodo y su credencial: el mismo panel que «Detalles» en la pestaña «Computadoras».",
+                    "open": "Abrir la configuración de la máquina"
+                },
+                "policy": {
+                    "heading": "Quién puede hacer qué en {name}",
+                    "intro": "{name} te pertenece. Todo lo que no permitas aquí queda reservado solo para ti.",
+                    "introShared": "{name} pertenece a alguien de tu organización. Solo su propietario puede cambiar quién puede hacer qué.",
+                    "agentsNote": "Los agentes solo actúan en una familia cuando sus propios permisos permiten la herramienta y la familia incluye al propietario del agente.",
+                    "save": "Guardar",
+                    "reset": "Descartar cambios",
+                    "saved": "Guardado.",
+                    "failed": "No se pudo cambiar quién puede hacer qué.",
+                    "audiences": {
+                        "owner": "Solo yo",
+                        "orgAdmins": "Administradores de la organización",
+                        "orgMembers": "Miembros de la organización"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Ver",
+                            "hint": "Ver esta computadora en el centro de Fleet y abrir su página"
+                        },
+                        "sessions": {
+                            "label": "Sesiones",
+                            "hint": "Iniciar, ver y finalizar sesiones en esta computadora"
+                        },
+                        "desktop": {
+                            "label": "Escritorio",
+                            "hint": "Ver su pantalla y tomar el control"
+                        },
+                        "logs": {
+                            "label": "Registros",
+                            "hint": "Leer sus registros"
+                        },
+                        "services": {
+                            "label": "Servicios",
+                            "hint": "Iniciar, detener y reiniciar sus servicios"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Gestionar sus contenedores, imágenes y proyectos de Compose"
+                        },
+                        "processes": {
+                            "label": "Procesos",
+                            "hint": "Ver sus procesos y enviarles señales"
+                        },
+                        "ports": {
+                            "label": "Puertos",
+                            "hint": "Abrir los servidores web que ejecuta"
+                        },
+                        "files": {
+                            "label": "Archivos",
+                            "hint": "Explorar y mover archivos en sus carpetas permitidas"
+                        },
+                        "commands": {
+                            "label": "Comandos",
+                            "hint": "Ejecutar comandos en esta computadora"
+                        },
+                        "schedules": {
+                            "label": "Programaciones",
+                            "hint": "Crear y ejecutar programaciones en esta computadora"
+                        },
+                        "checkouts": {
+                            "label": "Checkouts",
+                            "hint": "Clonar, sincronizar y ordenar sus checkouts"
+                        },
+                        "machines": {
+                            "label": "Ciclo de vida",
+                            "hint": "Renombrar, pausar, vaciar, quitar, despertar, VM, computadoras en la nube, runners de Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Esta computadora no está aquí",
+                "body": "Se quitó de Fleet o no se ha compartido contigo.",
+                "back": "Volver a Fleet"
+            }
         },
         "desktop": {
             "paste": {

@@ -12623,12 +12623,106 @@
             "startWithConsent": "ב-{name}, הפעילו את הצומת עם ההסכמה שהוא צריך, לדוגמה:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "תקינות {name}",
+            "cpu": "CPU",
+            "memory": "זיכרון",
+            "disk": "דיסק",
+            "gpu": "GPU",
+            "load": "עומס",
+            "services": "שירותים",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} מתוך {total}",
+            "diskFree": "{free} פנויים",
+            "diskFloor": "המינימום של הצומת: {floor}",
+            "diskNoFloor": "לא הוגדר מינימום לדיסק",
+            "gpuNone": "אין GPU",
+            "gpuUsage": "{util}% בשימוש",
+            "gpuMemory": "{used} מתוך {total}",
+            "gpuMore": "+{count} נוספים",
+            "loadCores": "{count, plural, one {ליבה אחת} two {שתי ליבות} other {# ליבות}}",
+            "servicesFailed": "{count, plural, =0 {אף שירות לא נכשל} one {שירות אחד נכשל} two {שני שירותים נכשלו} other {# שירותים נכשלו}}",
+            "notReported": "-",
+            "notReportedHint": "המחשב הזה לא דיווח על הנתון הזה",
+            "pendingReboot": "הפעלה מחדש ממתינה: {answer}",
+            "yes": "כן",
+            "no": "לא",
+            "checked": "נבדק ב-{time} ({relative})",
+            "stale": "נבדק לאחרונה {relative}, הערכים מיושנים",
+            "noSnapshot": "גרסת הצומת הזו אינה מדווחת על תקינות. שדרגו אותה כדי לראות CPU, זיכרון ועוד.",
+            "loading": "טוען נתוני תקינות…",
+            "error": "לא ניתן היה לטעון את נתוני התקינות.",
+            "tryAgain": "נסה שוב",
+            "footprint": "ההיסטוריה נשמרת 7 ימים ברמת הדקה ו-90 יום ברמת השעה: כ-10,000 דגימות בשבוע לכל מחשב.",
+            "historyOff": "ההיסטוריה כבויה בפריסה הזו.",
+            "refreshNow": "רענן עכשיו",
+            "refreshUnavailable": "האפשרות \"רענן עכשיו\" תגיע עם חיבור הצומת. הבדיקה האוטומטית הבאה תתבצע תוך דקה.",
+            "refreshOffline": "{name} מנותק",
+            "uptime": "פועל כבר {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "זיכרון {value}",
+            "cellDisk": "דיסק {value}",
+            "cellsNotReported": "גרסת הצומת הזו אינה מדווחת על תקינות",
+            "relative": {
+                "second": "לפני {value} שנ׳",
+                "minute": "לפני {value} דק׳",
+                "hour": "לפני {value} שע׳",
+                "day": "לפני {value, plural, one {יום אחד} two {יומיים} other {# ימים}}"
+            },
+            "duration": {
+                "days": "{days} י׳ {hours} שע׳",
+                "hours": "{hours} שע׳ {minutes} דק׳",
+                "minutes": "{minutes} דק׳"
+            },
+            "checkedAgo": "נבדק {relative}",
+            "refreshing": "מרענן…",
+            "refreshDone": "נבדק ממש עכשיו",
+            "refreshFailed": "לא ניתן היה לרענן: {hint}",
+            "refreshTryAgain": "נסה שוב",
+            "refreshShortcut": "קיצור: R",
+            "refreshNoLink": "הרענון דורש חיבור: הפעילו את {name} עם ‎--work או ‎--attend או ‎--manage · הבדיקה האוטומטית הבאה בעוד {seconds} שנ׳",
+            "refreshNoLinkSoon": "הרענון דורש חיבור: הפעילו את {name} עם ‎--work או ‎--attend או ‎--manage · הבדיקה האוטומטית הבאה בכל רגע",
+            "refreshNotConnected": "{name} אינו מחובר כרגע · הבדיקה האוטומטית הבאה בעוד {seconds} שנ׳",
+            "refreshNotConnectedSoon": "{name} אינו מחובר כרגע · הבדיקה האוטומטית הבאה בכל רגע",
+            "refreshKillSwitch": "הפעולות החיות מושהות כל עוד כל המחשבים עצורים",
+            "refreshLinkDisabled": "הפריסה הזו עדיין אינה מקבלת חיבורי צמתים. הבדיקה האוטומטית הבאה תתבצע תוך דקה.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "להעיר את {name}",
+            "button": "הער",
+            "canWakeFrom": "אפשר להעיר אותו דרך {via} (באותה רשת)",
+            "canWake": "אפשר להעיר אותו ממחשב אחר ברשת שלו",
+            "cardCanWake": "אפשר להעיר אותו דרך {via}",
+            "waking": "מעיר… נשלח דרך {via} · ממתין לתגובה מ-{name}",
+            "back": "{name} חזר · נבדק ממש עכשיו",
+            "notYet": "{name} עדיין לא הגיב",
+            "noAnswer": "{name} לא הגיב: ייתכן שהוא כבוי או ברשת אחרת",
+            "tryAgain": "נסה שוב",
+            "failed": "לא ניתן היה לשלוח את אות ההתעוררות: {hint}",
+            "lastAttempt": "הניסיון האחרון להעיר אותו: {relative}",
+            "reasons": {
+                "noSibling": "אין ברשת של {name} מחשב מחובר שיכול להעיר אותו",
+                "noHardwareAddress": "{name} עדיין לא דיווח על כתובת חומרה: הפעילו אותו פעם אחת עם ‎--manage",
+                "rateLimited": "כבר בוצעו 3 ניסיונות; המתינו דקה",
+                "notAllowed": "בקשו מהבעלים של {name} לאפשר לכם: מחזור חיים",
+                "killSwitch": "הפעולות החיות מושהות כל עוד כל המחשבים עצורים"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "מערכת הפעלה לא ידועה"
+        },
+        "computers": {
+            "favourite": "מועדף",
+            "addFavourite": "הוסף את {name} למועדפים",
+            "removeFavourite": "הסר את {name} מהמועדפים",
+            "favouriteFailed": "לא ניתן היה לשנות את המועדף.",
+            "openPage": "פתח את העמוד",
+            "openPageFor": "פתח את העמוד של {name}"
         },
         "settingsLink": {
             "title": "המחשבים נמצאים תחת Fleet",
@@ -12692,6 +12786,199 @@
             "selfUpdateFailed": "העדכון העצמי נכשל ב-{name} ב-{time}. הריצו את הפקודה בעצמכם.",
             "selfUpdateFailedReason": "סיבה: {error}",
             "updated": "העדכון העצמי האחרון: מגרסה {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "מחשב",
+            "shortcuts": {
+                "title": "קיצורי מקלדת",
+                "description": "בעמוד של מחשב, כל עוד אינכם מקלידים בשדה.",
+                "keys": {
+                    "favourite": "הוספה למועדפים או הסרה מהם",
+                    "tabs": "מעבר בין הלשוניות (ברצועת הלשוניות)",
+                    "firstLastTab": "הלשונית הראשונה או האחרונה (ברצועת הלשוניות)",
+                    "sheet": "הצגת הקיצורים האלה"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "פעולות נוספות עבור {name}",
+                "rename": "שינוי שם…",
+                "renameLabel": "שם חדש עבור {name}",
+                "save": "שמור",
+                "cancel": "ביטול",
+                "renamed": "השם שונה ל-{name}.",
+                "renameFailed": "לא ניתן היה לשנות את השם של {name}.",
+                "addFavourite": "הוסף למועדפים",
+                "removeFavourite": "הסר מהמועדפים",
+                "favouriteFailed": "לא ניתן היה לשנות את המועדף.",
+                "favouriteAdded": "{name} נוסף למועדפים.",
+                "favouriteRemoved": "{name} הוסר מהמועדפים.",
+                "pause": "השהה",
+                "resume": "המשך",
+                "paused": "{name} הושהה. עבודה חדשה נעצרת; Jobs שבביצוע יסתיימו.",
+                "resumed": "{name} חזר לפעול.",
+                "pauseFailed": "לא ניתן היה לשנות את {name}.",
+                "pauseNeedsReturn": "תחילה יש להחזיר אותו ל-Fleet.",
+                "drain": "רוקן",
+                "returnToFleet": "החזר ל-Fleet",
+                "drainTitle": "לרוקן את {name}?",
+                "drainBody": "{count, plural, =0 {אין Jobs בביצוע.} one {Job אחד שבביצוע ישוחרר בחזרה לתור.} two {שני Jobs שבביצוע ישוחררו בחזרה לתור.} other {# Jobs שבביצוע ישוחררו בחזרה לתור.}} המחשב נשאר רשום.",
+                "drainBodyUnknown": "כל ה-Jobs שבביצוע ישוחררו בחזרה לתור. המחשב נשאר רשום.",
+                "drainCounting": "סופר את ה-Jobs שבביצוע…",
+                "drainConfirm": "רוקן",
+                "drained": "{name} רוקן. {count, plural, =0 {לא שוחררו Jobs.} one {Job אחד שוחרר בחזרה לתור.} two {שני Jobs שוחררו בחזרה לתור.} other {# Jobs שוחררו בחזרה לתור.}}",
+                "returned": "{name} חזר ל-Fleet.",
+                "drainFailed": "לא ניתן היה לרוקן את {name}.",
+                "copyLink": "העתקת קישור",
+                "linkCopied": "הקישור הועתק.",
+                "linkCopyFailed": "לא ניתן היה להעתיק את הקישור.",
+                "remove": "הסר מ-Fleet…",
+                "removeTitle": "להסיר את {name} מ-Fleet?",
+                "removeBody": "הרישום שלו יימחק; שום דבר במכונה לא ישתנה. הקלידו את שם המחשב כדי לאשר.",
+                "removeNameLabel": "שם המחשב",
+                "removeConfirm": "הסר",
+                "removed": "{name} הוסר מ-Fleet.",
+                "removeFailed": "לא ניתן היה להסיר את {name}.",
+                "deniedOwnerOnly": "רק הבעלים של {name} יכול לעשות זאת.",
+                "deniedAskAdmins": "בקשו מהבעלים של {name} לאפשר למנהלי הארגון: מחזור חיים.",
+                "deniedAskMembers": "בקשו מהבעלים של {name} לאפשר לחברי הארגון: מחזור חיים."
+            },
+            "tabs": {
+                "overview": "סקירה כללית",
+                "sessions": "הפעלות",
+                "desktop": "שולחן העבודה",
+                "logs": "יומנים",
+                "services": "שירותים",
+                "docker": "Docker",
+                "processes": "תהליכים",
+                "ports": "פורטים",
+                "files": "קבצים",
+                "schedules": "תזמונים",
+                "checkouts": "עותקי עבודה",
+                "settings": "הגדרות"
+            },
+            "header": {
+                "newSession": "הפעלה חדשה",
+                "newSessionArrives": "הפעלה חדשה תגיע עם {epic}",
+                "desktop": "שולחן העבודה",
+                "desktopArrives": "שולחן העבודה יגיע עם {epic}",
+                "uptime": "פועל כבר {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} יגיע} docker {{tab} יגיע} other {{tab} יגיעו}} עם {epic}.",
+                "switchedOff": "{tabId, select, desktop {הלשונית {tab}} docker {הלשונית {tab}} other {הלשונית {tab}}} כבויה בפריסה הזו.",
+                "consentMissing": "כדי להשתמש בלשונית {tab}, הפעילו את הצומת עם ‎{flag} ב-{node}.",
+                "kindCannot": "עדיין לא זמין בסוג המחשב הזה.",
+                "copy": "העתק",
+                "copied": "הועתק",
+                "copyCommand": "העתק את הפקודה",
+                "tracker": "מעקב אחר התוכנית"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "על המחשב הזה",
+                    "kind": "סוג",
+                    "platform": "פלטפורמה",
+                    "version": "גרסת הצומת",
+                    "cli": "CLI של הסוכן",
+                    "diskFree": "מקום פנוי בדיסק",
+                    "capabilities": "יכולות",
+                    "enrolled": "מועד ההרשמה",
+                    "unknown": "-",
+                    "none": "אין"
+                },
+                "kinds": {
+                    "desktopNode": "אפליקציה שולחנית",
+                    "node": "צומת שורת פקודה",
+                    "k8s": "צומת אשכול"
+                }
+            },
+            "settings": {
+                "moreSettings": "תגיות היכולות, המגבלות, תקרת העלות והחלפת פרטי הגישה נמצאות תחת",
+                "moreSettingsLink": "מחשבים → פרטים",
+                "machine": {
+                    "title": "הגדרות המכונה",
+                    "body": "תגיות היכולות, מגבלות המשאבים, תקרת העלות היומית, מחזור החיים של הצומת ופרטי הגישה שלו: אותה חלונית כמו \"פרטים\" בלשונית \"מחשבים\".",
+                    "open": "פתח את הגדרות המכונה"
+                },
+                "policy": {
+                    "heading": "מי יכול לעשות מה ב-{name}",
+                    "intro": "{name} שייך לכם. כל מה שלא תאפשרו כאן יישאר שלכם בלבד.",
+                    "introShared": "{name} שייך למישהו בארגון שלכם. רק הבעלים שלו יכול לשנות מי יכול לעשות מה.",
+                    "agentsNote": "סוכנים פועלים בקטגוריה רק כאשר ההרשאות שלהם עצמם מתירות את הכלי והקטגוריה כוללת את הבעלים של הסוכן.",
+                    "save": "שמור",
+                    "reset": "בטל שינויים",
+                    "saved": "נשמר.",
+                    "failed": "לא ניתן היה לשנות מי יכול לעשות מה.",
+                    "audiences": {
+                        "owner": "רק אני",
+                        "orgAdmins": "מנהלי הארגון",
+                        "orgMembers": "חברי הארגון"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "צפייה",
+                            "hint": "לראות את המחשב הזה במרכז Fleet ולפתוח את העמוד שלו"
+                        },
+                        "sessions": {
+                            "label": "הפעלות",
+                            "hint": "להתחיל בו הפעלות, לצפות בהן ולסיים אותן"
+                        },
+                        "desktop": {
+                            "label": "שולחן העבודה",
+                            "hint": "לצפות במסך שלו ולקחת בו שליטה"
+                        },
+                        "logs": {
+                            "label": "יומנים",
+                            "hint": "לקרוא את היומנים שלו"
+                        },
+                        "services": {
+                            "label": "שירותים",
+                            "hint": "להפעיל, לעצור ולהפעיל מחדש את השירותים שלו"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "לנהל את הקונטיינרים, האימג׳ים ופרויקטי Compose שלו"
+                        },
+                        "processes": {
+                            "label": "תהליכים",
+                            "hint": "לראות את התהליכים שלו ולשלוח להם אותות"
+                        },
+                        "ports": {
+                            "label": "פורטים",
+                            "hint": "לפתוח את שרתי האינטרנט שפועלים בו"
+                        },
+                        "files": {
+                            "label": "קבצים",
+                            "hint": "לעיין בקבצים ולהעביר אותם בתיקיות המותרות שלו"
+                        },
+                        "commands": {
+                            "label": "פקודות",
+                            "hint": "להריץ בו פקודות"
+                        },
+                        "schedules": {
+                            "label": "תזמונים",
+                            "hint": "ליצור בו תזמונים ולהריץ אותם"
+                        },
+                        "checkouts": {
+                            "label": "עותקי עבודה",
+                            "hint": "לשכפל, לסנכרן ולסדר את עותקי העבודה שלו"
+                        },
+                        "machines": {
+                            "label": "מחזור חיים",
+                            "hint": "שינוי שם, השהיה, ריקון, הסרה, הערה משינה, מחשבים וירטואליים, מחשבי ענן, runners של Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "המחשב הזה לא נמצא כאן",
+                "body": "הוא הוסר מ-Fleet, או שהוא לא משותף איתכם.",
+                "back": "חזרה ל-Fleet"
+            }
         },
         "desktop": {
             "paste": {

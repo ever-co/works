@@ -12567,12 +12567,106 @@
             "startWithConsent": "Start de node op {name} met de toestemming die nodig is, bijvoorbeeld:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "Gezondheid van {name}",
+            "cpu": "CPU",
+            "memory": "Geheugen",
+            "disk": "Schijf",
+            "gpu": "GPU",
+            "load": "Belasting",
+            "services": "Services",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} van {total}",
+            "diskFree": "{free} vrij",
+            "diskFloor": "Ondergrens van de node: {floor}",
+            "diskNoFloor": "Geen ondergrens voor vrije schijfruimte ingesteld",
+            "gpuNone": "Geen GPU",
+            "gpuUsage": "{util}% belast",
+            "gpuMemory": "{used} van {total}",
+            "gpuMore": "+{count} meer",
+            "loadCores": "{count, plural, one {# kern} other {# kernen}}",
+            "servicesFailed": "{count, plural, =0 {Geen mislukt} one {# mislukt} other {# mislukt}}",
+            "notReported": "-",
+            "notReportedHint": "Niet gemeld door deze computer",
+            "pendingReboot": "Herstart nodig: {answer}",
+            "yes": "ja",
+            "no": "nee",
+            "checked": "Gecontroleerd om {time} ({relative})",
+            "stale": "Laatst gecontroleerd {relative}: de waarden zijn verouderd",
+            "noSnapshot": "Deze nodeversie meldt geen gezondheid. Werk de node bij om CPU, geheugen en meer te zien.",
+            "loading": "Gezondheid laden…",
+            "error": "De gezondheid kon niet worden geladen.",
+            "tryAgain": "Opnieuw",
+            "footprint": "De geschiedenis wordt 7 dagen per minuut en 90 dagen per uur bewaard: ongeveer 10.000 metingen per week per computer.",
+            "historyOff": "De geschiedenis is uitgeschakeld in deze omgeving.",
+            "refreshNow": "Nu vernieuwen",
+            "refreshUnavailable": "“Nu vernieuwen” komt met de nodeverbinding. De volgende automatische controle is binnen een minuut.",
+            "refreshOffline": "{name} is offline",
+            "uptime": "{duration} actief",
+            "cellCpu": "CPU {value}",
+            "cellMem": "geheugen {value}",
+            "cellDisk": "schijf {value}",
+            "cellsNotReported": "Gezondheid niet gemeld door deze nodeversie",
+            "relative": {
+                "second": "{value} s geleden",
+                "minute": "{value} min geleden",
+                "hour": "{value} u geleden",
+                "day": "{value, plural, one {# dag} other {# dagen}} geleden"
+            },
+            "duration": {
+                "days": "{days} d {hours} u",
+                "hours": "{hours} u {minutes} min",
+                "minutes": "{minutes} min"
+            },
+            "checkedAgo": "gecontroleerd {relative}",
+            "refreshing": "Vernieuwen…",
+            "refreshDone": "Zojuist gecontroleerd",
+            "refreshFailed": "Vernieuwen is niet gelukt: {hint}",
+            "refreshTryAgain": "Opnieuw",
+            "refreshShortcut": "Sneltoets: R",
+            "refreshNoLink": "Voor vernieuwen is een verbinding nodig: start de node op {name} met --work, --attend of --manage · volgende automatische controle over {seconds} s",
+            "refreshNoLinkSoon": "Voor vernieuwen is een verbinding nodig: start de node op {name} met --work, --attend of --manage · volgende automatische controle elk moment",
+            "refreshNotConnected": "{name} is nu niet verbonden · volgende automatische controle over {seconds} s",
+            "refreshNotConnectedSoon": "{name} is nu niet verbonden · volgende automatische controle elk moment",
+            "refreshKillSwitch": "Live-acties zijn gepauzeerd zolang alle computers zijn gestopt",
+            "refreshLinkDisabled": "Deze omgeving accepteert nog geen nodeverbindingen. De volgende automatische controle is binnen een minuut.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "{name} wekken",
+            "button": "Wekken",
+            "canWakeFrom": "Kan worden gewekt vanaf {via} (hetzelfde netwerk)",
+            "canWake": "Kan worden gewekt vanaf een andere computer in hetzelfde netwerk",
+            "cardCanWake": "kan worden gewekt vanaf {via}",
+            "waking": "Wekken… verzonden via {via} · wachten op antwoord van {name}",
+            "back": "{name} is terug · zojuist gecontroleerd",
+            "notYet": "{name} heeft nog niet geantwoord",
+            "noAnswer": "{name} heeft niet geantwoord: de computer is mogelijk uitgeschakeld of zit in een ander netwerk",
+            "tryAgain": "Opnieuw",
+            "failed": "Het weksignaal kon niet worden verzonden: {hint}",
+            "lastAttempt": "Laatste wekpoging {relative}",
+            "reasons": {
+                "noSibling": "Er is geen computer online in het netwerk van {name} die hem kan wekken",
+                "noHardwareAddress": "{name} heeft nog geen hardwareadres gemeld: start de node daar één keer met --manage",
+                "rateLimited": "Al 3 keer geprobeerd; wacht een minuut",
+                "notAllowed": "Vraag de eigenaar van {name} om de levenscyclus voor jou toe te staan",
+                "killSwitch": "Live-acties zijn gepauzeerd zolang alle computers zijn gestopt"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "Onbekend besturingssysteem"
+        },
+        "computers": {
+            "favourite": "Favoriet",
+            "addFavourite": "{name} toevoegen aan favorieten",
+            "removeFavourite": "{name} verwijderen uit favorieten",
+            "favouriteFailed": "De favoriet kon niet worden gewijzigd.",
+            "openPage": "Pagina openen",
+            "openPageFor": "De pagina van {name} openen"
         },
         "settingsLink": {
             "title": "Computers vind je onder Fleet",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "Automatisch bijwerken is mislukt op {name} ({time}). Voer de opdracht zelf uit.",
             "selfUpdateFailedReason": "Reden: {error}",
             "updated": "Laatst automatisch bijgewerkt: vanaf {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Computer",
+            "shortcuts": {
+                "title": "Sneltoetsen",
+                "description": "Op de pagina van een computer, zolang je niet in een veld typt.",
+                "keys": {
+                    "favourite": "Toevoegen aan of verwijderen uit favorieten",
+                    "tabs": "Tussen de tabbladen wisselen (in de tabbalk)",
+                    "firstLastTab": "Eerste of laatste tabblad (in de tabbalk)",
+                    "sheet": "Deze sneltoetsen tonen"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "Meer acties voor {name}",
+                "rename": "Hernoemen…",
+                "renameLabel": "Nieuwe naam voor {name}",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "renamed": "Hernoemd naar {name}.",
+                "renameFailed": "{name} kon niet worden hernoemd.",
+                "addFavourite": "Toevoegen aan favorieten",
+                "removeFavourite": "Verwijderen uit favorieten",
+                "favouriteFailed": "De favoriet kon niet worden gewijzigd.",
+                "favouriteAdded": "{name} toegevoegd aan favorieten.",
+                "favouriteRemoved": "{name} verwijderd uit favorieten.",
+                "pause": "Pauzeren",
+                "resume": "Hervatten",
+                "paused": "{name} gepauzeerd. Er wordt geen nieuw werk aangenomen; lopende jobs worden afgemaakt.",
+                "resumed": "{name} hervat.",
+                "pauseFailed": "{name} kon niet worden gewijzigd.",
+                "pauseNeedsReturn": "Zet de computer eerst terug in Fleet.",
+                "drain": "Leegmaken",
+                "returnToFleet": "Terugzetten in Fleet",
+                "drainTitle": "{name} leegmaken?",
+                "drainBody": "{count, plural, =0 {Er lopen geen jobs.} one {# lopende job gaat terug naar de wachtrij.} other {# lopende jobs gaan terug naar de wachtrij.}} De computer blijft geregistreerd.",
+                "drainBodyUnknown": "Alle lopende jobs gaan terug naar de wachtrij. De computer blijft geregistreerd.",
+                "drainCounting": "Lopende jobs tellen…",
+                "drainConfirm": "Leegmaken",
+                "drained": "{name} leeggemaakt. {count, plural, =0 {Er zijn geen jobs teruggegaan naar de wachtrij.} one {# job is teruggegaan naar de wachtrij.} other {# jobs zijn teruggegaan naar de wachtrij.}}",
+                "returned": "{name} is terug in Fleet.",
+                "drainFailed": "{name} kon niet worden leeggemaakt.",
+                "copyLink": "Link kopiëren",
+                "linkCopied": "Link gekopieerd.",
+                "linkCopyFailed": "De link kon niet worden gekopieerd.",
+                "remove": "Verwijderen uit Fleet…",
+                "removeTitle": "{name} verwijderen uit Fleet?",
+                "removeBody": "De registratie van de computer wordt verwijderd; op de machine zelf verandert niets. Typ de naam van de computer om te bevestigen.",
+                "removeNameLabel": "Naam van de computer",
+                "removeConfirm": "Verwijderen",
+                "removed": "{name} verwijderd uit Fleet.",
+                "removeFailed": "{name} kon niet worden verwijderd.",
+                "deniedOwnerOnly": "Alleen de eigenaar van {name} kan dit doen.",
+                "deniedAskAdmins": "Vraag de eigenaar van {name} om de levenscyclus toe te staan voor organisatiebeheerders.",
+                "deniedAskMembers": "Vraag de eigenaar van {name} om de levenscyclus toe te staan voor organisatieleden."
+            },
+            "tabs": {
+                "overview": "Overzicht",
+                "sessions": "Sessies",
+                "desktop": "Bureaublad",
+                "logs": "Logs",
+                "services": "Services",
+                "docker": "Docker",
+                "processes": "Processen",
+                "ports": "Poorten",
+                "files": "Bestanden",
+                "schedules": "Schema's",
+                "checkouts": "Checkouts",
+                "settings": "Instellingen"
+            },
+            "header": {
+                "newSession": "Nieuwe sessie",
+                "newSessionArrives": "Nieuwe sessie komt met {epic}",
+                "desktop": "Bureaublad",
+                "desktopArrives": "Bureaublad komt met {epic}",
+                "uptime": "{duration} actief"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} komt} docker {{tab} komt} other {{tab} komen}} met {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} is} docker {{tab} is} other {{tab} zijn}} uitgeschakeld in deze omgeving.",
+                "consentMissing": "Start de node op {node} met {flag} om het tabblad {tab} te gebruiken.",
+                "kindCannot": "Nog niet beschikbaar voor dit soort computer.",
+                "copy": "Kopiëren",
+                "copied": "Gekopieerd",
+                "copyCommand": "Opdracht kopiëren",
+                "tracker": "Voortgang van het programma"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Over deze computer",
+                    "kind": "Soort",
+                    "platform": "Platform",
+                    "version": "Nodeversie",
+                    "cli": "Agent-CLI",
+                    "diskFree": "Vrije schijfruimte",
+                    "capabilities": "Mogelijkheden",
+                    "enrolled": "Geregistreerd op",
+                    "unknown": "-",
+                    "none": "Geen"
+                },
+                "kinds": {
+                    "desktopNode": "Desktop-app",
+                    "node": "Opdrachtregelnode",
+                    "k8s": "Clusternode"
+                }
+            },
+            "settings": {
+                "moreSettings": "Mogelijkheidstags, limieten, het kostenplafond en het roteren van de referentie vind je onder",
+                "moreSettingsLink": "Computers → Details",
+                "machine": {
+                    "title": "Machine-instellingen",
+                    "body": "Mogelijkheidstags, resourcelimieten, het dagelijkse kostenplafond, de levenscyclus van de node en de referentie: hetzelfde paneel als “Details” op het tabblad “Computers”.",
+                    "open": "Machine-instellingen openen"
+                },
+                "policy": {
+                    "heading": "Wie mag wat op {name}",
+                    "intro": "{name} is van jou. Alles wat je hier niet toestaat, blijft alleen voor jou.",
+                    "introShared": "{name} is van iemand in je organisatie. Alleen de eigenaar kan wijzigen wie wat mag.",
+                    "agentsNote": "Agents handelen alleen binnen een onderdeel als hun eigen machtigingen de tool toestaan en het onderdeel ook voor de eigenaar van de agent geldt.",
+                    "save": "Opslaan",
+                    "reset": "Wijzigingen verwerpen",
+                    "saved": "Opgeslagen.",
+                    "failed": "Wie wat mag, kon niet worden gewijzigd.",
+                    "audiences": {
+                        "owner": "Alleen ik",
+                        "orgAdmins": "Organisatiebeheerders",
+                        "orgMembers": "Organisatieleden"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Bekijken",
+                            "hint": "Deze computer in de hub zien en de pagina ervan openen"
+                        },
+                        "sessions": {
+                            "label": "Sessies",
+                            "hint": "Sessies op deze computer starten, bekijken en beëindigen"
+                        },
+                        "desktop": {
+                            "label": "Bureaublad",
+                            "hint": "Het scherm bekijken en de besturing overnemen"
+                        },
+                        "logs": {
+                            "label": "Logs",
+                            "hint": "De logs lezen"
+                        },
+                        "services": {
+                            "label": "Services",
+                            "hint": "De services starten, stoppen en opnieuw starten"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "De containers, images en Compose-projecten beheren"
+                        },
+                        "processes": {
+                            "label": "Processen",
+                            "hint": "De processen zien en er signalen naar sturen"
+                        },
+                        "ports": {
+                            "label": "Poorten",
+                            "hint": "De webservers openen die erop draaien"
+                        },
+                        "files": {
+                            "label": "Bestanden",
+                            "hint": "Door bestanden in de toegestane mappen bladeren en ze verplaatsen"
+                        },
+                        "commands": {
+                            "label": "Opdrachten",
+                            "hint": "Opdrachten op deze computer uitvoeren"
+                        },
+                        "schedules": {
+                            "label": "Schema's",
+                            "hint": "Schema's op deze computer maken en uitvoeren"
+                        },
+                        "checkouts": {
+                            "label": "Checkouts",
+                            "hint": "De checkouts klonen, synchroniseren en opruimen"
+                        },
+                        "machines": {
+                            "label": "Levenscyclus",
+                            "hint": "Hernoemen, pauzeren, leegmaken, verwijderen, wekken, VM's, cloudcomputers, Actions-runners"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Deze computer is hier niet",
+                "body": "De computer is uit Fleet verwijderd of is niet met jou gedeeld.",
+                "back": "Terug naar Fleet"
+            }
         },
         "desktop": {
             "paste": {

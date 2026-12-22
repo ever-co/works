@@ -12566,12 +12566,106 @@
             "startWithConsent": "Sur {name}, démarrez le nœud avec l’autorisation dont il a besoin, par exemple :",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "État de santé de {name}",
+            "cpu": "CPU",
+            "memory": "Mémoire",
+            "disk": "Disque",
+            "gpu": "GPU",
+            "load": "Charge",
+            "services": "Services",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} sur {total}",
+            "diskFree": "{free} libres",
+            "diskFloor": "Seuil du nœud : {floor}",
+            "diskNoFloor": "Aucun seuil d’espace disque défini",
+            "gpuNone": "Aucun GPU",
+            "gpuUsage": "Utilisé à {util}%",
+            "gpuMemory": "{used} sur {total}",
+            "gpuMore": "+{count} de plus",
+            "loadCores": "{count, plural, one {# cœur} other {# cœurs}}",
+            "servicesFailed": "{count, plural, =0 {Aucun en échec} one {# en échec} other {# en échec}}",
+            "notReported": "-",
+            "notReportedHint": "Non transmis par cet ordinateur",
+            "pendingReboot": "Redémarrage en attente : {answer}",
+            "yes": "oui",
+            "no": "non",
+            "checked": "Vérifié à {time} ({relative})",
+            "stale": "Dernière vérification {relative} : les valeurs ne sont plus à jour",
+            "noSnapshot": "Cette version du nœud ne transmet pas l’état de santé. Mettez le nœud à niveau pour voir le CPU, la mémoire et plus encore.",
+            "loading": "Chargement de l’état de santé…",
+            "error": "Impossible de charger l’état de santé.",
+            "tryAgain": "Réessayer",
+            "footprint": "L’historique est conservé par minute pendant 7 jours et par heure pendant 90 jours : environ 10 000 mesures par semaine et par ordinateur.",
+            "historyOff": "L’historique est désactivé sur ce déploiement.",
+            "refreshNow": "Actualiser maintenant",
+            "refreshUnavailable": "« Actualiser maintenant » arrive avec la liaison du nœud. La prochaine vérification automatique a lieu dans moins d’une minute.",
+            "refreshOffline": "{name} est hors ligne",
+            "uptime": "Actif depuis {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "mémoire {value}",
+            "cellDisk": "disque {value}",
+            "cellsNotReported": "État de santé non transmis par cette version du nœud",
+            "relative": {
+                "second": "il y a {value} s",
+                "minute": "il y a {value} min",
+                "hour": "il y a {value} h",
+                "day": "il y a {value, plural, one {# jour} other {# jours}}"
+            },
+            "duration": {
+                "days": "{days} j {hours} h",
+                "hours": "{hours} h {minutes} min",
+                "minutes": "{minutes} min"
+            },
+            "checkedAgo": "vérifié {relative}",
+            "refreshing": "Actualisation…",
+            "refreshDone": "Vérifié à l’instant",
+            "refreshFailed": "Impossible d’actualiser : {hint}",
+            "refreshTryAgain": "Réessayer",
+            "refreshShortcut": "Raccourci : R",
+            "refreshNoLink": "L’actualisation nécessite une liaison : démarrez le nœud sur {name} avec --work, --attend ou --manage · prochaine vérification automatique dans {seconds} s",
+            "refreshNoLinkSoon": "L’actualisation nécessite une liaison : démarrez le nœud sur {name} avec --work, --attend ou --manage · prochaine vérification automatique d’un instant à l’autre",
+            "refreshNotConnected": "{name} n’est pas connecté pour le moment · prochaine vérification automatique dans {seconds} s",
+            "refreshNotConnectedSoon": "{name} n’est pas connecté pour le moment · prochaine vérification automatique d’un instant à l’autre",
+            "refreshKillSwitch": "Les actions en direct sont en pause tant que tous les ordinateurs sont arrêtés",
+            "refreshLinkDisabled": "Ce déploiement n’accepte pas encore les liaisons de nœuds. La prochaine vérification automatique a lieu dans moins d’une minute.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Réveiller {name}",
+            "button": "Réveiller",
+            "canWakeFrom": "Peut être réveillé depuis {via} (même réseau)",
+            "canWake": "Peut être réveillé depuis un autre ordinateur de son réseau",
+            "cardCanWake": "peut être réveillé depuis {via}",
+            "waking": "Réveil en cours… envoyé via {via} · en attente d’une réponse de {name}",
+            "back": "{name} est de retour · vérifié à l’instant",
+            "notYet": "{name} n’a pas encore répondu",
+            "noAnswer": "{name} n’a pas répondu : l’ordinateur est peut-être éteint ou sur un autre réseau",
+            "tryAgain": "Réessayer",
+            "failed": "Impossible d’envoyer le signal de réveil : {hint}",
+            "lastAttempt": "Dernière tentative de réveil {relative}",
+            "reasons": {
+                "noSibling": "Aucun ordinateur en ligne sur le réseau de {name} ne peut le réveiller",
+                "noHardwareAddress": "{name} n’a pas encore transmis d’adresse matérielle : démarrez-y le nœud une fois avec --manage",
+                "rateLimited": "Déjà essayé 3 fois ; patientez une minute",
+                "notAllowed": "Demandez au propriétaire de {name} de vous autoriser le cycle de vie",
+                "killSwitch": "Les actions en direct sont en pause tant que tous les ordinateurs sont arrêtés"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "Système d’exploitation inconnu"
+        },
+        "computers": {
+            "favourite": "Favori",
+            "addFavourite": "Ajouter {name} aux favoris",
+            "removeFavourite": "Retirer {name} des favoris",
+            "favouriteFailed": "Impossible de modifier le favori.",
+            "openPage": "Ouvrir la page",
+            "openPageFor": "Ouvrir la page de {name}"
         },
         "settingsLink": {
             "title": "Les ordinateurs se trouvent dans Fleet",
@@ -12635,6 +12729,199 @@
             "selfUpdateFailed": "La mise à niveau automatique a échoué sur {name} ({time}). Exécutez la commande vous-même.",
             "selfUpdateFailedReason": "Raison : {error}",
             "updated": "Dernière mise à niveau automatique : depuis {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Ordinateur",
+            "shortcuts": {
+                "title": "Raccourcis clavier",
+                "description": "Sur la page d’un ordinateur, quand vous n’êtes pas en train de saisir du texte dans un champ.",
+                "keys": {
+                    "favourite": "Ajouter aux favoris ou en retirer",
+                    "tabs": "Passer d’un onglet à l’autre (dans la barre d’onglets)",
+                    "firstLastTab": "Premier ou dernier onglet (dans la barre d’onglets)",
+                    "sheet": "Afficher ces raccourcis"
+                },
+                "kbd": {
+                    "home": "Début",
+                    "end": "Fin"
+                }
+            },
+            "menu": {
+                "label": "Plus d’actions pour {name}",
+                "rename": "Renommer…",
+                "renameLabel": "Nouveau nom de {name}",
+                "save": "Enregistrer",
+                "cancel": "Annuler",
+                "renamed": "Renommé en {name}.",
+                "renameFailed": "Impossible de renommer {name}.",
+                "addFavourite": "Ajouter aux favoris",
+                "removeFavourite": "Retirer des favoris",
+                "favouriteFailed": "Impossible de modifier le favori.",
+                "favouriteAdded": "{name} ajouté aux favoris.",
+                "favouriteRemoved": "{name} retiré des favoris.",
+                "pause": "Mettre en pause",
+                "resume": "Reprendre",
+                "paused": "{name} mis en pause. Aucun nouveau travail n’est accepté ; les jobs en cours se terminent.",
+                "resumed": "{name} a repris.",
+                "pauseFailed": "Impossible de modifier {name}.",
+                "pauseNeedsReturn": "Remettez d’abord l’ordinateur dans Fleet.",
+                "drain": "Vider",
+                "returnToFleet": "Remettre dans Fleet",
+                "drainTitle": "Vider {name} ?",
+                "drainBody": "{count, plural, =0 {Aucun job n’est en cours.} one {# job en cours retournera dans la file d’attente.} other {# jobs en cours retourneront dans la file d’attente.}} L’ordinateur reste inscrit.",
+                "drainBodyUnknown": "Tous les jobs en cours retourneront dans la file d’attente. L’ordinateur reste inscrit.",
+                "drainCounting": "Décompte des jobs en cours…",
+                "drainConfirm": "Vider",
+                "drained": "{name} vidé. {count, plural, =0 {Aucun job n’est retourné dans la file d’attente.} one {# job est retourné dans la file d’attente.} other {# jobs sont retournés dans la file d’attente.}}",
+                "returned": "{name} est de retour dans Fleet.",
+                "drainFailed": "Impossible de vider {name}.",
+                "copyLink": "Copier le lien",
+                "linkCopied": "Lien copié.",
+                "linkCopyFailed": "Impossible de copier le lien.",
+                "remove": "Retirer de Fleet…",
+                "removeTitle": "Retirer {name} de Fleet ?",
+                "removeBody": "Son inscription est supprimée ; rien n’est modifié sur la machine. Saisissez le nom de l’ordinateur pour confirmer.",
+                "removeNameLabel": "Nom de l’ordinateur",
+                "removeConfirm": "Retirer",
+                "removed": "{name} retiré de Fleet.",
+                "removeFailed": "Impossible de retirer {name}.",
+                "deniedOwnerOnly": "Seul le propriétaire de {name} peut faire cela.",
+                "deniedAskAdmins": "Demandez au propriétaire de {name} d’autoriser le cycle de vie pour les admins de l’organisation.",
+                "deniedAskMembers": "Demandez au propriétaire de {name} d’autoriser le cycle de vie pour les membres de l’organisation."
+            },
+            "tabs": {
+                "overview": "Aperçu",
+                "sessions": "Sessions",
+                "desktop": "Bureau",
+                "logs": "Journaux",
+                "services": "Services",
+                "docker": "Docker",
+                "processes": "Processus",
+                "ports": "Ports",
+                "files": "Fichiers",
+                "schedules": "Planifications",
+                "checkouts": "Checkouts",
+                "settings": "Paramètres"
+            },
+            "header": {
+                "newSession": "Nouvelle session",
+                "newSessionArrives": "Nouvelle session : disponible avec {epic}",
+                "desktop": "Bureau",
+                "desktopArrives": "Bureau : disponible avec {epic}",
+                "uptime": "actif depuis {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} : disponible} docker {{tab} : disponible} other {{tab} : disponibles}} avec {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab}} docker {{tab}} other {{tab}}} : fonction désactivée sur ce déploiement.",
+                "consentMissing": "Démarrez le nœud avec {flag} sur {node} pour utiliser l’onglet {tab}.",
+                "kindCannot": "Pas encore disponible sur ce type d’ordinateur.",
+                "copy": "Copier",
+                "copied": "Copié",
+                "copyCommand": "Copier la commande",
+                "tracker": "Suivi du programme"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "À propos de cet ordinateur",
+                    "kind": "Type",
+                    "platform": "Plateforme",
+                    "version": "Version du nœud",
+                    "cli": "CLI d’agent",
+                    "diskFree": "Disque libre",
+                    "capabilities": "Capacités",
+                    "enrolled": "Inscrit le",
+                    "unknown": "-",
+                    "none": "Aucune"
+                },
+                "kinds": {
+                    "desktopNode": "Application de bureau",
+                    "node": "Nœud en ligne de commande",
+                    "k8s": "Nœud de cluster"
+                }
+            },
+            "settings": {
+                "moreSettings": "Les étiquettes de capacités, les limites, le plafond de coûts et le renouvellement de l’identifiant se trouvent dans",
+                "moreSettingsLink": "Ordinateurs → Détails",
+                "machine": {
+                    "title": "Paramètres de la machine",
+                    "body": "Étiquettes de capacités, limites de ressources, plafond de coûts quotidien, cycle de vie du nœud et identifiant : le même panneau que « Détails » dans l’onglet « Ordinateurs ».",
+                    "open": "Ouvrir les paramètres de la machine"
+                },
+                "policy": {
+                    "heading": "Qui peut faire quoi sur {name}",
+                    "intro": "{name} vous appartient. Tout ce que vous n’autorisez pas ici reste réservé à vous seul.",
+                    "introShared": "{name} appartient à une personne de votre organisation. Seul son propriétaire peut modifier qui peut faire quoi.",
+                    "agentsNote": "Les agents n’agissent dans une famille que si leurs propres permissions autorisent l’outil et si la famille inclut le propriétaire de l’agent.",
+                    "save": "Enregistrer",
+                    "reset": "Ignorer les modifications",
+                    "saved": "Enregistré.",
+                    "failed": "Impossible de modifier qui peut faire quoi.",
+                    "audiences": {
+                        "owner": "Moi uniquement",
+                        "orgAdmins": "Admins de l’organisation",
+                        "orgMembers": "Membres de l’organisation"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Consulter",
+                            "hint": "Voir cet ordinateur dans le hub et ouvrir sa page"
+                        },
+                        "sessions": {
+                            "label": "Sessions",
+                            "hint": "Démarrer, regarder et terminer des sessions sur cet ordinateur"
+                        },
+                        "desktop": {
+                            "label": "Bureau",
+                            "hint": "Regarder son écran et en prendre le contrôle"
+                        },
+                        "logs": {
+                            "label": "Journaux",
+                            "hint": "Lire ses journaux"
+                        },
+                        "services": {
+                            "label": "Services",
+                            "hint": "Démarrer, arrêter et redémarrer ses services"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Gérer ses conteneurs, images et projets Compose"
+                        },
+                        "processes": {
+                            "label": "Processus",
+                            "hint": "Voir ses processus et leur envoyer des signaux"
+                        },
+                        "ports": {
+                            "label": "Ports",
+                            "hint": "Ouvrir les serveurs web qu’il exécute"
+                        },
+                        "files": {
+                            "label": "Fichiers",
+                            "hint": "Parcourir et déplacer des fichiers dans ses dossiers autorisés"
+                        },
+                        "commands": {
+                            "label": "Commandes",
+                            "hint": "Exécuter des commandes sur cet ordinateur"
+                        },
+                        "schedules": {
+                            "label": "Planifications",
+                            "hint": "Créer et exécuter des planifications sur cet ordinateur"
+                        },
+                        "checkouts": {
+                            "label": "Checkouts",
+                            "hint": "Cloner, synchroniser et ranger ses checkouts"
+                        },
+                        "machines": {
+                            "label": "Cycle de vie",
+                            "hint": "Renommer, mettre en pause, vider, retirer, réveiller, VM, ordinateurs cloud, runners Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Cet ordinateur n’est pas ici",
+                "body": "Il a été retiré de Fleet ou n’est pas partagé avec vous.",
+                "back": "Retour à Fleet"
+            }
         },
         "desktop": {
             "paste": {

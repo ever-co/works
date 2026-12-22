@@ -12623,12 +12623,106 @@
             "startWithConsent": "على {name}، يُرجى بدء العقدة بالإذن الذي تحتاج إليه، مثلًا:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "سلامة {name}",
+            "cpu": "المعالج",
+            "memory": "الذاكرة",
+            "disk": "القرص",
+            "gpu": "معالج الرسومات",
+            "load": "الحمل",
+            "services": "الخدمات",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} من {total}",
+            "diskFree": "المساحة الحرة: {free}",
+            "diskFloor": "الحد الأدنى للعقدة: {floor}",
+            "diskNoFloor": "لم يُعيَّن حد أدنى للقرص",
+            "gpuNone": "لا يوجد معالج رسومات",
+            "gpuUsage": "مشغول بنسبة {util}%",
+            "gpuMemory": "{used} من {total}",
+            "gpuMore": "+{count} أخرى",
+            "loadCores": "{count, plural, zero {# نواة} one {نواة واحدة} two {نواتان} few {# أنوية} many {# نواة} other {# نواة}}",
+            "servicesFailed": "{count, plural, =0 {لم تفشل أي خدمة} zero {لم تفشل أي خدمة} one {فشلت خدمة واحدة} two {فشلت خدمتان} few {فشلت # خدمات} many {فشلت # خدمة} other {فشلت # خدمة}}",
+            "notReported": "-",
+            "notReportedHint": "لم يُبلغ هذا الحاسوب عن هذه القيمة",
+            "pendingReboot": "إعادة تشغيل معلّقة: {answer}",
+            "yes": "نعم",
+            "no": "لا",
+            "checked": "آخر فحص {time} ({relative})",
+            "stale": "آخر فحص {relative}، والقيم قديمة",
+            "noSnapshot": "هذا الإصدار من العقدة لا يُبلغ عن السلامة. يُرجى ترقيته لعرض المعالج والذاكرة وغير ذلك.",
+            "loading": "جارٍ تحميل بيانات السلامة…",
+            "error": "تعذّر تحميل بيانات السلامة.",
+            "tryAgain": "إعادة المحاولة",
+            "footprint": "يُحفظ السجل التاريخي لمدة 7 أيام بدقة الدقيقة ولمدة 90 يومًا بدقة الساعة، أي نحو 10,000 عيّنة أسبوعيًا لكل حاسوب.",
+            "historyOff": "السجل التاريخي غير مفعّل في هذا النشر.",
+            "refreshNow": "تحديث الآن",
+            "refreshUnavailable": "سيتوفر «تحديث الآن» مع اتصال العقدة. الفحص التلقائي التالي خلال دقيقة.",
+            "refreshOffline": "{name} غير متصل",
+            "uptime": "مدة التشغيل: {duration}",
+            "cellCpu": "المعالج {value}",
+            "cellMem": "الذاكرة {value}",
+            "cellDisk": "القرص {value}",
+            "cellsNotReported": "لا يُبلغ هذا الإصدار من العقدة عن السلامة",
+            "relative": {
+                "second": "قبل {value} ث",
+                "minute": "قبل {value} د",
+                "hour": "قبل {value} س",
+                "day": "قبل {value, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}"
+            },
+            "duration": {
+                "days": "{days} ي {hours} س",
+                "hours": "{hours} س {minutes} د",
+                "minutes": "{minutes} د"
+            },
+            "checkedAgo": "آخر فحص {relative}",
+            "refreshing": "جارٍ التحديث…",
+            "refreshDone": "تم الفحص للتو",
+            "refreshFailed": "تعذّر التحديث: {hint}",
+            "refreshTryAgain": "إعادة المحاولة",
+            "refreshShortcut": "الاختصار: R",
+            "refreshNoLink": "يتطلب التحديث اتصالًا: يُرجى بدء تشغيل {name} بالخيار ‎--work أو ‎--attend أو ‎--manage · الفحص التلقائي التالي بعد {seconds} ث",
+            "refreshNoLinkSoon": "يتطلب التحديث اتصالًا: يُرجى بدء تشغيل {name} بالخيار ‎--work أو ‎--attend أو ‎--manage · الفحص التلقائي التالي في أي لحظة",
+            "refreshNotConnected": "{name} غير متصل حاليًا · الفحص التلقائي التالي بعد {seconds} ث",
+            "refreshNotConnectedSoon": "{name} غير متصل حاليًا · الفحص التلقائي التالي في أي لحظة",
+            "refreshKillSwitch": "الإجراءات المباشرة متوقفة مؤقتًا ما دامت كل الحواسيب متوقفة",
+            "refreshLinkDisabled": "لا يقبل هذا النشر اتصالات العُقد بعد. الفحص التلقائي التالي خلال دقيقة.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "إيقاظ {name}",
+            "button": "إيقاظ",
+            "canWakeFrom": "يمكن إيقاظه من {via} (على الشبكة نفسها)",
+            "canWake": "يمكن إيقاظه من حاسوب آخر على شبكته",
+            "cardCanWake": "يمكن إيقاظه من {via}",
+            "waking": "جارٍ الإيقاظ… أُرسلت الإشارة عبر {via} · في انتظار استجابة {name}",
+            "back": "عاد {name} · تم الفحص للتو",
+            "notYet": "لم يستجب {name} بعد",
+            "noAnswer": "لم يستجب {name}: ربما يكون مطفأً أو على شبكة أخرى",
+            "tryAgain": "إعادة المحاولة",
+            "failed": "تعذّر إرسال إشارة الإيقاظ: {hint}",
+            "lastAttempt": "آخر محاولة إيقاظ {relative}",
+            "reasons": {
+                "noSibling": "لا يوجد على شبكة {name} حاسوب متصل يمكنه إيقاظه",
+                "noHardwareAddress": "لم يُبلغ {name} عن عنوان العتاد بعد: يُرجى بدء تشغيله مرة واحدة بالخيار ‎--manage",
+                "rateLimited": "جرت المحاولة 3 مرات بالفعل؛ يُرجى الانتظار دقيقة",
+                "notAllowed": "يُرجى الطلب من مالك {name} السماح لك بـ «دورة الحياة»",
+                "killSwitch": "الإجراءات المباشرة متوقفة مؤقتًا ما دامت كل الحواسيب متوقفة"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "نظام تشغيل غير معروف"
+        },
+        "computers": {
+            "favourite": "المفضلة",
+            "addFavourite": "إضافة {name} إلى المفضلة",
+            "removeFavourite": "إزالة {name} من المفضلة",
+            "favouriteFailed": "تعذّر تغيير المفضلة.",
+            "openPage": "فتح الصفحة",
+            "openPageFor": "فتح صفحة {name}"
         },
         "settingsLink": {
             "title": "الحواسيب موجودة ضمن Fleet",
@@ -12692,6 +12786,199 @@
             "selfUpdateFailed": "فشل التحديث الذاتي على {name} في {time}. يُرجى تشغيل الأمر يدويًا.",
             "selfUpdateFailedReason": "السبب: {error}",
             "updated": "آخر تحديث ذاتي: من الإصدار {from}، {time}."
+        },
+        "computer": {
+            "tabsLabel": "الحاسوب",
+            "shortcuts": {
+                "title": "اختصارات لوحة المفاتيح",
+                "description": "في صفحة أي حاسوب، ما دمت لا تكتب في حقل.",
+                "keys": {
+                    "favourite": "الإضافة إلى المفضلة أو الإزالة منها",
+                    "tabs": "التنقل بين علامات التبويب (في شريط علامات التبويب)",
+                    "firstLastTab": "علامة التبويب الأولى أو الأخيرة (في شريط علامات التبويب)",
+                    "sheet": "عرض هذه الاختصارات"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "المزيد من الإجراءات لـ {name}",
+                "rename": "إعادة التسمية…",
+                "renameLabel": "الاسم الجديد لـ {name}",
+                "save": "حفظ",
+                "cancel": "إلغاء",
+                "renamed": "تمت إعادة التسمية إلى {name}.",
+                "renameFailed": "تعذّرت إعادة تسمية {name}.",
+                "addFavourite": "إضافة إلى المفضلة",
+                "removeFavourite": "إزالة من المفضلة",
+                "favouriteFailed": "تعذّر تغيير المفضلة.",
+                "favouriteAdded": "تمت إضافة {name} إلى المفضلة.",
+                "favouriteRemoved": "تمت إزالة {name} من المفضلة.",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "paused": "تم إيقاف {name} مؤقتًا. يتوقف العمل الجديد، وتكتمل الوظائف قيد التنفيذ.",
+                "resumed": "تم استئناف {name}.",
+                "pauseFailed": "تعذّر تغيير {name}.",
+                "pauseNeedsReturn": "يجب إعادته إلى Fleet أولًا.",
+                "drain": "تفريغ",
+                "returnToFleet": "إعادة إلى Fleet",
+                "drainTitle": "هل تريد تفريغ {name}؟",
+                "drainBody": "{count, plural, =0 {لا توجد وظائف قيد التنفيذ.} zero {لا توجد وظائف قيد التنفيذ.} one {ستُعاد وظيفة واحدة قيد التنفيذ إلى قائمة الانتظار.} two {ستُعاد وظيفتان قيد التنفيذ إلى قائمة الانتظار.} few {ستُعاد # وظائف قيد التنفيذ إلى قائمة الانتظار.} many {ستُعاد # وظيفة قيد التنفيذ إلى قائمة الانتظار.} other {ستُعاد # وظيفة قيد التنفيذ إلى قائمة الانتظار.}} يبقى الحاسوب مسجّلًا.",
+                "drainBodyUnknown": "ستُعاد أي وظائف قيد التنفيذ إلى قائمة الانتظار. يبقى الحاسوب مسجّلًا.",
+                "drainCounting": "جارٍ عدّ الوظائف قيد التنفيذ…",
+                "drainConfirm": "تفريغ",
+                "drained": "تم تفريغ {name}. {count, plural, =0 {لم تُعَد أي وظيفة إلى قائمة الانتظار.} zero {لم تُعَد أي وظيفة إلى قائمة الانتظار.} one {أُعيدت وظيفة واحدة إلى قائمة الانتظار.} two {أُعيدت وظيفتان إلى قائمة الانتظار.} few {أُعيدت # وظائف إلى قائمة الانتظار.} many {أُعيدت # وظيفة إلى قائمة الانتظار.} other {أُعيدت # وظيفة إلى قائمة الانتظار.}}",
+                "returned": "عاد {name} إلى Fleet.",
+                "drainFailed": "تعذّر تفريغ {name}.",
+                "copyLink": "نسخ الرابط",
+                "linkCopied": "تم نسخ الرابط.",
+                "linkCopyFailed": "تعذّر نسخ الرابط.",
+                "remove": "إزالة من Fleet…",
+                "removeTitle": "هل تريد إزالة {name} من Fleet؟",
+                "removeBody": "سيُحذف تسجيله، ولن يُمَس أي شيء على الآلة. للتأكيد، اكتب اسم الحاسوب.",
+                "removeNameLabel": "اسم الحاسوب",
+                "removeConfirm": "إزالة",
+                "removed": "تمت إزالة {name} من Fleet.",
+                "removeFailed": "تعذّرت إزالة {name}.",
+                "deniedOwnerOnly": "مالك {name} وحده يمكنه فعل ذلك.",
+                "deniedAskAdmins": "يُرجى الطلب من مالك {name} السماح لمسؤولي المنظمة بـ «دورة الحياة».",
+                "deniedAskMembers": "يُرجى الطلب من مالك {name} السماح لأعضاء المنظمة بـ «دورة الحياة»."
+            },
+            "tabs": {
+                "overview": "نظرة عامة",
+                "sessions": "الجلسات",
+                "desktop": "سطح المكتب",
+                "logs": "السجلات",
+                "services": "الخدمات",
+                "docker": "Docker",
+                "processes": "العمليات",
+                "ports": "المنافذ",
+                "files": "الملفات",
+                "schedules": "الجداول الزمنية",
+                "checkouts": "نسخ العمل",
+                "settings": "الإعدادات"
+            },
+            "header": {
+                "newSession": "جلسة جديدة",
+                "newSessionArrives": "ستتوفر الجلسة الجديدة مع {epic}",
+                "desktop": "سطح المكتب",
+                "desktopArrives": "سيتوفر سطح المكتب مع {epic}",
+                "uptime": "مدة التشغيل: {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {سيتوفر {tab}} docker {سيتوفر {tab}} other {ستتوفر {tab}}} مع {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} غير مفعّل} docker {{tab} غير مفعّل} other {{tab} غير مفعّلة}} في هذا النشر.",
+                "consentMissing": "لاستخدام {tab}، يلزم بدء العقدة بالخيار ‎{flag} على {node}.",
+                "kindCannot": "غير متاح على هذا النوع من الحواسيب بعد.",
+                "copy": "نسخ",
+                "copied": "تم النسخ",
+                "copyCommand": "نسخ الأمر",
+                "tracker": "متابعة تقدّم البرنامج"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "حول هذا الحاسوب",
+                    "kind": "النوع",
+                    "platform": "المنصة",
+                    "version": "إصدار العقدة",
+                    "cli": "أداة CLI للوكيل",
+                    "diskFree": "المساحة الحرة على القرص",
+                    "capabilities": "القدرات",
+                    "enrolled": "تاريخ التسجيل",
+                    "unknown": "-",
+                    "none": "لا يوجد"
+                },
+                "kinds": {
+                    "desktopNode": "تطبيق سطح المكتب",
+                    "node": "عقدة سطر الأوامر",
+                    "k8s": "عقدة عنقود"
+                }
+            },
+            "settings": {
+                "moreSettings": "وسوم القدرات والحدود وسقف التكلفة وتدوير بيانات الاعتماد موجودة ضمن",
+                "moreSettingsLink": "الحواسيب → التفاصيل",
+                "machine": {
+                    "title": "إعدادات الآلة",
+                    "body": "وسوم القدرات وحدود الموارد وسقف التكلفة اليومي ودورة حياة العقدة وبيانات اعتمادها: اللوحة نفسها المتاحة عبر «التفاصيل» في علامة التبويب «الحواسيب».",
+                    "open": "فتح إعدادات الآلة"
+                },
+                "policy": {
+                    "heading": "من يمكنه فعل ماذا على {name}",
+                    "intro": "{name} ملك لك. كل ما لا تسمح به هنا يبقى لك وحدك.",
+                    "introShared": "{name} ملك لشخص في منظمتك. مالكه وحده يمكنه تغيير من يمكنه فعل ماذا.",
+                    "agentsNote": "لا يعمل الوكلاء ضمن أي فئة إلا عندما تسمح صلاحياتهم الخاصة بالأداة وتشمل الفئة مالك الوكيل.",
+                    "save": "حفظ",
+                    "reset": "تجاهل التغييرات",
+                    "saved": "تم الحفظ.",
+                    "failed": "تعذّر تغيير من يمكنه فعل ماذا.",
+                    "audiences": {
+                        "owner": "أنا فقط",
+                        "orgAdmins": "مسؤولو المنظمة",
+                        "orgMembers": "أعضاء المنظمة"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "العرض",
+                            "hint": "رؤية هذا الحاسوب في مركز Fleet وفتح صفحته"
+                        },
+                        "sessions": {
+                            "label": "الجلسات",
+                            "hint": "بدء الجلسات عليه ومشاهدتها وإنهاؤها"
+                        },
+                        "desktop": {
+                            "label": "سطح المكتب",
+                            "hint": "مشاهدة شاشته وتولّي التحكم بها"
+                        },
+                        "logs": {
+                            "label": "السجلات",
+                            "hint": "قراءة سجلاته"
+                        },
+                        "services": {
+                            "label": "الخدمات",
+                            "hint": "بدء خدماته وإيقافها وإعادة تشغيلها"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "إدارة حاوياته وصوره ومشاريع Compose عليه"
+                        },
+                        "processes": {
+                            "label": "العمليات",
+                            "hint": "رؤية عملياته وإرسال إشارات إليها"
+                        },
+                        "ports": {
+                            "label": "المنافذ",
+                            "hint": "فتح خوادم الويب التي يشغّلها"
+                        },
+                        "files": {
+                            "label": "الملفات",
+                            "hint": "تصفح الملفات ونقلها في مجلداته المسموح بها"
+                        },
+                        "commands": {
+                            "label": "الأوامر",
+                            "hint": "تشغيل الأوامر عليه"
+                        },
+                        "schedules": {
+                            "label": "الجداول الزمنية",
+                            "hint": "إنشاء جداول زمنية عليه وتشغيلها"
+                        },
+                        "checkouts": {
+                            "label": "نسخ العمل",
+                            "hint": "استنساخ نسخ العمل عليه ومزامنتها وترتيبها"
+                        },
+                        "machines": {
+                            "label": "دورة الحياة",
+                            "hint": "إعادة التسمية، الإيقاف المؤقت، التفريغ، الإزالة، الإيقاظ، الحواسيب الافتراضية، الحواسيب السحابية، مشغّلات Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "هذا الحاسوب غير موجود هنا",
+                "body": "أُزيل من Fleet، أو أنه غير مشارَك معك.",
+                "back": "العودة إلى Fleet"
+            }
         },
         "desktop": {
             "paste": {

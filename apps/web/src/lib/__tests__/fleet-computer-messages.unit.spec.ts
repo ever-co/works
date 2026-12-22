@@ -4,22 +4,27 @@ import { localeMessages, localeNames, readLocaleBundle } from './locale-messages
 
 /**
  * The computer half of the Fleet pages (the top-level `fleet` object) existed only in en.json,
- * so every translated page showed it in English: the live link, its consents, the node upgrade,
- * the desktop view and the Actions runners and jobs. Every leaf the pages render must exist in
- * each bundle with its own text, keep the English placeholders and format.
+ * so every translated page showed it in English: its health and history, waking it, the live
+ * link, its consents, the node upgrade, the computer page and its settings, the desktop view and
+ * the Actions runners and jobs. Every leaf the pages render must exist in each bundle with its
+ * own text, keep the English placeholders and format.
  */
 const ROOT = 'fleet';
 const GROUPS = [
     'fixCommands',
+    'health',
+    'wake',
     'os',
+    'computers',
     'settingsLink',
     'link',
     'consents',
     'upgrade',
+    'computer',
     'desktop',
     'runners',
 ];
-const ENGLISH_LEAF_COUNT = 386;
+const ENGLISH_LEAF_COUNT = 601;
 
 /** Leaves of these groups that no component reads: they stay in en.json only. */
 const NOT_RENDERED = new Set([
@@ -28,12 +33,19 @@ const NOT_RENDERED = new Set([
     'runners.install.checkAgain',
     'link.noConsent',
     'link.channels',
+    'health.justNow',
     'fixCommands.wake',
+    'wake.heading',
+    'wake.shortcut',
+    'computers.heading',
 ]);
 
 /** Example values, bare placeholders and names, the same in every language. */
 const SAME_IN_EVERY_LOCALE = new Set([
+    'computer.settings.policy.families.docker.label',
+    'computer.tabs.docker',
     'fixCommands.resetTooltip',
+    'health.refreshCommand',
     'os.darwin',
     'os.linux',
     'os.other',
@@ -44,6 +56,59 @@ const SAME_IN_EVERY_LOCALE = new Set([
 
 /** Locales whose own word is spelled like the English one. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
+    'computer.header.desktop': ['de', 'id', 'it'],
+    'computer.overview.facts.platform': ['id', 'nl', 'tr'],
+    'computer.settings.moreSettingsLink': ['nl'],
+    'computer.settings.policy.families.checkouts.label': ['de', 'es', 'fr', 'nl', 'pt'],
+    'computer.settings.policy.families.desktop.label': ['de', 'id', 'it'],
+    'computer.settings.policy.families.logs.label': ['nl', 'pt'],
+    'computer.settings.policy.families.ports.label': ['de', 'fr'],
+    'computer.settings.policy.families.services.label': ['fr', 'nl'],
+    'computer.settings.policy.families.sessions.label': ['fr'],
+    'computer.shortcuts.kbd.end': [
+        'ar',
+        'bg',
+        'he',
+        'hi',
+        'id',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'computer.shortcuts.kbd.home': [
+        'ar',
+        'bg',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'computer.tabs.checkouts': ['de', 'es', 'fr', 'nl', 'pt'],
+    'computer.tabs.desktop': ['de', 'id', 'it'],
+    'computer.tabs.logs': ['nl', 'pt'],
+    'computer.tabs.ports': ['de', 'fr'],
+    'computer.tabs.services': ['fr', 'nl'],
+    'computer.tabs.sessions': ['fr'],
+    'computer.tabsLabel': ['de', 'it', 'nl'],
     'desktop.displays.virtual': ['es', 'id', 'pt'],
     'desktop.live': ['de', 'nl'],
     'desktop.paste.shortcut': [
@@ -69,6 +134,78 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'desktop.recordings.forward1': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
     'desktop.recordings.forward10': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
     'desktop.unavailable.offline.title': ['nl'],
+    'health.cellCpu': ['id', 'vi'],
+    'health.cellDisk': ['id', 'tr'],
+    'health.cpu': [
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'health.disk': ['id', 'tr'],
+    'health.duration.days': ['es', 'pl', 'pt'],
+    'health.duration.hours': ['de', 'es', 'fr', 'it', 'pl', 'pt'],
+    'health.duration.minutes': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
+    'health.gpu': [
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'health.no': ['es', 'it'],
+    'health.percentValue': [
+        'ar',
+        'bg',
+        'de',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'ru',
+        'th',
+        'uk',
+        'vi',
+        'zh',
+    ],
+    'health.refreshOffline': ['nl'],
+    'health.services': ['fr', 'nl'],
     'runners.install.labels': ['nl'],
     'runners.install.organisations': ['fr'],
     'runners.install.repositories': ['de', 'nl'],
@@ -83,7 +220,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
 };
 
 /** Placeholders that select a plural form. */
-const NUMERIC_VALUES = { count: 3, total: 4 };
+const NUMERIC_VALUES = { count: 3, total: 4, value: 5 };
 
 type Tree = { [key: string]: string | Tree };
 type Values = Record<string, string | number>;

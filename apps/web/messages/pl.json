@@ -12567,12 +12567,106 @@
             "startWithConsent": "Na komputerze {name} uruchom węzeł z wymaganą zgodą, na przykład:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "Kondycja komputera {name}",
+            "cpu": "CPU",
+            "memory": "Pamięć",
+            "disk": "Dysk",
+            "gpu": "GPU",
+            "load": "Obciążenie",
+            "services": "Usługi",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} z {total}",
+            "diskFree": "Wolne: {free}",
+            "diskFloor": "Próg węzła: {floor}",
+            "diskNoFloor": "Nie ustawiono progu dla dysku",
+            "gpuNone": "Brak GPU",
+            "gpuUsage": "Zajęty w {util}%",
+            "gpuMemory": "{used} z {total}",
+            "gpuMore": "+{count} więcej",
+            "loadCores": "{count, plural, one {# rdzeń} few {# rdzenie} many {# rdzeni} other {# rdzenia}}",
+            "servicesFailed": "{count, plural, =0 {Brak błędów} one {# z błędem} few {# z błędem} many {# z błędem} other {# z błędem}}",
+            "notReported": "-",
+            "notReportedHint": "Ten komputer nie zgłasza tych danych",
+            "pendingReboot": "Oczekuje na restart: {answer}",
+            "yes": "tak",
+            "no": "nie",
+            "checked": "Sprawdzono o {time} ({relative})",
+            "stale": "Ostatnio sprawdzono {relative}, wartości są nieaktualne",
+            "noSnapshot": "Ta wersja węzła nie zgłasza kondycji. Zaktualizuj ją, aby zobaczyć CPU, pamięć i inne dane.",
+            "loading": "Wczytywanie kondycji…",
+            "error": "Nie udało się wczytać kondycji.",
+            "tryAgain": "Ponów",
+            "footprint": "Historia jest przechowywana przez 7 dni z dokładnością do minuty i przez 90 dni z dokładnością do godziny: około 10 000 próbek tygodniowo na komputer.",
+            "historyOff": "Historia jest wyłączona w tym wdrożeniu.",
+            "refreshNow": "Odśwież teraz",
+            "refreshUnavailable": "Przycisk „Odśwież teraz” zacznie działać, gdy pojawi się połączenie z węzłem. Następne automatyczne sprawdzenie odbędzie się w ciągu minuty.",
+            "refreshOffline": "Komputer {name} jest rozłączony",
+            "uptime": "Działa od {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "pamięć {value}",
+            "cellDisk": "dysk {value}",
+            "cellsNotReported": "Ta wersja węzła nie zgłasza kondycji",
+            "relative": {
+                "second": "{value} s temu",
+                "minute": "{value} min temu",
+                "hour": "{value} godz. temu",
+                "day": "{value, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} temu"
+            },
+            "duration": {
+                "days": "{days} d {hours} h",
+                "hours": "{hours} h {minutes} min",
+                "minutes": "{minutes} min"
+            },
+            "checkedAgo": "sprawdzono {relative}",
+            "refreshing": "Odświeżanie…",
+            "refreshDone": "Sprawdzono przed chwilą",
+            "refreshFailed": "Nie udało się odświeżyć: {hint}",
+            "refreshTryAgain": "Ponów",
+            "refreshShortcut": "Skrót: R",
+            "refreshNoLink": "Odświeżanie wymaga połączenia: uruchom węzeł na komputerze {name} z --work, --attend lub --manage · następne automatyczne sprawdzenie za {seconds} s",
+            "refreshNoLinkSoon": "Odświeżanie wymaga połączenia: uruchom węzeł na komputerze {name} z --work, --attend lub --manage · następne automatyczne sprawdzenie lada chwila",
+            "refreshNotConnected": "Komputer {name} nie ma teraz połączenia · następne automatyczne sprawdzenie za {seconds} s",
+            "refreshNotConnectedSoon": "Komputer {name} nie ma teraz połączenia · następne automatyczne sprawdzenie lada chwila",
+            "refreshKillSwitch": "Działania na żywo są wstrzymane, dopóki wszystkie komputery są zatrzymane",
+            "refreshLinkDisabled": "To wdrożenie nie przyjmuje jeszcze połączeń z węzłami. Następne automatyczne sprawdzenie odbędzie się w ciągu minuty.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Wybudzanie komputera {name}",
+            "button": "Wybudź",
+            "canWakeFrom": "Można wybudzić z komputera {via} (ta sama sieć)",
+            "canWake": "Można wybudzić z innego komputera w jego sieci",
+            "cardCanWake": "można wybudzić z komputera {via}",
+            "waking": "Wybudzanie… wysłano przez {via} · oczekiwanie na odpowiedź od {name}",
+            "back": "Komputer {name} znów jest połączony · sprawdzono przed chwilą",
+            "notYet": "Komputer {name} jeszcze nie odpowiedział",
+            "noAnswer": "Komputer {name} nie odpowiedział: może być wyłączony lub znajdować się w innej sieci",
+            "tryAgain": "Ponów",
+            "failed": "Nie udało się wysłać sygnału wybudzenia: {hint}",
+            "lastAttempt": "Ostatnia próba wybudzenia: {relative}",
+            "reasons": {
+                "noSibling": "W sieci komputera {name} nie ma połączonego komputera, który mógłby go wybudzić",
+                "noHardwareAddress": "Komputer {name} nie zgłosił jeszcze adresu sprzętowego: uruchom na nim węzeł jeden raz z --manage",
+                "rateLimited": "Wykonano już 3 próby; odczekaj minutę",
+                "notAllowed": "Poproś właściciela komputera {name}, aby zezwolił Ci na „Cykl życia”",
+                "killSwitch": "Działania na żywo są wstrzymane, dopóki wszystkie komputery są zatrzymane"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "Nieznany system"
+        },
+        "computers": {
+            "favourite": "Ulubione",
+            "addFavourite": "Dodaj komputer {name} do ulubionych",
+            "removeFavourite": "Usuń komputer {name} z ulubionych",
+            "favouriteFailed": "Nie udało się zmienić ulubionych.",
+            "openPage": "Otwórz stronę",
+            "openPageFor": "Otwórz stronę komputera {name}"
         },
         "settingsLink": {
             "title": "Komputery są w sekcji Fleet",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "Samodzielna aktualizacja na komputerze {name} nie powiodła się ({time}). Uruchom polecenie samodzielnie.",
             "selfUpdateFailedReason": "Powód: {error}",
             "updated": "Ostatnia samodzielna aktualizacja: z wersji {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Komputer",
+            "shortcuts": {
+                "title": "Skróty klawiszowe",
+                "description": "Działają na stronie komputera, gdy nie wpisujesz tekstu w polu.",
+                "keys": {
+                    "favourite": "Dodanie do ulubionych lub usunięcie z nich",
+                    "tabs": "Przechodzenie między kartami (na pasku kart)",
+                    "firstLastTab": "Pierwsza lub ostatnia karta (na pasku kart)",
+                    "sheet": "Pokazanie tych skrótów"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "Więcej działań dla komputera {name}",
+                "rename": "Zmień nazwę…",
+                "renameLabel": "Nowa nazwa komputera {name}",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "renamed": "Zmieniono nazwę komputera na {name}.",
+                "renameFailed": "Nie udało się zmienić nazwy komputera {name}.",
+                "addFavourite": "Dodaj do ulubionych",
+                "removeFavourite": "Usuń z ulubionych",
+                "favouriteFailed": "Nie udało się zmienić ulubionych.",
+                "favouriteAdded": "Dodano komputer {name} do ulubionych.",
+                "favouriteRemoved": "Usunięto komputer {name} z ulubionych.",
+                "pause": "Wstrzymaj",
+                "resume": "Wznów",
+                "paused": "Wstrzymano komputer {name}. Nowa praca nie jest przyjmowana; zlecenia w toku zostaną dokończone.",
+                "resumed": "Wznowiono pracę komputera {name}.",
+                "pauseFailed": "Nie udało się zmienić stanu komputera {name}.",
+                "pauseNeedsReturn": "Najpierw przywróć go do pracy.",
+                "drain": "Opróżnij",
+                "returnToFleet": "Przywróć do pracy",
+                "drainTitle": "Opróżnić komputer {name}?",
+                "drainBody": "{count, plural, =0 {Brak zleceń w toku.} one {# zlecenie w toku wróci do kolejki.} few {# zlecenia w toku wrócą do kolejki.} many {# zleceń w toku wróci do kolejki.} other {# zlecenia w toku wróci do kolejki.}} Komputer pozostanie zarejestrowany.",
+                "drainBodyUnknown": "Wszelkie zlecenia w toku wrócą do kolejki. Komputer pozostanie zarejestrowany.",
+                "drainCounting": "Liczenie zleceń w toku…",
+                "drainConfirm": "Opróżnij",
+                "drained": "Opróżniono komputer {name}. {count, plural, =0 {Żadne zlecenie nie wróciło do kolejki.} one {# zlecenie wróciło do kolejki.} few {# zlecenia wróciły do kolejki.} many {# zleceń wróciło do kolejki.} other {# zlecenia wróciło do kolejki.}}",
+                "returned": "Komputer {name} wrócił do pracy.",
+                "drainFailed": "Nie udało się opróżnić komputera {name}.",
+                "copyLink": "Kopiuj link",
+                "linkCopied": "Skopiowano link.",
+                "linkCopyFailed": "Nie udało się skopiować linku.",
+                "remove": "Usuń z Fleet…",
+                "removeTitle": "Usunąć komputer {name} z Fleet?",
+                "removeBody": "Jego rejestracja zostanie usunięta; na samej maszynie nic się nie zmieni. Wpisz nazwę komputera, aby potwierdzić.",
+                "removeNameLabel": "Nazwa komputera",
+                "removeConfirm": "Usuń",
+                "removed": "Usunięto komputer {name} z Fleet.",
+                "removeFailed": "Nie udało się usunąć komputera {name}.",
+                "deniedOwnerOnly": "Tylko właściciel komputera {name} może to zrobić.",
+                "deniedAskAdmins": "Poproś właściciela komputera {name}, aby zezwolił administratorom organizacji na „Cykl życia”.",
+                "deniedAskMembers": "Poproś właściciela komputera {name}, aby zezwolił członkom organizacji na „Cykl życia”."
+            },
+            "tabs": {
+                "overview": "Przegląd",
+                "sessions": "Sesje",
+                "desktop": "Pulpit",
+                "logs": "Logi",
+                "services": "Usługi",
+                "docker": "Docker",
+                "processes": "Procesy",
+                "ports": "Porty",
+                "files": "Pliki",
+                "schedules": "Harmonogramy",
+                "checkouts": "Checkouty",
+                "settings": "Ustawienia"
+            },
+            "header": {
+                "newSession": "Nowa sesja",
+                "newSessionArrives": "Nowa sesja pojawi się wraz z {epic}",
+                "desktop": "Pulpit",
+                "desktopArrives": "Pulpit pojawi się wraz z {epic}",
+                "uptime": "działa od {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} pojawi się} docker {{tab} pojawi się} other {{tab} pojawią się}} wraz z {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} jest wyłączony} docker {{tab} jest wyłączony} other {{tab} są wyłączone}} w tym wdrożeniu.",
+                "consentMissing": "Uruchom węzeł z {flag} na komputerze {node}, aby korzystać z karty {tab}.",
+                "kindCannot": "Jeszcze niedostępne na komputerach tego rodzaju.",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano",
+                "copyCommand": "Kopiuj polecenie",
+                "tracker": "Śledzenie prac"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "O tym komputerze",
+                    "kind": "Rodzaj",
+                    "platform": "Platforma",
+                    "version": "Wersja węzła",
+                    "cli": "CLI agenta",
+                    "diskFree": "Wolne na dysku",
+                    "capabilities": "Możliwości",
+                    "enrolled": "Zarejestrowano",
+                    "unknown": "-",
+                    "none": "Brak"
+                },
+                "kinds": {
+                    "desktopNode": "Aplikacja desktopowa",
+                    "node": "Węzeł wiersza poleceń",
+                    "k8s": "Węzeł klastra"
+                }
+            },
+            "settings": {
+                "moreSettings": "Tagi możliwości, limity, pułap kosztów i zmiana poświadczenia są w sekcji",
+                "moreSettingsLink": "Komputery → Szczegóły",
+                "machine": {
+                    "title": "Ustawienia maszyny",
+                    "body": "Tagi możliwości, limity zasobów, dzienny pułap kosztów, cykl życia węzła i jego poświadczenie: ten sam panel co „Szczegóły” na karcie „Komputery”.",
+                    "open": "Otwórz ustawienia maszyny"
+                },
+                "policy": {
+                    "heading": "Kto co może robić na komputerze {name}",
+                    "intro": "Komputer {name} należy do Ciebie. Wszystko, na co tu nie zezwolisz, pozostaje dostępne tylko dla Ciebie.",
+                    "introShared": "Komputer {name} należy do innej osoby z Twojej organizacji. Tylko jego właściciel może zmienić, kto co może robić.",
+                    "agentsNote": "Agenci wykonują działania z danej grupy tylko wtedy, gdy ich własne uprawnienia dopuszczają dane narzędzie, a grupa obejmuje właściciela agenta.",
+                    "save": "Zapisz",
+                    "reset": "Odrzuć zmiany",
+                    "saved": "Zapisano.",
+                    "failed": "Nie udało się zmienić, kto co może robić.",
+                    "audiences": {
+                        "owner": "Tylko ja",
+                        "orgAdmins": "Administratorzy organizacji",
+                        "orgMembers": "Członkowie organizacji"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Wyświetlanie",
+                            "hint": "Wyświetlanie tego komputera w centrum Fleet i otwieranie jego strony"
+                        },
+                        "sessions": {
+                            "label": "Sesje",
+                            "hint": "Uruchamianie, oglądanie i kończenie sesji na tym komputerze"
+                        },
+                        "desktop": {
+                            "label": "Pulpit",
+                            "hint": "Oglądanie jego ekranu i przejmowanie sterowania"
+                        },
+                        "logs": {
+                            "label": "Logi",
+                            "hint": "Czytanie jego logów"
+                        },
+                        "services": {
+                            "label": "Usługi",
+                            "hint": "Uruchamianie, zatrzymywanie i ponowne uruchamianie jego usług"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Zarządzanie jego kontenerami, obrazami i projektami Compose"
+                        },
+                        "processes": {
+                            "label": "Procesy",
+                            "hint": "Wyświetlanie jego procesów i wysyłanie do nich sygnałów"
+                        },
+                        "ports": {
+                            "label": "Porty",
+                            "hint": "Otwieranie działających na nim serwerów WWW"
+                        },
+                        "files": {
+                            "label": "Pliki",
+                            "hint": "Przeglądanie i przenoszenie plików w dozwolonych folderach"
+                        },
+                        "commands": {
+                            "label": "Polecenia",
+                            "hint": "Uruchamianie na nim poleceń"
+                        },
+                        "schedules": {
+                            "label": "Harmonogramy",
+                            "hint": "Tworzenie i uruchamianie na nim harmonogramów"
+                        },
+                        "checkouts": {
+                            "label": "Checkouty",
+                            "hint": "Klonowanie, synchronizowanie i porządkowanie jego checkoutów"
+                        },
+                        "machines": {
+                            "label": "Cykl życia",
+                            "hint": "Zmiana nazwy, wstrzymanie, opróżnienie, usunięcie, wybudzenie, komputery wirtualne, komputery w chmurze, runnery Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Tego komputera tu nie ma",
+                "body": "Usunięto go z Fleet albo nie został Ci udostępniony.",
+                "back": "Wróć do Fleet"
+            }
         },
         "desktop": {
             "paste": {

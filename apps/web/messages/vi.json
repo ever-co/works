@@ -12567,12 +12567,106 @@
             "startWithConsent": "Trên {name}, hãy khởi động node với sự cho phép cần thiết, ví dụ:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "Tình trạng hoạt động của {name}",
+            "cpu": "CPU",
+            "memory": "Bộ nhớ",
+            "disk": "Ổ đĩa",
+            "gpu": "GPU",
+            "load": "Tải",
+            "services": "Dịch vụ",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} trên {total}",
+            "diskFree": "Trống {free}",
+            "diskFloor": "Mức sàn của node {floor}",
+            "diskNoFloor": "Chưa đặt mức sàn ổ đĩa",
+            "gpuNone": "Không có GPU",
+            "gpuUsage": "Đang dùng {util}%",
+            "gpuMemory": "{used} trên {total}",
+            "gpuMore": "+{count} GPU khác",
+            "loadCores": "{count, plural, other {# nhân}}",
+            "servicesFailed": "{count, plural, =0 {Không có lỗi} other {# bị lỗi}}",
+            "notReported": "-",
+            "notReportedHint": "Máy tính này không báo cáo",
+            "pendingReboot": "Đang chờ khởi động lại: {answer}",
+            "yes": "có",
+            "no": "không",
+            "checked": "Đã kiểm tra lúc {time} ({relative})",
+            "stale": "Kiểm tra lần cuối {relative}. Các giá trị đã cũ",
+            "noSnapshot": "Phiên bản node này không báo cáo tình trạng hoạt động. Hãy nâng cấp node để xem CPU, bộ nhớ và nhiều thông tin khác.",
+            "loading": "Đang tải tình trạng hoạt động…",
+            "error": "Không thể tải tình trạng hoạt động.",
+            "tryAgain": "Thử lại",
+            "footprint": "Lịch sử được lưu theo từng phút trong 7 ngày và theo từng giờ trong 90 ngày, tức khoảng 10.000 mẫu mỗi tuần cho mỗi máy tính.",
+            "historyOff": "Lịch sử đang tắt trên bản triển khai này.",
+            "refreshNow": "Làm mới ngay",
+            "refreshUnavailable": "“Làm mới ngay” sẽ có cùng với kết nối node. Lần kiểm tra tự động tiếp theo diễn ra trong vòng một phút.",
+            "refreshOffline": "{name} đang ngoại tuyến",
+            "uptime": "Đã chạy {duration}",
+            "cellCpu": "cpu {value}",
+            "cellMem": "bộ nhớ {value}",
+            "cellDisk": "ổ đĩa {value}",
+            "cellsNotReported": "Phiên bản node này không báo cáo tình trạng hoạt động",
+            "relative": {
+                "second": "{value} giây trước",
+                "minute": "{value} phút trước",
+                "hour": "{value} giờ trước",
+                "day": "{value, plural, other {# ngày}} trước"
+            },
+            "duration": {
+                "days": "{days} ngày {hours} giờ",
+                "hours": "{hours} giờ {minutes} phút",
+                "minutes": "{minutes} phút"
+            },
+            "checkedAgo": "đã kiểm tra {relative}",
+            "refreshing": "Đang làm mới…",
+            "refreshDone": "Vừa kiểm tra xong",
+            "refreshFailed": "Không thể làm mới: {hint}",
+            "refreshTryAgain": "Thử lại",
+            "refreshShortcut": "Phím tắt: R",
+            "refreshNoLink": "Cần có kết nối để làm mới. Hãy khởi động node trên {name} với --work, --attend hoặc --manage · lần kiểm tra tự động tiếp theo sau {seconds} giây",
+            "refreshNoLinkSoon": "Cần có kết nối để làm mới. Hãy khởi động node trên {name} với --work, --attend hoặc --manage · sắp đến lần kiểm tra tự động tiếp theo",
+            "refreshNotConnected": "{name} hiện chưa kết nối · lần kiểm tra tự động tiếp theo sau {seconds} giây",
+            "refreshNotConnectedSoon": "{name} hiện chưa kết nối · sắp đến lần kiểm tra tự động tiếp theo",
+            "refreshKillSwitch": "Các thao tác trực tiếp tạm dừng trong khi mọi máy tính bị dừng",
+            "refreshLinkDisabled": "Bản triển khai này chưa chấp nhận kết nối node. Lần kiểm tra tự động tiếp theo diễn ra trong vòng một phút.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Đánh thức {name}",
+            "button": "Đánh thức",
+            "canWakeFrom": "Có thể đánh thức từ {via} (cùng mạng)",
+            "canWake": "Có thể đánh thức từ một máy tính khác trong cùng mạng",
+            "cardCanWake": "có thể đánh thức từ {via}",
+            "waking": "Đang đánh thức… đã gửi qua {via} · đang chờ {name} phản hồi",
+            "back": "{name} đã hoạt động trở lại · vừa kiểm tra xong",
+            "notYet": "{name} chưa phản hồi",
+            "noAnswer": "{name} không phản hồi. Máy có thể đã tắt nguồn hoặc đang ở một mạng khác",
+            "tryAgain": "Thử lại",
+            "failed": "Không thể gửi tín hiệu đánh thức: {hint}",
+            "lastAttempt": "Lần thử đánh thức gần nhất: {relative}",
+            "reasons": {
+                "noSibling": "Không có máy tính trực tuyến nào trong mạng của {name} có thể đánh thức máy này",
+                "noHardwareAddress": "{name} chưa báo cáo địa chỉ phần cứng. Hãy khởi động node trên máy này một lần với --manage",
+                "rateLimited": "Đã thử 3 lần, hãy chờ một phút",
+                "notAllowed": "Hãy nhờ chủ sở hữu của {name} mở mục “Vòng đời” cho bạn",
+                "killSwitch": "Các thao tác trực tiếp tạm dừng trong khi mọi máy tính bị dừng"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "Không rõ hệ điều hành"
+        },
+        "computers": {
+            "favourite": "Yêu thích",
+            "addFavourite": "Thêm {name} vào mục yêu thích",
+            "removeFavourite": "Gỡ {name} khỏi mục yêu thích",
+            "favouriteFailed": "Không thể thay đổi mục yêu thích.",
+            "openPage": "Mở trang",
+            "openPageFor": "Mở trang của {name}"
         },
         "settingsLink": {
             "title": "Máy tính nằm trong Fleet",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "Tự động cập nhật thất bại trên {name} lúc {time}. Hãy tự chạy lệnh.",
             "selfUpdateFailedReason": "Lý do: {error}",
             "updated": "Lần tự động cập nhật gần nhất: từ {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Máy tính",
+            "shortcuts": {
+                "title": "Phím tắt bàn phím",
+                "description": "Dùng được trên trang của một máy tính, bất cứ khi nào bạn không nhập vào ô nào.",
+                "keys": {
+                    "favourite": "Thêm vào hoặc gỡ khỏi mục yêu thích",
+                    "tabs": "Di chuyển giữa các tab (trong thanh tab)",
+                    "firstLastTab": "Tab đầu tiên hoặc cuối cùng (trong thanh tab)",
+                    "sheet": "Hiện các phím tắt này"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "Thao tác khác cho {name}",
+                "rename": "Đổi tên…",
+                "renameLabel": "Tên mới cho {name}",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "renamed": "Đã đổi tên thành {name}.",
+                "renameFailed": "Không thể đổi tên {name}.",
+                "addFavourite": "Thêm vào mục yêu thích",
+                "removeFavourite": "Gỡ khỏi mục yêu thích",
+                "favouriteFailed": "Không thể thay đổi mục yêu thích.",
+                "favouriteAdded": "Đã thêm {name} vào mục yêu thích.",
+                "favouriteRemoved": "Đã gỡ {name} khỏi mục yêu thích.",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "paused": "Đã tạm dừng {name}. Máy không nhận việc mới; các tác vụ đang thực hiện sẽ chạy đến khi hoàn tất.",
+                "resumed": "Đã cho {name} tiếp tục hoạt động.",
+                "pauseFailed": "Không thể thay đổi {name}.",
+                "pauseNeedsReturn": "Hãy đưa máy này trở lại Fleet trước.",
+                "drain": "Rút việc",
+                "returnToFleet": "Đưa trở lại Fleet",
+                "drainTitle": "Rút việc khỏi {name}?",
+                "drainBody": "{count, plural, =0 {Không có tác vụ nào đang thực hiện.} other {# tác vụ đang thực hiện sẽ được trả về hàng đợi.}} Máy tính vẫn được đăng ký.",
+                "drainBodyUnknown": "Mọi tác vụ đang thực hiện sẽ được trả về hàng đợi. Máy tính vẫn được đăng ký.",
+                "drainCounting": "Đang đếm các tác vụ đang thực hiện…",
+                "drainConfirm": "Rút việc",
+                "drained": "Đã rút việc khỏi {name}. {count, plural, =0 {Không có tác vụ nào được trả về.} other {# tác vụ đã được trả về hàng đợi.}}",
+                "returned": "{name} đã trở lại Fleet.",
+                "drainFailed": "Không thể rút việc khỏi {name}.",
+                "copyLink": "Sao chép liên kết",
+                "linkCopied": "Đã sao chép liên kết.",
+                "linkCopyFailed": "Không thể sao chép liên kết.",
+                "remove": "Gỡ khỏi Fleet…",
+                "removeTitle": "Gỡ {name} khỏi Fleet?",
+                "removeBody": "Thông tin đăng ký của máy sẽ bị xóa; không có gì trên máy bị thay đổi. Nhập tên máy tính để xác nhận.",
+                "removeNameLabel": "Tên máy tính",
+                "removeConfirm": "Gỡ",
+                "removed": "Đã gỡ {name} khỏi Fleet.",
+                "removeFailed": "Không thể gỡ {name}.",
+                "deniedOwnerOnly": "Chỉ chủ sở hữu của {name} mới làm được việc này.",
+                "deniedAskAdmins": "Hãy nhờ chủ sở hữu của {name} mở mục “Vòng đời” cho quản trị viên tổ chức.",
+                "deniedAskMembers": "Hãy nhờ chủ sở hữu của {name} mở mục “Vòng đời” cho thành viên tổ chức."
+            },
+            "tabs": {
+                "overview": "Tổng quan",
+                "sessions": "Phiên",
+                "desktop": "Màn hình desktop",
+                "logs": "Nhật ký",
+                "services": "Dịch vụ",
+                "docker": "Docker",
+                "processes": "Tiến trình",
+                "ports": "Cổng",
+                "files": "Tệp",
+                "schedules": "Lịch chạy",
+                "checkouts": "Checkout",
+                "settings": "Cài đặt"
+            },
+            "header": {
+                "newSession": "Phiên mới",
+                "newSessionArrives": "Phiên mới sẽ có cùng với {epic}",
+                "desktop": "Màn hình desktop",
+                "desktopArrives": "Màn hình desktop sẽ có cùng với {epic}",
+                "uptime": "đã chạy {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} sẽ có} docker {{tab} sẽ có} other {{tab} sẽ có}} cùng với {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} đang tắt} docker {{tab} đang tắt} other {{tab} đang tắt}} trên bản triển khai này.",
+                "consentMissing": "Hãy khởi động node với {flag} trên {node} để dùng {tab}.",
+                "kindCannot": "Chưa khả dụng trên loại máy tính này.",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép",
+                "copyCommand": "Sao chép lệnh",
+                "tracker": "Tiến độ phát triển"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Thông tin về máy tính này",
+                    "kind": "Loại",
+                    "platform": "Nền tảng",
+                    "version": "Phiên bản node",
+                    "cli": "CLI của Agent",
+                    "diskFree": "Dung lượng đĩa trống",
+                    "capabilities": "Khả năng",
+                    "enrolled": "Đăng ký lúc",
+                    "unknown": "-",
+                    "none": "Không có"
+                },
+                "kinds": {
+                    "desktopNode": "Ứng dụng desktop",
+                    "node": "Node dòng lệnh",
+                    "k8s": "Node cụm"
+                }
+            },
+            "settings": {
+                "moreSettings": "Thẻ khả năng, giới hạn, mức trần chi phí và việc xoay vòng thông tin xác thực nằm trong",
+                "moreSettingsLink": "Máy tính → Chi tiết",
+                "machine": {
+                    "title": "Cài đặt máy",
+                    "body": "Thẻ khả năng, giới hạn tài nguyên, mức trần chi phí hằng ngày, vòng đời của node và thông tin xác thực của node. Đây cũng là bảng Chi tiết trong tab Máy tính.",
+                    "open": "Mở cài đặt máy"
+                },
+                "policy": {
+                    "heading": "Ai được làm gì trên {name}",
+                    "intro": "{name} là máy của bạn. Những gì bạn không cho phép ở đây thì chỉ mình bạn làm được.",
+                    "introShared": "{name} là máy của một người khác trong Tổ chức của bạn. Chỉ chủ sở hữu mới thay đổi được ai được làm gì.",
+                    "agentsNote": "Agent chỉ thực hiện được thao tác trong một nhóm khi quyền của chính Agent cho phép dùng công cụ đó và nhóm đó bao gồm chủ sở hữu của Agent.",
+                    "save": "Lưu",
+                    "reset": "Bỏ các thay đổi",
+                    "saved": "Đã lưu.",
+                    "failed": "Không thể thay đổi ai được làm gì.",
+                    "audiences": {
+                        "owner": "Chỉ mình tôi",
+                        "orgAdmins": "Quản trị viên tổ chức",
+                        "orgMembers": "Thành viên tổ chức"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Xem",
+                            "hint": "Thấy máy tính này trong trung tâm Fleet và mở trang của máy"
+                        },
+                        "sessions": {
+                            "label": "Phiên",
+                            "hint": "Bắt đầu, xem và kết thúc các phiên trên máy này"
+                        },
+                        "desktop": {
+                            "label": "Màn hình desktop",
+                            "hint": "Xem và lấy quyền điều khiển màn hình của máy"
+                        },
+                        "logs": {
+                            "label": "Nhật ký",
+                            "hint": "Đọc nhật ký của máy"
+                        },
+                        "services": {
+                            "label": "Dịch vụ",
+                            "hint": "Khởi động, dừng và khởi động lại các dịch vụ của máy"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Quản lý container, image và dự án Compose của máy"
+                        },
+                        "processes": {
+                            "label": "Tiến trình",
+                            "hint": "Xem và gửi tín hiệu đến các tiến trình của máy"
+                        },
+                        "ports": {
+                            "label": "Cổng",
+                            "hint": "Mở các máy chủ web đang chạy trên máy"
+                        },
+                        "files": {
+                            "label": "Tệp",
+                            "hint": "Duyệt và di chuyển tệp trong các thư mục được phép của máy"
+                        },
+                        "commands": {
+                            "label": "Lệnh",
+                            "hint": "Chạy lệnh trên máy này"
+                        },
+                        "schedules": {
+                            "label": "Lịch chạy",
+                            "hint": "Tạo và chạy các lịch chạy trên máy này"
+                        },
+                        "checkouts": {
+                            "label": "Checkout",
+                            "hint": "Clone, đồng bộ và dọn dẹp các checkout của máy"
+                        },
+                        "machines": {
+                            "label": "Vòng đời",
+                            "hint": "Đổi tên, tạm dừng, rút việc, gỡ, đánh thức, máy ảo, máy tính đám mây, runner Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Máy tính này không có ở đây",
+                "body": "Máy đã bị gỡ khỏi Fleet hoặc không được chia sẻ với bạn.",
+                "back": "Quay lại Fleet"
+            }
         },
         "desktop": {
             "paste": {

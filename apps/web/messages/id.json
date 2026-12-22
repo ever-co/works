@@ -12567,12 +12567,106 @@
             "startWithConsent": "Di {name}, mulai node dengan persetujuan yang diperlukan, misalnya:",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "Kesehatan {name}",
+            "cpu": "CPU",
+            "memory": "Memori",
+            "disk": "Disk",
+            "gpu": "GPU",
+            "load": "Beban",
+            "services": "Layanan",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} dari {total}",
+            "diskFree": "{free} kosong",
+            "diskFloor": "Batas bawah node {floor}",
+            "diskNoFloor": "Batas bawah disk belum diatur",
+            "gpuNone": "Tidak ada GPU",
+            "gpuUsage": "{util}% terpakai",
+            "gpuMemory": "{used} dari {total}",
+            "gpuMore": "+{count} lainnya",
+            "loadCores": "{count, plural, other {# inti}}",
+            "servicesFailed": "{count, plural, =0 {Tidak ada yang gagal} other {# gagal}}",
+            "notReported": "-",
+            "notReportedHint": "Tidak dilaporkan oleh komputer ini",
+            "pendingReboot": "Menunggu mulai ulang: {answer}",
+            "yes": "ya",
+            "no": "tidak",
+            "checked": "Diperiksa {time} ({relative})",
+            "stale": "Terakhir diperiksa {relative}. Nilainya sudah usang",
+            "noSnapshot": "Versi node ini tidak melaporkan kesehatan. Perbarui node untuk melihat CPU, memori, dan lainnya.",
+            "loading": "Memuat kesehatan…",
+            "error": "Tidak dapat memuat kesehatan.",
+            "tryAgain": "Coba lagi",
+            "footprint": "Riwayat disimpan per menit selama 7 hari dan per jam selama 90 hari, sekitar 10.000 sampel seminggu per komputer.",
+            "historyOff": "Riwayat dinonaktifkan pada penerapan ini.",
+            "refreshNow": "Segarkan sekarang",
+            "refreshUnavailable": "“Segarkan sekarang” akan tersedia bersama koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
+            "refreshOffline": "{name} terputus",
+            "uptime": "Aktif selama {duration}",
+            "cellCpu": "cpu {value}",
+            "cellMem": "memori {value}",
+            "cellDisk": "disk {value}",
+            "cellsNotReported": "Kesehatan tidak dilaporkan oleh versi node ini",
+            "relative": {
+                "second": "{value} detik lalu",
+                "minute": "{value} menit lalu",
+                "hour": "{value} jam lalu",
+                "day": "{value, plural, other {# hari}} lalu"
+            },
+            "duration": {
+                "days": "{days} hari {hours} jam",
+                "hours": "{hours} jam {minutes} menit",
+                "minutes": "{minutes} menit"
+            },
+            "checkedAgo": "diperiksa {relative}",
+            "refreshing": "Menyegarkan…",
+            "refreshDone": "Baru saja diperiksa",
+            "refreshFailed": "Tidak dapat menyegarkan: {hint}",
+            "refreshTryAgain": "Coba lagi",
+            "refreshShortcut": "Pintasan: R",
+            "refreshNoLink": "Penyegaran memerlukan koneksi. Mulai node di {name} dengan --work, --attend, atau --manage · pemeriksaan otomatis berikutnya dalam {seconds} detik",
+            "refreshNoLinkSoon": "Penyegaran memerlukan koneksi. Mulai node di {name} dengan --work, --attend, atau --manage · pemeriksaan otomatis berikutnya sebentar lagi",
+            "refreshNotConnected": "{name} sedang tidak terhubung · pemeriksaan otomatis berikutnya dalam {seconds} detik",
+            "refreshNotConnectedSoon": "{name} sedang tidak terhubung · pemeriksaan otomatis berikutnya sebentar lagi",
+            "refreshKillSwitch": "Tindakan langsung dijeda selama semua komputer dihentikan",
+            "refreshLinkDisabled": "Penerapan ini belum menerima koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "Bangunkan {name}",
+            "button": "Bangunkan",
+            "canWakeFrom": "Dapat dibangunkan dari {via} (jaringan yang sama)",
+            "canWake": "Dapat dibangunkan dari komputer lain di jaringannya",
+            "cardCanWake": "dapat dibangunkan dari {via}",
+            "waking": "Membangunkan… dikirim melalui {via} · menunggu respons {name}",
+            "back": "{name} sudah kembali · baru saja diperiksa",
+            "notYet": "{name} belum merespons",
+            "noAnswer": "{name} tidak merespons. Komputer ini mungkin mati atau berada di jaringan lain",
+            "tryAgain": "Coba lagi",
+            "failed": "Tidak dapat mengirim sinyal bangun: {hint}",
+            "lastAttempt": "Upaya membangunkan terakhir {relative}",
+            "reasons": {
+                "noSibling": "Tidak ada komputer yang terhubung di jaringan {name} yang dapat membangunkannya",
+                "noHardwareAddress": "{name} belum melaporkan alamat perangkat keras. Mulai node di komputer ini sekali dengan --manage",
+                "rateLimited": "Sudah dicoba 3 kali, tunggu satu menit",
+                "notAllowed": "Minta pemilik {name} untuk mengizinkan “Siklus hidup” bagi Anda",
+                "killSwitch": "Tindakan langsung dijeda selama semua komputer dihentikan"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "OS tidak diketahui"
+        },
+        "computers": {
+            "favourite": "Favorit",
+            "addFavourite": "Tambahkan {name} ke favorit",
+            "removeFavourite": "Hapus {name} dari favorit",
+            "favouriteFailed": "Tidak dapat mengubah favorit.",
+            "openPage": "Buka halaman",
+            "openPageFor": "Buka halaman {name}"
         },
         "settingsLink": {
             "title": "Komputer ada di Fleet",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "Pembaruan otomatis gagal di {name} pada {time}. Jalankan sendiri perintahnya.",
             "selfUpdateFailedReason": "Alasan: {error}",
             "updated": "Pembaruan otomatis terakhir: dari {from}, {time}."
+        },
+        "computer": {
+            "tabsLabel": "Komputer",
+            "shortcuts": {
+                "title": "Pintasan keyboard",
+                "description": "Di halaman komputer, kapan pun Anda tidak sedang mengetik di suatu kolom.",
+                "keys": {
+                    "favourite": "Tambahkan ke atau hapus dari favorit",
+                    "tabs": "Berpindah antartab (di bilah tab)",
+                    "firstLastTab": "Tab pertama atau terakhir (di bilah tab)",
+                    "sheet": "Tampilkan pintasan ini"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "Tindakan lain untuk {name}",
+                "rename": "Ganti nama…",
+                "renameLabel": "Nama baru untuk {name}",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "renamed": "Nama diganti menjadi {name}.",
+                "renameFailed": "Tidak dapat mengganti nama {name}.",
+                "addFavourite": "Tambahkan ke favorit",
+                "removeFavourite": "Hapus dari favorit",
+                "favouriteFailed": "Tidak dapat mengubah favorit.",
+                "favouriteAdded": "{name} ditambahkan ke favorit.",
+                "favouriteRemoved": "{name} dihapus dari favorit.",
+                "pause": "Jeda",
+                "resume": "Lanjutkan",
+                "paused": "{name} dijeda. Pekerjaan baru berhenti; job yang sedang dikerjakan akan diselesaikan.",
+                "resumed": "{name} dilanjutkan.",
+                "pauseFailed": "Tidak dapat mengubah {name}.",
+                "pauseNeedsReturn": "Kembalikan dulu ke Fleet.",
+                "drain": "Kosongkan",
+                "returnToFleet": "Kembalikan ke Fleet",
+                "drainTitle": "Kosongkan {name}?",
+                "drainBody": "{count, plural, =0 {Tidak ada job yang sedang dikerjakan.} other {# job yang sedang dikerjakan akan dilepas kembali ke antrean.}} Komputer tetap terdaftar.",
+                "drainBodyUnknown": "Semua job yang sedang dikerjakan akan dilepas kembali ke antrean. Komputer tetap terdaftar.",
+                "drainCounting": "Menghitung job yang sedang dikerjakan…",
+                "drainConfirm": "Kosongkan",
+                "drained": "{name} dikosongkan. {count, plural, =0 {Tidak ada job yang dilepas.} other {# job dilepas kembali ke antrean.}}",
+                "returned": "{name} sudah kembali ke Fleet.",
+                "drainFailed": "Tidak dapat mengosongkan {name}.",
+                "copyLink": "Salin tautan",
+                "linkCopied": "Tautan disalin.",
+                "linkCopyFailed": "Tidak dapat menyalin tautan.",
+                "remove": "Hapus dari Fleet…",
+                "removeTitle": "Hapus {name} dari Fleet?",
+                "removeBody": "Pendaftarannya dihapus; tidak ada apa pun di mesin yang diubah. Ketik nama komputer untuk mengonfirmasi.",
+                "removeNameLabel": "Nama komputer",
+                "removeConfirm": "Hapus",
+                "removed": "{name} dihapus dari Fleet.",
+                "removeFailed": "Tidak dapat menghapus {name}.",
+                "deniedOwnerOnly": "Hanya pemilik {name} yang dapat melakukan ini.",
+                "deniedAskAdmins": "Minta pemilik {name} untuk mengizinkan “Siklus hidup” bagi admin organisasi.",
+                "deniedAskMembers": "Minta pemilik {name} untuk mengizinkan “Siklus hidup” bagi anggota organisasi."
+            },
+            "tabs": {
+                "overview": "Ringkasan",
+                "sessions": "Sesi",
+                "desktop": "Desktop",
+                "logs": "Log",
+                "services": "Layanan",
+                "docker": "Docker",
+                "processes": "Proses",
+                "ports": "Port",
+                "files": "File",
+                "schedules": "Jadwal",
+                "checkouts": "Checkout",
+                "settings": "Pengaturan"
+            },
+            "header": {
+                "newSession": "Sesi baru",
+                "newSessionArrives": "Sesi baru akan tersedia bersama {epic}",
+                "desktop": "Desktop",
+                "desktopArrives": "Desktop akan tersedia bersama {epic}",
+                "uptime": "aktif selama {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab} akan tersedia} docker {{tab} akan tersedia} other {{tab} akan tersedia}} bersama {epic}.",
+                "switchedOff": "{tabId, select, desktop {{tab} dinonaktifkan} docker {{tab} dinonaktifkan} other {{tab} dinonaktifkan}} pada penerapan ini.",
+                "consentMissing": "Mulai node dengan {flag} di {node} untuk menggunakan {tab}.",
+                "kindCannot": "Belum tersedia untuk jenis komputer ini.",
+                "copy": "Salin",
+                "copied": "Disalin",
+                "copyCommand": "Salin perintah",
+                "tracker": "Progres pengembangan"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "Tentang komputer ini",
+                    "kind": "Jenis",
+                    "platform": "Platform",
+                    "version": "Versi node",
+                    "cli": "CLI agen",
+                    "diskFree": "Sisa disk",
+                    "capabilities": "Kemampuan",
+                    "enrolled": "Terdaftar pada",
+                    "unknown": "-",
+                    "none": "Tidak ada"
+                },
+                "kinds": {
+                    "desktopNode": "Aplikasi desktop",
+                    "node": "Node baris perintah",
+                    "k8s": "Node kluster"
+                }
+            },
+            "settings": {
+                "moreSettings": "Tag kemampuan, batas, batas atas biaya, dan rotasi kredensial ada di",
+                "moreSettingsLink": "Komputer → Detail",
+                "machine": {
+                    "title": "Pengaturan mesin",
+                    "body": "Tag kemampuan, batas sumber daya, batas atas biaya harian, siklus hidup node, dan kredensialnya. Panel ini sama dengan Detail di tab Komputer.",
+                    "open": "Buka pengaturan mesin"
+                },
+                "policy": {
+                    "heading": "Siapa yang boleh melakukan apa di {name}",
+                    "intro": "{name} adalah milik Anda. Apa pun yang tidak Anda izinkan di sini tetap hanya untuk Anda sendiri.",
+                    "introShared": "{name} adalah milik orang lain di Organisasi Anda. Hanya pemiliknya yang dapat mengubah siapa yang boleh melakukan apa.",
+                    "agentsNote": "Agen hanya dapat bertindak dalam suatu kelompok jika izin agen itu sendiri membolehkan alatnya dan kelompok tersebut mencakup pemilik agen.",
+                    "save": "Simpan",
+                    "reset": "Buang perubahan",
+                    "saved": "Disimpan.",
+                    "failed": "Tidak dapat mengubah siapa yang boleh melakukan apa.",
+                    "audiences": {
+                        "owner": "Hanya saya",
+                        "orgAdmins": "Admin organisasi",
+                        "orgMembers": "Anggota organisasi"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "Lihat",
+                            "hint": "Melihat komputer ini di hub dan membuka halamannya"
+                        },
+                        "sessions": {
+                            "label": "Sesi",
+                            "hint": "Memulai, melihat, dan mengakhiri sesi di komputer ini"
+                        },
+                        "desktop": {
+                            "label": "Desktop",
+                            "hint": "Melihat dan mengambil kendali atas layarnya"
+                        },
+                        "logs": {
+                            "label": "Log",
+                            "hint": "Membaca log-nya"
+                        },
+                        "services": {
+                            "label": "Layanan",
+                            "hint": "Memulai, menghentikan, dan memulai ulang layanannya"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "Mengelola kontainer, image, dan proyek Compose di komputer ini"
+                        },
+                        "processes": {
+                            "label": "Proses",
+                            "hint": "Melihat prosesnya dan mengirim sinyal ke proses tersebut"
+                        },
+                        "ports": {
+                            "label": "Port",
+                            "hint": "Membuka server web yang dijalankannya"
+                        },
+                        "files": {
+                            "label": "File",
+                            "hint": "Menelusuri dan memindahkan file di folder yang diizinkan"
+                        },
+                        "commands": {
+                            "label": "Perintah",
+                            "hint": "Menjalankan perintah di komputer ini"
+                        },
+                        "schedules": {
+                            "label": "Jadwal",
+                            "hint": "Membuat dan menjalankan jadwal di komputer ini"
+                        },
+                        "checkouts": {
+                            "label": "Checkout",
+                            "hint": "Mengkloning, menyinkronkan, dan membersihkan checkout-nya"
+                        },
+                        "machines": {
+                            "label": "Siklus hidup",
+                            "hint": "Ganti nama, jeda, kosongkan, hapus, bangunkan, VM, komputer cloud, runner Actions"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "Komputer ini tidak ada di sini",
+                "body": "Komputer ini telah dihapus dari Fleet, atau tidak dibagikan kepada Anda.",
+                "back": "Kembali ke Fleet"
+            }
         },
         "desktop": {
             "paste": {

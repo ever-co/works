@@ -12567,12 +12567,106 @@
             "startWithConsent": "在 {name} 上启动节点并附带所需的授权，例如：",
             "resetTooltip": "{time} UTC"
         },
+        "health": {
+            "regionLabel": "{name} 的运行状况",
+            "cpu": "CPU",
+            "memory": "内存",
+            "disk": "磁盘",
+            "gpu": "GPU",
+            "load": "负载",
+            "services": "服务",
+            "percentValue": "{value}%",
+            "memoryUsed": "{used} / {total}",
+            "diskFree": "可用 {free}",
+            "diskFloor": "节点下限 {floor}",
+            "diskNoFloor": "未设置磁盘下限",
+            "gpuNone": "无 GPU",
+            "gpuUsage": "使用率 {util}%",
+            "gpuMemory": "{used} / {total}",
+            "gpuMore": "另有 {count} 个",
+            "loadCores": "{count, plural, other {# 个核心}}",
+            "servicesFailed": "{count, plural, =0 {无失败} other {# 个失败}}",
+            "notReported": "-",
+            "notReportedHint": "此计算机未上报",
+            "pendingReboot": "等待重启：{answer}",
+            "yes": "是",
+            "no": "否",
+            "checked": "检查于 {time}（{relative}）",
+            "stale": "上次检查：{relative}。数值已过时",
+            "noSnapshot": "此节点版本不上报运行状况。请升级节点以查看 CPU、内存等信息。",
+            "loading": "正在加载运行状况…",
+            "error": "无法加载运行状况。",
+            "tryAgain": "重试",
+            "footprint": "历史记录按分钟保留 7 天，按小时保留 90 天，每台计算机每周约 10,000 个样本。",
+            "historyOff": "此部署已关闭历史记录。",
+            "refreshNow": "立即刷新",
+            "refreshUnavailable": "“立即刷新”将随节点连接一起提供。下一次自动检查将在一分钟内进行。",
+            "refreshOffline": "{name} 已离线",
+            "uptime": "已运行 {duration}",
+            "cellCpu": "CPU {value}",
+            "cellMem": "内存 {value}",
+            "cellDisk": "磁盘 {value}",
+            "cellsNotReported": "此节点版本不上报运行状况",
+            "relative": {
+                "second": "{value} 秒前",
+                "minute": "{value} 分钟前",
+                "hour": "{value} 小时前",
+                "day": "{value, plural, other {# 天}}前"
+            },
+            "duration": {
+                "days": "{days} 天 {hours} 小时",
+                "hours": "{hours} 小时 {minutes} 分钟",
+                "minutes": "{minutes} 分钟"
+            },
+            "checkedAgo": "检查于 {relative}",
+            "refreshing": "正在刷新…",
+            "refreshDone": "刚刚检查过",
+            "refreshFailed": "无法刷新：{hint}",
+            "refreshTryAgain": "重试",
+            "refreshShortcut": "快捷键：R",
+            "refreshNoLink": "刷新需要连接。请在 {name} 上使用 --work、--attend 或 --manage 启动节点 · {seconds} 秒后进行下一次自动检查",
+            "refreshNoLinkSoon": "刷新需要连接。请在 {name} 上使用 --work、--attend 或 --manage 启动节点 · 即将进行下一次自动检查",
+            "refreshNotConnected": "{name} 当前未连接 · {seconds} 秒后进行下一次自动检查",
+            "refreshNotConnectedSoon": "{name} 当前未连接 · 即将进行下一次自动检查",
+            "refreshKillSwitch": "所有计算机停止期间，实时操作已暂停",
+            "refreshLinkDisabled": "此部署尚不接受节点连接。下一次自动检查将在一分钟内进行。",
+            "refreshCommand": "ever-works-node start --work"
+        },
+        "wake": {
+            "regionLabel": "唤醒 {name}",
+            "button": "唤醒",
+            "canWakeFrom": "可从 {via} 唤醒（同一网络）",
+            "canWake": "可从同一网络中的另一台计算机唤醒",
+            "cardCanWake": "可从 {via} 唤醒",
+            "waking": "正在唤醒… 已通过 {via} 发送 · 正在等待 {name} 响应",
+            "back": "{name} 已恢复在线 · 刚刚检查过",
+            "notYet": "{name} 尚未响应",
+            "noAnswer": "{name} 没有响应，可能已关机或位于其他网络",
+            "tryAgain": "重试",
+            "failed": "无法发送唤醒信号：{hint}",
+            "lastAttempt": "上次尝试唤醒：{relative}",
+            "reasons": {
+                "noSibling": "{name} 所在的网络中没有可以唤醒它的在线计算机",
+                "noHardwareAddress": "{name} 尚未上报硬件地址，请使用 --manage 启动一次",
+                "rateLimited": "已尝试 3 次，请等待一分钟",
+                "notAllowed": "请让 {name} 的所有者允许您使用“生命周期”",
+                "killSwitch": "所有计算机停止期间，实时操作已暂停"
+            }
+        },
         "os": {
             "linux": "Linux",
             "darwin": "macOS",
             "win32": "Windows",
             "other": "{platform}",
             "unknown": "未知操作系统"
+        },
+        "computers": {
+            "favourite": "收藏",
+            "addFavourite": "将 {name} 添加到收藏",
+            "removeFavourite": "将 {name} 从收藏中移除",
+            "favouriteFailed": "无法更改收藏。",
+            "openPage": "打开页面",
+            "openPageFor": "打开 {name} 的页面"
         },
         "settingsLink": {
             "title": "计算机位于 Fleet 中",
@@ -12636,6 +12730,199 @@
             "selfUpdateFailed": "{name} 于 {time} 自动更新失败。请自行运行该命令。",
             "selfUpdateFailedReason": "原因：{error}",
             "updated": "上次自动更新：从 {from} 更新，{time}。"
+        },
+        "computer": {
+            "tabsLabel": "计算机",
+            "shortcuts": {
+                "title": "键盘快捷键",
+                "description": "在计算机页面上，只要您没有在输入框中输入内容，即可使用。",
+                "keys": {
+                    "favourite": "添加到收藏或从收藏中移除",
+                    "tabs": "在标签页之间切换（在标签栏中）",
+                    "firstLastTab": "第一个或最后一个标签页（在标签栏中）",
+                    "sheet": "显示这些快捷键"
+                },
+                "kbd": {
+                    "home": "Home",
+                    "end": "End"
+                }
+            },
+            "menu": {
+                "label": "{name} 的更多操作",
+                "rename": "重命名…",
+                "renameLabel": "{name} 的新名称",
+                "save": "保存",
+                "cancel": "取消",
+                "renamed": "已重命名为 {name}。",
+                "renameFailed": "无法重命名 {name}。",
+                "addFavourite": "添加到收藏",
+                "removeFavourite": "从收藏中移除",
+                "favouriteFailed": "无法更改收藏。",
+                "favouriteAdded": "已将 {name} 添加到收藏。",
+                "favouriteRemoved": "已将 {name} 从收藏中移除。",
+                "pause": "暂停",
+                "resume": "恢复",
+                "paused": "已暂停 {name}。不再接受新工作，进行中的作业会继续完成。",
+                "resumed": "已恢复 {name}。",
+                "pauseFailed": "无法更改 {name}。",
+                "pauseNeedsReturn": "请先将其放回 Fleet。",
+                "drain": "排空",
+                "returnToFleet": "放回 Fleet",
+                "drainTitle": "要排空 {name} 吗？",
+                "drainBody": "{count, plural, =0 {没有进行中的作业。} other {# 个进行中的作业将被释放并退回队列。}}计算机仍保持注册状态。",
+                "drainBodyUnknown": "任何进行中的作业都将被释放并退回队列。计算机仍保持注册状态。",
+                "drainCounting": "正在统计进行中的作业…",
+                "drainConfirm": "排空",
+                "drained": "已排空 {name}。{count, plural, =0 {没有作业被释放。} other {# 个作业已释放并退回队列。}}",
+                "returned": "{name} 已回到 Fleet。",
+                "drainFailed": "无法排空 {name}。",
+                "copyLink": "复制链接",
+                "linkCopied": "链接已复制。",
+                "linkCopyFailed": "无法复制链接。",
+                "remove": "从 Fleet 中移除…",
+                "removeTitle": "要将 {name} 从 Fleet 中移除吗？",
+                "removeBody": "其注册信息将被删除，机器上的任何内容都不会受到影响。请输入计算机名称以确认。",
+                "removeNameLabel": "计算机名称",
+                "removeConfirm": "移除",
+                "removed": "已将 {name} 从 Fleet 中移除。",
+                "removeFailed": "无法移除 {name}。",
+                "deniedOwnerOnly": "只有 {name} 的所有者才能执行此操作。",
+                "deniedAskAdmins": "请让 {name} 的所有者允许组织管理员使用“生命周期”。",
+                "deniedAskMembers": "请让 {name} 的所有者允许组织成员使用“生命周期”。"
+            },
+            "tabs": {
+                "overview": "概览",
+                "sessions": "会话",
+                "desktop": "桌面",
+                "logs": "日志",
+                "services": "服务",
+                "docker": "Docker",
+                "processes": "进程",
+                "ports": "端口",
+                "files": "文件",
+                "schedules": "计划",
+                "checkouts": "工作副本",
+                "settings": "设置"
+            },
+            "header": {
+                "newSession": "新建会话",
+                "newSessionArrives": "新建会话功能将随 {epic} 提供",
+                "desktop": "桌面",
+                "desktopArrives": "桌面功能将随 {epic} 提供",
+                "uptime": "已运行 {duration}"
+            },
+            "placeholder": {
+                "notShipped": "{tabId, select, desktop {{tab}功能} docker {{tab} 功能} other {{tab}功能}}将随 {epic} 提供。",
+                "switchedOff": "此部署已关闭{tabId, select, desktop {{tab}功能} docker { {tab} 功能} other {{tab}功能}}。",
+                "consentMissing": "如需使用“{tab}”，请在 {node} 上使用 {flag} 启动节点。",
+                "kindCannot": "暂不支持此类计算机。",
+                "copy": "复制",
+                "copied": "已复制",
+                "copyCommand": "复制命令",
+                "tracker": "开发进度"
+            },
+            "overview": {
+                "facts": {
+                    "heading": "关于此计算机",
+                    "kind": "类型",
+                    "platform": "平台",
+                    "version": "节点版本",
+                    "cli": "代理 CLI",
+                    "diskFree": "可用磁盘空间",
+                    "capabilities": "能力",
+                    "enrolled": "注册时间",
+                    "unknown": "-",
+                    "none": "无"
+                },
+                "kinds": {
+                    "desktopNode": "桌面应用",
+                    "node": "命令行节点",
+                    "k8s": "集群节点"
+                }
+            },
+            "settings": {
+                "moreSettings": "能力标签、限制、费用上限和凭据轮换位于",
+                "moreSettingsLink": "计算机 → 详情",
+                "machine": {
+                    "title": "机器设置",
+                    "body": "能力标签、资源限制、每日费用上限、节点的生命周期及其凭据。与“计算机”标签页中的“详情”是同一个面板。",
+                    "open": "打开机器设置"
+                },
+                "policy": {
+                    "heading": "谁可以在 {name} 上执行哪些操作",
+                    "intro": "{name} 归您所有。凡是您未在此处允许的操作，都只有您自己可以执行。",
+                    "introShared": "{name} 归您组织中的其他人所有。只有其所有者才能更改谁可以执行哪些操作。",
+                    "agentsNote": "只有当代理自身的权限允许使用该工具，并且该类别的允许对象包含代理的所有者时，代理才能执行该类别的操作。",
+                    "save": "保存",
+                    "reset": "放弃更改",
+                    "saved": "已保存。",
+                    "failed": "无法更改谁可以执行哪些操作。",
+                    "audiences": {
+                        "owner": "仅限我自己",
+                        "orgAdmins": "组织管理员",
+                        "orgMembers": "组织成员"
+                    },
+                    "families": {
+                        "view": {
+                            "label": "查看",
+                            "hint": "在 Fleet 中心查看此计算机并打开其页面"
+                        },
+                        "sessions": {
+                            "label": "会话",
+                            "hint": "在此计算机上启动、观看和结束会话"
+                        },
+                        "desktop": {
+                            "label": "桌面",
+                            "hint": "观看其屏幕并获取控制权"
+                        },
+                        "logs": {
+                            "label": "日志",
+                            "hint": "读取其日志"
+                        },
+                        "services": {
+                            "label": "服务",
+                            "hint": "启动、停止和重启其服务"
+                        },
+                        "docker": {
+                            "label": "Docker",
+                            "hint": "管理其容器、镜像和 Compose 项目"
+                        },
+                        "processes": {
+                            "label": "进程",
+                            "hint": "查看其进程并向进程发送信号"
+                        },
+                        "ports": {
+                            "label": "端口",
+                            "hint": "打开其运行的 Web 服务器"
+                        },
+                        "files": {
+                            "label": "文件",
+                            "hint": "浏览和移动其允许访问的文件夹中的文件"
+                        },
+                        "commands": {
+                            "label": "命令",
+                            "hint": "在此计算机上运行命令"
+                        },
+                        "schedules": {
+                            "label": "计划",
+                            "hint": "在此计算机上创建和运行计划"
+                        },
+                        "checkouts": {
+                            "label": "工作副本",
+                            "hint": "克隆、同步和清理其工作副本"
+                        },
+                        "machines": {
+                            "label": "生命周期",
+                            "hint": "重命名、暂停、排空、移除、唤醒、虚拟机、云计算机、Actions 运行器"
+                        }
+                    }
+                }
+            },
+            "notFound": {
+                "title": "此计算机不在这里",
+                "body": "它已从 Fleet 中移除，或未与您共享。",
+                "back": "返回 Fleet"
+            }
         },
         "desktop": {
             "paste": {
