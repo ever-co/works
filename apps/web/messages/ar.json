@@ -10887,7 +10887,7 @@
                 "connectError": "فشل في الربط",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "تُنشأ مستودعاتك في منظمة GitHub التي يديرها Ever Works، ولا حاجة إلى ربط أي شيء. يمكنك تغيير ذلك في الإعداد الأولي ضمن «التخزين»."
                 }
             },
             "settings": {
@@ -11824,12 +11824,12 @@
                 "githubPackagesOAuthConnect": "التخويل عبر GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "فشل بدء التخويل عبر GitHub. جرب مرة أخرى أو الصق PAT يدويًا.",
                 "githubPackagesTokenTooBroad": "يحمل هذا الرمز أيضًا {scopes}، لذا لم تعد عمليات النشر تستخدمه. خوّل مرة أخرى عبر GitHub لاستبداله برمز للقراءة فقط.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "اربط حساب GitHub من لوحة التحكم قبل إعداد هذه الإضافة.",
+                "personalAccount": "(شخصي)",
+                "organizations": "المنظمات",
+                "pickOwnerFirst": "اختر المالك أولًا.",
+                "loadingRepos": "جارٍ تحميل المستودعات…",
+                "selectRepo": "اختر مستودعًا"
             },
             "oauth": {
                 "title": "ربط الحساب",
@@ -11876,7 +11876,7 @@
                 "saveFailed": "فشل في الحفظ.",
                 "removeLabel": "إزالة {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "تعذّر تفعيل الإضافة"
         },
         "templates": {
             "title": "القوالب",

@@ -10662,7 +10662,7 @@
                 "connectError": "Bağlanmada hata oluştu",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Depolarınız Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulur, hiçbir şey bağlamanız gerekmez. Bunu ilk kurulumda “Depolama” altından değiştirebilirsiniz."
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "Devre dışı bırak",
             "settings": "Ayarlar",
             "saveSettings": "Ayarları Kaydet",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Kaydet ve doğrula",
+            "verifiesOnSaveHint": "Bu eklentiyi kaydetmek bağlantıyı sınar ve küme/hesap bilgilerini gösterir.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Bağlantı doğrulandı.",
+            "verifyNoIngressClasses": "Bu kümede IngressClass bulunamadı. ingress-nginx veya Traefik yükleyin, ardından yenilemek için tekrar kaydedin.",
             "settingsTitle": "Eklenti Ayarları",
             "settingsSaved": "Ayarlar başarıyla kaydedildi",
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
@@ -11590,21 +11590,21 @@
                 "modify": "Değiştir",
                 "cancel": "İptal",
                 "enterNewValue": "Yeni değer girin...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "örn. nginx",
+                "clusterIngressClassUseDefault": "Kümenin varsayılanı",
+                "clusterIngressClassDefault": "varsayılan",
+                "clusterIngressClassUnknown": "bilinmeyen denetleyici",
+                "clusterIngressClassPreVerify": "Bu kümenin IngressClass listesini algılamak için “Kaydet ve doğrula” seçeneğini kullanın. Kümenin varsayılanı için boş bırakın.",
+                "clusterIngressClassEmpty": "Ingress denetleyicisi algılanmadı. Kümenize ingress-nginx, Traefik veya başka bir denetleyici yükleyin, ardından bu listeyi yenilemek için tekrar kaydedin.",
+                "githubPackagesOAuthConnect": "GitHub ile yetkilendir (read:packages)",
+                "githubPackagesOAuthFailed": "GitHub yetkilendirmesi başlatılamadı. Yeniden deneyin veya bir PAT’yi elle yapıştırın.",
+                "githubPackagesTokenTooBroad": "Bu jeton ayrıca {scopes} yetkisi taşıyor, bu yüzden dağıtımlar artık onu kullanmıyor. Salt okunur bir jetonla değiştirmek için GitHub ile yeniden yetkilendirin.",
+                "githubConnectHint": "Bu eklentiyi yapılandırmadan önce panodan bir GitHub hesabı bağlayın.",
+                "personalAccount": "(kişisel)",
+                "organizations": "Kuruluşlar",
+                "pickOwnerFirst": "Önce bir sahip seçin.",
+                "loadingRepos": "Depolar yükleniyor…",
+                "selectRepo": "Bir depo seçin"
             },
             "oauth": {
                 "title": "Hesap Bağlantısı",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "Kaydetme başarısız.",
                 "removeLabel": "{login} öğesini kaldır"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Eklenti etkinleştirilemedi"
         },
         "templates": {
             "title": "Şablonlar",

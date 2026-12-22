@@ -10887,7 +10887,7 @@
                 "connectError": "Verbindung fehlgeschlagen",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Ihre Repositories werden in der von Ever Works verwalteten GitHub-Organisation erstellt. Sie müssen nichts verbinden. Ändern können Sie das beim Onboarding unter Speicher."
                 }
             },
             "settings": {
@@ -11824,12 +11824,12 @@
                 "githubPackagesOAuthConnect": "Mit GitHub autorisieren (read:packages)",
                 "githubPackagesOAuthFailed": "GitHub-Autorisierung konnte nicht gestartet werden. Versuchen Sie es erneut oder fügen Sie manuell einen PAT hinzu.",
                 "githubPackagesTokenTooBroad": "Dieses Token hat zusätzlich {scopes} und wird daher nicht mehr für Deployments verwendet. Autorisieren Sie erneut mit GitHub, um es durch ein Nur-Lese-Token zu ersetzen.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "Verbinden Sie im Dashboard ein GitHub-Konto, bevor Sie dieses Plugin konfigurieren.",
+                "personalAccount": "(persönlich)",
+                "organizations": "Organisationen",
+                "pickOwnerFirst": "Wählen Sie zuerst einen Besitzer aus.",
+                "loadingRepos": "Repositories werden geladen…",
+                "selectRepo": "Repository auswählen"
             },
             "oauth": {
                 "title": "Kontoverbindung",
@@ -11876,7 +11876,7 @@
                 "saveFailed": "Speichern fehlgeschlagen.",
                 "removeLabel": "{login} entfernen"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Das Plugin konnte nicht aktiviert werden"
         },
         "templates": {
             "title": "Vorlagen",

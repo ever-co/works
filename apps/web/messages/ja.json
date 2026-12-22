@@ -10662,7 +10662,7 @@
                 "connectError": "接続に失敗しました",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "リポジトリは Ever Works が管理する GitHub 組織に作成されるため、接続は不要です。変更するには、オンボーディングの「ストレージ」を開いてください。"
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "無効化",
             "settings": "設定",
             "saveSettings": "設定を保存",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "保存して確認",
+            "verifiesOnSaveHint": "このプラグインを保存すると、接続がテストされ、クラスターとアカウントの情報が表示されます。",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "接続を確認しました。",
+            "verifyNoIngressClasses": "このクラスターに IngressClass が見つかりません。ingress-nginx または Traefik をインストールしてから、もう一度保存して更新してください。",
             "settingsTitle": "プラグイン設定",
             "settingsSaved": "設定が正常に保存されました",
             "noSettings": "このプラグインには構成可能な設定がありません",
@@ -11590,21 +11590,21 @@
                 "modify": "変更",
                 "cancel": "キャンセル",
                 "enterNewValue": "新しい値を入力...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "例: nginx",
+                "clusterIngressClassUseDefault": "クラスターのデフォルト",
+                "clusterIngressClassDefault": "デフォルト",
+                "clusterIngressClassUnknown": "不明なコントローラー",
+                "clusterIngressClassPreVerify": "「保存して確認」を実行すると、このクラスターの IngressClass の一覧を検出します。クラスターのデフォルトを使用する場合は空欄にしてください。",
+                "clusterIngressClassEmpty": "Ingress コントローラーが検出されませんでした。ingress-nginx、Traefik、または別のコントローラーをクラスターにインストールしてから、もう一度保存してこの一覧を更新してください。",
+                "githubPackagesOAuthConnect": "GitHub で認可 (read:packages)",
+                "githubPackagesOAuthFailed": "GitHub の認可を開始できませんでした。もう一度試すか、PAT を手動で貼り付けてください。",
+                "githubPackagesTokenTooBroad": "このトークンには {scopes} の権限も含まれているため、デプロイでは使用されなくなりました。もう一度 GitHub で認可して、読み取り専用のトークンに置き換えてください。",
+                "githubConnectHint": "このプラグインを設定する前に、ダッシュボードから GitHub アカウントを接続してください。",
+                "personalAccount": "(個人)",
+                "organizations": "組織",
+                "pickOwnerFirst": "先に所有者を選択してください。",
+                "loadingRepos": "リポジトリを読み込み中…",
+                "selectRepo": "リポジトリを選択"
             },
             "oauth": {
                 "title": "アカウント接続",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "保存に失敗しました。",
                 "removeLabel": "{login} を削除"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "プラグインを有効にできませんでした"
         },
         "templates": {
             "title": "テンプレート",

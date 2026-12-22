@@ -10662,7 +10662,7 @@
                 "connectError": "Kết nối thất bại",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Kho mã của bạn được tạo trong tổ chức GitHub do Ever Works quản lý, không cần kết nối gì. Bạn có thể thay đổi trong phần thiết lập ban đầu, mục Lưu trữ."
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "Tắt",
             "settings": "Cài đặt",
             "saveSettings": "Lưu cài đặt",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Lưu và xác minh",
+            "verifiesOnSaveHint": "Khi lưu plugin này, kết nối sẽ được kiểm tra và thông tin cụm/tài khoản sẽ được trả về.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Đã xác minh kết nối.",
+            "verifyNoIngressClasses": "Không tìm thấy IngressClass nào trên cụm này. Hãy cài đặt ingress-nginx hoặc Traefik, rồi lưu lại để làm mới.",
             "settingsTitle": "Cài đặt plugin",
             "settingsSaved": "Đã lưu cài đặt thành công",
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
@@ -11590,21 +11590,21 @@
                 "modify": "Sửa đổi",
                 "cancel": "Hủy",
                 "enterNewValue": "Nhập giá trị mới...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "vd. nginx",
+                "clusterIngressClassUseDefault": "Mặc định của cụm",
+                "clusterIngressClassDefault": "mặc định",
+                "clusterIngressClassUnknown": "controller không xác định",
+                "clusterIngressClassPreVerify": "Lưu và xác minh để phát hiện danh sách IngressClass của cụm này. Để trống để dùng mặc định của cụm.",
+                "clusterIngressClassEmpty": "Không phát hiện ingress controller nào. Hãy cài đặt ingress-nginx, Traefik hoặc một controller khác trong cụm của bạn, rồi lưu lại để làm mới danh sách này.",
+                "githubPackagesOAuthConnect": "Ủy quyền bằng GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Không thể bắt đầu ủy quyền GitHub. Hãy thử lại hoặc dán PAT thủ công.",
+                "githubPackagesTokenTooBroad": "Token này còn có {scopes}, nên các lần triển khai không dùng nó nữa. Hãy ủy quyền lại bằng GitHub để thay thế bằng token chỉ đọc.",
+                "githubConnectHint": "Hãy kết nối tài khoản GitHub từ bảng điều khiển trước khi cấu hình plugin này.",
+                "personalAccount": "(cá nhân)",
+                "organizations": "Tổ chức",
+                "pickOwnerFirst": "Hãy chọn chủ sở hữu trước.",
+                "loadingRepos": "Đang tải kho mã…",
+                "selectRepo": "Chọn một kho mã"
             },
             "oauth": {
                 "title": "Kết nối tài khoản",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "Lưu thất bại.",
                 "removeLabel": "Xóa {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Không thể bật plugin"
         },
         "templates": {
             "title": "Mẫu",

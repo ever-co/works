@@ -10662,7 +10662,7 @@
                 "connectError": "连接失败",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "您的仓库会创建在由 Ever Works 管理的 GitHub 组织中，无需连接任何内容。可在引导流程的“存储”中更改。"
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "禁用",
             "settings": "设置",
             "saveSettings": "保存设置",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "保存并验证",
+            "verifiesOnSaveHint": "保存此插件时会测试连接，并返回集群/账户信息。",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "连接已验证。",
+            "verifyNoIngressClasses": "在此集群上未找到 IngressClass。请安装 ingress-nginx 或 Traefik，然后重新保存以刷新。",
             "settingsTitle": "插件设置",
             "settingsSaved": "设置保存成功",
             "noSettings": "此插件没有可配置的设置",
@@ -11590,21 +11590,21 @@
                 "modify": "修改",
                 "cancel": "取消",
                 "enterNewValue": "输入新值...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "例如 nginx",
+                "clusterIngressClassUseDefault": "集群默认",
+                "clusterIngressClassDefault": "默认",
+                "clusterIngressClassUnknown": "未知控制器",
+                "clusterIngressClassPreVerify": "请使用“保存并验证”来检测此集群的 IngressClass 列表。留空则使用集群默认值。",
+                "clusterIngressClassEmpty": "未检测到 Ingress 控制器。请在集群中安装 ingress-nginx、Traefik 或其他控制器，然后重新保存以刷新此列表。",
+                "githubPackagesOAuthConnect": "使用 GitHub 授权 (read:packages)",
+                "githubPackagesOAuthFailed": "无法启动 GitHub 授权。请重试，或手动粘贴 PAT。",
+                "githubPackagesTokenTooBroad": "此令牌还带有 {scopes}，因此部署不再使用它。请再次使用 GitHub 授权，将其替换为只读令牌。",
+                "githubConnectHint": "配置此插件之前，请先在仪表板中连接 GitHub 账户。",
+                "personalAccount": "（个人）",
+                "organizations": "组织",
+                "pickOwnerFirst": "请先选择所有者。",
+                "loadingRepos": "正在加载仓库…",
+                "selectRepo": "选择仓库"
             },
             "oauth": {
                 "title": "账户连接",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "保存失败。",
                 "removeLabel": "移除 {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "无法启用插件"
         },
         "templates": {
             "title": "模板",

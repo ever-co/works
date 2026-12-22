@@ -10662,7 +10662,7 @@
                 "connectError": "Nie udało się podłączyć",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Twoje repozytoria są tworzone w zarządzanej organizacji Ever Works na GitHub: nie trzeba niczego łączyć. Zmienisz to we wprowadzeniu, w kroku dotyczącym przechowywania."
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "Wyłącz",
             "settings": "Ustawienia",
             "saveSettings": "Zapisz ustawienia",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Zapisz i sprawdź",
+            "verifiesOnSaveHint": "Zapisanie tej wtyczki testuje połączenie i zwraca informacje o klastrze lub koncie.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Połączenie sprawdzone.",
+            "verifyNoIngressClasses": "W tym klastrze nie znaleziono żadnej IngressClass. Zainstaluj ingress-nginx lub Traefik, a następnie zapisz ponownie, aby odświeżyć.",
             "settingsTitle": "Ustawienia wtyczki",
             "settingsSaved": "Ustawienia zapisane pomyślnie",
             "noSettings": "Ta wtyczka nie ma konfigurowalnych ustawień",
@@ -11590,21 +11590,21 @@
                 "modify": "Modyfikuj",
                 "cancel": "Anuluj",
                 "enterNewValue": "Wprowadź nową wartość...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "np. nginx",
+                "clusterIngressClassUseDefault": "Domyślna klastra",
+                "clusterIngressClassDefault": "domyślny",
+                "clusterIngressClassUnknown": "nieznany kontroler",
+                "clusterIngressClassPreVerify": "Zapisz i sprawdź, aby wykryć listę IngressClass tego klastra. Pozostaw puste, aby użyć domyślnej klastra.",
+                "clusterIngressClassEmpty": "Nie wykryto kontrolera ingress. Zainstaluj w swoim klastrze ingress-nginx, Traefik lub inny kontroler, a następnie zapisz ponownie, aby odświeżyć tę listę.",
+                "githubPackagesOAuthConnect": "Autoryzuj przez GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Nie udało się rozpocząć autoryzacji GitHub. Spróbuj ponownie lub wklej PAT ręcznie.",
+                "githubPackagesTokenTooBroad": "Ten token ma też {scopes}, więc wdrożenia już go nie używają. Autoryzuj ponownie przez GitHub, aby zastąpić go tokenem tylko do odczytu.",
+                "githubConnectHint": "Połącz konto GitHub w panelu, zanim skonfigurujesz tę wtyczkę.",
+                "personalAccount": "(osobiste)",
+                "organizations": "Organizacje",
+                "pickOwnerFirst": "Najpierw wybierz właściciela.",
+                "loadingRepos": "Wczytywanie repozytoriów…",
+                "selectRepo": "Wybierz repozytorium"
             },
             "oauth": {
                 "title": "Połączenie konta",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "Zapis nie powiódł się.",
                 "removeLabel": "Usuń {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Nie udało się włączyć wtyczki"
         },
         "templates": {
             "title": "Szablony",

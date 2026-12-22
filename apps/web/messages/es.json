@@ -10887,7 +10887,7 @@
                 "connectError": "Error al conectar",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Tus repositorios se crean en la organización de GitHub gestionada por Ever Works: no tienes que conectar nada. Puedes cambiarlo en la configuración inicial, en Almacenamiento."
                 }
             },
             "settings": {
@@ -11824,12 +11824,12 @@
                 "githubPackagesOAuthConnect": "Autorizar con GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "Error al iniciar la autorización de GitHub. Vuelve a intentarlo o pega un PAT manualmente.",
                 "githubPackagesTokenTooBroad": "Este token también tiene {scopes}, por lo que los despliegues ya no lo usan. Vuelve a autorizar con GitHub para reemplazarlo por un token de solo lectura.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
+                "githubConnectHint": "Conecta una cuenta de GitHub desde el panel antes de configurar este complemento.",
                 "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "organizations": "Organizaciones",
+                "pickOwnerFirst": "Elige primero un propietario.",
+                "loadingRepos": "Cargando repositorios…",
+                "selectRepo": "Selecciona un repositorio"
             },
             "oauth": {
                 "title": "Conexión de cuenta",
@@ -11876,7 +11876,7 @@
                 "saveFailed": "Error al guardar.",
                 "removeLabel": "Eliminar {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "No se pudo habilitar el complemento"
         },
         "templates": {
             "title": "Plantillas",

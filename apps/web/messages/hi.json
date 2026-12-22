@@ -10662,7 +10662,7 @@
                 "connectError": "कनेक्ट करने में विफल",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "आपकी रिपॉज़िटरी Ever Works द्वारा प्रबंधित GitHub संगठन में बनती हैं, कुछ भी कनेक्ट करने की ज़रूरत नहीं है। इसे ऑनबोर्डिंग में “स्टोरेज” के अंतर्गत बदलें।"
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "अक्षम करें",
             "settings": "सेटिंग्स",
             "saveSettings": "सेटिंग्स सहेजें",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "सहेजें और सत्यापित करें",
+            "verifiesOnSaveHint": "इस प्लगइन को सहेजने पर कनेक्शन की जाँच होती है और क्लस्टर/खाते की जानकारी दिखाई जाती है।",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "कनेक्शन सत्यापित हो गया।",
+            "verifyNoIngressClasses": "इस क्लस्टर पर कोई IngressClass नहीं मिला। ingress-nginx या Traefik इंस्टॉल करें, फिर रीफ़्रेश करने के लिए दोबारा सहेजें।",
             "settingsTitle": "प्लगइन सेटिंग्स",
             "settingsSaved": "सेटिंग्स सफलतापूर्वक सहेजी गईं",
             "noSettings": "इस प्लगइन की कोई कॉन्फ़िगर करने योग्य सेटिंग्स नहीं हैं",
@@ -11590,21 +11590,21 @@
                 "modify": "संशोधित करें",
                 "cancel": "रद्द करें",
                 "enterNewValue": "नया मान दर्ज करें...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "जैसे nginx",
+                "clusterIngressClassUseDefault": "क्लस्टर का डिफ़ॉल्ट",
+                "clusterIngressClassDefault": "डिफ़ॉल्ट",
+                "clusterIngressClassUnknown": "अज्ञात कंट्रोलर",
+                "clusterIngressClassPreVerify": "इस क्लस्टर की IngressClass सूची पता करने के लिए “सहेजें और सत्यापित करें” चुनें। क्लस्टर के डिफ़ॉल्ट के लिए खाली छोड़ें।",
+                "clusterIngressClassEmpty": "कोई ingress कंट्रोलर नहीं मिला। अपने क्लस्टर में ingress-nginx, Traefik या कोई दूसरा कंट्रोलर इंस्टॉल करें, फिर यह सूची रीफ़्रेश करने के लिए दोबारा सहेजें।",
+                "githubPackagesOAuthConnect": "GitHub से अधिकृत करें (read:packages)",
+                "githubPackagesOAuthFailed": "GitHub प्राधिकरण शुरू नहीं हो सका। फिर से प्रयास करें या PAT हाथ से पेस्ट करें।",
+                "githubPackagesTokenTooBroad": "इस टोकन में {scopes} भी है, इसलिए डिप्लॉय अब इसका उपयोग नहीं करते। इसकी जगह केवल पढ़ने वाला टोकन पाने के लिए GitHub से फिर अधिकृत करें।",
+                "githubConnectHint": "इस प्लगइन को कॉन्फ़िगर करने से पहले डैशबोर्ड से GitHub खाता कनेक्ट करें।",
+                "personalAccount": "(व्यक्तिगत)",
+                "organizations": "संगठन",
+                "pickOwnerFirst": "पहले मालिक चुनें।",
+                "loadingRepos": "रिपॉज़िटरी लोड हो रही हैं…",
+                "selectRepo": "रिपॉज़िटरी चुनें"
             },
             "oauth": {
                 "title": "खाता कनेक्शन",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "सहेजने में विफल।",
                 "removeLabel": "{login} हटाएँ"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "प्लगइन सक्षम नहीं किया जा सका"
         },
         "templates": {
             "title": "टेम्प्लेट",

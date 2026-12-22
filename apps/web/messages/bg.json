@@ -10887,7 +10887,7 @@
                 "connectError": "Грешка при свързване",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Хранилищата ви се създават в управляваната организация на Ever Works в GitHub: не е нужно да свързвате нищо. Можете да промените това във въвеждането, в стъпката за хранилище."
                 }
             },
             "settings": {
@@ -11824,12 +11824,12 @@
                 "githubPackagesOAuthConnect": "Упълномощаване с GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "Неуспешно стартиране на упълномощаването с GitHub. Опитайте отново или поставете PAT ръчно.",
                 "githubPackagesTokenTooBroad": "Този токен има и {scopes}, затова внедряванията вече не го използват. Упълномощете отново с GitHub, за да го замените с токен само за четене.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "Свържете GitHub акаунт от таблото, преди да конфигурирате този плъгин.",
+                "personalAccount": "(личен)",
+                "organizations": "Организации",
+                "pickOwnerFirst": "Първо изберете собственик.",
+                "loadingRepos": "Хранилищата се зареждат…",
+                "selectRepo": "Изберете хранилище"
             },
             "oauth": {
                 "title": "Свързване на акаунт",
@@ -11876,7 +11876,7 @@
                 "saveFailed": "Запазването неуспешно.",
                 "removeLabel": "Премахни {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Плъгинът не можа да бъде активиран"
         },
         "templates": {
             "title": "Шаблони",

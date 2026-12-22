@@ -10887,7 +10887,7 @@
                 "connectError": "נכשל בחיבור",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "המאגרים שלך נוצרים בארגון ה-GitHub המנוהל של Ever Works, ואין צורך לחבר דבר. אפשר לשנות זאת בתהליך ההיכרות, תחת „אחסון”."
                 }
             },
             "settings": {
@@ -11824,12 +11824,12 @@
                 "githubPackagesOAuthConnect": "הרשה עם GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "ההרשמה ל-GitHub נכשלה. נסה שוב או הדבק PAT ידנית.",
                 "githubPackagesTokenTooBroad": "לאסימון הזה יש גם {scopes}, ולכן הפריסות כבר לא משתמשות בו. הרשה שוב עם GitHub כדי להחליף אותו באסימון לקריאה בלבד.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "חברו חשבון GitHub מלוח הבקרה לפני הגדרת התוסף הזה.",
+                "personalAccount": "(אישי)",
+                "organizations": "ארגונים",
+                "pickOwnerFirst": "יש לבחור קודם בעלים.",
+                "loadingRepos": "טוען מאגרים…",
+                "selectRepo": "בחר מאגר"
             },
             "oauth": {
                 "title": "חיבור חשבון",
@@ -11876,7 +11876,7 @@
                 "saveFailed": "השמירה נכשלה.",
                 "removeLabel": "הסר {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "הפעלת התוסף נכשלה"
         },
         "templates": {
             "title": "תבניות",

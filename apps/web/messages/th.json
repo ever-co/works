@@ -10662,7 +10662,7 @@
                 "connectError": "เชื่อมต่อล้มเหลว",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "รีโพซิทอรีของคุณถูกสร้างในองค์กร GitHub ที่ Ever Works ดูแล จึงไม่ต้องเชื่อมต่ออะไร เปลี่ยนได้ในขั้นตอนเริ่มต้นใช้งานที่หัวข้อพื้นที่จัดเก็บ"
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "ปิดใช้งาน",
             "settings": "การตั้งค่า",
             "saveSettings": "บันทึกการตั้งค่า",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "บันทึกและตรวจสอบ",
+            "verifiesOnSaveHint": "เมื่อบันทึกปลั๊กอินนี้ ระบบจะทดสอบการเชื่อมต่อและแสดงข้อมูลคลัสเตอร์/บัญชี",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "ตรวจสอบการเชื่อมต่อแล้ว",
+            "verifyNoIngressClasses": "ไม่พบ IngressClass บนคลัสเตอร์นี้ ติดตั้ง ingress-nginx หรือ Traefik แล้วบันทึกอีกครั้งเพื่อรีเฟรช",
             "settingsTitle": "การตั้งค่าส่วนเสริม",
             "settingsSaved": "บันทึกการตั้งค่าเรียบร้อยแล้ว",
             "noSettings": "ส่วนเสริมนี้ไม่มีตัวเลือกการตั้งค่า",
@@ -11590,21 +11590,21 @@
                 "modify": "แก้ไข",
                 "cancel": "ยกเลิก",
                 "enterNewValue": "ป้อนค่ากใหม่...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "เช่น nginx",
+                "clusterIngressClassUseDefault": "ค่าเริ่มต้นของคลัสเตอร์",
+                "clusterIngressClassDefault": "ค่าเริ่มต้น",
+                "clusterIngressClassUnknown": "คอนโทรลเลอร์ที่ไม่รู้จัก",
+                "clusterIngressClassPreVerify": "บันทึกและตรวจสอบเพื่อค้นหารายการ IngressClass ของคลัสเตอร์นี้ เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นของคลัสเตอร์",
+                "clusterIngressClassEmpty": "ไม่พบคอนโทรลเลอร์ Ingress ติดตั้ง ingress-nginx, Traefik หรือคอนโทรลเลอร์อื่นในคลัสเตอร์ของคุณ แล้วบันทึกอีกครั้งเพื่อรีเฟรชรายการนี้",
+                "githubPackagesOAuthConnect": "ให้สิทธิ์ด้วย GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "ไม่สามารถเริ่มการให้สิทธิ์ GitHub ได้ ลองอีกครั้งหรือวาง PAT ด้วยตนเอง",
+                "githubPackagesTokenTooBroad": "โทเค็นนี้มี {scopes} ด้วย การปรับใช้จึงไม่ใช้โทเค็นนี้อีกต่อไป ให้สิทธิ์ด้วย GitHub อีกครั้งเพื่อแทนที่ด้วยโทเค็นแบบอ่านอย่างเดียว",
+                "githubConnectHint": "เชื่อมต่อบัญชี GitHub จากแดชบอร์ดก่อนตั้งค่าปลั๊กอินนี้",
+                "personalAccount": "(ส่วนตัว)",
+                "organizations": "องค์กร",
+                "pickOwnerFirst": "เลือกเจ้าของก่อน",
+                "loadingRepos": "กำลังโหลดรีโพซิทอรี…",
+                "selectRepo": "เลือกรีโพซิทอรี"
             },
             "oauth": {
                 "title": "การเชื่อมต่อบัญชี",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "บันทึกไม่สำเร็จ",
                 "removeLabel": "ลบ {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "ไม่สามารถเปิดใช้งานปลั๊กอินได้"
         },
         "templates": {
             "title": "เทมเพลต",

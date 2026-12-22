@@ -10662,7 +10662,7 @@
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder Opslag."
                 }
             },
             "settings": {
@@ -11525,11 +11525,11 @@
             "disable": "Uitschakelen",
             "settings": "Instellingen",
             "saveSettings": "Instellingen opslaan",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Opslaan en verifiëren",
+            "verifiesOnSaveHint": "Bij het opslaan van deze plug-in wordt de verbinding getest en zie je informatie over het cluster of het account.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Verbinding geverifieerd.",
+            "verifyNoIngressClasses": "Geen IngressClass gevonden op dit cluster. Installeer ingress-nginx of Traefik en sla daarna opnieuw op om te vernieuwen.",
             "settingsTitle": "Plug-ininstellingen",
             "settingsSaved": "Instellingen succesvol opgeslagen",
             "noSettings": "Deze plug-in heeft geen configureerbare instellingen",
@@ -11590,21 +11590,21 @@
                 "modify": "Wijzigen",
                 "cancel": "Annuleren",
                 "enterNewValue": "Nieuwe waarde invoeren...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "bijv. nginx",
+                "clusterIngressClassUseDefault": "Standaard van het cluster",
+                "clusterIngressClassDefault": "standaard",
+                "clusterIngressClassUnknown": "onbekende controller",
+                "clusterIngressClassPreVerify": "Kies Opslaan en verifiëren om de IngressClass-lijst van dit cluster op te halen. Laat leeg voor de standaard van het cluster.",
+                "clusterIngressClassEmpty": "Geen ingress-controller gevonden. Installeer ingress-nginx, Traefik of een andere controller in je cluster en sla daarna opnieuw op om deze lijst te vernieuwen.",
+                "githubPackagesOAuthConnect": "Autoriseren met GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "De GitHub-autorisatie kon niet worden gestart. Probeer het opnieuw of plak handmatig een PAT.",
+                "githubPackagesTokenTooBroad": "Dit token heeft ook {scopes}, dus deployments gebruiken het niet meer. Autoriseer opnieuw met GitHub om het te vervangen door een token met alleen leesrechten.",
+                "githubConnectHint": "Koppel een GitHub-account vanuit het dashboard voordat je deze plug-in configureert.",
+                "personalAccount": "(persoonlijk)",
+                "organizations": "Organisaties",
+                "pickOwnerFirst": "Kies eerst een eigenaar.",
+                "loadingRepos": "Repository’s laden…",
+                "selectRepo": "Selecteer een repository"
             },
             "oauth": {
                 "title": "Accountverbinding",
@@ -11651,7 +11651,7 @@
                 "saveFailed": "Opslaan mislukt.",
                 "removeLabel": "Verwijder {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "De plug-in kon niet worden ingeschakeld"
         },
         "templates": {
             "title": "Sjablonen",

@@ -10887,7 +10887,7 @@
                 "connectError": "Échec de la connexion",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Vos dépôts sont créés dans l’organisation GitHub gérée par Ever Works : vous n’avez rien à connecter. Modifiez ce choix dans la configuration initiale, sous Stockage."
                 }
             },
             "settings": {
@@ -11824,12 +11824,12 @@
                 "githubPackagesOAuthConnect": "Autoriser avec GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "Échec du démarrage de l'autorisation GitHub. Essayez à nouveau ou collez un PAT manuellement.",
                 "githubPackagesTokenTooBroad": "Ce jeton porte aussi {scopes}, les déploiements ne l'utilisent donc plus. Autorisez à nouveau avec GitHub pour le remplacer par un jeton en lecture seule.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "Connectez un compte GitHub depuis le tableau de bord avant de configurer ce plugin.",
+                "personalAccount": "(personnel)",
+                "organizations": "Organisations",
+                "pickOwnerFirst": "Choisissez d’abord un propriétaire.",
+                "loadingRepos": "Chargement des dépôts…",
+                "selectRepo": "Sélectionner un dépôt"
             },
             "oauth": {
                 "title": "Connexion du compte",
@@ -11876,7 +11876,7 @@
                 "saveFailed": "Échec de l'enregistrement.",
                 "removeLabel": "Supprimer {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Impossible d’activer le plugin"
         },
         "templates": {
             "title": "Modèles",
