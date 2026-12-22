@@ -100,8 +100,25 @@ function sampleValues(message: string, numericValues: Readonly<Record<string, nu
     return values;
 }
 
+/**
+ * A placeholder, or ICU apostrophe quoting: `''` shows one apostrophe, and an apostrophe before a
+ * syntax character shows the text up to the next apostrophe as it is.
+ */
+const TEXT_TOKEN = /''|'([{}#<|][^']*)'|\{\s*([A-Za-z0-9_]+)\s*\}/g;
+
 function withSampleValues(message: string, values: Values): string {
-    return message.replace(/\{\s*([A-Za-z0-9_]+)\s*\}/g, (_, name: string) => String(values[name]));
+    return message.replace(
+        TEXT_TOKEN,
+        (_, quoted: string | undefined, name: string | undefined) => {
+            if (name !== undefined) {
+                return String(values[name]);
+            }
+            if (quoted !== undefined) {
+                return quoted;
+            }
+            return "'";
+        },
+    );
 }
 
 /** The sample tokens an English render shows. */
