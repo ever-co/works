@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { capCentsToInput, capInputToCents, isNegativeInput, isSignKey } from './agent-budget-cap';
+import {
+    capCentsToInput,
+    capInputToCents,
+    hasSign,
+    isNegativeInput,
+    isSignKey,
+} from './agent-budget-cap';
 
 describe('capInputToCents', () => {
     it.each([
@@ -37,6 +43,16 @@ describe('isSignKey', () => {
 
     it.each(['5', '.', 'Backspace', 'ArrowDown', 'Tab'])('lets the %p key through', (key) => {
         expect(isSignKey(key)).toBe(false);
+    });
+});
+
+describe('hasSign', () => {
+    it.each(['-5', '+5', '5-', ' +0.50'])('spots the sign in %p', (text) => {
+        expect(hasSign(text)).toBe(true);
+    });
+
+    it.each(['', '5', '50.00', '1e3'])('finds no sign in %p', (text) => {
+        expect(hasSign(text)).toBe(false);
     });
 });
 
