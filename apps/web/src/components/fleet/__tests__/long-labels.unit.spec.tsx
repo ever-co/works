@@ -158,6 +158,21 @@ describe('Fleet rows with long labels', () => {
         expect(title.closest('header')).toHaveClass('flex-wrap');
     });
 
+    it('gives the menu of a session no more room than its button, so the state stays on one line', () => {
+        render(
+            <SessionCard
+                session={session}
+                nodeName="Studio desk"
+                now={new Date()}
+                menu={<button type="button">menu</button>}
+            />,
+        );
+
+        const box = screen.getByRole('button', { name: 'menu' }).parentElement;
+        expect(box).toHaveClass('shrink-0');
+        expect(box?.parentElement).toBe(screen.getByTestId('fleet-session-card-state'));
+    });
+
     it('gives the title of a session page its own line when the state needs the room', () => {
         const act = vi.fn();
         render(
