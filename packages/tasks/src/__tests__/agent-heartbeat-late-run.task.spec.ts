@@ -199,6 +199,8 @@ describe('agentHeartbeatTask: a run whose Agent was claimed again', () => {
     });
 
     it('ends its own run but counts nothing when the failed worker gave up after a later claim', async () => {
+        runs.hasLaterClaimInFlight.mockResolvedValueOnce(true);
+
         await registeredConfig.onFailure({ payload, error: new Error('worker lost') });
 
         expect(runs.markFailed).toHaveBeenCalledWith(RUN_ID, 'worker lost');
