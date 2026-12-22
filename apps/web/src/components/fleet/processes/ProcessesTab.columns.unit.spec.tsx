@@ -16,7 +16,7 @@ vi.mock('@/app/actions/fleet/machine', () => ({
             processes: [
                 {
                     pid: 4120,
-                    name: 'node',
+                    name: 'ever-works-node',
                     cpuPercent: 1,
                     memBytes: 1,
                     owner: 'mara',
@@ -44,7 +44,8 @@ it('shortens a long command before it pushes the actions out of the table', asyn
     render(<ProcessesTab node={node} flags={{}} />);
 
     const command = await screen.findByTitle(/--log-level info$/);
-    expect(command).toHaveClass('truncate', 'w-full', 'max-w-0', 'min-w-[10rem]');
+    expect(command).toHaveClass('truncate', 'w-full', 'max-w-0', 'min-w-[9rem]');
+    expect(screen.getByText('ever-works-node')).toHaveClass('whitespace-nowrap');
     expect(screen.getByTestId('fleet-process-stop')).toBeInTheDocument();
     expect(screen.getByTestId('fleet-process-kill')).toBeInTheDocument();
 });
