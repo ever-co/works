@@ -1052,14 +1052,14 @@
                 "badgeSuperseded": "Reemplazado"
             },
             "title": "Memory",
-            "subtitle": "Todo lo que sabe tu organización, en un solo lugar — agregado desde la Knowledge Base de cada Trabajo.",
+            "subtitle": "Todo lo que sabe tu organización, en un solo lugar: agregado desde la Knowledge Base de cada Work.",
             "searchPlaceholder": "Busca en todo lo que sabe la organización…",
             "newDocument": "Nuevo",
             "documentsIndexed": "{count, plural, =0 {No hay documentos indexados} one {# documento indexado} other {# documentos indexados}}",
-            "worksCovered": "{count, plural, =0 {ningún Trabajo} one {# Trabajo} other {# Trabajos}}",
+            "worksCovered": "{count, plural, =0 {ningún Work} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Tipo",
-                "work": "Trabajo",
+                "work": "Work",
                 "source": "Fuente",
                 "status": "Estado",
                 "clearAll": "Borrar todo"
@@ -1074,12 +1074,12 @@
             },
             "empty": {
                 "title": "Aún no hay nada en Memory.",
-                "subtitle": "A medida que tus Trabajos construyen su Knowledge Base — documentos de marca, personas, investigación, guías de estilo — todo aparece aquí, con búsqueda en toda la organización.",
-                "noOrg": "Selecciona o crea una Organización para ver su Memory agregada. Memory abarca todos los Trabajos de la Organización activa.",
+                "subtitle": "A medida que tus Works construyen su Knowledge Base (documentos de marca, personas, investigación, guías de estilo), todo aparece aquí, con búsqueda en toda la organización.",
+                "noOrg": "Selecciona o crea una Organización para ver su Memory agregada. Memory abarca todos los Works de la Organización activa.",
                 "noResults": "Ningún documento coincide con tu búsqueda y filtros."
             },
             "orgScoped": "Organización",
-            "openInWork": "Abrir en el Trabajo",
+            "openInWork": "Abrir en el Work",
             "uploads": {
                 "action": "Subir archivos",
                 "dropHint": "Suelta los archivos para subirlos",
@@ -3390,7 +3390,7 @@
         },
         "schedules": {
             "title": "Programaciones",
-            "subtitle": "Todo lo programado para ejecutarse en tus trabajos, agentes, Missions y tareas",
+            "subtitle": "Todo lo programado para ejecutarse en tus Works, agentes, misiones y tareas",
             "fetchFailed": "Error al cargar las programaciones",
             "retry": "Reintentar",
             "columns": {
@@ -3424,8 +3424,8 @@
             "sourceTypes": {
                 "recurringTask": "Tarea recurrente",
                 "agentHeartbeat": "Latido de agente",
-                "workSchedule": "Programación de trabajo",
-                "missionTick": "Tick de Mission",
+                "workSchedule": "Programación del Work",
+                "missionTick": "Tick de misión",
                 "sourceValidation": "Validación de fuente",
                 "dataSync": "Sincronización de datos",
                 "inboundTrigger": "Disparador entrante",
@@ -3441,7 +3441,7 @@
             },
             "empty": {
                 "title": "Nada programado todavía",
-                "description": "Las tareas recurrentes, los latidos de agentes, las programaciones de trabajo, los ticks de Mission, la validación de fuentes y la sincronización de datos aparecerán aquí una vez que los configures.",
+                "description": "Las tareas recurrentes, los latidos de agentes, las programaciones de los Works, los ticks de las misiones, la validación de fuentes y la sincronización de datos aparecerán aquí una vez que los configures.",
                 "noResults": "Ninguna programación coincide con el filtro actual."
             },
             "pageSubtitle": "Todo lo que se ejecuta sin ti",
@@ -12442,10 +12442,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "hace {value} s",
+                "minute": "hace {value} min",
+                "hour": "hace {value} h",
+                "day": "hace {value} d"
             }
         },
         "computer": {

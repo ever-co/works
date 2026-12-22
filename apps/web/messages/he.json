@@ -1052,14 +1052,14 @@
                 "badgeSuperseded": "הוחלף"
             },
             "title": "Memory",
-            "subtitle": "כל מה שהארגון שלך יודע, במקום אחד — מרוכז מתוך ה-Knowledge Base של כל עבודה.",
+            "subtitle": "כל מה שהארגון שלך יודע, במקום אחד: מרוכז מתוך ה-Knowledge Base של כל Work.",
             "searchPlaceholder": "חפש בכל מה שהארגון יודע…",
             "newDocument": "חדש",
             "documentsIndexed": "{count, plural, =0 {אין מסמכים באינדקס} one {מסמך אחד באינדקס} two {שני מסמכים באינדקס} other {# מסמכים באינדקס}}",
-            "worksCovered": "{count, plural, =0 {אין עבודות} one {עבודה אחת} two {שתי עבודות} other {# עבודות}}",
+            "worksCovered": "{count, plural, =0 {אין Works} one {Work אחד} two {# Works} other {# Works}}",
             "filters": {
                 "type": "סוג",
-                "work": "עבודה",
+                "work": "Work",
                 "source": "מקור",
                 "status": "סטטוס",
                 "clearAll": "נקה הכול"
@@ -1074,12 +1074,12 @@
             },
             "empty": {
                 "title": "עדיין אין כלום ב-Memory.",
-                "subtitle": "ככל שהעבודות שלך בונות את ה-Knowledge Base שלהן — מסמכי מותג, פרסונות, מחקר, מדריכי סגנון — הכול מופיע כאן, ניתן לחיפוש בכל הארגון.",
-                "noOrg": "בחר או צור ארגון כדי לראות את ה-Memory המרוכזת שלו. Memory משתרעת על פני כל עבודה בארגון הפעיל.",
+                "subtitle": "ככל שה-Works שלך בונים את ה-Knowledge Base שלהם (מסמכי מותג, פרסונות, מחקר, מדריכי סגנון), הכול מופיע כאן, ניתן לחיפוש בכל הארגון.",
+                "noOrg": "בחר או צור ארגון כדי לראות את ה-Memory המרוכזת שלו. Memory משתרעת על פני כל Work בארגון הפעיל.",
                 "noResults": "אין מסמכים שתואמים את החיפוש והמסננים שלך."
             },
             "orgScoped": "ארגון",
-            "openInWork": "פתח בעבודה",
+            "openInWork": "פתח ב-Work",
             "uploads": {
                 "action": "העלאת קבצים",
                 "dropHint": "גרור קבצים לכאן",
@@ -3390,7 +3390,7 @@
         },
         "schedules": {
             "title": "תזמונים",
-            "subtitle": "כל מה שמתוזמן לרוץ בעבודות, בסוכנים, ב-Missions ובמשימות שלך",
+            "subtitle": "כל מה שמתוזמן לרוץ ב-Works, בסוכנים, ביוזמות ובמשימות שלך",
             "fetchFailed": "טעינת התזמונים נכשלה",
             "retry": "ניסיון נוסף",
             "columns": {
@@ -3424,8 +3424,8 @@
             "sourceTypes": {
                 "recurringTask": "משימה חוזרת",
                 "agentHeartbeat": "פעימת סוכן",
-                "workSchedule": "תזמון עבודה",
-                "missionTick": "פעימת Mission",
+                "workSchedule": "תזמון Work",
+                "missionTick": "פעימת יוזמה",
                 "sourceValidation": "אימות מקור",
                 "dataSync": "סנכרון נתונים",
                 "inboundTrigger": "טריגר נכנס",
@@ -3441,7 +3441,7 @@
             },
             "empty": {
                 "title": "עדיין לא תוזמן דבר",
-                "description": "משימות חוזרות, פעימות סוכנים, תזמוני עבודה, פעימות Mission, אימות מקורות וסנכרון נתונים יופיעו כאן לאחר שתגדיר אותם.",
+                "description": "משימות חוזרות, פעימות סוכנים, תזמוני Works, פעימות יוזמה, אימות מקורות וסנכרון נתונים יופיעו כאן לאחר שתגדיר אותם.",
                 "noResults": "אין תזמונים התואמים את המסנן הנוכחי."
             },
             "pageSubtitle": "כל מה שרץ בלעדיך",
@@ -3450,7 +3450,7 @@
             "neverRunYet": "עדיין לא רץ",
             "lastNotTracked": "לא נרשם עבור המקור הזה",
             "lastSkipped": "דולג",
-            "lastSkippedHint": "ההרצה המתוזמנת האחרונה דולגה: יותר מדי הרצות קודמות של לוח הזמנים הזה עדיין פתוחות.",
+            "lastSkippedHint": "ההרצה המתוזמנת האחרונה דולגה: יותר מדי הרצות קודמות של התזמון הזה עדיין פתוחות.",
             "loadMore": "טען עוד",
             "loading": "טוען תזמונים…",
             "showingRange": "מוצגים {shown} מתוך {total}",
@@ -12442,10 +12442,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "לפני {value} שנ׳",
+                "minute": "לפני {value} דק׳",
+                "hour": "לפני {value} שע׳",
+                "day": "לפני {value} ימים"
             }
         },
         "computer": {

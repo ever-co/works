@@ -1021,14 +1021,14 @@
                 "badgeSuperseded": "Vervangen"
             },
             "title": "Memory",
-            "subtitle": "Alles wat je organisatie weet, op één plek — samengevoegd uit de Knowledge Base van elk Werk.",
+            "subtitle": "Alles wat je organisatie weet, op één plek: samengevoegd uit de Knowledge Base van elk Work.",
             "searchPlaceholder": "Zoek in alles wat de organisatie weet…",
             "newDocument": "Nieuw",
             "documentsIndexed": "{count, plural, =0 {Geen documenten geïndexeerd} one {# document geïndexeerd} other {# documenten geïndexeerd}}",
-            "worksCovered": "{count, plural, =0 {geen Werken} one {# Werk} other {# Werken}}",
+            "worksCovered": "{count, plural, =0 {geen Works} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Type",
-                "work": "Werk",
+                "work": "Work",
                 "source": "Bron",
                 "status": "Status",
                 "clearAll": "Alles wissen"
@@ -1043,12 +1043,12 @@
             },
             "empty": {
                 "title": "Nog niets in Memory.",
-                "subtitle": "Naarmate je Werken hun Knowledge Base opbouwen — merkdocumenten, persona’s, onderzoek, stijlgidsen — verschijnt alles hier, doorzoekbaar in de hele organisatie.",
-                "noOrg": "Selecteer of maak een Organisatie om de samengevoegde Memory te zien. Memory omvat elk Werk in de actieve Organisatie.",
+                "subtitle": "Naarmate je Works hun Knowledge Base opbouwen (merkdocumenten, persona’s, onderzoek, stijlgidsen), verschijnt alles hier, doorzoekbaar in de hele organisatie.",
+                "noOrg": "Selecteer of maak een Organisatie om de samengevoegde Memory te zien. Memory omvat elk Work in de actieve Organisatie.",
                 "noResults": "Geen documenten komen overeen met je zoekopdracht en filters."
             },
             "orgScoped": "Organisatie",
-            "openInWork": "Openen in Werk",
+            "openInWork": "Openen in Work",
             "uploads": {
                 "action": "Bestanden uploaden",
                 "dropHint": "Sleep bestanden hierheen",
@@ -11742,7 +11742,7 @@
         },
         "schedules": {
             "title": "Planningen",
-            "subtitle": "Alles wat gepland staat om uit te voeren in je werken, agenten, Missions en taken",
+            "subtitle": "Alles wat gepland staat om uit te voeren in je Works, agenten, missies en taken",
             "fetchFailed": "Planningen konden niet worden geladen",
             "retry": "Opnieuw proberen",
             "columns": {
@@ -11776,8 +11776,8 @@
             "sourceTypes": {
                 "recurringTask": "Terugkerende taak",
                 "agentHeartbeat": "Agent-heartbeat",
-                "workSchedule": "Werkplanning",
-                "missionTick": "Mission-tick",
+                "workSchedule": "Work-planning",
+                "missionTick": "Missietick",
                 "sourceValidation": "Bronvalidatie",
                 "dataSync": "Gegevenssynchronisatie",
                 "inboundTrigger": "Inkomende trigger",
@@ -11793,7 +11793,7 @@
             },
             "empty": {
                 "title": "Nog niets gepland",
-                "description": "Terugkerende taken, agent-heartbeats, werkplanningen, Mission-ticks, bronvalidatie en gegevenssynchronisatie verschijnen hier zodra je ze hebt ingesteld.",
+                "description": "Terugkerende taken, agent-heartbeats, Work-planningen, missieticks, bronvalidatie en gegevenssynchronisatie verschijnen hier zodra je ze hebt ingesteld.",
                 "noResults": "Geen planningen komen overeen met het huidige filter."
             },
             "pageSubtitle": "Alles wat zonder jou draait",
@@ -11802,7 +11802,7 @@
             "neverRunYet": "nog nooit uitgevoerd",
             "lastNotTracked": "Niet vastgelegd voor deze bron",
             "lastSkipped": "Overgeslagen",
-            "lastSkippedHint": "De laatste geplande run is overgeslagen: er staan nog te veel eerdere runs van dit schema open.",
+            "lastSkippedHint": "De laatste geplande run is overgeslagen: er staan nog te veel eerdere runs van deze planning open.",
             "loadMore": "Meer laden",
             "loading": "Planningen laden…",
             "showingRange": "{shown} van {total} weergegeven",
@@ -12443,10 +12443,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value} s geleden",
+                "minute": "{value} min geleden",
+                "hour": "{value} u geleden",
+                "day": "{value} d geleden"
             }
         },
         "computer": {

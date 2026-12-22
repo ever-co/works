@@ -1052,14 +1052,14 @@
                 "badgeSuperseded": "Remplacé"
             },
             "title": "Memory",
-            "subtitle": "Tout ce que votre organisation sait, au même endroit — agrégé depuis la Knowledge Base de chaque Travail.",
+            "subtitle": "Tout ce que votre organisation sait, au même endroit : agrégé depuis la Knowledge Base de chaque Work.",
             "searchPlaceholder": "Rechercher dans tout ce que l'organisation sait…",
             "newDocument": "Nouveau",
             "documentsIndexed": "{count, plural, =0 {Aucun document indexé} one {# document indexé} other {# documents indexés}}",
-            "worksCovered": "{count, plural, =0 {aucun Travail} one {# Travail} other {# Travaux}}",
+            "worksCovered": "{count, plural, =0 {aucun Work} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Type",
-                "work": "Travail",
+                "work": "Work",
                 "source": "Source",
                 "status": "Statut",
                 "clearAll": "Tout effacer"
@@ -1074,12 +1074,12 @@
             },
             "empty": {
                 "title": "Rien dans Memory pour l'instant.",
-                "subtitle": "À mesure que vos Travaux enrichissent leur Knowledge Base — documents de marque, personas, recherches, guides de style — tout apparaît ici, consultable dans toute l’organisation.",
-                "noOrg": "Sélectionnez ou créez une Organisation pour voir sa Memory agrégée. Memory couvre chaque Travail de l’Organisation active.",
+                "subtitle": "À mesure que vos Works enrichissent leur Knowledge Base (documents de marque, personas, recherches, guides de style), tout apparaît ici, consultable dans toute l’organisation.",
+                "noOrg": "Sélectionnez ou créez une Organisation pour voir sa Memory agrégée. Memory couvre chaque Work de l’Organisation active.",
                 "noResults": "Aucun document ne correspond à votre recherche et à vos filtres."
             },
             "orgScoped": "Organisation",
-            "openInWork": "Ouvrir dans le Travail",
+            "openInWork": "Ouvrir dans le Work",
             "uploads": {
                 "action": "Téléverser des fichiers",
                 "dropHint": "Déposez les fichiers à téléverser",
@@ -3390,7 +3390,7 @@
         },
         "schedules": {
             "title": "Planifications",
-            "subtitle": "Tout ce qui est planifié pour s'exécuter dans vos travaux, agents, Missions et tâches",
+            "subtitle": "Tout ce qui est planifié pour s’exécuter dans vos Works, agents, missions et tâches",
             "fetchFailed": "Échec du chargement des planifications",
             "retry": "Réessayer",
             "columns": {
@@ -3424,7 +3424,7 @@
             "sourceTypes": {
                 "recurringTask": "Tâche récurrente",
                 "agentHeartbeat": "Battement d'agent",
-                "workSchedule": "Planification de travail",
+                "workSchedule": "Planification du Work",
                 "missionTick": "Tick de Mission",
                 "sourceValidation": "Validation de source",
                 "dataSync": "Synchronisation des données",
@@ -3441,7 +3441,7 @@
             },
             "empty": {
                 "title": "Rien de planifié pour l'instant",
-                "description": "Les tâches récurrentes, les battements d'agents, les planifications de travail, les ticks de Mission, la validation des sources et la synchronisation des données apparaîtront ici une fois que vous les aurez configurés.",
+                "description": "Les tâches récurrentes, les battements d'agents, les planifications des Works, les ticks de mission, la validation des sources et la synchronisation des données apparaîtront ici une fois que vous les aurez configurés.",
                 "noResults": "Aucune planification ne correspond au filtre actuel."
             },
             "pageSubtitle": "Tout ce qui s’exécute sans vous",
@@ -3450,7 +3450,7 @@
             "neverRunYet": "jamais exécutée",
             "lastNotTracked": "Non enregistré pour cette source",
             "lastSkipped": "Ignorée",
-            "lastSkippedHint": "La dernière exécution planifiée a été ignorée : trop d’exécutions précédentes de ce planning sont encore ouvertes.",
+            "lastSkippedHint": "La dernière exécution planifiée a été ignorée : trop d’exécutions précédentes de cette planification sont encore ouvertes.",
             "loadMore": "Charger plus",
             "loading": "Chargement des planifications…",
             "showingRange": "{shown} sur {total} affichées",
@@ -12442,10 +12442,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "il y a {value} s",
+                "minute": "il y a {value} min",
+                "hour": "il y a {value} h",
+                "day": "il y a {value} j"
             }
         },
         "computer": {

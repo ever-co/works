@@ -8,7 +8,13 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Memory page',
     root: 'dashboard.memoryPage',
-    sameInEveryLocale: ['facts.bodyCounter', 'files.provenanceWork', 'library.filterWork', 'title'],
+    sameInEveryLocale: [
+        'facts.bodyCounter',
+        'files.provenanceWork',
+        'filters.work',
+        'library.filterWork',
+        'title',
+    ],
     sameAsEnglishIn: {
         'agentMemory.open': ['nl'],
         'facts.originImport': ['de', 'pl'],
@@ -18,7 +24,7 @@ describeAreaStrings({
         'files.provenanceAgent': ['de', 'fr', 'nl', 'pl'],
         'files.provenanceChat': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt'],
         'files.provenanceIdea': ['es', 'it'],
-        'files.provenanceMission': ['de', 'fr', 'zh'],
+        'files.provenanceMission': ['de', 'fr'],
         'files.provenanceTask': ['it', 'vi'],
         'files.scopeAgents': ['fr'],
         'files.scopeGlobal': ['de', 'id'],

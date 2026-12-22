@@ -1021,14 +1021,14 @@
                 "badgeSuperseded": "Digantikan"
             },
             "title": "Memory",
-            "subtitle": "Semua yang diketahui organisasi Anda, dalam satu tempat — dikumpulkan dari Knowledge Base setiap Karya.",
+            "subtitle": "Semua yang diketahui organisasi Anda, dalam satu tempat: dikumpulkan dari Knowledge Base setiap Work.",
             "searchPlaceholder": "Cari di semua yang diketahui organisasi…",
             "newDocument": "Baru",
             "documentsIndexed": "{count, plural, =0 {Tidak ada dokumen terindeks} other {# dokumen terindeks}}",
-            "worksCovered": "{count, plural, =0 {tidak ada Karya} other {# Karya}}",
+            "worksCovered": "{count, plural, =0 {tidak ada Work} other {# Work}}",
             "filters": {
                 "type": "Tipe",
-                "work": "Karya",
+                "work": "Work",
                 "source": "Sumber",
                 "status": "Status",
                 "clearAll": "Hapus semua"
@@ -1043,12 +1043,12 @@
             },
             "empty": {
                 "title": "Belum ada apa pun di Memory.",
-                "subtitle": "Saat Karya Anda membangun Knowledge Base mereka — dokumen merek, persona, riset, panduan gaya — semuanya muncul di sini, dapat dicari di seluruh organisasi.",
-                "noOrg": "Pilih atau buat Organisasi untuk melihat Memory gabungannya. Memory mencakup setiap Karya di Organisasi aktif.",
+                "subtitle": "Saat Works Anda membangun Knowledge Base mereka (dokumen merek, persona, riset, panduan gaya), semuanya muncul di sini, dapat dicari di seluruh organisasi.",
+                "noOrg": "Pilih atau buat Organisasi untuk melihat Memory gabungannya. Memory mencakup setiap Work di Organisasi aktif.",
                 "noResults": "Tidak ada dokumen yang cocok dengan pencarian dan filter Anda."
             },
             "orgScoped": "Organisasi",
-            "openInWork": "Buka di Karya",
+            "openInWork": "Buka di Work",
             "uploads": {
                 "action": "Unggah berkas",
                 "dropHint": "Lepaskan berkas untuk diunggah",
@@ -11742,7 +11742,7 @@
         },
         "schedules": {
             "title": "Jadwal",
-            "subtitle": "Semua yang dijadwalkan untuk berjalan di seluruh karya, agen, Missions, dan tugas Anda",
+            "subtitle": "Semua yang dijadwalkan untuk berjalan di seluruh Works, agen, misi, dan tugas Anda",
             "fetchFailed": "Gagal memuat jadwal",
             "retry": "Coba lagi",
             "columns": {
@@ -11776,8 +11776,8 @@
             "sourceTypes": {
                 "recurringTask": "Tugas berulang",
                 "agentHeartbeat": "Heartbeat agen",
-                "workSchedule": "Jadwal karya",
-                "missionTick": "Tick Mission",
+                "workSchedule": "Jadwal Work",
+                "missionTick": "Tick misi",
                 "sourceValidation": "Validasi sumber",
                 "dataSync": "Sinkronisasi data",
                 "inboundTrigger": "Pemicu masuk",
@@ -11793,7 +11793,7 @@
             },
             "empty": {
                 "title": "Belum ada yang dijadwalkan",
-                "description": "Tugas berulang, heartbeat agen, jadwal karya, tick Mission, validasi sumber, dan sinkronisasi data akan muncul di sini setelah Anda mengaturnya.",
+                "description": "Tugas berulang, heartbeat agen, jadwal Work, tick misi, validasi sumber, dan sinkronisasi data akan muncul di sini setelah Anda mengaturnya.",
                 "noResults": "Tidak ada jadwal yang cocok dengan filter saat ini."
             },
             "pageSubtitle": "Semua yang berjalan tanpa Anda",
@@ -12443,10 +12443,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value} dtk lalu",
+                "minute": "{value} mnt lalu",
+                "hour": "{value} jam lalu",
+                "day": "{value} hari lalu"
             }
         },
         "computer": {

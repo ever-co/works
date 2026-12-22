@@ -981,7 +981,7 @@
                 "rootOption": "（无文件夹）",
                 "download": "下载",
                 "provenanceTask": "任务",
-                "provenanceMission": "Mission",
+                "provenanceMission": "使命",
                 "provenanceIdea": "想法",
                 "provenanceAgent": "智能体",
                 "provenanceWork": "Work",
@@ -1021,14 +1021,14 @@
                 "badgeSuperseded": "已替换"
             },
             "title": "Memory",
-            "subtitle": "您的组织所知道的一切，尽在一处 — 从每个作品的 Knowledge Base 中汇总。",
+            "subtitle": "您的组织所知道的一切，尽在一处：从每个 Work 的 Knowledge Base 中汇总。",
             "searchPlaceholder": "搜索组织所知道的一切…",
             "newDocument": "新建",
             "documentsIndexed": "{count, plural, =0 {尚未索引任何文档} other {已索引 # 个文档}}",
-            "worksCovered": "{count, plural, =0 {无作品} other {# 个作品}}",
+            "worksCovered": "{count, plural, =0 {无 Work} other {# 个 Work}}",
             "filters": {
                 "type": "类型",
-                "work": "作品",
+                "work": "Work",
                 "source": "来源",
                 "status": "状态",
                 "clearAll": "清除全部"
@@ -1043,12 +1043,12 @@
             },
             "empty": {
                 "title": "Memory 中暂无内容。",
-                "subtitle": "随着您的作品构建各自的 Knowledge Base — 品牌文档、用户画像、研究、风格指南 — 一切都会显示在这里，可在整个组织范围内搜索。",
-                "noOrg": "选择或创建一个组织以查看其汇总的 Memory。Memory 涵盖活动组织中的每个作品。",
+                "subtitle": "随着您的 Works 构建各自的 Knowledge Base（品牌文档、用户画像、研究、风格指南），一切都会显示在这里，可在整个组织范围内搜索。",
+                "noOrg": "选择或创建一个组织以查看其汇总的 Memory。Memory 涵盖活动组织中的每个 Work。",
                 "noResults": "没有与您的搜索和筛选条件匹配的文档。"
             },
             "orgScoped": "组织",
-            "openInWork": "在作品中打开",
+            "openInWork": "在 Work 中打开",
             "uploads": {
                 "action": "上传文件",
                 "dropHint": "将文件拖放到此处",
@@ -1847,11 +1847,11 @@
                 "knowledgeRelevance": "相关性 {score}",
                 "openDocument": "在知识库中打开",
                 "relatedWork": "相关内容",
-                "mission": "Mission",
+                "mission": "使命",
                 "task": "任务",
                 "work": "Work",
                 "agent": "代理",
-                "noMission": "此次运行不属于任何 Mission",
+                "noMission": "此次运行不属于任何使命",
                 "openSchedule": "打开触发此次运行的计划任务",
                 "openFleetSession": "在其计算机上打开会话",
                 "rewatchFleetSession": "回放会话"
@@ -11742,7 +11742,7 @@
         },
         "schedules": {
             "title": "计划任务",
-            "subtitle": "在您的作品、代理、Missions 和任务中计划运行的所有内容",
+            "subtitle": "在您的 Works、代理、使命和任务中计划运行的所有内容",
             "fetchFailed": "加载计划任务失败",
             "retry": "重试",
             "columns": {
@@ -11776,8 +11776,8 @@
             "sourceTypes": {
                 "recurringTask": "定期任务",
                 "agentHeartbeat": "代理心跳",
-                "workSchedule": "作品计划",
-                "missionTick": "Mission 滴答",
+                "workSchedule": "Work 计划任务",
+                "missionTick": "使命滴答",
                 "sourceValidation": "来源验证",
                 "dataSync": "数据同步",
                 "inboundTrigger": "入站触发器",
@@ -11793,7 +11793,7 @@
             },
             "empty": {
                 "title": "暂无计划任务",
-                "description": "设置后，定期任务、代理心跳、作品计划、Mission 滴答、来源验证和数据同步将显示在此处。",
+                "description": "设置后，定期任务、代理心跳、Work 计划任务、使命滴答、来源验证和数据同步将显示在此处。",
                 "noResults": "没有符合当前筛选条件的计划任务。"
             },
             "pageSubtitle": "无需您参与即可运行的一切",
@@ -11802,7 +11802,7 @@
             "neverRunYet": "尚未运行过",
             "lastNotTracked": "此来源不记录该信息",
             "lastSkipped": "已跳过",
-            "lastSkippedHint": "上一次计划的运行已被跳过：此计划之前的运行仍有太多未完成。",
+            "lastSkippedHint": "上一次计划的运行已被跳过：此计划任务之前的运行仍有太多未完成。",
             "loadMore": "加载更多",
             "loading": "正在加载计划任务…",
             "showingRange": "显示 {shown} 个，共 {total} 个",
@@ -11817,7 +11817,7 @@
                 "reassign": "重新分配给其他代理…",
                 "openTask": "打开任务",
                 "openAgent": "打开代理",
-                "openMission": "打开 Mission",
+                "openMission": "打开使命",
                 "openWork": "打开 Work",
                 "openTriggers": "打开触发器",
                 "openComputer": "打开计算机",
@@ -11892,7 +11892,7 @@
                 "tooManyOpenConfirm": "“{name}”之前的运行仍有太多未完成，因此其限制暂缓了这次运行。仍要运行吗？",
                 "parkedToast": "已排在其他运行之后。这不会影响下一次计划触发。",
                 "creditsToast": "您的积分余额目前不足以再运行一次。",
-                "missionTickToast": "正在执行一轮。这一轮会提出想法，而不会产生运行。请打开 Mission 查看它提出了什么。",
+                "missionTickToast": "正在执行一轮。这一轮会提出想法，而不会产生运行。请打开使命查看它提出了什么。",
                 "refused": {
                     "alreadyRunning": "此计划任务已在运行。",
                     "noAgent": "此计划任务未分配代理。",
@@ -11908,11 +11908,11 @@
             "pauseFailed": "无法暂停此计划任务。未做任何更改。",
             "resumeFailed": "无法恢复此计划任务。未做任何更改。",
             "missionPause": {
-                "confirmTitle": "暂停整个 Mission“{name}”？",
-                "confirmBody": "此节奏属于该 Mission，因此暂停它也会暂停 Mission 本身。Mission 将不再提出新想法，也就不再产生新的工作。",
+                "confirmTitle": "暂停整个使命“{name}”？",
+                "confirmBody": "此节奏属于该使命，因此暂停它也会暂停使命本身。使命将不再提出新想法，也就不再产生新的工作。",
                 "alreadyRaisedNote": "它已经提出的想法和 Works 会原样保留。",
-                "openMissionInstead": "打开 Mission",
-                "confirm": "暂停 Mission",
+                "openMissionInstead": "打开使命",
+                "confirm": "暂停使命",
                 "cancel": "取消"
             },
             "degraded": {
@@ -12443,10 +12443,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value} 秒前",
+                "minute": "{value} 分钟前",
+                "hour": "{value} 小时前",
+                "day": "{value} 天前"
             }
         },
         "computer": {
@@ -12466,7 +12466,7 @@
             "localTime": "本地时间 {time}",
             "localTimeStale": "本地时间 {time}（已有一段时间未更新）",
             "briefLabel": "简报 · {task}",
-            "briefMission": "Mission：{mission}",
+            "briefMission": "使命：{mission}",
             "briefIdle": "空闲：没有进行中的任务",
             "bandwidthUsed": "已用流量：{value}",
             "noCost": "观看不消耗模型令牌，也不消耗积分。",

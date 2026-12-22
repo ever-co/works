@@ -1052,14 +1052,14 @@
                 "badgeSuperseded": "Ersetzt"
             },
             "title": "Memory",
-            "subtitle": "Alles, was Ihre Organisation weiß, an einem Ort — aggregiert aus der Knowledge Base jedes Werks.",
+            "subtitle": "Alles, was Ihre Organisation weiß, an einem Ort: aggregiert aus der Knowledge Base jedes Works.",
             "searchPlaceholder": "Durchsuchen Sie alles, was die Organisation weiß…",
             "newDocument": "Neu",
             "documentsIndexed": "{count, plural, =0 {Keine Dokumente indexiert} one {# Dokument indexiert} other {# Dokumente indexiert}}",
-            "worksCovered": "{count, plural, =0 {keine Werke} one {# Werk} other {# Werke}}",
+            "worksCovered": "{count, plural, =0 {keine Works} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Typ",
-                "work": "Werk",
+                "work": "Work",
                 "source": "Quelle",
                 "status": "Status",
                 "clearAll": "Alle löschen"
@@ -1074,12 +1074,12 @@
             },
             "empty": {
                 "title": "Noch nichts in Memory.",
-                "subtitle": "Während Ihre Werke ihre Knowledge Base aufbauen — Markendokumente, Personas, Recherchen, Styleguides — erscheint alles hier, durchsuchbar in der gesamten Organisation.",
-                "noOrg": "Wählen oder erstellen Sie eine Organisation, um deren aggregierte Memory zu sehen. Memory umfasst jedes Werk in der aktiven Organisation.",
+                "subtitle": "Während Ihre Works ihre Knowledge Base aufbauen (Markendokumente, Personas, Recherchen, Styleguides), erscheint alles hier, durchsuchbar in der gesamten Organisation.",
+                "noOrg": "Wählen oder erstellen Sie eine Organisation, um deren aggregierte Memory zu sehen. Memory umfasst jedes Work in der aktiven Organisation.",
                 "noResults": "Keine Dokumente entsprechen Ihrer Suche und Ihren Filtern."
             },
             "orgScoped": "Organisation",
-            "openInWork": "Im Werk öffnen",
+            "openInWork": "Im Work öffnen",
             "uploads": {
                 "action": "Dateien hochladen",
                 "dropHint": "Dateien zum Hochladen ablegen",
@@ -1100,7 +1100,7 @@
                 "closed": "Geschlossen",
                 "empty": "Noch keine Agentensitzungen aufgezeichnet.",
                 "open": "Offen",
-                "subtitle": "Woran sich Ihre Agenten aus ihren Läufen erinnern — getrennt von hochgeladenen Dokumenten.",
+                "subtitle": "Woran sich Ihre Agenten aus ihren Ausführungen erinnern, getrennt von hochgeladenen Dokumenten.",
                 "title": "Agenten-Speicher",
                 "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert."
             },
@@ -1121,7 +1121,7 @@
                     "monthly": "Monate"
                 },
                 "enabled": "Nach Zeitplan ausführen",
-                "lastRun": "Letzter Lauf: {when}",
+                "lastRun": "Letzte Ausführung: {when}",
                 "mode": "Modus",
                 "modes": {
                     "dry-run": "Nur Bericht",
@@ -3390,13 +3390,13 @@
         },
         "schedules": {
             "title": "Zeitpläne",
-            "subtitle": "Alles, was in Ihren Werken, Agenten, Missions und Aufgaben geplant ausgeführt wird",
+            "subtitle": "Alles, was in Ihren Works, Agenten, Missionen und Aufgaben geplant ausgeführt wird",
             "fetchFailed": "Zeitpläne konnten nicht geladen werden",
             "retry": "Wiederholen",
             "columns": {
                 "owner": "Besitzer",
                 "cadence": "Intervall",
-                "nextRun": "Nächster Lauf",
+                "nextRun": "Nächste Ausführung",
                 "status": "Status",
                 "schedule": "Zeitplan",
                 "agent": "Agent",
@@ -3424,7 +3424,7 @@
             "sourceTypes": {
                 "recurringTask": "Wiederkehrende Aufgabe",
                 "agentHeartbeat": "Agent-Heartbeat",
-                "workSchedule": "Werk-Zeitplan",
+                "workSchedule": "Work-Zeitplan",
                 "missionTick": "Mission-Tick",
                 "sourceValidation": "Quellenvalidierung",
                 "dataSync": "Datensynchronisierung",
@@ -3441,7 +3441,7 @@
             },
             "empty": {
                 "title": "Noch nichts geplant",
-                "description": "Wiederkehrende Aufgaben, Agent-Heartbeats, Werk-Zeitpläne, Mission-Ticks, Quellenvalidierung und Datensynchronisierung erscheinen hier, sobald Sie sie eingerichtet haben.",
+                "description": "Wiederkehrende Aufgaben, Agent-Heartbeats, Work-Zeitpläne, Mission-Ticks, Quellenvalidierung und Datensynchronisierung erscheinen hier, sobald Sie sie eingerichtet haben.",
                 "noResults": "Keine Zeitpläne entsprechen dem aktuellen Filter."
             },
             "pageSubtitle": "Alles, was ohne Ihr Zutun läuft",
@@ -3450,7 +3450,7 @@
             "neverRunYet": "noch nie ausgeführt",
             "lastNotTracked": "Für diese Quelle nicht aufgezeichnet",
             "lastSkipped": "Übersprungen",
-            "lastSkippedHint": "Der letzte geplante Lauf wurde übersprungen: Zu viele frühere Läufe dieses Zeitplans sind noch offen.",
+            "lastSkippedHint": "Die letzte geplante Ausführung wurde übersprungen: Zu viele frühere Ausführungen dieses Zeitplans sind noch offen.",
             "loadMore": "Mehr laden",
             "loading": "Zeitpläne werden geladen…",
             "showingRange": "{shown} von {total} angezeigt",
@@ -3537,7 +3537,7 @@
             "runNow": {
                 "queuedToast": "Wird jetzt ausgeführt. Die nächste geplante Auslösung bleibt unverändert.",
                 "confirmOnComputer": "„{name}“ jetzt auf dem zugehörigen Computer ausführen? Das sind echte Geräte, keine Sandbox.",
-                "tooManyOpenConfirm": "Zu viele frühere Läufe von „{name}“ sind noch offen, daher hält das Limit diesen Lauf zurück. Trotzdem ausführen?",
+                "tooManyOpenConfirm": "Zu viele frühere Ausführungen von „{name}“ sind noch offen, daher hält das Limit diese Ausführung zurück. Trotzdem ausführen?",
                 "parkedToast": "Hinter anderen Ausführungen eingereiht. Die nächste geplante Auslösung bleibt unverändert.",
                 "creditsToast": "Ihr Credit-Guthaben reicht derzeit nicht für eine weitere Ausführung.",
                 "missionTickToast": "Ein Tick wird jetzt ausgeführt. Ein Tick bringt Ideen hervor und startet keine Ausführung. Öffnen Sie die Mission, um das Ergebnis zu sehen.",
@@ -12442,10 +12442,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "vor {value} s",
+                "minute": "vor {value} min",
+                "hour": "vor {value} h",
+                "day": "vor {value} T"
             }
         },
         "computer": {

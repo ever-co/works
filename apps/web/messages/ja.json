@@ -1021,14 +1021,14 @@
                 "badgeSuperseded": "置き換え"
             },
             "title": "Memory",
-            "subtitle": "組織が知るすべてを一か所に — すべてのワークの Knowledge Base から集約されます。",
+            "subtitle": "組織が知るすべてを一か所に。すべての Work の Knowledge Base から集約されます。",
             "searchPlaceholder": "組織が知るすべてを検索…",
             "newDocument": "新規",
             "documentsIndexed": "{count, plural, =0 {インデックスされたドキュメントはありません} other {# 件のドキュメントをインデックス済み}}",
-            "worksCovered": "{count, plural, =0 {ワークなし} other {# 件のワーク}}",
+            "worksCovered": "{count, plural, =0 {Work なし} other {# 件の Work}}",
             "filters": {
                 "type": "タイプ",
-                "work": "ワーク",
+                "work": "Work",
                 "source": "ソース",
                 "status": "ステータス",
                 "clearAll": "すべてクリア"
@@ -1043,12 +1043,12 @@
             },
             "empty": {
                 "title": "Memory にはまだ何もありません。",
-                "subtitle": "ワークが Knowledge Base（ブランド資料、ペルソナ、リサーチ、スタイルガイド）を構築するにつれて、すべてがここに表示され、組織全体で検索できます。",
-                "noOrg": "集約された Memory を表示するには、組織を選択または作成してください。Memory はアクティブな組織のすべてのワークにまたがります。",
+                "subtitle": "Work が Knowledge Base（ブランド資料、ペルソナ、リサーチ、スタイルガイド）を構築するにつれて、すべてがここに表示され、組織全体で検索できます。",
+                "noOrg": "集約された Memory を表示するには、組織を選択または作成してください。Memory はアクティブな組織のすべての Work にまたがります。",
                 "noResults": "検索とフィルターに一致するドキュメントはありません。"
             },
             "orgScoped": "組織",
-            "openInWork": "ワークで開く",
+            "openInWork": "Work で開く",
             "uploads": {
                 "action": "ファイルをアップロード",
                 "dropHint": "ファイルをここにドロップ",
@@ -11742,7 +11742,7 @@
         },
         "schedules": {
             "title": "スケジュール",
-            "subtitle": "ワーク、エージェント、Missions、タスク全体で実行が予定されているすべて",
+            "subtitle": "Work、エージェント、ミッション、タスク全体で実行が予定されているすべて",
             "fetchFailed": "スケジュールの読み込みに失敗しました",
             "retry": "再試行",
             "columns": {
@@ -11776,8 +11776,8 @@
             "sourceTypes": {
                 "recurringTask": "定期タスク",
                 "agentHeartbeat": "エージェントのハートビート",
-                "workSchedule": "ワークのスケジュール",
-                "missionTick": "Mission のティック",
+                "workSchedule": "Work のスケジュール",
+                "missionTick": "ミッションのティック",
                 "sourceValidation": "ソースの検証",
                 "dataSync": "データ同期",
                 "inboundTrigger": "受信トリガー",
@@ -11793,7 +11793,7 @@
             },
             "empty": {
                 "title": "まだ何も予定されていません",
-                "description": "定期タスク、エージェントのハートビート、ワークのスケジュール、Mission のティック、ソースの検証、データ同期を設定すると、ここに表示されます。",
+                "description": "定期タスク、エージェントのハートビート、Work のスケジュール、ミッションのティック、ソースの検証、データ同期を設定すると、ここに表示されます。",
                 "noResults": "現在のフィルターに一致するスケジュールはありません。"
             },
             "pageSubtitle": "あなたが操作しなくても実行されるすべて",
@@ -12443,10 +12443,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value}秒前",
+                "minute": "{value}分前",
+                "hour": "{value}時間前",
+                "day": "{value}日前"
             }
         },
         "computer": {

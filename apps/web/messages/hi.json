@@ -1021,14 +1021,14 @@
                 "badgeSuperseded": "प्रतिस्थापित"
             },
             "title": "Memory",
-            "subtitle": "आपका संगठन जो कुछ भी जानता है, सब एक ही जगह — हर कार्य के Knowledge Base से एकत्रित।",
+            "subtitle": "आपका संगठन जो कुछ भी जानता है, सब एक ही जगह: हर Work के Knowledge Base से एकत्रित।",
             "searchPlaceholder": "संगठन जो कुछ भी जानता है उसमें खोजें…",
             "newDocument": "नया",
             "documentsIndexed": "{count, plural, =0 {कोई दस्तावेज़ अनुक्रमित नहीं} one {# दस्तावेज़ अनुक्रमित} other {# दस्तावेज़ अनुक्रमित}}",
-            "worksCovered": "{count, plural, =0 {कोई कार्य नहीं} one {# कार्य} other {# कार्य}}",
+            "worksCovered": "{count, plural, =0 {कोई Work नहीं} one {# Work} other {# Works}}",
             "filters": {
                 "type": "प्रकार",
-                "work": "कार्य",
+                "work": "Work",
                 "source": "स्रोत",
                 "status": "स्थिति",
                 "clearAll": "सभी साफ़ करें"
@@ -1043,12 +1043,12 @@
             },
             "empty": {
                 "title": "Memory में अभी कुछ नहीं है।",
-                "subtitle": "जैसे-जैसे आपके कार्य अपना Knowledge Base बनाते हैं — ब्रांड दस्तावेज़, पर्सोना, शोध, स्टाइल गाइड — सब कुछ यहाँ दिखता है, पूरे संगठन में खोजने योग्य।",
-                "noOrg": "इसकी एकत्रित Memory देखने के लिए कोई संगठन चुनें या बनाएं। Memory सक्रिय संगठन के हर कार्य तक फैली होती है।",
+                "subtitle": "जैसे-जैसे आपके Works अपना Knowledge Base बनाते हैं (ब्रांड दस्तावेज़, पर्सोना, शोध, स्टाइल गाइड), सब कुछ यहाँ दिखता है, पूरे संगठन में खोजने योग्य।",
+                "noOrg": "इसकी एकत्रित Memory देखने के लिए कोई संगठन चुनें या बनाएं। Memory सक्रिय संगठन के हर Work तक फैली होती है।",
                 "noResults": "आपकी खोज और फ़िल्टर से कोई दस्तावेज़ मेल नहीं खाता।"
             },
             "orgScoped": "संगठन",
-            "openInWork": "कार्य में खोलें",
+            "openInWork": "Work में खोलें",
             "uploads": {
                 "action": "फ़ाइलें अपलोड करें",
                 "dropHint": "अपलोड के लिए फ़ाइलें यहाँ छोड़ें",
@@ -11742,7 +11742,7 @@
         },
         "schedules": {
             "title": "शेड्यूल",
-            "subtitle": "आपके वर्क, एजेंट, Missions और टास्क में चलने के लिए निर्धारित सब कुछ",
+            "subtitle": "आपके Works, एजेंट, मिशन और टास्क में चलने के लिए निर्धारित सब कुछ",
             "fetchFailed": "शेड्यूल लोड करने में विफल",
             "retry": "पुनः प्रयास करें",
             "columns": {
@@ -11776,8 +11776,8 @@
             "sourceTypes": {
                 "recurringTask": "आवर्ती टास्क",
                 "agentHeartbeat": "एजेंट हार्टबीट",
-                "workSchedule": "वर्क शेड्यूल",
-                "missionTick": "Mission टिक",
+                "workSchedule": "Work शेड्यूल",
+                "missionTick": "मिशन टिक",
                 "sourceValidation": "स्रोत सत्यापन",
                 "dataSync": "डेटा सिंक",
                 "inboundTrigger": "इनकमिंग ट्रिगर",
@@ -11793,7 +11793,7 @@
             },
             "empty": {
                 "title": "अभी तक कुछ भी शेड्यूल नहीं किया गया",
-                "description": "आवर्ती टास्क, एजेंट हार्टबीट, वर्क शेड्यूल, Mission टिक, स्रोत सत्यापन और डेटा सिंक सेट करने के बाद यहाँ दिखाई देंगे।",
+                "description": "आवर्ती टास्क, एजेंट हार्टबीट, Work शेड्यूल, मिशन टिक, स्रोत सत्यापन और डेटा सिंक सेट करने के बाद यहाँ दिखाई देंगे।",
                 "noResults": "वर्तमान फ़िल्टर से मेल खाने वाला कोई शेड्यूल नहीं है।"
             },
             "pageSubtitle": "वह सब कुछ जो आपके बिना चलता है",
@@ -12443,10 +12443,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value} से. पहले",
+                "minute": "{value} मि. पहले",
+                "hour": "{value} घं. पहले",
+                "day": "{value} दिन पहले"
             }
         },
         "computer": {

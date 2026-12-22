@@ -1021,14 +1021,14 @@
                 "badgeSuperseded": "Đã thay thế"
             },
             "title": "Memory",
-            "subtitle": "Mọi thứ tổ chức của bạn biết, ở cùng một nơi — được tổng hợp từ Knowledge Base của mọi Công việc.",
+            "subtitle": "Mọi thứ tổ chức của bạn biết, ở cùng một nơi: được tổng hợp từ Knowledge Base của mọi Work.",
             "searchPlaceholder": "Tìm kiếm trong mọi thứ tổ chức biết…",
             "newDocument": "Mới",
             "documentsIndexed": "{count, plural, =0 {Chưa lập chỉ mục tài liệu nào} other {Đã lập chỉ mục # tài liệu}}",
-            "worksCovered": "{count, plural, =0 {không có Công việc} other {# Công việc}}",
+            "worksCovered": "{count, plural, =0 {không có Work} other {# Work}}",
             "filters": {
                 "type": "Loại",
-                "work": "Công việc",
+                "work": "Work",
                 "source": "Nguồn",
                 "status": "Trạng thái",
                 "clearAll": "Xóa tất cả"
@@ -1043,12 +1043,12 @@
             },
             "empty": {
                 "title": "Chưa có gì trong Memory.",
-                "subtitle": "Khi các Công việc của bạn xây dựng Knowledge Base của chúng — tài liệu thương hiệu, chân dung người dùng, nghiên cứu, hướng dẫn phong cách — mọi thứ sẽ xuất hiện ở đây, có thể tìm kiếm trên toàn tổ chức.",
-                "noOrg": "Chọn hoặc tạo một Tổ chức để xem Memory tổng hợp của nó. Memory trải rộng trên mọi Công việc trong Tổ chức đang hoạt động.",
+                "subtitle": "Khi các Work của bạn xây dựng Knowledge Base của chúng (tài liệu thương hiệu, chân dung người dùng, nghiên cứu, hướng dẫn phong cách), mọi thứ sẽ xuất hiện ở đây, có thể tìm kiếm trên toàn tổ chức.",
+                "noOrg": "Chọn hoặc tạo một Tổ chức để xem Memory tổng hợp của nó. Memory trải rộng trên mọi Work trong Tổ chức đang hoạt động.",
                 "noResults": "Không có tài liệu nào khớp với tìm kiếm và bộ lọc của bạn."
             },
             "orgScoped": "Tổ chức",
-            "openInWork": "Mở trong Công việc",
+            "openInWork": "Mở trong Work",
             "uploads": {
                 "action": "Tải tệp lên",
                 "dropHint": "Thả tệp vào đây để tải lên",
@@ -11742,7 +11742,7 @@
         },
         "schedules": {
             "title": "Lịch trình",
-            "subtitle": "Mọi thứ được lên lịch để chạy trên các công việc, Agents, Missions và Tasks của bạn",
+            "subtitle": "Mọi thứ được lên lịch để chạy trên các Work, Agents, sứ mệnh và Tasks của bạn",
             "fetchFailed": "Không tải được lịch trình",
             "retry": "Thử lại",
             "columns": {
@@ -11776,8 +11776,8 @@
             "sourceTypes": {
                 "recurringTask": "Tác vụ định kỳ",
                 "agentHeartbeat": "Nhịp Agent",
-                "workSchedule": "Lịch công việc",
-                "missionTick": "Tick Mission",
+                "workSchedule": "Lịch trình Work",
+                "missionTick": "Tick sứ mệnh",
                 "sourceValidation": "Xác thực nguồn",
                 "dataSync": "Đồng bộ dữ liệu",
                 "inboundTrigger": "Trình kích hoạt đến",
@@ -11793,7 +11793,7 @@
             },
             "empty": {
                 "title": "Chưa có gì được lên lịch",
-                "description": "Tác vụ định kỳ, nhịp Agent, lịch công việc, tick Mission, xác thực nguồn và đồng bộ dữ liệu sẽ xuất hiện ở đây sau khi bạn thiết lập.",
+                "description": "Tác vụ định kỳ, nhịp Agent, lịch trình Work, tick sứ mệnh, xác thực nguồn và đồng bộ dữ liệu sẽ xuất hiện ở đây sau khi bạn thiết lập.",
                 "noResults": "Không có lịch trình nào khớp với bộ lọc hiện tại."
             },
             "pageSubtitle": "Mọi thứ tự chạy mà không cần bạn",
@@ -12443,10 +12443,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value} giây trước",
+                "minute": "{value} phút trước",
+                "hour": "{value} giờ trước",
+                "day": "{value} ngày trước"
             }
         },
         "computer": {

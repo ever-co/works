@@ -1021,14 +1021,14 @@
                 "badgeSuperseded": "대체됨"
             },
             "title": "Memory",
-            "subtitle": "조직이 아는 모든 것을 한곳에 — 모든 워크의 Knowledge Base에서 집계됩니다.",
+            "subtitle": "조직이 아는 모든 것을 한곳에: 모든 Work의 Knowledge Base에서 집계됩니다.",
             "searchPlaceholder": "조직이 아는 모든 것을 검색…",
             "newDocument": "새로",
             "documentsIndexed": "{count, plural, =0 {색인된 문서 없음} other {문서 #개 색인됨}}",
-            "worksCovered": "{count, plural, =0 {워크 없음} other {워크 #개}}",
+            "worksCovered": "{count, plural, =0 {Work 없음} other {Work #개}}",
             "filters": {
                 "type": "유형",
-                "work": "워크",
+                "work": "Work",
                 "source": "소스",
                 "status": "상태",
                 "clearAll": "모두 지우기"
@@ -1043,12 +1043,12 @@
             },
             "empty": {
                 "title": "아직 Memory에 아무것도 없습니다.",
-                "subtitle": "워크가 Knowledge Base(브랜드 문서, 페르소나, 리서치, 스타일 가이드)를 구축하면 모든 것이 여기에 표시되며 조직 전체에서 검색할 수 있습니다.",
-                "noOrg": "집계된 Memory를 보려면 조직을 선택하거나 만드세요. Memory는 활성 조직의 모든 워크에 걸쳐 있습니다.",
+                "subtitle": "Work가 Knowledge Base(브랜드 문서, 페르소나, 리서치, 스타일 가이드)를 구축하면 모든 것이 여기에 표시되며 조직 전체에서 검색할 수 있습니다.",
+                "noOrg": "집계된 Memory를 보려면 조직을 선택하거나 만드세요. Memory는 활성 조직의 모든 Work에 걸쳐 있습니다.",
                 "noResults": "검색 및 필터와 일치하는 문서가 없습니다."
             },
             "orgScoped": "조직",
-            "openInWork": "워크에서 열기",
+            "openInWork": "Work에서 열기",
             "uploads": {
                 "action": "파일 업로드",
                 "dropHint": "파일을 여기에 놓으세요",
@@ -11742,7 +11742,7 @@
         },
         "schedules": {
             "title": "일정",
-            "subtitle": "워크, 에이전트, Missions, 작업 전반에서 실행되도록 예약된 모든 항목",
+            "subtitle": "Work, 에이전트, 미션, 작업 전반에서 실행되도록 예약된 모든 항목",
             "fetchFailed": "일정을 불러오지 못했습니다",
             "retry": "다시 시도",
             "columns": {
@@ -11776,8 +11776,8 @@
             "sourceTypes": {
                 "recurringTask": "반복 작업",
                 "agentHeartbeat": "에이전트 하트비트",
-                "workSchedule": "워크 일정",
-                "missionTick": "Mission 틱",
+                "workSchedule": "Work 일정",
+                "missionTick": "미션 틱",
                 "sourceValidation": "소스 검증",
                 "dataSync": "데이터 동기화",
                 "inboundTrigger": "수신 트리거",
@@ -11793,7 +11793,7 @@
             },
             "empty": {
                 "title": "아직 예약된 항목이 없습니다",
-                "description": "반복 작업, 에이전트 하트비트, 워크 일정, Mission 틱, 소스 검증, 데이터 동기화를 설정하면 여기에 표시됩니다.",
+                "description": "반복 작업, 에이전트 하트비트, Work 일정, 미션 틱, 소스 검증, 데이터 동기화를 설정하면 여기에 표시됩니다.",
                 "noResults": "현재 필터와 일치하는 일정이 없습니다."
             },
             "pageSubtitle": "직접 손대지 않아도 실행되는 모든 것",
@@ -11802,7 +11802,7 @@
             "neverRunYet": "아직 실행된 적 없음",
             "lastNotTracked": "이 소스에서는 기록되지 않습니다",
             "lastSkipped": "건너뜀",
-            "lastSkippedHint": "마지막 예약 실행을 건너뛰었습니다: 이 스케줄의 이전 실행이 아직 너무 많이 열려 있습니다.",
+            "lastSkippedHint": "마지막 예약 실행을 건너뛰었습니다: 이 일정의 이전 실행이 아직 너무 많이 열려 있습니다.",
             "loadMore": "더 불러오기",
             "loading": "일정을 불러오는 중…",
             "showingRange": "{total}개 중 {shown}개 표시",
@@ -12443,10 +12443,10 @@
                 "notInstalled": "Not installed"
             },
             "relative": {
-                "second": "{value}s ago",
-                "minute": "{value}m ago",
-                "hour": "{value}h ago",
-                "day": "{value}d ago"
+                "second": "{value}초 전",
+                "minute": "{value}분 전",
+                "hour": "{value}시간 전",
+                "day": "{value}일 전"
             }
         },
         "computer": {
