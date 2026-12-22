@@ -3,6 +3,7 @@ export interface ConversationDateLabels {
     today: string;
     yesterday: string;
     daysAgo: (days: number) => string;
+    onDate: (dateStr: string) => string;
 }
 
 /**
@@ -22,5 +23,5 @@ export function formatConversationDate(
     if (diffDays <= 0) return labels.today;
     if (diffDays === 1) return labels.yesterday;
     if (diffDays < 7) return labels.daysAgo(diffDays);
-    return date.toLocaleDateString();
+    return labels.onDate(dateStr);
 }

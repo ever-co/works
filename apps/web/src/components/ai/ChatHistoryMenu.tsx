@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, History, List, SquarePen, Trash2 } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import {
     DropdownMenu,
@@ -64,12 +65,14 @@ export function ChatHistoryMenu({
     onRefresh,
 }: ChatHistoryMenuProps) {
     const t = useTranslations('dashboard.aiChat');
+    const dateTimeText = useDateTimeText();
     const label = t('history');
     const recent = conversations.slice(0, RECENT_CHATS_LIMIT);
     const dateLabels = {
         today: t('historyToday'),
         yesterday: t('historyYesterday'),
         daysAgo: (days: number) => t('historyDaysAgo', { days }),
+        onDate: (value: string) => dateTimeText(value, SHORT_DATE),
     };
     // Only a stored conversation with messages can be deleted, and not mid-answer.
     const deletableId = hasMessages && !isStreaming ? currentConversationId : null;
