@@ -279,7 +279,8 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                         {formatRuntime(process.runtimeSec)}
                                     </td>
                                     <td
-                                        className="px-3 py-1.5 max-w-md truncate font-mono text-xs"
+                                        dir="ltr"
+                                        className="px-3 py-1.5 max-w-md truncate font-mono text-xs rtl:text-right"
                                         title={process.command}
                                     >
                                         {process.command}

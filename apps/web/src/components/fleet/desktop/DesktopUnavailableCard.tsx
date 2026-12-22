@@ -81,7 +81,9 @@ export function DesktopUnavailableCard({
             </p>
             {command ? (
                 <div className="flex w-full items-center justify-between gap-2 rounded-md bg-muted px-3 py-2 font-mono text-sm">
-                    <code data-testid="desktop-unavailable-command">{command}</code>
+                    <code dir="ltr" data-testid="desktop-unavailable-command">
+                        {command}
+                    </code>
                     <Button type="button" size="sm" variant="secondary" onClick={copy}>
                         {copied ? t('copied') : t('copy')}
                     </Button>

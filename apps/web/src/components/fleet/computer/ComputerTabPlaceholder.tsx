@@ -110,6 +110,7 @@ export function ComputerTabPlaceholder({
                     </p>
                     <div className="flex items-center gap-2 rounded-md border border-border dark:border-border-dark bg-surface-secondary/60 dark:bg-surface-secondary-dark/60 pl-3 pr-1 py-1">
                         <code
+                            dir="ltr"
                             className="text-xs font-mono text-text dark:text-text-dark"
                             data-testid="fleet-computer-consent-command"
                         >

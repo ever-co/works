@@ -383,7 +383,10 @@ export function SchedulesPanel({
                                         <span className="min-w-0 break-words font-medium">
                                             {schedule.name}
                                         </span>
-                                        <span className="truncate font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                                        <span
+                                            dir="ltr"
+                                            className="truncate font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                                        >
                                             {schedule.command}
                                         </span>
                                     </button>

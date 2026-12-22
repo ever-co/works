@@ -465,7 +465,10 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
             {current && (
                 <section data-testid="fleet-command-result" data-command-id={current.id}>
                     <header className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-                        <code className="truncate font-mono text-sm text-text dark:text-text-dark">{`$ ${current.command}`}</code>
+                        <code
+                            dir="ltr"
+                            className="truncate font-mono text-sm text-text dark:text-text-dark"
+                        >{`$ ${current.command}`}</code>
                         {commandIsLive(current.runs) ? (
                             <Button
                                 variant="secondary"
@@ -528,6 +531,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                                 <button
                                     type="button"
                                     onClick={() => void openRecent(entry.id)}
+                                    dir="ltr"
                                     className="max-w-[18rem] truncate rounded-l border border-border px-2 py-1 font-mono text-xs text-text hover:bg-black/5 dark:border-border-dark dark:text-text-dark dark:hover:bg-white/5"
                                     title={entry.command}
                                     data-testid="fleet-command-recent-item"

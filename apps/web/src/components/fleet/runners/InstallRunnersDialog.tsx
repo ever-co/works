@@ -118,6 +118,7 @@ function CopyableCommand({
     return (
         <div className="flex items-center gap-2 rounded-md bg-surface-secondary p-2 dark:bg-surface-secondary-dark">
             <code
+                dir="ltr"
                 className="flex-1 break-all font-mono text-xs"
                 data-testid="fleet-runners-install-command"
             >

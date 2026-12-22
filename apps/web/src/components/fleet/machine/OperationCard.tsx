@@ -139,7 +139,10 @@ export function OperationCard({
                 </span>
             </div>
             {state === 'running' && lines.length > 0 ? (
-                <pre className="max-h-32 overflow-auto whitespace-pre-wrap font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                <pre
+                    dir="ltr"
+                    className="max-h-32 overflow-auto whitespace-pre-wrap font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                >
                     {lines.join('\n')}
                 </pre>
             ) : null}

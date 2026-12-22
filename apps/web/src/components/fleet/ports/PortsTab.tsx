@@ -391,7 +391,11 @@ function ErrorCard({
             {error.hint && (
                 <p className="mt-1 text-text-muted dark:text-text-muted-dark">{error.hint}</p>
             )}
-            {command && <code className="mt-2 block font-mono text-xs">{command}</code>}
+            {command && (
+                <code dir="ltr" className="mt-2 block font-mono text-xs">
+                    {command}
+                </code>
+            )}
             {lastKnown && (
                 <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                     {t('lastKnown')}

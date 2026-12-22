@@ -70,6 +70,7 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
             {open && file.patch ? (
                 // Text only (spec FR-10): every line is a text node inside <pre>; nothing is parsed as markup.
                 <pre
+                    dir="ltr"
                     className="m-0 max-h-[60vh] overflow-auto text-[10px] leading-4 font-mono p-2"
                     data-testid="fleet-changes-patch"
                 >

@@ -345,6 +345,7 @@ export function RunContainerDialog({
                                 {t('preview')}
                             </span>
                             <code
+                                dir="ltr"
                                 className="block break-all rounded bg-surface-secondary dark:bg-surface-secondary-dark p-2 font-mono text-xs"
                                 data-testid="fleet-docker-run-preview"
                             >

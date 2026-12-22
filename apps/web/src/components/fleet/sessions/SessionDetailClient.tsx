@@ -395,7 +395,10 @@ export function SessionDetailClient({
                     data-testid="fleet-session-last-screen"
                 >
                     {session.lastScreen ? (
-                        <pre className="max-h-[60vh] overflow-auto rounded-md bg-[#0b0f19] p-3 font-mono text-xs leading-5 text-gray-100 whitespace-pre-wrap">
+                        <pre
+                            dir="ltr"
+                            className="max-h-[60vh] overflow-auto rounded-md bg-[#0b0f19] p-3 font-mono text-xs leading-5 text-gray-100 whitespace-pre-wrap"
+                        >
                             {session.lastScreen}
                         </pre>
                     ) : (

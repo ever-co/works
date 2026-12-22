@@ -57,6 +57,7 @@ export default function LastCommandBlock({ nodes }: FleetOverviewBlockProps) {
         >
             <span className="text-text-muted dark:text-text-muted-dark">{t('label')}</span>
             <code
+                dir="ltr"
                 className="max-w-[24rem] truncate font-mono text-text dark:text-text-dark"
                 title={last.command}
             >
