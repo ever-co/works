@@ -14,6 +14,7 @@ import type {
 } from '@ever-works/plugin';
 import { TerminalNotProvisionedError } from '@ever-works/plugin';
 import { muslBlocksPtyAddon } from './musl.js';
+import { withWindowsRequiredEnv } from './windows-env.js';
 
 /**
  * Minimal structural view of the node-pty API we use — typed locally so
@@ -170,7 +171,7 @@ export class PtyLocalPlugin implements IPlugin, ITerminalStreamPlugin {
 		try {
 			proc = pty.spawn(file, args, {
 				cwd: input.cwd,
-				env: { ...input.env },
+				env: withWindowsRequiredEnv(input.env, process.platform, process.env),
 				cols,
 				rows,
 				name: 'xterm-256color'
