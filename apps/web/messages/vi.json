@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "Đã gỡ cộng tác viên của tác nhân <time></time>",
                     "other": "Sự kiện của tác nhân: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Hộp thư đến",
+                "summary": "{count, plural, other {Email đến và đi của tác nhân này. Có # thư.}}",
+                "compose": "Soạn thư",
+                "empty": "Chưa có thư nào. Hãy gán một địa chỉ email nhận cho tác nhân này trong Cài đặt → Tích hợp → Địa chỉ email để bắt đầu nhận thư.",
+                "direction": "Chiều",
+                "from": "Từ",
+                "to": "Đến",
+                "cc": "Cc",
+                "subject": "Tiêu đề",
+                "when": "Thời gian",
+                "status": "Trạng thái",
+                "message": "Nội dung",
+                "optional": "(không bắt buộc)",
+                "inboundShort": "đến",
+                "outboundShort": "đi",
+                "inbound": "thư đến",
+                "outbound": "thư đi",
+                "via": "qua {provider}",
+                "back": "Quay lại Hộp thư đến",
+                "bodyTitle": "Nội dung thư",
+                "sent": "Đã gửi ✓ (ID nhà cung cấp: {id})",
+                "send": "Gửi",
+                "sending": "Đang gửi…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "Cần có ít nhất một người nhận.",
+                    "invalidTo": "Địa chỉ người nhận không hợp lệ: {address}",
+                    "invalidCc": "Địa chỉ Cc không hợp lệ: {address}",
+                    "subjectRequired": "Cần nhập tiêu đề.",
+                    "bodyRequired": "Cần nhập nội dung thư.",
+                    "sendFailed": "Gửi thất bại. Vui lòng thử lại."
+                }
             }
         },
         "runsPage": {

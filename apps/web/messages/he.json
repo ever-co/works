@@ -2163,6 +2163,40 @@
                     "collaboratorRemoved": "משתף פעולה של הסוכן הוסר <time></time>",
                     "other": "אירוע של הסוכן: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "דואר נכנס",
+                "summary": "{count, plural, one {דואר נכנס ויוצא של הסוכן הזה. הודעה אחת.} two {דואר נכנס ויוצא של הסוכן הזה. שתי הודעות.} other {דואר נכנס ויוצא של הסוכן הזה. # הודעות.}}",
+                "compose": "כתיבת הודעה",
+                "empty": "אין עדיין הודעות. כדי להתחיל לקבל דואר, הקצה לסוכן הזה כתובת אימייל נכנסת בהגדרות ← שילובים ← כתובות דואר אלקטרוני.",
+                "direction": "כיוון",
+                "from": "מאת",
+                "to": "אל",
+                "cc": "עותק",
+                "subject": "נושא",
+                "when": "מתי",
+                "status": "סטטוס",
+                "message": "הודעה",
+                "optional": "(אופציונלי)",
+                "inboundShort": "נכנס",
+                "outboundShort": "יוצא",
+                "inbound": "נכנס",
+                "outbound": "יוצא",
+                "via": "דרך {provider}",
+                "back": "חזרה לדואר הנכנס",
+                "bodyTitle": "תוכן ההודעה",
+                "sent": "נשלח ✓ (מזהה אצל הספק: {id})",
+                "send": "שלח",
+                "sending": "שולח…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "נדרש נמען אחד לפחות.",
+                    "invalidTo": "כתובת נמען לא תקינה: {address}",
+                    "invalidCc": "כתובת לא תקינה בשדה עותק: {address}",
+                    "subjectRequired": "יש להזין נושא.",
+                    "bodyRequired": "יש להזין את תוכן ההודעה.",
+                    "sendFailed": "השליחה נכשלה. נסה שוב."
+                }
             }
         },
         "runsPage": {

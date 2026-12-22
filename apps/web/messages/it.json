@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "Collaboratore dell'agente rimosso <time></time>",
                     "other": "Evento dell'agente: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Posta in arrivo",
+                "summary": "{count, plural, one {Email in entrata e in uscita di questo agente. # messaggio.} other {Email in entrata e in uscita di questo agente. # messaggi.}}",
+                "compose": "Scrivi email",
+                "empty": "Ancora nessun messaggio. Assegna a questo agente un indirizzo per le email in entrata in Impostazioni → Integrazioni → Indirizzi email per iniziare a ricevere posta.",
+                "direction": "Direzione",
+                "from": "Da",
+                "to": "A",
+                "cc": "Cc",
+                "subject": "Oggetto",
+                "when": "Data",
+                "status": "Stato",
+                "message": "Messaggio",
+                "optional": "(facoltativo)",
+                "inboundShort": "entrata",
+                "outboundShort": "uscita",
+                "inbound": "in entrata",
+                "outbound": "in uscita",
+                "via": "tramite {provider}",
+                "back": "Torna alla posta in arrivo",
+                "bodyTitle": "Testo del messaggio",
+                "sent": "Inviato ✓ (ID del provider: {id})",
+                "send": "Invia",
+                "sending": "Invio in corso…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "È necessario almeno un destinatario.",
+                    "invalidTo": "Indirizzo del destinatario non valido: {address}",
+                    "invalidCc": "Indirizzo Cc non valido: {address}",
+                    "subjectRequired": "L'oggetto è obbligatorio.",
+                    "bodyRequired": "Il testo del messaggio è obbligatorio.",
+                    "sendFailed": "Invio non riuscito. Riprova."
+                }
             }
         },
         "runsPage": {

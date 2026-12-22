@@ -2163,6 +2163,40 @@
                     "collaboratorRemoved": "Mitwirkender des Agenten <time></time> entfernt",
                     "other": "Agent-Ereignis: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Posteingang",
+                "summary": "{count, plural, one {Ein- und ausgehende E-Mails dieses Agenten. # Nachricht.} other {Ein- und ausgehende E-Mails dieses Agenten. # Nachrichten.}}",
+                "compose": "E-Mail verfassen",
+                "empty": "Noch keine Nachrichten. Weisen Sie diesem Agenten unter Einstellungen → Integrationen → E-Mail-Adressen eine Adresse für eingehende E-Mails zu, um E-Mails zu empfangen.",
+                "direction": "Richtung",
+                "from": "Von",
+                "to": "An",
+                "cc": "Cc",
+                "subject": "Betreff",
+                "when": "Zeitpunkt",
+                "status": "Status",
+                "message": "Nachricht",
+                "optional": "(optional)",
+                "inboundShort": "ein",
+                "outboundShort": "aus",
+                "inbound": "eingehend",
+                "outbound": "ausgehend",
+                "via": "über {provider}",
+                "back": "Zurück zum Posteingang",
+                "bodyTitle": "Nachrichtentext",
+                "sent": "Gesendet ✓ (Anbieter-ID: {id})",
+                "send": "Senden",
+                "sending": "Wird gesendet…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "Mindestens ein Empfänger ist erforderlich.",
+                    "invalidTo": "Ungültige Empfängeradresse: {address}",
+                    "invalidCc": "Ungültige Cc-Adresse: {address}",
+                    "subjectRequired": "Ein Betreff ist erforderlich.",
+                    "bodyRequired": "Ein Nachrichtentext ist erforderlich.",
+                    "sendFailed": "Senden fehlgeschlagen. Bitte versuchen Sie es erneut."
+                }
             }
         },
         "runsPage": {

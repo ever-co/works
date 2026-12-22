@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "<time></time>移除了代理的协作者",
                     "other": "<time></time>的代理事件：{event}"
                 }
+            },
+            "agentInbox": {
+                "title": "收件箱",
+                "summary": "{count, plural, other {此代理收到和发出的电子邮件。共 # 封。}}",
+                "compose": "写邮件",
+                "empty": "暂无邮件。请在 设置 → 集成 → 电子邮件地址 中为此代理分配收件地址，即可开始接收邮件。",
+                "direction": "方向",
+                "from": "发件人",
+                "to": "收件人",
+                "cc": "抄送",
+                "subject": "主题",
+                "when": "时间",
+                "status": "状态",
+                "message": "正文",
+                "optional": "（可选）",
+                "inboundShort": "收件",
+                "outboundShort": "发件",
+                "inbound": "收件",
+                "outbound": "发件",
+                "via": "通过 {provider}",
+                "back": "返回收件箱",
+                "bodyTitle": "邮件正文",
+                "sent": "已发送 ✓（提供商 ID：{id}）",
+                "send": "发送",
+                "sending": "正在发送…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "请至少填写一位收件人。",
+                    "invalidTo": "收件人地址无效：{address}",
+                    "invalidCc": "抄送地址无效：{address}",
+                    "subjectRequired": "请填写主题。",
+                    "bodyRequired": "请填写邮件正文。",
+                    "sendFailed": "发送失败，请重试。"
+                }
             }
         },
         "runsPage": {

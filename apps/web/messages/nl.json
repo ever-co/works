@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "Medewerker van de agent <time></time> verwijderd",
                     "other": "Agentgebeurtenis: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Inbox",
+                "summary": "{count, plural, one {Inkomende en uitgaande e-mail van deze agent. # bericht.} other {Inkomende en uitgaande e-mail van deze agent. # berichten.}}",
+                "compose": "E-mail opstellen",
+                "empty": "Nog geen berichten. Wijs via Instellingen → Integraties → E-mailadressen een adres voor inkomende e-mail toe aan deze agent om e-mail te ontvangen.",
+                "direction": "Richting",
+                "from": "Van",
+                "to": "Aan",
+                "cc": "Cc",
+                "subject": "Onderwerp",
+                "when": "Tijdstip",
+                "status": "Status",
+                "message": "Bericht",
+                "optional": "(optioneel)",
+                "inboundShort": "in",
+                "outboundShort": "uit",
+                "inbound": "inkomend",
+                "outbound": "uitgaand",
+                "via": "via {provider}",
+                "back": "Terug naar inbox",
+                "bodyTitle": "Berichttekst",
+                "sent": "Verzonden ✓ (provider-ID: {id})",
+                "send": "Verzenden",
+                "sending": "Verzenden…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "Er is minstens één ontvanger nodig.",
+                    "invalidTo": "Ongeldig adres van ontvanger: {address}",
+                    "invalidCc": "Ongeldig Cc-adres: {address}",
+                    "subjectRequired": "Een onderwerp is verplicht.",
+                    "bodyRequired": "Een berichttekst is verplicht.",
+                    "sendFailed": "Verzenden mislukt. Probeer het opnieuw."
+                }
             }
         },
         "runsPage": {

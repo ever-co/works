@@ -2163,6 +2163,40 @@
                     "collaboratorRemoved": "Collaborateur de l'agent retiré <time></time>",
                     "other": "Événement de l'agent : {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Boîte de réception",
+                "summary": "{count, plural, one {E-mails entrants et sortants de cet agent. # message.} other {E-mails entrants et sortants de cet agent. # messages.}}",
+                "compose": "Rédiger un e-mail",
+                "empty": "Aucun message pour l'instant. Attribuez une adresse e-mail de réception à cet agent dans Paramètres → Intégrations → Adresses e-mail pour commencer à recevoir des e-mails.",
+                "direction": "Sens",
+                "from": "De",
+                "to": "À",
+                "cc": "Cc",
+                "subject": "Objet",
+                "when": "Date",
+                "status": "Statut",
+                "message": "Message",
+                "optional": "(facultatif)",
+                "inboundShort": "entrant",
+                "outboundShort": "sortant",
+                "inbound": "entrant",
+                "outbound": "sortant",
+                "via": "via {provider}",
+                "back": "Retour à la boîte de réception",
+                "bodyTitle": "Corps du message",
+                "sent": "Envoyé ✓ (ID du fournisseur : {id})",
+                "send": "Envoyer",
+                "sending": "Envoi…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "Au moins un destinataire est requis.",
+                    "invalidTo": "Adresse de destinataire non valide : {address}",
+                    "invalidCc": "Adresse Cc non valide : {address}",
+                    "subjectRequired": "L'objet est obligatoire.",
+                    "bodyRequired": "Le corps du message est obligatoire.",
+                    "sendFailed": "L'envoi a échoué. Veuillez réessayer."
+                }
             }
         },
         "runsPage": {

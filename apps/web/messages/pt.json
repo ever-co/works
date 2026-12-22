@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "Colaborador do agente removido <time></time>",
                     "other": "Evento do agente: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Caixa de entrada",
+                "summary": "{count, plural, one {E-mails recebidos e enviados por este agente. # mensagem.} other {E-mails recebidos e enviados por este agente. # mensagens.}}",
+                "compose": "Escrever e-mail",
+                "empty": "Nenhuma mensagem ainda. Atribua um endereço de e-mail de entrada a este agente em Configurações → Integrações → Endereços de e-mail para começar a receber mensagens.",
+                "direction": "Direção",
+                "from": "De",
+                "to": "Para",
+                "cc": "Cc",
+                "subject": "Assunto",
+                "when": "Quando",
+                "status": "Status",
+                "message": "Mensagem",
+                "optional": "(opcional)",
+                "inboundShort": "entrada",
+                "outboundShort": "saída",
+                "inbound": "mensagem de entrada",
+                "outbound": "mensagem de saída",
+                "via": "via {provider}",
+                "back": "Voltar à caixa de entrada",
+                "bodyTitle": "Corpo da mensagem",
+                "sent": "Enviado ✓ (ID do provedor: {id})",
+                "send": "Enviar",
+                "sending": "Enviando…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "É necessário pelo menos um destinatário.",
+                    "invalidTo": "Endereço de destinatário inválido: {address}",
+                    "invalidCc": "Endereço inválido no campo Cc: {address}",
+                    "subjectRequired": "O assunto é obrigatório.",
+                    "bodyRequired": "O corpo da mensagem é obrigatório.",
+                    "sendFailed": "Não foi possível enviar. Tente novamente."
+                }
             }
         },
         "runsPage": {

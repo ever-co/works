@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "นำผู้ร่วมงานของเอเจนต์ออกเมื่อ <time></time>",
                     "other": "เหตุการณ์ของเอเจนต์: {event} เมื่อ <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "กล่องจดหมาย",
+                "summary": "{count, plural, other {อีเมลขาเข้าและขาออกของเอเจนต์นี้ มีทั้งหมด # ข้อความ}}",
+                "compose": "เขียนอีเมล",
+                "empty": "ยังไม่มีข้อความ กำหนดที่อยู่อีเมลขาเข้าให้เอเจนต์นี้ใน การตั้งค่า → การเชื่อมต่อ → ที่อยู่อีเมล เพื่อเริ่มรับอีเมล",
+                "direction": "ทิศทาง",
+                "from": "จาก",
+                "to": "ถึง",
+                "cc": "สำเนาถึง",
+                "subject": "หัวเรื่อง",
+                "when": "เวลา",
+                "status": "สถานะ",
+                "message": "ข้อความ",
+                "optional": "(ไม่บังคับ)",
+                "inboundShort": "เข้า",
+                "outboundShort": "ออก",
+                "inbound": "ขาเข้า",
+                "outbound": "ขาออก",
+                "via": "ผ่าน {provider}",
+                "back": "กลับไปที่กล่องจดหมาย",
+                "bodyTitle": "เนื้อหาข้อความ",
+                "sent": "ส่งแล้ว ✓ (รหัสจากผู้ให้บริการ: {id})",
+                "send": "ส่ง",
+                "sending": "กำลังส่ง…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "ต้องระบุผู้รับอย่างน้อยหนึ่งราย",
+                    "invalidTo": "ที่อยู่ผู้รับไม่ถูกต้อง: {address}",
+                    "invalidCc": "ที่อยู่ในช่องสำเนาถึงไม่ถูกต้อง: {address}",
+                    "subjectRequired": "ต้องระบุหัวเรื่อง",
+                    "bodyRequired": "ต้องระบุเนื้อหาข้อความ",
+                    "sendFailed": "ส่งไม่สำเร็จ โปรดลองอีกครั้ง"
+                }
             }
         },
         "runsPage": {

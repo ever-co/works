@@ -2521,6 +2521,40 @@
                     "collaboratorRemoved": "Agent collaborator removed <time></time>",
                     "other": "Agent event: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Inbox",
+                "summary": "{count, plural, one {Inbound and outbound email for this Agent. # message.} other {Inbound and outbound email for this Agent. # messages.}}",
+                "compose": "Compose",
+                "empty": "No messages yet. Assign an inbound email address to this Agent under Settings → Integrations → Emails to start receiving mail.",
+                "direction": "Direction",
+                "from": "From",
+                "to": "To",
+                "cc": "Cc",
+                "subject": "Subject",
+                "when": "When",
+                "status": "Status",
+                "message": "Message",
+                "optional": "(optional)",
+                "inboundShort": "in",
+                "outboundShort": "out",
+                "inbound": "inbound",
+                "outbound": "outbound",
+                "via": "via {provider}",
+                "back": "Back to inbox",
+                "bodyTitle": "Message body",
+                "sent": "Sent ✓ (provider id: {id})",
+                "send": "Send",
+                "sending": "Sending…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "At least one recipient is required.",
+                    "invalidTo": "Invalid recipient address: {address}",
+                    "invalidCc": "Invalid Cc address: {address}",
+                    "subjectRequired": "Subject is required.",
+                    "bodyRequired": "Message body is required.",
+                    "sendFailed": "Send failed. Please try again."
+                }
             }
         },
         "runsPage": {

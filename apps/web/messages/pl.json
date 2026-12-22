@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "Usunięto współpracownika agenta <time></time>",
                     "other": "Zdarzenie agenta: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Skrzynka odbiorcza",
+                "summary": "{count, plural, one {Poczta przychodząca i wychodząca tego agenta. # wiadomość.} few {Poczta przychodząca i wychodząca tego agenta. # wiadomości.} many {Poczta przychodząca i wychodząca tego agenta. # wiadomości.} other {Poczta przychodząca i wychodząca tego agenta. # wiadomości.}}",
+                "compose": "Napisz wiadomość",
+                "empty": "Brak wiadomości. Przypisz temu agentowi adres dla poczty przychodzącej w Ustawienia → Integracje → Adresy e-mail, aby zacząć odbierać wiadomości.",
+                "direction": "Kierunek",
+                "from": "Od",
+                "to": "Do",
+                "cc": "DW",
+                "subject": "Temat",
+                "when": "Kiedy",
+                "status": "Status",
+                "message": "Wiadomość",
+                "optional": "(opcjonalnie)",
+                "inboundShort": "przych.",
+                "outboundShort": "wych.",
+                "inbound": "przychodząca",
+                "outbound": "wychodząca",
+                "via": "przez {provider}",
+                "back": "Wróć do skrzynki odbiorczej",
+                "bodyTitle": "Treść wiadomości",
+                "sent": "Wysłano ✓ (identyfikator u dostawcy: {id})",
+                "send": "Wyślij",
+                "sending": "Wysyłanie…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "Podaj co najmniej jednego odbiorcę.",
+                    "invalidTo": "Nieprawidłowy adres odbiorcy: {address}",
+                    "invalidCc": "Nieprawidłowy adres w polu DW: {address}",
+                    "subjectRequired": "Temat jest wymagany.",
+                    "bodyRequired": "Treść wiadomości jest wymagana.",
+                    "sendFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
+                }
             }
         },
         "runsPage": {

@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "Ajanın ortak çalışanı <time></time> kaldırıldı",
                     "other": "Ajan olayı: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Gelen kutusu",
+                "summary": "{count, plural, one {Bu ajanın gelen ve giden e-postaları. # mesaj.} other {Bu ajanın gelen ve giden e-postaları. # mesaj.}}",
+                "compose": "E-posta yaz",
+                "empty": "Henüz mesaj yok. E-posta almaya başlamak için Ayarlar → Entegrasyonlar → E-posta Adresleri bölümünden bu ajana bir gelen e-posta adresi atayın.",
+                "direction": "Yön",
+                "from": "Kimden",
+                "to": "Kime",
+                "cc": "Cc",
+                "subject": "Konu",
+                "when": "Zaman",
+                "status": "Durum",
+                "message": "Mesaj",
+                "optional": "(isteğe bağlı)",
+                "inboundShort": "gelen",
+                "outboundShort": "giden",
+                "inbound": "gelen",
+                "outbound": "giden",
+                "via": "{provider} üzerinden",
+                "back": "Gelen kutusuna dön",
+                "bodyTitle": "Mesaj metni",
+                "sent": "Gönderildi ✓ (sağlayıcı kimliği: {id})",
+                "send": "Gönder",
+                "sending": "Gönderiliyor…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "En az bir alıcı gerekli.",
+                    "invalidTo": "Geçersiz alıcı adresi: {address}",
+                    "invalidCc": "Geçersiz Cc adresi: {address}",
+                    "subjectRequired": "Konu gerekli.",
+                    "bodyRequired": "Mesaj metni gerekli.",
+                    "sendFailed": "Gönderilemedi. Tekrar deneyin."
+                }
             }
         },
         "runsPage": {

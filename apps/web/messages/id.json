@@ -2132,6 +2132,40 @@
                     "collaboratorRemoved": "Kolaborator agen dihapus <time></time>",
                     "other": "Peristiwa agen: {event} <time></time>"
                 }
+            },
+            "agentInbox": {
+                "title": "Kotak masuk",
+                "summary": "{count, plural, other {Email masuk dan keluar untuk agen ini. # pesan.}}",
+                "compose": "Tulis email",
+                "empty": "Belum ada pesan. Untuk mulai menerima email, tetapkan alamat email masuk untuk agen ini di Pengaturan → Integrasi → Alamat Email.",
+                "direction": "Arah",
+                "from": "Dari",
+                "to": "Kepada",
+                "cc": "Cc",
+                "subject": "Subjek",
+                "when": "Waktu",
+                "status": "Status",
+                "message": "Pesan",
+                "optional": "(opsional)",
+                "inboundShort": "masuk",
+                "outboundShort": "keluar",
+                "inbound": "masuk",
+                "outbound": "keluar",
+                "via": "melalui {provider}",
+                "back": "Kembali ke kotak masuk",
+                "bodyTitle": "Isi pesan",
+                "sent": "Terkirim ✓ (ID penyedia: {id})",
+                "send": "Kirim",
+                "sending": "Mengirim…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "Minimal satu penerima wajib diisi.",
+                    "invalidTo": "Alamat penerima tidak valid: {address}",
+                    "invalidCc": "Alamat Cc tidak valid: {address}",
+                    "subjectRequired": "Subjek wajib diisi.",
+                    "bodyRequired": "Isi pesan wajib diisi.",
+                    "sendFailed": "Gagal mengirim. Coba lagi."
+                }
             }
         },
         "runsPage": {
