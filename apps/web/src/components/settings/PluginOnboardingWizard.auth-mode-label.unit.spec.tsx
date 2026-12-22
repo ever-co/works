@@ -39,7 +39,7 @@ function renderWizard(authMode: PluginSettingsSchemaProperty) {
             visibleProperties={{ authMode }}
             getFieldValue={(key) => settings[key]}
             handleFieldChange={vi.fn()}
-            handleSave={vi.fn(async () => undefined)}
+            handleSave={vi.fn(() => Promise.resolve())}
             isSaving={false}
             saveSuccess={false}
             validationError={null}
