@@ -1,0 +1,129 @@
+import type { ReactNode } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import type { FleetNodeView } from '@ever-works/contracts';
+
+/**
+ * Labels are longer in German and in Russian than in English. These rows keep
+ * every action in reach and every name readable by taking a second line
+ * instead of leaving their card or covering their neighbour.
+ */
+
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key,
+    useLocale: () => 'de',
+}));
+vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams() }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children, href, ...rest }: { children: ReactNode; href: string }) => (
+        <a href={href} {...rest}>
+            {children}
+        </a>
+    ),
+}));
+vi.mock('@/components/ui/tooltip', () => ({
+    Tooltip: ({ children }: { children: ReactNode }) => <>{children}</>,
+}));
+vi.mock('../modules', () => ({}));
+vi.mock('@/app/actions/fleet/machine', () => ({
+    fleetServiceAction: vi.fn(),
+    listFleetServicesAction: vi.fn(async () => ({
+        ok: true,
+        data: {
+            managers: ['systemd'],
+            services: [
+                {
+                    id: 'systemd:system:ssh.service',
+                    name: 'ssh.service',
+                    description: null,
+                    manager: 'systemd',
+                    scope: 'system',
+                    state: 'running',
+                    since: null,
+                    exitCode: null,
+                    atBoot: true,
+                    pid: 1,
+                    cpuPercent: 0,
+                    memBytes: 1,
+                    actions: ['restart', 'stop'],
+                    confirmation: {},
+                    blastRadius: { kind: 'ssh', sentence: 'It cuts the remote access.' },
+                    root: { required: false, allowed: true },
+                    isNode: false,
+                },
+            ],
+        },
+    })),
+}));
+vi.mock('@/app/actions/fleet-checkouts', () => ({
+    archiveCheckoutAction: vi.fn(),
+    deleteCheckoutAction: vi.fn(),
+    listFleetCheckoutsAction: vi.fn(async () => new Promise(() => {})),
+    listNodeCheckoutsAction: vi.fn(async () => new Promise(() => {})),
+    refreshCheckoutAction: vi.fn(),
+    restoreCheckoutAction: vi.fn(),
+    syncCheckoutAction: vi.fn(),
+}));
+vi.mock('@/app/actions/settings/fleet', () => ({
+    getFleetCostCeilingAction: vi.fn(async () => new Promise(() => {})),
+    setFleetCostCeilingAction: vi.fn(),
+}));
+vi.mock('@/app/actions/fleet/usage', () => ({ getFleetUsageTaskCostsAction: vi.fn() }));
+vi.mock('@/app/actions/dashboard/schedules', () => ({
+    runScheduleNow: vi.fn(),
+    pauseSchedule: vi.fn(),
+    resumeSchedule: vi.fn(),
+}));
+vi.mock('../sessions/SessionAttentionBox', () => ({ SessionAttentionBox: () => null }));
+vi.mock('../checkouts/NewCheckoutDialog', () => ({ NewCheckoutDialog: () => null }));
+vi.mock('../sessions/CleanUpButton', () => ({ CleanUpButton: () => null }));
+vi.mock('../schedules/NewNodeScheduleDialog', () => ({ NewNodeScheduleDialog: () => null }));
+vi.mock('../schedules/ScheduleRunHistory', () => ({ ScheduleRunHistory: () => null }));
+vi.mock('../schedules/ScheduleUsageCost', () => ({ ScheduleUsageCost: () => null }));
+vi.mock('../schedules/schedules.client', () => ({
+    schedulesClient: {
+        listAll: vi.fn(async () => ({
+            ok: true,
+            data: {
+                agentSessions: [],
+                commands: [
+                    {
+                        id: 'schedule-1',
+                        name: 'Nightly backup of the garden guides',
+                        command: '/srv/garden/scripts/backup.sh',
+                        cadenceHuman: 'daily 02:00',
+                        enabled: true,
+                        running: false,
+                        linkUp: true,
+                        neverRuns: null,
+                        lastRun: null,
+                        nextRunAt: null,
+                        nodeTimeZone: 'UTC',
+                        syncState: 'synced',
+                    },
+                ],
+            },
+        })),
+    },
+}));
+
+import { ComputerHeader } from '../computer/ComputerHeader';
+
+const node = {
+    id: 'node-1',
+    name: 'Studio desk',
+    kind: 'node',
+    status: 'online',
+    platform: 'linux/x64',
+    capabilities: [],
+    viewerRole: 'owner',
+    timeZone: 'UTC',
+} as unknown as FleetNodeView;
+
+describe('Fleet rows with long labels', () => {
+    it('lets the actions of a computer take a second line', () => {
+        render(<ComputerHeader node={node} />);
+
+        expect(screen.getByTestId('fleet-computer-actions')).toHaveClass('flex-wrap');
+    });
+});
