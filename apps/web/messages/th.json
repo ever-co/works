@@ -1562,17 +1562,17 @@
         },
         "agentsPage": {
             "title": "เอเจนต์",
-            "subtitle": "พวกคุณเป็นเพื่อนที่ทำงานร่วมกับ AI แต่ละตัวมีจิตใจ (ที่พวกเขาคือใคร) คำแนะนำ และงบประมาณ — และทำงานบนภารกิจ งาน หรือบริษัททั้งหมดของคุณ",
+            "subtitle": "เพื่อนร่วมทีม AI ของคุณ แต่ละเอเจนต์มีตัวตน (เอเจนต์คือใคร) คำแนะนำ และงบประมาณของตัวเอง และทำงานกับภารกิจ Work หรือพื้นที่ทำงานทั้งหมดของคุณ",
             "newAgent": "+ เอเจนต์ใหม่",
             "empty": {
                 "title": "ยังไม่มีเอเจนต์",
-                "subtitle": "สร้างเอเจนต์แรกของคุณเพื่อมอบหมายงานที่ทำซ้ำได้ เอเจนต์ของเจ้าของบริษัททำงานบนบัญชีทั้งหมดของคุณ เอเจนต์ของภารกิจหรืองานจะมุ่งเน้นไปที่เป้าหมายเดียว"
+                "subtitle": "สร้างเอเจนต์แรกของคุณเพื่อมอบหมายงานที่ต้องทำซ้ำเป็นประจำ เอเจนต์ที่มีขอบเขตเป็นพื้นที่ทำงานจะทำงานกับทั้งบัญชีของคุณ ส่วนเอเจนต์ที่มีขอบเขตเป็นภารกิจหรือ Work จะมุ่งเน้นไปที่เป้าหมายเดียว"
             },
             "card": {
-                "scopeTenant": "เจ้าของบริษัท",
+                "scopeTenant": "พื้นที่ทำงาน",
                 "scopeMission": "ภารกิจ",
-                "scopeWork": "งาน",
-                "scopeIdea": "ความคิด",
+                "scopeWork": "Work",
+                "scopeIdea": "ไอเดีย",
                 "statusDraft": "ร่าง",
                 "statusActive": "ใช้งานอยู่",
                 "statusPaused": "หยุดชั่วคราว",
@@ -1582,16 +1582,16 @@
                 "noTitle": "(ไม่มีชื่อ)",
                 "noCadence": "ไม่มีเสียงเต้นหัวใจ",
                 "cadencePrefix": "เสียงเต้นหัวใจ:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "รันตามกำหนดการ",
+                "runsOnScheduleNext": "รันตามกำหนดการ · ครั้งถัดไป {time}",
+                "runsWhenAssigned": "รันเมื่อได้รับมอบหมาย",
+                "lastRun": "รันล่าสุด {time} · {status}",
+                "lastRunCompleted": "เสร็จสิ้น",
+                "lastRunFailed": "ล้มเหลว",
+                "lastRunCancelled": "ยกเลิกแล้ว",
+                "lastRunDispatchFailed": "เริ่มไม่สำเร็จ",
+                "lastRunRecoveredStuck": "กู้คืนแล้วหลังจากค้าง",
+                "lastRunUnknown": "ไม่ทราบ"
             },
             "tabs": {
                 "dashboard": "แดชบอร์ด",
@@ -1607,16 +1607,113 @@
                 "computer": "คอมพิวเตอร์",
                 "inbox": "กล่องจดหมาย"
             },
+            "email": {
+                "policy": {
+                    "title": "นโยบายการส่ง",
+                    "description": "กำหนดว่าอีเมลของเอเจนต์นี้ต้องรอคุณหรือไม่ และส่งได้มากเท่าใด ระบบตรวจสอบขีดจำกัดเมื่อส่งข้อความ ไม่ว่าเอเจนต์จะเขียนอะไรก็เพิ่มขีดจำกัดไม่ได้",
+                    "modeLabel": "การอนุมัติ",
+                    "modeDraftReview": "ฉบับร่างเพื่อตรวจทาน: จะไม่มีการส่งใดๆ จนกว่าคุณจะอนุมัติ",
+                    "modeAutoSend": "ส่งอัตโนมัติ: เอเจนต์ส่งเองภายในขีดจำกัดด้านล่าง",
+                    "modeSource": {
+                        "platform": "ขณะนี้ใช้ค่าเริ่มต้นของแพลตฟอร์ม",
+                        "organization": "ขณะนี้ใช้ค่าเริ่มต้นขององค์กรคุณ",
+                        "inbox": "กำหนดไว้สำหรับเอเจนต์นี้"
+                    },
+                    "autoSendConfirm": "ปิดขั้นตอนการอนุมัติหรือไม่ เอเจนต์นี้จะส่งอีเมลโดยไม่แสดงให้คุณดูก่อน ขีดจำกัดการส่งยังคงมีผล",
+                    "keepGate": "คงขั้นตอนนี้ไว้",
+                    "turnItOff": "ปิดขั้นตอนนี้",
+                    "limitsTitle": "ขีดจำกัดการส่ง",
+                    "limitsHint": "เว้นช่องว่างไว้เพื่อสืบทอดค่า เมื่อเอเจนต์นี้มีการตั้งค่าของตัวเองแล้ว ขีดจำกัดที่ไม่มีที่อื่นกำหนดไว้จะใช้ตัวเลขที่แนะนำ ค่า 0 หมายถึงไม่มีขีดจำกัดสำหรับเอเจนต์นี้",
+                    "enforcedOff": "ขีดจำกัดการส่งถูกปิดอยู่ในการปรับใช้นี้",
+                    "pausedUntil": "หยุดชั่วคราว: ถึงขีดจำกัดรายวันแล้ว การส่งจะเริ่มใหม่เองเวลา {time}",
+                    "usage": "{used} จาก {cap}",
+                    "usageUnlimited": "{used} · ไม่มีขีดจำกัด",
+                    "sourceLabel": "แหล่งที่มา: {source}",
+                    "source": {
+                        "platform": "แพลตฟอร์ม",
+                        "organization": "องค์กรของคุณ",
+                        "inbox": "เอเจนต์นี้",
+                        "recommended": "ขีดจำกัดที่แนะนำ",
+                        "unconfigured": "ยังไม่ได้กำหนดค่า"
+                    },
+                    "noLimitsTitle": "ยังไม่ได้กำหนดขีดจำกัดการส่งสำหรับเอเจนต์นี้",
+                    "noLimitsConfigured": "ไม่มีที่ใดกำหนดขีดจำกัดให้เอเจนต์นี้ ทั้งการตั้งค่าของเอเจนต์เอง องค์กรของเอเจนต์ และการปรับใช้นี้ เอเจนต์จึงส่งต่อไปเหมือนเดิมทุกประการโดยไม่มีขีดจำกัดของตัวเอง ใช้ขีดจำกัดที่แนะนำเพื่อปกป้องเอเจนต์: ส่ง {daily} ครั้งต่อ 24 ชั่วโมง, {perMinute} ครั้งต่อนาที, ผู้รับ {recipients} รายต่อ 5 นาที และผู้รับ {perMessage} รายต่อข้อความ",
+                    "applyRecommended": "ใช้ขีดจำกัดที่แนะนำ",
+                    "recommendedApplied": "ใช้ขีดจำกัดที่แนะนำแล้ว",
+                    "notConfigured": "ไม่มีขีดจำกัด: ยังไม่ได้กำหนดค่า",
+                    "usageNotConfigured": "{used} · ไม่มีขีดจำกัด: ยังไม่ได้กำหนดค่า",
+                    "windows": {
+                        "recipientsPerMessage": "จำนวนผู้รับต่อข้อความ",
+                        "inboxBurst": "จำนวนการส่งใน 1 นาทีที่ผ่านมา",
+                        "inboxRecipients": "จำนวนผู้รับใน 5 นาทีที่ผ่านมา",
+                        "inboxDaily": "จำนวนการส่งใน 24 ชั่วโมงที่ผ่านมา",
+                        "workspaceDaily": "จำนวนการส่งของบัญชีใน 24 ชั่วโมงที่ผ่านมา",
+                        "workspaceMonthly": "จำนวนการส่งของบัญชีใน 30 วันที่ผ่านมา"
+                    },
+                    "fields": {
+                        "dailySendCap": "จำนวนการส่งต่อ 24 ชั่วโมง",
+                        "burstSendCap": "จำนวนการส่งต่อนาที",
+                        "recipientBurstCap": "จำนวนผู้รับต่อ 5 นาที",
+                        "recipientsPerMessageCap": "จำนวนผู้รับต่อข้อความ"
+                    },
+                    "inheritPlaceholder": "สืบทอด",
+                    "invalidNumber": "ป้อนจำนวนเต็มตั้งแต่ 0 ขึ้นไป หรือเว้นว่างไว้",
+                    "save": "บันทึก",
+                    "saving": "กำลังบันทึก…",
+                    "saved": "บันทึกนโยบายการส่งแล้ว",
+                    "saveFailed": "ไม่สามารถบันทึกนโยบายการส่งได้"
+                },
+                "addresses": {
+                    "title": "ที่อยู่อีเมล",
+                    "description": "ที่อยู่อีเมลของคุณที่เอเจนต์นี้ใช้ส่งและรับอีเมล",
+                    "empty": "ยังไม่มีที่อยู่ที่กำหนดให้เอเจนต์นี้",
+                    "noAddresses": "คุณยังไม่มีที่อยู่อีเมล",
+                    "manage": "จัดการที่อยู่อีเมล",
+                    "usedFor": "ใช้สำหรับ",
+                    "sending": "การส่ง",
+                    "receiving": "การรับ",
+                    "choose": "เลือกที่อยู่",
+                    "add": "กำหนดให้",
+                    "remove": "นำออก",
+                    "duplicate": "กำหนดที่อยู่นั้นสำหรับการใช้งานดังกล่าวไว้แล้ว",
+                    "failed": "ไม่สามารถอัปเดตที่อยู่ของเอเจนต์นี้ได้"
+                },
+                "drafts": {
+                    "status": {
+                        "received": "ได้รับแล้ว",
+                        "draft": "ฉบับร่าง",
+                        "revising": "กำลังแก้ไข",
+                        "scheduled": "ตั้งเวลาส่งแล้ว",
+                        "sending": "กำลังส่ง",
+                        "sent": "ส่งแล้ว",
+                        "failed": "ล้มเหลว",
+                        "escalated": "ยกระดับแล้ว",
+                        "discarded": "ทิ้งแล้ว",
+                        "blocked": "ถูกบล็อก"
+                    },
+                    "waiting": "{count, plural, other {มีฉบับร่าง # ฉบับรอการอนุมัติจากคุณ}}",
+                    "approve": "อนุมัติและส่ง",
+                    "discard": "ทิ้ง",
+                    "approved": "อนุมัติแล้ว ส่งข้อความเรียบร้อย",
+                    "discarded": "ทิ้งฉบับร่างแล้ว ไม่มีการส่งใดๆ",
+                    "alreadyDecided": "ฉบับร่างนี้ได้รับการตัดสินใจไปแล้ว",
+                    "sendLimit": "ไม่ได้ส่ง: {used} จาก {cap} ({limit}) จะส่งได้อีกครั้งในอีกประมาณ {minutes} นาที",
+                    "sendLimitRecipients": "ไม่ได้ส่ง: ข้อความนี้มีผู้รับ {used} ราย แต่ขีดจำกัดคือ {cap} ราย",
+                    "approvalRequired": "ข้อความนี้ต้องได้รับการอนุมัติจากคนก่อนจึงจะส่งได้",
+                    "kept": "ระบบเก็บฉบับร่างไว้แล้ว",
+                    "failed": "ไม่สามารถส่งฉบับร่างนี้ได้"
+                }
+            },
             "newDialog": {
                 "title": "เอเจนต์ใหม่",
                 "step1Title": "เลือกขอบเขต",
                 "step2Title": "ตั้งชื่อเอเจนต์ของคุณ",
                 "nameLabel": "ชื่อ",
                 "namePlaceholder": "เช่น ซีอีโอ, ผู้ตรวจสอบ, นักเขียนเนื้อหา",
-                "scopeTenantDesc": "ทำงานบนบริษัททั้งหมดของคุณ",
+                "scopeTenantDesc": "ทำงานกับพื้นที่ทำงานทั้งหมดของคุณ",
                 "scopeMissionDesc": "จำกัดไว้กับภารกิจเดียว",
-                "scopeWorkDesc": "จำกัดไว้กับงานเดียว",
-                "scopeIdeaDesc": "จำกัดไว้กับความคิดเดียว",
+                "scopeWorkDesc": "จำกัดไว้กับ Work เดียว",
+                "scopeIdeaDesc": "จำกัดไว้กับไอเดียเดียว",
                 "cancel": "ยกเลิก",
                 "back": "ย้อนกลับ",
                 "next": "ถัดไป",
@@ -1625,16 +1722,16 @@
                 "teamNone": "ไม่มีทีม",
                 "reportsToLabel": "รายงานต่อ",
                 "reportsToNone": "ไม่มีผู้จัดการ",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "เลือก: {scope}",
+                "parentPlaceholder": "เลือก…",
+                "parentRequired": "เลือกต้นสังกัดเพื่อดำเนินการต่อ",
+                "noMissions": "คุณยังไม่มีภารกิจ สร้างขึ้นมาก่อนเพื่อกำหนดขอบเขตเอเจนต์ที่นี่",
+                "noWorks": "คุณยังไม่มี Work สร้างขึ้นมาก่อนเพื่อกำหนดขอบเขตเอเจนต์ที่นี่",
+                "noIdeas": "คุณยังไม่มีไอเดีย เพิ่มเข้ามาก่อนเพื่อกำหนดขอบเขตเอเจนต์ที่นี่",
+                "templateStepTitle": "เริ่มจากเทมเพลต (ไม่บังคับ)",
+                "startFromScratch": "เริ่มจากศูนย์",
+                "pickParentHint": "เลือก {scope} ด้านบนเพื่อดำเนินการต่อ หรือเลือกขอบเขตบริษัททั้งหมด",
+                "nextDisabledReason": "เลือกต้นสังกัดหรือเลือกขอบเขตบริษัททั้งหมดเพื่อดำเนินการต่อ"
             },
             "settings": {
                 "identity": {
@@ -1718,44 +1815,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "สกอร์การ์ด",
+                "empty": "ยังไม่มีตัวชี้วัด เพิ่มเป้าหมายที่เป็นตัวเลขเพื่อให้วัดผลงานของเอเจนต์นี้ได้",
+                "addMetric": "เพิ่มตัวชี้วัด",
+                "edit": "แก้ไข",
+                "cancel": "ยกเลิก",
+                "save": "บันทึกสกอร์การ์ด",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "เกินเป้าหมาย",
+                    "onTrack": "เป็นไปตามเป้าหมาย",
+                    "behind": "ต่ำกว่าเป้าหมาย",
+                    "critical": "วิกฤต"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "ตัวชี้วัด",
+                    "target": "เป้าหมาย",
+                    "current": "ปัจจุบัน",
+                    "floor": "ค่าต่ำสุดที่ยอมรับได้",
+                    "stretch": "เป้าหมายท้าทาย",
+                    "period": "รอบเวลา"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "รายสัปดาห์",
+                    "monthly": "รายเดือน",
+                    "quarterly": "รายไตรมาส"
                 },
-                "saved": "Scorecard saved",
+                "saved": "บันทึกสกอร์การ์ดแล้ว",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "ตัวชี้วัดทุกตัวต้องมีชื่อ",
+                    "numbersRequired": "เป้าหมายและค่าต้องเป็นตัวเลข",
+                    "saveFailed": "ไม่สามารถบันทึกสกอร์การ์ดได้"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "หรือ",
+            "createManually": "สร้างเอเจนต์ด้วยตนเอง",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "อธิบายเอเจนต์ที่คุณต้องการ",
+                "minLength": "อธิบายเอเจนต์ของคุณเพิ่มอีกสักหน่อย",
+                "submitTitle": "สร้างเอเจนต์นี้",
                 "examples": {
                     "researchAssistant": "เช่น “ผู้ช่วยวิจัยที่รวบรวมบทความด้านความปลอดภัยของ AI และสรุปให้ทุกสัปดาห์”",
                     "contentEditor": "เช่น “บรรณาธิการเนื้อหาที่เขียนคำอธิบายในไดเรกทอรีของเราใหม่ด้วยน้ำเสียงเดียวกัน”",
@@ -1764,77 +1861,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "ดูทั้งหมด",
+                "ariaLabel": "เลือกเทมเพลตเอเจนต์"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "เทมเพลตทั้งหมด",
+                "yourTemplates": "เทมเพลตของคุณ",
+                "yourTemplatesEmpty": "เอเจนต์ที่คุณสร้างจะแสดงที่นี่เป็นเทมเพลตที่นำกลับมาใช้ใหม่ได้",
+                "openInWizard": "เปิดในตัวช่วยสร้าง",
+                "browsePage": "เปิดหน้าเรียกดูเทมเพลตแบบเต็ม"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "เอเจนต์",
+                "sessions": "เซสชัน",
                 "archived": "เก็บถาวรแล้ว",
-                "teams": "Teams"
+                "teams": "ทีม"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "เซสชัน",
+                "subtitle": "การรันของเอเจนต์ทุกครั้งในเอเจนต์และ Works ของคุณ: กิจกรรมสด โทเค็น ค่าใช้จ่าย และเกตคุณภาพในที่เดียว",
+                "openInRuns": "เปิดในหน้าการรัน",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "อยู่ในคิว",
+                    "running": "กำลังทำงาน",
+                    "completed": "เสร็จสิ้น",
+                    "failed": "ล้มเหลว",
+                    "cancelled": "ยกเลิกแล้ว"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "รอข้อมูลจากคุณ",
+                "queuedConcurrency": "กำลังรอช่องว่างสำหรับการรันพร้อมกัน",
+                "tokens": "{count} โทเค็น",
+                "attach": "เข้าร่วมเทอร์มินัล",
+                "notStarted": "ยังไม่เริ่ม",
+                "filterStatusAll": "ทุกสถานะ",
+                "filterWorkAll": "Works ทั้งหมด",
+                "groupByWork": "จัดกลุ่มตาม Work",
+                "noWork": "ไม่มี Work",
+                "emptyTitle": "ยังไม่มีเซสชัน",
+                "emptyBody": "การรันจะแสดงที่นี่ทันทีที่เอเจนต์เริ่มทำงาน เซสชันที่อยู่ในคิวกำลังรอช่องว่างสำหรับการรันพร้อมกัน เซสชันที่กำลังทำงานคือเซสชันที่ทำงานอยู่จริง และเซสชันที่รอข้อมูลจากคุณต้องได้รับคำตอบก่อนจึงจะทำงานต่อ",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "รายละเอียดเซสชัน",
+                    "backToSessions": "กลับไปที่เซสชัน",
+                    "refresh": "รีเฟรช",
+                    "openTerminal": "เปิดเทอร์มินัล",
+                    "viewTask": "ดูงาน",
+                    "viewTaskNamed": "งาน: {title}",
+                    "messagesChip": "{count} ข้อความ",
+                    "toolCallsChip": "เรียกใช้เครื่องมือ {count} ครั้ง",
+                    "filesChip": "{count} ไฟล์",
+                    "filesTouched": "ไฟล์ที่เกี่ยวข้อง",
+                    "filesCountOnly": "เปลี่ยนแปลง {count} ไฟล์ (ไม่ได้บันทึกพาธไว้สำหรับการรันนี้)",
+                    "timeline": "ไทม์ไลน์",
+                    "emptyTimeline": "ยังไม่มีรายการไทม์ไลน์ที่บันทึกไว้สำหรับการรันนี้",
+                    "loadMore": "โหลดรายการเพิ่ม",
+                    "captureTruncated": "รายการเก่ากว่านี้ถูกละไว้: ถึงขีดจำกัดการบันทึกของการรันนี้แล้ว",
+                    "roleUser": "คุณ",
+                    "roleAgent": "เอเจนต์",
+                    "unknownTool": "เครื่องมือ",
+                    "toolError": "ข้อผิดพลาด",
+                    "toolArgs": "อาร์กิวเมนต์",
+                    "toolResult": "ผลลัพธ์",
+                    "noPreview": "ไม่ได้บันทึกตัวอย่างของการเรียกใช้นี้ไว้",
+                    "previewTruncated": "ตัวอย่างถูกตัดให้สั้นลง",
+                    "callId": "รหัสการเรียกใช้",
+                    "chatMessage": "ข้อความแชท",
+                    "memorySession": "เซสชันหน่วยความจำ",
+                    "steerPlaceholder": "ส่งข้อความถึงการรันนี้…",
+                    "steerSend": "ส่ง",
+                    "steerQueued": "เพิ่มข้อความเข้าคิวแล้ว ข้อความจะถูกส่งเข้าไปในการรันที่กำลังทำงานอยู่",
+                    "steerNewRun": "การรันนี้เสร็จไปแล้ว เริ่มการรันใหม่เพื่อดำเนินการต่อ",
+                    "interrupt": "ขัดจังหวะ",
+                    "cancel": "ยกเลิก",
+                    "runBy": "รันโดย {agent}",
+                    "receiptHeading": "ใบสรุป"
+                },
+                "viewToggle": {
+                    "sessions": "เซสชัน",
+                    "ledger": "บัญชีการรัน"
                 }
             },
             "archived": {
@@ -1870,24 +1973,24 @@
                 "error": "ไม่สามารถลบเอเจนต์ได้"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "เอเจนต์ผู้ร่วมงาน",
+                "description": "เลือกว่าเอเจนต์นี้สร้างเอเจนต์ใดเป็นผู้ร่วมงานสำหรับงานย่อยได้บ้าง การมอบหมายงานให้เอเจนต์ที่ไม่ได้เปิดใช้งานที่นี่จะถูกปฏิเสธ",
+                "empty": "ยังไม่มีเอเจนต์อื่น สร้างเอเจนต์อีกตัวเพื่อเปิดใช้งานเป็นผู้ร่วมงาน",
+                "enabledCount": "เปิดใช้งาน {count} รายการ",
+                "noTitle": "ยังไม่ได้กำหนดบทบาท",
+                "toggleFailed": "ไม่สามารถอัปเดตผู้ร่วมงานได้",
+                "reset": "ล้างกฎ",
+                "legacyNote": "หากไม่ได้เปิดใช้งานผู้ร่วมงานไว้ เอเจนต์นี้จะมอบหมายงานย่อยได้เฉพาะกับตัวเองเท่านั้น"
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "เซิร์ฟเวอร์ MCP",
+                "subtitle": "เลือกว่าเอเจนต์นี้ใช้การเชื่อมต่อ MCP ใดได้บ้าง การเชื่อมต่อของผู้เช่าทั้งหมดจะสืบทอดมา เว้นแต่จะแทนที่ที่นี่",
+                "activeCount": "ใช้งานอยู่ {count} รายการ",
+                "empty": "ยังไม่ได้กำหนดค่าการเชื่อมต่อ MCP เพิ่มได้ที่ การตั้งค่า → การเชื่อมต่อ",
+                "inherited": "สืบทอด",
+                "overridden": "แทนที่แล้ว",
+                "connectionDisabled": "การเชื่อมต่อปิดใช้งานอยู่",
+                "revert": "คืนค่าเดิม"
             },
             "capabilities": {
                 "title": "ความสามารถ",
@@ -1919,32 +2022,32 @@
                     "empty": "ยังไม่มีทักษะที่ผูกไว้"
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "การเชื่อมต่อ MCP",
+                    "description": "การเชื่อมต่อ MCP ที่เอเจนต์นี้ใช้ได้ การเชื่อมต่อของผู้เช่าทั้งหมดจะสืบทอดมา เว้นแต่เอเจนต์นี้จะแทนที่",
+                    "inherited": "สืบทอดจากผู้เช่า",
+                    "overridden": "แทนที่แล้ว",
+                    "connectionDisabled": "การเชื่อมต่อปิดใช้งานอยู่",
+                    "revert": "รีเซ็ตเป็นค่าที่สืบทอด",
+                    "manage": "จัดการเซิร์ฟเวอร์ MCP",
+                    "empty": "ยังไม่ได้กำหนดค่าการเชื่อมต่อ MCP เพิ่มได้ที่ การตั้งค่า → การเชื่อมต่อ"
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "รีโพซิทอรี",
+                    "description": "รีโพซิทอรีที่คุณลงทะเบียนไว้ซึ่งเอเจนต์นี้ทำงานได้ รีโพซิทอรีที่มาจาก Work จะจัดการพร้อมกับ Work นั้น และแสดงแบบอ่านอย่างเดียวที่นี่",
+                    "source": "แหล่งที่มา: {source}",
+                    "attached": "แนบแล้ว",
+                    "notAttached": "ยังไม่ได้แนบ",
+                    "manage": "จัดการรีโพซิทอรี",
+                    "empty": "คุณยังไม่มีรีโพซิทอรีที่ลงทะเบียนไว้",
+                    "toggleError": "อัปเดตการแนบรีโพซิทอรีไม่สำเร็จ"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "สภาพแวดล้อม",
+                    "description": "สูตรรันไทม์ที่เอเจนต์นี้ใช้ทำงาน กำหนดได้เฉพาะสภาพแวดล้อมที่เผยแพร่แล้วเท่านั้น",
+                    "none": "ไม่มี (ค่าเริ่มต้น)",
+                    "manage": "จัดการสภาพแวดล้อม",
+                    "empty": "ยังไม่มีสภาพแวดล้อมที่เผยแพร่แล้ว สร้างได้ที่ การตั้งค่า → สภาพแวดล้อม",
+                    "saved": "อัปเดตสภาพแวดล้อมแล้ว"
                 },
                 "initScript": {
                     "title": "สคริปต์เริ่มต้น",
@@ -1956,34 +2059,64 @@
                     "tooLong": "สคริปต์เริ่มต้นเกิน 16 KB"
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "ที่ที่ใช้รัน",
+                    "description": "ที่ที่งานของเอเจนต์นี้จะรันเมื่อมีเครื่องลงทะเบียนอยู่ใน Fleet ของคุณ: ปักหมุดเอเจนต์ไว้กับโหนดใดโหนดหนึ่งของคุณ และดูกฎการกำหนดเส้นทางที่มีผลกับบัญชีของคุณ",
+                    "manage": "จัดการ Fleet",
+                    "nodeLabel": "โหนดที่ต้องการ",
+                    "nodeHelper": "เมื่อเลือกโหนดแล้ว จ็อบของเอเจนต์นี้จะมอบหมายให้เครื่องนั้นเท่านั้น เลือกเครื่องที่มีเช็กเอาต์ ข้อมูลรับรอง หรือฮาร์ดแวร์ที่งานต้องใช้ หากเลือก “โหนดใดก็ได้” เครื่องของคุณที่ว่างอยู่จะรับจ็อบไป",
+                    "anyNode": "โหนดใดก็ได้",
+                    "missingNode": "โหนดที่ไม่ได้ลงทะเบียนแล้ว",
+                    "hintOffline": "{name} ออฟไลน์อยู่ จ็อบของเอเจนต์นี้จะรอจนกว่าโหนดจะส่งสัญญาณกลับมาอีกครั้ง",
+                    "hintDraining": "{name} ถูกระบายงานอยู่ (หยุดชั่วคราวหรือปิดใช้งาน) จ็อบของเอเจนต์นี้จะรอจนกว่าโหนดจะกลับมาให้บริการ",
+                    "hintMissing": "โหนดที่ต้องการถูกนำออกจาก Fleet ของคุณแล้ว จ็อบของเอเจนต์นี้จะรอเครื่องที่ไม่มีอยู่อีกต่อไป เลือกโหนดอื่นหรือ “โหนดใดก็ได้”",
+                    "noNodes": "ยังไม่มีเครื่องที่ลงทะเบียนใน Fleet ของคุณ จึงไม่มีเครื่องให้ปักหมุดเอเจนต์นี้",
+                    "noNodesLink": "ลงทะเบียนเครื่องใน การตั้งค่า → Fleet",
+                    "affinityPersonalScope": "กำหนดโหนดที่ต้องการได้เฉพาะเอเจนต์ขององค์กรเท่านั้น สลับไปที่พื้นที่ทำงานขององค์กรเพื่อปักหมุดเอเจนต์นี้ไว้กับเครื่อง",
+                    "affinityUnavailable": "ขณะนี้โหลดโหนดที่ต้องการไม่ได้ โหลดหน้านี้ใหม่เพื่อลองอีกครั้ง",
+                    "saved": "บันทึกโหนดที่ต้องการแล้ว",
+                    "cleared": "ล้างโหนดที่ต้องการแล้ว โหนดใดของคุณก็รับงานของเอเจนต์นี้ได้",
+                    "routingLabel": "การกำหนดเส้นทางการรัน",
+                    "routingAccountDefault": "ค่าเริ่มต้นของบัญชีคุณ",
+                    "routingPlatformDefault": "ค่าเริ่มต้นของแพลตฟอร์ม: ยังไม่ได้กำหนดค่าใดๆ สำหรับบัญชีของคุณ",
+                    "routingOverrides": "{count, plural, other {มีการแทนที่โดย Work หรือเป้าหมาย # รายการ ซึ่งมีผลก่อนสำหรับการรันในขอบเขตของตัวเอง}}",
+                    "routingUnavailable": "ขณะนี้โหลดการกำหนดเส้นทางการรันไม่ได้",
+                    "routingChange": "เปลี่ยนใน การตั้งค่า → Fleet"
+                },
+                "accessLevels": {
+                    "title": "ระดับการเข้าถึง",
+                    "description": "เลือกสิ่งที่เอเจนต์นี้ทำได้ผ่านผู้ให้บริการแต่ละรายที่มีระดับการเข้าถึง เริ่มจากขอบเขตแคบๆ ก่อน คุณขยายภายหลังได้โดยไม่ต้องเชื่อมต่อใหม่",
+                    "pickerLabel": "ระดับการเข้าถึงสำหรับ {provider}",
+                    "levels": {
+                        "read": "อ่านอย่างเดียว",
+                        "write": "อ่านและเขียน"
+                    },
+                    "levelHints": {
+                        "read": "ค้นหาข้อมูลได้ แต่ไม่เปลี่ยนแปลงสิ่งใดเลย",
+                        "write": "ค้นหาข้อมูลและเปลี่ยนแปลงได้"
+                    },
+                    "narrowed": "ระดับที่มีผลจริง: {level} (การตั้งค่าที่จำกัดไว้: {scope})",
+                    "none": "ไม่มีสิทธิ์เข้าถึง",
+                    "scopes": {
+                        "default": "แพลตฟอร์ม",
+                        "tenant": "ผู้เช่า",
+                        "organization": "องค์กร",
+                        "work": "Work",
+                        "agent": "เอเจนต์"
+                    },
+                    "unavailable": "ไม่สามารถโหลดระดับการเข้าถึงปัจจุบันได้",
+                    "reapproval": "{provider} ต้องได้รับการอนุมัติอีกครั้งก่อนที่เอเจนต์จะใช้เปลี่ยนแปลงสิ่งต่างๆ ได้",
+                    "reapprovalLink": "เชื่อมต่อใหม่ในหน้าปลั๊กอิน",
+                    "saved": "บันทึกระดับการเข้าถึงสำหรับ {provider} แล้ว",
+                    "appliesNext": "การเปลี่ยนแปลงจะมีผลเมื่อเอเจนต์นี้เรียกใช้เครื่องมือครั้งถัดไป ไม่มีสิ่งใดต้องเริ่มใหม่",
+                    "blockedByExistingRule": "ถูกบล็อกโดยกฎที่มีอยู่: {rules} ระดับการเข้าถึงจะไม่ลบกฎที่เพิ่มไว้ในเอเจนต์นี้ เปิดเครื่องมืออีกครั้งเพื่อใช้ระดับนี้"
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "ส่งข้อความถึง {agent}",
+            "subTabsLabel": "ส่วนต่างๆ ของเอเจนต์",
+            "agentsChartCta": "แผนผังองค์กรของเอเจนต์",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "ทักษะ",
+                "subtitle": "ทักษะที่เอเจนต์ของคุณใช้ได้: ทักษะที่ติดตั้งแล้ว ทักษะที่มีในแค็ตตาล็อก และทักษะกำหนดเองที่คุณเขียนขึ้น"
             }
         },
         "runsPage": {
@@ -12944,10 +13077,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "ยังไม่ได้กำหนดค่าระบบประมวลผลงานเบื้องหลัง",
+            "message": "ระบบที่ติดตั้งนี้รันเอเจนต์ไม่ได้จนกว่าจะตั้งค่าระบบประมวลผลงานเบื้องหลัง (เช่น ข้อมูลรับรองของ Trigger.dev)",
+            "docsLink": "คู่มือการตั้งค่า",
+            "dismiss": "ปิด"
         },
         "runner": {
             "label": "Runner",
@@ -13319,11 +13452,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "แผนผังองค์กรของเอเจนต์",
+            "subtitle": "โครงสร้างของเอเจนต์ของคุณ: ทีมและสายการรายงาน โดยไม่รวมสมาชิกที่เป็นคน",
+            "backToAgents": "กลับไปที่เอเจนต์",
+            "empty": "ยังไม่มีเอเจนต์ เมื่อคุณสร้างเอเจนต์แล้ว เอเจนต์จะแสดงที่นี่",
+            "noOrg": "สร้างองค์กรก่อน แผนผังองค์กรของเอเจนต์จะแสดงแยกตามแต่ละองค์กร"
         },
         "appLauncher": {
             "controlLabel": "ตัวเรียกใช้แอป",

@@ -1561,17 +1561,17 @@
             }
         },
         "agentsPage": {
-            "title": "Agents",
-            "subtitle": "Đội ngũ AI của bạn. Mỗi Agent mang một linh hồn (bản sắc), hướng dẫn và ngân sách - và hành động trên các Nhiệm vụ, Công việc, hoặc toàn bộ tenant của bạn.",
+            "title": "Tác nhân",
+            "subtitle": "Những đồng đội AI của bạn. Mỗi tác nhân có một linh hồn (tác nhân là ai), hướng dẫn và ngân sách, đồng thời hoạt động trên các sứ mệnh, Work hoặc toàn bộ không gian làm việc của bạn.",
             "newAgent": "+ Agent mới",
             "empty": {
                 "title": "Chưa có Agent nào.",
-                "subtitle": "Tạo Agent đầu tiên của bạn để ủy quyền công việc lặp lại. Agent phạm vi tenant hoạt động trên toàn bộ tài khoản; Agent phạm vi Nhiệm vụ hoặc Công việc chỉ tập trung vào một mục tiêu duy nhất."
+                "subtitle": "Hãy tạo tác nhân đầu tiên để giao những công việc lặp lại. Tác nhân có phạm vi Không gian làm việc hoạt động trên toàn bộ tài khoản của bạn; tác nhân có phạm vi sứ mệnh hoặc Work chỉ tập trung vào một mục tiêu duy nhất."
             },
             "card": {
-                "scopeTenant": "Tenant",
-                "scopeMission": "Nhiệm vụ",
-                "scopeWork": "Công việc",
+                "scopeTenant": "Không gian làm việc",
+                "scopeMission": "Sứ mệnh",
+                "scopeWork": "Work",
                 "scopeIdea": "Ý tưởng",
                 "statusDraft": "Bản nháp",
                 "statusActive": "Hoạt động",
@@ -1582,16 +1582,16 @@
                 "noTitle": "(không tiêu đề)",
                 "noCadence": "Không có nhịp đập",
                 "cadencePrefix": "Nhịp đập:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "Chạy theo lịch",
+                "runsOnScheduleNext": "Chạy theo lịch · lần tới {time}",
+                "runsWhenAssigned": "Chạy khi được giao việc",
+                "lastRun": "Chạy lần cuối {time} · {status}",
+                "lastRunCompleted": "hoàn thành",
+                "lastRunFailed": "thất bại",
+                "lastRunCancelled": "đã hủy",
+                "lastRunDispatchFailed": "không thể bắt đầu",
+                "lastRunRecoveredStuck": "đã khôi phục sau khi bị treo",
+                "lastRunUnknown": "không rõ"
             },
             "tabs": {
                 "dashboard": "Bảng điều khiển",
@@ -1607,16 +1607,113 @@
                 "computer": "Máy tính",
                 "inbox": "Hộp thư đến"
             },
+            "email": {
+                "policy": {
+                    "title": "Chính sách gửi",
+                    "description": "Email của tác nhân này có phải chờ bạn hay không, và tác nhân được gửi bao nhiêu. Giới hạn được kiểm tra khi gửi thư. Tác nhân viết gì cũng không thể nâng các giới hạn này.",
+                    "modeLabel": "Phê duyệt",
+                    "modeDraftReview": "Soạn nháp để xem lại: không có gì được gửi cho đến khi bạn phê duyệt",
+                    "modeAutoSend": "Tự động gửi: tác nhân tự gửi trong các giới hạn bên dưới",
+                    "modeSource": {
+                        "platform": "Hiện đang dùng mặc định của nền tảng",
+                        "organization": "Hiện đang dùng mặc định của tổ chức bạn",
+                        "inbox": "Được đặt cho tác nhân này"
+                    },
+                    "autoSendConfirm": "Tắt bước phê duyệt? Tác nhân này sẽ gửi email mà không cho bạn xem trước. Giới hạn gửi vẫn được áp dụng.",
+                    "keepGate": "Giữ bước phê duyệt",
+                    "turnItOff": "Tắt bước này",
+                    "limitsTitle": "Giới hạn gửi",
+                    "limitsHint": "Để trống một trường để kế thừa giá trị. Khi tác nhân này đã có thiết lập riêng, giới hạn nào không được đặt ở nơi khác sẽ dùng con số khuyến nghị. 0 nghĩa là không có giới hạn cho tác nhân này.",
+                    "enforcedOff": "Giới hạn gửi đang tắt trên bản triển khai này.",
+                    "pausedUntil": "Tạm dừng: đã đạt giới hạn hằng ngày. Việc gửi sẽ tự tiếp tục lúc {time}.",
+                    "usage": "{used} trên {cap}",
+                    "usageUnlimited": "{used} · không giới hạn",
+                    "sourceLabel": "nguồn: {source}",
+                    "source": {
+                        "platform": "nền tảng",
+                        "organization": "tổ chức của bạn",
+                        "inbox": "tác nhân này",
+                        "recommended": "giới hạn khuyến nghị",
+                        "unconfigured": "chưa cấu hình"
+                    },
+                    "noLimitsTitle": "Chưa cấu hình giới hạn gửi nào cho tác nhân này",
+                    "noLimitsConfigured": "Chưa nơi nào đặt giới hạn cho tác nhân này: cả thiết lập riêng của tác nhân, tổ chức của tác nhân lẫn bản triển khai này đều chưa. Vì vậy tác nhân tiếp tục gửi đúng như trước, không có giới hạn riêng. Hãy áp dụng các giới hạn khuyến nghị để bảo vệ tác nhân: {daily} lượt gửi mỗi 24 giờ, {perMinute} lượt mỗi phút, {recipients} người nhận mỗi 5 phút và {perMessage} người nhận mỗi thư.",
+                    "applyRecommended": "Áp dụng giới hạn khuyến nghị",
+                    "recommendedApplied": "Đã áp dụng giới hạn khuyến nghị",
+                    "notConfigured": "Không giới hạn: chưa cấu hình",
+                    "usageNotConfigured": "{used} · không giới hạn: chưa cấu hình",
+                    "windows": {
+                        "recipientsPerMessage": "Người nhận mỗi thư",
+                        "inboxBurst": "Lượt gửi trong 1 phút qua",
+                        "inboxRecipients": "Người nhận trong 5 phút qua",
+                        "inboxDaily": "Lượt gửi trong 24 giờ qua",
+                        "workspaceDaily": "Lượt gửi của tài khoản trong 24 giờ qua",
+                        "workspaceMonthly": "Lượt gửi của tài khoản trong 30 ngày qua"
+                    },
+                    "fields": {
+                        "dailySendCap": "Lượt gửi mỗi 24 giờ",
+                        "burstSendCap": "Lượt gửi mỗi phút",
+                        "recipientBurstCap": "Người nhận mỗi 5 phút",
+                        "recipientsPerMessageCap": "Người nhận mỗi thư"
+                    },
+                    "inheritPlaceholder": "Kế thừa",
+                    "invalidNumber": "Nhập một số nguyên từ 0 trở lên, hoặc để trống.",
+                    "save": "Lưu",
+                    "saving": "Đang lưu…",
+                    "saved": "Đã lưu chính sách gửi",
+                    "saveFailed": "Không thể lưu chính sách gửi."
+                },
+                "addresses": {
+                    "title": "Địa chỉ",
+                    "description": "Những địa chỉ email của bạn mà tác nhân này dùng để gửi và nhận thư.",
+                    "empty": "Chưa có địa chỉ nào được gán cho tác nhân này.",
+                    "noAddresses": "Bạn chưa có địa chỉ email nào.",
+                    "manage": "Quản lý địa chỉ email",
+                    "usedFor": "Dùng để",
+                    "sending": "Gửi",
+                    "receiving": "Nhận",
+                    "choose": "Chọn một địa chỉ",
+                    "add": "Gán",
+                    "remove": "Gỡ",
+                    "duplicate": "Địa chỉ đó đã được gán cho mục đích này.",
+                    "failed": "Không thể cập nhật địa chỉ của tác nhân này."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Đã nhận",
+                        "draft": "Bản nháp",
+                        "revising": "Đang sửa",
+                        "scheduled": "Đã lên lịch",
+                        "sending": "Đang gửi",
+                        "sent": "Đã gửi",
+                        "failed": "Thất bại",
+                        "escalated": "Đã chuyển cấp",
+                        "discarded": "Đã bỏ",
+                        "blocked": "Bị chặn"
+                    },
+                    "waiting": "{count, plural, other {# bản nháp đang chờ bạn phê duyệt.}}",
+                    "approve": "Phê duyệt và gửi",
+                    "discard": "Bỏ",
+                    "approved": "Đã phê duyệt, thư đã được gửi.",
+                    "discarded": "Đã bỏ bản nháp. Không có gì được gửi.",
+                    "alreadyDecided": "Bản nháp này đã được quyết định trước đó.",
+                    "sendLimit": "Chưa gửi: {used} trên {cap} ({limit}). Có thể gửi lại sau khoảng {minutes} phút.",
+                    "sendLimitRecipients": "Chưa gửi: thư này có {used} người nhận, trong khi giới hạn là {cap}.",
+                    "approvalRequired": "Thư này phải được một người phê duyệt trước khi có thể gửi.",
+                    "kept": "Bản nháp vẫn được giữ lại.",
+                    "failed": "Không thể gửi bản nháp này."
+                }
+            },
             "newDialog": {
                 "title": "Agent mới",
                 "step1Title": "Chọn phạm vi",
                 "step2Title": "Đặt tên Agent",
                 "nameLabel": "Tên",
                 "namePlaceholder": "ví dụ: CEO, Người kiểm duyệt, Người soạn thảo nội dung",
-                "scopeTenantDesc": "Hành động trên toàn bộ tenant của bạn",
-                "scopeMissionDesc": "Được khóa vào một Nhiệm vụ",
-                "scopeWorkDesc": "Được khóa vào một Công việc",
-                "scopeIdeaDesc": "Được khóa vào một Ý tưởng",
+                "scopeTenantDesc": "Hoạt động trên toàn bộ không gian làm việc của bạn",
+                "scopeMissionDesc": "Giới hạn trong một sứ mệnh",
+                "scopeWorkDesc": "Giới hạn trong một Work",
+                "scopeIdeaDesc": "Giới hạn trong một ý tưởng",
                 "cancel": "Hủy",
                 "back": "Trước",
                 "next": "Tiếp",
@@ -1625,16 +1722,16 @@
                 "teamNone": "Không có nhóm",
                 "reportsToLabel": "Báo cáo cho",
                 "reportsToNone": "Không có quản lý",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "Chọn: {scope}",
+                "parentPlaceholder": "Chọn…",
+                "parentRequired": "Hãy chọn đối tượng mà tác nhân trực thuộc để tiếp tục.",
+                "noMissions": "Bạn chưa có sứ mệnh nào. Hãy tạo một sứ mệnh để giới hạn phạm vi tác nhân tại đây.",
+                "noWorks": "Bạn chưa có Work nào. Hãy tạo một Work để giới hạn phạm vi tác nhân tại đây.",
+                "noIdeas": "Bạn chưa có ý tưởng nào. Hãy thêm một ý tưởng để giới hạn phạm vi tác nhân tại đây.",
+                "templateStepTitle": "Bắt đầu từ mẫu (tùy chọn)",
+                "startFromScratch": "Bắt đầu từ đầu",
+                "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi toàn bộ tenant.",
+                "nextDisabledReason": "Hãy chọn đối tượng mà tác nhân trực thuộc hoặc chọn phạm vi toàn bộ tenant để tiếp tục."
             },
             "settings": {
                 "identity": {
@@ -1718,44 +1815,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Thẻ điểm",
+                "empty": "Chưa có chỉ số nào. Hãy thêm mục tiêu định lượng để đo được kết quả của tác nhân này.",
+                "addMetric": "Thêm chỉ số",
+                "edit": "Chỉnh sửa",
+                "cancel": "Hủy",
+                "save": "Lưu thẻ điểm",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Vượt mục tiêu",
+                    "onTrack": "Đúng tiến độ",
+                    "behind": "Dưới mục tiêu",
+                    "critical": "Nghiêm trọng"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "Chỉ số",
+                    "target": "Mục tiêu",
+                    "current": "Hiện tại",
+                    "floor": "Mức sàn",
+                    "stretch": "Mục tiêu thách thức",
+                    "period": "Kỳ"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Hàng tuần",
+                    "monthly": "Hàng tháng",
+                    "quarterly": "Hàng quý"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Đã lưu thẻ điểm",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "Mỗi chỉ số cần có tên",
+                    "numbersRequired": "Mục tiêu và giá trị phải là số",
+                    "saveFailed": "Không thể lưu thẻ điểm"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "Hoặc",
+            "createManually": "Tạo tác nhân thủ công",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "Mô tả tác nhân bạn muốn",
+                "minLength": "Hãy mô tả tác nhân của bạn thêm vài từ.",
+                "submitTitle": "Tạo tác nhân này",
                 "examples": {
                     "researchAssistant": "vd. “Trợ lý nghiên cứu thu thập các bài báo về an toàn AI và tóm tắt chúng hằng tuần”",
                     "contentEditor": "vd. “Biên tập viên viết lại mô tả trong danh bạ của chúng tôi với một giọng văn thống nhất”",
@@ -1764,77 +1861,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "Xem tất cả",
+                "ariaLabel": "Chọn một mẫu tác nhân"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "Tất cả mẫu",
+                "yourTemplates": "Mẫu của bạn",
+                "yourTemplatesEmpty": "Các tác nhân bạn tạo sẽ xuất hiện tại đây dưới dạng mẫu có thể tái sử dụng.",
+                "openInWizard": "Mở trong trình hướng dẫn",
+                "browsePage": "Mở trang duyệt mẫu đầy đủ"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Tác nhân",
+                "sessions": "Phiên",
                 "archived": "Đã lưu trữ",
-                "teams": "Teams"
+                "teams": "Nhóm"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Phiên",
+                "subtitle": "Mọi lượt chạy tác nhân trên các tác nhân và Works của bạn: hoạt động trực tiếp, token, chi phí và cổng chất lượng ở cùng một nơi.",
+                "openInRuns": "Mở trong Lượt chạy",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "Trong hàng đợi",
+                    "running": "Đang chạy",
+                    "completed": "Hoàn thành",
+                    "failed": "Thất bại",
+                    "cancelled": "Đã hủy"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Đang chờ phản hồi",
+                "queuedConcurrency": "Đang chờ chỗ trống để chạy đồng thời",
+                "tokens": "{count} token",
+                "attach": "Tham gia dòng lệnh",
+                "notStarted": "Chưa bắt đầu",
+                "filterStatusAll": "Tất cả trạng thái",
+                "filterWorkAll": "Tất cả Works",
+                "groupByWork": "Nhóm theo Work",
+                "noWork": "Không có Work",
+                "emptyTitle": "Chưa có phiên nào",
+                "emptyBody": "Các lượt chạy xuất hiện tại đây ngay khi một tác nhân bắt đầu làm việc. Phiên trong hàng đợi đang chờ chỗ trống để chạy đồng thời, phiên đang chạy đang thực sự làm việc, còn phiên đang chờ phản hồi cần được trả lời rồi mới tiếp tục.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
+                    "title": "Chi tiết phiên",
+                    "backToSessions": "Quay lại Phiên",
+                    "refresh": "Làm mới",
+                    "openTerminal": "Mở dòng lệnh",
+                    "viewTask": "Xem Task",
                     "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "messagesChip": "{count} tin nhắn",
+                    "toolCallsChip": "{count} lệnh gọi công cụ",
+                    "filesChip": "{count} tệp",
+                    "filesTouched": "Tệp đã tác động",
+                    "filesCountOnly": "{count} tệp đã thay đổi (đường dẫn không được ghi lại cho lượt chạy này)",
+                    "timeline": "Dòng thời gian",
+                    "emptyTimeline": "Chưa có mục dòng thời gian nào được ghi lại cho lượt chạy này.",
+                    "loadMore": "Tải thêm mục",
+                    "captureTruncated": "Các mục cũ hơn đã được lược bỏ: đã đạt giới hạn ghi lại của lượt chạy này.",
+                    "roleUser": "Bạn",
+                    "roleAgent": "Tác nhân",
+                    "unknownTool": "công cụ",
+                    "toolError": "lỗi",
+                    "toolArgs": "Đối số",
+                    "toolResult": "Kết quả",
+                    "noPreview": "Không có bản xem trước nào được ghi lại cho lệnh gọi này.",
+                    "previewTruncated": "Bản xem trước đã bị cắt bớt",
+                    "callId": "ID lệnh gọi",
+                    "chatMessage": "Tin nhắn trò chuyện",
+                    "memorySession": "Phiên bộ nhớ",
+                    "steerPlaceholder": "Gửi tin nhắn đến lượt chạy này…",
+                    "steerSend": "Gửi",
+                    "steerQueued": "Tin nhắn đã vào hàng đợi và sẽ được đưa vào lượt chạy đang diễn ra.",
+                    "steerNewRun": "Lượt chạy này đã kết thúc. Hãy bắt đầu một lượt chạy mới để tiếp tục.",
+                    "interrupt": "Ngắt",
+                    "cancel": "Hủy",
+                    "runBy": "Chạy bởi {agent}",
+                    "receiptHeading": "Biên nhận"
+                },
+                "viewToggle": {
+                    "sessions": "Phiên",
+                    "ledger": "Sổ lượt chạy"
                 }
             },
             "archived": {
@@ -1870,24 +1973,24 @@
                 "error": "Không thể xóa Agent"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Tác nhân cộng tác",
+                "description": "Chọn những tác nhân mà tác nhân này có thể tạo làm cộng tác viên cho các Task con. Việc ủy quyền cho tác nhân chưa được bật tại đây sẽ bị từ chối.",
+                "empty": "Chưa có tác nhân nào khác. Hãy tạo thêm một tác nhân để bật làm cộng tác viên.",
+                "enabledCount": "Đã bật: {count}",
+                "noTitle": "Chưa đặt vai trò",
+                "toggleFailed": "Không thể cập nhật cộng tác viên",
+                "reset": "Xóa quy tắc",
+                "legacyNote": "Khi không có cộng tác viên nào được bật, tác nhân này chỉ có thể giao Task con cho chính nó."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "Máy chủ MCP",
+                "subtitle": "Chọn những kết nối MCP mà tác nhân này có thể dùng. Các kết nối của toàn tenant được kế thừa trừ khi bị ghi đè tại đây.",
+                "activeCount": "Đang hoạt động: {count}",
+                "empty": "Chưa cấu hình kết nối MCP nào. Hãy thêm trong Cài đặt → Kết nối.",
+                "inherited": "Kế thừa",
+                "overridden": "Đã ghi đè",
+                "connectionDisabled": "Kết nối đã tắt",
+                "revert": "Hoàn nguyên"
             },
             "capabilities": {
                 "title": "Khả năng",
@@ -1919,32 +2022,32 @@
                     "empty": "Chưa có kỹ năng nào được gắn."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "Kết nối MCP",
+                    "description": "Những kết nối MCP mà tác nhân này có thể dùng. Các kết nối của toàn tenant được kế thừa trừ khi tác nhân này ghi đè chúng.",
+                    "inherited": "Kế thừa từ tenant",
+                    "overridden": "Đã ghi đè",
+                    "connectionDisabled": "Kết nối đã tắt",
+                    "revert": "Đặt lại về kế thừa",
+                    "manage": "Quản lý máy chủ MCP",
+                    "empty": "Chưa cấu hình kết nối MCP nào. Hãy thêm trong Cài đặt → Kết nối."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Kho mã",
+                    "description": "Các kho mã bạn đã đăng ký mà tác nhân này có thể làm việc trong đó. Kho mã bắt nguồn từ một Work được quản lý cùng Work đó và chỉ hiển thị ở dạng chỉ đọc tại đây.",
+                    "source": "Nguồn: {source}",
+                    "attached": "Đã gắn",
+                    "notAttached": "Chưa gắn",
+                    "manage": "Quản lý kho mã",
+                    "empty": "Bạn chưa đăng ký kho mã nào.",
+                    "toggleError": "Không thể cập nhật việc gắn kho mã"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Môi trường",
+                    "description": "Công thức môi trường chạy mà tác nhân này dùng để chạy. Chỉ có thể gán các môi trường đã xuất bản.",
+                    "none": "Không có (mặc định)",
+                    "manage": "Quản lý môi trường",
+                    "empty": "Chưa có môi trường nào được xuất bản. Hãy tạo trong Cài đặt → Môi trường.",
+                    "saved": "Đã cập nhật môi trường"
                 },
                 "initScript": {
                     "title": "Tập lệnh khởi tạo",
@@ -1956,34 +2059,64 @@
                     "tooLong": "Tập lệnh khởi tạo vượt quá 16 KB."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Nơi thực thi",
+                    "description": "Nơi công việc của tác nhân này chạy khi có máy được đăng ký trong Fleet của bạn: ghim tác nhân vào một trong các node của bạn và xem quy tắc định tuyến đang có hiệu lực với tài khoản của bạn.",
+                    "manage": "Quản lý Fleet",
+                    "nodeLabel": "Node ưu tiên",
+                    "nodeHelper": "Khi đã chọn một node, các tác vụ của tác nhân này chỉ được giao cho máy đó. Hãy chọn máy có checkout, thông tin xác thực hoặc phần cứng mà công việc cần. Với “Node bất kỳ”, máy nào của bạn đang rảnh sẽ nhận tác vụ.",
+                    "anyNode": "Node bất kỳ",
+                    "missingNode": "Một node không còn được đăng ký",
+                    "hintOffline": "{name} đang ngoại tuyến. Các tác vụ của tác nhân này sẽ chờ cho đến khi node báo về trở lại.",
+                    "hintDraining": "{name} đã bị rút việc (tạm dừng hoặc bị tắt). Các tác vụ của tác nhân này sẽ chờ cho đến khi node hoạt động trở lại.",
+                    "hintMissing": "Node ưu tiên đã bị gỡ khỏi Fleet của bạn. Các tác vụ của tác nhân này sẽ chờ một máy không còn tồn tại. Hãy chọn node khác hoặc “Node bất kỳ”.",
+                    "noNodes": "Chưa có máy nào được đăng ký trong Fleet của bạn, nên không có nơi nào để ghim tác nhân này.",
+                    "noNodesLink": "Đăng ký một máy trong Cài đặt → Fleet",
+                    "affinityPersonalScope": "Chỉ có thể đặt node ưu tiên cho tác nhân của Tổ chức. Hãy chuyển sang không gian làm việc của Tổ chức để ghim tác nhân này vào một máy.",
+                    "affinityUnavailable": "Hiện không thể tải node ưu tiên. Hãy tải lại trang để thử lại.",
+                    "saved": "Đã lưu node ưu tiên",
+                    "cleared": "Đã xóa node ưu tiên. Node nào của bạn cũng có thể nhận việc của tác nhân này",
+                    "routingLabel": "Định tuyến thực thi",
+                    "routingAccountDefault": "Mặc định của tài khoản bạn.",
+                    "routingPlatformDefault": "Mặc định của nền tảng: tài khoản của bạn chưa cấu hình gì.",
+                    "routingOverrides": "{count, plural, other {# thiết lập ghi đè của Work hoặc Mục tiêu được ưu tiên cho các lượt chạy trong phạm vi riêng của chúng.}}",
+                    "routingUnavailable": "Hiện không thể tải định tuyến thực thi.",
+                    "routingChange": "Thay đổi trong Cài đặt → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Mức truy cập",
+                    "description": "Chọn những gì tác nhân này được làm qua từng nhà cung cấp có hỗ trợ mức truy cập. Hãy bắt đầu ở phạm vi hẹp: bạn có thể mở rộng sau mà không cần kết nối lại.",
+                    "pickerLabel": "Mức truy cập cho {provider}",
+                    "levels": {
+                        "read": "Chỉ đọc",
+                        "write": "Đọc và ghi"
+                    },
+                    "levelHints": {
+                        "read": "Tra cứu thông tin. Không bao giờ thay đổi gì.",
+                        "write": "Tra cứu thông tin và thực hiện thay đổi."
+                    },
+                    "narrowed": "Mức đang có hiệu lực: {level} (thiết lập thu hẹp: {scope})",
+                    "none": "Không có quyền truy cập",
+                    "scopes": {
+                        "default": "nền tảng",
+                        "tenant": "tenant",
+                        "organization": "tổ chức",
+                        "work": "Work",
+                        "agent": "tác nhân"
+                    },
+                    "unavailable": "Không thể tải mức truy cập hiện tại.",
+                    "reapproval": "{provider} cần được phê duyệt thêm một lần nữa thì tác nhân mới có thể thực hiện thay đổi qua đó.",
+                    "reapprovalLink": "Kết nối lại trong Plugin",
+                    "saved": "Đã lưu mức truy cập cho {provider}",
+                    "appliesNext": "Thay đổi được áp dụng từ lần gọi công cụ tiếp theo của tác nhân này. Không có gì phải khởi động lại.",
+                    "blockedByExistingRule": "Bị chặn bởi một quy tắc hiện có: {rules}. Mức truy cập không bao giờ xóa quy tắc đã thêm trên tác nhân này. Hãy bật lại công cụ để dùng mức này."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "Nhắn tin cho {agent}",
+            "subTabsLabel": "Các mục của Tác nhân",
+            "agentsChartCta": "Sơ đồ tổ chức tác nhân",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Skill",
+                "subtitle": "Các Skill mà tác nhân của bạn có thể dùng: Skill đã cài đặt, Skill có trong danh mục và Skill tùy chỉnh do bạn viết."
             }
         },
         "runsPage": {
@@ -12944,10 +13077,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "Chưa cấu hình môi trường chạy tác vụ nền.",
+            "message": "Bản cài đặt này không thể chạy tác nhân cho đến khi môi trường chạy tác vụ nền (ví dụ: thông tin xác thực Trigger.dev) được thiết lập.",
+            "docsLink": "Hướng dẫn thiết lập",
+            "dismiss": "Đóng"
         },
         "runner": {
             "label": "Runner",
@@ -13319,11 +13452,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Sơ đồ tổ chức tác nhân",
+            "subtitle": "Cách các tác nhân của bạn được tổ chức: nhóm và tuyến báo cáo, không bao gồm thành viên là người.",
+            "backToAgents": "Quay lại Tác nhân",
+            "empty": "Chưa có tác nhân nào. Hãy tạo một tác nhân, tác nhân đó sẽ xuất hiện tại đây.",
+            "noOrg": "Hãy tạo một tổ chức trước. Sơ đồ tổ chức tác nhân được vẽ riêng cho từng tổ chức."
         },
         "appLauncher": {
             "controlLabel": "Trình khởi chạy ứng dụng",

@@ -1562,16 +1562,16 @@
         },
         "agentsPage": {
             "title": "Агенты",
-            "subtitle": "Ваши коллеги ИИ. Каждый из них несет душу (кто они такие), инструкции и бюджет — и действует в рамках Миссий, Работ или вашего всего арендатора.",
+            "subtitle": "Ваши ИИ-коллеги. У каждого есть душа (кто он такой), инструкции и бюджет; каждый работает с миссиями, Works или со всем вашим рабочим пространством.",
             "newAgent": "+ Новый агент",
             "empty": {
                 "title": "Пока нет агентов.",
-                "subtitle": "Создайте своего первого агента для делегации повторяющейся работы. Агенты с областью действия на уровне арендатора действуют по всему вашему аккаунту; те, что ограничены миссией или работой, остаются сфокусированными на одной цели."
+                "subtitle": "Создайте первого агента, чтобы делегировать повторяющуюся работу. Агенты с областью действия «Рабочее пространство» действуют во всём вашем аккаунте, а ограниченные миссией или Work сосредоточены на одном объекте."
             },
             "card": {
-                "scopeTenant": "Арендатор",
+                "scopeTenant": "Рабочее пространство",
                 "scopeMission": "Миссия",
-                "scopeWork": "Работа",
+                "scopeWork": "Work",
                 "scopeIdea": "Идея",
                 "statusDraft": "Черновик",
                 "statusActive": "Активный",
@@ -1582,16 +1582,16 @@
                 "noTitle": "(без названия)",
                 "noCadence": "Нет ритма",
                 "cadencePrefix": "Ритм:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "Запускается по расписанию",
+                "runsOnScheduleNext": "Запускается по расписанию · следующий запуск {time}",
+                "runsWhenAssigned": "Запускается, когда получает работу",
+                "lastRun": "Последний запуск {time} · {status}",
+                "lastRunCompleted": "завершён",
+                "lastRunFailed": "ошибка",
+                "lastRunCancelled": "отменён",
+                "lastRunDispatchFailed": "не удалось начать",
+                "lastRunRecoveredStuck": "восстановлен после зависания",
+                "lastRunUnknown": "результат неизвестен"
             },
             "tabs": {
                 "dashboard": "Панель управления",
@@ -1607,16 +1607,113 @@
                 "computer": "Компьютер",
                 "inbox": "Входящие"
             },
+            "email": {
+                "policy": {
+                    "title": "Правила отправки",
+                    "description": "Ждут ли письма этого агента вашего решения и сколько он может отправлять. Лимиты проверяются в момент отправки письма: ничто из написанного агентом не может их повысить.",
+                    "modeLabel": "Одобрение",
+                    "modeDraftReview": "Черновик на проверку: ничего не отправляется, пока вы не одобрите",
+                    "modeAutoSend": "Автоотправка: агент отправляет письма сам, в пределах лимитов ниже",
+                    "modeSource": {
+                        "platform": "Сейчас действует значение платформы по умолчанию",
+                        "organization": "Сейчас действует значение вашей организации по умолчанию",
+                        "inbox": "Задано для этого агента"
+                    },
+                    "autoSendConfirm": "Отключить этап одобрения? Этот агент будет отправлять письма, не показывая их сначала вам. Лимиты отправки продолжат действовать.",
+                    "keepGate": "Оставить этап",
+                    "turnItOff": "Отключить",
+                    "limitsTitle": "Лимиты отправки",
+                    "limitsHint": "Оставьте поле пустым, чтобы унаследовать значение. Когда у этого агента есть свои настройки, лимит, который больше нигде не задан, равен рекомендуемому числу. 0 означает, что для этого агента лимита нет.",
+                    "enforcedOff": "Лимиты отправки отключены в этой установке.",
+                    "pausedUntil": "Приостановлено: достигнут дневной лимит. Отправка возобновится автоматически в {time}.",
+                    "usage": "{used} из {cap}",
+                    "usageUnlimited": "{used} · без лимита",
+                    "sourceLabel": "источник: {source}",
+                    "source": {
+                        "platform": "платформа",
+                        "organization": "ваша организация",
+                        "inbox": "этот агент",
+                        "recommended": "рекомендуемые лимиты",
+                        "unconfigured": "ничего не настроено"
+                    },
+                    "noLimitsTitle": "Для этого агента не настроены лимиты отправки",
+                    "noLimitsConfigured": "Лимит для этого агента нигде не задан: ни в его собственных настройках, ни в его организации, ни в этой установке. Поэтому он отправляет письма точно так же, как раньше, без собственного лимита. Примените рекомендуемые лимиты, чтобы защитить его. Отправок за 24 часа: {daily}; отправок в минуту: {perMinute}; получателей за 5 минут: {recipients}; получателей в одном письме: {perMessage}.",
+                    "applyRecommended": "Применить рекомендуемые лимиты",
+                    "recommendedApplied": "Рекомендуемые лимиты применены",
+                    "notConfigured": "Без лимита: не настроено",
+                    "usageNotConfigured": "{used} · без лимита: не настроено",
+                    "windows": {
+                        "recipientsPerMessage": "Получатели в одном письме",
+                        "inboxBurst": "Отправки за последнюю минуту",
+                        "inboxRecipients": "Получатели за последние 5 минут",
+                        "inboxDaily": "Отправки за последние 24 часа",
+                        "workspaceDaily": "Отправки аккаунта за последние 24 часа",
+                        "workspaceMonthly": "Отправки аккаунта за последние 30 дней"
+                    },
+                    "fields": {
+                        "dailySendCap": "Отправки за 24 часа",
+                        "burstSendCap": "Отправки в минуту",
+                        "recipientBurstCap": "Получатели за 5 минут",
+                        "recipientsPerMessageCap": "Получатели в одном письме"
+                    },
+                    "inheritPlaceholder": "Унаследовать",
+                    "invalidNumber": "Введите целое число от 0 или оставьте поле пустым.",
+                    "save": "Сохранить",
+                    "saving": "Сохранение…",
+                    "saved": "Правила отправки сохранены",
+                    "saveFailed": "Не удалось сохранить правила отправки."
+                },
+                "addresses": {
+                    "title": "Адреса",
+                    "description": "С каких ваших адресов электронной почты этот агент отправляет письма и на какие получает.",
+                    "empty": "Этому агенту пока не назначен ни один адрес.",
+                    "noAddresses": "У вас пока нет адресов электронной почты.",
+                    "manage": "Управлять адресами электронной почты",
+                    "usedFor": "Назначение",
+                    "sending": "Отправка",
+                    "receiving": "Получение",
+                    "choose": "Выберите адрес",
+                    "add": "Назначить",
+                    "remove": "Убрать",
+                    "duplicate": "Этот адрес уже назначен для этой цели.",
+                    "failed": "Не удалось обновить адреса этого агента."
+                },
+                "drafts": {
+                    "status": {
+                        "received": "Получено",
+                        "draft": "Черновик",
+                        "revising": "Дорабатывается",
+                        "scheduled": "Запланировано",
+                        "sending": "Отправляется",
+                        "sent": "Отправлено",
+                        "failed": "Ошибка",
+                        "escalated": "Передано человеку",
+                        "discarded": "Отклонено",
+                        "blocked": "Заблокировано"
+                    },
+                    "waiting": "{count, plural, one {# черновик ждёт} few {# черновика ждут} many {# черновиков ждут} other {# черновика ждут}} вашего одобрения.",
+                    "approve": "Одобрить и отправить",
+                    "discard": "Отклонить",
+                    "approved": "Одобрено: письмо отправлено.",
+                    "discarded": "Черновик отклонён. Ничего не отправлено.",
+                    "alreadyDecided": "По этому черновику уже принято решение.",
+                    "sendLimit": "Не отправлено: {used} из {cap} ({limit}). Место в лимите освободится примерно через {minutes} мин.",
+                    "sendLimitRecipients": "Не отправлено: число получателей этого письма: {used}, а лимит: {cap}.",
+                    "approvalRequired": "Прежде чем это письмо можно будет отправить, его должен одобрить человек.",
+                    "kept": "Черновик сохранён.",
+                    "failed": "Не удалось отправить этот черновик."
+                }
+            },
             "newDialog": {
                 "title": "Новый агент",
                 "step1Title": "Выберите область действия",
                 "step2Title": "Назовите своего агента",
                 "nameLabel": "Имя",
                 "namePlaceholder": "например: CEO, Рецензент, Создатель контента",
-                "scopeTenantDesc": "Действует по всему вашему арендатору",
+                "scopeTenantDesc": "Действует во всём вашем рабочем пространстве",
                 "scopeMissionDesc": "Ограничен одной миссией",
-                "scopeWorkDesc": "Ограничен одной работой",
-                "scopeIdeaDesc": "Ограничена одной идеей",
+                "scopeWorkDesc": "Ограничен одним Work",
+                "scopeIdeaDesc": "Ограничен одной идеей",
                 "cancel": "Отмена",
                 "back": "Назад",
                 "next": "Далее",
@@ -1625,16 +1722,16 @@
                 "teamNone": "Без команды",
                 "reportsToLabel": "Подчиняется",
                 "reportsToNone": "Без менеджера",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "Выберите: {scope}",
+                "parentPlaceholder": "Выберите…",
+                "parentRequired": "Чтобы продолжить, выберите миссию, Work или идею, к которой относится агент.",
+                "noMissions": "У вас пока нет миссий: создайте миссию, чтобы ограничить ею агента.",
+                "noWorks": "У вас пока нет Works: создайте Work, чтобы ограничить им агента.",
+                "noIdeas": "У вас пока нет идей: добавьте идею, чтобы ограничить ею агента.",
+                "templateStepTitle": "Начните с шаблона (необязательно)",
+                "startFromScratch": "Начать с нуля",
+                "pickParentHint": "Чтобы продолжить, выберите выше объект типа {scope} или область действия «Арендатор».",
+                "nextDisabledReason": "Чтобы продолжить, выберите миссию, Work или идею, к которой относится агент, или область действия «Арендатор»."
             },
             "settings": {
                 "identity": {
@@ -1718,44 +1815,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "Карта показателей",
+                "empty": "Показателей пока нет. Добавьте цели в цифрах, чтобы результаты этого агента можно было измерить.",
+                "addMetric": "Добавить показатель",
+                "edit": "Изменить",
+                "cancel": "Отмена",
+                "save": "Сохранить карту показателей",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "Перевыполнено",
+                    "onTrack": "По плану",
+                    "behind": "Отстаёт",
+                    "critical": "Критично"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "Показатель",
+                    "target": "Цель",
+                    "current": "Текущее",
+                    "floor": "Минимум",
+                    "stretch": "Амбициозная цель",
+                    "period": "Период"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "Еженедельно",
+                    "monthly": "Ежемесячно",
+                    "quarterly": "Ежеквартально"
                 },
-                "saved": "Scorecard saved",
+                "saved": "Карта показателей сохранена",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "У каждого показателя должно быть название",
+                    "numbersRequired": "Цели и значения должны быть числами",
+                    "saveFailed": "Не удалось сохранить карту показателей"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "Или",
+            "createManually": "Создать агента вручную",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "Опишите агента, который вам нужен",
+                "minLength": "Опишите агента ещё несколькими словами.",
+                "submitTitle": "Создать этого агента",
                 "examples": {
                     "researchAssistant": "например, «Ассистент-исследователь, который собирает статьи о безопасности ИИ и каждую неделю делает по ним сводку»",
                     "contentEditor": "например, «Редактор, который переписывает описания в нашем каталоге в едином стиле»",
@@ -1764,77 +1861,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "Показать все",
+                "ariaLabel": "Выберите шаблон агента"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "Все шаблоны",
+                "yourTemplates": "Ваши шаблоны",
+                "yourTemplatesEmpty": "Созданные вами агенты появятся здесь как шаблоны для повторного использования.",
+                "openInWizard": "Открыть в мастере",
+                "browsePage": "Открыть полный обзор шаблонов"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "Агенты",
+                "sessions": "Сеансы",
                 "archived": "Архив",
-                "teams": "Teams"
+                "teams": "Команды"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "Сеансы",
+                "subtitle": "Все запуски ваших агентов и Works: активность в реальном времени, токены, стоимость и шлюзы качества в одном месте.",
+                "openInRuns": "Открыть в разделе «Запуски»",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "В очереди",
+                    "running": "Выполняется",
+                    "completed": "Завершено",
+                    "failed": "Ошибка",
+                    "cancelled": "Отменено"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "Ждёт ответа",
+                "queuedConcurrency": "Ждёт свободного слота для одновременных запусков",
+                "tokens": "Токены: {count}",
+                "attach": "Подключиться к терминалу",
+                "notStarted": "Не начато",
+                "filterStatusAll": "Все статусы",
+                "filterWorkAll": "Все Works",
+                "groupByWork": "Группировать по Work",
+                "noWork": "Без Work",
+                "emptyTitle": "Сеансов пока нет",
+                "emptyBody": "Запуски появляются здесь, как только агент начинает работать. Сеансы в очереди ждут свободного слота для одновременных запусков, выполняющиеся сеансы активно работают, а сеансам, которые ждут ответа, нужен ответ, чтобы продолжить.",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "Сведения о сеансе",
+                    "backToSessions": "Назад к сеансам",
+                    "refresh": "Обновить",
+                    "openTerminal": "Открыть терминал",
+                    "viewTask": "Открыть задачу",
+                    "viewTaskNamed": "Задача: {title}",
+                    "messagesChip": "Сообщения: {count}",
+                    "toolCallsChip": "Вызовы инструментов: {count}",
+                    "filesChip": "Файлы: {count}",
+                    "filesTouched": "Затронутые файлы",
+                    "filesCountOnly": "Изменено файлов: {count} (пути для этого запуска не записаны)",
+                    "timeline": "Хронология",
+                    "emptyTimeline": "В хронологии этого запуска пока нет записей.",
+                    "loadMore": "Загрузить ещё записи",
+                    "captureTruncated": "Более старые записи пропущены: запуск достиг лимита записей.",
+                    "roleUser": "Вы",
+                    "roleAgent": "Агент",
+                    "unknownTool": "инструмент",
+                    "toolError": "ошибка",
+                    "toolArgs": "Аргументы",
+                    "toolResult": "Результат",
+                    "noPreview": "Для этого вызова предпросмотр не сохранён.",
+                    "previewTruncated": "Предпросмотр сокращён",
+                    "callId": "ID вызова",
+                    "chatMessage": "Сообщение чата",
+                    "memorySession": "Сеанс памяти",
+                    "steerPlaceholder": "Отправьте сообщение в этот запуск…",
+                    "steerSend": "Отправить",
+                    "steerQueued": "Сообщение в очереди: оно будет вставлено в выполняющийся запуск.",
+                    "steerNewRun": "Этот запуск уже завершён: начните новый, чтобы продолжить.",
+                    "interrupt": "Прервать",
+                    "cancel": "Отменить",
+                    "runBy": "Запуск агента {agent}",
+                    "receiptHeading": "Квитанция"
+                },
+                "viewToggle": {
+                    "sessions": "Сеансы",
+                    "ledger": "Журнал"
                 }
             },
             "archived": {
@@ -1870,24 +1973,24 @@
                 "error": "Не удалось удалить агента"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "Агенты-соавторы",
+                "description": "Выберите, каких агентов этот агент может запускать как соавторов для подзадач. Делегирование агентам, которые здесь не включены, отклоняется.",
+                "empty": "Других агентов пока нет. Создайте ещё одного агента, чтобы включить его как соавтора.",
+                "enabledCount": "Включено: {count}",
+                "noTitle": "Роль не указана",
+                "toggleFailed": "Не удалось обновить соавтора",
+                "reset": "Сбросить правило",
+                "legacyNote": "Если не включён ни один соавтор, этот агент может делегировать подзадачи только самому себе."
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP-серверы",
+                "subtitle": "Выберите, какие подключения MCP может использовать этот агент. Подключения всего аккаунта наследуются, если не переопределены здесь.",
+                "activeCount": "Активных: {count}",
+                "empty": "Подключения MCP не настроены. Добавьте подключение в разделе Настройки → Connections.",
+                "inherited": "Унаследовано",
+                "overridden": "Переопределено",
+                "connectionDisabled": "Подключение отключено",
+                "revert": "Вернуть"
             },
             "capabilities": {
                 "title": "Возможности",
@@ -1919,32 +2022,32 @@
                     "empty": "Навыки ещё не привязаны."
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "Подключения MCP",
+                    "description": "Какие подключения MCP может использовать этот агент. Подключения всего аккаунта наследуются, если этот агент их не переопределяет.",
+                    "inherited": "Унаследовано от аккаунта",
+                    "overridden": "Переопределено",
+                    "connectionDisabled": "Подключение отключено",
+                    "revert": "Сбросить до унаследованного",
+                    "manage": "Управлять MCP-серверами",
+                    "empty": "Подключения MCP не настроены. Добавьте подключение в разделе Настройки → Connections."
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "Репозитории",
+                    "description": "Репозитории из вашего реестра, в которых может работать этот агент. Репозиториями, полученными из Work, управляют вместе с этим Work, здесь они показаны только для чтения.",
+                    "source": "Источник: {source}",
+                    "attached": "Привязан",
+                    "notAttached": "Не привязан",
+                    "manage": "Управлять репозиториями",
+                    "empty": "В вашем реестре пока нет репозиториев.",
+                    "toggleError": "Не удалось обновить привязку репозитория"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "Среда",
+                    "description": "Рецепт среды выполнения, в которой работает этот агент. Назначить можно только опубликованные среды.",
+                    "none": "Нет (по умолчанию)",
+                    "manage": "Управлять средами",
+                    "empty": "Опубликованных сред пока нет. Создайте среду в разделе Настройки → Environments.",
+                    "saved": "Среда обновлена"
                 },
                 "initScript": {
                     "title": "Стартовый скрипт",
@@ -1956,34 +2059,64 @@
                     "tooLong": "Стартовый скрипт превышает 16 КБ."
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "Выполнение",
+                    "description": "Где выполняется работа этого агента, когда в вашем Fleet зарегистрированы машины: закрепите агента за одним из своих узлов и посмотрите, какое правило маршрутизации действует для вашего аккаунта.",
+                    "manage": "Управлять Fleet",
+                    "nodeLabel": "Предпочитаемый узел",
+                    "nodeHelper": "Если узел выбран, задания этого агента выдаются только этой машине: выберите ту, на которой есть рабочая копия, учётные данные или оборудование, нужные для работы. С вариантом «Любой узел» их берёт любая ваша свободная машина.",
+                    "anyNode": "Любой узел",
+                    "missingNode": "Узел, который больше не зарегистрирован",
+                    "hintOffline": "{name} не в сети. Задания этого агента будут ждать, пока узел снова не выйдет на связь.",
+                    "hintDraining": "{name} выведен из работы (приостановлен или отключён). Задания этого агента будут ждать, пока узел не вернётся в работу.",
+                    "hintMissing": "Предпочитаемый узел удалён из вашего Fleet. Задания этого агента ждали бы машину, которой больше нет: выберите другой узел или «Любой узел».",
+                    "noNodes": "В вашем Fleet пока нет зарегистрированных машин, поэтому нет узла, за которым можно закрепить этого агента.",
+                    "noNodesLink": "Зарегистрировать машину в разделе Настройки → Fleet",
+                    "affinityPersonalScope": "Предпочитаемый узел можно задать только для агентов организации. Переключитесь на рабочее пространство организации, чтобы закрепить этого агента за машиной.",
+                    "affinityUnavailable": "Сейчас не удалось загрузить предпочитаемый узел. Обновите страницу, чтобы повторить попытку.",
+                    "saved": "Предпочитаемый узел сохранён",
+                    "cleared": "Предпочитаемый узел сброшен: работу этого агента может взять любой из ваших узлов",
+                    "routingLabel": "Маршрутизация выполнения",
+                    "routingAccountDefault": "Значение по умолчанию для вашего аккаунта.",
+                    "routingPlatformDefault": "Значение платформы по умолчанию: для вашего аккаунта пока ничего не настроено.",
+                    "routingOverrides": "{count, plural, one {# переопределение для Work или Цели имеет} few {# переопределения для Work или Цели имеют} many {# переопределений для Work или Цели имеют} other {# переопределения для Work или Цели имеют}} приоритет для запусков в своей области действия.",
+                    "routingUnavailable": "Сейчас не удалось загрузить маршрутизацию выполнения.",
+                    "routingChange": "Изменить в разделе Настройки → Fleet"
+                },
+                "accessLevels": {
+                    "title": "Уровни доступа",
+                    "description": "Выберите, что этот агент может делать через каждого провайдера, который поддерживает уровни доступа. Начните с узкого доступа: позже его можно расширить без повторного подключения.",
+                    "pickerLabel": "Уровень доступа для {provider}",
+                    "levels": {
+                        "read": "Только чтение",
+                        "write": "Чтение и запись"
+                    },
+                    "levelHints": {
+                        "read": "Просматривает данные. Никогда ничего не меняет.",
+                        "write": "Просматривает данные и вносит изменения."
+                    },
+                    "narrowed": "Действует: {level} (ограничено настройкой на этом уровне: {scope}).",
+                    "none": "Нет доступа",
+                    "scopes": {
+                        "default": "платформа",
+                        "tenant": "аккаунт",
+                        "organization": "организация",
+                        "work": "Work",
+                        "agent": "агент"
+                    },
+                    "unavailable": "Не удалось загрузить текущий уровень доступа.",
+                    "reapproval": "Для {provider} нужно ещё одно одобрение, прежде чем агенты смогут вносить с его помощью изменения.",
+                    "reapprovalLink": "Подключите его заново в разделе «Плагины»",
+                    "saved": "Уровень доступа для {provider} сохранён",
+                    "appliesNext": "Изменения вступят в силу при следующем вызове инструмента этим агентом. Ничего не перезапускается.",
+                    "blockedByExistingRule": "Заблокировано существующим правилом: {rules}. Уровни доступа никогда не удаляют правило, добавленное для этого агента. Включите инструмент снова, чтобы использовать этот уровень."
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "Написать {agent}",
+            "subTabsLabel": "Разделы агентов",
+            "agentsChartCta": "Оргструктура агентов",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "Навыки",
+                "subtitle": "Навыки, которые могут использовать ваши агенты: установленные, доступные в каталоге и собственные, написанные вами."
             }
         },
         "runsPage": {
@@ -12944,10 +13077,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "Среда выполнения фоновых заданий не настроена.",
+            "message": "Агенты не смогут запускаться в этой установке, пока не будет настроена среда выполнения заданий (например, учётные данные Trigger.dev).",
+            "docsLink": "Инструкция по настройке",
+            "dismiss": "Закрыть"
         },
         "runner": {
             "label": "Runner",
@@ -13319,11 +13452,11 @@
             }
         },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "Оргструктура агентов",
+            "subtitle": "Как организованы ваши агенты: команды и кто кому подчиняется, без участников-людей.",
+            "backToAgents": "Назад к агентам",
+            "empty": "Агентов пока нет. Создайте агента, и он появится здесь.",
+            "noOrg": "Сначала создайте организацию: оргструктура агентов строится отдельно для каждой организации."
         },
         "appLauncher": {
             "controlLabel": "Запуск приложений",
