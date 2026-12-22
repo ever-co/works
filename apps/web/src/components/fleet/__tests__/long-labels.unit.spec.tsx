@@ -109,6 +109,7 @@ vi.mock('../schedules/schedules.client', () => ({
 
 import { ComputerHeader } from '../computer/ComputerHeader';
 import { SessionCard } from '../sessions/SessionCard';
+import { SessionHeader } from '../sessions/SessionHeader';
 
 const node = {
     id: 'node-1',
@@ -145,5 +146,30 @@ describe('Fleet rows with long labels', () => {
         const title = screen.getByTestId('fleet-session-card-title');
         expect(title.parentElement).toHaveClass('flex-[1_1_10rem]');
         expect(title.closest('header')).toHaveClass('flex-wrap');
+    });
+
+    it('gives the title of a session page its own line when the state needs the room', () => {
+        const act = vi.fn();
+        render(
+            <SessionHeader
+                session={session}
+                nodeName="Studio desk"
+                viewerUserId="1"
+                now={new Date()}
+                role="viewer"
+                canDrive={false}
+                onTakeKeyboard={act}
+                onWatchOnly={act}
+                onRename={act}
+                onEnd={act}
+                onRestart={act}
+                onCopyLink={act}
+                onShortcuts={act}
+            />,
+        );
+
+        const title = screen.getByTestId('fleet-session-title');
+        expect(title.closest('h1')).toHaveClass('flex-wrap');
+        expect(title).toHaveAttribute('title', session.title);
     });
 });

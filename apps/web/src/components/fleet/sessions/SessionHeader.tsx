@@ -95,10 +95,16 @@ export function SessionHeader({
             </Link>
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 space-y-1">
-                    <h1 className="flex items-center gap-2 text-xl font-semibold text-text dark:text-text-dark">
-                        <KindIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
-                        <span className="truncate" data-testid="fleet-session-title">
-                            {session.title}
+                    <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl font-semibold text-text dark:text-text-dark">
+                        <span className="flex min-w-0 max-w-full items-center gap-2">
+                            <KindIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                            <span
+                                className="truncate"
+                                title={session.title}
+                                data-testid="fleet-session-title"
+                            >
+                                {session.title}
+                            </span>
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-sm font-normal text-text-muted dark:text-text-muted-dark">
                             {statusGlyph === 'none' ? (
