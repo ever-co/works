@@ -1174,7 +1174,7 @@
                 "appWorkPlaceholder": "选择一个 App Work",
                 "noAppWorks": "你还没有 App Work。请先在 Works 中添加一个。",
                 "summary": "每周一 08:00 UTC · 每周最多 {count} 个任务 · 每次运行 {amount}",
-                "backlogNote": "新任务会在待办列表中等待你批准。",
+                "backlogNote": "新任务会在“积压任务”中等待你批准。",
                 "suggestedGoals": "建议的目标（以草稿形式创建）：",
                 "rules": "推荐的应用规则：架构变更由人工合并，PR 不超过 {lines} 行",
                 "proposeRules": "提议这些规则",
@@ -2290,7 +2290,7 @@
                 "addExisting": "添加已有",
                 "newTask": "新任务",
                 "assignTitle": "添加已有任务",
-                "assignSubtitle": "从待办列表中选择一个任务，而不是再创建一个。",
+                "assignSubtitle": "从积压任务中选择一个任务，而不是再创建一个。",
                 "assignSearchPlaceholder": "搜索任务…",
                 "assignSearchLabel": "搜索任务",
                 "assignLoading": "正在加载任务…",
@@ -2522,7 +2522,7 @@
                 "saveError": "无法保存计划"
             },
             "status": {
-                "backlog": "待办",
+                "backlog": "积压任务",
                 "todo": "待办",
                 "in_progress": "进行中",
                 "in_review": "审核中",
@@ -2561,8 +2561,8 @@
                 "diffUnknown": "± 差异",
                 "priorityTooltip": "优先级：{label}",
                 "emptyBoardTitle": "还没有任务。",
-                "emptyBoardBody": "任务是您交给代理或自己承担的一项工作。创建任务后，它会进入“待办”，随时可以运行。",
-                "emptyBacklog": "待办列表中没有任务。",
+                "emptyBoardBody": "任务是您交给代理或自己承担的一项工作。创建任务后，它会进入“积压任务”，随时可以运行。",
+                "emptyBacklog": "没有积压任务。",
                 "emptyTodo": "没有排队的任务。",
                 "emptyInProgress": "没有正在运行的任务。",
                 "emptyInReview": "没有需要审核的任务。",
@@ -2577,7 +2577,7 @@
                 "errorOpenTable": "改为打开表格视图",
                 "columnErrorTitle": "无法加载此列。",
                 "transitionFailed": "无法移动此任务。",
-                "dropRefusedCancelled": "已取消的任务只能重新打开到“待办”列（Backlog 或 Todo）。"
+                "dropRefusedCancelled": "已取消的任务只能重新打开到“积压任务”或“待办”列。"
             },
             "runChip": {
                 "queued": "排队中",
@@ -4373,7 +4373,7 @@
                 "taskAssigned": "<b>{actor}</b> 分配了一项任务",
                 "taskBlockerAdded": "<b>{actor}</b> 为一项任务添加了阻塞",
                 "taskBlockerRemoved": "<b>{actor}</b> 移除了一项任务的阻塞",
-                "taskTransitioned": "<b>{actor}</b> 将一项任务移至{to, select, backlog {“待办”} todo {“待办”} in_progress {“进行中”} in_review {“审核中”} blocked {“受阻”} done {“完成”} cancelled {“已取消”} other {新状态}}",
+                "taskTransitioned": "<b>{actor}</b> 将一项任务移至{to, select, backlog {“积压任务”} todo {“待办”} in_progress {“进行中”} in_review {“审核中”} blocked {“受阻”} done {“完成”} cancelled {“已取消”} other {新状态}}",
                 "taskCommented": "<b>{actor}</b> 评论了一项任务",
                 "taskCompleted": "<b>{actor}</b> 完成了一项任务",
                 "taskMerged": "<b>{actor}</b> 为一项任务合并了{hasPrNumber, select, yes {拉取请求 #{prNumber}} other {一个拉取请求}}",
@@ -13049,7 +13049,7 @@
             },
             "autoStart": {
                 "always": "自动开始",
-                "manual": "保留在待办中"
+                "manual": "保留在积压任务中"
             },
             "detail": {
                 "title": "触发器",
@@ -14788,7 +14788,7 @@
         "githubTrigger": {
             "preset": {
                 "button": "GitHub：与我相关",
-                "created": "触发器已创建：审查请求、分配给您的事项以及您的拉取请求现在会成为待办中的任务。",
+                "created": "触发器已创建：审查请求、分配给您的事项以及您的拉取请求现在会成为“积压任务”中的任务。",
                 "failed": "无法创建 GitHub 触发器。"
             },
             "aboutMe": {

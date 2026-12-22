@@ -1174,7 +1174,7 @@
                 "appWorkPlaceholder": "เลือก App Work",
                 "noAppWorks": "คุณยังไม่มี App Work เพิ่มจาก Works ก่อน",
                 "summary": "ทุกวันจันทร์ 08:00 UTC · สูงสุด {count} งานต่อสัปดาห์ · {amount} ต่อการรัน",
-                "backlogNote": "งานใหม่จะรอการอนุมัติของคุณใน Backlog",
+                "backlogNote": "งานใหม่จะรอการอนุมัติของคุณใน “งานที่รอดำเนินการ”",
                 "suggestedGoals": "เป้าหมายที่แนะนำ (สร้างเป็นฉบับร่าง):",
                 "rules": "กฎของแอปที่แนะนำ: การเปลี่ยนสคีมาให้คนเป็นผู้ merge, PR ไม่เกิน {lines} บรรทัด",
                 "proposeRules": "เสนอกฎเหล่านี้",
@@ -2290,7 +2290,7 @@
                 "addExisting": "เพิ่มงานที่มีอยู่",
                 "newTask": "งานใหม่",
                 "assignTitle": "เพิ่มงานที่มีอยู่",
-                "assignSubtitle": "เลือกงานจากแบ็คล็อกของคุณ แทนการสร้างงานใหม่",
+                "assignSubtitle": "เลือกงานจากงานที่รอดำเนินการของคุณ แทนการสร้างงานใหม่",
                 "assignSearchPlaceholder": "ค้นหางาน…",
                 "assignSearchLabel": "ค้นหางาน",
                 "assignLoading": "กำลังโหลดงาน…",
@@ -2523,7 +2523,7 @@
             },
             "status": {
                 "backlog": "งานที่รอดำเนินการ",
-                "todo": "ทำต่อ",
+                "todo": "ต้องทำ",
                 "in_progress": "กำลังดำเนินการ",
                 "in_review": "รอการตรวจสอบ",
                 "blocked": "ถูกบล็อก",
@@ -2577,7 +2577,7 @@
                 "errorOpenTable": "เปิดมุมมองตารางแทน",
                 "columnErrorTitle": "โหลดคอลัมน์นี้ไม่สำเร็จ",
                 "transitionFailed": "ย้ายงานนี้ไม่สำเร็จ",
-                "dropRefusedCancelled": "งานที่ถูกยกเลิกเปิดใหม่ได้เฉพาะไปที่ “งานที่รอดำเนินการ” หรือ “ทำต่อ” เท่านั้น"
+                "dropRefusedCancelled": "งานที่ถูกยกเลิกเปิดใหม่ได้เฉพาะไปที่ “งานที่รอดำเนินการ” หรือ “ต้องทำ” เท่านั้น"
             },
             "runChip": {
                 "queued": "อยู่ในคิว",
@@ -4373,7 +4373,7 @@
                 "taskAssigned": "<b>{actor}</b> มอบหมายงาน",
                 "taskBlockerAdded": "<b>{actor}</b> เพิ่มตัวบล็อกให้งาน",
                 "taskBlockerRemoved": "<b>{actor}</b> นำตัวบล็อกออกจากงาน",
-                "taskTransitioned": "<b>{actor}</b> เปลี่ยนสถานะงานเป็น{to, select, backlog {งานที่รอดำเนินการ} todo {ทำต่อ} in_progress {กำลังดำเนินการ} in_review {รอการตรวจสอบ} blocked {ถูกบล็อก} done {เสร็จสิ้น} cancelled {ถูกยกเลิก} other {สถานะใหม่}}",
+                "taskTransitioned": "<b>{actor}</b> เปลี่ยนสถานะงานเป็น{to, select, backlog {งานที่รอดำเนินการ} todo {ต้องทำ} in_progress {กำลังดำเนินการ} in_review {รอการตรวจสอบ} blocked {ถูกบล็อก} done {เสร็จสิ้น} cancelled {ถูกยกเลิก} other {สถานะใหม่}}",
                 "taskCommented": "<b>{actor}</b> แสดงความคิดเห็นในงาน",
                 "taskCompleted": "<b>{actor}</b> ทำงานชิ้นหนึ่งเสร็จสิ้น",
                 "taskMerged": "<b>{actor}</b> ผสาน{hasPrNumber, select, yes {พูลรีเควสต์ #{prNumber} } other {พูลรีเควสต์}}สำหรับงาน",

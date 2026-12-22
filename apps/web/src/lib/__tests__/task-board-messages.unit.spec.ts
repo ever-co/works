@@ -1,4 +1,7 @@
+import { createTranslator } from 'next-intl';
+import { describe, expect, it } from 'vitest';
 import { describeAreaStrings } from './area-strings';
+import { localeMessages, localeNames } from './locale-messages';
 
 describeAreaStrings({
     name: 'Task board',
@@ -24,4 +27,27 @@ describeAreaStrings({
         section: ['nl'],
     },
     leafCount: 12,
+});
+
+const COLUMNS = [
+    'backlog',
+    'todo',
+    'in_progress',
+    'in_review',
+    'blocked',
+    'done',
+    'cancelled',
+] as const;
+
+describe('Task board columns', () => {
+    it.each(localeNames())('have a name of their own in %s', (locale) => {
+        const t = createTranslator({
+            locale,
+            messages: localeMessages(locale),
+            namespace: 'dashboard.tasksPage.status',
+        });
+        const names = COLUMNS.map((column) => t(column));
+
+        expect(new Set(names).size, names.join(', ')).toBe(names.length);
+    });
 });

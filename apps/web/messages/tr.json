@@ -1174,7 +1174,7 @@
                 "appWorkPlaceholder": "Bir App Work seçin",
                 "noAppWorks": "Henüz bir App Work’ünüz yok. Önce Works’ten bir tane ekleyin.",
                 "summary": "Her pazartesi 08:00 UTC · haftada en fazla {count} iş · çalıştırma başına {amount}",
-                "backlogNote": "Yeni işler Backlog’da onayınızı bekler.",
+                "backlogNote": "Yeni Görevler Bekleyenler’de onayınızı bekler.",
                 "suggestedGoals": "Önerilen hedefler (taslak olarak oluşturulur):",
                 "rules": "Önerilen uygulama kuralları: şema değişikliklerini bir kişi birleştirir, en fazla {lines} satırlık PR’lar",
                 "proposeRules": "Bu kuralları öner",
@@ -2290,7 +2290,7 @@
                 "addExisting": "Mevcut olanı ekle",
                 "newTask": "Yeni Görev",
                 "assignTitle": "Mevcut bir Görev ekle",
-                "assignSubtitle": "Yenisini oluşturmak yerine biriktirme listenizden bir Görev seçin.",
+                "assignSubtitle": "Yenisini oluşturmak yerine Bekleyenler’den bir Görev seçin.",
                 "assignSearchPlaceholder": "Görev ara…",
                 "assignSearchLabel": "Görev ara",
                 "assignLoading": "Görevler yükleniyor…",
@@ -2522,7 +2522,7 @@
                 "saveError": "Zamanlama kaydedilemedi"
             },
             "status": {
-                "backlog": "Yapılacaklar",
+                "backlog": "Bekleyenler",
                 "todo": "Yapılacak",
                 "in_progress": "Devam ediyor",
                 "in_review": "İncelemede",
@@ -2561,8 +2561,8 @@
                 "diffUnknown": "± değişiklikler",
                 "priorityTooltip": "Öncelik: {label}",
                 "emptyBoardTitle": "Henüz hiç Görev yok.",
-                "emptyBoardBody": "Görev, bir Ajana verdiğiniz veya kendiniz üstlendiğiniz bir iştir. Oluşturduğunuz Görev “Yapılacaklar” sütununa düşer ve çalıştırılmaya hazır bekler.",
-                "emptyBacklog": "Yapılacaklar sütunu boş.",
+                "emptyBoardBody": "Görev, bir Ajana verdiğiniz veya kendiniz üstlendiğiniz bir iştir. Oluşturduğunuz Görev “Bekleyenler” sütununa düşer ve çalıştırılmaya hazır bekler.",
+                "emptyBacklog": "Bekleyenler sütunu boş.",
                 "emptyTodo": "Sırada Görev yok.",
                 "emptyInProgress": "Devam eden Görev yok.",
                 "emptyInReview": "İncelenecek Görev yok.",
@@ -2577,7 +2577,7 @@
                 "errorOpenTable": "Bunun yerine Tablo görünümünü aç",
                 "columnErrorTitle": "Bu sütun yüklenemedi.",
                 "transitionFailed": "Bu Görev taşınamadı.",
-                "dropRefusedCancelled": "İptal edilen bir Görev yalnızca “Yapılacaklar” veya “Yapılacak” sütununda yeniden açılabilir."
+                "dropRefusedCancelled": "İptal edilen bir Görev yalnızca “Bekleyenler” veya “Yapılacak” sütununda yeniden açılabilir."
             },
             "runChip": {
                 "queued": "Sırada",
@@ -4373,7 +4373,7 @@
                 "taskAssigned": "<b>{actor}</b> · bir görev atandı",
                 "taskBlockerAdded": "<b>{actor}</b> · bir göreve engel eklendi",
                 "taskBlockerRemoved": "<b>{actor}</b> · bir görevden engel kaldırıldı",
-                "taskTransitioned": "<b>{actor}</b> · bir görev şu duruma taşındı: {to, select, backlog {Yapılacaklar} todo {Yapılacak} in_progress {Devam ediyor} in_review {İncelemede} blocked {Engellendi} done {Tamamlandı} cancelled {İptal edildi} other {yeni bir durum}}",
+                "taskTransitioned": "<b>{actor}</b> · bir görev şu duruma taşındı: {to, select, backlog {Bekleyenler} todo {Yapılacak} in_progress {Devam ediyor} in_review {İncelemede} blocked {Engellendi} done {Tamamlandı} cancelled {İptal edildi} other {yeni bir durum}}",
                 "taskCommented": "<b>{actor}</b> · bir göreve yorum yapıldı",
                 "taskCompleted": "<b>{actor}</b> · bir görev tamamlandı",
                 "taskMerged": "<b>{actor}</b> · bir görev için {hasPrNumber, select, yes {#{prNumber} numaralı pull request} other {bir pull request}} birleştirildi",
@@ -13049,7 +13049,7 @@
             },
             "autoStart": {
                 "always": "Otomatik başlat",
-                "manual": "Yapılacaklar’da bırak"
+                "manual": "Bekleyenler’de bırak"
             },
             "detail": {
                 "title": "Tetikleyici",
@@ -14788,7 +14788,7 @@
         "githubTrigger": {
             "preset": {
                 "button": "GitHub: beni ilgilendirenler",
-                "created": "Tetikleyici oluşturuldu: inceleme istekleri, atamalar ve Pull Request’leriniz artık \"Yapılacaklar\" listesinde göreve dönüşüyor.",
+                "created": "Tetikleyici oluşturuldu: inceleme istekleri, atamalar ve Pull Request’leriniz artık \"Bekleyenler\" listesinde göreve dönüşüyor.",
                 "failed": "GitHub tetikleyicisi oluşturulamadı."
             },
             "aboutMe": {

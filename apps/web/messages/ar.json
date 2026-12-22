@@ -2321,7 +2321,7 @@
                 "addExisting": "إضافة مهمة موجودة",
                 "newTask": "مهمة جديدة",
                 "assignTitle": "إضافة مهمة موجودة",
-                "assignSubtitle": "اختر مهمة من قائمة أعمالك المتراكمة بدلاً من إنشاء مهمة جديدة.",
+                "assignSubtitle": "اختر مهمة من قائمة الانتظار بدلاً من إنشاء مهمة جديدة.",
                 "assignSearchPlaceholder": "البحث في المهام…",
                 "assignSearchLabel": "البحث في المهام",
                 "assignLoading": "جارٍ تحميل المهام…",
@@ -2554,7 +2554,7 @@
             },
             "status": {
                 "backlog": "قائمة الانتظار",
-                "todo": "المهام",
+                "todo": "المطلوب إنجازه",
                 "in_progress": "قيد التنفيذ",
                 "in_review": "قيد المراجعة",
                 "blocked": "مُعطَّل",
@@ -2608,7 +2608,7 @@
                 "errorOpenTable": "فتح عرض الجدول بدلًا من ذلك",
                 "columnErrorTitle": "تعذّر تحميل هذا العمود.",
                 "transitionFailed": "تعذّر نقل هذه المهمة.",
-                "dropRefusedCancelled": "لا يمكن إعادة فتح مهمة ملغاة إلا في «قائمة الانتظار» أو «المهام»."
+                "dropRefusedCancelled": "لا يمكن إعادة فتح مهمة ملغاة إلا في «قائمة الانتظار» أو «المطلوب إنجازه»."
             },
             "runChip": {
                 "queued": "في قائمة الانتظار",
@@ -4613,7 +4613,7 @@
                 "taskAssigned": "<b>{actor}</b> · تم إسناد مهمة",
                 "taskBlockerAdded": "<b>{actor}</b> · تمت إضافة عائق إلى مهمة",
                 "taskBlockerRemoved": "<b>{actor}</b> · تمت إزالة عائق من مهمة",
-                "taskTransitioned": "<b>{actor}</b> · نُقلت مهمة إلى: {to, select, backlog {قائمة الانتظار} todo {المهام} in_progress {قيد التنفيذ} in_review {قيد المراجعة} blocked {مُعطَّل} done {مكتمل} cancelled {ملغى} other {حالة جديدة}}",
+                "taskTransitioned": "<b>{actor}</b> · نُقلت مهمة إلى: {to, select, backlog {قائمة الانتظار} todo {المطلوب إنجازه} in_progress {قيد التنفيذ} in_review {قيد المراجعة} blocked {مُعطَّل} done {مكتمل} cancelled {ملغى} other {حالة جديدة}}",
                 "taskCommented": "<b>{actor}</b> · أُضيف تعليق على مهمة",
                 "taskCompleted": "<b>{actor}</b> · اكتملت مهمة",
                 "taskMerged": "<b>{actor}</b> · تم دمج {hasPrNumber, select, yes {طلب السحب #{prNumber}} other {طلب سحب}} لإحدى المهام",
