@@ -332,7 +332,7 @@ export function DynamicPluginFields({
                             )}
                         >
                             <div className="px-5 py-3.5 border-b border-card-border dark:border-border-secondary-dark">
-                                <h3 className="text-sm font-semibold text-text dark:text-text-dark">
+                                <h3 className="text-base font-semibold text-text dark:text-text-dark">
                                     {group.title}
                                 </h3>
                                 {group.description && (
