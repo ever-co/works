@@ -5,22 +5,27 @@ vi.mock('../../../services/api.service', () => ({ getApiService: vi.fn() }));
 
 import { PluginSettingsPromptService } from '../plugin-settings-prompt.service';
 
-type Choice = { name: string; value: string };
+interface Choice {
+    name: string;
+    value: string;
+}
 
 /** Records each select prompt and answers the value the test picks. */
 class RecordingPromptService extends PluginSettingsPromptService {
     readonly selects: Choice[][] = [];
+    private readonly answer: string;
 
-    constructor(private readonly answer: string) {
+    constructor(answer: string) {
         super();
+        this.answer = answer;
     }
 
-    protected override async promptSelect<T extends string>(
+    protected override promptSelect<T extends string>(
         _message: string,
-        choices: Array<{ name: string; value: T }>,
+        choices: { name: string; value: T }[],
     ): Promise<T> {
         this.selects.push(choices);
-        return this.answer as T;
+        return Promise.resolve(this.answer as T);
     }
 }
 
