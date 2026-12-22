@@ -101,10 +101,17 @@ function sampleValues(message: string, numericValues: Readonly<Record<string, nu
 }
 
 /**
- * A placeholder, or ICU apostrophe quoting: `''` shows one apostrophe, and an apostrophe before a
- * syntax character shows the text up to the next apostrophe as it is.
+ * ICU apostrophe quoting, as the formatter reads it: `''` shows one apostrophe, and an apostrophe
+ * before one of the given syntax characters shows the text up to the next lone apostrophe, or to the
+ * end, as it is.
  */
-const TEXT_TOKEN = /''|'([{}#<|][^']*)'|\{\s*([A-Za-z0-9_]+)\s*\}/g;
+const QUOTING = (syntax: string) => `''|'([${syntax}](?:[^']|'')*)(?:'|$)`;
+
+/** A placeholder or quoted text of a message without a plural, where `#` is plain text. */
+const TEXT_TOKEN = new RegExp(`${QUOTING('{}<>')}|\\{\\s*([A-Za-z0-9_]+)\\s*\\}`, 'g');
+
+/** Inside a plural an apostrophe before `#` quotes as well; reading it so everywhere only hides more. */
+const QUOTED_TEXT = new RegExp(QUOTING('{}<>#'), 'g');
 
 function withSampleValues(message: string, values: Values): string {
     return message.replace(
@@ -114,11 +121,39 @@ function withSampleValues(message: string, values: Values): string {
                 return String(values[name]);
             }
             if (quoted !== undefined) {
-                return quoted;
+                return quoted.split("''").join("'");
             }
             return "'";
         },
     );
+}
+
+/** The message without the text an apostrophe hides from the formatter. */
+function withoutQuotedText(message: string): string {
+    return message.replace(QUOTED_TEXT, '');
+}
+
+/**
+ * The tags and formatted arguments of the English text that an apostrophe of the translation hides,
+ * as in `l'<b>aide</b> d'Ever`: the page then shows them as raw text.
+ */
+export function hiddenByQuoting(english: string, translation: string): string[] {
+    const visibleEnglish = withoutQuotedText(english);
+    const visibleTranslation = withoutQuotedText(translation);
+    const hidden: string[] = [];
+    for (const tag of tags(visibleEnglish)) {
+        const isVisible = tags(visibleTranslation).includes(tag);
+        if (!isVisible) {
+            hidden.push(`<${tag}>`);
+        }
+    }
+    for (const name of icuArguments(visibleEnglish)) {
+        const isVisible = icuArguments(visibleTranslation).includes(name);
+        if (!isVisible) {
+            hidden.push(`{${name}, ...}`);
+        }
+    }
+    return hidden;
 }
 
 /** The sample tokens an English render shows. */
@@ -239,6 +274,10 @@ export function describeAreaStrings(area: AreaStrings): void {
                         name,
                     );
                 }
+                expect(
+                    hiddenByQuoting(english, text),
+                    `${locale}: ${path} hides behind an apostrophe`,
+                ).toEqual([]);
 
                 const values = sampleValues(english, numericValues);
                 const rendered = markup(path, values);
