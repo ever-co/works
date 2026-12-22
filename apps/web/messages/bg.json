@@ -12743,6 +12743,182 @@
                 "stillNotDelivered": "Все още не е доставено: няма потвърждение от компютъра."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Работни копия на всички компютри",
+                "computerFilter": "Компютър",
+                "allComputers": "Всички компютри"
+            },
+            "tab": {
+                "title": "Работни копия на този компютър"
+            },
+            "actions": {
+                "scan": "Сканирай сега",
+                "scanAll": "Сканирай компютрите",
+                "scanning": "Сканиране…",
+                "fetch": "Fetch",
+                "refresh": "Обнови",
+                "archive": "Архивирай",
+                "restore": "Възстанови",
+                "archiveConfirm": "Премести в кошчето",
+                "cancel": "Отказ",
+                "new": "Ново работно копие",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Изтрий",
+                "forget": "Забрави",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Кошче ({count})",
+                "title": "Кошче",
+                "empty": "Кошчето е празно."
+            },
+            "errorTitles": {
+                "notFound": "Не е намерено",
+                "invalid": "Не е възможно",
+                "unreachable": "Няма връзка",
+                "consentMissing": "Не е разрешено на този компютър",
+                "permissionDenied": "Не е разрешено",
+                "confirmationRequired": "Нужно е вашето потвърждение",
+                "killSwitch": "Всички компютри са спрени",
+                "limitExceeded": "Твърде много наведнъж",
+                "unsupportedOnNode": "Този компютър още не може да прави това",
+                "busy": "Зает",
+                "operationFailed": "Операцията не завърши",
+                "internal": "Нещо се обърка"
+            },
+            "states": {
+                "consentMissing": "Управлението на работните копия изисква --manage на {name}. Изпълнете това на {name}:",
+                "offline": "{name} е офлайн: {count, plural, one {# работно копие е показано} other {# работни копия са показани}} по последни известни данни ({age}).",
+                "lastKnown": "Показани са последните известни данни: {hint}",
+                "empty": "Още няма работни копия. Добавете папка с код на компютър и го сканирайте.",
+                "loading": "Зареждане…"
+            },
+            "group": {
+                "unlinked": "Без хранилище",
+                "work": "Work „{name}“",
+                "noWork": "няма свързан Work",
+                "count": "{count, plural, one {# работно копие} other {# работни копия}} на {computers, plural, one {# компютър} other {# компютъра}}"
+            },
+            "age": {
+                "unknown": "преди известно време",
+                "m": "преди {value} мин",
+                "h": "преди {value} ч",
+                "d": "преди {value} д"
+            },
+            "codeFolders": {
+                "title": "Папки с код",
+                "total": "Работните копия заемат {size} на диска",
+                "lastScan": "Последно сканиране {age}",
+                "neverScanned": "Още не е сканиран",
+                "ofCap": "{count} от {cap}",
+                "unknown": "Сканирайте {name}, за да видите посочените на него папки.",
+                "none": "На {name} още няма посочени папки с код, затова се показват само worktree на задачите.",
+                "truncated": "{cap} или повече: стеснете папките с код на {name}.",
+                "setOnMachine": "Папките с код се задават на самата машина, никога оттук:"
+            },
+            "row": {
+                "missing": "Папката вече я няма на {name}",
+                "creating": "Създава се…",
+                "folderRemoved": "Папката е премахната",
+                "archived": "Преместено в кошчето {age}",
+                "taskRunning": "Тук работи изпълнение на задача",
+                "sessionRunning": "Тук работи сесия",
+                "lastKnown": "Последни данни {age}",
+                "found": "Намерено {age}",
+                "seen": "Проверено {age}",
+                "unknownComputer": "Неизвестен компютър",
+                "taskBadge": "Задача",
+                "containerBadge": "Контейнер",
+                "credentialStripped": "Адресът на отдалеченото хранилище съдържаше удостоверение: то е премахнато",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Да се премести ли {name} в кошчето? Самата папка не се променя.",
+            "disabled": {
+                "scan": "За сканиране компютърът трябва да е онлайн с --manage",
+                "offline": "{name} е офлайн",
+                "consentMissing": "Изисква --manage на {name}",
+                "notAllowed": "Само собственикът на {name} може да управлява работните копия на него",
+                "killSwitch": "Всички компютри са спрени",
+                "missing": "Папката вече я няма",
+                "archived": "В кошчето",
+                "creating": "Все още се създава",
+                "busy": "В това работно копие в момента се работи",
+                "folderRemoved": "Папката е премахната; не може да се възстанови",
+                "taskWorktree": "Worktree на задачите се синхронизират от техните изпълнения",
+                "discovered": "Работно копие, намерено на този компютър, може само да се забрави, никога да се изтрие"
+            },
+            "notices": {
+                "running": "Изпълнява се на компютъра…",
+                "fetchFailed": "Неуспешен fetch (код на изход {code}): {line}",
+                "fetched": "Направен fetch",
+                "refreshed": "Обновено",
+                "syncFailed": "Неуспешен {op} (код на изход {code}): {line}",
+                "pulled": "Направен pull",
+                "pushed": "Направен push"
+            },
+            "gitLine": {
+                "detached": "откачен HEAD",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# файл} other {# файла}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# комит още не е} other {# комита още не са}} в отдалеченото хранилище",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# комит е} other {# комита са}} в отдалеченото хранилище, но не и тук",
+                "uncommitted": "● без комит: {count}",
+                "clean": "✓ чисто",
+                "pr": "PR #{number} ({state})",
+                "notRead": "данните от git още не са прочетени"
+            },
+            "confirmPull": "Да се направи ли pull на {branch} на {name}? Само fast-forward.",
+            "confirmPush": "Да се направи ли push на {branch} към {remote}?",
+            "newDialog": {
+                "title": "Ново работно копие",
+                "where": "Компютър",
+                "offline": "офлайн",
+                "needsManage": "изисква --manage",
+                "how": "Как",
+                "clone": "Ново клонирано копие",
+                "worktree": "Worktree на работно копие на този компютър",
+                "repoUrl": "URL на хранилището",
+                "credentialNote": "Хранилище, обхванато от вашата инсталация на GitHub App, се клонира с краткотрайно удостоверение само за тази операция; публично хранилище се клонира без удостоверение.",
+                "parent": "Worktree на",
+                "chooseParent": "Изберете работно копие…",
+                "branch": "Клон",
+                "branchPlaceholder": "ще предложим име",
+                "branchNote": "Име, което вече е в отдалеченото хранилище или в друго работно копие, получава -2, -3, …",
+                "branchPlaceholderClone": "клонът по подразбиране на хранилището",
+                "branchNoteClone": "Оставете празно, за да останете на клона по подразбиране на хранилището.",
+                "container": "Изпълнявай сесиите в контейнер (папката е монтирана в /workspace)",
+                "containerWindows": "Не е налично на компютри с Windows",
+                "containerNoDocker": "Изисква Docker на {name}",
+                "sharedFolders": "Споделени папки (свързани, не копирани)",
+                "sharedFoldersNote": "Папки от изходното работно копие, които git игнорира, например node_modules: свързват се в новия worktree.",
+                "cost": "Заема място на диска на {name}. Не използва токени или кредити.",
+                "costWithSize": "Заема място на диска на {name} (около {size}). Не използва токени или кредити.",
+                "cancel": "Отказ",
+                "create": "Създай",
+                "creating": "Създаване…",
+                "failed": "Работното копие не можа да бъде създадено."
+            },
+            "deleteDialog": {
+                "title": "Изтриване на работно копие",
+                "forgetTitle": "Забравяне на работно копие",
+                "wouldLose": "Ще се загуби: {what}.",
+                "lostFiles": "{count, plural, one {# файл без комит} other {# файла без комит}}",
+                "lostCommits": "{count, plural, one {# комит, който не е в нито едно отдалечено хранилище} other {# комита, които не са в нито едно отдалечено хранилище}}",
+                "and": " и ",
+                "cleanSummary": "Да се изтрие ли {path}? Нищо няма да се загуби.",
+                "forgetSummary": "Да се забрави ли {path}? Самата папка не се променя.",
+                "typeName": "Въведете {name}, за да потвърдите.",
+                "cancel": "Отказ",
+                "delete": "Изтрий",
+                "forget": "Забрави",
+                "failed": "Изтриването не бе успешно."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

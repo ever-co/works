@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "अब भी नहीं पहुँचा: कंप्यूटर ने इसकी पुष्टि नहीं की।"
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "हर कंप्यूटर के चेकआउट",
+                "computerFilter": "कंप्यूटर",
+                "allComputers": "सभी कंप्यूटर"
+            },
+            "tab": {
+                "title": "इस कंप्यूटर के चेकआउट"
+            },
+            "actions": {
+                "scan": "अभी स्कैन करें",
+                "scanAll": "कंप्यूटर स्कैन करें",
+                "scanning": "स्कैन हो रहा है…",
+                "fetch": "फ़ेच करें",
+                "refresh": "रीफ़्रेश करें",
+                "archive": "संग्रहीत करें",
+                "restore": "पुनर्स्थापित करें",
+                "archiveConfirm": "बिन में ले जाएँ",
+                "cancel": "रद्द करें",
+                "new": "नया चेकआउट",
+                "pull": "पुल करें",
+                "push": "पुश करें",
+                "delete": "हटाएँ",
+                "forget": "सूची से निकालें",
+                "pullConfirm": "पुल करें",
+                "pushConfirm": "पुश करें"
+            },
+            "bin": {
+                "toggle": "बिन ({count})",
+                "title": "बिन",
+                "empty": "बिन खाली है।"
+            },
+            "errorTitles": {
+                "notFound": "नहीं मिला",
+                "invalid": "संभव नहीं",
+                "unreachable": "कनेक्ट नहीं है",
+                "consentMissing": "इस कंप्यूटर पर अनुमति नहीं है",
+                "permissionDenied": "अनुमति नहीं है",
+                "confirmationRequired": "आपकी पुष्टि ज़रूरी है",
+                "killSwitch": "सभी कंप्यूटर रोक दिए गए हैं",
+                "limitExceeded": "एक साथ बहुत ज़्यादा",
+                "unsupportedOnNode": "यह कंप्यूटर अभी ऐसा नहीं कर सकता",
+                "busy": "व्यस्त",
+                "operationFailed": "यह पूरा नहीं हुआ",
+                "internal": "कुछ गलत हो गया"
+            },
+            "states": {
+                "consentMissing": "चेकआउट प्रबंधन के लिए {name} पर --manage ज़रूरी है। {name} पर यह चलाएँ:",
+                "offline": "{name} ऑफ़लाइन है: {count, plural, one {इसका # चेकआउट अंतिम ज्ञात स्थिति में दिखाया गया है} other {इसके # चेकआउट अंतिम ज्ञात स्थिति में दिखाए गए हैं}} ({age})।",
+                "lastKnown": "अंतिम ज्ञात स्थिति दिखाई गई है: {hint}",
+                "empty": "अभी कोई चेकआउट नहीं है। किसी कंप्यूटर पर कोड फ़ोल्डर जोड़ें और उसे स्कैन करें।",
+                "loading": "लोड हो रहा है…"
+            },
+            "group": {
+                "unlinked": "कोई रिपॉज़िटरी नहीं",
+                "work": "Work \"{name}\"",
+                "noWork": "कोई Work लिंक नहीं है",
+                "count": "{computers, plural, one {# कंप्यूटर} other {# कंप्यूटरों}} पर {count, plural, one {# चेकआउट} other {# चेकआउट}}"
+            },
+            "age": {
+                "unknown": "कुछ समय पहले",
+                "m": "{value} मिनट पहले",
+                "h": "{value} घंटे पहले",
+                "d": "{value} दिन पहले"
+            },
+            "codeFolders": {
+                "title": "कोड फ़ोल्डर",
+                "total": "चेकआउट डिस्क पर {size} लेते हैं",
+                "lastScan": "अंतिम स्कैन {age}",
+                "neverScanned": "कभी स्कैन नहीं हुआ",
+                "ofCap": "{cap} में से {count}",
+                "unknown": "{name} की सूची के फ़ोल्डर देखने के लिए इसे स्कैन करें।",
+                "none": "{name} की सूची में अभी कोई कोड फ़ोल्डर नहीं है, इसलिए केवल इसके टास्क worktree दिखाए गए हैं।",
+                "truncated": "{cap} या ज़्यादा: {name} पर कोड फ़ोल्डरों का दायरा कम करें।",
+                "setOnMachine": "कोड फ़ोल्डर मशीन पर ही तय होते हैं, यहाँ से कभी नहीं:"
+            },
+            "row": {
+                "missing": "फ़ोल्डर अब {name} पर मौजूद नहीं है",
+                "creating": "बनाया जा रहा है…",
+                "folderRemoved": "फ़ोल्डर हटा दिया गया",
+                "archived": "{age} बिन में ले जाया गया",
+                "taskRunning": "यहाँ एक टास्क रन काम कर रहा है",
+                "sessionRunning": "यहाँ एक सत्र काम कर रहा है",
+                "lastKnown": "अंतिम ज्ञात स्थिति {age}",
+                "found": "{age} मिला",
+                "seen": "{age} देखा गया",
+                "unknownComputer": "अज्ञात कंप्यूटर",
+                "taskBadge": "टास्क",
+                "containerBadge": "कंटेनर",
+                "credentialStripped": "रिमोट के पते में क्रेडेंशियल था, उसे हटा दिया गया",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "{name} को बिन में ले जाएँ? फ़ोल्डर में कोई बदलाव नहीं होगा।",
+            "disabled": {
+                "scan": "स्कैन के लिए कंप्यूटर का --manage के साथ ऑनलाइन होना ज़रूरी है",
+                "offline": "{name} ऑफ़लाइन है",
+                "consentMissing": "{name} पर --manage ज़रूरी है",
+                "notAllowed": "केवल {name} का मालिक ही इसके चेकआउट प्रबंधित कर सकता है",
+                "killSwitch": "सभी कंप्यूटर रोक दिए गए हैं",
+                "missing": "फ़ोल्डर अब मौजूद नहीं है",
+                "archived": "बिन में है",
+                "creating": "अभी बनाया जा रहा है",
+                "busy": "इस चेकआउट में कुछ काम चल रहा है",
+                "folderRemoved": "फ़ोल्डर हटा दिया गया था; इसे पुनर्स्थापित नहीं किया जा सकता",
+                "taskWorktree": "टास्क worktree को उनके रन ही सिंक रखते हैं",
+                "discovered": "इस कंप्यूटर पर मिला चेकआउट केवल सूची से निकाला जाता है, कभी हटाया नहीं जाता"
+            },
+            "notices": {
+                "running": "कंप्यूटर पर चल रहा है…",
+                "fetchFailed": "फ़ेच विफल (एग्ज़िट कोड {code}): {line}",
+                "fetched": "फ़ेच हो गया",
+                "refreshed": "रीफ़्रेश हो गया",
+                "syncFailed": "{op} विफल (एग्ज़िट कोड {code}): {line}",
+                "pulled": "पुल हो गया",
+                "pushed": "पुश हो गया"
+            },
+            "gitLine": {
+                "detached": "डिटैच्ड HEAD",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# कमिट अभी रिमोट पर नहीं है} other {# कमिट अभी रिमोट पर नहीं हैं}}",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# कमिट रिमोट पर है, यहाँ नहीं} other {# कमिट रिमोट पर हैं, यहाँ नहीं}}",
+                "uncommitted": "● {count} कमिट नहीं",
+                "clean": "✓ साफ़",
+                "pr": "PR #{number} ({state})",
+                "notRead": "git की स्थिति अभी पढ़ी नहीं गई"
+            },
+            "confirmPull": "{name} पर {branch} पुल करें? केवल fast-forward।",
+            "confirmPush": "{branch} को {remote} पर पुश करें?",
+            "newDialog": {
+                "title": "नया चेकआउट",
+                "where": "कंप्यूटर",
+                "offline": "ऑफ़लाइन",
+                "needsManage": "--manage ज़रूरी है",
+                "how": "तरीका",
+                "clone": "नया क्लोन",
+                "worktree": "यहाँ मौजूद चेकआउट का worktree",
+                "repoUrl": "रिपॉज़िटरी URL",
+                "credentialNote": "आपके GitHub ऐप इंस्टॉलेशन में शामिल रिपॉज़िटरी केवल इसी कार्रवाई के लिए बने अल्पकालिक क्रेडेंशियल से क्लोन होती है; सार्वजनिक रिपॉज़िटरी बिना क्रेडेंशियल के।",
+                "parent": "मूल चेकआउट",
+                "chooseParent": "चेकआउट चुनें…",
+                "branch": "ब्रांच",
+                "branchPlaceholder": "आपके लिए सुझाई जाएगी",
+                "branchNote": "जो नाम रिमोट पर या किसी दूसरे चेकआउट में पहले से है, उसमें -2, -3, … जुड़ जाता है",
+                "branchPlaceholderClone": "रिपॉज़िटरी की डिफ़ॉल्ट ब्रांच",
+                "branchNoteClone": "रिपॉज़िटरी की डिफ़ॉल्ट ब्रांच पर रहने के लिए इसे खाली छोड़ें।",
+                "container": "सत्र कंटेनर में चलाएँ (फ़ोल्डर /workspace पर माउंट होगा)",
+                "containerWindows": "Windows कंप्यूटरों पर उपलब्ध नहीं",
+                "containerNoDocker": "{name} पर Docker ज़रूरी है",
+                "sharedFolders": "साझा फ़ोल्डर (लिंक किए जाते हैं, कॉपी नहीं)",
+                "sharedFoldersNote": "मूल चेकआउट के वे फ़ोल्डर जिन्हें git अनदेखा करता है, जैसे node_modules, नए worktree में लिंक किए जाते हैं।",
+                "cost": "{name} की डिस्क का उपयोग होता है। कोई टोकन या क्रेडिट नहीं।",
+                "costWithSize": "{name} की डिस्क का उपयोग होता है (लगभग {size})। कोई टोकन या क्रेडिट नहीं।",
+                "cancel": "रद्द करें",
+                "create": "बनाएँ",
+                "creating": "बनाया जा रहा है…",
+                "failed": "चेकआउट बनाया नहीं जा सका।"
+            },
+            "deleteDialog": {
+                "title": "चेकआउट हटाएँ",
+                "forgetTitle": "चेकआउट सूची से निकालें",
+                "wouldLose": "यह सब खो जाएगा: {what}।",
+                "lostFiles": "{count, plural, one {# फ़ाइल जो कमिट नहीं हुई} other {# फ़ाइलें जो कमिट नहीं हुईं}}",
+                "lostCommits": "{count, plural, one {# कमिट जो किसी रिमोट पर नहीं है} other {# कमिट जो किसी रिमोट पर नहीं हैं}}",
+                "and": " और ",
+                "cleanSummary": "{path} हटाएँ? कुछ भी नहीं खोएगा।",
+                "forgetSummary": "{path} को सूची से निकालें? फ़ोल्डर में कोई बदलाव नहीं होगा।",
+                "typeName": "पुष्टि के लिए {name} टाइप करें।",
+                "cancel": "रद्द करें",
+                "delete": "हटाएँ",
+                "forget": "सूची से निकालें",
+                "failed": "इसे हटाया नहीं जा सका।"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "शेल",

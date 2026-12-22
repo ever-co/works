@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "Hâlâ teslim edilmedi: bilgisayar onaylamadı."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Tüm bilgisayarlardaki çalışma kopyaları",
+                "computerFilter": "Bilgisayar",
+                "allComputers": "Tüm bilgisayarlar"
+            },
+            "tab": {
+                "title": "Bu bilgisayardaki çalışma kopyaları"
+            },
+            "actions": {
+                "scan": "Şimdi tara",
+                "scanAll": "Bilgisayarları tara",
+                "scanning": "Taranıyor…",
+                "fetch": "Fetch et",
+                "refresh": "Yenile",
+                "archive": "Arşivle",
+                "restore": "Geri yükle",
+                "archiveConfirm": "Çöp kutusuna taşı",
+                "cancel": "İptal",
+                "new": "Yeni çalışma kopyası",
+                "pull": "Pull et",
+                "push": "Push et",
+                "delete": "Sil",
+                "forget": "Listeden çıkar",
+                "pullConfirm": "Pull et",
+                "pushConfirm": "Push et"
+            },
+            "bin": {
+                "toggle": "Çöp kutusu ({count})",
+                "title": "Çöp kutusu",
+                "empty": "Çöp kutusu boş."
+            },
+            "errorTitles": {
+                "notFound": "Bulunamadı",
+                "invalid": "Mümkün değil",
+                "unreachable": "Bağlı değil",
+                "consentMissing": "Bu bilgisayarda izin verilmiyor",
+                "permissionDenied": "İzin verilmiyor",
+                "confirmationRequired": "Onayınız gerekiyor",
+                "killSwitch": "Tüm bilgisayarlar durduruldu",
+                "limitExceeded": "Aynı anda çok fazla",
+                "unsupportedOnNode": "Bu bilgisayar bunu henüz yapamıyor",
+                "busy": "Meşgul",
+                "operationFailed": "İşlem tamamlanmadı",
+                "internal": "Bir şeyler ters gitti"
+            },
+            "states": {
+                "consentMissing": "Çalışma kopyası yönetimi için {name} üzerinde --manage gerekir. {name} üzerinde şunu çalıştırın:",
+                "offline": "{name} çevrimdışı: {count, plural, one {# çalışma kopyası} other {# çalışma kopyası}} bilinen son durumuyla gösteriliyor ({age}).",
+                "lastKnown": "Bilinen son durum gösteriliyor: {hint}",
+                "empty": "Henüz çalışma kopyası yok. Bir bilgisayarda kod klasörü ekleyin ve bilgisayarı tarayın.",
+                "loading": "Yükleniyor…"
+            },
+            "group": {
+                "unlinked": "Depo yok",
+                "work": "Work \"{name}\"",
+                "noWork": "bağlı Work yok",
+                "count": "{computers, plural, one {# bilgisayarda} other {# bilgisayarda}} {count, plural, one {# çalışma kopyası} other {# çalışma kopyası}}"
+            },
+            "age": {
+                "unknown": "bir süre önce",
+                "m": "{value} dk önce",
+                "h": "{value} sa önce",
+                "d": "{value} gün önce"
+            },
+            "codeFolders": {
+                "title": "Kod klasörleri",
+                "total": "Çalışma kopyaları diskte {size} yer kaplıyor",
+                "lastScan": "Son tarama {age}",
+                "neverScanned": "Hiç taranmadı",
+                "ofCap": "{count} / {cap}",
+                "unknown": "Listelediği klasörleri görmek için {name} bilgisayarını tarayın.",
+                "none": "{name} henüz kod klasörü listelemiyor, bu yüzden yalnızca görev worktree’leri gösteriliyor.",
+                "truncated": "{cap} veya daha fazla: {name} üzerindeki kod klasörlerini daraltın.",
+                "setOnMachine": "Kod klasörleri yalnızca makinenin kendisinde ayarlanır, buradan asla:"
+            },
+            "row": {
+                "missing": "Klasör artık {name} üzerinde yok",
+                "creating": "Oluşturuluyor…",
+                "folderRemoved": "Klasör kaldırıldı",
+                "archived": "Çöp kutusuna taşındı: {age}",
+                "taskRunning": "Burada bir görev çalıştırması sürüyor",
+                "sessionRunning": "Burada bir oturum çalışıyor",
+                "lastKnown": "Bilinen son durum: {age}",
+                "found": "Bulundu: {age}",
+                "seen": "Görüldü: {age}",
+                "unknownComputer": "Bilinmeyen bilgisayar",
+                "taskBadge": "Görev",
+                "containerBadge": "Container",
+                "credentialStripped": "Uzak depo adresinde gömülü bir kimlik bilgisi vardı, kaldırıldı",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "{name} çöp kutusuna taşınsın mı? Klasöre dokunulmaz.",
+            "disabled": {
+                "scan": "Tarama için bilgisayarın --manage ile çevrimiçi olması gerekir",
+                "offline": "{name} çevrimdışı",
+                "consentMissing": "{name} üzerinde --manage gerekir",
+                "notAllowed": "{name} üzerindeki çalışma kopyalarını yalnızca bilgisayarın sahibi yönetebilir",
+                "killSwitch": "Tüm bilgisayarlar durduruldu",
+                "missing": "Klasör artık yok",
+                "archived": "Çöp kutusunda",
+                "creating": "Hâlâ oluşturuluyor",
+                "busy": "Bu çalışma kopyasında çalışan bir şey var",
+                "folderRemoved": "Klasör kaldırıldı; geri yüklenemez",
+                "taskWorktree": "Görev worktree’lerini kendi çalıştırmaları eşitler",
+                "discovered": "Bu bilgisayarda bulunan bir çalışma kopyası yalnızca listeden çıkarılır, asla silinmez"
+            },
+            "notices": {
+                "running": "Bilgisayarda çalışıyor…",
+                "fetchFailed": "Fetch başarısız (çıkış kodu {code}): {line}",
+                "fetched": "Fetch edildi",
+                "refreshed": "Yenilendi",
+                "syncFailed": "{op} başarısız (çıkış kodu {code}): {line}",
+                "pulled": "Pull edildi",
+                "pushed": "Push edildi"
+            },
+            "gitLine": {
+                "detached": "ayrık HEAD",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# dosya} other {# dosya}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# commit} other {# commit}} henüz uzak depoda değil",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# commit} other {# commit}} uzak depoda var, burada yok",
+                "uncommitted": "● {count} commit edilmemiş",
+                "clean": "✓ temiz",
+                "pr": "PR #{number} ({state})",
+                "notRead": "git durumu henüz okunmadı"
+            },
+            "confirmPull": "{name} üzerinde {branch} dalı pull edilsin mi? Yalnızca fast-forward.",
+            "confirmPush": "{branch} dalı push edilsin mi? Hedef: {remote}",
+            "newDialog": {
+                "title": "Yeni çalışma kopyası",
+                "where": "Bilgisayar",
+                "offline": "çevrimdışı",
+                "needsManage": "--manage gerekir",
+                "how": "Yöntem",
+                "clone": "Yeni klon",
+                "worktree": "Buradaki bir çalışma kopyasının worktree’si",
+                "repoUrl": "Depo URL’si",
+                "credentialNote": "GitHub Uygulaması kurulumunuzun kapsadığı bir depo, yalnızca bu işlem için kısa ömürlü bir kimlik bilgisiyle klonlanır; herkese açık bir depo kimlik bilgisi olmadan klonlanır.",
+                "parent": "Kaynak çalışma kopyası",
+                "chooseParent": "Bir çalışma kopyası seçin…",
+                "branch": "Dal",
+                "branchPlaceholder": "sizin için önerilir",
+                "branchNote": "Uzak depoda veya başka bir çalışma kopyasında zaten bulunan bir ada -2, -3, … eklenir",
+                "branchPlaceholderClone": "deponun varsayılan dalı",
+                "branchNoteClone": "Deponun varsayılan dalında kalmak için boş bırakın.",
+                "container": "Oturumları bir container içinde çalıştır (klasör /workspace konumuna bağlanır)",
+                "containerWindows": "Windows bilgisayarlarda kullanılamaz",
+                "containerNoDocker": "{name} üzerinde Docker gerekir",
+                "sharedFolders": "Paylaşılan klasörler (bağlantı verilir, kopyalanmaz)",
+                "sharedFoldersNote": "Kaynak çalışma kopyasında git’in yok saydığı klasörler, örneğin node_modules, yeni worktree’ye bağlantıyla eklenir.",
+                "cost": "{name} üzerinde disk alanı kullanır. Jeton veya kredi harcamaz.",
+                "costWithSize": "{name} üzerinde disk alanı kullanır (yaklaşık {size}). Jeton veya kredi harcamaz.",
+                "cancel": "İptal",
+                "create": "Oluştur",
+                "creating": "Oluşturuluyor…",
+                "failed": "Çalışma kopyası oluşturulamadı."
+            },
+            "deleteDialog": {
+                "title": "Çalışma kopyasını sil",
+                "forgetTitle": "Çalışma kopyasını listeden çıkar",
+                "wouldLose": "Kaybolacaklar: {what}.",
+                "lostFiles": "{count, plural, one {commit edilmemiş # dosya} other {commit edilmemiş # dosya}}",
+                "lostCommits": "{count, plural, one {hiçbir uzak depoda olmayan # commit} other {hiçbir uzak depoda olmayan # commit}}",
+                "and": " ve ",
+                "cleanSummary": "{path} silinsin mi? Hiçbir şey kaybolmaz.",
+                "forgetSummary": "{path} listeden çıkarılsın mı? Klasöre dokunulmaz.",
+                "typeName": "Onaylamak için {name} yazın.",
+                "cancel": "İptal",
+                "delete": "Sil",
+                "forget": "Listeden çıkar",
+                "failed": "Silinemedi."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Kabuk",

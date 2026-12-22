@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "Nog steeds niet afgeleverd: de computer heeft de ontvangst niet bevestigd."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Checkouts op alle computers",
+                "computerFilter": "Computer",
+                "allComputers": "Alle computers"
+            },
+            "tab": {
+                "title": "Checkouts op deze computer"
+            },
+            "actions": {
+                "scan": "Nu scannen",
+                "scanAll": "Computers scannen",
+                "scanning": "Scannen…",
+                "fetch": "Fetch",
+                "refresh": "Vernieuwen",
+                "archive": "Archiveren",
+                "restore": "Herstellen",
+                "archiveConfirm": "Naar prullenbak",
+                "cancel": "Annuleren",
+                "new": "Nieuwe checkout",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Verwijderen",
+                "forget": "Vergeten",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Prullenbak ({count})",
+                "title": "Prullenbak",
+                "empty": "De prullenbak is leeg."
+            },
+            "errorTitles": {
+                "notFound": "Niet gevonden",
+                "invalid": "Niet mogelijk",
+                "unreachable": "Niet verbonden",
+                "consentMissing": "Niet toegestaan op deze computer",
+                "permissionDenied": "Niet toegestaan",
+                "confirmationRequired": "Je bevestiging is nodig",
+                "killSwitch": "Alle computers zijn gestopt",
+                "limitExceeded": "Te veel tegelijk",
+                "unsupportedOnNode": "Deze computer kan dit nog niet",
+                "busy": "Bezet",
+                "operationFailed": "Niet voltooid",
+                "internal": "Er is iets misgegaan"
+            },
+            "states": {
+                "consentMissing": "Voor het beheren van checkouts is --manage nodig op {name}. Voer dit uit op {name}:",
+                "offline": "{name} is offline. {count, plural, one {# checkout wordt} other {# checkouts worden}} getoond met de laatst bekende stand ({age}).",
+                "lastKnown": "Laatst bekende stand: {hint}",
+                "empty": "Nog geen checkouts. Geef op een computer een codemap op en scan die.",
+                "loading": "Laden…"
+            },
+            "group": {
+                "unlinked": "Geen repository",
+                "work": "Work \"{name}\"",
+                "noWork": "geen Work gekoppeld",
+                "count": "{count, plural, one {# checkout} other {# checkouts}} op {computers, plural, one {# computer} other {# computers}}"
+            },
+            "age": {
+                "unknown": "een tijd geleden",
+                "m": "{value} min geleden",
+                "h": "{value} u geleden",
+                "d": "{value} d geleden"
+            },
+            "codeFolders": {
+                "title": "Codemappen",
+                "total": "Checkouts gebruiken {size} schijfruimte",
+                "lastScan": "Laatste scan {age}",
+                "neverScanned": "Nooit gescand",
+                "ofCap": "{count} van {cap}",
+                "unknown": "Scan {name} om de mappen te zien die daar zijn opgegeven.",
+                "none": "Op {name} zijn nog geen codemappen opgegeven, dus alleen de worktrees van taken worden getoond.",
+                "truncated": "{cap} of meer: beperk de codemappen op {name}.",
+                "setOnMachine": "Codemappen stel je in op de machine zelf, nooit vanaf hier:"
+            },
+            "row": {
+                "missing": "De map is er niet meer op {name}",
+                "creating": "Wordt gemaakt…",
+                "folderRemoved": "Map verwijderd",
+                "archived": "Naar de prullenbak verplaatst ({age})",
+                "taskRunning": "Hier werkt een uitvoering van een taak",
+                "sessionRunning": "Hier werkt een sessie",
+                "lastKnown": "Laatst bekende stand {age}",
+                "found": "Gevonden {age}",
+                "seen": "Gezien {age}",
+                "unknownComputer": "Onbekende computer",
+                "taskBadge": "Taak",
+                "containerBadge": "Container",
+                "credentialStripped": "De remote bevatte een ingesloten referentie: verwijderd",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "{name} naar de prullenbak verplaatsen? De map blijft ongewijzigd.",
+            "disabled": {
+                "scan": "Om te scannen moet de computer online zijn met --manage",
+                "offline": "{name} is offline",
+                "consentMissing": "Vereist --manage op {name}",
+                "notAllowed": "Alleen de eigenaar van {name} kan de checkouts daar beheren",
+                "killSwitch": "Alle computers zijn gestopt",
+                "missing": "De map is er niet meer",
+                "archived": "In de prullenbak",
+                "creating": "Wordt nog gemaakt",
+                "busy": "Er wordt in deze checkout gewerkt",
+                "folderRemoved": "De map is verwijderd en kan niet worden hersteld",
+                "taskWorktree": "Worktrees van taken worden door hun uitvoeringen gesynchroniseerd",
+                "discovered": "Een checkout die op deze computer is gevonden, wordt alleen vergeten, nooit verwijderd"
+            },
+            "notices": {
+                "running": "Wordt uitgevoerd op de computer…",
+                "fetchFailed": "Fetch mislukt (afsluitcode {code}): {line}",
+                "fetched": "Fetch voltooid",
+                "refreshed": "Vernieuwd",
+                "syncFailed": "{op} mislukt (afsluitcode {code}): {line}",
+                "pulled": "Pull voltooid",
+                "pushed": "Push voltooid"
+            },
+            "gitLine": {
+                "detached": "losgekoppeld",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# bestand} other {# bestanden}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# commit} other {# commits}} nog niet op de remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# commit} other {# commits}} op de remote, maar niet hier",
+                "uncommitted": "● {count} niet gecommit",
+                "clean": "✓ schoon",
+                "pr": "PR #{number} ({state})",
+                "notRead": "git-status nog niet gelezen"
+            },
+            "confirmPull": "{branch} pullen op {name}? Alleen fast-forward.",
+            "confirmPush": "{branch} pushen naar {remote}?",
+            "newDialog": {
+                "title": "Nieuwe checkout",
+                "where": "Computer",
+                "offline": "offline",
+                "needsManage": "vereist --manage",
+                "how": "Hoe",
+                "clone": "Nieuwe kloon",
+                "worktree": "Worktree van een checkout op deze computer",
+                "repoUrl": "Repository-URL",
+                "credentialNote": "Een repository die onder je GitHub App-installatie valt, wordt gekloond met een kortlevende referentie voor alleen deze bewerking; een openbare zonder referentie.",
+                "parent": "Worktree van",
+                "chooseParent": "Kies een checkout…",
+                "branch": "Branch",
+                "branchPlaceholder": "wordt voor je voorgesteld",
+                "branchNote": "Een naam die al op de remote of in een andere checkout bestaat, krijgt -2, -3, …",
+                "branchPlaceholderClone": "de standaardbranch van de repository",
+                "branchNoteClone": "Laat dit leeg om op de standaardbranch van de repository te blijven.",
+                "container": "Sessies in een container uitvoeren (de map gekoppeld op /workspace)",
+                "containerWindows": "Niet beschikbaar op Windows-computers",
+                "containerNoDocker": "Vereist Docker op {name}",
+                "sharedFolders": "Gedeelde mappen (gelinkt, niet gekopieerd)",
+                "sharedFoldersNote": "Mappen van de bovenliggende checkout die git negeert, bijv. node_modules: ze worden in de nieuwe worktree gelinkt.",
+                "cost": "Gebruikt schijfruimte op {name}. Geen tokens of credits.",
+                "costWithSize": "Gebruikt schijfruimte op {name} (ongeveer {size}). Geen tokens of credits.",
+                "cancel": "Annuleren",
+                "create": "Aanmaken",
+                "creating": "Aanmaken…",
+                "failed": "De checkout kon niet worden aangemaakt."
+            },
+            "deleteDialog": {
+                "title": "Checkout verwijderen",
+                "forgetTitle": "Checkout vergeten",
+                "wouldLose": "Dit zou verloren gaan: {what}.",
+                "lostFiles": "{count, plural, one {# niet-gecommit bestand} other {# niet-gecommitte bestanden}}",
+                "lostCommits": "{count, plural, one {# commit die op geen enkele remote staat} other {# commits die op geen enkele remote staan}}",
+                "and": " en ",
+                "cleanSummary": "{path} verwijderen? Er zou niets verloren gaan.",
+                "forgetSummary": "{path} vergeten? De map blijft ongewijzigd.",
+                "typeName": "Typ {name} om te bevestigen.",
+                "cancel": "Annuleren",
+                "delete": "Verwijderen",
+                "forget": "Vergeten",
+                "failed": "Verwijderen is niet gelukt."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "Masih tidak sampai: komputer tidak mengonfirmasinya."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Checkout di semua komputer",
+                "computerFilter": "Komputer",
+                "allComputers": "Semua komputer"
+            },
+            "tab": {
+                "title": "Checkout di komputer ini"
+            },
+            "actions": {
+                "scan": "Pindai sekarang",
+                "scanAll": "Pindai komputer",
+                "scanning": "Memindai…",
+                "fetch": "Fetch",
+                "refresh": "Segarkan",
+                "archive": "Arsipkan",
+                "restore": "Pulihkan",
+                "archiveConfirm": "Pindahkan ke tempat sampah",
+                "cancel": "Batal",
+                "new": "Checkout baru",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Hapus",
+                "forget": "Lupakan",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Tempat sampah ({count})",
+                "title": "Tempat sampah",
+                "empty": "Tempat sampah kosong."
+            },
+            "errorTitles": {
+                "notFound": "Tidak ditemukan",
+                "invalid": "Tidak dapat dilakukan",
+                "unreachable": "Tidak terhubung",
+                "consentMissing": "Tidak diizinkan di komputer ini",
+                "permissionDenied": "Tidak diizinkan",
+                "confirmationRequired": "Perlu konfirmasi Anda",
+                "killSwitch": "Semua komputer dihentikan",
+                "limitExceeded": "Terlalu banyak sekaligus",
+                "unsupportedOnNode": "Komputer ini belum dapat melakukannya",
+                "busy": "Sibuk",
+                "operationFailed": "Tidak selesai",
+                "internal": "Terjadi kesalahan"
+            },
+            "states": {
+                "consentMissing": "Untuk mengelola checkout, diperlukan --manage di {name}. Jalankan ini di {name}:",
+                "offline": "{name} terputus. {count, plural, other {# checkout}} di dalamnya ditampilkan sesuai keadaan terakhir yang diketahui ({age}).",
+                "lastKnown": "Ditampilkan sesuai keadaan terakhir yang diketahui: {hint}",
+                "empty": "Belum ada checkout. Daftarkan folder kode di komputer, lalu pindai komputer itu.",
+                "loading": "Memuat…"
+            },
+            "group": {
+                "unlinked": "Tanpa repositori",
+                "work": "Work “{name}”",
+                "noWork": "tidak ada Work yang tertaut",
+                "count": "{count, plural, other {# checkout}} di {computers, plural, other {# komputer}}"
+            },
+            "age": {
+                "unknown": "beberapa waktu lalu",
+                "m": "{value} menit lalu",
+                "h": "{value} jam lalu",
+                "d": "{value} hari lalu"
+            },
+            "codeFolders": {
+                "title": "Folder kode",
+                "total": "Checkout memakai {size} di disk",
+                "lastScan": "Pemindaian terakhir {age}",
+                "neverScanned": "Belum pernah dipindai",
+                "ofCap": "{count} dari {cap}",
+                "unknown": "Pindai {name} untuk melihat folder yang terdaftar di sana.",
+                "none": "{name} belum mendaftarkan folder kode, jadi hanya worktree tugasnya yang ditampilkan.",
+                "truncated": "Ada {cap} atau lebih. Persempit folder kode di {name}.",
+                "setOnMachine": "Folder kode diatur di mesin itu sendiri, tidak pernah dari sini:"
+            },
+            "row": {
+                "missing": "Folder sudah tidak ada di {name}",
+                "creating": "Sedang dibuat…",
+                "folderRemoved": "Folder dihapus",
+                "archived": "Di tempat sampah sejak {age}",
+                "taskRunning": "Eksekusi tugas sedang bekerja di sini",
+                "sessionRunning": "Sebuah sesi sedang bekerja di sini",
+                "lastKnown": "Terakhir diketahui {age}",
+                "found": "Ditemukan {age}",
+                "seen": "Terlihat {age}",
+                "unknownComputer": "Komputer tidak dikenal",
+                "taskBadge": "Tugas",
+                "containerBadge": "Kontainer",
+                "credentialStripped": "Remote berisi kredensial yang tertanam, sudah dihilangkan",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Pindahkan {name} ke tempat sampah? Foldernya tidak disentuh.",
+            "disabled": {
+                "scan": "Untuk memindai, komputer harus terhubung dengan --manage",
+                "offline": "{name} terputus",
+                "consentMissing": "Perlu --manage di {name}",
+                "notAllowed": "Hanya pemilik {name} yang dapat mengelola checkout di dalamnya",
+                "killSwitch": "Semua komputer dihentikan",
+                "missing": "Folder sudah tidak ada",
+                "archived": "Ada di tempat sampah",
+                "creating": "Masih dibuat",
+                "busy": "Ada yang sedang bekerja di checkout ini",
+                "folderRemoved": "Folder sudah dihapus, jadi tidak dapat dipulihkan",
+                "taskWorktree": "Worktree tugas dijaga tetap sinkron oleh eksekusinya",
+                "discovered": "Checkout yang ditemukan di komputer ini hanya dilupakan, tidak pernah dihapus"
+            },
+            "notices": {
+                "running": "Berjalan di komputer…",
+                "fetchFailed": "Fetch gagal (kode keluar {code}): {line}",
+                "fetched": "Fetch selesai",
+                "refreshed": "Disegarkan",
+                "syncFailed": "{op} gagal (kode keluar {code}): {line}",
+                "pulled": "Pull selesai",
+                "pushed": "Push selesai"
+            },
+            "gitLine": {
+                "detached": "HEAD terpisah",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, other {# file}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, other {# commit}} belum ada di remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, other {# commit}} ada di remote, tidak ada di sini",
+                "uncommitted": "● {count} belum di-commit",
+                "clean": "✓ tidak ada perubahan",
+                "pr": "PR #{number} ({state})",
+                "notRead": "status git belum dibaca"
+            },
+            "confirmPull": "Pull {branch} di {name}? Hanya fast-forward.",
+            "confirmPush": "Push {branch} ke {remote}?",
+            "newDialog": {
+                "title": "Checkout baru",
+                "where": "Komputer",
+                "offline": "terputus",
+                "needsManage": "perlu --manage",
+                "how": "Cara",
+                "clone": "Klon baru",
+                "worktree": "Worktree dari checkout yang ada di sini",
+                "repoUrl": "URL repositori",
+                "credentialNote": "Repositori yang tercakup dalam instalasi GitHub App Anda diklon dengan kredensial berumur pendek khusus untuk operasi ini; repositori publik diklon tanpa kredensial.",
+                "parent": "Worktree dari",
+                "chooseParent": "Pilih checkout…",
+                "branch": "Cabang",
+                "branchPlaceholder": "diusulkan untuk Anda",
+                "branchNote": "Nama yang sudah ada di remote atau di checkout lain mendapat -2, -3, …",
+                "branchPlaceholderClone": "cabang default repositori",
+                "branchNoteClone": "Biarkan kosong untuk tetap di cabang default repositori.",
+                "container": "Jalankan sesi dalam kontainer (folder dipasang di /workspace)",
+                "containerWindows": "Tidak tersedia di komputer Windows",
+                "containerNoDocker": "Perlu Docker di {name}",
+                "sharedFolders": "Folder bersama (ditautkan, tidak disalin)",
+                "sharedFoldersNote": "Folder di checkout induk yang diabaikan git, misalnya node_modules, ditautkan ke worktree baru.",
+                "cost": "Memakai disk di {name}. Tanpa token atau kredit.",
+                "costWithSize": "Memakai disk di {name} (sekitar {size}). Tanpa token atau kredit.",
+                "cancel": "Batal",
+                "create": "Buat",
+                "creating": "Membuat…",
+                "failed": "Checkout tidak dapat dibuat."
+            },
+            "deleteDialog": {
+                "title": "Hapus checkout",
+                "forgetTitle": "Lupakan checkout",
+                "wouldLose": "{what} akan hilang.",
+                "lostFiles": "{count, plural, other {# file yang belum di-commit}}",
+                "lostCommits": "{count, plural, other {# commit yang tidak ada di remote mana pun}}",
+                "and": " dan ",
+                "cleanSummary": "Hapus {path}? Tidak ada yang akan hilang.",
+                "forgetSummary": "Lupakan {path}? Foldernya tidak disentuh.",
+                "typeName": "Ketik {name} untuk mengonfirmasi.",
+                "cancel": "Batal",
+                "delete": "Hapus",
+                "forget": "Lupakan",
+                "failed": "Tidak dapat dihapus."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

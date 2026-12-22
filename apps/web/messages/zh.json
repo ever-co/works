@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "仍未送达：计算机未确认。"
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "所有计算机上的工作副本",
+                "computerFilter": "计算机",
+                "allComputers": "所有计算机"
+            },
+            "tab": {
+                "title": "此计算机上的工作副本"
+            },
+            "actions": {
+                "scan": "立即扫描",
+                "scanAll": "扫描计算机",
+                "scanning": "正在扫描…",
+                "fetch": "获取",
+                "refresh": "刷新",
+                "archive": "归档",
+                "restore": "恢复",
+                "archiveConfirm": "移到回收站",
+                "cancel": "取消",
+                "new": "新建工作副本",
+                "pull": "拉取",
+                "push": "推送",
+                "delete": "删除",
+                "forget": "移除记录",
+                "pullConfirm": "拉取",
+                "pushConfirm": "推送"
+            },
+            "bin": {
+                "toggle": "回收站 ({count})",
+                "title": "回收站",
+                "empty": "回收站为空。"
+            },
+            "errorTitles": {
+                "notFound": "未找到",
+                "invalid": "无法执行",
+                "unreachable": "未连接",
+                "consentMissing": "此计算机上不允许",
+                "permissionDenied": "不允许",
+                "confirmationRequired": "需要您确认",
+                "killSwitch": "所有计算机均已停止",
+                "limitExceeded": "同时进行的过多",
+                "unsupportedOnNode": "此计算机暂时无法执行此操作",
+                "busy": "忙碌",
+                "operationFailed": "未能完成",
+                "internal": "出了点问题"
+            },
+            "states": {
+                "consentMissing": "要管理工作副本，需要在 {name} 上启用 --manage。请在 {name} 上运行：",
+                "offline": "{name} 已离线，其 {count, plural, other {# 个工作副本}}按最后已知状态（{age}）显示。",
+                "lastKnown": "按最后已知状态显示：{hint}",
+                "empty": "还没有工作副本。请在计算机上登记代码文件夹，然后扫描。",
+                "loading": "正在加载…"
+            },
+            "group": {
+                "unlinked": "无仓库",
+                "work": "Work“{name}”",
+                "noWork": "未关联 Work",
+                "count": "{computers, plural, other {# 台计算机}}上有 {count, plural, other {# 个工作副本}}"
+            },
+            "age": {
+                "unknown": "一段时间前",
+                "m": "{value} 分钟前",
+                "h": "{value} 小时前",
+                "d": "{value} 天前"
+            },
+            "codeFolders": {
+                "title": "代码文件夹",
+                "total": "工作副本占用磁盘 {size}",
+                "lastScan": "上次扫描：{age}",
+                "neverScanned": "从未扫描",
+                "ofCap": "{count} / {cap}",
+                "unknown": "扫描 {name} 即可查看其登记的文件夹。",
+                "none": "{name} 尚未登记代码文件夹，因此仅显示其任务工作树。",
+                "truncated": "{cap} 个或更多，请缩小 {name} 上代码文件夹的范围。",
+                "setOnMachine": "代码文件夹只能在机器本身上设置，不能在此处设置："
+            },
+            "row": {
+                "missing": "文件夹已不在 {name} 上",
+                "creating": "正在创建…",
+                "folderRemoved": "文件夹已移除",
+                "archived": "{age}移到回收站",
+                "taskRunning": "有任务运行正在此处工作",
+                "sessionRunning": "有会话正在此处工作",
+                "lastKnown": "{age}的状态",
+                "found": "{age}发现",
+                "seen": "{age}确认存在",
+                "unknownComputer": "未知计算机",
+                "taskBadge": "任务",
+                "containerBadge": "容器",
+                "credentialStripped": "远程仓库地址中嵌有凭据，已去除",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "要将 {name} 移到回收站吗？文件夹不受影响。",
+            "disabled": {
+                "scan": "要扫描，需要计算机在线并启用 --manage",
+                "offline": "{name} 已离线",
+                "consentMissing": "需要在 {name} 上启用 --manage",
+                "notAllowed": "只有 {name} 的所有者才能管理其工作副本",
+                "killSwitch": "所有计算机均已停止",
+                "missing": "文件夹已不存在",
+                "archived": "在回收站中",
+                "creating": "仍在创建中",
+                "busy": "此工作副本中有工作正在进行",
+                "folderRemoved": "文件夹已移除，无法恢复",
+                "taskWorktree": "任务工作树由其运行保持同步",
+                "discovered": "在此计算机上发现的工作副本只会移除记录，绝不会被删除"
+            },
+            "notices": {
+                "running": "正在计算机上运行…",
+                "fetchFailed": "获取失败（退出代码 {code}）：{line}",
+                "fetched": "已获取",
+                "refreshed": "已刷新",
+                "syncFailed": "{op} 失败（退出代码 {code}）：{line}",
+                "pulled": "已拉取",
+                "pushed": "已推送"
+            },
+            "gitLine": {
+                "detached": "分离头指针",
+                "worktree": "工作树",
+                "changes": "+{added} −{removed} · {files, plural, other {# 个文件}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, other {# 个提交}}尚未推送到远程仓库",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, other {# 个提交}}在远程仓库中，但不在此处",
+                "uncommitted": "● {count} 个未提交",
+                "clean": "✓ 无变更",
+                "pr": "PR #{number}（{state}）",
+                "notRead": "尚未读取 git 状态"
+            },
+            "confirmPull": "要在 {name} 上拉取 {branch} 吗？仅限快进。",
+            "confirmPush": "要将 {branch} 推送到 {remote} 吗？",
+            "newDialog": {
+                "title": "新建工作副本",
+                "where": "计算机",
+                "offline": "离线",
+                "needsManage": "需要 --manage",
+                "how": "方式",
+                "clone": "全新克隆",
+                "worktree": "此处某个工作副本的工作树",
+                "repoUrl": "仓库 URL",
+                "credentialNote": "您的 GitHub App 安装所涵盖的仓库，会使用仅限本次操作的短期凭据克隆；公开仓库则不使用任何凭据。",
+                "parent": "工作树来源",
+                "chooseParent": "选择工作副本…",
+                "branch": "分支",
+                "branchPlaceholder": "自动为您建议",
+                "branchNote": "如果名称已在远程仓库或其他工作副本中存在，会加上 -2、-3、…",
+                "branchPlaceholderClone": "仓库的默认分支",
+                "branchNoteClone": "留空则使用仓库的默认分支。",
+                "container": "在容器中运行会话（文件夹挂载到 /workspace）",
+                "containerWindows": "在 Windows 计算机上不可用",
+                "containerNoDocker": "需要在 {name} 上安装 Docker",
+                "sharedFolders": "共享文件夹（链接，而非复制）",
+                "sharedFoldersNote": "来源工作副本中被 git 忽略的文件夹（例如 node_modules）会链接到新工作树中。",
+                "cost": "占用 {name} 上的磁盘空间。不消耗 token 或积分。",
+                "costWithSize": "占用 {name} 上的磁盘空间（约 {size}）。不消耗 token 或积分。",
+                "cancel": "取消",
+                "create": "创建",
+                "creating": "正在创建…",
+                "failed": "无法创建工作副本。"
+            },
+            "deleteDialog": {
+                "title": "删除工作副本",
+                "forgetTitle": "移除工作副本记录",
+                "wouldLose": "将丢失 {what}。",
+                "lostFiles": "{count, plural, other {# 个未提交的文件}}",
+                "lostCommits": "{count, plural, other {# 个不在任何远程仓库中的提交}}",
+                "and": "和 ",
+                "cleanSummary": "要删除 {path} 吗？不会丢失任何内容。",
+                "forgetSummary": "要移除 {path} 的记录吗？文件夹不受影响。",
+                "typeName": "输入 {name} 以确认。",
+                "cancel": "取消",
+                "delete": "删除",
+                "forget": "移除记录",
+                "failed": "无法删除。"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

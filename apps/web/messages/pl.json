@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "Nadal nie dostarczono: komputer nie potwierdził odbioru."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Checkouty na wszystkich komputerach",
+                "computerFilter": "Komputer",
+                "allComputers": "Wszystkie komputery"
+            },
+            "tab": {
+                "title": "Checkouty na tym komputerze"
+            },
+            "actions": {
+                "scan": "Skanuj teraz",
+                "scanAll": "Skanuj komputery",
+                "scanning": "Skanowanie…",
+                "fetch": "Fetch",
+                "refresh": "Odśwież",
+                "archive": "Archiwizuj",
+                "restore": "Przywróć",
+                "archiveConfirm": "Przenieś do kosza",
+                "cancel": "Anuluj",
+                "new": "Nowy checkout",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Usuń",
+                "forget": "Zapomnij",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Kosz ({count})",
+                "title": "Kosz",
+                "empty": "Kosz jest pusty."
+            },
+            "errorTitles": {
+                "notFound": "Nie znaleziono",
+                "invalid": "Niemożliwe",
+                "unreachable": "Brak połączenia",
+                "consentMissing": "Niedozwolone na tym komputerze",
+                "permissionDenied": "Niedozwolone",
+                "confirmationRequired": "Wymaga Twojego potwierdzenia",
+                "killSwitch": "Wszystkie komputery są zatrzymane",
+                "limitExceeded": "Zbyt wiele naraz",
+                "unsupportedOnNode": "Ten komputer jeszcze tego nie potrafi",
+                "busy": "Zajęty",
+                "operationFailed": "Operacja nie została ukończona",
+                "internal": "Coś poszło nie tak"
+            },
+            "states": {
+                "consentMissing": "Zarządzanie checkoutami wymaga --manage na {name}. Uruchom to na {name}:",
+                "offline": "{name} jest rozłączony: {count, plural, one {# checkout jest pokazany} few {# checkouty są pokazane} many {# checkoutów jest pokazanych} other {# checkoutu jest pokazane}} według ostatniego znanego stanu ({age}).",
+                "lastKnown": "Pokazano ostatni znany stan: {hint}",
+                "empty": "Nie ma jeszcze checkoutów. Dodaj folder z kodem na komputerze i przeskanuj go.",
+                "loading": "Wczytywanie…"
+            },
+            "group": {
+                "unlinked": "Brak repozytorium",
+                "work": "Work „{name}”",
+                "noWork": "brak powiązanego Work",
+                "count": "{count, plural, one {# checkout} few {# checkouty} many {# checkoutów} other {# checkoutu}} na {computers, plural, one {# komputerze} few {# komputerach} many {# komputerach} other {# komputera}}"
+            },
+            "age": {
+                "unknown": "jakiś czas temu",
+                "m": "{value} min temu",
+                "h": "{value} godz. temu",
+                "d": "{value} d temu"
+            },
+            "codeFolders": {
+                "title": "Foldery z kodem",
+                "total": "Checkouty zajmują {size} na dysku",
+                "lastScan": "Ostatnie skanowanie {age}",
+                "neverScanned": "Nigdy nie skanowano",
+                "ofCap": "{count} z {cap}",
+                "unknown": "Przeskanuj {name}, aby zobaczyć podane tam foldery.",
+                "none": "{name} nie ma jeszcze podanych folderów z kodem, więc widać tylko worktree zadań.",
+                "truncated": "{cap} lub więcej: zawęź foldery z kodem na {name}.",
+                "setOnMachine": "Foldery z kodem ustawia się na samej maszynie, nigdy stąd:"
+            },
+            "row": {
+                "missing": "Folderu nie ma już na {name}",
+                "creating": "Tworzenie w toku…",
+                "folderRemoved": "Folder usunięty",
+                "archived": "Przeniesiono do kosza {age}",
+                "taskRunning": "Pracuje tu uruchomienie zadania",
+                "sessionRunning": "Pracuje tu sesja",
+                "lastKnown": "Ostatni znany stan {age}",
+                "found": "Znaleziono {age}",
+                "seen": "Widziano {age}",
+                "unknownComputer": "Nieznany komputer",
+                "taskBadge": "Zadanie",
+                "containerBadge": "Kontener",
+                "credentialStripped": "Adres zdalnego repozytorium zawierał poświadczenie: zostało usunięte",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Przenieść {name} do kosza? Folder pozostanie nietknięty.",
+            "disabled": {
+                "scan": "Skanowanie wymaga połączonego komputera z --manage",
+                "offline": "{name} jest rozłączony",
+                "consentMissing": "Wymaga --manage na {name}",
+                "notAllowed": "Tylko właściciel {name} może zarządzać jego checkoutami",
+                "killSwitch": "Wszystkie komputery są zatrzymane",
+                "missing": "Folderu już nie ma",
+                "archived": "W koszu",
+                "creating": "Nadal w trakcie tworzenia",
+                "busy": "Coś pracuje w tym checkoucie",
+                "folderRemoved": "Folder został usunięty; nie można go przywrócić",
+                "taskWorktree": "Worktree zadań są synchronizowane przez ich uruchomienia",
+                "discovered": "Checkout znaleziony na tym komputerze można tylko zapomnieć, nigdy usunąć"
+            },
+            "notices": {
+                "running": "Trwa na komputerze…",
+                "fetchFailed": "Błąd fetch (kod wyjścia {code}): {line}",
+                "fetched": "Wykonano fetch",
+                "refreshed": "Odświeżono",
+                "syncFailed": "Błąd {op} (kod wyjścia {code}): {line}",
+                "pulled": "Wykonano pull",
+                "pushed": "Wykonano push"
+            },
+            "gitLine": {
+                "detached": "odłączony HEAD",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# commita} few {# commitów} many {# commitów} other {# commita}} nie ma jeszcze w zdalnym repozytorium",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# commit jest} few {# commity są} many {# commitów jest} other {# commita jest}} w zdalnym repozytorium, ale nie tutaj",
+                "uncommitted": "● bez commita: {count}",
+                "clean": "✓ czysto",
+                "pr": "PR #{number} ({state})",
+                "notRead": "dane git jeszcze nieodczytane"
+            },
+            "confirmPull": "Zrobić pull gałęzi {branch} na {name}? Tylko fast-forward.",
+            "confirmPush": "Zrobić push gałęzi {branch} do {remote}?",
+            "newDialog": {
+                "title": "Nowy checkout",
+                "where": "Komputer",
+                "offline": "rozłączony",
+                "needsManage": "wymaga --manage",
+                "how": "Jak",
+                "clone": "Nowy klon",
+                "worktree": "Worktree z checkoutu na tym komputerze",
+                "repoUrl": "URL repozytorium",
+                "credentialNote": "Repozytorium objęte Twoją instalacją aplikacji GitHub jest klonowane z krótkotrwałym poświadczeniem tylko na tę jedną operację; publiczne: bez żadnego.",
+                "parent": "Worktree z",
+                "chooseParent": "Wybierz checkout…",
+                "branch": "Gałąź",
+                "branchPlaceholder": "zaproponujemy nazwę",
+                "branchNote": "Nazwa, która jest już w zdalnym repozytorium lub w innym checkoucie, dostaje -2, -3, …",
+                "branchPlaceholderClone": "domyślna gałąź repozytorium",
+                "branchNoteClone": "Zostaw puste, aby pozostać na domyślnej gałęzi repozytorium.",
+                "container": "Uruchamiaj sesje w kontenerze (folder zamontowany w /workspace)",
+                "containerWindows": "Niedostępne na komputerach z Windows",
+                "containerNoDocker": "Wymaga Dockera na {name}",
+                "sharedFolders": "Współdzielone foldery (dowiązane, nie kopiowane)",
+                "sharedFoldersNote": "Foldery źródłowego checkoutu ignorowane przez git, np. node_modules: zostaną dowiązane w nowym worktree.",
+                "cost": "Zajmuje miejsce na dysku {name}. Nie zużywa tokenów ani kredytów.",
+                "costWithSize": "Zajmuje miejsce na dysku {name} (około {size}). Nie zużywa tokenów ani kredytów.",
+                "cancel": "Anuluj",
+                "create": "Utwórz",
+                "creating": "Tworzenie…",
+                "failed": "Nie udało się utworzyć checkoutu."
+            },
+            "deleteDialog": {
+                "title": "Usuń checkout",
+                "forgetTitle": "Zapomnij checkout",
+                "wouldLose": "Utracisz: {what}.",
+                "lostFiles": "{count, plural, one {# niezacommitowany plik} few {# niezacommitowane pliki} many {# niezacommitowanych plików} other {# niezacommitowanego pliku}}",
+                "lostCommits": "{count, plural, one {# commit, którego nie ma w żadnym zdalnym repozytorium} few {# commity, których nie ma w żadnym zdalnym repozytorium} many {# commitów, których nie ma w żadnym zdalnym repozytorium} other {# commita, którego nie ma w żadnym zdalnym repozytorium}}",
+                "and": " i ",
+                "cleanSummary": "Usunąć {path}? Nic nie zostanie utracone.",
+                "forgetSummary": "Zapomnieć {path}? Folder pozostanie nietknięty.",
+                "typeName": "Wpisz {name}, aby potwierdzić.",
+                "cancel": "Anuluj",
+                "delete": "Usuń",
+                "forget": "Zapomnij",
+                "failed": "Nie udało się usunąć."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Powłoka",

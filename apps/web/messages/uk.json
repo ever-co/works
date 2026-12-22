@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "Досі не доставлено: немає підтвердження від комп'ютера."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Робочі копії на всіх комп'ютерах",
+                "computerFilter": "Комп'ютер",
+                "allComputers": "Усі комп'ютери"
+            },
+            "tab": {
+                "title": "Робочі копії на цьому комп'ютері"
+            },
+            "actions": {
+                "scan": "Сканувати зараз",
+                "scanAll": "Сканувати комп'ютери",
+                "scanning": "Сканування…",
+                "fetch": "Fetch",
+                "refresh": "Оновити",
+                "archive": "Архівувати",
+                "restore": "Відновити",
+                "archiveConfirm": "Перемістити в кошик",
+                "cancel": "Скасувати",
+                "new": "Нова робоча копія",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Видалити",
+                "forget": "Забути",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Кошик ({count})",
+                "title": "Кошик",
+                "empty": "Кошик порожній."
+            },
+            "errorTitles": {
+                "notFound": "Не знайдено",
+                "invalid": "Неможливо",
+                "unreachable": "Немає з'єднання",
+                "consentMissing": "Не дозволено на цьому комп'ютері",
+                "permissionDenied": "Не дозволено",
+                "confirmationRequired": "Потрібне ваше підтвердження",
+                "killSwitch": "Усі комп'ютери зупинено",
+                "limitExceeded": "Забагато одночасно",
+                "unsupportedOnNode": "Цей комп'ютер поки так не вміє",
+                "busy": "Зайнятий",
+                "operationFailed": "Операція не завершилася",
+                "internal": "Щось пішло не так"
+            },
+            "states": {
+                "consentMissing": "Для керування робочими копіями на {name} потрібен --manage. Виконайте на {name}:",
+                "offline": "{name} офлайн: {count, plural, one {# робочу копію показано} few {# робочі копії показано} many {# робочих копій показано} other {# робочої копії показано}} за останніми відомими даними ({age}).",
+                "lastKnown": "Показано останні відомі дані: {hint}",
+                "empty": "Робочих копій поки немає. Додайте папку з кодом на комп'ютері й проскануйте його.",
+                "loading": "Завантаження…"
+            },
+            "group": {
+                "unlinked": "Без репозиторію",
+                "work": "Work «{name}»",
+                "noWork": "Work не прив'язано",
+                "count": "{count, plural, one {# робоча копія} few {# робочі копії} many {# робочих копій} other {# робочої копії}} на {computers, plural, one {# комп'ютері} few {# комп'ютерах} many {# комп'ютерах} other {# комп'ютера}}"
+            },
+            "age": {
+                "unknown": "деякий час тому",
+                "m": "{value} хв тому",
+                "h": "{value} год тому",
+                "d": "{value} дн. тому"
+            },
+            "codeFolders": {
+                "title": "Папки з кодом",
+                "total": "Робочі копії займають {size} на диску",
+                "lastScan": "Останнє сканування {age}",
+                "neverScanned": "Ще не сканувався",
+                "ofCap": "{count} з {cap}",
+                "unknown": "Проскануйте {name}, щоб побачити вказані на ньому папки.",
+                "none": "На {name} поки не вказано папок із кодом, тому показано лише worktree завдань.",
+                "truncated": "{cap} або більше: звузьте список папок із кодом на {name}.",
+                "setOnMachine": "Папки з кодом задаються на самій машині, звідси їх змінити не можна:"
+            },
+            "row": {
+                "missing": "Папки більше немає на {name}",
+                "creating": "Створюється…",
+                "folderRemoved": "Папку видалено",
+                "archived": "Переміщено в кошик {age}",
+                "taskRunning": "Тут працює запуск завдання",
+                "sessionRunning": "Тут працює сеанс",
+                "lastKnown": "Останні дані {age}",
+                "found": "Знайдено {age}",
+                "seen": "Перевірено {age}",
+                "unknownComputer": "Невідомий комп'ютер",
+                "taskBadge": "Завдання",
+                "containerBadge": "Контейнер",
+                "credentialStripped": "В адресі віддаленого репозиторію були облікові дані: їх прибрано",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Перемістити {name} в кошик? Сама папка не зміниться.",
+            "disabled": {
+                "scan": "Для сканування комп'ютер має бути онлайн із --manage",
+                "offline": "{name} офлайн",
+                "consentMissing": "Потрібен --manage на {name}",
+                "notAllowed": "Керувати робочими копіями на {name} може лише власник комп'ютера",
+                "killSwitch": "Усі комп'ютери зупинено",
+                "missing": "Папки більше немає",
+                "archived": "У кошику",
+                "creating": "Ще створюється",
+                "busy": "У цій робочій копії зараз триває робота",
+                "folderRemoved": "Папку видалено; відновити не можна",
+                "taskWorktree": "Worktree завдань синхронізують їхні запуски",
+                "discovered": "Робочу копію, знайдену на цьому комп'ютері, можна лише забути, але не видалити"
+            },
+            "notices": {
+                "running": "Виконується на комп'ютері…",
+                "fetchFailed": "Помилка fetch (код виходу {code}): {line}",
+                "fetched": "Fetch виконано",
+                "refreshed": "Оновлено",
+                "syncFailed": "Помилка {op} (код виходу {code}): {line}",
+                "pulled": "Pull виконано",
+                "pushed": "Push виконано"
+            },
+            "gitLine": {
+                "detached": "HEAD від'єднано",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# коміту} few {# комітів} many {# комітів} other {# коміту}} ще немає у віддаленому репозиторії",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# коміт є} few {# коміти є} many {# комітів є} other {# коміту є}} у віддаленому репозиторії, але не тут",
+                "uncommitted": "● без коміту: {count}",
+                "clean": "✓ чисто",
+                "pr": "PR #{number} ({state})",
+                "notRead": "дані git ще не прочитано"
+            },
+            "confirmPull": "Зробити pull гілки {branch} на {name}? Лише fast-forward.",
+            "confirmPush": "Зробити push гілки {branch} у {remote}?",
+            "newDialog": {
+                "title": "Нова робоча копія",
+                "where": "Комп'ютер",
+                "offline": "офлайн",
+                "needsManage": "потрібен --manage",
+                "how": "Як",
+                "clone": "Новий клон",
+                "worktree": "Worktree від робочої копії на цьому комп'ютері",
+                "repoUrl": "URL репозиторію",
+                "credentialNote": "Репозиторій, доступний вашій інсталяції GitHub App, клонується з тимчасовими обліковими даними лише для цієї операції; публічний клонується без них.",
+                "parent": "Worktree від",
+                "chooseParent": "Виберіть робочу копію…",
+                "branch": "Гілка",
+                "branchPlaceholder": "запропонуємо назву",
+                "branchNote": "Якщо назва вже є у віддаленому репозиторії або в іншій робочій копії, до неї додасться -2, -3, …",
+                "branchPlaceholderClone": "гілка репозиторію за замовчуванням",
+                "branchNoteClone": "Залиште порожнім, щоб лишитися на гілці репозиторію за замовчуванням.",
+                "container": "Запускати сеанси в контейнері (папку підключено в /workspace)",
+                "containerWindows": "Недоступно на комп'ютерах із Windows",
+                "containerNoDocker": "Потрібен Docker на {name}",
+                "sharedFolders": "Спільні папки (за посиланням, без копіювання)",
+                "sharedFoldersNote": "Папки вихідної робочої копії, які git ігнорує, наприклад node_modules: у новому worktree на них будуть посилання.",
+                "cost": "Займає місце на диску {name}. Токени й кредити не витрачаються.",
+                "costWithSize": "Займає місце на диску {name} (близько {size}). Токени й кредити не витрачаються.",
+                "cancel": "Скасувати",
+                "create": "Створити",
+                "creating": "Створення…",
+                "failed": "Не вдалося створити робочу копію."
+            },
+            "deleteDialog": {
+                "title": "Видалити робочу копію",
+                "forgetTitle": "Забути робочу копію",
+                "wouldLose": "Буде втрачено: {what}.",
+                "lostFiles": "{count, plural, one {# незакомічений файл} few {# незакомічені файли} many {# незакомічених файлів} other {# незакоміченого файлу}}",
+                "lostCommits": "{count, plural, one {# коміт, якого немає в жодному віддаленому репозиторії} few {# коміти, яких немає в жодному віддаленому репозиторії} many {# комітів, яких немає в жодному віддаленому репозиторії} other {# коміту, яких немає в жодному віддаленому репозиторії}}",
+                "and": " і ",
+                "cleanSummary": "Видалити {path}? Нічого не буде втрачено.",
+                "forgetSummary": "Забути {path}? Сама папка не зміниться.",
+                "typeName": "Введіть {name} для підтвердження.",
+                "cancel": "Скасувати",
+                "delete": "Видалити",
+                "forget": "Забути",
+                "failed": "Не вдалося видалити."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Оболонка",

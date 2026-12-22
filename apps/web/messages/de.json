@@ -12743,6 +12743,182 @@
                 "stillNotDelivered": "Weiterhin nicht zugestellt: Der Computer hat den Empfang nicht bestätigt."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Checkouts auf allen Computern",
+                "computerFilter": "Computer",
+                "allComputers": "Alle Computer"
+            },
+            "tab": {
+                "title": "Checkouts auf diesem Computer"
+            },
+            "actions": {
+                "scan": "Jetzt scannen",
+                "scanAll": "Computer scannen",
+                "scanning": "Wird gescannt…",
+                "fetch": "Fetch",
+                "refresh": "Aktualisieren",
+                "archive": "Archivieren",
+                "restore": "Wiederherstellen",
+                "archiveConfirm": "In den Papierkorb",
+                "cancel": "Abbrechen",
+                "new": "Neuer Checkout",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Löschen",
+                "forget": "Vergessen",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Papierkorb ({count})",
+                "title": "Papierkorb",
+                "empty": "Der Papierkorb ist leer."
+            },
+            "errorTitles": {
+                "notFound": "Nicht gefunden",
+                "invalid": "Nicht möglich",
+                "unreachable": "Nicht verbunden",
+                "consentMissing": "Auf diesem Computer nicht erlaubt",
+                "permissionDenied": "Nicht erlaubt",
+                "confirmationRequired": "Ihre Bestätigung ist erforderlich",
+                "killSwitch": "Alle Computer sind gestoppt",
+                "limitExceeded": "Zu viele gleichzeitig",
+                "unsupportedOnNode": "Dieser Computer kann das noch nicht",
+                "busy": "Beschäftigt",
+                "operationFailed": "Nicht abgeschlossen",
+                "internal": "Etwas ist schiefgelaufen"
+            },
+            "states": {
+                "consentMissing": "Die Verwaltung von Checkouts erfordert --manage auf {name}. Führen Sie auf {name} Folgendes aus:",
+                "offline": "{name} ist offline. {count, plural, one {# Checkout wird} other {# Checkouts werden}} mit dem letzten bekannten Stand angezeigt ({age}).",
+                "lastKnown": "Letzter bekannter Stand: {hint}",
+                "empty": "Noch keine Checkouts. Geben Sie auf einem Computer einen Codeordner an und scannen Sie ihn.",
+                "loading": "Wird geladen…"
+            },
+            "group": {
+                "unlinked": "Kein Repository",
+                "work": "Work „{name}“",
+                "noWork": "kein Work verknüpft",
+                "count": "{count, plural, one {# Checkout} other {# Checkouts}} auf {computers, plural, one {# Computer} other {# Computern}}"
+            },
+            "age": {
+                "unknown": "vor einiger Zeit",
+                "m": "vor {value} min",
+                "h": "vor {value} Std.",
+                "d": "vor {value} Tg."
+            },
+            "codeFolders": {
+                "title": "Codeordner",
+                "total": "Checkouts belegen {size} auf der Festplatte",
+                "lastScan": "Letzter Scan {age}",
+                "neverScanned": "Noch nie gescannt",
+                "ofCap": "{count} von {cap}",
+                "unknown": "Scannen Sie {name}, um die dort angegebenen Ordner zu sehen.",
+                "none": "Auf {name} sind noch keine Codeordner angegeben, daher werden nur die Worktrees von Aufgaben angezeigt.",
+                "truncated": "{cap} oder mehr: Grenzen Sie die Codeordner auf {name} ein.",
+                "setOnMachine": "Codeordner werden auf dem Gerät selbst festgelegt, nie von hier aus:"
+            },
+            "row": {
+                "missing": "Der Ordner ist auf {name} nicht mehr vorhanden",
+                "creating": "Wird erstellt…",
+                "folderRemoved": "Ordner entfernt",
+                "archived": "In den Papierkorb verschoben ({age})",
+                "taskRunning": "Hier arbeitet eine Aufgabenausführung",
+                "sessionRunning": "Hier arbeitet eine Sitzung",
+                "lastKnown": "Letzter bekannter Stand {age}",
+                "found": "Gefunden {age}",
+                "seen": "Gesehen {age}",
+                "unknownComputer": "Unbekannter Computer",
+                "taskBadge": "Aufgabe",
+                "containerBadge": "Container",
+                "credentialStripped": "Das Remote enthielt eingebettete Anmeldedaten: entfernt",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "{name} in den Papierkorb verschieben? Der Ordner bleibt unverändert.",
+            "disabled": {
+                "scan": "Zum Scannen muss der Computer mit --manage online sein",
+                "offline": "{name} ist offline",
+                "consentMissing": "Erfordert --manage auf {name}",
+                "notAllowed": "Nur der Besitzer von {name} kann die Checkouts dort verwalten",
+                "killSwitch": "Alle Computer sind gestoppt",
+                "missing": "Der Ordner ist nicht mehr vorhanden",
+                "archived": "Im Papierkorb",
+                "creating": "Wird noch erstellt",
+                "busy": "In diesem Checkout wird gerade gearbeitet",
+                "folderRemoved": "Der Ordner wurde entfernt und kann nicht wiederhergestellt werden",
+                "taskWorktree": "Worktrees von Aufgaben werden durch deren Ausführungen synchron gehalten",
+                "discovered": "Ein auf diesem Computer gefundener Checkout wird nur vergessen, nie gelöscht"
+            },
+            "notices": {
+                "running": "Läuft auf dem Computer…",
+                "fetchFailed": "Fetch fehlgeschlagen (Exit-Code {code}): {line}",
+                "fetched": "Fetch abgeschlossen",
+                "refreshed": "Aktualisiert",
+                "syncFailed": "{op} fehlgeschlagen (Exit-Code {code}): {line}",
+                "pulled": "Pull abgeschlossen",
+                "pushed": "Push abgeschlossen"
+            },
+            "gitLine": {
+                "detached": "losgelöst",
+                "worktree": "Worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# Datei} other {# Dateien}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# Commit} other {# Commits}} noch nicht auf dem Remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# Commit} other {# Commits}} auf dem Remote, aber nicht hier",
+                "uncommitted": "● {count} nicht committet",
+                "clean": "✓ sauber",
+                "pr": "PR #{number} ({state})",
+                "notRead": "Git-Status noch nicht gelesen"
+            },
+            "confirmPull": "{branch} auf {name} pullen? Nur Fast-Forward.",
+            "confirmPush": "{branch} zu {remote} pushen?",
+            "newDialog": {
+                "title": "Neuer Checkout",
+                "where": "Computer",
+                "offline": "offline",
+                "needsManage": "erfordert --manage",
+                "how": "Wie",
+                "clone": "Neuer Klon",
+                "worktree": "Worktree eines Checkouts auf diesem Computer",
+                "repoUrl": "Repository-URL",
+                "credentialNote": "Ein Repository, das Ihre GitHub App-Installation abdeckt, wird mit kurzlebigen Anmeldedaten nur für diesen einen Vorgang geklont, ein öffentliches ganz ohne.",
+                "parent": "Worktree von",
+                "chooseParent": "Checkout auswählen…",
+                "branch": "Branch",
+                "branchPlaceholder": "wird für Sie vorgeschlagen",
+                "branchNote": "Ein Name, den es auf dem Remote oder in einem anderen Checkout schon gibt, erhält -2, -3, …",
+                "branchPlaceholderClone": "der Standardbranch des Repositorys",
+                "branchNoteClone": "Leer lassen, um auf dem Standardbranch des Repositorys zu bleiben.",
+                "container": "Sitzungen in einem Container ausführen (der Ordner wird unter /workspace eingebunden)",
+                "containerWindows": "Auf Windows-Computern nicht verfügbar",
+                "containerNoDocker": "Erfordert Docker auf {name}",
+                "sharedFolders": "Gemeinsame Ordner (verknüpft, nicht kopiert)",
+                "sharedFoldersNote": "Ordner des Ausgangs-Checkouts, die git ignoriert, z. B. node_modules: Sie werden im neuen Worktree verknüpft.",
+                "cost": "Belegt Speicherplatz auf {name}. Keine Tokens oder Credits.",
+                "costWithSize": "Belegt Speicherplatz auf {name} (etwa {size}). Keine Tokens oder Credits.",
+                "cancel": "Abbrechen",
+                "create": "Erstellen",
+                "creating": "Wird erstellt…",
+                "failed": "Der Checkout konnte nicht erstellt werden."
+            },
+            "deleteDialog": {
+                "title": "Checkout löschen",
+                "forgetTitle": "Checkout vergessen",
+                "wouldLose": "Folgendes ginge verloren: {what}.",
+                "lostFiles": "{count, plural, one {# nicht committete Datei} other {# nicht committete Dateien}}",
+                "lostCommits": "{count, plural, one {# Commit, der auf keinem Remote ist} other {# Commits, die auf keinem Remote sind}}",
+                "and": " und ",
+                "cleanSummary": "{path} löschen? Es ginge nichts verloren.",
+                "forgetSummary": "{path} vergessen? Der Ordner bleibt unverändert.",
+                "typeName": "Geben Sie zur Bestätigung {name} ein.",
+                "cancel": "Abbrechen",
+                "delete": "Löschen",
+                "forget": "Vergessen",
+                "failed": "Löschen nicht möglich."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

@@ -12800,6 +12800,182 @@
                 "stillNotDelivered": "لم يصل بعد: لم يؤكد الحاسوب استلامه."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "نسخ العمل على كل الحواسيب",
+                "computerFilter": "الحاسوب",
+                "allComputers": "كل الحواسيب"
+            },
+            "tab": {
+                "title": "نسخ العمل على هذا الحاسوب"
+            },
+            "actions": {
+                "scan": "الفحص الآن",
+                "scanAll": "فحص الحواسيب",
+                "scanning": "جارٍ الفحص…",
+                "fetch": "جلب",
+                "refresh": "تحديث",
+                "archive": "أرشفة",
+                "restore": "استعادة",
+                "archiveConfirm": "نقل إلى السلة",
+                "cancel": "إلغاء",
+                "new": "نسخة عمل جديدة",
+                "pull": "سحب",
+                "push": "دفع",
+                "delete": "حذف",
+                "forget": "إزالة من القائمة",
+                "pullConfirm": "سحب",
+                "pushConfirm": "دفع"
+            },
+            "bin": {
+                "toggle": "السلة ({count})",
+                "title": "السلة",
+                "empty": "السلة فارغة."
+            },
+            "errorTitles": {
+                "notFound": "غير موجود",
+                "invalid": "غير ممكن",
+                "unreachable": "لا يوجد اتصال",
+                "consentMissing": "غير مسموح على هذا الحاسوب",
+                "permissionDenied": "غير مسموح",
+                "confirmationRequired": "يحتاج إلى تأكيدك",
+                "killSwitch": "كل الحواسيب متوقفة",
+                "limitExceeded": "عدد كبير جدًا في وقت واحد",
+                "unsupportedOnNode": "لا يستطيع هذا الحاسوب القيام بذلك بعد",
+                "busy": "مشغول",
+                "operationFailed": "لم تكتمل العملية",
+                "internal": "حدث خطأ ما"
+            },
+            "states": {
+                "consentMissing": "تتطلب إدارة نسخ العمل الخيار --manage على {name}. شغّل هذا الأمر على {name}:",
+                "offline": "{name} غير متصل: {count, plural, zero {لا نسخ عمل} one {نسخة عمل واحدة} two {نسختا عمل} few {# نسخ عمل} many {# نسخة عمل} other {# نسخة عمل}} بحسب آخر حالة معروفة ({age}).",
+                "lastKnown": "معروضة بحسب آخر حالة معروفة: {hint}",
+                "empty": "لا توجد نسخ عمل بعد. أضف مجلد شيفرة على أحد الحواسيب ثم افحصه.",
+                "loading": "جارٍ التحميل…"
+            },
+            "group": {
+                "unlinked": "بلا مستودع",
+                "work": "Work «{name}»",
+                "noWork": "لا يوجد Work مرتبط",
+                "count": "{count, plural, zero {لا نسخ عمل} one {نسخة عمل واحدة} two {نسختا عمل} few {# نسخ عمل} many {# نسخة عمل} other {# نسخة عمل}} على {computers, plural, zero {# حاسوب} one {حاسوب واحد} two {حاسوبين} few {# حواسيب} many {# حاسوبًا} other {# حاسوب}}"
+            },
+            "age": {
+                "unknown": "قبل مدة",
+                "m": "قبل {value} د",
+                "h": "قبل {value} س",
+                "d": "قبل {value} ي"
+            },
+            "codeFolders": {
+                "title": "مجلدات الشيفرة",
+                "total": "تشغل نسخ العمل {size} على القرص",
+                "lastScan": "آخر فحص {age}",
+                "neverScanned": "لم يُفحص قط",
+                "ofCap": "{count} من {cap}",
+                "unknown": "افحص {name} لرؤية المجلدات المدرجة عليه.",
+                "none": "لا توجد مجلدات شيفرة مدرجة على {name} بعد، لذا لا تظهر إلا الـ worktrees الخاصة بمهامه.",
+                "truncated": "{cap} أو أكثر: قلّص مجلدات الشيفرة على {name}.",
+                "setOnMachine": "تُحدَّد مجلدات الشيفرة على الجهاز نفسه، وليس من هنا أبدًا:"
+            },
+            "row": {
+                "missing": "المجلد لم يعد موجودًا على {name}",
+                "creating": "قيد الإنشاء…",
+                "folderRemoved": "أُزيل المجلد",
+                "archived": "نُقلت إلى السلة {age}",
+                "taskRunning": "يعمل هنا تشغيل لمهمة",
+                "sessionRunning": "تعمل هنا جلسة",
+                "lastKnown": "آخر حالة معروفة {age}",
+                "found": "عُثر عليها {age}",
+                "seen": "شوهدت {age}",
+                "unknownComputer": "حاسوب غير معروف",
+                "taskBadge": "مهمة",
+                "containerBadge": "حاوية",
+                "credentialStripped": "كان عنوان المستودع البعيد يتضمن بيانات اعتماد، وقد أُزيلت",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "هل تريد نقل {name} إلى السلة؟ لن يُمسّ المجلد.",
+            "disabled": {
+                "scan": "يتطلب الفحص أن يكون الحاسوب متصلًا ويعمل مع --manage",
+                "offline": "{name} غير متصل",
+                "consentMissing": "يتطلب --manage على {name}",
+                "notAllowed": "وحده مالك {name} يمكنه إدارة نسخ العمل عليه",
+                "killSwitch": "كل الحواسيب متوقفة",
+                "missing": "المجلد لم يعد موجودًا",
+                "archived": "في السلة",
+                "creating": "لا تزال قيد الإنشاء",
+                "busy": "هناك ما يعمل في نسخة العمل هذه",
+                "folderRemoved": "أُزيل المجلد، ولا يمكن استعادته",
+                "taskWorktree": "تتولى عمليات تشغيل المهام مزامنة الـ worktrees الخاصة بها",
+                "discovered": "نسخة العمل التي عُثر عليها على هذا الحاسوب تُزال من القائمة فقط ولا تُحذف أبدًا"
+            },
+            "notices": {
+                "running": "قيد التنفيذ على الحاسوب…",
+                "fetchFailed": "فشل الجلب (رمز الخروج {code}): {line}",
+                "fetched": "تم الجلب",
+                "refreshed": "تم التحديث",
+                "syncFailed": "فشل {op} (رمز الخروج {code}): {line}",
+                "pulled": "تم السحب",
+                "pushed": "تم الدفع"
+            },
+            "gitLine": {
+                "detached": "HEAD منفصل",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, zero {# إيداع} one {إيداع واحد} two {إيداعان} few {# إيداعات} many {# إيداعًا} other {# إيداع}} بانتظار الدفع إلى المستودع البعيد",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, zero {# إيداع} one {إيداع واحد} two {إيداعان} few {# إيداعات} many {# إيداعًا} other {# إيداع}} في المستودع البعيد فقط، وليس هنا",
+                "uncommitted": "● {count} غير مودعة",
+                "clean": "✓ نظيفة",
+                "pr": "PR #{number} ({state})",
+                "notRead": "لم تُقرأ حالة git بعد"
+            },
+            "confirmPull": "هل تريد سحب {branch} على {name}؟ بطريقة fast-forward فقط.",
+            "confirmPush": "هل تريد دفع {branch} إلى {remote}؟",
+            "newDialog": {
+                "title": "نسخة عمل جديدة",
+                "where": "الحاسوب",
+                "offline": "غير متصل",
+                "needsManage": "يتطلب --manage",
+                "how": "الطريقة",
+                "clone": "نسخة مستنسخة جديدة",
+                "worktree": "worktree من نسخة عمل موجودة هنا",
+                "repoUrl": "رابط المستودع",
+                "credentialNote": "المستودع الذي يشمله تثبيت تطبيق GitHub لديك يُستنسخ ببيانات اعتماد قصيرة الأجل لهذه العملية وحدها، والمستودع العام يُستنسخ دونها.",
+                "parent": "نسخة العمل الأصلية",
+                "chooseParent": "اختر نسخة عمل…",
+                "branch": "الفرع",
+                "branchPlaceholder": "سيُقترح لك",
+                "branchNote": "إذا كان الاسم مستخدمًا في المستودع البعيد أو في نسخة عمل أخرى، يُضاف إليه -2 أو -3 …",
+                "branchPlaceholderClone": "الفرع الافتراضي للمستودع",
+                "branchNoteClone": "اتركه فارغًا للبقاء على الفرع الافتراضي للمستودع.",
+                "container": "تشغيل الجلسات في حاوية (يُركَّب المجلد في /workspace)",
+                "containerWindows": "غير متاح على حواسيب Windows",
+                "containerNoDocker": "يتطلب Docker على {name}",
+                "sharedFolders": "المجلدات المشتركة (تُربط ولا تُنسخ)",
+                "sharedFoldersNote": "مجلدات في النسخة الأصلية يتجاهلها git، مثل node_modules، وتُربط بالـ worktree الجديد.",
+                "cost": "يستخدم مساحة على قرص {name}. بلا رموز أو أرصدة.",
+                "costWithSize": "يستخدم مساحة على قرص {name} (نحو {size}). بلا رموز أو أرصدة.",
+                "cancel": "إلغاء",
+                "create": "إنشاء",
+                "creating": "جارٍ الإنشاء…",
+                "failed": "تعذّر إنشاء نسخة العمل."
+            },
+            "deleteDialog": {
+                "title": "حذف نسخة العمل",
+                "forgetTitle": "إزالة نسخة العمل من القائمة",
+                "wouldLose": "سيُفقد ما يلي: {what}.",
+                "lostFiles": "{count, plural, zero {# ملف غير مودع} one {ملف واحد غير مودع} two {ملفان غير مودعين} few {# ملفات غير مودعة} many {# ملفًا غير مودع} other {# ملف غير مودع}}",
+                "lostCommits": "{count, plural, zero {# إيداع غير موجود في أي مستودع بعيد} one {إيداع واحد غير موجود في أي مستودع بعيد} two {إيداعان غير موجودين في أي مستودع بعيد} few {# إيداعات غير موجودة في أي مستودع بعيد} many {# إيداعًا غير موجود في أي مستودع بعيد} other {# إيداع غير موجود في أي مستودع بعيد}}",
+                "and": " و",
+                "cleanSummary": "هل تريد حذف {path}؟ لن يُفقد شيء.",
+                "forgetSummary": "هل تريد إزالة {path} من القائمة؟ لن يُمسّ المجلد.",
+                "typeName": "اكتب {name} للتأكيد.",
+                "cancel": "إلغاء",
+                "delete": "حذف",
+                "forget": "إزالة من القائمة",
+                "failed": "تعذّر الحذف."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

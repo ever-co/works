@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "まだ届いていません。コンピューターからの確認がありません。"
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "すべてのコンピューターのチェックアウト",
+                "computerFilter": "コンピューター",
+                "allComputers": "すべてのコンピューター"
+            },
+            "tab": {
+                "title": "このコンピューターのチェックアウト"
+            },
+            "actions": {
+                "scan": "今すぐスキャン",
+                "scanAll": "コンピューターをスキャン",
+                "scanning": "スキャン中…",
+                "fetch": "フェッチ",
+                "refresh": "更新",
+                "archive": "アーカイブ",
+                "restore": "復元",
+                "archiveConfirm": "ゴミ箱に移動",
+                "cancel": "キャンセル",
+                "new": "新しいチェックアウト",
+                "pull": "プル",
+                "push": "プッシュ",
+                "delete": "削除",
+                "forget": "記録を削除",
+                "pullConfirm": "プル",
+                "pushConfirm": "プッシュ"
+            },
+            "bin": {
+                "toggle": "ゴミ箱 ({count})",
+                "title": "ゴミ箱",
+                "empty": "ゴミ箱は空です。"
+            },
+            "errorTitles": {
+                "notFound": "見つかりません",
+                "invalid": "実行できません",
+                "unreachable": "接続されていません",
+                "consentMissing": "このコンピューターでは許可されていません",
+                "permissionDenied": "許可されていません",
+                "confirmationRequired": "確認が必要です",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "limitExceeded": "同時に実行できる数を超えています",
+                "unsupportedOnNode": "このコンピューターではまだ実行できません",
+                "busy": "ビジー",
+                "operationFailed": "完了しませんでした",
+                "internal": "予期せぬエラーが発生しました"
+            },
+            "states": {
+                "consentMissing": "チェックアウトを管理するには、{name} で --manage が必要です。{name} で次を実行してください:",
+                "offline": "{name} はオフラインです。{count, plural, other {# 件のチェックアウト}}を、最後に確認された状態（{age}）で表示しています。",
+                "lastKnown": "最後に確認された状態で表示しています: {hint}",
+                "empty": "チェックアウトはまだありません。コンピューターでコードフォルダーを登録し、スキャンしてください。",
+                "loading": "読み込み中…"
+            },
+            "group": {
+                "unlinked": "リポジトリなし",
+                "work": "Work「{name}」",
+                "noWork": "関連付けられた Work なし",
+                "count": "{computers, plural, other {# 台のコンピューター}}に{count, plural, other {# 件のチェックアウト}}"
+            },
+            "age": {
+                "unknown": "しばらく前",
+                "m": "{value} 分前",
+                "h": "{value} 時間前",
+                "d": "{value} 日前"
+            },
+            "codeFolders": {
+                "title": "コードフォルダー",
+                "total": "チェックアウトのディスク使用量: {size}",
+                "lastScan": "最終スキャン {age}",
+                "neverScanned": "未スキャン",
+                "ofCap": "{count} / {cap}",
+                "unknown": "{name} をスキャンすると、登録されているフォルダーが表示されます。",
+                "none": "{name} にはコードフォルダーがまだ登録されていないため、タスクのワークツリーのみを表示しています。",
+                "truncated": "{cap} 件以上あります。{name} のコードフォルダーを絞り込んでください。",
+                "setOnMachine": "コードフォルダーはマシン本体でのみ設定でき、ここからは設定できません:"
+            },
+            "row": {
+                "missing": "{name} からフォルダーがなくなっています",
+                "creating": "作成中…",
+                "folderRemoved": "フォルダーを削除済み",
+                "archived": "{age}にゴミ箱へ移動",
+                "taskRunning": "タスクの実行がここで作業中です",
+                "sessionRunning": "セッションがここで作業中です",
+                "lastKnown": "{age}の状態",
+                "found": "{age}に検出",
+                "seen": "{age}に確認",
+                "unknownComputer": "不明なコンピューター",
+                "taskBadge": "タスク",
+                "containerBadge": "コンテナ",
+                "credentialStripped": "リモートに認証情報が埋め込まれていたため、取り除きました",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "{name} をゴミ箱に移動しますか？フォルダーには影響しません。",
+            "disabled": {
+                "scan": "スキャンするには、コンピューターが --manage 付きでオンラインになっている必要があります",
+                "offline": "{name} はオフラインです",
+                "consentMissing": "{name} で --manage が必要です",
+                "notAllowed": "{name} のチェックアウトを管理できるのは所有者のみです",
+                "killSwitch": "すべてのコンピューターが停止されています",
+                "missing": "フォルダーがなくなっています",
+                "archived": "ゴミ箱にあります",
+                "creating": "まだ作成中です",
+                "busy": "このチェックアウトで作業が行われています",
+                "folderRemoved": "フォルダーが削除されたため、復元できません",
+                "taskWorktree": "タスクのワークツリーは、その実行によって同期されます",
+                "discovered": "このコンピューターで検出されたチェックアウトは、記録のみを削除でき、本体は削除されません"
+            },
+            "notices": {
+                "running": "コンピューターで実行中…",
+                "fetchFailed": "フェッチに失敗しました（終了コード {code}）: {line}",
+                "fetched": "フェッチしました",
+                "refreshed": "更新しました",
+                "syncFailed": "{op} に失敗しました（終了コード {code}）: {line}",
+                "pulled": "プルしました",
+                "pushed": "プッシュしました"
+            },
+            "gitLine": {
+                "detached": "デタッチ状態",
+                "worktree": "ワークツリー",
+                "changes": "+{added} −{removed} · {files, plural, other {# 件のファイル}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "リモートにまだない{count, plural, other {コミット # 件}}",
+                "behind": "↓{count}",
+                "behindTitle": "リモートにあり、ここにはない{count, plural, other {コミット # 件}}",
+                "uncommitted": "● 未コミット {count} 件",
+                "clean": "✓ 変更なし",
+                "pr": "PR #{number}（{state}）",
+                "notRead": "git の状態は未取得です"
+            },
+            "confirmPull": "{name} で {branch} をプルしますか？fast-forward のみ行います。",
+            "confirmPush": "{branch} を {remote} にプッシュしますか？",
+            "newDialog": {
+                "title": "新しいチェックアウト",
+                "where": "コンピューター",
+                "offline": "オフライン",
+                "needsManage": "--manage が必要",
+                "how": "作成方法",
+                "clone": "新規クローン",
+                "worktree": "ここにあるチェックアウトのワークツリー",
+                "repoUrl": "リポジトリの URL",
+                "credentialNote": "GitHub App のインストール対象に含まれるリポジトリは、この操作専用の短期間のみ有効な認証情報でクローンされます。公開リポジトリは認証情報なしでクローンされます。",
+                "parent": "ワークツリーの元",
+                "chooseParent": "チェックアウトを選択…",
+                "branch": "ブランチ",
+                "branchPlaceholder": "自動で提案されます",
+                "branchNote": "リモートまたは別のチェックアウトですでに使われている名前には、-2、-3、… が付きます",
+                "branchPlaceholderClone": "リポジトリのデフォルトブランチ",
+                "branchNoteClone": "空欄のままにすると、リポジトリのデフォルトブランチを使用します。",
+                "container": "セッションをコンテナ内で実行（フォルダーは /workspace にマウント）",
+                "containerWindows": "Windows コンピューターでは利用できません",
+                "containerNoDocker": "{name} に Docker が必要です",
+                "sharedFolders": "共有フォルダー（コピーではなくリンク）",
+                "sharedFoldersNote": "元のチェックアウトで git が無視するフォルダー（例: node_modules）を、新しいワークツリーにリンクします。",
+                "cost": "{name} のディスクを使用します。トークンやクレジットは使用しません。",
+                "costWithSize": "{name} のディスクを使用します（約 {size}）。トークンやクレジットは使用しません。",
+                "cancel": "キャンセル",
+                "create": "作成",
+                "creating": "作成中…",
+                "failed": "チェックアウトを作成できませんでした。"
+            },
+            "deleteDialog": {
+                "title": "チェックアウトを削除",
+                "forgetTitle": "チェックアウトの記録を削除",
+                "wouldLose": "{what}が失われます。",
+                "lostFiles": "{count, plural, other {未コミットのファイル # 件}}",
+                "lostCommits": "{count, plural, other {どのリモートにもないコミット # 件}}",
+                "and": "と、",
+                "cleanSummary": "{path} を削除しますか？失われるものはありません。",
+                "forgetSummary": "{path} の記録を削除しますか？フォルダーには影響しません。",
+                "typeName": "確認のため {name} と入力してください。",
+                "cancel": "キャンセル",
+                "delete": "削除",
+                "forget": "記録を削除",
+                "failed": "削除できませんでした。"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "シェル",

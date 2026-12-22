@@ -12800,6 +12800,182 @@
                 "stillNotDelivered": "עדיין לא נמסר: לא התקבל אישור מהמחשב."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "עותקי עבודה בכל המחשבים",
+                "computerFilter": "מחשב",
+                "allComputers": "כל המחשבים"
+            },
+            "tab": {
+                "title": "עותקי עבודה במחשב הזה"
+            },
+            "actions": {
+                "scan": "סריקה עכשיו",
+                "scanAll": "סריקת מחשבים",
+                "scanning": "סורק…",
+                "fetch": "אחזור",
+                "refresh": "רענון",
+                "archive": "העברה לארכיון",
+                "restore": "שחזור",
+                "archiveConfirm": "העברה לסל",
+                "cancel": "ביטול",
+                "new": "עותק עבודה חדש",
+                "pull": "משיכה",
+                "push": "דחיפה",
+                "delete": "מחיקה",
+                "forget": "הסרה מהרשימה",
+                "pullConfirm": "משיכה",
+                "pushConfirm": "דחיפה"
+            },
+            "bin": {
+                "toggle": "סל ({count})",
+                "title": "סל",
+                "empty": "הסל ריק."
+            },
+            "errorTitles": {
+                "notFound": "לא נמצא",
+                "invalid": "לא אפשרי",
+                "unreachable": "אין חיבור",
+                "consentMissing": "לא מותר במחשב הזה",
+                "permissionDenied": "לא מותר",
+                "confirmationRequired": "נדרש אישור שלכם",
+                "killSwitch": "כל המחשבים נעצרו",
+                "limitExceeded": "יותר מדי בבת אחת",
+                "unsupportedOnNode": "המחשב הזה עוד לא יכול לעשות את זה",
+                "busy": "עסוק",
+                "operationFailed": "הפעולה לא הושלמה",
+                "internal": "משהו השתבש"
+            },
+            "states": {
+                "consentMissing": "ניהול עותקי עבודה דורש --manage ב-{name}. הריצו את הפקודה הזו ב-{name}:",
+                "offline": "{name} מנותק: {count, plural, one {עותק העבודה היחיד שלו מוצג} two {שני עותקי העבודה שלו מוצגים} other {# עותקי העבודה שלו מוצגים}} לפי המצב הידוע האחרון ({age}).",
+                "lastKnown": "מוצג לפי המצב הידוע האחרון: {hint}",
+                "empty": "אין עדיין עותקי עבודה. הוסיפו תיקיית קוד במחשב וסרקו אותו.",
+                "loading": "טוען…"
+            },
+            "group": {
+                "unlinked": "ללא מאגר",
+                "work": "Work \"{name}\"",
+                "noWork": "לא מקושר Work",
+                "count": "{count, plural, one {עותק עבודה אחד} two {שני עותקי עבודה} other {# עותקי עבודה}} {computers, plural, one {במחשב אחד} two {בשני מחשבים} other {ב-# מחשבים}}"
+            },
+            "age": {
+                "unknown": "לפני זמן מה",
+                "m": "לפני {value} דק׳",
+                "h": "לפני {value} שע׳",
+                "d": "לפני {value} ימים"
+            },
+            "codeFolders": {
+                "title": "תיקיות קוד",
+                "total": "עותקי העבודה תופסים {size} בדיסק",
+                "lastScan": "סריקה אחרונה {age}",
+                "neverScanned": "עוד לא נסרק",
+                "ofCap": "{count} מתוך {cap}",
+                "unknown": "סרקו את {name} כדי לראות אילו תיקיות מוגדרות בו.",
+                "none": "ב-{name} עוד לא מוגדרות תיקיות קוד, ולכן מוצגים רק ה-worktrees של המשימות שלו.",
+                "truncated": "{cap} או יותר: צמצמו את תיקיות הקוד ב-{name}.",
+                "setOnMachine": "תיקיות הקוד מוגדרות במכונה עצמה, אף פעם לא מכאן:"
+            },
+            "row": {
+                "missing": "התיקייה כבר לא קיימת ב-{name}",
+                "creating": "בתהליך יצירה…",
+                "folderRemoved": "התיקייה הוסרה",
+                "archived": "הועבר לסל {age}",
+                "taskRunning": "הרצה של משימה עובדת כאן",
+                "sessionRunning": "הפעלה עובדת כאן",
+                "lastKnown": "מצב ידוע אחרון {age}",
+                "found": "נמצא {age}",
+                "seen": "נראה {age}",
+                "unknownComputer": "מחשב לא ידוע",
+                "taskBadge": "משימה",
+                "containerBadge": "קונטיינר",
+                "credentialStripped": "כתובת המאגר המרוחק כללה פרטי גישה, והם הוסרו",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "להעביר את {name} לסל? התיקייה עצמה לא תשתנה.",
+            "disabled": {
+                "scan": "לסריקה, המחשב צריך להיות מחובר עם --manage",
+                "offline": "{name} מנותק",
+                "consentMissing": "דורש --manage ב-{name}",
+                "notAllowed": "רק הבעלים של {name} יכולים לנהל את עותקי העבודה שלו",
+                "killSwitch": "כל המחשבים נעצרו",
+                "missing": "התיקייה כבר לא קיימת",
+                "archived": "בסל",
+                "creating": "עדיין בתהליך יצירה",
+                "busy": "משהו עובד בעותק העבודה הזה",
+                "folderRemoved": "התיקייה הוסרה, ולא ניתן לשחזר אותה",
+                "taskWorktree": "ה-worktrees של משימות מסונכרנים על ידי ההרצות שלהן",
+                "discovered": "עותק עבודה שנמצא במחשב הזה רק מוסר מהרשימה, אף פעם לא נמחק"
+            },
+            "notices": {
+                "running": "רץ במחשב…",
+                "fetchFailed": "האחזור נכשל (קוד יציאה {code}): {line}",
+                "fetched": "האחזור הושלם",
+                "refreshed": "הרענון הושלם",
+                "syncFailed": "הפעולה {op} נכשלה (קוד יציאה {code}): {line}",
+                "pulled": "המשיכה הושלמה",
+                "pushed": "הדחיפה הושלמה"
+            },
+            "gitLine": {
+                "detached": "HEAD מנותק",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {קובץ אחד} two {שני קבצים} other {# קבצים}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {קומיט אחד שעוד לא נמצא} two {שני קומיטים שעוד לא נמצאים} other {# קומיטים שעוד לא נמצאים}} במאגר המרוחק",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {קומיט אחד שנמצא} two {שני קומיטים שנמצאים} other {# קומיטים שנמצאים}} במאגר המרוחק ולא כאן",
+                "uncommitted": "● {count} ללא קומיט",
+                "clean": "✓ נקי",
+                "pr": "PR #{number} ({state})",
+                "notRead": "מצב ה-git עוד לא נקרא"
+            },
+            "confirmPull": "למשוך את {branch} ב-{name}? רק ב-fast-forward.",
+            "confirmPush": "לדחוף את {branch} אל {remote}?",
+            "newDialog": {
+                "title": "עותק עבודה חדש",
+                "where": "מחשב",
+                "offline": "מנותק",
+                "needsManage": "דורש --manage",
+                "how": "אופן היצירה",
+                "clone": "שכפול חדש",
+                "worktree": "worktree של עותק עבודה שקיים כאן",
+                "repoUrl": "כתובת המאגר",
+                "credentialNote": "מאגר שהתקנת ה-GitHub App שלכם מכסה משוכפל עם פרטי גישה קצרי מועד לפעולה הזו בלבד. מאגר ציבורי משוכפל בלעדיהם.",
+                "parent": "worktree של",
+                "chooseParent": "בחרו עותק עבודה…",
+                "branch": "ענף",
+                "branchPlaceholder": "יוצע לכם",
+                "branchNote": "לשם שכבר קיים במאגר המרוחק או בעותק עבודה אחר תתווסף הסיומת -2, -3, …",
+                "branchPlaceholderClone": "ענף ברירת המחדל של המאגר",
+                "branchNoteClone": "השאירו ריק כדי להישאר בענף ברירת המחדל של המאגר.",
+                "container": "הרצת הפעלות בקונטיינר (התיקייה ממופה ל-/workspace)",
+                "containerWindows": "לא זמין במחשבי Windows",
+                "containerNoDocker": "דורש Docker ב-{name}",
+                "sharedFolders": "תיקיות משותפות (מקושרות, לא מועתקות)",
+                "sharedFoldersNote": "תיקיות בעותק המקורי ש-git מתעלם מהן, למשל node_modules, מקושרות ל-worktree החדש.",
+                "cost": "תופס מקום בדיסק של {name}. ללא אסימונים או קרדיטים.",
+                "costWithSize": "תופס מקום בדיסק של {name} (כ-{size}). ללא אסימונים או קרדיטים.",
+                "cancel": "ביטול",
+                "create": "יצירה",
+                "creating": "יוצר…",
+                "failed": "לא ניתן היה ליצור את עותק העבודה."
+            },
+            "deleteDialog": {
+                "title": "מחיקת עותק העבודה",
+                "forgetTitle": "הסרת עותק העבודה מהרשימה",
+                "wouldLose": "מה שיאבד: {what}.",
+                "lostFiles": "{count, plural, one {קובץ אחד ללא קומיט} two {שני קבצים ללא קומיט} other {# קבצים ללא קומיט}}",
+                "lostCommits": "{count, plural, one {קומיט אחד שלא נמצא באף מאגר מרוחק} two {שני קומיטים שלא נמצאים באף מאגר מרוחק} other {# קומיטים שלא נמצאים באף מאגר מרוחק}}",
+                "and": " וגם ",
+                "cleanSummary": "למחוק את {path}? שום דבר לא יאבד.",
+                "forgetSummary": "להסיר את {path} מהרשימה? התיקייה עצמה לא תשתנה.",
+                "typeName": "הקלידו {name} לאישור.",
+                "cancel": "ביטול",
+                "delete": "מחיקה",
+                "forget": "הסרה מהרשימה",
+                "failed": "לא ניתן היה למחוק."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

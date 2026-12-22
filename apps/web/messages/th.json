@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "ยังส่งไม่ถึง: คอมพิวเตอร์ไม่ได้ยืนยันการรับ"
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "เช็กเอาต์บนคอมพิวเตอร์ทุกเครื่อง",
+                "computerFilter": "คอมพิวเตอร์",
+                "allComputers": "คอมพิวเตอร์ทั้งหมด"
+            },
+            "tab": {
+                "title": "เช็กเอาต์บนคอมพิวเตอร์นี้"
+            },
+            "actions": {
+                "scan": "สแกนตอนนี้",
+                "scanAll": "สแกนคอมพิวเตอร์",
+                "scanning": "กำลังสแกน…",
+                "fetch": "เฟตช์",
+                "refresh": "รีเฟรช",
+                "archive": "เก็บถาวร",
+                "restore": "กู้คืน",
+                "archiveConfirm": "ย้ายไปถังขยะ",
+                "cancel": "ยกเลิก",
+                "new": "เช็กเอาต์ใหม่",
+                "pull": "พูล",
+                "push": "พุช",
+                "delete": "ลบ",
+                "forget": "นำออกจากรายการ",
+                "pullConfirm": "พูล",
+                "pushConfirm": "พุช"
+            },
+            "bin": {
+                "toggle": "ถังขยะ ({count})",
+                "title": "ถังขยะ",
+                "empty": "ถังขยะว่างเปล่า"
+            },
+            "errorTitles": {
+                "notFound": "ไม่พบ",
+                "invalid": "ทำไม่ได้",
+                "unreachable": "ไม่ได้เชื่อมต่อ",
+                "consentMissing": "ไม่ได้รับอนุญาตบนคอมพิวเตอร์นี้",
+                "permissionDenied": "ไม่ได้รับอนุญาต",
+                "confirmationRequired": "ต้องให้คุณยืนยัน",
+                "killSwitch": "คอมพิวเตอร์ทุกเครื่องถูกหยุดไว้",
+                "limitExceeded": "มากเกินไปในคราวเดียว",
+                "unsupportedOnNode": "คอมพิวเตอร์นี้ยังทำสิ่งนี้ไม่ได้",
+                "busy": "ไม่ว่าง",
+                "operationFailed": "ดำเนินการไม่เสร็จสิ้น",
+                "internal": "เกิดข้อผิดพลาด"
+            },
+            "states": {
+                "consentMissing": "การจัดการเช็กเอาต์ต้องใช้ --manage บน {name} รันคำสั่งนี้บน {name}:",
+                "offline": "{name} ออฟไลน์ {count, plural, other {แสดง # เช็กเอาต์}}ตามสถานะล่าสุดที่ทราบ ({age})",
+                "lastKnown": "แสดงตามสถานะล่าสุดที่ทราบ: {hint}",
+                "empty": "ยังไม่มีเช็กเอาต์ เพิ่มโฟลเดอร์โค้ดบนคอมพิวเตอร์แล้วสแกน",
+                "loading": "กำลังโหลด…"
+            },
+            "group": {
+                "unlinked": "ไม่มีรีโพซิทอรี",
+                "work": "Work \"{name}\"",
+                "noWork": "ไม่มี Work ที่เชื่อมโยง",
+                "count": "{count, plural, other {# เช็กเอาต์}}บนคอมพิวเตอร์ {computers, plural, other {# เครื่อง}}"
+            },
+            "age": {
+                "unknown": "สักพักที่แล้ว",
+                "m": "{value} นาทีที่แล้ว",
+                "h": "{value} ชม. ที่แล้ว",
+                "d": "{value} วันที่แล้ว"
+            },
+            "codeFolders": {
+                "title": "โฟลเดอร์โค้ด",
+                "total": "เช็กเอาต์ใช้พื้นที่ดิสก์ {size}",
+                "lastScan": "สแกนล่าสุด {age}",
+                "neverScanned": "ยังไม่เคยสแกน",
+                "ofCap": "{count} จาก {cap}",
+                "unknown": "สแกน {name} เพื่อดูโฟลเดอร์ที่ระบุไว้",
+                "none": "{name} ยังไม่ได้ระบุโฟลเดอร์โค้ด จึงแสดงเฉพาะ worktree ของงาน",
+                "truncated": "{cap} ขึ้นไป: จำกัดโฟลเดอร์โค้ดบน {name} ให้แคบลง",
+                "setOnMachine": "โฟลเดอร์โค้ดกำหนดบนตัวเครื่องเท่านั้น กำหนดจากที่นี่ไม่ได้:"
+            },
+            "row": {
+                "missing": "ไม่มีโฟลเดอร์นี้บน {name} แล้ว",
+                "creating": "กำลังสร้าง…",
+                "folderRemoved": "นำโฟลเดอร์ออกแล้ว",
+                "archived": "ย้ายไปถังขยะเมื่อ {age}",
+                "taskRunning": "มีการรันของงานกำลังทำงานที่นี่",
+                "sessionRunning": "มีเซสชันกำลังทำงานที่นี่",
+                "lastKnown": "สถานะล่าสุดที่ทราบเมื่อ {age}",
+                "found": "พบเมื่อ {age}",
+                "seen": "เห็นล่าสุด {age}",
+                "unknownComputer": "ไม่รู้จักคอมพิวเตอร์",
+                "taskBadge": "งาน",
+                "containerBadge": "คอนเทนเนอร์",
+                "credentialStripped": "ที่อยู่รีโมตมีข้อมูลรับรองฝังอยู่ และถูกนำออกแล้ว",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "ย้าย {name} ไปถังขยะหรือไม่ โฟลเดอร์จะไม่ถูกแตะต้อง",
+            "disabled": {
+                "scan": "การสแกนต้องให้คอมพิวเตอร์ออนไลน์และใช้ --manage",
+                "offline": "{name} ออฟไลน์",
+                "consentMissing": "ต้องใช้ --manage บน {name}",
+                "notAllowed": "เฉพาะเจ้าของ {name} เท่านั้นที่จัดการเช็กเอาต์ได้",
+                "killSwitch": "คอมพิวเตอร์ทุกเครื่องถูกหยุดไว้",
+                "missing": "ไม่มีโฟลเดอร์นี้แล้ว",
+                "archived": "อยู่ในถังขยะ",
+                "creating": "ยังสร้างไม่เสร็จ",
+                "busy": "มีบางอย่างกำลังทำงานในเช็กเอาต์นี้",
+                "folderRemoved": "โฟลเดอร์ถูกนำออกแล้ว กู้คืนไม่ได้",
+                "taskWorktree": "การรันของงานจะซิงค์ worktree ของงานให้เอง",
+                "discovered": "เช็กเอาต์ที่พบบนคอมพิวเตอร์นี้จะถูกนำออกจากรายการเท่านั้น ไม่ถูกลบ"
+            },
+            "notices": {
+                "running": "กำลังดำเนินการบนคอมพิวเตอร์…",
+                "fetchFailed": "เฟตช์ล้มเหลว (รหัสออก {code}): {line}",
+                "fetched": "เฟตช์แล้ว",
+                "refreshed": "รีเฟรชแล้ว",
+                "syncFailed": "{op} ล้มเหลว (รหัสออก {code}): {line}",
+                "pulled": "พูลแล้ว",
+                "pushed": "พุชแล้ว"
+            },
+            "gitLine": {
+                "detached": "HEAD ไม่อยู่บน branch",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, other {# ไฟล์}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, other {# คอมมิต}}ที่ยังไม่อยู่บนรีโมต",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, other {# คอมมิต}}ที่อยู่บนรีโมต แต่ไม่อยู่ที่นี่",
+                "uncommitted": "● ยังไม่ได้คอมมิต {count}",
+                "clean": "✓ ไม่มีการเปลี่ยนแปลง",
+                "pr": "PR #{number} ({state})",
+                "notRead": "ยังไม่ได้อ่านสถานะ git"
+            },
+            "confirmPull": "พูล {branch} บน {name} หรือไม่ เฉพาะแบบ fast-forward เท่านั้น",
+            "confirmPush": "พุช {branch} ไปยัง {remote} หรือไม่",
+            "newDialog": {
+                "title": "เช็กเอาต์ใหม่",
+                "where": "คอมพิวเตอร์",
+                "offline": "ออฟไลน์",
+                "needsManage": "ต้องใช้ --manage",
+                "how": "วิธีสร้าง",
+                "clone": "โคลนใหม่",
+                "worktree": "worktree ของเช็กเอาต์ที่มีอยู่ที่นี่",
+                "repoUrl": "URL ของรีโพซิทอรี",
+                "credentialNote": "รีโพซิทอรีที่การติดตั้ง GitHub App ของคุณครอบคลุมจะถูกโคลนด้วยข้อมูลรับรองอายุสั้นสำหรับการดำเนินการนี้เท่านั้น ส่วนรีโพซิทอรีสาธารณะไม่ต้องใช้ข้อมูลรับรอง",
+                "parent": "worktree ของ",
+                "chooseParent": "เลือกเช็กเอาต์…",
+                "branch": "Branch",
+                "branchPlaceholder": "ระบบจะเสนอให้",
+                "branchNote": "ชื่อที่มีอยู่แล้วบนรีโมตหรือในเช็กเอาต์อื่นจะต่อท้ายด้วย -2, -3, …",
+                "branchPlaceholderClone": "branch เริ่มต้นของรีโพซิทอรี",
+                "branchNoteClone": "เว้นว่างไว้เพื่อใช้ branch เริ่มต้นของรีโพซิทอรี",
+                "container": "รันเซสชันในคอนเทนเนอร์ (เมานต์โฟลเดอร์ไว้ที่ /workspace)",
+                "containerWindows": "ใช้ไม่ได้บนคอมพิวเตอร์ Windows",
+                "containerNoDocker": "ต้องใช้ Docker บน {name}",
+                "sharedFolders": "โฟลเดอร์ที่ใช้ร่วมกัน (ลิงก์ ไม่คัดลอก)",
+                "sharedFoldersNote": "โฟลเดอร์ในเช็กเอาต์ต้นทางที่ git ไม่ติดตาม เช่น node_modules จะถูกลิงก์เข้า worktree ใหม่",
+                "cost": "ใช้พื้นที่ดิสก์บน {name} ไม่ใช้โทเค็นหรือเครดิต",
+                "costWithSize": "ใช้พื้นที่ดิสก์บน {name} (ประมาณ {size}) ไม่ใช้โทเค็นหรือเครดิต",
+                "cancel": "ยกเลิก",
+                "create": "สร้าง",
+                "creating": "กำลังสร้าง…",
+                "failed": "สร้างเช็กเอาต์ไม่สำเร็จ"
+            },
+            "deleteDialog": {
+                "title": "ลบเช็กเอาต์",
+                "forgetTitle": "นำเช็กเอาต์ออกจากรายการ",
+                "wouldLose": "สิ่งที่จะสูญหาย: {what}",
+                "lostFiles": "{count, plural, other {# ไฟล์ที่ยังไม่ได้คอมมิต}}",
+                "lostCommits": "{count, plural, other {# คอมมิตที่ไม่มีอยู่บนรีโมตใด}}",
+                "and": " และ ",
+                "cleanSummary": "ลบ {path} หรือไม่ จะไม่มีอะไรสูญหาย",
+                "forgetSummary": "นำ {path} ออกจากรายการหรือไม่ โฟลเดอร์จะไม่ถูกแตะต้อง",
+                "typeName": "พิมพ์ {name} เพื่อยืนยัน",
+                "cancel": "ยกเลิก",
+                "delete": "ลบ",
+                "forget": "นำออกจากรายการ",
+                "failed": "ลบไม่สำเร็จ"
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "เชลล์",

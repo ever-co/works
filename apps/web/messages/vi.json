@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "Vẫn chưa gửi tới nơi: máy tính không xác nhận."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Checkout trên mọi máy tính",
+                "computerFilter": "Máy tính",
+                "allComputers": "Tất cả máy tính"
+            },
+            "tab": {
+                "title": "Checkout trên máy tính này"
+            },
+            "actions": {
+                "scan": "Quét ngay",
+                "scanAll": "Quét các máy tính",
+                "scanning": "Đang quét…",
+                "fetch": "Fetch",
+                "refresh": "Làm mới",
+                "archive": "Lưu trữ",
+                "restore": "Khôi phục",
+                "archiveConfirm": "Chuyển vào thùng rác",
+                "cancel": "Hủy",
+                "new": "Checkout mới",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Xóa",
+                "forget": "Quên",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Thùng rác ({count})",
+                "title": "Thùng rác",
+                "empty": "Thùng rác trống."
+            },
+            "errorTitles": {
+                "notFound": "Không tìm thấy",
+                "invalid": "Không thể thực hiện",
+                "unreachable": "Chưa kết nối",
+                "consentMissing": "Không được phép trên máy tính này",
+                "permissionDenied": "Không được phép",
+                "confirmationRequired": "Cần bạn xác nhận",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "limitExceeded": "Quá nhiều cùng một lúc",
+                "unsupportedOnNode": "Máy tính này chưa làm được việc này",
+                "busy": "Bận",
+                "operationFailed": "Chưa hoàn tất được",
+                "internal": "Có gì đó không ổn"
+            },
+            "states": {
+                "consentMissing": "Để quản lý checkout, cần --manage trên {name}. Hãy chạy lệnh này trên {name}:",
+                "offline": "{name} đang ngoại tuyến. {count, plural, other {# checkout}} của máy này được hiển thị theo trạng thái biết được lần cuối ({age}).",
+                "lastKnown": "Hiển thị theo trạng thái biết được lần cuối: {hint}",
+                "empty": "Chưa có checkout nào. Hãy khai báo một thư mục mã trên máy tính rồi quét máy đó.",
+                "loading": "Đang tải…"
+            },
+            "group": {
+                "unlinked": "Không có kho mã",
+                "work": "Work “{name}”",
+                "noWork": "chưa liên kết Work",
+                "count": "{count, plural, other {# checkout}} trên {computers, plural, other {# máy tính}}"
+            },
+            "age": {
+                "unknown": "một thời gian trước",
+                "m": "{value} phút trước",
+                "h": "{value} giờ trước",
+                "d": "{value} ngày trước"
+            },
+            "codeFolders": {
+                "title": "Thư mục mã",
+                "total": "Các checkout chiếm {size} ổ đĩa",
+                "lastScan": "Quét lần cuối {age}",
+                "neverScanned": "Chưa từng quét",
+                "ofCap": "{count} trên {cap}",
+                "unknown": "Quét {name} để xem các thư mục đã khai báo trên máy.",
+                "none": "{name} chưa khai báo thư mục mã nào, nên chỉ hiển thị các worktree của nhiệm vụ.",
+                "truncated": "Có từ {cap} trở lên. Hãy thu hẹp các thư mục mã trên {name}.",
+                "setOnMachine": "Thư mục mã chỉ được đặt trên chính máy đó, không bao giờ từ đây:"
+            },
+            "row": {
+                "missing": "Thư mục không còn trên {name}",
+                "creating": "Đang được tạo…",
+                "folderRemoved": "Đã gỡ thư mục",
+                "archived": "Trong thùng rác từ {age}",
+                "taskRunning": "Một lượt chạy nhiệm vụ đang làm việc ở đây",
+                "sessionRunning": "Một phiên đang làm việc ở đây",
+                "lastKnown": "Trạng thái {age}",
+                "found": "Phát hiện {age}",
+                "seen": "Thấy {age}",
+                "unknownComputer": "Máy tính không xác định",
+                "taskBadge": "Nhiệm vụ",
+                "containerBadge": "Container",
+                "credentialStripped": "Remote có thông tin xác thực nhúng sẵn, đã được loại bỏ",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Chuyển {name} vào thùng rác? Thư mục không bị động đến.",
+            "disabled": {
+                "scan": "Để quét, máy tính cần trực tuyến với --manage",
+                "offline": "{name} đang ngoại tuyến",
+                "consentMissing": "Cần --manage trên {name}",
+                "notAllowed": "Chỉ chủ sở hữu của {name} mới quản lý được các checkout trên máy này",
+                "killSwitch": "Mọi máy tính đã bị dừng",
+                "missing": "Thư mục không còn nữa",
+                "archived": "Đang ở trong thùng rác",
+                "creating": "Vẫn đang được tạo",
+                "busy": "Đang có hoạt động trong checkout này",
+                "folderRemoved": "Thư mục đã bị gỡ nên không thể khôi phục",
+                "taskWorktree": "Worktree của nhiệm vụ được đồng bộ bởi các lượt chạy của nó",
+                "discovered": "Checkout được phát hiện trên máy tính này chỉ bị quên, không bao giờ bị xóa"
+            },
+            "notices": {
+                "running": "Đang chạy trên máy tính…",
+                "fetchFailed": "Fetch thất bại (mã thoát {code}): {line}",
+                "fetched": "Đã fetch",
+                "refreshed": "Đã làm mới",
+                "syncFailed": "{op} thất bại (mã thoát {code}): {line}",
+                "pulled": "Đã pull",
+                "pushed": "Đã push"
+            },
+            "gitLine": {
+                "detached": "HEAD tách rời",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, other {# tệp}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, other {# commit}} chưa có trên remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, other {# commit}} có trên remote nhưng không có ở đây",
+                "uncommitted": "● {count} chưa commit",
+                "clean": "✓ không có thay đổi",
+                "pr": "PR #{number} ({state})",
+                "notRead": "chưa đọc trạng thái git"
+            },
+            "confirmPull": "Pull {branch} trên {name}? Chỉ fast-forward.",
+            "confirmPush": "Push {branch} lên {remote}?",
+            "newDialog": {
+                "title": "Checkout mới",
+                "where": "Máy tính",
+                "offline": "ngoại tuyến",
+                "needsManage": "cần --manage",
+                "how": "Cách tạo",
+                "clone": "Bản clone mới",
+                "worktree": "Worktree của một checkout ở đây",
+                "repoUrl": "URL kho mã",
+                "credentialNote": "Kho mã nằm trong phạm vi cài đặt GitHub App của bạn được clone bằng thông tin xác thực ngắn hạn, chỉ dùng cho thao tác này; kho mã công khai thì không cần.",
+                "parent": "Worktree của",
+                "chooseParent": "Chọn một checkout…",
+                "branch": "Nhánh",
+                "branchPlaceholder": "được đề xuất cho bạn",
+                "branchNote": "Tên đã có trên remote hoặc ở một checkout khác sẽ được thêm -2, -3, …",
+                "branchPlaceholderClone": "nhánh mặc định của kho mã",
+                "branchNoteClone": "Để trống để ở lại nhánh mặc định của kho mã.",
+                "container": "Chạy phiên trong container (thư mục được gắn tại /workspace)",
+                "containerWindows": "Không khả dụng trên máy tính Windows",
+                "containerNoDocker": "Cần Docker trên {name}",
+                "sharedFolders": "Thư mục dùng chung (liên kết, không sao chép)",
+                "sharedFoldersNote": "Các thư mục của checkout gốc mà git bỏ qua, ví dụ node_modules, được liên kết vào worktree mới.",
+                "cost": "Dùng ổ đĩa trên {name}. Không tốn token hay tín dụng.",
+                "costWithSize": "Dùng ổ đĩa trên {name} (khoảng {size}). Không tốn token hay tín dụng.",
+                "cancel": "Hủy",
+                "create": "Tạo",
+                "creating": "Đang tạo…",
+                "failed": "Không thể tạo checkout."
+            },
+            "deleteDialog": {
+                "title": "Xóa checkout",
+                "forgetTitle": "Quên checkout",
+                "wouldLose": "Sẽ mất {what}.",
+                "lostFiles": "{count, plural, other {# tệp chưa commit}}",
+                "lostCommits": "{count, plural, other {# commit không có trên remote nào}}",
+                "and": " và ",
+                "cleanSummary": "Xóa {path}? Sẽ không mất gì cả.",
+                "forgetSummary": "Quên {path}? Thư mục không bị động đến.",
+                "typeName": "Nhập {name} để xác nhận.",
+                "cancel": "Hủy",
+                "delete": "Xóa",
+                "forget": "Quên",
+                "failed": "Không thể xóa."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

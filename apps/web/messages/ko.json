@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "여전히 전달되지 않음: 컴퓨터에서 확인하지 않았습니다."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "모든 컴퓨터의 체크아웃",
+                "computerFilter": "컴퓨터",
+                "allComputers": "모든 컴퓨터"
+            },
+            "tab": {
+                "title": "이 컴퓨터의 체크아웃"
+            },
+            "actions": {
+                "scan": "지금 스캔",
+                "scanAll": "컴퓨터 스캔",
+                "scanning": "스캔 중…",
+                "fetch": "페치",
+                "refresh": "새로 고침",
+                "archive": "보관",
+                "restore": "복원",
+                "archiveConfirm": "휴지통으로 이동",
+                "cancel": "취소",
+                "new": "새 체크아웃",
+                "pull": "풀",
+                "push": "푸시",
+                "delete": "삭제",
+                "forget": "기록 삭제",
+                "pullConfirm": "풀",
+                "pushConfirm": "푸시"
+            },
+            "bin": {
+                "toggle": "휴지통 ({count})",
+                "title": "휴지통",
+                "empty": "휴지통이 비어 있습니다."
+            },
+            "errorTitles": {
+                "notFound": "찾을 수 없음",
+                "invalid": "실행할 수 없음",
+                "unreachable": "연결되지 않음",
+                "consentMissing": "이 컴퓨터에서 허용되지 않음",
+                "permissionDenied": "허용되지 않음",
+                "confirmationRequired": "확인이 필요함",
+                "killSwitch": "모든 컴퓨터가 중지됨",
+                "limitExceeded": "동시 실행 한도 초과",
+                "unsupportedOnNode": "이 컴퓨터에서는 아직 할 수 없음",
+                "busy": "사용 중",
+                "operationFailed": "완료되지 않음",
+                "internal": "문제가 발생했습니다"
+            },
+            "states": {
+                "consentMissing": "체크아웃을 관리하려면 {name}에 --manage가 필요합니다. {name}에서 다음을 실행하세요:",
+                "offline": "{name}은(는) 오프라인입니다. 체크아웃 {count, plural, other {#개}}를 마지막으로 확인된 상태({age})로 표시합니다.",
+                "lastKnown": "마지막으로 확인된 상태로 표시: {hint}",
+                "empty": "아직 체크아웃이 없습니다. 컴퓨터에서 코드 폴더를 등록하고 스캔하세요.",
+                "loading": "불러오는 중…"
+            },
+            "group": {
+                "unlinked": "리포지토리 없음",
+                "work": "Work \"{name}\"",
+                "noWork": "연결된 Work 없음",
+                "count": "컴퓨터 {computers, plural, other {#대}}에 체크아웃 {count, plural, other {#개}}"
+            },
+            "age": {
+                "unknown": "얼마 전",
+                "m": "{value}분 전",
+                "h": "{value}시간 전",
+                "d": "{value}일 전"
+            },
+            "codeFolders": {
+                "title": "코드 폴더",
+                "total": "체크아웃의 디스크 사용량: {size}",
+                "lastScan": "마지막 스캔 {age}",
+                "neverScanned": "스캔한 적 없음",
+                "ofCap": "{cap}개 중 {count}개",
+                "unknown": "{name}을(를) 스캔하면 등록된 폴더를 볼 수 있습니다.",
+                "none": "{name}에 아직 등록된 코드 폴더가 없어 태스크 워크트리만 표시됩니다.",
+                "truncated": "{cap}개 이상입니다. {name}의 코드 폴더 범위를 좁히세요.",
+                "setOnMachine": "코드 폴더는 해당 머신에서만 설정하며, 여기에서는 설정할 수 없습니다:"
+            },
+            "row": {
+                "missing": "{name}에서 폴더가 없어짐",
+                "creating": "만드는 중…",
+                "folderRemoved": "폴더 제거됨",
+                "archived": "{age} 휴지통으로 이동됨",
+                "taskRunning": "태스크 실행이 여기에서 작업 중",
+                "sessionRunning": "세션이 여기에서 작업 중",
+                "lastKnown": "{age} 상태",
+                "found": "{age} 발견됨",
+                "seen": "{age} 확인됨",
+                "unknownComputer": "알 수 없는 컴퓨터",
+                "taskBadge": "태스크",
+                "containerBadge": "컨테이너",
+                "credentialStripped": "원격에 자격 증명이 포함되어 있어 제거했습니다",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "{name}을(를) 휴지통으로 이동할까요? 폴더는 그대로 유지됩니다.",
+            "disabled": {
+                "scan": "스캔하려면 컴퓨터가 --manage로 온라인 상태여야 합니다",
+                "offline": "{name}은(는) 오프라인입니다",
+                "consentMissing": "{name}에 --manage가 필요합니다",
+                "notAllowed": "{name}의 소유자만 체크아웃을 관리할 수 있습니다",
+                "killSwitch": "모든 컴퓨터가 중지됨",
+                "missing": "폴더가 없어졌습니다",
+                "archived": "휴지통에 있습니다",
+                "creating": "아직 만드는 중입니다",
+                "busy": "이 체크아웃에서 작업이 진행 중입니다",
+                "folderRemoved": "폴더가 제거되어 복원할 수 없습니다",
+                "taskWorktree": "태스크 워크트리는 해당 실행이 동기화합니다",
+                "discovered": "이 컴퓨터에서 발견된 체크아웃은 기록만 삭제되며, 체크아웃 자체는 삭제되지 않습니다"
+            },
+            "notices": {
+                "running": "컴퓨터에서 실행 중…",
+                "fetchFailed": "페치 실패(종료 코드 {code}): {line}",
+                "fetched": "페치됨",
+                "refreshed": "새로 고침됨",
+                "syncFailed": "{op} 실패(종료 코드 {code}): {line}",
+                "pulled": "풀 완료",
+                "pushed": "푸시됨"
+            },
+            "gitLine": {
+                "detached": "분리된 HEAD",
+                "worktree": "워크트리",
+                "changes": "+{added} −{removed} · 파일 {files, plural, other {#개}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "아직 원격에 없는 커밋 {count, plural, other {#개}}",
+                "behind": "↓{count}",
+                "behindTitle": "원격에는 있고 여기에는 없는 커밋 {count, plural, other {#개}}",
+                "uncommitted": "● 커밋되지 않음 {count}개",
+                "clean": "✓ 변경 없음",
+                "pr": "PR #{number}({state})",
+                "notRead": "git 상태를 아직 읽지 않음"
+            },
+            "confirmPull": "{name}에서 {branch}을(를) 풀할까요? fast-forward만 수행합니다.",
+            "confirmPush": "{branch}을(를) {remote}에 푸시할까요?",
+            "newDialog": {
+                "title": "새 체크아웃",
+                "where": "컴퓨터",
+                "offline": "오프라인",
+                "needsManage": "--manage 필요",
+                "how": "방식",
+                "clone": "새 클론",
+                "worktree": "여기 있는 체크아웃의 워크트리",
+                "repoUrl": "리포지토리 URL",
+                "credentialNote": "내 GitHub 앱 설치에 포함된 리포지토리는 이 작업에만 쓰이는 단기 자격 증명으로 클론되고, 공개 리포지토리는 자격 증명 없이 클론됩니다.",
+                "parent": "워크트리의 원본",
+                "chooseParent": "체크아웃 선택…",
+                "branch": "브랜치",
+                "branchPlaceholder": "자동으로 제안됨",
+                "branchNote": "원격이나 다른 체크아웃에 이미 있는 이름에는 -2, -3, …이 붙습니다",
+                "branchPlaceholderClone": "리포지토리의 기본 브랜치",
+                "branchNoteClone": "비워 두면 리포지토리의 기본 브랜치를 그대로 사용합니다.",
+                "container": "컨테이너에서 세션 실행(폴더는 /workspace에 마운트됨)",
+                "containerWindows": "Windows 컴퓨터에서는 사용할 수 없습니다",
+                "containerNoDocker": "{name}에 Docker가 필요합니다",
+                "sharedFolders": "공유 폴더(복사하지 않고 링크)",
+                "sharedFoldersNote": "원본 체크아웃에서 git이 무시하는 폴더(예: node_modules)를 새 워크트리에 링크합니다.",
+                "cost": "{name}의 디스크를 사용합니다. 토큰이나 크레딧은 들지 않습니다.",
+                "costWithSize": "{name}의 디스크를 사용합니다(약 {size}). 토큰이나 크레딧은 들지 않습니다.",
+                "cancel": "취소",
+                "create": "만들기",
+                "creating": "만드는 중…",
+                "failed": "체크아웃을 만들 수 없습니다."
+            },
+            "deleteDialog": {
+                "title": "체크아웃 삭제",
+                "forgetTitle": "체크아웃 기록 삭제",
+                "wouldLose": "{what}가 사라집니다.",
+                "lostFiles": "커밋되지 않은 파일 {count, plural, other {#개}}",
+                "lostCommits": "어떤 원격에도 없는 커밋 {count, plural, other {#개}}",
+                "and": "와 ",
+                "cleanSummary": "{path}을(를) 삭제할까요? 사라지는 내용은 없습니다.",
+                "forgetSummary": "{path}의 기록을 삭제할까요? 폴더는 그대로 유지됩니다.",
+                "typeName": "확인하려면 {name}을(를) 입력하세요.",
+                "cancel": "취소",
+                "delete": "삭제",
+                "forget": "기록 삭제",
+                "failed": "삭제할 수 없습니다."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "셸",

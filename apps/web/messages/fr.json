@@ -12743,6 +12743,182 @@
                 "stillNotDelivered": "Toujours non remis : l’ordinateur n’a pas confirmé la réception."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Checkouts sur tous les ordinateurs",
+                "computerFilter": "Ordinateur",
+                "allComputers": "Tous les ordinateurs"
+            },
+            "tab": {
+                "title": "Checkouts sur cet ordinateur"
+            },
+            "actions": {
+                "scan": "Analyser maintenant",
+                "scanAll": "Analyser les ordinateurs",
+                "scanning": "Analyse…",
+                "fetch": "Fetch",
+                "refresh": "Actualiser",
+                "archive": "Archiver",
+                "restore": "Restaurer",
+                "archiveConfirm": "Mettre à la corbeille",
+                "cancel": "Annuler",
+                "new": "Nouveau checkout",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Supprimer",
+                "forget": "Oublier",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Corbeille ({count})",
+                "title": "Corbeille",
+                "empty": "La corbeille est vide."
+            },
+            "errorTitles": {
+                "notFound": "Non trouvé",
+                "invalid": "Impossible",
+                "unreachable": "Non connecté",
+                "consentMissing": "Non autorisé sur cet ordinateur",
+                "permissionDenied": "Non autorisé",
+                "confirmationRequired": "Votre confirmation est nécessaire",
+                "killSwitch": "Tous les ordinateurs sont arrêtés",
+                "limitExceeded": "Trop à la fois",
+                "unsupportedOnNode": "Cet ordinateur ne peut pas encore faire cela",
+                "busy": "Occupé",
+                "operationFailed": "Cela n’a pas abouti",
+                "internal": "Quelque chose s’est mal passé"
+            },
+            "states": {
+                "consentMissing": "La gestion des checkouts nécessite --manage sur {name}. Exécutez ceci sur {name} :",
+                "offline": "{name} est hors ligne : {count, plural, one {# checkout affiché dans son} other {# checkouts affichés dans leur}} dernier état connu ({age}).",
+                "lastKnown": "Dernier état connu : {hint}",
+                "empty": "Aucun checkout pour le moment. Indiquez un dossier de code sur un ordinateur, puis analysez-le.",
+                "loading": "Chargement…"
+            },
+            "group": {
+                "unlinked": "Aucun dépôt",
+                "work": "Work « {name} »",
+                "noWork": "aucun Work lié",
+                "count": "{count, plural, one {# checkout} other {# checkouts}} sur {computers, plural, one {# ordinateur} other {# ordinateurs}}"
+            },
+            "age": {
+                "unknown": "il y a un certain temps",
+                "m": "il y a {value} min",
+                "h": "il y a {value} h",
+                "d": "il y a {value} j"
+            },
+            "codeFolders": {
+                "title": "Dossiers de code",
+                "total": "Les checkouts occupent {size} sur le disque",
+                "lastScan": "Dernière analyse {age}",
+                "neverScanned": "Jamais analysé",
+                "ofCap": "{count} sur {cap}",
+                "unknown": "Analysez {name} pour voir les dossiers qui y sont indiqués.",
+                "none": "Aucun dossier de code n’est encore indiqué sur {name} : seuls les worktrees de ses tâches sont affichés.",
+                "truncated": "{cap} ou plus : restreignez les dossiers de code sur {name}.",
+                "setOnMachine": "Les dossiers de code se définissent sur la machine elle-même, jamais d’ici :"
+            },
+            "row": {
+                "missing": "Le dossier n’existe plus sur {name}",
+                "creating": "Création en cours…",
+                "folderRemoved": "Dossier supprimé",
+                "archived": "Mis à la corbeille {age}",
+                "taskRunning": "Une exécution de tâche travaille ici",
+                "sessionRunning": "Une session travaille ici",
+                "lastKnown": "Dernier état connu {age}",
+                "found": "Trouvé {age}",
+                "seen": "Vu {age}",
+                "unknownComputer": "Ordinateur inconnu",
+                "taskBadge": "Tâche",
+                "containerBadge": "Conteneur",
+                "credentialStripped": "L’adresse du dépôt distant contenait un identifiant : il a été retiré",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Mettre {name} à la corbeille ? Le dossier reste intact.",
+            "disabled": {
+                "scan": "L’analyse nécessite que l’ordinateur soit en ligne avec --manage",
+                "offline": "{name} est hors ligne",
+                "consentMissing": "Nécessite --manage sur {name}",
+                "notAllowed": "Seul le propriétaire de {name} peut gérer ses checkouts",
+                "killSwitch": "Tous les ordinateurs sont arrêtés",
+                "missing": "Le dossier n’existe plus",
+                "archived": "Dans la corbeille",
+                "creating": "Encore en cours de création",
+                "busy": "Un travail est en cours dans ce checkout",
+                "folderRemoved": "Le dossier a été supprimé : il ne peut pas être restauré",
+                "taskWorktree": "Les worktrees des tâches sont synchronisés par leurs exécutions",
+                "discovered": "Un checkout trouvé sur cet ordinateur est seulement oublié, jamais supprimé"
+            },
+            "notices": {
+                "running": "Exécution sur l’ordinateur…",
+                "fetchFailed": "Échec du fetch (code de sortie {code}) : {line}",
+                "fetched": "Fetch effectué",
+                "refreshed": "Actualisé",
+                "syncFailed": "Échec de {op} (code de sortie {code}) : {line}",
+                "pulled": "Pull effectué",
+                "pushed": "Push effectué"
+            },
+            "gitLine": {
+                "detached": "détaché",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# fichier} other {# fichiers}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# commit} other {# commits}} pas encore sur le dépôt distant",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# commit} other {# commits}} sur le dépôt distant, mais pas ici",
+                "uncommitted": "● {count} sans commit",
+                "clean": "✓ propre",
+                "pr": "PR #{number} ({state})",
+                "notRead": "état git pas encore lu"
+            },
+            "confirmPull": "Faire un pull de {branch} sur {name} ? Fast-forward uniquement.",
+            "confirmPush": "Pousser {branch} vers {remote} ?",
+            "newDialog": {
+                "title": "Nouveau checkout",
+                "where": "Ordinateur",
+                "offline": "hors ligne",
+                "needsManage": "nécessite --manage",
+                "how": "Comment",
+                "clone": "Nouveau clone",
+                "worktree": "Worktree d’un checkout de cet ordinateur",
+                "repoUrl": "URL du dépôt",
+                "credentialNote": "Un dépôt couvert par votre installation de la GitHub App est cloné avec un identifiant de courte durée, pour cette seule opération ; un dépôt public, sans aucun.",
+                "parent": "Worktree de",
+                "chooseParent": "Choisissez un checkout…",
+                "branch": "Branche",
+                "branchPlaceholder": "proposée pour vous",
+                "branchNote": "Un nom déjà présent sur le dépôt distant ou dans un autre checkout reçoit -2, -3, …",
+                "branchPlaceholderClone": "la branche par défaut du dépôt",
+                "branchNoteClone": "Laissez vide pour rester sur la branche par défaut du dépôt.",
+                "container": "Exécuter les sessions dans un conteneur (le dossier monté sur /workspace)",
+                "containerWindows": "Indisponible sur les ordinateurs Windows",
+                "containerNoDocker": "Nécessite Docker sur {name}",
+                "sharedFolders": "Dossiers partagés (liés, pas copiés)",
+                "sharedFoldersNote": "Dossiers du checkout parent ignorés par git, par ex. node_modules : ils sont liés dans le nouveau worktree.",
+                "cost": "Utilise de l’espace disque sur {name}. Ni jetons ni crédits.",
+                "costWithSize": "Utilise de l’espace disque sur {name} (environ {size}). Ni jetons ni crédits.",
+                "cancel": "Annuler",
+                "create": "Créer",
+                "creating": "Création…",
+                "failed": "Impossible de créer le checkout."
+            },
+            "deleteDialog": {
+                "title": "Supprimer le checkout",
+                "forgetTitle": "Oublier le checkout",
+                "wouldLose": "Ceci serait perdu : {what}.",
+                "lostFiles": "{count, plural, one {# fichier non commité} other {# fichiers non commités}}",
+                "lostCommits": "{count, plural, one {# commit absent de tout dépôt distant} other {# commits absents de tout dépôt distant}}",
+                "and": " et ",
+                "cleanSummary": "Supprimer {path} ? Rien ne serait perdu.",
+                "forgetSummary": "Oublier {path} ? Le dossier reste intact.",
+                "typeName": "Saisissez {name} pour confirmer.",
+                "cancel": "Annuler",
+                "delete": "Supprimer",
+                "forget": "Oublier",
+                "failed": "Suppression impossible."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",

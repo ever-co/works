@@ -12744,6 +12744,182 @@
                 "stillNotDelivered": "Ancora non consegnato: il computer non ha confermato."
             }
         },
+        "checkouts": {
+            "hub": {
+                "title": "Checkout su tutti i computer",
+                "computerFilter": "Computer",
+                "allComputers": "Tutti i computer"
+            },
+            "tab": {
+                "title": "Checkout su questo computer"
+            },
+            "actions": {
+                "scan": "Scansiona ora",
+                "scanAll": "Scansiona i computer",
+                "scanning": "Scansione…",
+                "fetch": "Fetch",
+                "refresh": "Aggiorna",
+                "archive": "Archivia",
+                "restore": "Ripristina",
+                "archiveConfirm": "Sposta nel cestino",
+                "cancel": "Annulla",
+                "new": "Nuovo checkout",
+                "pull": "Pull",
+                "push": "Push",
+                "delete": "Elimina",
+                "forget": "Dimentica",
+                "pullConfirm": "Pull",
+                "pushConfirm": "Push"
+            },
+            "bin": {
+                "toggle": "Cestino ({count})",
+                "title": "Cestino",
+                "empty": "Il cestino è vuoto."
+            },
+            "errorTitles": {
+                "notFound": "Non trovato",
+                "invalid": "Non possibile",
+                "unreachable": "Non connesso",
+                "consentMissing": "Non consentito su questo computer",
+                "permissionDenied": "Non consentito",
+                "confirmationRequired": "Serve la tua conferma",
+                "killSwitch": "Tutti i computer sono fermi",
+                "limitExceeded": "Troppi alla volta",
+                "unsupportedOnNode": "Questo computer non può ancora farlo",
+                "busy": "Occupato",
+                "operationFailed": "Non completato",
+                "internal": "Qualcosa è andato storto"
+            },
+            "states": {
+                "consentMissing": "La gestione dei checkout richiede --manage su {name}. Esegui questo su {name}:",
+                "offline": "{name} è offline: {count, plural, one {# checkout è mostrato} other {# checkout sono mostrati}} con l’ultimo stato noto ({age}).",
+                "lastKnown": "Ultimo stato noto: {hint}",
+                "empty": "Ancora nessun checkout. Indica una cartella di codice su un computer e scansionala.",
+                "loading": "Caricamento…"
+            },
+            "group": {
+                "unlinked": "Nessun repository",
+                "work": "Work \"{name}\"",
+                "noWork": "nessun Work collegato",
+                "count": "{count, plural, one {# checkout} other {# checkout}} su {computers, plural, one {# computer} other {# computer}}"
+            },
+            "age": {
+                "unknown": "qualche tempo fa",
+                "m": "{value} min fa",
+                "h": "{value} h fa",
+                "d": "{value} g fa"
+            },
+            "codeFolders": {
+                "title": "Cartelle di codice",
+                "total": "I checkout occupano {size} su disco",
+                "lastScan": "Ultima scansione {age}",
+                "neverScanned": "Mai scansionato",
+                "ofCap": "{count} di {cap}",
+                "unknown": "Scansiona {name} per vedere le cartelle indicate lì.",
+                "none": "Su {name} non sono ancora indicate cartelle di codice, quindi sono mostrati solo i worktree dei suoi Task.",
+                "truncated": "{cap} o più: restringi le cartelle di codice su {name}.",
+                "setOnMachine": "Le cartelle di codice si impostano sulla macchina stessa, mai da qui:"
+            },
+            "row": {
+                "missing": "La cartella non esiste più su {name}",
+                "creating": "Creazione in corso…",
+                "folderRemoved": "Cartella rimossa",
+                "archived": "Spostato nel cestino {age}",
+                "taskRunning": "Un’esecuzione di un Task sta lavorando qui",
+                "sessionRunning": "Una sessione sta lavorando qui",
+                "lastKnown": "Ultimo stato noto {age}",
+                "found": "Trovato {age}",
+                "seen": "Visto {age}",
+                "unknownComputer": "Computer sconosciuto",
+                "taskBadge": "Task",
+                "containerBadge": "Container",
+                "credentialStripped": "Il remote conteneva una credenziale incorporata: rimossa",
+                "reaperNote": "{note}"
+            },
+            "confirmArchive": "Spostare {name} nel cestino? La cartella non viene toccata.",
+            "disabled": {
+                "scan": "Per la scansione il computer deve essere online con --manage",
+                "offline": "{name} è offline",
+                "consentMissing": "Richiede --manage su {name}",
+                "notAllowed": "Solo il proprietario di {name} può gestirne i checkout",
+                "killSwitch": "Tutti i computer sono fermi",
+                "missing": "La cartella non esiste più",
+                "archived": "Nel cestino",
+                "creating": "Creazione ancora in corso",
+                "busy": "C’è un lavoro in corso in questo checkout",
+                "folderRemoved": "La cartella è stata rimossa e non può essere ripristinata",
+                "taskWorktree": "I worktree dei Task sono tenuti sincronizzati dalle loro esecuzioni",
+                "discovered": "Un checkout trovato su questo computer viene solo dimenticato, mai eliminato"
+            },
+            "notices": {
+                "running": "In esecuzione sul computer…",
+                "fetchFailed": "Fetch non riuscito (codice di uscita {code}): {line}",
+                "fetched": "Fetch completato",
+                "refreshed": "Aggiornato",
+                "syncFailed": "{op} non riuscito (codice di uscita {code}): {line}",
+                "pulled": "Pull completato",
+                "pushed": "Push completato"
+            },
+            "gitLine": {
+                "detached": "scollegato",
+                "worktree": "worktree",
+                "changes": "+{added} −{removed} · {files, plural, one {# file} other {# file}}",
+                "ahead": "↑{count}",
+                "aheadTitle": "{count, plural, one {# commit} other {# commit}} non ancora sul remote",
+                "behind": "↓{count}",
+                "behindTitle": "{count, plural, one {# commit} other {# commit}} sul remote, ma non qui",
+                "uncommitted": "● {count} senza commit",
+                "clean": "✓ pulito",
+                "pr": "PR #{number} ({state})",
+                "notRead": "stato git non ancora letto"
+            },
+            "confirmPull": "Eseguire il pull di {branch} su {name}? Solo fast-forward.",
+            "confirmPush": "Eseguire il push di {branch} su {remote}?",
+            "newDialog": {
+                "title": "Nuovo checkout",
+                "where": "Computer",
+                "offline": "offline",
+                "needsManage": "richiede --manage",
+                "how": "Come",
+                "clone": "Nuovo clone",
+                "worktree": "Worktree di un checkout di questo computer",
+                "repoUrl": "URL del repository",
+                "credentialNote": "Un repository coperto dalla tua installazione della GitHub App viene clonato con una credenziale di breve durata solo per questa operazione; uno pubblico, senza alcuna.",
+                "parent": "Worktree di",
+                "chooseParent": "Scegli un checkout…",
+                "branch": "Branch",
+                "branchPlaceholder": "proposto per te",
+                "branchNote": "Un nome già presente sul remote o in un altro checkout riceve -2, -3, …",
+                "branchPlaceholderClone": "il branch predefinito del repository",
+                "branchNoteClone": "Lascia vuoto per restare sul branch predefinito del repository.",
+                "container": "Esegui le sessioni in un container (la cartella montata in /workspace)",
+                "containerWindows": "Non disponibile sui computer Windows",
+                "containerNoDocker": "Richiede Docker su {name}",
+                "sharedFolders": "Cartelle condivise (collegate, non copiate)",
+                "sharedFoldersNote": "Cartelle del checkout di origine ignorate da git, ad es. node_modules: vengono collegate nel nuovo worktree.",
+                "cost": "Usa spazio su disco su {name}. Nessun token o credito.",
+                "costWithSize": "Usa spazio su disco su {name} (circa {size}). Nessun token o credito.",
+                "cancel": "Annulla",
+                "create": "Crea",
+                "creating": "Creazione…",
+                "failed": "Impossibile creare il checkout."
+            },
+            "deleteDialog": {
+                "title": "Elimina checkout",
+                "forgetTitle": "Dimentica checkout",
+                "wouldLose": "Andrebbe perso quanto segue: {what}.",
+                "lostFiles": "{count, plural, one {# file senza commit} other {# file senza commit}}",
+                "lostCommits": "{count, plural, one {# commit non presente su alcun remote} other {# commit non presenti su alcun remote}}",
+                "and": " e ",
+                "cleanSummary": "Eliminare {path}? Non andrebbe perso nulla.",
+                "forgetSummary": "Dimenticare {path}? La cartella non viene toccata.",
+                "typeName": "Digita {name} per confermare.",
+                "cancel": "Annulla",
+                "delete": "Elimina",
+                "forget": "Dimentica",
+                "failed": "Impossibile eliminare."
+            }
+        },
         "sessions": {
             "providers": {
                 "shell": "Shell",
