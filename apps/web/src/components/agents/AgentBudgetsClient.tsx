@@ -90,6 +90,22 @@ function BudgetOwnerOnly() {
     );
 }
 
+interface UnreadBudgetProps extends ReadErrorProps {
+    ownerOnly: boolean;
+}
+
+function UnreadBudget({ ownerOnly, pending, onRetry }: UnreadBudgetProps) {
+    return (
+        <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
+            <header className="flex items-center justify-between">
+                <BudgetHeading />
+            </header>
+            {ownerOnly && <BudgetOwnerOnly />}
+            {!ownerOnly && <BudgetReadError pending={pending} onRetry={onRetry} />}
+        </div>
+    );
+}
+
 export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Props) {
     const [snapshot, setSnapshot] = useState(initial);
     const [pending, startTransition] = useTransition();
@@ -104,15 +120,7 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
     };
 
     if (snapshot === null) {
-        return (
-            <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
-                <header className="flex items-center justify-between">
-                    <BudgetHeading />
-                </header>
-                {ownerOnly && <BudgetOwnerOnly />}
-                {!ownerOnly && <BudgetReadError pending={pending} onRetry={refresh} />}
-            </div>
-        );
+        return <UnreadBudget ownerOnly={ownerOnly} pending={pending} onRetry={refresh} />;
     }
 
     const percent =
