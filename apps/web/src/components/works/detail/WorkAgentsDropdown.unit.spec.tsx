@@ -27,6 +27,18 @@ vi.mock('@/app/actions/agents', () => ({
     unassignAgentFromWorkAction: vi.fn(),
 }));
 
+// The menu renders open: only the actions of a row are under test.
+vi.mock('@/components/ui/dropdown-menu', () => {
+    const Passthrough = ({ children }: { children?: React.ReactNode }) => <div>{children}</div>;
+    return {
+        DropdownMenu: Passthrough,
+        DropdownMenuContent: Passthrough,
+        DropdownMenuItem: Passthrough,
+        DropdownMenuLabel: Passthrough,
+        DropdownMenuSeparator: () => null,
+        DropdownMenuTrigger: Passthrough,
+    };
+});
 vi.mock('./AssignWorkAgentDialog', () => ({ AssignWorkAgentDialog: () => null }));
 
 import { WorkAgentsDropdown } from './WorkAgentsDropdown';
@@ -35,11 +47,9 @@ function agent(status: Agent['status']): Agent {
     return { id: 'agent-1', name: 'Researcher', title: null, status } as unknown as Agent;
 }
 
-async function openDropdown(status: Agent['status']) {
-    const user = userEvent.setup();
+function renderDropdown(status: Agent['status']) {
     render(<WorkAgentsDropdown workId="work-1" agents={[agent(status)]} />);
-    await user.click(screen.getByRole('button', { name: 'heading' }));
-    return user;
+    return userEvent.setup();
 }
 
 /** The hover action of a row in the Work header's Agents menu. */
@@ -50,10 +60,10 @@ describe('WorkAgentsDropdown pause and resume', () => {
         resumeAgentAction.mockResolvedValue(agent('active'));
     });
 
-    it.each(['active', 'running'] as const)('pauses a %s Agent', async (status) => {
-        const user = await openDropdown(status);
+    it.each(['active', 'running'] as const)('pauses an Agent that is %s', async (status) => {
+        const user = renderDropdown(status);
 
-        await user.click(await screen.findByRole('button', { name: 'pause' }));
+        await user.click(screen.getByRole('button', { name: 'pause' }));
 
         await waitFor(() => expect(pauseAgentAction).toHaveBeenCalledWith('agent-1'));
         expect(resumeAgentAction).not.toHaveBeenCalled();
@@ -61,9 +71,9 @@ describe('WorkAgentsDropdown pause and resume', () => {
     });
 
     it('resumes a paused Agent', async () => {
-        const user = await openDropdown('paused');
+        const user = renderDropdown('paused');
 
-        await user.click(await screen.findByRole('button', { name: 'activate' }));
+        await user.click(screen.getByRole('button', { name: 'activate' }));
 
         await waitFor(() => expect(resumeAgentAction).toHaveBeenCalledWith('agent-1'));
         expect(pauseAgentAction).not.toHaveBeenCalled();
