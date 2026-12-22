@@ -18,6 +18,9 @@ interface Props {
     ownerOnly?: boolean;
 }
 
+/** The API counts a budget in whole UTC days, weeks and months. */
+const PERIOD_DATE: Intl.DateTimeFormatOptions = { ...SHORT_DATE, timeZone: 'UTC' };
+
 function formatMoney(cents: number, currency: string): string {
     try {
         return new Intl.NumberFormat(undefined, {
@@ -191,8 +194,8 @@ export function AgentBudgetsClient({ agentId, initial, ownerOnly = false }: Prop
                 )}
 
                 <div className="text-[11px] text-text-muted dark:text-text-muted-dark">
-                    Window: {dateTimeText(snapshot.periodStart, SHORT_DATE)} →{' '}
-                    {dateTimeText(snapshot.periodEnd, SHORT_DATE)}
+                    Window: {dateTimeText(snapshot.periodStart, PERIOD_DATE)} →{' '}
+                    {dateTimeText(snapshot.periodEnd, PERIOD_DATE)}
                 </div>
 
                 {/* Keyed on the cap so a refreshed or saved value resets the field. */}

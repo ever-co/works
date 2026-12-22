@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactElement, ReactNode } from 'react';
@@ -18,15 +18,14 @@ vi.mock('@/app/actions/agents', () => ({}));
 vi.mock('@/components/terminal/TerminalPane', () => ({ TerminalPane: () => null }));
 
 const NOON = '2026-08-01T12:00:00.000Z';
-const LATER = '2026-09-01T12:00:00.000Z';
 const GERMAN_DATE_AND_TIME = /\d{2}\.0[78]\.2026, \d{2}:\d{2}/;
 
 const BUDGET: AgentBudgetSnapshot = {
     currentSpendCents: 1250,
     capCents: 5000,
     intervalUnit: 'month',
-    periodStart: NOON,
-    periodEnd: LATER,
+    periodStart: '2026-08-01T00:00:00.000Z',
+    periodEnd: '2026-09-01T00:00:00.000Z',
     currency: 'USD',
 };
 
@@ -50,7 +49,12 @@ function renderInGerman(node: ReactElement) {
 }
 
 describe('the dates on a German Agent', () => {
-    it('shows the days its budget covers', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
+    it('shows the days its budget covers, also west of UTC', () => {
+        vi.stubEnv('TZ', 'America/New_York');
         const { container } = renderInGerman(<AgentBudgetsClient agentId="a-1" initial={BUDGET} />);
         expect(container).toHaveTextContent('1. Aug. 2026 → 1. Sept. 2026');
     });
