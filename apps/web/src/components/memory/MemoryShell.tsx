@@ -16,6 +16,7 @@ import {
     Library,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
@@ -80,12 +81,6 @@ const VIEW_STORAGE_KEY = 'memory-tab';
 type FacetKind = 'type' | 'work' | 'status' | 'source';
 
 const DEFAULT_LIMIT = 200;
-
-function formatDate(iso: string): string {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-}
 
 /**
  * Org-wide Memory (Cortex P1) — the interactive client shell.
@@ -799,6 +794,7 @@ function MemoryRow({
 }) {
     const t = useTranslations('dashboard.memoryPage');
     const valueLabel = useKbValueLabel();
+    const dateTimeText = useDateTimeText();
     const consolidation = doc.consolidation ?? null;
     const isSuperseded = consolidation?.state === 'superseded';
     const isPromoted = consolidation?.state === 'promoted';
@@ -871,7 +867,7 @@ function MemoryRow({
                         </span>
                     )}
                     <span aria-hidden>·</span>
-                    <span>{formatDate(doc.updatedAt)}</span>
+                    <span>{dateTimeText(doc.updatedAt, SHORT_DATE)}</span>
                 </div>
             </div>
         </div>
