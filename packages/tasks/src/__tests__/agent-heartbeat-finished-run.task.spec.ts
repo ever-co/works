@@ -172,8 +172,12 @@ describe('agentHeartbeatTask: a second attempt that finds its run finished', () 
         runs.findById.mockResolvedValue(finishedRow('failed', 'dispatch-failed: provider down'));
         runs.hasLaterClaimInFlight.mockResolvedValue(true);
 
-        await registeredConfig.run(payload, params);
+        const result = await registeredConfig.run(payload, params);
 
+        expect(runs.hasLaterClaimInFlight).toHaveBeenCalledWith(RUN_ID);
+        expect(result).toEqual(
+            expect.objectContaining({ status: 'skipped', reason: 'run-failed' }),
+        );
         expect(agents.releaseAfterUncountedRun).not.toHaveBeenCalled();
         expect(agents.releaseAfterRun).not.toHaveBeenCalled();
     });
