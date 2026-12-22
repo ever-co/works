@@ -242,7 +242,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                     {find ? t('noMatch') : t('empty', { name: node.name })}
                 </p>
             ) : (
-                <div className="overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
                     <table className="w-full text-sm" data-testid="fleet-services-table">
                         <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
                             <tr>

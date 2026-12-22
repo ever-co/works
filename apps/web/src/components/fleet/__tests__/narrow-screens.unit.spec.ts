@@ -3,12 +3,15 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * A rule that keeps a Fleet page as wide as the phone it is read on. jsdom
- * lays nothing out, so it is read from the sources:
+ * Two rules that keep a Fleet page as wide as the phone it is read on. jsdom
+ * lays nothing out, so they are read from the sources:
  *
  *  - a grid that gets its columns from `md:` upwards still names one column
  *    below it. Without one, the column is as wide as its longest line and the
- *    cards leave the screen.
+ *    cards leave the screen;
+ *  - a box that scrolls a table sideways is `relative`. The hidden heading of
+ *    the actions column is positioned, so it would sit outside a plain box and
+ *    make the whole page scroll.
  */
 
 const COMPONENTS = join(__dirname, '..', '..');
@@ -51,5 +54,16 @@ describe('Fleet pages on a narrow screen', () => {
         );
 
         expect(missing).toEqual([]);
+    });
+
+    it('keeps the hidden texts of a table inside the box that scrolls it', () => {
+        const boxes = sources.flatMap(({ name, text }) =>
+            [...text.matchAll(/<div className="([^"]*overflow-x-auto[^"]*)">\s*<table/g)].map(
+                (match) => ({ name, classes: match[1].split(/\s+/) }),
+            ),
+        );
+
+        expect(boxes.length).toBeGreaterThan(4);
+        expect(boxes.filter(({ classes }) => !classes.includes('relative'))).toEqual([]);
     });
 });

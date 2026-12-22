@@ -448,7 +448,7 @@ function ServiceTable({
     const t = useTranslations('fleet.docker.compose');
     const tDocker = useTranslations('fleet.docker');
     return (
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
             <table className="w-full text-sm" data-testid="fleet-compose-services">
                 <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
                     <tr>
