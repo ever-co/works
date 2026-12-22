@@ -2312,8 +2312,8 @@ importers:
   packages/plugins/firecrawl:
     dependencies:
       '@mendable/firecrawl-js':
-        specifier: ^4.58.0
-        version: 4.58.0
+        specifier: ^4.61.0
+        version: 4.61.0
     devDependencies:
       '@ever-works/plugin':
         specifier: workspace:*
@@ -7777,8 +7777,8 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@mendable/firecrawl-js@4.58.0':
-    resolution: {integrity: sha512-UevMaXGFQwiMgVuVYxmzjlDGLjAUGfVG7PbyNlm5qqLK2mhjUxbFJRJIucvAZslHYTgy74wwzPd96xCG+/n/tg==}
+  '@mendable/firecrawl-js@4.61.0':
+    resolution: {integrity: sha512-BeZiDLYIWdvu8CRezzTWUlPuvTK6jrTrf6+FD3Cr9aQ+HTEwlvrYpeuXtyGmR40Zvae9FXxyId0XrVlsP2E8kg==}
     engines: {node: '>=18.0.0'}
 
   '@mermaid-js/parser@1.2.1':
@@ -13491,9 +13491,6 @@ packages:
     resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
 
-  axios@1.20.0:
-    resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
-
   axios@1.22.0:
     resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
@@ -15999,8 +15996,8 @@ packages:
     resolution: {integrity: sha512-2kCCtc+JvcZ86IGAz3Z2Y0A1baIz9fL31pH/0S1IqZr9Iwnjq8izfPtrCyQKO6TLMPELLsQMre7VDqeIKCsHkA==}
     engines: {node: '>=18'}
 
-  firecrawl@4.58.0:
-    resolution: {integrity: sha512-AtX3RCK3l9fGKQMTqABykluTeyBK2gea2TMyDGBonBo+03zY74ktNYtHUCS5Y8hUm4J5raMrqfndYOAbBZkMHg==}
+  firecrawl@4.61.0:
+    resolution: {integrity: sha512-5MZRq17pN0UvrPHu7bU/XiiAbbAcLmHgmqcX89J0lq0rs0AGXoYkcKi5BayHFa+9aKtyxL/B6abZTzXEaGmV9g==}
     engines: {node: '>=18.0.0'}
 
   fix-dts-default-cjs-exports@1.0.1:
@@ -20242,10 +20239,6 @@ packages:
     peerDependenciesMeta:
       kerberos:
         optional: true
-
-  proxy-from-env@2.1.0:
-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
-    engines: {node: '>=10'}
 
   pug-attrs@3.0.0:
     resolution: {integrity: sha512-azINV9dUtzPMFQktvTXciNAfAuVh/L/JCl0vtPCwvOA21uZrC08K/UnmrL+SXGEVc1FwzjW62+xw5S/uaLj6cA==}
@@ -27616,10 +27609,10 @@ snapshots:
       '@types/react': 19.3.3
       react: 19.3.1
 
-  '@mendable/firecrawl-js@4.58.0':
+  '@mendable/firecrawl-js@4.61.0':
     dependencies:
-      axios: 1.20.0
-      firecrawl: 4.58.0
+      axios: 1.22.0
+      firecrawl: 4.61.0
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
@@ -33579,16 +33572,6 @@ snapshots:
 
   axe-core@4.14.1: {}
 
-  axios@1.20.0:
-    dependencies:
-      follow-redirects: 1.16.2
-      form-data: 4.0.6
-      https-proxy-agent: 5.0.1
-      proxy-from-env: 2.1.0
-    transitivePeerDependencies:
-      - debug
-      - supports-color
-
   axios@1.22.0:
     dependencies:
       follow-redirects: 1.16.2
@@ -36617,9 +36600,9 @@ snapshots:
       semver-regex: 4.0.5
       super-regex: 1.1.0
 
-  firecrawl@4.58.0:
+  firecrawl@4.61.0:
     dependencies:
-      axios: 1.20.0
+      axios: 1.22.0
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
@@ -41779,8 +41762,6 @@ snapshots:
       ipaddr.js: 1.9.1
 
   proxy-agent-negotiate@1.1.0: {}
-
-  proxy-from-env@2.1.0: {}
 
   pug-attrs@3.0.0:
     dependencies:
