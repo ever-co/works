@@ -9,7 +9,7 @@ export type Cadence =
     | { kind: 'weekdays'; weeks: number; days: number[]; at: string | null }
     | { kind: 'monthDay'; day: number; at: string | null };
 
-const RULE_UNITS: Readonly<Record<string, CadenceUnit>> = {
+const RULE_UNITS: Readonly<Partial<Record<string, CadenceUnit>>> = {
     MINUTELY: 'minutes',
     HOURLY: 'hours',
     DAILY: 'days',
