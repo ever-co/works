@@ -1,27 +1,26 @@
-import { checkTranslatedStrings } from './translated-strings-check';
+import { describeAreaStrings } from './area-strings';
 
 /**
  * The Organization settings (vision, members, Company SI, merge policy), the dialogs that create or register
  * one and the first-run banner were in English on translated pages.
  */
-checkTranslatedStrings({
-    name: 'organization strings',
-    roots: ['organizations'],
-    minimumLeaves: 154,
+describeAreaStrings({
+    name: 'Organization',
+    root: 'organizations',
     sameInEveryLocale: [
-        'organizations.settings.companySi.title',
-        'organizations.settings.members.emailPlaceholder',
-        'organizations.create.namePlaceholder',
-        'organizations.registerCompany.namePlaceholder',
-        'organizations.registerCompany.countryCodePlaceholder',
+        'settings.companySi.title',
+        'settings.members.emailPlaceholder',
+        'create.namePlaceholder',
+        'registerCompany.namePlaceholder',
+        'registerCompany.countryCodePlaceholder',
     ],
     sameAsEnglishIn: {
-        'organizations.settings.companySi.sources': ['fr'],
-        'organizations.settings.visionLabel': ['de', 'fr'],
-        'organizations.switcher.personal': ['es'],
-        'organizations.create.visionLabel': ['de', 'fr'],
-        'organizations.create.nameLabel': ['de'],
-        'organizations.create.slugPreview': [
+        'settings.companySi.sources': ['fr'],
+        'settings.visionLabel': ['de', 'fr'],
+        'switcher.personal': ['es'],
+        'create.visionLabel': ['de', 'fr'],
+        'create.nameLabel': ['de'],
+        'create.slugPreview': [
             'de',
             'es',
             'he',

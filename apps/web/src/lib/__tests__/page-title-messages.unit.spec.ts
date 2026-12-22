@@ -1,23 +1,17 @@
-import { checkTranslatedStrings } from './translated-strings-check';
+import { describeAreaStrings } from './area-strings';
 
 /**
  * Several browser tab titles (Billing, Catalog, Help, About and others) were in English on translated pages.
  */
-checkTranslatedStrings({
-    name: 'page title strings',
-    roots: ['metadata'],
-    unused: [
-        'metadata.pages.runs',
-        'metadata.pages.jobRuntime',
-        'metadata.pages.discover',
-        'metadata.pages.schedules',
-    ],
-    minimumLeaves: 35,
-    sameInEveryLocale: ['metadata.pages.generator'],
+describeAreaStrings({
+    name: 'Page title',
+    root: 'metadata',
+    sameInEveryLocale: ['pages.generator'],
     sameAsEnglishIn: {
-        'metadata.pages.dashboard': ['de', 'it', 'nl'],
-        'metadata.pages.items': ['nl'],
-        'metadata.pages.plugins': ['de', 'fr'],
-        'metadata.pages.catalogWorkflows': ['de', 'fr', 'nl'],
+        'pages.dashboard': ['de', 'it', 'nl'],
+        'pages.items': ['nl'],
+        'pages.plugins': ['de', 'fr'],
+        'pages.catalogWorkflows': ['de', 'fr', 'nl'],
     },
+    notRendered: ['pages.runs', 'pages.jobRuntime', 'pages.discover', 'pages.schedules'],
 });

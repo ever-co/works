@@ -1,13 +1,12 @@
-import { checkTranslatedStrings } from './translated-strings-check';
+import { describeAreaStrings } from './area-strings';
 
 /**
  * The account deletion pages (request by email, confirm) and the summary of what is deleted and what is
  * kept were in English on every translated page.
  */
-checkTranslatedStrings({
-    name: 'account deletion strings',
-    roots: ['auth.deleteAccount'],
-    minimumLeaves: 62,
-    sameInEveryLocale: ['auth.deleteAccount.request.form.email.placeholder'],
+describeAreaStrings({
+    name: 'Account deletion',
+    root: 'auth.deleteAccount',
+    sameInEveryLocale: ['request.form.email.placeholder'],
     numericValues: { count: 3 },
 });
