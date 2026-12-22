@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository } from 'typeorm';
+import { In, Repository, type SelectQueryBuilder } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type { GateStatus, TaskAcceptanceCheck, TaskCheckResult } from '@ever-works/contracts';
 import {
@@ -1464,7 +1464,22 @@ export class AgentRunRepository {
      * early. False for an unknown run.
      */
     async hasLaterClaimInFlight(runId: string): Promise<boolean> {
-        const later = await this.repository
+        const later = await this.laterClaimsOf(runId)
+            .andWhere('run.status IN (:...statuses)', {
+                statuses: ['queued', 'running'] satisfies AgentRunStatus[],
+            })
+            .limit(1)
+            .getRawOne<{ id: string }>();
+        return later !== undefined;
+    }
+
+    /**
+     * Heartbeat and "Run now" runs of this run's Agent created after it. Each
+     * one was written right after a claim of the Agent. Two runs created in
+     * the same instant are not later than each other.
+     */
+    private laterClaimsOf(runId: string): SelectQueryBuilder<AgentRun> {
+        return this.repository
             .createQueryBuilder('run')
             .innerJoin(AgentRun, 'mine', 'mine.id = :runId', { runId })
             .select('run.id', 'id')
@@ -1473,13 +1488,7 @@ export class AgentRunRepository {
             .andWhere('run.triggerKind IN (:...claimKinds)', {
                 claimKinds: ['heartbeat', 'manual'] satisfies AgentRunTriggerKind[],
             })
-            .andWhere('run.status IN (:...statuses)', {
-                statuses: ['queued', 'running'] satisfies AgentRunStatus[],
-            })
-            .andWhere('run.createdAt > mine.createdAt')
-            .limit(1)
-            .getRawOne<{ id: string }>();
-        return later !== undefined;
+            .andWhere('run.createdAt > mine.createdAt');
     }
 
     // ── Run orchestration (Wave 4 M2/M3) ───────────────────────────
