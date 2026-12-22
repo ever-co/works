@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "Đã phê duyệt {approved} hành động, {skipped} đã được quyết định",
                 "bulkApprovedExcluded": "Đã phê duyệt {approved} hành động; {excluded} cần quyết định riêng",
                 "error": "Đã xảy ra lỗi. Vui lòng thử lại."
+            },
+            "seeAll": "Xem tất cả quyết định",
+            "proposal": {
+                "fileEdit": "Nội dung mới được đề xuất cho {file} ({bytes} byte): sẽ được ghi đúng như hiển thị nếu bạn phê duyệt",
+                "escalation": "Đóng yêu cầu chuyển cấp {id}. Việc phê duyệt không khởi động lại công việc đang chờ yêu cầu này."
             }
         },
         "inbox": {
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {Chưa có Skill nào tự viết.} =1 {1 Skill tự viết.} other {# Skill tự viết.}}",
+                "new": "Skill mới",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Chi tiêu hiện tại",
+            "cap": "Hạn mức hằng tháng",
+            "noCap": "Chưa đặt hạn mức",
+            "percentUsed": "Đã dùng {percent}%",
+            "blocked": "Vượt hạn mức: đã bị chặn",
+            "overCap": "Vượt hạn mức",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "Thông báo",
                 "empty": "Không có thông báo mới",
                 "fetchFailed": "Không tải được thông báo",
-                "dismissFailed": "Không thể xóa thông báo"
+                "dismissFailed": "Không thể xóa thông báo",
+                "settingsLink": "Cài đặt thông báo →"
             },
             "help": {
                 "title": "Trợ giúp & Tài nguyên",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "Phím Tắt Bàn Phím",
                     "search": "Tìm kiếm công việc",
+                    "palette": "Mở tìm kiếm và lệnh",
+                    "paletteSlash": "Mở tìm kiếm và lệnh (ngoài các ô nhập văn bản)",
+                    "paletteNavigate": "Di chuyển qua các kết quả tìm kiếm",
+                    "paletteFilter": "Thu hẹp kết quả tìm kiếm về một nhóm",
                     "newWork": "Tạo công việc mới",
                     "help": "Mở trợ giúp",
                     "hint": "Sử dụng Cmd trên Mac hoặc Ctrl trên Windows/Linux"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "Giới hạn là sáu ghim. Hãy bỏ ghim một mục trước.",
                 "moveUp": "Di chuyển lên",
                 "moveDown": "Di chuyển xuống",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ứng dụng Ever",
                 "sectionWorksShort": "Ứng dụng của bạn",
                 "exposureOffAction": "Bị ẩn bởi Công việc · Bật trong cài đặt của Công việc",
                 "showToggleLabel": "Hiển thị {name}",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Tổng số Sứ mệnh",
+            "totalIdeas": "Tổng số Ý tưởng",
             "totalWorks": "Tổng công việc",
             "totalItems": "Tổng mục",
             "activeWebsites": "Trang web hoạt động",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Chi tiêu tháng này",
             "fromLastMonth": "từ tháng trước",
             "teams": "Nhóm",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agent",
+            "agentsActive": "Đang hoạt động: {count}",
+            "tasksInFlight": "Task đang thực hiện",
+            "tasksBlocked": "Bị chặn: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "Vượt ngân sách",
                     "subtitle": "Chi tiêu tài khoản đã đạt giới hạn"
                 }
-            }
+            },
+            "alsoBroken": "Các sự cố khác"
         },
         "soon": {
             "title": "Sắp tới",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Chi tiêu trong {period}",
+            "overviewProgressLabel": "{percent}% của hạn mức {cap}",
+            "overviewOverageSuffix": " (cho phép vượt hạn mức)",
+            "overviewEmpty": "Chưa đặt hạn mức hằng tháng. Hãy thêm hạn mức trong Ngân sách và mức sử dụng để bật cảnh báo.",
+            "topPluginsTitle": "Các plugin chi tiêu nhiều nhất",
+            "topPluginsEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "trendTitle": "Chi tiêu hằng ngày: {period}",
+            "trendEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "trendDayLabel": "Ngày {day}"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "Tạo",
             "createMore": "Thêm…",
             "activityIndicator": "Đang tạo công việc",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} tin nhắn chưa đọc",
             "navigation": {
                 "dashboard": "Bảng điều khiển",
                 "inbox": "Hộp thư đến",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "Cài đặt Tài khoản",
                 "preferences": "Tùy chọn",
                 "helpDocs": "Trợ giúp & Tài liệu",
+                "docsSite": "Trang tài liệu",
                 "support": "Hỗ trợ",
                 "keyboardShortcuts": "Phím tắt Bàn phím",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Thanh toán",
+                "usageCredits": "Mức sử dụng và tín dụng",
+                "about": "Giới thiệu về Ever Works"
             },
             "signOut": "Đăng xuất",
             "signingOut": "Đang đăng xuất..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "Nhập email của bạn",
                 "confirmButton": "Có, Xóa Tài khoản Của Tôi",
                 "deleting": "Đang xóa...",
-                "cancel": "Hủy"
+                "cancel": "Hủy",
+                "emailLinkHint": "Bạn muốn xác nhận qua email, hoặc không đăng nhập được?",
+                "emailLinkAction": "Nhận liên kết xóa qua email"
             },
             "messages": {
                 "confirmEmail": "Vui lòng nhập email chính xác để xác nhận",
                 "deleteSuccess": "Đã xóa tài khoản thành công",
                 "deleteFailed": "Xóa tài khoản thất bại",
-                "unexpectedError": "Đã xảy ra lỗi không mong muốn"
+                "unexpectedError": "Đã xảy ra lỗi không mong muốn",
+                "previewFailed": "Không thể tải danh sách những gì sẽ bị xóa. Bạn vẫn có thể xóa tài khoản.",
+                "billingCancelFailed": "Chúng tôi không thể hủy gói đăng ký của bạn với nhà cung cấp dịch vụ thanh toán, nên chưa có gì bị xóa. Vui lòng thử lại sau vài phút."
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agent",
+            "add": "Thêm",
+            "viewAll": "Xem tất cả ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Chưa có Agent nào.",
+                "subtitleLink": "Tạo Agent đầu tiên của bạn",
+                "subtitleSuffix": "để giao những công việc lặp lại."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Không gian làm việc",
+                "mission": "Sứ mệnh",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Ý tưởng"
             },
-            "cadence": "every {cadence}"
+            "cadence": "mỗi {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "Bắt đầu phiên",
             "startingSession": "Đang bắt đầu…",
             "startFailed": "Không thể bắt đầu phiên dòng lệnh cho lượt chạy này."
+        },
+        "licenceNotice": {
+            "overLicence": "Bạn có {used, number} thành viên. Giấy phép của bạn bao gồm {covered, number}.",
+            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: ${price, number} cho mỗi thành viên mỗi tháng.",
+            "noLicence": "Bạn có {used, number} thành viên. Miễn phí theo giấy phép AGPL.",
+            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+            "addMembers": "Thêm thành viên",
+            "seeLicences": "Xem giấy phép",
+            "opensInNewTab": "(mở trong thẻ mới)",
+            "dismiss": "Đóng"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "Tổng quan hôm nay"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps và ứng dụng của bạn",
             "panelTitle": "Ứng dụng",
             "sectionPinned": "Đã ghim",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ứng dụng Ever",
             "sectionWorks": "Ứng dụng của bạn",
             "chipCurrent": "Bạn đang ở đây",
             "chipBeta": "Beta",

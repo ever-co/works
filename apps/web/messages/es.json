@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "{approved} acciones aprobadas, {skipped} ya decididas",
                 "bulkApprovedExcluded": "Se aprobaron {approved} acciones; {excluded} necesitan una decisión individual",
                 "error": "Algo salió mal. Inténtalo de nuevo."
+            },
+            "seeAll": "Ver todas las decisiones",
+            "proposal": {
+                "fileEdit": "Nueva versión propuesta de {file} ({bytes} bytes): se escribe exactamente como se muestra si la apruebas",
+                "escalation": "Cierra el escalado {id}. Aprobarlo no reinicia el trabajo que estaba esperándolo."
             }
         },
         "inbox": {
@@ -3121,12 +3126,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Gasto actual",
+            "cap": "Límite mensual",
+            "noCap": "Sin límite establecido",
+            "percentUsed": "{percent}% usado",
+            "blocked": "Límite superado: bloqueado",
+            "overCap": "Límite superado",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3595,7 +3600,8 @@
                 "title": "Notificaciones",
                 "empty": "No hay nuevas notificaciones",
                 "fetchFailed": "Error al cargar notificaciones",
-                "dismissFailed": "Error al descartar notificación"
+                "dismissFailed": "Error al descartar notificación",
+                "settingsLink": "Configuración de notificaciones →"
             },
             "help": {
                 "title": "Ayuda y Recursos",
@@ -3621,6 +3627,10 @@
                 "shortcuts": {
                     "title": "Atajos de teclado",
                     "search": "Buscar trabajos",
+                    "palette": "Abrir búsqueda y comandos",
+                    "paletteSlash": "Abrir búsqueda y comandos (fuera de los campos de texto)",
+                    "paletteNavigate": "Moverse por los resultados de búsqueda",
+                    "paletteFilter": "Limitar los resultados de búsqueda a un grupo",
                     "newWork": "Crear nuevo trabajo",
                     "help": "Abrir ayuda",
                     "hint": "Usa Cmd en Mac o Ctrl en Windows/Linux"
@@ -4282,7 +4292,7 @@
                 "pinLimit": "El límite son seis fijados. Quita uno primero.",
                 "moveUp": "Subir",
                 "moveDown": "Bajar",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Apps de Ever",
                 "sectionWorksShort": "Tus apps",
                 "exposureOffAction": "Oculto por el Trabajo · Actívalo en los ajustes del Trabajo",
                 "showToggleLabel": "Mostrar {name}",
@@ -6230,12 +6240,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Total de misiones",
+            "totalIdeas": "Total de ideas",
             "totalWorks": "Total de trabajos",
             "totalItems": "Total de elementos",
             "activeWebsites": "Sitios web activos",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Gasto del mes",
             "agents": "Agentes",
             "agentsActive": "{count} activos",
             "tasksInFlight": "Tareas en progreso",
@@ -6271,7 +6281,8 @@
                     "title": "Presupuesto superado",
                     "subtitle": "El gasto de la cuenta alcanzó su límite"
                 }
-            }
+            },
+            "alsoBroken": "También con fallos"
         },
         "soon": {
             "title": "Próximamente",
@@ -11412,7 +11423,7 @@
             "create": "Crear",
             "createMore": "Más…",
             "activityIndicator": "Generando trabajo",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Mensajes sin leer: {count}",
             "navigation": {
                 "dashboard": "Panel",
                 "inbox": "Bandeja de entrada",
@@ -11443,10 +11454,12 @@
                 "accountSettings": "Configuración de la Cuenta",
                 "preferences": "Preferencias",
                 "helpDocs": "Ayuda y Documentación",
+                "docsSite": "Sitio de documentación",
                 "support": "Soporte",
                 "keyboardShortcuts": "Atajos de Teclado",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Facturación",
+                "usageCredits": "Uso y créditos",
+                "about": "Acerca de Ever Works"
             },
             "signOut": "Cerrar Sesión",
             "signingOut": "Cerrando sesión..."
@@ -11475,13 +11488,17 @@
                 "confirmPlaceholder": "Introduce tu email",
                 "confirmButton": "Sí, Eliminar Mi Cuenta",
                 "deleting": "Eliminando...",
-                "cancel": "Cancelar"
+                "cancel": "Cancelar",
+                "emailLinkHint": "¿Prefieres confirmar por email o no puedes entrar en tu cuenta?",
+                "emailLinkAction": "Recibir un enlace de eliminación por email"
             },
             "messages": {
                 "confirmEmail": "Por favor, introduce tu email correctamente para confirmar",
                 "deleteSuccess": "Cuenta eliminada correctamente",
                 "deleteFailed": "Error al eliminar la cuenta",
-                "unexpectedError": "Ha ocurrido un error inesperado"
+                "unexpectedError": "Ha ocurrido un error inesperado",
+                "previewFailed": "No se pudo cargar lo que se eliminará. Aun así, puedes eliminar la cuenta.",
+                "billingCancelFailed": "No pudimos cancelar tu suscripción con el proveedor de pagos, así que no se ha eliminado nada. Inténtalo de nuevo en unos minutos."
             }
         },
         "aiChat": {
@@ -12741,6 +12758,16 @@
             "startingSession": "Iniciando…",
             "startFailed": "No se pudo iniciar una sesión de terminal para esta ejecución."
         },
+        "licenceNotice": {
+            "overLicence": "Tienes {used, number} miembros. Tu licencia cubre {covered, number}.",
+            "overLicenceDetail": "Añade {gap, plural, one {# miembro} other {# miembros}}: {price, number} $ al mes por miembro.",
+            "noLicence": "Tienes {used, number} miembros. Gratis bajo la AGPL.",
+            "noLicenceDetail": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price, number} $ al mes por cada miembro adicional.",
+            "addMembers": "Añadir miembros",
+            "seeLicences": "Ver licencias",
+            "opensInNewTab": "(se abre en una pestaña nueva)",
+            "dismiss": "Descartar"
+        },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
             "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
@@ -13018,6 +13045,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "El día de hoy de un vistazo"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13030,7 +13062,7 @@
             "controlTooltip": "Ever apps y tus apps",
             "panelTitle": "Aplicaciones",
             "sectionPinned": "Fijado",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Apps de Ever",
             "sectionWorks": "Tus apps",
             "chipCurrent": "Estás aquí",
             "chipBeta": "Beta",

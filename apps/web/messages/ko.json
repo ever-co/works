@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "{approved}개 작업 승인, {skipped}개는 이미 결정됨",
                 "bulkApprovedExcluded": "{approved}개 작업을 승인했습니다. {excluded}개는 개별 결정이 필요합니다",
                 "error": "문제가 발생했습니다. 다시 시도해 주세요."
+            },
+            "seeAll": "모든 결정 보기",
+            "proposal": {
+                "fileEdit": "{file}의 새 내용 제안({bytes}바이트): 승인하면 표시된 그대로 기록됩니다",
+                "escalation": "에스컬레이션 {id}을(를) 종료합니다. 승인해도 이를 기다리던 작업이 다시 시작되지는 않습니다."
             }
         },
         "inbox": {
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {직접 작성한 기술이 아직 없습니다.} =1 {직접 작성한 기술이 1개 있습니다.} other {직접 작성한 기술이 #개 있습니다.}}",
+                "new": "새 기술",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "현재 지출",
+            "cap": "월간 한도",
+            "noCap": "한도 설정 안 됨",
+            "percentUsed": "{percent}% 사용됨",
+            "blocked": "한도 초과: 차단됨",
+            "overCap": "한도 초과",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "알림",
                 "empty": "새 알림 없음",
                 "fetchFailed": "알림 로드 실패",
-                "dismissFailed": "알림 삭제 실패"
+                "dismissFailed": "알림 삭제 실패",
+                "settingsLink": "알림 설정 →"
             },
             "help": {
                 "title": "도움말 & 자료",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "키보드 단축키",
                     "search": "워크 검색",
+                    "palette": "검색 및 명령 열기",
+                    "paletteSlash": "검색 및 명령 열기(텍스트 입력란 밖에서)",
+                    "paletteNavigate": "검색 결과 사이 이동",
+                    "paletteFilter": "검색 결과를 한 그룹으로 좁히기",
                     "newWork": "새 워크 생성",
                     "help": "도움말 열기",
                     "hint": "Mac에서는 Cmd, Windows/Linux에서는 Ctrl 사용"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "고정은 6개까지입니다. 먼저 하나를 해제하세요.",
                 "moveUp": "위로 이동",
                 "moveDown": "아래로 이동",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever 앱",
                 "sectionWorksShort": "내 앱",
                 "exposureOffAction": "워크에서 숨김 · 워크 설정에서 켜세요",
                 "showToggleLabel": "{name} 표시",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "전체 미션",
+            "totalIdeas": "전체 아이디어",
             "totalWorks": "총 워크",
             "totalItems": "총 항목",
             "activeWebsites": "활성 웹사이트",
-            "monthSpend": "Month Spend",
+            "monthSpend": "이번 달 지출",
             "fromLastMonth": "전월 대비",
             "teams": "팀",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "에이전트",
+            "agentsActive": "{count}개 활성",
+            "tasksInFlight": "진행 중인 작업",
+            "tasksBlocked": "{count}개 차단됨",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "예산 초과",
                     "subtitle": "계정 지출이 한도에 도달했습니다"
                 }
-            }
+            },
+            "alsoBroken": "그 밖의 문제"
         },
         "soon": {
             "title": "예정됨",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} 지출",
+            "overviewProgressLabel": "한도 {cap}의 {percent}%",
+            "overviewOverageSuffix": " (초과 사용 허용됨)",
+            "overviewEmpty": "월간 한도가 설정되지 않았습니다. 알림을 사용하려면 예산 및 사용량에서 한도를 추가하세요.",
+            "topPluginsTitle": "지출이 많은 플러그인",
+            "topPluginsEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
+            "trendTitle": "일별 지출: {period}",
+            "trendEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
+            "trendDayLabel": "{day}일"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "만들기",
             "createMore": "더 보기…",
             "activityIndicator": "워크 생성 중",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "읽지 않은 메시지 {count}개",
             "navigation": {
                 "dashboard": "대시보드",
                 "inbox": "받은편지함",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "계정 설정",
                 "preferences": "환경설정",
                 "helpDocs": "도움말 및 문서",
+                "docsSite": "문서 사이트",
                 "support": "지원",
                 "keyboardShortcuts": "키보드 단축키",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "결제",
+                "usageCredits": "사용량 및 크레딧",
+                "about": "Ever Works 정보"
             },
             "signOut": "로그아웃",
             "signingOut": "로그아웃 중..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "이메일 입력",
                 "confirmButton": "예, 내 계정 삭제",
                 "deleting": "삭제 중...",
-                "cancel": "취소"
+                "cancel": "취소",
+                "emailLinkHint": "이메일로 확인하고 싶거나 로그인할 수 없나요?",
+                "emailLinkAction": "이메일로 삭제 링크 받기"
             },
             "messages": {
                 "confirmEmail": "확인을 위해 이메일을 정확히 입력하세요",
                 "deleteSuccess": "계정이 성공적으로 삭제되었습니다",
                 "deleteFailed": "계정 삭제 실패",
-                "unexpectedError": "예상치 못한 오류가 발생했습니다"
+                "unexpectedError": "예상치 못한 오류가 발생했습니다",
+                "previewFailed": "삭제될 항목을 불러올 수 없습니다. 그래도 계정을 삭제할 수 있습니다.",
+                "billingCancelFailed": "결제 서비스 제공업체에서 구독을 취소하지 못했으므로 아무것도 삭제되지 않았습니다. 몇 분 후에 다시 시도하세요."
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "에이전트",
+            "add": "추가",
+            "viewAll": "모두 보기 ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "아직 에이전트가 없습니다.",
+                "subtitleLink": "첫 번째 에이전트를 만들어",
+                "subtitleSuffix": "반복되는 업무를 맡겨 보세요."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "워크스페이스",
+                "mission": "미션",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "아이디어"
             },
-            "cadence": "every {cadence}"
+            "cadence": "{cadence}마다"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "세션 시작",
             "startingSession": "시작 중…",
             "startFailed": "이 실행의 터미널 세션을 시작할 수 없습니다."
+        },
+        "licenceNotice": {
+            "overLicence": "멤버가 {used, number}명입니다. 라이선스는 {covered, number}명까지 적용됩니다.",
+            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 ${price, number}입니다.",
+            "noLicence": "멤버가 {used, number}명입니다. AGPL에 따라 무료입니다.",
+            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
+            "addMembers": "멤버 추가",
+            "seeLicences": "라이선스 보기",
+            "opensInNewTab": "(새 탭에서 열림)",
+            "dismiss": "닫기"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "오늘 한눈에 보기"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps 및 내 앱",
             "panelTitle": "앱",
             "sectionPinned": "고정됨",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever 앱",
             "sectionWorks": "내 앱",
             "chipCurrent": "현재 위치",
             "chipBeta": "베타",

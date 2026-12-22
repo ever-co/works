@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "{approved} tindakan disetujui, {skipped} sudah diputuskan",
                 "bulkApprovedExcluded": "{approved} tindakan disetujui; {excluded} masih perlu diputuskan satu per satu",
                 "error": "Terjadi kesalahan. Silakan coba lagi."
+            },
+            "seeAll": "Lihat semua keputusan",
+            "proposal": {
+                "fileEdit": "Usulan {file} baru ({bytes} byte): ditulis persis seperti yang ditampilkan jika Anda menyetujui",
+                "escalation": "Menutup eskalasi {id}. Menyetujui tidak memulai ulang pekerjaan yang menunggunya."
             }
         },
         "inbox": {
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {Belum ada Keterampilan yang ditulis sendiri.} =1 {1 Keterampilan yang ditulis sendiri.} other {# Keterampilan yang ditulis sendiri.}}",
+                "new": "Keterampilan Baru",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Pengeluaran saat ini",
+            "cap": "Batas bulanan",
+            "noCap": "Batas belum ditetapkan",
+            "percentUsed": "{percent}% terpakai",
+            "blocked": "Melebihi batas: diblokir",
+            "overCap": "Melebihi batas",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "Pemberitahuan",
                 "empty": "Tidak ada pemberitahuan baru",
                 "fetchFailed": "Gagal memuat pemberitahuan",
-                "dismissFailed": "Gagal menutup pemberitahuan"
+                "dismissFailed": "Gagal menutup pemberitahuan",
+                "settingsLink": "Pengaturan notifikasi →"
             },
             "help": {
                 "title": "Bantuan & Sumber Daya",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "Pintasan Keyboard",
                     "search": "Cari karya",
+                    "palette": "Buka pencarian & perintah",
+                    "paletteSlash": "Buka pencarian & perintah (di luar kolom teks)",
+                    "paletteNavigate": "Berpindah di antara hasil pencarian",
+                    "paletteFilter": "Persempit hasil pencarian ke satu grup",
                     "newWork": "Buat karya baru",
                     "help": "Buka bantuan",
                     "hint": "Gunakan Cmd di Mac atau Ctrl di Windows/Linux"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "Enam sematan adalah batasnya. Lepas satu dulu.",
                 "moveUp": "Pindahkan ke atas",
                 "moveDown": "Pindahkan ke bawah",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Aplikasi Ever",
                 "sectionWorksShort": "Aplikasi Anda",
                 "exposureOffAction": "Disembunyikan oleh Karya · Aktifkan di pengaturan Karya",
                 "showToggleLabel": "Tampilkan {name}",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Total Misi",
+            "totalIdeas": "Total Ide",
             "totalWorks": "Total Karya",
             "totalItems": "Total Item",
             "activeWebsites": "Situs Web Aktif",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Pengeluaran Bulan Ini",
             "fromLastMonth": "dari bulan lalu",
             "teams": "Tim",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agen",
+            "agentsActive": "{count} aktif",
+            "tasksInFlight": "Tugas yang sedang berjalan",
+            "tasksBlocked": "{count} terblokir",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "Anggaran terlampaui",
                     "subtitle": "Pengeluaran akun telah mencapai batasnya"
                 }
-            }
+            },
+            "alsoBroken": "Juga bermasalah"
         },
         "soon": {
             "title": "Segera hadir",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Pengeluaran pada {period}",
+            "overviewProgressLabel": "{percent}% dari batas {cap}",
+            "overviewOverageSuffix": " (kelebihan pemakaian diizinkan)",
+            "overviewEmpty": "Batas bulanan belum ditetapkan. Tambahkan di “Anggaran & Penggunaan” untuk mengaktifkan peringatan.",
+            "topPluginsTitle": "Plugin dengan pengeluaran tertinggi",
+            "topPluginsEmpty": "Belum ada penggunaan yang tercatat pada periode ini.",
+            "trendTitle": "Pengeluaran harian: {period}",
+            "trendEmpty": "Belum ada penggunaan yang tercatat pada periode ini.",
+            "trendDayLabel": "Hari ke-{day}"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "Buat",
             "createMore": "Lainnya…",
             "activityIndicator": "Karya sedang dibuat",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} pesan belum dibaca",
             "navigation": {
                 "dashboard": "Dasbor",
                 "inbox": "Kotak masuk",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "Pengaturan Akun",
                 "preferences": "Preferensi",
                 "helpDocs": "Bantuan & Dokumen",
+                "docsSite": "Situs dokumentasi",
                 "support": "Dukungan",
                 "keyboardShortcuts": "Pintasan Keyboard",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Penagihan",
+                "usageCredits": "Penggunaan & Kredit",
+                "about": "Tentang Ever Works"
             },
             "signOut": "Keluar",
             "signingOut": "Keluar..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "Masukkan email Anda",
                 "confirmButton": "Ya, Hapus Akun Saya",
                 "deleting": "Menghapus...",
-                "cancel": "Batal"
+                "cancel": "Batal",
+                "emailLinkHint": "Lebih suka mengonfirmasi lewat email, atau tidak bisa masuk ke akun?",
+                "emailLinkAction": "Dapatkan tautan penghapusan lewat email"
             },
             "messages": {
                 "confirmEmail": "Harap masukkan email Anda dengan benar untuk konfirmasi",
                 "deleteSuccess": "Akun berhasil dihapus",
                 "deleteFailed": "Gagal menghapus akun",
-                "unexpectedError": "Terjadi kesalahan yang tidak diharapkan"
+                "unexpectedError": "Terjadi kesalahan yang tidak diharapkan",
+                "previewFailed": "Tidak dapat memuat apa saja yang akan dihapus. Anda tetap dapat menghapus akun.",
+                "billingCancelFailed": "Kami tidak dapat membatalkan langganan Anda di penyedia pembayaran, jadi tidak ada yang dihapus. Harap coba lagi dalam beberapa menit."
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agen",
+            "add": "Tambah",
+            "viewAll": "Lihat semua ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Belum ada Agen.",
+                "subtitleLink": "Buat Agen pertama Anda",
+                "subtitleSuffix": "untuk mendelegasikan pekerjaan berulang."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Ruang kerja",
+                "mission": "Misi",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Ide"
             },
-            "cadence": "every {cadence}"
+            "cadence": "setiap {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "Mulai sesi",
             "startingSession": "Memulai…",
             "startFailed": "Tidak dapat memulai sesi terminal untuk eksekusi ini."
+        },
+        "licenceNotice": {
+            "overLicence": "Anda memiliki {used, number} anggota. Lisensi Anda mencakup {covered, number}.",
+            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: ${price, number} per anggota per bulan.",
+            "noLicence": "Anda memiliki {used, number} anggota. Gratis di bawah AGPL.",
+            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan ${price, number} per anggota tambahan per bulan.",
+            "addMembers": "Tambah anggota",
+            "seeLicences": "Lihat lisensi",
+            "opensInNewTab": "(terbuka di tab baru)",
+            "dismiss": "Tutup"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "Sekilas hari ini"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps dan aplikasi Anda",
             "panelTitle": "Aplikasi",
             "sectionPinned": "Disematkan",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Aplikasi Ever",
             "sectionWorks": "Aplikasi Anda",
             "chipCurrent": "Anda di sini",
             "chipBeta": "Beta",

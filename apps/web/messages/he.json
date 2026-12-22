@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "אושרו {approved} פעולות, {skipped} כבר הוכרעו",
                 "bulkApprovedExcluded": "אושרו {approved} פעולות; {excluded} דורשות החלטה נפרדת",
                 "error": "משהו השתבש. נסה שוב."
+            },
+            "seeAll": "הצג את כל ההחלטות",
+            "proposal": {
+                "fileEdit": "תוכן חדש מוצע עבור {file} (גודל בבתים: {bytes}): אם יאושר, ייכתב בדיוק כפי שהוא מוצג",
+                "escalation": "סוגר את ההסלמה {id}. האישור לא מפעיל מחדש את העבודה שהמתינה לה."
             }
         },
         "inbox": {
@@ -3121,12 +3126,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "הוצאה נוכחית",
+            "cap": "מגבלה חודשית",
+            "noCap": "לא הוגדרה מגבלה",
+            "percentUsed": "נוצלו {percent}%",
+            "blocked": "מעל המגבלה: חסום",
+            "overCap": "מעל המגבלה",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3595,7 +3600,8 @@
                 "title": "התראות",
                 "empty": "אין התראות חדשות",
                 "fetchFailed": "נכשל בטעינת ההתראות",
-                "dismissFailed": "נכשל בהסרת ההתראה"
+                "dismissFailed": "נכשל בהסרת ההתראה",
+                "settingsLink": "הגדרות התראות ←"
             },
             "help": {
                 "title": "עזרה ומשאבים",
@@ -3621,6 +3627,10 @@
                 "shortcuts": {
                     "title": "קיצורי מקלדת",
                     "search": "חיפוש עבודות",
+                    "palette": "פתיחת החיפוש והפקודות",
+                    "paletteSlash": "פתיחת החיפוש והפקודות (מחוץ לשדות טקסט)",
+                    "paletteNavigate": "מעבר בין תוצאות החיפוש",
+                    "paletteFilter": "צמצום תוצאות החיפוש לקבוצה אחת",
                     "newWork": "צור עבודה חדשה",
                     "help": "פתח עזרה",
                     "hint": "השתמש ב-Cmd ב-Mac או Ctrl ב-Windows/Linux"
@@ -4282,7 +4292,7 @@
                 "pinLimit": "שש הצמדות זה המקסימום. הסר הצמדה אחת קודם.",
                 "moveUp": "העבר למעלה",
                 "moveDown": "העבר למטה",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "האפליקציות של Ever",
                 "sectionWorksShort": "האפליקציות שלך",
                 "exposureOffAction": "מוסתר על ידי היצירה · הפעל בהגדרות היצירה",
                 "showToggleLabel": "הצג את {name}",
@@ -6230,12 +6240,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "סך כל היוזמות",
+            "totalIdeas": "סך כל הרעיונות",
             "totalWorks": "סה\"ס עבודות",
             "totalItems": "סה\"ס פריטים",
             "activeWebsites": "אתרים פעילים",
-            "monthSpend": "Month Spend",
+            "monthSpend": "הוצאות החודש",
             "agents": "סוכנים",
             "agentsActive": "{count} פעילים",
             "tasksInFlight": "משימות בתהליך",
@@ -6271,7 +6281,8 @@
                     "title": "התקציב חרג",
                     "subtitle": "הוצאות החשבון הגיעו לתקרה"
                 }
-            }
+            },
+            "alsoBroken": "גם אלה תקולים"
         },
         "soon": {
             "title": "בקרוב",
@@ -11412,7 +11423,7 @@
             "create": "יצירה",
             "createMore": "עוד…",
             "activityIndicator": "מייצר עבודה",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "הודעות שלא נקראו: {count}",
             "navigation": {
                 "dashboard": "לוח מחוונים",
                 "inbox": "תיבת דואר נכנס",
@@ -11443,10 +11454,12 @@
                 "accountSettings": "הגדרות חשבון",
                 "preferences": "העדפות",
                 "helpDocs": "עזרה ומסמכים",
+                "docsSite": "אתר התיעוד",
                 "support": "תמיכה",
                 "keyboardShortcuts": "קיצורי מקלדת",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "חיוב",
+                "usageCredits": "שימוש וקרדיטים",
+                "about": "אודות Ever Works"
             },
             "signOut": "התנתק",
             "signingOut": "מתנתק..."
@@ -11475,13 +11488,17 @@
                 "confirmPlaceholder": "הזן את הדוא\"ל שלך",
                 "confirmButton": "כן, מחק את החשבון שלי",
                 "deleting": "מוחק...",
-                "cancel": "ביטול"
+                "cancel": "ביטול",
+                "emailLinkHint": "מעדיפים לאשר באימייל, או שאין לכם גישה לחשבון?",
+                "emailLinkAction": "קבלת קישור מחיקה באימייל"
             },
             "messages": {
                 "confirmEmail": "אנא הזן את הדוא\"ל שלך נכון כדי לאשר",
                 "deleteSuccess": "חשבון נמחק בהצלחה",
                 "deleteFailed": "נכשל במחיקת חשבון",
-                "unexpectedError": "אירעה שגיאה בלתי צפויה"
+                "unexpectedError": "אירעה שגיאה בלתי צפויה",
+                "previewFailed": "לא ניתן היה לטעון את מה שיימחק. עדיין אפשר למחוק את החשבון.",
+                "billingCancelFailed": "לא הצלחנו לבטל את המנוי שלך אצל ספק התשלומים, ולכן שום דבר לא נמחק. נא לנסות שוב בעוד כמה דקות."
             }
         },
         "aiChat": {
@@ -12741,6 +12758,16 @@
             "startingSession": "מתחיל…",
             "startFailed": "לא ניתן היה להתחיל הפעלת מסוף עבור ההרצה הזו."
         },
+        "licenceNotice": {
+            "overLicence": "מספר החברים שלך: {used, number}. הרישיון שלך מכסה: {covered, number}.",
+            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: ${price, number} לכל חבר לחודש.",
+            "noLicence": "מספר החברים שלך: {used, number}. השימוש חינמי תחת רישיון AGPL.",
+            "noLicenceDetail": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד ${price, number} לכל חבר נוסף לחודש.",
+            "addMembers": "הוסף חברים",
+            "seeLicences": "הצג רישיונות",
+            "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
+            "dismiss": "סגור"
+        },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
             "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
@@ -13018,6 +13045,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "היום במבט מהיר"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13030,7 +13062,7 @@
             "controlTooltip": "Ever apps והאפליקציות שלך",
             "panelTitle": "אפליקציות",
             "sectionPinned": "מוצמדים",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "האפליקציות של Ever",
             "sectionWorks": "האפליקציות שלך",
             "chipCurrent": "אתה כאן",
             "chipBeta": "בטא",

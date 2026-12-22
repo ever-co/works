@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "Zatwierdzono {approved} działań, {skipped} już rozstrzygnięto",
                 "bulkApprovedExcluded": "Zatwierdzono {approved} akcji; {excluded} wymaga osobnej decyzji",
                 "error": "Coś poszło nie tak. Spróbuj ponownie."
+            },
+            "seeAll": "Pokaż wszystkie decyzje",
+            "proposal": {
+                "fileEdit": "Proponowana nowa treść {file} ({bytes} B): po zatwierdzeniu zostanie zapisana dokładnie tak, jak widać",
+                "escalation": "Zamyka eskalację {id}. Zatwierdzenie nie wznawia pracy, która na nią czekała."
             }
         },
         "inbox": {
@@ -1298,7 +1303,7 @@
             "worksCovered": "{count, plural, =0 {brak Works} one {# Work} few {# Works} many {# Works} other {# Works}}",
             "filters": {
                 "type": "Typ",
-                "work": "Work",
+                "work": "Praca",
                 "source": "Źródło",
                 "status": "Status",
                 "clearAll": "Wyczyść wszystko"
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {Nie ma jeszcze ręcznie utworzonych umiejętności.} =1 {1 ręcznie utworzona umiejętność.} few {# ręcznie utworzone umiejętności.} many {# ręcznie utworzonych umiejętności.} other {# ręcznie utworzonej umiejętności.}}",
+                "new": "Nowa umiejętność",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Bieżące wydatki",
+            "cap": "Limit miesięczny",
+            "noCap": "Nie ustawiono limitu",
+            "percentUsed": "Wykorzystano {percent}%",
+            "blocked": "Limit przekroczony: zablokowano",
+            "overCap": "Limit przekroczony",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "Powiadomienia",
                 "empty": "Brak nowych powiadomień",
                 "fetchFailed": "Nie udało się załadować powiadomień",
-                "dismissFailed": "Nie udało się zamknąć powiadomienia"
+                "dismissFailed": "Nie udało się zamknąć powiadomienia",
+                "settingsLink": "Ustawienia powiadomień →"
             },
             "help": {
                 "title": "Pomoc i zasoby",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "Skróty klawiaturowe",
                     "search": "Wyszukaj prace",
+                    "palette": "Otwórz wyszukiwanie i polecenia",
+                    "paletteSlash": "Otwórz wyszukiwanie i polecenia (poza polami tekstowymi)",
+                    "paletteNavigate": "Poruszaj się po wynikach wyszukiwania",
+                    "paletteFilter": "Zawęź wyniki wyszukiwania do jednej grupy",
                     "newWork": "Utwórz nową pracę",
                     "help": "Otwórz pomoc",
                     "hint": "Użyj Cmd na Mac lub Ctrl na Windows/Linux"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "Sześć przypięć to limit. Najpierw jedno odpnij.",
                 "moveUp": "Przenieś w górę",
                 "moveDown": "Przenieś w dół",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Aplikacje Ever",
                 "sectionWorksShort": "Twoje aplikacje",
                 "exposureOffAction": "Ukryte przez Pracę · Włącz to w ustawieniach Pracy",
                 "showToggleLabel": "Pokaż {name}",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Łączna liczba Misji",
+            "totalIdeas": "Łączna liczba Pomysłów",
             "totalWorks": "Łączna liczba prac",
             "totalItems": "Łączna liczba elementów",
             "activeWebsites": "Aktywne witryny",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Wydatki w miesiącu",
             "fromLastMonth": "z ostatniego miesiąca",
             "teams": "Zespoły",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agenci",
+            "agentsActive": "Aktywni: {count}",
+            "tasksInFlight": "Zadania w toku",
+            "tasksBlocked": "Zablokowane: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "Budżet przekroczony",
                     "subtitle": "Wydatki konta osiągnęły limit"
                 }
-            }
+            },
+            "alsoBroken": "To też nie działa"
         },
         "soon": {
             "title": "Wkrótce",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Wydatki: {period}",
+            "overviewProgressLabel": "{percent}% limitu {cap}",
+            "overviewOverageSuffix": " (przekroczenie dozwolone)",
+            "overviewEmpty": "Nie ustawiono limitu miesięcznego. Dodaj go w sekcji „Budżety i użycie”, aby włączyć alerty.",
+            "topPluginsTitle": "Wtyczki o najwyższych wydatkach",
+            "topPluginsEmpty": "W tym okresie nie zarejestrowano jeszcze użycia.",
+            "trendTitle": "Wydatki dzienne: {period}",
+            "trendEmpty": "W tym okresie nie zarejestrowano jeszcze użycia.",
+            "trendDayLabel": "Dzień {day}"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "Utwórz",
             "createMore": "Więcej…",
             "activityIndicator": "Generowanie pracy",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Nieprzeczytane wiadomości: {count}",
             "navigation": {
                 "dashboard": "Panel główny",
                 "inbox": "Skrzynka odbiorcza",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "Ustawienia konta",
                 "preferences": "Preferencje",
                 "helpDocs": "Pomoc i dokumentacja",
+                "docsSite": "Strona dokumentacji",
                 "support": "Wsparcie",
                 "keyboardShortcuts": "Skróty klawiaturowe",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Rozliczenia",
+                "usageCredits": "Użycie i kredyty",
+                "about": "O Ever Works"
             },
             "signOut": "Wyloguj się",
             "signingOut": "Wylogowywanie..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "Wprowadź swój e-mail",
                 "confirmButton": "Tak, usuń moje konto",
                 "deleting": "Usuwanie...",
-                "cancel": "Anuluj"
+                "cancel": "Anuluj",
+                "emailLinkHint": "Wolisz potwierdzić e-mailem albo nie masz dostępu do konta?",
+                "emailLinkAction": "Uzyskaj link do usunięcia konta e-mailem"
             },
             "messages": {
                 "confirmEmail": "Wpisz poprawnie swój e-mail, aby potwierdzić",
                 "deleteSuccess": "Konto usunięte pomyślnie",
                 "deleteFailed": "Nie udało się usunąć konta",
-                "unexpectedError": "Wystąpił nieoczekiwany błąd"
+                "unexpectedError": "Wystąpił nieoczekiwany błąd",
+                "previewFailed": "Nie udało się wczytać informacji o tym, co zostanie usunięte. Nadal możesz usunąć konto.",
+                "billingCancelFailed": "Nie udało się anulować Twojej subskrypcji u dostawcy płatności, więc nic nie zostało usunięte. Spróbuj ponownie za kilka minut."
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agenci",
+            "add": "Dodaj",
+            "viewAll": "Zobacz wszystkich ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Brak Agentów.",
+                "subtitleLink": "Utwórz pierwszego Agenta",
+                "subtitleSuffix": "w celu delegowania powtarzającej się pracy."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
-                "work": "Work",
-                "idea": "Idea"
+                "tenant": "Obszar roboczy",
+                "mission": "Misja",
+                "work": "Praca",
+                "idea": "Pomysł"
             },
-            "cadence": "every {cadence}"
+            "cadence": "co {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "Uruchom sesję",
             "startingSession": "Uruchamianie…",
             "startFailed": "Nie udało się uruchomić sesji terminala dla tego uruchomienia."
+        },
+        "licenceNotice": {
+            "overLicence": "Liczba członków: {used, number}. Liczba członków objętych licencją: {covered, number}.",
+            "overLicenceDetail": "Dodaj {gap, plural, one {# członka} few {# członków} many {# członków} other {# członka}}: {price, number} USD za członka miesięcznie.",
+            "noLicence": "Liczba członków: {used, number}. Bezpłatnie na licencji AGPL.",
+            "noLicenceDetail": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price, number} USD miesięcznie.",
+            "addMembers": "Dodaj członków",
+            "seeLicences": "Zobacz licencje",
+            "opensInNewTab": "(otwiera się w nowej karcie)",
+            "dismiss": "Zamknij"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "Podsumowanie dzisiejszego dnia"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps i Twoje aplikacje",
             "panelTitle": "Aplikacje",
             "sectionPinned": "Przypięte",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Aplikacje Ever",
             "sectionWorks": "Twoje aplikacje",
             "chipCurrent": "Jesteś tutaj",
             "chipBeta": "Beta",

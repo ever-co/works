@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "تمت الموافقة على {approved} إجراءات، و{skipped} تم البت فيها مسبقًا",
                 "bulkApprovedExcluded": "تمت الموافقة على {approved} إجراءات؛ {excluded} بحاجة إلى قرار فردي",
                 "error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+            },
+            "seeAll": "عرض كل القرارات",
+            "proposal": {
+                "fileEdit": "محتوى جديد مقترح للملف {file} (الحجم بالبايت: {bytes}): يُكتب كما هو معروض تمامًا إذا وافقت",
+                "escalation": "يُغلق التصعيد {id}. لا تؤدي الموافقة إلى استئناف العمل الذي كان ينتظره."
             }
         },
         "inbox": {
@@ -1329,7 +1334,7 @@
             "worksCovered": "{count, plural, =0 {لا توجد Works} one {Work واحد} two {# Works} few {# Works} many {# Works} other {# Works}}",
             "filters": {
                 "type": "النوع",
-                "work": "Work",
+                "work": "العمل",
                 "source": "المصدر",
                 "status": "الحالة",
                 "clearAll": "مسح الكل"
@@ -3121,12 +3126,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "الإنفاق الحالي",
+            "cap": "الحد الشهري",
+            "noCap": "لم يُحدَّد حد",
+            "percentUsed": "استُخدم {percent}%",
+            "blocked": "تم تجاوز الحد: محظور",
+            "overCap": "تم تجاوز الحد",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3595,7 +3600,8 @@
                 "title": "الإشعارات",
                 "empty": "لا توجد إشعارات جديدة",
                 "fetchFailed": "فشل في تحميل الإشعارات",
-                "dismissFailed": "فشل في إلغاء الإشعار"
+                "dismissFailed": "فشل في إلغاء الإشعار",
+                "settingsLink": "إعدادات الإشعارات ←"
             },
             "help": {
                 "title": "المساعدة والموارد",
@@ -3621,6 +3627,10 @@
                 "shortcuts": {
                     "title": "اختصارات لوحة المفاتيح",
                     "search": "البحث في الأعمال",
+                    "palette": "فتح البحث والأوامر",
+                    "paletteSlash": "فتح البحث والأوامر (خارج حقول النص)",
+                    "paletteNavigate": "التنقل بين نتائج البحث",
+                    "paletteFilter": "حصر نتائج البحث في مجموعة واحدة",
                     "newWork": "إنشاء عمل جديد",
                     "help": "فتح المساعدة",
                     "hint": "استخدم Cmd على Mac أو Ctrl على Windows/Linux"
@@ -4282,7 +4292,7 @@
                 "pinLimit": "الحد الأقصى ست تثبيتات. أزل تثبيت واحدة أولًا.",
                 "moveUp": "نقل لأعلى",
                 "moveDown": "نقل لأسفل",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "تطبيقات Ever",
                 "sectionWorksShort": "تطبيقاتك",
                 "exposureOffAction": "مخفي بواسطة العمل · شغّله من إعدادات العمل",
                 "showToggleLabel": "إظهار {name}",
@@ -6230,12 +6240,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "إجمالي المبادرات",
+            "totalIdeas": "إجمالي الأفكار",
             "totalWorks": "إجمالي الأعمال",
             "totalItems": "إجمالي العناصر",
             "activeWebsites": "المواقع النشطة",
-            "monthSpend": "Month Spend",
+            "monthSpend": "إنفاق الشهر",
             "agents": "الوكلاء",
             "agentsActive": "{count} نشط",
             "tasksInFlight": "المهام قيد التنفيذ",
@@ -6271,7 +6281,8 @@
                     "title": "تم تجاوز الميزانية",
                     "subtitle": "بلغ إنفاق الحساب الحد الأقصى"
                 }
-            }
+            },
+            "alsoBroken": "معطّل أيضًا"
         },
         "soon": {
             "title": "قادم قريبًا",
@@ -11412,7 +11423,7 @@
             "create": "إنشاء",
             "createMore": "المزيد…",
             "activityIndicator": "جاري إنشاء العمل",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "الرسائل غير المقروءة: {count}",
             "navigation": {
                 "dashboard": "لوحة التحكم",
                 "inbox": "صندوق الوارد",
@@ -11443,10 +11454,12 @@
                 "accountSettings": "إعدادات الحساب",
                 "preferences": "التفضيلات",
                 "helpDocs": "المساعدة والوثائق",
+                "docsSite": "موقع الوثائق",
                 "support": "الدعم",
                 "keyboardShortcuts": "اختصارات لوحة المفاتيح",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "الفوترة",
+                "usageCredits": "الاستخدام والأرصدة",
+                "about": "حول Ever Works"
             },
             "signOut": "تسجيل الخروج",
             "signingOut": "جاري تسجيل الخروج..."
@@ -11475,13 +11488,17 @@
                 "confirmPlaceholder": "أدخل بريدك الإلكتروني",
                 "confirmButton": "نعم، حذف حسابي",
                 "deleting": "جاري الحذف...",
-                "cancel": "إلغاء"
+                "cancel": "إلغاء",
+                "emailLinkHint": "تفضّل التأكيد عبر البريد الإلكتروني، أو لا يمكنك الدخول إلى حسابك؟",
+                "emailLinkAction": "احصل على رابط الحذف عبر البريد الإلكتروني"
             },
             "messages": {
                 "confirmEmail": "يرجى إدخال بريدك الإلكتروني بشكل صحيح للتأكيد",
                 "deleteSuccess": "تم حذف الحساب بنجاح",
                 "deleteFailed": "فشل في حذف الحساب",
-                "unexpectedError": "حدث خطأ غير متوقع"
+                "unexpectedError": "حدث خطأ غير متوقع",
+                "previewFailed": "تعذّر تحميل ما سيُحذف. لا يزال بإمكانك حذف الحساب.",
+                "billingCancelFailed": "تعذّر علينا إلغاء اشتراكك لدى مزود الدفع، ولذلك لم يُحذف أي شيء. يرجى المحاولة مرة أخرى بعد بضع دقائق."
             }
         },
         "aiChat": {
@@ -12741,6 +12758,16 @@
             "startingSession": "جارٍ البدء…",
             "startFailed": "تعذّر بدء جلسة طرفية لهذا التشغيل."
         },
+        "licenceNotice": {
+            "overLicence": "عدد الأعضاء لديك: {used, number}. عدد الأعضاء الذي يغطيه ترخيصك: {covered, number}.",
+            "overLicenceDetail": "أضف {gap, plural, zero {# عضو} one {عضوًا واحدًا} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}: ${price, number} لكل عضو شهريًا.",
+            "noLicence": "عدد الأعضاء لديك: {used, number}. الاستخدام مجاني بموجب رخصة AGPL.",
+            "noLicenceDetail": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم ${price, number} لكل عضو إضافي شهريًا.",
+            "addMembers": "إضافة أعضاء",
+            "seeLicences": "عرض التراخيص",
+            "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
+            "dismiss": "إغلاق"
+        },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
             "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
@@ -13018,6 +13045,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "نظرة سريعة على اليوم"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13030,7 +13062,7 @@
             "controlTooltip": "Ever apps وتطبيقاتك",
             "panelTitle": "التطبيقات",
             "sectionPinned": "مثبتة",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "تطبيقات Ever",
             "sectionWorks": "تطبيقاتك",
             "chipCurrent": "أنت هنا",
             "chipBeta": "Beta",

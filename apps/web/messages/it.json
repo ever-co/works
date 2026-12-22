@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "{approved} azioni approvate, {skipped} già decise",
                 "bulkApprovedExcluded": "Approvate {approved} azioni; {excluded} richiedono una decisione singola",
                 "error": "Qualcosa è andato storto. Riprova."
+            },
+            "seeAll": "Vedi tutte le decisioni",
+            "proposal": {
+                "fileEdit": "Nuova versione proposta di {file} ({bytes} byte): se approvi, viene scritta esattamente come mostrato",
+                "escalation": "Chiude la richiesta di intervento {id}. L’approvazione non riavvia il lavoro che era in attesa."
             }
         },
         "inbox": {
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {Ancora nessuna competenza scritta a mano.} =1 {1 competenza scritta a mano.} other {# competenze scritte a mano.}}",
+                "new": "Nuova competenza",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Spesa attuale",
+            "cap": "Limite mensile",
+            "noCap": "Nessun limite impostato",
+            "percentUsed": "{percent}% utilizzato",
+            "blocked": "Limite superato: bloccato",
+            "overCap": "Limite superato",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "Notifiche",
                 "empty": "Nessuna nuova notifica",
                 "fetchFailed": "Impossibile caricare le notifiche",
-                "dismissFailed": "Impossibile eliminare la notifica"
+                "dismissFailed": "Impossibile eliminare la notifica",
+                "settingsLink": "Impostazioni delle notifiche →"
             },
             "help": {
                 "title": "Aiuto e Risorse",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "Scorciatoie da Tastiera",
                     "search": "Cerca lavori",
+                    "palette": "Apri ricerca e comandi",
+                    "paletteSlash": "Apri ricerca e comandi (fuori dai campi di testo)",
+                    "paletteNavigate": "Scorri i risultati di ricerca",
+                    "paletteFilter": "Limita i risultati di ricerca a un solo gruppo",
                     "newWork": "Crea nuovo lavoro",
                     "help": "Apri aiuto",
                     "hint": "Usa Cmd su Mac o Ctrl su Windows/Linux"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "Sei fissaggi sono il limite. Togline uno prima.",
                 "moveUp": "Sposta su",
                 "moveDown": "Sposta giù",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "App di Ever",
                 "sectionWorksShort": "Le tue app",
                 "exposureOffAction": "Nascosto dal Lavoro · Attivalo nelle impostazioni del Lavoro",
                 "showToggleLabel": "Mostra {name}",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Totale missioni",
+            "totalIdeas": "Totale idee",
             "totalWorks": "Totale lavori",
             "totalItems": "Totale elementi",
             "activeWebsites": "Siti web attivi",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Spesa del mese",
             "fromLastMonth": "rispetto al mese scorso",
             "teams": "Team",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agenti",
+            "agentsActive": "Attivi: {count}",
+            "tasksInFlight": "Task in corso",
+            "tasksBlocked": "Bloccati: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "Budget superato",
                     "subtitle": "La spesa dell’account ha raggiunto il limite"
                 }
-            }
+            },
+            "alsoBroken": "Anche questi con problemi"
         },
         "soon": {
             "title": "Prossimamente",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Spesa di {period}",
+            "overviewProgressLabel": "{percent}% del limite di {cap}",
+            "overviewOverageSuffix": " (sforamento consentito)",
+            "overviewEmpty": "Nessun limite mensile impostato. Aggiungine uno in Budget e utilizzo per attivare gli avvisi.",
+            "topPluginsTitle": "Plugin con la spesa più alta",
+            "topPluginsEmpty": "Ancora nessun utilizzo registrato in questo periodo.",
+            "trendTitle": "Spesa giornaliera: {period}",
+            "trendEmpty": "Ancora nessun utilizzo registrato in questo periodo.",
+            "trendDayLabel": "Giorno {day}"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "Crea",
             "createMore": "Altro…",
             "activityIndicator": "Generazione lavori",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Messaggi non letti: {count}",
             "navigation": {
                 "dashboard": "Dashboard",
                 "inbox": "Inbox",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "Impostazioni Account",
                 "preferences": "Preferenze",
                 "helpDocs": "Aiuto & Documentazione",
+                "docsSite": "Sito della documentazione",
                 "support": "Supporto",
                 "keyboardShortcuts": "Scorciatoie Tastiera",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Fatturazione",
+                "usageCredits": "Utilizzo e crediti",
+                "about": "Informazioni su Ever Works"
             },
             "signOut": "Esci",
             "signingOut": "Uscita in corso..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "Inserisci la tua email",
                 "confirmButton": "Sì, Elimina il Mio Account",
                 "deleting": "Eliminazione in corso...",
-                "cancel": "Annulla"
+                "cancel": "Annulla",
+                "emailLinkHint": "Preferisci confermare via email o non riesci più ad accedere?",
+                "emailLinkAction": "Ricevi un link di eliminazione via email"
             },
             "messages": {
                 "confirmEmail": "Inserisci correttamente la tua email per confermare",
                 "deleteSuccess": "Account eliminato con successo",
                 "deleteFailed": "Eliminazione account fallita",
-                "unexpectedError": "Si è verificato un errore imprevisto"
+                "unexpectedError": "Si è verificato un errore imprevisto",
+                "previewFailed": "Impossibile caricare ciò che verrà eliminato. Puoi comunque eliminare l’account.",
+                "billingCancelFailed": "Non siamo riusciti ad annullare il tuo abbonamento presso il fornitore di servizi di pagamento, quindi non è stato eliminato nulla. Riprova tra qualche minuto."
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agenti",
+            "add": "Aggiungi",
+            "viewAll": "Visualizza tutti ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Nessun Agente ancora.",
+                "subtitleLink": "Crea il tuo primo Agente",
+                "subtitleSuffix": "per delegare il lavoro ricorrente."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Spazio di lavoro",
+                "mission": "Missione",
                 "work": "Work",
                 "idea": "Idea"
             },
-            "cadence": "every {cadence}"
+            "cadence": "ogni {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "Avvia sessione",
             "startingSession": "Avvio in corso…",
             "startFailed": "Impossibile avviare una sessione di terminale per questa esecuzione."
+        },
+        "licenceNotice": {
+            "overLicence": "Hai {used, number} membri. La tua licenza ne copre {covered, number}.",
+            "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price, number} $ al mese per membro.",
+            "noLicence": "Hai {used, number} membri. Gratis con licenza AGPL.",
+            "noLicenceDetail": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price, number} $ al mese per ogni membro aggiuntivo.",
+            "addMembers": "Aggiungi membri",
+            "seeLicences": "Vedi le licenze",
+            "opensInNewTab": "(si apre in una nuova scheda)",
+            "dismiss": "Ignora"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "La giornata in sintesi"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps e le tue app",
             "panelTitle": "App",
             "sectionPinned": "Fissato",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "App di Ever",
             "sectionWorks": "Le tue app",
             "chipCurrent": "Sei qui",
             "chipBeta": "Beta",

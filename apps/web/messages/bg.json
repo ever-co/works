@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "Одобрени {approved} действия, {skipped} вече решени",
                 "bulkApprovedExcluded": "Одобрени са {approved} действия; {excluded} изискват отделно решение",
                 "error": "Нещо се обърка. Моля, опитайте отново."
+            },
+            "seeAll": "Виж всички решения",
+            "proposal": {
+                "fileEdit": "Предложено ново съдържание на {file} ({bytes} B): ако одобрите, ще бъде записано точно както е показано",
+                "escalation": "Затваря ескалация {id}. Одобрението не рестартира работата, която я е чакала."
             }
         },
         "inbox": {
@@ -1329,7 +1334,7 @@
             "worksCovered": "{count, plural, =0 {няма Works} one {# Work} other {# Works}}",
             "filters": {
                 "type": "Тип",
-                "work": "Work",
+                "work": "Работа",
                 "source": "Източник",
                 "status": "Статус",
                 "clearAll": "Изчисти всичко"
@@ -3121,12 +3126,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Текущи разходи",
+            "cap": "Месечен лимит",
+            "noCap": "Няма зададен лимит",
+            "percentUsed": "Използвани {percent}%",
+            "blocked": "Лимитът е превишен: блокирано",
+            "overCap": "Лимитът е превишен",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3595,7 +3600,8 @@
                 "title": "Известия",
                 "empty": "Няма нови известия",
                 "fetchFailed": "Грешка при зареждане на известията",
-                "dismissFailed": "Грешка при затваряне на известие"
+                "dismissFailed": "Грешка при затваряне на известие",
+                "settingsLink": "Настройки за известия →"
             },
             "help": {
                 "title": "Помощ и ресурси",
@@ -3621,6 +3627,10 @@
                 "shortcuts": {
                     "title": "Клавишни комбинации",
                     "search": "Търси работи",
+                    "palette": "Отваряне на търсене и команди",
+                    "paletteSlash": "Отваряне на търсене и команди (извън текстовите полета)",
+                    "paletteNavigate": "Придвижване през резултатите от търсенето",
+                    "paletteFilter": "Ограничаване на резултатите от търсенето до една група",
                     "newWork": "Създай нова работа",
                     "help": "Отвори помощ",
                     "hint": "Използвайте Cmd на Mac или Ctrl на Windows/Linux"
@@ -4282,7 +4292,7 @@
                 "pinLimit": "Ограничението е шест закачания. Откачете едно първо.",
                 "moveUp": "Премести нагоре",
                 "moveDown": "Премести надолу",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Приложения на Ever",
                 "sectionWorksShort": "Вашите приложения",
                 "exposureOffAction": "Скрито от произведението · Включете го в настройките на произведението",
                 "showToggleLabel": "Показване на {name}",
@@ -6230,12 +6240,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Общо мисии",
+            "totalIdeas": "Общо идеи",
             "totalWorks": "Общо работи",
             "totalItems": "Общо елементи",
             "activeWebsites": "Активни уебсайтове",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Разходи за месеца",
             "agents": "Агенти",
             "agentsActive": "{count} активни",
             "tasksInFlight": "Задачи в процес",
@@ -6271,7 +6281,8 @@
                     "title": "Бюджетът е надвишен",
                     "subtitle": "Разходите по акаунта достигнаха лимита"
                 }
-            }
+            },
+            "alsoBroken": "Също не работи"
         },
         "soon": {
             "title": "Предстоящо",
@@ -11412,7 +11423,7 @@
             "create": "Създаване",
             "createMore": "Още…",
             "activityIndicator": "Генериране на работа",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Непрочетени съобщения: {count}",
             "navigation": {
                 "dashboard": "Табло",
                 "inbox": "Входящи",
@@ -11443,10 +11454,12 @@
                 "accountSettings": "Настройки на акаунт",
                 "preferences": "Предпочитания",
                 "helpDocs": "Помощ & Документация",
+                "docsSite": "Сайт с документация",
                 "support": "Поддръжка",
                 "keyboardShortcuts": "Клавишни комбинации",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Фактуриране",
+                "usageCredits": "Използване и кредити",
+                "about": "За Ever Works"
             },
             "signOut": "Изход",
             "signingOut": "Излизане..."
@@ -11475,13 +11488,17 @@
                 "confirmPlaceholder": "Въведете имейла си",
                 "confirmButton": "Да, изтрий моя акаунт",
                 "deleting": "Изтриване...",
-                "cancel": "Откажи"
+                "cancel": "Откажи",
+                "emailLinkHint": "Предпочитате да потвърдите по имейл или сте загубили достъп до акаунта?",
+                "emailLinkAction": "Получете връзка за изтриване по имейл"
             },
             "messages": {
                 "confirmEmail": "Моля, въведете имейла си правилно за потвърждение",
                 "deleteSuccess": "Акаунтът е изтрит успешно",
                 "deleteFailed": "Грешка при изтриване на акаунт",
-                "unexpectedError": "Грешка възникна неочаквано"
+                "unexpectedError": "Грешка възникна неочаквано",
+                "previewFailed": "Информацията за това какво ще бъде изтрито не можа да бъде заредена. Все пак можете да изтриете акаунта.",
+                "billingCancelFailed": "Не успяхме да прекратим абонамента ви при доставчика на платежни услуги, затова нищо не беше изтрито. Опитайте отново след няколко минути."
             }
         },
         "aiChat": {
@@ -12741,6 +12758,16 @@
             "startingSession": "Стартира се…",
             "startFailed": "Терминалната сесия за това изпълнение не можа да бъде стартирана."
         },
+        "licenceNotice": {
+            "overLicence": "Брой членове: {used, number}. Брой членове, покрити от лиценза ви: {covered, number}.",
+            "overLicenceDetail": "Добавете {gap, plural, one {# член} other {# членове}}: ${price, number} на член на месец.",
+            "noLicence": "Брой членове: {used, number}. Безплатно под лиценза AGPL.",
+            "noLicenceDetail": "Използвате го за бизнеса си? Един лиценз покрива {included, number} членове, а всеки допълнителен член струва ${price, number} на месец.",
+            "addMembers": "Добавяне на членове",
+            "seeLicences": "Преглед на лицензите",
+            "opensInNewTab": "(отваря се в нов раздел)",
+            "dismiss": "Затвори"
+        },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
             "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
@@ -13018,6 +13045,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "Кратък преглед за днес"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13030,7 +13062,7 @@
             "controlTooltip": "Ever apps и вашите приложения",
             "panelTitle": "Приложения",
             "sectionPinned": "Закрепени",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Приложения на Ever",
             "sectionWorks": "Вашите приложения",
             "chipCurrent": "Вие сте тук",
             "chipBeta": "Бета",

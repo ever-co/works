@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "{approved} कार्रवाइयाँ स्वीकृत हुईं, {skipped} पर पहले ही निर्णय हो चुका है",
                 "bulkApprovedExcluded": "{approved} कार्रवाइयाँ स्वीकृत; {excluded} के लिए अलग निर्णय आवश्यक है",
                 "error": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+            },
+            "seeAll": "सभी निर्णय देखें",
+            "proposal": {
+                "fileEdit": "{file} की प्रस्तावित नई सामग्री ({bytes} बाइट): आपके स्वीकृत करने पर ठीक वैसी ही लिखी जाएगी जैसी यहाँ दिख रही है",
+                "escalation": "एस्केलेशन {id} को बंद करता है। स्वीकृति देने से वह काम फिर से शुरू नहीं होता जो इसकी प्रतीक्षा में था।"
             }
         },
         "inbox": {
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {अभी तक हाथ से लिखा कोई कौशल नहीं है।} =1 {हाथ से लिखा 1 कौशल।} other {हाथ से लिखे # कौशल।}}",
+                "new": "नया कौशल",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "वर्तमान खर्च",
+            "cap": "मासिक सीमा",
+            "noCap": "कोई सीमा तय नहीं है",
+            "percentUsed": "{percent}% उपयोग हुआ",
+            "blocked": "सीमा से अधिक: रोका गया",
+            "overCap": "सीमा से अधिक",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "सूचनाएं",
                 "empty": "कोई नई सूचना नहीं",
                 "fetchFailed": "सूचनाएं लोड करने में विफल",
-                "dismissFailed": "सूचना हटाने में विफल"
+                "dismissFailed": "सूचना हटाने में विफल",
+                "settingsLink": "सूचना सेटिंग्स →"
             },
             "help": {
                 "title": "सहायता और संसाधन",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "कीबोर्ड शॉर्टकट",
                     "search": "कार्य खोजें",
+                    "palette": "खोज और कमांड खोलें",
+                    "paletteSlash": "खोज और कमांड खोलें (टेक्स्ट फ़ील्ड के बाहर)",
+                    "paletteNavigate": "खोज परिणामों में आगे-पीछे जाएँ",
+                    "paletteFilter": "खोज परिणामों को एक समूह तक सीमित करें",
                     "newWork": "नया कार्य बनाएं",
                     "help": "सहायता खोलें",
                     "hint": "Mac पर Cmd या Windows/Linux पर Ctrl का उपयोग करें"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "छह पिन की सीमा है। पहले एक अनपिन करें।",
                 "moveUp": "ऊपर ले जाएँ",
                 "moveDown": "नीचे ले जाएँ",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever के ऐप्स",
                 "sectionWorksShort": "आपके ऐप्स",
                 "exposureOffAction": "कार्य द्वारा छिपाया गया · कार्य की सेटिंग्स में चालू करें",
                 "showToggleLabel": "{name} दिखाएँ",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "कुल मिशन",
+            "totalIdeas": "कुल आइडिया",
             "totalWorks": "कुल कार्य",
             "totalItems": "कुल आइटम",
             "activeWebsites": "सक्रिय वेबसाइटें",
-            "monthSpend": "Month Spend",
+            "monthSpend": "इस माह का खर्च",
             "fromLastMonth": "पिछले महीने से",
             "teams": "टीमें",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "एजेंट",
+            "agentsActive": "{count} सक्रिय",
+            "tasksInFlight": "जारी टास्क",
+            "tasksBlocked": "{count} अवरुद्ध",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "बजट पार हो गया",
                     "subtitle": "खाते का खर्च अपनी सीमा तक पहुँच गया"
                 }
-            }
+            },
+            "alsoBroken": "इनमें भी समस्या है"
         },
         "soon": {
             "title": "जल्द आ रहा है",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} में खर्च",
+            "overviewProgressLabel": "{cap} की सीमा का {percent}%",
+            "overviewOverageSuffix": " (सीमा से अधिक खर्च की अनुमति है)",
+            "overviewEmpty": "कोई मासिक सीमा तय नहीं है। अलर्ट चालू करने के लिए “बजट और उपयोग” में एक सीमा जोड़ें।",
+            "topPluginsTitle": "खर्च के अनुसार शीर्ष प्लगइन",
+            "topPluginsEmpty": "इस अवधि में अभी तक कोई उपयोग दर्ज नहीं हुआ।",
+            "trendTitle": "दैनिक खर्च: {period}",
+            "trendEmpty": "इस अवधि में अभी तक कोई उपयोग दर्ज नहीं हुआ।",
+            "trendDayLabel": "दिन {day}"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "बनाएँ",
             "createMore": "और…",
             "activityIndicator": "कार्य जेनरेट हो रहा है",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} अपठित संदेश",
             "navigation": {
                 "dashboard": "डैशबोर्ड",
                 "inbox": "इनबॉक्स",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "खाता सेटिंग्स",
                 "preferences": "प्राथमिकताएँ",
                 "helpDocs": "सहायता और दस्तावेज़",
+                "docsSite": "दस्तावेज़ साइट",
                 "support": "समर्थन",
                 "keyboardShortcuts": "कीबोर्ड शॉर्टकट",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "बिलिंग",
+                "usageCredits": "उपयोग और क्रेडिट",
+                "about": "Ever Works के बारे में"
             },
             "signOut": "साइन आउट",
             "signingOut": "साइन आउट हो रहा है..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "अपना ईमेल दर्ज करें",
                 "confirmButton": "हाँ, मेरा खाता हटाएँ",
                 "deleting": "हटाया जा रहा है...",
-                "cancel": "रद्द करें"
+                "cancel": "रद्द करें",
+                "emailLinkHint": "ईमेल से पुष्टि करना चाहते हैं, या खाते में साइन इन नहीं कर पा रहे हैं?",
+                "emailLinkAction": "ईमेल से खाता हटाने का लिंक पाएँ"
             },
             "messages": {
                 "confirmEmail": "पुष्टि करने के लिए कृपया अपना ईमेल सही ढंग से दर्ज करें",
                 "deleteSuccess": "खाता सफलतापूर्वक हटा दिया गया",
                 "deleteFailed": "खाता हटाने में विफल",
-                "unexpectedError": "एक अप्रत्याशित त्रुटि हुई"
+                "unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+                "previewFailed": "यह लोड नहीं हो सका कि क्या-क्या हटाया जाएगा। आप फिर भी खाता हटा सकते हैं।",
+                "billingCancelFailed": "हम भुगतान प्रदाता के पास आपकी सदस्यता रद्द नहीं कर सके, इसलिए कुछ भी नहीं हटाया गया। कृपया कुछ मिनट बाद पुनः प्रयास करें।"
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "एजेंट",
+            "add": "जोड़ें",
+            "viewAll": "सभी देखें ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "अभी तक कोई एजेंट नहीं।",
+                "subtitleLink": "अपना पहला एजेंट बनाएँ",
+                "subtitleSuffix": "और बार-बार होने वाला काम उसे सौंपें।"
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "वर्कस्पेस",
+                "mission": "मिशन",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "आइडिया"
             },
-            "cadence": "every {cadence}"
+            "cadence": "हर {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "सत्र शुरू करें",
             "startingSession": "शुरू हो रहा है…",
             "startFailed": "इस रन के लिए टर्मिनल सत्र शुरू नहीं किया जा सका।"
+        },
+        "licenceNotice": {
+            "overLicence": "आपके सदस्यों की संख्या {used, number} है। आपके लाइसेंस में {covered, number} सदस्य शामिल हैं।",
+            "overLicenceDetail": "{gap, plural, one {# सदस्य} other {# सदस्य}} जोड़ें: ${price, number} प्रति सदस्य प्रति माह।",
+            "noLicence": "आपके सदस्यों की संख्या {used, number} है। AGPL के तहत मुफ़्त।",
+            "noLicenceDetail": "क्या आप इसे अपने व्यवसाय के लिए चला रहे हैं? एक लाइसेंस में {included, number} सदस्य शामिल हैं, और हर अतिरिक्त सदस्य के लिए ${price, number} प्रति माह।",
+            "addMembers": "सदस्य जोड़ें",
+            "seeLicences": "लाइसेंस देखें",
+            "opensInNewTab": "(नए टैब में खुलता है)",
+            "dismiss": "बंद करें"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "आज एक नज़र में"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps और आपके ऐप्स",
             "panelTitle": "ऐप्स",
             "sectionPinned": "पिन किए गए",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever के ऐप्स",
             "sectionWorks": "आपके ऐप्स",
             "chipCurrent": "आप यहाँ हैं",
             "chipBeta": "बीटा",

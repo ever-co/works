@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "已批准 {approved} 项操作，{skipped} 项已有决定",
                 "bulkApprovedExcluded": "已批准 {approved} 项操作，{excluded} 项仍需逐一决定",
                 "error": "出现问题，请重试。"
+            },
+            "seeAll": "查看所有决策",
+            "proposal": {
+                "fileEdit": "提议的 {file} 新内容（{bytes} 字节）：如果您批准，将完全按所示内容写入",
+                "escalation": "关闭上报事项 {id}。批准不会重新启动等待它的工作。"
             }
         },
         "inbox": {
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {还没有手动编写的技能。} =1 {1 个手动编写的技能。} other {# 个手动编写的技能。}}",
+                "new": "新技能",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "当前支出",
+            "cap": "每月上限",
+            "noCap": "未设置上限",
+            "percentUsed": "已使用 {percent}%",
+            "blocked": "超出上限：已阻止",
+            "overCap": "超出上限",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "通知",
                 "empty": "没有新通知",
                 "fetchFailed": "加载通知失败",
-                "dismissFailed": "关闭通知失败"
+                "dismissFailed": "关闭通知失败",
+                "settingsLink": "通知设置 →"
             },
             "help": {
                 "title": "帮助与资源",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "键盘快捷键",
                     "search": "搜索作品",
+                    "palette": "打开搜索和命令",
+                    "paletteSlash": "打开搜索和命令（在文本框之外）",
+                    "paletteNavigate": "在搜索结果中移动",
+                    "paletteFilter": "将搜索结果缩小到一个分组",
                     "newWork": "创建新作品",
                     "help": "打开帮助",
                     "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "最多固定六个。请先取消一个。",
                 "moveUp": "上移",
                 "moveDown": "下移",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever 应用",
                 "sectionWorksShort": "你的应用",
                 "exposureOffAction": "已被作品隐藏 · 请在作品设置中开启",
                 "showToggleLabel": "显示 {name}",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "使命总数",
+            "totalIdeas": "想法总数",
             "totalWorks": "总作品数",
             "totalItems": "总项目数",
             "activeWebsites": "活动网站",
-            "monthSpend": "Month Spend",
+            "monthSpend": "本月支出",
             "fromLastMonth": "上月",
             "teams": "团队",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "代理",
+            "agentsActive": "{count} 个有效",
+            "tasksInFlight": "进行中的任务",
+            "tasksBlocked": "{count} 个受阻",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "超出预算",
                     "subtitle": "账户支出已达上限"
                 }
-            }
+            },
+            "alsoBroken": "其他问题"
         },
         "soon": {
             "title": "即将进行",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} 的支出",
+            "overviewProgressLabel": "上限 {cap} 的 {percent}%",
+            "overviewOverageSuffix": " （允许超额）",
+            "overviewEmpty": "未设置每月上限。请在“预算与用量”中添加上限以启用提醒。",
+            "topPluginsTitle": "支出最高的插件",
+            "topPluginsEmpty": "本周期内尚无用量记录。",
+            "trendTitle": "每日支出：{period}",
+            "trendEmpty": "本周期内尚无用量记录。",
+            "trendDayLabel": "{day} 日"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "创建",
             "createMore": "更多…",
             "activityIndicator": "作品生成中",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} 条未读消息",
             "navigation": {
                 "dashboard": "仪表板",
                 "inbox": "收件箱",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "帐户设置",
                 "preferences": "偏好设置",
                 "helpDocs": "帮助与文档",
+                "docsSite": "文档网站",
                 "support": "支持",
                 "keyboardShortcuts": "键盘快捷键",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "账单",
+                "usageCredits": "用量与积分",
+                "about": "关于 Ever Works"
             },
             "signOut": "退出登录",
             "signingOut": "退出登录中..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "输入您的电子邮件",
                 "confirmButton": "是的，删除我的帐户",
                 "deleting": "删除中...",
-                "cancel": "取消"
+                "cancel": "取消",
+                "emailLinkHint": "想通过电子邮件确认，或者无法登录？",
+                "emailLinkAction": "通过电子邮件获取删除链接"
             },
             "messages": {
                 "confirmEmail": "请输入正确的电子邮件以确认",
                 "deleteSuccess": "帐户删除成功",
                 "deleteFailed": "删除帐户失败",
-                "unexpectedError": "发生意外错误"
+                "unexpectedError": "发生意外错误",
+                "previewFailed": "无法加载将被删除的内容。您仍然可以删除帐户。",
+                "billingCancelFailed": "我们无法在支付服务商处取消您的订阅，因此未删除任何内容。请在几分钟后重试。"
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "代理",
+            "add": "添加",
+            "viewAll": "查看全部 ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "还没有代理。",
+                "subtitleLink": "创建您的第一个代理",
+                "subtitleSuffix": "来处理重复性工作。"
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "工作区",
+                "mission": "使命",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "想法"
             },
-            "cadence": "every {cadence}"
+            "cadence": "每 {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "启动会话",
             "startingSession": "正在启动…",
             "startFailed": "无法为此运行启动终端会话。"
+        },
+        "licenceNotice": {
+            "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
+            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
+            "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
+            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+            "addMembers": "添加成员",
+            "seeLicences": "查看许可证",
+            "opensInNewTab": "（在新标签页中打开）",
+            "dismiss": "关闭"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "今日概览"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps 和你的应用",
             "panelTitle": "应用",
             "sectionPinned": "已固定",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever 应用",
             "sectionWorks": "你的应用",
             "chipCurrent": "你在这里",
             "chipBeta": "测试版",

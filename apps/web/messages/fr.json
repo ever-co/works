@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "{approved} actions approuvées, {skipped} déjà décidées",
                 "bulkApprovedExcluded": "{approved} actions approuvées ; {excluded} nécessitent une décision individuelle",
                 "error": "Une erreur s'est produite. Veuillez réessayer."
+            },
+            "seeAll": "Voir toutes les décisions",
+            "proposal": {
+                "fileEdit": "Nouvelle version proposée de {file} ({bytes} octets) : enregistrée exactement telle qu’affichée si vous approuvez",
+                "escalation": "Clôt l’escalade {id}. L’approbation ne relance pas le travail qui l’attendait."
             }
         },
         "inbox": {
@@ -3121,12 +3126,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Dépenses actuelles",
+            "cap": "Plafond mensuel",
+            "noCap": "Aucun plafond défini",
+            "percentUsed": "{percent} % utilisés",
+            "blocked": "Plafond dépassé : bloqué",
+            "overCap": "Plafond dépassé",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3595,7 +3600,8 @@
                 "title": "Notifications",
                 "empty": "Aucune nouvelle notification",
                 "fetchFailed": "Échec du chargement des notifications",
-                "dismissFailed": "Échec de la fermeture de la notification"
+                "dismissFailed": "Échec de la fermeture de la notification",
+                "settingsLink": "Paramètres de notification →"
             },
             "help": {
                 "title": "Aide & Ressources",
@@ -3621,6 +3627,10 @@
                 "shortcuts": {
                     "title": "Raccourcis clavier",
                     "search": "Rechercher des travaux",
+                    "palette": "Ouvrir la recherche et les commandes",
+                    "paletteSlash": "Ouvrir la recherche et les commandes (hors des champs de texte)",
+                    "paletteNavigate": "Parcourir les résultats de recherche",
+                    "paletteFilter": "Limiter les résultats de recherche à un seul groupe",
                     "newWork": "Créer un nouveau travail",
                     "help": "Ouvrir l'aide",
                     "hint": "Utilisez Cmd sur Mac ou Ctrl sur Windows/Linux"
@@ -4282,7 +4292,7 @@
                 "pinLimit": "Six épingles, c’est le maximum. Détachez-en une d’abord.",
                 "moveUp": "Monter",
                 "moveDown": "Descendre",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Applis Ever",
                 "sectionWorksShort": "Vos applis",
                 "exposureOffAction": "Masqué par le Travail · Activez-le dans les paramètres du Travail",
                 "showToggleLabel": "Afficher {name}",
@@ -6230,12 +6240,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Total des missions",
+            "totalIdeas": "Total des idées",
             "totalWorks": "Total des travaux",
             "totalItems": "Total des éléments",
             "activeWebsites": "Sites web actifs",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Dépenses du mois",
             "agents": "Agents",
             "agentsActive": "{count} actif(s)",
             "tasksInFlight": "Tâches en cours",
@@ -6271,7 +6281,8 @@
                     "title": "Budget dépassé",
                     "subtitle": "Les dépenses du compte ont atteint leur plafond"
                 }
-            }
+            },
+            "alsoBroken": "Également en panne"
         },
         "soon": {
             "title": "À venir",
@@ -11412,7 +11423,7 @@
             "create": "Créer",
             "createMore": "Plus…",
             "activityIndicator": "Génération de travail",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Messages non lus : {count}",
             "navigation": {
                 "dashboard": "Tableau de bord",
                 "inbox": "Boîte de réception",
@@ -11443,10 +11454,12 @@
                 "accountSettings": "Paramètres du compte",
                 "preferences": "Préférences",
                 "helpDocs": "Aide et documentation",
+                "docsSite": "Site de documentation",
                 "support": "Support",
                 "keyboardShortcuts": "Raccourcis clavier",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Facturation",
+                "usageCredits": "Utilisation et crédits",
+                "about": "À propos d’Ever Works"
             },
             "signOut": "Se déconnecter",
             "signingOut": "Déconnexion en cours..."
@@ -11475,13 +11488,17 @@
                 "confirmPlaceholder": "Entrez votre e-mail",
                 "confirmButton": "Oui, supprimer mon compte",
                 "deleting": "Suppression en cours...",
-                "cancel": "Annuler"
+                "cancel": "Annuler",
+                "emailLinkHint": "Vous préférez confirmer par e-mail, ou vous n’avez plus accès au compte ?",
+                "emailLinkAction": "Recevoir un lien de suppression par e-mail"
             },
             "messages": {
                 "confirmEmail": "Veuillez entrer votre e-mail correctement pour confirmer",
                 "deleteSuccess": "Compte supprimé avec succès",
                 "deleteFailed": "Échec de la suppression du compte",
-                "unexpectedError": "Une erreur inattendue s'est produite"
+                "unexpectedError": "Une erreur inattendue s'est produite",
+                "previewFailed": "Impossible de charger ce qui sera supprimé. Vous pouvez quand même supprimer le compte.",
+                "billingCancelFailed": "Nous n’avons pas pu résilier votre abonnement auprès du prestataire de paiement ; rien n’a donc été supprimé. Veuillez réessayer dans quelques minutes."
             }
         },
         "aiChat": {
@@ -12741,6 +12758,16 @@
             "startingSession": "Démarrage…",
             "startFailed": "Impossible de démarrer une session de terminal pour cette exécution."
         },
+        "licenceNotice": {
+            "overLicence": "Vous avez {used, number} membres. Votre licence en couvre {covered, number}.",
+            "overLicenceDetail": "Ajouter {gap, plural, one {# membre} other {# membres}} : {price, number} $ par membre et par mois.",
+            "noLicence": "Vous avez {used, number} membres. Gratuit sous AGPL.",
+            "noLicenceDetail": "Vous l’utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price, number} $ par membre supplémentaire et par mois.",
+            "addMembers": "Ajouter des membres",
+            "seeLicences": "Voir les licences",
+            "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+            "dismiss": "Masquer"
+        },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
             "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
@@ -13018,6 +13045,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "Aujourd’hui en un coup d’œil"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13030,7 +13062,7 @@
             "controlTooltip": "Ever apps et vos applis",
             "panelTitle": "Applications",
             "sectionPinned": "Épinglé",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Applis Ever",
             "sectionWorks": "Vos applis",
             "chipCurrent": "Vous êtes ici",
             "chipBeta": "Bêta",

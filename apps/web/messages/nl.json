@@ -854,6 +854,11 @@
                 "bulkApprovedSkipped": "{approved} acties goedgekeurd, {skipped} al beslist",
                 "bulkApprovedExcluded": "{approved} acties goedgekeurd; {excluded} vereisen een afzonderlijk besluit",
                 "error": "Er is iets misgegaan. Probeer het opnieuw."
+            },
+            "seeAll": "Alle beslissingen bekijken",
+            "proposal": {
+                "fileEdit": "Voorgestelde nieuwe versie van {file} ({bytes} bytes): wordt precies zo opgeslagen als hier getoond wanneer je goedkeurt",
+                "escalation": "Sluit escalatie {id}. Door goed te keuren start het werk dat erop wachtte niet opnieuw."
             }
         },
         "inbox": {
@@ -2821,8 +2826,8 @@
                 "installFailed": "Install failed"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {Nog geen zelfgeschreven vaardigheden.} =1 {1 zelfgeschreven vaardigheid.} other {# zelfgeschreven vaardigheden.}}",
+                "new": "Nieuwe vaardigheid",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3090,12 +3095,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Huidige uitgaven",
+            "cap": "Maandlimiet",
+            "noCap": "Geen limiet ingesteld",
+            "percentUsed": "{percent}% gebruikt",
+            "blocked": "Boven de limiet: geblokkeerd",
+            "overCap": "Boven de limiet",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3564,7 +3569,8 @@
                 "title": "Meldingen",
                 "empty": "Geen nieuwe meldingen",
                 "fetchFailed": "Kon meldingen niet laden",
-                "dismissFailed": "Kon melding niet sluiten"
+                "dismissFailed": "Kon melding niet sluiten",
+                "settingsLink": "Meldingsinstellingen →"
             },
             "help": {
                 "title": "Help & bronnen",
@@ -3590,6 +3596,10 @@
                 "shortcuts": {
                     "title": "Toetsenbord-snelkoppelingen",
                     "search": "Werken doorzoeken",
+                    "palette": "Zoeken en opdrachten openen",
+                    "paletteSlash": "Zoeken en opdrachten openen (buiten tekstvelden)",
+                    "paletteNavigate": "Door de zoekresultaten bewegen",
+                    "paletteFilter": "Zoekresultaten beperken tot één groep",
                     "newWork": "Nieuw werk maken",
                     "help": "Help openen",
                     "hint": "Gebruik Cmd op Mac of Ctrl op Windows/Linux"
@@ -4056,7 +4066,7 @@
                 "pinLimit": "Zes pins is het maximum. Zet er eerst een uit.",
                 "moveUp": "Omhoog",
                 "moveDown": "Omlaag",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever-apps",
                 "sectionWorksShort": "Jouw apps",
                 "exposureOffAction": "Verborgen door het Werk · Zet dit aan in de instellingen van het Werk",
                 "showToggleLabel": "{name} weergeven",
@@ -6004,18 +6014,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Totaal missies",
+            "totalIdeas": "Totaal ideeën",
             "totalWorks": "Totaal werken",
             "totalItems": "Totaal items",
             "activeWebsites": "Actieve websites",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Uitgaven deze maand",
             "fromLastMonth": "van afgelopen maand",
             "teams": "Teams",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agenten",
+            "agentsActive": "{count} actief",
+            "tasksInFlight": "Lopende taken",
+            "tasksBlocked": "{count} geblokkeerd",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6045,7 +6055,8 @@
                     "title": "Budget overschreden",
                     "subtitle": "De accountuitgaven hebben hun limiet bereikt"
                 }
-            }
+            },
+            "alsoBroken": "Ook met problemen"
         },
         "soon": {
             "title": "Binnenkort",
@@ -6070,15 +6081,15 @@
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Uitgaven in {period}",
+            "overviewProgressLabel": "{percent}% van de limiet van {cap}",
+            "overviewOverageSuffix": " (overschrijding toegestaan)",
+            "overviewEmpty": "Geen maandlimiet ingesteld. Voeg er een toe in Budgetten en gebruik om waarschuwingen in te schakelen.",
+            "topPluginsTitle": "Plug-ins met de hoogste uitgaven",
+            "topPluginsEmpty": "Nog geen gebruik geregistreerd in deze periode.",
+            "trendTitle": "Dagelijkse uitgaven: {period}",
+            "trendEmpty": "Nog geen gebruik geregistreerd in deze periode.",
+            "trendDayLabel": "Dag {day}"
         },
         "workCard": {
             "status": {
@@ -11187,7 +11198,7 @@
             "create": "Maken",
             "createMore": "Meer…",
             "activityIndicator": "Werk genereren",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Ongelezen berichten: {count}",
             "navigation": {
                 "dashboard": "Dashboard",
                 "inbox": "Inbox",
@@ -11218,10 +11229,12 @@
                 "accountSettings": "Accountinstellingen",
                 "preferences": "Voorkeuren",
                 "helpDocs": "Hulp en documentatie",
+                "docsSite": "Documentatiesite",
                 "support": "Ondersteuning",
                 "keyboardShortcuts": "Toetsencombinaties",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Facturering",
+                "usageCredits": "Gebruik en credits",
+                "about": "Over Ever Works"
             },
             "signOut": "Afmelden",
             "signingOut": "Aan het afmelden..."
@@ -11250,13 +11263,17 @@
                 "confirmPlaceholder": "Voer je e-mail in",
                 "confirmButton": "Ja, verwijder mijn account",
                 "deleting": "Verwijderen...",
-                "cancel": "Annuleren"
+                "cancel": "Annuleren",
+                "emailLinkHint": "Liever bevestigen via e-mail, of kun je niet meer inloggen?",
+                "emailLinkAction": "Ontvang een verwijderlink via e-mail"
             },
             "messages": {
                 "confirmEmail": "Voer je e-mail correct in om te bevestigen",
                 "deleteSuccess": "Account succesvol verwijderd",
                 "deleteFailed": "Account verwijderen mislukt",
-                "unexpectedError": "Er is een onverwachte fout opgetreden"
+                "unexpectedError": "Er is een onverwachte fout opgetreden",
+                "previewFailed": "Er kon niet worden geladen wat er wordt verwijderd. Je kunt het account nog steeds verwijderen.",
+                "billingCancelFailed": "We konden je abonnement niet opzeggen bij de betaalprovider, dus er is niets verwijderd. Probeer het over een paar minuten opnieuw."
             }
         },
         "aiChat": {
@@ -12675,21 +12692,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agenten",
+            "add": "Toevoegen",
+            "viewAll": "Alle bekijken ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Nog geen Agenten.",
+                "subtitleLink": "Maak je eerste Agent aan",
+                "subtitleSuffix": "om terugkerend werk te delegeren."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Werkruimte",
+                "mission": "Missie",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Idee"
             },
-            "cadence": "every {cadence}"
+            "cadence": "elke {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -12741,6 +12758,16 @@
             "startSession": "Sessie starten",
             "startingSession": "Starten…",
             "startFailed": "Er kon geen terminalsessie worden gestart voor deze uitvoering."
+        },
+        "licenceNotice": {
+            "overLicence": "Je hebt {used, number} leden. Je licentie dekt er {covered, number}.",
+            "overLicenceDetail": "Voeg {gap, plural, one {# lid} other {# leden}} toe: ${price, number} per lid per maand.",
+            "noLicence": "Je hebt {used, number} leden. Gratis onder de AGPL.",
+            "noLicenceDetail": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost ${price, number} per maand.",
+            "addMembers": "Leden toevoegen",
+            "seeLicences": "Licenties bekijken",
+            "opensInNewTab": "(opent in een nieuw tabblad)",
+            "dismiss": "Sluiten"
         },
         "jobRuntimeBanner": {
             "title": "Background job runtime is not configured.",
@@ -13019,6 +13046,11 @@
                 }
             }
         },
+        "home": {
+            "glance": {
+                "title": "Vandaag in één oogopslag"
+            }
+        },
         "agentsChartPage": {
             "title": "Agents Chart",
             "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
@@ -13031,7 +13063,7 @@
             "controlTooltip": "Ever apps en je apps",
             "panelTitle": "Apps",
             "sectionPinned": "Vastgezet",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever-apps",
             "sectionWorks": "Jouw apps",
             "chipCurrent": "Je bent hier",
             "chipBeta": "Bèta",
