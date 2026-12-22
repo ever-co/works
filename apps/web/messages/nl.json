@@ -2454,6 +2454,198 @@
                 "task": "Taak"
             }
         },
+        "catalogPage": {
+            "title": "Wat je kunt doen",
+            "subtitle": "Kant-en-klare klussen die je agents kunnen uitvoeren, en alle mogelijkheden die deze workspace al heeft.",
+            "searchLabel": "Catalogus doorzoeken",
+            "searchPlaceholder": "Zoeken…",
+            "searchShortcut": "Druk op / om te zoeken",
+            "searchTooShort": "Typ minimaal 2 tekens om te zoeken.",
+            "searchNoResults": "Niets gevonden voor \"{query}\". Probeer een korter woord of wis de zoekopdracht.",
+            "searchClear": "Wissen",
+            "firstVisitBanner": "Er is nog niets ingesteld. Begin met een playbook dat geen verbindingen nodig heeft.",
+            "readyCount": "{ready} van {total} werken met wat je al hebt.",
+            "seeAll": "Alles bekijken ({count})",
+            "sectionCount": "{count, plural, one {# resultaat} other {# resultaten}}",
+            "sections": {
+                "playbooks": "Playbooks",
+                "skills": "Vaardigheden",
+                "workflows": "Workflows",
+                "taskTemplates": "Taaksjablonen",
+                "startingPoints": "Startpunten"
+            },
+            "empty": {
+                "playbooks": "De playbookcatalogus is nu niet beschikbaar. De rest van deze pagina werkt gewoon.",
+                "skills": "Je hebt nog geen vaardigheden geïnstalleerd.",
+                "skillsAction": "Catalogus bekijken",
+                "workflows": "Geen opgeslagen workflows. Een workflow is een graaf van stappen die je één keer opslaat en steeds opnieuw uitvoert.",
+                "taskTemplates": "Nog geen taaksjablonen. Met een sjabloon maak je in één klik een taak met subtaken.",
+                "taskTemplatesAction": "Sjabloon maken",
+                "noMatches": "Geen resultaten in deze sectie."
+            },
+            "error": {
+                "section": "Deze sectie is niet geladen.",
+                "sectionHint": "De rest van deze pagina werkt gewoon.",
+                "sectionAction": "Opnieuw proberen"
+            },
+            "categories": {
+                "reporting": "Rapportage",
+                "content": "Inhoud",
+                "operations": "Bedrijfsvoering",
+                "research": "Onderzoek",
+                "inbox": "Inbox"
+            },
+            "filters": {
+                "all": "Alle",
+                "categoryGroup": "Playbooks filteren op categorie",
+                "readinessGroup": "Playbooks filteren op gereedheid",
+                "readyNow": "Klaar voor gebruik",
+                "needsConnection": "Verbinding nodig",
+                "alreadySetUp": "Al ingesteld"
+            },
+            "readiness": {
+                "ready": "Klaar",
+                "needsConnection": "{count, plural, one {# verbinding nodig} other {# verbindingen nodig}}",
+                "adopted": "Al ingesteld",
+                "notAvailable": "Niet beschikbaar"
+            },
+            "cost": {
+                "low": "~5–12k tokens",
+                "medium": "~15–60k tokens",
+                "high": "~60k+ tokens",
+                "tooltip": "Geschat aantal tokens voor één run. De werkelijke kosten zie je na afloop van de run."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Geïnstalleerd",
+                "notInstalled": "Niet geïnstalleerd"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# stap} other {# stappen}}",
+                "needApproval": "{count, plural, one {# vereist goedkeuring} other {# vereisen goedkeuring}}",
+                "useIt": "Gebruiken",
+                "useItAria": "Sjabloon {name} gebruiken"
+            },
+            "startingPoints": {
+                "work": "Work-blueprints",
+                "website": "Websitesjablonen",
+                "mission": "Missiesjablonen",
+                "browse": "Bladeren"
+            },
+            "detail": {
+                "back": "Catalogus",
+                "version": "v{version}",
+                "readinessHeading": "Gereedheid",
+                "readyLine": "Klaar: alles wat nodig is, is beschikbaar.",
+                "notReadyLine": "{count, plural, one {Niet klaar: # vereiste verbinding ontbreekt} other {Niet klaar: # vereiste verbindingen ontbreken}}",
+                "blockedLine": "Nu niet beschikbaar.",
+                "adoptedLine": "Al ingesteld in deze workspace.",
+                "uncheckedLine": "Sommige controles hebben niet op tijd geantwoord. Vernieuw de pagina over een ogenblik om het volledige beeld te zien.",
+                "providedBy": "Geleverd door {name}",
+                "nothingProvides": "Geen enkele ingeschakelde plugin levert dit.",
+                "optional": "Optioneel",
+                "connectAction": "{capability} koppelen",
+                "whenItRuns": "Wanneer het draait",
+                "whatItCosts": "Wat het kost",
+                "theSteps": "De stappen",
+                "whatItProduces": "Wat het oplevert",
+                "whenItAsks": "Wanneer het stopt en iets vraagt",
+                "itsOwnLimits": "Eigen limieten",
+                "whatItMayDoAlone": "Wat het zelfstandig mag doen",
+                "noConnections": "Niets nodig: het werkt met wat je al hebt.",
+                "asksYouFlag": "vraagt het je",
+                "becomesApproval": "Wordt een goedkeuringsverzoek",
+                "becomesEscalation": "Wordt een escalatie",
+                "withRecommendation": "met een aanbeveling erbij",
+                "tokenRange": "{min}–{max} tokens per run",
+                "alwaysAsks": "In het begin niets: elke voorgestelde actie wacht op je goedkeuring.",
+                "neverDoes": "Nooit: {actions}",
+                "canGraduate": "Zodra je het vertrouwt, kun je het volgende toestaan: {actions}",
+                "noCaps": "Geen limieten opgegeven.",
+                "caps": {
+                    "maxPerRun": "Maximaal {count} per run",
+                    "maxSourcesTracked": "Maximaal {count} bronnen",
+                    "maxWordCount": "Maximaal {count} woorden",
+                    "maxDecisionsPerRun": "Voorgelegde beslissingen per run: maximaal {count}"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Knowledge Base-document",
+                    "mission": "Missie",
+                    "task": "Taak",
+                    "emailDraft": "Concept-e-mail",
+                    "runReceipt": "Bon van de run"
+                },
+                "actionTypes": {
+                    "spawnAgent": "een andere agent starten",
+                    "scheduleTask": "een taak plannen",
+                    "sendMessage": "een bericht sturen",
+                    "budgetOverride": "een budget wijzigen",
+                    "mergePullRequest": "een pull request samenvoegen",
+                    "other": "andere acties uitvoeren"
+                },
+                "buildItYourself": "Zelf bouwen",
+                "buildItYourselfHint": "Begin met een agent en volg de stappen hierboven. Er wordt gewerkt aan het instellen van playbooks in één stap.",
+                "providedContentNote": "De tekst van het playbook komt van de aanbieder van de catalogus en wordt ongewijzigd weergegeven."
+            },
+            "pagination": {
+                "showing": "Weergeven {from}–{to} van {total}",
+                "emptyPage": "Niets op deze pagina.",
+                "previous": "Vorige",
+                "next": "Volgende"
+            },
+            "workflows": {
+                "listPages": "Pagina’s met workflows",
+                "historyPages": "Pagina’s van de runhistorie",
+                "subtitle": "Een workflow is een graaf van stappen die je één keer opslaat en steeds opnieuw uitvoert.",
+                "back": "Catalogus",
+                "backToList": "Workflows",
+                "run": "Uitvoeren",
+                "runAria": "{name} uitvoeren",
+                "running": "Starten…",
+                "queued": "In wachtrij: run {id}",
+                "runNotQueued": "Run {id} is vastgelegd, maar de job-runtime heeft hem niet geaccepteerd.",
+                "runFailedToStart": "De run kon niet in de wachtrij worden gezet: {reason}",
+                "archivedRefused": "Deze workflow is gearchiveerd. Activeer hem opnieuw om hem uit te voeren.",
+                "reactivate": "Opnieuw activeren",
+                "reactivateFailed": "Opnieuw activeren mislukt: {reason}",
+                "nodes": "{count, plural, one {# knooppunt} other {# knooppunten}}",
+                "runs": "{count, plural, one {# run} other {# runs}}",
+                "lastRun": "Laatste run {when}",
+                "neverRun": "Nog nooit uitgevoerd",
+                "history": "Runhistorie",
+                "noRuns": "Nog geen runs.",
+                "traceHint": "Open een run om te zien welke knooppunten zijn uitgevoerd.",
+                "runNotInWorkflow": "Die run hoort bij een andere workflow. Open in plaats daarvan een run van deze workflow.",
+                "runLabel": "Run {id}",
+                "stepCount": "{count, plural, one {# stap} other {# stappen}}",
+                "duration": "{seconds} s",
+                "nodeOk": "OK",
+                "nodeFailed": "mislukt",
+                "edgesTraversed": "Doorlopen verbindingen",
+                "decisions": "Beslissingen",
+                "chose": "{node} koos \"{choice}\"",
+                "errors": "Fouten",
+                "output": "Uitvoer",
+                "outputTruncated": "De uitvoer is ingekort.",
+                "noOutput": "Geen uitvoer.",
+                "traceTruncated": "Het uitvoeringsverslag is ingekort.",
+                "none": "Geen",
+                "status": {
+                    "draft": "Concept",
+                    "active": "Actief",
+                    "archived": "Gearchiveerd"
+                },
+                "runStatus": {
+                    "queued": "In wachtrij",
+                    "running": "Bezig",
+                    "completed": "Voltooid",
+                    "failed": "Mislukt",
+                    "cancelled": "Geannuleerd"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

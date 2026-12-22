@@ -2454,6 +2454,198 @@
                 "task": "Завдання"
             }
         },
+        "catalogPage": {
+            "title": "Що можна зробити",
+            "subtitle": "Готові завдання для ваших агентів і всі можливості, які вже є в цьому робочому просторі.",
+            "searchLabel": "Пошук у каталозі",
+            "searchPlaceholder": "Пошук…",
+            "searchShortcut": "Натисніть / для пошуку",
+            "searchTooShort": "Введіть щонайменше 2 символи для пошуку.",
+            "searchNoResults": "За запитом «{query}» нічого не знайдено. Спробуйте коротше слово або очистіть пошук.",
+            "searchClear": "Очистити",
+            "firstVisitBanner": "Поки нічого не налаштовано. Почніть із того, що не потребує підключень.",
+            "readyCount": "Працює з тим, що у вас уже є: {ready} з {total}.",
+            "seeAll": "Показати всі ({count})",
+            "sectionCount": "{count, plural, one {# результат} few {# результати} many {# результатів} other {# результату}}",
+            "sections": {
+                "playbooks": "Сценарії",
+                "skills": "Навички",
+                "workflows": "Робочі процеси",
+                "taskTemplates": "Шаблони завдань",
+                "startingPoints": "З чого почати"
+            },
+            "empty": {
+                "playbooks": "Каталог сценаріїв зараз недоступний. Усе інше на цій сторінці працює.",
+                "skills": "Ви ще не встановили жодної навички.",
+                "skillsAction": "Відкрити каталог",
+                "workflows": "Немає збережених робочих процесів. Робочий процес є графом кроків: ви зберігаєте його один раз і запускаєте знову.",
+                "taskTemplates": "Шаблонів завдань поки немає. Шаблон одним натисканням створює завдання та його підзавдання.",
+                "taskTemplatesAction": "Створити шаблон",
+                "noMatches": "У цьому розділі немає збігів."
+            },
+            "error": {
+                "section": "Цей розділ не завантажився.",
+                "sectionHint": "Усе інше на цій сторінці працює.",
+                "sectionAction": "Спробувати ще раз"
+            },
+            "categories": {
+                "reporting": "Звітність",
+                "content": "Контент",
+                "operations": "Операції",
+                "research": "Дослідження",
+                "inbox": "Вхідні"
+            },
+            "filters": {
+                "all": "Усі",
+                "categoryGroup": "Фільтр сценаріїв за категорією",
+                "readinessGroup": "Фільтр сценаріїв за готовністю",
+                "readyNow": "Готові до запуску",
+                "needsConnection": "Потрібне підключення",
+                "alreadySetUp": "Уже налаштовані"
+            },
+            "readiness": {
+                "ready": "Готово",
+                "needsConnection": "{count, plural, one {Потрібне # підключення} few {Потрібні # підключення} many {Потрібно # підключень} other {Потрібно # підключення}}",
+                "adopted": "Уже налаштовано",
+                "notAvailable": "Недоступно"
+            },
+            "cost": {
+                "low": "~5–12 тис. токенів",
+                "medium": "~15–60 тис. токенів",
+                "high": "від ~60 тис. токенів",
+                "tooltip": "Приблизна кількість токенів на один запуск. Фактичні витрати з’являться після запуску."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Встановлено",
+                "notInstalled": "Не встановлено"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}",
+                "needApproval": "{count, plural, one {# потребує схвалення} few {# потребують схвалення} many {# потребують схвалення} other {# потребують схвалення}}",
+                "useIt": "Використати",
+                "useItAria": "Використати шаблон {name}"
+            },
+            "startingPoints": {
+                "work": "Шаблони Work",
+                "website": "Шаблони вебсайтів",
+                "mission": "Шаблони місій",
+                "browse": "Огляд"
+            },
+            "detail": {
+                "back": "Каталог",
+                "version": "v{version}",
+                "readinessHeading": "Готовність",
+                "readyLine": "Готово: усе потрібне доступне.",
+                "notReadyLine": "{count, plural, one {Не готово: бракує # обов’язкового підключення} few {Не готово: бракує # обов’язкових підключень} many {Не готово: бракує # обов’язкових підключень} other {Не готово: бракує # обов’язкового підключення}}",
+                "blockedLine": "Зараз недоступно.",
+                "adoptedLine": "Уже налаштовано в цьому робочому просторі.",
+                "uncheckedLine": "Деякі перевірки не відповіли вчасно. Оновіть сторінку трохи згодом, щоб побачити повну картину.",
+                "providedBy": "Надає {name}",
+                "nothingProvides": "Жоден з увімкнених плагінів цього не надає.",
+                "optional": "Необов’язково",
+                "connectAction": "Підключити: {capability}",
+                "whenItRuns": "Коли запускається",
+                "whatItCosts": "Скільки коштує",
+                "theSteps": "Кроки",
+                "whatItProduces": "Що отримуєте в результаті",
+                "whenItAsks": "Коли зупиняється й запитує",
+                "itsOwnLimits": "Власні обмеження",
+                "whatItMayDoAlone": "Що можна робити без вас",
+                "noConnections": "Нічого: працює з тим, що у вас уже є.",
+                "asksYouFlag": "запитує вас",
+                "becomesApproval": "Стає запитом на схвалення",
+                "becomesEscalation": "Стає ескалацією",
+                "withRecommendation": "з доданою рекомендацією",
+                "tokenRange": "{min}–{max} токенів за запуск",
+                "alwaysAsks": "Спочатку нічого: кожна запропонована дія чекає на ваше схвалення.",
+                "neverDoes": "Ніколи не буде: {actions}",
+                "canGraduate": "Коли ви почнете довіряти сценарію, йому можна буде дозволити: {actions}",
+                "noCaps": "Обмежень не задано.",
+                "caps": {
+                    "maxPerRun": "Щонайбільше {count} за запуск",
+                    "maxSourcesTracked": "Джерел: щонайбільше {count}",
+                    "maxWordCount": "Слів: щонайбільше {count}",
+                    "maxDecisionsPerRun": "Рішень на ваш розсуд за запуск: щонайбільше {count}"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Документ бази знань",
+                    "mission": "Місія",
+                    "task": "Завдання",
+                    "emailDraft": "Чернетка листа",
+                    "runReceipt": "Квитанція запуску"
+                },
+                "actionTypes": {
+                    "spawnAgent": "запускати іншого агента",
+                    "scheduleTask": "планувати завдання",
+                    "sendMessage": "надсилати повідомлення",
+                    "budgetOverride": "змінювати бюджет",
+                    "mergePullRequest": "зливати pull request",
+                    "other": "робити будь-що інше"
+                },
+                "buildItYourself": "Зібрати самостійно",
+                "buildItYourselfHint": "Почніть з агента й виконайте кроки вище. Налаштування сценаріїв в один крок скоро з’явиться.",
+                "providedContentNote": "Текст сценарію надано постачальником каталогу й показано в оригінальному вигляді."
+            },
+            "pagination": {
+                "showing": "Показано {from}–{to} з {total}",
+                "emptyPage": "На цій сторінці нічого немає.",
+                "previous": "Назад",
+                "next": "Далі"
+            },
+            "workflows": {
+                "listPages": "Сторінки робочих процесів",
+                "historyPages": "Сторінки історії запусків",
+                "subtitle": "Робочий процес є графом кроків: ви зберігаєте його один раз і запускаєте знову.",
+                "back": "Каталог",
+                "backToList": "Робочі процеси",
+                "run": "Запустити",
+                "runAria": "Запустити {name}",
+                "running": "Запуск…",
+                "queued": "У черзі: запуск {id}",
+                "runNotQueued": "Запуск {id} записано, але середовище виконання завдань його не прийняло.",
+                "runFailedToStart": "Не вдалося поставити запуск у чергу: {reason}",
+                "archivedRefused": "Цей робочий процес в архіві. Щоб запустити його, спершу активуйте його знову.",
+                "reactivate": "Активувати знову",
+                "reactivateFailed": "Не вдалося активувати знову: {reason}",
+                "nodes": "{count, plural, one {# вузол} few {# вузли} many {# вузлів} other {# вузла}}",
+                "runs": "{count, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}}",
+                "lastRun": "Останній запуск {when}",
+                "neverRun": "Ще не запускався",
+                "history": "Історія запусків",
+                "noRuns": "Запусків поки немає.",
+                "traceHint": "Відкрийте запуск, щоб побачити, які вузли виконалися.",
+                "runNotInWorkflow": "Цей запуск належить іншому робочому процесу. Відкрийте один із запусків поточного.",
+                "runLabel": "Запуск {id}",
+                "stepCount": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}",
+                "duration": "{seconds} с",
+                "nodeOk": "успішно",
+                "nodeFailed": "помилка",
+                "edgesTraversed": "Пройдені ребра",
+                "decisions": "Рішення",
+                "chose": "{node}: вибрано «{choice}»",
+                "errors": "Помилки",
+                "output": "Результат",
+                "outputTruncated": "Результат обрізано.",
+                "noOutput": "Результату немає.",
+                "traceTruncated": "Трасування обрізано.",
+                "none": "Немає",
+                "status": {
+                    "draft": "Чернетка",
+                    "active": "Активний",
+                    "archived": "В архіві"
+                },
+                "runStatus": {
+                    "queued": "У черзі",
+                    "running": "Виконується",
+                    "completed": "Завершено",
+                    "failed": "Помилка",
+                    "cancelled": "Скасовано"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

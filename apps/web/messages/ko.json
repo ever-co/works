@@ -2454,6 +2454,198 @@
                 "task": "작업"
             }
         },
+        "catalogPage": {
+            "title": "할 수 있는 일",
+            "subtitle": "에이전트가 바로 실행할 수 있는 준비된 작업과 이 워크스페이스에 이미 있는 모든 기능입니다.",
+            "searchLabel": "카탈로그 검색",
+            "searchPlaceholder": "검색…",
+            "searchShortcut": "/ 키를 눌러 검색",
+            "searchTooShort": "검색하려면 2자 이상 입력하세요.",
+            "searchNoResults": "\"{query}\"에 일치하는 항목이 없습니다. 더 짧은 단어로 검색하거나 검색을 지우세요.",
+            "searchClear": "지우기",
+            "firstVisitBanner": "아직 설정된 항목이 없습니다. 연결이 필요 없는 것부터 시작해 보세요.",
+            "readyCount": "{total}개 중 {ready}개는 지금 환경 그대로 사용할 수 있습니다.",
+            "seeAll": "모두 보기({count})",
+            "sectionCount": "{count, plural, other {결과 #개}}",
+            "sections": {
+                "playbooks": "플레이북",
+                "skills": "기술",
+                "workflows": "워크플로",
+                "taskTemplates": "작업 템플릿",
+                "startingPoints": "시작점"
+            },
+            "empty": {
+                "playbooks": "지금은 플레이북 카탈로그를 사용할 수 없습니다. 이 페이지의 다른 기능은 정상적으로 작동합니다.",
+                "skills": "아직 설치한 기술이 없습니다.",
+                "skillsAction": "카탈로그 둘러보기",
+                "workflows": "저장된 워크플로가 없습니다. 워크플로는 한 번 저장해 두고 다시 실행할 수 있는 단계 그래프입니다.",
+                "taskTemplates": "아직 작업 템플릿이 없습니다. 템플릿을 사용하면 클릭 한 번으로 작업과 하위 작업을 만들 수 있습니다.",
+                "taskTemplatesAction": "템플릿 만들기",
+                "noMatches": "이 섹션에는 일치하는 항목이 없습니다."
+            },
+            "error": {
+                "section": "이 섹션을 불러오지 못했습니다.",
+                "sectionHint": "이 페이지의 다른 기능은 정상적으로 작동합니다.",
+                "sectionAction": "다시 시도"
+            },
+            "categories": {
+                "reporting": "보고",
+                "content": "콘텐츠",
+                "operations": "운영",
+                "research": "리서치",
+                "inbox": "받은편지함"
+            },
+            "filters": {
+                "all": "전체",
+                "categoryGroup": "카테고리별로 플레이북 필터링",
+                "readinessGroup": "준비 상태별로 플레이북 필터링",
+                "readyNow": "바로 사용 가능",
+                "needsConnection": "연결 필요",
+                "alreadySetUp": "이미 설정됨"
+            },
+            "readiness": {
+                "ready": "준비됨",
+                "needsConnection": "{count, plural, other {연결 #개 필요}}",
+                "adopted": "이미 설정됨",
+                "notAvailable": "사용할 수 없음"
+            },
+            "cost": {
+                "low": "약 5~12k 토큰",
+                "medium": "약 15~60k 토큰",
+                "high": "약 60k 토큰 이상",
+                "tooltip": "실행 1회의 예상 토큰 수입니다. 실제 비용은 실행한 뒤에 표시됩니다."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "설치됨",
+                "notInstalled": "설치되지 않음"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, other {#단계}}",
+                "needApproval": "{count, plural, other {#개는 승인 필요}}",
+                "useIt": "사용하기",
+                "useItAria": "{name} 템플릿 사용"
+            },
+            "startingPoints": {
+                "work": "Work 블루프린트",
+                "website": "웹사이트 템플릿",
+                "mission": "미션 템플릿",
+                "browse": "찾아보기"
+            },
+            "detail": {
+                "back": "카탈로그",
+                "version": "v{version}",
+                "readinessHeading": "준비 상태",
+                "readyLine": "준비되었습니다. 필요한 것이 모두 갖춰져 있습니다.",
+                "notReadyLine": "{count, plural, other {준비되지 않았습니다. 필수 연결 #개가 없습니다}}",
+                "blockedLine": "지금은 사용할 수 없습니다.",
+                "adoptedLine": "이 워크스페이스에 이미 설정되어 있습니다.",
+                "uncheckedLine": "일부 확인이 제시간에 응답하지 않았습니다. 잠시 후 새로 고치면 전체 상태를 볼 수 있습니다.",
+                "providedBy": "제공: {name}",
+                "nothingProvides": "이를 제공하는 항목이 활성화되어 있지 않습니다.",
+                "optional": "선택 사항",
+                "connectAction": "{capability} 연결",
+                "whenItRuns": "실행 시점",
+                "whatItCosts": "비용",
+                "theSteps": "단계",
+                "whatItProduces": "결과물",
+                "whenItAsks": "멈추고 물어보는 경우",
+                "itsOwnLimits": "자체 제한",
+                "whatItMayDoAlone": "스스로 할 수 있는 일",
+                "noConnections": "없습니다. 지금 환경 그대로 작동합니다.",
+                "asksYouFlag": "나에게 확인",
+                "becomesApproval": "승인 요청으로 전달됩니다",
+                "becomesEscalation": "에스컬레이션으로 전달됩니다",
+                "withRecommendation": "추천안 첨부",
+                "tokenRange": "실행당 {min}~{max} 토큰",
+                "alwaysAsks": "처음에는 스스로 아무것도 하지 않습니다. 제안하는 모든 작업은 승인을 기다립니다.",
+                "neverDoes": "절대 하지 않는 일: {actions}",
+                "canGraduate": "신뢰하게 되면 허용할 수 있는 일: {actions}",
+                "noCaps": "지정된 제한이 없습니다.",
+                "caps": {
+                    "maxPerRun": "실행당 최대 {count}개",
+                    "maxSourcesTracked": "소스 최대 {count}개",
+                    "maxWordCount": "최대 {count}단어",
+                    "maxDecisionsPerRun": "실행당 결정 요청 최대 {count}개"
+                },
+                "artefactKinds": {
+                    "kbDocument": "지식 베이스 문서",
+                    "mission": "미션",
+                    "task": "작업",
+                    "emailDraft": "이메일 초안",
+                    "runReceipt": "실행 영수증"
+                },
+                "actionTypes": {
+                    "spawnAgent": "다른 에이전트 시작",
+                    "scheduleTask": "작업 예약",
+                    "sendMessage": "메시지 보내기",
+                    "budgetOverride": "예산 변경",
+                    "mergePullRequest": "풀 리퀘스트 병합",
+                    "other": "그 밖의 모든 일"
+                },
+                "buildItYourself": "직접 만들기",
+                "buildItYourselfHint": "에이전트에서 시작해 위의 단계를 따라 하세요. 플레이북을 한 번에 설정하는 기능은 준비 중입니다.",
+                "providedContentNote": "플레이북 내용은 카탈로그 제공자가 작성한 것이며, 원문 그대로 표시됩니다."
+            },
+            "pagination": {
+                "showing": "{from}–{to} / {total} 표시 중",
+                "emptyPage": "이 페이지에는 항목이 없습니다.",
+                "previous": "이전",
+                "next": "다음"
+            },
+            "workflows": {
+                "listPages": "워크플로 페이지",
+                "historyPages": "실행 기록 페이지",
+                "subtitle": "워크플로는 한 번 저장해 두고 다시 실행할 수 있는 단계 그래프입니다.",
+                "back": "카탈로그",
+                "backToList": "워크플로",
+                "run": "실행",
+                "runAria": "{name} 실행",
+                "running": "시작 중…",
+                "queued": "대기열에 추가됨: 실행 {id}",
+                "runNotQueued": "실행 {id} 항목은 기록되었지만 작업 런타임에서 받아들이지 않았습니다.",
+                "runFailedToStart": "실행을 대기열에 추가하지 못했습니다: {reason}",
+                "archivedRefused": "이 워크플로는 보관되어 있습니다. 실행하려면 다시 활성화하세요.",
+                "reactivate": "다시 활성화",
+                "reactivateFailed": "다시 활성화하지 못했습니다: {reason}",
+                "nodes": "{count, plural, other {노드 #개}}",
+                "runs": "{count, plural, other {실행 #회}}",
+                "lastRun": "마지막 실행: {when}",
+                "neverRun": "실행한 적 없음",
+                "history": "실행 기록",
+                "noRuns": "아직 실행이 없습니다.",
+                "traceHint": "실행을 열면 어떤 노드가 실행되었는지 볼 수 있습니다.",
+                "runNotInWorkflow": "이 실행은 다른 워크플로에 속합니다. 이 워크플로의 실행을 여세요.",
+                "runLabel": "실행 {id}",
+                "stepCount": "{count, plural, other {#단계}}",
+                "duration": "{seconds}초",
+                "nodeOk": "성공",
+                "nodeFailed": "실패",
+                "edgesTraversed": "지나간 엣지",
+                "decisions": "결정",
+                "chose": "{node}: \"{choice}\" 선택",
+                "errors": "오류",
+                "output": "출력",
+                "outputTruncated": "출력이 잘렸습니다.",
+                "noOutput": "출력이 없습니다.",
+                "traceTruncated": "실행 추적이 잘렸습니다.",
+                "none": "없음",
+                "status": {
+                    "draft": "초안",
+                    "active": "활성",
+                    "archived": "보관됨"
+                },
+                "runStatus": {
+                    "queued": "대기 중",
+                    "running": "실행 중",
+                    "completed": "완료",
+                    "failed": "실패",
+                    "cancelled": "취소됨"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

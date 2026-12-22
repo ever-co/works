@@ -2485,6 +2485,198 @@
                 "task": "Задача"
             }
         },
+        "catalogPage": {
+            "title": "Какво можете да направите",
+            "subtitle": "Готови задачи, които агентите ви могат да изпълняват, и всички възможности, които вече има в това работно пространство.",
+            "searchLabel": "Търсене в каталога",
+            "searchPlaceholder": "Търсене…",
+            "searchShortcut": "Натиснете / за търсене",
+            "searchTooShort": "Въведете поне 2 знака, за да търсите.",
+            "searchNoResults": "Нищо не отговаря на „{query}“. Опитайте с по-кратка дума или изчистете търсенето.",
+            "searchClear": "Изчисти",
+            "firstVisitBanner": "Още нищо не е настроено. Започнете с нещо, което не изисква връзки.",
+            "readyCount": "{ready} от {total} работят с това, което вече имате.",
+            "seeAll": "Виж всички ({count})",
+            "sectionCount": "{count, plural, one {# резултат} other {# резултата}}",
+            "sections": {
+                "playbooks": "Сценарии",
+                "skills": "Умения",
+                "workflows": "Работни потоци",
+                "taskTemplates": "Шаблони за задачи",
+                "startingPoints": "Откъде да започнете"
+            },
+            "empty": {
+                "playbooks": "Каталогът със сценарии в момента не е достъпен. Всичко останало на тази страница работи.",
+                "skills": "Все още не сте инсталирали умения.",
+                "skillsAction": "Разгледай каталога",
+                "workflows": "Няма запазени работни потоци. Работният поток е граф от стъпки, който запазвате веднъж и изпълнявате отново.",
+                "taskTemplates": "Все още няма шаблони за задачи. С едно щракване шаблонът създава задача и нейните подзадачи.",
+                "taskTemplatesAction": "Създай шаблон",
+                "noMatches": "Няма съвпадения в този раздел."
+            },
+            "error": {
+                "section": "Този раздел не се зареди.",
+                "sectionHint": "Всичко останало на тази страница работи.",
+                "sectionAction": "Опитайте отново"
+            },
+            "categories": {
+                "reporting": "Отчети",
+                "content": "Съдържание",
+                "operations": "Операции",
+                "research": "Проучвания",
+                "inbox": "Входящи"
+            },
+            "filters": {
+                "all": "Всички",
+                "categoryGroup": "Филтриране на сценариите по категория",
+                "readinessGroup": "Филтриране на сценариите по готовност",
+                "readyNow": "Готови сега",
+                "needsConnection": "Нужна е връзка",
+                "alreadySetUp": "Вече настроени"
+            },
+            "readiness": {
+                "ready": "Готово",
+                "needsConnection": "{count, plural, one {Нужна е # връзка} other {Нужни са # връзки}}",
+                "adopted": "Вече е настроено",
+                "notAvailable": "Не е достъпно"
+            },
+            "cost": {
+                "low": "~5–12 хил. токена",
+                "medium": "~15–60 хил. токена",
+                "high": "над ~60 хил. токена",
+                "tooltip": "Приблизителен брой токени за едно изпълнение. Действителният разход се показва след изпълнението."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Инсталирано",
+                "notInstalled": "Не е инсталирано"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# стъпка} other {# стъпки}}",
+                "needApproval": "{count, plural, one {# изисква одобрение} other {# изискват одобрение}}",
+                "useIt": "Използвай",
+                "useItAria": "Използвай шаблона {name}"
+            },
+            "startingPoints": {
+                "work": "Шаблони за Work",
+                "website": "Шаблони за уебсайтове",
+                "mission": "Шаблони за мисии",
+                "browse": "Прегледай"
+            },
+            "detail": {
+                "back": "Каталог",
+                "version": "v{version}",
+                "readinessHeading": "Готовност",
+                "readyLine": "Готово: всичко необходимо е налице.",
+                "notReadyLine": "{count, plural, one {Не е готово: липсва # задължителна връзка} other {Не е готово: липсват # задължителни връзки}}",
+                "blockedLine": "В момента не е достъпно.",
+                "adoptedLine": "Вече е настроено в това работно пространство.",
+                "uncheckedLine": "Някои проверки не отговориха навреме. Опреснете след малко, за да видите пълната картина.",
+                "providedBy": "Предоставя се от {name}",
+                "nothingProvides": "Нито един активиран плагин не го предоставя.",
+                "optional": "По избор",
+                "connectAction": "Свържи {capability}",
+                "whenItRuns": "Кога се изпълнява",
+                "whatItCosts": "Колко струва",
+                "theSteps": "Стъпките",
+                "whatItProduces": "Какъв е резултатът",
+                "whenItAsks": "Кога спира и пита",
+                "itsOwnLimits": "Собствени ограничения",
+                "whatItMayDoAlone": "Какво може да прави самостоятелно",
+                "noConnections": "Нищо: работи с това, което вече имате.",
+                "asksYouFlag": "пита ви",
+                "becomesApproval": "Става заявка за одобрение",
+                "becomesEscalation": "Става ескалация",
+                "withRecommendation": "с приложена препоръка",
+                "tokenRange": "{min}–{max} токена за изпълнение",
+                "alwaysAsks": "В началото нищо: всяко предложено действие чака вашето одобрение.",
+                "neverDoes": "Никога няма да: {actions}",
+                "canGraduate": "Когато започнете да се доверявате на сценария, може да му разрешите да: {actions}",
+                "noCaps": "Няма зададени ограничения.",
+                "caps": {
+                    "maxPerRun": "Най-много {count} за изпълнение",
+                    "maxSourcesTracked": "Източници: най-много {count}",
+                    "maxWordCount": "Думи: най-много {count}",
+                    "maxDecisionsPerRun": "Въпроси за решение от вас на изпълнение: най-много {count}"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Документ в базата знания",
+                    "mission": "Мисия",
+                    "task": "Задача",
+                    "emailDraft": "Чернова на имейл",
+                    "runReceipt": "Разписка за изпълнение"
+                },
+                "actionTypes": {
+                    "spawnAgent": "стартира друг агент",
+                    "scheduleTask": "насрочва задача",
+                    "sendMessage": "изпраща съобщение",
+                    "budgetOverride": "променя бюджет",
+                    "mergePullRequest": "слива pull request",
+                    "other": "прави каквото и да е друго"
+                },
+                "buildItYourself": "Направете го сами",
+                "buildItYourselfHint": "Започнете от агент и следвайте стъпките по-горе. Скоро сценариите ще се настройват с една стъпка.",
+                "providedContentNote": "Текстът на сценария идва от доставчика на каталога и се показва така, както доставчикът го е написал."
+            },
+            "pagination": {
+                "showing": "Показва се {from}–{to} от {total}",
+                "emptyPage": "На тази страница няма нищо.",
+                "previous": "Предишна",
+                "next": "Следваща"
+            },
+            "workflows": {
+                "listPages": "Страници с работни потоци",
+                "historyPages": "Страници с история на изпълненията",
+                "subtitle": "Работният поток е граф от стъпки, който запазвате веднъж и изпълнявате отново.",
+                "back": "Каталог",
+                "backToList": "Работни потоци",
+                "run": "Изпълни",
+                "runAria": "Изпълни {name}",
+                "running": "Стартира се…",
+                "queued": "В опашката: изпълнение {id}",
+                "runNotQueued": "Изпълнение {id} е записано, но средата за изпълнение на задачи не го прие.",
+                "runFailedToStart": "Изпълнението не можа да бъде поставено в опашката: {reason}",
+                "archivedRefused": "Този работен поток е архивиран. Активирайте го отново, за да го изпълните.",
+                "reactivate": "Активирай отново",
+                "reactivateFailed": "Не можа да се активира отново: {reason}",
+                "nodes": "{count, plural, one {# възел} other {# възела}}",
+                "runs": "{count, plural, one {# изпълнение} other {# изпълнения}}",
+                "lastRun": "Последно изпълнение {when}",
+                "neverRun": "Не е изпълняван",
+                "history": "История на изпълненията",
+                "noRuns": "Все още няма изпълнения.",
+                "traceHint": "Отворете изпълнение, за да видите кои възли са се изпълнили.",
+                "runNotInWorkflow": "Това изпълнение е от друг работен поток. Отворете някое от изпълненията на текущия.",
+                "runLabel": "Изпълнение {id}",
+                "stepCount": "{count, plural, one {# стъпка} other {# стъпки}}",
+                "duration": "{seconds} сек.",
+                "nodeOk": "успешно",
+                "nodeFailed": "неуспешно",
+                "edgesTraversed": "Преминати ребра",
+                "decisions": "Решения",
+                "chose": "{node} избра „{choice}“",
+                "errors": "Грешки",
+                "output": "Резултат",
+                "outputTruncated": "Резултатът е съкратен.",
+                "noOutput": "Няма резултат.",
+                "traceTruncated": "Проследяването е съкратено.",
+                "none": "Няма",
+                "status": {
+                    "draft": "Чернова",
+                    "active": "Активен",
+                    "archived": "Архивиран"
+                },
+                "runStatus": {
+                    "queued": "В опашка",
+                    "running": "Изпълнява се",
+                    "completed": "Завършено",
+                    "failed": "Неуспешно",
+                    "cancelled": "Отменено"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

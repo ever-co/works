@@ -2454,6 +2454,198 @@
                 "task": "टास्क"
             }
         },
+        "catalogPage": {
+            "title": "आप क्या कर सकते हैं",
+            "subtitle": "तैयार काम जिन्हें आपके एजेंट चला सकते हैं, और इस वर्कस्पेस में पहले से मौजूद हर क्षमता।",
+            "searchLabel": "कैटलॉग में खोजें",
+            "searchPlaceholder": "खोजें…",
+            "searchShortcut": "खोजने के लिए / दबाएँ",
+            "searchTooShort": "खोजने के लिए कम से कम 2 अक्षर टाइप करें।",
+            "searchNoResults": "\"{query}\" से कुछ मेल नहीं खाता। कोई छोटा शब्द आज़माएँ या खोज साफ़ करें।",
+            "searchClear": "साफ़ करें",
+            "firstVisitBanner": "अभी कुछ सेट अप नहीं है। ऐसी प्लेबुक से शुरू करें जिसे किसी कनेक्शन की ज़रूरत न हो।",
+            "readyCount": "{total} में से {ready} आपके मौजूदा सेटअप के साथ ही काम करती हैं।",
+            "seeAll": "सभी देखें ({count})",
+            "sectionCount": "{count, plural, one {# परिणाम} other {# परिणाम}}",
+            "sections": {
+                "playbooks": "प्लेबुक",
+                "skills": "कौशल",
+                "workflows": "वर्कफ़्लो",
+                "taskTemplates": "टास्क टेम्पलेट",
+                "startingPoints": "शुरुआती बिंदु"
+            },
+            "empty": {
+                "playbooks": "प्लेबुक कैटलॉग अभी उपलब्ध नहीं है। इस पेज की बाकी सभी चीज़ें काम कर रही हैं।",
+                "skills": "आपने अभी तक कोई कौशल इंस्टॉल नहीं किया है।",
+                "skillsAction": "कैटलॉग ब्राउज़ करें",
+                "workflows": "कोई सहेजा गया वर्कफ़्लो नहीं है। वर्कफ़्लो चरणों का एक ग्राफ़ होता है जिसे आप एक बार सहेजकर बार-बार चला सकते हैं।",
+                "taskTemplates": "अभी कोई टास्क टेम्पलेट नहीं है। टेम्पलेट से एक ही क्लिक में टास्क और उसके सब-टास्क बन जाते हैं।",
+                "taskTemplatesAction": "एक बनाएँ",
+                "noMatches": "इस अनुभाग में कुछ मेल नहीं खाता।"
+            },
+            "error": {
+                "section": "यह अनुभाग लोड नहीं हुआ।",
+                "sectionHint": "इस पेज की बाकी सभी चीज़ें काम कर रही हैं।",
+                "sectionAction": "पुनः प्रयास करें"
+            },
+            "categories": {
+                "reporting": "रिपोर्टिंग",
+                "content": "सामग्री",
+                "operations": "संचालन",
+                "research": "शोध",
+                "inbox": "इनबॉक्स"
+            },
+            "filters": {
+                "all": "सभी",
+                "categoryGroup": "श्रेणी के अनुसार प्लेबुक फ़िल्टर करें",
+                "readinessGroup": "तैयारी के अनुसार प्लेबुक फ़िल्टर करें",
+                "readyNow": "अभी तैयार",
+                "needsConnection": "कनेक्शन चाहिए",
+                "alreadySetUp": "पहले से सेट अप"
+            },
+            "readiness": {
+                "ready": "तैयार",
+                "needsConnection": "{count, plural, one {# कनेक्शन चाहिए} other {# कनेक्शन चाहिए}}",
+                "adopted": "पहले से सेट अप",
+                "notAvailable": "उपलब्ध नहीं"
+            },
+            "cost": {
+                "low": "लगभग 5–12k टोकन",
+                "medium": "लगभग 15–60k टोकन",
+                "high": "लगभग 60k या अधिक टोकन",
+                "tooltip": "एक रन के लिए अनुमानित टोकन। वास्तविक लागत रन पूरा होने पर दिखती है।"
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "इंस्टॉल है",
+                "notInstalled": "इंस्टॉल नहीं है"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# चरण} other {# चरण}}",
+                "needApproval": "{count, plural, one {# को स्वीकृति चाहिए} other {# को स्वीकृति चाहिए}}",
+                "useIt": "उपयोग करें",
+                "useItAria": "{name} टेम्पलेट का उपयोग करें"
+            },
+            "startingPoints": {
+                "work": "Work ब्लूप्रिंट",
+                "website": "वेबसाइट टेम्पलेट",
+                "mission": "मिशन टेम्पलेट",
+                "browse": "ब्राउज़ करें"
+            },
+            "detail": {
+                "back": "कैटलॉग",
+                "version": "v{version}",
+                "readinessHeading": "तैयारी",
+                "readyLine": "तैयार: इसे जो कुछ चाहिए, सब उपलब्ध है।",
+                "notReadyLine": "{count, plural, one {तैयार नहीं: # ज़रूरी कनेक्शन नहीं है} other {तैयार नहीं: # ज़रूरी कनेक्शन नहीं हैं}}",
+                "blockedLine": "अभी उपलब्ध नहीं है।",
+                "adoptedLine": "इस वर्कस्पेस में पहले से सेट अप है।",
+                "uncheckedLine": "कुछ जाँचों का जवाब समय पर नहीं आया। पूरी स्थिति देखने के लिए थोड़ी देर में रीफ़्रेश करें।",
+                "providedBy": "{name} से उपलब्ध",
+                "nothingProvides": "सक्षम की गई कोई भी चीज़ इसे उपलब्ध नहीं कराती।",
+                "optional": "वैकल्पिक",
+                "connectAction": "{capability} कनेक्ट करें",
+                "whenItRuns": "यह कब चलती है",
+                "whatItCosts": "इसकी लागत",
+                "theSteps": "चरण",
+                "whatItProduces": "इससे क्या बनता है",
+                "whenItAsks": "यह कब रुककर पूछती है",
+                "itsOwnLimits": "इसकी अपनी सीमाएँ",
+                "whatItMayDoAlone": "यह अपने आप क्या कर सकती है",
+                "noConnections": "कुछ नहीं चाहिए: यह आपके मौजूदा सेटअप के साथ ही काम करती है।",
+                "asksYouFlag": "आपसे पूछती है",
+                "becomesApproval": "स्वीकृति अनुरोध बन जाता है",
+                "becomesEscalation": "एस्केलेशन बन जाता है",
+                "withRecommendation": "साथ में एक सुझाव भी होता है",
+                "tokenRange": "प्रति रन {min}–{max} टोकन",
+                "alwaysAsks": "शुरुआत में अपने आप कुछ नहीं: इसकी प्रस्तावित हर कार्रवाई आपकी स्वीकृति की प्रतीक्षा करती है।",
+                "neverDoes": "यह कभी नहीं करती: {actions}",
+                "canGraduate": "भरोसा हो जाने पर इसे इन कामों की अनुमति दी जा सकती है: {actions}",
+                "noCaps": "कोई सीमा तय नहीं है।",
+                "caps": {
+                    "maxPerRun": "प्रति रन अधिकतम {count}",
+                    "maxSourcesTracked": "अधिकतम {count} स्रोत",
+                    "maxWordCount": "अधिकतम {count} शब्द",
+                    "maxDecisionsPerRun": "प्रति रन अधिकतम {count} निर्णय माँगे जाते हैं"
+                },
+                "artefactKinds": {
+                    "kbDocument": "ज्ञान आधार दस्तावेज़",
+                    "mission": "मिशन",
+                    "task": "टास्क",
+                    "emailDraft": "ईमेल ड्राफ्ट",
+                    "runReceipt": "रन की रसीद"
+                },
+                "actionTypes": {
+                    "spawnAgent": "दूसरा एजेंट शुरू करना",
+                    "scheduleTask": "टास्क शेड्यूल करना",
+                    "sendMessage": "संदेश भेजना",
+                    "budgetOverride": "बजट बदलना",
+                    "mergePullRequest": "पुल रिक्वेस्ट मर्ज करना",
+                    "other": "बाकी कोई भी काम"
+                },
+                "buildItYourself": "खुद बनाएँ",
+                "buildItYourselfHint": "किसी एजेंट से शुरू करें और ऊपर दिए गए चरणों का पालन करें। प्लेबुक के लिए एक-चरण वाला सेटअप जल्द आ रहा है।",
+                "providedContentNote": "प्लेबुक का टेक्स्ट उसके कैटलॉग प्रदाता से आता है और वैसा ही दिखाया जाता है जैसा प्रदाता ने लिखा है।"
+            },
+            "pagination": {
+                "showing": "{total} में {from}–{to} प्रदर्शित",
+                "emptyPage": "इस पेज पर कुछ नहीं है।",
+                "previous": "पिछला",
+                "next": "अगला"
+            },
+            "workflows": {
+                "listPages": "वर्कफ़्लो के पेज",
+                "historyPages": "रन इतिहास के पेज",
+                "subtitle": "वर्कफ़्लो चरणों का एक ग्राफ़ होता है जिसे आप एक बार सहेजकर बार-बार चला सकते हैं।",
+                "back": "कैटलॉग",
+                "backToList": "वर्कफ़्लो",
+                "run": "चलाएँ",
+                "runAria": "{name} चलाएँ",
+                "running": "शुरू हो रहा है…",
+                "queued": "कतार में: रन {id}",
+                "runNotQueued": "रन {id} दर्ज हो गया, लेकिन जॉब रनटाइम ने इसे स्वीकार नहीं किया।",
+                "runFailedToStart": "रन को कतार में नहीं डाला जा सका: {reason}",
+                "archivedRefused": "यह वर्कफ़्लो संग्रहीत है। इसे चलाने के लिए फिर से सक्रिय करें।",
+                "reactivate": "फिर से सक्रिय करें",
+                "reactivateFailed": "इसे फिर से सक्रिय नहीं किया जा सका: {reason}",
+                "nodes": "{count, plural, one {# नोड} other {# नोड}}",
+                "runs": "{count, plural, one {# रन} other {# रन}}",
+                "lastRun": "पिछला रन {when}",
+                "neverRun": "कभी नहीं चलाया गया",
+                "history": "रन इतिहास",
+                "noRuns": "अभी तक कोई रन नहीं।",
+                "traceHint": "कौन-से नोड चले, यह देखने के लिए कोई रन खोलें।",
+                "runNotInWorkflow": "वह रन किसी दूसरे वर्कफ़्लो का है। उसके बजाय इस वर्कफ़्लो का कोई रन खोलें।",
+                "runLabel": "रन {id}",
+                "stepCount": "{count, plural, one {# चरण} other {# चरण}}",
+                "duration": "{seconds} सेकंड",
+                "nodeOk": "सफल",
+                "nodeFailed": "विफल",
+                "edgesTraversed": "पार किए गए एज",
+                "decisions": "निर्णय",
+                "chose": "{node} ने \"{choice}\" चुना",
+                "errors": "त्रुटियाँ",
+                "output": "आउटपुट",
+                "outputTruncated": "आउटपुट को छोटा कर दिया गया है।",
+                "noOutput": "कोई आउटपुट नहीं।",
+                "traceTruncated": "ट्रेस को छोटा कर दिया गया है।",
+                "none": "कोई नहीं",
+                "status": {
+                    "draft": "ड्राफ्ट",
+                    "active": "सक्रिय",
+                    "archived": "संग्रहीत"
+                },
+                "runStatus": {
+                    "queued": "कतार में",
+                    "running": "चल रहा है",
+                    "completed": "पूर्ण",
+                    "failed": "विफल",
+                    "cancelled": "रद्द किया गया"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

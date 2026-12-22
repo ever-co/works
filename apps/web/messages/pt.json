@@ -2454,6 +2454,198 @@
                 "task": "Tarefa"
             }
         },
+        "catalogPage": {
+            "title": "O que você pode fazer",
+            "subtitle": "Trabalhos prontos que seus agentes podem executar e todas as capacidades que já existem neste espaço de trabalho.",
+            "searchLabel": "Pesquisar no catálogo",
+            "searchPlaceholder": "Pesquisar…",
+            "searchShortcut": "Pressione / para pesquisar",
+            "searchTooShort": "Digite pelo menos 2 caracteres para pesquisar.",
+            "searchNoResults": "Nada corresponde a \"{query}\". Tente uma palavra mais curta ou limpe a pesquisa.",
+            "searchClear": "Limpar",
+            "firstVisitBanner": "Nada configurado ainda. Comece com um que não precise de conexões.",
+            "readyCount": "{ready} de {total} funcionam com o que você já tem.",
+            "seeAll": "Ver tudo ({count})",
+            "sectionCount": "{count, plural, one {# resultado} other {# resultados}}",
+            "sections": {
+                "playbooks": "Roteiros",
+                "skills": "Habilidades",
+                "workflows": "Fluxos de trabalho",
+                "taskTemplates": "Modelos de tarefa",
+                "startingPoints": "Pontos de partida"
+            },
+            "empty": {
+                "playbooks": "O catálogo de roteiros não está disponível no momento. O restante desta página continua funcionando.",
+                "skills": "Você ainda não instalou nenhuma habilidade.",
+                "skillsAction": "Explorar o catálogo",
+                "workflows": "Nenhum fluxo de trabalho salvo. Um fluxo de trabalho é um grafo de etapas que você salva uma vez e executa quantas vezes quiser.",
+                "taskTemplates": "Ainda não há modelos de tarefa. Com um clique, um modelo cria uma tarefa e suas subtarefas.",
+                "taskTemplatesAction": "Criar um modelo",
+                "noMatches": "Nenhum resultado nesta seção."
+            },
+            "error": {
+                "section": "Esta seção não carregou.",
+                "sectionHint": "O restante desta página continua funcionando.",
+                "sectionAction": "Tentar novamente"
+            },
+            "categories": {
+                "reporting": "Relatórios",
+                "content": "Conteúdo",
+                "operations": "Operações",
+                "research": "Pesquisa",
+                "inbox": "Caixa de entrada"
+            },
+            "filters": {
+                "all": "Todos",
+                "categoryGroup": "Filtrar roteiros por categoria",
+                "readinessGroup": "Filtrar roteiros por prontidão",
+                "readyNow": "Prontos agora",
+                "needsConnection": "Precisam de conexão",
+                "alreadySetUp": "Já configurados"
+            },
+            "readiness": {
+                "ready": "Pronto",
+                "needsConnection": "{count, plural, one {Precisa de # conexão} other {Precisa de # conexões}}",
+                "adopted": "Já configurado",
+                "notAvailable": "Indisponível"
+            },
+            "cost": {
+                "low": "~5–12 mil tokens",
+                "medium": "~15–60 mil tokens",
+                "high": "mais de ~60 mil tokens",
+                "tooltip": "Estimativa de tokens para uma execução. O custo real aparece após a execução."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Instalada",
+                "notInstalled": "Não instalada"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# etapa} other {# etapas}}",
+                "needApproval": "{count, plural, one {# precisa de aprovação} other {# precisam de aprovação}}",
+                "useIt": "Usar",
+                "useItAria": "Usar o modelo {name}"
+            },
+            "startingPoints": {
+                "work": "Blueprints de Work",
+                "website": "Modelos de site",
+                "mission": "Modelos de missão",
+                "browse": "Explorar"
+            },
+            "detail": {
+                "back": "Catálogo",
+                "version": "v{version}",
+                "readinessHeading": "Prontidão",
+                "readyLine": "Pronto: tudo de que ele precisa está disponível.",
+                "notReadyLine": "{count, plural, one {Ainda não está pronto: falta # conexão obrigatória} other {Ainda não está pronto: faltam # conexões obrigatórias}}",
+                "blockedLine": "Indisponível no momento.",
+                "adoptedLine": "Já configurado neste espaço de trabalho.",
+                "uncheckedLine": "Algumas verificações não responderam a tempo. Atualize a página em instantes para ver o quadro completo.",
+                "providedBy": "Fornecido por {name}",
+                "nothingProvides": "Nada do que está ativado oferece isso.",
+                "optional": "Opcional",
+                "connectAction": "Conectar {capability}",
+                "whenItRuns": "Quando é executado",
+                "whatItCosts": "Quanto custa",
+                "theSteps": "As etapas",
+                "whatItProduces": "O que produz",
+                "whenItAsks": "Quando para e pergunta",
+                "itsOwnLimits": "Limites próprios",
+                "whatItMayDoAlone": "O que pode fazer sozinho",
+                "noConnections": "Nenhuma conexão necessária: funciona com o que você já tem.",
+                "asksYouFlag": "pergunta a você",
+                "becomesApproval": "Vira uma aprovação",
+                "becomesEscalation": "Vira um escalonamento",
+                "withRecommendation": "com uma recomendação anexada",
+                "tokenRange": "{min}–{max} tokens por execução",
+                "alwaysAsks": "No início, nada sozinho: cada ação que ele propõe aguarda a sua aprovação.",
+                "neverDoes": "Nunca pode: {actions}",
+                "canGraduate": "Quando você confiar nele, poderá permitir que ele faça o seguinte: {actions}",
+                "noCaps": "Nenhum limite declarado.",
+                "caps": {
+                    "maxPerRun": "No máximo {count} por execução",
+                    "maxSourcesTracked": "No máximo {count} fontes",
+                    "maxWordCount": "No máximo {count} palavras",
+                    "maxDecisionsPerRun": "No máximo {count} pedidos de decisão por execução"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Documento da base de conhecimento",
+                    "mission": "Missão",
+                    "task": "Tarefa",
+                    "emailDraft": "Rascunho de e-mail",
+                    "runReceipt": "Recibo da execução"
+                },
+                "actionTypes": {
+                    "spawnAgent": "iniciar outro agente",
+                    "scheduleTask": "agendar uma tarefa",
+                    "sendMessage": "enviar uma mensagem",
+                    "budgetOverride": "alterar um orçamento",
+                    "mergePullRequest": "mesclar um pull request",
+                    "other": "fazer qualquer outra coisa"
+                },
+                "buildItYourself": "Monte você mesmo",
+                "buildItYourselfHint": "Comece com um agente e siga as etapas acima. A configuração de roteiros em uma única etapa está a caminho.",
+                "providedContentNote": "O texto do roteiro vem do provedor do catálogo e é exibido como o provedor o escreveu."
+            },
+            "pagination": {
+                "showing": "Mostrando {from}–{to} de {total}",
+                "emptyPage": "Nada nesta página.",
+                "previous": "Anterior",
+                "next": "Próxima"
+            },
+            "workflows": {
+                "listPages": "Páginas de fluxos de trabalho",
+                "historyPages": "Páginas do histórico de execuções",
+                "subtitle": "Um fluxo de trabalho é um grafo de etapas que você salva uma vez e executa quantas vezes quiser.",
+                "back": "Catálogo",
+                "backToList": "Fluxos de trabalho",
+                "run": "Executar",
+                "runAria": "Executar {name}",
+                "running": "Iniciando…",
+                "queued": "Na fila: execução {id}",
+                "runNotQueued": "A execução {id} foi registrada, mas o ambiente de execução de jobs não a aceitou.",
+                "runFailedToStart": "Não foi possível colocar a execução na fila: {reason}",
+                "archivedRefused": "Este fluxo de trabalho está arquivado. Reative-o para executá-lo.",
+                "reactivate": "Reativar",
+                "reactivateFailed": "Não foi possível reativá-lo: {reason}",
+                "nodes": "{count, plural, one {# nó} other {# nós}}",
+                "runs": "{count, plural, one {# execução} other {# execuções}}",
+                "lastRun": "Última execução {when}",
+                "neverRun": "Nunca executado",
+                "history": "Histórico de execuções",
+                "noRuns": "Nenhuma execução ainda.",
+                "traceHint": "Abra uma execução para ver quais nós foram executados.",
+                "runNotInWorkflow": "Essa execução pertence a outro fluxo de trabalho. Abra uma das execuções deste fluxo.",
+                "runLabel": "Execução {id}",
+                "stepCount": "{count, plural, one {# etapa} other {# etapas}}",
+                "duration": "{seconds} s",
+                "nodeOk": "ok",
+                "nodeFailed": "falhou",
+                "edgesTraversed": "Arestas percorridas",
+                "decisions": "Decisões",
+                "chose": "{node} escolheu \"{choice}\"",
+                "errors": "Erros",
+                "output": "Saída",
+                "outputTruncated": "A saída foi truncada.",
+                "noOutput": "Nenhuma saída.",
+                "traceTruncated": "O rastreamento foi truncado.",
+                "none": "Nenhum registro",
+                "status": {
+                    "draft": "Rascunho",
+                    "active": "Ativo",
+                    "archived": "Arquivado"
+                },
+                "runStatus": {
+                    "queued": "Na fila",
+                    "running": "Em execução",
+                    "completed": "Concluída",
+                    "failed": "Falhou",
+                    "cancelled": "Cancelada"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

@@ -2454,6 +2454,198 @@
                 "task": "Task"
             }
         },
+        "catalogPage": {
+            "title": "Cosa puoi fare",
+            "subtitle": "Procedure già pronte che i tuoi agenti possono eseguire e tutte le funzionalità già presenti in questo workspace.",
+            "searchLabel": "Cerca nel catalogo",
+            "searchPlaceholder": "Cerca…",
+            "searchShortcut": "Premi / per cercare",
+            "searchTooShort": "Digita almeno 2 caratteri per cercare.",
+            "searchNoResults": "Nessun risultato per «{query}». Prova con una parola più breve o cancella la ricerca.",
+            "searchClear": "Cancella",
+            "firstVisitBanner": "Non hai ancora configurato nulla. Inizia da un playbook che non richiede connessioni.",
+            "readyCount": "{ready} su {total} funzionano con ciò che hai già.",
+            "seeAll": "Vedi tutto ({count})",
+            "sectionCount": "{count, plural, one {# risultato} other {# risultati}}",
+            "sections": {
+                "playbooks": "Playbook",
+                "skills": "Competenze",
+                "workflows": "Workflow",
+                "taskTemplates": "Modelli di task",
+                "startingPoints": "Punti di partenza"
+            },
+            "empty": {
+                "playbooks": "Il catalogo dei playbook non è disponibile al momento. Tutto il resto della pagina funziona.",
+                "skills": "Non hai ancora installato nessuna competenza.",
+                "skillsAction": "Sfoglia il catalogo",
+                "workflows": "Nessun workflow salvato. Un workflow è un grafo di passaggi che salvi una volta e riesegui quando vuoi.",
+                "taskTemplates": "Ancora nessun modello di task. Con un clic, un modello crea un task e i suoi sotto-task.",
+                "taskTemplatesAction": "Creane uno",
+                "noMatches": "Nessun risultato in questa sezione."
+            },
+            "error": {
+                "section": "Questa sezione non è stata caricata.",
+                "sectionHint": "Tutto il resto della pagina funziona.",
+                "sectionAction": "Riprova"
+            },
+            "categories": {
+                "reporting": "Report",
+                "content": "Contenuti",
+                "operations": "Operazioni",
+                "research": "Ricerca",
+                "inbox": "Posta in arrivo"
+            },
+            "filters": {
+                "all": "Tutti",
+                "categoryGroup": "Filtra i playbook per categoria",
+                "readinessGroup": "Filtra i playbook per stato di preparazione",
+                "readyNow": "Pronti all’uso",
+                "needsConnection": "Connessione necessaria",
+                "alreadySetUp": "Già configurati"
+            },
+            "readiness": {
+                "ready": "Pronto",
+                "needsConnection": "{count, plural, one {# connessione necessaria} other {# connessioni necessarie}}",
+                "adopted": "Già configurato",
+                "notAvailable": "Non disponibile"
+            },
+            "cost": {
+                "low": "~5–12k token",
+                "medium": "~15–60k token",
+                "high": "~60k token o più",
+                "tooltip": "Token stimati per un’esecuzione. Il costo effettivo compare al termine dell’esecuzione."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Installata",
+                "notInstalled": "Non installata"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# passaggio} other {# passaggi}}",
+                "needApproval": "{count, plural, one {# richiede approvazione} other {# richiedono approvazione}}",
+                "useIt": "Usa",
+                "useItAria": "Usa il modello {name}"
+            },
+            "startingPoints": {
+                "work": "Blueprint di Works",
+                "website": "Modelli di siti web",
+                "mission": "Modelli di missioni",
+                "browse": "Sfoglia"
+            },
+            "detail": {
+                "back": "Catalogo",
+                "version": "v{version}",
+                "readinessHeading": "Stato di preparazione",
+                "readyLine": "Pronto: tutto ciò che serve è disponibile.",
+                "notReadyLine": "{count, plural, one {Non ancora pronto: manca # connessione obbligatoria} other {Non ancora pronto: mancano # connessioni obbligatorie}}",
+                "blockedLine": "Al momento non disponibile.",
+                "adoptedLine": "Già configurato in questo workspace.",
+                "uncheckedLine": "Alcuni controlli non hanno risposto in tempo. Aggiorna la pagina tra un momento per vedere il quadro completo.",
+                "providedBy": "Fornito da {name}",
+                "nothingProvides": "Nessun plugin abilitato lo fornisce.",
+                "optional": "Facoltativo",
+                "connectAction": "Collega {capability}",
+                "whenItRuns": "Quando viene eseguito",
+                "whatItCosts": "Quanto costa",
+                "theSteps": "I passaggi",
+                "whatItProduces": "Che cosa produce",
+                "whenItAsks": "Quando si ferma e chiede",
+                "itsOwnLimits": "I suoi limiti",
+                "whatItMayDoAlone": "Che cosa può fare da solo",
+                "noConnections": "Niente: funziona con ciò che hai già.",
+                "asksYouFlag": "chiede a te",
+                "becomesApproval": "Diventa una richiesta di approvazione",
+                "becomesEscalation": "Diventa un’escalation",
+                "withRecommendation": "con una raccomandazione allegata",
+                "tokenRange": "{min}–{max} token per esecuzione",
+                "alwaysAsks": "All’inizio niente: ogni azione che propone attende la tua approvazione.",
+                "neverDoes": "Mai: {actions}",
+                "canGraduate": "Quando ti fidi, puoi permettergli di: {actions}",
+                "noCaps": "Nessun limite dichiarato.",
+                "caps": {
+                    "maxPerRun": "Al massimo {count} per esecuzione",
+                    "maxSourcesTracked": "Al massimo {count} fonti",
+                    "maxWordCount": "Al massimo {count} parole",
+                    "maxDecisionsPerRun": "Decisioni sottoposte per esecuzione: al massimo {count}"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Documento della Knowledge Base",
+                    "mission": "Missione",
+                    "task": "Task",
+                    "emailDraft": "Bozza di email",
+                    "runReceipt": "Ricevuta di esecuzione"
+                },
+                "actionTypes": {
+                    "spawnAgent": "avviare un altro agente",
+                    "scheduleTask": "pianificare un task",
+                    "sendMessage": "inviare un messaggio",
+                    "budgetOverride": "modificare un budget",
+                    "mergePullRequest": "unire una pull request",
+                    "other": "eseguire qualsiasi altra azione"
+                },
+                "buildItYourself": "Crealo tu",
+                "buildItYourselfHint": "Parti da un agente e segui i passaggi qui sopra. La configurazione dei playbook in un solo passaggio è in arrivo.",
+                "providedContentNote": "Il testo del playbook proviene dal provider del catalogo ed è mostrato così come è stato scritto."
+            },
+            "pagination": {
+                "showing": "Visualizzazione {from}–{to} di {total}",
+                "emptyPage": "Nulla in questa pagina.",
+                "previous": "Precedente",
+                "next": "Successivo"
+            },
+            "workflows": {
+                "listPages": "Pagine dei workflow",
+                "historyPages": "Pagine della cronologia delle esecuzioni",
+                "subtitle": "Un workflow è un grafo di passaggi che salvi una volta e riesegui quando vuoi.",
+                "back": "Catalogo",
+                "backToList": "Workflow",
+                "run": "Esegui",
+                "runAria": "Esegui {name}",
+                "running": "Avvio in corso…",
+                "queued": "In coda: esecuzione {id}",
+                "runNotQueued": "L’esecuzione {id} è stata registrata, ma il motore dei job non l’ha accettata.",
+                "runFailedToStart": "Impossibile mettere in coda l’esecuzione: {reason}",
+                "archivedRefused": "Questo workflow è archiviato. Riattivalo per eseguirlo.",
+                "reactivate": "Riattiva",
+                "reactivateFailed": "Impossibile riattivarlo: {reason}",
+                "nodes": "{count, plural, one {# nodo} other {# nodi}}",
+                "runs": "{count, plural, one {# esecuzione} other {# esecuzioni}}",
+                "lastRun": "Ultima esecuzione {when}",
+                "neverRun": "Mai eseguito",
+                "history": "Cronologia delle esecuzioni",
+                "noRuns": "Ancora nessuna esecuzione.",
+                "traceHint": "Apri un’esecuzione per vedere quali nodi sono stati eseguiti.",
+                "runNotInWorkflow": "Questa esecuzione appartiene a un altro workflow. Apri invece una delle esecuzioni di questo workflow.",
+                "runLabel": "Esecuzione {id}",
+                "stepCount": "{count, plural, one {# passaggio} other {# passaggi}}",
+                "duration": "{seconds} s",
+                "nodeOk": "OK",
+                "nodeFailed": "non riuscito",
+                "edgesTraversed": "Archi percorsi",
+                "decisions": "Decisioni",
+                "chose": "{node} ha scelto «{choice}»",
+                "errors": "Errori",
+                "output": "Output",
+                "outputTruncated": "L’output è stato troncato.",
+                "noOutput": "Nessun output.",
+                "traceTruncated": "La traccia è stata troncata.",
+                "none": "Nessuno",
+                "status": {
+                    "draft": "Bozza",
+                    "active": "Attivo",
+                    "archived": "Archiviato"
+                },
+                "runStatus": {
+                    "queued": "In coda",
+                    "running": "In esecuzione",
+                    "completed": "Completata",
+                    "failed": "Non riuscita",
+                    "cancelled": "Annullata"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

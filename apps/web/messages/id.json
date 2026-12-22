@@ -2454,6 +2454,198 @@
                 "task": "Tugas"
             }
         },
+        "catalogPage": {
+            "title": "Yang bisa Anda lakukan",
+            "subtitle": "Pekerjaan siap pakai yang bisa dijalankan agen Anda, dan semua kemampuan yang sudah ada di ruang kerja ini.",
+            "searchLabel": "Cari di katalog",
+            "searchPlaceholder": "Cari…",
+            "searchShortcut": "Tekan / untuk mencari",
+            "searchTooShort": "Ketik minimal 2 karakter untuk mencari.",
+            "searchNoResults": "Tidak ada yang cocok dengan \"{query}\". Coba kata yang lebih pendek, atau bersihkan pencarian.",
+            "searchClear": "Bersihkan",
+            "firstVisitBanner": "Belum ada yang disiapkan. Mulailah dengan yang tidak memerlukan koneksi.",
+            "readyCount": "{ready} dari {total} bisa berjalan dengan yang sudah Anda miliki.",
+            "seeAll": "Lihat semua ({count})",
+            "sectionCount": "{count, plural, other {# hasil}}",
+            "sections": {
+                "playbooks": "Playbook",
+                "skills": "Keterampilan",
+                "workflows": "Alur kerja",
+                "taskTemplates": "Template tugas",
+                "startingPoints": "Titik awal"
+            },
+            "empty": {
+                "playbooks": "Katalog playbook sedang tidak tersedia. Bagian lain di halaman ini tetap berfungsi.",
+                "skills": "Anda belum memasang keterampilan apa pun.",
+                "skillsAction": "Jelajahi katalog",
+                "workflows": "Belum ada alur kerja tersimpan. Alur kerja adalah graf langkah yang Anda simpan sekali dan jalankan berulang kali.",
+                "taskTemplates": "Belum ada template tugas. Dengan satu klik, template membuat tugas beserta subtugasnya.",
+                "taskTemplatesAction": "Buat template",
+                "noMatches": "Tidak ada yang cocok di bagian ini."
+            },
+            "error": {
+                "section": "Bagian ini gagal dimuat.",
+                "sectionHint": "Bagian lain di halaman ini tetap berfungsi.",
+                "sectionAction": "Coba lagi"
+            },
+            "categories": {
+                "reporting": "Pelaporan",
+                "content": "Konten",
+                "operations": "Operasional",
+                "research": "Riset",
+                "inbox": "Kotak masuk"
+            },
+            "filters": {
+                "all": "Semua",
+                "categoryGroup": "Filter playbook menurut kategori",
+                "readinessGroup": "Filter playbook menurut kesiapan",
+                "readyNow": "Siap sekarang",
+                "needsConnection": "Perlu koneksi",
+                "alreadySetUp": "Sudah disiapkan"
+            },
+            "readiness": {
+                "ready": "Siap",
+                "needsConnection": "{count, plural, other {Perlu # koneksi}}",
+                "adopted": "Sudah disiapkan",
+                "notAvailable": "Tidak tersedia"
+            },
+            "cost": {
+                "low": "~5–12 ribu token",
+                "medium": "~15–60 ribu token",
+                "high": "~60 ribu token lebih",
+                "tooltip": "Perkiraan token untuk satu eksekusi. Biaya sebenarnya muncul setelah dijalankan."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Terpasang",
+                "notInstalled": "Belum terpasang"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, other {# langkah}}",
+                "needApproval": "{count, plural, other {# perlu persetujuan}}",
+                "useIt": "Gunakan",
+                "useItAria": "Gunakan template {name}"
+            },
+            "startingPoints": {
+                "work": "Blueprint Work",
+                "website": "Template situs web",
+                "mission": "Template misi",
+                "browse": "Jelajahi"
+            },
+            "detail": {
+                "back": "Katalog",
+                "version": "v{version}",
+                "readinessHeading": "Kesiapan",
+                "readyLine": "Siap: semua yang dibutuhkan sudah tersedia.",
+                "notReadyLine": "{count, plural, other {Belum siap: # koneksi wajib belum ada}}",
+                "blockedLine": "Saat ini tidak tersedia.",
+                "adoptedLine": "Sudah disiapkan di ruang kerja ini.",
+                "uncheckedLine": "Beberapa pemeriksaan tidak merespons tepat waktu. Muat ulang sebentar lagi untuk melihat gambaran lengkapnya.",
+                "providedBy": "Disediakan oleh {name}",
+                "nothingProvides": "Belum ada yang aktif untuk menyediakannya.",
+                "optional": "Opsional",
+                "connectAction": "Hubungkan {capability}",
+                "whenItRuns": "Kapan berjalan",
+                "whatItCosts": "Biayanya",
+                "theSteps": "Langkah-langkahnya",
+                "whatItProduces": "Yang dihasilkan",
+                "whenItAsks": "Kapan berhenti dan bertanya",
+                "itsOwnLimits": "Batasannya sendiri",
+                "whatItMayDoAlone": "Yang boleh dilakukan sendiri",
+                "noConnections": "Tidak perlu koneksi: bisa berjalan dengan yang sudah Anda miliki.",
+                "asksYouFlag": "bertanya kepada Anda",
+                "becomesApproval": "Menjadi permintaan persetujuan",
+                "becomesEscalation": "Menjadi eskalasi",
+                "withRecommendation": "disertai rekomendasi",
+                "tokenRange": "{min}–{max} token per eksekusi",
+                "alwaysAsks": "Awalnya tidak ada yang dilakukan sendiri: setiap tindakan yang diusulkan menunggu persetujuan Anda.",
+                "neverDoes": "Tidak pernah boleh: {actions}",
+                "canGraduate": "Setelah Anda memercayainya, playbook ini dapat diizinkan untuk: {actions}",
+                "noCaps": "Tidak ada batasan yang ditetapkan.",
+                "caps": {
+                    "maxPerRun": "Paling banyak {count} per eksekusi",
+                    "maxSourcesTracked": "Paling banyak {count} sumber",
+                    "maxWordCount": "Paling banyak {count} kata",
+                    "maxDecisionsPerRun": "Paling banyak {count} permintaan keputusan per eksekusi"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Dokumen Basis Pengetahuan",
+                    "mission": "Misi",
+                    "task": "Tugas",
+                    "emailDraft": "Draf email",
+                    "runReceipt": "Tanda terima eksekusi"
+                },
+                "actionTypes": {
+                    "spawnAgent": "memulai agen lain",
+                    "scheduleTask": "menjadwalkan tugas",
+                    "sendMessage": "mengirim pesan",
+                    "budgetOverride": "mengubah anggaran",
+                    "mergePullRequest": "menggabungkan pull request",
+                    "other": "melakukan hal lainnya"
+                },
+                "buildItYourself": "Buat sendiri",
+                "buildItYourselfHint": "Mulailah dari sebuah agen dan ikuti langkah-langkah di atas. Penyiapan playbook dalam satu langkah akan segera hadir.",
+                "providedContentNote": "Teks playbook berasal dari penyedia katalognya dan ditampilkan sebagaimana ditulis oleh penyedia."
+            },
+            "pagination": {
+                "showing": "Menampilkan {from}–{to} dari {total}",
+                "emptyPage": "Tidak ada apa pun di halaman ini.",
+                "previous": "Sebelumnya",
+                "next": "Berikutnya"
+            },
+            "workflows": {
+                "listPages": "Halaman alur kerja",
+                "historyPages": "Halaman riwayat eksekusi",
+                "subtitle": "Alur kerja adalah graf langkah yang Anda simpan sekali dan jalankan berulang kali.",
+                "back": "Katalog",
+                "backToList": "Alur kerja",
+                "run": "Jalankan",
+                "runAria": "Jalankan {name}",
+                "running": "Memulai…",
+                "queued": "Dalam antrean: eksekusi {id}",
+                "runNotQueued": "Eksekusi {id} tercatat, tetapi runtime job tidak menerimanya.",
+                "runFailedToStart": "Eksekusi tidak dapat dimasukkan ke antrean: {reason}",
+                "archivedRefused": "Alur kerja ini diarsipkan. Aktifkan kembali untuk menjalankannya.",
+                "reactivate": "Aktifkan kembali",
+                "reactivateFailed": "Tidak dapat mengaktifkannya kembali: {reason}",
+                "nodes": "{count, plural, other {# node}}",
+                "runs": "{count, plural, other {# eksekusi}}",
+                "lastRun": "Terakhir dijalankan {when}",
+                "neverRun": "Belum pernah dijalankan",
+                "history": "Riwayat eksekusi",
+                "noRuns": "Belum ada eksekusi.",
+                "traceHint": "Buka sebuah eksekusi untuk melihat node mana saja yang berjalan.",
+                "runNotInWorkflow": "Eksekusi itu milik alur kerja lain. Buka salah satu eksekusi alur kerja ini.",
+                "runLabel": "Eksekusi {id}",
+                "stepCount": "{count, plural, other {# langkah}}",
+                "duration": "{seconds} dtk",
+                "nodeOk": "berhasil",
+                "nodeFailed": "gagal",
+                "edgesTraversed": "Sisi yang dilalui",
+                "decisions": "Keputusan",
+                "chose": "{node} memilih \"{choice}\"",
+                "errors": "Kesalahan",
+                "output": "Keluaran",
+                "outputTruncated": "Keluaran dipotong.",
+                "noOutput": "Tidak ada keluaran.",
+                "traceTruncated": "Jejak eksekusi dipotong.",
+                "none": "Tidak ada",
+                "status": {
+                    "draft": "Draf",
+                    "active": "Aktif",
+                    "archived": "Diarsipkan"
+                },
+                "runStatus": {
+                    "queued": "Dalam antrean",
+                    "running": "Berjalan",
+                    "completed": "Selesai",
+                    "failed": "Gagal",
+                    "cancelled": "Dibatalkan"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

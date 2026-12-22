@@ -2454,6 +2454,198 @@
                 "task": "Task"
             }
         },
+        "catalogPage": {
+            "title": "Những gì bạn có thể làm",
+            "subtitle": "Các công việc dựng sẵn mà tác nhân của bạn có thể chạy, cùng mọi khả năng đã có trong không gian làm việc này.",
+            "searchLabel": "Tìm trong danh mục",
+            "searchPlaceholder": "Tìm kiếm…",
+            "searchShortcut": "Nhấn / để tìm kiếm",
+            "searchTooShort": "Nhập ít nhất 2 ký tự để tìm kiếm.",
+            "searchNoResults": "Không có gì khớp với \"{query}\". Hãy thử từ ngắn hơn hoặc xóa tìm kiếm.",
+            "searchClear": "Xóa",
+            "firstVisitBanner": "Chưa thiết lập gì. Hãy bắt đầu với một kịch bản không cần kết nối.",
+            "readyCount": "{ready} trên {total} kịch bản chạy được với những gì bạn đã có.",
+            "seeAll": "Xem tất cả ({count})",
+            "sectionCount": "{count, plural, other {# kết quả}}",
+            "sections": {
+                "playbooks": "Kịch bản",
+                "skills": "Kỹ năng",
+                "workflows": "Quy trình làm việc",
+                "taskTemplates": "Mẫu Task",
+                "startingPoints": "Điểm khởi đầu"
+            },
+            "empty": {
+                "playbooks": "Danh mục kịch bản hiện không khả dụng. Mọi phần khác trên trang này vẫn hoạt động.",
+                "skills": "Bạn chưa cài đặt kỹ năng nào.",
+                "skillsAction": "Duyệt danh mục",
+                "workflows": "Chưa lưu quy trình làm việc nào. Quy trình làm việc là một đồ thị các bước mà bạn lưu một lần và chạy lại nhiều lần.",
+                "taskTemplates": "Chưa có mẫu Task nào. Chỉ với một lần nhấp, mẫu sẽ tạo một Task cùng các Task con.",
+                "taskTemplatesAction": "Tạo mẫu",
+                "noMatches": "Không có kết quả nào trong mục này."
+            },
+            "error": {
+                "section": "Không tải được mục này.",
+                "sectionHint": "Mọi phần khác trên trang này vẫn hoạt động.",
+                "sectionAction": "Thử lại"
+            },
+            "categories": {
+                "reporting": "Báo cáo",
+                "content": "Nội dung",
+                "operations": "Vận hành",
+                "research": "Nghiên cứu",
+                "inbox": "Hộp thư đến"
+            },
+            "filters": {
+                "all": "Tất cả",
+                "categoryGroup": "Lọc kịch bản theo danh mục",
+                "readinessGroup": "Lọc kịch bản theo mức sẵn sàng",
+                "readyNow": "Sẵn sàng ngay",
+                "needsConnection": "Cần kết nối",
+                "alreadySetUp": "Đã thiết lập"
+            },
+            "readiness": {
+                "ready": "Sẵn sàng",
+                "needsConnection": "{count, plural, other {Cần # kết nối}}",
+                "adopted": "Đã thiết lập",
+                "notAvailable": "Không khả dụng"
+            },
+            "cost": {
+                "low": "~5–12 nghìn token",
+                "medium": "~15–60 nghìn token",
+                "high": "~60 nghìn token trở lên",
+                "tooltip": "Số token ước tính cho một lượt chạy. Chi phí thực tế sẽ hiển thị sau khi chạy xong."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Đã cài đặt",
+                "notInstalled": "Chưa cài đặt"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, other {# bước}}",
+                "needApproval": "{count, plural, other {# bước cần phê duyệt}}",
+                "useIt": "Sử dụng",
+                "useItAria": "Sử dụng mẫu {name}"
+            },
+            "startingPoints": {
+                "work": "Blueprint cho Work",
+                "website": "Mẫu trang web",
+                "mission": "Mẫu sứ mệnh",
+                "browse": "Duyệt"
+            },
+            "detail": {
+                "back": "Danh mục",
+                "version": "v{version}",
+                "readinessHeading": "Mức sẵn sàng",
+                "readyLine": "Sẵn sàng: đã có đủ mọi thứ cần thiết.",
+                "notReadyLine": "{count, plural, other {Chưa sẵn sàng: còn thiếu # kết nối bắt buộc}}",
+                "blockedLine": "Hiện không khả dụng.",
+                "adoptedLine": "Đã thiết lập trong không gian làm việc này.",
+                "uncheckedLine": "Một số bước kiểm tra chưa phản hồi kịp. Hãy làm mới trang sau giây lát để xem đầy đủ.",
+                "providedBy": "Cung cấp bởi {name}",
+                "nothingProvides": "Chưa có gì đang bật cung cấp khả năng này.",
+                "optional": "Không bắt buộc",
+                "connectAction": "Kết nối {capability}",
+                "whenItRuns": "Khi nào chạy",
+                "whatItCosts": "Chi phí",
+                "theSteps": "Các bước",
+                "whatItProduces": "Kết quả tạo ra",
+                "whenItAsks": "Khi nào dừng lại và hỏi",
+                "itsOwnLimits": "Giới hạn riêng",
+                "whatItMayDoAlone": "Những việc được tự làm",
+                "noConnections": "Không cần kết nối nào: chạy được với những gì bạn đã có.",
+                "asksYouFlag": "hỏi bạn",
+                "becomesApproval": "Trở thành yêu cầu phê duyệt",
+                "becomesEscalation": "Trở thành yêu cầu chuyển cấp",
+                "withRecommendation": "kèm theo đề xuất",
+                "tokenRange": "{min}–{max} token mỗi lượt chạy",
+                "alwaysAsks": "Ban đầu không tự làm gì cả: mọi hành động được đề xuất đều chờ bạn phê duyệt.",
+                "neverDoes": "Không bao giờ được: {actions}",
+                "canGraduate": "Khi đã tin tưởng, bạn có thể cho phép kịch bản này: {actions}",
+                "noCaps": "Không khai báo giới hạn nào.",
+                "caps": {
+                    "maxPerRun": "Tối đa {count} mỗi lượt chạy",
+                    "maxSourcesTracked": "Tối đa {count} nguồn",
+                    "maxWordCount": "Tối đa {count} từ",
+                    "maxDecisionsPerRun": "Tối đa {count} yêu cầu quyết định mỗi lượt chạy"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Tài liệu trong Cơ sở tri thức",
+                    "mission": "Sứ mệnh",
+                    "task": "Task",
+                    "emailDraft": "Bản nháp email",
+                    "runReceipt": "Biên nhận lượt chạy"
+                },
+                "actionTypes": {
+                    "spawnAgent": "khởi chạy một tác nhân khác",
+                    "scheduleTask": "lên lịch một Task",
+                    "sendMessage": "gửi tin nhắn",
+                    "budgetOverride": "thay đổi ngân sách",
+                    "mergePullRequest": "hợp nhất pull request",
+                    "other": "làm bất cứ việc gì khác"
+                },
+                "buildItYourself": "Tự xây dựng",
+                "buildItYourselfHint": "Hãy bắt đầu từ một tác nhân và làm theo các bước ở trên. Tính năng thiết lập kịch bản chỉ trong một bước sắp ra mắt.",
+                "providedContentNote": "Nội dung kịch bản do nhà cung cấp danh mục cung cấp và được hiển thị đúng như họ đã viết."
+            },
+            "pagination": {
+                "showing": "Hiển thị {from}–{to} trong {total}",
+                "emptyPage": "Không có gì trên trang này.",
+                "previous": "Trước",
+                "next": "Tiếp theo"
+            },
+            "workflows": {
+                "listPages": "Các trang quy trình làm việc",
+                "historyPages": "Các trang lịch sử chạy",
+                "subtitle": "Quy trình làm việc là một đồ thị các bước mà bạn lưu một lần và chạy lại nhiều lần.",
+                "back": "Danh mục",
+                "backToList": "Quy trình làm việc",
+                "run": "Chạy",
+                "runAria": "Chạy {name}",
+                "running": "Đang bắt đầu…",
+                "queued": "Đã đưa vào hàng đợi: lượt chạy {id}",
+                "runNotQueued": "Lượt chạy {id} đã được ghi nhận, nhưng môi trường chạy tác vụ nền không tiếp nhận.",
+                "runFailedToStart": "Không thể đưa lượt chạy vào hàng đợi: {reason}",
+                "archivedRefused": "Quy trình làm việc này đã được lưu trữ. Hãy kích hoạt lại để chạy.",
+                "reactivate": "Kích hoạt lại",
+                "reactivateFailed": "Không thể kích hoạt lại: {reason}",
+                "nodes": "{count, plural, other {# nút}}",
+                "runs": "{count, plural, other {# lượt chạy}}",
+                "lastRun": "Chạy lần cuối {when}",
+                "neverRun": "Chưa chạy lần nào",
+                "history": "Lịch sử chạy",
+                "noRuns": "Chưa có lượt chạy nào.",
+                "traceHint": "Mở một lượt chạy để xem những nút nào đã chạy.",
+                "runNotInWorkflow": "Lượt chạy đó thuộc về một quy trình làm việc khác. Hãy mở một lượt chạy của quy trình này.",
+                "runLabel": "Lượt chạy {id}",
+                "stepCount": "{count, plural, other {# bước}}",
+                "duration": "{seconds} giây",
+                "nodeOk": "thành công",
+                "nodeFailed": "thất bại",
+                "edgesTraversed": "Các cạnh đã đi qua",
+                "decisions": "Quyết định",
+                "chose": "{node} đã chọn \"{choice}\"",
+                "errors": "Lỗi",
+                "output": "Đầu ra",
+                "outputTruncated": "Đầu ra đã bị cắt bớt.",
+                "noOutput": "Không có đầu ra.",
+                "traceTruncated": "Dấu vết thực thi đã bị cắt bớt.",
+                "none": "Không có",
+                "status": {
+                    "draft": "Bản nháp",
+                    "active": "Đang hoạt động",
+                    "archived": "Đã lưu trữ"
+                },
+                "runStatus": {
+                    "queued": "Trong hàng đợi",
+                    "running": "Đang chạy",
+                    "completed": "Hoàn thành",
+                    "failed": "Thất bại",
+                    "cancelled": "Đã hủy"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

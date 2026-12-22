@@ -2454,6 +2454,198 @@
                 "task": "Görev"
             }
         },
+        "catalogPage": {
+            "title": "Neler yapabilirsiniz",
+            "subtitle": "Ajanlarınızın çalıştırabileceği hazır işler ve bu çalışma alanında zaten bulunan tüm yetkinlikler.",
+            "searchLabel": "Katalogda ara",
+            "searchPlaceholder": "Ara…",
+            "searchShortcut": "Aramak için / tuşuna basın",
+            "searchTooShort": "Aramak için en az 2 karakter yazın.",
+            "searchNoResults": "\"{query}\" ile eşleşen bir şey yok. Daha kısa bir kelime deneyin veya aramayı temizleyin.",
+            "searchClear": "Temizle",
+            "firstVisitBanner": "Henüz hiçbir şey kurulmadı. Bağlantı gerektirmeyen biriyle başlayın.",
+            "readyCount": "{total} senaryodan {ready} tanesi elinizdekilerle çalışır.",
+            "seeAll": "Tümünü gör ({count})",
+            "sectionCount": "{count, plural, one {# sonuç} other {# sonuç}}",
+            "sections": {
+                "playbooks": "Senaryolar",
+                "skills": "Yetenekler",
+                "workflows": "İş akışları",
+                "taskTemplates": "Görev şablonları",
+                "startingPoints": "Başlangıç noktaları"
+            },
+            "empty": {
+                "playbooks": "Senaryo kataloğu şu anda kullanılamıyor. Bu sayfadaki diğer her şey çalışmaya devam ediyor.",
+                "skills": "Henüz hiç yetenek yüklemediniz.",
+                "skillsAction": "Kataloğa göz at",
+                "workflows": "Kayıtlı iş akışı yok. İş akışı, bir kez kaydedip tekrar tekrar çalıştırdığınız bir adım grafiğidir.",
+                "taskTemplates": "Henüz görev şablonu yok. Şablon, tek tıklamayla bir görev ve alt görevlerini oluşturur.",
+                "taskTemplatesAction": "Şablon oluştur",
+                "noMatches": "Bu bölümde eşleşme yok."
+            },
+            "error": {
+                "section": "Bu bölüm yüklenemedi.",
+                "sectionHint": "Bu sayfadaki diğer her şey çalışmaya devam ediyor.",
+                "sectionAction": "Tekrar dene"
+            },
+            "categories": {
+                "reporting": "Raporlama",
+                "content": "İçerik",
+                "operations": "Operasyonlar",
+                "research": "Araştırma",
+                "inbox": "Gelen kutusu"
+            },
+            "filters": {
+                "all": "Tümü",
+                "categoryGroup": "Senaryoları kategoriye göre filtrele",
+                "readinessGroup": "Senaryoları hazırlık durumuna göre filtrele",
+                "readyNow": "Şimdi hazır",
+                "needsConnection": "Bağlantı gerekiyor",
+                "alreadySetUp": "Zaten kurulu"
+            },
+            "readiness": {
+                "ready": "Hazır",
+                "needsConnection": "{count, plural, one {# bağlantı gerekiyor} other {# bağlantı gerekiyor}}",
+                "adopted": "Zaten kurulu",
+                "notAvailable": "Kullanılamıyor"
+            },
+            "cost": {
+                "low": "~5–12 bin token",
+                "medium": "~15–60 bin token",
+                "high": "~60 bin token ve üzeri",
+                "tooltip": "Bir çalıştırma için tahmini token sayısı. Gerçek maliyet, çalıştırıldıktan sonra görünür."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Yüklü",
+                "notInstalled": "Yüklü değil"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# adım} other {# adım}}",
+                "needApproval": "{count, plural, one {# tanesi onay gerektiriyor} other {# tanesi onay gerektiriyor}}",
+                "useIt": "Kullan",
+                "useItAria": "{name} şablonunu kullan"
+            },
+            "startingPoints": {
+                "work": "Work Blueprint’leri",
+                "website": "Web sitesi şablonları",
+                "mission": "Misyon şablonları",
+                "browse": "Göz at"
+            },
+            "detail": {
+                "back": "Katalog",
+                "version": "v{version}",
+                "readinessHeading": "Hazırlık durumu",
+                "readyLine": "Hazır: ihtiyaç duyduğu her şey mevcut.",
+                "notReadyLine": "{count, plural, one {Hazır değil: gerekli # bağlantı eksik} other {Hazır değil: gerekli # bağlantı eksik}}",
+                "blockedLine": "Şu anda kullanılamıyor.",
+                "adoptedLine": "Bu çalışma alanında zaten kurulu.",
+                "uncheckedLine": "Bazı kontroller zamanında yanıt vermedi. Tam durumu görmek için birazdan sayfayı yenileyin.",
+                "providedBy": "Sağlayan: {name}",
+                "nothingProvides": "Etkin olan hiçbir şey bunu sağlamıyor.",
+                "optional": "İsteğe bağlı",
+                "connectAction": "Bağla: {capability}",
+                "whenItRuns": "Ne zaman çalışır",
+                "whatItCosts": "Maliyeti",
+                "theSteps": "Adımlar",
+                "whatItProduces": "Ne üretir",
+                "whenItAsks": "Ne zaman durup sorar",
+                "itsOwnLimits": "Kendi sınırları",
+                "whatItMayDoAlone": "Tek başına neler yapabilir",
+                "noConnections": "Bağlantı gerekmiyor: elinizdekilerle çalışır.",
+                "asksYouFlag": "size sorar",
+                "becomesApproval": "Onay isteğine dönüşür",
+                "becomesEscalation": "Eskalasyona dönüşür",
+                "withRecommendation": "ekinde bir öneriyle birlikte",
+                "tokenRange": "Çalıştırma başına {min}–{max} token",
+                "alwaysAsks": "Başlangıçta tek başına hiçbir şey yapmaz: önerdiği her eylem onayınızı bekler.",
+                "neverDoes": "Asla yapamayacakları: {actions}",
+                "canGraduate": "Ona güvendiğinizde izin verebilecekleriniz: {actions}",
+                "noCaps": "Belirtilmiş bir sınır yok.",
+                "caps": {
+                    "maxPerRun": "Çalıştırma başına en fazla {count}",
+                    "maxSourcesTracked": "En fazla {count} kaynak",
+                    "maxWordCount": "En fazla {count} kelime",
+                    "maxDecisionsPerRun": "Çalıştırma başına en fazla {count} karar isteği"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Bilgi Tabanı belgesi",
+                    "mission": "Misyon",
+                    "task": "Görev",
+                    "emailDraft": "E-posta taslağı",
+                    "runReceipt": "Çalıştırma fişi"
+                },
+                "actionTypes": {
+                    "spawnAgent": "başka bir ajan başlatmak",
+                    "scheduleTask": "görev zamanlamak",
+                    "sendMessage": "mesaj göndermek",
+                    "budgetOverride": "bütçe değiştirmek",
+                    "mergePullRequest": "pull request birleştirmek",
+                    "other": "başka herhangi bir şey yapmak"
+                },
+                "buildItYourself": "Kendiniz oluşturun",
+                "buildItYourselfHint": "Bir ajanla başlayın ve yukarıdaki adımları izleyin. Senaryolar için tek adımda kurulum yakında geliyor.",
+                "providedContentNote": "Senaryo metni katalog sağlayıcısından gelir ve sağlayıcının yazdığı şekilde gösterilir."
+            },
+            "pagination": {
+                "showing": "{from}–{to} / {total} gösteriliyor",
+                "emptyPage": "Bu sayfada bir şey yok.",
+                "previous": "Önceki",
+                "next": "Sonraki"
+            },
+            "workflows": {
+                "listPages": "İş akışı sayfaları",
+                "historyPages": "Çalıştırma geçmişi sayfaları",
+                "subtitle": "İş akışı, bir kez kaydedip tekrar tekrar çalıştırdığınız bir adım grafiğidir.",
+                "back": "Katalog",
+                "backToList": "İş akışları",
+                "run": "Çalıştır",
+                "runAria": "Çalıştır: {name}",
+                "running": "Başlatılıyor…",
+                "queued": "Sıraya alındı: çalıştırma {id}",
+                "runNotQueued": "{id} numaralı çalıştırma kaydedildi, ancak iş çalıştırma ortamı bunu kabul etmedi.",
+                "runFailedToStart": "Çalıştırma sıraya alınamadı: {reason}",
+                "archivedRefused": "Bu iş akışı arşivlenmiş. Çalıştırmak için yeniden etkinleştirin.",
+                "reactivate": "Yeniden etkinleştir",
+                "reactivateFailed": "Yeniden etkinleştirilemedi: {reason}",
+                "nodes": "{count, plural, one {# düğüm} other {# düğüm}}",
+                "runs": "{count, plural, one {# çalıştırma} other {# çalıştırma}}",
+                "lastRun": "Son çalıştırma {when}",
+                "neverRun": "Hiç çalıştırılmadı",
+                "history": "Çalıştırma geçmişi",
+                "noRuns": "Henüz çalıştırma yok.",
+                "traceHint": "Hangi düğümlerin çalıştığını görmek için bir çalıştırmayı açın.",
+                "runNotInWorkflow": "Bu çalıştırma başka bir iş akışına ait. Onun yerine bu iş akışının çalıştırmalarından birini açın.",
+                "runLabel": "Çalıştırma {id}",
+                "stepCount": "{count, plural, one {# adım} other {# adım}}",
+                "duration": "{seconds} sn",
+                "nodeOk": "tamam",
+                "nodeFailed": "başarısız",
+                "edgesTraversed": "Geçilen kenarlar",
+                "decisions": "Kararlar",
+                "chose": "{node} şunu seçti: \"{choice}\"",
+                "errors": "Hatalar",
+                "output": "Çıktı",
+                "outputTruncated": "Çıktı kısaltıldı.",
+                "noOutput": "Çıktı yok.",
+                "traceTruncated": "İz kaydı kısaltıldı.",
+                "none": "Yok",
+                "status": {
+                    "draft": "Taslak",
+                    "active": "Etkin",
+                    "archived": "Arşivlendi"
+                },
+                "runStatus": {
+                    "queued": "Sırada",
+                    "running": "Çalışıyor",
+                    "completed": "Tamamlandı",
+                    "failed": "Başarısız",
+                    "cancelled": "İptal edildi"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

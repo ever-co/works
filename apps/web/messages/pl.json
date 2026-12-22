@@ -2454,6 +2454,198 @@
                 "task": "Zadanie"
             }
         },
+        "catalogPage": {
+            "title": "Co możesz zrobić",
+            "subtitle": "Gotowe zadania dla Twoich agentów i wszystkie możliwości, które są już w tym obszarze roboczym.",
+            "searchLabel": "Szukaj w katalogu",
+            "searchPlaceholder": "Szukaj…",
+            "searchShortcut": "Naciśnij /, aby wyszukać",
+            "searchTooShort": "Wpisz co najmniej 2 znaki, aby wyszukać.",
+            "searchNoResults": "Nic nie pasuje do „{query}”. Spróbuj krótszego słowa lub wyczyść wyszukiwanie.",
+            "searchClear": "Wyczyść",
+            "firstVisitBanner": "Nic jeszcze nie skonfigurowano. Zacznij od czegoś, co nie wymaga połączeń.",
+            "readyCount": "Działa z tym, co już masz: {ready} z {total}.",
+            "seeAll": "Pokaż wszystkie ({count})",
+            "sectionCount": "{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}",
+            "sections": {
+                "playbooks": "Scenariusze",
+                "skills": "Umiejętności",
+                "workflows": "Przepływy pracy",
+                "taskTemplates": "Szablony zadań",
+                "startingPoints": "Od czego zacząć"
+            },
+            "empty": {
+                "playbooks": "Katalog scenariuszy jest teraz niedostępny. Wszystko inne na tej stronie działa.",
+                "skills": "Nie masz jeszcze zainstalowanych umiejętności.",
+                "skillsAction": "Przeglądaj katalog",
+                "workflows": "Brak zapisanych przepływów pracy. Przepływ pracy to graf kroków, który zapisujesz raz i uruchamiasz ponownie.",
+                "taskTemplates": "Nie ma jeszcze szablonów zadań. Szablon jednym kliknięciem tworzy zadanie i jego podzadania.",
+                "taskTemplatesAction": "Utwórz szablon",
+                "noMatches": "Brak wyników w tej sekcji."
+            },
+            "error": {
+                "section": "Ta sekcja się nie wczytała.",
+                "sectionHint": "Wszystko inne na tej stronie działa.",
+                "sectionAction": "Spróbuj ponownie"
+            },
+            "categories": {
+                "reporting": "Raportowanie",
+                "content": "Zawartość",
+                "operations": "Operacje",
+                "research": "Badania",
+                "inbox": "Skrzynka odbiorcza"
+            },
+            "filters": {
+                "all": "Wszystkie",
+                "categoryGroup": "Filtruj scenariusze według kategorii",
+                "readinessGroup": "Filtruj scenariusze według gotowości",
+                "readyNow": "Gotowe do użycia",
+                "needsConnection": "Wymaga połączenia",
+                "alreadySetUp": "Już skonfigurowane"
+            },
+            "readiness": {
+                "ready": "Gotowe",
+                "needsConnection": "{count, plural, one {Wymaga # połączenia} few {Wymaga # połączeń} many {Wymaga # połączeń} other {Wymaga # połączenia}}",
+                "adopted": "Już skonfigurowane",
+                "notAvailable": "Niedostępne"
+            },
+            "cost": {
+                "low": "~5–12 tys. tokenów",
+                "medium": "~15–60 tys. tokenów",
+                "high": "od ~60 tys. tokenów",
+                "tooltip": "Szacowana liczba tokenów na jedno uruchomienie. Rzeczywisty koszt pojawi się po uruchomieniu."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "Zainstalowana",
+                "notInstalled": "Niezainstalowana"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}",
+                "needApproval": "{count, plural, one {# wymaga zatwierdzenia} few {# wymagają zatwierdzenia} many {# wymaga zatwierdzenia} other {# wymaga zatwierdzenia}}",
+                "useIt": "Użyj",
+                "useItAria": "Użyj szablonu {name}"
+            },
+            "startingPoints": {
+                "work": "Szablony Work",
+                "website": "Szablony stron internetowych",
+                "mission": "Szablony misji",
+                "browse": "Przeglądaj"
+            },
+            "detail": {
+                "back": "Katalog",
+                "version": "v{version}",
+                "readinessHeading": "Gotowość",
+                "readyLine": "Gotowe: wszystko, czego potrzeba, jest dostępne.",
+                "notReadyLine": "{count, plural, one {Niegotowe: brakuje # wymaganego połączenia} few {Niegotowe: brakuje # wymaganych połączeń} many {Niegotowe: brakuje # wymaganych połączeń} other {Niegotowe: brakuje # wymaganego połączenia}}",
+                "blockedLine": "Teraz niedostępne.",
+                "adoptedLine": "Już skonfigurowane w tym obszarze roboczym.",
+                "uncheckedLine": "Niektóre kontrole nie odpowiedziały na czas. Odśwież za chwilę, aby zobaczyć pełny obraz.",
+                "providedBy": "Zapewnia {name}",
+                "nothingProvides": "Nie zapewnia tego żadna włączona wtyczka.",
+                "optional": "Opcjonalne",
+                "connectAction": "Połącz: {capability}",
+                "whenItRuns": "Kiedy się uruchamia",
+                "whatItCosts": "Ile kosztuje",
+                "theSteps": "Kroki",
+                "whatItProduces": "Co powstaje w wyniku",
+                "whenItAsks": "Kiedy się zatrzymuje i pyta",
+                "itsOwnLimits": "Własne limity",
+                "whatItMayDoAlone": "Co może robić samodzielnie",
+                "noConnections": "Nic: działa z tym, co już masz.",
+                "asksYouFlag": "pyta Ciebie",
+                "becomesApproval": "Staje się prośbą o zatwierdzenie",
+                "becomesEscalation": "Staje się eskalacją",
+                "withRecommendation": "z dołączoną rekomendacją",
+                "tokenRange": "{min}–{max} tokenów na uruchomienie",
+                "alwaysAsks": "Na początku nic: każde proponowane działanie czeka na Twoje zatwierdzenie.",
+                "neverDoes": "Zawsze zabronione: {actions}",
+                "canGraduate": "Gdy nabierzesz zaufania do scenariusza, możesz mu pozwolić na: {actions}",
+                "noCaps": "Nie zadeklarowano limitów.",
+                "caps": {
+                    "maxPerRun": "Najwyżej {count} na uruchomienie",
+                    "maxSourcesTracked": "Źródła: najwyżej {count}",
+                    "maxWordCount": "Słowa: najwyżej {count}",
+                    "maxDecisionsPerRun": "Decyzje do podjęcia przez Ciebie na uruchomienie: najwyżej {count}"
+                },
+                "artefactKinds": {
+                    "kbDocument": "Dokument bazy wiedzy",
+                    "mission": "Misja",
+                    "task": "Zadanie",
+                    "emailDraft": "Szkic e-maila",
+                    "runReceipt": "Potwierdzenie uruchomienia"
+                },
+                "actionTypes": {
+                    "spawnAgent": "uruchamianie innego agenta",
+                    "scheduleTask": "planowanie zadań",
+                    "sendMessage": "wysyłanie wiadomości",
+                    "budgetOverride": "zmienianie budżetu",
+                    "mergePullRequest": "scalanie pull requestów",
+                    "other": "cokolwiek innego"
+                },
+                "buildItYourself": "Zbuduj samodzielnie",
+                "buildItYourselfHint": "Zacznij od agenta i wykonaj powyższe kroki. Konfiguracja scenariuszy w jednym kroku pojawi się wkrótce.",
+                "providedContentNote": "Tekst scenariusza pochodzi od dostawcy katalogu i jest wyświetlany w oryginalnym brzmieniu."
+            },
+            "pagination": {
+                "showing": "Pokazywanie {from}–{to} z {total}",
+                "emptyPage": "Na tej stronie nic nie ma.",
+                "previous": "Poprzednia",
+                "next": "Następna"
+            },
+            "workflows": {
+                "listPages": "Strony przepływów pracy",
+                "historyPages": "Strony historii uruchomień",
+                "subtitle": "Przepływ pracy to graf kroków, który zapisujesz raz i uruchamiasz ponownie.",
+                "back": "Katalog",
+                "backToList": "Przepływy pracy",
+                "run": "Uruchom",
+                "runAria": "Uruchom {name}",
+                "running": "Uruchamianie…",
+                "queued": "W kolejce: uruchomienie {id}",
+                "runNotQueued": "Uruchomienie {id} zostało zapisane, ale środowisko wykonawcze zadań go nie przyjęło.",
+                "runFailedToStart": "Nie udało się dodać uruchomienia do kolejki: {reason}",
+                "archivedRefused": "Ten przepływ pracy jest zarchiwizowany. Aktywuj go ponownie, aby go uruchomić.",
+                "reactivate": "Aktywuj ponownie",
+                "reactivateFailed": "Nie udało się ponownie aktywować: {reason}",
+                "nodes": "{count, plural, one {# węzeł} few {# węzły} many {# węzłów} other {# węzła}}",
+                "runs": "{count, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}",
+                "lastRun": "Ostatnie uruchomienie {when}",
+                "neverRun": "Jeszcze nie uruchomiono",
+                "history": "Historia uruchomień",
+                "noRuns": "Brak uruchomień.",
+                "traceHint": "Otwórz uruchomienie, aby zobaczyć, które węzły zostały wykonane.",
+                "runNotInWorkflow": "To uruchomienie należy do innego przepływu pracy. Otwórz jedno z uruchomień bieżącego.",
+                "runLabel": "Uruchomienie {id}",
+                "stepCount": "{count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}",
+                "duration": "{seconds} s",
+                "nodeOk": "sukces",
+                "nodeFailed": "niepowodzenie",
+                "edgesTraversed": "Przebyte krawędzie",
+                "decisions": "Decyzje",
+                "chose": "{node}: wybrano „{choice}”",
+                "errors": "Błędy",
+                "output": "Wynik",
+                "outputTruncated": "Wynik został przycięty.",
+                "noOutput": "Brak wyniku.",
+                "traceTruncated": "Ślad został przycięty.",
+                "none": "Brak",
+                "status": {
+                    "draft": "Szkic",
+                    "active": "Aktywny",
+                    "archived": "Zarchiwizowany"
+                },
+                "runStatus": {
+                    "queued": "W kolejce",
+                    "running": "W toku",
+                    "completed": "Ukończone",
+                    "failed": "Niepowodzenie",
+                    "cancelled": "Anulowane"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

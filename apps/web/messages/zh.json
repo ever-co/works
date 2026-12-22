@@ -2454,6 +2454,198 @@
                 "task": "任务"
             }
         },
+        "catalogPage": {
+            "title": "您可以做什么",
+            "subtitle": "代理可以直接运行的现成剧本，以及此工作区中已有的全部能力。",
+            "searchLabel": "搜索目录",
+            "searchPlaceholder": "搜索…",
+            "searchShortcut": "按 / 搜索",
+            "searchTooShort": "请至少输入 2 个字符进行搜索。",
+            "searchNoResults": "没有与“{query}”匹配的内容。请尝试更短的词，或清除搜索。",
+            "searchClear": "清除",
+            "firstVisitBanner": "还没有任何设置。先从一个无需连接的开始吧。",
+            "readyCount": "共 {total} 个，其中 {ready} 个用您现有的配置即可运行。",
+            "seeAll": "查看全部 ({count})",
+            "sectionCount": "{count, plural, other {# 个结果}}",
+            "sections": {
+                "playbooks": "剧本",
+                "skills": "技能",
+                "workflows": "工作流",
+                "taskTemplates": "任务模板",
+                "startingPoints": "起点"
+            },
+            "empty": {
+                "playbooks": "剧本目录目前不可用。此页面的其他内容仍可正常使用。",
+                "skills": "您还没有安装任何技能。",
+                "skillsAction": "浏览目录",
+                "workflows": "没有已保存的工作流。工作流是由步骤组成的图，保存一次即可反复运行。",
+                "taskTemplates": "还没有任务模板。使用模板，单击一次即可创建任务及其子任务。",
+                "taskTemplatesAction": "创建一个",
+                "noMatches": "此部分没有匹配项。"
+            },
+            "error": {
+                "section": "此部分未能加载。",
+                "sectionHint": "此页面的其他内容仍可正常使用。",
+                "sectionAction": "重试"
+            },
+            "categories": {
+                "reporting": "报告",
+                "content": "内容",
+                "operations": "运营",
+                "research": "研究",
+                "inbox": "收件箱"
+            },
+            "filters": {
+                "all": "全部",
+                "categoryGroup": "按类别筛选剧本",
+                "readinessGroup": "按就绪状态筛选剧本",
+                "readyNow": "立即可用",
+                "needsConnection": "需要连接",
+                "alreadySetUp": "已设置"
+            },
+            "readiness": {
+                "ready": "就绪",
+                "needsConnection": "{count, plural, other {需要 # 个连接}}",
+                "adopted": "已设置",
+                "notAvailable": "不可用"
+            },
+            "cost": {
+                "low": "约 5–12k 令牌",
+                "medium": "约 15–60k 令牌",
+                "high": "约 60k 令牌以上",
+                "tooltip": "单次运行的预估令牌数。实际费用会在运行后显示。"
+            },
+            "card": {
+                "ariaLabel": "{title}，{category}，{readiness}"
+            },
+            "skills": {
+                "installed": "已安装",
+                "notInstalled": "未安装"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, other {# 个步骤}}",
+                "needApproval": "{count, plural, other {# 个需要批准}}",
+                "useIt": "使用",
+                "useItAria": "使用 {name} 模板"
+            },
+            "startingPoints": {
+                "work": "Work 蓝图",
+                "website": "网站模板",
+                "mission": "Mission 模板",
+                "browse": "浏览"
+            },
+            "detail": {
+                "back": "目录",
+                "version": "v{version}",
+                "readinessHeading": "就绪状态",
+                "readyLine": "已就绪：所需的一切都可用。",
+                "notReadyLine": "{count, plural, other {未就绪：缺少 # 个必需的连接}}",
+                "blockedLine": "目前不可用。",
+                "adoptedLine": "已在此工作区中设置。",
+                "uncheckedLine": "部分检查未及时响应。请稍后刷新以查看完整情况。",
+                "providedBy": "由 {name} 提供",
+                "nothingProvides": "已启用的项目均不提供此能力。",
+                "optional": "可选",
+                "connectAction": "连接 {capability}",
+                "whenItRuns": "何时运行",
+                "whatItCosts": "费用",
+                "theSteps": "步骤",
+                "whatItProduces": "产出内容",
+                "whenItAsks": "何时停下来询问",
+                "itsOwnLimits": "自身限制",
+                "whatItMayDoAlone": "可自行执行的操作",
+                "noConnections": "无需连接，用您现有的配置即可运行。",
+                "asksYouFlag": "会询问您",
+                "becomesApproval": "转为审批请求",
+                "becomesEscalation": "转为上报事项",
+                "withRecommendation": "并附上建议",
+                "tokenRange": "每次运行 {min}–{max} 个令牌",
+                "alwaysAsks": "起初不会自行执行任何操作：它提议的每项操作都会等待您批准。",
+                "neverDoes": "绝不会：{actions}",
+                "canGraduate": "在您信任它之后，可以允许它：{actions}",
+                "noCaps": "未声明任何限制。",
+                "caps": {
+                    "maxPerRun": "每次运行最多 {count} 个",
+                    "maxSourcesTracked": "最多 {count} 个来源",
+                    "maxWordCount": "最多 {count} 个词",
+                    "maxDecisionsPerRun": "每次运行最多提出 {count} 项决策"
+                },
+                "artefactKinds": {
+                    "kbDocument": "知识库文档",
+                    "mission": "Mission",
+                    "task": "任务",
+                    "emailDraft": "电子邮件草稿",
+                    "runReceipt": "运行明细"
+                },
+                "actionTypes": {
+                    "spawnAgent": "启动其他代理",
+                    "scheduleTask": "安排任务",
+                    "sendMessage": "发送消息",
+                    "budgetOverride": "更改预算",
+                    "mergePullRequest": "合并拉取请求",
+                    "other": "执行任何其他操作"
+                },
+                "buildItYourself": "自行搭建",
+                "buildItYourselfHint": "从一个代理开始，按照上面的步骤操作。剧本的一步式设置即将推出。",
+                "providedContentNote": "剧本文字来自其目录提供方，并按提供方的原文显示。"
+            },
+            "pagination": {
+                "showing": "显示 {from}–{to} / {total}",
+                "emptyPage": "此页没有内容。",
+                "previous": "上一页",
+                "next": "下一页"
+            },
+            "workflows": {
+                "listPages": "工作流分页",
+                "historyPages": "运行记录分页",
+                "subtitle": "工作流是由步骤组成的图，保存一次即可反复运行。",
+                "back": "目录",
+                "backToList": "工作流",
+                "run": "运行",
+                "runAria": "运行 {name}",
+                "running": "正在启动…",
+                "queued": "已排队：运行 {id}",
+                "runNotQueued": "运行 {id} 已记录，但作业运行时未接受它。",
+                "runFailedToStart": "无法将运行加入队列：{reason}",
+                "archivedRefused": "此工作流已归档。请重新启用后再运行。",
+                "reactivate": "重新启用",
+                "reactivateFailed": "无法重新启用：{reason}",
+                "nodes": "{count, plural, other {# 个节点}}",
+                "runs": "{count, plural, other {# 次运行}}",
+                "lastRun": "上次运行：{when}",
+                "neverRun": "从未运行",
+                "history": "运行记录",
+                "noRuns": "暂无运行。",
+                "traceHint": "打开一次运行，查看运行了哪些节点。",
+                "runNotInWorkflow": "该运行属于其他工作流。请打开此工作流的运行。",
+                "runLabel": "运行 {id}",
+                "stepCount": "{count, plural, other {# 个步骤}}",
+                "duration": "{seconds} 秒",
+                "nodeOk": "成功",
+                "nodeFailed": "失败",
+                "edgesTraversed": "经过的边",
+                "decisions": "决策",
+                "chose": "{node} 选择了“{choice}”",
+                "errors": "错误",
+                "output": "输出",
+                "outputTruncated": "输出已截断。",
+                "noOutput": "没有输出。",
+                "traceTruncated": "跟踪记录已截断。",
+                "none": "无",
+                "status": {
+                    "draft": "草稿",
+                    "active": "已启用",
+                    "archived": "已归档"
+                },
+                "runStatus": {
+                    "queued": "排队中",
+                    "running": "运行中",
+                    "completed": "已完成",
+                    "failed": "失败",
+                    "cancelled": "已取消"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

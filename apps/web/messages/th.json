@@ -2454,6 +2454,198 @@
                 "task": "งาน"
             }
         },
+        "catalogPage": {
+            "title": "สิ่งที่คุณทำได้",
+            "subtitle": "งานสำเร็จรูปที่เอเจนต์ของคุณรันได้ และความสามารถทั้งหมดที่มีอยู่แล้วในพื้นที่ทำงานนี้",
+            "searchLabel": "ค้นหาในแคตตาล็อก",
+            "searchPlaceholder": "ค้นหา…",
+            "searchShortcut": "กด / เพื่อค้นหา",
+            "searchTooShort": "พิมพ์อย่างน้อย 2 อักขระเพื่อค้นหา",
+            "searchNoResults": "ไม่มีรายการที่ตรงกับ \"{query}\" ลองใช้คำที่สั้นลงหรือล้างการค้นหา",
+            "searchClear": "ล้าง",
+            "firstVisitBanner": "ยังไม่ได้ตั้งค่าอะไร เริ่มจากรายการที่ไม่ต้องใช้การเชื่อมต่อ",
+            "readyCount": "ใช้งานได้ {ready} จาก {total} รายการด้วยสิ่งที่คุณมีอยู่แล้ว",
+            "seeAll": "ดูทั้งหมด ({count})",
+            "sectionCount": "{count, plural, other {# ผลลัพธ์}}",
+            "sections": {
+                "playbooks": "เพลย์บุ๊ก",
+                "skills": "ทักษะ",
+                "workflows": "เวิร์กโฟลว์",
+                "taskTemplates": "เทมเพลตงาน",
+                "startingPoints": "จุดเริ่มต้น"
+            },
+            "empty": {
+                "playbooks": "แคตตาล็อกเพลย์บุ๊กไม่พร้อมใช้งานในขณะนี้ ส่วนอื่นๆ ในหน้านี้ยังใช้งานได้ตามปกติ",
+                "skills": "คุณยังไม่ได้ติดตั้งทักษะใดๆ",
+                "skillsAction": "เรียกดูแคตตาล็อก",
+                "workflows": "ยังไม่มีเวิร์กโฟลว์ที่บันทึกไว้ เวิร์กโฟลว์คือกราฟของขั้นตอนที่คุณบันทึกครั้งเดียวแล้วรันซ้ำได้",
+                "taskTemplates": "ยังไม่มีเทมเพลตงาน เทมเพลตช่วยสร้างงานพร้อมงานย่อยได้ในคลิกเดียว",
+                "taskTemplatesAction": "สร้างเทมเพลต",
+                "noMatches": "ไม่มีรายการที่ตรงกันในส่วนนี้"
+            },
+            "error": {
+                "section": "โหลดส่วนนี้ไม่สำเร็จ",
+                "sectionHint": "ส่วนอื่นๆ ในหน้านี้ยังใช้งานได้ตามปกติ",
+                "sectionAction": "ลองอีกครั้ง"
+            },
+            "categories": {
+                "reporting": "การรายงาน",
+                "content": "เนื้อหา",
+                "operations": "การดำเนินงาน",
+                "research": "งานวิจัย",
+                "inbox": "กล่องจดหมาย"
+            },
+            "filters": {
+                "all": "ทั้งหมด",
+                "categoryGroup": "กรองเพลย์บุ๊กตามหมวดหมู่",
+                "readinessGroup": "กรองเพลย์บุ๊กตามความพร้อม",
+                "readyNow": "พร้อมใช้ทันที",
+                "needsConnection": "ต้องมีการเชื่อมต่อ",
+                "alreadySetUp": "ตั้งค่าแล้ว"
+            },
+            "readiness": {
+                "ready": "พร้อม",
+                "needsConnection": "{count, plural, other {ต้องใช้ # การเชื่อมต่อ}}",
+                "adopted": "ตั้งค่าแล้ว",
+                "notAvailable": "ไม่พร้อมใช้งาน"
+            },
+            "cost": {
+                "low": "~5–12k โทเค็น",
+                "medium": "~15–60k โทเค็น",
+                "high": "~60k+ โทเค็น",
+                "tooltip": "จำนวนโทเค็นโดยประมาณต่อการรันหนึ่งครั้ง ค่าใช้จ่ายจริงจะแสดงหลังจากรันแล้ว"
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "ติดตั้งแล้ว",
+                "notInstalled": "ยังไม่ได้ติดตั้ง"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, other {# ขั้นตอน}}",
+                "needApproval": "{count, plural, other {ต้องได้รับอนุมัติ # ขั้นตอน}}",
+                "useIt": "ใช้",
+                "useItAria": "ใช้เทมเพลต {name}"
+            },
+            "startingPoints": {
+                "work": "Blueprint ของ Work",
+                "website": "เทมเพลตเว็บไซต์",
+                "mission": "เทมเพลตภารกิจ",
+                "browse": "เรียกดู"
+            },
+            "detail": {
+                "back": "แคตตาล็อก",
+                "version": "v{version}",
+                "readinessHeading": "ความพร้อม",
+                "readyLine": "พร้อม: มีทุกอย่างที่ต้องใช้ครบแล้ว",
+                "notReadyLine": "{count, plural, other {ยังไม่พร้อม: ขาดการเชื่อมต่อที่จำเป็น # รายการ}}",
+                "blockedLine": "ไม่พร้อมใช้งานในขณะนี้",
+                "adoptedLine": "ตั้งค่าไว้แล้วในพื้นที่ทำงานนี้",
+                "uncheckedLine": "การตรวจสอบบางรายการตอบกลับไม่ทันเวลา รีเฟรชอีกครั้งในอีกสักครู่เพื่อดูข้อมูลทั้งหมด",
+                "providedBy": "ให้บริการโดย {name}",
+                "nothingProvides": "ยังไม่มีสิ่งที่เปิดใช้งานอยู่รองรับความสามารถนี้",
+                "optional": "ไม่บังคับ",
+                "connectAction": "เชื่อมต่อ {capability}",
+                "whenItRuns": "รันเมื่อใด",
+                "whatItCosts": "ค่าใช้จ่าย",
+                "theSteps": "ขั้นตอน",
+                "whatItProduces": "ผลงานที่ได้",
+                "whenItAsks": "หยุดและถามเมื่อใด",
+                "itsOwnLimits": "ขีดจำกัดของตัวเอง",
+                "whatItMayDoAlone": "สิ่งที่ทำเองได้",
+                "noConnections": "ไม่ต้องใช้การเชื่อมต่อ: ทำงานได้ด้วยสิ่งที่คุณมีอยู่แล้ว",
+                "asksYouFlag": "ถามคุณ",
+                "becomesApproval": "กลายเป็นคำขออนุมัติ",
+                "becomesEscalation": "กลายเป็นการยกระดับ",
+                "withRecommendation": "พร้อมแนบคำแนะนำ",
+                "tokenRange": "{min}–{max} โทเค็นต่อการรัน",
+                "alwaysAsks": "ในช่วงแรกจะไม่ทำอะไรเองเลย: ทุกการดำเนินการที่เสนอจะรอการอนุมัติจากคุณ",
+                "neverDoes": "ห้ามทำเด็ดขาด: {actions}",
+                "canGraduate": "เมื่อคุณไว้วางใจแล้ว คุณอนุญาตให้ทำสิ่งเหล่านี้ได้: {actions}",
+                "noCaps": "ไม่ได้ระบุขีดจำกัดไว้",
+                "caps": {
+                    "maxPerRun": "ไม่เกิน {count} ต่อการรัน",
+                    "maxSourcesTracked": "ไม่เกิน {count} แหล่งข้อมูล",
+                    "maxWordCount": "ไม่เกิน {count} คำ",
+                    "maxDecisionsPerRun": "ขอการตัดสินใจไม่เกิน {count} ครั้งต่อการรัน"
+                },
+                "artefactKinds": {
+                    "kbDocument": "เอกสารในฐานความรู้",
+                    "mission": "ภารกิจ",
+                    "task": "งาน",
+                    "emailDraft": "ร่างอีเมล",
+                    "runReceipt": "ใบสรุปการรัน"
+                },
+                "actionTypes": {
+                    "spawnAgent": "เริ่มเอเจนต์ตัวอื่น",
+                    "scheduleTask": "ตั้งเวลางาน",
+                    "sendMessage": "ส่งข้อความ",
+                    "budgetOverride": "เปลี่ยนงบประมาณ",
+                    "mergePullRequest": "ผสานพูลรีเควสต์",
+                    "other": "ทำสิ่งอื่นใด"
+                },
+                "buildItYourself": "สร้างด้วยตัวเอง",
+                "buildItYourselfHint": "เริ่มจากเอเจนต์แล้วทำตามขั้นตอนด้านบน การตั้งค่าเพลย์บุ๊กในขั้นตอนเดียวกำลังจะมาเร็วๆ นี้",
+                "providedContentNote": "ข้อความในเพลย์บุ๊กมาจากผู้ให้บริการแคตตาล็อก และแสดงตามที่ผู้ให้บริการเขียนไว้"
+            },
+            "pagination": {
+                "showing": "แสดง {from}–{to} จาก {total}",
+                "emptyPage": "ไม่มีอะไรในหน้านี้",
+                "previous": "ก่อนหน้า",
+                "next": "ถัดไป"
+            },
+            "workflows": {
+                "listPages": "หน้ารายการเวิร์กโฟลว์",
+                "historyPages": "หน้าประวัติการรัน",
+                "subtitle": "เวิร์กโฟลว์คือกราฟของขั้นตอนที่คุณบันทึกครั้งเดียวแล้วรันซ้ำได้",
+                "back": "แคตตาล็อก",
+                "backToList": "เวิร์กโฟลว์",
+                "run": "รัน",
+                "runAria": "รัน {name}",
+                "running": "กำลังเริ่ม…",
+                "queued": "อยู่ในคิว: การรัน {id}",
+                "runNotQueued": "บันทึกการรัน {id} แล้ว แต่ระบบประมวลผลงานเบื้องหลังไม่รับ",
+                "runFailedToStart": "นำการรันเข้าคิวไม่สำเร็จ: {reason}",
+                "archivedRefused": "เวิร์กโฟลว์นี้ถูกเก็บถาวรแล้ว เปิดใช้งานอีกครั้งเพื่อรัน",
+                "reactivate": "เปิดใช้งานอีกครั้ง",
+                "reactivateFailed": "เปิดใช้งานอีกครั้งไม่สำเร็จ: {reason}",
+                "nodes": "{count, plural, other {# โหนด}}",
+                "runs": "{count, plural, other {รัน # ครั้ง}}",
+                "lastRun": "รันล่าสุด {when}",
+                "neverRun": "ยังไม่เคยรัน",
+                "history": "ประวัติการรัน",
+                "noRuns": "ยังไม่มีการรัน",
+                "traceHint": "เปิดการรันเพื่อดูว่าโหนดใดทำงานบ้าง",
+                "runNotInWorkflow": "การรันนั้นเป็นของเวิร์กโฟลว์อื่น เปิดการรันรายการใดรายการหนึ่งของเวิร์กโฟลว์นี้แทน",
+                "runLabel": "การรัน {id}",
+                "stepCount": "{count, plural, other {# ขั้นตอน}}",
+                "duration": "{seconds} วินาที",
+                "nodeOk": "สำเร็จ",
+                "nodeFailed": "ล้มเหลว",
+                "edgesTraversed": "เส้นเชื่อมที่ผ่าน",
+                "decisions": "การตัดสินใจ",
+                "chose": "{node} เลือก \"{choice}\"",
+                "errors": "ข้อผิดพลาด",
+                "output": "ผลลัพธ์",
+                "outputTruncated": "ผลลัพธ์ถูกตัดให้สั้นลง",
+                "noOutput": "ไม่มีผลลัพธ์",
+                "traceTruncated": "บันทึกการทำงานถูกตัดให้สั้นลง",
+                "none": "ไม่มี",
+                "status": {
+                    "draft": "ร่าง",
+                    "active": "ใช้งานอยู่",
+                    "archived": "เก็บถาวรแล้ว"
+                },
+                "runStatus": {
+                    "queued": "อยู่ในคิว",
+                    "running": "กำลังทำงาน",
+                    "completed": "เสร็จสิ้น",
+                    "failed": "ล้มเหลว",
+                    "cancelled": "ยกเลิกแล้ว"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

@@ -2485,6 +2485,198 @@
                 "task": "משימה"
             }
         },
+        "catalogPage": {
+            "title": "מה אפשר לעשות",
+            "subtitle": "עבודות מוכנות שהסוכנים שלך יכולים להריץ, וכל היכולות שכבר קיימות בסביבת העבודה הזו.",
+            "searchLabel": "חיפוש בקטלוג",
+            "searchPlaceholder": "חיפוש…",
+            "searchShortcut": "הקש / כדי לחפש",
+            "searchTooShort": "הקלד לפחות 2 תווים כדי לחפש.",
+            "searchNoResults": "אין דבר שתואם את \"{query}\". נסה מילה קצרה יותר, או נקה את החיפוש.",
+            "searchClear": "נקה",
+            "firstVisitBanner": "עדיין לא הוגדר כאן דבר. כדאי להתחיל במשהו שלא דורש חיבורים.",
+            "readyCount": "{ready} מתוך {total} פועלות עם מה שכבר יש לך.",
+            "seeAll": "הצג הכול ({count})",
+            "sectionCount": "{count, plural, one {תוצאה אחת} two {שתי תוצאות} other {# תוצאות}}",
+            "sections": {
+                "playbooks": "תוכניות פעולה",
+                "skills": "מיומנויות",
+                "workflows": "תהליכי עבודה",
+                "taskTemplates": "תבניות משימה",
+                "startingPoints": "מאיפה להתחיל"
+            },
+            "empty": {
+                "playbooks": "קטלוג תוכניות הפעולה אינו זמין כרגע. כל השאר בדף הזה ממשיך לעבוד.",
+                "skills": "עדיין לא התקנת מיומנויות.",
+                "skillsAction": "עיין בקטלוג",
+                "workflows": "אין תהליכי עבודה שמורים. תהליך עבודה הוא גרף של שלבים ששומרים פעם אחת ומריצים שוב.",
+                "taskTemplates": "אין עדיין תבניות משימה. תבנית הופכת לחיצה אחת למשימה ולתתי-המשימות שלה.",
+                "taskTemplatesAction": "צור תבנית",
+                "noMatches": "אין התאמות בחלק הזה."
+            },
+            "error": {
+                "section": "החלק הזה לא נטען.",
+                "sectionHint": "כל השאר בדף הזה ממשיך לעבוד.",
+                "sectionAction": "נסה שוב"
+            },
+            "categories": {
+                "reporting": "דיווח",
+                "content": "תוכן",
+                "operations": "תפעול",
+                "research": "מחקר",
+                "inbox": "דואר נכנס"
+            },
+            "filters": {
+                "all": "הכל",
+                "categoryGroup": "סינון תוכניות פעולה לפי קטגוריה",
+                "readinessGroup": "סינון תוכניות פעולה לפי מוכנות",
+                "readyNow": "מוכנות עכשיו",
+                "needsConnection": "דרוש חיבור",
+                "alreadySetUp": "כבר הוגדרו"
+            },
+            "readiness": {
+                "ready": "מוכן",
+                "needsConnection": "{count, plural, one {דרוש חיבור אחד} two {דרושים שני חיבורים} other {דרושים # חיבורים}}",
+                "adopted": "כבר הוגדר",
+                "notAvailable": "לא זמין"
+            },
+            "cost": {
+                "low": "~5–12 אלף טוקנים",
+                "medium": "~15–60 אלף טוקנים",
+                "high": "מעל ~60 אלף טוקנים",
+                "tooltip": "הערכה של מספר הטוקנים להרצה אחת. העלות בפועל תוצג אחרי ההרצה."
+            },
+            "card": {
+                "ariaLabel": "{title}, {category}, {readiness}"
+            },
+            "skills": {
+                "installed": "מותקנת",
+                "notInstalled": "לא מותקנת"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, one {שלב אחד} two {שני שלבים} other {# שלבים}}",
+                "needApproval": "{count, plural, one {אחד דורש אישור} two {שניים דורשים אישור} other {# דורשים אישור}}",
+                "useIt": "השתמש",
+                "useItAria": "השתמש בתבנית {name}"
+            },
+            "startingPoints": {
+                "work": "תבניות Work",
+                "website": "תבניות אתרים",
+                "mission": "תבניות יוזמה",
+                "browse": "עיין"
+            },
+            "detail": {
+                "back": "קטלוג",
+                "version": "v{version}",
+                "readinessHeading": "מוכנות",
+                "readyLine": "מוכן: כל מה שנדרש זמין.",
+                "notReadyLine": "{count, plural, one {לא מוכן: חסר חיבור נדרש אחד} two {לא מוכן: חסרים שני חיבורים נדרשים} other {לא מוכן: חסרים # חיבורים נדרשים}}",
+                "blockedLine": "לא זמין כרגע.",
+                "adoptedLine": "כבר הוגדר בסביבת העבודה הזו.",
+                "uncheckedLine": "חלק מהבדיקות לא הגיבו בזמן. רענן בעוד רגע כדי לראות את התמונה המלאה.",
+                "providedBy": "מסופק על ידי {name}",
+                "nothingProvides": "אף תוסף מופעל לא מספק את זה.",
+                "optional": "לא חובה",
+                "connectAction": "חבר {capability}",
+                "whenItRuns": "מתי היא רצה",
+                "whatItCosts": "כמה היא עולה",
+                "theSteps": "השלבים",
+                "whatItProduces": "מה היא מפיקה",
+                "whenItAsks": "מתי היא עוצרת ושואלת",
+                "itsOwnLimits": "המגבלות שלה",
+                "whatItMayDoAlone": "מה מותר לה לעשות לבד",
+                "noConnections": "שום דבר: היא עובדת עם מה שכבר יש לך.",
+                "asksYouFlag": "שואלת אותך",
+                "becomesApproval": "הופך לבקשת אישור",
+                "becomesEscalation": "הופך להסלמה",
+                "withRecommendation": "בצירוף המלצה",
+                "tokenRange": "{min}–{max} טוקנים להרצה",
+                "alwaysAsks": "בהתחלה שום דבר: כל פעולה שהיא מציעה ממתינה לאישור שלך.",
+                "neverDoes": "אף פעם לא תוכל: {actions}",
+                "canGraduate": "כשתסמוך עליה, אפשר יהיה להרשות לה: {actions}",
+                "noCaps": "לא הוצהרו מגבלות.",
+                "caps": {
+                    "maxPerRun": "עד {count} להרצה",
+                    "maxSourcesTracked": "מקורות: עד {count}",
+                    "maxWordCount": "מילים: עד {count}",
+                    "maxDecisionsPerRun": "החלטות שמובאות אליך בהרצה: עד {count}"
+                },
+                "artefactKinds": {
+                    "kbDocument": "מסמך במאגר הידע",
+                    "mission": "יוזמה",
+                    "task": "משימה",
+                    "emailDraft": "טיוטת אימייל",
+                    "runReceipt": "קבלה על ההרצה"
+                },
+                "actionTypes": {
+                    "spawnAgent": "להפעיל סוכן נוסף",
+                    "scheduleTask": "לתזמן משימה",
+                    "sendMessage": "לשלוח הודעה",
+                    "budgetOverride": "לשנות תקציב",
+                    "mergePullRequest": "למזג pull request",
+                    "other": "לעשות כל דבר אחר"
+                },
+                "buildItYourself": "בנה בעצמך",
+                "buildItYourselfHint": "התחל מסוכן ובצע את השלבים שלמעלה. הגדרת תוכניות פעולה בצעד אחד תגיע בקרוב.",
+                "providedContentNote": "הטקסט של תוכנית הפעולה מגיע מספק הקטלוג ומוצג כפי שהספק כתב אותו."
+            },
+            "pagination": {
+                "showing": "מציג {from}–{to} מתוך {total}",
+                "emptyPage": "אין שום דבר בדף הזה.",
+                "previous": "הקודם",
+                "next": "הבא"
+            },
+            "workflows": {
+                "listPages": "דפי תהליכי העבודה",
+                "historyPages": "דפי היסטוריית ההרצות",
+                "subtitle": "תהליך עבודה הוא גרף של שלבים ששומרים פעם אחת ומריצים שוב.",
+                "back": "קטלוג",
+                "backToList": "תהליכי עבודה",
+                "run": "הרץ",
+                "runAria": "הרץ את {name}",
+                "running": "מתחיל…",
+                "queued": "בתור: הרצה {id}",
+                "runNotQueued": "הרצה {id} נרשמה, אבל סביבת ההרצה של העבודות לא קיבלה אותה.",
+                "runFailedToStart": "לא ניתן היה להכניס את ההרצה לתור: {reason}",
+                "archivedRefused": "תהליך העבודה הזה בארכיון. הפעל אותו מחדש כדי להריץ אותו.",
+                "reactivate": "הפעל מחדש",
+                "reactivateFailed": "לא ניתן היה להפעיל אותו מחדש: {reason}",
+                "nodes": "{count, plural, one {צומת אחד} two {שני צמתים} other {# צמתים}}",
+                "runs": "{count, plural, one {הרצה אחת} two {שתי הרצות} other {# הרצות}}",
+                "lastRun": "הרצה אחרונה {when}",
+                "neverRun": "עוד לא הורץ",
+                "history": "היסטוריית הרצות",
+                "noRuns": "אין עדיין הרצות.",
+                "traceHint": "פתח הרצה כדי לראות אילו צמתים רצו.",
+                "runNotInWorkflow": "ההרצה הזו שייכת לתהליך עבודה אחר. פתח במקומה אחת מההרצות של התהליך הזה.",
+                "runLabel": "הרצה {id}",
+                "stepCount": "{count, plural, one {שלב אחד} two {שני שלבים} other {# שלבים}}",
+                "duration": "{seconds} שנ׳",
+                "nodeOk": "הצליח",
+                "nodeFailed": "נכשל",
+                "edgesTraversed": "קשתות שנעברו",
+                "decisions": "החלטות",
+                "chose": "{node} בחר \"{choice}\"",
+                "errors": "שגיאות",
+                "output": "פלט",
+                "outputTruncated": "הפלט קוצר.",
+                "noOutput": "אין פלט.",
+                "traceTruncated": "המעקב קוצר.",
+                "none": "אין",
+                "status": {
+                    "draft": "טיוטה",
+                    "active": "פעיל",
+                    "archived": "בארכיון"
+                },
+                "runStatus": {
+                    "queued": "בתור",
+                    "running": "פועל",
+                    "completed": "הושלם",
+                    "failed": "נכשל",
+                    "cancelled": "בוטל"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",

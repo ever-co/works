@@ -2454,6 +2454,198 @@
                 "task": "タスク"
             }
         },
+        "catalogPage": {
+            "title": "できること",
+            "subtitle": "エージェントがすぐに実行できる既製のジョブと、このワークスペースですでに使えるすべての機能です。",
+            "searchLabel": "カタログを検索",
+            "searchPlaceholder": "検索…",
+            "searchShortcut": "/ キーで検索",
+            "searchTooShort": "検索するには 2 文字以上入力してください。",
+            "searchNoResults": "「{query}」に一致するものはありません。もっと短い語句で試すか、検索をクリアしてください。",
+            "searchClear": "クリア",
+            "firstVisitBanner": "まだ何も設定されていません。接続のいらないものから始めましょう。",
+            "readyCount": "{total} 件中 {ready} 件は、今の環境のままで使えます。",
+            "seeAll": "すべて表示 ({count})",
+            "sectionCount": "{count, plural, other {# 件の結果}}",
+            "sections": {
+                "playbooks": "プレイブック",
+                "skills": "スキル",
+                "workflows": "ワークフロー",
+                "taskTemplates": "タスクテンプレート",
+                "startingPoints": "出発点"
+            },
+            "empty": {
+                "playbooks": "プレイブックのカタログは現在利用できません。このページのほかの機能は引き続き使えます。",
+                "skills": "まだスキルをインストールしていません。",
+                "skillsAction": "カタログを見る",
+                "workflows": "保存されたワークフローはありません。ワークフローは、一度保存すれば何度でも実行できるステップのグラフです。",
+                "taskTemplates": "タスクテンプレートはまだありません。テンプレートを使うと、1 回のクリックでタスクとそのサブタスクを作成できます。",
+                "taskTemplatesAction": "作成する",
+                "noMatches": "このセクションに一致するものはありません。"
+            },
+            "error": {
+                "section": "このセクションを読み込めませんでした。",
+                "sectionHint": "このページのほかの機能は引き続き使えます。",
+                "sectionAction": "再試行"
+            },
+            "categories": {
+                "reporting": "レポート",
+                "content": "コンテンツ",
+                "operations": "運用",
+                "research": "リサーチ",
+                "inbox": "受信トレイ"
+            },
+            "filters": {
+                "all": "すべて",
+                "categoryGroup": "プレイブックをカテゴリで絞り込む",
+                "readinessGroup": "プレイブックを準備状況で絞り込む",
+                "readyNow": "すぐに使える",
+                "needsConnection": "接続が必要",
+                "alreadySetUp": "設定済み"
+            },
+            "readiness": {
+                "ready": "準備完了",
+                "needsConnection": "{count, plural, other {接続が # 件必要}}",
+                "adopted": "設定済み",
+                "notAvailable": "利用不可"
+            },
+            "cost": {
+                "low": "約 5～12k トークン",
+                "medium": "約 15～60k トークン",
+                "high": "約 60k トークン以上",
+                "tooltip": "1 回の実行にかかるトークン数の目安です。実際のコストは実行後に表示されます。"
+            },
+            "card": {
+                "ariaLabel": "{title}、{category}、{readiness}"
+            },
+            "skills": {
+                "installed": "インストール済み",
+                "notInstalled": "未インストール"
+            },
+            "taskTemplates": {
+                "steps": "{count, plural, other {# ステップ}}",
+                "needApproval": "{count, plural, other {# 件は承認が必要}}",
+                "useIt": "使う",
+                "useItAria": "テンプレート「{name}」を使う"
+            },
+            "startingPoints": {
+                "work": "Work ブループリント",
+                "website": "ウェブサイトテンプレート",
+                "mission": "ミッションテンプレート",
+                "browse": "見る"
+            },
+            "detail": {
+                "back": "カタログ",
+                "version": "v{version}",
+                "readinessHeading": "準備状況",
+                "readyLine": "準備完了です。必要なものはすべてそろっています。",
+                "notReadyLine": "{count, plural, other {まだ使えません。必要な接続が # 件不足しています}}",
+                "blockedLine": "現在は利用できません。",
+                "adoptedLine": "このワークスペースではすでに設定されています。",
+                "uncheckedLine": "一部の確認が時間内に応答しませんでした。少し待ってから更新すると、すべての状況を確認できます。",
+                "providedBy": "提供元: {name}",
+                "nothingProvides": "これを提供するものが有効になっていません。",
+                "optional": "任意",
+                "connectAction": "{capability} を接続",
+                "whenItRuns": "実行のタイミング",
+                "whatItCosts": "コスト",
+                "theSteps": "ステップ",
+                "whatItProduces": "成果物",
+                "whenItAsks": "停止して確認するとき",
+                "itsOwnLimits": "独自の上限",
+                "whatItMayDoAlone": "確認なしでできること",
+                "noConnections": "必要ありません。今の環境のままで使えます。",
+                "asksYouFlag": "あなたに確認",
+                "becomesApproval": "承認依頼になります",
+                "becomesEscalation": "エスカレーションになります",
+                "withRecommendation": "推奨案付き",
+                "tokenRange": "1 回の実行あたり {min}～{max} トークン",
+                "alwaysAsks": "最初は単独では何も行いません。提案するアクションはすべて、あなたの承認を待ちます。",
+                "neverDoes": "絶対に行わないこと: {actions}",
+                "canGraduate": "信頼できると判断したら、次の操作を許可できます: {actions}",
+                "noCaps": "上限は指定されていません。",
+                "caps": {
+                    "maxPerRun": "1 回の実行につき最大 {count} 件",
+                    "maxSourcesTracked": "ソースは最大 {count} 件",
+                    "maxWordCount": "最大 {count} 語",
+                    "maxDecisionsPerRun": "判断を求めるのは 1 回の実行につき最大 {count} 件"
+                },
+                "artefactKinds": {
+                    "kbDocument": "ナレッジベースのドキュメント",
+                    "mission": "ミッション",
+                    "task": "タスク",
+                    "emailDraft": "メールの下書き",
+                    "runReceipt": "実行レシート"
+                },
+                "actionTypes": {
+                    "spawnAgent": "別のエージェントの起動",
+                    "scheduleTask": "タスクのスケジュール設定",
+                    "sendMessage": "メッセージの送信",
+                    "budgetOverride": "予算の変更",
+                    "mergePullRequest": "プルリクエストのマージ",
+                    "other": "その他すべての操作"
+                },
+                "buildItYourself": "自分で作成する",
+                "buildItYourselfHint": "エージェントから始めて、上のステップに沿って進めてください。プレイブックをワンステップで設定できる機能は準備中です。",
+                "providedContentNote": "プレイブックの文章はカタログの提供元によるもので、原文のまま表示しています。"
+            },
+            "pagination": {
+                "showing": "{from}–{to} / {total} を表示中",
+                "emptyPage": "このページには何もありません。",
+                "previous": "前へ",
+                "next": "次へ"
+            },
+            "workflows": {
+                "listPages": "ワークフローのページ",
+                "historyPages": "実行履歴のページ",
+                "subtitle": "ワークフローは、一度保存すれば何度でも実行できるステップのグラフです。",
+                "back": "カタログ",
+                "backToList": "ワークフロー",
+                "run": "実行",
+                "runAria": "{name} を実行",
+                "running": "開始中…",
+                "queued": "キューに追加しました: 実行 {id}",
+                "runNotQueued": "実行 {id} は記録されましたが、ジョブの実行環境に受け付けられませんでした。",
+                "runFailedToStart": "実行をキューに追加できませんでした: {reason}",
+                "archivedRefused": "このワークフローはアーカイブされています。実行するには再度有効にしてください。",
+                "reactivate": "再度有効にする",
+                "reactivateFailed": "再度有効にできませんでした: {reason}",
+                "nodes": "{count, plural, other {# ノード}}",
+                "runs": "{count, plural, other {# 回実行}}",
+                "lastRun": "最終実行: {when}",
+                "neverRun": "未実行",
+                "history": "実行履歴",
+                "noRuns": "まだ実行はありません。",
+                "traceHint": "実行を開くと、どのノードが実行されたかを確認できます。",
+                "runNotInWorkflow": "その実行は別のワークフローのものです。このワークフローの実行を開いてください。",
+                "runLabel": "実行 {id}",
+                "stepCount": "{count, plural, other {# ステップ}}",
+                "duration": "{seconds} 秒",
+                "nodeOk": "成功",
+                "nodeFailed": "失敗",
+                "edgesTraversed": "通過したエッジ",
+                "decisions": "判断",
+                "chose": "{node} が「{choice}」を選択",
+                "errors": "エラー",
+                "output": "出力",
+                "outputTruncated": "出力は途中で切り詰められました。",
+                "noOutput": "出力はありません。",
+                "traceTruncated": "トレースは途中で切り詰められました。",
+                "none": "なし",
+                "status": {
+                    "draft": "ドラフト",
+                    "active": "有効",
+                    "archived": "アーカイブ済み"
+                },
+                "runStatus": {
+                    "queued": "待機中",
+                    "running": "実行中",
+                    "completed": "完了",
+                    "failed": "失敗",
+                    "cancelled": "キャンセル済み"
+                }
+            }
+        },
         "budgetSummary": {
             "period": "{period}",
             "currentSpend": "Current spend",
