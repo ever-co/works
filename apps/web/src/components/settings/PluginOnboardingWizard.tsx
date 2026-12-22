@@ -26,10 +26,7 @@ interface PluginOnboardingWizardProps {
 }
 
 /** The badge names the chosen auth mode by the label its schema gives it, else by its value. */
-function authModeBadgeLabel(
-    schema: PluginSettingsSchemaProperty | undefined,
-    value: string,
-): string {
+function authModeBadgeLabel(value: string, schema?: PluginSettingsSchemaProperty): string {
     if (!schema) {
         return value;
     }
@@ -488,7 +485,7 @@ export function PluginOnboardingWizard({
                 ? tWizard('authModes.deviceAuth.title')
                 : tWizard('authModes.apiKey.title')
         : typeof currentAuthModeValue === 'string' && currentAuthModeValue.length > 0
-          ? authModeBadgeLabel(authModeSchema, currentAuthModeValue)
+          ? authModeBadgeLabel(currentAuthModeValue, authModeSchema)
           : tWizard('steps.credentials.title');
 
     return (
