@@ -2754,7 +2754,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "Masz już {count, plural, one {# otwarty pull request} few {# otwarte pull requesty} many {# otwartych pull requestów} other {# otwartego pull requesta}} w {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3030,7 +3030,7 @@
                 "installFailed": "Instalacja nie powiodła się"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {Nie ma jeszcze ręcznie napisanych umiejętności.} one {# ręcznie napisana umiejętność.} few {# ręcznie napisane umiejętności.} many {# ręcznie napisanych umiejętności.} other {# ręcznie napisanej umiejętności.}}",
                 "new": "Nowa Umiejętność",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -5427,7 +5427,7 @@
                     "expiresAt": "Wygasa",
                     "expired": "Wygasł",
                     "revoke": "Unieważnij",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Zmieniony",
                     "revoked": "Unieważniono token rejestracyjny.",
                     "revokeTitle": "Unieważnić ten token rejestracyjny?",
                     "revokeDescription": "Token natychmiast przestanie działać. Maszyna, dla której go wygenerowano, nie będzie mogła się zarejestrować, dopóki nie wygenerujesz nowego.",
@@ -7111,9 +7111,9 @@
                 },
                 "progress": {
                     "generating": "Generowanie porównań: {completed} / {total} ukończono",
-                    "error": "{count, plural, one {# błąd} other {# błędy}}",
-                    "stopped": "Zatrzymano. Wygenerowano {count, plural, one {# porównanie} other {# porównań}} z {errors, plural, one {# błędem} other {# błędami}}.",
-                    "done": "Gotowe! Wygenerowano {count, plural, one {# porównanie} other {# porównań}}.",
+                    "error": "{count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}",
+                    "stopped": "Zatrzymano. Wygenerowano {count, plural, one {# porównanie} few {# porównania} many {# porównań} other {# porównania}} z {errors, plural, one {# błędem} few {# błędami} many {# błędami} other {# błędu}}.",
+                    "done": "Gotowe! Wygenerowano {count, plural, one {# porównanie} few {# porównania} many {# porównań} other {# porównania}}.",
                     "stages": {
                         "researching": "Badanie {itemA} vs {itemB}...",
                         "analyzing": "Analizowanie danych porównawczych...",
@@ -7135,7 +7135,7 @@
                 },
                 "generateAllDialog": {
                     "title": "Wygeneruj wszystkie porównania",
-                    "confirmation": "Wygenerować {count} pozostałych {count, plural, one {porównanie} other {porównań}}? Może to zająć kilka minut. Możesz zatrzymać w dowolnym momencie."
+                    "confirmation": "Wygenerować {count, plural, one {# pozostałe porównanie} few {# pozostałe porównania} many {# pozostałych porównań} other {# pozostałego porównania}}? Może to zająć kilka minut. Możesz zatrzymać w dowolnym momencie."
                 },
                 "toast": {
                     "selectTwo": "Wybierz dwa elementy do porównania",
@@ -7352,7 +7352,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# dodany} few {# dodane} many {# dodanych} other {# dodanego}} {updated, plural, =0 {} one {# zaktualizowany} few {# zaktualizowane} many {# zaktualizowanych} other {# zaktualizowanego}}"
                 }
             },
             "items": {
@@ -7837,7 +7837,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "Możesz otworzyć {count, plural, one {# pull request} few {# pull requesty} many {# pull requestów} other {# pull requesta}} dziennie w {upstream}. Następny będzie możliwy: {time}.",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -7848,7 +7848,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "Propozycja do repozytorium źródłowego musi mieć jeden commit, a ta zmiana ma {count, plural, one {# commit} few {# commity} many {# commitów} other {# commita}}.",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -7856,7 +7856,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works osiągnęło dzienny limit {count, plural, one {# pull requesta} few {# pull requestów} many {# pull requestów} other {# pull requesta}} w {upstream}. Następny będzie możliwy: {time}.",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7896,16 +7896,16 @@
                 "syncLimitReached": "Zsynchronizowano 6 razy w tej godzinie. Spróbuj ponownie o {time}.",
                 "alreadyRunning": "Synchronizacja już trwa.",
                 "upToDate": "Aktualne względem repozytorium źródłowego",
-                "behind": "{count, plural, =1 {1 commit za repozytorium źródłowym} other {# commitów za repozytorium źródłowym}}",
+                "behind": "{count, plural, one {# commit za repozytorium źródłowym} few {# commity za repozytorium źródłowym} many {# commitów za repozytorium źródłowym} other {# commita za repozytorium źródłowym}}",
                 "aheadAndBehind": "{ahead} przed, {behind} za repozytorium źródłowym",
-                "ahead": "{count, plural, =1 {1 commit przed repozytorium źródłowym} other {# commitów przed repozytorium źródłowym}}",
+                "ahead": "{count, plural, one {# commit przed repozytorium źródłowym} few {# commity przed repozytorium źródłowym} many {# commitów przed repozytorium źródłowym} other {# commita przed repozytorium źródłowym}}",
                 "unknown": "Rozbieżność nieznana",
                 "checkedAgo": "Sprawdzono {ago}",
                 "lastSynced": "Ostatnia synchronizacja {ago}",
                 "notSyncedYet": "Jeszcze nie zsynchronizowano",
                 "nextSync": "Następna synchronizacja {when}",
                 "resultUpToDate": "Już aktualne",
-                "resultFastForwarded": "{count, plural, =1 {Zsynchronizowano 1 commit z repozytorium źródłowego} other {Zsynchronizowano # commitów z repozytorium źródłowego}}",
+                "resultFastForwarded": "{count, plural, one {Zsynchronizowano # commit z repozytorium źródłowego} few {Zsynchronizowano # commity z repozytorium źródłowego} many {Zsynchronizowano # commitów z repozytorium źródłowego} other {Zsynchronizowano # commita z repozytorium źródłowego}}",
                 "resultPullRequestOpened": "Otwarto pull request, aby zsynchronizować {count} commitów",
                 "resultPullRequestUpdated": "Zaktualizowano pull request synchronizacji ({count} commitów)",
                 "resultLicenseChanged": "Repozytorium źródłowe zmieniło licencję na {spdx}. Sprawdź pull request przed scaleniem.",
@@ -7914,7 +7914,7 @@
                 "openTheTask": "Otwórz zadanie",
                 "resultFailed": "Synchronizacja nie powiodła się: {reason}",
                 "openPullRequest": "Otwórz pull request",
-                "workflowsDisabled": "{count, plural, =1 {1 odziedziczony przepływ pracy wyłączony} other {# odziedziczonych przepływów pracy wyłączonych}}",
+                "workflowsDisabled": "{count, plural, one {# odziedziczony przepływ pracy wyłączony} few {# odziedziczone przepływy pracy wyłączone} many {# odziedziczonych przepływów pracy wyłączonych} other {# odziedziczonego przepływu pracy wyłączonego}}",
                 "workflowsShow": "Pokaż",
                 "workflowsHide": "Ukryj",
                 "workflowsNote": "Przepływy pracy dodane później — przez synchronizację z repozytorium źródłowego lub pull request — są wyłączane po każdej synchronizacji. Włącz któryś w GitHubie tylko wtedy, gdy mu ufasz.",
@@ -7945,9 +7945,9 @@
                     "enableBuildWorkflow": "Włącz przepływ pracy kompilacji"
                 },
                 "editAccessRequired": "Aby to zrobić, potrzebujesz uprawnień do edycji tego App Work.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "Pull request synchronizacji scalony ({count, plural, one {# commit} few {# commity} many {# commitów} other {# commita}})",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "Repozytorium źródłowe zmieniło {count, plural, one {# plik przepływu pracy} few {# pliki przepływu pracy} many {# plików przepływu pracy} other {# pliku przepływu pracy}}. Nic nie zsynchronizowano.",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -7974,8 +7974,8 @@
                 "appSpec": {
                     "statusValid": "Specyfikacja aplikacji jest prawidłowa.",
                     "statusMeta": "Commit {sha} · Sprawdzono {ago}",
-                    "statusWarnings": "Specyfikacja aplikacji jest prawidłowa, z {count, plural, =1 {1 ostrzeżeniem} other {# ostrzeżeniami}}.",
-                    "statusInvalid": "Specyfikacja aplikacji na {branch} ma {count, plural, =1 {1 błąd} other {# błędów}}.",
+                    "statusWarnings": "Specyfikacja aplikacji jest prawidłowa, z {count, plural, one {# ostrzeżeniem} few {# ostrzeżeniami} many {# ostrzeżeniami} other {# ostrzeżenia}}.",
+                    "statusInvalid": "Specyfikacja aplikacji na {branch} ma {count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}.",
                     "statusInvalidRunning": "Nadal działa ostatnia prawidłowa specyfikacja z commita {sha}. Nic nowego nie zostanie zbudowane ani wdrożone, dopóki błędy nie zostaną naprawione.",
                     "statusInvalidNothing": "Nic nie można zbudować ani wdrożyć, dopóki błędy nie zostaną naprawione.",
                     "statusMissing": "Brak specyfikacji aplikacji.",
@@ -8125,7 +8125,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, one {# konflikt: zachowano Twoją wartość.} few {# konflikty: zachowano Twoje wartości.} many {# konfliktów: zachowano Twoje wartości.} other {# konfliktu: zachowano Twoje wartości.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -10213,9 +10213,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Nic do zaimportowania} one {Importuj # zmianę} few {Importuj # zmiany} many {Importuj # zmian} other {Importuj # zmiany}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Nic się nie zmieniło} one {Zaimportowano # wartość} few {Zaimportowano # wartości} many {Zaimportowano # wartości} other {Zaimportowano # wartości}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -11263,7 +11263,7 @@
             "settings": {
                 "title": "Połączenia dostawców Git",
                 "subtitle": "Podłącz konta dostawców git, aby importować repozytoria, tworzyć prace i zarządzać projektami.",
-                "connectedCount": "{count, plural, =0 {Brak podłączonych dostawców} =1 {1 podłączony dostawca} other {# podłączonych dostawców}}",
+                "connectedCount": "{count, plural, =0 {Brak podłączonych dostawców} one {# podłączony dostawca} few {# podłączonych dostawców} many {# podłączonych dostawców} other {# podłączonego dostawcy}}",
                 "noProvidersConnected": "Brak podłączonych dostawców",
                 "canImport": "Możesz importować i zarządzać repozytoriami",
                 "connectToStart": "Podłącz dostawcę, aby zacząć",
